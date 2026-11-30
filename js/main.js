@@ -601,3 +601,36 @@
     });
   });
 })();
+
+/* Stop copying and pasting site content (applies to every page).
+   Copy, cut, paste and the right-click menu are blocked everywhere except
+   form fields and the search boxes, so visitors can still type and search. */
+(function () {
+  function isFormField(target) {
+    if (!target || !target.closest) return false;
+    return !!target.closest("input, textarea, select, [contenteditable='true']");
+  }
+
+  ["copy", "cut", "paste", "contextmenu"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (!isFormField(event.target)) {
+        event.preventDefault(); // stops the browser's copy, cut, paste and right-click menu
+      }
+    });
+  });
+
+  // Block dragging page content out of the page (images and any selected text).
+  document.addEventListener("dragstart", function (event) {
+    if (!isFormField(event.target)) event.preventDefault();
+  });
+
+  // Ctrl+C / Ctrl+X (or Cmd on Mac) on page text, as a backup to the CSS selection block.
+  document.addEventListener("keydown", function (event) {
+    var key = (event.key || "").toLowerCase();
+    var mod = event.ctrlKey || event.metaKey;
+    if (!mod || isFormField(event.target)) return;
+    if (key === "c" || key === "x") {
+      event.preventDefault();
+    }
+  });
+})();

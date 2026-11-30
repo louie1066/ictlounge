@@ -2530,3 +2530,18 @@ html.js .card-unit.is-open .unit-panel {
   border-top: 1px solid var(--border);
 }
 
+/* Site-wide: page text cannot be selected, so it cannot be dragged, copied or pasted.
+   Form fields and the search boxes stay selectable and typeable. */
+body {
+  -webkit-user-select: none; /* Safari */
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
