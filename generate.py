@@ -1242,8 +1242,13 @@ def group_figures(html):
 EXAMPLE_PARA = re.compile(r'<p>((?:<strong>)?For example\b(?:</strong>)?.*?)</p>', re.S)
 
 
+BOLD_EXAMPLE = re.compile(r'(?<!<strong>)For example(?=\s*[:\-])')
+
+
 def example_boxes(html):
-    """v174: a paragraph that starts "For example" is shown in the blue card (callout-blue)."""
+    """v174: a paragraph that starts "For example" is shown in the blue card (callout-blue).
+    v231: every "For example:" or "For example -" on the site is bold ("For example" only)."""
+    html = BOLD_EXAMPLE.sub('<strong>For example</strong>', html)
     return EXAMPLE_PARA.sub(lambda m: '<aside class="callout callout-blue"><p>' + m.group(1) + '</p></aside>', html)
 
 
