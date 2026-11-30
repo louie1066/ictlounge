@@ -2396,6 +2396,9 @@ h3 { font-size: 1.375em; }
 .lesson ul:not(.unit-list) ul li::marker,
 .callout ul ul li::marker { color: #d84315; }
 
+/* Emerging Technologies lesson (v207): a little space between bullets in lists marked class "spaced". */
+.lesson ul.spaced > li + li { margin-top: 0.6em; }
+
 /* v198: lesson breadcrumb. Desktop shows full names and wraps if needed. Phones show the short names
    on one line (the line never wraps; a long name would be cut with an ellipsis). */
 .crumb-short { display: none; }
