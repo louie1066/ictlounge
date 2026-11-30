@@ -31,7 +31,7 @@ LAYOUT_FILE = ROOT / "templates" / "layout.html"
 LESSON_DIR = ROOT / "content" / "lessons"   # teaching lessons converted from the old site
 LESSONS_FILE = LESSON_DIR / "lessons.json"
 OUT_DIR = ROOT / "build"
-SITE_URL = "https://fixwise-guides.netlify.app"  # replace with your real domain
+SITE_URL = "https://louie1066.github.io/ictlounge"  # GitHub Pages address; replace with your real domain when you have one
 
 PAGE_SIZE = 12                      # guides per category page
 LATEST_COUNT = 6                    # guides shown on the home page
