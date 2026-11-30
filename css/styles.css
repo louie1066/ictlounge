@@ -425,10 +425,10 @@ h1 {
   padding: 10px 2px;
 }
 
-/* v222: when the bottom breadcrumb is the last thing on the page, drop main's bottom padding so the
-   gap above the footer is not doubled. */
+/* v222: when the bottom breadcrumb is the last thing on the page, use one space above the footer
+   (24px, the same as the footer's own top padding) instead of main's full 48px bottom padding. */
 main:has(> .breadcrumb--bottom:last-child) {
-  padding-bottom: 0;
+  padding-bottom: 24px;
 }
 
 .grid {
