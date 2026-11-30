@@ -998,7 +998,7 @@ def lesson_end(lesson, lessons, preview):
     if lesson["id"] not in unit:
         return ""
     place, total = unit.index(lesson["id"]) + 1, len(unit)
-    pct = round(place / total * 100)
+    pct = round(place / total * 100 / 5) * 5  # rounded to the nearest 5%
     _, nxt = lesson_neighbours(lesson, lessons, preview)
     next_text = (f'<p>When you are ready, click the <strong>Next</strong> button below to move on to '
                  f'<strong>{esc(nxt["title"])}</strong>.</p>') if nxt else ""
