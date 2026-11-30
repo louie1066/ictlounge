@@ -2141,6 +2141,12 @@ h3 { font-size: 1.375em; }
   padding-top: 16px;
   margin-top: 28px;
 }
+/* v213: dividing line above Tablets, Smartphones and Phablets sections (same as h2). */
+.lesson h3.section-divider {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 28px;
+}
 .course-section {
   border-top: 1px solid var(--border);
   padding-top: 8px;
