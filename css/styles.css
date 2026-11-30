@@ -2051,6 +2051,10 @@ html.viewer-open {
 .lesson-table { border-collapse: collapse; width: 100%; }
 .lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
 .lesson-table thead th { background: var(--table-head); } /* v196: filled top row */
+/* v201: the top row of every lesson table is light grey, including tables with no thead (such as the
+   Encryption steps table, whose first row is a step rather than a heading). */
+.lesson-table tr:first-child > th,
+.lesson-table tr:first-child > td { background: var(--table-head); }
 .table-wrap { overflow-x: auto; }
 .callout {
   border-left: 6px solid var(--panel-blue-border);
