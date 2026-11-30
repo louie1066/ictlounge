@@ -2292,7 +2292,7 @@ h3 { font-size: 1.375em; }
 .lesson h2 { color: var(--info-heading); }
 
 /* End of the topic: heading, percentage, green progress bar, then the next lesson. */
-.lesson-end { margin: 32px 0 16px; }
+.lesson-end { margin: 32px 0 16px; border-top: 1px solid var(--border); padding-top: 16px; } /* v219: dividing line above End of the topic */
 .end-title { color: var(--accent-cyan); }
 .progress {
   margin: 12px 0 16px;
