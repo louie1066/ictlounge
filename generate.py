@@ -1239,7 +1239,7 @@ def group_figures(html):
     return FIGURE_RUN.sub(lambda m: '<div class="figure-group">\n' + m.group(0).rstrip() + '\n</div>\n', html)
 
 
-EXAMPLE_PARA = re.compile(r'<p>(For example\b.*?)</p>', re.S)
+EXAMPLE_PARA = re.compile(r'<p>((?:<strong>)?For example\b(?:</strong>)?.*?)</p>', re.S)
 
 
 def example_boxes(html):
