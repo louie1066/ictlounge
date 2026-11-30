@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t d">
+<title id="t">Animated analogue clock</title>
+<desc id="d">A round clock face with hour, minute and second hands. The hands turn smoothly and continuously, with no jumps between positions.</desc>
+<style>
+  text{font-family:Verdana,Arial,sans-serif;fill:#1f2933}
+  .hand{transform-origin:120px 120px}
+  .sec{animation:spin 60s linear infinite}
+  .min{animation:spin 3600s linear infinite}
+  .hour{animation:spin 43200s linear infinite}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .hand{animation:none} }
+</style>
+<circle cx="120" cy="120" r="110" fill="#ffffff" stroke="#1d5f8a" stroke-width="6"/>
+<g stroke="#1f2933" stroke-width="3" stroke-linecap="round">
+  <line x1="120" y1="18" x2="120" y2="30"/>
+  <line x1="222" y1="120" x2="210" y2="120"/>
+  <line x1="120" y1="222" x2="120" y2="210"/>
+  <line x1="18" y1="120" x2="30" y2="120"/>
+</g>
+<text x="120" y="50" text-anchor="middle" font-size="18" font-weight="bold">12</text>
+<text x="196" y="126" text-anchor="middle" font-size="18" font-weight="bold">3</text>
+<text x="120" y="200" text-anchor="middle" font-size="18" font-weight="bold">6</text>
+<text x="44" y="126" text-anchor="middle" font-size="18" font-weight="bold">9</text>
+<g transform="rotate(305 120 120)">
+  <g class="hand hour"><line x1="120" y1="120" x2="120" y2="72" stroke="#1f2933" stroke-width="8" stroke-linecap="round"/></g>
+</g>
+<g transform="rotate(60 120 120)">
+  <g class="hand min"><line x1="120" y1="120" x2="120" y2="40" stroke="#1f2933" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+<g>
+  <g class="hand sec"><line x1="120" y1="140" x2="120" y2="26" stroke="#d84315" stroke-width="2"/></g>
+</g>
+<circle cx="120" cy="120" r="5" fill="#d84315"/>
+</svg>

@@ -1,0 +1,1 @@
+To go back to v93 (before the desktop search height limit, right-aligned Next guide text, footer at the bottom of short pages and the Terms/Licence page shift fix): copy styles.css to css/ and rebuild.

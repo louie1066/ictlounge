@@ -1,0 +1,1 @@
+To go back to v96 (before a step could hold two diagrams and before the side-view diagram on bench press step 2): copy generate.py and check.py to the project folder, styles.css to css/, README.md and guides.csv to the project folder, then rebuild. The new file images/bench-press-safely-step2b.svg can stay; nothing uses it after the revert.

@@ -1,0 +1,1 @@
+Undo: copy guides.csv, tool_icons.json to site root; make_cycle_diagrams.py, make_tool_icons.py to scripts/; images/*.svg back to images/ (delete images/cycle-a-new-aquarium-step7.svg and images/tools/fish-food.svg and scripts/rows_cycle_v148.py), then run generate.py. This restores the old step 6 diagram and old step 7 text.

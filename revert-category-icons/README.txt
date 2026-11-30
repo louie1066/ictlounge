@@ -1,0 +1,1 @@
+To go back to v95 (before the category icons and the 7 new tool icons): copy generate.py to the project folder and styles.css to css/, then rebuild. The new files in images/categories/ and the 7 new icons in images/tools/ can stay; nothing uses them after the revert.

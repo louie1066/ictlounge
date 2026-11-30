@@ -1,0 +1,1 @@
+Undo: copy styles.css to css/, make_testwater_diagrams.py to scripts/, images/test-aquarium-water-step3.svg to images/, run generate.py. (v149: search button keeps border but no tint; water sample tube sits behind the tank rim.)

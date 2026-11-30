@@ -1,0 +1,140 @@
+"""v122 batch 7: rewrite five bike rows in guides.csv (check-tyre-pressure-bike, clean-bike, check-bike-before-ride, adjust-bike-saddle-height, store-bike-indoors)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rowlib import set_row
+
+
+def go(gid, steps, **kw):
+    bad = [(i + 1, len(x)) for i, x in enumerate(steps) if len(x) >= 230]
+    assert not bad, (gid, bad)
+    set_row(gid, steps, **kw)
+
+
+go("check-tyre-pressure-bike", [
+ "Get a track pump, a pump that stands on the floor and has a gauge, a dial that shows the pressure. A small hand pump may not have one.",
+ "Find the pressure range printed on the side of the tyre. It is shown in PSI and bar, for example Min 80 – Max 110 PSI.",
+ "Choose a pressure inside that range. Use the lower end if you are light or ride on rough ground, and the higher end if you are heavier or ride on smooth roads.",
+ "Look at your valve, the small metal tube you pump air through. A thin valve with a small nut at the tip is Presta. A wide valve like a car tyre valve is Schrader.",
+ "Take off the valve cap and keep it somewhere safe.",
+ "On a Presta valve, unscrew the small nut at the tip until it stops. Then press the tip briefly to let a little air out, so the valve is free.",
+ "Push the pump head straight onto the valve. Flip the lever, or screw the head on, so it is airtight. If it does not fit, switch the pump head to its other side.",
+ "Pump slowly while watching the gauge. Stop when the needle reaches the pressure you chose.",
+ "Release the lever and pull the pump head off straight and quickly. A short hiss as it comes off is normal.",
+ "On a Presta valve, close the small nut again by hand and do not overtighten it. Then put the valve cap back on.",
+ "Repeat for the other tyre. Then squeeze both tyres. They should feel firm.",
+ "Check the tyres again the next day. If one has gone soft, it may have a slow puncture.",
+ ],
+ tools=["Track pump with a gauge"],
+ safety=["Never pump above the maximum pressure printed on the tyre side.",
+         "Pump slowly and watch the gauge.",
+         "Do not use a garage or car air line on a bike tyre, because it can overinflate it very quickly."],
+ trouble=[("The pump head will not fit the valve.", "Check whether you have a Presta or Schrader valve, and switch the pump head to the correct side."),
+          ("Air hisses out while I pump.", "Push the head on straight and flip the lever so it is airtight."),
+          ("The Presta valve will not take air.", "Unscrew the small nut at the tip and press it briefly to free the valve."),
+          ("The tyre goes soft again by the next day.", "It may have a slow puncture. Check the tyre for thorns and glass, or ask a bike shop."),
+          ("I cannot find the pressure on the tyre.", "Look all round the tyre side. If it is worn off, ask a bike shop what pressure suits your tyre.")],
+ time="About 10 minutes", difficulty="Easy",
+ images={2: "2", 4: "4", 6: "5", 7: "7", 8: "8"}, alts_file="tyrepressure_alts.json")
+
+go("clean-bike", [
+ "Gather a bucket of warm soapy water, a soft brush, chain degreaser, clean cloths and gloves.",
+ "Park the bike upright on a stand, or lean it against a wall outdoors. Keep a hose or a second bucket of clean water nearby.",
+ "Rinse off loose mud and dirt with a gentle flow of water.",
+ "Put on your gloves. Keep degreaser off the brake pads, the rims and any disc brake rotors. They must stay clean and dry.",
+ "Brush degreaser onto the chain and gears. Turn the pedals backwards so the whole chain is cleaned.",
+ "Rinse the degreaser off the chain and gears with a little water.",
+ "Wash the frame with soapy water and a soft brush, working from the top down: handlebars and saddle first, then the frame and fork.",
+ "Wash the wheels and tyres with a separate brush, including the rims where the brake pads touch and between the spokes.",
+ "Rinse everything with clean water at low pressure. Keep strong spray away from the hubs, pedal axle, steering head and seat post, because it can wash out the grease.",
+ "Dry the bike with a clean cloth and shake off any water that is left on the frame.",
+ "Spin the wheels and squeeze the brakes a few times to get water off the rims and pads.",
+ "When the chain is dry, put one drop of chain lubricant on each roller as in the guide on lubricating a bike chain, then wipe off the excess.",
+ "Check that the brakes grip well before you ride.",
+ ],
+ tools=["Bucket of warm water", "Mild detergent", "Soft brush", "Degreaser for the chain", "Cloth", "Disposable gloves"],
+ safety=["Avoid high-pressure water near the bearings and hubs.",
+         "Wear gloves when using degreaser, and keep it away from brake pads, rims and disc rotors.",
+         "Check that the brakes work after cleaning, before you ride."],
+ trouble=[("The chain is still black and gritty.", "Use degreaser and a brush again, turn the pedals backwards, rinse and dry it, then lubricate it."),
+          ("The brakes feel weak after cleaning.", "Dry the rims and pads and squeeze the brakes several times. If they still do not grip, do not ride. Ask a bike shop to check."),
+          ("Degreaser got on the brake pads or rims.", "Wipe it off straight away. Check that the brakes grip well before you ride, and replace the pads if they are contaminated."),
+          ("The bike has rust spots.", "Wipe them off with a cloth and lubricate the chain. Dry the bike well after every wash.")],
+ time="About 45 minutes", difficulty="Medium",
+ images={4: "5", 5: "4", 7: "6", 9: "8"}, alts_file="cleanbike_alts.json")
+
+go("check-bike-before-ride", [
+ "Look over the whole bike for cracks, dents or loose parts, especially on the frame and fork, the pair of tubes that hold the front wheel. Do not ride a bike with a cracked frame or fork.",
+ "Check the tyres. Squeeze each one, and it should feel firm. Look for cuts, bulges or glass stuck in the rubber.",
+ "Check that the tread, the pattern on the tyre, is not worn smooth. Check the pressure against the range printed on the tyre side, and pump up if it is low.",
+ "Check the wheels. Lift each wheel and spin it. It should turn freely without wobbling or rubbing on the frame or the brake pads.",
+ "Check the quick-release levers, the levers on the wheel axles that clamp the wheel in. They must be closed firmly. If your wheels have nuts instead, check they are tight.",
+ "Check the brakes. Squeeze each lever hard. It should stop well before it touches the handlebar.",
+ "Push the bike forward while squeezing one brake at a time. Each brake should hold the wheel firmly.",
+ "Check the handlebars. Hold the front wheel between your knees and try to twist the handlebars. They should not move.",
+ "Squeeze the front brake and rock the bike forwards and back. There should be no knocking from the front.",
+ "Check the saddle. Grip it and try to twist it, then lift it. It should not move or sink. Make sure the seat post is not above its minimum insert mark, the line that must stay hidden inside the frame.",
+ "Check the chain and gears. The chain should be clean and oiled, with no rust. Turn the pedals backwards and change gear to check they run smoothly.",
+ "Check the pedals are tight, and that the cranks, the arms the pedals are fixed to, do not wobble.",
+ "If you ride in low light, check your lights are charged and working and your reflectors are in place. Put on a helmet that fits snugly.",
+ "Ride a few metres slowly and test the brakes and gears before you set off. If anything does not feel right, fix it before riding.",
+ ],
+ tools=["Track pump", "Allen keys", "Spanner"],
+ safety=["Do not ride if the brakes do not stop the bike evenly, a wheel wobbles, or a quick-release lever or axle nut is loose.",
+         "Check the tyre pressure against the maximum printed on the tyre side.",
+         "If the brakes or wheels do not feel right, fix them before riding, or have a bike shop check them."],
+ trouble=[("The brake lever goes almost to the handlebar.", "Do not ride. Adjust the brakes or take the bike to a bike shop."),
+          ("The handlebars or saddle move.", "Tighten the bolts with an Allen key. Make sure the seat post is not above its minimum insert mark."),
+          ("A wheel wobbles or rubs.", "Check that the quick-release lever or axle nuts are tight. If it still wobbles, ask a bike shop."),
+          ("I find a crack in the frame or fork.", "Do not ride the bike. Take it to a bike shop.")],
+ time="About 10 minutes", difficulty="Easy",
+ images={5: "5", 6: "6", 8: "8", 9: "9"}, alts_file="preride_alts.json")
+
+go("adjust-bike-saddle-height", [
+ "Find an Allen key that fits the seat clamp bolt, the bolt on the collar at the top of the frame's seat tube. If the clamp has a lever instead, you do not need one.",
+ "Mark the current saddle position on the seat post with tape or a pen, so you can go back to it.",
+ "Sit on the saddle, holding a wall or a helper for balance, with your heel on the pedal at its lowest point. Your leg should be almost straight. If it is not, the saddle needs adjusting.",
+ "Get off the bike. Loosen the seat clamp bolt by one or two turns anticlockwise, or open the quick-release lever. Hold the saddle so it does not drop.",
+ "Find the minimum insert mark on the seat post, a line that shows how far the post may be raised. It must stay hidden inside the frame.",
+ "Slide the seat post up or down to the height you want. If it is stiff, twist it gently. Do not pull the post out past the minimum insert mark.",
+ "Turn the saddle so its nose points straight ahead along the frame.",
+ "Set the saddle level, so the nose does not point up or down. Use a spirit level on top if you have one.",
+ "Tighten the clamp bolt firmly, or close the quick-release lever so it takes real force.",
+ "Press down on the saddle and try to twist it. It should not move or sink. If it does, tighten the clamp more.",
+ "Sit on the saddle again and check that your heel reaches the lowest pedal with an almost straight leg.",
+ "Ride a short distance. If your knees ache or your hips rock, change the height in steps of about 5 mm, and tighten the clamp each time.",
+ ],
+ tools=["Allen key that fits the seat clamp, or none if the clamp has a lever", "Pen or tape to mark the position", "Spirit level (optional)"],
+ safety=["Never raise the seat post above the minimum insert mark.",
+         "Tighten the clamp fully so the saddle cannot drop while you ride."],
+ trouble=[("The saddle slips down while I ride.", "Tighten the clamp more firmly, or close the quick-release lever so it takes real force. Do not ride until it is tight."),
+          ("The seat post will not move.", "Loosen the clamp one or two more turns. Do not force it. If it is stuck, ask a bike shop."),
+          ("My knees ache or my hips rock.", "Change the height in steps of about 5 mm, and tighten the clamp each time."),
+          ("The saddle points to one side.", "Loosen the clamp, turn the saddle so it points straight ahead along the frame, and tighten it again.")],
+ time="About 15 minutes", difficulty="Medium",
+ images={3: "2", 4: "4", 5: "5", 7: "7", 8: "8"}, alts_file="saddle_alts.json")
+
+go("store-bike-indoors", [
+ "Wipe off mud and grit with a cloth before you bring the bike inside.",
+ "Choose a dry space away from doors, stairs and walkways, so nobody trips over the bike.",
+ "Decide whether to hang the bike on a wall hook or stand it on its wheels, for example in a floor stand.",
+ "For a wall hook, choose a strong wall and fix the hook firmly, following its instructions. Check the hook is rated for the weight of your bike.",
+ "Lift the bike with your knees bent and your back straight, keeping it close to your body. Ask for help if it is heavy.",
+ "On a hook, hang the bike by its front wheel with the rear wheel resting on the floor. On the floor, stand it upright on its wheels.",
+ "Put an old towel or mat under the wheels, and a piece of cloth or foam where the bike touches the wall, to protect them.",
+ "Lock the bike to a fixed point, even indoors, especially in shared spaces.",
+ "Make sure the bike does not block a walkway or an exit.",
+ "Check the tyres every few weeks and pump them up if they are soft.",
+ "If the bike will stand for months, cover it with a cloth or bike cover.",
+ "Check the brakes and tyres before the next ride.",
+ ],
+ tools=["Wall hook or floor stand", "Cloth", "Bike lock", "Old towel or mat"],
+ safety=["Lift with your legs, not your back.",
+         "Keep the bike out of walkways and away from exits so nobody trips over it.",
+         "Fix a wall hook firmly into a strong wall and check it is rated for the weight of the bike."],
+ trouble=[("The bike is too heavy to lift onto a hook.", "Stand it on its wheels against a wall, or ask someone to help you lift it."),
+          ("The bike leaves marks on the wall or floor.", "Put a mat or an old towel under the wheels, and a piece of cloth or foam where it touches the wall."),
+          ("The tyres go soft while stored.", "Pump them up every few weeks and check them before every ride."),
+          ("I am not sure the wall is strong enough for a hook.", "Use a floor stand instead, or ask someone who knows how to fix it safely.")],
+ time="About 15 minutes", difficulty="Easy",
+ images={2: "2", 3: "3", 5: "5", 8: "8"}, alts_file="store_alts.json")

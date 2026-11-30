@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t d">
+<title id="t">Animated digital clock</title>
+<desc id="d">A digital clock showing 10:24 and the seconds. The seconds change in jumps, from one number to the next each second. Nothing moves between values.</desc>
+<style>
+  .bg{fill:#1d2b36}
+  .s{font-family:"Courier New",Courier,monospace;font-size:40px;font-weight:bold;fill:#e0f2fe;text-anchor:middle;opacity:0;animation:tick 60s steps(1,end) infinite}
+  @keyframes tick{0%{opacity:1}1.6667%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .s{animation:none} .s:first-of-type{opacity:1} }
+</style>
+<rect class="bg" x="0" y="0" width="240" height="240" rx="16"/>
+  <text class="s" x="120" y="138" style="animation-delay:-0s">10:24:00</text>
+  <text class="s" x="120" y="138" style="animation-delay:-59s">10:24:01</text>
+  <text class="s" x="120" y="138" style="animation-delay:-58s">10:24:02</text>
+  <text class="s" x="120" y="138" style="animation-delay:-57s">10:24:03</text>
+  <text class="s" x="120" y="138" style="animation-delay:-56s">10:24:04</text>
+  <text class="s" x="120" y="138" style="animation-delay:-55s">10:24:05</text>
+  <text class="s" x="120" y="138" style="animation-delay:-54s">10:24:06</text>
+  <text class="s" x="120" y="138" style="animation-delay:-53s">10:24:07</text>
+  <text class="s" x="120" y="138" style="animation-delay:-52s">10:24:08</text>
+  <text class="s" x="120" y="138" style="animation-delay:-51s">10:24:09</text>
+  <text class="s" x="120" y="138" style="animation-delay:-50s">10:24:10</text>
+  <text class="s" x="120" y="138" style="animation-delay:-49s">10:24:11</text>
+  <text class="s" x="120" y="138" style="animation-delay:-48s">10:24:12</text>
+  <text class="s" x="120" y="138" style="animation-delay:-47s">10:24:13</text>
+  <text class="s" x="120" y="138" style="animation-delay:-46s">10:24:14</text>
+  <text class="s" x="120" y="138" style="animation-delay:-45s">10:24:15</text>
+  <text class="s" x="120" y="138" style="animation-delay:-44s">10:24:16</text>
+  <text class="s" x="120" y="138" style="animation-delay:-43s">10:24:17</text>
+  <text class="s" x="120" y="138" style="animation-delay:-42s">10:24:18</text>
+  <text class="s" x="120" y="138" style="animation-delay:-41s">10:24:19</text>
+  <text class="s" x="120" y="138" style="animation-delay:-40s">10:24:20</text>
+  <text class="s" x="120" y="138" style="animation-delay:-39s">10:24:21</text>
+  <text class="s" x="120" y="138" style="animation-delay:-38s">10:24:22</text>
+  <text class="s" x="120" y="138" style="animation-delay:-37s">10:24:23</text>
+  <text class="s" x="120" y="138" style="animation-delay:-36s">10:24:24</text>
+  <text class="s" x="120" y="138" style="animation-delay:-35s">10:24:25</text>
+  <text class="s" x="120" y="138" style="animation-delay:-34s">10:24:26</text>
+  <text class="s" x="120" y="138" style="animation-delay:-33s">10:24:27</text>
+  <text class="s" x="120" y="138" style="animation-delay:-32s">10:24:28</text>
+  <text class="s" x="120" y="138" style="animation-delay:-31s">10:24:29</text>
+  <text class="s" x="120" y="138" style="animation-delay:-30s">10:24:30</text>
+  <text class="s" x="120" y="138" style="animation-delay:-29s">10:24:31</text>
+  <text class="s" x="120" y="138" style="animation-delay:-28s">10:24:32</text>
+  <text class="s" x="120" y="138" style="animation-delay:-27s">10:24:33</text>
+  <text class="s" x="120" y="138" style="animation-delay:-26s">10:24:34</text>
+  <text class="s" x="120" y="138" style="animation-delay:-25s">10:24:35</text>
+  <text class="s" x="120" y="138" style="animation-delay:-24s">10:24:36</text>
+  <text class="s" x="120" y="138" style="animation-delay:-23s">10:24:37</text>
+  <text class="s" x="120" y="138" style="animation-delay:-22s">10:24:38</text>
+  <text class="s" x="120" y="138" style="animation-delay:-21s">10:24:39</text>
+  <text class="s" x="120" y="138" style="animation-delay:-20s">10:24:40</text>
+  <text class="s" x="120" y="138" style="animation-delay:-19s">10:24:41</text>
+  <text class="s" x="120" y="138" style="animation-delay:-18s">10:24:42</text>
+  <text class="s" x="120" y="138" style="animation-delay:-17s">10:24:43</text>
+  <text class="s" x="120" y="138" style="animation-delay:-16s">10:24:44</text>
+  <text class="s" x="120" y="138" style="animation-delay:-15s">10:24:45</text>
+  <text class="s" x="120" y="138" style="animation-delay:-14s">10:24:46</text>
+  <text class="s" x="120" y="138" style="animation-delay:-13s">10:24:47</text>
+  <text class="s" x="120" y="138" style="animation-delay:-12s">10:24:48</text>
+  <text class="s" x="120" y="138" style="animation-delay:-11s">10:24:49</text>
+  <text class="s" x="120" y="138" style="animation-delay:-10s">10:24:50</text>
+  <text class="s" x="120" y="138" style="animation-delay:-9s">10:24:51</text>
+  <text class="s" x="120" y="138" style="animation-delay:-8s">10:24:52</text>
+  <text class="s" x="120" y="138" style="animation-delay:-7s">10:24:53</text>
+  <text class="s" x="120" y="138" style="animation-delay:-6s">10:24:54</text>
+  <text class="s" x="120" y="138" style="animation-delay:-5s">10:24:55</text>
+  <text class="s" x="120" y="138" style="animation-delay:-4s">10:24:56</text>
+  <text class="s" x="120" y="138" style="animation-delay:-3s">10:24:57</text>
+  <text class="s" x="120" y="138" style="animation-delay:-2s">10:24:58</text>
+  <text class="s" x="120" y="138" style="animation-delay:-1s">10:24:59</text>
+</svg>
