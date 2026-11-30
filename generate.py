@@ -1153,6 +1153,13 @@ def sitemap_content(guides, lessons=(), preview=False):
             f'<li><a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
             for item in lessons if item["course_key"] == key and lesson_link(item, preview)
         ) or "<li>No lessons yet</li>"
+        # Unit overview pages come first under the course, when they are built.
+        overviews = "".join(
+            f'<li><a href="{key}/{unit_slug(topic)}.html">{esc(page[0].split(" | ")[0])}</a></li>'
+            for _, topics in MENU.get(key, []) for topic in topics
+            for page in [unit_page(key, topic, lessons, preview)] if page is not None
+        )
+        items = overviews + items
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
     return (
         '<h1>Site map</h1><p class="lead">Every page on ICT Lounge.</p>'
