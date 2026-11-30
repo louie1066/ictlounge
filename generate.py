@@ -1026,6 +1026,52 @@ def unit_icon(unit_slug, root="../"):
             f'width="40" height="40">')
 
 
+UNIT_DIR = ROOT / "content" / "units"
+
+
+def unit_slug(topic):
+    """Unit id from a menu topic name (the same rule as slug(), kept outside main() so its names stay global)."""
+    return slug(topic)
+
+
+def unit_has_overview(unit):
+    """A unit gets an overview page when content/units/<unit>.html exists (the lead paragraph text)."""
+    return (UNIT_DIR / f"{unit}.html").exists()
+
+
+def unit_page(key, topic, lessons, preview):
+    """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
+    built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
+    unit = slug(topic)
+    built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
+    if not built or not unit_has_overview(unit):
+        return None
+    body = (UNIT_DIR / f"{unit}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
+    lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
+    description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
+    unit_title = built[0]["unit_title"]
+    name = CATEGORIES[key][0]
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(name)}</a> / '
+             f'<span aria-current="page">{esc(unit_title)}</span>')
+    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    # Layout: text | large unit icon | lessons box. On desktop the icon sits between the text and the
+    # lessons box; on phones it shows under the text (see the unit overview block in styles.css).
+    hero = f'<div class="unit-hero"><img src="../images/units/{unit}.svg" alt="" width="200" height="200"></div>' \
+        if (ROOT / "images" / "units" / f"{unit}.svg").exists() else ""
+    content = (
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<div class="lesson-layout unit-layout">'
+        f'<article class="lesson"><h1>{esc(unit_title)}</h1>{body}</article>'
+        f'{hero}'
+        f'<aside class="lesson-side"><div class="unit-box">'
+        f'<h2 class="unit-box-title">Lessons in this unit</h2>'
+        f'<ol class="unit-list">{links}</ol></div></aside>'
+        f'</div>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+    )
+    return f"{unit_title} | ICT Lounge", description, content
+
+
 def unit_card(key, topic, lessons, preview):
     """One unit card on a course page. A unit with built lessons is a collapsible card: the head is a
     button, and its list of lesson links slides open under it (js/main.js). A unit with no built
@@ -1038,6 +1084,8 @@ def unit_card(key, topic, lessons, preview):
                 f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
         return f'<div class="card card-static" id="{unit}">{head}</div>'
     links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    if unit_has_overview(unit):
+        links = f'<li><a href="{unit}.html">Unit overview</a></li>' + links
     return (
         f'<div class="card card-unit" id="{unit}">'
         f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" '
@@ -1280,7 +1328,8 @@ def lesson_content(lesson, lessons, preview=False):
     unit_crumb = crumb_text(lesson["unit_title"], lesson.get("unit_short", lesson["unit_title"]))
     if course_page:
         course_crumb = f'<a href="../{course_page}/index.html">{course_crumb}</a>'
-        unit_crumb = f'<a href="../{course_page}/index.html#{esc(lesson["unit"])}">{unit_crumb}</a>'
+        unit_target = f'{lesson["unit"]}.html' if unit_has_overview(lesson["unit"]) else f'index.html#{esc(lesson["unit"])}'
+        unit_crumb = f'<a href="../{course_page}/{unit_target}">{unit_crumb}</a>'
     lesson_crumb = crumb_text(lesson["title"], lesson.get("title_short", lesson["title"]))
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
@@ -1366,6 +1415,21 @@ def main():
             + [f for slot in split_slots(guide.get("step_images")) for f in slot_files(slot)] if name
         ]
         page_count += 1
+
+    # Unit overview pages (content/units). Built only for units that have at least one built lesson.
+    for key, (name, _) in CATEGORIES.items():
+        for topic in [t for _, topics in MENU.get(key, []) for t in topics]:
+            page = unit_page(key, topic, lessons, preview)
+            if page is None:
+                continue
+            unit_title, description, content = page
+            unit = unit_slug(topic)
+            write(OUT_DIR / key / f"{unit}.html", render_page(
+                template, root="../", title=f"{unit_title} | ICT Lounge",
+                description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
+            ))
+            paths.append(f"{key}/{unit}.html")
+            page_count += 1
 
     # Teaching lessons (content/lessons). Only lessons whose body has been converted are built.
     for lesson in lessons:
