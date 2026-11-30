@@ -2226,6 +2226,8 @@ h3 { font-size: 1.375em; }
   color: var(--title);
 }
 .unit-list li { font-size: 1.05rem; }
+/* v223: subtle background on the row for the lesson being read (the one with aria-current). */
+.unit-list li:has(> .unit-current) { background: rgba(29, 95, 138, 0.08); }
 
 /* Desktop: the unit box stays in view while the lesson scrolls. */
 @media (min-width: 1024px) {
