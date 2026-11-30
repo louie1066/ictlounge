@@ -1,23 +1,18 @@
 /* Theme handling.
    Runs in <head> so the right theme is set before the page paints (no flash).
-   Order of preference: saved choice in localStorage, then the visitor's system setting. */
+   Order of preference: saved choice in localStorage, then light mode. The visitor's system setting is
+   not used, so the site opens in light mode on every device until someone picks dark (v201). */
 (function () {
   var KEY = "fixwise-theme";
   var root = document.documentElement;
-
-  function systemTheme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
-  }
 
   var saved = null;
   try {
     saved = localStorage.getItem(KEY);
   } catch (e) {
-    /* Storage blocked: fall back to the system setting. */
+    /* Storage blocked: the site opens in light mode. */
   }
-  root.setAttribute("data-theme", saved || systemTheme());
+  root.setAttribute("data-theme", saved || "light");
   // Lets the CSS switch to the phone menu only when JavaScript is available to open it.
   root.classList.add("js");
 
