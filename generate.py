@@ -1320,7 +1320,8 @@ def quick_links(lesson, lessons, preview):
             items.append(f'<li><a href="../{esc(key)}/{target}" aria-current="page">{esc(names[unit])}</a></li>')
         else:
             items.append(f'<li><a href="../{esc(key)}/{target}">{esc(names[unit])}</a></li>')
-    return f'<nav class="quick-links" aria-label="Course and units"><ul>{"".join(items)}</ul></nav>\n'
+    return (f'<nav class="quick-links" aria-label="Course and units">'
+            f'<h2 class="quick-links-title">{esc(CATEGORIES[key][0])}</h2><ul>{"".join(items)}</ul></nav>\n')
 
 
 EXAMPLE_PARA = re.compile(r'<p>((?:<strong>)?For example\b(?:</strong>)?.*?)</p>', re.S)
