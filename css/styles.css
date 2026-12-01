@@ -2821,3 +2821,7 @@ select,
   .lesson-head .lesson-crumb { margin-bottom: 16px; }
   .lesson-crumb--card { margin-top: 28px; }
 }
+
+/* Pictures marked lesson-figure--pair (with their captions) always sit two per row, on every width.
+   Placed last so it overrides the three-per-row rule above. */
+.figure-group.figure-group:has(> .lesson-figure--pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
