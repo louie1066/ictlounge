@@ -1692,7 +1692,7 @@ html.js .print-btn {
   background: color-mix(in srgb, var(--accent-cyan) 14%, var(--surface));
   color: var(--text);
   text-decoration: none;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* v274: subtle shadow on Previous/Next lesson buttons */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* v276: softer shadow, like Mark's original buttons */
 }
 
 .guide-nav-next {
@@ -1710,6 +1710,12 @@ html.js .print-btn {
 .guide-nav-link:hover,
 .guide-nav-link:focus-visible {
   background: color-mix(in srgb, var(--accent-cyan) 26%, var(--surface));
+}
+
+/* v276: the shadow disappears on hover and while pressed (mouse or touch), so the button looks pushed down. */
+.guide-nav-link:hover,
+.guide-nav-link:active {
+  box-shadow: none;
 }
 
 .guide-nav-arrow {
