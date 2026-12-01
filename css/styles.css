@@ -2716,3 +2716,16 @@ select,
     padding-top: 0;
   }
 }
+
+/* Desktop: "End of the topic" has no dividing line above it. Its card holds the end block, the pager and a breadcrumb.
+   The "In this unit" card is white. The breadcrumb under the layout is for phones, so it is hidden here. */
+@media (min-width: 1024px) {
+  .lesson-end { border-top: 0; padding-top: 0; margin-top: 0; }
+  .lesson-crumb--page { display: none; }
+  .unit-box { background: var(--surface); }
+  main:has(.lesson-layout) { padding-bottom: 24px; }
+}
+/* Phones and tablets: the breadcrumb inside the end card is not shown (the page breadcrumb below the layout is). */
+@media (max-width: 1023.98px) {
+  .lesson-crumb--card { display: none; }
+}

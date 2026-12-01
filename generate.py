@@ -1408,7 +1408,12 @@ def lesson_content(lesson, lessons, preview=False):
         f'<h1>{esc(lesson["title"])}</h1>\n'
         f'<p class="lead">{esc(lesson["summary"])}</p>\n'
         f'{keywords}\n{objectives}</section>\n'
-        f'{body}\n{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
+        f'{body}\n'
+        # End of the topic, the pager and a breadcrumb sit in one card on desktop (the breadcrumb copy is for desktop only).
+        '<section class="lesson-card lesson-foot">\n'
+        f'{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
+        '</section>\n'
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
@@ -1419,7 +1424,7 @@ def lesson_content(lesson, lessons, preview=False):
         '</aside>\n'
         '</div>\n'
         # Bottom copy of the breadcrumb, just above the page footer (same as guide pages).
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom">{crumb}</p>'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
 
 
