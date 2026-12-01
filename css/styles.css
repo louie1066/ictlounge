@@ -149,10 +149,10 @@ main li a {
   text-underline-offset: 2px;
 }
 
-/* Mouse-over colour for text links: the amber used for headings (AA contrast in both modes). */
+/* Mouse-over colour for text links: the same orange as the bullet points (#EF5D15). v281 */
 main p a:hover,
 main li a:hover {
-  color: var(--accent-yellow);
+  color: #EF5D15;
 }
 
 :focus-visible {
@@ -2028,6 +2028,37 @@ html.viewer-open {
 
   .image-viewer-hint {
     display: none; /* the picture fits the screen, so there is nothing to scroll */
+  }
+}
+
+/* v278: a group marked lesson-figure--row2 (Computer systems: laptop, tablet, mobile, diagram) is two per row across
+   the full card width, and starts below any picture floated on the right, instead of beside it. */
+.lesson-card .figure-group.figure-group:has(> .lesson-figure--row2) {
+  clear: right;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border); /* v279: dividing line above the pictures, same as the sub-section lines */
+  padding-top: 16px;
+  margin-top: 28px;
+}
+
+/* v279: a picture marked lesson-figure--half (Computer systems: labelled "A Computer System" diagram) stays in
+   its place in the lesson, at half the card width, centred, with a dividing line above it. Desktop only. */
+@media (min-width: 1024px) {
+  .lesson-card .figure-group:has(> .lesson-figure--half) {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 28px;
+  }
+  /* v280: a group marked lesson-figure--divider (Computer systems: motherboard, code, PC) has a dividing line above it. Desktop only. */
+  .lesson-card .figure-group.figure-group:has(> .lesson-figure--divider) {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 28px;
+  }
+  .lesson-card .lesson-figure.lesson-figure--half {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
