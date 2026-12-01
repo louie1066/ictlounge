@@ -1341,7 +1341,12 @@ def lesson_content(lesson, lessons, preview=False):
     and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
     layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
     body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
-    body = wrap_cards(group_figures(example_boxes(body)))
+    # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
+    parts = [p for p in re.split(r'(?=<h2[\s>])', group_figures(example_boxes(body))) if p.strip()]
+    objectives = ""
+    if parts and re.match(r'<h2[^>]*>\s*Lesson Objectives\s*</h2>', parts[0], re.I):
+        objectives = f'<div class="lesson-objectives">\n{parts.pop(0).strip()}\n</div>\n'
+    body = wrap_cards("".join(parts))
     unit_items = []
     for item in lessons:
         if item["unit"] != lesson["unit"]:
@@ -1378,7 +1383,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n'
         f'<p class="lead">{esc(lesson["summary"])}</p>\n'
-        f'{keywords}\n</section>\n'
+        f'{keywords}\n{objectives}</section>\n'
         f'{body}\n{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
