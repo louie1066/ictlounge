@@ -29,7 +29,7 @@
   --title: #f1f5f9;
   --sitemap-guide: #7dd3fc;
   --link: #7dd3fc; /* links inside text: sky blue, clearly different from the teal/mint of the help box */
-  --page-max: 1100px;
+  --page-max: 1280px; /* v273: wider page on desktop; header, footer and the lesson's left card follow it, the right column stays 260px */
   --pad: 16px; /* side padding of the page; 24px from tablet width up (see below) */
   /* Side padding that lines header and footer content up with the page column. */
   --gutter: max(var(--pad), calc((100% - var(--page-max)) / 2 + var(--pad)));
