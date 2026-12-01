@@ -2729,3 +2729,10 @@ select,
 @media (max-width: 1023.98px) {
   .lesson-crumb--card { display: none; }
 }
+
+/* Desktop: a little more space between the top breadcrumb and the lesson title, and between the
+   navigation buttons and the breadcrumb at the end of the lesson card. */
+@media (min-width: 1024px) {
+  .lesson-head .lesson-crumb { margin-bottom: 10px; }
+  .lesson-crumb--card { margin-top: 20px; }
+}
