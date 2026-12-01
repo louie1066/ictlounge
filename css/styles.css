@@ -2707,3 +2707,12 @@ select,
   .lesson-card h3.section-divider { clear: right; }
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide, .lesson-figure--phone)) + h3.section-divider { clear: none; }
 }
+
+/* Desktop: a heading that follows a picture at the top of its card sits level with the picture (no divider line above it). */
+@media (min-width: 1024px) {
+  .lesson-card > .figure-group + h2 {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

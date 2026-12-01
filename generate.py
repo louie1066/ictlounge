@@ -1294,11 +1294,34 @@ def group_figures(html):
     return FIGURE_RUN.sub(lambda m: '<div class="figure-group">\n' + m.group(0).rstrip() + '\n</div>\n', html)
 
 
+def lift_leads(html):
+    """Desktop: a picture marked lesson-figure--lead is moved into its own group just before the next h2, so it
+    becomes the first thing in that card (wrap_cards). Its phone copy stays where it is."""
+    pat = re.compile(r'<figure class="lesson-figure[^"]*lesson-figure--lead".*?</figure>\n', re.S)
+    for m in reversed(list(pat.finditer(html))):
+        fig = m.group(0)
+        html = html[:m.start()] + html[m.end():]
+        j = html.find('<h2', m.start())
+        html = html[:j] + '<div class="figure-group">\n' + fig + '</div>\n' + html[j:]
+    return html
+
+
 def wrap_cards(html):
     """Desktop: each part of the lesson body goes in its own white card. A part is the text before the first
     h2, or an h2 with everything up to the next h2 (styles.css, .lesson-card). Phones ignore the card class."""
     parts = re.split(r'(?=<h2[\s>])', html)
-    return "".join(f'<section class="lesson-card">\n{p.strip()}\n</section>\n' for p in parts if p.strip())
+    carry = ""
+    cards = []
+    for i, p in enumerate(parts):
+        p = carry + p
+        carry = ""
+        # A picture marked lesson-figure--lead at the end of a part moves to the start of the next card (desktop: top line of the card).
+        m = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead".*?</figure>\n</div>\n?\s*$', p, re.S)
+        if m and i + 1 < len(parts):
+            carry = m.group(0)
+            p = p[:m.start()]
+        cards.append(p)
+    return "".join(f'<section class="lesson-card">\n{p.strip()}\n</section>\n' for p in cards if p.strip())
 
 
 def quick_links(lesson, lessons, preview):
@@ -1343,7 +1366,7 @@ def lesson_content(lesson, lessons, preview=False):
     layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
     body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
-    parts = [p for p in re.split(r'(?=<h2[\s>])', group_figures(example_boxes(body))) if p.strip()]
+    parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(example_boxes(body)))) if p.strip()]
     objectives = ""
     if parts and re.match(r'<h2[^>]*>\s*Lesson Objectives\s*</h2>', parts[0], re.I):
         objectives = f'<div class="lesson-objectives">\n{parts.pop(0).strip()}\n</div>\n'
