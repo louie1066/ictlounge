@@ -2232,7 +2232,7 @@ h3 { font-size: 1.375em; }
   font-weight: 700;
   color: var(--title);
 }
-.unit-list li { font-size: 0.95rem; }
+.unit-list li { font-size: 0.9rem; }
 /* v223: subtle background on the row for the lesson being read (the one with aria-current). */
 .unit-list li:has(> .unit-current) { background: rgba(34, 197, 94, 0.14); }
 
@@ -2385,17 +2385,13 @@ h3 { font-size: 1.375em; }
 .clock-pair .clock-figure figcaption { font-size: 0.8rem; text-align: center; margin-top: 6px; }
 
 /* v180: lesson picture rows. Phone: two per row. Tablet and desktop: up to four per row, depending on width. Wide or single pictures take the full row. */
+/* Rule: at most three pictures side by side. Two pictures share the row, three or more fill three columns (wrapping).
+   A single picture keeps to one column (half the width), unless it is wide (is-wide) and on its own, such as a very detailed diagram. */
 @media (min-width: 768px) {
   .figure-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
   .figure-group > .lesson-figure { margin: 0; min-width: 0; }
-  .figure-group > .lesson-figure.is-wide,
-  .figure-group > .lesson-figure:only-child { grid-column: 1 / -1; }
-}
-@media (min-width: 1100px) {
-  .figure-group { grid-template-columns: repeat(3, 1fr); }
-}
-@media (min-width: 1280px) {
-  .figure-group { grid-template-columns: repeat(4, 1fr); }
+  .figure-group > .lesson-figure.is-wide:only-child { grid-column: 1 / -1; }
+  .figure-group:has(> .lesson-figure:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* v182: pictures in the same row share one size. Cropped at 4:3 with the whole picture visible (contain). */
@@ -2591,6 +2587,7 @@ select,
     float: right;
     width: 40%;
     margin: 4px 0 16px 24px;
+    grid-template-columns: 1fr; /* the picture fills the floated box (the group has two columns otherwise) */
   }
 
   /* Quick links: course main page and units, at the top of the right column. They scroll with the page. */
@@ -2598,9 +2595,10 @@ select,
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 0 16px 12px;
+    padding: 0 16px 8px;
     margin-bottom: 16px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    text-align: center;
   }
   /* Heading band for the course menu: the light blue-grey of the "In this unit" band, with the blue heading colour. */
   .quick-links-title {
@@ -2614,7 +2612,9 @@ select,
   }
   :root[data-theme="dark"] .quick-links-title { background: #2b3a4f; }
   .quick-links ul { list-style: none; margin: 0; padding: 0; }
-  .quick-links li { padding: 6px 0; border-top: 1px solid var(--border); }
+  .quick-links li { padding: 3px 0; border-top: 1px solid var(--border); }
+  /* Desktop: the In this unit list is more compact too (phones keep their spacing). */
+  .unit-list li { padding: 4px 0; }
   .quick-links li:first-child { border-top: 0; }
   .quick-links a { color: var(--link); }
   .quick-links a[aria-current="page"] { font-weight: 700; color: var(--title); }
