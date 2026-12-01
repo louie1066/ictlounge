@@ -1316,7 +1316,7 @@ def wrap_cards(html):
         p = carry + p
         carry = ""
         # A picture marked lesson-figure--lead at the end of a part moves to the start of the next card (desktop: top line of the card).
-        m = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead".*?</figure>\n</div>\n?\s*$', p, re.S)
+        m = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead"[^\n]*</figure>\n</div>\n?\s*$', p)
         if m and i + 1 < len(parts):
             carry = m.group(0)
             p = p[:m.start()]
@@ -1369,7 +1369,13 @@ def lesson_content(lesson, lessons, preview=False):
     parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(example_boxes(body)))) if p.strip()]
     objectives = ""
     if parts and re.match(r'<h2[^>]*>\s*Lesson Objectives\s*</h2>', parts[0], re.I):
-        objectives = f'<div class="lesson-objectives">\n{parts.pop(0).strip()}\n</div>\n'
+        first = parts.pop(0)
+        # A lead picture at the end of the Lesson Objectives part belongs to the first section card, not the header card.
+        lead = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead"[^\n]*</figure>\n</div>\n?\s*$', first)
+        if lead and parts:
+            parts[0] = lead.group(0) + parts[0]
+            first = first[:lead.start()]
+        objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
     body = wrap_cards("".join(parts))
     unit_items = []
     for item in lessons:

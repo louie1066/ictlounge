@@ -2173,8 +2173,11 @@ h3 { font-size: 1.375em; }
   padding-left: 1.25em;
   margin: 0.5em 0;
 }
+/* Bullet points on every page are #EF5D15 (Mark's colour). */
+ul li::marker,
+ol li::marker { color: #EF5D15; }
 .lesson ul:not(.unit-list) li::marker,
-.callout ul li::marker { color: #d84315; } /* v175: a darker orange (3.8:1 on the page, 3:1 or better on coloured boxes) */
+.callout ul li::marker { color: #EF5D15; }
 
 /* A 1px line between page sections. */
 .lesson h2 {
@@ -2442,7 +2445,7 @@ h3 { font-size: 1.375em; }
   list-style-type: "- ";
 }
 .lesson ul:not(.unit-list) ul li::marker,
-.callout ul ul li::marker { color: #d84315; }
+.callout ul ul li::marker { color: #EF5D15; }
 
 /* Emerging Technologies lesson (v207): a little space between bullets in lists marked class "spaced". */
 .lesson ul.spaced > li + li { margin-top: 0.6em; }
