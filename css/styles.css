@@ -2572,10 +2572,12 @@ select,
   /* Each section of a lesson (generate.py, wrap_cards) sits in its own white card with a small gap. */
   .lesson-card {
     background: var(--surface);
+    border: 1px solid #d0d1d5; /* the grey card edge from the original site */
     border-radius: 4px;
     padding: 20px 24px;
     margin: 0 0 16px;
   }
+  :root[data-theme="dark"] .lesson-card { border-color: var(--border); }
   .lesson-card::after { content: ""; display: block; clear: both; } /* keeps a floated picture inside its card */
   .lesson-card > h2:first-child,
   .lesson-card > h3.section-divider:first-child {
@@ -2609,4 +2611,14 @@ select,
 /* Phones and tablets: the quick links are not shown (the page works without them). */
 @media (max-width: 1023.98px) {
   .quick-links { display: none; }
+}
+
+/* Some pictures appear twice in the lesson text, once for each layout, so phones keep their picture position.
+   .lesson-figure--desktop: floats beside the text on desktop; hidden on phones and tablets.
+   .lesson-figure--phone: the original position; hidden on desktop. Each is hidden with its figure-group wrapper. */
+@media (max-width: 1023.98px) {
+  .figure-group:has(> .lesson-figure--desktop) { display: none; }
+}
+@media (min-width: 1024px) {
+  .figure-group:has(> .lesson-figure--phone) { display: none; }
 }

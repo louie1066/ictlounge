@@ -1374,10 +1374,12 @@ def lesson_content(lesson, lessons, preview=False):
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n'
         f'<p class="lead">{esc(lesson["summary"])}</p>\n'
-        f'{keywords}\n{body}\n{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
+        f'{keywords}\n</section>\n'
+        f'{body}\n{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
