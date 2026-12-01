@@ -1692,7 +1692,7 @@ html.js .print-btn {
   background: color-mix(in srgb, var(--accent-cyan) 14%, var(--surface));
   color: var(--text);
   text-decoration: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* v276: softer shadow, like Mark's original buttons */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* v277: a little stronger than v276; still lighter than the header */
 }
 
 .guide-nav-next {
@@ -2209,9 +2209,10 @@ ol li::marker { color: #EF5D15; }
 /* Previous and next lesson buttons: the arrow moves towards its direction on hover or focus. */
 @media (prefers-reduced-motion: no-preference) {
   .guide-nav-arrow { transition: transform 0.2s ease; }
-  .guide-nav-prev:hover .guide-nav-arrow,
+  /* v277: hover rests at the end of the arrow animation (8px), so the arrow finishes on its edge and does not jump back. */
+  .guide-nav-prev:hover .guide-nav-arrow { transform: translateX(-8px); }
+  .guide-nav-next:hover .guide-nav-arrow { transform: translateX(8px); }
   .guide-nav-prev:focus-visible .guide-nav-arrow { transform: translateX(-4px); }
-  .guide-nav-next:hover .guide-nav-arrow,
   .guide-nav-next:focus-visible .guide-nav-arrow { transform: translateX(4px); }
 }
 
