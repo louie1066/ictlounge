@@ -450,6 +450,11 @@ main:has(> .breadcrumb--bottom:last-child) {
   }
 }
 
+/* v284: unit cards keep their own height, so opening or closing one does not stretch or shrink the others in its row. */
+.grid:has(> .card-unit) {
+  align-items: start;
+}
+
 /* ---------- Page number links under a category ---------- */
 
 .pager {
