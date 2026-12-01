@@ -2622,3 +2622,15 @@ select,
 @media (min-width: 1024px) {
   .figure-group:has(> .lesson-figure--phone) { display: none; }
 }
+
+/* Desktop: boxes and lists beside a floated picture stop at the picture, with the 24px gap (the float's margin).
+   flow-root makes a block start a new formatting context, which keeps its background clear of the float. */
+@media (min-width: 1024px) {
+  .lesson-card ul,
+  .lesson-card ol,
+  .lesson-card .callout,
+  .lesson-card .table-wrap,
+  .lesson-card .keywords {
+    display: flow-root;
+  }
+}
