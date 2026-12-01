@@ -2009,8 +2009,13 @@ html.viewer-open {
 }
 
 @media (min-width: 1000px) {
+  /* Desktop: the enlarged picture is never larger than the screen. It keeps its shape, and is capped at
+     1040px wide and at the height of the screen, less room for the Close button. */
   .image-viewer-img {
-    width: min(100%, 1040px);
+    width: auto;
+    max-width: min(100%, 1040px);
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
   }
 
   .image-viewer-hint {
@@ -2232,7 +2237,7 @@ h3 { font-size: 1.375em; }
   font-weight: 700;
   color: var(--title);
 }
-.unit-list li { font-size: 0.9rem; }
+.unit-list li { font-size: 1.05rem; }
 /* v223: subtle background on the row for the lesson being read (the one with aria-current). */
 .unit-list li:has(> .unit-current) { background: rgba(34, 197, 94, 0.14); }
 
@@ -2585,7 +2590,7 @@ select,
   /* A single picture (not is-wide) floats to the right of the text. Wide pictures and groups stay full width. */
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
     float: right;
-    width: 40%;
+    width: 33%; /* one third of the card: text takes the other two thirds */
     margin: 4px 0 16px 24px;
     grid-template-columns: 1fr; /* the picture fills the floated box (the group has two columns otherwise) */
   }
@@ -2666,5 +2671,23 @@ select,
 @media (min-width: 1024px) {
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide)):has(+ h3.section-divider) {
     margin-top: 44px;
+  }
+}
+
+/* Desktop: the "In this unit" heading matches the course menu heading above it (placed after the unit box rules). */
+@media (min-width: 1024px) {
+  .unit-box-title { font-size: 1.15rem; }
+}
+
+/* Desktop: the "In this unit" links are a little smaller. Phones keep the base size (1.05rem). */
+@media (min-width: 1024px) {
+  .unit-list li { font-size: 0.9rem; }
+}
+
+/* Desktop: the "In this unit" card has the same border and corner rounding as the course menu card above it. */
+@media (min-width: 1024px) {
+  .unit-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
   }
 }
