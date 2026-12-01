@@ -2023,6 +2023,29 @@ html.viewer-open {
   }
 }
 
+/* Zoom animation: the picture grows quickly from about 40% to full size each time the viewer opens.
+   The viewer uses the hidden attribute, so the animation replays on every open. */
+@keyframes viewer-grow {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.image-viewer:not([hidden]) .image-viewer-img {
+  animation: viewer-grow 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer:not([hidden]) .image-viewer-img {
+    animation: none; /* no zoom for visitors who ask for less motion */
+  }
+}
+
 @media print {
   .image-viewer {
     display: none;
