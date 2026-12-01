@@ -1295,14 +1295,15 @@ def group_figures(html):
 
 
 def lift_leads(html):
-    """Desktop: a picture marked lesson-figure--lead is moved into its own group just before the next h2, so it
-    becomes the first thing in that card (wrap_cards). Its phone copy stays where it is."""
+    """Desktop: a picture marked lesson-figure--lead is moved into its own group just after the next h2 (the
+    card's heading), so it floats beside the first line of body text. Its phone copy stays where it is."""
     pat = re.compile(r'<figure class="lesson-figure[^"]*lesson-figure--lead".*?</figure>\n', re.S)
     for m in reversed(list(pat.finditer(html))):
         fig = m.group(0)
         html = html[:m.start()] + html[m.end():]
         j = html.find('<h2', m.start())
-        html = html[:j] + '<div class="figure-group">\n' + fig + '</div>\n' + html[j:]
+        end_of_h2 = html.find('\n', html.find('</h2>', j)) + 1  # the line break after the heading
+        html = html[:end_of_h2] + '<div class="figure-group">\n' + fig + '</div>\n' + html[end_of_h2:]
     return html
 
 
