@@ -2031,14 +2031,26 @@ html.viewer-open {
   }
 }
 
-/* v278: a group marked lesson-figure--row2 (Computer systems: laptop, tablet, mobile, diagram) is two per row across
-   the full card width, and starts below any picture floated on the right, instead of beside it. */
+/* v278: a group marked lesson-figure--row2 (Computer systems: laptop, tablet, mobile, diagram) spans the full card width,
+   and starts below any picture floated on the right. Tablet and phone: two per row. Desktop (v282): three per row,
+   with the system diagram (lesson-figure--span) across the whole second row. */
 .lesson-card .figure-group.figure-group:has(> .lesson-figure--row2) {
   clear: right;
   grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid var(--border); /* v279: dividing line above the pictures, same as the sub-section lines */
   padding-top: 16px;
   margin-top: 28px;
+}
+
+/* v282: desktop, the Computer systems group (lesson-figure--row2) has three pictures on the first row and the
+   system diagram (lesson-figure--span) across the second row. Phones and tablets are unchanged. */
+@media (min-width: 1024px) {
+  .lesson-card .figure-group.figure-group:has(> .lesson-figure--row2) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lesson-card .figure-group.figure-group:has(> .lesson-figure--row2) > .lesson-figure--span {
+    grid-column: 1 / -1;
+  }
 }
 
 /* v279: a picture marked lesson-figure--half (Computer systems: labelled "A Computer System" diagram) stays in
@@ -2057,7 +2069,7 @@ html.viewer-open {
   }
   .lesson-card .lesson-figure.lesson-figure--half {
     width: 50%;
-    margin-left: auto;
+    margin-left: 0; /* v283: left-aligned */
     margin-right: auto;
   }
 }
@@ -2771,6 +2783,8 @@ select,
    Exception: a picture placed directly above a divider keeps the divider beside it (the picture starts just under the line). */
 @media (min-width: 1024px) {
   .lesson-card h3.section-divider { clear: right; }
+  /* v283: numbered sections (e.g. "3. How hardware and software work together") also drop below a floated picture. */
+  .lesson-card .numbered-section { clear: right; }
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide, .lesson-figure--phone)) + h3.section-divider { clear: none; }
 }
 
