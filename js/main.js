@@ -45,6 +45,8 @@
         upDistance += lastY - y;
         if (upDistance >= SHOW_AFTER || y <= THRESHOLD) header.classList.remove("nav-hidden");
       }
+      // Lets CSS move the sticky "In this unit" box up when the category row is hidden (styles.css).
+      document.documentElement.classList.toggle("nav-row-hidden", header.classList.contains("nav-hidden"));
       lastY = Math.max(y, 0);
       ticking = false;
     }

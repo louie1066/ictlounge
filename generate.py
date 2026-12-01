@@ -1294,6 +1294,35 @@ def group_figures(html):
     return FIGURE_RUN.sub(lambda m: '<div class="figure-group">\n' + m.group(0).rstrip() + '\n</div>\n', html)
 
 
+def wrap_cards(html):
+    """Desktop: each part of the lesson body goes in its own white card. A part is the text before the first
+    h2, or an h2 with everything up to the next h2 (styles.css, .lesson-card). Phones ignore the card class."""
+    parts = re.split(r'(?=<h2[\s>])', html)
+    return "".join(f'<section class="lesson-card">\n{p.strip()}\n</section>\n' for p in parts if p.strip())
+
+
+def quick_links(lesson, lessons, preview):
+    """Desktop only: a list of the course main page and every unit of the course, in menu order, at the top
+    of the right column. The unit being read is marked with aria-current."""
+    key = lesson["course_key"]
+    items = [f'<li><a href="../{esc(key)}/index.html">{esc(CATEGORIES[key][0])} Main Page</a></li>']
+    names = {}
+    for item in lessons:
+        if item["course_key"] == key:
+            names.setdefault(item["unit"], item["unit_title"])
+    order = [unit_slug(t) for _, topics in MENU.get(key, []) for t in topics]
+    order += [u for u in names if u not in order]
+    for unit in order:
+        if unit not in names:
+            continue
+        target = f'{unit}.html' if unit_has_overview(unit) else f'index.html#{esc(unit)}'
+        if unit == lesson["unit"]:
+            items.append(f'<li><a href="../{esc(key)}/{target}" aria-current="page">{esc(names[unit])}</a></li>')
+        else:
+            items.append(f'<li><a href="../{esc(key)}/{target}">{esc(names[unit])}</a></li>')
+    return f'<nav class="quick-links" aria-label="Course and units"><ul>{"".join(items)}</ul></nav>\n'
+
+
 EXAMPLE_PARA = re.compile(r'<p>((?:<strong>)?For example\b(?:</strong>)?.*?)</p>', re.S)
 
 
@@ -1312,7 +1341,7 @@ def lesson_content(lesson, lessons, preview=False):
     and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
     layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
     body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
-    body = group_figures(example_boxes(body))
+    body = wrap_cards(group_figures(example_boxes(body)))
     unit_items = []
     for item in lessons:
         if item["unit"] != lesson["unit"]:
@@ -1351,6 +1380,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'{keywords}\n{body}\n{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links(lesson, lessons, preview)}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'<ol class="unit-list">{"".join(unit_items)}</ol>\n'

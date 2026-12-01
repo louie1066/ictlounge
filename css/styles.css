@@ -2082,12 +2082,19 @@ html.viewer-open {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 260px;
     gap: 24px;
-    align-items: start;
+    align-items: stretch; /* the right column is as tall as the lesson, so the unit box can stick inside it */
   }
   .lesson-side {
     margin-top: 0;
+  }
+  /* The "In this unit" box sticks below the header. When the category row is hidden, the box moves up. */
+  .unit-box {
     position: sticky;
     top: calc(var(--brand-h) + var(--nav-h) + 16px);
+    transition: top 0.25s ease;
+  }
+  :root.nav-row-hidden .unit-box {
+    top: calc(var(--brand-h) + 16px);
   }
 }
 
@@ -2231,7 +2238,7 @@ h3 { font-size: 1.375em; }
 
 /* Desktop: the unit box stays in view while the lesson scrolls. */
 @media (min-width: 1024px) {
-  .lesson-side { align-self: start; }
+  .lesson-side { align-self: stretch; }
 }
 
 /* The new logo has white lettering on a transparent background, so it sits directly on the blue header. */
@@ -2557,4 +2564,49 @@ select,
 @media (min-width: 1024px) {
   .unit-layout { grid-template-columns: minmax(0, 1fr) 200px 260px; }
   .unit-hero { width: 200px; height: 200px; margin: 0; align-self: start; }
+}
+
+/* ---------- Desktop lesson layout: white cards, floated single pictures, quick links (1024px and up) ---------- */
+/* Phones and tablets do not use these rules: the lesson body stays one column on the page background. */
+@media (min-width: 1024px) {
+  /* Each section of a lesson (generate.py, wrap_cards) sits in its own white card with a small gap. */
+  .lesson-card {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 0 0 16px;
+  }
+  .lesson-card::after { content: ""; display: block; clear: both; } /* keeps a floated picture inside its card */
+  .lesson-card > h2:first-child,
+  .lesson-card > h3.section-divider:first-child {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  /* A single picture (not is-wide) floats to the right of the text. Wide pictures and groups stay full width. */
+  .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
+    float: right;
+    width: 40%;
+    margin: 4px 0 16px 24px;
+  }
+
+  /* Quick links: course main page and units, at the top of the right column. They scroll with the page. */
+  .quick-links {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .quick-links ul { list-style: none; margin: 0; padding: 0; }
+  .quick-links li { padding: 6px 0; border-top: 1px solid var(--border); }
+  .quick-links li:first-child { border-top: 0; }
+  .quick-links a { color: var(--link); }
+  .quick-links a[aria-current="page"] { font-weight: 700; color: var(--title); }
+}
+
+/* Phones and tablets: the quick links are not shown (the page works without them). */
+@media (max-width: 1023.98px) {
+  .quick-links { display: none; }
 }
