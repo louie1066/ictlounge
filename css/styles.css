@@ -2634,10 +2634,12 @@ select,
    .lesson-figure--desktop: floats beside the text on desktop; hidden on phones and tablets.
    .lesson-figure--phone: the original position; hidden on desktop. Each is hidden with its figure-group wrapper. */
 @media (max-width: 1023.98px) {
-  .figure-group:has(> .lesson-figure--desktop) { display: none; }
+  .figure-group:has(> .lesson-figure--desktop:only-child) { display: none; }
+  .lesson-figure--desktop { display: none; }
 }
 @media (min-width: 1024px) {
-  .figure-group:has(> .lesson-figure--phone) { display: none; }
+  .figure-group:has(> .lesson-figure--phone:only-child) { display: none; }
+  .lesson-figure--phone { display: none; }
 }
 
 /* Desktop: boxes and lists beside a floated picture stop at the picture, with the 24px gap (the float's margin).
@@ -2690,4 +2692,18 @@ select,
     border: 1px solid var(--border);
     border-radius: 8px;
   }
+}
+
+/* Desktop: a smaller gap between the header and the first card of a lesson, and the "In this unit" heading
+   uses the same blue as the course menu heading above it. */
+@media (min-width: 1024px) {
+  main:has(.lesson-layout) { padding-top: 12px; }
+  .unit-box-title { color: var(--info-heading); }
+}
+
+/* Desktop: a section divider moves below any picture floated beside the text above it, so the picture sits above the line.
+   Exception: a picture placed directly above a divider keeps the divider beside it (the picture starts just under the line). */
+@media (min-width: 1024px) {
+  .lesson-card h3.section-divider { clear: right; }
+  .figure-group:has(> .lesson-figure:only-child:not(.is-wide, .lesson-figure--phone)) + h3.section-divider { clear: none; }
 }
