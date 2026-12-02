@@ -396,7 +396,6 @@
     document.documentElement.classList.add("viewer-open");
     scroller.scrollLeft = 0;
     scroller.scrollTop = 0;
-    setScale(1);
     closeBtn.focus();
   }
 
@@ -405,58 +404,20 @@
     viewer.hidden = true;
     document.documentElement.classList.remove("viewer-open");
     big.removeAttribute("src");
-    setScale(1);
+    resetPageZoom();
     if (opener) opener.focus();
   }
 
-  // Pinch and drag inside the viewer (v298). The viewer takes both gestures itself (touch-action: none in CSS), so the page
-  // behind does not zoom. Two fingers zoom about their midpoint (up to 4 times); one finger drags the enlarged picture.
-  var scale = 1, startDist = 0, startScale = 1, lastX = 0, lastY = 0;
-  function setScale(s) {
-    scale = Math.min(4, Math.max(1, s));
-    big.style.transformOrigin = "0 0";
-    big.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
+  // If the visitor pinched the enlarged picture, the browser zoomed the whole page. Closing the viewer
+  // resets that zoom: the viewport tag is briefly set to maximum-scale=1 and then restored (best effort;
+  // browsers that ignore this change keep their zoom until the visitor pinches back).
+  function resetPageZoom() {
+    var meta = document.querySelector('meta[name="viewport"]');
+    if (!meta || !window.visualViewport || window.visualViewport.scale <= 1) return;
+    var original = meta.getAttribute("content");
+    meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+    setTimeout(function () { meta.setAttribute("content", original); }, 100);
   }
-  function fingerDistance(touches) {
-    var dx = touches[0].clientX - touches[1].clientX, dy = touches[0].clientY - touches[1].clientY;
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-  function zoomAbout(newScale, clientX, clientY) {
-    var rect = scroller.getBoundingClientRect();
-    var sx = clientX - rect.left, sy = clientY - rect.top;
-    var ratio = Math.min(4, Math.max(1, newScale)) / scale;
-    setScale(newScale);
-    scroller.scrollLeft = (scroller.scrollLeft + sx) * ratio - sx;
-    scroller.scrollTop = (scroller.scrollTop + sy) * ratio - sy;
-  }
-  scroller.addEventListener("touchstart", function (event) {
-    if (event.touches.length === 2) {
-      startDist = fingerDistance(event.touches);
-      startScale = scale;
-    } else if (event.touches.length === 1) {
-      lastX = event.touches[0].clientX;
-      lastY = event.touches[0].clientY;
-    }
-  }, { passive: true });
-  scroller.addEventListener("touchmove", function (event) {
-    event.preventDefault();
-    if (event.touches.length === 2 && startDist) {
-      var t = event.touches;
-      zoomAbout(startScale * fingerDistance(t) / startDist, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
-    } else if (event.touches.length === 1) {
-      scroller.scrollLeft -= event.touches[0].clientX - lastX;
-      scroller.scrollTop -= event.touches[0].clientY - lastY;
-      lastX = event.touches[0].clientX;
-      lastY = event.touches[0].clientY;
-    }
-  }, { passive: false });
-  scroller.addEventListener("touchend", function (event) {
-    if (event.touches.length < 2) startDist = 0;
-    if (event.touches.length === 1) {
-      lastX = event.touches[0].clientX;
-      lastY = event.touches[0].clientY;
-    }
-  }, { passive: true });
 
   Array.prototype.forEach.call(pictures, function (img) {
     img.tabIndex = 0;
