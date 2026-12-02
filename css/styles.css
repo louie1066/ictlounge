@@ -2224,6 +2224,9 @@ h3 { font-size: 1.375em; }
 .callout-yellow p:first-child::before { content: "\""; }
 .callout-yellow p:last-child::after { content: "\""; }
 
+/* All text in yellow definition boxes is italic (Mark, 2026-12-02). */
+.callout-yellow, .callout-yellow p, .callout-yellow li { font-style: italic; }
+
 /* Square bullets with a smaller indent (unit lists keep their own style). */
 .lesson ul:not(.unit-list),
 .callout ul {
