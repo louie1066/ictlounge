@@ -2922,3 +2922,9 @@ main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-b
     max-height: calc(100dvh - 100px);
   }
 }
+
+/* v286: a very small gap between bullet points in page text (lessons, guides, coloured boxes, About and other pages).
+   Only plain bullet lists (no class), so unit lists, search results and the sitemap are not changed. */
+main ul:not([class]) > li + li {
+  margin-top: 2px;
+}
