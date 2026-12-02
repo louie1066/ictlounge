@@ -51,7 +51,7 @@
 <ul><li><strong>High frequency example</strong> - a vital signs monitor needs to input readings such as heart rate and temperature every few seconds to give accurate data about patient health.</li><li><strong>Low frequency example</strong> - an automatic street lamp system only needs data input every 30 minutes. This is because natural light levels change very gradually.</li></ul>
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s09-1.jpg"/><figcaption>Patient vital signs have to be as up-to-date as possible.</figcaption></figure>
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s09-2.jpg"/><figcaption>Natural light changes gradually and inputs can be read less frequently.</figcaption></figure>
-<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s10-1.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead lesson-figure--half"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s10-1.jpg"/></figure>
 <h2>Monitoring and control systems</h2>
 <p>Sensors are used to input analogue environmental data into monitoring and control systems.</p>
 <p>Monitoring and control systems differ at the output level:</p>
@@ -69,10 +69,11 @@
 <p>Monitoring (also sometimes called Measurement):</p>
 <ul><li>Temperature sensor detects and inputs the levels of heat in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, just display the temperature on-screen.</li><li>If temperature is outside of acceptable range, display the temperature on-screen and alert the gardener with an alarm.</li></ul></li><li>The gardener will decide to open or close a window depending on the data shown on-screen.</li></ul>
 <p>Control:</p>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s13-1.jpg"/><figcaption>Control systems automatically initiate physical outputs such as opening and closing windows.</figcaption></figure>
 <ul><li>Temperature sensor detects and inputs the levels of heat in the greenhouse.</li><li>The microprocessor compares the data to pre-set values:<ul><li>If temperature is within acceptable range, do nothing.</li><li>If temperature is outside of acceptable range, send a signal to an actuator to open/close the windows.</li></ul></li><li>The microprocessor makes the decision to open/close windows without the aid of the gardener.</li></ul>
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s12-1.jpg"/><figcaption>Monitoring systems display the data provided by sensors.</figcaption></figure>
-<figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s13-1.jpg"/><figcaption>Control systems automatically initiate physical outputs such as opening and closing windows.</figcaption></figure>
-<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s14-1.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s13-1.jpg"/><figcaption>Control systems automatically initiate physical outputs such as opening and closing windows.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead lesson-figure--half"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s14-1.jpg"/></figure>
 <h2>Monitoring systems</h2>
 <aside class="callout callout-yellow"><p>Output devices that work alongside sensors and commands from a microprocessor in order to monitor a process.</p></aside>
 <p>Monitoring systems produce an output based on information received by sensors and instructions sent by the microprocessor:</p>
@@ -80,7 +81,7 @@
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s14-1.jpg"/></figure>
 <h2>Examples of monitoring systems - vital signs machine</h2>
 <p>Input (sensors):</p>
-<ul><li>Sensors are attached to a patient:<ul><li>Sensors measure the patient’s heart rate, breathing, temperature etc.</li></ul></li><li>Sensor data is continuously fed to a microprocessor via an ADC.</li></ul>
+<ul><li>Sensors are attached to a patient:<ul><li>Sensors measure the patient’s heart rate, breathing, temperature etc.</li></ul></li><li>Sensor data is continuously fed to a microprocessor via an analogue-to-digital converter (ADC).</li></ul>
 <p>Processing (microprocessor):</p>
 <ul><li>The microprocessor compares the sensor data to a range of acceptable pre-set values stored in memory.</li></ul>
 <p>Output (display and alarm):</p>
@@ -90,11 +91,11 @@
 <p>Input (sensors):</p>
 <ul><li><strong>Infra-red (motion) sensor</strong> - detects the movement of an intruder.</li><li><strong>Acoustic (sound) sensor</strong> - detects any noises made by an intruder.</li><li><strong>Pressure (weight) sensor</strong> - detects the weight of the intruder coming into the room.</li><li>If the sensor data is analogue, it is sent to a microprocessor via an ADC.</li></ul>
 <p>Processing (microprocessor):</p>
-<ul><li>The microprocessor monitors the sensor data in order to decide what the output will be.</li><li>If the output device is analogue, digital signals from the processor are converted to analogue via a DAC. The signals instruct the output device what to do.</li></ul>
+<ul><li>The microprocessor monitors the sensor data in order to decide what the output will be.</li><li>If the output device is analogue, digital signals from the processor are converted to analogue via a digital-to-analogue converter (DAC). The signals instruct the output device what to do.</li></ul>
 <p>Output (loud siren or bright light):</p>
 <ul><li>If an intruder is not detected, the alarm will remain off.</li><li>If an intruder is detected, the microprocessor will send a signal telling an actuator to switch on the alarm (which could be a loud siren or a security light).</li></ul>
 <figure class="lesson-figure is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s18-1.jpg"/></figure>
-<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s19-1.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead lesson-figure--half"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/control-s19-1.jpg"/></figure>
 <h2>Control systems</h2>
 <aside class="callout callout-yellow"><p>Output devices that work in conjunction with sensors and commands from a microprocessor in order to control a process.</p></aside>
 <p>Control systems produce an output based on information received by sensors and instructions sent by the microprocessor:</p>
