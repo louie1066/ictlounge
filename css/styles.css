@@ -2853,9 +2853,11 @@ select,
   }
   :root[data-theme="dark"] .course-card { border-color: var(--border); }
   .course-card .card-unit,
-  .course-card .card-static { background: #f1f5f9; }                  /* light: soft blue-grey */
+  .course-card .card-static,
+  .course-card .card-link { background: #f1f5f9; }                    /* light: soft blue-grey (v289: home page course cards too) */
   :root[data-theme="dark"] .course-card .card-unit,
-  :root[data-theme="dark"] .course-card .card-static { background: var(--bg); }  /* dark: darker than the card */
+  :root[data-theme="dark"] .course-card .card-static,
+  :root[data-theme="dark"] .course-card .card-link { background: var(--bg); }  /* dark: darker than the card */
 }
 
 /* ---------- v287: unit drop-down lessons on course pages: the row changes colour on hover, the link keeps its colour ---------- */

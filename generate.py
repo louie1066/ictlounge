@@ -1130,10 +1130,12 @@ def home_content(lessons=()):
             f'<p class="card-text">{esc(description)}</p></a>'
         )
     return (
+        '<div class="course-card">'
         '<section class="intro"><h1>ICT Lounge</h1>'
         '<p class="lead">Computing and ICT lessons and notes for secondary students.</p></section>'
         '<h2 class="section-title">Courses</h2>'
         f'<div class="grid">{"".join(cards)}</div>'
+        '</div>'
     )
 
 
