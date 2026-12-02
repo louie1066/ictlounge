@@ -2857,3 +2857,16 @@ select,
   :root[data-theme="dark"] .course-card .card-unit,
   :root[data-theme="dark"] .course-card .card-static { background: var(--bg); }  /* dark: darker than the card */
 }
+
+/* ---------- v287: unit drop-down lessons on course pages: the row changes colour on hover, the link keeps its colour ---------- */
+/* The orange text-link hover (v281) is switched off for these links. The row gets the same pale amber as the current row
+   in the "In this unit" box (--current-row). The 8px side padding lets the colour reach past the text; the margin keeps the text where it was. */
+.unit-lessons li {
+  margin: 0 -8px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+@media (hover: hover) {
+  .unit-lessons li:hover { background: var(--current-row); }
+}
+.unit-lessons li a:hover { color: var(--link); }
