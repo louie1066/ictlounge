@@ -42,7 +42,7 @@
   --panel-yellow-bg: #2b2a14; --panel-yellow-border: #fbbf24;
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
-  --current-row: #3a3112; /* current lesson and current unit rows: dark amber, complements the blue links */
+  --current-row: #475569; /* v290: current lesson and current unit rows, and row hover: dark grey */
 }
 
 /* Light theme: the colours of the original ICT Lounge site (scripts/styles.css in the old upload).
@@ -77,7 +77,7 @@
   --panel-red-border: #f44336;
   --panel-blue-bg: #edfafe;      /* old w3-panel-blue: notes and examples */
   --panel-blue-border: #2196f3;
-  --current-row: #fff3c4;        /* current lesson and current unit rows: pale amber, complements the blue links */
+  --current-row: #cccccc;        /* v290: current lesson and current unit rows, and row hover: grey (Mark's screenshot, #CCCCCC) */
   --pixel-bg: #eef2f6;
   --focus: #36587f;
   --sitemap-guide: #36587f;
@@ -2861,7 +2861,7 @@ select,
 }
 
 /* ---------- v287: unit drop-down lessons on course pages: the row changes colour on hover, the link keeps its colour ---------- */
-/* The orange text-link hover (v281) is switched off for these links. The row gets the same pale amber as the current row
+/* The orange text-link hover (v281) is switched off for these links. The row gets the same grey as the current row
    in the "In this unit" box (--current-row). The 8px side padding lets the colour reach past the text; the margin keeps the text where it was. */
 .unit-lessons li {
   margin: 0 -8px;
@@ -2889,3 +2889,27 @@ select,
   .course-card--numbered .grid > .card { counter-increment: unit; }
   .course-card--numbered .grid > .card .card-title::before { content: counter(unit) ". "; }
 }
+
+/* ---------- v290: right-hand menus (course menu and "In this unit"): grey rows, whole row is the link ---------- */
+/* Current unit and current lesson rows use --current-row, now grey (was pale amber). The row colour also shows on hover (devices that can hover).
+   The padding moved from the li to the link, so a click anywhere on the row opens the page. The orange text-link hover (v281) is switched off here. */
+.unit-list li,
+.quick-links li { padding: 0; }
+.unit-list li > a,
+.unit-list li > .unit-current { display: block; padding: 8px 0; }            /* phones keep the old 8px row spacing */
+@media (min-width: 1024px) {
+  .unit-list li > a,
+  .unit-list li > .unit-current { padding: 4px 0; }                            /* desktop: compact, as before */
+  .quick-links li > a { display: block; padding: 3px 0; }
+}
+@media (hover: hover) {
+  .unit-list li:hover,
+  .quick-links li:hover { background: var(--current-row); }
+}
+.unit-list li a:hover,
+.quick-links li a:hover { color: var(--link); }
+
+/* ---------- v291: course pages: the bottom breadcrumb is inside the white card, as at the end of a lesson ---------- */
+/* generate.py course_content() puts the bottom breadcrumb as the last item of .course-card. The card is then the last thing in main,
+   so main keeps one 24px space above the footer (the v222 rule only matches a bottom breadcrumb that is directly in main). */
+main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-bottom: 24px; }

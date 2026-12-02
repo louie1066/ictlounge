@@ -1113,8 +1113,8 @@ def course_content(key, lessons, preview=False):
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(name)}</h1><p class="lead">{esc(description)}</p></section>'
         f'{body}'
-        f'</div>'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        f'</div>'
     )
 
 
