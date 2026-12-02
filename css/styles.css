@@ -1967,6 +1967,7 @@ html.viewer-open {
   display: flex;
   flex-direction: column;
   background: rgba(0, 0, 0, 0.88);
+  touch-action: none; /* v297: pinch is handled by the viewer (js/main.js), so the page behind does not zoom */
 }
 
 .image-viewer[hidden] {
@@ -2007,7 +2008,7 @@ html.viewer-open {
   overflow: auto;
   display: flex;
   padding: 0 8px 16px;
-  touch-action: pan-x pan-y pinch-zoom; /* scrolling and pinch-zoom both work */
+  touch-action: pan-x pan-y; /* scrolling works; pinch is handled in js/main.js */
 }
 
 .image-viewer-img {

@@ -396,6 +396,7 @@
     document.documentElement.classList.add("viewer-open");
     scroller.scrollLeft = 0;
     scroller.scrollTop = 0;
+    setScale(1);
     closeBtn.focus();
   }
 
@@ -404,8 +405,32 @@
     viewer.hidden = true;
     document.documentElement.classList.remove("viewer-open");
     big.removeAttribute("src");
+    setScale(1);
     if (opener) opener.focus();
   }
+
+  // Pinch zoom inside the viewer only (v297). The viewer takes the pinch itself, so the page behind it does not zoom.
+  var scale = 1, startDist = 0, startScale = 1;
+  function setScale(s) {
+    scale = Math.min(4, Math.max(1, s));
+    big.style.transformOrigin = "0 0";
+    big.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
+  }
+  function fingerDistance(touches) {
+    var dx = touches[0].clientX - touches[1].clientX, dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  scroller.addEventListener("touchstart", function (event) {
+    if (event.touches.length === 2) { startDist = fingerDistance(event.touches); startScale = scale; }
+  }, { passive: true });
+  scroller.addEventListener("touchmove", function (event) {
+    if (event.touches.length !== 2 || !startDist) return;
+    event.preventDefault();
+    setScale(startScale * fingerDistance(event.touches) / startDist);
+  }, { passive: false });
+  scroller.addEventListener("touchend", function (event) {
+    if (event.touches.length < 2) startDist = 0;
+  }, { passive: true });
 
   Array.prototype.forEach.call(pictures, function (img) {
     img.tabIndex = 0;
