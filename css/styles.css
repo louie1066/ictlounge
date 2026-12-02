@@ -2909,3 +2909,16 @@ select,
 main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-bottom: 24px; }
 
 /* v295: the v294 header-blue current row was reverted; current rows use --current-row again (v292). */
+
+/* ---------- v296: phones and tablets (under 1000px): the enlarged picture fits the screen ---------- */
+/* Before: the picture opened at least 760px wide, wider than a phone screen, and had to be scrolled sideways.
+   Now it opens to fit the screen (the whole picture is visible, keeping its shape: full width, and never taller than the screen
+   less room for the Close button). Pinch-zoom still works (touch-action keeps pinch-zoom; the page has no zoom lock). */
+@media (max-width: 999px) {
+  .image-viewer-img {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+  }
+}

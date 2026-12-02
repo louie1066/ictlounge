@@ -353,8 +353,8 @@
 })();
 
 // 2b. Enlarge a guide picture. Tapping (or clicking, or pressing Enter on) a diagram or photo in a guide opens it in a
-//     full-screen viewer. On a phone the picture is shown larger than the screen, so small text in the diagram is readable:
-//     scroll sideways or pinch to zoom. Tap the picture area, press Escape or use the Close button to go back.
+//     full-screen viewer. On a phone the picture fits the screen (v296); pinch to zoom in to read small text in a diagram.
+//     Tap the picture area, press Escape or use the Close button to go back.
 (function () {
   var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img");
   if (!pictures.length) return;
@@ -379,7 +379,7 @@
 
   var hint = document.createElement("p");
   hint.className = "image-viewer-hint";
-  hint.textContent = "Scroll sideways or pinch to zoom";
+  hint.textContent = "Pinch to zoom";
 
   viewer.appendChild(closeBtn);
   viewer.appendChild(hint);
