@@ -2840,3 +2840,20 @@ select,
 .lesson-card .figure-group:has(+ h2),
 .lesson-card .figure-group:has(+ h3.section-divider),
 .lesson-card .figure-group:last-child { margin-bottom: 16px; }
+
+/* ---------- v286: course pages on desktop (1024px and up): one white card, tinted unit cards inside ---------- */
+/* generate.py course_content() wraps the breadcrumb, title and unit sections in .course-card. Phones and tablets
+   keep the plain page. The unit cards (and their drop-down lesson lists) are tinted so they stand out on the white. */
+@media (min-width: 1024px) {
+  .course-card {
+    background: var(--surface);
+    border: 1px solid #d0d1d5; /* same card edge as the lesson cards */
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+  :root[data-theme="dark"] .course-card { border-color: var(--border); }
+  .course-card .card-unit,
+  .course-card .card-static { background: #f1f5f9; }                  /* light: soft blue-grey */
+  :root[data-theme="dark"] .course-card .card-unit,
+  :root[data-theme="dark"] .course-card .card-static { background: var(--bg); }  /* dark: darker than the card */
+}
