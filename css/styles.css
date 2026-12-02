@@ -2870,3 +2870,20 @@ select,
   .unit-lessons li:hover { background: var(--current-row); }
 }
 .unit-lessons li a:hover { color: var(--link); }
+
+/* ---------- v288: whole row is the link in unit drop-downs; units numbered on desktop ---------- */
+/* The link fills the row (the 8px side padding moved from the li to the link), so a click anywhere on the row opens the lesson. */
+.unit-lessons li {
+  padding: 0;
+}
+.unit-lessons li a {
+  display: block;
+  padding: 8px;
+}
+/* IGCSE ICT course page, desktop only (1024px and up): the units are numbered 1 to 21 in order, continuing from Theory into Practical
+   (Types of Computers 1, Input and Output 2 ... Communication 10, File Management 11 ...). Set in CSS, not in the HTML. */
+@media (min-width: 1024px) {
+  .course-card--numbered { counter-reset: unit; }
+  .course-card--numbered .grid > .card { counter-increment: unit; }
+  .course-card--numbered .grid > .card .card-title::before { content: counter(unit) ". "; }
+}

@@ -1109,7 +1109,7 @@ def course_content(key, lessons, preview=False):
                         f'<div class="grid">{cards}</div></section>')
     body = "".join(sections) or '<p class="lead">No lessons yet. Check back soon.</p>'
     return (
-        f'<div class="course-card">'
+        f'<div class="course-card{" course-card--numbered" if key == "igcse-ict" else ""}">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(name)}</h1><p class="lead">{esc(description)}</p></section>'
         f'{body}'
