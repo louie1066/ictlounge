@@ -2887,7 +2887,21 @@ select,
 @media (min-width: 1024px) {
   .course-card--numbered { counter-reset: unit; }
   .course-card--numbered .grid > .card { counter-increment: unit; }
-  .course-card--numbered .grid > .card .card-title::before { content: counter(unit) ". "; }
+  /* v293: the number is large and sits to the left of the icon (first item of the card's row), not in front of the title. */
+  .course-card--numbered .grid > .card .card-toggle::before,
+  .course-card--numbered .grid > .card .card-head::before {
+    content: counter(unit);
+    flex: none;
+    width: 36px;
+    margin-right: -2px;                 /* the row gap is 14px; 12px between the number and the icon */
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--info-heading);
+  }
+  /* The lesson list lines up under the title again: 18px gutter + 36px number + 12px + 40px icon + 14px gap */
+  .course-card--numbered .unit-lessons { padding-left: 120px; }
 }
 
 /* ---------- v290: right-hand menus (course menu and "In this unit"): grey rows, whole row is the link ---------- */
@@ -2913,3 +2927,13 @@ select,
 /* generate.py course_content() puts the bottom breadcrumb as the last item of .course-card. The card is then the last thing in main,
    so main keeps one 24px space above the footer (the v222 rule only matches a bottom breadcrumb that is directly in main). */
 main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-bottom: 24px; }
+
+/* ---------- v294: right-hand menus: the current unit and current lesson use the header bar blue (--chrome) with white text ---------- */
+/* Hover keeps the light blue-grey (--current-row). The current row stays header blue on hover. */
+.unit-list li:has(> .unit-current),
+.unit-list li:has(> .unit-current):hover,
+.quick-links li:has(> a[aria-current="page"]),
+.quick-links li:has(> a[aria-current="page"]):hover { background: var(--chrome); }
+.unit-list li > .unit-current,
+.quick-links li > a[aria-current="page"],
+.quick-links li > a[aria-current="page"]:hover { color: #fff; }
