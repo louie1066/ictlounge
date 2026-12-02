@@ -409,8 +409,9 @@
     if (opener) opener.focus();
   }
 
-  // Pinch zoom inside the viewer only (v297). The viewer takes the pinch itself, so the page behind it does not zoom.
-  var scale = 1, startDist = 0, startScale = 1;
+  // Pinch and drag inside the viewer (v298). The viewer takes both gestures itself (touch-action: none in CSS), so the page
+  // behind does not zoom. Two fingers zoom about their midpoint (up to 4 times); one finger drags the enlarged picture.
+  var scale = 1, startDist = 0, startScale = 1, lastX = 0, lastY = 0;
   function setScale(s) {
     scale = Math.min(4, Math.max(1, s));
     big.style.transformOrigin = "0 0";
@@ -420,16 +421,41 @@
     var dx = touches[0].clientX - touches[1].clientX, dy = touches[0].clientY - touches[1].clientY;
     return Math.sqrt(dx * dx + dy * dy);
   }
+  function zoomAbout(newScale, clientX, clientY) {
+    var rect = scroller.getBoundingClientRect();
+    var sx = clientX - rect.left, sy = clientY - rect.top;
+    var ratio = Math.min(4, Math.max(1, newScale)) / scale;
+    setScale(newScale);
+    scroller.scrollLeft = (scroller.scrollLeft + sx) * ratio - sx;
+    scroller.scrollTop = (scroller.scrollTop + sy) * ratio - sy;
+  }
   scroller.addEventListener("touchstart", function (event) {
-    if (event.touches.length === 2) { startDist = fingerDistance(event.touches); startScale = scale; }
+    if (event.touches.length === 2) {
+      startDist = fingerDistance(event.touches);
+      startScale = scale;
+    } else if (event.touches.length === 1) {
+      lastX = event.touches[0].clientX;
+      lastY = event.touches[0].clientY;
+    }
   }, { passive: true });
   scroller.addEventListener("touchmove", function (event) {
-    if (event.touches.length !== 2 || !startDist) return;
     event.preventDefault();
-    setScale(startScale * fingerDistance(event.touches) / startDist);
+    if (event.touches.length === 2 && startDist) {
+      var t = event.touches;
+      zoomAbout(startScale * fingerDistance(t) / startDist, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+    } else if (event.touches.length === 1) {
+      scroller.scrollLeft -= event.touches[0].clientX - lastX;
+      scroller.scrollTop -= event.touches[0].clientY - lastY;
+      lastX = event.touches[0].clientX;
+      lastY = event.touches[0].clientY;
+    }
   }, { passive: false });
   scroller.addEventListener("touchend", function (event) {
     if (event.touches.length < 2) startDist = 0;
+    if (event.touches.length === 1) {
+      lastX = event.touches[0].clientX;
+      lastY = event.touches[0].clientY;
+    }
   }, { passive: true });
 
   Array.prototype.forEach.call(pictures, function (img) {
