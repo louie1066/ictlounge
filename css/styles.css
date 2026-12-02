@@ -42,7 +42,7 @@
   --panel-yellow-bg: #2b2a14; --panel-yellow-border: #fbbf24;
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
-  --current-row: #475569; /* v290: current lesson and current unit rows, and row hover: dark grey */
+  --current-row: #2b3a4f; /* v292: current lesson and current unit rows, and row hover: the card header bar colour (dark mode) */
 }
 
 /* Light theme: the colours of the original ICT Lounge site (scripts/styles.css in the old upload).
@@ -77,7 +77,7 @@
   --panel-red-border: #f44336;
   --panel-blue-bg: #edfafe;      /* old w3-panel-blue: notes and examples */
   --panel-blue-border: #2196f3;
-  --current-row: #cccccc;        /* v290: current lesson and current unit rows, and row hover: grey (Mark's screenshot, #CCCCCC) */
+  --current-row: #dfe7ef;        /* v292: current lesson and current unit rows, and row hover: the card header bar blue-grey (grey #CCCCCC clashed with the blue links) */
   --pixel-bg: #eef2f6;
   --focus: #36587f;
   --sitemap-guide: #36587f;
@@ -2861,7 +2861,7 @@ select,
 }
 
 /* ---------- v287: unit drop-down lessons on course pages: the row changes colour on hover, the link keeps its colour ---------- */
-/* The orange text-link hover (v281) is switched off for these links. The row gets the same grey as the current row
+/* The orange text-link hover (v281) is switched off for these links. The row gets the same colour as the current row
    in the "In this unit" box (--current-row). The 8px side padding lets the colour reach past the text; the margin keeps the text where it was. */
 .unit-lessons li {
   margin: 0 -8px;
