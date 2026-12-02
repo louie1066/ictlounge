@@ -2454,6 +2454,7 @@ ol li::marker { color: #EF5D15; }
   }
   .figure-group > .lesson-figure { margin: 0; min-width: 0; }
   .figure-group > .lesson-figure.is-wide,
+  .figure-group > .lesson-figure.is-phone-wide,
   .figure-group > .lesson-figure:only-child { grid-column: 1 / -1; }
   .figure-group .lesson-figure figcaption { font-size: 0.8rem; }
 }
