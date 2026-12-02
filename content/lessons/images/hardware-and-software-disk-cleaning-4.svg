@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A disk cleaner removes junk files from a hard disk</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/>
+    </marker>
+    <g id="platter">
+      <circle cx="0" cy="0" r="60" fill="#ffffff" stroke="#1d5f8a" stroke-width="4"/>
+      <circle cx="0" cy="0" r="44" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="0" cy="0" r="9" fill="#1d5f8a"/>
+    </g>
+    <g id="junk">
+      <path d="M 0 0 L 13 0 L 20 7 L 20 23 L 0 23 Z" fill="#fbbf24" stroke="#8a5a00" stroke-width="1.8"/>
+      <path d="M 13 0 L 13 7 L 20 7" fill="none" stroke="#8a5a00" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <!-- Before: hard disk full of junk files -->
+  <rect x="15" y="25" width="120" height="150" rx="10" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <use href="#platter" transform="translate(75,92) scale(0.8)"/>
+  <use href="#junk" x="48" y="60"/>
+  <use href="#junk" x="74" y="54"/>
+  <use href="#junk" x="88" y="80"/>
+  <use href="#junk" x="50" y="90"/>
+  <use href="#junk" x="74" y="98"/>
+  <use href="#junk" x="56" y="112"/>
+  <circle cx="121" cy="161" r="5" fill="#f59e0b"/>
+  <text x="75" y="204" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Before</text>
+  <rect x="20" y="216" width="110" height="12" rx="6" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.5"/>
+  <rect x="20" y="216" width="94" height="12" rx="6" fill="#1d5f8a"/>
+  <text x="75" y="250" text-anchor="middle" font-size="15" fill="#1f2937">Disk 85% full</text>
+
+  <!-- Disk cleaner -->
+  <line x1="140" y1="100" x2="156" y2="100" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="160" y="68" width="80" height="64" rx="12" fill="#1d5f8a"/>
+  <text x="200" y="97" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">Disk</text>
+  <text x="200" y="117" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">cleaner</text>
+  <line x1="244" y1="100" x2="260" y2="100" stroke="#1f2937" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- After: clean hard disk -->
+  <rect x="265" y="25" width="120" height="150" rx="10" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <use href="#platter" transform="translate(325,92) scale(0.8)"/>
+  <polyline points="303,95 317,109 347,75" fill="none" stroke="#15803d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="371" cy="161" r="5" fill="#15803d"/>
+  <text x="325" y="204" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">After</text>
+  <rect x="270" y="216" width="110" height="12" rx="6" fill="#ffffff" stroke="#1d5f8a" stroke-width="1.5"/>
+  <rect x="270" y="216" width="33" height="12" rx="6" fill="#15803d"/>
+  <text x="325" y="250" text-anchor="middle" font-size="15" fill="#1f2937">Disk 30% full</text>
+</svg>
