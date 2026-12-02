@@ -2705,7 +2705,9 @@ select,
   .unit-list li { padding: 4px 0; }
   .quick-links li:first-child { border-top: 0; }
   .quick-links a { color: var(--link); }
-  .quick-links a[aria-current="page"] { font-weight: 700; color: var(--title); }
+  .quick-links a[aria-current="page"] { font-weight: 700; }
+  /* The current unit row gets the same green as the active lesson row in "In this unit". */
+  .quick-links li:has(> a[aria-current="page"]) { background: rgba(34, 197, 94, 0.14); }
 }
 
 /* Phones and tablets: the quick links are not shown (the page works without them). */
