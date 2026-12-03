@@ -2859,8 +2859,8 @@ select,
 /* Desktop: a little more space between the top breadcrumb and the lesson title, and between the
    navigation buttons and the breadcrumb at the end of the lesson card. */
 @media (min-width: 1024px) {
-  /* Top breadcrumb on desktop: 4px less space above, 4px more below (3 Dec 2026). */
-  .lesson-head .lesson-crumb { margin-top: -4px; margin-bottom: 20px; }
+  /* Top breadcrumb on desktop: 8px less space above, 4px more below (3 Dec 2026; above changed from 4px to 8px). */
+  .lesson-head .lesson-crumb { margin-top: -8px; margin-bottom: 20px; }
   .lesson-crumb--card { margin-top: 28px; }
 }
 
