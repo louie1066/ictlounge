@@ -2144,6 +2144,12 @@ html.viewer-open {
 .lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
 .lesson-table thead th { background: var(--table-head); } /* v196: filled top row */
 .table-wrap { overflow-x: auto; }
+/* Pros-and-cons tables (Intro to Networks): two equal columns holding bullet lists, with a gap between stacked tables */
+.table-wrap + .table-wrap { margin-top: 24px; }
+.lesson-table--lists { table-layout: fixed; }
+.lesson-table--lists th { width: 50%; }
+.lesson-table--lists td ul { margin: 0; padding-left: 1.1em; }
+.lesson-table--lists td li { overflow-wrap: anywhere; }
 .callout {
   border-left: 6px solid var(--panel-blue-border);
   background: var(--panel-blue-bg);
