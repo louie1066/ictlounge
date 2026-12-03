@@ -418,9 +418,9 @@ h1 {
   color: var(--text-muted);
 }
 
-/* Top breadcrumb only (not the bottom copy): 8px of space below it, before the title. */
+/* Top breadcrumb only (not the bottom copy): 12px of space below it, before the title (was 8px; 3 Dec 2026). */
 .breadcrumb:not(.breadcrumb--bottom) {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 /* The copy of the breadcrumb at the end of a guide: space above it, and links easy to tap. */
@@ -2859,7 +2859,8 @@ select,
 /* Desktop: a little more space between the top breadcrumb and the lesson title, and between the
    navigation buttons and the breadcrumb at the end of the lesson card. */
 @media (min-width: 1024px) {
-  .lesson-head .lesson-crumb { margin-bottom: 16px; }
+  /* Top breadcrumb on desktop: 4px less space above, 4px more below (3 Dec 2026). */
+  .lesson-head .lesson-crumb { margin-top: -4px; margin-bottom: 20px; }
   .lesson-crumb--card { margin-top: 28px; }
 }
 
