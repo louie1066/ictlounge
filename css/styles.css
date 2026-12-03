@@ -2869,6 +2869,8 @@ select,
 .lesson-card .figure-group { margin-top: 28px; margin-bottom: 28px; }
 .lesson-card h2 + .figure-group,
 .lesson-card h3 + .figure-group { margin-top: 16px; }
+/* A picture group directly under a blue box (Lesson Objectives) uses the box's 12px margin, not 28px. */
+.lesson-card .callout-blue + .figure-group.figure-group { margin-top: 12px; }
 .lesson-card .figure-group:has(+ h2),
 .lesson-card .figure-group:has(+ h3.section-divider),
 .lesson-card .figure-group:last-child { margin-bottom: 16px; }
