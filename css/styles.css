@@ -2081,6 +2081,22 @@ html.viewer-open {
   }
 }
 
+/* Half-width picture (Network Devices, slides 7 and 11): half the card width, in its place, left-aligned. Desktop only.
+   Its own class, so the existing lesson-figure--half pictures on other pages are not changed. */
+@media (min-width: 1024px) {
+  .lesson-card .figure-group.figure-group:has(> .lesson-figure--half-card) {
+    float: none !important;
+    width: 50% !important;
+    margin: 28px auto 28px 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-card .lesson-figure.lesson-figure--half-card {
+    width: 100%;
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
 /* Zoom animation: the picture grows quickly from about 40% to full size each time the viewer opens.
    The viewer uses the hidden attribute, so the animation replays on every open. */
 @keyframes viewer-grow {
