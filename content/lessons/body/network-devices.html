@@ -1,9 +1,9 @@
 <h2>Lesson Objectives</h2>
-<aside class="callout callout-blue"><ul><li>Know the different networking devices that can be used to construct a computer network .</li><li>Understand the features of each network device.</li><li>Be able to describe the role that each networking device has within a network.</li></ul></aside>
+<aside class="callout callout-blue"><ul><li>Know the different networking devices that can be used to construct a computer network.</li><li>Understand the features of each network device.</li><li>Be able to describe the role that each networking device has within a network.</li></ul></aside>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s03-1.jpg"/><figcaption>Networks consist of various hardware.</figcaption></figure>
 <h2>Types of networking devices</h2>
 <p>There are seven main devices that are used to build a network. These are:</p>
-<ul><li>Router</li><li>Network Interface Cards (NIC)</li><li>Network Cable</li><li>Hubs</li><li>Switches</li><li>Bridges</li><li>Modems.</li></ul>
+<ul><li>Router</li><li>Network Interface Cards (NIC)</li><li>Network Cable</li><li>Hubs</li><li>Switches</li><li>Bridges</li><li>Modems</li></ul>
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s03-1.jpg"/><figcaption>Networks consist of various hardware.</figcaption></figure>
 <h2>1. Router</h2>
 <p>Routers enable data packets to be sent (routed) between different types of networks:</p>
@@ -17,27 +17,27 @@
 <p>They are also used to connect multiple networks or computers to the same internet connection.</p>
 <figure class="lesson-figure is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s05-1.jpg"/></figure>
 <h3 class="section-divider">What exactly do routers do?</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s06-1.jpg"/><figcaption>Packets of data sent over the internet can pass through many other network's routers until it reaches its destination.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s06-1.jpg"/><figcaption>Packets of data sent over the internet can pass through many other networks' routers until it reaches its destination.</figcaption></figure>
 <p>Routers connect networks and computers together and send data packets between them.</p>
 <p>They can do this because they are intelligent devices and can perform the following:</p>
-<ul><li>They read data and decide where to send it.</li><li>They can decide on the fastest route in which to send the data.</li><li>They make the format of the data suitable for transmission (e.g. binary into radio signals ).</li></ul>
+<ul><li>They read data and decide where to send it.</li><li>They can decide on the fastest route in which to send the data.</li><li>They make the format of the data suitable for transmission (e.g. binary into radio signals).</li></ul>
 <p>This is where the name ‘router’ comes from. They re-route data between networks using the best or fastest route possible.</p>
-<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s06-1.jpg"/><figcaption>Packets of data sent over the internet can pass through many other network's routers until it reaches its destination.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s06-1.jpg"/><figcaption>Packets of data sent over the internet can pass through many other networks' routers until it reaches its destination.</figcaption></figure>
 <h3 class="section-divider">What are data packets?</h3>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--half-card"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s07-1.jpg"/></figure>
-<p>When data travels across a network, it is not sent in on big chunk. It is split up into smaller packets:</p>
+<p>When data travels across a network, it is not sent in one big chunk. It is split up into smaller packets:</p>
 <ul><li>A packet of data is typically about 1500 bytes in size (equivalent to 1500 keyboard characters).</li></ul>
 <p>The separate data packets are sent across the network from one device to another.</p>
 <p>When they arrive at the destination device, the data packets are reassembled back into the original larger set of data.</p>
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s07-1.jpg"/></figure>
 <h3 class="section-divider">Structure of a data packet</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s08-1.jpg"/><figcaption>A data packet contains IP address of the destination computer, so the router knows where to send.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s08-1.jpg"/><figcaption>A data packet contains the IP address of the destination computer, so the router knows where to send.</figcaption></figure>
 <p>We need to understand two parts of a data packet:</p>
-<ul><li><strong>Header</strong> - this contains the IP address of the computer/network we are sending the data to:<ul><li>IP addresses are used to identify the location of computing devices. They are the computing equivalent to your home post or zip code.</li></ul></li><li><strong>Payload</strong> - this the actual data that we are sending.</li></ul>
+<ul><li><strong>Header</strong> - this contains the IP address of the computer/network we are sending the data to:<ul><li>IP addresses are used to identify the location of computing devices. They are the computing equivalent to your home post or zip code.</li></ul></li><li><strong>Payload</strong> - this is the actual data that we are sending.</li></ul>
 <p>A router uses the IP address contained in the packet header to determine where to send the data packet.</p>
-<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s08-1.jpg"/><figcaption>A data packet contains IP address of the destination computer, so the router knows where to send.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s08-1.jpg"/><figcaption>A data packet contains the IP address of the destination computer, so the router knows where to send.</figcaption></figure>
 <h3 class="section-divider">More on IP addresses</h3>
-<p>All computers and devices connected to the internet are assigned a unique number called an Internet Protocol Address (IP address) :</p>
+<p>All computers and devices connected to the internet are assigned a unique number called an Internet Protocol Address (IP address):</p>
 <ul><li>A computer device's IP address determines its exact location.</li></ul>
 <p>The IP address of the device would depend on where in the world it connected to the internet from.</p>
 <p>The list below shows some examples of different IP addresses of devices in various countries:</p>
@@ -65,12 +65,12 @@
 <p>The routing table maps out all the possible routes to other networks.</p>
 <p>The router uses the routing table to determine the best and most efficient route to use when sending data to another network.</p>
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s13-1.jpg"/><figcaption>IP addresses stored in a routing table where the best route in which to send data to its destination network is mapped.</figcaption></figure>
-<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s14-1.jpg"/><figcaption>A network interface card with a port that allow the device to connect to the network.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s14-1.jpg"/><figcaption>A network interface card with a port that allows the device to connect to the network.</figcaption></figure>
 <h2>2. Network Interface Card (NIC)</h2>
 <p>Network Interface Cards are used to connect individual devices to a network:</p>
 <ul><li>Modern computers usually come with network interface cards already built-in.</li></ul>
 <p>Network interface cards have ports which allow network cables to be plugged in and connect the computer to the network.</p>
-<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s14-1.jpg"/><figcaption>A network interface card with a port that allow the device to connect to the network.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s14-1.jpg"/><figcaption>A network interface card with a port that allows the device to connect to the network.</figcaption></figure>
 <h3 class="section-divider">Types of Network Interface Cards</h3>
 <p>There are two types of network interface card:</p>
 <ul><li><strong>Wired card</strong> - cables are used to connect devices to the network.</li><li><strong>Wireless card</strong> - devices are connected using Wi-Fi.</li></ul>
@@ -82,7 +82,7 @@
 <h2>3. Network cable</h2>
 <p>Network cables are plugged into a computer’s wired NIC to connect it to the network:</p>
 <ul><li>Data is sent around the network through the network cables.</li></ul>
-<p>Cable holds advantages over wireless connections for two reasons:</p>
+<p>Cables have advantages over wireless connections for two reasons:</p>
 <ul><li>Cables can transfer data faster than wireless.</li><li>Data transferred over cables is more secure than over wireless (Hackers can't intercept data easily).</li></ul>
 <figure class="lesson-figure lesson-figure--pair"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s17-1.jpg"/><figcaption>Network cables plug into the ports on network interface cards.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--pair"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s17-2.jpg"/><figcaption>Network cable is used to connect computers and devices to a network.</figcaption></figure>
@@ -91,11 +91,11 @@
 <p>Hubs are non-intelligent devices, and they don't manage any of the data that flows through them:</p>
 <ul><li>When data gets sent to the hub, there is no attempt to locate the computer/device that the data is meant for.</li><li>The hub simply sends the same data to every computer/device on the network whether they requested the data or not.</li><li>This floods the network with lots of unnecessary data.</li><li>Because of this, networks that use hubs perform very slowly.</li></ul>
 <h3 class="section-divider">Hubs are old and slow</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s19-1.jpg"/><figcaption>Hubs allow devices to connect to each other by plugging network cables into their ports</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s19-1.jpg"/><figcaption>Hubs allow devices to connect to each other by plugging network cables into their ports.</figcaption></figure>
 <p>Networks that are connected by hubs run slowly because there is a lot of unnecessary data flowing around:</p>
 <ul><li>Hubs are old technology and have been replaced by switches which manage data more effectively and operate much faster (more on switches later).</li></ul>
 <p>Because of their slow data transmission speed, hubs are not used much anymore.</p>
-<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s19-1.jpg"/><figcaption>Hubs allow devices to connect to each other by plugging network cables into their ports</figcaption></figure>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s19-1.jpg"/><figcaption>Hubs allow devices to connect to each other by plugging network cables into their ports.</figcaption></figure>
 <h3 class="section-divider">A network connected by a hub</h3>
 <p>Hubs are non-intelligent devices and do not manage data flowing around the network.</p>
 <p>This makes them very slow.</p>
@@ -107,19 +107,19 @@
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s21-1.jpg"/><figcaption>A network switch performs a similar function to a hub and connects network devices to each other.</figcaption></figure>
 <h3 class="section-divider">How do switches manage network data?</h3>
 <p>How switches manage data is summarised below:</p>
-<ul><li>Each device on a Local Area Network is uniquely identified by a Media Access Control (MAC) address. MAC addresses are 12 digits in length.</li><li>Data packets sent to the switch contains the MAC address of the sending device and the MAC address of the receiving device.</li><li>A switch can check these addresses and only send the data packet to the relevant device rather than to all devices.</li></ul>
-<p>Because switches send data directly to the correct device, the amount of unnecessary data traveling around the network is reduced and the whole network works faster.</p>
+<ul><li>Each device on a Local Area Network is uniquely identified by a Media Access Control (MAC) address. MAC addresses are 12 hexadecimal digits in length.</li><li>Data packets sent to the switch contain the MAC address of the sending device and the MAC address of the receiving device.</li><li>A switch can check these addresses and only send the data packet to the relevant device rather than to all devices.</li></ul>
+<p>Because switches send data directly to the correct device, the amount of unnecessary data travelling around the network is reduced and the whole network works faster.</p>
 <h3 class="section-divider">A network connected by a switch</h3>
 <p>Switches are intelligent devices and effectively manage network data.</p>
 <p>Data is sent only to the device that requested it.</p>
 <p>This frees up the network of unnecessary data and allows it to run very fast.</p>
 <aside class="callout callout-blue"><p>NOTE: the MAC addresses shown in the image have been simplified and shortened.</p></aside>
 <figure class="lesson-figure is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s23-1.jpg"/></figure>
-<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s24-1.jpg"/><figcaption>Bridges are used to connect (bridge) different networks together</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s24-1.jpg"/><figcaption>Bridges are used to connect (bridge) different networks together.</figcaption></figure>
 <h2>6. Bridge</h2>
 <p>Bridges are used to connect separate networks so that they act as one single network:</p>
-<ul><li>You have two networks. One network connects devices with cables and the other connects devices using wireless</li><li>The cabled network cannot communicate with the wireless network and vice versa</li><li>By using a bridge, all the devices can communicate with each other as one single LAN.</li></ul>
-<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s24-1.jpg"/><figcaption>Bridges are used to connect (bridge) different networks together</figcaption></figure>
+<ul><li>You have two networks. One network connects devices with cables and the other connects devices using wireless.</li><li>The cabled network cannot communicate with the wireless network and vice versa.</li><li>By using a bridge, all the devices can communicate with each other as one single LAN.</li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s24-1.jpg"/><figcaption>Bridges are used to connect (bridge) different networks together.</figcaption></figure>
 <h3 class="section-divider">Networks joined together by a bridge</h3>
 <p>A bridge allows two different networks to communicate with each other.</p>
 <figure class="lesson-figure is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s25-1.jpg"/></figure>
@@ -138,7 +138,7 @@
 <p>A modem is used to convert data between analogue and digital:</p>
 <ul><li>The modem converts digital computer data into an analogue signal/noise (modulate) so it can be sent over the analogue telephone line</li><li>Modems also reverse the process to convert analogue signals from the telephone line into digital data (demodulate) so the computer can use it.</li></ul>
 <figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s28-1.jpg"/><figcaption>Modems convert digital signals into analogue sound so they can be sent down a telephone line to their destination</figcaption></figure>
-<h3 class="section-divider">Analogue to digital converters</h3>
+<h3 class="section-divider">Analogue to Digital Converters</h3>
 <figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/netdev-s29-1.jpg"/><figcaption>A modem sits between the computer and the telephone system and converts data between digital and analogue</figcaption></figure>
 <p>In order to switch between analogue and digital data, modems use two different data converters:</p>
 <ul><li><strong>Digital to Analogue Converter (DAC)</strong> - converts the digital data from the computer into an analogue signal (sound/noise) which can then be sent down the telephone line.</li><li><strong>Analogue to Digital Converter (ADC)</strong> - converts the analogue signal in the telephone line into digital data so that the computer can process and use the data.</li></ul>
