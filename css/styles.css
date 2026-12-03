@@ -2149,6 +2149,9 @@ html.viewer-open {
 .lesson-table--lists { table-layout: fixed; }
 .lesson-table--lists th { width: 50%; }
 .lesson-table--lists td { overflow-wrap: anywhere; }
+/* Comparison table (LAN / WLAN and WAN): two columns of equal width. */
+.lesson-table--even { table-layout: fixed; }
+.lesson-table--even th, .lesson-table--even td { width: 50%; }
 .callout {
   border-left: 6px solid var(--panel-blue-border);
   background: var(--panel-blue-bg);
@@ -2245,17 +2248,17 @@ ol li::marker { color: #EF5D15; }
 .lesson ul:not(.unit-list) li::marker,
 .callout ul li::marker { color: #EF5D15; }
 
-/* A 1px line between page sections. */
+/* A 1px line between page sections. Space above the line (16px) matches the space below it (padding-top 16px). */
 .lesson h2 {
   border-top: 1px solid var(--border);
   padding-top: 16px;
-  margin-top: 28px;
+  margin-top: 16px;
 }
-/* v213: dividing line above Tablets, Smartphones and Phablets sections (same as h2). */
+/* v213: dividing line above Tablets, Smartphones and Phablets sections (same as h2). Space above matches space below. */
 .lesson h3.section-divider {
   border-top: 1px solid var(--border);
   padding-top: 16px;
-  margin-top: 28px;
+  margin-top: 16px;
 }
 .course-section {
   border-top: 1px solid var(--border);
