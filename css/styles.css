@@ -2148,8 +2148,7 @@ html.viewer-open {
 .table-wrap + .table-wrap { margin-top: 24px; }
 .lesson-table--lists { table-layout: fixed; }
 .lesson-table--lists th { width: 50%; }
-.lesson-table--lists td ul { margin: 0; padding-left: 1.1em; }
-.lesson-table--lists td li { overflow-wrap: anywhere; }
+.lesson-table--lists td { overflow-wrap: anywhere; }
 .callout {
   border-left: 6px solid var(--panel-blue-border);
   background: var(--panel-blue-bg);
