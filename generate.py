@@ -1051,15 +1051,23 @@ def unit_page(key, topic, lessons, preview):
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
     unit_title = built[0]["unit_title"]
     name = CATEGORIES[key][0]
-    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(name)}</a> / '
-             f'<span aria-current="page">{esc(unit_title)}</span>')
+    # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
+    def crumb_text(full, short):
+        return f'<span class="crumb-full">{esc(full)}</span><span class="crumb-short">{esc(short)}</span>'
+    course_short = {"IGCSE ICT": "ICT", "IGCSE Computer Science": "CS"}.get(name, name)
+    unit_short = built[0].get("unit_short", unit_title)
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{crumb_text(name, course_short)}</a> / '
+             f'<span aria-current="page">{crumb_text(unit_title, unit_short)}</span>')
     links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
     # Layout: text | large unit icon | lessons box. On desktop the icon sits between the text and the
     # lessons box; on phones it shows under the text (see the unit overview block in styles.css).
     hero = f'<div class="unit-hero"><img src="../images/units/{unit}.svg" alt="" width="200" height="200"></div>' \
         if (ROOT / "images" / "units" / f"{unit}.svg").exists() else ""
+    # The whole page sits in one .course-card: white card on desktop (styles.css), plain page on phones and tablets.
+    # Both breadcrumbs are inside the card, as on the course pages.
     content = (
-        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<div class="course-card">'
+        f'<p class="breadcrumb breadcrumb--top lesson-crumb">{crumb}</p>'
         f'<div class="lesson-layout unit-layout">'
         f'<article class="lesson"><h1>{esc(unit_title)}</h1>{body}</article>'
         f'{hero}'
@@ -1067,7 +1075,8 @@ def unit_page(key, topic, lessons, preview):
         f'<h2 class="unit-box-title">Lessons in this unit</h2>'
         f'<ol class="unit-list">{links}</ol></div></aside>'
         f'</div>'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        f'<p class="breadcrumb breadcrumb--bottom lesson-crumb">{crumb}</p>'
+        f'</div>'
     )
     return f"{unit_title} | ICT Lounge", description, content
 
