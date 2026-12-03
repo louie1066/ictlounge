@@ -2964,7 +2964,7 @@ main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-b
 
 /* v286: a gap between bullet points in page text (lessons, guides, coloured boxes, About and other pages).
    Only plain bullet lists (no class), so unit lists, search results and the sitemap are not changed.
-   Mark asked for more space (3 Dec 2026): 2px changed to 8px. */
+   Mark asked for more space (3 Dec 2026): 2px changed to 8px, then to 5px. */
 main ul:not([class]) > li + li {
-  margin-top: 8px;
+  margin-top: 5px;
 }
