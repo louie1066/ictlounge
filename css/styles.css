@@ -2148,6 +2148,9 @@ html.viewer-open {
 .unit-list { list-style: none; margin: 0; padding: 0; }
 .unit-list li { border-top: 1px solid var(--border); padding: 8px 0; }
 .unit-list a { color: var(--link); }
+.unit-back { margin: 0; padding: 12px 8px 4px; border-top: 1px solid var(--border); text-align: center; font-weight: 700; }
+.unit-back a { color: var(--link); }
+.unit-back--end { grid-column: 1 / -1; margin-top: 24px; padding: 24px 0 0; text-align: left; }
 .unit-current { font-weight: 700; color: var(--title); }
 .unit-todo { color: var(--text-muted); }
 .keywords {
@@ -2695,7 +2698,6 @@ select,
 .unit-syllabus > h2:first-child { margin-top: 16px; }
 .unit-syllabus .syl-source { color: var(--text-muted); margin: 0 0 8px; }
 /* "Including:" examples sit on their own line under the requirement they belong to. */
-.unit-syllabus .syl-inc { display: block; margin-top: 2px; }
 @media (min-width: 1024px) {
   .unit-layout {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 260px;
