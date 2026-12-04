@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>Input devices send data into a computer and output devices send results out</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <!-- Input column -->
+  <rect x="6" y="12" width="136" height="276" rx="10" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <rect x="6" y="12" width="136" height="40" rx="10" fill="#1d5f8a"/><rect x="6" y="36" width="136" height="16" fill="#1d5f8a"/>
+  <text x="74" y="40" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">Input</text>
+  <!-- keyboard -->
+  <rect x="14" y="68" width="30" height="20" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 19 74 h 4 M 26 74 h 4 M 33 74 h 4 M 19 81 h 18" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="52" y="84" font-size="17" fill="#1f2937">Keyboard</text>
+  <!-- mouse -->
+  <rect x="21" y="112" width="16" height="26" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 29 112 v 10" stroke="#1f2937" stroke-width="2"/>
+  <text x="52" y="131" font-size="17" fill="#1f2937">Mouse</text>
+  <!-- camera -->
+  <rect x="14" y="164" width="30" height="22" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="29" cy="175" r="6" fill="#1d5f8a"/>
+  <rect x="20" y="160" width="10" height="4" fill="#1f2937"/>
+  <text x="52" y="181" font-size="17" fill="#1f2937">Camera</text>
+  <!-- scanner -->
+  <rect x="14" y="216" width="30" height="18" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <rect x="18" y="222" width="22" height="3" fill="#EF5D15"/>
+  <text x="52" y="231" font-size="17" fill="#1f2937">Scanner</text>
+  <!-- Computer in the middle -->
+  <path d="M 142 150 L 160 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <rect x="164" y="104" width="72" height="92" rx="10" fill="#fde68a" stroke="#8a5a00" stroke-width="2.5"/>
+  <rect x="176" y="116" width="48" height="30" rx="3" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+  <circle cx="200" cy="168" r="6" fill="#8a5a00"/>
+  <text x="200" y="224" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">PC</text>
+  <path d="M 240 150 L 258 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <!-- Output column -->
+  <rect x="262" y="12" width="132" height="276" rx="10" fill="#dfe7ef" stroke="#EF5D15" stroke-width="2.5"/>
+  <rect x="262" y="12" width="132" height="40" rx="10" fill="#EF5D15"/><rect x="262" y="36" width="132" height="16" fill="#EF5D15"/>
+  <text x="328" y="40" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">Output</text>
+  <!-- monitor -->
+  <rect x="270" y="68" width="30" height="20" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 280 88 v 5 M 274 93 h 12" stroke="#1f2937" stroke-width="2"/>
+  <text x="308" y="84" font-size="17" fill="#1f2937">Monitor</text>
+  <!-- printer -->
+  <rect x="270" y="114" width="30" height="16" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <rect x="275" y="108" width="20" height="6" fill="#1f2937"/><rect x="275" y="124" width="20" height="10" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="308" y="130" font-size="17" fill="#1f2937">Printer</text>
+  <!-- speaker -->
+  <path d="M 272 172 h 8 l 10 -8 v 24 l -10 -8 h -8 z" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 295 168 q 6 8 0 16" fill="none" stroke="#1d5f8a" stroke-width="2.5"/>
+  <text x="308" y="181" font-size="17" fill="#1f2937">Speakers</text>
+  <!-- projector -->
+  <rect x="270" y="218" width="30" height="16" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="285" cy="226" r="4" fill="#1d5f8a"/>
+  <text x="308" y="231" font-size="17" fill="#1f2937">Projector</text>
+</svg>

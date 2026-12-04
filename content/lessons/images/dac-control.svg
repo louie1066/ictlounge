@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A computer uses a DAC to control a heater</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <rect x="110" y="12" width="180" height="60" rx="10" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="3"/>
+  <text x="200" y="40" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">Computer</text>
+  <text x="200" y="62" text-anchor="middle" font-size="17" fill="#475569">0 1 0 1 1 0</text>
+  <path d="M 200 72 L 200 108" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <text x="216" y="96" font-size="17" font-weight="bold" fill="#1f2937">Digital</text>
+  <rect x="110" y="112" width="180" height="56" rx="10" fill="#1d5f8a"/>
+  <text x="200" y="148" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">DAC</text>
+  <path d="M 200 168 L 200 204" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <text x="216" y="192" font-size="17" font-weight="bold" fill="#1f2937">Analogue</text>
+  <rect x="110" y="208" width="180" height="82" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="138" y="220" width="12" height="38" rx="5" fill="#dc2626"/>
+  <rect x="160" y="220" width="12" height="38" rx="5" fill="#dc2626"/>
+  <rect x="182" y="220" width="12" height="38" rx="5" fill="#dc2626"/>
+  <path d="M 214 258 q 6 -10 0 -18 q -6 -8 0 -18 M 234 258 q 6 -10 0 -18 q -6 -8 0 -18 M 254 258 q 6 -10 0 -18 q -6 -8 0 -18" fill="none" stroke="#EF5D15" stroke-width="3" stroke-linecap="round"/>
+  <text x="200" y="283" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Heater</text>
+</svg>

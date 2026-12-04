@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A network interface card connects a computer to a network</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <!-- Computer case with the NIC inside -->
+  <rect x="16" y="40" width="132" height="190" rx="12" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="3"/>
+  <text x="82" y="70" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Computer</text>
+  <rect x="34" y="100" width="92" height="72" rx="6" fill="#2f9e6e" stroke="#166534" stroke-width="2.5"/>
+  <rect x="44" y="110" width="28" height="18" rx="2" fill="#fde68a" stroke="#8a5a00" stroke-width="1.5"/>
+  <rect x="80" y="110" width="36" height="8" rx="2" fill="#bbf7d0"/>
+  <rect x="80" y="124" width="26" height="8" rx="2" fill="#bbf7d0"/>
+  <text x="80" y="158" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">NIC</text>
+  <rect x="126" y="122" width="18" height="26" rx="3" fill="#1f2937"/>
+  <rect x="130" y="128" width="10" height="14" rx="1.5" fill="#94a3b8"/>
+  <!-- Cable to the network switch -->
+  <path d="M 144 135 L 250 135" stroke="#EF5D15" stroke-width="5" fill="none" marker-end="url(#arr)"/>
+  <text x="196" y="112" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Cable</text>
+  <path d="M 172 168 Q 196 148 220 168" fill="none" stroke="#1d5f8a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 181 180 Q 196 168 211 180" fill="none" stroke="#1d5f8a" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="196" cy="190" r="4" fill="#1d5f8a"/>
+  <text x="196" y="216" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">or Wi-Fi</text>
+  <!-- Network switch -->
+  <rect x="254" y="104" width="130" height="62" rx="10" fill="#1d5f8a"/>
+  <rect x="268" y="124" width="20" height="20" rx="3" fill="#ffffff"/>
+  <rect x="298" y="124" width="20" height="20" rx="3" fill="#ffffff"/>
+  <rect x="328" y="124" width="20" height="20" rx="3" fill="#ffffff"/>
+  <circle cx="368" cy="134" r="6" fill="#4ade80"/>
+  <text x="319" y="196" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Network</text>
+  <text x="200" y="270" text-anchor="middle" font-size="17" fill="#475569">Sends and receives data</text>
+</svg>

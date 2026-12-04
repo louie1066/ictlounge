@@ -3198,3 +3198,9 @@ main ul:not([class]) > li + li {
 .lesson-layout:not(.unit-layout) .unit-box .unit-back--course a:hover,
 .lesson-layout:not(.unit-layout) .unit-box .unit-back--course a:focus-visible { background: var(--current-row); }
 @media (min-width: 1024px) { .unit-back--course { display: none; } }
+
+/* v302: phones (under 768px): 1px dividing line above the "In this unit" box on unit overview pages too
+   (lesson pages got theirs in v300; overview pages use .unit-layout and were excluded). */
+@media (max-width: 767.98px) {
+  .unit-layout > .lesson-side { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+}
