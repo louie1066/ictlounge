@@ -1095,14 +1095,14 @@ def unit_page(key, topic, lessons, preview):
     prev_unit, next_unit = unit_neighbours(key, unit, lessons, preview)
     pager = ""
     if prev_unit or next_unit:
-        pager = ('<nav class="unit-pager" aria-label="Previous and next unit">'
-                 + (f'<a class="unit-pager-prev" href="{prev_unit[0]}.html"><span class="unit-pager-label">'
-                    f'<span class="unit-back-arrow" aria-hidden="true">&larr;</span> Previous unit</span>'
-                    f'<span class="unit-pager-title">{esc(prev_unit[1])}</span></a>' if prev_unit else "")
-                 + (f'<a class="unit-pager-next" href="{next_unit[0]}.html"><span class="unit-pager-label">'
-                    f'Next unit <span class="unit-back-arrow" aria-hidden="true">&rarr;</span></span>'
-                    f'<span class="unit-pager-title">{esc(next_unit[1])}</span></a>' if next_unit else "")
-                 + '</nav>')
+        # Same Previous / Next boxes as the lesson and guide pages (guide-nav styles).
+        pl = (f'<a class="guide-nav-link guide-nav-prev" href="{prev_unit[0]}.html" rel="prev">{ARROW_LEFT}'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Previous unit</span>'
+              f'<span class="guide-nav-title">{esc(prev_unit[1])}</span></span></a>') if prev_unit else ""
+        nl = (f'<a class="guide-nav-link guide-nav-next" href="{next_unit[0]}.html" rel="next">'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Next unit</span>'
+              f'<span class="guide-nav-title">{esc(next_unit[1])}</span></span>{ARROW_RIGHT}</a>') if next_unit else ""
+        pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next unit">{pl}{nl}</nav>'
     syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
     syllabus = (f'<div class="lesson unit-syllabus">'
                 f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</div>'
