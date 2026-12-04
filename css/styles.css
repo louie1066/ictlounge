@@ -2987,3 +2987,10 @@ main ul:not([class]) > li + li {
 /* v298: a second picture beside the same section (class lesson-figure--below) goes under the first picture in the
    right-hand column instead of beside it, so the text keeps its two-thirds width (Effects of ICT on Transport). */
 .figure-group:has(> .lesson-figure--below) { clear: right; }
+
+/* v299: a label above a picture inside a figure (class figure-label), such as "Double entry" / "Visual check" (Stage 2: Design). */
+.lesson-figure > .figure-label { margin: 0 0 6px; text-align: center; font-weight: 700; }
+
+/* v300: a short, wide picture (class lesson-figure--natural) keeps its own shape instead of the 4:3 box, so a dialog box
+   is not padded with white above and below (Stage 2: Design, the two validation messages). */
+.figure-group > .lesson-figure.lesson-figure--natural img { aspect-ratio: auto; }
