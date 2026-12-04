@@ -3182,3 +3182,19 @@ main ul:not([class]) > li + li {
 .lesson-layout:not(.unit-layout) .unit-box .unit-list a,
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
+
+/* v300: phones (under 768px): a 1px dividing line above the "In this unit" box on lesson pages, with the same
+   24px of space above and below it. Unit overview pages (.unit-layout) keep their own layout. */
+@media (max-width: 767.98px) {
+  .lesson-layout:not(.unit-layout) > .lesson-side { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+}
+
+/* v301: "IGCSE ICT main page" link at the bottom of the "In this unit" box on lesson pages (phones and tablets;
+   on desktop the course menu card above already has this link). Same outlined button as on the unit overview pages. */
+.lesson-layout:not(.unit-layout) .unit-box .unit-back--course { border-top: 0; padding: 4px 0 0; text-align: left; }
+.lesson-layout:not(.unit-layout) .unit-box .unit-back--course a {
+  display: block; padding: 10px 14px; border: 2px solid var(--link); border-radius: 6px; text-decoration: none;
+}
+.lesson-layout:not(.unit-layout) .unit-box .unit-back--course a:hover,
+.lesson-layout:not(.unit-layout) .unit-box .unit-back--course a:focus-visible { background: var(--current-row); }
+@media (min-width: 1024px) { .unit-back--course { display: none; } }

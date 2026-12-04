@@ -1472,6 +1472,9 @@ def lesson_content(lesson, lessons, preview=False):
         unit_target = f'{lesson["unit"]}.html' if unit_has_overview(lesson["unit"]) else f'index.html#{esc(lesson["unit"])}'
         unit_crumb = f'<a href="../{course_page}/{unit_target}">{unit_crumb}</a>'
     lesson_crumb = crumb_text(lesson["title"], lesson.get("title_short", lesson["title"]))
+    # Link back to the course main page at the bottom of the "In this unit" box (hidden on desktop, where the course menu card has it).
+    unit_back = (f'<p class="unit-back unit-back--course"><a href="../{course_page}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
+                 f'{esc(lesson["course"])} main page</a></p>\n') if course_page else ""
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
     if lesson.get("keywords"):
@@ -1496,6 +1499,7 @@ def lesson_content(lesson, lessons, preview=False):
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'<ol class="unit-list">{"".join(unit_items)}</ol>\n'
+        f'{unit_back}'
         '</div>\n'
         '</aside>\n'
         '</div>\n'
