@@ -151,10 +151,16 @@ main li a {
   text-underline-offset: 2px;
 }
 
-/* Mouse-over colour for text links: the same orange as the bullet points (#EF5D15). v281 */
+/* Mouse-over colour for text links: a deeper orange in the light theme (#B84A00, 5.2:1 on white) and a softer
+   orange in the dark theme (#FFA66B, 7.6:1 on the dark card). Both pass WCAG AA; the old #EF5D15 did not on white. */
 main p a:hover,
 main li a:hover {
-  color: #EF5D15;
+  color: #FFA66B;
+}
+
+:root[data-theme="light"] main p a:hover,
+:root[data-theme="light"] main li a:hover {
+  color: #B84A00;
 }
 
 :focus-visible {
