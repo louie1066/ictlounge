@@ -953,12 +953,16 @@ def category_pages(key, guides, lessons=(), preview=False):
 
 def load_lessons():
     """The teaching lessons from content/lessons/lessons.json (empty list if the file is missing)."""
-    return json.loads(LESSONS_FILE.read_text(encoding="utf-8")) if LESSONS_FILE.exists() else []
+    if not LESSONS_FILE.exists():
+        return []
+    items = json.loads(LESSONS_FILE.read_text(encoding="utf-8"))
+    # Menus list lessons in array order, so keep each unit's lessons in their "order" sequence.
+    return sorted(items, key=lambda i: (i["course_key"], i["unit"], i["order"]))
 
 
 def lesson_link(item, preview):
     """Link to a lesson only when its page is built: published ones, or any in the preview."""
-    return item["migrated"] and (preview or item.get("status") == "published")
+    return item["migrated"] and not item.get("hidden") and (preview or item.get("status") == "published")
 
 
 def lesson_neighbours(lesson, lessons, preview):
@@ -1393,8 +1397,8 @@ def lesson_content(lesson, lessons, preview=False):
     body = wrap_cards("".join(parts))
     unit_items = []
     for item in lessons:
-        if item["unit"] != lesson["unit"]:
-            continue
+        if item["unit"] != lesson["unit"] or item.get("hidden"):
+            continue  # "hidden" lessons are left out of every menu (their pages still build)
         if item["id"] == lesson["id"]:
             unit_items.append(f'<li><span class="unit-current" aria-current="page">{esc(item["title"])}</span></li>')
         elif item["migrated"] and (preview or item.get("status") == "published"):
