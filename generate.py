@@ -1031,6 +1031,9 @@ def unit_icon(unit_slug, root="../"):
 
 
 UNIT_DIR = ROOT / "content" / "units"
+# Drawn overview picture for each unit page: {unit slug: {"file": name in images/units, "alt": alt text}}.
+UNIT_IMAGES = (json.loads((UNIT_DIR / "images.json").read_text(encoding="utf-8"))
+               if (UNIT_DIR / "images.json").exists() else {})
 
 
 def unit_slug(topic):
@@ -1063,10 +1066,23 @@ def unit_page(key, topic, lessons, preview):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{crumb_text(name, course_short)}</a> / '
              f'<span aria-current="page">{crumb_text(unit_title, unit_short)}</span>')
     links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
-    # Layout: text | large unit icon | lessons box. On desktop the icon sits between the text and the
-    # lessons box; on phones it shows under the text (see the unit overview block in styles.css).
-    hero = f'<div class="unit-hero"><img src="../images/units/{unit}.svg" alt="" width="200" height="200"></div>' \
-        if (ROOT / "images" / "units" / f"{unit}.svg").exists() else ""
+    # Layout: text | unit picture | lessons box. On desktop the picture sits to the right of the text; on phones it
+    # fills the width under the text (see the unit overview block in styles.css). The drawn overview picture and its
+    # alt text come from content/units/images.json; a unit without one falls back to its small pixel icon.
+    hero = ""
+    drawn = UNIT_IMAGES.get(unit)
+    if drawn and (ROOT / "images" / "units" / drawn["file"]).exists():
+        hero = (f'<div class="unit-hero"><img src="../images/units/{esc(drawn["file"])}" alt="{esc(drawn["alt"])}" '
+                f'width="480" height="360"></div>')
+    elif (ROOT / "images" / "units" / f"{unit}.svg").exists():
+        hero = (f'<div class="unit-hero unit-hero--icon"><img src="../images/units/{unit}.svg" alt="" '
+                f'width="200" height="200"></div>')
+    # Syllabus requirements for the unit (content/units/<unit>-syllabus.html), shown under a dividing line
+    # below the text and picture. Its h2 carries the line (.lesson h2 in styles.css).
+    syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
+    syllabus = (f'<div class="lesson unit-syllabus">'
+                f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</div>'
+                if syllabus_file.exists() else "")
     # The whole page sits in one .course-card: white card on desktop (styles.css), plain page on phones and tablets.
     # Both breadcrumbs are inside the card, as on the course pages.
     content = (
@@ -1078,6 +1094,7 @@ def unit_page(key, topic, lessons, preview):
         f'<aside class="lesson-side"><div class="unit-box">'
         f'<h2 class="unit-box-title">Lessons in this unit</h2>'
         f'<ol class="unit-list">{links}</ol></div></aside>'
+        f'{syllabus}'
         f'</div>'
         f'<p class="breadcrumb breadcrumb--bottom lesson-crumb">{crumb}</p>'
         f'</div>'
