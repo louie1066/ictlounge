@@ -1950,13 +1950,15 @@ html.js .print-btn {
    On a phone the picture is wider than the screen, so its small text is readable; scroll sideways or pinch to zoom. */
 html.js .step-figure img,
 html.js .hero-figure img,
-html.js .lesson-figure img {
+html.js .lesson-figure img,
+html.js .unit-hero img {
   cursor: zoom-in;
 }
 
 html.js .step-figure img:focus-visible,
 html.js .hero-figure img:focus-visible,
-html.js .lesson-figure img:focus-visible {
+html.js .lesson-figure img:focus-visible,
+html.js .unit-hero img:focus-visible {
   outline: 3px solid var(--accent-yellow);
   outline-offset: 3px;
 }
@@ -3017,3 +3019,72 @@ main ul:not([class]) > li + li {
 /* v300: a short, wide picture (class lesson-figure--natural) keeps its own shape instead of the 4:3 box, so a dialog box
    is not padded with white above and below (Stage 2: Design, the two validation messages). */
 .figure-group > .lesson-figure.lesson-figure--natural img { aspect-ratio: auto; }
+
+/* Syllabus extract opened in the picture viewer: a tall page, so it fits the screen width and the viewer scrolls down. */
+.image-viewer.viewer-tall .image-viewer-img {
+  width: min(100%, 900px);
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  align-self: flex-start; /* keep the page's own proportions instead of stretching to the screen height */
+}
+.image-viewer.viewer-tall .image-viewer-hint {
+  display: none;
+}
+
+/* Larger arrow in the "back to all units" links */
+.unit-back-arrow { font-size: 2em; font-weight: 400; line-height: 1; vertical-align: -0.1em; margin-right: 2px; text-decoration: none; display: inline-block; }
+
+/* Unit overview pages: lessons as button rows, and previous / next unit buttons */
+.unit-layout .unit-list li { border-top: 0; padding: 0; margin: 0 0 8px; }
+.unit-layout .unit-list a {
+  display: block;
+  position: relative;
+  padding: 10px 34px 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  text-align: left;
+  text-decoration: none;
+  font-weight: 600;
+}
+.unit-layout .unit-list a::after { content: "\203A"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.4em; line-height: 1; }
+.unit-layout .unit-list a:hover,
+.unit-layout .unit-list a:focus-visible { background: var(--current-row); text-decoration: underline; }
+.unit-layout .unit-back { border-top: 0; padding: 4px 0 0; }
+.unit-layout .unit-box .unit-back a {
+  display: block;
+  padding: 10px 14px;
+  border: 2px solid var(--link);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.unit-layout .unit-box .unit-back a:hover,
+.unit-layout .unit-box .unit-back a:focus-visible { background: var(--current-row); }
+.unit-pager {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+.unit-pager a {
+  flex: 1;
+  display: block;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  text-decoration: none;
+}
+.unit-pager a:hover,
+.unit-pager a:focus-visible { background: var(--current-row); }
+.unit-pager-label { display: block; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
+.unit-pager-title { display: block; font-size: 1.15rem; font-weight: 700; color: var(--link); }
+.unit-pager-next { text-align: right; }
+.unit-pager .unit-back-arrow { color: var(--link); }
+@media (min-width: 700px) {
+  .unit-pager { flex-direction: row; }
+  .unit-pager-next:only-child { margin-left: auto; max-width: 50%; }
+  .unit-pager-prev:only-child { max-width: 50%; }
+}

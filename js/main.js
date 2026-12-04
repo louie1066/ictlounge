@@ -356,8 +356,10 @@
 //     full-screen viewer. On a phone the picture fits the screen (v296); pinch to zoom in to read small text in a diagram.
 //     Tap the picture area, press Escape or use the Close button to go back.
 (function () {
-  var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img");
-  if (!pictures.length) return;
+  var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img, .unit-hero img");
+  // Unit overview pages: the "View the syllabus extract" link opens its image in the same viewer (the plain link still works without JavaScript).
+  var extracts = document.querySelectorAll("a.syl-extract");
+  if (!pictures.length && !extracts.length) return;
 
   var viewer = document.createElement("div");
   viewer.className = "image-viewer";
@@ -390,8 +392,9 @@
 
   function open(img) {
     opener = img;
-    big.src = img.currentSrc || img.src;
-    big.alt = img.alt;
+    viewer.classList.toggle("viewer-tall", img.tagName === "A"); // syllabus extracts are tall pages: fit the width and scroll down
+    big.src = img.currentSrc || img.src || img.href;
+    big.alt = img.alt || img.getAttribute("data-alt") || "";
     viewer.hidden = false;
     document.documentElement.classList.add("viewer-open");
     scroller.scrollLeft = 0;
@@ -429,6 +432,13 @@
         event.preventDefault();
         open(img);
       }
+    });
+  });
+
+  Array.prototype.forEach.call(extracts, function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      open(link);
     });
   });
 

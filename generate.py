@@ -1046,6 +1046,19 @@ def unit_has_overview(unit):
     return (UNIT_DIR / f"{unit}.html").exists()
 
 
+def unit_neighbours(key, unit, lessons, preview):
+    """Previous and next unit (slug, title) in menu order, counting only units that get an overview page."""
+    order = []
+    for _, topics in MENU.get(key, []):
+        for topic in topics:
+            u = slug(topic)
+            built = [i for i in lessons if i["course_key"] == key and i["unit"] == u and lesson_link(i, preview)]
+            if built and unit_has_overview(u):
+                order.append((u, built[0]["unit_title"]))
+    pos = [u for u, _ in order].index(unit)
+    return (order[pos - 1] if pos > 0 else None), (order[pos + 1] if pos + 1 < len(order) else None)
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
@@ -1079,6 +1092,17 @@ def unit_page(key, topic, lessons, preview):
                 f'width="200" height="200"></div>')
     # Syllabus requirements for the unit (content/units/<unit>-syllabus.html), shown under a dividing line
     # below the text and picture. Its h2 carries the line (.lesson h2 in styles.css).
+    prev_unit, next_unit = unit_neighbours(key, unit, lessons, preview)
+    pager = ""
+    if prev_unit or next_unit:
+        pager = ('<nav class="unit-pager" aria-label="Previous and next unit">'
+                 + (f'<a class="unit-pager-prev" href="{prev_unit[0]}.html"><span class="unit-pager-label">'
+                    f'<span class="unit-back-arrow" aria-hidden="true">&larr;</span> Previous unit</span>'
+                    f'<span class="unit-pager-title">{esc(prev_unit[1])}</span></a>' if prev_unit else "")
+                 + (f'<a class="unit-pager-next" href="{next_unit[0]}.html"><span class="unit-pager-label">'
+                    f'Next unit <span class="unit-back-arrow" aria-hidden="true">&rarr;</span></span>'
+                    f'<span class="unit-pager-title">{esc(next_unit[1])}</span></a>' if next_unit else "")
+                 + '</nav>')
     syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
     syllabus = (f'<div class="lesson unit-syllabus">'
                 f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</div>'
@@ -1094,9 +1118,10 @@ def unit_page(key, topic, lessons, preview):
         f'<aside class="lesson-side"><div class="unit-box">'
         f'<h2 class="unit-box-title">Lessons in this unit</h2>'
         f'<ol class="unit-list">{links}</ol>'
-        f'<p class="unit-back"><a href="index.html">&larr; All {esc(name)} units</a></p></div></aside>'
+        f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p></div></aside>'
         f'{syllabus}'
-        f'<p class="unit-back unit-back--end"><a href="index.html">&larr; Back to all {esc(name)} units</a></p>'
+        f'{pager}'
+        f'<p class="unit-back unit-back--end"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> Back to all {esc(name)} units</a></p>'
         f'</div>'
         f'<p class="breadcrumb breadcrumb--bottom lesson-crumb">{crumb}</p>'
         f'</div>'
