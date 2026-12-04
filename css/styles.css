@@ -3144,3 +3144,41 @@ main ul:not([class]) > li + li {
 .lesson-layout:not(.unit-layout) .unit-box .unit-list a,
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
+
+/* Option E: numbered lesson rows. The number badge is the lesson's place in the unit. Rows are white with a hairline border;
+   hover turns the border and badge orange; the current lesson has a navy (teal in dark mode) badge and border. */
+.unit-box .unit-list a,
+.unit-box .unit-list .unit-current,
+.unit-box .unit-list .unit-todo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+}
+.unit-box .unit-list a::after { content: none; }
+.unit-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--current-row);
+  color: var(--accent-cyan);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.unit-box .unit-list a:hover,
+.unit-box .unit-list a:focus-visible { background: var(--surface); border-color: #EF5D15; }
+.unit-box .unit-list a:hover .unit-num,
+.unit-box .unit-list a:focus-visible .unit-num { background: #FFA66B; color: #0f172a; }
+:root[data-theme="light"] .unit-box .unit-list a:hover .unit-num,
+:root[data-theme="light"] .unit-box .unit-list a:focus-visible .unit-num { background: #B84A00; color: #ffffff; }
+.unit-box .unit-list .unit-current { background: var(--current-row); border: 1px solid var(--accent-cyan); }
+.unit-box .unit-list .unit-current .unit-num { background: var(--accent-cyan); color: var(--bg); }
+.unit-box .unit-list .unit-todo { border: 1px dashed var(--text-muted); }
+.unit-box .unit-list .unit-todo .unit-num { background: transparent; border: 1px dashed var(--text-muted); color: var(--text-muted); line-height: 22px; }
+.lesson-layout:not(.unit-layout) .unit-box .unit-list a,
+.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
+.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }

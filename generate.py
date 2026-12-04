@@ -1078,7 +1078,12 @@ def unit_page(key, topic, lessons, preview):
     unit_short = built[0].get("unit_short", unit_title)
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{crumb_text(name, course_short)}</a> / '
              f'<span aria-current="page">{crumb_text(unit_title, unit_short)}</span>')
-    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    # Each lesson keeps its place number in the unit (counting lessons not built yet), the same number as on the lesson pages.
+    unit_all = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
+    def place(i):
+        return next((n for n, x in enumerate(unit_all, 1) if x["id"] == i["id"]), 0)
+    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
+                    f'<span class="unit-title">{esc(i["title"])}</span></a></li>' for i in built)
     # Layout: text | unit picture | lessons box. On desktop the picture sits to the right of the text; on phones it
     # fills the width under the text (see the unit overview block in styles.css). The drawn overview picture and its
     # alt text come from content/units/images.json; a unit without one falls back to its small pixel icon.
@@ -1440,15 +1445,18 @@ def lesson_content(lesson, lessons, preview=False):
         objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
     body = wrap_cards("".join(parts))
     unit_items = []
+    place_no = 0
     for item in lessons:
         if item["unit"] != lesson["unit"] or item.get("hidden"):
             continue  # "hidden" lessons are left out of every menu (their pages still build)
+        place_no += 1
+        num = f'<span class="unit-num" aria-hidden="true">{place_no}</span><span class="unit-title">{esc(item["title"])}</span>'
         if item["id"] == lesson["id"]:
-            unit_items.append(f'<li><span class="unit-current" aria-current="page">{esc(item["title"])}</span></li>')
+            unit_items.append(f'<li><span class="unit-current" aria-current="page">{num}</span></li>')
         elif item["migrated"] and (preview or item.get("status") == "published"):
-            unit_items.append(f'<li><a href="{esc(item["id"])}.html">{esc(item["title"])}</a></li>')
+            unit_items.append(f'<li><a href="{esc(item["id"])}.html">{num}</a></li>')
         else:
-            unit_items.append(f'<li><span class="unit-todo">{esc(item["title"])}</span></li>')
+            unit_items.append(f'<li><span class="unit-todo">{num}</span></li>')
     # Breadcrumb: Home / course / unit / lesson. The course and unit link to their sections on the
     # course page; the lesson is the current page, so it is not a link. On desktop the full names are
     # shown; on phones (see .lesson-crumb in styles.css) the short names are shown so the line fits.
