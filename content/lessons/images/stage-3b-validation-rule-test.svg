@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>Three tests of a gender validation rule that accepts only F or M</title>
+
+  <!-- Rule box -->
+  <rect x="20" y="24" width="360" height="56" rx="8" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <text x="200" y="49" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Validation rule: Gender</text>
+  <text x="200" y="71" text-anchor="middle" font-size="17" fill="#1f2937">Accept only "F" or "M"</text>
+
+  <!-- Test table: header row -->
+  <rect x="20" y="96" width="360" height="36" fill="#1d5f8a"/>
+  <text x="36" y="120" font-size="17" font-weight="bold" fill="#ffffff">Test data</text>
+  <text x="156" y="120" font-size="17" font-weight="bold" fill="#ffffff">Expected</text>
+  <text x="286" y="120" font-size="17" font-weight="bold" fill="#ffffff">Result</text>
+
+  <!-- Test table: rows -->
+  <rect x="20" y="132" width="360" height="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="20" y="168" width="360" height="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="20" y="204" width="360" height="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="140" y1="96" x2="140" y2="240" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="270" y1="96" x2="270" y2="240" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="155" font-size="17" fill="#1f2937">"F"</text>
+  <text x="156" y="155" font-size="17" fill="#1f2937">Accepted</text>
+  <text x="286" y="155" font-size="17" font-weight="bold" fill="#15803d">Pass</text>
+
+  <text x="36" y="191" font-size="17" fill="#1f2937">"M"</text>
+  <text x="156" y="191" font-size="17" fill="#1f2937">Accepted</text>
+  <text x="286" y="191" font-size="17" font-weight="bold" fill="#15803d">Pass</text>
+
+  <text x="36" y="227" font-size="17" font-weight="bold" fill="#dc2626">"G"</text>
+  <text x="156" y="227" font-size="17" fill="#1f2937">Rejected</text>
+  <text x="286" y="227" font-size="17" font-weight="bold" fill="#15803d">Pass</text>
+</svg>
