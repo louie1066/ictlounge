@@ -3105,3 +3105,42 @@ main ul:not([class]) > li + li {
 .lesson-layout:not(.unit-layout) .unit-box .unit-list a,
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo { padding-top: 6px; padding-bottom: 6px; }
 .lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 5px; padding-bottom: 5px; }
+
+/* Option A: lesson and unit link rows are white (the card colour) with a coloured bar on the left.
+   The bar is navy (teal in dark mode) at rest and orange on hover and for the current lesson. */
+.unit-box .unit-list a,
+.unit-box .unit-list .unit-current,
+.unit-box .unit-list .unit-todo,
+.quick-links li > a,
+.quick-links li > a[aria-current="page"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent-cyan);
+  padding: 10px 34px 10px 10px;
+  font-weight: 600;
+}
+.quick-links li > a,
+.quick-links li > a[aria-current="page"] { padding: 6px 10px; }
+.unit-box .unit-list a:hover,
+.unit-box .unit-list a:focus-visible,
+.quick-links li > a:hover,
+.quick-links li > a:focus-visible {
+  background: var(--current-row);
+  border-left-color: #EF5D15;
+}
+.unit-box .unit-list .unit-current,
+.quick-links li > a[aria-current="page"] {
+  background: var(--current-row);
+  border-left-color: #EF5D15;
+  color: var(--title);
+  font-weight: 700;
+}
+.unit-box .unit-list .unit-todo {
+  background: transparent;
+  border-left: 5px dashed var(--text-muted);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.lesson-layout:not(.unit-layout) .unit-box .unit-list a,
+.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-todo,
+.lesson-layout:not(.unit-layout) .unit-box .unit-list .unit-current { padding-top: 6px; padding-bottom: 6px; }
