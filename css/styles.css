@@ -2969,3 +2969,21 @@ main:has(> .course-card:last-child > .breadcrumb--bottom:last-child) { padding-b
 main ul:not([class]) > li + li {
   margin-top: 5px;
 }
+
+/* v297: lesson table with a picture in each row (class lesson-table--pics, for example Examples of
+   microprocessor-controlled / Smart devices). Desktop and tablet: a narrow name column, the text, and a picture
+   column about a quarter wide. Phones (under 768px): each row stacks as name, text, picture. */
+.lesson-table--pics { table-layout: fixed; }
+.lesson-table--pics td:first-child { width: 18%; }
+.lesson-table--pics td:last-child { width: 26%; }
+.lesson-table--pics .figure-group { margin: 0; }
+@media (max-width: 767px) {
+  .lesson-table--pics, .lesson-table--pics tbody, .lesson-table--pics tr, .lesson-table--pics td { display: block; width: 100%; }
+  .lesson-table--pics tr { border: 1px solid var(--border); margin-bottom: 12px; }
+  .lesson-table--pics td { border: 0; }
+  .lesson-table--pics td:first-child, .lesson-table--pics td:last-child { width: 100%; }
+}
+
+/* v298: a second picture beside the same section (class lesson-figure--below) goes under the first picture in the
+   right-hand column instead of beside it, so the text keeps its two-thirds width (Effects of ICT on Transport). */
+.figure-group:has(> .lesson-figure--below) { clear: right; }
