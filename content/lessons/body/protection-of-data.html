@@ -12,7 +12,7 @@
 <p>Biometric scans use body parts to verify that a person has the right to access data:</p>
 <p>Proving that a person has the right of access is known as ‘authentication’.</p>
 <p>Examples of biometrics:</p>
-<ul><li><strong>Fingerprints</strong> - these are impressions embedded at the end of human fingers and thumbs.</li><li><strong>Eye recognition</strong> - eye scans analyse the iris which is the coloured ring that surrounds the pupil. They can also scan and analyse the retina which is the pattern at the back of the eye.</li><li><strong>Face recognition</strong> - this is where the shapes of individuals’ faces are analysed.</li></ul>
+<ul><li><strong>Fingerprints</strong> - these are impressions embedded at the end of human fingers and thumbs.</li><li><strong>Eye recognition</strong> - eye scans analyse the iris, which is the coloured ring that surrounds the pupil. They can also scan and analyse the retina, which is the pattern at the back of the eye.</li><li><strong>Face recognition</strong> - this is where the shapes of individuals’ faces are analysed.</li></ul>
 <h3 class="section-divider">An example of using biometrics to protect data</h3>
 <p>To access data stored in a computer system, a user needs to prove they are authorised:</p>
 <ul><li>Biometric security protecting the system authorises users by scanning their thumbprint.</li><li>If their thumbprint matched the authorised thumbprint, the user would be given access.</li><li>If the thumbprint did not match, they would be denied access.</li></ul>
@@ -21,21 +21,24 @@
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s05-1.jpg"/><figcaption>A biometric is a body part that can be used to identify a person uniquely.</figcaption></figure>
 <h3 class="section-divider">Advantages of using biometric authentication</h3>
 <p>Advantages of using biometric authentication methods (body parts) instead of traditional user-ids and passwords:</p>
-<ul><li>Passwords can be forgotten. You cannot forget your eyes or fingers.</li><li>It is not possible to forge body parts as everyone has slightly different eyes, faces and fingerprints.</li><li>It is also possible to write a password down and leave it somewhere for someone to find and use. This cannot happen with body parts as they are with you always.</li></ul>
+<ul><li>Passwords can be forgotten. You cannot forget your eyes or fingers.</li><li>It is very difficult to forge body parts as everyone has slightly different eyes, faces and fingerprints.</li><li>It is also possible to write a password down and leave it somewhere for someone to find and use. This cannot happen with body parts as they are with you always.</li></ul>
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s06-1.jpg"/><figcaption>Most smartphones use fingerprints to authenticate the identity of the user.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s04-1.jpg"/><figcaption>Biometrics use your body parts as a password.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s07-1.jpg"/><figcaption>Digital certificates prove that emails are from trusted sources.</figcaption></figure>
 <h2>2. Digital certificates</h2>
 <p>A digital certificate can be attached to emails and other electronic documents to prove they are authentic.</p>
+<p>The purpose of a digital certificate is to prove who the owner is, so that other people can trust them. A trusted organisation called a certificate authority (CA) issues the certificate.</p>
 <p>A digital certificate consists of the following:</p>
-<ul><li>Name (or company name) of the sender.</li><li>A serial number.</li><li>Certificate issue and expiry dates.</li></ul>
+<ul><li>Name (or company name) of the sender.</li><li>A serial number.</li><li>Certificate issue and expiry dates.</li><li>The public key of the owner, which other people use to send the owner encrypted data.</li><li>The name of the certificate authority.</li><li>The digital signature of the certificate authority, which shows that the certificate is genuine.</li></ul>
 <p>When the recipient of the email opens it, they can view the digital certificate to make sure that it has come from a trusted source.</p>
+<figure class="lesson-figure is-wide"><img alt="Diagram of a digital certificate. It lists the name of the owner, a serial number, the issue and expiry dates, a public key, the certificate authority that issued it, and the digital signature of that authority." loading="lazy" src="{{root}}images/lessons/digital-certificate-contents.svg"/></figure>
 <figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s07-1.jpg"/><figcaption>Digital certificates prove that emails are from trusted sources.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s08-1.jpg"/><figcaption>Websites secured with SSL encrypt data that is sent between the user’s computer and the website.</figcaption></figure>
 <h2>3. Secure Socket Layer (SSL)</h2>
 <p>SSL is used on websites where we enter bank or credit card details in order to make online purchases or enter passwords:</p>
 <p>Buying products over the internet is known as e-commerce. Examples of e-commerce websites include Amazon and eBay.</p>
 <p>SSL encrypts the connection between your computer and the website, and ensures all transactions are encrypted and secure:</p>
+<p>Modern websites use a newer, more secure version of SSL called TLS (Transport Layer Security). The name SSL is still widely used for both.</p>
 <p>This stops your bank/credit card details being used by hackers if they manage to steal this information.</p>
 <h3 class="section-divider">How can you tell if a website uses SSL?</h3>
 <p>You can tell if a website is protected by SSL by looking at its URL (web address).</p>
@@ -52,6 +55,7 @@
 <p>Encryption doesn’t stop hackers from stealing our personal data, but it does stop them from being able to read and use it.</p>
 <p>You should encrypt the following data:</p>
 <ul><li>Files containing bank or credit card data.</li><li>When sending online payments.</li><li>Confidential data (e.g. medical records).</li><li>Emails or messages you wish to remain private.</li><li>Social security numbers.</li><li>Files that contain your passwords.</li></ul>
+<p>Encryption can protect data in several places:</p><ul><li><strong>Hard discs</strong> - if a laptop is lost or stolen, nobody can read the files on its encrypted hard disc.</li><li><strong>Email</strong> - an encrypted email cannot be read if it is intercepted.</li><li><strong>The cloud</strong> - data stored online is encrypted, so it is unreadable if the cloud account is hacked.</li><li><strong>HTTPS websites</strong> - the data sent between your computer and the website is encrypted.</li></ul>
 <h3 class="section-divider">Why should you encrypt data?</h3>
 <p>Whenever you use a computer that is connected to the internet, you are potentially vulnerable to hackers:</p>
 <p>Hackers try to break into computers to steal personal data that they can use to commit identity fraud or to steal your money.</p>
@@ -80,7 +84,7 @@
 <ul><li>They can protect our data from hackers and other internet threats.</li></ul>
 <h3 class="section-divider">General uses of a Firewall</h3>
 <p>Firewalls can carry out these functions:</p>
-<ul><li>They can be programmed to prevent access to websites that are known to be security risks:<ul><li>File sharing sites, illegal streaming sites etc.</li></ul></li><li>Firewalls can be configured to prevent the use of prohibited key words in web searches:<ul><li>For example - a school may block the search terms ‘games’ or ‘music’ etc.</li></ul></li><li>Firewalls can prevent malware from being downloaded.</li><li>They can also prevent hackers from accessing your system.</li></ul>
+<ul><li>They can be programmed to prevent access to websites that are known to be security risks:<ul><li>File sharing sites, illegal streaming sites etc.</li></ul></li><li>Firewalls can be configured to prevent the use of prohibited key words in web searches:<ul><li>For example - a school may block the search terms ‘games’ or ‘music’ etc.</li></ul></li><li>They can block suspicious data from the internet, which helps to stop malware being downloaded.</li><li>They can also prevent hackers from accessing your system.</li></ul>
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s18-1.jpg"/><figcaption>Firewalls can block anything that is deemed a potential risk to the computer.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s17-1.jpg"/><figcaption>A firewall protects your device from potential threats on the internet.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s19-1.jpg"/><figcaption>Two-factor authentication protects your data with a 2nd layer of security.</figcaption></figure>
@@ -106,7 +110,7 @@
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s21-1.jpg"/><figcaption>Physical tokens provide a secret passcode to give an extra layer of system security.</figcaption></figure>
 <h3 class="section-divider">Two-Factor Authentication (digital tokens)</h3>
 <p>Electronic tokens serve the same purpose as physical tokens:</p>
-<ul><li>They provide a secret code as part of two-factor authentication in networks or systems such as banks or ecommerce websites.</li><li>The code is used alongside another form of authorisation such as a biometric or password to give an extra layer of security.</li><li>Codes generated by electronic tokens are sent to your mobile phone rather than onto a separate physical device.</li></ul>
+<ul><li>They provide a secret code as part of two-factor authentication in networks or systems such as banks or e-commerce websites.</li><li>The code is used alongside another form of authorisation such as a biometric or password to give an extra layer of security.</li><li>Codes generated by electronic tokens are sent to your mobile phone rather than onto a separate physical device.</li></ul>
 <figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s22-1.jpg"/><figcaption>Google Authenticator is an example of an Electronic Token.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s19-1.jpg"/><figcaption>Two-factor authentication protects your data with a 2nd layer of security.</figcaption></figure>
 <figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s23-1.jpg"/><figcaption>A valid username and password is required to log onto a computer.</figcaption></figure>
@@ -115,4 +119,5 @@
 <ul><li>User id - identifies which part of the network and which resources the user has permission to access.</li><li>Password - proves that the user has the right to access the computer.</li></ul>
 <p>A password is kind of like having the correct key to open a locked door:</p>
 <p>If a person doesn’t have a valid password, they won’t be able to log onto a computer.</p>
+<p>User ids and passwords make data more secure when they are used well:</p><ul><li>Each user has their own user id, so the system knows who is using it and what they are allowed to see.</li><li>Use a strong password, with letters, numbers and symbols, and keep it secret.</li><li>Change your password regularly and use a different password for each account.</li><li>If data is protected by a password, a hacker cannot read it without guessing the password.</li></ul>
 <figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u8p5-s23-1.jpg"/><figcaption>A valid username and password is required to log onto a computer.</figcaption></figure>

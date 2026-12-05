@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A digital certificate showing the owner name, serial number, issue and expiry dates, public key, certificate authority and its digital signature.</title>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <rect x="8" y="10" width="384" height="280" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="9.25" y="11.25" width="381.5" height="38" rx="7" fill="#EF5D15"/>
+  <text x="200" y="37" text-anchor="middle" font-size="19" font-weight="bold" fill="#111111">Digital certificate</text>
+  <rect x="9.25" y="62" width="381.5" height="36" fill="#dfe7ef"/>
+  <rect x="9.25" y="134" width="381.5" height="36" fill="#dfe7ef"/>
+  <rect x="9.25" y="206" width="381.5" height="36" fill="#dfe7ef"/>
+  <text x="24" y="86" font-size="17" fill="#1f2937">Name of the owner</text>
+  <text x="24" y="122" font-size="17" fill="#1f2937">Serial number</text>
+  <text x="24" y="158" font-size="17" fill="#1f2937">Issue and expiry dates</text>
+  <text x="24" y="194" font-size="17" fill="#1f2937">Public key</text>
+  <text x="24" y="230" font-size="17" fill="#1f2937">Issued by (the CA)</text>
+  <text x="24" y="266" font-size="17" fill="#1f2937">Digital signature of the CA</text>
+</svg>
