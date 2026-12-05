@@ -3253,3 +3253,49 @@ main ul:not([class]) > li + li {
   .lesson-foot .unit-pager { margin-top: 0; }
 }
 .unit-more-btn { display: none; } /* phones and tablets: every lesson shows, so the button stays hidden */
+
+/* v304 (2026-12-05): desktop only. Links keep one weight and one border width in every state, so nothing moves on
+   hover or when a row is current (only colour changes). Rows are condensed further, and the show-more button is solid. */
+@media (min-width: 1024px) {
+  .unit-box .unit-list a,
+  .unit-box .unit-list a:hover,
+  .unit-box .unit-list a:focus-visible,
+  .unit-box .unit-list .unit-current,
+  .unit-box .unit-list .unit-todo,
+  .quick-links li > a,
+  .quick-links li > a:hover,
+  .quick-links li > a:focus-visible,
+  .quick-links li > a[aria-current="page"] {
+    font-weight: 600;
+    border-width: 1px;
+    border-left-width: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .quick-links { font-size: 0.75rem; }
+  .quick-links li > a,
+  .quick-links li > a[aria-current="page"] { padding: 2px 6px; line-height: 1.2; }
+  .quick-links li,
+  .quick-links li:hover,
+  .quick-links li:has(> a[aria-current="page"]) { margin: 0 0 2px; }
+  .unit-box .unit-list a,
+  .unit-box .unit-list .unit-current,
+  .unit-box .unit-list .unit-todo { padding: 3px 6px; font-size: 0.75rem; line-height: 1.2; gap: 5px; }
+  .unit-box .unit-num,
+  .unit-box .unit-list .unit-todo .unit-num { width: 18px; height: 18px; font-size: 0.65rem; line-height: 18px; }
+  .unit-box .unit-list li,
+  .unit-box .unit-list li:hover,
+  .unit-box .unit-list li:has(> .unit-current) { margin: 0 0 3px; }
+  .unit-box .unit-back { font-size: 0.75rem; }
+
+  /* Show-more button: solid, so it reads as a control. Dark mode uses the light cyan. */
+  html.js .unit-more-btn {
+    background: #1d5f8a;
+    border-color: #1d5f8a;
+    color: #ffffff;
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+  html.js .unit-more-btn:hover { background: #15496b; border-color: #15496b; color: #ffffff; }
+  :root[data-theme="dark"] html.js .unit-more-btn { background: #7dd3fc; border-color: #7dd3fc; color: #0f172a; }
+  :root[data-theme="dark"] html.js .unit-more-btn:hover { background: #bae6fd; border-color: #bae6fd; color: #0f172a; }
+}
