@@ -372,6 +372,7 @@ function setupSearch(cfg) {
   }
 
   // A short piece of text around the first place a typed word is found: the summary first, then the lesson text.
+  // Returns { text: the snippet, word: the whole word as written on the page, or "" if none was found }.
   function snippetOf(entry, terms) {
     var sources = [entry.summary || "", entry.text || ""];
     for (var s = 0; s < sources.length; s++) {
@@ -379,14 +380,19 @@ function setupSearch(cfg) {
       for (var t = 0; t < terms.length; t++) {
         var at = terms[t].length >= 2 ? low.indexOf(terms[t]) : -1;
         if (at !== -1) {
-          var from = Math.max(0, at - 50);
-          var cut = sources[s].substr(from, 150);
-          return (from > 0 ? "\u2026" : "") + cut + (from + 150 < sources[s].length ? "\u2026" : "");
+          // The whole word around the match, as written, for the link that jumps to it.
+          var start = at, end = at + terms[t].length;
+          while (start > 0 && /[A-Za-z0-9]/.test(sources[s].charAt(start - 1))) start--;
+          while (end < sources[s].length && /[A-Za-z0-9]/.test(sources[s].charAt(end))) end++;
+          var from = Math.max(0, at - 28);
+          var cut = sources[s].substr(from, 90);
+          return { text: (from > 0 ? "\u2026" : "") + cut + (from + 90 < sources[s].length ? "\u2026" : ""),
+                   word: sources[s].slice(start, end) };
         }
       }
     }
     var summary = entry.summary || "";
-    return summary.length > 150 ? summary.slice(0, 150) + "\u2026" : summary;
+    return { text: summary.length > 90 ? summary.slice(0, 90) + "\u2026" : summary, word: "" };
   }
 
   var MAX_SHOWN = 40;
@@ -435,8 +441,14 @@ function setupSearch(cfg) {
                            entry.course, entry.unit && entry.unit !== entry.title ? entry.unit : ""]
         .filter(Boolean).join(" \u203a ");
       snippet.className = "search-snippet";
-      var text = snippetOf(entry, terms);
+      var found = snippetOf(entry, terms);
+      var text = found.text;
       highlight(snippet, text, terms);
+      // Open the page at the word: a "text fragment" link. Browsers that support it scroll to the word and
+      // highlight it; others open the top of the page as before.
+      if (found.word && entry.type !== "Course") {
+        a.href += "#:~:text=" + encodeURIComponent(found.word);
+      }
 
       a.appendChild(title);
       a.appendChild(document.createElement("br"));

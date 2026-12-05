@@ -42,6 +42,10 @@ ADDED LATER: working site search with filters
 - css/styles.css: styles for .search-snippet, mark, .search-filters-clear and light text on the search panel.
 - templates/layout.html: "Search guides" wording is now "Search lessons".
 
+ADDED LATER: shorter search snippets and jump-to-word links
+- js/search.js: snippetOf() returns a 90 character snippet (was 150) and the whole matched word; result links end with #:~:text=<word> so the browser scrolls to and highlights the word. Remove the line that appends "#:~:text=" to restore plain links.
+- css/styles.css: .search-snippet is limited to two lines.
+
 ADDED LATER: phone header logo lines up with the buttons
 - images/brand/computelounge-icon-transparent.svg: viewBox is now "10 12 44 40" (cropped to the letters and colour bar). Restore with "0 0 64 64".
 - templates/layout.html: the header icon has width="48" height="44" (was 64 x 64).
