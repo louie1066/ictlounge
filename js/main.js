@@ -263,9 +263,8 @@
   //     sliding; this only toggles a class on <html>). Tablet and up use the category row instead.
   var menuBtn = document.getElementById("menuToggle");
   var drawer = document.getElementById("site-drawer");
-  var drawerClose = document.getElementById("drawerClose");
   var drawerOverlay = document.getElementById("drawer-overlay");
-  if (menuBtn && drawer && drawerClose && drawerOverlay) {
+  if (menuBtn && drawer && drawerOverlay) {
     var page = document.documentElement;
 
     var closingTimer = null;
@@ -283,16 +282,13 @@
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       if (open) {
-        drawerClose.focus();
+        menuBtn.focus();
       }
     }
 
+    // The header button is the menu's close button too: it turns into an X while the menu is open.
     menuBtn.addEventListener("click", function () {
-      setDrawer(true);
-    });
-    drawerClose.addEventListener("click", function () {
-      setDrawer(false);
-      menuBtn.focus();
+      setDrawer(!page.classList.contains("drawer-open"));
     });
     drawerOverlay.addEventListener("click", function () {
       setDrawer(false);

@@ -36,6 +36,19 @@ ADDED LATER: phone logo size
 ADDED LATER: home page heading with a space
 - generate.py: the home page heading <h1>ComputeLounge</h1> -> <h1>Compute Lounge</h1>. Restore by setting it back to ComputeLounge.
 
+ADDED LATER: "Unit overview" links in the site map
+- generate.py, sitemap_content(): each unit with an overview page gets a "Unit overview" link first under it, before its lessons. There are 21 such pages, all in IGCSE ICT.
+
+ADDED LATER: breadcrumbs on footer pages and the site map
+- generate.py: new with_breadcrumbs() wraps each footer page (static_pages) and the site map with "Home / page name" above and below the content. Remove the wrapper to restore the old pages.
+
+ADDED LATER: menu under the header, lesson dashes, logo size
+- templates/layout.html: the menu's own top bar (title, search and X) is removed. The header X closes the menu.
+- js/search.js: the menu search setup line is removed (the header search stays).
+- js/main.js: the header button opens and closes the menu; the drawerClose button is gone.
+- css/styles.css: the menu starts at var(--brand-h) under the header (z-index 40, overlay 35); the header stays visible while the menu is open; phone logo icon is 44px (was 56px); .sitemap ul ul ul uses a dash marker for lesson links.
+- The old .drawer-top and .drawer-results rules are no longer used but are still in the stylesheet.
+
 ADDED LATER: site map grouped by section and unit
 - generate.py, sitemap_content(): each course now lists its sections and units in menu order, with each unit's lessons under it. Before this change the course had one flat list of unit overviews and lessons, built from the overviews first and then all lessons of the course. That loop was replaced; the backup folder does not hold this version.
 - css/styles.css: .sitemap a is var(--link) (was the burnt orange accent).

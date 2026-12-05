@@ -355,5 +355,3 @@ function setupSearch(cfg) {
 
 setupSearch({ toggle: "searchToggle", panel: "site-search", input: "site-search-input",
   list: "site-search-results", status: "site-search-status", box: "site-search-box", scope: ".site-header" });
-setupSearch({ toggle: "menuSearchToggle", panel: "menu-search-panel", input: "menu-search-input",
-  list: "menu-search-results", status: "menu-search-status", box: "menu-search-box", scope: ".drawer", inDrawer: true });

@@ -1413,11 +1413,18 @@ def home_content(lessons=()):
     )
 
 
+def with_breadcrumbs(title, body):
+    """Home / page name above and below a footer page, in the same style as the course pages."""
+    crumb = f'<a href="index.html">Home</a> / <span aria-current="page">{esc(title)}</span>'
+    return (f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{body}\n'
+            f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
 def static_pages():
     """Yield (slug, title, description, content) for each page listed in PAGES."""
     for slug, title, description in PAGES:
         text = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
-        yield slug, title, description, text.replace("{{email}}", esc(CONTACT_EMAIL))
+        yield slug, title, description, with_breadcrumbs(title, text.replace("{{email}}", esc(CONTACT_EMAIL)))
 
 
 def sitemap_content(guides, lessons=(), preview=False):
@@ -1434,11 +1441,11 @@ def sitemap_content(guides, lessons=(), preview=False):
             units = []
             for topic in topics:
                 unit = unit_slug(topic)
-                if unit_page(key, topic, lessons, preview) is not None:
-                    unit_href = f"{key}/{unit}.html"
-                else:
-                    unit_href = f"{key}/index.html#{unit}"
-                lesson_items = "".join(
+                has_overview = unit_page(key, topic, lessons, preview) is not None
+                unit_href = f"{key}/{unit}.html" if has_overview else f"{key}/index.html#{unit}"
+                # The unit overview page is listed first under its unit, as on the course page.
+                overview_item = f'<li><a href="{unit_href}">Unit overview</a></li>' if has_overview else ""
+                lesson_items = overview_item + "".join(
                     f'<li><a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
                     for item in lessons
                     if item["course_key"] == key and item["unit"] == unit and lesson_link(item, preview)
@@ -1448,14 +1455,14 @@ def sitemap_content(guides, lessons=(), preview=False):
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
-    return (
+    return with_breadcrumbs("Site map", (
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
         '<h2 class="section-title">Pages</h2>'
         '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
         '<h2 class="section-title">Courses and lessons</h2>'
         f'<ul class="sitemap">{"".join(sections)}</ul>'
-    )
+    ))
 
 
 # ---------- Index and sitemap ----------
