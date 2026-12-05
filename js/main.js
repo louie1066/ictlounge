@@ -760,19 +760,13 @@ document.addEventListener("click", function (event) {
     window.addEventListener("resize", updateLead);
   }
 
+  // Key words box: remember whether the visitor has it open, for the other lessons in this visit
+  // (sessionStorage: kept until the browser tab is closed). The box itself is applied by a small script
+  // right after it in the page, so it is already in the right state when drawn.
   var box = head.querySelector("details.keywords");
   if (box) {
-    var touched = false;   // once the visitor opens or closes it, leave it as they set it
-    var list = box.querySelector("p");
-    box.querySelector("summary").addEventListener("click", function () { touched = true; });
-    var updateKeywords = function () {
-      if (touched) return;
-      box.open = true;   // measure with the list showing
-      var lineHeight = parseFloat(window.getComputedStyle(list).lineHeight) || 24;
-      box.open = Math.round(list.getBoundingClientRect().height / lineHeight) <= 3;
-    };
-    updateKeywords();
-    window.addEventListener("load", updateKeywords);
-    window.addEventListener("resize", updateKeywords);
+    box.addEventListener("toggle", function () {
+      try { sessionStorage.setItem("keywordsOpen", box.open ? "1" : "0"); } catch (e) { /* storage not available */ }
+    });
   }
 })();

@@ -1746,11 +1746,14 @@ def lesson_content(lesson, lessons, preview=False):
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
     if lesson.get("keywords"):
-        # A collapsible box with a "Key words (n) +" heading line. js/main.js opens it when the list fits in
-        # three lines and leaves it closed when it is longer. The words are in the page either way.
+        # A collapsible box with a "Key words (n) +" heading line. It starts closed on every lesson. If the visitor
+        # has opened it on an earlier lesson in this visit, the small script after it opens it as the page is drawn
+        # (so it does not jump open after load). js/main.js, section 4, saves the choice when it is toggled.
         count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
         keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
-                    f'<p>{esc(lesson["keywords"])}</p></details>')
+                    f'<p>{esc(lesson["keywords"])}</p></details>'
+                    '<script>(function(){try{if(sessionStorage.getItem("keywordsOpen")==="1")'
+                    'document.currentScript.previousElementSibling.open=true}catch(e){}})();</script>')
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'

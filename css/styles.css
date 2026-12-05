@@ -3662,7 +3662,7 @@ html.js .is-clamped {
   min-height: 32px;
   border: 0;
   background: none;
-  color: var(--link);
+  color: var(--text);
   font: inherit;
   font-size: 1.6rem;
   font-weight: 700;
@@ -3682,7 +3682,7 @@ html.js .is-clamped {
 .keywords summary::after {
   content: "+";
   margin-left: auto;
-  color: var(--link);
+  color: var(--text);
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
