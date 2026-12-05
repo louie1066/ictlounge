@@ -3466,3 +3466,19 @@ main ul:not([class]) > li + li {
     color: #ffffff !important;
   }
 }
+
+/* v310 (2026-12-05): phones (under 768px), unit overview pages only. Order: text, unit picture (under the text), lesson links
+   ("In this unit" box), syllabus requirements, then the Previous/Next unit buttons. The page is an article (heading card,
+   syllabus, pager) followed by the side box, so display: contents lets the cards and the side box be ordered as
+   one column. Desktop and tablets keep the existing layout. */
+@media (max-width: 767.98px) {
+  .lesson-layout:has(.unit-syllabus) { display: flex; flex-direction: column; }
+  .lesson-layout:has(.unit-syllabus) > .lesson { display: contents; }
+  .lesson-layout:has(.unit-syllabus) .lesson-head { order: 1; }
+  .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 2; }
+  .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 3; margin-top: 8px; }
+  .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 4; }
+  /* Inside the heading card: breadcrumb, title and lead text first, then the unit picture. */
+  .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
+  .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
+}
