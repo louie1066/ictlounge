@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A connected vehicle sends data to a server. Encrypted data stays private, but hacked data lets someone track the driver.</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Connected vehicle data</text>
+  <rect x="8" y="52" width="74" height="86" rx="8" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <text x="45" y="101" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Car</text>
+  <path d="M 86 95 L 112 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <rect x="116" y="46" width="150" height="98" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="191" y="72" text-anchor="middle" font-size="17" fill="#1f2937">Location</text>
+  <text x="191" y="94" text-anchor="middle" font-size="17" fill="#1f2937">Speed</text>
+  <text x="191" y="116" text-anchor="middle" font-size="17" fill="#1f2937">Journeys</text>
+  <text x="191" y="138" text-anchor="middle" font-size="17" fill="#1f2937">Habits</text>
+  <path d="M 270 95 L 296 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <rect x="300" y="64" width="92" height="62" rx="8" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
+  <text x="346" y="101" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Server</text>
+  <path d="M 20 164 L 380 164" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="10" y="180" width="380" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <text x="200" y="209" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Encrypted: data stays private</text>
+  <rect x="10" y="238" width="380" height="46" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="200" y="267" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Hacked: driver can be tracked</text>
+</svg>
