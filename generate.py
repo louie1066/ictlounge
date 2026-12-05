@@ -571,6 +571,8 @@ CHEVRON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><
 
 # Where each menu topic links. main() fills this in with topic_targets() before any page is written.
 NAV_TARGETS = {}
+# Unit overview page for each topic that has one (and a built lesson). main() fills this in with overview_targets().
+OVERVIEW_TARGETS = {}
 
 
 def slug(text):
@@ -595,9 +597,25 @@ def topic_targets(lessons, preview):
     return targets
 
 
+def overview_targets(lessons, preview):
+    """Map (course key, topic slug) to the unit overview page, for each unit that has an overview page
+    and at least one built lesson."""
+    built = {(i["course_key"], i["unit"]) for i in lessons if lesson_link(i, preview)}
+    return {(key, slug(topic)): f"{key}/{slug(topic)}.html"
+            for key, sections in MENU.items() for _, topics in sections for topic in topics
+            if (key, slug(topic)) in built and unit_has_overview(slug(topic))}
+
+
 def topic_url(root, key, topic):
     """Link for one topic in the header or the phone menu."""
     return root + NAV_TARGETS.get((key, slug(topic)), f"{key}/index.html#{slug(topic)}")
+
+
+def desktop_topic_url(root, key, topic):
+    """Link for one topic in the desktop header panel: the unit overview page when the unit has one,
+    otherwise the same link as topic_url."""
+    target = OVERVIEW_TARGETS.get((key, slug(topic)))
+    return root + target if target else topic_url(root, key, topic)
 
 
 def nav_group(root, key, nav_active):
@@ -609,7 +627,7 @@ def nav_group(root, key, nav_active):
     panel = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
     for heading, topics in MENU.get(key, []):
         panel.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
-        panel += [nav_chip(topic_url(root, key, topic), topic, False) for topic in topics]
+        panel += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-{key}"><span>{esc(name)}</span>{CHEVRON}</button>'
@@ -1556,6 +1574,7 @@ def main():
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
     NAV_TARGETS.update(topic_targets(lessons, preview))
+    OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
 
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)

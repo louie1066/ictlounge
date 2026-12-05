@@ -151,16 +151,16 @@ main li a {
   text-underline-offset: 2px;
 }
 
-/* Mouse-over colour for text links: a deeper orange in the light theme (#B84A00, 5.2:1 on white) and a softer
-   orange in the dark theme (#FFA66B, 7.6:1 on the dark card). Both pass WCAG AA; the old #EF5D15 did not on white. */
+/* Mouse-over colour for text links (body text and breadcrumbs): a deep teal in the light theme (#0f766e, about
+   5.5:1 on white) and a light teal in the dark theme (#5eead4, the focus colour). Both pass WCAG AA. */
 main p a:hover,
 main li a:hover {
-  color: #FFA66B;
+  color: #5eead4;
 }
 
 :root[data-theme="light"] main p a:hover,
 :root[data-theme="light"] main li a:hover {
-  color: #B84A00;
+  color: #0f766e;
 }
 
 :focus-visible {
@@ -3210,6 +3210,9 @@ main ul:not([class]) > li + li {
 @media (min-width: 1024px) {
   /* Course menu card: smaller text and tighter rows */
   .quick-links { font-size: 0.8rem; padding: 0 10px 6px; margin-bottom: 12px; }
+  /* The heading band spans the card's 10px side padding, so it lines up with the link rows (the band's
+     margin was -16px, which matched the old 16px padding and made the band wider than the links). */
+  .quick-links-title { margin: 0 -10px 6px; padding: 10px; }
   .quick-links li,
   .quick-links li:hover,
   .quick-links li:has(> a[aria-current="page"]) { margin: 0 0 3px; }
