@@ -3580,8 +3580,9 @@ main ul:not([class]) > li + li {
 @media (min-width: 768px) {
   .brand-logo--icon { display: none; }
 }
-/* The icon is a square, so it is set to the same height as the header buttons (.icon-btn, 44px). */
+/* The mark's artwork is cropped to its letters and colour bar (viewBox 10 12 44 40), so at 44px high
+   the letters and bar line up with the header buttons (.icon-btn, 44px). Width follows the shape. */
 html.js .brand img.brand-logo--icon {
   height: 44px;
-  width: 44px;
+  width: auto;
 }

@@ -36,6 +36,11 @@ ADDED LATER: phone logo size
 ADDED LATER: home page heading with a space
 - generate.py: the home page heading <h1>ComputeLounge</h1> -> <h1>Compute Lounge</h1>. Restore by setting it back to ComputeLounge.
 
+ADDED LATER: phone header logo lines up with the buttons
+- images/brand/computelounge-icon-transparent.svg: viewBox is now "10 12 44 40" (cropped to the letters and colour bar). Restore with "0 0 64 64".
+- templates/layout.html: the header icon has width="48" height="44" (was 64 x 64).
+- css/styles.css: html.js .brand img.brand-logo--icon is 44px high with width auto (was 44px x 44px).
+
 ADDED LATER: "Unit overview" links in the site map
 - generate.py, sitemap_content(): each unit with an overview page gets a "Unit overview" link first under it, before its lessons. There are 21 such pages, all in IGCSE ICT.
 
