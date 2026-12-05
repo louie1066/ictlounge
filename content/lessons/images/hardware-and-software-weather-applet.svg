@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1000" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>A weather applet showing London at 18 degrees and partly cloudy, with a three-day forecast</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb5"/><stop offset="1" stop-color="#7fb4e6"/></linearGradient>
+<g id="cloud"><circle cx="-22" cy="4" r="22"/><circle cx="6" cy="-8" r="28"/><circle cx="36" cy="6" r="20"/><rect x="-44" y="4" width="100" height="22" rx="11"/></g>
+<g id="sun"><circle r="22" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="5" stroke-linecap="round"><path d="M0-34V-42M0 34V42M-34 0H-42M34 0H42M24-24l6-6M24 24l6 6M-24 24l-6 6M-24-24l-6-6"/></g></g>
+</defs>
+<rect x="10" y="10" width="820" height="980" rx="44" fill="#ffffff" stroke="#c9d3df" stroke-width="4"/>
+<path d="M54 10H786A44 44 0 0 1 830 54V490H10V54A44 44 0 0 1 54 10Z" fill="url(#sky)"/>
+<text x="60" y="95" font-size="44" font-weight="700" fill="#fff">London</text>
+<text x="60" y="260" font-size="150" font-weight="700" fill="#fff">18°</text>
+<text x="60" y="320" font-size="40" fill="#fff">Partly cloudy</text>
+<g transform="translate(590 170) scale(1.3)"><use href="#sun"/></g><g transform="translate(680 255) scale(2.2)" fill="#fff"><use href="#cloud"/></g>
+<g fill="#fff" font-size="32"><text x="60" y="400">Wind 14 km/h</text><text x="60" y="450">Humidity 62%</text></g>
+<g font-size="38" fill="#1d2b3a">
+<text x="60" y="598" font-weight="700">Today</text>
+<g transform="translate(400 585) scale(1.1)"><use href="#sun"/></g>
+<text x="560" y="598" font-weight="700">19°</text><text x="680" y="598" fill="#546274">11°</text>
+<rect x="40" y="660" width="760" height="2" fill="#dde4ec"/>
+<text x="60" y="758" font-weight="700">Tue</text>
+<g transform="translate(400 745) scale(1.1)"><use href="#cloud" fill="#7b8ea3"/></g>
+<text x="560" y="758" font-weight="700">16°</text><text x="680" y="758" fill="#546274">10°</text>
+<rect x="40" y="820" width="760" height="2" fill="#dde4ec"/>
+<text x="60" y="918" font-weight="700">Wed</text>
+<g transform="translate(400 905) scale(1.1)"><use href="#sun"/></g>
+<text x="560" y="918" font-weight="700">20°</text><text x="680" y="918" fill="#546274">12°</text>
+</g>
+</svg>
