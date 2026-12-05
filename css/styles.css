@@ -1437,7 +1437,7 @@ html.js .print-btn {
 
   html.js .brand img {
     width: auto;
-    height: 32px;
+    height: 42px;
   }
 
   html.js .brand-name {
@@ -2230,7 +2230,7 @@ html.viewer-open {
 
 /* Very narrow phones (under 360px): a smaller logo so the menu, search and theme buttons still fit. */
 @media (max-width: 359.98px) {
-  .brand img { height: 30px; }
+  .brand img { height: 42px; }
 }
 
 /* Footer text on the dark slate footer (light theme). */
@@ -3558,4 +3558,17 @@ main ul:not([class]) > li + li {
   margin: 0 0 12px;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+/* Header logo: the CL icon on phones (under 768px), the full logo from tablet width up. */
+@media (max-width: 767.98px) {
+  .brand-logo--full { display: none; }
+}
+@media (min-width: 768px) {
+  .brand-logo--icon { display: none; }
+}
+/* The icon is a square, so it is set to the same height as the header tools. */
+html.js .brand img.brand-logo--icon {
+  height: 44px;
+  width: 44px;
 }
