@@ -30,7 +30,7 @@
     }
 
     var data = new FormData(form);
-    var subject = "[ComputeLounge] " + data.get("topic");
+    var subject = "[Compute Lounge] " + data.get("topic");
     var body =
       "Name: " + (data.get("name") || "not given") + "\n" +
       "Reply to: " + data.get("email") + "\n\n" +

@@ -33,6 +33,20 @@ ADDED LATER: phone logo size
 - css/styles.css: phones under 360px, "html.js .brand img" 32px -> 42px; the later "@media (max-width: 359.98px) .brand img" rule 30px -> 42px (it has lower priority, so it does not apply; kept for consistency).
 - Restore: set both back to 32px and 30px.
 
+ADDED LATER: home page heading with a space
+- generate.py: the home page heading <h1>ComputeLounge</h1> -> <h1>Compute Lounge</h1>. Restore by setting it back to ComputeLounge.
+
+ADDED LATER: site map grouped by section and unit
+- generate.py, sitemap_content(): each course now lists its sections and units in menu order, with each unit's lessons under it. Before this change the course had one flat list of unit overviews and lessons, built from the overviews first and then all lessons of the course. That loop was replaced; the backup folder does not hold this version.
+- css/styles.css: .sitemap a is var(--link) (was the burnt orange accent).
+
+ADDED LATER: "Compute Lounge" with a space everywhere shown on the site
+- Every "ComputeLounge" name in generate.py, templates/layout.html, js/contact.js, css/styles.css, pages/*.html and the logo SVG titles is now "Compute Lounge". File names and the computelounge.com domain are unchanged. Restore by replacing "Compute Lounge" with "ComputeLounge" in those files.
+
+ADDED LATER: transparent CL icon in the phone header, and a bigger phone logo
+- templates/layout.html: the header icon points to images/brand/computelounge-icon-transparent.svg (no slate box). The favicon still uses computelounge-icon.svg.
+- css/styles.css: html.js .brand img.brand-logo--icon is 56px (was 44px). Restore by setting it back to 44px.
+
 ADDED LATER: CL icon in the header on phones
 - templates/layout.html: the header now has two logo images, class brand-logo--full (the full logo) and brand-logo--icon (the CL icon). Both link to the home page.
 - css/styles.css: at the end of the file, a block shows the icon under 768px and the full logo from 768px up, and sets the icon to 44px.

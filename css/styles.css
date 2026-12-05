@@ -45,7 +45,7 @@
   --current-row: #2b3a4f; /* v292: current lesson and current unit rows, and row hover: the card header bar colour (dark mode) */
 }
 
-/* Light theme: the colours of the original ComputeLounge site (scripts/styles.css in the old upload).
+/* Light theme: the colours of the original Compute Lounge site (scripts/styles.css in the old upload).
    Highlight boxes: green = key words, yellow = definitions, red = warnings, blue = notes. */
 :root[data-theme="light"] {
   --bg: #eceef1;                 /* page background (old body and .w3-page-back) */
@@ -1060,9 +1060,9 @@ html.js .print-btn {
   padding-left: 1.2rem;
 }
 
-/* Site map links use the amber accent, matching the guide titles. */
+/* Site map category links use the standard link colour, as the rest of the site does. */
 .sitemap a {
-  color: var(--accent-yellow);
+  color: var(--link);
   font-weight: 400;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -2236,7 +2236,7 @@ html.viewer-open {
 /* Footer text on the dark slate footer (light theme). */
 .site-footer, .footer-link { color: var(--footer-text); }
 
-/* The ComputeLounge logo is grey, so it sits on a light tab in the blue header. */
+/* The Compute Lounge logo is grey, so it sits on a light tab in the blue header. */
 .brand {
   background: var(--surface);
   border-radius: 4px;
@@ -3567,8 +3567,9 @@ main ul:not([class]) > li + li {
 @media (min-width: 768px) {
   .brand-logo--icon { display: none; }
 }
-/* The icon is a square, so it is set to the same height as the header tools. */
+/* The icon is a square, so it is set to the same height as the header tools.
+   Sized up from 44px so the mark reads better on phones. */
 html.js .brand img.brand-logo--icon {
-  height: 44px;
-  width: 44px;
+  height: 56px;
+  width: 56px;
 }
