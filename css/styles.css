@@ -3482,3 +3482,10 @@ main ul:not([class]) > li + li {
   .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
 }
+
+/* v311 (2026-12-05): lesson tables, all screen sizes. The paragraphs inside table cells carried the page's 16.8px
+   top and bottom margin on top of the 8px cell padding, so a one-line row was 74px tall. Cell paragraphs and lists
+   now have no top margin, a 6px gap separates paragraphs and lists in one cell, nothing sits below the last one, and the cell padding is 6px 8px. */
+.lesson-table th, .lesson-table td { padding: 6px 8px; }
+.lesson-table td > p, .lesson-table td > ul { margin-top: 0; margin-bottom: 6px; }
+.lesson-table td > :last-child, .lesson-table th > :last-child { margin-bottom: 0; }
