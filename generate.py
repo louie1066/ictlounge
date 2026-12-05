@@ -599,7 +599,8 @@ def topic_targets(lessons, preview):
     for key, sections in MENU.items():
         for _, topics in sections:
             for topic in topics:
-                targets[(key, slug(topic))] = f"{key}/index.html#{slug(topic)}"
+                targets[(key, slug(topic))] = (f"{key}/{slug(topic)}.html" if unit_has_overview(slug(topic))
+                                               else f"{key}/index.html#{slug(topic)}")
     done = set()
     for item in sorted(lessons, key=lambda i: i["order"]):
         pair = (item["course_key"], item["unit"])
@@ -611,11 +612,10 @@ def topic_targets(lessons, preview):
 
 def overview_targets(lessons, preview):
     """Map (course key, topic slug) to the unit overview page, for each unit that has an overview page
-    and at least one built lesson."""
-    built = {(i["course_key"], i["unit"]) for i in lessons if lesson_link(i, preview)}
+    (a unit with no lessons yet, such as the practical units, still gets its overview page)."""
     return {(key, slug(topic)): f"{key}/{slug(topic)}.html"
             for key, sections in MENU.items() for _, topics in sections for topic in topics
-            if (key, slug(topic)) in built and unit_has_overview(slug(topic))}
+            if unit_has_overview(slug(topic))}
 
 
 def topic_url(root, key, topic):
@@ -1226,8 +1226,8 @@ def unit_neighbours(key, unit, lessons, preview):
         for topic in topics:
             u = slug(topic)
             built = [i for i in lessons if i["course_key"] == key and i["unit"] == u and lesson_link(i, preview)]
-            if built and unit_has_overview(u):
-                order.append((u, built[0]["unit_title"]))
+            if unit_has_overview(u):
+                order.append((u, built[0]["unit_title"] if built else topic))
     pos = [u for u, _ in order].index(unit)
     return (order[pos - 1] if pos > 0 else None), (order[pos + 1] if pos + 1 < len(order) else None)
 
@@ -1251,25 +1251,32 @@ def unit_list_html(items, current_at=None):
             f'{less if is_open else more}</button></div>\n')
 
 
+# Short unit names for the phone breadcrumb of units that have no lesson yet (lessons.json carries unit_short once they do).
+UNIT_SHORT = {"graphs-and-charts": "Graphs", "document-production": "Documents", "data-manipulation": "Data",
+              "data-analysis": "Analysis", "website-authoring": "Websites", "file-management": "Files"}
+# Shown in the "In this unit" box of a unit overview page that has no lessons yet.
+UNIT_EMPTY = '<p class="unit-empty">Lessons for this unit are coming soon.</p>\n'
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
     unit = slug(topic)
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
-    if not built or not unit_has_overview(unit):
+    if not unit_has_overview(unit):
         return None
     body = (UNIT_DIR / f"{unit}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
     if len(description) < 90:
         description += f" Lessons, notes and syllabus requirements for {name}."
-    unit_title = built[0]["unit_title"]
+    unit_title = built[0]["unit_title"] if built else topic
     name = CATEGORIES[key][0]
     # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
     def crumb_text(full, short):
         return f'<span class="crumb-full">{esc(full)}</span><span class="crumb-short">{esc(short)}</span>'
     course_short = {"IGCSE ICT": "ICT", "IGCSE Computer Science": "CS"}.get(name, name)
-    unit_short = built[0].get("unit_short", unit_title)
+    unit_short = built[0].get("unit_short", unit_title) if built else UNIT_SHORT.get(unit, unit_title)
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{crumb_text(name, course_short)}</a> / '
              f'<span aria-current="page">{crumb_text(unit_title, unit_short)}</span>')
     # Each lesson keeps its place number in the unit (counting lessons not built yet), the same number as on the lesson pages.
@@ -1314,7 +1321,7 @@ def unit_page(key, topic, lessons, preview):
         f'{quick_links({"course_key": key, "unit": unit}, lessons, preview)}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
-        f'{unit_list_html(link_items)}'
+        f'{unit_list_html(link_items) if link_items else UNIT_EMPTY}'
         f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
         '</div>\n'
         '</aside>\n'
@@ -1346,7 +1353,7 @@ def unit_card(key, topic, lessons, preview):
     unit = slug(topic)
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
     label = f"{len(built)} lesson{'' if len(built) == 1 else 's'} ready" if built else "Coming soon"
-    if not built:
+    if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
         return f'<div class="card card-static" id="{unit}">{head}</div>'
@@ -1606,6 +1613,10 @@ def quick_links(lesson, lessons, preview):
         if item["course_key"] == key:
             names.setdefault(item["unit"], item["unit_title"])
     order = [unit_slug(t) for _, topics in MENU.get(key, []) for t in topics]
+    for _, topics in MENU.get(key, []):
+        for t in topics:
+            if unit_has_overview(unit_slug(t)):
+                names.setdefault(unit_slug(t), t)
     order += [u for u in names if u not in order]
     for unit in order:
         if unit not in names:

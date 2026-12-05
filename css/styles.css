@@ -3524,3 +3524,38 @@ main ul:not([class]) > li + li {
   .unit-list li,
   .unit-name { font-size: 1rem; }
 }
+
+/* v313 (2026-12-05): phones and tablets (under 1024px). Pressing, hovering or focusing a lesson or unit link used to
+   turn its border orange and its number badge burnt orange, and the current row of the course menu kept an orange
+   left border. They now use the site's slate blue (--accent-cyan: #36587f in light mode, teal in dark mode), the same
+   colour as the current lesson row. The pressed row also takes the row colour. Desktop was already free of orange. */
+@media (max-width: 1023px) {
+  .unit-box .unit-list a:hover,
+  .unit-box .unit-list a:active,
+  .unit-box .unit-list a:focus-visible {
+    background: var(--current-row);
+    border-color: var(--accent-cyan);
+  }
+  .unit-box .unit-list a:hover .unit-num,
+  .unit-box .unit-list a:active .unit-num,
+  .unit-box .unit-list a:focus-visible .unit-num,
+  :root[data-theme="light"] .unit-box .unit-list a:hover .unit-num,
+  :root[data-theme="light"] .unit-box .unit-list a:active .unit-num,
+  :root[data-theme="light"] .unit-box .unit-list a:focus-visible .unit-num {
+    background: var(--accent-cyan);
+    color: var(--bg);
+  }
+  .quick-links li > a:hover,
+  .quick-links li > a:active,
+  .quick-links li > a:focus-visible,
+  .quick-links li > a[aria-current="page"] {
+    border-left-color: var(--accent-cyan);
+  }
+}
+
+/* v314: "In this unit" box of a unit overview page that has no lessons yet (the practical units). */
+.unit-box .unit-empty {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
