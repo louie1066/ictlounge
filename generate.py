@@ -1059,6 +1059,25 @@ def unit_neighbours(key, unit, lessons, preview):
     return (order[pos - 1] if pos > 0 else None), (order[pos + 1] if pos + 1 < len(order) else None)
 
 
+def unit_list_html(items, current_at=None):
+    """The "In this unit" list. On desktop (css v303) a list of more than eight lessons shows its first half
+    and a button for the rest; js/main.js toggles it. A list whose current lesson is past the first half
+    starts open."""
+    n = len(items)
+    if n <= 8:
+        return f'<ol class="unit-list">{"".join(items)}</ol>\n'
+    shown = (n + 1) // 2
+    is_open = current_at is not None and current_at >= shown
+    marked = [s.replace("<li>", '<li class="unit-more">', 1) if k >= shown else s for k, s in enumerate(items)]
+    more = f"Show {n - shown} more lessons"
+    less = "Show fewer lessons"
+    return (f'<div class="unit-collapsible{" is-open" if is_open else ""}">'
+            f'<ol class="unit-list" id="unit-list">{"".join(marked)}</ol>'
+            f'<button type="button" class="unit-more-btn" aria-controls="unit-list" '
+            f'aria-expanded="{"true" if is_open else "false"}" data-more="{more}" data-less="{less}">'
+            f'{less if is_open else more}</button></div>\n')
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
@@ -1082,8 +1101,8 @@ def unit_page(key, topic, lessons, preview):
     unit_all = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
     def place(i):
         return next((n for n, x in enumerate(unit_all, 1) if x["id"] == i["id"]), 0)
-    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
-                    f'<span class="unit-title">{esc(i["title"])}</span></a></li>' for i in built)
+    link_items = [f'<li><a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
+                  f'<span class="unit-title">{esc(i["title"])}</span></a></li>' for i in built]
     # Layout: text | unit picture | lessons box. On desktop the picture sits to the right of the text; on phones it
     # fills the width under the text (see the unit overview block in styles.css). The drawn overview picture and its
     # alt text come from content/units/images.json; a unit without one falls back to its small pixel icon.
@@ -1109,27 +1128,38 @@ def unit_page(key, topic, lessons, preview):
               f'<span class="guide-nav-title">{esc(next_unit[1])}</span></span>{ARROW_RIGHT}</a>') if next_unit else ""
         pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next unit">{pl}{nl}</nav>'
     syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
-    syllabus = (f'<div class="lesson unit-syllabus">'
-                f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</div>'
+    syllabus = (f'<section class="lesson-card unit-syllabus">'
+                f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</section>'
                 if syllabus_file.exists() else "")
-    # The whole page sits in one .course-card: white card on desktop (styles.css), plain page on phones and tablets.
-    # Both breadcrumbs are inside the card, as on the course pages.
+    # Same layout as a lesson page: white cards on the left (desktop) and the course menu and unit box on
+    # the right. The picture follows the lead paragraph so it floats beside the text on desktop.
+    intro = hero + body  # the picture starts the card, so on desktop it floats at the top right beside the heading and lead
+    side = (
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links({"course_key": key, "unit": unit}, lessons, preview)}'
+        '<div class="unit-box">\n'
+        '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
+        f'{unit_list_html(link_items)}'
+        f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
+        '</div>\n'
+        '</aside>\n'
+    )
+    foot = (f'<section class="lesson-card lesson-foot">\n{pager}\n'
+            f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n') if pager else ""
     content = (
-        f'<div class="course-card">'
-        f'<p class="breadcrumb breadcrumb--top lesson-crumb">{crumb}</p>'
-        f'<div class="lesson-layout unit-layout">'
-        f'<article class="lesson"><h1>{esc(unit_title)}</h1>{body}</article>'
-        f'{hero}'
-        f'<aside class="lesson-side"><div class="unit-box">'
-        f'<h2 class="unit-box-title">Lessons in this unit</h2>'
-        f'<ol class="unit-list">{links}</ol>'
-        f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p></div></aside>'
-        f'{syllabus}'
-        f'{pager}'
-        f'<p class="unit-back unit-back--end"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> Back to all {esc(name)} units</a></p>'
-        f'</div>'
-        f'<p class="breadcrumb breadcrumb--bottom lesson-crumb">{crumb}</p>'
-        f'</div>'
+        '<div class="lesson-layout">\n'
+        '<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(unit_title)}</h1>\n'
+        f'{intro}\n'
+        '</section>\n'
+        f'{syllabus}\n'
+        f'{foot}'
+        '</article>\n'
+        f'{side}'
+        '</div>\n'
+        f'<p class="breadcrumb breadcrumb--bottom lesson-crumb lesson-crumb--page">{crumb}</p>'
     )
     return f"{unit_title} | ICT Lounge", description, content
 
@@ -1457,6 +1487,7 @@ def lesson_content(lesson, lessons, preview=False):
             unit_items.append(f'<li><a href="{esc(item["id"])}.html">{num}</a></li>')
         else:
             unit_items.append(f'<li><span class="unit-todo">{num}</span></li>')
+    current_at = next((k for k, text in enumerate(unit_items) if "unit-current" in text), None)
     # Breadcrumb: Home / course / unit / lesson. The course and unit link to their sections on the
     # course page; the lesson is the current page, so it is not a link. On desktop the full names are
     # shown; on phones (see .lesson-crumb in styles.css) the short names are shown so the line fits.
@@ -1498,7 +1529,7 @@ def lesson_content(lesson, lessons, preview=False):
         f'{quick_links(lesson, lessons, preview)}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
-        f'<ol class="unit-list">{"".join(unit_items)}</ol>\n'
+        f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
         '</aside>\n'

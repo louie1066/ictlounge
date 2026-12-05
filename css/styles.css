@@ -3204,3 +3204,52 @@ main ul:not([class]) > li + li {
 @media (max-width: 767.98px) {
   .unit-layout > .lesson-side { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
 }
+
+/* v303 (2026-12-05): desktop menus condensed, long "In this unit" lists fold to half with a button, and unit
+   overview pages use the lesson layout (cards on the left, course menu and unit box on the right). Phones unchanged. */
+@media (min-width: 1024px) {
+  /* Course menu card: smaller text and tighter rows */
+  .quick-links { font-size: 0.8rem; padding: 0 10px 6px; margin-bottom: 12px; }
+  .quick-links li,
+  .quick-links li:hover,
+  .quick-links li:has(> a[aria-current="page"]) { margin: 0 0 3px; }
+  .quick-links li > a,
+  .quick-links li > a[aria-current="page"] { padding: 3px 8px; line-height: 1.25; }
+
+  /* "In this unit" box: smaller text, smaller numbers, tighter rows */
+  .unit-box .unit-list li,
+  .unit-box .unit-list li:hover,
+  .unit-box .unit-list li:has(> .unit-current) { margin: 0 0 4px; }
+  .unit-box .unit-list a,
+  .unit-box .unit-list .unit-current,
+  .unit-box .unit-list .unit-todo { padding: 4px 8px 4px 6px; font-size: 0.8rem; line-height: 1.25; gap: 6px; }
+  .unit-box .unit-num,
+  .unit-box .unit-list .unit-todo .unit-num { width: 20px; height: 20px; font-size: 0.7rem; line-height: 20px; }
+  .unit-box .unit-back { padding: 4px 0 0; font-size: 0.8rem; }
+
+  /* Long lists: the first half shows, and a button shows the rest (js/main.js). Off unless the page runs JS. */
+  html.js .unit-collapsible:not(.is-open) .unit-more { display: none; }
+  html.js .unit-more-btn {
+    display: block;
+    width: 100%;
+    margin: 0 0 4px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--link);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html.js .unit-more-btn:hover { background: var(--current-row); }
+  html.js .unit-more-btn:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+  /* Unit overview: the picture floats beside the lead text, as pictures do on lesson pages. */
+  .lesson-card .unit-hero { float: right; width: 33%; margin: 4px 0 16px 24px; }
+  .lesson-card .unit-hero--icon { width: 200px; height: 200px; }
+  .lesson-card .unit-syllabus { margin-top: 0; }
+  .lesson-foot .unit-pager { margin-top: 0; }
+}
+.unit-more-btn { display: none; } /* phones and tablets: every lesson shows, so the button stays hidden */

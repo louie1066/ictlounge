@@ -658,3 +658,14 @@
     }
   });
 })();
+
+// "Show more" for long "In this unit" lists (desktop only; css v303). Shows or hides the lessons past the first half.
+document.addEventListener("click", function (event) {
+  var btn = event.target && event.target.closest ? event.target.closest(".unit-more-btn") : null;
+  if (!btn) return;
+  var box = btn.parentNode;
+  var open = !box.classList.contains("is-open");
+  box.classList.toggle("is-open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.textContent = open ? btn.getAttribute("data-less") : btn.getAttribute("data-more");
+});
