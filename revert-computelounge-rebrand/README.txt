@@ -42,10 +42,14 @@ ADDED LATER: working site search with filters
 - css/styles.css: styles for .search-snippet, mark, .search-filters-clear and light text on the search panel.
 - templates/layout.html: "Search guides" wording is now "Search lessons".
 
-ADDED LATER: compact lesson summary and key words on phones
-- generate.py (lesson_content): the key words box is now <details class="keywords"> with a "Key words (n)" line; it was a <div> with the words shown in full.
-- css/styles.css: .keywords summary styles; phones (under 768px) clamp .lesson-head .lead to two lines; .lead-more button styles.
-- js/main.js, section 4: adds the More/Less button, and opens the key words box from 768px up. Delete section 4 and restore the <div> to undo.
+ADDED LATER: short lesson summaries
+- content/lessons/lessons.json: each lesson has a new "short" field (one line, about 100 characters). The original "summary" is unchanged. A copy of the file before this change is in this folder as lessons.before-short-summaries.json.
+- generate.py (lesson_content): the line under the lesson title shows "short" (falls back to "summary"). The meta description, structured data and search still use the full "summary".
+
+ADDED LATER: summary and key words cut short only when long ("Click to expand")
+- generate.py (lesson_content): the key words box is the original <div class="keywords"> again (an earlier version used <details>).
+- js/main.js, section 4: a summary over 4 lines and a key words list over 3 lines are cut (summary to 4 lines, key words to 2 lines) with a centred "Click to expand" / "Click to collapse" button under them; shorter text shows in full with no button. Delete section 4 to undo.
+- css/styles.css: .is-clamped, .has-toggle and .clamp-toggle rules (before the "Long summaries" comment near the end of the file).
 
 ADDED LATER: shorter search snippets and jump-to-word links
 - js/search.js: snippetOf() returns a 90 character snippet (was 150), taken from the lesson text first; lesson and unit overview result links end with ?find=<typed words>. Remove the line that appends "?find=" to restore plain links.

@@ -1746,18 +1746,17 @@ def lesson_content(lesson, lessons, preview=False):
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
     if lesson.get("keywords"):
-        # A collapsible box: closed on phones to save room (js/main.js opens it from 768px up), so the
-        # words are still in the page for search engines and screen readers either way.
-        count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
-        keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
-                    f'<p>{esc(lesson["keywords"])}</p></details>')
+        # Shown in full. js/main.js cuts it to three lines with a "Click to expand" button only when it is longer.
+        keywords = (f'<div class="keywords"><p><strong>Key words:</strong> {esc(lesson["keywords"])}</p></div>')
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n'
-        f'<p class="lead">{esc(lesson["summary"])}</p>\n'
+        # The short one-line summary is shown on the page; the full summary stays for the meta description,
+        # structured data and search.
+        f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
         f'{keywords}\n{objectives}</section>\n'
         f'{body}\n'
         # End of the topic, the pager and a breadcrumb sit in one card on desktop (the breadcrumb copy is for desktop only).

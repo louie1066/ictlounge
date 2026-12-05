@@ -718,38 +718,50 @@ document.addEventListener("click", function (event) {
   }
 })();
 
-// 4. Lesson header on phones: the summary is cut to two lines with a "More" button, and the key words box
-//    stays closed. From 768px up the key words box is opened, because there is room. Without this script the
-//    summary and key words show in full.
+// 4. Lesson header: a summary longer than 4 lines is cut to 4 lines, and a key words list longer than 3 lines is
+//    cut to 2 lines, each with a centred "Click to expand" button under it. Shorter text is shown in full with no button. The line count
+//    is measured on the real screen, so it follows the screen width. Without this script all text shows in full.
 (function () {
-  var lead = document.querySelector(".lesson-head .lead");
-  var keywords = document.querySelector(".lesson-head .keywords");
-  var wide = window.matchMedia("(min-width: 768px)");
-  if (keywords) {
-    keywords.open = wide.matches;
-    wide.addEventListener("change", function (e) { keywords.open = e.matches; });
+  function setup(textEl, limit, shown, buttonParent, buttonBefore) {
+    // limit: the most lines shown in full. shown: the lines left visible when the text is longer than the limit.
+    if (!textEl) return;
+    var expanded = false;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "clamp-toggle";
+    button.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "Click to expand";
+    buttonParent.insertBefore(button, buttonBefore);
+
+    function update() {
+      // Measure the full height with no cut, then count the lines.
+      textEl.classList.remove("is-clamped");
+      var lineHeight = parseFloat(window.getComputedStyle(textEl).lineHeight) || 24;
+      var count = Math.round(textEl.getBoundingClientRect().height / lineHeight);
+      var tooLong = count > limit;
+      button.hidden = !tooLong;
+      textEl.classList.toggle("has-toggle", tooLong);   // no gap under the text: the button sits right below it
+      if (tooLong && !expanded) {
+        textEl.style.setProperty("--clamp-lines", shown);
+        textEl.classList.add("is-clamped");
+      }
+    }
+    button.addEventListener("click", function () {
+      expanded = !expanded;
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      button.textContent = expanded ? "Click to collapse" : "Click to expand";
+      update();
+    });
+    update();
+    window.addEventListener("load", update);
+    window.addEventListener("resize", update);
   }
-  if (!lead) return;
-  lead.classList.add("is-clamped");
-  // Only offer More when the text really is cut off.
-  var button = document.createElement("button");
-  button.type = "button";
-  button.className = "lead-more";
-  button.textContent = "More";
-  button.setAttribute("aria-expanded", "false");
-  lead.parentNode.insertBefore(button, lead.nextSibling);
-  function check() {
-    var cut = lead.classList.contains("is-clamped") && lead.scrollHeight > lead.clientHeight + 1;
-    var expanded = button.getAttribute("aria-expanded") === "true";
-    button.hidden = !(cut || expanded) || wide.matches;
-  }
-  button.addEventListener("click", function () {
-    var open = button.getAttribute("aria-expanded") !== "true";
-    lead.classList.toggle("is-clamped", !open);
-    button.setAttribute("aria-expanded", open ? "true" : "false");
-    button.textContent = open ? "Less" : "More";
-  });
-  check();
-  window.addEventListener("resize", check);
-  window.addEventListener("load", check);
+
+  var head = document.querySelector(".lesson-head");
+  if (!head) return;
+  var lead = head.querySelector(".lead");
+  if (lead) setup(lead, 4, 4, lead.parentNode, lead.nextSibling);
+  var keywordBox = head.querySelector(".keywords");
+  if (keywordBox) setup(keywordBox.querySelector("p"), 3, 2, keywordBox, null);
 })();
