@@ -3435,3 +3435,31 @@ main ul:not([class]) > li + li {
     box-shadow: inset 0 0 0 2px #cbd5e1;
   }
 }
+
+/* v308 (2026-12-05): desktop only. Hovering a unit or lesson link keeps the font colour it has at rest and adds an
+   underline. No orange text. The current unit or lesson keeps its title colour on hover. */
+@media (min-width: 1024px) {
+  .unit-box .unit-list a:hover,
+  .unit-box .unit-list a:focus-visible,
+  .quick-links li > a:hover,
+  .quick-links li > a:focus-visible {
+    color: var(--link) !important;
+    text-decoration: underline !important;
+  }
+  .unit-box .unit-list .unit-current:hover,
+  .unit-box .unit-list .unit-current:focus-visible,
+  .quick-links li > a[aria-current="page"]:hover,
+  .quick-links li > a[aria-current="page"]:focus-visible {
+    color: var(--title) !important;
+    text-decoration: underline !important;
+  }
+}
+
+/* v309 (2026-12-05): desktop only. The lesson number turns solid teal (#0f766e) with white text on hover or focus. */
+@media (min-width: 1024px) {
+  .unit-box .unit-list a:hover .unit-num,
+  .unit-box .unit-list a:focus-visible .unit-num {
+    background: #0f766e !important;
+    color: #ffffff !important;
+  }
+}
