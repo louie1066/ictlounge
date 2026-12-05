@@ -36,6 +36,12 @@ ADDED LATER: phone logo size
 ADDED LATER: home page heading with a space
 - generate.py: the home page heading <h1>ComputeLounge</h1> -> <h1>Compute Lounge</h1>. Restore by setting it back to ComputeLounge.
 
+ADDED LATER: working site search with filters
+- generate.py: search_records(guides, lessons, preview) now indexes lessons (title, summary, key words, headings, text), unit overviews, courses and info pages. The old version indexed only the how-to guides, which are switched off, so the index was empty.
+- js/search.js: index is loaded on first open (js/search-index.js no longer loaded by templates/layout.html); filters are Course, Unit (follows the course) and Type; weighted matching with synonyms, prefix fallback and some-words fallback; highlighted words and snippets; Up/Down keys move between results. Time and difficulty filters and the phone menu search are removed.
+- css/styles.css: styles for .search-snippet, mark, .search-filters-clear and light text on the search panel.
+- templates/layout.html: "Search guides" wording is now "Search lessons".
+
 ADDED LATER: phone header logo lines up with the buttons
 - images/brand/computelounge-icon-transparent.svg: viewBox is now "10 12 44 40" (cropped to the letters and colour bar). Restore with "0 0 64 64".
 - templates/layout.html: the header icon has width="48" height="44" (was 64 x 64).

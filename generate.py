@@ -1487,21 +1487,56 @@ def time_minutes(text):
     return None
 
 
-def search_records(guides):
-    return [
-        {
-            "id": g["id"],
-            "title": g["title"],
-            "summary": g["summary"],
-            "category": CATEGORIES[g["category"]][0],
-            "difficulty": g.get("difficulty", ""),  # used by the search filters; "" when the guide has none
-            "minutes": time_minutes(g.get("time")),  # used by the time filter; None when there is no time
-            "tools": split_list(g["tools"]),
-            "ingredients": split_list(g.get("ingredients")),
-            "href": f"guides/{g['id']}.html",
-        }
-        for g in guides
-    ]
+def search_records(guides, lessons=(), preview=False):
+    """Records for the site search (js/search.js): every built lesson, unit overview, course page and
+    information page. Each record holds the text the search looks in, split by field so a title match
+    can count for more than a match in the lesson text. Old how-to guides are added only when enabled."""
+    records = []
+    # Menu topic name for each unit slug, so the Unit filter shows the same names as the menu.
+    topic_of = {(key, slug(t)): t for key, secs in MENU.items() for _, topics in secs for t in topics}
+
+    def text_of(markup):
+        """Plain text with a space where each tag was, so table cells do not run together."""
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+    def headings_of(markup):
+        found = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", markup, re.S)
+        return [plain_text(h) for h in found]
+
+    for key, (name, description) in CATEGORIES.items():
+        records.append({"type": "Course", "title": name, "course": name, "unit": "", "summary": description,
+                        "keywords": "", "headings": [], "text": "", "href": f"{key}/index.html"})
+    for key, secs in MENU.items():
+        for _, topics in secs:
+            for topic in topics:
+                page = unit_page(key, topic, lessons, preview)
+                if page is None:
+                    continue
+                records.append({"type": "Unit overview", "title": topic, "course": CATEGORIES[key][0], "unit": topic,
+                                "summary": page[1], "keywords": "", "headings": headings_of(page[2]),
+                                "text": text_of(page[2])[:3000], "href": f"{key}/{unit_slug(topic)}.html"})
+    for lesson in lessons:
+        if not lesson_link(lesson, preview):
+            continue
+        body_file = LESSON_DIR / "body" / f"{lesson['id']}.html"
+        body = body_file.read_text(encoding="utf-8") if body_file.exists() else ""
+        body = re.sub(r"<(figcaption)[^>]*>.*?</\1>", " ", body, flags=re.S)
+        records.append({
+            "type": "Lesson", "title": lesson["title"], "course": CATEGORIES[lesson["course_key"]][0],
+            "unit": topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
+            "summary": lesson.get("summary", ""), "keywords": lesson.get("keywords", ""),
+            "headings": headings_of(body), "text": text_of(body)[:6000],
+            "href": f"lessons/{lesson['id']}.html",
+        })
+    for slug_, title, description in PAGES:
+        records.append({"type": "Page", "title": title, "course": "", "unit": "", "summary": description,
+                        "keywords": "", "headings": [], "text": "", "href": f"{slug_}.html"})
+    for g in guides:
+        records.append({"type": "Guide", "title": g["title"], "course": CATEGORIES[g["category"]][0], "unit": "",
+                        "summary": g["summary"], "keywords": ", ".join(split_list(g["tools"])),
+                        "headings": [], "text": " ".join(split_list(g.get("ingredients"))),
+                        "href": f"guides/{g['id']}.html"})
+    return records
 
 
 def step_json(position, text, images):
@@ -1856,7 +1891,7 @@ def main():
 
     # Search index, loaded by js/search.js. Written as a script file so it also works when opened from disk.
     write(OUT_DIR / "js" / "search-index.js",
-          "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides), ensure_ascii=False) + ";\n")
+          "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides, lessons, preview), ensure_ascii=False, separators=(",", ":")) + ";\n")
     write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")

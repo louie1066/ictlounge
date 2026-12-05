@@ -1028,6 +1028,50 @@ html.js .print-btn {
   color: var(--text-muted);
 }
 
+/* A short piece of the page text under each result, with the typed words highlighted. */
+.search-snippet {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.search-results mark {
+  background: #fde68a;
+  color: #1f2937;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.search-filters-clear {
+  align-self: flex-end;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.search-filters-clear:hover,
+.search-filters-clear:focus-visible {
+  border-color: var(--accent-cyan);
+}
+
+/* The panel sits on the blue header colour in both themes, so its own text is light there. */
+.search-panel .search-status,
+.search-panel .search-filters label {
+  color: #f1f5f9;
+}
+
+.search-panel .search-filters-clear {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
 /* ---------- Footer links ---------- */
 
 .footer-nav {
