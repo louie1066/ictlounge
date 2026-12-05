@@ -181,8 +181,9 @@ function setupSearch(cfg) {
 
   // How matching works:
   //  1. Whole words only, with plurals and a few common pairs matching each other ("cpu" finds processor).
-  //     Every word typed must be found. Where it is found sets the score: title first, then key words, unit
-  //     name, headings, course, summary and finally the lesson text. A typed phrase found in the title or in
+  //     Every word typed must be found. Where it is found sets the score: title first, then headings, key words, unit
+  //     name, course, summary and finally the lesson text. (A heading is a whole section on the topic, so it
+  //     counts more than the key words list.) A typed phrase found in the title or in
   //     a heading scores extra, so "operating systems" ranks the lesson of that name first.
   //  2. If nothing has every word, the typed letters are treated as the start of a word, so a half-typed
   //     word still finds things ("netw" finds network).
@@ -196,7 +197,7 @@ function setupSearch(cfg) {
     phone: ["mobile", "smartphone"], mobile: ["phone"], smartphone: ["phone"], printer: ["printing"],
     ict: ["computing"], os: ["operating"]
   };
-  var FIELD_WEIGHTS = [["title", 10], ["keywords", 6], ["unit", 5], ["headings", 4], ["course", 3], ["summary", 3], ["text", 1]];
+  var FIELD_WEIGHTS = [["title", 10], ["headings", 7], ["keywords", 6], ["unit", 5], ["course", 3], ["summary", 3], ["text", 1]];
 
   function wordsOf(text) {
     var plain = String(text).toLowerCase();
@@ -375,13 +376,30 @@ function setupSearch(cfg) {
   // will open), then the summary.
   // Returns { text: the snippet, word: the whole word as written on the page, or "" if none was found }.
   function snippetOf(entry, terms) {
-    var sources = [entry.text || "", entry.summary || ""];
+    var text = entry.text || "";
+    var low = text.toLowerCase();
+    // A heading with a typed word in it comes first (that is where the page opens): the snippet starts at the
+    // heading and shows what follows it. Otherwise the first place a typed word is found in the lesson text,
+    // then in the summary.
+    var heads = entry.headings || [];
+    for (var h = 0; h < heads.length; h++) {
+      var headLow = heads[h].toLowerCase();
+      for (var ht = 0; ht < terms.length; ht++) {
+        if (terms[ht].length >= 2 && headLow.indexOf(terms[ht]) !== -1) {
+          var headAt = low.indexOf(headLow);
+          if (headAt !== -1) {
+            return { text: text.substr(headAt, 90) + (headAt + 90 < text.length ? "\u2026" : ""), word: heads[h] };
+          }
+        }
+      }
+    }
+    var sources = [text, entry.summary || ""];
     for (var s = 0; s < sources.length; s++) {
-      var low = sources[s].toLowerCase();
+      var lowSource = sources[s].toLowerCase();
       for (var t = 0; t < terms.length; t++) {
-        var at = terms[t].length >= 2 ? low.indexOf(terms[t]) : -1;
+        var at = terms[t].length >= 2 ? lowSource.indexOf(terms[t]) : -1;
         if (at !== -1) {
-          // The whole word around the match, as written, for the link that jumps to it.
+          // The whole word around the match, as written.
           var start = at, end = at + terms[t].length;
           while (start > 0 && /[A-Za-z0-9]/.test(sources[s].charAt(start - 1))) start--;
           while (end < sources[s].length && /[A-Za-z0-9]/.test(sources[s].charAt(end))) end++;

@@ -712,9 +712,45 @@ document.addEventListener("click", function (event) {
     }
   });
   if (first) {
-    // Wait a moment so images above have their space, then centre the first match under the fixed header.
-    window.addEventListener("load", function () { first.scrollIntoView({ block: "center" }); });
-    if (document.readyState === "complete") first.scrollIntoView({ block: "center" });
+    // Go to the most meaningful match, not just the first one. A heading beats a paragraph, a paragraph beats a
+    // table cell, and a bullet or a picture caption comes last, so "encryption" opens at the Encryption section
+    // and not at a one-word bullet near the top. Matches in a bold term count a little extra. Ties go to the
+    // earliest on the page.
+    var marks = Array.prototype.slice.call(main.querySelectorAll("mark.find-hit"));
+    var best = first, bestScore = -1;
+    marks.forEach(function (mark) {
+      var score = 20;
+      var block;
+      if (mark.closest("h2, h3, h4, h5, h6")) {
+        score = 100;
+      } else if (mark.closest("figcaption")) {
+        score = 3;
+      } else if (mark.closest(".lesson-objectives")) {
+        score = 4;
+      } else if ((block = mark.closest("li"))) {
+        score = block.textContent.length < 60 ? 8 : 14;
+      } else if (mark.closest("td, th")) {
+        score = 10;
+      } else if ((block = mark.closest("p"))) {
+        score = 40 + Math.min(block.querySelectorAll("mark.find-hit").length, 5) * 3;
+      }
+      if (mark.closest("strong, b")) score += 10;
+      if (score > bestScore) { bestScore = score; best = mark; }
+    });
+    // A heading is shown at the top of the screen, just under the fixed header, so its section starts there.
+    // Anything else is centred.
+    var heading = best.closest("h2, h3, h4, h5, h6");
+    function go() {
+      if (heading) {
+        heading.style.scrollMarginTop = "100px";
+        heading.scrollIntoView({ block: "start" });
+      } else {
+        best.scrollIntoView({ block: "center" });
+      }
+    }
+    // Wait a moment so images above have their space.
+    window.addEventListener("load", go);
+    if (document.readyState === "complete") go();
   }
 })();
 

@@ -91,3 +91,7 @@ ADDED LATER: CL icon in the header on phones
 - templates/layout.html: the header now has two logo images, class brand-logo--full (the full logo) and brand-logo--icon (the CL icon). Both link to the home page.
 - css/styles.css: at the end of the file, a block shows the icon under 768px and the full logo from 768px up, and sets the icon to 44px.
 - Restore: remove the brand-logo--icon image from layout.html, restore the single full-logo img, and delete the appended CSS block at the end of styles.css.
+
+ADDED LATER: search jumps to the most meaningful match
+- js/main.js, section 3: after highlighting, each match is scored by where it sits (heading 100, paragraph about 43 to 55, table cell 10, long bullet 14, short bullet 8, objectives 4, picture caption 3, plus 10 in bold) and the page scrolls to the best one. A heading is placed at the top of the screen under the header; anything else is centred. Before, the page went to the first match on the page.
+- js/search.js, snippetOf(): a result's snippet starts at a heading that contains a typed word, when there is one, so it shows the place the page opens at.
