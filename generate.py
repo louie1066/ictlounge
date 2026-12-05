@@ -31,13 +31,13 @@ LAYOUT_FILE = ROOT / "templates" / "layout.html"
 LESSON_DIR = ROOT / "content" / "lessons"   # teaching lessons converted from the old site
 LESSONS_FILE = LESSON_DIR / "lessons.json"
 OUT_DIR = ROOT / "build"
-SITE_URL = "https://louie1066.github.io/ictlounge"  # GitHub Pages address; replace with your real domain when you have one
+SITE_URL = "https://computelounge.com"  # live address: GitHub Pages custom domain (see CNAME written at build)
 
 PAGE_SIZE = 12                      # guides per category page
 LATEST_COUNT = 6                    # guides shown on the home page
 SAFETY_CATEGORIES = set()  # add a category key here if its guides need a safety warning and a recorded check
 
-# ICT Lounge courses. Each key is the course_key used in content/lessons/lessons.json.
+# ComputeLounge courses. Each key is the course_key used in content/lessons/lessons.json.
 CATEGORIES = {
     "ks3-ict": ("KS3", "Key Stage 3 ICT units for Years 7 to 9"),
     "igcse-ict": ("IGCSE ICT", "IGCSE Information Communication Technology: theory notes and practical guides"),
@@ -66,7 +66,7 @@ MENU = {
                                                         "Databases", "Boolean Logic"]),
     ],
 }
-# The Fixwise how-to guides (guides.csv) are not part of ICT Lounge. Set to True to build them again.
+# The Fixwise how-to guides (guides.csv) are not part of ComputeLounge. Set to True to build them again.
 GUIDES_ENABLED = False
 
 def _load_site_settings():
@@ -80,11 +80,11 @@ CONTACT_EMAIL = SITE_SETTINGS.get("contact_email", "")  # set in site.json
 
 # Static pages: (file name in pages/ without .html, page title, meta description)
 PAGES = [
-    ("about", "About us", "About ICT Lounge, who the lessons are for, how they are organised by course and unit, and how to use them."),
-    ("contact", "Contact us", "Contact ICT Lounge to send a question, report a mistake in a lesson, or suggest a topic you would like to see added."),
-    ("privacy", "Privacy policy", "The ICT Lounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
-    ("terms", "Terms of use", "The terms of use for ICT Lounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
-    ("licence", "Licence", "Who owns the ICT Lounge lessons and pictures, and how teachers and students may use them."),
+    ("about", "About us", "About ComputeLounge, who the lessons are for, how they are organised by course and unit, and how to use them."),
+    ("contact", "Contact us", "Contact ComputeLounge to send a question, report a mistake in a lesson, or suggest a topic you would like to see added."),
+    ("privacy", "Privacy policy", "The ComputeLounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
+    ("terms", "Terms of use", "The terms of use for ComputeLounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
+    ("licence", "Licence", "Who owns the ComputeLounge lessons and pictures, and how teachers and students may use them."),
 ]
 
 # Tool icons for the "What you need" list. The first rule whose words appear (at the start of a
@@ -733,7 +733,7 @@ def lesson_json_ld(lesson, description):
         "learningResourceType": "Lesson",
         "educationalLevel": "IGCSE",
         "isPartOf": {"@type": "Course", "name": lesson["course"]},
-        "publisher": {"@type": "Organization", "name": "ICT Lounge", "url": f"{SITE_URL}/"},
+        "publisher": {"@type": "Organization", "name": "ComputeLounge", "url": f"{SITE_URL}/"},
     }
     if lesson.get("keywords"):
         data["keywords"] = lesson["keywords"]
@@ -743,9 +743,9 @@ def lesson_json_ld(lesson, description):
 def site_json_ld():
     """schema.org WebSite and Organization markup for the home page."""
     data = [
-        {"@context": "https://schema.org", "@type": "WebSite", "name": "ICT Lounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
-        {"@context": "https://schema.org", "@type": "Organization", "name": "ICT Lounge", "url": f"{SITE_URL}/",
-         "logo": f"{SITE_URL}/images/ict-lounge-logo.gif"},
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "ComputeLounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "ComputeLounge", "url": f"{SITE_URL}/",
+         "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
     ]
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
@@ -833,7 +833,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
         head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + breadcrumb_json_ld(content, path) + head
         # Link-preview tags (Open Graph and Twitter), so shared links show a title and picture.
         social = [
-            ("og:type", og_type), ("og:site_name", "ICT Lounge"), ("og:title", title),
+            ("og:type", og_type), ("og:site_name", "ComputeLounge"), ("og:title", title),
             ("og:description", description), ("og:url", f"{SITE_URL}/{path}"),
         ]
         if image:
@@ -1343,7 +1343,7 @@ def unit_page(key, topic, lessons, preview):
         '</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom lesson-crumb lesson-crumb--page">{crumb}</p>'
     )
-    return f"{unit_title} | ICT Lounge", description, content
+    return f"{unit_title} | ComputeLounge", description, content
 
 
 def unit_card(key, topic, lessons, preview):
@@ -1405,7 +1405,7 @@ def home_content(lessons=()):
         )
     return (
         '<div class="course-card">'
-        '<section class="intro"><h1>ICT Lounge</h1>'
+        '<section class="intro"><h1>ComputeLounge</h1>'
         '<p class="lead">Computing and ICT lessons and notes for secondary students.</p></section>'
         '<h2 class="section-title">Courses</h2>'
         f'<div class="grid">{"".join(cards)}</div>'
@@ -1440,7 +1440,7 @@ def sitemap_content(guides, lessons=(), preview=False):
         items = overviews + items
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
     return (
-        '<h1>Site map</h1><p class="lead">Every page on ICT Lounge.</p>'
+        '<h1>Site map</h1><p class="lead">Every page on ComputeLounge.</p>'
         '<h2 class="section-title">Pages</h2>'
         '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
@@ -1530,7 +1530,7 @@ def recipe_json_ld(guide):
         "@type": "Recipe",
         "name": guide["title"],
         "description": guide["summary"],
-        "author": {"@type": "Organization", "name": "ICT Lounge"},
+        "author": {"@type": "Organization", "name": "ComputeLounge"},
         "recipeYield": guide["servings"],
         "recipeIngredient": split_list(guide["ingredients"]),
         "recipeInstructions": [
@@ -1754,8 +1754,9 @@ def main():
     paths = [""]  # sitemap entries, relative to SITE_URL
     page_images = {}  # page path -> image files on that page, for the image sitemap
 
+    write(OUT_DIR / "CNAME", "computelounge.com\n")  # GitHub Pages custom domain
     write(OUT_DIR / "index.html", render_page(
-        template, root="", title="ICT Lounge | IGCSE ICT and Computer Science Lessons",
+        template, root="", title="ComputeLounge | IGCSE ICT and Computer Science Lessons",
         description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
         nav_active="home", content=home_content(lessons), path="", image=share_image(),
         extra_head=site_json_ld(),
@@ -1766,7 +1767,7 @@ def main():
         in_category = [g for g in guides if g["category"] == key]
         for filename, content in category_pages(key, in_category, lessons, preview):
             write(OUT_DIR / key / filename, render_page(
-                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | ICT Lounge" if key == "ks3-ict" else f"{name} | ICT Lounge"),
+                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | ComputeLounge" if key == "ks3-ict" else f"{name} | ComputeLounge"),
                 description=("Key Stage 3 ICT units for Years 7 to 9, with lessons and notes to build computing and ICT skills before IGCSE." if key == "ks3-ict" else description),
                 nav_active=key, content=content,
                 path=f"{key}/" if filename == "index.html" else f"{key}/{filename}",
@@ -1776,7 +1777,7 @@ def main():
 
     for guide in guides:
         write(OUT_DIR / "guides" / f"{guide['id']}.html", render_page(
-            template, root="../", title=f"{guide['title']} | ICT Lounge",
+            template, root="../", title=f"{guide['title']} | ComputeLounge",
             description=guide["summary"], nav_active=guide["category"],
             content=guide_content(guide, guides), path=f"guides/{guide['id']}.html",
             extra_head=recipe_json_ld(guide) if guide.get("ingredients") else howto_json_ld(guide),
@@ -1798,7 +1799,7 @@ def main():
             unit_title, description, content = page
             unit = unit_slug(topic)
             write(OUT_DIR / key / f"{unit}.html", render_page(
-                template, root="../", title=f"{unit_title} | ICT Lounge",
+                template, root="../", title=f"{unit_title} | ComputeLounge",
                 description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
             ))
             paths.append(f"{key}/{unit}.html")
@@ -1809,7 +1810,7 @@ def main():
         if not lesson["migrated"] or (lesson.get("status") != "published" and not preview):
             continue
         write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
-            template, root="../", title=f"{lesson['title']} | ICT Lounge",
+            template, root="../", title=f"{lesson['title']} | ComputeLounge",
             description=lesson["summary"], nav_active=lesson["course_key"],
             content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
             extra_head=lesson_json_ld(lesson, meta_description(lesson["summary"])),
@@ -1823,15 +1824,15 @@ def main():
     # Static pages from pages/, plus the visitor-facing site map.
     for slug, title, description, content in static_pages():
         write(OUT_DIR / f"{slug}.html", render_page(
-            template, root="", title=f"{title} | ICT Lounge",
+            template, root="", title=f"{title} | ComputeLounge",
             description=description, nav_active="", content=content, path=f"{slug}.html",
         ))
         paths.append(f"{slug}.html")
         page_count += 1
 
     write(OUT_DIR / "sitemap.html", render_page(
-        template, root="", title="Site map | ICT Lounge",
-        description="A list of every page on ICT Lounge, organised by course and unit, so you can find any lesson quickly.", nav_active="",
+        template, root="", title="Site map | ComputeLounge",
+        description="A list of every page on ComputeLounge, organised by course and unit, so you can find any lesson quickly.", nav_active="",
         content=sitemap_content(guides, lessons, preview), path="sitemap.html",
     ))
     paths.append("sitemap.html")

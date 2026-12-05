@@ -45,7 +45,7 @@
   --current-row: #2b3a4f; /* v292: current lesson and current unit rows, and row hover: the card header bar colour (dark mode) */
 }
 
-/* Light theme: the colours of the original ICT Lounge site (scripts/styles.css in the old upload).
+/* Light theme: the colours of the original ComputeLounge site (scripts/styles.css in the old upload).
    Highlight boxes: green = key words, yellow = definitions, red = warnings, blue = notes. */
 :root[data-theme="light"] {
   --bg: #eceef1;                 /* page background (old body and .w3-page-back) */
@@ -234,7 +234,7 @@ main li a:hover {
 }
 
 .brand img {
-  height: 40px;
+  height: 52px;
   width: auto;
   flex: none;
 }
@@ -2236,7 +2236,7 @@ html.viewer-open {
 /* Footer text on the dark slate footer (light theme). */
 .site-footer, .footer-link { color: var(--footer-text); }
 
-/* The ICT Lounge logo is grey, so it sits on a light tab in the blue header. */
+/* The ComputeLounge logo is grey, so it sits on a light tab in the blue header. */
 .brand {
   background: var(--surface);
   border-radius: 4px;
