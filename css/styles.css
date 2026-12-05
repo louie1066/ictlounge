@@ -3360,3 +3360,44 @@ main ul:not([class]) > li + li {
   main .quick-links ul > li + li:hover,
   main .unit-box .unit-list > li + li:hover { margin-top: 2px !important; }
 }
+
+/* v305c (2026-12-05): an earlier desktop rule gave hovered and current rows a 4px left border, which pushed the text
+   3px to the right. Every state now has the same 1px left border, so the text stays still. */
+@media (min-width: 1024px) {
+  .unit-box .unit-list a,
+  .unit-box .unit-list a:hover,
+  .unit-box .unit-list a:focus-visible,
+  .unit-box .unit-list .unit-current,
+  .unit-box .unit-list .unit-todo,
+  .quick-links li > a,
+  .quick-links li > a:hover,
+  .quick-links li > a:focus-visible,
+  .quick-links li > a[aria-current="page"] {
+    border-left-width: 1px;
+  }
+}
+
+/* v306 (2026-12-05): desktop only. Show-more button back to the light grey look. The current unit or lesson is bold
+   with a thick dark grey border (an inset outline, so the text does not move). Dark mode uses light grey. */
+@media (min-width: 1024px) {
+  html.js .unit-more-btn {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+    color: #1f2937;
+  }
+  html.js .unit-more-btn:hover { background: #d1d5db; border-color: #6b7280; color: #111827; }
+  :root[data-theme="dark"] html.js .unit-more-btn { background: #334155; border-color: #64748b; color: #f1f5f9; }
+  :root[data-theme="dark"] html.js .unit-more-btn:hover { background: #475569; border-color: #94a3b8; color: #ffffff; }
+
+  .unit-box .unit-list .unit-current,
+  .quick-links li > a[aria-current="page"] {
+    font-weight: 700;
+    border-color: #374151;
+    box-shadow: inset 0 0 0 2px #374151;
+  }
+  :root[data-theme="dark"] .unit-box .unit-list .unit-current,
+  :root[data-theme="dark"] .quick-links li > a[aria-current="page"] {
+    border-color: #cbd5e1;
+    box-shadow: inset 0 0 0 2px #cbd5e1;
+  }
+}
