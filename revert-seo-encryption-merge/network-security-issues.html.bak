@@ -1,0 +1,52 @@
+<h2>Lesson Objectives</h2>
+<aside class="callout callout-blue"><ul><li>Know the main risks to data security that can arise on a network.</li><li>Be able to explain some of the ways network security can be compromised.</li><li>Understand how the privacy and confidentiality of data transfer can be protected.</li></ul></aside>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s03-1.jpg"/><figcaption>Malware is any software that is used for malicious purposes.</figcaption></figure>
+<h2>Different threats to data on a network</h2>
+<p>Computer networks are prone to security risks where unauthorised people try to gain access to the data on the network:</p>
+<ul><li>Network security risks are higher if the computers are connected to the internet.</li></ul>
+<p>Methods that people use to illegally access a network include:</p>
+<ul><li><strong>Hacking</strong> - guessing / intercepting passwords.</li><li><strong>Malware</strong> - including:<ul><li>Viruses</li><li>Spyware.</li></ul></li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s03-1.jpg"/><figcaption>Malware is any software that is used for malicious purposes.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s04-1.jpg"/><figcaption>Passwords that are too easy to guess give hackers easy access to a computer network.</figcaption></figure>
+<h2>Guessing/intercepting passwords</h2>
+<p>People with authorised access to a network log in using a valid username and password.</p>
+<p>If passwords are too easy to guess, unauthorised users could log in and access:</p>
+<ul><li>Personal files.</li><li>Email accounts.</li><li>Online bank accounts (potentially stealing money).</li><li>Online shopping accounts (e.g. using your Amazon account to purchase goods).</li></ul>
+<p>The unauthorised access to a computer or a network is commonly known as hacking.</p>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s04-1.jpg"/><figcaption>Passwords that are too easy to guess give hackers easy access to a computer network.</figcaption></figure>
+<h2>Why do people hack into computers?</h2>
+<p>There are several reasons why hackers want to break into computers on a network:</p>
+<ul><li><strong>Financial gain</strong> - obtaining bank information gives hackers access to your money. Ransomware is also used to disrupt networks so the hacker can demand money from a company.</li><li><strong>Stealing data</strong> - ‘data breaches’ are where users of a website have data stolen. 400 million Facebook users had phone numbers stolen in 2021.</li><li><strong>Disruption</strong> - ‘hacktivists’ are groups that promote agendas by using hacking to draw attention to a topic. ‘Anonymous’ are a famous hacktivist group who obtained and released Donald Trump’s personal data to the public.</li><li><strong>Espionage</strong> - conflicting countries sometimes try to access state secrets by hacking.</li><li><strong>To prove they are smart</strong> - some hackers break into systems just to prove they can.</li></ul>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s06-1.jpg"/><figcaption>Phishing is where hackers trick you into giving up sensitive information such as passwords.</figcaption></figure>
+<h2>Common methods of hacking</h2>
+<p>Hackers use many methods to try and obtain your network password. These include:</p>
+<ul><li><strong>Password cracking</strong> - software and computing power are used to rapidly try millions of password combinations until the correct one is found.</li><li><strong>Keylogging</strong> - a user’s computer is infected with software that records keystrokes. These are sent back to the hacker who uses the information to try and identify passwords.</li><li><strong>DNS Spoofing</strong> - hackers create fake websites that look like the real thing. If you try to log into the website, you are handing your account password to the hacker.</li><li><strong>Phishing</strong> - ‘bait’ is used to trick you into revealing passwords. Usually takes place on email or social media.</li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s06-1.jpg"/><figcaption>Phishing is where hackers trick you into giving up sensitive information such as passwords.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s07-1.jpg"/><figcaption>Computer viruses can self-replicate and eventually take over computers on a network.</figcaption></figure>
+<h2>Viruses</h2>
+<p>Viruses are software programs that can copy themselves over and over (replicate) and consume your computer’s resources:</p>
+<ul><li>After a while, the virus files clog up your computer and slow it down.</li><li>Some viruses are designed to damage or even delete files stored on the infected computer.</li></ul>
+<p>Computers that are joined together on a network are very prone to virus infection:</p>
+<ul><li>If a virus infects one computer, it is very easy to transfer itself to all the other computers as well (because they are linked). Soon, all the computers on the network are infected!</li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s07-1.jpg"/><figcaption>Computer viruses can self-replicate and eventually take over computers on a network.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s08-1.jpg"/><figcaption>Spyware is designed to steal personal data, usually with the intent of committing fraud.</figcaption></figure>
+<h2>Spyware</h2>
+<p>Spyware is a type of malware that is installed on a computer without the knowledge of the owner.</p>
+<p>It is often used to commit fraud against the victim by stealing private information.</p>
+<p>Spyware has several malicious purposes:</p>
+<ul><li>Records what websites you visit</li><li>Collects your email addresses</li><li>Collects your bank account details</li><li>Records your keyboard strokes (key logging) which can reveal passwords to your accounts.</li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s08-1.jpg"/><figcaption>Spyware is designed to steal personal data, usually with the intent of committing fraud.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s09-1.jpg"/><figcaption>Viruses and spyware can access personal files on an infected computer.</figcaption></figure>
+<h2>Why do people create computer malware?</h2>
+<p>Viruses and spyware are created for different malicious purposes including:</p>
+<ul><li>Slowing computers down and using storage space.</li><li>Causing system crashes.</li><li>Displaying annoying pop-up adverts.</li><li>Stealing your personal files and data.</li><li>Deleting files and data.</li><li>Collecting usernames and passwords so that they can steal your money or make online purchases. These types of viruses are often called spyware.</li></ul>
+<p>Any software created for these kinds of malicious purposes is known as Malware.</p>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/secissues-s09-1.jpg"/><figcaption>Viruses and spyware can access personal files on an infected computer.</figcaption></figure>
+<h2>Privacy and confidentiality of data transfer</h2>
+<p>Data sent across a network can be intercepted (captured) by someone other than the person it was sent to.</p>
+<aside class="callout callout-blue"><ul><li><strong>Privacy</strong> - personal data is kept private, so that only the people who need it can see it.</li><li><strong>Confidentiality</strong> - sensitive information is only read by authorised people.</li></ul></aside>
+<p>Data that must be kept private during transfer includes:</p>
+<ul><li>Bank details and card numbers</li><li>Medical records</li><li>Students’ personal details and exam results</li></ul>
+<figure class="lesson-figure is-wide lesson-figure--half"><img alt="Diagram comparing two ways of sending data. Without encryption, a PIN sent from the sender to the receiver can be read by a hacker. With encryption, the sender sends scrambled code that the hacker cannot read." loading="lazy" src="{{root}}images/lessons/privacy-data-in-transit.svg"/><figcaption>Data sent without encryption can be read by a hacker. Encrypted data cannot.</figcaption></figure>
+<h3 class="section-divider">Protecting privacy when data is transferred</h3>
+<ul><li><strong>Encryption</strong> - data is scrambled before it is sent, so intercepted data cannot be read (see the <a href="encryption.html">Encryption</a> lesson in Unit 8).</li><li><strong>Strong passwords and authentication</strong> - only authorised users can access the network.</li><li><strong>Secure websites</strong> - web addresses that start with https use encryption.</li><li><strong>Password-protected wireless networks</strong> - Wi-Fi networks should use WPA2 or WPA3 encryption.</li></ul>

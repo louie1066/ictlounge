@@ -3489,3 +3489,28 @@ main ul:not([class]) > li + li {
 .lesson-table th, .lesson-table td { padding: 6px 8px; }
 .lesson-table td > p, .lesson-table td > ul { margin-top: 0; margin-bottom: 6px; }
 .lesson-table td > :last-child, .lesson-table th > :last-child { margin-bottom: 0; }
+
+/* v312: lesson table with the text on the left and a picture on the right in each row (class lesson-table--steps,
+   for example the encryption steps in Protection of Data). The picture column is 42% wide, so each 4:3 diagram is
+   large enough to read, and the picture fills its cell instead of floating at one third width. The selectors are
+   long so they beat the site-wide two-column rule (50% each) and the floating single-picture rule.
+   Phones (under 768px): each row stacks as the text, then the picture at full width. */
+.lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) { table-layout: fixed; }
+.lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) th:first-child,
+.lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:first-child { width: 58%; }
+.lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) th:last-child,
+.lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 42%; }
+.lesson-card .lesson-table.lesson-table--steps .figure-group,
+.lesson-card .lesson-table.lesson-table--steps .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
+  float: none; display: block; width: auto; margin: 0;
+}
+.lesson-table--steps .lesson-figure { margin: 0; }
+.lesson-table--steps .lesson-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+@media (max-width: 767.98px) {
+  .lesson-table.lesson-table--steps, .lesson-table--steps tbody, .lesson-table--steps tr, .lesson-table--steps td { display: block; width: 100%; }
+  .lesson-table--steps thead { display: none; }
+  .lesson-table--steps tr { border: 1px solid var(--border); margin-bottom: 12px; }
+  .lesson-table--steps td { border: 0; }
+  .lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:first-child,
+  .lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 100%; }
+}

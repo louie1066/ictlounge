@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>Step 5. Sam uses her copy of the same key to decrypt the ciphertext back into the message.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <text x="14" y="30" font-size="19" font-weight="bold" fill="#EF5D15">Step 5</text>
+  <circle cx="70" cy="70" r="14" fill="#0f766e"/>
+  <path d="M 44 122 Q 44 90 70 90 Q 96 90 96 122 Z" fill="#0f766e"/>
+  <text x="70" y="146" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Sam</text>
+  <text x="66" y="190" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Ciphertext</text>
+  <rect x="10" y="200" width="112" height="44" rx="8" fill="#dfe7ef" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="66.0" y="228.0" text-anchor="middle" font-size="17" fill="#1f2937">x7#Qp9!</text>
+  <circle cx="134" cy="184" r="11" fill="none" stroke="#15803d" stroke-width="5"/>
+  <path d="M 145 184 L 189 184 M 174 184 L 174 196 M 186 184 L 186 196" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="160" y="166" text-anchor="middle" font-size="17" font-weight="bold" fill="#15803d">Decrypt</text>
+  <path d="M 126 222 L 258 222" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="328" y="190" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Message</text>
+  <rect x="264" y="200" width="122" height="44" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="325.0" y="228.0" text-anchor="middle" font-size="17" fill="#1f2937">Meet at 5</text>
+  <text x="200" y="282" text-anchor="middle" font-size="17" fill="#1f2937">Sam's copy of the same key unlocks it</text>
+</svg>

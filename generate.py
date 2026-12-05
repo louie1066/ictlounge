@@ -23,7 +23,7 @@ import sys
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 ROOT =Path(__file__).resolve().parent
 CSV_FILE = ROOT / "guides.csv"
@@ -80,11 +80,11 @@ CONTACT_EMAIL = SITE_SETTINGS.get("contact_email", "")  # set in site.json
 
 # Static pages: (file name in pages/ without .html, page title, meta description)
 PAGES = [
-    ("about", "About us", "About ICT Lounge and how the lessons are organised."),
-    ("contact", "Contact us", "Send ICT Lounge a question, a correction or a suggestion."),
-    ("privacy", "Privacy policy", "How ICT Lounge handles personal information."),
-    ("terms", "Terms of use", "Terms for using the ICT Lounge lessons."),
-    ("licence", "Licence", "Who owns the ICT Lounge lessons and how they may be used."),
+    ("about", "About us", "About ICT Lounge, who the lessons are for, how they are organised by course and unit, and how to use them."),
+    ("contact", "Contact us", "Contact ICT Lounge to send a question, report a mistake in a lesson, or suggest a topic you would like to see added."),
+    ("privacy", "Privacy policy", "The ICT Lounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
+    ("terms", "Terms of use", "The terms of use for ICT Lounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
+    ("licence", "Licence", "Who owns the ICT Lounge lessons and pictures, and how teachers and students may use them."),
 ]
 
 # Tool icons for the "What you need" list. The first rule whose words appear (at the start of a
@@ -427,9 +427,21 @@ def tool_icon(name):
     return ""
 
 
+# Links to a folder's index page use the folder address ("../" or "../ks3-ict/"), never
+# "index.html". Both addresses show the same page, so using only one avoids duplicate URLs.
+INDEX_LINK = re.compile(r'href="((?:[^"#?:/]+/|\.\./)*)index\.html((?:#[^"]*)?)"')
+
+
+def folder_links(html):
+    """Turn href="../index.html#x" into href="../#x" and href="index.html" into href="./"."""
+    return INDEX_LINK.sub(lambda m: f'href="{m.group(1) or "./"}{m.group(2)}"', html)
+
+
 def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".html":
+        text = folder_links(text)
     path.write_text(text, encoding="utf-8")
 
 
@@ -667,15 +679,158 @@ def asset_version():
     return digest.hexdigest()[:8]
 
 
+# ---------- Search-engine helpers (descriptions, structured data, image size and alt text) ----------
+
+def meta_description(text, limit=160):
+    """A meta description of at most `limit` characters, which search results show in full.
+
+    Keeps whole sentences while they fit. If the first sentence alone is too long, cuts at a word and adds "..."."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        candidate = f"{out} {sentence}".strip()
+        if len(candidate) > limit:
+            break
+        out = candidate
+    if len(out) >= 90:
+        return out
+    return text[: limit - 3].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+
+
+def breadcrumb_json_ld(content, path):
+    """schema.org BreadcrumbList built from the page's own breadcrumb (the first <p class="breadcrumb">), or ""."""
+    m = re.search(r'<p class="breadcrumb[^"]*">(.*?)</p>', content, re.S)
+    if not m:
+        return ""
+    page_url = f"{SITE_URL}/{path}"
+    items = []
+    for part in m.group(1).split(" / "):
+        full = re.search(r'<span class="crumb-full">(.*?)</span>', part, re.S)
+        name = html.unescape(re.sub(r"<[^>]+>", "", full.group(1) if full else part)).strip()
+        link = re.search(r'href="([^"]*)"', part)
+        url = page_url
+        if link:
+            url = urljoin(page_url, link.group(1)).split("#")[0]
+            url = re.sub(r"index\.html$", "", url)
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
+    if len(items) < 2:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+def lesson_json_ld(lesson, description):
+    """schema.org LearningResource markup for a lesson."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": lesson["title"],
+        "description": description,
+        "url": f"{SITE_URL}/lessons/{lesson['id']}.html",
+        "inLanguage": "en",
+        "learningResourceType": "Lesson",
+        "educationalLevel": "IGCSE",
+        "isPartOf": {"@type": "Course", "name": lesson["course"]},
+        "publisher": {"@type": "Organization", "name": "ICT Lounge", "url": f"{SITE_URL}/"},
+    }
+    if lesson.get("keywords"):
+        data["keywords"] = lesson["keywords"]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
+
+def site_json_ld():
+    """schema.org WebSite and Organization markup for the home page."""
+    data = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "ICT Lounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "ICT Lounge", "url": f"{SITE_URL}/",
+         "logo": f"{SITE_URL}/images/ict-lounge-logo.gif"},
+    ]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+SVG_SIZE = re.compile(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"')
+_size_cache = {}
+
+
+def image_size(file):
+    """(width, height) in pixels of a built image file, or None if it cannot be read."""
+    if file in _size_cache:
+        return _size_cache[file]
+    size = None
+    try:
+        if file.suffix.lower() == ".svg":
+            m = SVG_SIZE.search(file.read_text(encoding="utf-8", errors="ignore")[:2000])
+            if m:
+                size = (round(float(m.group(1))), round(float(m.group(2))))
+        else:
+            from PIL import Image
+            with Image.open(file) as im:
+                size = im.size
+    except Exception:
+        size = None
+    _size_cache[file] = size
+    return size
+
+
+IMG_TAG = re.compile(r"<img\b[^>]*>")
+FIGURE = re.compile(r"<figure\b[^>]*>.*?</figure>", re.S)
+HEADING = re.compile(r"<h[23]\b[^>]*>(.*?)</h[23]>", re.S)
+
+
+def plain_text(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
+
+
+def finish_page_images(page_file):
+    """After the build: add width and height to every <img> (stops the page jumping while pictures load) and
+    replace the generic alt text "Lesson picture" with the picture's caption, or else its section heading."""
+    text = page_file.read_text(encoding="utf-8")
+
+    def sized(match):
+        tag = match.group(0)
+        if "width=" in tag and "height=" in tag:
+            return tag
+        src = re.search(r'src="([^"?#]+)', tag)
+        if not src or src.group(1).startswith(("http:", "https:", "data:")):
+            return tag
+        size = image_size((page_file.parent / src.group(1)).resolve())
+        if not size:
+            return tag
+        return tag[:-1].rstrip("/").rstrip() + f' width="{size[0]}" height="{size[1]}">'
+
+    def described(figure):
+        block = figure.group(0)
+        if 'alt="Lesson picture"' not in block:
+            return block
+        caption = re.search(r"<figcaption>(.*?)</figcaption>", block, re.S)
+        alt = plain_text(caption.group(1)) if caption else ""
+        if not alt:
+            headings = HEADING.findall(text[: figure.start()])
+            title = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S)
+            title = plain_text(title.group(1)) if title else ""
+            if headings:
+                heading = plain_text(headings[-1]).rstrip(".:")
+                alt = heading if heading == title or not title else f"{title}: {heading}"
+        return block.replace('alt="Lesson picture"', f'alt="{esc(alt)}"') if alt else block
+
+    text = FIGURE.sub(described, text)
+    text = IMG_TAG.sub(sized, text)
+    page_file.write_text(text, encoding="utf-8")
+
+
 def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
                 image="", og_type="website"):
     """Fill the layout template. root is "" on the home page and "../" elsewhere.
 
     path is the page's address relative to SITE_URL, used for the canonical link.
     extra_head is any additional markup for the <head>, such as structured data."""
+    description = meta_description(description)
+    image = image or share_image()
     head = extra_head
     if path is not None:
-        head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + head
+        head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + breadcrumb_json_ld(content, path) + head
         # Link-preview tags (Open Graph and Twitter), so shared links show a title and picture.
         social = [
             ("og:type", og_type), ("og:site_name", "ICT Lounge"), ("og:title", title),
@@ -1106,6 +1261,8 @@ def unit_page(key, topic, lessons, preview):
     body = (UNIT_DIR / f"{unit}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
+    if len(description) < 90:
+        description += f" Lessons, notes and syllabus requirements for {name}."
     unit_title = built[0]["unit_title"]
     name = CATEGORIES[key][0]
     # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
@@ -1587,9 +1744,10 @@ def main():
     page_images = {}  # page path -> image files on that page, for the image sitemap
 
     write(OUT_DIR / "index.html", render_page(
-        template, root="", title="ICT Lounge",
-        description="Computing and ICT lessons and notes for secondary students.",
+        template, root="", title="ICT Lounge | IGCSE ICT and Computer Science Lessons",
+        description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
         nav_active="home", content=home_content(lessons), path="", image=share_image(),
+        extra_head=site_json_ld(),
     ))
 
     page_count = 1
@@ -1597,8 +1755,9 @@ def main():
         in_category = [g for g in guides if g["category"] == key]
         for filename, content in category_pages(key, in_category, lessons, preview):
             write(OUT_DIR / key / filename, render_page(
-                template, root="../", title=f"{name} | ICT Lounge",
-                description=description, nav_active=key, content=content,
+                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | ICT Lounge" if key == "ks3-ict" else f"{name} | ICT Lounge"),
+                description=("Key Stage 3 ICT units for Years 7 to 9, with lessons and notes to build computing and ICT skills before IGCSE." if key == "ks3-ict" else description),
+                nav_active=key, content=content,
                 path=f"{key}/" if filename == "index.html" else f"{key}/{filename}",
             ))
             paths.append(f"{key}/" if filename == "index.html" else f"{key}/{filename}")
@@ -1642,6 +1801,7 @@ def main():
             template, root="../", title=f"{lesson['title']} | ICT Lounge",
             description=lesson["summary"], nav_active=lesson["course_key"],
             content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
+            extra_head=lesson_json_ld(lesson, meta_description(lesson["summary"])),
         ))
         paths.append(f"lessons/{lesson['id']}.html")
         page_count += 1
@@ -1660,7 +1820,7 @@ def main():
 
     write(OUT_DIR / "sitemap.html", render_page(
         template, root="", title="Site map | ICT Lounge",
-        description="Every page on ICT Lounge.", nav_active="",
+        description="A list of every page on ICT Lounge, organised by course and unit, so you can find any lesson quickly.", nav_active="",
         content=sitemap_content(guides, lessons, preview), path="sitemap.html",
     ))
     paths.append("sitemap.html")
@@ -1672,6 +1832,9 @@ def main():
     write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    for page_file in OUT_DIR.rglob("*.html"):
+        finish_page_images(page_file)
 
     print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))
 

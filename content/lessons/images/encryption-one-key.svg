@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A flow diagram. Plaintext is encrypted with a key and becomes ciphertext. The same key decrypts the ciphertext back into plaintext.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
+  <rect x="96" y="24" width="160" height="44" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="176.0" y="52.0" text-anchor="middle" font-size="17" fill="#1f2937">Plaintext</text>
+  <path d="M 176 72 L 176 112" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <circle cx="208" cy="92" r="11" fill="none" stroke="#EF5D15" stroke-width="5"/>
+  <path d="M 219 92 L 263 92 M 248 92 L 248 104 M 260 92 L 260 104" stroke="#EF5D15" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="276" y="98" text-anchor="start" font-size="17" font-weight="bold" fill="#EF5D15">Same key</text>
+  <rect x="96" y="116" width="160" height="44" rx="8" fill="#dfe7ef" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="176.0" y="144.0" text-anchor="middle" font-size="17" fill="#1f2937">Ciphertext</text>
+  <path d="M 176 164 L 176 204" stroke="#1f2937" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <circle cx="208" cy="184" r="11" fill="none" stroke="#EF5D15" stroke-width="5"/>
+  <path d="M 219 184 L 263 184 M 248 184 L 248 196 M 260 184 L 260 196" stroke="#EF5D15" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="276" y="190" text-anchor="start" font-size="17" font-weight="bold" fill="#EF5D15">Same key</text>
+  <rect x="96" y="208" width="160" height="44" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="176.0" y="236.0" text-anchor="middle" font-size="17" fill="#1f2937">Plaintext</text>
+  <text x="84" y="98" text-anchor="end" font-size="17" font-weight="bold" fill="#1f2937">Encrypt</text>
+  <text x="84" y="190" text-anchor="end" font-size="17" font-weight="bold" fill="#1f2937">Decrypt</text>
+  <text x="200" y="284" text-anchor="middle" font-size="17" fill="#1f2937">One key locks and unlocks the data</text>
+</svg>
