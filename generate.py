@@ -1352,7 +1352,7 @@ def unit_card(key, topic, lessons, preview):
     lessons yet says "Coming soon" and is not clickable."""
     unit = slug(topic)
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
-    label = f"{len(built)} lesson{'' if len(built) == 1 else 's'} ready" if built else "Coming soon"
+    label = f"{len(built)} lesson{'' if len(built) == 1 else 's'}" if built else "Coming soon"
     if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
