@@ -46,10 +46,10 @@ ADDED LATER: short lesson summaries
 - content/lessons/lessons.json: each lesson has a new "short" field (one line, about 100 characters). The original "summary" is unchanged. A copy of the file before this change is in this folder as lessons.before-short-summaries.json.
 - generate.py (lesson_content): the line under the lesson title shows "short" (falls back to "summary"). The meta description, structured data and search still use the full "summary".
 
-ADDED LATER: summary and key words cut short only when long ("Click to expand")
-- generate.py (lesson_content): the key words box is the original <div class="keywords"> again (an earlier version used <details>).
-- js/main.js, section 4: a summary over 4 lines and a key words list over 3 lines are cut (summary to 4 lines, key words to 2 lines) with a centred "Click to expand" / "Click to collapse" button under them; shorter text shows in full with no button. Delete section 4 to undo.
-- css/styles.css: .is-clamped, .has-toggle and .clamp-toggle rules (before the "Long summaries" comment near the end of the file).
+ADDED LATER: key words heading line and 3-line summary limit
+- generate.py (lesson_content): the key words box is <details class="keywords"> with a "Key words (n) +" heading line; it was a <div> with the words shown in full.
+- js/main.js, section 4: a summary over 3 lines is cut to 3 lines with a + button at the right edge under it; the key words box opens when its list fits in 3 lines and starts closed when longer. Delete section 4 and restore the <div> to undo.
+- css/styles.css: .keywords summary rules, .is-clamped, .has-toggle and .clamp-toggle (near the end of the file).
 
 ADDED LATER: shorter search snippets and jump-to-word links
 - js/search.js: snippetOf() returns a 90 character snippet (was 150), taken from the lesson text first; lesson and unit overview result links end with ?find=<typed words>. Remove the line that appends "?find=" to restore plain links.

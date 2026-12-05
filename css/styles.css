@@ -3645,8 +3645,7 @@ mark.find-hit {
   scroll-margin-top: 120px;
 }
 
-/* Long summaries (over 4 lines) and long key words lists (over 3 lines) are cut short, with a centred
-   "Click to expand" button under them. js/main.js (section 4) adds the class and the button only when the
+/* A summary over 3 lines is cut short, with a + button (a minus when open) at the right edge under it. js/main.js (section 4) adds the class and the button only when the
    text is longer than that; without the script everything is shown in full. */
 html.js .is-clamped {
   display: -webkit-box;
@@ -3658,14 +3657,41 @@ html.js .is-clamped {
 .clamp-toggle {
   display: block;
   margin: 0 auto 10px;
-  padding: 2px 8px;
-  min-height: 28px;
+  padding: 0 14px;
+  min-width: 44px;
+  min-height: 32px;
   border: 0;
   background: none;
   color: var(--link);
   font: inherit;
-  font-size: 0.95rem;
-  text-decoration: underline;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
 }
-.keywords .clamp-toggle { margin-bottom: 0; }
+/* Key words box: a heading line with a + at the right that opens the list (a minus when open). */
+.keywords summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  cursor: pointer;
+  list-style: none;
+}
+.keywords summary::-webkit-details-marker { display: none; }
+.keywords summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--link);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.keywords[open] summary::after { content: "\2212"; }
+.keywords[open] summary { margin-bottom: 6px; }
+.keywords .kw-count { color: var(--text-muted); font-size: 0.9rem; }
+/* Summary: the + sits at the right edge, just under the text. */
+.lead + .clamp-toggle {
+  margin: 0 0 8px auto;
+  padding: 0 4px;
+}

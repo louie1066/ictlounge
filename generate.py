@@ -1746,8 +1746,11 @@ def lesson_content(lesson, lessons, preview=False):
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
     if lesson.get("keywords"):
-        # Shown in full. js/main.js cuts it to three lines with a "Click to expand" button only when it is longer.
-        keywords = (f'<div class="keywords"><p><strong>Key words:</strong> {esc(lesson["keywords"])}</p></div>')
+        # A collapsible box with a "Key words (n) +" heading line. js/main.js opens it when the list fits in
+        # three lines and leaves it closed when it is longer. The words are in the page either way.
+        count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
+        keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
+                    f'<p>{esc(lesson["keywords"])}</p></details>')
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'
