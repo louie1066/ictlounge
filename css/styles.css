@@ -3514,3 +3514,13 @@ main ul:not([class]) > li + li {
   .lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:first-child,
   .lesson-table.lesson-table--steps:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 100%; }
 }
+
+/* v312: desktop text size (1024px and up). Mark asked for the text size most sites use (16px).
+   The page base was 1.05rem (16.8px); body copy, the lead text and the unit lists now use 1rem (16px).
+   Headings use em, so they scale with it. Phones and tablets, the header and the sizes of boxes are unchanged. */
+@media (min-width: 1024px) {
+  body,
+  .lead,
+  .unit-list li,
+  .unit-name { font-size: 1rem; }
+}
