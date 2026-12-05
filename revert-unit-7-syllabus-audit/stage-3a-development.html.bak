@@ -1,0 +1,69 @@
+<h2>Lesson Objectives</h2>
+<aside class="callout callout-blue"><ul><li>Understand what is meant by systems development.</li><li>Know the 4 different parts that a system's development is broken up into (file-structure, validation, input and output).</li><li>Be able to describe each of the 4 parts of a system's development.</li></ul></aside>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s03-1.jpg"/><figcaption>System development is the process of creating the working product using the most appropriate coding language or systems development software.</figcaption></figure>
+<h2>What is systems development?</h2>
+<p>System development means to build the system.</p>
+<p>Stage 1 (analysis) and stage 2 (design) provide system requirements and sets of designs that a developer can follow in order to create a working system.</p>
+<p>If analysis and design have been done properly, the developer should be able to create a system that works fully and is free of errors.</p>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s03-1.jpg"/><figcaption>System development is the process of creating the working product using the most appropriate coding language or systems development software.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s04-1.jpg"/><figcaption>A builder will build a house correctly by reading plans provided by an architect.<br/><br/>A system is built in much the same way - the developer will follow plans provided by systems analysts and designers.</figcaption></figure>
+<h2>The building a house analogy</h2>
+<p>Think of systems development in the same terms as building a house.</p>
+<p>A builder follows instructions provided by an architect and a systems developer follows instructions provided by a systems analyst and designer:</p>
+<ul><li>An architect provides things like wall length, height and shape on a building's plans.</li><li>Systems analysis provides calculations, layout of the input/output screens and how data will be entered in the system plans etc.</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s04-1.jpg"/><figcaption>A builder will build a house correctly by reading plans provided by an architect.<br/><br/>A system is built in much the same way - the developer will follow plans provided by systems analysts and designers.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s05-1.jpg"/><figcaption>When the four development stages have been completed we should be left with a working system.</figcaption></figure>
+<h2>What are the stages of development?</h2>
+<p>The development stage is broken down into four parts:</p>
+<ol><li>Create a file structure to store data.</li><li>Create validation rules to make sure that data entered is sensible.</li><li>Create a user-interface to allow data to be input into the system.</li><li>Create output formats (reports, payslips, bills etc.).</li></ol>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s05-1.jpg"/><figcaption>When the four development stages have been completed we should be left with a working system.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s06-1.jpg"/><figcaption>Most systems are required to hold lots of data.<br/><br/>File structures allow this data to be stored in an organised way.</figcaption></figure>
+<h2>1. Creating file structures to store data</h2>
+<p>Systems (e.g. databases) that are required to hold data, use file structures.</p>
+<p>File structures determine how the data is stored in the system and are made up of four parts.</p>
+<ul><li>Tables</li><li><strong>Fields</strong> - each field is assigned a data type</li><li><strong>Field properties</strong> - field length, decimals etc.</li><li>Records</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s06-1.jpg"/><figcaption>Most systems are required to hold lots of data.<br/><br/>File structures allow this data to be stored in an organised way.</figcaption></figure>
+<h3 class="section-divider">An example of a file structure</h3>
+<figure class="lesson-figure is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s07-1.jpg"/></figure>
+<p>If the system makes use of more than one table, the developer will also need to set up key fields in order to link all of the tables together.</p>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s08-1.jpg"/><figcaption>A system with more than one table is linked together using key fields (the bold text).</figcaption></figure>
+<p>This is known as a relationship.</p>
+<p>File structure relationships allow data within the system to be used more efficiently:</p>
+<ul><li>This can help reduce data redundancy.</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s08-1.jpg"/><figcaption>A system with more than one table is linked together using key fields (the bold text).</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s09-1.jpg"/><figcaption>Validation rule which limits users to entering 'F' (female) or 'M' (male).</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--below lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s09-2.jpg"/><figcaption>Invalid entries are rejected.</figcaption></figure>
+<h2>2. Creating validation rules</h2>
+<p>Validation checks will have been decided on during the design stage.</p>
+<p>Remember - validation checks make sure that only useful data (valid) can be entered into the system.</p>
+<p>Validation checks should always be tested to make sure that they work:</p>
+<ul><li>Entering data that should be accepted to make sure it goes through.</li><li>Purposefully entering data that should not be accepted to make sure it is rejected.</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s09-1.jpg"/><figcaption>Validation rule which limits users to entering 'F' (female) or 'M' (male).</figcaption></figure><figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s09-2.jpg"/><figcaption>Invalid entries are rejected.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s10-1.jpg"/><figcaption>A data entry form.</figcaption></figure>
+<h2>3. Creating input methods (data entry forms)</h2>
+<p>User-interfaces have to be created to allow users to input data into the system.</p>
+<p>The screens of a system that allow users to enter data are called data entry forms.</p>
+<p>Data entry forms often include the following to make sure they are usable:</p>
+<ul><li>Include entries for all of the required fields.</li><li>Make use of form controls appropriately.</li><li>Include clear instructions.</li><li>Be well-designed and easy to understand.</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s10-1.jpg"/><figcaption>A data entry form.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--natural lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-1.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--natural lesson-figure--below lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-2.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--natural lesson-figure--below lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-3.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--natural lesson-figure--below lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s12-1.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--natural lesson-figure--below lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s12-2.jpg"/></figure>
+<h2>What are form controls?</h2>
+<p>Form controls are the items on a data entry form that allow you to interact with the system and enter data. Form controls include:</p>
+<ul><li><strong>Text boxes</strong> - used to enter text using a keyboard.</li><li><strong>Option buttons</strong> - used to select from a number of options (only one option can be selected).</li><li><strong>Check boxes</strong> - used to select from a number of options (more than one option can be selected).</li><li><strong>Combo boxes (drop-down lists)</strong> - used to select one item from a list of options.</li><li><strong>Command buttons</strong> - used to perform a command (for example, save).</li></ul>
+<p>Note - data entry forms should make use of form controls appropriately:</p>
+<ul><li>For example - questions where the answer could be anything (like a name) are assigned text boxes.</li><li>Questions with limited choices (like gender) are suitable for combo boxes, check boxes or option buttons.</li></ul>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-1.jpg"/></figure><figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-2.jpg"/></figure><figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s11-3.jpg"/></figure><figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s12-1.jpg"/></figure><figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s12-2.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s13-1.jpg"/><figcaption>This image shows a system report being designed.</figcaption></figure>
+<h2>4. Creating output formats (reports, invoices etc.)</h2>
+<p>Two types of system outputs are created:</p>
+<ul><li>On-screen outputs.</li><li>Printed outputs (hard-copies).</li></ul>
+<p>The developer will create all outputs by following designs provided during stage 2.</p>
+<p>The developer will include a print button to allow the printing of hard-copies.</p>
+<p>Outputs are tested by checking that the information output is clear, easy to read, complete and correct.</p>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s13-1.jpg"/><figcaption>This image shows a system report being designed.</figcaption></figure>
+<h2>Examples of different types of output formats</h2>
+<figure class="lesson-figure lesson-figure--pair"><p class="figure-label">Printed output</p><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s14-1.jpg"/><figcaption>Some outputs are designed to be printed (like this hard-copy phone bill).</figcaption></figure><figure class="lesson-figure lesson-figure--pair"><p class="figure-label">On-screen output</p><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/s3a-s14-2.jpg"/><figcaption>Some outputs are designed to be displayed on-screen (like this online phone bill).</figcaption></figure>

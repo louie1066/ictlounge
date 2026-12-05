@@ -695,8 +695,8 @@
     "unit_short": "Life Cycle",
     "title_short": "Stage 1",
     "status": "published",
-    "summary": "Systems analysis is the first stage of the systems life cycle, where the current system, or the requirements of a proposed one, is looked at in detail. This lesson explains what analysis involves and compares four fact-finding methods: questionnaires, interviews, observation and looking at existing documentation.",
-    "keywords": "systems analysis, analyst, fact finding, questionnaire, interview, observation, system documentation, technical documentation, requirements, cost-benefit analysis, OMR, advantages, disadvantages",
+    "summary": "Systems analysis is the first stage of the systems life cycle, where the current system, or the requirements of a proposed one, is looked at in detail. This lesson explains what analysis involves and compares four fact-finding methods: questionnaires, interviews, observation and looking at existing documentation. It also explains how the analyst identifies and justifies the hardware and software for the new system.",
+    "keywords": "systems analysis, analyst, fact finding, questionnaire, interview, observation, system documentation, technical documentation, requirements, cost-benefit analysis, OMR, advantages, disadvantages, system specification, hardware, software, justify",
     "updated": "4th Dec 2026"
   },
   {
@@ -711,8 +711,8 @@
     "unit_short": "Life Cycle",
     "title_short": "Stage 2",
     "status": "published",
-    "summary": "Systems design is the second stage of the systems life cycle, where the new system is planned before it is built. This lesson explains why designs matter, what is included in a system design, and how data validation and data verification checks are designed, with examples of each.",
-    "keywords": "systems design, data flow diagram, data entry screen, user interface, validation, validation rule, presence check, length check, range check, limit check, format check, data type check, consistency check, verification, double entry, visual check",
+    "summary": "Systems design is the second stage of the systems life cycle, where the new system is planned before it is built. This lesson explains why designs matter, what is included in a system design, and how data validation and data verification checks are designed, with examples of each. It also covers designing file structures, data capture forms and screen and report layouts.",
+    "keywords": "systems design, data flow diagram, data entry screen, user interface, validation, validation rule, presence check, length check, range check, limit check, format check, data type check, consistency check, verification, double entry, visual check, file structure, field name, field length, coding of data, character check, check digit, data capture form, screen layout, report layout",
     "updated": "4th Dec 2026"
   },
   {
@@ -744,7 +744,7 @@
     "title_short": "Stage 3b",
     "status": "published",
     "summary": "Testing checks that each module and the whole system work correctly before the system is used. This lesson explains unit testing of individual modules, how to plan tests using normal, extreme and abnormal data, and integration testing of the whole system using live data.",
-    "keywords": "systems testing, unit testing, integration testing, module, test plan, test number, normal data, extreme data, abnormal data, live data, expected outcome, actual outcome, remedial action",
+    "keywords": "systems testing, unit testing, integration testing, module, test plan, test number, normal data, extreme data, abnormal data, live data, expected outcome, actual outcome, remedial action, test strategy, function testing",
     "updated": "4th Dec 2026"
   },
   {
@@ -759,7 +759,7 @@
     "unit_short": "Life Cycle",
     "title_short": "Stage 4",
     "status": "published",
-    "summary": "Implementation is the fourth stage of the systems life cycle, where the new system is installed ready for use. This lesson covers the tasks done before installation and compares four changeover methods: direct changeover, parallel running, pilot running and phased implementation, with the advantages and disadvantages of each.",
+    "summary": "Implementation is the fourth stage of the systems life cycle, where the new system is installed ready for use. This lesson covers the tasks done before installation and compares four changeover methods: direct changeover, parallel running, pilot running and phased implementation, with the advantages and disadvantages of each, and when each one is suitable.",
     "keywords": "system implementation, installation, staff training, transfer files, changeover, direct changeover, parallel running, pilot running, phased implementation, phased in, phased out, advantages, disadvantages",
     "updated": "4th Dec 2026"
   },
@@ -776,7 +776,7 @@
     "title_short": "Stage 5",
     "status": "published",
     "summary": "Documentation is the fifth stage of the systems life cycle, where two sets of documents are produced for a new system. This lesson explains technical documentation for future developers, user documentation for the people who use the system, and system requirements specifications.",
-    "keywords": "system documentation, technical documentation, user documentation, system requirements specification, minimum requirements, recommended requirements",
+    "keywords": "system documentation, technical documentation, user documentation, system requirements specification, minimum requirements, recommended requirements, limitations, program flowchart, list of variables, sample runs, helpline, glossary",
     "updated": "4th Dec 2026"
   },
   {

@@ -1,0 +1,40 @@
+<h2>Lesson Objectives</h2>
+<aside class="callout callout-blue"><ul><li>Understand the purpose of systems analysis and design.</li><li>Be able to name the six stages of systems analysis and design.</li><li>Be able to correctly order the six stages of systems analysis and design.</li></ul></aside>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s03-1.jpg"/><figcaption>A poorly designed system can lead to faults and defects that make it less useful.</figcaption></figure>
+<h2>What is systems analysis and design?</h2>
+<p>Systems analysis and design is also known as the systems life cycle.</p>
+<p>This is a series of steps that look at an existing system and then design a new system that can perform to a higher level.</p>
+<p>If a system is developed without proper planning, serious faults and defects are usually found in the system after it has been built and is in use.</p>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--below"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s04-1.jpg"/><figcaption>A well-designed system with minimal faults will be more usable and therefore more productive.</figcaption></figure>
+<p>Any faults discovered once the system has been built are very expensive and time-consuming to correct.</p>
+<p>By carrying out proper planning before starting to build the system, these potential faults are minimised:</p>
+<ul><li>This results in usable systems that can carry out their tasks correctly.</li></ul>
+<p>This is where systems analysis and design comes in!</p>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s03-1.jpg"/><figcaption>A poorly designed system can lead to faults and defects that make it less useful.</figcaption></figure><figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s04-1.jpg"/><figcaption>A well-designed system with minimal faults will be more usable and therefore more productive.</figcaption></figure>
+<h3 class="section-divider">The house analogy</h3>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s05-1.jpg"/><figcaption>A poorly designed house can lead to structural problems later on.</figcaption></figure>
+<p>Imagine trying to build a house without first having an architect provide accurately measured plans:</p>
+<ul><li>The house will probably end up structurally unsound.</li><li>This could lead to the house being demolished and rebuilt. Expensive!</li></ul>
+<p>In the building world, architects are similar in purpose to systems analysts.</p>
+<p>Some funny construction fails can be seen here: <a href="https://comedy.com/funny/hilarious-construction-fails" target="_blank" rel="noopener">https://comedy.com/funny/hilarious-construction-fails</a></p>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s05-1.jpg"/><figcaption>A poorly designed house can lead to structural problems later on.</figcaption></figure>
+<h2>What is the ‘systems analysis’ part?</h2>
+<p>This is where an existing system is looked at (analysed) in detail to identify improvements.</p>
+<p>Existing systems that need to be improved are usually one of the following:</p>
+<ul><li>A paper-based system with no current use of computers at all:<ul><li>For example - old paper filing systems can be replaced with a computerised database which can do the same job more efficiently.</li></ul></li><li>A computer-based system that is no longer good enough to handle its tasks adequately:<ul><li>For example - a system may require an internet speed upgrade to handle more of its users working online.</li></ul></li></ul>
+<h3 class="section-divider">An example of the result of systems analysis</h3>
+<p>A company currently using a paper-based system could greatly benefit from a systems analyst suggesting a computerised alternative:</p>
+<figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s07-1.jpg"/><figcaption>Paper-based systems are not very efficient and by analysing them we can identify improvements which can be developed into a computer-based system.</figcaption></figure><figure class="lesson-figure"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s07-2.jpg"/><figcaption>Computer-based systems are much more efficient at handling and processing data and information.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--desktop lesson-figure--lead"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s08-1.jpg"/><figcaption>A plan for a payroll system showing all the different parts of the system and how they will communicate.</figcaption></figure>
+<h2>What is the ‘design’ part?</h2>
+<p>This is where detailed plans are created for the proposed new system.</p>
+<p>The plans are carefully produced to make sure that the proposed system will carry out its intended purpose. They also help to minimise faults and errors.</p>
+<p>These plans are like blueprints for the system developers to follow.</p>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s08-1.jpg"/><figcaption>A plan for a payroll system showing all the different parts of the system and how they will communicate.</figcaption></figure>
+<h2>There are six main stages of the systems life cycle</h2>
+<p>The six stages (abbreviated to ADDIDE) are completed in the following order:</p>
+<ol><li><strong>Analysis</strong> - look at the existing system and find improvements.</li><li><strong>Design</strong> - plan the proposed new system.</li><li><strong>Development and Testing</strong> - create the new system and test it.</li><li><strong>Implementation</strong> - install the new system into the company.</li><li><strong>Documentation</strong> - create user guides for everyday users and those who may develop it further.</li><li><strong>Evaluation</strong> - decide how well the new system is working.</li></ol>
+<h3 class="section-divider">The systems life cycle - a diagram</h3>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s10-1.jpg"/></figure>
+<aside class="callout callout-blue"><p>NOTE:</p><p>The systems life cycle never really ends.</p><p>Once we reach stage 6 (evaluation), new improvements are identified and the cycle starts again.</p></aside>
+<figure class="lesson-figure lesson-figure--phone is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/slc-s10-1.jpg"/></figure>
