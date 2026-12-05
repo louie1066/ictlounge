@@ -1746,7 +1746,11 @@ def lesson_content(lesson, lessons, preview=False):
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
     keywords = ""
     if lesson.get("keywords"):
-        keywords = (f'<div class="keywords"><p><strong>Key words:</strong> {esc(lesson["keywords"])}</p></div>')
+        # A collapsible box: closed on phones to save room (js/main.js opens it from 768px up), so the
+        # words are still in the page for search engines and screen readers either way.
+        count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
+        keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
+                    f'<p>{esc(lesson["keywords"])}</p></details>')
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'

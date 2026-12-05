@@ -42,8 +42,16 @@ ADDED LATER: working site search with filters
 - css/styles.css: styles for .search-snippet, mark, .search-filters-clear and light text on the search panel.
 - templates/layout.html: "Search guides" wording is now "Search lessons".
 
+ADDED LATER: compact lesson summary and key words on phones
+- generate.py (lesson_content): the key words box is now <details class="keywords"> with a "Key words (n)" line; it was a <div> with the words shown in full.
+- css/styles.css: .keywords summary styles; phones (under 768px) clamp .lesson-head .lead to two lines; .lead-more button styles.
+- js/main.js, section 4: adds the More/Less button, and opens the key words box from 768px up. Delete section 4 and restore the <div> to undo.
+
 ADDED LATER: shorter search snippets and jump-to-word links
-- js/search.js: snippetOf() returns a 90 character snippet (was 150) and the whole matched word; result links end with #:~:text=<word> so the browser scrolls to and highlights the word. Remove the line that appends "#:~:text=" to restore plain links.
+- js/search.js: snippetOf() returns a 90 character snippet (was 150), taken from the lesson text first; lesson and unit overview result links end with ?find=<typed words>. Remove the line that appends "?find=" to restore plain links.
+- js/main.js, section 3: on a page opened with ?find=, highlights the words (or the phrase) in the page text, skipping the title, summary and key words at the top, and scrolls to the first one. Delete section 3 to remove it.
+- css/styles.css: mark.find-hit highlight style at the end of the file.
+- (A first version used #:~:text= links; they always stopped at the first match, in the summary at the top.)
 - css/styles.css: .search-snippet is limited to two lines.
 
 ADDED LATER: phone header logo lines up with the buttons

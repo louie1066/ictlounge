@@ -371,10 +371,11 @@ function setupSearch(cfg) {
     });
   }
 
-  // A short piece of text around the first place a typed word is found: the summary first, then the lesson text.
+  // A short piece of text around the first place a typed word is found: the lesson text first (where the page
+  // will open), then the summary.
   // Returns { text: the snippet, word: the whole word as written on the page, or "" if none was found }.
   function snippetOf(entry, terms) {
-    var sources = [entry.summary || "", entry.text || ""];
+    var sources = [entry.text || "", entry.summary || ""];
     for (var s = 0; s < sources.length; s++) {
       var low = sources[s].toLowerCase();
       for (var t = 0; t < terms.length; t++) {
@@ -444,10 +445,10 @@ function setupSearch(cfg) {
       var found = snippetOf(entry, terms);
       var text = found.text;
       highlight(snippet, text, terms);
-      // Open the page at the word: a "text fragment" link. Browsers that support it scroll to the word and
-      // highlight it; others open the top of the page as before.
-      if (found.word && entry.type !== "Course") {
-        a.href += "#:~:text=" + encodeURIComponent(found.word);
+      // Open the lesson at the word: js/main.js reads ?find=, skips the summary and key words at the top of
+      // the page, highlights the word in the lesson text and scrolls to the first one.
+      if (found.word && (entry.type === "Lesson" || entry.type === "Unit overview")) {
+        a.href += "?find=" + encodeURIComponent(terms.filter(function (t) { return t.length >= 2; }).slice(0, 4).join(" "));
       }
 
       a.appendChild(title);

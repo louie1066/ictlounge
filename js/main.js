@@ -665,3 +665,91 @@ document.addEventListener("click", function (event) {
   btn.setAttribute("aria-expanded", open ? "true" : "false");
   btn.textContent = open ? btn.getAttribute("data-less") : btn.getAttribute("data-more");
 });
+
+// 3. Open at a searched word. A search result links to a lesson as lesson.html?find=word. The words are
+//    highlighted in the page text and the page scrolls to the first one. The summary, key words, title and
+//    breadcrumb at the top are skipped, because the word would always be found there first.
+(function () {
+  var find = new URLSearchParams(window.location.search).get("find");
+  var main = document.getElementById("main");
+  if (!find || !main) return;
+  var words = (find.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length >= 2; });
+  if (!words.length) return;
+  // Several words: highlight them as a phrase when the page has that phrase, otherwise each word on its own.
+  // A plural ending counts as part of a word.
+  var pattern = new RegExp("\\b(?:" + words.join("|") + ")(?:e?s)?\\b", "gi");
+  if (words.length > 1) {
+    var phrase = new RegExp("\\b" + words.join("\\s+") + "(?:e?s)?\\b", "gi");
+    if (phrase.test(main.textContent)) pattern = new RegExp(phrase.source, "gi");
+  }
+  var skip = "script, style, h1, .breadcrumb, .lead, .keywords, .unit-back, .lesson-side, .pager, mark";
+  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      if (!node.nodeValue.trim() || !node.parentElement || node.parentElement.closest(skip)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  var first = null;
+  nodes.forEach(function (node) {
+    var text = node.nodeValue;
+    pattern.lastIndex = 0;
+    var match, last = 0, frag = null;
+    while ((match = pattern.exec(text)) !== null) {
+      frag = frag || document.createDocumentFragment();
+      if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var mark = document.createElement("mark");
+      mark.className = "find-hit";
+      mark.textContent = match[0];
+      frag.appendChild(mark);
+      if (!first) first = mark;
+      last = match.index + match[0].length;
+    }
+    if (frag) {
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  });
+  if (first) {
+    // Wait a moment so images above have their space, then centre the first match under the fixed header.
+    window.addEventListener("load", function () { first.scrollIntoView({ block: "center" }); });
+    if (document.readyState === "complete") first.scrollIntoView({ block: "center" });
+  }
+})();
+
+// 4. Lesson header on phones: the summary is cut to two lines with a "More" button, and the key words box
+//    stays closed. From 768px up the key words box is opened, because there is room. Without this script the
+//    summary and key words show in full.
+(function () {
+  var lead = document.querySelector(".lesson-head .lead");
+  var keywords = document.querySelector(".lesson-head .keywords");
+  var wide = window.matchMedia("(min-width: 768px)");
+  if (keywords) {
+    keywords.open = wide.matches;
+    wide.addEventListener("change", function (e) { keywords.open = e.matches; });
+  }
+  if (!lead) return;
+  lead.classList.add("is-clamped");
+  // Only offer More when the text really is cut off.
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "lead-more";
+  button.textContent = "More";
+  button.setAttribute("aria-expanded", "false");
+  lead.parentNode.insertBefore(button, lead.nextSibling);
+  function check() {
+    var cut = lead.classList.contains("is-clamped") && lead.scrollHeight > lead.clientHeight + 1;
+    var expanded = button.getAttribute("aria-expanded") === "true";
+    button.hidden = !(cut || expanded) || wide.matches;
+  }
+  button.addEventListener("click", function () {
+    var open = button.getAttribute("aria-expanded") !== "true";
+    lead.classList.toggle("is-clamped", !open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    button.textContent = open ? "Less" : "More";
+  });
+  check();
+  window.addEventListener("resize", check);
+  window.addEventListener("load", check);
+})();
