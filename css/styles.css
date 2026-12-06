@@ -3815,9 +3815,9 @@ html.js .is-clamped {
 }
 .carousel-slide.is-active img {
   filter: brightness(1);
-  /* v317: a slow zoom in while the picture is shown (4% over the 5 seconds it stays on screen). */
-  transform: scale(1.04);
-  transition: filter 1.2s ease-in-out, transform 6s linear;
+  /* v318: a stronger slow zoom in while the picture is shown (15%, was 4% in v317). */
+  transform: scale(1.15);
+  transition: filter 1.2s ease-in-out, transform 6.5s linear;
 }
 /* The blue/grey tint over every picture. */
 .carousel-slide::after {
