@@ -2613,6 +2613,14 @@ ol li::marker { color: #EF5D15; }
    drawer-open to <html> when the menu opens and removes it when the menu closes, so the cyan returns. */
 html.js.drawer-open .header-tools #menuToggle { border-color: #ff7a1a; }
 
+/* Search button, while the search is open: its border turns orange, and returns to green when the search
+   closes. search.js sets aria-expanded on the button. This overrides the green border above. */
+html.js .header-tools #searchToggle[aria-expanded="true"] { border-color: #ff7a1a; }
+
+/* Light/dark button, while dark mode is on: its border turns orange, and returns to yellow in light mode.
+   theme.js sets data-theme on <html>. */
+html[data-theme="dark"] .header-tools #themeToggle { border-color: #ff7a1a; }
+
 
 /* v173: lesson pictures. On a phone, pictures sit two per row (grouped by generate.py). A picture marked
    is-wide, or one that is alone in its group, takes the full width. Tablet and desktop keep one picture per row. */
