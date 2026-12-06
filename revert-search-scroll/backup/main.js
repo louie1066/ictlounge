@@ -1,0 +1,874 @@
+/* Page behaviour: header show/hide on scroll, and guide search on the home page. */
+(function () {
+  var THRESHOLD = 80; // px scrolled before the header starts to hide
+
+  // 0. Start every page at the top, unless the link points to a #section.
+  //    "manual" stops the browser restoring an old scroll position on load.
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+
+  // 1. Header: hide the whole header (brand row and category row) when scrolling down,
+  //    show it again when scrolling up. Only a class changes; CSS does the sliding.
+  //    It stays visible while the search panel is open or a header control has keyboard focus.
+  //    Only keyboard focus counts (:focus-visible): after a tap or click on the hamburger or the
+  //    search button focus stays on that button, and that must not stop the header hiding.
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var lastY = window.scrollY;
+    var upDistance = 0; // px scrolled up since the last downward scroll
+    var SHOW_AFTER = 60; // px of upward scrolling before the header comes back
+    var ticking = false;
+    var searchPanel = document.getElementById("site-search");
+
+    function updateHeader() {
+      var y = window.scrollY;
+      var keyboardFocus;
+      try {
+        keyboardFocus = !!header.querySelector(":focus-visible");
+      } catch (e) {
+        keyboardFocus = header.contains(document.activeElement); // very old browsers
+      }
+      var moreOpen = document.getElementById("nav-more-panel");
+      var groupOpen = header.querySelector(".nav-group-panel.is-open");
+      var keepOpen = (searchPanel && !searchPanel.hidden) || keyboardFocus || (moreOpen && !moreOpen.hidden) || groupOpen;
+      if (y > lastY) {
+        upDistance = 0; // scrolling down: start counting again
+        if (y > THRESHOLD && !keepOpen) header.classList.add("nav-hidden");
+      } else if (y < lastY) {
+        // Scrolling up: show the header only after a deliberate scroll up (SHOW_AFTER px in one
+        // direction) or when near the top. Tiny upward jumps (a late-loading image, a trackpad
+        // bounce) no longer make it pop back in.
+        upDistance += lastY - y;
+        if (upDistance >= SHOW_AFTER || y <= THRESHOLD) header.classList.remove("nav-hidden");
+      }
+      // Lets CSS move the sticky "In this unit" box up when the category row is hidden (styles.css).
+      document.documentElement.classList.toggle("nav-row-hidden", header.classList.contains("nav-hidden"));
+      lastY = Math.max(y, 0);
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    // Keyboard users must be able to reach the header links:
+    // if focus enters the header, show it again.
+    header.addEventListener("focusin", function () {
+      header.classList.remove("nav-hidden");
+    });
+  }
+
+  // 1b. Category row: on small screens it scrolls sideways and a new page would start it back at
+  //     the left. Remember where it was when a category is pressed, restore that on the next page,
+  //     and make sure the current category is in view.
+  var navRow = document.querySelector(".nav-row");
+  if (navRow) {
+    try {
+      var savedScroll = sessionStorage.getItem("fixwiseNavScroll");
+      if (savedScroll !== null) navRow.scrollLeft = parseInt(savedScroll, 10) || 0;
+    } catch (e) {}
+
+    var activeChip = navRow.querySelector('[aria-current="page"]');
+    if (activeChip) {
+      var chipLeft = activeChip.offsetLeft;
+      var chipRight = chipLeft + activeChip.offsetWidth;
+      if (chipLeft < navRow.scrollLeft) {
+        navRow.scrollLeft = chipLeft - 16;
+      } else if (chipRight > navRow.scrollLeft + navRow.clientWidth) {
+        navRow.scrollLeft = chipRight - navRow.clientWidth + 16;
+      }
+    }
+
+    navRow.addEventListener("click", function () {
+      try {
+        sessionStorage.setItem("fixwiseNavScroll", String(navRow.scrollLeft));
+      } catch (e) {}
+    });
+  }
+
+  // 1b2. Tablet and up: show as many category chips as fit on one line and move the rest into a
+  //      "More" dropdown at the end of the row. Runs again whenever the window size changes.
+  var tabRow = document.querySelector(".nav-row");
+  var moreWrap = document.getElementById("nav-more");
+  var moreBtn = document.getElementById("navMoreBtn");
+  var morePanel = document.getElementById("nav-more-panel");
+  //      Not used while the row has category groups (.nav-group): the groups keep the row short, and
+  //      this code would otherwise move the Home chip to the end of the row.
+  if (tabRow && moreWrap && moreBtn && morePanel && !tabRow.querySelector(".nav-group")) {
+    var wide = window.matchMedia("(min-width: 768px)");
+    var allChips = Array.prototype.slice.call(tabRow.querySelectorAll(":scope > .nav-chip"));
+
+    function setMore(open) {
+      morePanel.hidden = !open;
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function layoutNav() {
+      // Start from "everything in the row", then move chips from the end while they do not fit.
+      setMore(false);
+      allChips.forEach(function (chip) {
+        tabRow.insertBefore(chip, moreWrap);
+      });
+      moreWrap.hidden = true;
+      moreBtn.classList.remove("is-current");
+      if (!wide.matches) return; // phones use the slide-in menu instead
+
+      var style = window.getComputedStyle(tabRow);
+      var gap = parseFloat(style.columnGap) || 8;
+      var available = tabRow.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      var widths = allChips.map(function (chip) { return chip.offsetWidth; });
+      var total = widths.reduce(function (sum, w) { return sum + w; }, 0) + gap * (allChips.length - 1);
+      if (total <= available) return; // everything fits: no dropdown needed
+
+      moreWrap.hidden = false;
+      var room = available - moreWrap.offsetWidth - gap;
+      for (var i = allChips.length - 1; i >= 0 && total > room; i--) {
+        total -= widths[i] + gap;
+        morePanel.insertBefore(allChips[i], morePanel.firstChild);
+      }
+      moreBtn.classList.toggle("is-current", !!morePanel.querySelector('[aria-current="page"]'));
+    }
+
+    moreBtn.addEventListener("click", function () {
+      setMore(morePanel.hidden);
+    });
+    document.addEventListener("click", function (event) {
+      if (!morePanel.hidden && !event.target.closest("#nav-more")) setMore(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !morePanel.hidden) {
+        setMore(false);
+        moreBtn.focus();
+      }
+    });
+
+    layoutNav();
+    window.addEventListener("resize", layoutNav);
+    window.addEventListener("load", layoutNav);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutNav);
+  }
+
+  // 1b3. Tablet and up: each category group in the row is a button that opens a panel of its
+  //      categories (the CSS shows the panel when it has the class is-open). Only one panel is open
+  //      at a time. A click elsewhere, Escape, or tabbing out of the group closes it.
+  var groupButtons = Array.prototype.slice.call(document.querySelectorAll(".nav-group-btn"));
+  if (groupButtons.length) {
+    function setGroup(button, open) {
+      var panel = document.getElementById(button.getAttribute("aria-controls"));
+      if (!panel) return;
+      panel.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function closeGroups(except) {
+      groupButtons.forEach(function (button) {
+        if (button !== except) setGroup(button, false);
+      });
+    }
+
+    groupButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var willOpen = button.getAttribute("aria-expanded") !== "true";
+        closeGroups(button);
+        setGroup(button, willOpen);
+      });
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".nav-group")) closeGroups(null);
+    });
+    document.addEventListener("focusin", function (event) {
+      if (!event.target.closest(".nav-group")) closeGroups(null);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var openButton = groupButtons.filter(function (button) {
+        return button.getAttribute("aria-expanded") === "true";
+      })[0];
+      if (openButton) {
+        setGroup(openButton, false);
+        openButton.focus();
+      }
+    });
+  }
+
+  // 1b4. Phone drawer: the category groups are <details> elements. Opening one closes the others,
+  //      so only one group is expanded at a time, and each one slides open or shut. A <details>
+  //      element cannot animate by itself, so the click is taken over: the element keeps its
+  //      "open" attribute while its height is animated, and the attribute is removed at the end of
+  //      a close. With reduced motion (or no Web Animations support) it just opens and closes.
+  var drawerGroups = Array.prototype.slice.call(document.querySelectorAll(".drawer-group"));
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function slideGroup(group, open) {
+    var summary = group.querySelector(".drawer-group-summary");
+    if (!summary || !group.animate || (motionQuery && motionQuery.matches)) {
+      group.open = open;
+      return;
+    }
+    var startHeight = group.offsetHeight;
+    if (group._slide) {
+      group._slide.onfinish = null;
+      group._slide.oncancel = null;
+      group._slide.cancel();
+    }
+    group.style.overflow = "hidden";
+    group.classList.toggle("is-closing", !open);
+    if (open) group.open = true;
+    var endHeight = open ? group.offsetHeight : summary.offsetHeight;
+    var slide = group.animate(
+      { height: [startHeight + "px", endHeight + "px"] },
+      { duration: 250, easing: "ease" }
+    );
+    group._slide = slide;
+    function done() {
+      group._slide = null;
+      group.style.overflow = "";
+      group.classList.remove("is-closing");
+      if (!open) group.open = false;
+    }
+    slide.onfinish = done;
+    slide.oncancel = function () {
+      group._slide = null;
+      group.style.overflow = "";
+    };
+  }
+
+  drawerGroups.forEach(function (group) {
+    var summary = group.querySelector(".drawer-group-summary");
+    if (!summary) return;
+    summary.addEventListener("click", function (event) {
+      event.preventDefault();
+      var willOpen = !group.open || group.classList.contains("is-closing");
+      if (willOpen) {
+        drawerGroups.forEach(function (other) {
+          if (other !== group && other.open) slideGroup(other, false);
+        });
+      }
+      slideGroup(group, willOpen);
+    });
+  });
+
+  // 1c. Phone menu: the hamburger opens a panel that slides in from the left (the CSS does the
+  //     sliding; this only toggles a class on <html>). Tablet and up use the category row instead.
+  var menuBtn = document.getElementById("menuToggle");
+  var drawer = document.getElementById("site-drawer");
+  var drawerOverlay = document.getElementById("drawer-overlay");
+  if (menuBtn && drawer && drawerOverlay) {
+    var page = document.documentElement;
+
+    var closingTimer = null;
+
+    function setDrawer(open) {
+      var wasOpen = page.classList.contains("drawer-open");
+      // While the menu slides away (0.4s) the X turns back into bars; the CSS reads this class.
+      clearTimeout(closingTimer);
+      page.classList.remove("drawer-closing");
+      if (!open && wasOpen) {
+        page.classList.add("drawer-closing");
+        closingTimer = setTimeout(function () { page.classList.remove("drawer-closing"); }, 450);
+      }
+      page.classList.toggle("drawer-open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) {
+        menuBtn.focus();
+      }
+    }
+
+    // The header button is the menu's close button too: it turns into an X while the menu is open.
+    menuBtn.addEventListener("click", function () {
+      setDrawer(!page.classList.contains("drawer-open"));
+    });
+    drawerOverlay.addEventListener("click", function () {
+      setDrawer(false);
+      menuBtn.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!page.classList.contains("drawer-open")) return;
+      if (event.key === "Escape") {
+        setDrawer(false);
+        menuBtn.focus();
+      } else if (event.key === "Tab") {
+        // Keep keyboard focus inside the open menu.
+        var items = drawer.querySelectorAll("a[href], button, input");
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // If the window grows to tablet size with the menu open, close it. (Same test as the "phone"
+    // media query in styles.css: narrow, or sideways and short.)
+    var phoneQuery = window.matchMedia("(max-width: 767.98px), (max-width: 1000px) and (max-height: 500px)");
+    window.addEventListener("resize", function () {
+      if (!phoneQuery.matches && page.classList.contains("drawer-open")) setDrawer(false);
+    });
+  }
+
+  // 2. Search: filter guide cards as the visitor types.
+  var input = document.getElementById("search");
+  if (input) {
+    var cards = document.querySelectorAll("[data-search]");
+    var noResults = document.getElementById("no-results");
+
+    input.addEventListener("input", function () {
+      var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var text = card.getAttribute("data-search");
+        var match = terms.every(function (term) {
+          return text.indexOf(term) !== -1;
+        });
+        card.hidden = !match;
+        if (match) shown++;
+      });
+
+      if (noResults) noResults.hidden = shown !== 0;
+      if (window.FixwiseSearch) window.FixwiseSearch.log(input.value, shown);
+    });
+  }
+})();
+
+// 2b. Enlarge a guide picture. Tapping (or clicking, or pressing Enter on) a diagram or photo in a guide opens it in a
+//     full-screen viewer. On a phone the picture fits the screen (v296); pinch to zoom in to read small text in a diagram.
+//     Tap the picture area, press Escape or use the Close button to go back.
+(function () {
+  var pictures = document.querySelectorAll(".step-figure img, .hero-figure img, .lesson-figure img, .unit-hero img");
+  // Unit overview pages: the "View the syllabus extract" link opens its image in the same viewer (the plain link still works without JavaScript).
+  var extracts = document.querySelectorAll("a.syl-extract");
+  if (!pictures.length && !extracts.length) return;
+
+  var viewer = document.createElement("div");
+  viewer.className = "image-viewer";
+  viewer.hidden = true;
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-modal", "true");
+  viewer.setAttribute("aria-label", "Enlarged picture");
+
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "image-viewer-close";
+  closeBtn.textContent = "Close";
+
+  var scroller = document.createElement("div");
+  scroller.className = "image-viewer-scroll";
+  var big = document.createElement("img");
+  big.className = "image-viewer-img";
+  scroller.appendChild(big);
+
+  var hint = document.createElement("p");
+  hint.className = "image-viewer-hint";
+  hint.textContent = "Pinch to zoom";
+
+  viewer.appendChild(closeBtn);
+  viewer.appendChild(hint);
+  viewer.appendChild(scroller);
+  document.body.appendChild(viewer);
+
+  var opener = null;
+
+  function open(img) {
+    opener = img;
+    viewer.classList.toggle("viewer-tall", img.tagName === "A"); // syllabus extracts are tall pages: fit the width and scroll down
+    big.src = img.currentSrc || img.src || img.href;
+    big.alt = img.alt || img.getAttribute("data-alt") || "";
+    viewer.hidden = false;
+    document.documentElement.classList.add("viewer-open");
+    scroller.scrollLeft = 0;
+    scroller.scrollTop = 0;
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.documentElement.classList.remove("viewer-open");
+    big.removeAttribute("src");
+    resetPageZoom();
+    if (opener) opener.focus();
+  }
+
+  // If the visitor pinched the enlarged picture, the browser zoomed the whole page. Closing the viewer
+  // resets that zoom: the viewport tag is briefly set to maximum-scale=1 and then restored (best effort;
+  // browsers that ignore this change keep their zoom until the visitor pinches back).
+  function resetPageZoom() {
+    var meta = document.querySelector('meta[name="viewport"]');
+    if (!meta || !window.visualViewport || window.visualViewport.scale <= 1) return;
+    var original = meta.getAttribute("content");
+    meta.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1");
+    setTimeout(function () { meta.setAttribute("content", original); }, 100);
+  }
+
+  Array.prototype.forEach.call(pictures, function (img) {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", (img.alt ? img.alt + " " : "") + "(press to enlarge)");
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open(img);
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(extracts, function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      open(link);
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  // A tap on the dark area around the picture also closes it (a tap on the picture itself does not, so scrolling is safe).
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer || event.target === scroller) close();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") close();
+    // Keep keyboard focus on the Close button while the viewer is open.
+    if (event.key === "Tab" && !viewer.hidden) {
+      event.preventDefault();
+      closeBtn.focus();
+    }
+  });
+})();
+
+// 3. Ads: Google AdSense slots. Stays off until enabled is set to true.
+(function () {
+  var ADS = {
+    enabled: false, // change to true once AdSense has approved the site
+    preview: false, // true shows grey placeholder boxes to check the layout; loads nothing from Google
+    client: "ca-pub-XXXXXXXXXXXXXXXX", // your AdSense publisher ID
+    slots: {
+      top: "1111111111",    // ad unit ID for the slot under the intro
+      bottom: "2222222222", // ad unit ID for the slot at the end of the page
+      middle: "3333333333"  // ad unit ID for the slot halfway through long guides
+    },
+    middleMinSteps: 6 // guides with fewer steps than this get no mid-guide ad
+  };
+
+  if (!ADS.enabled && !ADS.preview) return;
+
+  var main = document.getElementById("main");
+  if (!main) return;
+
+  // Ads only appear on the home page, category pages (.intro) and guide pages (.guide),
+  // never on About, Contact, Privacy, Terms, Licence or the site map.
+  var intro = main.querySelector(".intro");
+  var guide = main.querySelector(".guide");
+  if (!intro && !guide) return;
+
+  // Load the AdSense library once. Preview mode loads nothing from Google.
+  if (!ADS.preview) {
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADS.client;
+    document.head.appendChild(script);
+  }
+
+  // Build one ad container. Ad containers get a fixed minimum height so the page does not jump.
+  function makeSlot(slotId) {
+    var wrap = document.createElement("div");
+    wrap.className = "ad-slot";
+    wrap.setAttribute("aria-label", "Advertisement");
+    wrap.style.cssText = "margin:1.5rem auto;max-width:728px;min-height:100px;text-align:center;";
+
+    // A visible label, so visitors can tell the ad from the guide content.
+    var label = document.createElement("p");
+    label.className = "ad-label";
+    label.textContent = "Advertisement";
+    wrap.appendChild(label);
+
+    if (ADS.preview) {
+      var box = document.createElement("div");
+      box.className = "ad-placeholder";
+      box.textContent = "Ad space";
+      wrap.appendChild(box);
+      return wrap;
+    }
+
+    var ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", ADS.client);
+    ins.setAttribute("data-ad-slot", slotId);
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+
+    wrap.appendChild(ins);
+    return wrap;
+  }
+
+  // Top slot: only on the home and category pages, straight after the intro.
+  // Guide pages get no top ad, so the title and any safety warning come first.
+  if (intro) {
+    intro.insertAdjacentElement("afterend", makeSlot(ADS.slots.top));
+  }
+
+  // Bottom slot: end of the main content. On a guide page it goes after the steps
+  // and before "More in ..." so it is not mixed in with the guide cards.
+  var bottomSlot = makeSlot(ADS.slots.bottom);
+  var related = main.querySelector(".related");
+  if (related) {
+    related.insertAdjacentElement("beforebegin", bottomSlot);
+  } else {
+    main.appendChild(bottomSlot);
+  }
+
+  // Middle slot: only on guides with at least ADS.middleMinSteps steps. The step list is split
+  // in two at the halfway point and the ad goes between the halves. The second half keeps
+  // counting from where the first stopped, so the step numbers stay continuous.
+  var steps = main.querySelector("ol.steps");
+  if (guide && steps && steps.children.length >= ADS.middleMinSteps) {
+    var items = Array.prototype.slice.call(steps.children);
+    var splitAt = Math.ceil(items.length / 2);
+    var secondHalf = document.createElement("ol");
+    secondHalf.className = steps.className;
+    secondHalf.start = splitAt + 1; // correct numbering for screen readers
+    secondHalf.style.counterReset = "step " + splitAt; // correct numbering on screen
+    items.slice(splitAt).forEach(function (li) { secondHalf.appendChild(li); });
+    var middleSlot = makeSlot(ADS.slots.middle);
+    steps.insertAdjacentElement("afterend", middleSlot);
+    middleSlot.insertAdjacentElement("afterend", secondHalf);
+  }
+
+  // Ask AdSense to fill each container (not in preview mode).
+  if (!ADS.preview) {
+    document.querySelectorAll(".adsbygoogle").forEach(function () {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  }
+})();
+
+// Print button on guide pages: opens the browser's print window. The print styles in the CSS do the rest.
+(function () {
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest(".print-btn")) {
+      window.print();
+    }
+  });
+})();
+
+// v200: collapsible unit cards on course pages. The card head is a button; its lesson list slides
+// open or shut with the same height animation as the phone menu groups. The + sign turns into a minus
+// in CSS (aria-expanded drives it). With reduced motion, or no Web Animations support, it just shows or hides.
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card-unit"));
+  if (!cards.length) return;
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function setUnit(card, open) {
+    var button = card.querySelector(".card-toggle");
+    var panel = card.querySelector(".unit-panel");
+    if (!button || !panel) return;
+    // Stop any slide already running, so a quick second click reverses it from where it is.
+    if (card._slide) {
+      card._slide.onfinish = null;
+      card._slide.oncancel = null;
+      card._slide.cancel();
+      card._slide = null;
+    }
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!panel.animate || (motionQuery && motionQuery.matches)) {
+      card.classList.toggle("is-open", open);
+      return;
+    }
+    var startHeight = panel.offsetHeight;
+    if (open) card.classList.add("is-open"); // shows the panel so its full height can be measured
+    var endHeight = open ? panel.scrollHeight : 0;
+    panel.style.overflow = "hidden";
+    var slide = panel.animate(
+      { height: [startHeight + "px", endHeight + "px"] },
+      { duration: 250, easing: "ease" }
+    );
+    card._slide = slide;
+    slide.onfinish = function () {
+      card._slide = null;
+      panel.style.overflow = "";
+      if (!open) card.classList.remove("is-open"); // hide the panel only once it has closed
+    };
+    slide.oncancel = function () {
+      card._slide = null;
+      panel.style.overflow = "";
+    };
+  }
+
+  cards.forEach(function (card) {
+    var button = card.querySelector(".card-toggle");
+    if (!button) return;
+    button.addEventListener("click", function () {
+      setUnit(card, button.getAttribute("aria-expanded") !== "true");
+    });
+  });
+})();
+
+/* Stop copying and pasting site content (applies to every page).
+   Copy, cut, paste and the right-click menu are blocked everywhere except
+   form fields and the search boxes, so visitors can still type and search. */
+(function () {
+  function isFormField(target) {
+    if (!target || !target.closest) return false;
+    return !!target.closest("input, textarea, select, [contenteditable='true']");
+  }
+
+  ["copy", "cut", "paste", "contextmenu"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      if (!isFormField(event.target)) {
+        event.preventDefault(); // stops the browser's copy, cut, paste and right-click menu
+      }
+    });
+  });
+
+  // Block dragging page content out of the page (images and any selected text).
+  document.addEventListener("dragstart", function (event) {
+    if (!isFormField(event.target)) event.preventDefault();
+  });
+
+  // Ctrl+C / Ctrl+X (or Cmd on Mac) on page text, as a backup to the CSS selection block.
+  document.addEventListener("keydown", function (event) {
+    var key = (event.key || "").toLowerCase();
+    var mod = event.ctrlKey || event.metaKey;
+    if (!mod || isFormField(event.target)) return;
+    if (key === "c" || key === "x") {
+      event.preventDefault();
+    }
+  });
+})();
+
+// "Show more" for long "In this unit" lists (desktop only; css v303). Shows or hides the lessons past the first half.
+document.addEventListener("click", function (event) {
+  var btn = event.target && event.target.closest ? event.target.closest(".unit-more-btn") : null;
+  if (!btn) return;
+  var box = btn.parentNode;
+  var open = !box.classList.contains("is-open");
+  box.classList.toggle("is-open", open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.textContent = open ? btn.getAttribute("data-less") : btn.getAttribute("data-more");
+});
+
+// 3. Open at a searched word. A search result links to a lesson as lesson.html?find=word. The words are
+//    highlighted in the page text and the page scrolls to the first one. The summary, key words, title and
+//    breadcrumb at the top are skipped, because the word would always be found there first.
+(function () {
+  var find = new URLSearchParams(window.location.search).get("find");
+  var main = document.getElementById("main");
+  if (!find || !main) return;
+  var words = (find.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length >= 2; });
+  if (!words.length) return;
+  // Several words: highlight them as a phrase when the page has that phrase, otherwise each word on its own.
+  // A plural ending counts as part of a word.
+  var pattern = new RegExp("\\b(?:" + words.join("|") + ")(?:e?s)?\\b", "gi");
+  if (words.length > 1) {
+    var phrase = new RegExp("\\b" + words.join("\\s+") + "(?:e?s)?\\b", "gi");
+    if (phrase.test(main.textContent)) pattern = new RegExp(phrase.source, "gi");
+  }
+  var skip = "script, style, h1, .breadcrumb, .lead, .keywords, .unit-back, .lesson-side, .pager, mark";
+  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      if (!node.nodeValue.trim() || !node.parentElement || node.parentElement.closest(skip)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  var first = null;
+  nodes.forEach(function (node) {
+    var text = node.nodeValue;
+    pattern.lastIndex = 0;
+    var match, last = 0, frag = null;
+    while ((match = pattern.exec(text)) !== null) {
+      frag = frag || document.createDocumentFragment();
+      if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var mark = document.createElement("mark");
+      mark.className = "find-hit";
+      mark.textContent = match[0];
+      frag.appendChild(mark);
+      if (!first) first = mark;
+      last = match.index + match[0].length;
+    }
+    if (frag) {
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    }
+  });
+  if (first) {
+    // Go to the most meaningful match, not just the first one. A heading beats a paragraph, a paragraph beats a
+    // table cell, and a bullet or a picture caption comes last, so "encryption" opens at the Encryption section
+    // and not at a one-word bullet near the top. Matches in a bold term count a little extra. Ties go to the
+    // earliest on the page.
+    var marks = Array.prototype.slice.call(main.querySelectorAll("mark.find-hit"));
+    var best = first, bestScore = -1;
+    marks.forEach(function (mark) {
+      var score = 20;
+      var block;
+      if (mark.closest("h2, h3, h4, h5, h6")) {
+        score = 100;
+      } else if (mark.closest("figcaption")) {
+        score = 3;
+      } else if (mark.closest(".lesson-objectives")) {
+        score = 4;
+      } else if ((block = mark.closest("li"))) {
+        score = block.textContent.length < 60 ? 8 : 14;
+      } else if (mark.closest("td, th")) {
+        score = 10;
+      } else if ((block = mark.closest("p"))) {
+        score = 40 + Math.min(block.querySelectorAll("mark.find-hit").length, 5) * 3;
+      }
+      if (mark.closest("strong, b")) score += 10;
+      if (score > bestScore) { bestScore = score; best = mark; }
+    });
+    // A heading is shown at the top of the screen, just under the fixed header, so its section starts there.
+    // Anything else is centred.
+    var heading = best.closest("h2, h3, h4, h5, h6");
+    function go() {
+      if (heading) {
+        heading.style.scrollMarginTop = "100px";
+        heading.scrollIntoView({ block: "start" });
+      } else {
+        best.scrollIntoView({ block: "center" });
+      }
+    }
+    // Wait a moment so images above have their space.
+    window.addEventListener("load", go);
+    if (document.readyState === "complete") go();
+    // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone
+    // especially) reloads the same address and jumps back to the keyword instead of the top of the page.
+    // The address keeps any #section part. Browsers without history.replaceState skip this.
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.hash);
+    }
+  }
+})();
+
+// 4. Lesson header. (a) A summary longer than 3 lines is cut to 3 lines with a + button at the right edge under
+//    it. (b) The key words box is a <details>: open when its list fits in 3 lines, closed when it is longer.
+//    The line count is measured on the real screen, so it follows the screen width. Without this script the
+//    summary shows in full and the key words box starts closed.
+(function () {
+  var head = document.querySelector(".lesson-head");
+  if (!head) return;
+
+  var lead = head.querySelector(".lead");
+  if (lead) {
+    var expanded = false;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "clamp-toggle";
+    button.hidden = true;
+    button.textContent = "+";
+    button.setAttribute("aria-label", "Show more");
+    button.setAttribute("aria-expanded", "false");
+    lead.parentNode.insertBefore(button, lead.nextSibling);
+    var updateLead = function () {
+      lead.classList.remove("is-clamped");
+      var lineHeight = parseFloat(window.getComputedStyle(lead).lineHeight) || 24;
+      var tooLong = Math.round(lead.getBoundingClientRect().height / lineHeight) > 3;
+      button.hidden = !tooLong;
+      lead.classList.toggle("has-toggle", tooLong);
+      if (tooLong && !expanded) {
+        lead.style.setProperty("--clamp-lines", 3);
+        lead.classList.add("is-clamped");
+      }
+    };
+    button.addEventListener("click", function () {
+      expanded = !expanded;
+      button.textContent = expanded ? "\u2212" : "+";
+      button.setAttribute("aria-label", expanded ? "Show less" : "Show more");
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+      updateLead();
+    });
+    updateLead();
+    window.addEventListener("load", updateLead);
+    window.addEventListener("resize", updateLead);
+  }
+
+  // 1c. Wide tables: scroll arrows. Each .table-wrap goes inside a .table-frame with two grey arrows.
+  //     The arrows only show when the table is wider than its box. One press scrolls 80% of the visible
+  //     width, so the last column on screen stays partly visible. Swiping still works (native scroll).
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var ARROW_PATHS = { prev: "M15 6l-6 6 6 6", next: "M9 6l6 6-6 6" };
+  var SCROLL_SHARE = 0.8;
+
+  function makeArrow(kind, label, wrap) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "table-scroll-btn table-scroll-btn--" + kind;
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("aria-disabled", "true");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + ARROW_PATHS[kind] + '"/></svg>';
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-disabled") === "true") return; // already at this end
+      var step = Math.round(wrap.clientWidth * SCROLL_SHARE) * (kind === "prev" ? -1 : 1);
+      if (wrap.scrollBy) {
+        wrap.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        wrap.scrollLeft += step; // very old browsers: jump instead of animate
+      }
+    });
+    return btn;
+  }
+
+  document.querySelectorAll(".table-wrap").forEach(function (wrap) {
+    var frame = document.createElement("div");
+    frame.className = "table-frame";
+    wrap.parentNode.insertBefore(frame, wrap);
+    frame.appendChild(wrap);
+
+    var prev = makeArrow("prev", "Scroll table left", wrap);
+    var next = makeArrow("next", "Scroll table right", wrap);
+    frame.appendChild(prev);
+    frame.appendChild(next);
+
+    // Shows or hides the arrows, and dims an arrow when the table is already at that end.
+    var update = function () {
+      var maxLeft = wrap.scrollWidth - wrap.clientWidth;
+      var overflow = maxLeft > 2;
+      var canPrev = overflow && wrap.scrollLeft > 2;
+      var canNext = overflow && wrap.scrollLeft < maxLeft - 2;
+      frame.classList.toggle("has-overflow", overflow);
+      prev.setAttribute("aria-disabled", canPrev ? "false" : "true");
+      next.setAttribute("aria-disabled", canNext ? "false" : "true");
+    };
+    wrap.addEventListener("scroll", update, { passive: true });
+    // Hide the arrows while the table is moving (swipe or arrow press). They return 700ms after movement stops.
+    var moveTimer = null;
+    wrap.addEventListener("scroll", function () {
+      frame.classList.add("is-moving");
+      clearTimeout(moveTimer);
+      moveTimer = setTimeout(function () { frame.classList.remove("is-moving"); }, 700);
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
+    update();
+  });
+
+  // Key words box: remember whether the visitor has it open, for the other lessons in this visit
+  // (sessionStorage: kept until the browser tab is closed). The box itself is applied by a small script
+  // right after it in the page, so it is already in the right state when drawn.
+  var box = head.querySelector("details.keywords");
+  if (box) {
+    box.addEventListener("toggle", function () {
+      try { sessionStorage.setItem("keywordsOpen", box.open ? "1" : "0"); } catch (e) { /* storage not available */ }
+    });
+  }
+})();

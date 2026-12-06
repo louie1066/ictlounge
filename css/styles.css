@@ -3904,6 +3904,4 @@ html.js .carousel-btn { display: flex; }
   .brand img.brand-logo--full { height: 64px; width: auto; }
 }
 
-/* v316: phone mark (CL with ComputeLounge under it). Light header: the brighter text colours. */
-html[data-theme="dark"] .brand-logo--icon-light { display: none; }
-html:not([data-theme="dark"]) .brand-logo--icon-dark { display: none; }
+/* Phone mark (v316): CL with the colour bars, 44px tall to match the header buttons. */

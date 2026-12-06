@@ -716,7 +716,11 @@ document.addEventListener("click", function (event) {
     // table cell, and a bullet or a picture caption comes last, so "encryption" opens at the Encryption section
     // and not at a one-word bullet near the top. Matches in a bold term count a little extra. Ties go to the
     // earliest on the page.
-    var marks = Array.prototype.slice.call(main.querySelectorAll("mark.find-hit"));
+    // Only matches that are shown can be scrolled to. Pictures and captions have a phone copy and a desktop copy,
+    // and one of them is hidden, so matches inside hidden copies are left out (all of them are used if none is shown).
+    var allMarks = Array.prototype.slice.call(main.querySelectorAll("mark.find-hit"));
+    var marks = allMarks.filter(function (m) { return m.getClientRects().length > 0; });
+    if (!marks.length) marks = allMarks;
     var best = first, bestScore = -1;
     marks.forEach(function (mark) {
       var score = 20;
@@ -749,7 +753,16 @@ document.addEventListener("click", function (event) {
       }
     }
     // Wait a moment so images above have their space.
-    window.addEventListener("load", go);
+    // Pictures above the match load after the page has started, and each one moves the match down the page.
+    // So go again as each picture loads, for up to 5 seconds, and stop as soon as the visitor scrolls or taps.
+    var userMoved = false;
+    var stopAt = Date.now() + 5000;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { userMoved = true; }, { passive: true, once: true });
+    });
+    function realign() { if (!userMoved && Date.now() < stopAt) go(); }
+    document.addEventListener("load", realign, true);   // load events of pictures do not bubble, so use capture
+    window.addEventListener("load", realign);
     if (document.readyState === "complete") go();
     // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone
     // especially) reloads the same address and jumps back to the keyword instead of the top of the page.

@@ -197,6 +197,12 @@ function setupSearch(cfg) {
     phone: ["mobile", "smartphone"], mobile: ["phone"], smartphone: ["phone"], printer: ["printing"],
     ict: ["computing"], os: ["operating"]
   };
+  // The typed words plus their synonyms, so a result that matches \"cpu\" can open at \"processor\" on the page.
+  function withSynonyms(terms) {
+    var all = terms.slice();
+    terms.forEach(function (t) { (SYNONYMS[t] || []).forEach(function (s) { if (all.indexOf(s) === -1) all.push(s); }); });
+    return all;
+  }
   var FIELD_WEIGHTS = [["title", 10], ["headings", 7], ["keywords", 6], ["unit", 5], ["course", 3], ["summary", 3], ["text", 1]];
 
   function wordsOf(text) {
@@ -460,13 +466,14 @@ function setupSearch(cfg) {
                            entry.course, entry.unit && entry.unit !== entry.title ? entry.unit : ""]
         .filter(Boolean).join(" \u203a ");
       snippet.className = "search-snippet";
-      var found = snippetOf(entry, terms);
+      var found = snippetOf(entry, withSynonyms(terms));
       var text = found.text;
       highlight(snippet, text, terms);
       // Open the lesson at the word: js/main.js reads ?find=, skips the summary and key words at the top of
       // the page, highlights the word in the lesson text and scrolls to the first one.
       if (found.word && (entry.type === "Lesson" || entry.type === "Unit overview")) {
-        a.href += "?find=" + encodeURIComponent(terms.filter(function (t) { return t.length >= 2; }).slice(0, 4).join(" "));
+        // Open at the word as it is written on the page (for example 'network' when 'netw' was typed).
+        a.href += "?find=" + encodeURIComponent(found.word.slice(0, 80));
       }
 
       a.appendChild(title);
