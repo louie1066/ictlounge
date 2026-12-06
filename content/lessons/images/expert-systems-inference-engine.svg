@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="18" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#444"/></marker></defs>
+<rect width="1600" height="1200" fill="#ffffff"/>
+<text x="800" y="70" text-anchor="middle" font-size="42" font-weight="bold" fill="#1f4e79">The inference engine: the brain of the system</text>
+<!-- left: knowledge and rules -->
+<rect x="40" y="130" width="420" height="170" rx="24" fill="#dce4f4" stroke="#2f5597" stroke-width="6"/>
+<text x="250" y="200" text-anchor="middle" font-size="36" font-weight="bold" fill="#222">Knowledge base</text>
+<text x="250" y="252" text-anchor="middle" font-size="30" fill="#333">facts from experts</text>
+<rect x="40" y="360" width="420" height="250" rx="24" fill="#e2efda" stroke="#548235" stroke-width="6"/>
+<text x="250" y="425" text-anchor="middle" font-size="36" font-weight="bold" fill="#222">Rules base</text>
+<g font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="26" fill="#385723">
+<text x="70" y="480">IF engine will not turn</text>
+<text x="70" y="520">AND lights do not work</text>
+<text x="70" y="560">THEN flat battery (85%)</text></g>
+<!-- centre: engine -->
+<rect x="520" y="120" width="560" height="540" rx="30" fill="#fff0cc" stroke="#bf9000" stroke-width="8"/>
+<text x="800" y="190" text-anchor="middle" font-size="40" font-weight="bold" fill="#222">Inference engine</text>
+<g font-size="29" fill="#222">
+<circle cx="565" cy="262" r="22" fill="#1f3864"/><text x="565" y="272" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">1</text>
+<text x="605" y="272">Takes the user's answer</text>
+<circle cx="565" cy="352" r="22" fill="#1f3864"/><text x="565" y="362" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">2</text>
+<text x="605" y="362">Checks the rules base</text>
+<circle cx="565" cy="442" r="22" fill="#1f3864"/><text x="565" y="452" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">3</text>
+<text x="605" y="452">Looks up facts to test</text>
+<circle cx="565" cy="532" r="22" fill="#1f3864"/><text x="565" y="542" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">4</text>
+<text x="605" y="542">Asks the next question,</text>
+<text x="605" y="582">or gives the solutions</text></g>
+<!-- right: next question and solutions -->
+<rect x="1195" y="130" width="365" height="170" rx="24" fill="#f8e0d0" stroke="#c55a11" stroke-width="6"/>
+<text x="1377" y="200" text-anchor="middle" font-size="36" font-weight="bold" fill="#222">Next question</text>
+<text x="1377" y="252" text-anchor="middle" font-size="30" fill="#333">sent to the user</text>
+<rect x="1195" y="360" width="365" height="250" rx="24" fill="#fbe5d6" stroke="#c55a11" stroke-width="6"/>
+<text x="1377" y="425" text-anchor="middle" font-size="36" font-weight="bold" fill="#222">Solutions</text>
+<text x="1377" y="480" text-anchor="middle" font-size="30" fill="#333">flat battery - 85%</text>
+<text x="1377" y="525" text-anchor="middle" font-size="30" fill="#333">loose cable - 10%</text>
+<!-- bottom centre: user -->
+<rect x="520" y="740" width="560" height="120" rx="24" fill="#e4dcef" stroke="#7030a0" stroke-width="6"/>
+<text x="800" y="813" text-anchor="middle" font-size="38" font-weight="bold" fill="#222">User</text>
+<!-- arrows -->
+<g stroke="#444" stroke-width="7" fill="none">
+<line x1="460" y1="215" x2="512" y2="215" marker-end="url(#a)"/>
+<line x1="460" y1="485" x2="512" y2="485" marker-end="url(#a)"/>
+<line x1="1080" y1="215" x2="1188" y2="215" marker-end="url(#a)"/>
+<line x1="1080" y1="485" x2="1188" y2="485" marker-end="url(#a)"/>
+<line x1="800" y1="738" x2="800" y2="668" marker-end="url(#a)"/>
+<path d="M1560 215 L1580 215 L1580 800 L1088 800" marker-end="url(#a)"/>
+</g>
+<text x="830" y="710" font-size="30" fill="#333">user's answers</text>
+<text x="1330" y="740" font-size="28" fill="#333">next question</text>
+<!-- example strip -->
+<text x="800" y="935" text-anchor="middle" font-size="40" font-weight="bold" fill="#1f4e79">Example: the engine works through the rules</text>
+<g font-size="30" fill="#222" text-anchor="middle">
+<rect x="40" y="970" width="440" height="170" rx="20" fill="#f2f2f2"/>
+<text x="260" y="1038">Asks: does the engine</text><text x="260" y="1085">turn over? User: No</text>
+<rect x="580" y="970" width="440" height="170" rx="20" fill="#f2f2f2"/>
+<text x="800" y="1038">Asks: do the lights</text><text x="800" y="1085">work? User: No</text>
+<rect x="1120" y="970" width="440" height="170" rx="20" fill="#f2f2f2"/>
+<text x="1340" y="1038">Rule matched: both No</text><text x="1340" y="1085">Solution: flat battery</text>
+</g>
+<g stroke="#444" stroke-width="6" fill="none"><line x1="486" y1="1055" x2="574" y2="1055" marker-end="url(#a)"/><line x1="1026" y1="1055" x2="1114" y2="1055" marker-end="url(#a)"/></g>
+</svg>
