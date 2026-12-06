@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>A shopper paying at a supermarket checkout by tapping a contactless card on a card reader</title>
+  <rect x="1" y="1" width="478" height="358" rx="12" fill="#eef5fb"/>
+  <rect x="1" y="296" width="478" height="63" rx="12" fill="#cbd5e1"/>
+  <rect x="1" y="296" width="478" height="14" fill="#cbd5e1"/>
+
+  <!-- shop sign -->
+  <rect x="24" y="14" width="246" height="34" rx="8" fill="#174d70"/>
+  <text x="147" y="38" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">SUPERMARKET</text>
+
+  <!-- shelves -->
+  <rect x="24" y="62" width="246" height="156" rx="6" fill="#94a3b8"/>
+  <rect x="32" y="70" width="230" height="140" fill="#e2e8f0"/>
+  <rect x="32" y="102" width="230" height="6" fill="#64748b"/>
+  <rect x="32" y="144" width="230" height="6" fill="#64748b"/>
+  <rect x="32" y="186" width="230" height="6" fill="#64748b"/>
+  <g>
+    <rect x="42" y="78" width="22" height="24" rx="3" fill="#ef4444"/><rect x="68" y="82" width="22" height="20" rx="3" fill="#f59e0b"/>
+    <rect x="94" y="76" width="22" height="26" rx="3" fill="#22c55e"/><rect x="120" y="82" width="22" height="20" rx="3" fill="#3b82f6"/>
+    <rect x="146" y="78" width="22" height="24" rx="3" fill="#ef4444"/><rect x="172" y="82" width="22" height="20" rx="3" fill="#f59e0b"/>
+    <rect x="198" y="76" width="22" height="26" rx="3" fill="#22c55e"/><rect x="224" y="80" width="26" height="22" rx="3" fill="#3b82f6"/>
+    <rect x="42" y="122" width="26" height="22" rx="3" fill="#a855f7"/><rect x="72" y="118" width="22" height="26" rx="3" fill="#f59e0b"/>
+    <rect x="98" y="122" width="26" height="22" rx="3" fill="#ef4444"/><rect x="128" y="118" width="22" height="26" rx="3" fill="#22c55e"/>
+    <rect x="154" y="122" width="26" height="22" rx="3" fill="#3b82f6"/><rect x="184" y="118" width="22" height="26" rx="3" fill="#a855f7"/>
+    <rect x="210" y="122" width="40" height="22" rx="3" fill="#f59e0b"/>
+    <rect x="42" y="162" width="22" height="24" rx="3" fill="#22c55e"/><rect x="68" y="158" width="22" height="28" rx="3" fill="#3b82f6"/>
+    <rect x="94" y="164" width="22" height="22" rx="3" fill="#ef4444"/><rect x="120" y="158" width="22" height="28" rx="3" fill="#f59e0b"/>
+    <rect x="146" y="164" width="22" height="22" rx="3" fill="#a855f7"/><rect x="172" y="158" width="22" height="28" rx="3" fill="#22c55e"/>
+    <rect x="198" y="164" width="22" height="22" rx="3" fill="#3b82f6"/><rect x="224" y="160" width="26" height="26" rx="3" fill="#ef4444"/>
+  </g>
+
+  <!-- checkout counter -->
+  <rect x="14" y="232" width="452" height="64" rx="6" fill="#64748b"/>
+  <rect x="14" y="222" width="452" height="14" rx="4" fill="#334155"/>
+
+  <!-- shopping on the belt -->
+  <rect x="40" y="192" width="28" height="30" rx="3" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+  <rect x="40" y="192" width="28" height="9" fill="#3b82f6"/>
+  <rect x="86" y="200" width="26" height="22" rx="4" fill="#ef4444"/>
+  <rect x="86" y="206" width="26" height="6" fill="#fde68a"/>
+  <rect x="130" y="204" width="50" height="18" rx="9" fill="#d97706"/>
+  <circle cx="204" cy="212" r="10" fill="#22c55e"/><circle cx="224" cy="212" r="10" fill="#ef4444"/>
+
+  <!-- card reader -->
+  <rect x="316" y="152" width="84" height="72" rx="10" fill="#334155" stroke="#1f2937" stroke-width="3"/>
+  <rect x="328" y="162" width="60" height="28" rx="5" fill="#bbf7d0"/>
+  <path d="M346 177 L354 185 L370 169" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M349 206 Q354 211 349 216 M355 202 Q362 211 355 220 M361 198 Q370 211 361 224" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- radio waves -->
+  <path d="M330 144 Q358 130 386 144" fill="none" stroke="#EF5D15" stroke-width="4" stroke-linecap="round"/>
+  <path d="M322 134 Q358 114 394 134" fill="none" stroke="#EF5D15" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- arm, hand and card -->
+  <path d="M478 58 L478 118 L420 118 L404 96 L420 62 Z" fill="#2b78ad"/>
+  <rect x="338" y="70" width="86" height="40" rx="18" fill="#f1c27d" stroke="#b9895a" stroke-width="2"/>
+  <rect x="318" y="62" width="80" height="50" rx="7" fill="#174d70" stroke="#1f2937" stroke-width="3" transform="rotate(-4 358 87)"/>
+  <rect x="328" y="76" width="18" height="14" rx="2" fill="#fbbf24" transform="rotate(-4 358 87)"/>
+  <path d="M368 74 Q374 82 368 90 M375 70 Q384 82 375 94" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" transform="rotate(-4 358 87)"/>
+  <rect x="368" y="92" width="52" height="22" rx="11" fill="#f1c27d" stroke="#b9895a" stroke-width="2"/>
+
+  <text x="240" y="336" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Paying by tapping a card on the reader</text>
+</svg>

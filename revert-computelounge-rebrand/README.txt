@@ -136,3 +136,5 @@ ADDED 2026-12-06 - Table scroll arrows made less invasive (no edge fades, faint 
 ADDED 2026-12-06 - Manual Input Devices pages matched to the checked deck (barcode example, PIN, wording, new slide 48 picture). See revert-manual-input-devices-fixes/README.txt.
 
 ADDED 2026-12-06 - Driving wheel pictures redrawn, uses picture added, joystick images section moved. See revert-driving-wheel-pictures/README.txt.
+
+ADDED 2026-12-06 - Direct Input Devices page matched to the checked deck (contactless section, wording, EPOS picture). See revert-direct-input-devices-fixes/README.txt.
