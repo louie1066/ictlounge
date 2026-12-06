@@ -3898,3 +3898,8 @@ html.js .carousel-btn { display: flex; }
   .carousel-slide img,
   .carousel-btn { transition: none; }
 }
+
+/* ComputeLounge logo (v315): taller from tablet width up, so the colour bar stays visible in the header. */
+@media (min-width: 768px) {
+  .brand img.brand-logo--full { height: 64px; width: auto; }
+}
