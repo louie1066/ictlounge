@@ -2283,7 +2283,7 @@ ul + .table-frame,
   width: 36px; height: 36px; padding: 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border); background: var(--table-head); color: var(--text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); opacity: 0.35; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); opacity: 0.6; cursor: pointer;
   transition: opacity 0.25s;
 }
 .table-scroll-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
