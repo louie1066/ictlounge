@@ -1614,7 +1614,12 @@ def sitemap_xml(paths, page_images=None):
 
 # ---------- Build ----------
 
-FIGURE_RUN = re.compile(r'(?:<figure class="lesson-figure[^"]*">.*?</figure>\s*)+', re.S)
+# A picture marked lesson-figure--solo is never grouped with the pictures next to it: it gets its own group, so a wide labelled diagram keeps the full width.
+FIGURE_RUN = re.compile(
+    r'(?:<figure class="lesson-figure(?![^"]*lesson-figure--solo)[^"]*">.*?</figure>\s*)+'
+    r'|<figure class="lesson-figure[^"]*lesson-figure--solo[^"]*">.*?</figure>\s*',
+    re.S,
+)
 
 
 def group_figures(html):
