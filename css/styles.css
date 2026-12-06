@@ -3810,10 +3810,14 @@ html.js .is-clamped {
   object-fit: cover;
   /* Subtle dip: a picture is slightly darker while it fades out or in, and full brightness when shown. */
   filter: brightness(0.82);
-  transition: filter 1.2s ease-in-out;
+  transform: scale(1);
+  transition: filter 1.2s ease-in-out, transform 0s linear 1.2s;
 }
 .carousel-slide.is-active img {
   filter: brightness(1);
+  /* v317: a very slow zoom in while the picture is shown (1% over the 5 seconds it stays on screen). */
+  transform: scale(1.01);
+  transition: filter 1.2s ease-in-out, transform 6s linear;
 }
 /* The blue/grey tint over every picture. */
 .carousel-slide::after {
@@ -3897,6 +3901,7 @@ html.js .carousel-btn { display: flex; }
   .carousel-slide.is-active,
   .carousel-slide img,
   .carousel-btn { transition: none; }
+  .carousel-slide.is-active img { transform: none; }
 }
 
 /* ComputeLounge logo (v315): taller from tablet width up, so the colour bar stays visible in the header. */
