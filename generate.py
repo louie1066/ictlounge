@@ -1412,6 +1412,13 @@ CAROUSEL_ARROW = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="
                   'stroke-linejoin="round"/></svg>')
 
 
+def home_image_url(name):
+    """images/home/<name>?v=<fingerprint>. The fingerprint changes when the picture changes, so a browser
+    that cached the old picture under the same file name fetches the new one."""
+    digest = hashlib.md5((ROOT / "images" / "home" / name).read_bytes()).hexdigest()[:8]
+    return f"images/home/{name}?v={digest}"
+
+
 def home_carousel():
     """The picture carousel under the home page intro. Without JavaScript it shows the first picture only;
     js/carousel.js adds the 5 second rotation, the arrows and the pause button."""
@@ -1424,7 +1431,7 @@ def home_carousel():
         slides.append(
             f'<div class="carousel-slide{" is-active" if first else ""}" role="group" aria-roledescription="slide" '
             f'aria-label="{number} of {total}">'
-            f'<img src="images/home/{file}" srcset="images/home/{small} 800w, images/home/{file} 1600w" '
+            f'<img src="{home_image_url(file)}" srcset="{home_image_url(small)} 800w, {home_image_url(file)} 1600w" '
             f'sizes="(max-width: 1100px) 100vw, 1170px" width="{width}" height="{height}" alt="{esc(alt)}" {loading} '
             f'decoding="async" style="object-position:{position}">'
             f'<p class="carousel-caption">{esc(caption)}</p></div>'
