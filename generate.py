@@ -1392,6 +1392,56 @@ def course_content(key, lessons, preview=False):
     )
 
 
+# Home page picture carousel (v316). One tuple per slide, in display order:
+# (file in images/home/, width, height, alt text, caption shown in the top-right box, object-position for the crop).
+# The pictures are cropped to a wide letterbox shape by CSS, so object-position says which part stays in view.
+HOME_SLIDES = (
+    ("carousel-1-keyboard.webp", 373, 280,
+     "Close-up of a black computer keyboard on a desk", "Resources for the technology subjects", "50% 60%"),
+    ("carousel-2-computer-room.webp", 2000, 1333,
+     "Students sitting at computers in a classroom while a teacher stands at the front", "Learn to apply practical skills", "50% 40%"),
+    ("carousel-3-motherboard.webp", 2000, 1335,
+     "Open processor socket on a computer motherboard, with the metal lever raised and the gold contact pins visible", "Discover how computers function", "45% 50%"),
+    ("carousel-4-exam.webp", 420, 280,
+     "Hand holding a pen and writing on paper at a wooden table, with a notebook and a cup nearby", "Sit and pass theory examinations", "50% 45%"),
+)
+CAROUSEL_ARROW = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+                  '<path d="{d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" '
+                  'stroke-linejoin="round"/></svg>')
+
+
+def home_carousel():
+    """The picture carousel under the home page intro. Without JavaScript it shows the first picture only;
+    js/carousel.js adds the 5 second rotation, the arrows and the pause button."""
+    total = len(HOME_SLIDES)
+    slides = []
+    for number, (file, width, height, alt, caption, position) in enumerate(HOME_SLIDES, start=1):
+        first = number == 1
+        loading = 'fetchpriority="high"' if first else 'loading="lazy"'  # the first picture is the one seen on load
+        slides.append(
+            f'<div class="carousel-slide{" is-active" if first else ""}" role="group" aria-roledescription="slide" '
+            f'aria-label="{number} of {total}">'
+            f'<img src="images/home/{file}" width="{width}" height="{height}" alt="{esc(alt)}" {loading} '
+            f'decoding="async" style="object-position:{position}">'
+            f'<p class="carousel-caption">{esc(caption)}</p></div>'
+        )
+    prev_icon = CAROUSEL_ARROW.format(d="M15 4 L7 12 L15 20")
+    next_icon = CAROUSEL_ARROW.format(d="M9 4 L17 12 L9 20")
+    return (
+        '<section class="carousel" data-carousel aria-roledescription="carousel" aria-label="ComputeLounge subjects">'
+        f'<div class="carousel-viewport" aria-live="off">{"".join(slides)}</div>'
+        f'<button type="button" class="carousel-btn carousel-prev" aria-label="Previous picture">{prev_icon}</button>'
+        f'<button type="button" class="carousel-btn carousel-next" aria-label="Next picture">{next_icon}</button>'
+        '<button type="button" class="carousel-btn carousel-toggle" aria-label="Pause the slideshow">'
+        '<svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+        '<path d="M8 5 V19 M16 5 V19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>'
+        '<svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+        '<path d="M8 4.5 L19 12 L8 19.5 Z" fill="currentColor"/></svg></button>'
+        f'<script src="js/carousel.js?v={asset_version()}" defer></script>'
+        '</section>'
+    )
+
+
 def home_content(lessons=()):
     """Home page: the courses. The wording is a placeholder until the site text is written."""
     cards = []
@@ -1407,6 +1457,7 @@ def home_content(lessons=()):
         '<div class="course-card">'
         '<section class="intro"><h1>Compute Lounge</h1>'
         '<p class="lead">Computing and ICT lessons and notes for secondary students.</p></section>'
+        f'{home_carousel()}'
         '<h2 class="section-title">Courses</h2>'
         f'<div class="grid">{"".join(cards)}</div>'
         '</div>'

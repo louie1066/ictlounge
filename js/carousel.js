@@ -1,0 +1,72 @@
+/* Home page picture carousel (markup: generate.py home_carousel(); styles: css/styles.css, v316 block).
+   Shows each picture for 5 seconds, then cross-fades to the next, in the order they appear in the page.
+   The arrows move one picture at a time and restart the 5 seconds. The pause button stops and starts the rotation. */
+(function () {
+  var root = document.querySelector("[data-carousel]");
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll(".carousel-slide"));
+  if (slides.length < 2) return;
+
+  var DELAY = 5000; // milliseconds each picture stays on screen
+  var viewport = root.querySelector(".carousel-viewport");
+  var prev = root.querySelector(".carousel-prev");
+  var next = root.querySelector(".carousel-next");
+  var toggle = root.querySelector(".carousel-toggle");
+  var index = 0;
+  var timer = null;
+  var userPaused = false;   // set by the pause button
+  var focusPaused = false;  // keyboard focus is inside the carousel
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) userPaused = true; // no automatic movement for visitors who ask for less motion
+
+  // Shows slide n (wrapping round at both ends) and hides the others from screen readers.
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach(function (slide, i) {
+      var active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+  }
+
+  function running() {
+    return !userPaused && !focusPaused && !document.hidden;
+  }
+
+  // (Re)starts the 5 second timer. Called after every change, so a manual click always gets a full 5 seconds.
+  function schedule() {
+    clearTimeout(timer);
+    timer = null;
+    if (!running()) return;
+    timer = setTimeout(function () {
+      show(index + 1);
+      schedule();
+    }, DELAY);
+  }
+
+  // Screen readers are told about changes only when the rotation is not automatic.
+  function update() {
+    root.classList.toggle("is-paused", userPaused);
+    viewport.setAttribute("aria-live", userPaused ? "polite" : "off");
+    toggle.setAttribute("aria-label", userPaused ? "Start the slideshow" : "Pause the slideshow");
+  }
+
+  prev.addEventListener("click", function () { show(index - 1); schedule(); });
+  next.addEventListener("click", function () { show(index + 1); schedule(); });
+  toggle.addEventListener("click", function () { userPaused = !userPaused; update(); schedule(); });
+
+  // Pause while a keyboard user is inside the carousel. Only keyboard focus counts (:focus-visible), so a mouse
+  // click on an arrow does not stop the rotation.
+  root.addEventListener("focusin", function (e) {
+    var visible = true;
+    try { visible = e.target.matches(":focus-visible"); } catch (err) { /* very old browsers: treat as keyboard */ }
+    if (visible) { focusPaused = true; schedule(); }
+  });
+  root.addEventListener("focusout", function () { focusPaused = false; schedule(); });
+  // Do not run in a background tab; start a fresh 5 seconds when the visitor comes back.
+  document.addEventListener("visibilitychange", schedule);
+
+  show(0);
+  update();
+  schedule();
+})();
