@@ -2621,8 +2621,9 @@ ol li::marker { color: #EF5D15; }
   .figure-group {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 24px 8px; /* 24px between rows of pictures so each picture has clear space above and below */
     margin: 16px 0;
+    padding: 12px 0;
   }
   .figure-group > .lesson-figure { margin: 0; min-width: 0; }
   .figure-group > .lesson-figure.is-wide,
@@ -2651,7 +2652,7 @@ ol li::marker { color: #EF5D15; }
 /* Rule: at most three pictures side by side. Two pictures share the row, three or more fill three columns (wrapping).
    A single picture keeps to one column (half the width), unless it is wide (is-wide) and on its own, such as a very detailed diagram. */
 @media (min-width: 768px) {
-  .figure-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
+  .figure-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; margin: 16px 0; padding: 12px 0; }
   .figure-group > .lesson-figure { margin: 0; min-width: 0; }
   .figure-group > .lesson-figure.is-wide:only-child { grid-column: 1 / -1; }
   .figure-group:has(> .lesson-figure:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
@@ -3132,7 +3133,7 @@ main ul:not([class]) > li + li {
 .lesson-table--pics { table-layout: fixed; }
 .lesson-table--pics td:first-child { width: 18%; }
 .lesson-table--pics td:last-child { width: 26%; }
-.lesson-table--pics .figure-group { margin: 0; }
+.lesson-table--pics .figure-group { margin: 0; padding: 0; }
 @media (max-width: 767px) {
   .lesson-table--pics, .lesson-table--pics tbody, .lesson-table--pics tr, .lesson-table--pics td { display: block; width: 100%; }
   .lesson-table--pics tr { border: 1px solid var(--border); margin-bottom: 12px; }

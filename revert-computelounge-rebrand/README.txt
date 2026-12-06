@@ -127,3 +127,6 @@ Changed: css/styles.css (new .table-frame and .table-scroll-btn rules; margin se
 js/main.js (new block 1c: wraps each .table-wrap, adds arrows, scrolls 80% of visible width).
 To revert: copy revert-table-scroll-arrows/backup/css/styles.css and backup/js/main.js back.
 ADDED 2026-12-06 - Emerging Technologies slide 11 mind map redrawn (SVG). See revert-emerging-technologies-slides-match/README.txt.
+
+ADDED: picture spacing
+css/styles.css: .figure-group row gap 24px and padding 12px 0 (phone and tablet/desktop). Table pictures keep padding 0. Backup in revert-figure-spacing/backup/css/styles.css.
