@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>Three uses of driving wheels: racing games, learner driver simulators, and lorry, bus and train simulators</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <clipPath id="scr"><rect x="44" y="30" width="104" height="50" rx="2"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="478" height="358" rx="12" fill="#ffffff"/>
+  <rect x="16" y="12" width="448" height="100" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="130" width="448" height="100" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="248" width="448" height="100" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- 1. racing and driving video games: a game screen with a red car -->
+  <rect x="36" y="24" width="120" height="64" rx="7" fill="#1f2937"/>
+  <g clip-path="url(#scr)">
+    <rect x="44" y="30" width="104" height="50" fill="url(#sky)"/>
+    <rect x="44" y="52" width="104" height="28" fill="#bbf7d0"/>
+    <path d="M 90 52 L 102 52 L 138 80 L 54 80 Z" fill="#64748b"/>
+    <path d="M 95 54 L 97 54 L 97.5 60 L 94.5 60 Z M 94 65 L 98 65 L 99 72 L 93 72 Z M 93 76 L 99 76 L 100 80 L 92 80 Z" fill="#fde68a"/>
+    <rect x="85" y="62" width="22" height="9" rx="3" fill="#dc2626"/>
+    <rect x="89" y="57" width="14" height="8" rx="3" fill="#b91c1c"/>
+    <rect x="82" y="67" width="6" height="7" rx="1" fill="#1f2937"/>
+    <rect x="104" y="67" width="6" height="7" rx="1" fill="#1f2937"/>
+  </g>
+  <rect x="88" y="88" width="16" height="8" fill="#475569"/>
+  <rect x="72" y="95" width="48" height="6" rx="3" fill="#1f2937"/>
+  <text x="184" y="56" font-size="18" fill="#1f2937">Racing and driving</text>
+  <text x="184" y="80" font-size="18" fill="#1f2937">video games</text>
+
+  <!-- 2. learner drivers: a car with an L plate -->
+  <g transform="translate(0,118)">
+  <path d="M 40 94 L 40 78 Q 40 72 48 72 L 60 72 L 72 52 L 114 52 L 128 72 L 140 72 Q 146 72 146 78 L 146 94 Z" fill="#1d5f8a"/>
+  <path d="M 66 70 L 76 56 L 92 56 L 92 70 Z M 98 56 L 112 56 L 122 70 L 98 70 Z" fill="#bfdbfe"/>
+  <circle cx="68" cy="95" r="12" fill="#1f2937"/>
+  <circle cx="68" cy="95" r="5" fill="#94a3b8"/>
+  <circle cx="120" cy="95" r="12" fill="#1f2937"/>
+  <circle cx="120" cy="95" r="5" fill="#94a3b8"/>
+  </g>
+  <rect x="134" y="146" width="32" height="32" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 143 152 L 143 171 L 158 171" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="square"/>
+  <text x="184" y="174" font-size="18" fill="#1f2937">Driving simulators for</text>
+  <text x="184" y="198" font-size="18" fill="#1f2937">learner drivers</text>
+
+  <!-- 3. lorry, bus and train drivers -->
+  <rect x="30" y="288" width="30" height="32" rx="2" fill="#94a3b8" stroke="#1f2937" stroke-width="2"/>
+  <path d="M 62 296 L 76 296 L 82 308 L 82 320 L 62 320 Z" fill="#1d5f8a" stroke="#1f2937" stroke-width="2"/>
+  <rect x="66" y="299" width="9" height="8" fill="#bfdbfe"/>
+  <circle cx="38" cy="324" r="6" fill="#1f2937"/>
+  <circle cx="53" cy="324" r="6" fill="#1f2937"/>
+  <circle cx="72" cy="324" r="6" fill="#1f2937"/>
+  <rect x="90" y="284" width="44" height="38" rx="6" fill="#EF5D15" stroke="#1f2937" stroke-width="2"/>
+  <rect x="95" y="290" width="10" height="11" fill="#fef3c7"/>
+  <rect x="109" y="290" width="10" height="11" fill="#fef3c7"/>
+  <rect x="123" y="290" width="7" height="22" fill="#fef3c7"/>
+  <circle cx="102" cy="324" r="6" fill="#1f2937"/>
+  <circle cx="124" cy="324" r="6" fill="#1f2937"/>
+  <rect x="142" y="282" width="26" height="40" rx="8" fill="#dc2626" stroke="#1f2937" stroke-width="2"/>
+  <rect x="147" y="288" width="16" height="12" rx="2" fill="#fecaca"/>
+  <circle cx="150" cy="312" r="3" fill="#fde68a"/>
+  <circle cx="160" cy="312" r="3" fill="#fde68a"/>
+  <path d="M 138 330 L 172 330" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="184" y="292" font-size="18" fill="#1f2937">Simulators for lorry,</text>
+  <text x="184" y="316" font-size="18" fill="#1f2937">bus and train drivers</text>
+</svg>
