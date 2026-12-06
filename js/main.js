@@ -833,19 +833,24 @@ document.addEventListener("click", function (event) {
     frame.appendChild(prev);
     frame.appendChild(next);
 
-    // Shows or hides the arrows and fades, and dims an arrow when the table is already at that end.
+    // Shows or hides the arrows, and dims an arrow when the table is already at that end.
     var update = function () {
       var maxLeft = wrap.scrollWidth - wrap.clientWidth;
       var overflow = maxLeft > 2;
       var canPrev = overflow && wrap.scrollLeft > 2;
       var canNext = overflow && wrap.scrollLeft < maxLeft - 2;
       frame.classList.toggle("has-overflow", overflow);
-      frame.classList.toggle("can-prev", canPrev);
-      frame.classList.toggle("can-next", canNext);
       prev.setAttribute("aria-disabled", canPrev ? "false" : "true");
       next.setAttribute("aria-disabled", canNext ? "false" : "true");
     };
     wrap.addEventListener("scroll", update, { passive: true });
+    // Hide the arrows while the table is moving (swipe or arrow press). They return 700ms after movement stops.
+    var moveTimer = null;
+    wrap.addEventListener("scroll", function () {
+      frame.classList.add("is-moving");
+      clearTimeout(moveTimer);
+      moveTimer = setTimeout(function () { frame.classList.remove("is-moving"); }, 700);
+    }, { passive: true });
     window.addEventListener("resize", update);
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
     update();

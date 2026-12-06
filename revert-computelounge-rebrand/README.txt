@@ -130,3 +130,5 @@ ADDED 2026-12-06 - Emerging Technologies slide 11 mind map redrawn (SVG). See re
 
 ADDED: picture spacing
 css/styles.css: .figure-group row gap 24px and padding 12px 0 (phone and tablet/desktop). Table pictures keep padding 0. Backup in revert-figure-spacing/backup/css/styles.css.
+
+ADDED 2026-12-06 - Table scroll arrows made less invasive (no edge fades, faint arrows, hidden while swiping). See revert-table-scroll-arrows-subtle/README.txt.

@@ -2274,33 +2274,29 @@ ul + .table-frame,
 }
 
 /* Table scroll arrows (main.js puts each .table-wrap inside a .table-frame and adds two arrow buttons).
-   The arrows and edge fades only show when the table is wider than its box (.has-overflow).
-   At either end the arrow is dimmed (aria-disabled), so it stays in place. Swiping still works. */
+   The arrows only show when the table is wider than its box (.has-overflow).
+   They are faint at rest, stronger on hover or focus, and hidden while the table is moving (.is-moving),
+   so a swipe is not blocked. At either end the arrow is dimmed (aria-disabled). */
 .table-frame { position: relative; }
 .table-scroll-btn {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 36px; height: 36px; padding: 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border); background: var(--table-head); color: var(--text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); opacity: 0.9; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); opacity: 0.35; cursor: pointer;
+  transition: opacity 0.25s;
 }
 .table-scroll-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .table-scroll-btn--prev { left: 4px; }
 .table-scroll-btn--next { right: 4px; }
-.table-scroll-btn[aria-disabled="true"] { opacity: 0.3; cursor: default; }
-.table-scroll-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.table-scroll-btn[aria-disabled="true"] { opacity: 0.12; cursor: default; }
+.table-scroll-btn:hover:not([aria-disabled="true"]) { opacity: 0.9; }
+.table-scroll-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; opacity: 0.9; }
 .table-frame:not(.has-overflow) .table-scroll-btn { display: none; }
-.table-frame::before,
-.table-frame::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 1;
-  pointer-events: none; opacity: 0; transition: opacity 0.2s;
-}
-.table-frame::before { left: 0; background: linear-gradient(to right, var(--surface), transparent); }
-.table-frame::after { right: 0; background: linear-gradient(to left, var(--surface), transparent); }
-.table-frame.can-prev::before,
-.table-frame.can-next::after { opacity: 1; }
+/* Hidden while the table is moving (swipe or arrow press). Placed after the rules above so it wins. */
+.table-frame.is-moving .table-scroll-btn { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .table-frame::before, .table-frame::after { transition: none; }
+  .table-scroll-btn { transition: none; }
 }
 
 .lesson-table--lists { table-layout: fixed; }
