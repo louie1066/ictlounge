@@ -254,6 +254,23 @@ main li a:hover {
   font-size: 0.85rem;
 }
 
+/* Phone header: the name in two lines beside the CL icon. Hidden under 360px, where the
+   icon and the three header buttons leave no room. Shown from 360px up to the tablet width. */
+.brand-words {
+  display: none;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chrome-text);
+  white-space: nowrap;
+}
+@media (min-width: 360px) and (max-width: 767.98px) {
+  .brand-words { display: block; }
+}
+
 .icon-btn {
   display: flex;
   align-items: center;
