@@ -203,6 +203,25 @@ function setupSearch(cfg) {
     terms.forEach(function (t) { (SYNONYMS[t] || []).forEach(function (s) { if (all.indexOf(s) === -1) all.push(s); }); });
     return all;
   }
+  // The words to highlight on the page: each typed word, completed to the whole word written on the page
+  // ("netw" becomes "network"). If a typed word is not on the page, its synonym as written there is used.
+  // Only words the visitor typed (or their synonyms) are highlighted, never other words of a heading.
+  function pageWords(entry, terms) {
+    var text = entry.text || "";
+    var out = [];
+    function whole(term) {
+      var m = new RegExp("\\b" + term.replace(/[^a-z0-9]/g, "") + "[a-z0-9]*", "i").exec(text);
+      return m ? m[0] : "";
+    }
+    terms.forEach(function (t) {
+      if (t.length < 2) return;
+      var w = whole(t);
+      if (!w) { var syn = SYNONYMS[t] || []; for (var i = 0; i < syn.length && !w; i++) w = whole(syn[i]); }
+      w = w || t;
+      if (out.indexOf(w) === -1) out.push(w);
+    });
+    return out.slice(0, 4).join(" ");
+  }
   var FIELD_WEIGHTS = [["title", 10], ["headings", 7], ["keywords", 6], ["unit", 5], ["course", 3], ["summary", 3], ["text", 1]];
 
   function wordsOf(text) {
@@ -473,7 +492,7 @@ function setupSearch(cfg) {
       // the page, highlights the word in the lesson text and scrolls to the first one.
       if (found.word && (entry.type === "Lesson" || entry.type === "Unit overview")) {
         // Open at the word as it is written on the page (for example 'network' when 'netw' was typed).
-        a.href += "?find=" + encodeURIComponent(found.word.slice(0, 80));
+        a.href += "?find=" + encodeURIComponent(pageWords(entry, terms));
       }
 
       a.appendChild(title);

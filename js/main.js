@@ -760,8 +760,21 @@ document.addEventListener("click", function (event) {
     ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
       window.addEventListener(ev, function () { userMoved = true; }, { passive: true, once: true });
     });
-    function realign() { if (!userMoved && Date.now() < stopAt) go(); }
+    // Repeated scrolls restart the smooth scrolling and look jerky, so wait until pictures stop loading
+    // (250 ms quiet) and only scroll again if the match has drifted more than 60 px from where it should be.
+    var target = heading || best;
+    var timer = null;
+    function drifted() {
+      var r = target.getBoundingClientRect();
+      var want = heading ? 100 : (window.innerHeight - r.height) / 2;
+      return Math.abs(r.top - want) > 60;
+    }
+    function realign() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (!userMoved && Date.now() < stopAt && drifted()) go(); }, 250);
+    }
     document.addEventListener("load", realign, true);   // load events of pictures do not bubble, so use capture
+    window.addEventListener("load", go);
     window.addEventListener("load", realign);
     if (document.readyState === "complete") go();
     // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone

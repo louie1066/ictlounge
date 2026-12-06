@@ -8,3 +8,4 @@ What changed
 
 To revert
 - Copy backup/search.js to js/search.js and backup/main.js to js/main.js, then run python3 generate.py.
+- Follow-up: search passes only the typed words (completed to the whole word on the page) so other heading words are not highlighted; re-alignment waits 250 ms after the last picture loads and only scrolls if the match drifted over 60 px, so smooth scrolling is not restarted.
