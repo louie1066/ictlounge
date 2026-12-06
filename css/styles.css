@@ -2607,8 +2607,8 @@ ol li::marker { color: #EF5D15; }
 .header-tools #themeToggle { color: #ffff00; border-color: #ffff00; }   /* yellow */
 .header-tools #searchToggle { color: #00f200; border-color: #00f200; }  /* green */
 .header-tools #menuToggle { color: #16f3fc; border-color: #16f3fc; }    /* cyan */
-.header-tools #themeToggle:hover,
-.header-tools #searchToggle:hover { border-color: #ffffff; }
+/* No white hover border on these buttons: it stayed on after a second press and hid the original colour.
+   The orange active borders below set the colour while a button is in use. */
 /* Menu button, while the menu is open: its border turns the logo's orange (#ff7a1a). main.js adds
    drawer-open to <html> when the menu opens and removes it when the menu closes, so the cyan returns. */
 html.js.drawer-open .header-tools #menuToggle { border-color: #ff7a1a; }
