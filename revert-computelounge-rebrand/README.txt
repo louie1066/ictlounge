@@ -118,3 +118,12 @@ ADDED 2026-12-06: Types of Computers page matched to the PPTX and syllabus
 
 ADDED 2026-12-06: Operating Systems deck match
 - operating-systems.html: wording fixes, two new comparison tables and a re-cropped examples picture, with scrolling wide tables on phones. Committed with the Operating Systems commit. Revert folder: revert-operating-systems-slides-match/. The matching deck is Operating_Systems_fixed.pptx.
+
+ADDED 2026-12-06 - Emerging Technologies deck/page match
+See revert-emerging-technologies-slides-match/README.txt (page wording fixes and three new "Negative impacts" sections).
+
+ADDED 2026-12-06 - scroll arrows on wide tables
+Changed: css/styles.css (new .table-frame and .table-scroll-btn rules; margin selectors also match .table-frame),
+js/main.js (new block 1c: wraps each .table-wrap, adds arrows, scrolls 80% of visible width).
+To revert: copy revert-table-scroll-arrows/backup/css/styles.css and backup/js/main.js back.
+ADDED 2026-12-06 - Emerging Technologies slide 11 mind map redrawn (SVG). See revert-emerging-technologies-slides-match/README.txt.

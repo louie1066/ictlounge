@@ -796,6 +796,61 @@ document.addEventListener("click", function (event) {
     window.addEventListener("resize", updateLead);
   }
 
+  // 1c. Wide tables: scroll arrows. Each .table-wrap goes inside a .table-frame with two grey arrows.
+  //     The arrows only show when the table is wider than its box. One press scrolls 80% of the visible
+  //     width, so the last column on screen stays partly visible. Swiping still works (native scroll).
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var ARROW_PATHS = { prev: "M15 6l-6 6 6 6", next: "M9 6l6 6-6 6" };
+  var SCROLL_SHARE = 0.8;
+
+  function makeArrow(kind, label, wrap) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "table-scroll-btn table-scroll-btn--" + kind;
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("aria-disabled", "true");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + ARROW_PATHS[kind] + '"/></svg>';
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("aria-disabled") === "true") return; // already at this end
+      var step = Math.round(wrap.clientWidth * SCROLL_SHARE) * (kind === "prev" ? -1 : 1);
+      if (wrap.scrollBy) {
+        wrap.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        wrap.scrollLeft += step; // very old browsers: jump instead of animate
+      }
+    });
+    return btn;
+  }
+
+  document.querySelectorAll(".table-wrap").forEach(function (wrap) {
+    var frame = document.createElement("div");
+    frame.className = "table-frame";
+    wrap.parentNode.insertBefore(frame, wrap);
+    frame.appendChild(wrap);
+
+    var prev = makeArrow("prev", "Scroll table left", wrap);
+    var next = makeArrow("next", "Scroll table right", wrap);
+    frame.appendChild(prev);
+    frame.appendChild(next);
+
+    // Shows or hides the arrows and fades, and dims an arrow when the table is already at that end.
+    var update = function () {
+      var maxLeft = wrap.scrollWidth - wrap.clientWidth;
+      var overflow = maxLeft > 2;
+      var canPrev = overflow && wrap.scrollLeft > 2;
+      var canNext = overflow && wrap.scrollLeft < maxLeft - 2;
+      frame.classList.toggle("has-overflow", overflow);
+      frame.classList.toggle("can-prev", canPrev);
+      frame.classList.toggle("can-next", canNext);
+      prev.setAttribute("aria-disabled", canPrev ? "false" : "true");
+      next.setAttribute("aria-disabled", canNext ? "false" : "true");
+    };
+    wrap.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
+    update();
+  });
+
   // Key words box: remember whether the visitor has it open, for the other lessons in this visit
   // (sessionStorage: kept until the browser tab is closed). The box itself is applied by a small script
   // right after it in the page, so it is already in the right state when drawn.
