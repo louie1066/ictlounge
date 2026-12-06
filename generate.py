@@ -1396,14 +1396,16 @@ def course_content(key, lessons, preview=False):
 # (file in images/home/, width, height, alt text, caption shown in the top-right box, object-position for the crop).
 # The pictures are cropped to a wide letterbox shape by CSS, so object-position says which part stays in view.
 HOME_SLIDES = (
-    ("carousel-1-keyboard.webp", 373, 280,
-     "Close-up of a black computer keyboard on a desk", "Resources for the technology subjects", "50% 60%"),
-    ("carousel-2-computer-room.webp", 2000, 1333,
+    ("carousel-1-keyboard.webp", 1600, 1067,
+     "Close-up of a black laptop keyboard with blue backlit keys", "Resources for the technology subjects", "50% 50%"),
+    ("carousel-2-computer-room.webp", 1600, 1066,
      "Students sitting at computers in a classroom while a teacher stands at the front", "Learn to apply practical skills", "50% 40%"),
-    ("carousel-3-motherboard.webp", 2000, 1335,
+    ("carousel-3-motherboard.webp", 1600, 1068,
      "Open processor socket on a computer motherboard, with the metal lever raised and the gold contact pins visible", "Discover how computers function", "45% 50%"),
-    ("carousel-4-exam.webp", 420, 280,
-     "Hand holding a pen and writing on paper at a wooden table, with a notebook and a cup nearby", "Sit and pass theory examinations", "50% 45%"),
+    ("carousel-4-exam.webp", 1600, 1200,
+     "Students sitting at desks in an exam room, one writing with a pen", "Sit and pass theory examinations", "50% 40%"),
+    ("carousel-5-coding.webp", 1600, 1059,
+     "Close-up of a laptop screen showing lines of code while a person types on the keyboard", "Coding tutorials", "50% 40%"),
 )
 CAROUSEL_ARROW = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
                   '<path d="{d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" '
@@ -1417,11 +1419,13 @@ def home_carousel():
     slides = []
     for number, (file, width, height, alt, caption, position) in enumerate(HOME_SLIDES, start=1):
         first = number == 1
+        small = file.replace(".webp", "-800.webp")  # phone-sized copy, chosen by the browser (srcset)
         loading = 'fetchpriority="high"' if first else 'loading="lazy"'  # the first picture is the one seen on load
         slides.append(
             f'<div class="carousel-slide{" is-active" if first else ""}" role="group" aria-roledescription="slide" '
             f'aria-label="{number} of {total}">'
-            f'<img src="images/home/{file}" width="{width}" height="{height}" alt="{esc(alt)}" {loading} '
+            f'<img src="images/home/{file}" srcset="images/home/{small} 800w, images/home/{file} 1600w" '
+            f'sizes="(max-width: 1100px) 100vw, 1170px" width="{width}" height="{height}" alt="{esc(alt)}" {loading} '
             f'decoding="async" style="object-position:{position}">'
             f'<p class="carousel-caption">{esc(caption)}</p></div>'
         )

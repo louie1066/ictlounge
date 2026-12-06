@@ -40,3 +40,24 @@ UPDATE 2026-12-06 (night): pictures 2 and 4 replaced
 - Slot 4: images/home/carousel-4-exam.webp replaced with the writing photo supplied by Mark (Pexels, no page link yet; 420 x 280, not upscaled). Previous file: backup/carousel-4-exam.webp (was 389 x 280).
   generate.py HOME_SLIDES slot 4: size 420 x 280; alt text "Hand holding a pen and writing on paper at a wooden table, with a notebook and a cup nearby". Crop unchanged (50% 45%).
 - Restore both: copy the backup files back into images/home/ and set HOME_SLIDES slots 2 and 4 back to the values listed above.
+
+UPDATE 2026-12-06 (late evening): slides 1 and 4 replaced, slide 5 added, all images optimised
+- Slot 1: images/home/carousel-1-keyboard.webp replaced (Pexels keyboard photo, supplied by Mark; 1600 x 1067 WebP). Previous file (373 x 280): backup/carousel-1-keyboard.webp. Alt text changed to "Close-up of a black laptop keyboard with blue backlit keys". Crop 50% 50%.
+- Slot 4: images/home/carousel-4-exam.webp replaced (Pexels exam room photo, supplied by Mark; 1600 x 1200 WebP). Previous files: backup/carousel-4-exam.webp (389 x 280, the first version) and backup/carousel-4-exam.webp.v2 (420 x 280, the second version). Alt text "Students sitting at desks in an exam room, one writing with a pen". Crop 50% 40%.
+- Slot 5 (new): images/home/carousel-5-coding.webp (Pexels laptop code photo, supplied by Mark; 1600 x 1059 WebP). Caption "Coding tutorials". Alt "Close-up of a laptop screen showing lines of code while a person types on the keyboard". Crop 50% 40%.
+- Optimisation: all three resized to 1600 px wide (originals 2212 to 2368 px) and saved as WebP at quality 78. The three files total about 0.25 MB (95 KB, 102 KB and 53 KB). The three uploaded originals total about 0.83 MB (338 KB, 300 KB and 196 KB), so about 70% smaller.
+- To restore: copy the backups back into images/home/, remove images/home/carousel-5-coding.webp, delete the slot 5 entry in HOME_SLIDES, and set slots 1 and 4 back to the values listed above.
+
+UPDATE 2026-12-06 (night): softer slide fade
+- css/styles.css, block v316: fade is 1.2s (was 0.8s), ease-in-out (was ease). Each picture also dims slightly while it fades (brightness 0.82 to 1, 1.2s), so the change is gentler.
+- Reduced motion: no fade or dimming (transition none on the slides and their pictures).
+- Restore: cp revert-home-carousel/backup/styles.css.before-fade css/styles.css (this backup is the css before this change, i.e. after the five-slide update).
+
+UPDATE 2026-12-06 (late night): items 1, 5, 6, 7 and 8 from the improvements list
+- Item 1 (smaller files for phones): images/home/*-800.webp added for all five slides (800 px wide). generate.py home_carousel() now writes srcset="...-800.webp 800w, ...webp 1600w" with sizes="(max-width: 1100px) 100vw, 1170px". Phones download the 800 px copy.
+- Item 7 (same size): slides 2 and 3 reduced from 2000 px to 1600 px (carousel-2-computer-room.webp now 1600 x 1066; carousel-3-motherboard.webp now 1600 x 1068). HOME_SLIDES width and height updated to match.
+- Item 5 (swipe): js/carousel.js, touchstart and touchend on the viewport. A swipe of more than 40 px sideways (and more sideways than up or down) moves one picture. Taps and page scrolling do nothing.
+- Item 6 (pause on hover): js/carousel.js, pointerenter and pointerleave for mouse users. The rotation pauses while the pointer is over the carousel.
+- Item 8 (smaller captions on small phones): css/styles.css, inside the 480px media query: caption font 0.74rem, padding 0.3em 0.55em, max width 78%.
+- Backups of the files before this change: backup/v-before-srcset/ (all images, generate.py, styles.css, carousel.js).
+- Tested in headless Chrome: phone 390 px loads the 800 px copy; swipe left moves 0 to 1; desktop hover holds the same picture for 6 seconds, then moves on after the pointer leaves; no console errors.

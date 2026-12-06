@@ -16,6 +16,7 @@
   var timer = null;
   var userPaused = false;   // set by the pause button
   var focusPaused = false;  // keyboard focus is inside the carousel
+  var hoverPaused = false;  // mouse pointer is over the carousel
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) userPaused = true; // no automatic movement for visitors who ask for less motion
 
@@ -30,7 +31,7 @@
   }
 
   function running() {
-    return !userPaused && !focusPaused && !document.hidden;
+    return !userPaused && !focusPaused && !hoverPaused && !document.hidden;
   }
 
   // (Re)starts the 5 second timer. Called after every change, so a manual click always gets a full 5 seconds.
@@ -63,6 +64,34 @@
     if (visible) { focusPaused = true; schedule(); }
   });
   root.addEventListener("focusout", function () { focusPaused = false; schedule(); });
+  // Pause while the mouse pointer is over the picture, so a visitor can read the caption.
+  // Touch screens send no hover, so this only affects mouse and trackpad users.
+  root.addEventListener("pointerenter", function (e) {
+    if (e.pointerType === "mouse") { hoverPaused = true; schedule(); }
+  });
+  root.addEventListener("pointerleave", function (e) {
+    if (e.pointerType === "mouse") { hoverPaused = false; schedule(); }
+  });
+
+  // Swipe left or right on a touch screen to move one picture (item 5). A short movement is ignored,
+  // so a normal tap or a scroll up or down the page does not change the picture.
+  var startX = null;
+  var startY = null;
+  viewport.addEventListener("touchstart", function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  viewport.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      show(dx < 0 ? index + 1 : index - 1);
+      schedule();
+    }
+  }, { passive: true });
+
   // Do not run in a background tab; start a fresh 5 seconds when the visitor comes back.
   document.addEventListener("visibilitychange", schedule);
 
