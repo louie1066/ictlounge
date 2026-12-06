@@ -2261,10 +2261,14 @@ html.viewer-open {
    Margins collapse, so this only raises the gap when the list or callout has less space below it. */
 ul + .table-wrap,
 .callout + .table-wrap { margin-top: 16px; }
-/* Wide lesson tables (class lesson-table--scroll): columns keep a readable minimum width, so the table
-   scrolls left and right inside its .table-wrap on phones instead of squashing the text. */
-.lesson-table--scroll { width: max-content; min-width: 100%; }
-.lesson-table--scroll th, .lesson-table--scroll td { min-width: 9rem; }
+/* Wide lesson tables (class lesson-table--scroll), phones only (under 768px): every column is a fixed 11rem wide and
+   the text wraps inside it. When the columns add up to more than the screen, the table scrolls left and right
+   inside its .table-wrap. Tablets and desktop keep the normal table. */
+@media (max-width: 767px) {
+  .lesson-table--scroll { table-layout: fixed; width: max-content; min-width: 100%; }
+  .lesson-table--scroll th,
+  .lesson-table--scroll td { width: 11rem; min-width: 11rem; max-width: 11rem; overflow-wrap: break-word; }
+}
 
 .lesson-table--lists { table-layout: fixed; }
 .lesson-table--lists th { width: 50%; }
