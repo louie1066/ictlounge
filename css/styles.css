@@ -2617,9 +2617,9 @@ html.js.drawer-open .header-tools #menuToggle { color: #ffffff; border-color: #f
    closes. search.js sets aria-expanded on the button. This overrides the green border above. */
 html.js .header-tools #searchToggle[aria-expanded="true"] { color: #ffffff; border-color: #ffffff; }
 
-/* Light/dark button, while dark mode is on: its border turns white, and returns to yellow in light mode.
-   theme.js sets data-theme on <html>. */
-html[data-theme="dark"] .header-tools #themeToggle { color: #ffffff; border-color: #ffffff; }
+/* Light/dark button, in dark mode: it stays yellow (v320, was white). Only the colour is set here,
+   so it matches the rule above. theme.js sets data-theme on <html>. */
+html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-color: #ffff00; }
 
 
 /* v173: lesson pictures. On a phone, pictures sit two per row (grouped by generate.py). A picture marked
