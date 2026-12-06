@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" font-family="Verdana, Arial, sans-serif">
+  <title>Input devices send data into a computer and output devices send results out</title>
+  <defs>
+    <g id="keyboard" fill="#dcfce7" stroke="#15803d" stroke-width="3">
+      <rect x="4" y="12" width="92" height="42" rx="5"/>
+      <g fill="#15803d" stroke="none">
+        <rect x="12" y="19" width="8" height="6"/><rect x="24" y="19" width="8" height="6"/><rect x="36" y="19" width="8" height="6"/><rect x="48" y="19" width="8" height="6"/><rect x="60" y="19" width="8" height="6"/><rect x="72" y="19" width="8" height="6"/>
+        <rect x="12" y="29" width="8" height="6"/><rect x="24" y="29" width="8" height="6"/><rect x="36" y="29" width="8" height="6"/><rect x="48" y="29" width="8" height="6"/><rect x="60" y="29" width="8" height="6"/><rect x="72" y="29" width="8" height="6"/>
+        <rect x="26" y="40" width="48" height="6"/>
+      </g>
+    </g>
+    <g id="mouse" fill="#dcfce7" stroke="#15803d" stroke-width="3">
+      <path d="M50 10 C50 3 56 3 56 0" fill="none"/>
+      <rect x="30" y="10" width="40" height="48" rx="20"/>
+      <path d="M50 10 V28 M30 28 H70" fill="none"/>
+    </g>
+    <g id="camera" fill="#dcfce7" stroke="#15803d" stroke-width="3">
+      <rect x="58" y="6" width="22" height="9" rx="2"/>
+      <rect x="8" y="12" width="84" height="44" rx="6"/>
+      <circle cx="46" cy="34" r="16" fill="#86efac"/>
+      <circle cx="46" cy="34" r="8" fill="#1f2937" stroke="none"/>
+      <rect x="16" y="18" width="10" height="6" fill="#15803d" stroke="none"/>
+    </g>
+    <g id="scanner" fill="#dcfce7" stroke="#15803d" stroke-width="3">
+      <path d="M14 30 L26 8 L86 8 L96 30 Z" fill="#bbf7d0"/>
+      <rect x="4" y="30" width="92" height="24" rx="4"/>
+      <path d="M30 42 H86" fill="none"/>
+      <circle cx="16" cy="42" r="3" fill="#15803d" stroke="none"/>
+    </g>
+    <g id="monitor" fill="#fef3c7" stroke="#b45309" stroke-width="3">
+      <rect x="10" y="2" width="80" height="40" rx="4"/>
+      <rect x="17" y="9" width="66" height="26" fill="#bae6fd" stroke="none"/>
+      <rect x="44" y="42" width="12" height="9"/>
+      <rect x="28" y="50" width="44" height="7" rx="3"/>
+    </g>
+    <g id="printer" fill="#fef3c7" stroke="#b45309" stroke-width="3">
+      <rect x="28" y="2" width="44" height="18" fill="#ffffff"/>
+      <rect x="6" y="18" width="88" height="28" rx="5"/>
+      <rect x="24" y="38" width="52" height="19" fill="#ffffff"/>
+      <circle cx="82" cy="28" r="3" fill="#15803d" stroke="none"/>
+      <path d="M32 46 V57 M32 47 H68" fill="none" stroke="none"/>
+    </g>
+    <g id="speakers" fill="#fef3c7" stroke="#b45309" stroke-width="3">
+      <rect x="10" y="3" width="36" height="52" rx="5"/>
+      <circle cx="28" cy="38" r="11"/><circle cx="28" cy="17" r="5"/>
+      <rect x="54" y="3" width="36" height="52" rx="5"/>
+      <circle cx="72" cy="38" r="11"/><circle cx="72" cy="17" r="5"/>
+    </g>
+    <g id="projector" fill="#fef3c7" stroke="#b45309" stroke-width="3">
+      <polygon points="74,24 98,8 98,54 74,38" fill="#fcd34d" stroke="none" opacity="0.7"/>
+      <rect x="4" y="14" width="70" height="32" rx="6"/>
+      <circle cx="60" cy="30" r="9" fill="#1f2937"/>
+      <path d="M14 24 H34 M14 31 H34 M14 38 H34" fill="none"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="478" height="358" rx="12" fill="#ffffff"/>
+
+  <!-- Input devices -->
+  <text x="240" y="20" text-anchor="middle" font-size="18" font-weight="bold" fill="#166534">Input devices</text>
+  <use href="#keyboard" x="10" y="30"/><use href="#mouse" x="130" y="30"/><use href="#camera" x="250" y="30"/><use href="#scanner" x="370" y="30"/>
+  <g font-size="17" fill="#1f2937" text-anchor="middle">
+    <text x="60" y="110">Keyboard</text><text x="180" y="110">Mouse</text><text x="300" y="110">Camera</text><text x="420" y="110">Scanner</text>
+  </g>
+
+  <!-- Arrow in -->
+  <rect x="235" y="122" width="10" height="14" fill="#EF5D15"/>
+  <polygon points="226,136 254,136 240,148" fill="#EF5D15"/>
+
+  <!-- Computer -->
+  <rect x="150" y="152" width="180" height="62" rx="10" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="3"/>
+  <rect x="162" y="162" width="40" height="28" rx="3" fill="#bae6fd" stroke="#1d5f8a" stroke-width="3"/>
+  <rect x="177" y="190" width="10" height="7" fill="#1d5f8a"/>
+  <rect x="168" y="196" width="28" height="5" rx="2" fill="#1d5f8a"/>
+  <text x="268" y="190" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Computer</text>
+
+  <!-- Arrow out -->
+  <rect x="235" y="218" width="10" height="12" fill="#EF5D15"/>
+  <polygon points="226,230 254,230 240,244" fill="#EF5D15"/>
+
+  <!-- Output devices -->
+  <text x="240" y="264" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e">Output devices</text>
+  <use href="#monitor" x="10" y="274"/><use href="#printer" x="130" y="274"/><use href="#speakers" x="250" y="274"/><use href="#projector" x="370" y="274"/>
+  <g font-size="17" fill="#1f2937" text-anchor="middle">
+    <text x="60" y="352">Monitor</text><text x="180" y="352">Printer</text><text x="300" y="352">Speakers</text><text x="420" y="352">Projector</text>
+  </g>
+</svg>

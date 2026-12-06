@@ -107,3 +107,7 @@ ADDED 2026-12-06: desktop logo height and site map duplicate link
 - Not committed, pushed or published (waiting for "Publish").
 
 ADDED 2026-12-06 (later): hosting switch to Cloudflare Pages was prepared and then reverted. Site stays on GitHub Pages; the CNAME write and pages.yml are back in place. See revert-computelounge-cloudflare/README.txt.
+
+ADDED 2026-12-06: Computer Components diagrams (slides 29 and 34)
+- computer-components.html uses new drawn SVGs nic-network-card-2.svg and input-output-devices-2.svg (new alt text). Not committed. Revert folder: revert-computer-components-diagrams/ (README.txt and backup/). The matching deck is Computer_Components_fixed.pptx.
+- Also in revert-computer-components-diagrams/: slide 13 and page wording (clock rate, "if all four cores are used").
