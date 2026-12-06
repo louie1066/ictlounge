@@ -138,3 +138,4 @@ ADDED 2026-12-06 - Manual Input Devices pages matched to the checked deck (barco
 ADDED 2026-12-06 - Driving wheel pictures redrawn, uses picture added, joystick images section moved. See revert-driving-wheel-pictures/README.txt.
 
 ADDED 2026-12-06 - Direct Input Devices page matched to the checked deck (contactless section, wording, EPOS picture). See revert-direct-input-devices-fixes/README.txt.
+- 2026-12-06 sensors-deck-match: Sensors page matched to checked 2.3 deck; see revert-sensors-deck-match/ (not published)
