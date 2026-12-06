@@ -3755,3 +3755,10 @@ html.js .is-clamped {
   margin: 0 0 8px auto;
   padding: 0 4px;
 }
+
+/* v315: pictures marked lesson-figure--fit (Modelling Applications and Expert Systems) keep their own shape instead of
+   being fitted into a 4:3 box, so there are no white bars at the sides. Other lesson pages are not changed. */
+.figure-group > .lesson-figure.lesson-figure--fit:not(.is-wide) img {
+  aspect-ratio: auto;
+  object-fit: fill;
+}

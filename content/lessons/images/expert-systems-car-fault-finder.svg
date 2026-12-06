@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1440" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif">
+<rect width="1600" height="1440" fill="#ffffff"/>
+<rect x="160" y="30" width="1280" height="940" rx="40" fill="#3d3d3d"/>
+<rect x="200" y="70" width="1200" height="860" fill="#ffffff"/>
+<rect x="200" y="70" width="1200" height="110" fill="#7030a0"/>
+<text x="240" y="145" font-size="54" font-weight="bold" fill="#ffffff">Car Fault Finder</text>
+<g font-size="44" fill="#222222">
+<rect x="240" y="210" width="820" height="90" rx="30" fill="#dce4f4"/><polygon points="255,298 240,336 305,298" fill="#dce4f4"/>
+<text x="272" y="270">Does the engine turn over?</text>
+<rect x="1130" y="210" width="230" height="90" rx="30" fill="#c5e0b4"/><polygon points="1345,298 1360,336 1295,298" fill="#c5e0b4"/>
+<text x="1328" y="270" text-anchor="end">No</text>
+<rect x="240" y="360" width="820" height="90" rx="30" fill="#dce4f4"/><polygon points="255,448 240,486 305,448" fill="#dce4f4"/>
+<text x="272" y="420">Do the lights work?</text>
+<rect x="1130" y="360" width="230" height="90" rx="30" fill="#c5e0b4"/><polygon points="1345,448 1360,486 1295,448" fill="#c5e0b4"/>
+<text x="1328" y="420" text-anchor="end">No</text></g>
+<rect x="240" y="510" width="1120" height="360" rx="24" fill="#fff0cc" stroke="#bf9000" stroke-width="6"/>
+<g fill="#222222"><text x="280" y="575" font-size="48" font-weight="bold">Possible solutions:</text>
+<text x="280" y="642" font-size="44">1. Flat battery - 85%</text>
+<text x="280" y="706" font-size="44">2. Loose battery cable - 10%</text>
+<text x="280" y="785" font-size="40" font-style="italic" fill="#c55a11">Why? Lights and engine</text>
+<text x="280" y="837" font-size="40" font-style="italic" fill="#c55a11">both need the battery</text></g>
+<polygon points="160,970 1440,970 1530,1050 70,1050" fill="#808080"/>
+<rect x="60" y="1050" width="1480" height="34" rx="14" fill="#595959"/>
+<rect x="80" y="1130" width="1440" height="290" rx="36" fill="#dce4f4"/>
+<g text-anchor="middle" fill="#222222">
+<text x="800" y="1204" font-size="48" font-weight="bold" fill="#2f5597">Different answers = different scenario</text>
+<text x="800" y="1274" font-size="44">Lights work? Yes → Starter motor fault</text>
+<text x="800" y="1338" font-size="44">Engine turns over? Yes → Fuel problem</text>
+<text x="800" y="1394" font-size="38" font-style="italic">The rules lead to a different solution</text></g>
+</svg>
