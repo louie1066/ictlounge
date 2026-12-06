@@ -111,3 +111,7 @@ ADDED 2026-12-06 (later): hosting switch to Cloudflare Pages was prepared and th
 ADDED 2026-12-06: Computer Components diagrams (slides 29 and 34)
 - computer-components.html uses new drawn SVGs nic-network-card-2.svg and input-output-devices-2.svg (new alt text). Not committed. Revert folder: revert-computer-components-diagrams/ (README.txt and backup/). The matching deck is Computer_Components_fixed.pptx.
 - Also in revert-computer-components-diagrams/: slide 13 and page wording (clock rate, "if all four cores are used").
+
+ADDED 2026-12-06: Types of Computers page matched to the PPTX and syllabus
+- content/lessons/body/computer-types.html: "Mobile computers" heading, PCs and laptop uses wording, grammar fixes, smartphone caption, "3G, 4G and 5G" heading with a 4G bullet. Details and restore steps: revert-types-of-computers-slides-match/README.txt.
+- Not committed, pushed or published (waiting for "Publish").
