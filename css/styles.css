@@ -2257,6 +2257,10 @@ html.viewer-open {
 .table-wrap { overflow-x: auto; }
 /* Pros-and-cons tables (Intro to Networks): two equal columns holding bullet lists, with a gap between stacked tables */
 .table-wrap + .table-wrap { margin-top: 24px; }
+/* A table that follows a bullet list or a blue callout box gets the same 16px gap above as a table after a paragraph.
+   Margins collapse, so this only raises the gap when the list or callout has less space below it. */
+ul + .table-wrap,
+.callout + .table-wrap { margin-top: 16px; }
 .lesson-table--lists { table-layout: fixed; }
 .lesson-table--lists th { width: 50%; }
 .lesson-table--lists td { overflow-wrap: anywhere; }
