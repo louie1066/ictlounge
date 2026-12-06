@@ -1,0 +1,1915 @@
+#!/usr/bin/env python3
+"""Fixwise site generator.
+
+Reads guides.csv and writes a complete static site to build/:
+one page per guide, paginated category pages, the home page,
+search-index.json and sitemap.xml.
+
+Run:  python3 generate.py
+
+Only rows with status "published" are built. The build stops with a
+list of problems if a published row is incomplete, so nothing broken
+or unchecked goes live.
+"""
+
+import csv
+import hashlib
+import html
+import json
+import math
+import re
+import shutil
+import sys
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import quote, urljoin
+
+ROOT =Path(__file__).resolve().parent
+CSV_FILE = ROOT / "guides.csv"
+LAYOUT_FILE = ROOT / "templates" / "layout.html"
+LESSON_DIR = ROOT / "content" / "lessons"   # teaching lessons converted from the old site
+LESSONS_FILE = LESSON_DIR / "lessons.json"
+OUT_DIR = ROOT / "build"
+SITE_URL = "https://computelounge.com"  # live address: GitHub Pages custom domain (see CNAME written at build)
+
+PAGE_SIZE = 12                      # guides per category page
+LATEST_COUNT = 6                    # guides shown on the home page
+SAFETY_CATEGORIES = set()  # add a category key here if its guides need a safety warning and a recorded check
+
+# Compute Lounge courses. Each key is the course_key used in content/lessons/lessons.json.
+CATEGORIES = {
+    "ks3-ict": ("KS3", "Key Stage 3 ICT units for Years 7 to 9"),
+    "igcse-ict": ("IGCSE ICT", "IGCSE Information Communication Technology: theory notes and practical guides"),
+    "igcse-cs": ("IGCSE Computer Science", "Cambridge IGCSE Computer Science 0478: the syllabus topics, one at a time"),
+}
+# The header and phone menu. Each course lists its sections and each section lists its topics (units).
+# A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
+MENU = {
+    "ks3-ict": [
+        ("Year 7", ["Esafety Presentation", "Spreadsheet Modelling", "Desktop Publishing", "Movie Making"]),
+        ("Year 8", ["Web Design", "History of Computers", "Computer Components", "EV3 Robotics"]),
+        ("Year 9", ["Blogging", "Whodunit Database", "Vlogging", "Advanced PowerPoint"]),
+    ],
+    "igcse-ict": [
+        ("Theory", ["Types of Computers", "Input and Output", "Storage Devices", "Computer Networks",
+                    "Effects of Using ICT", "ICT Applications", "Systems Life Cycle", "Safety and Security",
+                    "Audience", "Communication"]),
+        ("Practical", ["File Management", "Images", "Layout", "Styles", "Proofing", "Graphs and Charts",
+                       "Document Production", "Data Manipulation", "Presentations", "Data Analysis",
+                       "Website Authoring"]),
+    ],
+    "igcse-cs": [
+        ("Paper 1: Computer Systems", ["Data Representation", "Data Transmission", "Hardware", "Software",
+                                       "The Internet and its Uses", "Automated and Emerging Technologies"]),
+        ("Paper 2: Algorithms, Programming and Logic", ["Algorithm Design and Problem-solving", "Programming",
+                                                        "Databases", "Boolean Logic"]),
+    ],
+}
+# The Fixwise how-to guides (guides.csv) are not part of Compute Lounge. Set to True to build them again.
+GUIDES_ENABLED = False
+
+def _load_site_settings():
+    """Read site.json (contact email and similar settings) so personal details are not hard-coded here."""
+    path = ROOT / "site.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+SITE_SETTINGS = _load_site_settings()
+CONTACT_EMAIL = SITE_SETTINGS.get("contact_email", "")  # set in site.json
+
+# Static pages: (file name in pages/ without .html, page title, meta description)
+PAGES = [
+    ("about", "About us", "About Compute Lounge, who the lessons are for, how they are organised by course and unit, and how to use them."),
+    ("contact", "Contact us", "Contact Compute Lounge to send a question, report a mistake in a lesson, or suggest a topic you would like to see added."),
+    ("privacy", "Privacy policy", "The Compute Lounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
+    ("terms", "Terms of use", "The terms of use for Compute Lounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
+    ("licence", "Licence", "Who owns the Compute Lounge lessons and pictures, and how teachers and students may use them."),
+]
+
+# Tool icons for the "What you need" list. The first rule whose words appear (at the start of a
+# word) in the tool's name wins, so list specific tools before general ones. A tool that matches
+# nothing is shown as text only. Icons live in images/tools/ (drawn by scripts/make_tool_icons.py).
+TOOL_ICONS = [
+    # v96: icons for tools that had none.
+    (("flat surface",), "table"),
+    (("name and address",), "address"),
+    (("shaded spot",), "shade"),
+    (("warm airy room",), "airy-room"),
+    (("football socks",), "football-socks"),
+    (("exercise mat",), "exercise-mat"),
+    (("hoop",), "hoop"),
+    # v84: Christmas and Life Hacks tools. First, so these exact phrases win.
+    (("carving board",), "carving-board"),
+    (("heatproof board",), "chopping-board"),
+    (("carving knife",), "knife"),
+    (("sharp knife",), "knife"),
+    (("white or pale card",), "plain-card"),
+    (("rolling pin",), "rolling-pin"),
+    (("pastry brush",), "pastry-brush"),
+    (("baking tray",), "baking-tray"),
+    (("muffin tin",), "muffin-tin"),
+    (("pudding tin",), "muffin-tin"),
+    (("baking parchment",), "parchment"),
+    (("baking paper",), "parchment"),
+    (("foil",), "foil"),
+    (("cling film",), "cling-film"),
+    (("pastry cutter",), "pastry-cutter"),
+    (("teaspoon",), "spoon"),
+    (("zester",), "grater"),
+    (("pudding basin",), "pudding-basin"),
+    (("lidded pan",), "pan"),
+    (("steamer",), "plate"),
+    (("drinking glass",), "glass"),
+    (("butter knife",), "knife"),
+    (("butter",), "butter"),
+    (("good light",), "light"),
+    (("airy place",), "window"),
+    (("hot shower",), "shower"),
+    (("felt or rubber pads",), "pad"),
+    (("rug pad",), "pad"),
+    (("broom",), "broom"),
+    (("ice cream tub",), "tub"),
+    (("hanger",), "hanger"),
+    (("hose reel",), "watering-can"),
+    (("hook",), "hook"),
+    (("kitchen paper",), "kitchen-roll"),
+    (("kitchen roll",), "kitchen-roll"),
+    (("yorkshire pudding tin",), "muffin-tin"),
+    # Car guides (wiper blades, tyre pressure). First, because "blade" and "tyre" would otherwise match an earlier rule.
+    # No tool in an earlier guide uses either phrase, so no existing icon changes.
+    (("wiper",), "wiper"),
+    (("pressure gauge",), "pressure-gauge"),
+    (("allen",), "allen-key"),
+    (("screwdriver",), "screwdriver"),
+    (("toothbrush",), "toothbrush"),
+    (("paint",), "paintbrush"),
+    (("brush", "broom", "vacuum", "mop"), "brush"),
+    (("glove",), "gloves"),
+    (("plunger",), "plunger"),
+    (("pump",), "pump"),
+    (("drill",), "drill"),
+    (("clamp",), "clamp"),
+    (("mallet", "hammer"), "mallet"),
+    (("sandpaper",), "sandpaper"),
+    (("tape measure", "ruler"), "tape-measure"),
+    (("scraper", "putty knife", "knife", "blade"), "scraper"),
+    (("screw", "bolt", "nail"), "screws"),
+    (("glue",), "glue"),
+    (("filler", "silicone", "sealant", "caulk"), "tube"),
+    (("scissor",), "scissors"),
+    (("spanner", "wrench"), "spanner"),
+    (("pliers",), "pliers"),
+    (("torch", "flashlight"), "torch"),
+    (("goggles", "glasses"), "goggles"),
+    (("shoes", "boots"), "boot"),
+    (("trowel", "spade", "fork"), "trowel"),
+    (("watering can", "hose", "sprinkler"), "watering-can"),
+    (("pot", "potting", "compost", "mulch", "soil", "plant", "leaves", "seeds", "bulbs", "lawn", "herb"), "plant-pot"),
+    (("bucket",), "bucket"),
+    (("spirit level", "level"), "spirit-level"),
+    (("lever",), "lever"),
+    (("lock",), "lock"),
+    (("phone", "mobile", "hotspot", "charger"), "phone"),
+    (("hdmi",), "hdmi-cable"),  # before the computer rule, since "A cable that fits your computer, such as HDMI" also matches "computer"
+    (("computer", "laptop", "windows", "email", "browser", "cloud", "password manager", "tablet", "device"), "computer"),
+    (("pen", "marker", "crayon", "chalk", "label"), "pencil"),
+    (("sheet",), "sheet"),
+    (("cloth", "towel", "duster", "rag", "sponge", "microfibre"), "cloth"),
+    (("tape",), "tape"),
+    (("bowl", "tray", "container", "cool box", "bag"), "bowl"),
+    (("candle",), "candle"),
+    (("bicarbonate", "salt", "powder", "soda"), "box"),
+    (("detergent", "washing-up", "soap", "vinegar", "cleaner", "polish", "spray", "liquid", "bleach", "oil", "lubricant", "wax", "bottle"), "bottle"),
+    (("water", "ice"), "drop"),
+    # Added later. These come last so they never change a tool that already had an icon.
+    (("thermometer",), "thermometer"),
+    (("timer",), "timer"),
+    (("spoon", "spatula"), "spoon"),
+    (("saucepan", "frying pan", "large pan"), "pan"),
+    (("sieve", "colander"), "sieve"),
+    (("chopping",), "chopping-board"),
+    (("fish net",), "net"),
+    (("wi-fi", "router"), "wifi"),
+    (("google account",), "account"),
+    (("google photos", "smartphone"), "phone"),
+    (("files you",), "file"),
+    (("monitor",), "monitor"),  # was "computer"; only the set-up-second-monitor guide uses this word
+    (("a bin",), "bin"),
+    (("lemon",), "lemon"),
+    (("whetstone", "sharpening"), "whetstone"),
+    (("newspaper", "white paper"), "paper"),
+    (("rubber band", "elastic band", "string", "twine", "strap"), "string"),
+    (("pinecone",), "pinecone"),  # before "pin", so "pin" does not match it
+    (("washing line", "tumble dryer"), "washing-line"),
+    (("tennis ball", "dryer ball"), "balls"),
+    (("cupboard",), "cupboard"),
+    (("corner brace",), "brace"),
+    (("dry sand",), "sand"),
+    (("siphon",), "siphon"),
+    (("measuring cup",), "measuring-cup"),
+    (("detector",), "detector"),
+    (("wall hook",), "hook"),
+    (("wedge",), "wedge"),
+    (("cardboard tube",), "cardboard-tube"),
+    (("pin",), "pin"),
+    (("squeegee",), "squeegee"),
+    (("felt pad", "coaster", "kneeling"), "pad"),
+    (("saw", "secateurs"), "saw"),
+    (("fridge",), "fridge"),
+    (("washing machine",), "washing-machine"),
+    (("jug",), "jug"),
+    (("radiator key",), "key"),
+    (("replacement", "inner tube"), "washer"),
+    (("bamboo",), "cane"),
+    (("wooden box", "pallet"), "crate"),
+    (("degreaser", "ammonia", "isopropyl", "methylated", "food colouring", "toothpaste"), "bottle"),
+    # Cars, Study, Laundry and Money guides (icons drawn in scripts/make_tool_icons.py).
+    (("20p", "coin"), "coin"),
+    (("tread", "depth gauge"), "gauge"),
+    (("handbook", "notebook", "lined paper"), "book"),
+    (("funnel",), "funnel"),
+    (("spare wheel", "tyre"), "tyre"),
+    (("car jack",), "jack"),
+    (("wheel brace", "wheel nut"), "wheel-brace"),
+    (("chock",), "chocks"),
+    (("triangle",), "triangle"),
+    (("hi-vis", "vest"), "vest"),
+    (("index card", "flashcard"), "cards"),
+    (("calendar", "planner"), "calendar"),
+    (("highlighter",), "highlighter"),
+    (("needle",), "needle"),
+    (("thread",), "thread"),
+    (("button",), "button"),
+    (("calculator",), "calculator"),
+    (("boxes", "envelope"), "box"),
+    (("statement", "payslip", "contract", "documents"), "file"),
+    # Life Hacks guides.
+    (("jar",), "jar"),
+    (("zip",), "zip"),
+    (("pouch",), "pouch"),
+    (("electric fan", "usb fan"), "fan"),
+    (("suitcase",), "suitcase"),
+    (("earphones", "headphones"), "headphones"),
+    (("bread",), "bread"),
+    # Newer guides (v55): icons for tools that had none. Added at the end, so nothing above changes.
+    (("onion",), "onion"),
+    (("garlic",), "garlic"),
+    (("egg",), "egg"),
+    (("mango",), "mango"),
+    (("pomegranate",), "pomegranate"),
+    (("sugar",), "sugar"),
+    (("cooker",), "cooker"),
+    (("dustpan",), "dustpan"),
+    (("tweezers",), "tweezers"),
+    (("plaster",), "plaster"),
+    (("eraser",), "eraser"),
+    (("dental floss",), "floss"),
+    (("cotton bud",), "cotton-bud"),
+    (("t-shirt", "shirt"), "shirt"),
+    (("tie",), "tie"),
+    (("necklace",), "necklace"),
+    (("charging cable",), "cable"),
+    (("wall socket",), "socket"),
+    (("bank card", "plastic card", "payment card"), "card"),  # "payment card" added so it does not match "car" below
+    (("car$",), "car"),  # "$" = whole word only, so carving, carrot and cardboard do not get the car icon
+    (("vase",), "vase"),
+    (("foil", "cling film"), "foil"),
+    (("banana",), "banana"),
+    (("apple",), "apple"),
+    (("avocado",), "avocado"),
+    (("plate",), "plate"),
+    (("baking paper", "wrapping paper"), "paper"),
+    (("furniture pad",), "pad"),
+    (("gift box",), "box"),
+    (("tube of",), "tube"),
+    (("alcohol", "shaving foam", "flower food"), "bottle"),
+    # Cooking recipes (v56). Added at the end, so no existing tool changes its icon.
+    (("whisk",), "whisk"),
+    (("masher",), "masher"),
+    (("grater",), "grater"),
+    (("loaf tin",), "loaf-tin"),
+    (("baking tin", "roasting tin"), "baking-tray"),
+    (("wire rack", "cooling rack"), "rack"),
+    (("skewer",), "skewer"),
+    (("food processor", "blender"), "blender"),
+    (("kitchen paper", "kitchen roll"), "paper"),
+    # Keyboard shortcuts guide. Last, so "A computer keyboard" in any other guide keeps the computer icon.
+    (("keyboard",), "keyboard"),
+    # Jump-start and key fob guides (v59). Last, so no earlier tool changes its icon (no earlier tool mentions either word).
+    (("jump lead",), "jump-leads"),
+    (("battery",), "battery"),
+    # Sports guides (v70). Last, so no earlier tool changes its icon. "Wire rack" and "Shirt with a collar" still match their earlier rules first.
+    (("snooker cue",), "cue"),
+    (("cue-tip", "cue tip"), "chalk-cube"),
+    (("snooker table",), "snooker-table"),
+    (("bench",), "bench"),
+    (("safety arms", "power rack", "squat rack"), "power-rack"),
+    (("barbell",), "barbell"),
+    (("collars",), "collar"),
+    (("spotter",), "spotter"),
+    # More Sports guides (v72). Last, so no earlier tool changes its icon. "Tape measure", "pump" and "shoes" still match their earlier rules first.
+    (("racket",), "racket"),
+    (("badminton net",), "net"),
+    (("shin pad",), "shin-pad"),
+    (("basketball",), "basketball"),
+]
+NO_TOOLS = {"none", "no tools needed"}  # always shown as plain text, with no icon
+
+# tool_icons.json: exact tool name (lower case) -> icon file name, for tools where the keyword rules above
+# would guess wrong. Add a line there instead of changing the rules, so older guides never change by accident.
+_overrides_file = ROOT / "tool_icons.json"
+TOOL_ICON_OVERRIDES = (
+    {k.lower().strip(): v for k, v in json.loads(_overrides_file.read_text(encoding="utf-8")).items()}
+    if _overrides_file.exists() else {}
+)
+
+ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+VIDEO_URL_PATTERN = re.compile(r"^https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}$")
+REQUIRED_FIELDS = ["id", "category", "title", "summary", "steps"]
+DIFFICULTIES = ("Easy", "Medium", "Hard")  # allowed values for the optional difficulty column
+PHOTO_SIZE = (1200, 800)  # every recipe photo is made at this size by scripts/prepare_photo.py
+PHOTO_PATTERN = re.compile(r"^photos/[a-z0-9]+(-[a-z0-9]+)*\.webp$")
+
+
+# ---------- Helpers ----------
+
+def esc(text):
+    """Escape text so it is safe to place inside HTML."""
+    return html.escape(text or "", quote=True)
+
+
+def rich(text):
+    """Like esc(), but text between `backticks` becomes a <code> chip (for typed commands in steps and fixes)."""
+    parts = (text or "").split("`")
+    return "".join(f"<code>{esc(p)}</code>" if i % 2 else esc(p) for i, p in enumerate(parts))
+
+
+def plain(text):
+    """The text without its `backticks`, for places that cannot show a code chip (search data, structured data)."""
+    return (text or "").replace("`", "")
+
+
+def split_list(value):
+    """Split a '|' separated cell into a list, dropping empty items."""
+    return [item.strip() for item in (value or "").split("|") if item.strip()]
+
+
+# A sentence ends with . ! or ? followed by a space and a capital, digit or opening bracket.
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"])")
+
+
+def split_sentences(value):
+    """Split a '|' separated cell into one item per sentence, so each safety point gets its own bullet."""
+    return [s.strip() for item in split_list(value) for s in SENTENCE_END.split(item) if s.strip()]
+
+
+def split_videos(value):
+    """The videos in video_url or video_title: one item, or several separated by ';;'."""
+    return [item.strip() for item in (value or "").split(";;") if item.strip()]
+
+
+def split_slots(value):
+    """Split a '|' separated cell but keep empty items, so each item lines up with a step."""
+    return [item.strip() for item in (value or "").split("|")] if (value or "").strip() else []
+
+
+def slot_files(slot):
+    """The image files in one step_images slot. A step can have more than one diagram: separate the file names with ';'."""
+    return [name.strip() for name in (slot or "").split(";") if name.strip()]
+
+
+def slot_alts(slot):
+    """The alt texts in one step_image_alts slot, one per file, in the same order. Separate them with ';;'."""
+    return [text.strip() for text in (slot or "").split(";;")]
+
+
+_SIZE_CACHE = {}
+
+
+def img_size(filename):
+    """Return width and height attributes for an image in images/, read from the SVG viewBox.
+
+    Setting them lets the browser reserve the space before the image loads, so the page does not jump."""
+    if filename not in _SIZE_CACHE:
+        attrs = ""
+        path = ROOT / "images" / filename
+        if path.exists() and path.suffix == ".svg":
+            match = re.search(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"', path.read_text(encoding="utf-8")[:600])
+            if match:
+                attrs = f' width="{round(float(match.group(1)))}" height="{round(float(match.group(2)))}"'
+        _SIZE_CACHE[filename] = attrs
+    return _SIZE_CACHE[filename]
+
+
+def share_image(guide_id=None):
+    """URL of the 1200x630 PNG used for link previews, or "" if none has been made yet.
+
+    Social sites do not draw SVG, so scripts/make_share_images.py makes a PNG per guide."""
+    for name in ([guide_id] if guide_id else []) + ["default"]:
+        if (ROOT / "images" / "share" / f"{name}.png").exists():
+            return f"{SITE_URL}/images/share/{name}.png"
+    return ""
+
+
+def tool_icon(name):
+    """Return the icon file name (without .svg) for a tool, or "" if it has no icon.
+
+    A tool that matches no rule is shown as text only, so every icon on the site means something."""
+    text = name.lower().strip()
+    if text in NO_TOOLS:
+        return ""
+    if text in TOOL_ICON_OVERRIDES:  # an exact name in tool_icons.json always wins over the keyword rules
+        return TOOL_ICON_OVERRIDES[text]
+    for words, icon in TOOL_ICONS:
+        if any(re.search(r"\b" + re.escape(word.rstrip("$")) + (r"\b" if word.endswith("$") else ""), text) for word in words):
+            return icon
+    return ""
+
+
+# Links to a folder's index page use the folder address ("../" or "../ks3-ict/"), never
+# "index.html". Both addresses show the same page, so using only one avoids duplicate URLs.
+INDEX_LINK = re.compile(r'href="((?:[^"#?:/]+/|\.\./)*)index\.html((?:#[^"]*)?)"')
+
+
+def folder_links(html):
+    """Turn href="../index.html#x" into href="../#x" and href="index.html" into href="./"."""
+    return INDEX_LINK.sub(lambda m: f'href="{m.group(1) or "./"}{m.group(2)}"', html)
+
+
+def write(path, text):
+    """Create the folder if needed, then write the file as UTF-8."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".html":
+        text = folder_links(text)
+    path.write_text(text, encoding="utf-8")
+
+
+# ---------- Reading and checking the CSV ----------
+
+def read_guides(include_drafts=False):
+    """Return (guides in CSV order, list of problems found).
+
+    By default only published rows are returned. include_drafts=True (used by --preview)
+    also returns drafts, so they can be reviewed in a preview build.
+    """
+    if not GUIDES_ENABLED:
+        return [], []
+    guides, errors = [], []
+    seen_ids = set()
+
+    with CSV_FILE.open(encoding="utf-8", newline="") as f:
+        for line_no, raw in enumerate(csv.DictReader(f), start=2):
+            row = {key: (value or "").strip() for key, value in raw.items()}
+            if not include_drafts and row.get("status", "").lower() != "published":
+                continue  # drafts are skipped, not checked
+
+            where = f"guides.csv line {line_no} ({row.get('id') or 'no id'})"
+            for field in REQUIRED_FIELDS:
+                if not row.get(field):
+                    errors.append(f"{where}: '{field}' is empty")
+
+            if row.get("id"):
+                if not ID_PATTERN.match(row["id"]):
+                    errors.append(f"{where}: id must be lowercase words joined by hyphens")
+                if row["id"] in seen_ids:
+                    errors.append(f"{where}: duplicate id")
+                seen_ids.add(row["id"])
+
+            category = row.get("category", "")
+            if category and category not in CATEGORIES:
+                errors.append(f"{where}: unknown category '{category}'")
+
+            if category in SAFETY_CATEGORIES:
+                if not row.get("safety"):
+                    errors.append(f"{where}: this category needs a safety warning")
+                if not row.get("safety_checked"):
+                    errors.append(f"{where}: this category needs safety_checked before publishing")
+
+            if row.get("image"):
+                if not row.get("image_alt"):
+                    errors.append(f"{where}: image needs image_alt text")
+                if not (ROOT / "images" / row["image"]).exists():
+                    errors.append(f"{where}: images/{row['image']} not found")
+
+            # Recipes: a guide with ingredients needs servings. A photo needs alt text and a credit
+            # (the photographer and licence, or "Own photo"), and must be a 1200x800 WebP in images/photos/.
+            if row.get("ingredients") and not row.get("servings"):
+                errors.append(f"{where}: a recipe with ingredients needs servings")
+            if row.get("photo"):
+                if not PHOTO_PATTERN.match(row["photo"]):
+                    errors.append(f"{where}: photo must look like photos/name.webp")
+                elif not (ROOT / "images" / row["photo"]).exists():
+                    errors.append(f"{where}: images/{row['photo']} not found")
+                if not row.get("photo_alt"):
+                    errors.append(f"{where}: photo needs photo_alt text")
+                if not row.get("photo_credit"):
+                    errors.append(f"{where}: photo needs photo_credit (photographer and licence, or 'Own photo')")
+
+            # Step diagrams: step_images and step_image_alts line up with steps, one slot per step.
+            # Leave a slot empty (two "|" in a row) for a step with no diagram.
+            step_images = split_slots(row.get("step_images"))
+            step_alts = split_slots(row.get("step_image_alts"))
+            if step_images or step_alts:
+                step_count = len(split_list(row.get("steps")))
+                if len(step_images) != step_count:
+                    errors.append(f"{where}: step_images needs {step_count} slots (one per step), found {len(step_images)}")
+                if len(step_alts) != step_count:
+                    errors.append(f"{where}: step_image_alts needs {step_count} slots (one per step), found {len(step_alts)}")
+                for number, slot in enumerate(step_images, start=1):
+                    files = slot_files(slot)
+                    if not files:
+                        continue
+                    for name in files:
+                        if not (ROOT / "images" / name).exists():
+                            errors.append(f"{where}: step {number} image images/{name} not found")
+                    alts = slot_alts(step_alts[number - 1]) if number <= len(step_alts) else []
+                    if len(alts) != len(files) or not all(alts):
+                        errors.append(f"{where}: step {number} has {len(files)} image(s) and needs one alt text for each in step_image_alts (separate several with ;;)")
+
+            # Optional video: a plain link to a YouTube video, with the title shown as the link text.
+            # More than one video: separate the links with ';;' in video_url and the titles with ';;' in video_title, same order.
+            # (Not '|', because a YouTube title can contain a '|'.)
+            video_urls = split_videos(row.get("video_url"))
+            video_titles = split_videos(row.get("video_title"))
+            if video_urls:
+                for video_url in video_urls:
+                    if not VIDEO_URL_PATTERN.match(video_url):
+                        errors.append(f"{where}: video_url must look like https://www.youtube.com/watch?v=VIDEO_ID")
+                if len(video_titles) != len(video_urls):
+                    errors.append(f"{where}: needs one video_title for each video_url ({len(video_urls)} link(s), {len(video_titles)} title(s))")
+
+            # Optional extras: time ("About 20 minutes"), difficulty (Easy, Medium or Hard) and
+            # troubleshooting ("If this happens::do this" items separated by "|").
+            difficulty = row.get("difficulty", "")
+            if difficulty and difficulty not in DIFFICULTIES:
+                errors.append(f"{where}: difficulty must be one of {', '.join(DIFFICULTIES)}")
+            for item in split_list(row.get("troubleshooting")):
+                if "::" not in item or not all(part.strip() for part in item.split("::", 1)):
+                    errors.append(f"{where}: each troubleshooting item must look like 'Problem::fix'")
+
+            # Optional related guide(s): "guide-id::why to use it" items separated by "|".
+            for item in split_list(row.get("related")):
+                if "::" not in item or not all(part.strip() for part in item.split("::", 1)):
+                    errors.append(f"{where}: each related item must look like 'guide-id::note'")
+
+            guides.append(row)
+
+    known_ids = {row["id"] for row in guides}
+    for row in guides:
+        for item in split_list(row.get("related")):
+            if "::" in item and item.split("::", 1)[0].strip() not in known_ids:
+                errors.append(f"guides.csv ({row['id']}): related guide '{item.split('::', 1)[0].strip()}' is not a published guide")
+
+    return guides, errors
+
+
+# ---------- Shared parts ----------
+
+def nav_chip(href, label, active):
+    current = ' aria-current="page"' if active else ""
+    return f'<a class="nav-chip" href="{href}"{current}>{esc(label)}</a>'
+
+
+def drawer_link(href, label, active, extra=""):
+    """One link in the phone slide-in menu. extra adds a class, e.g. " drawer-sub" for a link inside a group."""
+    current = ' aria-current="page"' if active else ""
+    return f'<a class="drawer-link{extra}" href="{href}"{current}>{esc(label)}</a>'
+
+
+CHEVRON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" '
+           'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+# Where each menu topic links. main() fills this in with topic_targets() before any page is written.
+NAV_TARGETS = {}
+# Unit overview page for each topic that has one (and a built lesson). main() fills this in with overview_targets().
+OVERVIEW_TARGETS = {}
+
+
+def slug(text):
+    """Anchor and unit name from a title, e.g. "Types of Computers" becomes "types-of-computers"."""
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def topic_targets(lessons, preview):
+    """Map (course key, topic slug) to a link under the site root: the first built lesson of the topic,
+    or the topic's heading on the course page."""
+    targets = {}
+    for key, sections in MENU.items():
+        for _, topics in sections:
+            for topic in topics:
+                targets[(key, slug(topic))] = (f"{key}/{slug(topic)}.html" if unit_has_overview(slug(topic))
+                                               else f"{key}/index.html#{slug(topic)}")
+    done = set()
+    for item in sorted(lessons, key=lambda i: i["order"]):
+        pair = (item["course_key"], item["unit"])
+        if pair in targets and pair not in done and lesson_link(item, preview):
+            targets[pair] = f"lessons/{item['id']}.html"
+            done.add(pair)
+    return targets
+
+
+def overview_targets(lessons, preview):
+    """Map (course key, topic slug) to the unit overview page, for each unit that has an overview page
+    (a unit with no lessons yet, such as the practical units, still gets its overview page)."""
+    return {(key, slug(topic)): f"{key}/{slug(topic)}.html"
+            for key, sections in MENU.items() for _, topics in sections for topic in topics
+            if unit_has_overview(slug(topic))}
+
+
+def topic_url(root, key, topic):
+    """Link for one topic in the header or the phone menu."""
+    return root + NAV_TARGETS.get((key, slug(topic)), f"{key}/index.html#{slug(topic)}")
+
+
+def desktop_topic_url(root, key, topic):
+    """Link for one topic in the desktop header panel: the unit overview page when the unit has one,
+    otherwise the same link as topic_url."""
+    target = OVERVIEW_TARGETS.get((key, slug(topic)))
+    return root + target if target else topic_url(root, key, topic)
+
+
+def nav_group(root, key, nav_active):
+    """One course in the tablet and larger header: a button that opens a panel of its sections and topics.
+
+    Without JavaScript the button is hidden and the links sit in the row, so every topic stays reachable."""
+    name = CATEGORIES[key][0]
+    current = " is-current" if nav_active == key else ""
+    panel = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
+    for heading, topics in MENU.get(key, []):
+        panel.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
+        panel += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-{key}"><span>{esc(name)}</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel" id="nav-group-{key}">{"".join(panel)}</div></div>')
+
+
+def drawer_group(root, key, nav_active):
+    """One course in the phone menu. Each section is a nested <details>, so it opens and closes with no JavaScript."""
+    name = CATEGORIES[key][0]
+    opened = " open" if nav_active == key else ""
+    inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
+    for heading, topics in MENU.get(key, []):
+        links = "".join(drawer_link(topic_url(root, key, topic), topic, False, " drawer-sub drawer-topic")
+                        for topic in topics)
+        inner.append(f'<details class="drawer-section"><summary class="drawer-link drawer-sub drawer-section-summary">'
+                     f'{esc(heading)}</summary>{links}</details>')
+    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">'
+            f'{esc(name)}</summary>{"".join(inner)}</details>')
+
+
+# The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
+# whenever a file in css/ or js/ (or guides.csv, which makes the search index) changes, so browsers
+# fetch the new file instead of reusing an old cached copy (a stale theme.js or styles.css was
+# showing the old header on some phones).
+ASSET_LINK = re.compile(r'((?:href|src)="\{\{root\}\}(?:css|js)/[A-Za-z0-9_.-]+\.(?:css|js))"')
+
+
+@lru_cache(maxsize=None)
+def asset_version():
+    digest = hashlib.md5()
+    for folder in ("css", "js"):
+        for file in sorted((ROOT / folder).glob("*")):
+            if file.is_file():
+                digest.update(file.name.encode("utf-8"))
+                digest.update(file.read_bytes())
+    digest.update(CSV_FILE.read_bytes())
+    return digest.hexdigest()[:8]
+
+
+# ---------- Search-engine helpers (descriptions, structured data, image size and alt text) ----------
+
+def meta_description(text, limit=160):
+    """A meta description of at most `limit` characters, which search results show in full.
+
+    Keeps whole sentences while they fit. If the first sentence alone is too long, cuts at a word and adds "..."."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        candidate = f"{out} {sentence}".strip()
+        if len(candidate) > limit:
+            break
+        out = candidate
+    if len(out) >= 90:
+        return out
+    return text[: limit - 3].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+
+
+def breadcrumb_json_ld(content, path):
+    """schema.org BreadcrumbList built from the page's own breadcrumb (the first <p class="breadcrumb">), or ""."""
+    m = re.search(r'<p class="breadcrumb[^"]*">(.*?)</p>', content, re.S)
+    if not m:
+        return ""
+    page_url = f"{SITE_URL}/{path}"
+    items = []
+    for part in m.group(1).split(" / "):
+        full = re.search(r'<span class="crumb-full">(.*?)</span>', part, re.S)
+        name = html.unescape(re.sub(r"<[^>]+>", "", full.group(1) if full else part)).strip()
+        link = re.search(r'href="([^"]*)"', part)
+        url = page_url
+        if link:
+            url = urljoin(page_url, link.group(1)).split("#")[0]
+            url = re.sub(r"index\.html$", "", url)
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": name, "item": url})
+    if len(items) < 2:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+def lesson_json_ld(lesson, description):
+    """schema.org LearningResource markup for a lesson."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": lesson["title"],
+        "description": description,
+        "url": f"{SITE_URL}/lessons/{lesson['id']}.html",
+        "inLanguage": "en",
+        "learningResourceType": "Lesson",
+        "educationalLevel": "IGCSE",
+        "isPartOf": {"@type": "Course", "name": lesson["course"]},
+        "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+    }
+    if lesson.get("keywords"):
+        data["keywords"] = lesson["keywords"]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
+
+def site_json_ld():
+    """schema.org WebSite and Organization markup for the home page."""
+    data = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Compute Lounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
+         "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
+    ]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+SVG_SIZE = re.compile(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"')
+_size_cache = {}
+
+
+def image_size(file):
+    """(width, height) in pixels of a built image file, or None if it cannot be read."""
+    if file in _size_cache:
+        return _size_cache[file]
+    size = None
+    try:
+        if file.suffix.lower() == ".svg":
+            m = SVG_SIZE.search(file.read_text(encoding="utf-8", errors="ignore")[:2000])
+            if m:
+                size = (round(float(m.group(1))), round(float(m.group(2))))
+        else:
+            from PIL import Image
+            with Image.open(file) as im:
+                size = im.size
+    except Exception:
+        size = None
+    _size_cache[file] = size
+    return size
+
+
+IMG_TAG = re.compile(r"<img\b[^>]*>")
+FIGURE = re.compile(r"<figure\b[^>]*>.*?</figure>", re.S)
+HEADING = re.compile(r"<h[23]\b[^>]*>(.*?)</h[23]>", re.S)
+
+
+def plain_text(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
+
+
+def finish_page_images(page_file):
+    """After the build: add width and height to every <img> (stops the page jumping while pictures load) and
+    replace the generic alt text "Lesson picture" with the picture's caption, or else its section heading."""
+    text = page_file.read_text(encoding="utf-8")
+
+    def sized(match):
+        tag = match.group(0)
+        if "width=" in tag and "height=" in tag:
+            return tag
+        src = re.search(r'src="([^"?#]+)', tag)
+        if not src or src.group(1).startswith(("http:", "https:", "data:")):
+            return tag
+        size = image_size((page_file.parent / src.group(1)).resolve())
+        if not size:
+            return tag
+        return tag[:-1].rstrip("/").rstrip() + f' width="{size[0]}" height="{size[1]}">'
+
+    def described(figure):
+        block = figure.group(0)
+        if 'alt="Lesson picture"' not in block:
+            return block
+        caption = re.search(r"<figcaption>(.*?)</figcaption>", block, re.S)
+        alt = plain_text(caption.group(1)) if caption else ""
+        if not alt:
+            headings = HEADING.findall(text[: figure.start()])
+            title = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S)
+            title = plain_text(title.group(1)) if title else ""
+            if headings:
+                heading = plain_text(headings[-1]).rstrip(".:")
+                alt = heading if heading == title or not title else f"{title}: {heading}"
+        return block.replace('alt="Lesson picture"', f'alt="{esc(alt)}"') if alt else block
+
+    text = FIGURE.sub(described, text)
+    text = IMG_TAG.sub(sized, text)
+    page_file.write_text(text, encoding="utf-8")
+
+
+def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
+                image="", og_type="website"):
+    """Fill the layout template. root is "" on the home page and "../" elsewhere.
+
+    path is the page's address relative to SITE_URL, used for the canonical link.
+    extra_head is any additional markup for the <head>, such as structured data."""
+    description = meta_description(description)
+    image = image or share_image()
+    head = extra_head
+    if path is not None:
+        head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + breadcrumb_json_ld(content, path) + head
+        # Link-preview tags (Open Graph and Twitter), so shared links show a title and picture.
+        social = [
+            ("og:type", og_type), ("og:site_name", "Compute Lounge"), ("og:title", title),
+            ("og:description", description), ("og:url", f"{SITE_URL}/{path}"),
+        ]
+        if image:
+            social += [("og:image", image), ("og:image:width", "1200"),
+                       ("og:image:height", "630"), ("og:image:alt", title)]
+        head += "\n  ".join(f'<meta property="{k}" content="{esc(v)}">' for k, v in social)
+        head += f'\n  <meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">'
+        if image:
+            head += f'\n  <meta name="twitter:image" content="{esc(image)}">'
+        head += "\n  "
+    nav = [nav_chip(f"{root}index.html", "Home", nav_active == "home")]
+    nav += [nav_group(root, key, nav_active) for key in CATEGORIES]
+    drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
+    drawer += [drawer_group(root, key, nav_active) for key in CATEGORIES]
+    replacements = {
+        "{{root}}": root,
+        "{{drawer_nav}}": "\n      ".join(drawer),
+        "{{title}}": esc(title),
+        "{{description}}": esc(description),
+        "{{head_extra}}": head,
+        "{{nav}}": "\n      ".join(nav),
+        "{{year}}": str(date.today().year),
+        "{{content}}": content,  # last, so nothing inside the content gets replaced
+    }
+    page = ASSET_LINK.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', template)
+    for placeholder, value in replacements.items():
+        page = page.replace(placeholder, value)
+    return page
+
+
+def card(guide, root):
+    """One guide card. root is the path back to the site root."""
+    category_name = CATEGORIES[guide["category"]][0]
+    return (
+        f'<a class="card card-link guide-card" href="{root}guides/{esc(guide["id"])}.html">'
+        f'<p class="card-label">{esc(category_name)}</p>'
+        f'<h3 class="card-title">{esc(guide["title"])}</h3>'
+        f'<p class="card-text">{esc(guide["summary"])}</p>'
+        "</a>"
+    )
+
+
+# ---------- Page builders ----------
+
+# The "Print this guide" button: a small printer icon and text.
+PRINT_BUTTON = ('<button type="button" class="print-btn">'
+                '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+                '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" '
+                'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Print this guide</button>')
+
+# Solid block arrows for the Previous and Next guide boxes. Decorative: the link text says the same thing.
+ARROW_LEFT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
+              '<path d="M14 2 2 16l12 14v-8h16v-12H14z" fill="currentColor"/></svg>')
+ARROW_RIGHT = ('<svg class="guide-nav-arrow" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">'
+               '<path d="M18 2l12 14-12 14v-8H2v-12h16z" fill="currentColor"/></svg>')
+
+
+def guide_content(guide, guides=()):
+    """Body of one guide page: warning, image, tools, then numbered steps, then related guides.
+
+    guides is the list of all guides being built, used to find related ones."""
+    category_name = CATEGORIES[guide["category"]][0]
+    # The same breadcrumb is shown at the top of the guide and again at the bottom.
+    crumb = (f'<a href="../index.html">Home</a> / '
+             f'<a href="../{guide["category"]}/index.html">{esc(category_name)}</a>')
+    parts = [
+        '<article class="guide">',
+        f'<p class="breadcrumb">{crumb}</p>',
+        f'<h1>{esc(guide["title"])}</h1>',
+        f'<p class="lead">{esc(guide["summary"])}</p>',
+    ]
+
+    # Time and difficulty, shown as one short line under the summary when either is filled in.
+    meta = []
+    if guide.get("time"):
+        meta.append(f'<span><strong>Time:</strong> {esc(guide["time"])}</span>')
+    if guide.get("difficulty"):
+        meta.append(f'<span><strong>Difficulty:</strong> {esc(guide["difficulty"])}</span>')
+    if guide.get("servings"):
+        meta.append(f'<span><strong>Serves:</strong> {esc(guide["servings"])}</span>')
+    # The Print button sits at the right end of this line; css/js reveal it only when JavaScript runs.
+    parts.append(f'<p class="guide-meta">{"".join(meta)}{PRINT_BUTTON}</p>')
+
+    safety = split_sentences(guide["safety"])  # one bullet per sentence
+    if safety:
+        items = "".join(f"<li>{esc(item)}</li>" for item in safety)
+        parts.append(f'<section class="warning"><h2>Safety first</h2><ul>{items}</ul></section>')
+
+    # A related guide, shown as a short box under the safety warning: "guide-id::note" items in the CSV.
+    by_id = {g["id"]: g for g in guides}
+    see_also = []
+    for item in split_list(guide.get("related")):
+        rid, note = (part.strip() for part in item.split("::", 1))
+        if rid in by_id:
+            see_also.append(f'<li><a href="{esc(rid)}.html">{esc(by_id[rid]["title"])}</a> {esc(note)}</li>')
+    if see_also:
+        parts.append(f'<aside class="see-also"><h2>Related guide</h2><ul>{"".join(see_also)}</ul></aside>')
+
+    # A recipe photo, when there is one, is the main picture at the top of the page. The main
+    # diagram then loads lazily underneath it.
+    if guide.get("photo"):
+        width, height = PHOTO_SIZE
+        parts.append(
+            f'<figure class="hero-figure photo-figure"><img src="../images/{esc(guide["photo"])}" '
+            f'alt="{esc(guide["photo_alt"])}" width="{width}" height="{height}" fetchpriority="high">'
+            f'<figcaption>Photo: {esc(guide["photo_credit"])}</figcaption></figure>'
+        )
+    if guide.get("image"):
+        priority = 'loading="lazy"' if guide.get("photo") else 'fetchpriority="high"'
+        parts.append(
+            f'<figure class="hero-figure"><img src="../images/{esc(guide["image"])}" '
+            f'alt="{esc(guide["image_alt"])}"{img_size(guide["image"])} {priority}></figure>'
+        )
+
+    # Recipes: the ingredients come before the tools and the steps.
+    ingredients = split_list(guide.get("ingredients"))
+    if ingredients:
+        items = "".join(f"<li>{esc(item)}</li>" for item in ingredients)
+        parts.append(f'<h2>Ingredients</h2><ul class="ingredients">{items}</ul>')
+
+    tools = split_list(guide["tools"])
+    if tools:
+        items = []
+        for item in tools:
+            icon = tool_icon(item)
+            if icon:  # the icon is decorative: the tool's name next to it says the same thing
+                items.append(
+                    f'<li><img class="tool-icon" src="../images/tools/{icon}.svg" alt="" '
+                    f'width="32" height="32" loading="lazy"><span>{esc(item)}</span></li>'
+                )
+            else:
+                items.append(f"<li><span>{esc(item)}</span></li>")
+        parts.append(f'<h2>What you need</h2><ul class="tools">{"".join(items)}</ul>')
+
+    step_images = split_slots(guide.get("step_images"))
+    step_alts = split_slots(guide.get("step_image_alts"))
+    items = []
+    for index, step in enumerate(split_list(guide["steps"])):
+        figure = ""
+        if index < len(step_images) and step_images[index]:
+            # One figure per image: most steps have one diagram, a few have two (files separated by ";").
+            figure = "".join(
+                f'<figure class="step-figure"><img src="../images/{esc(name)}" '
+                f'alt="{esc(alt)}"{img_size(name)} loading="lazy" decoding="async"></figure>'
+                for name, alt in zip(slot_files(step_images[index]), slot_alts(step_alts[index]))
+            )
+        items.append(f"<li><p>{rich(step)}</p>{figure}</li>")
+    parts.append(f'<h2>Steps</h2><ol class="steps">{"".join(items)}</ol>')
+
+    # "If it did not work": each item is "Problem::fix" in the CSV.
+    fixes = []
+    for item in split_list(guide.get("troubleshooting")):
+        problem, fix = (part.strip() for part in item.split("::", 1))
+        fixes.append(f"<li><strong>{esc(problem)}</strong> {rich(fix)}</li>")
+    if fixes:
+        parts.append(f'<section class="troubleshoot"><h2>If it did not work</h2><ul>{"".join(fixes)}</ul></section>')
+
+    # A link only, not an embedded player, so the page loads nothing from YouTube
+    # and sets no cookies until the visitor chooses to follow the link.
+    video_urls = split_videos(guide.get("video_url"))
+    if video_urls:
+        video_titles = split_videos(guide.get("video_title"))
+        links = "".join(
+            f'<p><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}</a></p>'
+            for url, title in zip(video_urls, video_titles)
+        )
+        note = ("Opens YouTube in a new tab. This video is made by someone else, not by Fixwise, and may differ from the steps above."
+                if len(video_urls) == 1 else
+                "Opens YouTube in a new tab. These videos are made by other people, not by Fixwise, and may differ from the steps above.")
+        video_icon = ('<svg class="video-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">'
+                      '<rect x="2" y="5" width="15" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>'
+                      '<path d="M17 10.2l5-2.8v9.2l-5-2.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+                      '<path d="M8 9.5v5l4.3-2.5z" fill="currentColor"/></svg>')
+        parts.append(f'<section class="video"><h2 class="video-title">Watch a video{video_icon}</h2>{links}<p class="video-note">{note}</p></section>')
+
+    # "Report a problem": goes to the contact page with the topic already chosen and the guide's name filled in.
+    parts.append(
+        '<p class="report-link">Spotted a mistake or something unclear? '
+        f'<a href="../contact.html?topic=report-a-problem&amp;guide={quote(guide["title"])}">Report a problem</a>.</p>'
+    )
+
+    # (safety_checked is still required for safety categories, but it is no longer shown on the page.)
+    parts.append("</article>")
+
+    # Related guides: up to four others from the same category (the next ones in CSV order,
+    # wrapping round), so visitors and search engines can move between guides.
+    same = [g for g in guides if g["category"] == guide["category"]]
+    position = next((i for i, g in enumerate(same) if g["id"] == guide["id"]), 0)
+    related = [same[(position + step) % len(same)] for step in range(1, min(5, len(same)))]
+    # Previous and Next guide in the same category (in CSV order). No link at either end of the list.
+    prev_guide = same[position - 1] if position > 0 else None
+    next_guide = same[position + 1] if position + 1 < len(same) else None
+    if prev_guide or next_guide:
+        links = []
+        if prev_guide:
+            links.append(f'<a class="guide-nav-link guide-nav-prev" href="{esc(prev_guide["id"])}.html" rel="prev">'
+                         f'{ARROW_LEFT}<span class="guide-nav-text"><span class="guide-nav-label">Previous guide</span>'
+                         f'<span class="guide-nav-title">{esc(prev_guide["title"])}</span></span></a>')
+        if next_guide:
+            links.append(f'<a class="guide-nav-link guide-nav-next" href="{esc(next_guide["id"])}.html" rel="next">'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Next guide</span>'
+                         f'<span class="guide-nav-title">{esc(next_guide["title"])}</span></span>{ARROW_RIGHT}</a>')
+        parts.append(f'<nav class="guide-nav" aria-label="More guides in {esc(category_name)}">{"".join(links)}</nav>')
+    if related:
+        parts.append(
+            f'<section class="related"><h2 class="section-title">More in {esc(category_name)}</h2>'
+            '<div class="grid">' + "".join(card(g, "../") for g in related) + "</div></section>"
+        )
+    # The bottom breadcrumb comes last, so it sits just above the page footer.
+    parts.append(f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+    return "".join(parts)
+
+
+# Chevron icons for the Previous and Next links. They are decorative: the link's aria-label names it.
+CHEVRON_LEFT = ('<svg class="pager-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
+                '<path d="M10 2 4 8l6 6" fill="none" stroke="currentColor" stroke-width="2.5" '
+                'stroke-linecap="square"/></svg>')
+CHEVRON_RIGHT = ('<svg class="pager-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
+                 '<path d="m6 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" '
+                 'stroke-linecap="square"/></svg>')
+
+
+def pager_html(number, total):
+    """Page links for a category. The same numbered pager is shown above and below the cards."""
+    if total <= 1:
+        return ""
+
+    def url(n):
+        return "index.html" if n == 1 else f"page-{n}.html"
+
+    # Page numbers to show: all of them when there are few, otherwise the first,
+    # the last and the pages next to the current one, with "..." for the gaps.
+    if total <= 7:
+        shown = list(range(1, total + 1))
+    else:
+        shown = sorted({1, total, number - 1, number, number + 1} & set(range(1, total + 1)))
+
+    links = []
+    if number > 1:
+        links.append(f'<a class="nav-chip pager-arrow" href="{url(number - 1)}" aria-label="Previous page">{CHEVRON_LEFT}</a>')
+    previous = 0
+    for n in shown:
+        if n - previous > 1:
+            links.append('<span class="pager-gap" aria-hidden="true">...</span>')
+        if n == number:
+            links.append(f'<span class="nav-chip" aria-current="page" aria-label="Page {n}, current page">{n}</span>')
+        else:
+            links.append(f'<a class="nav-chip" href="{url(n)}" aria-label="Page {n}">{n}</a>')
+        previous = n
+    if number < total:
+        links.append(f'<a class="nav-chip pager-arrow" href="{url(number + 1)}" aria-label="Next page">{CHEVRON_RIGHT}</a>')
+    return f'<nav class="pager" aria-label="Pages">{"".join(links)}</nav>'
+
+
+def category_icon(key, root, size=48):
+    """The category's pixel icon (images/categories/<key>.svg). Decorative, so it has no alt text.
+    The icon is drawn on a 16-pixel grid, so sizes of 32, 48 and 64 keep every pixel sharp."""
+    return (f'<img class="category-icon" src="{root}images/categories/{key}.svg" alt="" '
+            f'width="{size}" height="{size}">')
+
+
+def category_pages(key, guides, lessons=(), preview=False):
+    """Return (filename, content) for each page of one category.
+
+    With guides switched off, each course gets one page that lists its units and lessons."""
+    if not GUIDES_ENABLED:
+        return [("index.html", course_content(key, lessons, preview))]
+    name, description = CATEGORIES[key]
+    total = max(1, math.ceil(len(guides) / PAGE_SIZE))
+    pages = []
+    for number in range(1, total + 1):
+        chunk = guides[(number - 1) * PAGE_SIZE : number * PAGE_SIZE]
+        filename = "index.html" if number == 1 else f"page-{number}.html"
+        if chunk:
+            body = '<div class="grid">' + "".join(card(g, "../") for g in chunk) + "</div>"
+        else:
+            body = '<p class="lead">No guides yet. Check back soon.</p>'
+        # Upper and lower breadcrumb, the same style as on guide pages (the current page is not a link).
+        crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(name)}</span>'
+        content = (
+            f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+            f'<section class="intro"><h1>{esc(name)}</h1>'
+            f'<p class="lead">{esc(description)}</p></section>'
+            f"{pager_html(number, total)}{body}{pager_html(number, total)}"
+            f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        )
+        pages.append((filename, content))
+    return pages
+
+
+def load_lessons():
+    """The teaching lessons from content/lessons/lessons.json (empty list if the file is missing)."""
+    if not LESSONS_FILE.exists():
+        return []
+    items = json.loads(LESSONS_FILE.read_text(encoding="utf-8"))
+    # Menus list lessons in array order, so keep each unit's lessons in their "order" sequence.
+    return sorted(items, key=lambda i: (i["course_key"], i["unit"], i["order"]))
+
+
+def lesson_link(item, preview):
+    """Link to a lesson only when its page is built: published ones, or any in the preview."""
+    return item["migrated"] and not item.get("hidden") and (preview or item.get("status") == "published")
+
+
+def lesson_neighbours(lesson, lessons, preview):
+    """The built lessons before and after this one, in menu order across the course (None at either end)."""
+    order = [slug(topic) for _, topics in MENU.get(lesson["course_key"], []) for topic in topics]
+    built = [i for i in lessons if i["course_key"] == lesson["course_key"] and lesson_link(i, preview)]
+    built.sort(key=lambda i: (order.index(i["unit"]) if i["unit"] in order else len(order), i["order"]))
+    ids = [i["id"] for i in built]
+    if lesson["id"] not in ids:
+        return None, None
+    pos = ids.index(lesson["id"])
+    return (built[pos - 1] if pos > 0 else None), (built[pos + 1] if pos < len(built) - 1 else None)
+
+
+def lesson_pager(lesson, lessons, preview):
+    """Previous and next lesson buttons."""
+    prev, nxt = lesson_neighbours(lesson, lessons, preview)
+    links = []
+    if prev:
+        links.append(f'<a class="guide-nav-link guide-nav-prev" href="{esc(prev["id"])}.html" rel="prev">'
+                     f'{ARROW_LEFT}<span class="guide-nav-text"><span class="guide-nav-label">Previous lesson</span>'
+                     f'<span class="guide-nav-title">{esc(prev["title"])}</span></span></a>')
+    if nxt:
+        links.append(f'<a class="guide-nav-link guide-nav-next" href="{esc(nxt["id"])}.html" rel="next">'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">Next lesson</span>'
+                     f'<span class="guide-nav-title">{esc(nxt["title"])}</span></span>{ARROW_RIGHT}</a>')
+    if not links:
+        return ""
+    return f'<nav class="guide-nav" aria-label="Previous and next lessons">{"".join(links)}</nav>'
+
+
+def lesson_end(lesson, lessons, preview):
+    """End of the topic: the lesson's place among the built lessons of its unit (a green bar), then the next lesson.
+    Lessons not yet written are left out of the count, so the percentage only moves when a lesson is published."""
+    unit = [i["id"] for i in lessons if i["unit"] == lesson["unit"] and i["course_key"] == lesson["course_key"]
+            and lesson_link(i, preview)]
+    if lesson["id"] not in unit:
+        return ""
+    place, total = unit.index(lesson["id"]) + 1, len(unit)
+    pct = round(place / total * 100 / 5) * 5  # rounded to the nearest 5%
+    _, nxt = lesson_neighbours(lesson, lessons, preview)
+    next_text = (f'<p>When you are ready, click the <strong>Next</strong> button below to move on to '
+                 f'<strong>{esc(nxt["title"])}</strong>.</p>') if nxt else ""
+    return (
+        '<section class="lesson-end">'
+        '<h3 class="end-title">End of the topic</h3>'
+        f'<p>You\'ve completed the topic: lesson {place} of {total} published in this unit, and already <strong>{pct}%</strong> '
+        f'of the way through. Keep it up!</p>'
+        f'<div class="progress" role="progressbar" aria-label="Progress through this unit" aria-valuemin="0" '
+        f'aria-valuemax="100" aria-valuenow="{pct}"><div class="progress-bar" style="width:{pct}%">{pct}%</div></div>'
+        f'{next_text}</section>'
+    )
+
+
+# Icons for the unit cards: one pixel icon per unit, images/units/<unit slug>.svg (drawn by
+# scripts/make_unit_icons.py in the same 16 pixel style as the category icons).
+UNIT_ICON_FALLBACK = "document"   # images/units/document.svg: used when a unit has no icon file of its own
+
+
+def unit_icon(unit_slug, root="../"):
+    """The icon for a unit card: an <img> of images/units/<unit slug>.svg. Decorative, so it has no alt text.
+    A unit with no icon file gets the generic document icon."""
+    name = unit_slug if (ROOT / "images" / "units" / f"{unit_slug}.svg").exists() else UNIT_ICON_FALLBACK
+    return (f'<img class="unit-icon-svg" src="{root}images/units/{name}.svg" alt="" '
+            f'width="40" height="40">')
+
+
+UNIT_DIR = ROOT / "content" / "units"
+# Drawn overview picture for each unit page: {unit slug: {"file": name in images/units, "alt": alt text}}.
+UNIT_IMAGES = (json.loads((UNIT_DIR / "images.json").read_text(encoding="utf-8"))
+               if (UNIT_DIR / "images.json").exists() else {})
+
+
+def unit_slug(topic):
+    """Unit id from a menu topic name (the same rule as slug(), kept outside main() so its names stay global)."""
+    return slug(topic)
+
+
+def unit_has_overview(unit):
+    """A unit gets an overview page when content/units/<unit>.html exists (the lead paragraph text)."""
+    return (UNIT_DIR / f"{unit}.html").exists()
+
+
+def unit_neighbours(key, unit, lessons, preview):
+    """Previous and next unit (slug, title) in menu order, counting only units that get an overview page."""
+    order = []
+    for _, topics in MENU.get(key, []):
+        for topic in topics:
+            u = slug(topic)
+            built = [i for i in lessons if i["course_key"] == key and i["unit"] == u and lesson_link(i, preview)]
+            if unit_has_overview(u):
+                order.append((u, built[0]["unit_title"] if built else topic))
+    pos = [u for u, _ in order].index(unit)
+    return (order[pos - 1] if pos > 0 else None), (order[pos + 1] if pos + 1 < len(order) else None)
+
+
+def unit_list_html(items, current_at=None):
+    """The "In this unit" list. On desktop (css v303) a list of more than eight lessons shows its first half
+    and a button for the rest; js/main.js toggles it. A list whose current lesson is past the first half
+    starts open."""
+    n = len(items)
+    if n <= 8:
+        return f'<ol class="unit-list">{"".join(items)}</ol>\n'
+    shown = (n + 1) // 2
+    is_open = current_at is not None and current_at >= shown
+    marked = [s.replace("<li>", '<li class="unit-more">', 1) if k >= shown else s for k, s in enumerate(items)]
+    more = f"Show {n - shown} more lessons"
+    less = "Show fewer lessons"
+    return (f'<div class="unit-collapsible{" is-open" if is_open else ""}">'
+            f'<ol class="unit-list" id="unit-list">{"".join(marked)}</ol>'
+            f'<button type="button" class="unit-more-btn" aria-controls="unit-list" '
+            f'aria-expanded="{"true" if is_open else "false"}" data-more="{more}" data-less="{less}">'
+            f'{less if is_open else more}</button></div>\n')
+
+
+# Short unit names for the phone breadcrumb of units that have no lesson yet (lessons.json carries unit_short once they do).
+UNIT_SHORT = {"graphs-and-charts": "Graphs", "document-production": "Documents", "data-manipulation": "Data",
+              "data-analysis": "Analysis", "website-authoring": "Websites", "file-management": "Files"}
+# Shown in the "In this unit" box of a unit overview page that has no lessons yet.
+UNIT_EMPTY = '<p class="unit-empty">Lessons for this unit are coming soon.</p>\n'
+
+
+def unit_page(key, topic, lessons, preview):
+    """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
+    built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
+    unit = slug(topic)
+    built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
+    if not unit_has_overview(unit):
+        return None
+    body = (UNIT_DIR / f"{unit}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
+    lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
+    description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
+    if len(description) < 90:
+        description += f" Lessons, notes and syllabus requirements for {name}."
+    unit_title = built[0]["unit_title"] if built else topic
+    name = CATEGORIES[key][0]
+    # Same full/short names as the lesson breadcrumb: full names on desktop, short names on one line on phones.
+    def crumb_text(full, short):
+        return f'<span class="crumb-full">{esc(full)}</span><span class="crumb-short">{esc(short)}</span>'
+    course_short = {"IGCSE ICT": "ICT", "IGCSE Computer Science": "CS"}.get(name, name)
+    unit_short = built[0].get("unit_short", unit_title) if built else UNIT_SHORT.get(unit, unit_title)
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{crumb_text(name, course_short)}</a> / '
+             f'<span aria-current="page">{crumb_text(unit_title, unit_short)}</span>')
+    # Each lesson keeps its place number in the unit (counting lessons not built yet), the same number as on the lesson pages.
+    unit_all = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
+    def place(i):
+        return next((n for n, x in enumerate(unit_all, 1) if x["id"] == i["id"]), 0)
+    link_items = [f'<li><a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
+                  f'<span class="unit-title">{esc(i["title"])}</span></a></li>' for i in built]
+    # Layout: text | unit picture | lessons box. On desktop the picture sits to the right of the text; on phones it
+    # fills the width under the text (see the unit overview block in styles.css). The drawn overview picture and its
+    # alt text come from content/units/images.json; a unit without one falls back to its small pixel icon.
+    hero = ""
+    drawn = UNIT_IMAGES.get(unit)
+    if drawn and (ROOT / "images" / "units" / drawn["file"]).exists():
+        hero = (f'<div class="unit-hero"><img src="../images/units/{esc(drawn["file"])}" alt="{esc(drawn["alt"])}" '
+                f'width="480" height="360"></div>')
+    elif (ROOT / "images" / "units" / f"{unit}.svg").exists():
+        hero = (f'<div class="unit-hero unit-hero--icon"><img src="../images/units/{unit}.svg" alt="" '
+                f'width="200" height="200"></div>')
+    # Syllabus requirements for the unit (content/units/<unit>-syllabus.html), shown under a dividing line
+    # below the text and picture. Its h2 carries the line (.lesson h2 in styles.css).
+    prev_unit, next_unit = unit_neighbours(key, unit, lessons, preview)
+    pager = ""
+    if prev_unit or next_unit:
+        # Same Previous / Next boxes as the lesson and guide pages (guide-nav styles).
+        pl = (f'<a class="guide-nav-link guide-nav-prev" href="{prev_unit[0]}.html" rel="prev">{ARROW_LEFT}'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Previous unit</span>'
+              f'<span class="guide-nav-title">{esc(prev_unit[1])}</span></span></a>') if prev_unit else ""
+        nl = (f'<a class="guide-nav-link guide-nav-next" href="{next_unit[0]}.html" rel="next">'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Next unit</span>'
+              f'<span class="guide-nav-title">{esc(next_unit[1])}</span></span>{ARROW_RIGHT}</a>') if next_unit else ""
+        pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next unit">{pl}{nl}</nav>'
+    syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
+    syllabus = (f'<section class="lesson-card unit-syllabus">'
+                f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</section>'
+                if syllabus_file.exists() else "")
+    # Same layout as a lesson page: white cards on the left (desktop) and the course menu and unit box on
+    # the right. The picture follows the lead paragraph so it floats beside the text on desktop.
+    intro = hero + body  # the picture starts the card, so on desktop it floats at the top right beside the heading and lead
+    side = (
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links({"course_key": key, "unit": unit}, lessons, preview)}'
+        '<div class="unit-box">\n'
+        '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
+        f'{unit_list_html(link_items) if link_items else UNIT_EMPTY}'
+        f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
+        '</div>\n'
+        '</aside>\n'
+    )
+    foot = (f'<section class="lesson-card lesson-foot">\n{pager}\n'
+            f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n') if pager else ""
+    content = (
+        '<div class="lesson-layout">\n'
+        '<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(unit_title)}</h1>\n'
+        f'{intro}\n'
+        '</section>\n'
+        f'{syllabus}\n'
+        f'{foot}'
+        '</article>\n'
+        f'{side}'
+        '</div>\n'
+        f'<p class="breadcrumb breadcrumb--bottom lesson-crumb lesson-crumb--page">{crumb}</p>'
+    )
+    return f"{unit_title} | Compute Lounge", description, content
+
+
+def unit_card(key, topic, lessons, preview):
+    """One unit card on a course page. A unit with built lessons is a collapsible card: the head is a
+    button, and its list of lesson links slides open under it (js/main.js). A unit with no built
+    lessons yet says "Coming soon" and is not clickable."""
+    unit = slug(topic)
+    built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
+    label = f"{len(built)} lesson{'' if len(built) == 1 else 's'}" if built else "Coming soon"
+    if not built and not unit_has_overview(unit):
+        head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
+                f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
+        return f'<div class="card card-static" id="{unit}">{head}</div>'
+    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    if unit_has_overview(unit):
+        links = f'<li><a href="{unit}.html">Unit overview</a></li>' + links
+    return (
+        f'<div class="card card-unit" id="{unit}">'
+        f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" '
+        f'aria-controls="{unit}-lessons"><span class="unit-icon">{unit_icon(unit)}</span>'
+        f'<span class="unit-text"><span class="card-label">{label}</span>'
+        f'<span class="card-title">{esc(topic)}</span></span>'
+        f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
+        f'<div class="unit-panel" id="{unit}-lessons"><ul class="unit-lessons">{links}</ul></div>'
+        f'</div>'
+    )
+
+
+def course_content(key, lessons, preview=False):
+    """Course page: the course name, then each section as a grid of unit cards with an icon."""
+    name, description = CATEGORIES[key]
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(name)}</span>'
+    sections = []
+    for heading, topics in MENU.get(key, []):
+        cards = "".join(unit_card(key, topic, lessons, preview) for topic in topics)
+        sections.append(f'<section class="course-section"><h2 class="section-title">{esc(heading)}</h2>'
+                        f'<div class="grid">{cards}</div></section>')
+    body = "".join(sections) or '<p class="lead">No lessons yet. Check back soon.</p>'
+    return (
+        f'<div class="course-card{" course-card--numbered" if key == "igcse-ict" else ""}">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>{esc(name)}</h1><p class="lead">{esc(description)}</p></section>'
+        f'{body}'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        f'</div>'
+    )
+
+
+def home_content(lessons=()):
+    """Home page: the courses. The wording is a placeholder until the site text is written."""
+    cards = []
+    for key, (name, description) in CATEGORIES.items():
+        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"])
+        cards.append(
+            f'<a class="card card-link" href="{key}/index.html">'
+            f'<div class="card-head"><div><p class="card-label">{f"{count} lesson{'' if count == 1 else 's'} ready" if count else "Coming soon"}</p>'
+            f'<h3 class="card-title">{esc(name)}</h3></div></div>'
+            f'<p class="card-text">{esc(description)}</p></a>'
+        )
+    return (
+        '<div class="course-card">'
+        '<section class="intro"><h1>Compute Lounge</h1>'
+        '<p class="lead">Computing and ICT lessons and notes for secondary students.</p></section>'
+        '<h2 class="section-title">Courses</h2>'
+        f'<div class="grid">{"".join(cards)}</div>'
+        '</div>'
+    )
+
+
+def with_breadcrumbs(title, body):
+    """Home / page name above and below a footer page, in the same style as the course pages."""
+    crumb = f'<a href="index.html">Home</a> / <span aria-current="page">{esc(title)}</span>'
+    return (f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{body}\n'
+            f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def static_pages():
+    """Yield (slug, title, description, content) for each page listed in PAGES."""
+    for slug, title, description in PAGES:
+        text = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
+        yield slug, title, description, with_breadcrumbs(title, text.replace("{{email}}", esc(CONTACT_EMAIL)))
+
+
+def sitemap_content(guides, lessons=(), preview=False):
+    """Visitor-facing site map, built from the same data as the rest of the site."""
+    page_links = "".join(
+        f'<li><a href="{slug}.html">{esc(title)}</a></li>' for slug, title, _ in PAGES
+    )
+    sections = []
+    for key, (name, _) in CATEGORIES.items():
+        # Sections and units follow the menu order, as on the course page. Under each unit come
+        # its overview page (when built) and then its built lessons, in lesson order.
+        groups = []
+        for heading, topics in MENU.get(key, []):
+            units = []
+            for topic in topics:
+                unit = unit_slug(topic)
+                has_overview = unit_page(key, topic, lessons, preview) is not None
+                unit_href = f"{key}/{unit}.html" if has_overview else f"{key}/index.html#{unit}"
+                # The unit overview page is listed first under its unit, as on the course page.
+                overview_item = f'<li><a href="{unit_href}">Unit overview</a></li>' if has_overview else ""
+                lesson_items = overview_item + "".join(
+                    f'<li><a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
+                    for item in lessons
+                    if item["course_key"] == key and item["unit"] == unit and lesson_link(item, preview)
+                )
+                nested = f'<ul>{lesson_items}</ul>' if lesson_items else ""
+                units.append(f'<li><a href="{unit_href}">{esc(topic)}</a>{nested}</li>')
+            groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
+        items = "".join(groups) or "<li>No lessons yet</li>"
+        sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
+    return with_breadcrumbs("Site map", (
+        '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
+        '<h2 class="section-title">Pages</h2>'
+        '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
+        f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
+        '<h2 class="section-title">Courses and lessons</h2>'
+        f'<ul class="sitemap">{"".join(sections)}</ul>'
+    ))
+
+
+# ---------- Index and sitemap ----------
+
+def time_minutes(text):
+    """Turn the free-text time column into a number of minutes for the search filter, or None if it has no number.
+
+    Uses the first length of time in the text, and the longer end of a range ("30 to 60 minutes" is 60), so a guide
+    never appears under a shorter time than it really takes. "1 hour 15 minutes" is 75."""
+    t = (text or "").lower()
+    if "to a day" in t:
+        return 1440
+    m = re.search(r"(\d+)\s*hours?\s*(?:and\s*)?(\d+)\s*minutes?", t)
+    if m:
+        return int(m.group(1)) * 60 + int(m.group(2))
+    m = re.search(r"(\d+)(?:\s*to\s*(\d+))?\s*(second|minute|hour|day|week)", t)
+    if m:
+        unit = {"second": 1 / 60, "minute": 1, "hour": 60, "day": 1440, "week": 10080}[m.group(3)]
+        return max(1, round(int(m.group(2) or m.group(1)) * unit))
+    if "hour" in t:  # "A few hours", "Several hours to overnight"
+        return 180
+    return None
+
+
+def search_records(guides, lessons=(), preview=False):
+    """Records for the site search (js/search.js): every built lesson, unit overview, course page and
+    information page. Each record holds the text the search looks in, split by field so a title match
+    can count for more than a match in the lesson text. Old how-to guides are added only when enabled."""
+    records = []
+    # Menu topic name for each unit slug, so the Unit filter shows the same names as the menu.
+    topic_of = {(key, slug(t)): t for key, secs in MENU.items() for _, topics in secs for t in topics}
+
+    def text_of(markup):
+        """Plain text with a space where each tag was, so table cells do not run together."""
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+    def headings_of(markup):
+        found = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", markup, re.S)
+        return [plain_text(h) for h in found]
+
+    for key, (name, description) in CATEGORIES.items():
+        records.append({"type": "Course", "title": name, "course": name, "unit": "", "summary": description,
+                        "keywords": "", "headings": [], "text": "", "href": f"{key}/index.html"})
+    for key, secs in MENU.items():
+        for _, topics in secs:
+            for topic in topics:
+                page = unit_page(key, topic, lessons, preview)
+                if page is None:
+                    continue
+                records.append({"type": "Unit overview", "title": topic, "course": CATEGORIES[key][0], "unit": topic,
+                                "summary": page[1], "keywords": "", "headings": headings_of(page[2]),
+                                "text": text_of(page[2])[:3000], "href": f"{key}/{unit_slug(topic)}.html"})
+    for lesson in lessons:
+        if not lesson_link(lesson, preview):
+            continue
+        body_file = LESSON_DIR / "body" / f"{lesson['id']}.html"
+        body = body_file.read_text(encoding="utf-8") if body_file.exists() else ""
+        body = re.sub(r"<(figcaption)[^>]*>.*?</\1>", " ", body, flags=re.S)
+        records.append({
+            "type": "Lesson", "title": lesson["title"], "course": CATEGORIES[lesson["course_key"]][0],
+            "unit": topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
+            "summary": lesson.get("summary", ""), "keywords": lesson.get("keywords", ""),
+            "headings": headings_of(body), "text": text_of(body)[:6000],
+            "href": f"lessons/{lesson['id']}.html",
+        })
+    for slug_, title, description in PAGES:
+        records.append({"type": "Page", "title": title, "course": "", "unit": "", "summary": description,
+                        "keywords": "", "headings": [], "text": "", "href": f"{slug_}.html"})
+    for g in guides:
+        records.append({"type": "Guide", "title": g["title"], "course": CATEGORIES[g["category"]][0], "unit": "",
+                        "summary": g["summary"], "keywords": ", ".join(split_list(g["tools"])),
+                        "headings": [], "text": " ".join(split_list(g.get("ingredients"))),
+                        "href": f"guides/{g['id']}.html"})
+    return records
+
+
+def step_json(position, text, images):
+    """One HowToStep: a short name (the first sentence), the full text and, if the step has a diagram, its image."""
+    text = plain(text)   # structured data has no code chips
+    name = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0].rstrip(".")
+    step = {"@type": "HowToStep", "position": position, "name": name[:110], "text": text}
+    if position - 1 < len(images) and slot_files(images[position - 1]):
+        step["image"] = f"{SITE_URL}/images/{slot_files(images[position - 1])[0]}"   # the first diagram of the step
+    return step
+
+
+def howto_json_ld(guide):
+    """schema.org HowTo markup, so search engines can understand the guide's steps."""
+    images = split_slots(guide.get("step_images"))
+    data = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": guide["title"],
+        "description": guide["summary"],
+        "step": [
+            step_json(n, text, images)
+            for n, text in enumerate(split_list(guide["steps"]), 1)
+        ],
+    }
+    tools = split_list(guide["tools"])
+    if tools:
+        data["tool"] = [{"@type": "HowToTool", "name": name} for name in tools]
+    if guide.get("image"):
+        data["image"] = share_image(guide["id"]) or f"{SITE_URL}/images/{guide['image']}"
+    text = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
+def recipe_json_ld(guide):
+    """schema.org Recipe markup, used instead of HowTo for a guide that has ingredients.
+
+    Google only shows a recipe result when there is a photo, so the image is left out when the recipe has none."""
+    images = split_slots(guide.get("step_images"))
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": guide["title"],
+        "description": guide["summary"],
+        "author": {"@type": "Organization", "name": "Compute Lounge"},
+        "recipeYield": guide["servings"],
+        "recipeIngredient": split_list(guide["ingredients"]),
+        "recipeInstructions": [
+            step_json(n, text, images)
+            for n, text in enumerate(split_list(guide["steps"]), 1)
+        ],
+    }
+    if guide.get("photo"):
+        data["image"] = f"{SITE_URL}/images/{guide['photo']}"
+    text = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
+def sitemap_xml(paths, page_images=None):
+    """page_images maps a page path to the image files on it, listed as image sitemap entries."""
+    page_images = page_images or {}
+    rows = ""
+    for path in paths:
+        pics = "".join(
+            f"<image:image><image:loc>{SITE_URL}/images/{esc(name)}</image:loc></image:image>"
+            for name in page_images.get(path, [])
+        )
+        rows += f"  <url><loc>{SITE_URL}/{path}</loc>{pics}</url>\n"
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+        f"{rows}</urlset>\n"
+    )
+
+
+# ---------- Build ----------
+
+FIGURE_RUN = re.compile(r'(?:<figure class="lesson-figure[^"]*">.*?</figure>\s*)+', re.S)
+
+
+def group_figures(html):
+    """Wrap each run of consecutive lesson pictures in a div, so the phone layout can put two per row (styles.css, v173)."""
+    return FIGURE_RUN.sub(lambda m: '<div class="figure-group">\n' + m.group(0).rstrip() + '\n</div>\n', html)
+
+
+def lift_leads(html):
+    """Desktop: a picture marked lesson-figure--lead is moved into its own group just after the next h2 (the
+    card's heading), so it floats beside the first line of body text. Its phone copy stays where it is."""
+    pat = re.compile(r'<figure class="lesson-figure[^"]*lesson-figure--lead".*?</figure>\n', re.S)
+    for m in reversed(list(pat.finditer(html))):
+        fig = m.group(0)
+        html = html[:m.start()] + html[m.end():]
+        j = html.find('<h2', m.start())
+        end_of_h2 = html.find('\n', html.find('</h2>', j)) + 1  # the line break after the heading
+        html = html[:end_of_h2] + '<div class="figure-group">\n' + fig + '</div>\n' + html[end_of_h2:]
+    return html
+
+
+def wrap_cards(html):
+    """Desktop: each part of the lesson body goes in its own white card. A part is the text before the first
+    h2, or an h2 with everything up to the next h2 (styles.css, .lesson-card). Phones ignore the card class."""
+    parts = re.split(r'(?=<h2[\s>])', html)
+    carry = ""
+    cards = []
+    for i, p in enumerate(parts):
+        p = carry + p
+        carry = ""
+        # A picture marked lesson-figure--lead at the end of a part moves to the start of the next card (desktop: top line of the card).
+        m = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead"[^\n]*</figure>\n</div>\n?\s*$', p)
+        if m and i + 1 < len(parts):
+            carry = m.group(0)
+            p = p[:m.start()]
+        cards.append(p)
+    return "".join(f'<section class="lesson-card">\n{p.strip()}\n</section>\n' for p in cards if p.strip())
+
+
+def quick_links(lesson, lessons, preview):
+    """Desktop only: a list of the course main page and every unit of the course, in menu order, at the top
+    of the right column. The unit being read is marked with aria-current."""
+    key = lesson["course_key"]
+    items = [f'<li><a href="../{esc(key)}/index.html">{esc(CATEGORIES[key][0])} Main Page</a></li>']
+    names = {}
+    for item in lessons:
+        if item["course_key"] == key:
+            names.setdefault(item["unit"], item["unit_title"])
+    order = [unit_slug(t) for _, topics in MENU.get(key, []) for t in topics]
+    for _, topics in MENU.get(key, []):
+        for t in topics:
+            if unit_has_overview(unit_slug(t)):
+                names.setdefault(unit_slug(t), t)
+    order += [u for u in names if u not in order]
+    for unit in order:
+        if unit not in names:
+            continue
+        target = f'{unit}.html' if unit_has_overview(unit) else f'index.html#{esc(unit)}'
+        if unit == lesson["unit"]:
+            items.append(f'<li><a href="../{esc(key)}/{target}" aria-current="page">{esc(names[unit])}</a></li>')
+        else:
+            items.append(f'<li><a href="../{esc(key)}/{target}">{esc(names[unit])}</a></li>')
+    return (f'<nav class="quick-links" aria-label="Course and units">'
+            f'<h2 class="quick-links-title">{esc(CATEGORIES[key][0])}</h2><ul>{"".join(items)}</ul></nav>\n')
+
+
+EXAMPLE_PARA = re.compile(r'<p>((?:<strong>)?For example\b(?:</strong>)?.*?)</p>', re.S)
+
+
+BOLD_EXAMPLE = re.compile(r'(?<!<strong>)For example(?=\s*[:\-])')
+
+
+def example_boxes(html):
+    """v174: a paragraph that starts "For example" is shown in the blue card (callout-blue).
+    v231: every "For example:" or "For example -" on the site is bold ("For example" only)."""
+    html = BOLD_EXAMPLE.sub('<strong>For example</strong>', html)
+    return EXAMPLE_PARA.sub(lambda m: '<aside class="callout callout-blue"><p>' + m.group(1) + '</p></aside>', html)
+
+
+def lesson_content(lesson, lessons, preview=False):
+    """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
+    and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
+    layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
+    body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
+    # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
+    parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(example_boxes(body)))) if p.strip()]
+    objectives = ""
+    if parts and re.match(r'<h2[^>]*>\s*Lesson Objectives\s*</h2>', parts[0], re.I):
+        first = parts.pop(0)
+        # A lead picture at the end of the Lesson Objectives part belongs to the first section card, not the header card.
+        lead = re.search(r'<div class="figure-group">\n<figure class="lesson-figure[^"]*lesson-figure--lead"[^\n]*</figure>\n</div>\n?\s*$', first)
+        if lead and parts:
+            parts[0] = lead.group(0) + parts[0]
+            first = first[:lead.start()]
+        objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
+    body = wrap_cards("".join(parts))
+    unit_items = []
+    place_no = 0
+    for item in lessons:
+        if item["unit"] != lesson["unit"] or item.get("hidden"):
+            continue  # "hidden" lessons are left out of every menu (their pages still build)
+        place_no += 1
+        num = f'<span class="unit-num" aria-hidden="true">{place_no}</span><span class="unit-title">{esc(item["title"])}</span>'
+        if item["id"] == lesson["id"]:
+            unit_items.append(f'<li><span class="unit-current" aria-current="page">{num}</span></li>')
+        elif item["migrated"] and (preview or item.get("status") == "published"):
+            unit_items.append(f'<li><a href="{esc(item["id"])}.html">{num}</a></li>')
+        else:
+            unit_items.append(f'<li><span class="unit-todo">{num}</span></li>')
+    current_at = next((k for k, text in enumerate(unit_items) if "unit-current" in text), None)
+    # Breadcrumb: Home / course / unit / lesson. The course and unit link to their sections on the
+    # course page; the lesson is the current page, so it is not a link. On desktop the full names are
+    # shown; on phones (see .lesson-crumb in styles.css) the short names are shown so the line fits.
+    def crumb_text(full, short):
+        return f'<span class="crumb-full">{esc(full)}</span><span class="crumb-short">{esc(short)}</span>'
+    course_pages = {"IGCSE ICT": "igcse-ict", "IGCSE Computer Science": "igcse-cs"}
+    course_page = course_pages.get(lesson["course"])
+    course_short = {"IGCSE ICT": "ICT", "IGCSE Computer Science": "CS"}.get(lesson["course"], lesson["course"])
+    course_crumb = crumb_text(lesson["course"], course_short)
+    unit_crumb = crumb_text(lesson["unit_title"], lesson.get("unit_short", lesson["unit_title"]))
+    if course_page:
+        course_crumb = f'<a href="../{course_page}/index.html">{course_crumb}</a>'
+        unit_target = f'{lesson["unit"]}.html' if unit_has_overview(lesson["unit"]) else f'index.html#{esc(lesson["unit"])}'
+        unit_crumb = f'<a href="../{course_page}/{unit_target}">{unit_crumb}</a>'
+    lesson_crumb = crumb_text(lesson["title"], lesson.get("title_short", lesson["title"]))
+    # Link back to the course main page at the bottom of the "In this unit" box (hidden on desktop, where the course menu card has it).
+    unit_back = (f'<p class="unit-back unit-back--course"><a href="../{course_page}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
+                 f'{esc(lesson["course"])} main page</a></p>\n') if course_page else ""
+    crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
+    keywords = ""
+    if lesson.get("keywords"):
+        # A collapsible box with a "Key words (n) +" heading line. It starts closed on every lesson. If the visitor
+        # has opened it on an earlier lesson in this visit, the small script after it opens it as the page is drawn
+        # (so it does not jump open after load). js/main.js, section 4, saves the choice when it is toggled.
+        count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
+        keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
+                    f'<p>{esc(lesson["keywords"])}</p></details>'
+                    '<script>(function(){try{if(sessionStorage.getItem("keywordsOpen")==="1")'
+                    'document.currentScript.previousElementSibling.open=true}catch(e){}})();</script>')
+    return (
+        '<div class="lesson-layout">\n'
+        '<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(lesson["title"])}</h1>\n'
+        # The short one-line summary is shown on the page; the full summary stays for the meta description,
+        # structured data and search.
+        f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
+        f'{keywords}\n{objectives}</section>\n'
+        f'{body}\n'
+        # End of the topic, the pager and a breadcrumb sit in one card on desktop (the breadcrumb copy is for desktop only).
+        '<section class="lesson-card lesson-foot">\n'
+        f'{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
+        f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
+        '</section>\n'
+        '</article>\n'
+        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'{quick_links(lesson, lessons, preview)}'
+        '<div class="unit-box">\n'
+        '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
+        f'{unit_list_html(unit_items, current_at)}'
+        f'{unit_back}'
+        '</div>\n'
+        '</aside>\n'
+        '</div>\n'
+        # Bottom copy of the breadcrumb, just above the page footer (same as guide pages).
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def main():
+    # "python3 generate.py --preview" builds drafts too, into build-preview/ (never published as the live site).
+    global OUT_DIR
+    preview = "--preview" in sys.argv
+    if preview:
+        OUT_DIR = ROOT / "build-preview"
+
+    guides, errors = read_guides(include_drafts=preview)
+    if errors:
+        print("Build stopped. Fix these rows in guides.csv:")
+        for error in errors:
+            print(f"  - {error}")
+        sys.exit(1)
+
+    template = LAYOUT_FILE.read_text(encoding="utf-8")
+    lessons = load_lessons()
+    NAV_TARGETS.update(topic_targets(lessons, preview))
+    OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
+
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    OUT_DIR.mkdir()
+    for folder in ("css", "js", "images"):  # copy static files if the folder exists
+        if (ROOT / folder).exists():
+            shutil.copytree(ROOT / folder, OUT_DIR / folder)
+
+    paths = [""]  # sitemap entries, relative to SITE_URL
+    page_images = {}  # page path -> image files on that page, for the image sitemap
+
+    write(OUT_DIR / "CNAME", "computelounge.com\n")  # GitHub Pages custom domain
+    write(OUT_DIR / "index.html", render_page(
+        template, root="", title="Compute Lounge | IGCSE ICT and Computer Science Lessons",
+        description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
+        nav_active="home", content=home_content(lessons), path="", image=share_image(),
+        extra_head=site_json_ld(),
+    ))
+
+    page_count = 1
+    for key, (name, description) in CATEGORIES.items():
+        in_category = [g for g in guides if g["category"] == key]
+        for filename, content in category_pages(key, in_category, lessons, preview):
+            write(OUT_DIR / key / filename, render_page(
+                template, root="../", title=("KS3 ICT Lessons, Years 7 to 9 | Compute Lounge" if key == "ks3-ict" else f"{name} | Compute Lounge"),
+                description=("Key Stage 3 ICT units for Years 7 to 9, with lessons and notes to build computing and ICT skills before IGCSE." if key == "ks3-ict" else description),
+                nav_active=key, content=content,
+                path=f"{key}/" if filename == "index.html" else f"{key}/{filename}",
+            ))
+            paths.append(f"{key}/" if filename == "index.html" else f"{key}/{filename}")
+            page_count += 1
+
+    for guide in guides:
+        write(OUT_DIR / "guides" / f"{guide['id']}.html", render_page(
+            template, root="../", title=f"{guide['title']} | Compute Lounge",
+            description=guide["summary"], nav_active=guide["category"],
+            content=guide_content(guide, guides), path=f"guides/{guide['id']}.html",
+            extra_head=recipe_json_ld(guide) if guide.get("ingredients") else howto_json_ld(guide),
+            image=share_image(guide["id"]), og_type="article",
+        ))
+        paths.append(f"guides/{guide['id']}.html")
+        page_images[f"guides/{guide['id']}.html"] = [
+            name for name in [guide.get("photo"), guide.get("image")]
+            + [f for slot in split_slots(guide.get("step_images")) for f in slot_files(slot)] if name
+        ]
+        page_count += 1
+
+    # Unit overview pages (content/units). Built only for units that have at least one built lesson.
+    for key, (name, _) in CATEGORIES.items():
+        for topic in [t for _, topics in MENU.get(key, []) for t in topics]:
+            page = unit_page(key, topic, lessons, preview)
+            if page is None:
+                continue
+            unit_title, description, content = page
+            unit = unit_slug(topic)
+            write(OUT_DIR / key / f"{unit}.html", render_page(
+                template, root="../", title=f"{unit_title} | Compute Lounge",
+                description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
+            ))
+            paths.append(f"{key}/{unit}.html")
+            page_count += 1
+
+    # Teaching lessons (content/lessons). Only lessons whose body has been converted are built.
+    for lesson in lessons:
+        if not lesson["migrated"] or (lesson.get("status") != "published" and not preview):
+            continue
+        write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
+            template, root="../", title=f"{lesson['title']} | Compute Lounge",
+            description=lesson["summary"], nav_active=lesson["course_key"],
+            content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
+            extra_head=lesson_json_ld(lesson, meta_description(lesson["summary"])),
+        ))
+        paths.append(f"lessons/{lesson['id']}.html")
+        page_count += 1
+    if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
+            and (LESSON_DIR / "images").exists():
+        shutil.copytree(LESSON_DIR / "images", OUT_DIR / "images" / "lessons")  # only when a lesson page uses them
+
+    # Static pages from pages/, plus the visitor-facing site map.
+    for slug, title, description, content in static_pages():
+        write(OUT_DIR / f"{slug}.html", render_page(
+            template, root="", title=f"{title} | Compute Lounge",
+            description=description, nav_active="", content=content, path=f"{slug}.html",
+        ))
+        paths.append(f"{slug}.html")
+        page_count += 1
+
+    write(OUT_DIR / "sitemap.html", render_page(
+        template, root="", title="Site map | Compute Lounge",
+        description="A list of every page on Compute Lounge, organised by course and unit, so you can find any lesson quickly.", nav_active="",
+        content=sitemap_content(guides, lessons, preview), path="sitemap.html",
+    ))
+    paths.append("sitemap.html")
+    page_count += 1
+
+    # Search index, loaded by js/search.js. Written as a script file so it also works when opened from disk.
+    write(OUT_DIR / "js" / "search-index.js",
+          "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides, lessons, preview), ensure_ascii=False, separators=(",", ":")) + ";\n")
+    write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
+    # Tells search engines they may crawl everything, and where the sitemap is.
+    write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    for page_file in OUT_DIR.rglob("*.html"):
+        finish_page_images(page_file)
+
+    print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))
+
+
+if __name__ == "__main__":
+    main()

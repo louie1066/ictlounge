@@ -1443,9 +1443,8 @@ def sitemap_content(guides, lessons=(), preview=False):
                 unit = unit_slug(topic)
                 has_overview = unit_page(key, topic, lessons, preview) is not None
                 unit_href = f"{key}/{unit}.html" if has_overview else f"{key}/index.html#{unit}"
-                # The unit overview page is listed first under its unit, as on the course page.
-                overview_item = f'<li><a href="{unit_href}">Unit overview</a></li>' if has_overview else ""
-                lesson_items = overview_item + "".join(
+                # The unit title already links to the unit overview page, so no separate link is listed.
+                lesson_items = "".join(
                     f'<li><a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
                     for item in lessons
                     if item["course_key"] == key and item["unit"] == unit and lesson_link(item, preview)

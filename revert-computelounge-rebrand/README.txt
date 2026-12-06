@@ -95,3 +95,15 @@ ADDED LATER: CL icon in the header on phones
 ADDED LATER: search jumps to the most meaningful match
 - js/main.js, section 3: after highlighting, each match is scored by where it sits (heading 100, paragraph about 43 to 55, table cell 10, long bullet 14, short bullet 8, objectives 4, picture caption 3, plus 10 in bold) and the page scrolls to the best one. A heading is placed at the top of the screen under the header; anything else is centred. Before, the page went to the first match on the page.
 - js/search.js, snippetOf(): a result's snippet starts at a heading that contains a typed word, when there is one, so it shows the place the page opens at.
+
+ADDED 2026-12-06: desktop logo height and site map duplicate link
+- css/styles.css: desktop logo (.brand img inside the 768px and up block) height 40px -> 44px, to match the 44px header buttons.
+- generate.py (sitemap_content): the separate "Unit overview" link under each unit in the site map is removed. The unit title already links to the same overview page. Other "Unit overview" links (breadcrumbs and unit pages) are unchanged.
+- BACKUPS (before this change): revert-computelounge-rebrand/backup-2026-12-06-logo-sitemap/ (css/styles.css, generate.py).
+- RESTORE (from the repo root):
+    cp revert-computelounge-rebrand/backup-2026-12-06-logo-sitemap/css/styles.css css/styles.css
+    cp revert-computelounge-rebrand/backup-2026-12-06-logo-sitemap/generate.py generate.py
+  then run python3 generate.py to rebuild.
+- Not committed, pushed or published (waiting for "Publish").
+
+ADDED 2026-12-06 (later): hosting switch to Cloudflare Pages was prepared and then reverted. Site stays on GitHub Pages; the CNAME write and pages.yml are back in place. See revert-computelounge-cloudflare/README.txt.
