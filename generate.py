@@ -1403,7 +1403,7 @@ HOME_SLIDES = (
     ("carousel-3-motherboard.webp", 1600, 1068,
      "Open processor socket on a computer motherboard, with the metal lever raised and the gold contact pins visible", "Discover how computers function", "45% 50%"),
     ("carousel-4-exam.webp", 1600, 1200,
-     "Students sitting at desks in an exam room, one writing with a pen", "Sit and pass theory examinations", "50% 40%"),
+     "Students sitting at desks in an exam room, one writing with a pen", "Sit and pass theory examinations", "50% 85%"),
     ("carousel-5-coding.webp", 1600, 1059,
      "Close-up of a laptop screen showing lines of code while a person types on the keyboard", "Coding tutorials", "50% 40%"),
 )
