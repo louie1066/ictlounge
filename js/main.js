@@ -751,6 +751,12 @@ document.addEventListener("click", function (event) {
     // Wait a moment so images above have their space.
     window.addEventListener("load", go);
     if (document.readyState === "complete") go();
+    // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone
+    // especially) reloads the same address and jumps back to the keyword instead of the top of the page.
+    // The address keeps any #section part. Browsers without history.replaceState skip this.
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.hash);
+    }
   }
 })();
 

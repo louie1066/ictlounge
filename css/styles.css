@@ -1516,7 +1516,7 @@ html.js .print-btn {
 
   html.js .brand img {
     width: auto;
-    height: 42px;
+    height: 48px;
   }
 
   html.js .brand-name {
@@ -3903,3 +3903,7 @@ html.js .carousel-btn { display: flex; }
 @media (min-width: 768px) {
   .brand img.brand-logo--full { height: 64px; width: auto; }
 }
+
+/* v316: phone mark (CL with ComputeLounge under it). Light header: the brighter text colours. */
+html[data-theme="dark"] .brand-logo--icon-light { display: none; }
+html:not([data-theme="dark"]) .brand-logo--icon-dark { display: none; }
