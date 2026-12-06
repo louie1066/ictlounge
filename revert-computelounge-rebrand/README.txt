@@ -115,3 +115,6 @@ ADDED 2026-12-06: Computer Components diagrams (slides 29 and 34)
 ADDED 2026-12-06: Types of Computers page matched to the PPTX and syllabus
 - content/lessons/body/computer-types.html: "Mobile computers" heading, PCs and laptop uses wording, grammar fixes, smartphone caption, "3G, 4G and 5G" heading with a 4G bullet. Details and restore steps: revert-types-of-computers-slides-match/README.txt.
 - Not committed, pushed or published (waiting for "Publish").
+
+ADDED 2026-12-06: Operating Systems deck match
+- operating-systems.html: wording fixes, two new comparison tables and a re-cropped examples picture, with scrolling wide tables on phones. Committed with the Operating Systems commit. Revert folder: revert-operating-systems-slides-match/. The matching deck is Operating_Systems_fixed.pptx.
