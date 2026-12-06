@@ -2609,6 +2609,9 @@ ol li::marker { color: #EF5D15; }
 .header-tools #menuToggle { color: #16f3fc; border-color: #16f3fc; }    /* cyan */
 .header-tools #themeToggle:hover,
 .header-tools #searchToggle:hover { border-color: #ffffff; }
+/* Menu button, while the menu is open: its border turns the logo's orange (#ff7a1a). main.js adds
+   drawer-open to <html> when the menu opens and removes it when the menu closes, so the cyan returns. */
+html.js.drawer-open .header-tools #menuToggle { border-color: #ff7a1a; }
 
 
 /* v173: lesson pictures. On a phone, pictures sit two per row (grouped by generate.py). A picture marked

@@ -519,6 +519,15 @@ function setupSearch(cfg) {
       close(false);
     }
   });
+
+  // The phone menu button closes an open search panel as it opens the menu. (The menu's own code
+  // in main.js runs on the same click; this only closes the search.)
+  var menuButton = document.getElementById("menuToggle");
+  if (menuButton && !cfg.inDrawer) {
+    menuButton.addEventListener("click", function () {
+      if (!panel.hidden) close(false);
+    });
+  }
 }
 
 setupSearch({ toggle: "searchToggle", panel: "site-search", input: "site-search-input",
