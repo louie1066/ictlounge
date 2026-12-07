@@ -3824,8 +3824,8 @@ html.js .is-clamped {
   content: "";
   position: absolute;
   inset: 0;
-  /* v321: tint lightened from 0.5 to 0.4 so the pictures are a bit brighter; same blue/grey colour. */
-  background: rgba(46, 74, 108, 0.4);
+  /* v321: tint lightened from 0.5 to 0.28 so the pictures are brighter; same blue/grey colour. */
+  background: rgba(46, 74, 108, 0.28);
   pointer-events: none;
 }
 /* Text box, top right: bold white text on a dark semi-transparent box (about 10:1 contrast with the tint behind it). */

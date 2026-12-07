@@ -25,3 +25,7 @@ Logo, second brighter pass (2026-12-07)
 - New file images/brand/computelounge-logo-header-v2.svg: bars a little brighter (red #ff6b6b, orange #ffad33, amber #ffe033, green #6ee78a, blue #5ff0ff); "Compute" white #ffffff (was #f1f5f9); "Lounge" #f1f5f9 (was #e2e8f0).
 - templates/layout.html now links computelounge-logo-header-v2.svg instead of computelounge-logo-header.svg.
 - To revert: point layout.html back to computelounge-logo-header.svg (the first version, kept in the repo).
+
+Logo, third pass (2026-12-07)
+- New file images/brand/computelounge-logo-header-v3.svg: bars brighter again (red #ff8585, orange #ffbf55, amber #fff05a, green #8ff7a4, blue #7cf7ff); both words white #ffffff.
+- templates/layout.html now links the v3 file. To revert, point it back to computelounge-logo-header-v2.svg (live).
