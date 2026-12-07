@@ -14,7 +14,7 @@ The file starts with one comment holding valid JSON, then one `<section class="n
     <p>Short paragraphs in our own words.</p>
     <h3 class="section-divider">Why it matters</h3>
     <p>...</p>
-    <aside class="callout callout-blue"><p><strong>Not confirmed:</strong> anything uncertain.</p></aside>
+    <p class="news-caveat"><strong>Not confirmed:</strong> anything uncertain.</p>
     <p class="news-source">Source: <a href="https://..." target="_blank" rel="noopener noreferrer">Outlet: short description<span class="visually-hidden"> (opens in a new tab)</span></a> (date)</p>
     <figure class="lesson-figure"><img src="{{root}}images/news/YYYY-MM-DD-topic.svg" alt="Describe the picture"><figcaption>Short caption</figcaption></figure>
     </section>
