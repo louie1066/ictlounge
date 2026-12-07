@@ -95,7 +95,16 @@
   // Do not run in a background tab; start a fresh 5 seconds when the visitor comes back.
   document.addEventListener("visibilitychange", schedule);
 
-  show(0);
+  // The first slide is marked active in the HTML (so it shows without JavaScript). Clear that here and reflow,
+  // so show(0) below is a real change and the slow zoom runs from the start, as it does for the other slides.
+  // The CSS holds a zoomed picture for 1.2 seconds before it resets, so the reset is made instant here.
+  var pictures = slides.map(function (slide) { return slide.querySelector("img"); });
+  slides.forEach(function (slide) { slide.classList.remove("is-active"); });
+  pictures.forEach(function (img) { if (img) img.style.transition = "none"; });
+  void root.offsetWidth;                       // picture is now at normal size
+  pictures.forEach(function (img) { if (img) img.style.transition = ""; });
+  void root.offsetWidth;
+  show(0);                                     // zoom starts from normal size
   update();
   schedule();
 })();
