@@ -1,0 +1,29 @@
+# Tech News source files
+
+One file per week, named by its date: `content/news/YYYY-MM-DD.html` (for example `2026-12-13.html`).
+`generate.py` builds `/news/index.html` and `/news/<date>.html` from these files, newest first, and adds
+them to the nav, footer, site map, sitemap.xml and search. The index is never edited by hand.
+
+## Format
+The file starts with one comment holding valid JSON, then one `<section class="news-story">` per story:
+
+    <!--news {"title": "Tech News: week ending 13 December 2026", "summary": "One sentence, about 150 characters.", "start": "2026-12-07", "end": "2026-12-13"} -->
+    <section class="news-story">
+    <h2>Story headline</h2>
+    <h3>What happened</h3>
+    <p>Short paragraphs in our own words.</p>
+    <h3 class="section-divider">Why it matters</h3>
+    <p>...</p>
+    <aside class="callout callout-blue"><p><strong>Not confirmed:</strong> anything uncertain.</p></aside>
+    <p class="news-source">Source: <a href="https://..." target="_blank" rel="noopener noreferrer">Outlet: short description<span class="visually-hidden"> (opens in a new tab)</span></a> (date)</p>
+    <figure class="lesson-figure"><img src="{{root}}images/news/YYYY-MM-DD-topic.svg" alt="Describe the picture"><figcaption>Short caption</figcaption></figure>
+    </section>
+
+## Rules
+- Exactly one `<figure>` per story and a source link starting `https://`; the build stops otherwise.
+- The first `<h3>` in a story has no class; later ones use `class="section-divider"`.
+- Pictures: use a web photo whenever one can be downloaded. Only if no usable photo can be fetched, draw an SVG instead (viewBox 0 0 400 300, text 17px or larger, `<title>` and `<desc>`).
+- Photo rules (this replaces the old "no web photos" rule for Tech News): use only public-domain or Creative Commons photos (for example Wikimedia Commons) whose licence allows reuse; never copy news-site photos. Download a copy (no hotlinking), crop to 4:3, resize to 1200x900, strip camera data, save as `images/news/YYYY-MM-DD-topic.webp` (or .jpg), and write real alt text. The caption must end with a credit, `Photo: Author, licence, via site` (the build stops without "Photo:"). Add one line per photo to `content/news/photo-licences.md`: file, page URL, author, licence and date checked. If attribution is required, the credit is it.
+- Photos of identifiable private people or children are not used. Logos: do not use a photo where a logo or brand name is the main subject, unless the story is about that company; if a visible brand is not the story's company, say so in the caption.
+- Paraphrase; never copy article text (quotes under 15 words, one per source). Leave out any story that cannot be checked against a source.
+- Desktop: picture in the right third beside the text. Phones and tablets: picture under the story. `generate.py` makes both copies.
