@@ -1916,6 +1916,8 @@ def load_news():
         except (ValueError, KeyError) as error:
             sys.exit(f"Build stopped. {name}: the <!--news --> comment is not valid ({error})")
         body = text[found.end():]
+        if "callout" in body:
+            sys.exit(f"Build stopped. {name}: news pages do not use callout cards. Use a <p class=\"news-caveat\"> for a caveat, and quotation marks with italic for a definition")
         stories = NEWS_STORY.findall(body)
         if not title or not summary or not stories:
             sys.exit(f"Build stopped. {name}: it needs a title, a summary and at least one <section class=\"news-story\">")
