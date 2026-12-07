@@ -3922,6 +3922,8 @@ html.js .carousel-btn { display: flex; }
 .news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-item:first-child { padding-top: 0; border-top: 0; }
 .news-item h2 { margin: 0 0 4px; }
+/* A caveat in a story (not confirmed, a note, a tip): a plain paragraph, with the bold label as the emphasis. */
+.news-caveat { font-weight: 600; }
 /* Phones and tablets: the picture sits full width under the story, but not wider than a comfortable picture. */
 .news-card .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
 /* "Show more" fold in the right-hand card: a <details> element, so it works without JavaScript. */
