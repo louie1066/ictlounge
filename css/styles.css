@@ -3927,6 +3927,10 @@ html.js .carousel-btn { display: flex; }
 /* Phones and tablets: the picture sits full width under the story, but not wider than a comfortable picture. */
 .news-card .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
 /* "Show more" fold in the right-hand card: a <details> element, so it works without JavaScript. */
+/* This week's story headlines in the right-hand card (links to #story-N). scroll-margin keeps the card clear of the header. */
+.news-card { scroll-margin-top: 120px; }
+.news-side-heading { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.news-stories a { display: block; }
 .news-more { border-top: 1px solid var(--border); }
 .news-more > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--link); }
 .news-more > summary::-webkit-details-marker { display: none; }

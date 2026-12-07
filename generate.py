@@ -1937,17 +1937,22 @@ def news_cards(body, root):
     source. Two copies are made: on desktop (1024px and up) one sits just under the story heading and floats in the
     right third beside the text; on phones and tablets the other goes after the last paragraph, full width."""
     cards = []
-    for story in NEWS_STORY.findall(body):
+    for number, story in enumerate(NEWS_STORY.findall(body), 1):
         figure = NEWS_FIGURE.search(story).group(0)
         text = story.replace(figure, "").strip()
         desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
         phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
         text = re.sub(r"</h2>", lambda m: f'</h2>\n<div class="figure-group">\n{desktop}\n</div>', text, count=1)
-        cards.append(f'<section class="lesson-card news-card">\n{text}\n<div class="figure-group">\n{phone}\n</div>\n</section>')
+        cards.append(f'<section class="lesson-card news-card" id="story-{number}">\n{text}\n<div class="figure-group">\n{phone}\n</div>\n</section>')
     return "\n".join(cards).replace("{{root}}", root)
 
 
-def news_side(items, current=None):
+def news_story_titles(body):
+    """(anchor id, headline) for each story on a weekly page, in order. The ids match the ones news_cards() writes."""
+    return [(f"story-{n}", re.search(r"<h2>(.*?)</h2>", story, re.S).group(1)) for n, story in enumerate(NEWS_STORY.findall(body), 1)]
+
+
+def news_side(items, current=None, stories=()):
     """The right-hand card: a link to every weekly page, newest first. The first NEWS_VISIBLE show; the rest sit in a
     <details> ("Show more"), so it works without JavaScript. It is the same sticky .unit-box as on lesson pages."""
     rows = []
@@ -1963,11 +1968,16 @@ def news_side(items, current=None):
         opened = " open" if any("aria-current" in row for row in older) else ""  # open if this page is one of the older ones
         more = (f'<details class="news-more"{opened}><summary><span class="news-more-open">Show more</span>'
                 f'<span class="news-more-close">Show fewer</span></summary><ul class="unit-list">{"".join(older)}</ul></details>')
+    # On a weekly page, the box starts with this week's story headlines (links to each story), then the weeks.
+    this_week = ""
+    if stories:
+        links = "".join(f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in stories)
+        this_week = f'<h3 class="news-side-heading">This week\'s stories</h3>\n<ul class="unit-list news-stories">{links}</ul>\n<h3 class="news-side-heading">All weeks</h3>\n'
     return (
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         '<div class="unit-box news-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">Tech News</h2>\n'
-        f'<ul class="unit-list">{"".join(shown)}</ul>\n{more}\n'
+        f'{this_week}<ul class="unit-list">{"".join(shown)}</ul>\n{more}\n'
         '<p class="unit-back"><a href="index.html">All Tech News</a></p>\n'
         '</div>\n'
         '</aside>\n'
@@ -2005,7 +2015,7 @@ def news_page_content(item, items):
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n'
         '</article>\n'
-        f'{news_side(items, item["id"])}'
+        f'{news_side(items, item["id"], news_story_titles(item["body"]))}'
         '</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
