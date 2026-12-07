@@ -1455,7 +1455,7 @@ def home_carousel():
     )
 
 
-def home_content(lessons=()):
+def home_content(lessons=(), news=()):
     """Home page: the courses. The wording is a placeholder until the site text is written."""
     cards = []
     for key, (name, description) in CATEGORIES.items():
@@ -1473,7 +1473,22 @@ def home_content(lessons=()):
         f'{home_carousel()}'
         '<h2 class="section-title">Courses</h2>'
         f'<div class="grid">{"".join(cards)}</div>'
+        f'{home_news(news)}'
         '</div>'
+    )
+
+
+def home_news(news):
+    """Home page: a card linking to Tech News, showing the newest week. Nothing is shown until a week exists."""
+    if not news:
+        return ""
+    latest = news[0]
+    return (
+        '<h2 class="section-title">Tech News</h2>'
+        '<div class="grid"><a class="card card-link" href="news/index.html">'
+        f'<div class="card-head"><div><p class="card-label">Latest: {esc(long_date(latest["date"]))}</p>'
+        '<h3 class="card-title">Tech News</h3></div></div>'
+        f'<p class="card-text">{esc(latest["summary"])}</p></a></div>'
     )
 
 
@@ -1978,8 +1993,8 @@ def news_page_content(item, items):
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(item["title"])}</h1>\n'
-        f'<p class="lead">{esc(item["summary"])}</p>\n'
-        f'<p class="news-note">Covers {esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}. '
+        f'<p class="lead no-clamp">{esc(item["summary"])}</p>\n'
+        f'<p class="news-note">Covers <strong>{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</strong>. '
         'Each story is written in our own words and links to the original report, so read the source for the full details.</p>\n'
         '</section>\n'
         f'{news_cards(item["body"], "../")}\n'
@@ -2064,7 +2079,7 @@ def main():
     write(OUT_DIR / "index.html", render_page(
         template, root="", title="Compute Lounge | IGCSE ICT and Computer Science Lessons",
         description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
-        nav_active="home", content=home_content(lessons), path="", image=share_image(),
+        nav_active="home", content=home_content(lessons, load_news()), path="", image=share_image(),
         extra_head=site_json_ld(),
     ))
 

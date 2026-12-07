@@ -794,7 +794,7 @@ document.addEventListener("click", function (event) {
   var head = document.querySelector(".lesson-head");
   if (!head) return;
 
-  var lead = head.querySelector(".lead");
+  var lead = head.querySelector(".lead:not(.no-clamp)");   // .no-clamp: the Tech News pages show the full summary
   if (lead) {
     var expanded = false;
     var button = document.createElement("button");
