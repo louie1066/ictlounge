@@ -3911,3 +3911,29 @@ html.js .carousel-btn { display: flex; }
 }
 
 /* Phone mark (v316): CL with the colour bars, 44px tall to match the header buttons. */
+
+/* ---------- Tech News (v322) ---------- */
+/* The weekly news pages reuse the lesson layout (.lesson-layout, .lesson-card, the sticky .unit-box and the
+   single picture floated into the right third on desktop). Only the extras are styled here. */
+.news-note,
+.news-source,
+.news-date { font-size: 0.9rem; color: var(--text-muted); }
+.news-date { margin: 0 0 6px; }
+.news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.news-item:first-child { padding-top: 0; border-top: 0; }
+.news-item h2 { margin: 0 0 4px; }
+/* Phones and tablets: the picture sits full width under the story, but not wider than a comfortable picture. */
+.news-card .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
+/* "Show more" fold in the right-hand card: a <details> element, so it works without JavaScript. */
+.news-more { border-top: 1px solid var(--border); }
+.news-more > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--link); }
+.news-more > summary::-webkit-details-marker { display: none; }
+.news-more > summary::after { content: " +"; }
+.news-more[open] > summary::after { content: " \2212"; }
+.news-more-close,
+.news-more[open] .news-more-open { display: none; }
+.news-more[open] .news-more-close { display: inline; }
+/* Desktop: a long list scrolls inside the sticky card instead of running off the screen. */
+@media (min-width: 1024px) {
+  .news-box { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
+}
