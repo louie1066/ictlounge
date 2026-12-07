@@ -28,3 +28,6 @@ The file starts with one comment holding valid JSON, then one `<section class="n
 - No coloured cards on news pages: no `callout` boxes of any colour (the blue, green and yellow cards are for lesson pages). A caveat is a `<p class="news-caveat">` with a bold label. A definition is written inline in the paragraph: the term in regular quotation marks and italic, for example: <em>"slopaganda"</em> means ... The build stops if a news page contains a `callout`.
 - Paraphrase; never copy article text (quotes under 15 words, one per source). Leave out any story that cannot be checked against a source.
 - Desktop: picture in the right third beside the text. Phones and tablets: picture under the story. `generate.py` makes both copies.
+
+## Publishing
+The weekly task opens a pull request on a branch named `news-YYYY-MM-DD`. The workflow `.github/workflows/news-automerge.yml` merges it automatically about 20 hours later and starts the deploy, if the build and `check.py` pass and the PR changes only `content/news/` and `images/news/` files. To stop a week going out: close the pull request, or add the label `hold` to it. To publish sooner: merge it yourself.

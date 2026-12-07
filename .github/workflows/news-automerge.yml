@@ -1,0 +1,86 @@
+# Publishes the weekly Tech News pull request automatically, 20 hours after it was opened,
+# unless the owner closed it first (or added the label "hold"). Runs every hour.
+#
+# A pull request is merged only when ALL of these are true:
+#   - its branch is named news-YYYY-MM-DD (the weekly task's branch) and it is not a draft
+#   - it has been open for at least 20 hours
+#   - it has no "hold" label
+#   - it changes only content/news/ and images/news/ files (anything else needs a person)
+#   - the site builds and check.py reports 0 errors with the PR's files
+# A merge made with the built-in token does not start the deploy by itself, so this workflow
+# starts "Build and publish site" (pages.yml) on main after merging.
+name: Tech News auto-merge
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+env:
+  HOLD_HOURS: 20
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Merge weekly news pull requests that are old enough
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          merged=0
+          gh api "repos/$REPO/pulls?state=open&base=main&per_page=50" > prs.json
+          python3 - <<'PY' > candidates.txt
+          import json, re, os
+          from datetime import datetime, timezone
+          hold = float(os.environ.get("HOLD_HOURS", "20"))
+          for pr in json.load(open("prs.json")):
+              branch = pr["head"]["ref"]
+              if pr["draft"] or not re.fullmatch(r"news-\d{4}-\d{2}-\d{2}", branch):
+                  continue
+              if any(label["name"].lower() == "hold" for label in pr["labels"]):
+                  print(f"# PR {pr['number']}: has the hold label")
+                  continue
+              if pr["head"]["repo"]["full_name"] != pr["base"]["repo"]["full_name"]:
+                  continue
+              opened = datetime.fromisoformat(pr["created_at"].replace("Z", "+00:00"))
+              age = (datetime.now(timezone.utc) - opened).total_seconds() / 3600
+              if age < hold:
+                  print(f"# PR {pr['number']}: {age:.1f} hours old, waiting")
+                  continue
+              print(f"{pr['number']} {branch}")
+          PY
+          cat candidates.txt
+          while read -r number branch; do
+            [ -n "$number" ] || continue
+            echo "== PR $number ($branch)"
+            files=$(gh api "repos/$REPO/pulls/$number/files?per_page=100" --jq '.[].filename')
+            bad=$(echo "$files" | grep -v -E '^(content/news/|images/news/)' || true)
+            if [ -n "$bad" ]; then
+              echo "Skipped: it changes files outside content/news and images/news:"; echo "$bad"; continue
+            fi
+            git fetch -q origin "pull/$number/head:pr-$number"
+            git checkout -q "pr-$number"
+            if ! python3 generate.py > build.log 2>&1 || ! python3 check.py >> build.log 2>&1; then
+              echo "Skipped: the build or check failed:"; tail -5 build.log; continue
+            fi
+            gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=merge -f commit_title="Merge pull request #$number from $branch (auto-merged after review window)"
+            merged=1
+            git checkout -q main
+          done < <(grep -v '^#' candidates.txt)
+          if [ "$merged" = "1" ]; then
+            gh workflow run pages.yml --repo "$REPO" --ref main
+            echo "Deploy started."
+          fi
