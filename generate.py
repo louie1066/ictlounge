@@ -1907,6 +1907,9 @@ def load_news():
         for story in stories:
             if len(NEWS_FIGURE.findall(story)) != 1 or 'alt="' not in story or 'href="https://' not in story:
                 sys.exit(f"Build stopped. {name}: every story needs exactly one picture with alt text, and a source link starting https://")
+            figure = NEWS_FIGURE.search(story).group(0)
+            if not re.search(r'src="[^"]+\.svg"', figure) and "Photo:" not in figure:
+                sys.exit(f"Build stopped. {name}: a photo needs a credit in its caption, such as Photo: Name, CC BY 4.0, via Wikimedia Commons")
         items.append({"id": file.stem, "date": day, "start": start, "end": end, "title": title,
                       "summary": summary, "body": body})
     return sorted(items, key=lambda i: i["date"], reverse=True)
