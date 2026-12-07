@@ -144,3 +144,4 @@ ADDED 2026-12-06 - Direct Input Devices page matched to the checked deck (contac
 - 2026-12-06 modelling-applications: Unit 6 part 2 lesson added as a draft; see revert-modelling-applications/ (not published)
 - 2026-12-06 expert-systems: Unit 6 part 8 lesson added as a draft; see revert-expert-systems/ (not published)
 - v315: lesson-figure--fit pictures (Expert Systems + Modelling Applications); see revert-fit-images/README.txt
+- 2026-12-07: header logo contrast: templates/layout.html now uses computelounge-logo-header.svg (brighter bars, lighter Lounge word). See revert-logo-contrast/README.txt.
