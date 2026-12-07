@@ -12,3 +12,6 @@ To revert after publishing
 
 Second pass (2026-12-07)
 - The carousel tint is now rgba(46, 74, 108, 0.28) (was 0.4 after the first pass, 0.5 originally). To revert to 0.4, change it back in css/styles.css around line 3828.
+
+Third pass (2026-12-07, not yet published)
+- Tint is now rgba(46, 74, 108, 0.34) (was 0.28 live). To revert to 0.28, change it back in css/styles.css around line 3828.
