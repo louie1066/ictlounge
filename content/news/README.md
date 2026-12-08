@@ -22,12 +22,19 @@ The file starts with one comment holding valid JSON, then one `<section class="n
 ## Rules
 - Exactly one `<figure>` per story and a source link starting `https://`; the build stops otherwise.
 - The first `<h3>` in a story has no class; later ones use `class="section-divider"`.
-- Pictures: use a web photo whenever one can be downloaded. Only if no usable photo can be fetched, draw an SVG instead (viewBox 0 0 400 300, text 17px or larger, `<title>` and `<desc>`).
+- Pictures: use a web photo only if it shows something that is actually part of the story (the hardware, event or place involved). A generic stock-style photo (for example a laptop on a story about a data breach) does not count. If no photo fits, or none can be downloaded, draw a small SVG diagram that explains something about the story (viewBox 0 0 400 300, text 17px or larger, `<title>` and `<desc>`; no logos). Say in the PR body which stories got a diagram and why.
 - Photo rules (this replaces the old "no web photos" rule for Tech News): use only public-domain or Creative Commons photos (for example Wikimedia Commons) whose licence allows reuse; never copy news-site photos. Download a copy (no hotlinking), crop to 4:3, resize to 1200x900, strip camera data, save as `images/news/YYYY-MM-DD-topic.webp` (or .jpg), and write real alt text. The caption must end with a credit, `Photo: Author, licence, via site` (the build stops without "Photo:"). Add one line per photo to `content/news/photo-licences.md`: file, page URL, author, licence and date checked. If attribution is required, the credit is it.
 - Photos of identifiable private people or children are not used. Logos: do not use a photo where a logo or brand name is the main subject, unless the story is about that company; if a visible brand is not the story's company, say so in the caption.
 - No coloured cards on news pages: no `callout` boxes of any colour (the blue, green and yellow cards are for lesson pages). A caveat is a `<p class="news-caveat">` with a bold label. A definition is written inline in the paragraph: the term in regular quotation marks and italic, for example: <em>"slopaganda"</em> means ... The build stops if a news page contains a `callout`.
 - Paraphrase; never copy article text (quotes under 15 words, one per source). Leave out any story that cannot be checked against a source.
 - Desktop: picture in the right third beside the text. Phones and tablets: picture under the story. `generate.py` makes both copies.
+
+## Story order (ranked by reach)
+Put the stories in order of reach, highest first. Reach means how many readers a story affects and how widely independent outlets covered it. Judge in this order:
+1. **People affected:** a change to a major platform, product or game used by millions ranks above a niche, single-title or industry-insider story.
+2. **Coverage:** the number of independent outlets that reported it during the week (more outlets first). Count only separate newsrooms, not copies of the same report.
+3. **Tie-break:** if still level, the story with the later date goes first.
+Keep a spread of topics when choosing which stories to include, but do not move a lower-reach story up the page just to vary the topics. The "This week's stories" list follows the same order, because it is built from the page. In the PR body, list the stories in the order used and give a one-line reason for each position (for example: "affects all Switch 2 owners, reported by 6 outlets").
 
 ## Publishing
 The weekly task opens a pull request on a branch named `news-YYYY-MM-DD`. The workflow `.github/workflows/news-automerge.yml` merges it automatically about 20 hours later and starts the deploy, if the build and `check.py` pass and the PR changes only `content/news/` and `images/news/` files. To stop a week going out: close the pull request, or add the label `hold` to it. To publish sooner: merge it yourself.
