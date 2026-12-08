@@ -4029,8 +4029,8 @@ html.js .carousel-btn { display: flex; }
 .blog-body .lesson-figure { margin: 16px auto; max-width: 480px; }
 /* Article tables keep readable column widths and scroll sideways on small screens (the .table-wrap arrows from main.js show the rest). */
 .blog-body .table-wrap table { min-width: 30rem; text-align: left; border-collapse: collapse; width: 100%; }
-/* Two lines of space above and below each blog table, so it stands apart from the text. */
-.blog-body .table-wrap { margin-top: 2lh; margin-bottom: 2lh; }
+/* Two lines of space below each blog table, so it stands apart from the text after it. */
+.blog-body .table-wrap { margin-bottom: 2lh; }
 /* Blog tables match lesson tables: the same lines, a filled top row, and a little more space between columns. */
 .blog-body .table-wrap th, .blog-body .table-wrap td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
 .blog-body .table-wrap thead th { background: var(--table-head); }
