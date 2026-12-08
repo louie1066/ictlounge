@@ -30,7 +30,6 @@
   --sitemap-guide: #7dd3fc;
   --link: #7dd3fc; /* links inside text: sky blue, clearly different from the teal/mint of the help box */
   --link-hover: #fdba74; /* mouse-over colour for text links: light orange, strongly different from the sky-blue link (about 11:1 on the dark page) */
-  --link-hover-row: #fdba74; /* the same orange on the side-card hover row (about 6:1 on the row colour) */
   --page-max: 1280px; /* v273: wider page on desktop; header, footer and the lesson's left card follow it, the right column stays 260px */
   --pad: 16px; /* side padding of the page; 24px from tablet width up (see below) */
   /* Side padding that lines header and footer content up with the page column. */
@@ -63,7 +62,6 @@
   --title: #4a4a4a;              /* headings (old h1, h2, h3) */
   --link: #1565c0;
   --link-hover: #c2410c;         /* mouse-over colour for text links: deep orange, strongly different from the blue link (about 5.2:1 on white, passes WCAG AA) */
-  --link-hover-row: #9a3412;     /* a slightly deeper orange on the grey hover row of the side cards (about 5:1, WCAG AA) */
   --accent-cyan: #36587f;
   --accent-yellow: #8a5a00;      /* current item and small accents */
   --help-bg: #edfafe;            /* "If it did not work" box: old blue panel */
@@ -165,14 +163,14 @@ main figcaption a:hover,
   text-decoration: none;
 }
 
-/* News archive and "This week's stories" cards: the row keeps its grey hover background, and the link text turns orange
-   (a little deeper in the light theme so it still passes WCAG AA on the grey row). */
+/* News archive and "This week's stories" cards: the link keeps its colour on hover and gets an underline.
+   The row keeps its grey hover background. */
 .news-box .unit-list li:hover > a,
 .news-box .unit-list a:hover,
 .news-box .unit-list a:focus-visible:hover,
 .news-week-box .unit-list a:hover {
-  color: var(--link-hover-row);
-  text-decoration: none;
+  color: var(--link);
+  text-decoration: underline;
 }
 
 :focus-visible {
@@ -3603,15 +3601,15 @@ main ul:not([class]) > li + li {
   }
 }
 
-/* Tech News and Gaming News side cards (News archive, This week's stories): hovering a link turns the text orange like
-   other text links. This is the only place the v308 "no orange text" rule above is overridden. */
+/* Tech News and Gaming News side cards (News archive, This week's stories): hovering a link keeps its colour and adds
+   an underline. This overrides the v308 rule above for these cards only. */
 @media (min-width: 1024px) {
   .news-box .unit-list a:hover,
   .news-box .unit-list a:focus-visible:hover,
   .news-week-box .unit-list a:hover,
   .news-week-box .unit-list a:focus-visible:hover {
-    color: var(--link-hover-row) !important;
-    text-decoration: none !important;
+    color: var(--link) !important;
+    text-decoration: underline !important;
   }
 }
 
