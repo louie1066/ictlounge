@@ -3986,7 +3986,7 @@ html.js .carousel-btn { display: flex; }
 }
 /* Phone: each week on the News and Gaming index is one summary line (cut off with an ellipsis), so more weeks fit on screen. */
 @media (max-width: 767px) {
-  .news-list .news-item > p:not(.news-date) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .news-list .news-item > p:not(.news-date) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 /* Mobile (under 768px): the "This week's stories" card is hidden, because the page's own headings are enough there.
    The card still shows from 768px up. */
@@ -4051,7 +4051,7 @@ html.js .carousel-btn { display: flex; }
 .news-list .news-item + .news-item { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-list + .news-list { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
 /* Two lines of space between an article's title and date, and its intro. */
-.news-list .news-date + p { margin-top: 2em; }
+.news-list .news-date + p { margin-top: 1lh; }
 /* The intro text on the Blog pages: a little bigger, in the muted grey. */
 .blog-lead { font-size: 1.2rem; color: var(--text-muted); }
 
