@@ -1859,6 +1859,7 @@ def lesson_content(lesson, lessons, preview=False):
         # The short one-line summary is shown on the page; the full summary stays for the meta description,
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
+        '<p class="view-count" data-view-count hidden></p>\n'
         f'{keywords}\n{objectives}</section>\n'
         f'{body}\n'
         # End of the topic, the pager and a breadcrumb sit in one card on desktop (the breadcrumb copy is for desktop only).
@@ -2066,6 +2067,7 @@ def news_page_content(item, items, key="news"):
         f'<p class="lead no-clamp">{esc(item["summary"])}</p>\n'
         f'<p class="news-note">Covers <strong>{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</strong>. '
         'Each story is written in our own words and links to the original report, so read the source for the full details.</p>\n'
+        '<p class="view-count" data-view-count hidden></p>\n'
         '</section>\n'
         f'{news_cards(item["body"], "../")}\n'
         '<section class="lesson-card lesson-foot">\n'
