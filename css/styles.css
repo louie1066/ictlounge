@@ -4038,6 +4038,7 @@ html.js .carousel-btn { display: flex; }
 /* Article cards on the category and news lists: no dividing lines between them. */
 .news-item, .news-item:first-child, .news-list .news-item { border-top: 0; padding-top: 0; }
 .news-list .news-list-title { border-top: 0; padding-top: 0; }
+.news-list .news-item h2, .news-list .news-item h2:first-child { border-top: 0; padding-top: 0; }
 
 .blog-body .lesson-figure figcaption { text-align: left; }
 @media (min-width: 768px) {
