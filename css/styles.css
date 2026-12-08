@@ -4030,6 +4030,15 @@ html.js .carousel-btn { display: flex; }
 /* Article tables keep readable column widths and scroll sideways on small screens (the .table-wrap arrows from main.js show the rest). */
 .blog-body .table-wrap table { min-width: 30rem; text-align: left; }
 .blog-body .table-wrap caption { text-align: left; }
+/* Blog lists (article lists, sources and picture credits): flush left, bold markers in body text colour. */
+.lesson .blog-body ul, .lesson .blog-body ol,
+.lesson .blog-sources, .lesson .blog-credits { margin-left: 0; padding-left: 0; list-style-position: inside; }
+.lesson .blog-body ul li::marker, .lesson .blog-body ol li::marker,
+.lesson .blog-sources li::marker, .lesson .blog-credits li::marker { color: var(--text); font-weight: 700; }
+/* Article cards on the category and news lists: no dividing lines between them. */
+.news-item, .news-item:first-child, .news-list .news-item { border-top: 0; padding-top: 0; }
+.news-list .news-list-title { border-top: 0; padding-top: 0; }
+
 .blog-body .lesson-figure figcaption { text-align: left; }
 @media (min-width: 768px) {
   .blog-body .lesson-figure { float: right; width: 40%; max-width: 400px; margin: 4px 0 12px 24px; }
