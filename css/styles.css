@@ -156,14 +156,13 @@ main li a {
 }
 
 /* Mouse-over colour for text links (body text, breadcrumbs, and the Tech News and Gaming News links): orange (--link-hover)
-   against the blue link colour, with a thicker underline, so the change is easy to see. Both themes pass WCAG AA. */
+   against the blue link colour. The underline is removed on hover, so the colour change is the only signal. Both themes pass WCAG AA. */
 main p a:hover,
 main li a:hover,
+main figcaption a:hover,
 .news-item h2 a:hover {
   color: var(--link-hover);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
 
 /* News archive and "This week's stories" cards: the row keeps its grey hover background, and the link text turns orange
@@ -173,9 +172,7 @@ main li a:hover,
 .news-box .unit-list a:focus-visible:hover,
 .news-week-box .unit-list a:hover {
   color: var(--link-hover-row);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
 
 :focus-visible {
@@ -3614,8 +3611,7 @@ main ul:not([class]) > li + li {
   .news-week-box .unit-list a:hover,
   .news-week-box .unit-list a:focus-visible:hover {
     color: var(--link-hover-row) !important;
-    text-decoration: underline !important;
-    text-decoration-thickness: 3px !important;
+    text-decoration: none !important;
   }
 }
 
