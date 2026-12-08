@@ -29,5 +29,12 @@ The file starts with one comment holding valid JSON, then one `<section class="n
 - Paraphrase; never copy article text (quotes under 15 words, one per source). Leave out any story that cannot be checked against a source.
 - Desktop: picture in the right third beside the text. Phones and tablets: picture under the story. `generate.py` makes both copies.
 
+## Story order (ranked by reach)
+Put the stories in order of reach, highest first. Reach means how many readers a story affects and how widely independent outlets covered it. Judge in this order:
+1. **People affected:** a change to a major platform, product or game used by millions ranks above a niche, single-title or industry-insider story.
+2. **Coverage:** the number of independent outlets that reported it during the week (more outlets first). Count only separate newsrooms, not copies of the same report.
+3. **Tie-break:** if still level, the story with the later date goes first.
+Keep a spread of topics when choosing which stories to include, but do not move a lower-reach story up the page just to vary the topics. The "This week's stories" list follows the same order, because it is built from the page. In the PR body, list the stories in the order used and give a one-line reason for each position (for example: "affects all Switch 2 owners, reported by 6 outlets").
+
 ## Publishing
 The weekly task opens a pull request on a branch named `news-YYYY-MM-DD`. The workflow `.github/workflows/news-automerge.yml` merges it automatically about 20 hours later and starts the deploy, if the build and `check.py` pass and the PR changes only `content/news/` and `images/news/` files. To stop a week going out: close the pull request, or add the label `hold` to it. To publish sooner: merge it yourself.
