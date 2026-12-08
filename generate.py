@@ -821,7 +821,7 @@ def finish_page_images(page_file):
 
 
 def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
-                image="", og_type="website"):
+                image="", og_type="website", image_size=("1200", "630")):
     """Fill the layout template. root is "" on the home page and "../" elsewhere.
 
     path is the page's address relative to SITE_URL, used for the canonical link.
@@ -837,8 +837,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
             ("og:description", description), ("og:url", f"{SITE_URL}/{path}"),
         ]
         if image:
-            social += [("og:image", image), ("og:image:width", "1200"),
-                       ("og:image:height", "630"), ("og:image:alt", title)]
+            social += [("og:image", image), ("og:image:width", image_size[0]),
+                       ("og:image:height", image_size[1]), ("og:image:alt", title)]
         head += "\n  ".join(f'<meta property="{k}" content="{esc(v)}">' for k, v in social)
         head += f'\n  <meta name="twitter:card" content="{"summary_large_image" if image else "summary"}">'
         if image:
@@ -847,9 +847,11 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav = [nav_chip(f"{root}index.html", "Home", nav_active == "home")]
     nav += [nav_group(root, key, nav_active) for key in CATEGORIES]
     nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [drawer_group(root, key, nav_active) for key in CATEGORIES]
     drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     replacements = {
         "{{root}}": root,
         "{{drawer_nav}}": "\n      ".join(drawer),
@@ -1474,6 +1476,7 @@ def home_content(lessons=(), news=()):
         '<h2 class="section-title">Courses</h2>'
         f'<div class="grid">{"".join(cards)}</div>'
         f'{home_news(news)}'
+        f'{home_blog()}'
         '</div>'
     )
 
@@ -1538,6 +1541,13 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     for key, items in news:
         weeks = "".join(f'<li><a href="{key}/{item["id"]}.html">{esc(long_date(item["date"]))}</a></li>' for item in items)
         sections.append(f'<li><a href="{key}/index.html">{NEWS_SECTIONS[key]["label"]}</a>{f"<ul>{weeks}</ul>" if weeks else ""}</li>')
+    if BLOG["posts"]:
+        categories = ""
+        for key, category in BLOG_CATEGORIES.items():
+            titles = "".join(f'<li><a href="blog/{key}/{p["id"]}.html">{esc(p["title"])}</a></li>'
+                             for p in BLOG["posts"] if p["category"] == key)
+            categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
+        sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
     return with_breadcrumbs("Site map", (
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
         '<h2 class="section-title">Pages</h2>'
@@ -1622,6 +1632,18 @@ def search_records(guides, lessons=(), preview=False, news=()):
             records.append({"type": "News", "title": item["title"], "course": "", "unit": "", "summary": item["summary"],
                             "keywords": "", "headings": headings_of(item["body"]),
                             "text": text_of(item["body"])[:6000], "href": f"{key}/{item['id']}.html"})
+    # Blog: the index, each category page and each article.
+    if BLOG["posts"]:
+        records.append({"type": "Blog", "title": "Blog", "course": "", "unit": "", "keywords": "", "headings": [],
+                        "summary": BLOG_INTRO_SHORT, "text": "", "href": "blog/index.html"})
+        for key, category in BLOG_CATEGORIES.items():
+            records.append({"type": "Blog", "title": category["label"], "course": "", "unit": "", "keywords": "", "headings": [],
+                            "summary": category["description"], "text": "", "href": f"blog/{key}/index.html"})
+        for post in BLOG["posts"]:
+            records.append({"type": "Blog", "title": post["title"], "course": "", "unit": "", "summary": post["summary"],
+                            "keywords": post.get("keywords", ""), "headings": [plain_text(h) for _, h in BLOG_H2.findall(post["body"])],
+                            "text": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", post["body"]))).strip()[:6000],
+                            "href": f"blog/{post['category']}/{post['id']}.html"})
     for g in guides:
         records.append({"type": "Guide", "title": g["title"], "course": CATEGORIES[g["category"]][0], "unit": "",
                         "summary": g["summary"], "keywords": ", ".join(split_list(g["tools"])),
@@ -2135,6 +2157,255 @@ def news_json_ld(item, key="news"):
         data["image"] = share_image()
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
 
+# ---------- Blog ----------
+# Articles live in content/blog/<category>/<slug>.html (see content/blog/README.md). Each file starts with a
+# <!--blog {...}--> comment holding valid JSON. The Blog menu, the index, one page per category and the article
+# pages are all built from these files. Nothing under build/ is edited by hand.
+BLOG_DIR = ROOT / "content" / "blog"
+BLOG_META = re.compile(r"\A\s*<!--blog\s*(\{.*?\})\s*-->", re.S)
+BLOG_FIGURE = re.compile(r'<figure class="lesson-figure">.*?</figure>', re.S)
+BLOG_H2 = re.compile(r'<h2(?: id="([^"]*)")?>(.*?)</h2>', re.S)   # groups: id (or empty), heading text
+BLOG_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+BLOG_INTRO = ("Articles about the history of computing and gaming, written in plain English, with the sources and picture "
+              "credits listed at the end of every article. Choose a category to start reading.")
+BLOG_INTRO_SHORT = "Articles on computing history and gaming history, with sources and picture credits for each one."
+# Add a category here (and a folder under content/blog/) to give the Blog menu another entry.
+BLOG_CATEGORIES = {
+    "computing-history": {
+        "label": "Computing History",
+        "description": "How computers, networks and software developed, told as clear stories with their sources.",
+        "intro": "How computers, networks and software developed, told as clear stories. Every article lists its sources and the credit for every picture.",
+    },
+    "gaming-history": {
+        "label": "Gaming History",
+        "description": "The companies, consoles and games that shaped video gaming, including the retro classics.",
+        "intro": "The companies, consoles and games that shaped video gaming, from the first arcade machines to retro classics. Every article lists its sources and the credit for every picture.",
+    },
+}
+BLOG = {"posts": []}   # filled by main(): every article, newest first. The menus, home page, site map and search read it.
+
+
+def load_blog():
+    """Every article under content/blog, newest first. The build stops with a message if a file is wrong."""
+    posts = []
+    for key in BLOG_CATEGORIES:
+        folder = BLOG_DIR / key
+        for file in sorted(folder.glob("*.html")) if folder.exists() else []:
+            name = f"content/blog/{key}/{file.name}"
+            if not BLOG_SLUG.match(file.stem):
+                sys.exit(f"Build stopped. {name}: the file name must be lower-case words joined by hyphens, such as history-of-atari.html")
+            text = file.read_text(encoding="utf-8")
+            found = BLOG_META.match(text)
+            if not found:
+                sys.exit(f'Build stopped. {name}: the file must start with a <!--blog {{"title": ..., "summary": ..., "published": "YYYY-MM-DD", "image": ...}} --> comment')
+            try:
+                meta = json.loads(found.group(1))
+                published = date.fromisoformat(meta["published"])
+                updated = date.fromisoformat(meta.get("updated", meta["published"]))
+                title, summary, image = meta["title"].strip(), meta["summary"].strip(), meta["image"].strip()
+            except (ValueError, KeyError) as error:
+                sys.exit(f"Build stopped. {name}: the <!--blog --> comment is not valid ({error})")
+            body = text[found.end():]
+            if not title or not summary or len(title) > 70 or not 90 <= len(summary) <= 170:
+                sys.exit(f"Build stopped. {name}: the title must be 1 to 70 characters and the summary 90 to 170 characters (it becomes the search-result description)")
+            if not (ROOT / image).exists() or not image.startswith("images/blog/") or image.endswith(".svg"):
+                sys.exit(f"Build stopped. {name}: image must be a photo file under images/blog/ (no drawn SVG pictures in the blog)")
+            if "<svg" in body or re.search(r'src="[^"]+\.svg"', body):
+                sys.exit(f"Build stopped. {name}: blog articles use photos, not drawn SVG pictures")
+            figures = BLOG_FIGURE.findall(body)
+            if not figures:
+                sys.exit(f"Build stopped. {name}: an article needs at least one picture")
+            for figure in figures:
+                if not re.search(r'alt="[^"]{25,}"', figure) or "Photo:" not in figure or "https://" not in figure:
+                    sys.exit(f"Build stopped. {name}: every picture needs alt text of at least 25 characters and a caption crediting the photo (Photo: Name, licence, via Wikimedia Commons) with links")
+            if 'id="sources"' not in body or body.count("<li id=\"src-") < 3:
+                sys.exit(f'Build stopped. {name}: the article needs a Sources list: <h2 id="sources">Sources</h2> and an <ol> of <li id="src-1"> ... items')
+            for cited in set(re.findall(r'href="#src-(\d+)"', body)):
+                if f'id="src-{cited}"' not in body:
+                    sys.exit(f"Build stopped. {name}: the citation [{cited}] has no matching source in the Sources list")
+            body = BLOG_H2.sub(lambda m: m.group(0) if m.group(1) else f'<h2 id="{slug(plain_text(m.group(2)))}">{m.group(2)}</h2>', body)
+            words = len(re.sub(r"<[^>]+>", " ", body).split())
+            posts.append({"id": file.stem, "category": key, "title": title, "summary": summary, "image": image,
+                          "image_alt": meta.get("image_alt", title), "published": published, "updated": updated,
+                          "keywords": meta.get("keywords", ""), "body": body, "words": words,
+                          "minutes": max(1, round(words / 200))})
+    return sorted(posts, key=lambda p: (p["published"], p["title"]), reverse=True)
+
+
+def blog_url(post):
+    return f"blog/{post['category']}/{post['id']}.html"
+
+
+def blog_nav_group(root, nav_active):
+    """The Blog entry in the tablet and larger header: a button that opens a panel listing the categories."""
+    current = " is-current" if nav_active == "blog" else ""
+    panel = [nav_chip(f"{root}blog/index.html", "All Blog", False)]
+    panel += [nav_chip(f"{root}blog/{key}/index.html", category["label"], False) for key, category in BLOG_CATEGORIES.items()]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel" id="nav-group-blog">{"".join(panel)}</div></div>')
+
+
+def blog_drawer_group(root, nav_active):
+    """The Blog entry in the phone menu."""
+    opened = " open" if nav_active == "blog" else ""
+    inner = [drawer_link(f"{root}blog/index.html", "All Blog", False, " drawer-sub")]
+    inner += [drawer_link(f"{root}blog/{key}/index.html", category["label"], False, " drawer-sub")
+              for key, category in BLOG_CATEGORIES.items()]
+    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
+            f'{"".join(inner)}</details>')
+
+
+def home_blog():
+    """Home page: one card for each blog category, showing its newest article (or Coming soon)."""
+    cards = []
+    for key, category in BLOG_CATEGORIES.items():
+        posts = [p for p in BLOG["posts"] if p["category"] == key]
+        label = f'Latest: {long_date(posts[0]["published"])}' if posts else "Coming soon"
+        text = posts[0]["title"] if posts else category["description"]
+        cards.append(
+            f'<a class="card card-link" href="blog/{key}/index.html">'
+            f'<div class="card-head"><div><p class="card-label">{esc(label)}</p>'
+            f'<h3 class="card-title">{esc(category["label"])}</h3></div></div>'
+            f'<p class="card-text">{esc(text)}</p></a>')
+    return f'<h2 class="section-title">Blog</h2><div class="grid">{"".join(cards)}</div>' if BLOG["posts"] else ""
+
+
+def blog_entry(post, href):
+    label = BLOG_CATEGORIES[post["category"]]["label"]
+    return (f'<article class="news-item"><h2><a href="{href}">{esc(post["title"])}</a></h2>'
+            f'<p class="news-date">{esc(label)} &middot; {esc(long_date(post["published"]))} &middot; {post["minutes"]} min read</p>'
+            f'<p>{esc(post["summary"])}</p></article>')
+
+
+def blog_categories_card(current=None, prefix=""):
+    """The sticky right-hand card on the Blog pages that list articles: every category, with its article count."""
+    rows = []
+    for key, category in BLOG_CATEGORIES.items():
+        count = sum(1 for p in BLOG["posts"] if p["category"] == key)
+        label = f'{esc(category["label"])} ({count})' if count else f'{esc(category["label"])} (soon)'
+        if key == current:
+            rows.append(f'<li><span class="unit-current" aria-current="page">{label}</span></li>')
+        else:
+            rows.append(f'<li><a href="{prefix}{key}/index.html">{label}</a></li>')
+    back = "" if prefix == "" else f'<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n'
+    return ('<aside class="lesson-side" aria-label="Blog menu">\n'
+            '<div class="unit-box news-box news-box--sticky">\n'
+            '<h2 class="unit-box-title" id="unit-box-title">Blog categories</h2>\n'
+            f'<ul class="unit-list">{"".join(rows)}</ul>\n{back}</div>\n</aside>\n')
+
+
+def blog_index_content():
+    crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
+    categories = "".join(
+        f'<article class="news-item"><h2><a href="{key}/index.html">{esc(c["label"])}</a></h2>'
+        f'<p class="news-date">{sum(1 for p in BLOG["posts"] if p["category"] == key) or "No"} article'
+        f'{"" if sum(1 for p in BLOG["posts"] if p["category"] == key) == 1 else "s"} so far</p>'
+        f'<p>{esc(c["description"])}</p></article>' for key, c in BLOG_CATEGORIES.items())
+    latest = "".join(blog_entry(p, blog_url(p).removeprefix("blog/")) for p in BLOG["posts"])
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>Blog</h1>\n<p class="lead no-clamp">{BLOG_INTRO}</p>\n</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Categories</h2>{categories}</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{latest}</section>\n'
+        '</article>\n'
+        f'{blog_categories_card()}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def blog_category_content(key):
+    category = BLOG_CATEGORIES[key]
+    crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{esc(category["label"])}</span>'
+    posts = [p for p in BLOG["posts"] if p["category"] == key]
+    listing = ("".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
+               or '<p class="lead">The first article in this category is coming soon.</p>')
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
+        f'<p class="lead no-clamp">{esc(category["intro"])}</p>\n</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
+        '</article>\n'
+        f'{blog_categories_card(key, "../")}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def blog_post_content(post):
+    """One article: the lesson layout (cards on the left, sticky "In this article" card on the right).
+    Pictures are written once in the source, next to the text they belong to. They float right on tablets and
+    larger and sit full width on phones (css/styles.css, "Blog")."""
+    category = BLOG_CATEGORIES[post["category"]]
+    crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
+             f'<a href="index.html">{esc(category["label"])}</a> / <span aria-current="page">{esc(post["title"])}</span>')
+    same = [p for p in BLOG["posts"] if p["category"] == post["category"]]
+    pos = same.index(post)
+    newer, older = (same[pos - 1] if pos > 0 else None), (same[pos + 1] if pos < len(same) - 1 else None)
+    links = []
+    if older:
+        links.append(f'<a class="guide-nav-link guide-nav-prev" href="{older["id"]}.html" rel="prev">{ARROW_LEFT}'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">Older article</span>'
+                     f'<span class="guide-nav-title">{esc(older["title"])}</span></span></a>')
+    if newer:
+        links.append(f'<a class="guide-nav-link guide-nav-next" href="{newer["id"]}.html" rel="next">'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">Newer article</span>'
+                     f'<span class="guide-nav-title">{esc(newer["title"])}</span></span>{ARROW_RIGHT}</a>')
+    pager = f'<nav class="guide-nav" aria-label="Older and newer articles">{"".join(links)}</nav>' if links else ""
+    body = post["body"].replace("{{root}}", "../../")
+    first = [True]
+
+    def lazy(match):   # every picture after the first loads lazily; the first is the one at the top of the page
+        if first[0]:
+            first[0] = False
+            return match.group(0)
+        return match.group(0).replace("<img ", '<img loading="lazy" decoding="async" ', 1)
+    body = re.sub(r"<img\b[^>]*>", lazy, body)
+    updated = (f' &middot; Updated {esc(long_date(post["updated"]))}' if post["updated"] != post["published"] else "")
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(p["title"])}</span></li>' if p is post
+        else f'<li><a href="{p["id"]}.html">{esc(p["title"])}</a></li>' for p in same)
+    contents = "".join(f'<li><a href="#{hid}">{h}</a></li>' for hid, h in BLOG_H2.findall(post["body"]))
+    side = ('<aside class="lesson-side" aria-label="Article menus">\n'
+            f'<div class="unit-box news-box">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
+            f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n'
+            '<div class="unit-box news-week-box">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
+            f'<ul class="unit-list news-stories">{contents}</ul>\n</div>\n</aside>\n')
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(post["title"])}</h1>\n'
+        f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
+        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; {post["minutes"]} min read</p>\n'
+        '<p class="view-count" data-view-count hidden></p>\n</section>\n'
+        f'<section class="lesson-card blog-body">\n{body}\n</section>\n'
+        f'<section class="lesson-card lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
+        f'</article>\n{side}</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def blog_json_ld(post):
+    """schema.org BlogPosting markup (headline, image, dates and author, as Google's article guidance asks)."""
+    data = {
+        "@context": "https://schema.org", "@type": "BlogPosting", "headline": post["title"],
+        "description": meta_description(post["summary"]), "inLanguage": "en",
+        "image": [f"{SITE_URL}/{post['image']}"],
+        "datePublished": post["published"].isoformat(), "dateModified": post["updated"].isoformat(),
+        "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}/{blog_url(post)}"},
+        "articleSection": BLOG_CATEGORIES[post["category"]]["label"], "wordCount": post["words"],
+        "author": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+        "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
+                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo.svg"}},
+    }
+    if post["keywords"]:
+        data["keywords"] = post["keywords"]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
 
 def main():
     # "python3 generate.py --preview" builds drafts too, into build-preview/ (never published as the live site).
@@ -2159,6 +2430,7 @@ def main():
         if items or key == "news":
             LIVE_SECTIONS.add(key)
             news.append((key, items))
+    BLOG["posts"] = load_blog()
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
 
@@ -2257,6 +2529,29 @@ def main():
             ))
             paths.append(page)
             page_images[page] = re.findall(r'images/(' + key + r'/[A-Za-z0-9_.-]+\.(?:svg|png|jpg|webp))', item["body"])
+            page_count += 1
+
+    # Blog: the index, one page per category and one page per article (content/blog).
+    if BLOG["posts"]:
+        write(OUT_DIR / "blog" / "index.html", render_page(
+            template, root="../", title="Blog: Computing and Gaming History | Compute Lounge",
+            description=BLOG_INTRO_SHORT, nav_active="blog", content=blog_index_content(), path="blog/"))
+        paths.append("blog/")
+        page_count += 1
+        for key, category in BLOG_CATEGORIES.items():
+            write(OUT_DIR / "blog" / key / "index.html", render_page(
+                template, root="../../", title=f"{category['label']} | Compute Lounge", description=category["description"],
+                nav_active="blog", content=blog_category_content(key), path=f"blog/{key}/"))
+            paths.append(f"blog/{key}/")
+            page_count += 1
+        for post in BLOG["posts"]:
+            page = blog_url(post)
+            write(OUT_DIR / page, render_page(
+                template, root="../../", title=f"{post['title']} | Compute Lounge", description=post["summary"],
+                nav_active="blog", content=blog_post_content(post), path=page, extra_head=blog_json_ld(post),
+                image=f"{SITE_URL}/{post['image']}", og_type="article", image_size=("1200", "900")))
+            paths.append(page)
+            page_images[page] = re.findall(r'images/(blog/[A-Za-z0-9_.-]+\.(?:webp|png|jpg))', post["body"])
             page_count += 1
 
     # Static pages from pages/, plus the visitor-facing site map.

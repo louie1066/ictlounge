@@ -1,0 +1,26 @@
+# Blog source files
+
+One file per article: `content/blog/<category>/<slug>.html` (for example `content/blog/gaming-history/history-of-atari.html`).
+`generate.py` builds `/blog/`, `/blog/<category>/` and `/blog/<category>/<slug>.html`, and adds them to the nav, drawer, home page,
+site map, sitemap.xml and search. Generated pages are never edited by hand.
+
+## Format
+The file starts with one comment holding valid JSON, then the article body (no `<h1>`; the title comes from the JSON):
+
+    <!--blog {"title": "70 characters or fewer", "summary": "90 to 170 characters.", "published": "2026-12-08", "image": "images/blog/hero.webp", "keywords": "optional, comma, list"} -->
+    <h2>First section</h2>
+    <p>Text with a citation.<sup class="cite"><a href="#src-1" aria-label="Source 1">[1]</a></sup></p>
+
+Optional meta fields: `updated` (ISO date), `image_alt`. The "In this article" list is built from the `<h2>` headings.
+
+## Rules (the build stops if they are broken)
+- At least 3 numbered sources in `<h2 id="sources">Sources</h2>` as `<ol><li id="src-N">`; every `[N]` citation must exist.
+- Every picture is a `<figure class="lesson-figure">` with alt text of 25+ characters and a caption that contains "Photo:" and an https link to the author or licence page.
+- No SVG: no `<svg>` and no `.svg` pictures in articles. Photos only, from Wikimedia Commons (CC or public domain) or Mark's own.
+- Pictures: 4:3, 1200x900 webp, stored in `images/blog/`; the `image` meta (hero) must be one of them. Avoid identifiable private people and children.
+- Record every picture in `content/blog/photo-licences.md`.
+- Write in our own words (British English); quotes under 15 words, one per source. Say where sources disagree.
+- Title 70 characters or fewer; summary 90 to 170 characters.
+
+## Adding a category
+Add an entry to `BLOG_CATEGORIES` in `generate.py` (key, label, description, intro), then create `content/blog/<key>/`.
