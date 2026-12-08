@@ -159,6 +159,7 @@ main li a {
    against the blue link colour. The underline is removed on hover, so the colour change is the only signal. Both themes pass WCAG AA. */
 main p a:hover,
 main li a:hover,
+main figcaption a:hover,
 .news-item h2 a:hover {
   color: var(--link-hover);
   text-decoration: none;
