@@ -1912,7 +1912,7 @@ def lesson_content(lesson, lessons, preview=False):
 # never needs editing by hand. See content/news/README.md for the exact format.
 NEWS_DIR = ROOT / "content" / "news"
 NEWS_INDEX_LATEST = 12   # weeks shown with their summary on a section home page before the "Show more weeks" fold
-NEWS_VISIBLE = 5    # weeks shown in the News archive card before the "Show more weeks" fold
+NEWS_VISIBLE = 12   # weeks shown in the News archive card before the "Show more weeks" fold
 NEWS_META = re.compile(r"\A\s*<!--news\s*(\{.*?\})\s*-->", re.S)
 NEWS_STORY = re.compile(r'<section class="news-story">(.*?)</section>', re.S)
 NEWS_FIGURE = re.compile(r'<figure class="lesson-figure">.*?</figure>', re.S)
