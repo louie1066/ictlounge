@@ -2307,7 +2307,7 @@ def blog_index_content():
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>Blog</h1>\n<p class="lead no-clamp">{BLOG_INTRO}</p>\n</section>\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>Blog</h1>\n<p class="lead no-clamp blog-lead">{BLOG_INTRO}</p>\n</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Categories</h2>{categories}</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{latest}</section>\n'
         '</article>\n'
@@ -2327,7 +2327,7 @@ def blog_category_content(key):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
-        f'<p class="lead no-clamp">{esc(category["intro"])}</p>\n</section>\n'
+        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
         '</article>\n'
         f'{blog_categories_card(key, "../")}'

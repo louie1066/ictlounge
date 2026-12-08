@@ -3955,7 +3955,7 @@ html.js .carousel-btn { display: flex; }
 .news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-item:first-child { padding-top: 0; border-top: 0; }
 .news-item h2 { margin: 0 0 4px; font-size: 1.15em; }
-.news-list-title { font-size: 1.3em; margin: 0 0 16px; }
+.news-list-title { font-size: 1.45em; margin: 0 0 16px; }
 .news-list-title + .news-item { padding-top: 0; border-top: 0; }
 .lesson-head .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
 /* A caveat in a story (not confirmed, a note, a tip): a plain paragraph, with the bold label as the emphasis. */
@@ -4028,17 +4028,28 @@ html.js .carousel-btn { display: flex; }
 .blog-body h2:first-child { margin-top: 0; }
 .blog-body .lesson-figure { margin: 16px auto; max-width: 480px; }
 /* Article tables keep readable column widths and scroll sideways on small screens (the .table-wrap arrows from main.js show the rest). */
-.blog-body .table-wrap table { min-width: 30rem; text-align: left; }
+.blog-body .table-wrap table { min-width: 30rem; text-align: left; border-collapse: collapse; width: 100%; }
+/* Blog tables match lesson tables: the same lines, a filled top row, and a little more space between columns. */
+.blog-body .table-wrap th, .blog-body .table-wrap td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+.blog-body .table-wrap thead th { background: var(--table-head); }
 .blog-body .table-wrap caption { text-align: left; }
-/* Blog lists (article lists, sources and picture credits): flush left, bold markers in body text colour. */
+/* Blog lists (article lists, sources and picture credits): slightly indented, with each marker outside the text so the
+   text sits close to its marker and wrapped lines line up with the text. Bold markers in body text colour. */
 .lesson .blog-body ul, .lesson .blog-body ol,
-.lesson .blog-sources, .lesson .blog-credits { margin-left: 0; padding-left: 0; list-style-position: inside; }
+.lesson .blog-sources, .lesson .blog-credits { margin-left: 0; padding-left: 1.6em; list-style-position: outside; }
 .lesson .blog-body ul li::marker, .lesson .blog-body ol li::marker,
 .lesson .blog-sources li::marker, .lesson .blog-credits li::marker { color: var(--text); font-weight: 700; }
-/* Article cards on the category and news lists: no dividing lines between them. */
+/* Article cards on the category and news lists: a dividing line between one article and the next, and a line between
+   the Categories and Latest articles sections. */
 .news-item, .news-item:first-child, .news-list .news-item { border-top: 0; padding-top: 0; }
-.news-list .news-list-title { border-top: 0; padding-top: 0; }
+.news-list .news-list-title { border-top: 0; padding-top: 0; color: var(--text-muted); }
 .news-list .news-item h2, .news-list .news-item h2:first-child { border-top: 0; padding-top: 0; }
+.news-list .news-item + .news-item { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.news-list + .news-list { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+/* Two lines of space between an article's title and date, and its intro. */
+.news-list .news-date + p { margin-top: 2em; }
+/* The intro text on the Blog pages: a little bigger, in the muted grey. */
+.blog-lead { font-size: 1.2rem; color: var(--text-muted); }
 
 .blog-body .lesson-figure figcaption { text-align: left; }
 @media (min-width: 768px) {
