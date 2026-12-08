@@ -4027,6 +4027,9 @@ html.js .carousel-btn { display: flex; }
 .blog-body h2 { clear: both; margin-top: 28px; scroll-margin-top: 120px; }
 .blog-body h2:first-child { margin-top: 0; }
 .blog-body .lesson-figure { margin: 16px auto; max-width: 480px; }
+/* Article tables keep readable column widths and scroll sideways on small screens (the .table-wrap arrows from main.js show the rest). */
+.blog-body .table-wrap table { min-width: 30rem; text-align: left; }
+.blog-body .table-wrap caption { text-align: left; }
 .blog-body .lesson-figure figcaption { text-align: left; }
 @media (min-width: 768px) {
   .blog-body .lesson-figure { float: right; width: 40%; max-width: 400px; margin: 4px 0 12px 24px; }
