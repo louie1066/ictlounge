@@ -2380,7 +2380,7 @@ def blog_post_content(post):
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(post["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
-        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; {post["minutes"]} min read</p>\n'
+        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
         '<p class="view-count" data-view-count hidden></p>\n</section>\n'
         f'<section class="lesson-card blog-body">\n{body}\n</section>\n'
         f'<section class="lesson-card lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'

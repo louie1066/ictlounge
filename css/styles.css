@@ -4016,6 +4016,7 @@ html.js .carousel-btn { display: flex; }
    text it belongs to: full width (up to 480px) on phones, floated to the right from 768px up. A heading always starts
    below any floated picture, and the card contains its floats. */
 .blog-meta { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted); }
+.blog-meta .blog-read { color: var(--text); font-weight: 600; }
 .blog-body::after { content: ""; display: block; clear: both; }
 .blog-body h2 { clear: both; margin-top: 28px; scroll-margin-top: 120px; }
 .blog-body h2:first-child { margin-top: 0; }
