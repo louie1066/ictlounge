@@ -1926,7 +1926,7 @@ NEWS_SECTIONS = {
         "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
         "image": "images/news/section-tech-sycamore.webp",
         "image_alt": "A Google Sycamore quantum processor chip in its silver metal holder, with the Google and Sycamore names engraved on it",
-        "image_caption": "Photo: Coldupnorth, CC BY-SA 4.0, via Wikimedia Commons",
+        "image_caption": 'Photo: Coldupnorth, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Sycamore_Quantum_Chip.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
@@ -1935,7 +1935,7 @@ NEWS_SECTIONS = {
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
         "image": "images/gaming/section-gaming-mega-drive.webp",
         "image_alt": "A black Sega Mega Drive games console with its controller, on a plain light background",
-        "image_caption": "Photo: Evan-Amos, public domain, via Wikimedia Commons",
+        "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
 LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. Gaming joins once its first page exists.
@@ -2110,7 +2110,7 @@ def news_index_content(items, key="news"):
     label = section["label"]
     crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{label}</span>'
     figure = (f'<figure class="lesson-figure"><img src="../{section["image"]}" alt="{esc(section["image_alt"])}" '
-              f'width="400" height="300"><figcaption>{esc(section["image_caption"])}</figcaption></figure>')
+              f'width="400" height="300"><figcaption>{section["image_caption"]}</figcaption></figure>')   # caption is our own HTML: credit links allowed
     desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
     phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
     if items:
