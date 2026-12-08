@@ -4046,7 +4046,7 @@ html.js .carousel-btn { display: flex; }
 /* Article cards on the category and news lists: a dividing line between one article and the next, and a line between
    the Categories and Latest articles sections. */
 .news-item, .news-item:first-child, .news-list .news-item { border-top: 0; padding-top: 0; }
-.news-list .news-list-title { border-top: 0; padding-top: 0; color: var(--text-muted); }
+.news-list .news-list-title { border-top: 0; padding-top: 0; color: var(--text-muted); font-weight: 700; }
 .news-list .news-item h2, .news-list .news-item h2:first-child { border-top: 0; padding-top: 0; }
 .news-list .news-item + .news-item { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-list + .news-list { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
