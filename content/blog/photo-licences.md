@@ -11,3 +11,14 @@ images/blog/atari-5200.webp | https://commons.wikimedia.org/wiki/File:Atari-5200
 images/blog/atari-800.webp | https://commons.wikimedia.org/wiki/File:Atari-800-Computer-FL.jpg | Evan-Amos | Public domain | 2026-12-08
 images/blog/atari-alamogordo.webp | https://commons.wikimedia.org/wiki/File:ET!_(14027894224).jpg | Jason from The Wasteland | CC BY 2.0 | 2026-12-08
 images/blog/atari-st.webp | https://commons.wikimedia.org/wiki/File:Atari_1040STf.jpg | Bill Bertram | CC BY-SA 2.5 | 2026-12-08
+images/blog/sega-sg1000.webp | https://commons.wikimedia.org/wiki/File:Sega-SG-1000-Console-Set.jpg | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-mastersystem.webp | https://commons.wikimedia.org/wiki/File:Sega-Master-System-Set.jpg | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-outrun.webp | https://commons.wikimedia.org/wiki/File:Outrun-sit-down-cabinet.jpg | Liftarn | CC BY-SA 3.0 | 2026-12-09
+images/blog/sega-megadrive.webp | https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-genesis.webp | https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mk2-6button.jpg | Evan-Amos | CC BY-SA 3.0 | 2026-12-09
+images/blog/sega-segacd.webp | https://commons.wikimedia.org/wiki/File:Sega-CD-Model1-Set.jpg | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-gamegear.webp | https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-WB.png | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-saturn.webp | https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png | Evan-Amos | Public domain | 2026-12-09
+images/blog/sega-dreamcast.webp | https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png | Evan-Amos | CC BY-SA 3.0 | 2026-12-09
+images/blog/sega-hq-old.webp | https://commons.wikimedia.org/wiki/File:Sega_Office2.jpg | ほしけん | Public domain | 2026-12-09
+images/blog/sega-hq-2018.webp | https://commons.wikimedia.org/wiki/File:Sega_HQ_2018_2.jpg | TarkusAB | CC BY-SA 4.0 | 2026-12-09
