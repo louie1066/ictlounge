@@ -2377,13 +2377,15 @@ def blog_post_content(post):
             f'<ul class="unit-list news-stories">{contents}</ul>\n</div>\n</aside>\n')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
+        '<section class="lesson-card blog-article">\n'
+        '<header class="lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(post["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
-        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; {post["minutes"]} min read</p>\n'
-        '<p class="view-count" data-view-count hidden></p>\n</section>\n'
-        f'<section class="lesson-card blog-body">\n{body}\n</section>\n'
-        f'<section class="lesson-card lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
+        f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
+        '<p class="view-count" data-view-count hidden></p>\n</header>\n'
+        f'<div class="blog-body">\n{body}\n</div>\n'
+        f'<footer class="lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n'
+        f'</section>\n'
         f'</article>\n{side}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
