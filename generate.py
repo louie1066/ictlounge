@@ -1899,7 +1899,7 @@ NEWS_SECTIONS = {
     "news": {
         "dir": ROOT / "content" / "news", "label": "Tech News", "folder": "content/news",
         "description": "A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
-        "intro": "A short weekly summary of the main technology stories, written in plain English. Every story links to the original report.",
+        "intro": "A short weekly summary of the main technology stories, written in plain English. Each week covers artificial intelligence, cybersecurity, education technology and computer hardware, so you can keep up without reading dozens of sites. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
         "image": "images/news/section-tech.svg",
         "image_alt": "Illustration of technology: a laptop, a computer chip and a padlock joined by circuit lines",
@@ -1908,7 +1908,7 @@ NEWS_SECTIONS = {
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
         "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
-        "intro": "A short weekly summary of the main gaming stories, written in plain English. Every story links to the original report.",
+        "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
         "image": "images/gaming/section-gaming.svg",
         "image_alt": "Illustration of gaming: a blue game controller with coloured blocks floating above it",
@@ -2104,8 +2104,8 @@ def news_index_content(items, key="news"):
         '<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<h1>{label}</h1>\n'
         f'<div class="figure-group">\n{desktop}\n</div>\n'
+        f'<h1>{label}</h1>\n'
         f'<p class="lead no-clamp">{section["intro"]}</p>\n'
         f'<div class="figure-group">\n{phone}\n</div>\n'
         '</section>\n'
