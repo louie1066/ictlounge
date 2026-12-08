@@ -10,3 +10,5 @@ images/news/2026-12-07-zstd-compression.webp | https://commons.wikimedia.org/wik
 images/news/2026-12-07-slopaganda.svg is drawn in code (no photo): no suitable photo could be downloaded (Wikimedia rate limit).
 
 images/news/section-tech.svg is the picture for the Tech News home page, drawn in code for this site (no photo, no logos).
+images/news/2026-11-15-nvidia-hq.webp | https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg | Coolcaesar | CC BY-SA 4.0 | 2026-12-08
+images/news/2026-11-15-tsmc-fab.webp | https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_01.jpg | 曾 成訓 | CC BY 2.0 | 2026-12-08
