@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">How the Outlook zero-day steals a sign-in</title>
+<desc id="d">Four numbered steps: an attacker sends a crafted message file, the victim opens it, Outlook contacts the attacker&#x27;s server without a warning, and the user&#x27;s NTLMv2 hash leaks so the attacker can sign in as them.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;fill:#1e293b}</style>
+<rect width="400" height="300" fill="#f8fafc"/>
+<text x="20" y="36" font-size="19" font-weight="700" text-anchor="start" style="fill:#b91c1c">How the Outlook flaw is used</text>
+<line x1="38" y1="72" x2="38" y2="231" stroke="#fee2e2" stroke-width="8"/>
+<circle cx="38" cy="72" r="17" fill="#b91c1c"/>
+<text x="38" y="78" font-size="18" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
+<text x="68" y="78" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">Attacker sends a crafted file</text>
+<circle cx="38" cy="125" r="17" fill="#b91c1c"/>
+<text x="38" y="131" font-size="18" font-weight="700" text-anchor="middle" style="fill:#fff">2</text>
+<text x="68" y="131" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">Victim opens the message</text>
+<circle cx="38" cy="178" r="17" fill="#b91c1c"/>
+<text x="38" y="184" font-size="18" font-weight="700" text-anchor="middle" style="fill:#fff">3</text>
+<text x="68" y="184" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">Outlook contacts attacker&#x27;s server</text>
+<circle cx="38" cy="231" r="17" fill="#b91c1c"/>
+<text x="38" y="237" font-size="18" font-weight="700" text-anchor="middle" style="fill:#fff">4</text>
+<text x="68" y="237" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">Password hash leaks to attacker</text>
+</svg>

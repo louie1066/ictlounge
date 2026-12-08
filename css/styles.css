@@ -3986,6 +3986,11 @@ html.js .carousel-btn { display: flex; }
 @media (max-width: 767px) {
   .news-list .news-item > p:not(.news-date) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+/* Mobile (under 768px): the "This week's stories" card is hidden, because the page's own headings are enough there.
+   The card still shows from 768px up. */
+@media (max-width: 767px) {
+  .news-week-box { display: none; }
+}
 /* A year inside "Show more weeks": a second fold, same look as the first. */
 .news-year { border-top: 1px solid var(--border); }
 .news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Firefox 161 per-site VPN rules</title>
+<desc id="d">Two website rows with switches: one site set to Always on for the VPN, another set to Always off. A note says the rule is chosen for each website.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;fill:#1e293b}</style>
+<rect width="400" height="300" fill="#f8fafc"/>
+<text x="20" y="36" font-size="19" font-weight="700" text-anchor="start" style="fill:#6d28d9">Firefox 161: VPN per website</text>
+<rect x="20" y="70" width="360" height="60" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="36" y="107" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">bank.example</text>
+<rect x="300" y="86" width="60" height="28" rx="14" fill="#6d28d9"/>
+<circle cx="346" cy="100" r="11" fill="#fff"/>
+<text x="290" y="107" font-size="17" font-weight="700" text-anchor="end" style="fill:#6d28d9">Always on</text>
+<rect x="20" y="142" width="360" height="60" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="36" y="179" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">video.example</text>
+<rect x="300" y="158" width="60" height="28" rx="14" fill="#94a3b8"/>
+<circle cx="314" cy="172" r="11" fill="#fff"/>
+<text x="290" y="179" font-size="17" font-weight="700" text-anchor="end" style="fill:#475569">Always off</text>
+<text x="200" y="284" font-size="17" font-weight="700" text-anchor="middle" style="fill:#6d28d9">Choose a VPN rule for each site</text>
+</svg>
