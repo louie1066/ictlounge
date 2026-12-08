@@ -1953,31 +1953,57 @@ def news_story_titles(body):
 
 
 def news_side(items, current=None, stories=()):
-    """The right-hand card: a link to every weekly page, newest first. The first NEWS_VISIBLE show; the rest sit in a
-    <details> ("Show more"), so it works without JavaScript. It is the same sticky .unit-box as on lesson pages."""
-    rows = []
-    for item in items:
-        label = esc(long_date(item["date"]))
+    """The right-hand column of a weekly page: two separate cards.
+    1. "This week's stories": the headlines of this page, as links. It scrolls away with the page.
+    2. "News archive": a link to every weekly page, newest first, grouped under month headings. The newest
+       NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
+       so it works without JavaScript and stays short as the weeks grow. This card is sticky (the lesson-page .unit-box)."""
+    def row(item):
+        d = item["date"]
+        label = esc(f"{d.day} {d.strftime('%B')}")   # the month heading above gives the year
         if item["id"] == current:
-            rows.append(f'<li><span class="unit-current" aria-current="page">{label}</span></li>')
-        else:
-            rows.append(f'<li><a href="{item["id"]}.html">{label}</a></li>')
-    shown, older = rows[:NEWS_VISIBLE], rows[NEWS_VISIBLE:]
+            return f'<li><span class="unit-current" aria-current="page">{label}</span></li>'
+        return f'<li><a href="{item["id"]}.html">{label}</a></li>'
+
+    def by_month(chunk):
+        """Month heading plus a list for each run of weeks in the same month (the list is newest first)."""
+        out, last = [], None
+        for item in chunk:
+            key = (item["date"].year, item["date"].month)
+            if key != last:
+                out.append("</ul>" if last else "")
+                out.append(f'<h3 class="news-side-heading">{item["date"].strftime("%B %Y")}</h3>\n<ul class="unit-list">')
+                last = key
+            out.append(row(item))
+        out.append("</ul>" if last else "")
+        return "\n".join(part for part in out if part)
+
+    shown, older = items[:NEWS_VISIBLE], items[NEWS_VISIBLE:]
     more = ""
     if older:
-        opened = " open" if any("aria-current" in row for row in older) else ""  # open if this page is one of the older ones
-        more = (f'<details class="news-more"{opened}><summary><span class="news-more-open">Show more</span>'
-                f'<span class="news-more-close">Show fewer</span></summary><ul class="unit-list">{"".join(older)}</ul></details>')
-    # On a weekly page, the box starts with this week's story headlines (links to each story), then the weeks.
-    this_week = ""
+        years = []
+        for item in older:
+            if not years or years[-1][0] != item["date"].year:
+                years.append((item["date"].year, []))
+            years[-1][1].append(item)
+        year_blocks = "".join(
+            f'<details class="news-year"{" open" if any(i["id"] == current for i in chunk) else ""}>'
+            f'<summary>{year}</summary>{by_month(chunk)}</details>' for year, chunk in years)
+        opened = " open" if any(i["id"] == current for i in older) else ""   # open if this page is an older one
+        more = (f'<details class="news-more"{opened}><summary><span class="news-more-open">Show more weeks</span>'
+                f'<span class="news-more-close">Show fewer weeks</span></summary>{year_blocks}</details>')
+    week_card = ""
     if stories:
         links = "".join(f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in stories)
-        this_week = f'<h3 class="news-side-heading">This week\'s stories</h3>\n<ul class="unit-list news-stories">{links}</ul>\n<h3 class="news-side-heading">All weeks</h3>\n'
+        week_card = ('<div class="unit-box news-week-box">\n'
+                     '<h2 class="unit-box-title" id="news-week-title">This week\'s stories</h2>\n'
+                     f'<ul class="unit-list news-stories">{links}</ul>\n</div>\n')
     return (
-        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        '<aside class="lesson-side" aria-label="Tech News menus">\n'
+        f'{week_card}'
         '<div class="unit-box news-box">\n'
-        '<h2 class="unit-box-title" id="unit-box-title">Tech News</h2>\n'
-        f'{this_week}<ul class="unit-list">{"".join(shown)}</ul>\n{more}\n'
+        '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
+        f'{by_month(shown)}\n{more}\n'
         '<p class="unit-back"><a href="index.html">All Tech News</a></p>\n'
         '</div>\n'
         '</aside>\n'

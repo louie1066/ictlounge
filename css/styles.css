@@ -3931,6 +3931,21 @@ html.js .carousel-btn { display: flex; }
 .news-card { scroll-margin-top: 120px; }
 .news-side-heading { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .news-stories a { display: block; }
+/* The two right-hand cards: "This week's stories" scrolls with the page; "News archive" is the sticky one.
+   (The sticky rule is set for .unit-box on desktop, so the week card switches it off.) */
+.news-week-box { margin-bottom: 16px; }
+.news-week-box .unit-box-title { margin-bottom: 8px; }
+.news-box .news-side-heading:first-of-type { margin-top: 8px; }
+@media (min-width: 1024px) {
+  .news-week-box,
+  :root.nav-row-hidden .news-week-box { position: static; }
+}
+/* A year inside "Show more weeks": a second fold, same look as the first. */
+.news-year { border-top: 1px solid var(--border); }
+.news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }
+.news-year > summary::-webkit-details-marker { display: none; }
+.news-year > summary::after { content: " +"; }
+.news-year[open] > summary::after { content: " \2212"; }
 .news-more { border-top: 1px solid var(--border); }
 .news-more > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--link); }
 .news-more > summary::-webkit-details-marker { display: none; }
