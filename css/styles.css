@@ -3931,14 +3931,15 @@ html.js .carousel-btn { display: flex; }
 .news-card { scroll-margin-top: 120px; }
 .news-side-heading { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .news-stories a { display: block; }
-/* The two right-hand cards: "This week's stories" scrolls with the page; "News archive" is the sticky one.
-   (The sticky rule is set for .unit-box on desktop, so the week card switches it off.) */
-.news-week-box { margin-bottom: 16px; }
+/* The two right-hand cards: "News archive" is first and scrolls away with the page; "This week's stories" is last and
+   is the sticky one (the lesson-page .unit-box rule), so it stays in view while the reader scrolls down the page.
+   The archive switches the sticky rule off. */
+.news-box { margin-bottom: 16px; }
 .news-week-box .unit-box-title { margin-bottom: 8px; }
 .news-box .news-side-heading:first-of-type { margin-top: 8px; }
 @media (min-width: 1024px) {
-  .news-week-box,
-  :root.nav-row-hidden .news-week-box { position: static; }
+  .news-box,
+  :root.nav-row-hidden .news-box { position: static; }
 }
 /* A year inside "Show more weeks": a second fold, same look as the first. */
 .news-year { border-top: 1px solid var(--border); }
@@ -3956,5 +3957,5 @@ html.js .carousel-btn { display: flex; }
 .news-more[open] .news-more-close { display: inline; }
 /* Desktop: a long list scrolls inside the sticky card instead of running off the screen. */
 @media (min-width: 1024px) {
-  .news-box { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
+  .news-week-box { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
 }

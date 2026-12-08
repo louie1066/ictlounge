@@ -1954,10 +1954,12 @@ def news_story_titles(body):
 
 def news_side(items, current=None, stories=()):
     """The right-hand column of a weekly page: two separate cards.
-    1. "This week's stories": the headlines of this page, as links. It scrolls away with the page.
-    2. "News archive": a link to every weekly page, newest first, grouped under month headings. The newest
+    1. "News archive" (first): a link to every weekly page, newest first, grouped under month headings. The newest
        NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
-       so it works without JavaScript and stays short as the weeks grow. This card is sticky (the lesson-page .unit-box)."""
+       so it works without JavaScript and stays short as the weeks grow. It scrolls away with the page.
+    2. "This week's stories" (last): the headlines of this page, as links. This is the sticky card (the lesson-page
+       .unit-box), so it stays in view while the reader moves down the page. A sticky card must be the last one in the
+       column, otherwise the cards after it slide up underneath it."""
     def row(item):
         d = item["date"]
         label = esc(f"{d.day} {d.strftime('%B')}")   # the month heading above gives the year
@@ -2000,12 +2002,12 @@ def news_side(items, current=None, stories=()):
                      f'<ul class="unit-list news-stories">{links}</ul>\n</div>\n')
     return (
         '<aside class="lesson-side" aria-label="Tech News menus">\n'
-        f'{week_card}'
         '<div class="unit-box news-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
         f'{by_month(shown)}\n{more}\n'
         '<p class="unit-back"><a href="index.html">All Tech News</a></p>\n'
         '</div>\n'
+        f'{week_card}'
         '</aside>\n'
     )
 
