@@ -1888,6 +1888,7 @@ def lesson_content(lesson, lessons, preview=False):
 # generate.py builds news/index.html and news/<date>.html from these files, newest first, so the index
 # never needs editing by hand. See content/news/README.md for the exact format.
 NEWS_DIR = ROOT / "content" / "news"
+NEWS_INDEX_LATEST = 10   # weeks listed with their summary on a section home page; older weeks are in the archive card
 NEWS_VISIBLE = 5    # weeks shown in the News archive card before the "Show more weeks" fold
 NEWS_META = re.compile(r"\A\s*<!--news\s*(\{.*?\})\s*-->", re.S)
 NEWS_STORY = re.compile(r'<section class="news-story">(.*?)</section>', re.S)
@@ -1900,12 +1901,18 @@ NEWS_SECTIONS = {
         "description": "A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main technology stories, written in plain English. Every story links to the original report.",
         "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
+        "image": "images/news/section-tech.svg",
+        "image_alt": "Illustration of technology: a laptop, a computer chip and a padlock joined by circuit lines",
+        "image_caption": "A general picture for Tech News (drawn for this site)",
     },
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
         "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main gaming stories, written in plain English. Every story links to the original report.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
+        "image": "images/gaming/section-gaming.svg",
+        "image_alt": "Illustration of gaming: a blue game controller with coloured blocks floating above it",
+        "image_caption": "A general picture for Gaming News (drawn for this site)",
     },
 }
 LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. Gaming joins once its first page exists.
@@ -1972,7 +1979,7 @@ def news_story_titles(body):
     return [(f"story-{n}", re.search(r"<h2>(.*?)</h2>", story, re.S).group(1)) for n, story in enumerate(NEWS_STORY.findall(body), 1)]
 
 
-def news_side(items, current=None, stories=(), label="Tech News"):
+def news_side(items, current=None, stories=(), label="Tech News", index=False):
     """The right-hand column of a weekly page: two separate cards.
     1. "News archive" (first): a link to every weekly page, newest first, grouped under month headings. The newest
        NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
@@ -2020,12 +2027,14 @@ def news_side(items, current=None, stories=(), label="Tech News"):
         week_card = ('<div class="unit-box news-week-box">\n'
                      '<h2 class="unit-box-title" id="news-week-title">This week\'s stories</h2>\n'
                      f'<ul class="unit-list news-stories">{links}</ul>\n</div>\n')
+    # On a section home page the archive is the only card, so it is the sticky one and the "All ..." link is not needed.
+    back = "" if index else f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
     return (
-        '<aside class="lesson-side" aria-label="Tech News menus">\n'
-        '<div class="unit-box news-box">\n'
+        f'<aside class="lesson-side" aria-label="{label} menus">\n'
+        f'<div class="unit-box news-box{" news-box--sticky" if index else ""}">\n'
         '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
         f'{by_month(shown)}\n{more}\n'
-        f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
+        f'{back}'
         '</div>\n'
         f'{week_card}'
         '</aside>\n'
@@ -2071,24 +2080,40 @@ def news_page_content(item, items, key="news"):
 
 
 def news_index_content(items, key="news"):
-    """The index page of a news section: every weekly summary, newest first, in a white card like the course pages."""
+    """The home page of a news section, in the same two-column layout as a weekly page: left cards (heading and picture,
+    then the latest weeks with their summaries), and the News archive as the sticky right card."""
     section = NEWS_SECTIONS[key]
-    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{section["label"]}</span>'
+    label = section["label"]
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{label}</span>'
+    figure = (f'<figure class="lesson-figure"><img src="../{section["image"]}" alt="{esc(section["image_alt"])}" '
+              f'width="400" height="300"><figcaption>{esc(section["image_caption"])}</figcaption></figure>')
+    desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
+    phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
     if items:
+        latest = items[:NEWS_INDEX_LATEST]
         listing = "".join(
             f'<article class="news-item"><h2><a href="{item["id"]}.html">{esc(item["title"])}</a></h2>'
             f'<p class="news-date">{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</p>'
-            f'<p>{esc(item["summary"])}</p></article>' for item in items)
+            f'<p>{esc(item["summary"])}</p></article>' for item in latest)
+        if len(items) > len(latest):
+            listing += '<p class="news-note">Older weeks are in the News archive.</p>'
     else:
         listing = '<p class="lead">The first weekly summary is coming soon.</p>'
     return (
-        '<div class="course-card">'
-        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{section["label"]}</h1>'
-        f'<p class="lead">{section["intro"]}</p></section>'
-        f'<section class="news-list">{listing}</section>'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
-        '</div>'
+        '<div class="lesson-layout">\n'
+        '<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{label}</h1>\n'
+        f'<div class="figure-group">\n{desktop}\n</div>\n'
+        f'<p class="lead no-clamp">{section["intro"]}</p>\n'
+        f'<div class="figure-group">\n{phone}\n</div>\n'
+        '</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest weeks</h2>{listing}</section>\n'
+        '</article>\n'
+        f'{news_side(items, None, (), label, index=True)}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
 
 

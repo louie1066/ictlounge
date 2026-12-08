@@ -3921,7 +3921,10 @@ html.js .carousel-btn { display: flex; }
 .news-date { margin: 0 0 6px; }
 .news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-item:first-child { padding-top: 0; border-top: 0; }
-.news-item h2 { margin: 0 0 4px; }
+.news-item h2 { margin: 0 0 4px; font-size: 1.15em; }
+.news-list-title { font-size: 1.3em; margin: 0 0 16px; }
+.news-list-title + .news-item { padding-top: 0; border-top: 0; }
+.lesson-head .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
 /* A caveat in a story (not confirmed, a note, a tip): a plain paragraph, with the bold label as the emphasis. */
 .news-caveat { font-weight: 600; }
 /* Phones and tablets: the picture sits full width under the story, but not wider than a comfortable picture. */
@@ -3938,8 +3941,8 @@ html.js .carousel-btn { display: flex; }
 .news-week-box .unit-box-title { margin-bottom: 8px; }
 .news-box .news-side-heading:first-of-type { margin-top: 8px; }
 @media (min-width: 1024px) {
-  .news-box,
-  :root.nav-row-hidden .news-box { position: static; }
+  .news-box:not(.news-box--sticky),
+  :root.nav-row-hidden .news-box:not(.news-box--sticky) { position: static; }
 }
 /* A year inside "Show more weeks": a second fold, same look as the first. */
 .news-year { border-top: 1px solid var(--border); }
@@ -3957,5 +3960,6 @@ html.js .carousel-btn { display: flex; }
 .news-more[open] .news-more-close { display: inline; }
 /* Desktop: a long list scrolls inside the sticky card instead of running off the screen. */
 @media (min-width: 1024px) {
+  .news-box--sticky,
   .news-week-box { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
 }

@@ -8,3 +8,5 @@ images/news/2026-12-07-micron-flash.webp | https://commons.wikimedia.org/wiki/Fi
 images/news/2026-12-07-zstd-compression.webp | https://commons.wikimedia.org/wiki/File:A_Complex_Graphics_Card.jpg | Nick Stathas | CC BY-SA 4.0 | 2026-12-07
 
 images/news/2026-12-07-slopaganda.svg is drawn in code (no photo): no suitable photo could be downloaded (Wikimedia rate limit).
+
+images/news/section-tech.svg is the picture for the Tech News home page, drawn in code for this site (no photo, no logos).
