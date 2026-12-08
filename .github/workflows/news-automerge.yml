@@ -2,10 +2,10 @@
 # unless the owner closed it first (or added the label "hold"). Runs every hour.
 #
 # A pull request is merged only when ALL of these are true:
-#   - its branch is named news-YYYY-MM-DD (the weekly task's branch) and it is not a draft
+#   - its branch is named news-YYYY-MM-DD or gaming-YYYY-MM-DD (the weekly tasks' branches) and it is not a draft
 #   - it has been open for at least 20 hours
 #   - it has no "hold" label
-#   - it changes only content/news/ and images/news/ files (anything else needs a person)
+#   - it changes only content/news/, images/news/, content/gaming/ and images/gaming/ files (anything else needs a person)
 #   - the site builds and check.py reports 0 errors with the PR's files
 # A merge made with the built-in token does not start the deploy by itself, so this workflow
 # starts "Build and publish site" (pages.yml) on main after merging.
@@ -48,7 +48,7 @@ jobs:
           hold = float(os.environ.get("HOLD_HOURS", "20"))
           for pr in json.load(open("prs.json")):
               branch = pr["head"]["ref"]
-              if pr["draft"] or not re.fullmatch(r"news-\d{4}-\d{2}-\d{2}", branch):
+              if pr["draft"] or not re.fullmatch(r"(news|gaming)-\d{4}-\d{2}-\d{2}", branch):
                   continue
               if any(label["name"].lower() == "hold" for label in pr["labels"]):
                   print(f"# PR {pr['number']}: has the hold label")
@@ -67,9 +67,9 @@ jobs:
             [ -n "$number" ] || continue
             echo "== PR $number ($branch)"
             files=$(gh api "repos/$REPO/pulls/$number/files?per_page=100" --jq '.[].filename')
-            bad=$(echo "$files" | grep -v -E '^(content/news/|images/news/)' || true)
+            bad=$(echo "$files" | grep -v -E '^(content/news/|images/news/|content/gaming/|images/gaming/)' || true)
             if [ -n "$bad" ]; then
-              echo "Skipped: it changes files outside content/news and images/news:"; echo "$bad"; continue
+              echo "Skipped: it changes files outside the news and gaming content and image folders:"; echo "$bad"; continue
             fi
             git fetch -q origin "pull/$number/head:pr-$number"
             git checkout -q "pr-$number"
