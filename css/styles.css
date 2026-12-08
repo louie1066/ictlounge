@@ -3955,6 +3955,8 @@ html.js .carousel-btn { display: flex; }
 .news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-item:first-child { padding-top: 0; border-top: 0; }
 .news-item h2 { margin: 0 0 4px; font-size: 1.15em; }
+/* News and blog article titles are links: the same blue as other text links (--link). */
+.news-item h2 a { color: var(--link); }
 .news-list-title { font-size: 1.45em; margin: 0 0 16px; }
 .news-list-title + .news-item { padding-top: 0; border-top: 0; }
 .lesson-head .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
