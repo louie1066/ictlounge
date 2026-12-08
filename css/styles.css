@@ -4034,7 +4034,7 @@ html.js .carousel-btn { display: flex; }
 /* Blog tables match lesson tables: the same lines, a filled top row, and a little more space between columns. */
 .blog-body .table-wrap th, .blog-body .table-wrap td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
 .blog-body .table-wrap thead th { background: var(--table-head); }
-.blog-body .table-wrap caption { text-align: left; padding-bottom: 2lh; } /* two lines between the caption (the text above) and the table */
+.blog-body .table-wrap caption { text-align: left; padding-bottom: 1lh; } /* one line between the caption (the text above) and the table */
 /* Blog lists (article lists, sources and picture credits): slightly indented, with each marker outside the text so the
    text sits close to its marker and wrapped lines line up with the text. Bold markers in body text colour. */
 .lesson .blog-body ul, .lesson .blog-body ol,
