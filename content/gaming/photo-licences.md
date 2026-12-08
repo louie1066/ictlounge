@@ -1,0 +1,14 @@
+# Gaming News photo licences
+
+One line per picture used on a Gaming News page: file | source page URL | author | licence | date checked.
+Pictures drawn in code (SVG) are listed with a note. Mark's own photos or licensed images are listed with where they came from.
+
+images/gaming/2026-12-06-gta6-pc-port.webp | https://commons.wikimedia.org/wiki/File:Gaming-PC_20240426_HOF2514-HDR_RAW-Export.png | PantheraLeo1359531 | CC BY 4.0 | 2026-12-08
+images/gaming/2026-12-06-game-key-card.webp | https://commons.wikimedia.org/wiki/File:Comparison_of_NS2_card_(left)_and_NS1_card_(right).jpg | AOMAF2024 | CC0 | 2026-12-08
+images/gaming/2026-12-06-playerunknown-amsterdam.webp | https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg | Basile Morin | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-12-06-dispatch-microphone.webp | https://commons.wikimedia.org/wiki/File:Neumann_U87_Condenser_Microphone_-_Studio_A,_In_Your_Ear_Studios.jpg | Will Fisher | CC BY-SA 2.0 | 2026-12-08
+images/gaming/2026-12-06-divinity-mocap.webp | https://commons.wikimedia.org/wiki/File:Bones_Studio_hala.jpg | Gabriela Cybulska | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-12-06-switch2-monster-hunter.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-08
+
+images/gaming/2026-12-06-steam-next-fest.svg is drawn in code (no photo): no suitable free photo of the Steam Next Fest or Valve hardware was found on Wikimedia Commons, and the SVG has no logos.
+Notes: game-key-card.webp, divinity-mocap.webp and gta6-pc-port.webp are general illustrations, and their captions say so. Photos were cropped to 4:3 and resized to 1200x900 (switch2-monster-hunter.webp is padded with white to keep the whole console visible); camera data was stripped.

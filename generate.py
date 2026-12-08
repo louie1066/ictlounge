@@ -846,10 +846,10 @@ def render_page(template, *, root, title, description, nav_active, content, path
         head += "\n  "
     nav = [nav_chip(f"{root}index.html", "Home", nav_active == "home")]
     nav += [nav_group(root, key, nav_active) for key in CATEGORIES]
-    nav.append(nav_chip(f"{root}news/index.html", "Tech News", nav_active == "news"))
+    nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [drawer_group(root, key, nav_active) for key in CATEGORIES]
-    drawer.append(drawer_link(f"{root}news/index.html", "Tech News", nav_active == "news"))
+    drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     replacements = {
         "{{root}}": root,
         "{{drawer_nav}}": "\n      ".join(drawer),
@@ -1479,17 +1479,18 @@ def home_content(lessons=(), news=()):
 
 
 def home_news(news):
-    """Home page: a card linking to Tech News, showing the newest week. Nothing is shown until a week exists."""
-    if not news:
-        return ""
-    latest = news[0]
-    return (
-        '<h2 class="section-title">Tech News</h2>'
-        '<div class="grid"><a class="card card-link" href="news/index.html">'
-        f'<div class="card-head"><div><p class="card-label">Latest: {esc(long_date(latest["date"]))}</p>'
-        '<h3 class="card-title">Tech News</h3></div></div>'
-        f'<p class="card-text">{esc(latest["summary"])}</p></a></div>'
-    )
+    """Home page: one card for each news section that has a page, showing its newest week."""
+    cards = []
+    for key, items in news:
+        if not items:
+            continue
+        latest = items[0]
+        cards.append(
+            f'<a class="card card-link" href="{key}/index.html">'
+            f'<div class="card-head"><div><p class="card-label">Latest: {esc(long_date(latest["date"]))}</p>'
+            f'<h3 class="card-title">{NEWS_SECTIONS[key]["label"]}</h3></div></div>'
+            f'<p class="card-text">{esc(latest["summary"])}</p></a>')
+    return f'<h2 class="section-title">News</h2><div class="grid">{"".join(cards)}</div>' if cards else ""
 
 
 def with_breadcrumbs(title, body):
@@ -1533,9 +1534,10 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             groups.append(f'<li>{esc(heading)}<ul>{"".join(units)}</ul></li>')
         items = "".join(groups) or "<li>No lessons yet</li>"
         sections.append(f'<li><a href="{key}/index.html">{esc(name)}</a><ul>{items}</ul></li>')
-    # Tech News: the index page, then each weekly page (newest first).
-    weeks = "".join(f'<li><a href="news/{item["id"]}.html">{esc(long_date(item["date"]))}</a></li>' for item in news)
-    sections.append(f'<li><a href="news/index.html">Tech News</a>{f"<ul>{weeks}</ul>" if weeks else ""}</li>')
+    # News sections: the index page, then each weekly page (newest first).
+    for key, items in news:
+        weeks = "".join(f'<li><a href="{key}/{item["id"]}.html">{esc(long_date(item["date"]))}</a></li>' for item in items)
+        sections.append(f'<li><a href="{key}/index.html">{NEWS_SECTIONS[key]["label"]}</a>{f"<ul>{weeks}</ul>" if weeks else ""}</li>')
     return with_breadcrumbs("Site map", (
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
         '<h2 class="section-title">Pages</h2>'
@@ -1612,14 +1614,14 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for slug_, title, description in PAGES:
         records.append({"type": "Page", "title": title, "course": "", "unit": "", "summary": description,
                         "keywords": "", "headings": [], "text": "", "href": f"{slug_}.html"})
-    # Tech News: the index page and each weekly page (they appear under "Courses and other pages" in the filter).
-    records.append({"type": "News", "title": "Tech News", "course": "", "unit": "", "keywords": "", "headings": [],
-                    "summary": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
-                    "text": "", "href": "news/index.html"})
-    for item in news:
-        records.append({"type": "News", "title": item["title"], "course": "", "unit": "", "summary": item["summary"],
-                        "keywords": "", "headings": headings_of(item["body"]),
-                        "text": text_of(item["body"])[:6000], "href": f"news/{item['id']}.html"})
+    # News sections: the index page and each weekly page (they appear under "Courses and other pages" in the filter).
+    for key, items in news:
+        records.append({"type": "News", "title": NEWS_SECTIONS[key]["label"], "course": "", "unit": "", "keywords": "", "headings": [],
+                        "summary": NEWS_SECTIONS[key]["search"], "text": "", "href": f"{key}/index.html"})
+        for item in items:
+            records.append({"type": "News", "title": item["title"], "course": "", "unit": "", "summary": item["summary"],
+                            "keywords": "", "headings": headings_of(item["body"]),
+                            "text": text_of(item["body"])[:6000], "href": f"{key}/{item['id']}.html"})
     for g in guides:
         records.append({"type": "Guide", "title": g["title"], "course": CATEGORIES[g["category"]][0], "unit": "",
                         "summary": g["summary"], "keywords": ", ".join(split_list(g["tools"])),
@@ -1891,6 +1893,22 @@ NEWS_META = re.compile(r"\A\s*<!--news\s*(\{.*?\})\s*-->", re.S)
 NEWS_STORY = re.compile(r'<section class="news-story">(.*?)</section>', re.S)
 NEWS_FIGURE = re.compile(r'<figure class="lesson-figure">.*?</figure>', re.S)
 NEWS_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Tech News and Gaming News use the same file format and the same layout. Each has its own folder, address and wording.
+NEWS_SECTIONS = {
+    "news": {
+        "dir": ROOT / "content" / "news", "label": "Tech News", "folder": "content/news",
+        "description": "A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short weekly summary of the main technology stories, written in plain English. Every story links to the original report.",
+        "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
+    },
+    "gaming": {
+        "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
+        "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
+        "intro": "A short weekly summary of the main gaming stories, written in plain English. Every story links to the original report.",
+        "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
+    },
+}
+LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. Gaming joins once its first page exists.
 
 
 def long_date(day):
@@ -1898,11 +1916,13 @@ def long_date(day):
     return f"{day.day} {day.strftime('%B %Y')}"
 
 
-def load_news():
-    """The weekly news pages from content/news/*.html, newest first. The build stops with a message if a file is wrong."""
+def load_news(key="news"):
+    """The weekly pages of one news section (content/news or content/gaming), newest first.
+    The build stops with a message if a file is wrong."""
+    section = NEWS_SECTIONS[key]
     items = []
-    for file in sorted(NEWS_DIR.glob("*.html")) if NEWS_DIR.exists() else []:
-        name = f"content/news/{file.name}"
+    for file in sorted(section["dir"].glob("*.html")) if section["dir"].exists() else []:
+        name = f"{section['folder']}/{file.name}"
         if not NEWS_FILE.match(file.stem):
             sys.exit(f"Build stopped. {name}: the file name must be a date such as 2026-12-13.html")
         text = file.read_text(encoding="utf-8")
@@ -1952,7 +1972,7 @@ def news_story_titles(body):
     return [(f"story-{n}", re.search(r"<h2>(.*?)</h2>", story, re.S).group(1)) for n, story in enumerate(NEWS_STORY.findall(body), 1)]
 
 
-def news_side(items, current=None, stories=()):
+def news_side(items, current=None, stories=(), label="Tech News"):
     """The right-hand column of a weekly page: two separate cards.
     1. "News archive" (first): a link to every weekly page, newest first, grouped under month headings. The newest
        NEWS_VISIBLE weeks show; the rest sit under "Show more weeks", grouped by year (one <details> per year),
@@ -2005,16 +2025,17 @@ def news_side(items, current=None, stories=()):
         '<div class="unit-box news-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">News archive</h2>\n'
         f'{by_month(shown)}\n{more}\n'
-        '<p class="unit-back"><a href="index.html">All Tech News</a></p>\n'
+        f'<p class="unit-back"><a href="index.html">All {label}</a></p>\n'
         '</div>\n'
         f'{week_card}'
         '</aside>\n'
     )
 
 
-def news_page_content(item, items):
+def news_page_content(item, items, key="news"):
     """One weekly page: the same lesson layout as a lesson page (left cards, sticky right card)."""
-    crumb = f'<a href="../index.html">Home</a> / <a href="index.html">Tech News</a> / <span aria-current="page">{esc(long_date(item["date"]))}</span>'
+    label = NEWS_SECTIONS[key]["label"]
+    crumb = f'<a href="../index.html">Home</a> / <a href="index.html">{label}</a> / <span aria-current="page">{esc(long_date(item["date"]))}</span>'
     pos = items.index(item)
     newer, older = (items[pos - 1] if pos > 0 else None), (items[pos + 1] if pos < len(items) - 1 else None)
     links = []
@@ -2043,15 +2064,16 @@ def news_page_content(item, items):
         f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n'
         '</section>\n'
         '</article>\n'
-        f'{news_side(items, item["id"], news_story_titles(item["body"]))}'
+        f'{news_side(items, item["id"], news_story_titles(item["body"]), label)}'
         '</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
 
 
-def news_index_content(items):
-    """The /news/ page: every weekly summary, newest first, in a white card like the course pages."""
-    crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tech News</span>'
+def news_index_content(items, key="news"):
+    """The index page of a news section: every weekly summary, newest first, in a white card like the course pages."""
+    section = NEWS_SECTIONS[key]
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{section["label"]}</span>'
     if items:
         listing = "".join(
             f'<article class="news-item"><h2><a href="{item["id"]}.html">{esc(item["title"])}</a></h2>'
@@ -2062,22 +2084,21 @@ def news_index_content(items):
     return (
         '<div class="course-card">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        '<section class="intro"><h1>Tech News</h1>'
-        '<p class="lead">A short weekly summary of the main technology stories, written in plain English. '
-        'Every story links to the original report.</p></section>'
+        f'<section class="intro"><h1>{section["label"]}</h1>'
+        f'<p class="lead">{section["intro"]}</p></section>'
         f'<section class="news-list">{listing}</section>'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         '</div>'
     )
 
 
-def news_json_ld(item):
+def news_json_ld(item, key="news"):
     """schema.org Article markup for a weekly news page."""
     data = {
         "@context": "https://schema.org", "@type": "Article", "headline": item["title"],
         "description": meta_description(item["summary"]), "inLanguage": "en",
         "datePublished": item["date"].isoformat(), "dateModified": item["date"].isoformat(),
-        "mainEntityOfPage": f"{SITE_URL}/news/{item['id']}.html",
+        "mainEntityOfPage": f"{SITE_URL}/{key}/{item['id']}.html",
         "author": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
         "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
     }
@@ -2102,6 +2123,13 @@ def main():
 
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
+    # News sections: Tech News is always built. Gaming News is built and linked only once it has a weekly page.
+    news = []   # [(section key, weekly pages, newest first)]
+    for key in NEWS_SECTIONS:
+        items = load_news(key)
+        if items or key == "news":
+            LIVE_SECTIONS.add(key)
+            news.append((key, items))
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
 
@@ -2119,7 +2147,7 @@ def main():
     write(OUT_DIR / "index.html", render_page(
         template, root="", title="Compute Lounge | IGCSE ICT and Computer Science Lessons",
         description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
-        nav_active="home", content=home_content(lessons, load_news()), path="", image=share_image(),
+        nav_active="home", content=home_content(lessons, news), path="", image=share_image(),
         extra_head=site_json_ld(),
     ))
 
@@ -2182,25 +2210,25 @@ def main():
             and (LESSON_DIR / "images").exists():
         shutil.copytree(LESSON_DIR / "images", OUT_DIR / "images" / "lessons")  # only when a lesson page uses them
 
-    # Tech News (content/news): the /news/ index and one page per week, newest first.
-    news = load_news()
-    write(OUT_DIR / "news" / "index.html", render_page(
-        template, root="../", title="Tech News | Compute Lounge",
-        description="A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
-        nav_active="news", content=news_index_content(news), path="news/",
-    ))
-    paths.append("news/")
-    page_count += 1
-    for item in news:
-        page = f"news/{item['id']}.html"
-        write(OUT_DIR / page, render_page(
-            template, root="../", title=f"{item['title']} | Compute Lounge", description=item["summary"],
-            nav_active="news", content=news_page_content(item, news), path=page,
-            extra_head=news_json_ld(item), og_type="article",
+    # News sections (loaded at the top of main): an index page and one page per week, newest first.
+    for key, items in news:
+        section = NEWS_SECTIONS[key]
+        write(OUT_DIR / key / "index.html", render_page(
+            template, root="../", title=f"{section['label']} | Compute Lounge", description=section["description"],
+            nav_active=key, content=news_index_content(items, key), path=f"{key}/",
         ))
-        paths.append(page)
-        page_images[page] = re.findall(r'images/(news/[A-Za-z0-9_.-]+\.(?:svg|png|jpg|webp))', item["body"])
+        paths.append(f"{key}/")
         page_count += 1
+        for item in items:
+            page = f"{key}/{item['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=f"{item['title']} | Compute Lounge", description=item["summary"],
+                nav_active=key, content=news_page_content(item, items, key), path=page,
+                extra_head=news_json_ld(item, key), og_type="article",
+            ))
+            paths.append(page)
+            page_images[page] = re.findall(r'images/(' + key + r'/[A-Za-z0-9_.-]+\.(?:svg|png|jpg|webp))', item["body"])
+            page_count += 1
 
     # Static pages from pages/, plus the visitor-facing site map.
     for slug, title, description, content in static_pages():

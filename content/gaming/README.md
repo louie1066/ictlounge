@@ -1,0 +1,41 @@
+# Gaming News source files
+
+One file per week, named by its date: `content/gaming/YYYY-MM-DD.html` (for example `2026-12-13.html`).
+`generate.py` builds `/gaming/index.html` and `/gaming/<date>.html` from these files, newest first, and adds
+them to the nav, footer, site map, sitemap.xml and search. The index is never edited by hand.
+
+## Format
+The file starts with one comment holding valid JSON, then one `<section class="news-story">` per story:
+
+    <!--news {"title": "Gaming News: week ending 13 December 2026", "summary": "One sentence, about 150 characters.", "start": "2026-12-07", "end": "2026-12-13"} -->
+    <section class="news-story">
+    <h2>Story headline</h2>
+    <h3>What happened</h3>
+    <p>Short paragraphs in our own words.</p>
+    <h3 class="section-divider">Why it matters</h3>
+    <p>...</p>
+    <p class="news-caveat"><strong>Not confirmed:</strong> anything uncertain.</p>
+    <p class="news-source">Source: <a href="https://..." target="_blank" rel="noopener noreferrer">Outlet: short description<span class="visually-hidden"> (opens in a new tab)</span></a> (date)</p>
+    <figure class="lesson-figure"><img src="{{root}}images/gaming/YYYY-MM-DD-topic.svg" alt="Describe the picture"><figcaption>Short caption</figcaption></figure>
+    </section>
+
+## Rules
+- Exactly one `<figure>` per story and a source link starting `https://`; the build stops otherwise.
+- The first `<h3>` in a story has no class; later ones use `class="section-divider"`.
+- Pictures: use a web photo whenever one can be downloaded. Only if no usable photo can be fetched, draw an SVG instead (viewBox 0 0 400 300, text 17px or larger, `<title>` and `<desc>`).
+- Photo rules: use only public-domain or Creative Commons photos (for example Wikimedia Commons) whose licence allows reuse; never copy news-site photos. Download a copy (no hotlinking), crop to 4:3, resize to 1200x900, strip camera data, save as `images/gaming/YYYY-MM-DD-topic.webp` (or .jpg), and write real alt text. The caption must end with a credit, `Photo: Author, licence, via site` (the build stops without "Photo:"). Add one line per photo to `content/gaming/photo-licences.md`: file, page URL, author, licence and date checked. If attribution is required, the credit is it.
+- Photos of identifiable private people or children are not used. Logos: do not use a photo where a logo or brand name is the main subject, unless the story is about that company; if a visible brand is not the story's company, say so in the caption.
+- No coloured cards on news pages: no `callout` boxes of any colour (the blue, green and yellow cards are for lesson pages). A caveat is a `<p class="news-caveat">` with a bold label. A definition is written inline in the paragraph: the term in regular quotation marks and italic, for example: <em>"slopaganda"</em> means ... The build stops if a news page contains a `callout`.
+- Paraphrase; never copy article text (quotes under 15 words, one per source). Leave out any story that cannot be checked against a source.
+- Desktop: picture in the right third beside the text. Phones and tablets: picture under the story. `generate.py` makes both copies.
+
+## Publishing
+The weekly task opens a pull request on a branch named `gaming-YYYY-MM-DD`. The workflow `.github/workflows/news-automerge.yml` merges it automatically about 20 hours later and starts the deploy, if the build and `check.py` pass and the PR changes only `content/gaming/` and `images/gaming/` files. To stop a week going out: close the pull request, or add the label `hold` to it. To publish sooner: merge it yourself.
+
+## Gaming-specific rules
+- Topics: PC, console and mobile gaming news; releases and delays; hardware (consoles, handhelds, graphics cards, controllers); the games industry (studios, deals, layoffs, regulation); esports; retro and indie news. Keep it for a general audience, not only players.
+- Sources: outlets that report their own news (Eurogamer, PC Gamer, Rock Paper Shotgun, IGN, GamesIndustry.biz) plus the platform and publisher newsrooms (Nintendo, PlayStation Blog, Xbox Wire, Steam news). No aggregator sites. Use a publisher's own announcement as the primary source whenever there is one.
+- Rumours and leaks: leave them out. Only report a release date, price or feature if an official source or a reputable outlet with a named source confirms it. Mark anything not yet official with a `news-caveat` line.
+- No review scores or review text copied from outlets. A story may say that an outlet reviewed a game, and link to it.
+- Pictures: game screenshots, key art, box art, logos and characters are copyrighted, so they are not used. Use Wikimedia Commons photos (consoles, controllers, handhelds, hardware, gaming events with no identifiable private people) with the credit rule above, and fall back to a simple SVG drawn in code. Never draw a known game character, mascot or logo in an SVG. If Mark supplies his own photos or licensed images, record them in `content/gaming/photo-licences.md` with where they came from and the licence.
+- Each story keeps the same length as Tech News: 150 to 220 words, about 7 stories and about 1,500 words a page.
