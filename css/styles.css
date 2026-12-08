@@ -3950,6 +3950,8 @@ html.js .carousel-btn { display: flex; }
 .news-source,
 .news-date { font-size: 0.9rem; color: var(--text-muted); }
 .news-date { margin: 0 0 6px; }
+/* Page view count under the intro on lesson and weekly news pages (shown by js/views.js once the count loads). */
+.view-count { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted); }
 .news-item { margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--border); }
 .news-item:first-child { padding-top: 0; border-top: 0; }
 .news-item h2 { margin: 0 0 4px; font-size: 1.15em; }
