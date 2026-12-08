@@ -13,7 +13,8 @@ images/gaming/2026-12-06-switch2-monster-hunter.webp | https://commons.wikimedia
 images/gaming/2026-12-06-steam-next-fest.svg is drawn in code (no photo): no suitable free photo of the Steam Next Fest or Valve hardware was found on Wikimedia Commons, and the SVG has no logos.
 Notes: game-key-card.webp, divinity-mocap.webp and gta6-pc-port.webp are general illustrations, and their captions say so. Photos were cropped to 4:3 and resized to 1200x900 (switch2-monster-hunter.webp is padded with white to keep the whole console visible); camera data was stripped.
 
-images/gaming/section-gaming.svg is the picture for the Gaming News home page, drawn in code for this site (a generic controller, no logos or characters).
+images/gaming/section-gaming-mega-drive.webp | https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg | Evan-Amos | Public domain | 2026-12-08
+(The earlier drawn picture images/gaming/section-gaming.svg was removed from the Gaming News home page.)
 images/gaming/2026-11-15-original-xbox.webp | https://commons.wikimedia.org/wiki/File:Xbox-console.jpg | Evan-Amos | Public domain | 2026-12-08
 images/gaming/2026-11-15-steam-deck.webp | https://commons.wikimedia.org/wiki/File:Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg | Zughy | CC BY-SA 4.0 | 2026-12-08
 images/gaming/2026-11-15-switch2-handheld.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Handheld_Mode.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-08

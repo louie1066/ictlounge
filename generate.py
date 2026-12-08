@@ -1933,9 +1933,9 @@ NEWS_SECTIONS = {
         "description": "A short weekly summary of the main gaming stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main gaming stories, written in plain English. Each week covers PC, console and mobile games, new releases and delays, gaming hardware, the games industry, esports, and retro and indie news. Every story is checked against its source, the stories that reach the most players come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main gaming stories, with a link to the original source for each one.",
-        "image": "images/gaming/section-gaming.svg",
-        "image_alt": "Illustration of gaming: a blue game controller with coloured blocks floating above it",
-        "image_caption": "A general picture for Gaming News (drawn for this site)",
+        "image": "images/gaming/section-gaming-mega-drive.webp",
+        "image_alt": "A black Sega Mega Drive games console with its controller, on a plain light background",
+        "image_caption": "Photo: Evan-Amos, public domain, via Wikimedia Commons",
     },
 }
 LIVE_SECTIONS = {"news"}   # sections shown in menus, on the home page and in the site map. Gaming joins once its first page exists.
@@ -2135,7 +2135,7 @@ def news_index_content(items, key="news"):
         f'<p class="lead no-clamp">{section["intro"]}</p>\n'
         f'<div class="figure-group">\n{phone}\n</div>\n'
         '</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest weeks</h2>{listing}</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{listing}</section>\n'
         '</article>\n'
         f'{news_side(items, None, (), label, index=True)}'
         '</div>\n'
