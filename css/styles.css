@@ -3929,6 +3929,11 @@ html.js .carousel-btn { display: flex; }
 .news-caveat { font-weight: 600; }
 /* Phones and tablets: the picture sits full width under the story, but not wider than a comfortable picture. */
 .news-card .lesson-figure--phone { max-width: 480px; margin-inline: auto; }
+/* Desktop: on the Tech News and Gaming News home pages the picture sits in line with the page title (its top matches the
+   top of the heading). The picture comes before the heading in the page, so it floats up beside it. */
+@media (min-width: 1024px) {
+  .lesson-head:has(+ .news-list) > .figure-group:has(> .lesson-figure--desktop) { margin-top: 0; padding-top: 0; }
+}
 /* "Show more" fold in the right-hand card: a <details> element, so it works without JavaScript. */
 /* This week's story headlines in the right-hand card (links to #story-N). scroll-margin keeps the card clear of the header. */
 .news-card { scroll-margin-top: 120px; }
