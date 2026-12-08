@@ -3982,6 +3982,10 @@ html.js .carousel-btn { display: flex; }
   .news-box:not(.news-box--sticky),
   :root.nav-row-hidden .news-box:not(.news-box--sticky) { position: static; }
 }
+/* Phone: each week on the News and Gaming index is one summary line (cut off with an ellipsis), so more weeks fit on screen. */
+@media (max-width: 767px) {
+  .news-list .news-item > p:not(.news-date) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 /* Mobile (under 768px): the "This week's stories" card is hidden, because the page's own headings are enough there.
    The card still shows from 768px up. */
 @media (max-width: 767px) {

@@ -1889,7 +1889,7 @@ def lesson_content(lesson, lessons, preview=False):
 # generate.py builds news/index.html and news/<date>.html from these files, newest first, so the index
 # never needs editing by hand. See content/news/README.md for the exact format.
 NEWS_DIR = ROOT / "content" / "news"
-NEWS_INDEX_LATEST = 10   # weeks listed with their summary on a section home page; older weeks are in the archive card
+NEWS_INDEX_LATEST = 12   # weeks shown with their summary on a section home page before the "Show more weeks" fold
 NEWS_VISIBLE = 5    # weeks shown in the News archive card before the "Show more weeks" fold
 NEWS_META = re.compile(r"\A\s*<!--news\s*(\{.*?\})\s*-->", re.S)
 NEWS_STORY = re.compile(r'<section class="news-story">(.*?)</section>', re.S)
@@ -2092,13 +2092,15 @@ def news_index_content(items, key="news"):
     desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
     phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
     if items:
-        latest = items[:NEWS_INDEX_LATEST]
-        listing = "".join(
-            f'<article class="news-item"><h2><a href="{item["id"]}.html">{esc(item["title"])}</a></h2>'
-            f'<p class="news-date">{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</p>'
-            f'<p>{esc(item["summary"])}</p></article>' for item in latest)
-        if len(items) > len(latest):
-            listing += '<p class="news-note">Older weeks are in the News archive.</p>'
+        def entry(item):
+            return (f'<article class="news-item"><h2><a href="{item["id"]}.html">{esc(item["title"])}</a></h2>'
+                    f'<p class="news-date">{esc(long_date(item["start"]))} to {esc(long_date(item["end"]))}</p>'
+                    f'<p>{esc(item["summary"])}</p></article>')
+        listing = "".join(entry(item) for item in items[:NEWS_INDEX_LATEST])
+        if len(items) > NEWS_INDEX_LATEST:
+            listing += ('<details class="news-more"><summary><span class="news-more-open">Show more weeks</span>'
+                        '<span class="news-more-close">Show fewer weeks</span></summary>'
+                        + "".join(entry(item) for item in items[NEWS_INDEX_LATEST:]) + '</details>')
     else:
         listing = '<p class="lead">The first weekly summary is coming soon.</p>'
     return (
