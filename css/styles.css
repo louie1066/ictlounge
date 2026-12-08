@@ -4073,7 +4073,7 @@ html.js .carousel-btn { display: flex; }
    so they stand apart from the text. Tablets and desktop keep their own spacing. */
 @media (max-width: 767px) {
   .blog-body .lesson-figure { margin-top: 2lh; margin-bottom: 2lh; }
-  .blog-sources, .blog-credits { margin-top: 2lh; margin-bottom: 2lh; }
+  .blog-sources, .blog-credits { margin-top: 1lh; margin-bottom: 1lh; }
   .news-card > .figure-group:has(> .lesson-figure--phone) { margin-top: 2lh; margin-bottom: 2lh; padding: 0; }
   .news-card > .news-source,
   .news-item .news-source { margin-top: 2lh; }
