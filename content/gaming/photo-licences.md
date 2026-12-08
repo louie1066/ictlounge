@@ -12,3 +12,5 @@ images/gaming/2026-12-06-switch2-monster-hunter.webp | https://commons.wikimedia
 
 images/gaming/2026-12-06-steam-next-fest.svg is drawn in code (no photo): no suitable free photo of the Steam Next Fest or Valve hardware was found on Wikimedia Commons, and the SVG has no logos.
 Notes: game-key-card.webp, divinity-mocap.webp and gta6-pc-port.webp are general illustrations, and their captions say so. Photos were cropped to 4:3 and resized to 1200x900 (switch2-monster-hunter.webp is padded with white to keep the whole console visible); camera data was stripped.
+
+images/gaming/section-gaming.svg is the picture for the Gaming News home page, drawn in code for this site (a generic controller, no logos or characters).
