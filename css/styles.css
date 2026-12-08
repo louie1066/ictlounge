@@ -4010,3 +4010,29 @@ html.js .carousel-btn { display: flex; }
   .news-box--sticky,
   .news-week-box { max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 24px); overflow-y: auto; }
 }
+
+/* ---------- Blog ---------- */
+/* Articles use the lesson layout (cards on the left, a sticky card on the right). Each picture is written next to the
+   text it belongs to: full width (up to 480px) on phones, floated to the right from 768px up. A heading always starts
+   below any floated picture, and the card contains its floats. */
+.blog-meta { margin: 0 0 12px; font-size: 0.9rem; color: var(--text-muted); }
+.blog-body::after { content: ""; display: block; clear: both; }
+.blog-body h2 { clear: both; margin-top: 28px; scroll-margin-top: 120px; }
+.blog-body h2:first-child { margin-top: 0; }
+.blog-body .lesson-figure { margin: 16px auto; max-width: 480px; }
+.blog-body .lesson-figure figcaption { text-align: left; }
+@media (min-width: 768px) {
+  .blog-body .lesson-figure { float: right; width: 40%; max-width: 400px; margin: 4px 0 12px 24px; }
+}
+/* "At a glance" list of facts: a term on the left and its answer on the right (stacked on narrow phones). */
+.blog-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 20px; }
+.blog-facts dt { font-weight: 700; }
+.blog-facts dd { margin: 0; }
+@media (max-width: 599px) {
+  .blog-facts { grid-template-columns: 1fr; gap: 0; }
+  .blog-facts dd { margin-bottom: 8px; }
+}
+/* Numbered source markers in the text, such as [3], link to the Sources list at the end of the article. */
+.cite { font-size: 0.8em; vertical-align: super; line-height: 0; white-space: nowrap; }
+.blog-sources li, .blog-credits li { margin-bottom: 8px; overflow-wrap: anywhere; scroll-margin-top: 120px; }
+.blog-sources li:target { background: color-mix(in srgb, var(--accent-yellow) 22%, transparent); }

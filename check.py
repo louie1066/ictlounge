@@ -39,6 +39,10 @@ def main():
     guides, errors = G.read_guides(include_drafts=True)
     errors = list(errors)        # the generator's own checks come first
     warnings = []
+    try:                         # blog articles: the loader stops with a message on any rule break
+        G.load_blog()
+    except SystemExit as e:
+        errors.append(f"blog: {e}")
     used_images = set()
     status = Counter()
 
