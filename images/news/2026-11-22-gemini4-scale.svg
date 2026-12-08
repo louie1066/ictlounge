@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Where Gemini 4 Neon sits</title>
+<desc id="d">A scale from smaller to larger models: Hydrogen, then Neon highlighted in the middle, then Carbon. A note says Neon has a one million token context window.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;fill:#1e293b}</style>
+<rect width="400" height="300" fill="#f8fafc"/>
+<text x="20" y="36" font-size="19" font-weight="700" text-anchor="start" style="fill:#0f766e">The Gemini 4 family by size</text>
+<line x1="50" y1="150" x2="350" y2="150" stroke="#ccfbf1" stroke-width="12" stroke-linecap="round"/>
+<circle cx="50" cy="150" r="13" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<text x="50" y="196" font-size="17" font-weight="400" text-anchor="middle" style="fill:#1e293b">Hydrogen</text>
+<circle cx="200" cy="150" r="20" fill="#0f766e" stroke="#0f766e" stroke-width="4"/>
+<text x="200" y="112" font-size="18" font-weight="700" text-anchor="middle" style="fill:#0f766e">Neon</text>
+<circle cx="350" cy="150" r="13" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<text x="350" y="196" font-size="17" font-weight="400" text-anchor="middle" style="fill:#1e293b">Carbon</text>
+<text x="50" y="236" font-size="17" font-weight="400" text-anchor="middle" style="fill:#475569">smaller</text>
+<text x="350" y="236" font-size="17" font-weight="400" text-anchor="middle" style="fill:#475569">larger</text>
+<text x="200" y="278" font-size="17" font-weight="700" text-anchor="middle" style="fill:#0f766e">Context window: 1 million tokens</text>
+</svg>
