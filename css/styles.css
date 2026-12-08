@@ -3982,6 +3982,10 @@ html.js .carousel-btn { display: flex; }
   .news-box:not(.news-box--sticky),
   :root.nav-row-hidden .news-box:not(.news-box--sticky) { position: static; }
 }
+/* Phone: each week on the News and Gaming index is one summary line (cut off with an ellipsis), so more weeks fit on screen. */
+@media (max-width: 767px) {
+  .news-list .news-item > p:not(.news-date) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 /* A year inside "Show more weeks": a second fold, same look as the first. */
 .news-year { border-top: 1px solid var(--border); }
 .news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }
