@@ -1924,9 +1924,9 @@ NEWS_SECTIONS = {
         "description": "A short weekly summary of the main technology stories, written in plain English, with a link to the original report for every story.",
         "intro": "A short weekly summary of the main technology stories, written in plain English. Each week covers artificial intelligence, cybersecurity, education technology and computer hardware, so you can keep up without reading dozens of sites. Every story is checked against its source, the stories that reach the most people come first, and each one links to the original report so you can read more. A new page is added every week.",
         "search": "A short weekly summary of the main technology stories, with a link to the original source for each one.",
-        "image": "images/news/section-tech.svg",
-        "image_alt": "Illustration of technology: a laptop, a computer chip and a padlock joined by circuit lines",
-        "image_caption": "A general picture for Tech News (drawn for this site)",
+        "image": "images/news/section-tech-sycamore.webp",
+        "image_alt": "A Google Sycamore quantum processor chip in its silver metal holder, with the Google and Sycamore names engraved on it",
+        "image_caption": "Photo: Coldupnorth, CC BY-SA 4.0, via Wikimedia Commons",
     },
     "gaming": {
         "dir": ROOT / "content" / "gaming", "label": "Gaming News", "folder": "content/gaming",
