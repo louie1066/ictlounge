@@ -14,3 +14,10 @@ images/gaming/2026-12-06-steam-next-fest.svg is drawn in code (no photo): no sui
 Notes: game-key-card.webp, divinity-mocap.webp and gta6-pc-port.webp are general illustrations, and their captions say so. Photos were cropped to 4:3 and resized to 1200x900 (switch2-monster-hunter.webp is padded with white to keep the whole console visible); camera data was stripped.
 
 images/gaming/section-gaming.svg is the picture for the Gaming News home page, drawn in code for this site (a generic controller, no logos or characters).
+images/gaming/2026-11-15-original-xbox.webp | https://commons.wikimedia.org/wiki/File:Xbox-console.jpg | Evan-Amos | Public domain | 2026-12-08
+images/gaming/2026-11-15-steam-deck.webp | https://commons.wikimedia.org/wiki/File:Minetest_on_Steam_Deck_device_-_FOSDEM_2024.jpg | Zughy | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-11-15-switch2-handheld.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Handheld_Mode.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-11-22-ps5-console.webp | https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_(2).jpg | Osh33m | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-11-22-steam-machine.webp | https://commons.wikimedia.org/wiki/File:Steam_machine_front.jpg | Masem | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-11-29-dualsense.webp | https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(front).jpg | Chris Woodrich | CC BY-SA 4.0 | 2026-12-08
+images/gaming/2026-11-29-switch2-docked.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-08

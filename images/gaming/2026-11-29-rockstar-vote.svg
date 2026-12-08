@@ -1,19 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
-<title id="t">Result of the Rockstar UK union ballot</title>
-<desc id="d">Three boxes joined by arrows: 1,544 employees voted with a 93.2 per cent turnout, 1,163 voted against recognition at 75.3 per cent, and 381 voted in favour at 24.7 per cent.</desc>
-<style>text{font-family:Verdana,Arial,sans-serif;text-anchor:middle}</style>
-<rect width="400" height="300" fill="#f1f5f9"/>
-<rect x="24" y="13" width="352" height="74" rx="10" fill="#fff" stroke="#1d5f8a" stroke-width="4"/>
-<text x="200" y="46" font-size="20" font-weight="700" fill="#1e293b">1,544 employees voted</text>
-<text x="200" y="70" font-size="17" fill="#475569">93.2% turnout</text>
-<path d="M200 89 V103" stroke="#475569" stroke-width="6" fill="none"/>
-<path d="M186 101 L200 114 L214 101 Z" fill="#475569"/>
-<rect x="24" y="113" width="352" height="74" rx="10" fill="#fff" stroke="#1d5f8a" stroke-width="4"/>
-<text x="200" y="146" font-size="20" font-weight="700" fill="#1e293b">1,163 against</text>
-<text x="200" y="170" font-size="17" fill="#475569">75.3%</text>
-<path d="M200 189 V203" stroke="#475569" stroke-width="6" fill="none"/>
-<path d="M186 201 L200 214 L214 201 Z" fill="#475569"/>
-<rect x="24" y="213" width="352" height="74" rx="10" fill="#1d5f8a" stroke="#1d5f8a" stroke-width="4"/>
-<text x="200" y="246" font-size="20" font-weight="700" fill="#fff">381 in favour</text>
-<text x="200" y="270" font-size="17" fill="#e2e8f0">24.7%</text>
+<title id="t">Rockstar UK union recognition vote</title>
+<desc id="d">A bar split into 75.3 per cent against recognition, 1,163 votes, and 24.7 per cent in favour, 381 votes.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;fill:#1e293b}</style>
+<rect width="400" height="300" fill="#f8fafc"/>
+<text x="20" y="36" font-size="19" font-weight="700" text-anchor="start" style="fill:#b91c1c">1,544 votes, 93.2% turnout</text>
+<rect x="20" y="90" width="271" height="70" fill="#b91c1c"/>
+<rect x="291" y="90" width="89" height="70" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="155.5" y="135" font-size="24" font-weight="700" text-anchor="middle" style="fill:#fff">75.3%</text>
+<text x="335.5" y="135" font-size="24" font-weight="700" text-anchor="middle" style="fill:#b91c1c">24.7%</text>
+<rect x="20" y="196" width="22" height="22" fill="#b91c1c"/>
+<text x="52" y="214" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">Against: 1,163 votes</text>
+<rect x="20" y="238" width="22" height="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="52" y="256" font-size="17" font-weight="400" text-anchor="start" style="fill:#1e293b">For: 381 votes</text>
 </svg>

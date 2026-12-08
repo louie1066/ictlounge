@@ -9,7 +9,7 @@
 <p>Schools and businesses that run everything on one provider lose email, chat and files together. A second way to reach people, such as a phone number list, is a sensible backup.</p>
 <p class="news-caveat"><strong>Not confirmed:</strong> Microsoft says a full post-incident report is still to come, so the cause could be described differently later.</p>
 <p class="news-source">Sources: <a href="https://www.bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide/" target="_blank" rel="noopener noreferrer">BleepingComputer: massive Microsoft 365 outage<span class="visually-hidden"> (opens in a new tab)</span></a> (12 November 2026) and <a href="https://www.computerworld.com/?p=4248590" target="_blank" rel="noopener noreferrer">Computerworld: services slowly come back online<span class="visually-hidden"> (opens in a new tab)</span></a> (13 November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-ms365-outage.svg" alt="Diagram showing an earlier network capacity upgrade leaving a hidden fault, a later network change exposing it, and email, Teams and Copilot being disrupted for hours"><figcaption>How Microsoft says the outage began</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-ms365-timeline.svg" alt="Timeline: the outage begins on 12 November at about 1:26 pm Eastern, the fault is fixed more than 24 hours later, and some users are still affected on 13 November"><figcaption>How the outage unfolded</figcaption></figure>
 </section>
 <section class="news-story">
 <h2>Patch Tuesday: over 1,000 fixes and an Outlook zero-day</h2>
@@ -20,7 +20,7 @@
 <p>The Register also highlights a Windows Search flaw rated 9.8 that could be triggered through Exchange by an email attachment without the recipient opening it. Nothing here is a reason to panic, but home and school PCs should install the November updates.</p>
 <p class="news-caveat"><strong>Note:</strong> the totals differ between outlets because of how each one counts, so treat 1,100 or so as a rough figure.</p>
 <p class="news-source">Sources: <a href="https://www.theregister.com/a/5308946" target="_blank" rel="noopener noreferrer">The Register: November Patch Tuesday<span class="visually-hidden"> (opens in a new tab)</span></a> (10 November 2026) and <a href="https://www.digitalcitizen.life/microsoft-november-2026-patch-tuesday-outlook-zero-day-kb5132061/" target="_blank" rel="noopener noreferrer">Digital Citizen: November Patch Tuesday<span class="visually-hidden"> (opens in a new tab)</span></a> (November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-outlook-hash.svg" alt="Diagram showing a crafted message being opened, Outlook contacting the attacker&#x27;s server without the usual warning, and the user&#x27;s NTLMv2 hash leaking"><figcaption>How the exploited Outlook flaw leaks a sign-in hash</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-outlook-attack.svg" alt="Four numbered steps: a crafted file is sent, the victim opens it, Outlook contacts the attacker&#x27;s server, and the password hash leaks"><figcaption>How the Outlook flaw CVE-2026-124194 is used</figcaption></figure>
 </section>
 <section class="news-story">
 <h2>Google patches an eighth Chrome zero-day exploited this year</h2>
@@ -31,7 +31,7 @@
 <p>Chrome updates itself, but it only applies the fix after a restart. Open the menu, choose Help, then About Google Chrome, and relaunch if it asks. Other browsers built on the same engine, such as Edge, usually need their own update. Google has shared no details of the attacks.</p>
 <p class="news-caveat"><strong>Note:</strong> Google normally limits technical details until most users have updated, so more information may follow.</p>
 <p class="news-source">Sources: <a href="https://bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year" target="_blank" rel="noopener noreferrer">BleepingComputer: eighth Chrome zero-day<span class="visually-hidden"> (opens in a new tab)</span></a> (10 November 2026) and <a href="https://www.esecurityplanet.com/news/news-google-chrome-zero-day-patch/" target="_blank" rel="noopener noreferrer">eSecurityPlanet: Chrome zero-day patch<span class="visually-hidden"> (opens in a new tab)</span></a> (November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-chrome-zeroday.svg" alt="Diagram showing a flaw reported on 6 November, Google releasing Chrome 157 on 9 November, and the user restarting Chrome to apply the fix"><figcaption>From report to protection</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-chrome-eighth.svg" alt="Large number 8 for the eighth Chrome zero-day of 2026, with tiles saying the fix is in Chrome 157 and needs a restart"><figcaption>The eighth exploited Chrome flaw this year</figcaption></figure>
 </section>
 <section class="news-story">
 <h2>Windows 11 gets a customisable right-click menu and Cloud Rebuild</h2>
@@ -41,7 +41,7 @@
 <h3 class="section-divider">Who gets it</h3>
 <p>Features arrive gradually, so they may not appear on every PC yet. Windows 11 23H2 gets security fixes only, with no new features. Some Edge speed-ups need Edge 150 or later. Pureinfotech also warns that some PowerShell scripts with invalid UTF-8 encoding may fail signature checks and need signing again, which mainly affects IT administrators.</p>
 <p class="news-source">Sources: <a href="https://pureinfotech.com/kb5132061-windows-11-november-2026-update/" target="_blank" rel="noopener noreferrer">Pureinfotech: KB5132061 November update<span class="visually-hidden"> (opens in a new tab)</span></a> (10 November 2026) and <a href="https://digitaltrends.com/computing/windows-11-gets-a-faster-file-explorer-easier-recovery-and-new-accessibility-features" target="_blank" rel="noopener noreferrer">Digital Trends: Windows 11 November update<span class="visually-hidden"> (opens in a new tab)</span></a> (November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-cloud-rebuild.svg" alt="Diagram showing a PC that will not start, Cloud Rebuild downloading Windows and drivers online, and Windows being reinstalled without a USB drive"><figcaption>Cloud Rebuild in three steps</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-win11-features.svg" alt="Checklist of four new Windows 11 features: custom right-click menu, Cloud Rebuild, per-monitor Magnifier zoom and Narrator reading maths"><figcaption>Four headline features in KB5132061</figcaption></figure>
 </section>
 <section class="news-story">
 <h2>Gemini arrives on Apple CarPlay</h2>
@@ -51,7 +51,7 @@
 <h3 class="section-divider">Things to know</h3>
 <p>The rollout is gradual, and 9to5Mac found at 9:29 am Pacific on 11 November that the update was not live yet. Voice chat still takes attention, so use it only where it is legal and safe. Gemini now joins ChatGPT, Claude and Microsoft Copilot among the AI assistants that The Mac Observer says are already available on CarPlay.</p>
 <p class="news-source">Sources: <a href="https://9to5mac.com/2026/11/11/google-confirms-gemini-app-coming-to-apple-carplay/" target="_blank" rel="noopener noreferrer">9to5Mac: Google confirms Gemini on CarPlay<span class="visually-hidden"> (opens in a new tab)</span></a> (11 November 2026) and <a href="https://digitaltrends.com/computing/google-gemini-can-now-ride-along-in-your-car-and-catch-you-up-on-everything-you-missed" target="_blank" rel="noopener noreferrer">Digital Trends: Gemini in your car<span class="visually-hidden"> (opens in a new tab)</span></a> (November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-gemini-carplay.svg" alt="Diagram showing a driver talking to Gemini Live on the car display, the chat syncing to the iPhone Gemini app, and the chat being readable later in history"><figcaption>Where a CarPlay Gemini chat ends up</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-gemini-carplay-uses.svg" alt="Checklist of Gemini on CarPlay: voice chat on the car screen, schedule catch-up, inbox talk-through, chats synced to the iPhone"><figcaption>What Gemini Live offers in the car</figcaption></figure>
 </section>
 <section class="news-story">
 <h2>Jensen Huang resigns as Nvidia chief executive</h2>
@@ -84,5 +84,5 @@
 <p>ConnectWise disabled five related third-party extensions across about 400 partner environments, according to a report that cites BleepingComputer. Blackpoint researchers found that an up-to-date ScreenConnect client blocked the toolkit's attempted exploit. IT staff should keep ScreenConnect updated and review their Run Command history.</p>
 <p class="news-caveat"><strong>Note:</strong> the numbers come from security companies' own findings and may change as investigations continue.</p>
 <p class="news-source">Sources: <a href="https://bleepingcomputer.com/news/security/active-screenconnect-attacks-breach-msps-impact-dozens-of-organizations" target="_blank" rel="noopener noreferrer">BleepingComputer: active ScreenConnect attacks<span class="visually-hidden"> (opens in a new tab)</span></a> (11 November 2026) and <a href="https://bleepingcomputer.com/news/security/new-worm-like-sckit-malware-targets-msps-in-screenconnect-attacks" target="_blank" rel="noopener noreferrer">BleepingComputer: SCKit malware<span class="visually-hidden"> (opens in a new tab)</span></a> (12 November 2026)</p>
-<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-sckit-chain.svg" alt="Diagram showing attackers gaining access to a support company&#x27;s ScreenConnect panel, rogue clients being pushed to customer computers, and the toolkit aiming at the technicians&#x27; own computers"><figcaption>How SCKit tried to spread</figcaption></figure>
+<figure class="lesson-figure"><img src="{{root}}images/news/2026-11-15-sckit-scale.svg" alt="Large number 288 computers hit, with tiles showing 48 organisations and about 90 minutes"><figcaption>How far SCKit spread, as reported</figcaption></figure>
 </section>
