@@ -2175,6 +2175,9 @@ BLOG_CATEGORIES = {
         "label": "Computing History",
         "description": "How computers, networks and software developed, told as clear stories with their sources.",
         "intro": "How computers, networks and software developed, told as clear stories. Every article lists its sources and the credit for every picture.",
+        "image": "images/blog/computing-history-zx-spectrum.webp",
+        "image_alt": "A black ZX Spectrum home computer with its rubber keyboard and a rainbow stripe, photographed on a white background",
+        "image_caption": 'Photo: Bill Bertram, <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
     "gaming-history": {
         "label": "Gaming History",
@@ -2323,11 +2326,15 @@ def blog_category_content(key):
     posts = [p for p in BLOG["posts"] if p["category"] == key]
     listing = ("".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
                or '<p class="lead">The first article in this category is coming soon.</p>')
+    picture = ""
+    if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
+        picture = (f'<figure class="lesson-figure"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
+                   f'width="1200" height="900"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n</section>\n'
+        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{picture}</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
         '</article>\n'
         f'{blog_categories_card(key, "../")}'
