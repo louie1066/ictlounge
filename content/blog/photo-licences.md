@@ -46,3 +46,5 @@ images/blog/mobile-games-nokia-6110.webp | https://commons.wikimedia.org/wiki/Fi
 images/blog/mobile-games-ngage.webp | https://commons.wikimedia.org/wiki/File:Nokia-NGage-LL.jpg | Evan-Amos | Public domain | 2026-12-09 (padded with white to 4:3)
 images/blog/mobile-games-iphones.webp | https://commons.wikimedia.org/wiki/File:Original_iPhone_-_iPhone_3G_-_iPhone_4_-_Flickr_-_Yutaka_Tsutano.jpg | Yutaka Tsutano | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) | 2026-12-09
 images/blog/mobile-games-htc-dream.webp | https://commons.wikimedia.org/wiki/File:HTC_Dream_opened.jpg | Marcus Sümnick | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0) | 2026-12-09
+images/blog/mobile-games-nokia-3410.webp | https://commons.wikimedia.org/wiki/File:Nokia_3410,_Model_NHM-2NX-91704.jpg | Raimond Spekking | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) | 2026-12-09
+images/blog/mobile-games-nokia-7110.webp | https://commons.wikimedia.org/wiki/File:Nokia_7110_(9136298456).jpg | FaceMePLS from The Hague, The Netherlands | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) | 2026-12-09 (portrait photo padded with a blurred background to 4:3)
