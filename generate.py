@@ -2336,6 +2336,22 @@ def blog_category_content(key):
     )
 
 
+def article_contents_html(items):
+    """The "In this article" list. A list of more than 10 sections shows the first 8 and a button for the rest
+    (desktop, same collapse as "In this unit": css .unit-collapsible and the click handler in js/main.js).
+    Without JavaScript, or on phones and tablets, every section shows."""
+    n = len(items)
+    if n <= 10:
+        return f'<ul class="unit-list news-stories">{"".join(items)}</ul>\n'
+    shown = 8
+    marked = [s.replace("<li>", '<li class="unit-more">', 1) if k >= shown else s for k, s in enumerate(items)]
+    more, less = f"Show {n - shown} more sections", "Show fewer sections"
+    return (f'<div class="unit-collapsible">'
+            f'<ul class="unit-list news-stories" id="article-contents">{"".join(marked)}</ul>'
+            f'<button type="button" class="unit-more-btn" aria-controls="article-contents" '
+            f'aria-expanded="false" data-more="{more}" data-less="{less}">{more}</button></div>\n')
+
+
 def blog_post_content(post):
     """One article: the lesson layout (cards on the left, sticky "In this article" card on the right).
     Pictures are written once in the source, next to the text they belong to. They float right on tablets and
@@ -2369,12 +2385,12 @@ def blog_post_content(post):
     rows = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(p["title"])}</span></li>' if p is post
         else f'<li><a href="{p["id"]}.html">{esc(p["title"])}</a></li>' for p in same)
-    contents = "".join(f'<li><a href="#{hid}">{h}</a></li>' for hid, h in BLOG_H2.findall(post["body"]))
+    contents = article_contents_html([f'<li><a href="#{hid}">{h}</a></li>' for hid, h in BLOG_H2.findall(post["body"])])
     side = ('<aside class="lesson-side" aria-label="Article menus">\n'
             f'<div class="unit-box news-box">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n'
             '<div class="unit-box news-week-box">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
-            f'<ul class="unit-list news-stories">{contents}</ul>\n</div>\n</aside>\n')
+            f'{contents}</div>\n</aside>\n')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card blog-article">\n'
