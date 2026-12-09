@@ -40,7 +40,8 @@ def main():
     errors = list(errors)        # the generator's own checks come first
     warnings = []
     try:                         # blog articles: the loader stops with a message on any rule break
-        G.load_blog()
+        blog_posts = G.load_blog()
+        warnings += G.blog_picture_warnings(blog_posts)
     except SystemExit as e:
         errors.append(f"blog: {e}")
     used_images = set()

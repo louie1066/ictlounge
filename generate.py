@@ -2391,6 +2391,20 @@ def arrange_blog_figures(body):
     return "".join(tokens)
 
 
+def blog_picture_warnings(posts):
+    """Warnings for check.py: pictures with too little text beside them (BLOG_FLOAT_MIN) that will sit on their own row."""
+    out = []
+    for post in posts:
+        body = post["body"]
+        figs = list(BLOG_FIGURE.finditer(body))
+        for n, m in enumerate(figs):
+            end = figs[n + 1].start() if n + 1 < len(figs) else len(body)
+            beside = _blog_text_len(re.split(r"<h2\b", body[m.end():end], 1)[0])
+            if beside < BLOG_FLOAT_MIN:
+                out.append(f"{post['category']}/{post['id']}: picture {n + 1} has {beside} characters of text beside it "
+                           f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
+    return out
+
 def blog_post_content(post):
     """One article: the lesson layout (cards on the left, sticky "In this article" card on the right).
     Pictures are written once in the source, next to the text they belong to. They float right on tablets and
