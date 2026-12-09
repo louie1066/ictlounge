@@ -2163,7 +2163,7 @@ def news_json_ld(item, key="news"):
 # pages are all built from these files. Nothing under build/ is edited by hand.
 BLOG_DIR = ROOT / "content" / "blog"
 BLOG_META = re.compile(r"\A\s*<!--blog\s*(\{.*?\})\s*-->", re.S)
-BLOG_FIGURE = re.compile(r'<figure class="lesson-figure">.*?</figure>', re.S)
+BLOG_FIGURE = re.compile(r'<figure class="lesson-figure"[^>]*>.*?</figure>', re.S)   # [^>]* allows a data-layout marker
 BLOG_H2 = re.compile(r'<h2(?: id="([^"]*)")?>(.*?)</h2>', re.S)   # groups: id (or empty), heading text
 BLOG_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BLOG_INTRO = ("Articles about the history of computing and gaming, written in plain English, with the sources and picture "
@@ -2358,6 +2358,12 @@ def _blog_text_len(html):
     return len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html)).strip())
 
 
+def _blog_override(figure):
+    """The per-picture marker from the source file: data-layout="float" or "block", or None if the picture has none."""
+    m = re.search(r'data-layout="(float|block)"', figure)
+    return m.group(1) if m else None
+
+
 def arrange_blog_figures(body):
     """Decides how each blog picture sits, from the text around it (the source files are never changed).
     - Enough text after it (BLOG_FLOAT_MIN characters, up to the next picture or heading): it floats right beside the text.
@@ -2370,16 +2376,21 @@ def arrange_blog_figures(body):
         tokens += [body[pos:m.start()], m.group(0)]
         pos = m.end()
     tokens.append(body[pos:])
+    mark = lambda fig, cls: fig.replace('class="lesson-figure"', f'class="lesson-figure {cls}"', 1)
     figs = list(range(1, len(tokens), 2))
     k = 0
     while k < len(figs):
         i = figs[k]
+        override = _blog_override(tokens[i])   # data-layout="float" or "block" in the source overrides the rule
         beside = _blog_text_len(re.split(r"<h2\b", tokens[i + 1], 1)[0])
-        if beside >= BLOG_FLOAT_MIN:
+        if override == "float" or (override is None and beside >= BLOG_FLOAT_MIN):
+            k += 1
+            continue
+        if override == "block":
+            tokens[i] = mark(tokens[i], "lesson-figure--block")
             k += 1
             continue
         same_section = k + 1 < len(figs) and "<h2" not in tokens[i + 1]
-        mark = lambda fig, cls: fig.replace('class="lesson-figure"', f'class="lesson-figure {cls}"', 1)
         if same_section:
             j = figs[k + 1]
             tokens[i] = f'<div class="blog-figure-row">{mark(tokens[i], "lesson-figure--row")}{mark(tokens[j], "lesson-figure--row")}</div>'
@@ -2400,7 +2411,7 @@ def blog_picture_warnings(posts):
         for n, m in enumerate(figs):
             end = figs[n + 1].start() if n + 1 < len(figs) else len(body)
             beside = _blog_text_len(re.split(r"<h2\b", body[m.end():end], 1)[0])
-            if beside < BLOG_FLOAT_MIN:
+            if _blog_override(m.group(0)) is None and beside < BLOG_FLOAT_MIN:
                 out.append(f"{post['category']}/{post['id']}: picture {n + 1} has {beside} characters of text beside it "
                            f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
     return out
