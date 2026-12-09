@@ -2351,6 +2351,45 @@ def article_contents_html(items):
             f'<button type="button" class="unit-more-btn" aria-controls="article-contents" '
             f'aria-expanded="false" data-more="{more}" data-less="{less}">{more}</button></div>\n')
 
+BLOG_FLOAT_MIN = 800   # characters of text a picture needs beside it to float right (about its own height of text)
+
+
+def _blog_text_len(html):
+    return len(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html)).strip())
+
+
+def arrange_blog_figures(body):
+    """Decides how each blog picture sits, from the text around it (the source files are never changed).
+    - Enough text after it (BLOG_FLOAT_MIN characters, up to the next picture or heading): it floats right beside the text.
+    - Not enough text: it is a half-width picture on its own row between paragraphs (class lesson-figure--block).
+    - Two pictures in the same section where the first has too little text: they share one row, side by side
+      (<div class="blog-figure-row">), at the first picture's place.
+    css/styles.css ("Blog") sets the look; phones keep their single column."""
+    tokens, pos = [], 0   # alternating text and picture pieces: text, fig, text, fig, ... text
+    for m in BLOG_FIGURE.finditer(body):
+        tokens += [body[pos:m.start()], m.group(0)]
+        pos = m.end()
+    tokens.append(body[pos:])
+    figs = list(range(1, len(tokens), 2))
+    k = 0
+    while k < len(figs):
+        i = figs[k]
+        beside = _blog_text_len(re.split(r"<h2\b", tokens[i + 1], 1)[0])
+        if beside >= BLOG_FLOAT_MIN:
+            k += 1
+            continue
+        same_section = k + 1 < len(figs) and "<h2" not in tokens[i + 1]
+        mark = lambda fig, cls: fig.replace('class="lesson-figure"', f'class="lesson-figure {cls}"', 1)
+        if same_section:
+            j = figs[k + 1]
+            tokens[i] = f'<div class="blog-figure-row">{mark(tokens[i], "lesson-figure--row")}{mark(tokens[j], "lesson-figure--row")}</div>'
+            tokens[j] = ""
+            k += 2
+        else:
+            tokens[i] = mark(tokens[i], "lesson-figure--block")
+            k += 1
+    return "".join(tokens)
+
 
 def blog_post_content(post):
     """One article: the lesson layout (cards on the left, sticky "In this article" card on the right).
@@ -2372,7 +2411,7 @@ def blog_post_content(post):
                      f'<span class="guide-nav-text"><span class="guide-nav-label">Newer article</span>'
                      f'<span class="guide-nav-title">{esc(newer["title"])}</span></span>{ARROW_RIGHT}</a>')
     pager = f'<nav class="guide-nav" aria-label="Older and newer articles">{"".join(links)}</nav>' if links else ""
-    body = post["body"].replace("{{root}}", "../../")
+    body = arrange_blog_figures(post["body"].replace("{{root}}", "../../"))
     first = [True]
 
     def lazy(match):   # every picture after the first loads lazily; the first is the one at the top of the page
