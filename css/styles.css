@@ -4060,9 +4060,9 @@ html.js .carousel-btn { display: flex; }
   .blog-body .lesson-figure { float: right; clear: right; width: 40%; max-width: 400px; margin: 4px 0 12px 24px; }
   /* A picture with too little text to sit beside (generate.py arrange_blog_figures): half the column wide, centred on
      its own row, with two lines of space above because it follows a paragraph. */
-  .blog-body .lesson-figure--block { float: none; clear: both; width: 50%; max-width: 480px; margin: 2lh 0 1em; }
+  .blog-body .lesson-figure--block { float: none; clear: both; width: 50%; max-width: 480px; margin: 2lh 0 2lh; }
   /* Two pictures in one row, side by side, each just under half the column. */
-  .blog-body .blog-figure-row { clear: both; display: flex; align-items: flex-start; justify-content: center; gap: 24px; margin: 2lh 0 1em; }
+  .blog-body .blog-figure-row { clear: both; display: flex; align-items: flex-start; justify-content: center; gap: 24px; margin: 2lh 0 2lh; }
   .blog-body .blog-figure-row .lesson-figure { float: none; clear: none; width: calc(50% - 12px); max-width: 480px; margin: 0; }
 }
 /* "At a glance" list of facts: a term on the left and its answer on the right (stacked on narrow phones). */
