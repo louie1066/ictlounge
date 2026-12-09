@@ -24,3 +24,8 @@ Optional meta fields: `updated` (ISO date), `image_alt`. The "In this article" l
 
 ## Adding a category
 Add an entry to `BLOG_CATEGORIES` in `generate.py` (key, label, description, intro), then create `content/blog/<key>/`.
+
+## Article idea lists (weekly blog tasks)
+`content/blog/ideas/computing-history-ideas.csv` and `gaming-history-ideas.csv` hold 52 ideas each (columns: id, status, category, slug, title, summary, era, topics_to_cover, key people, dates, sources, Wikimedia search terms, image slots, notes, published_date).
+- A weekly task picks one row with status `Idea` AT RANDOM (never in CSV order), writes the article, and sets that row's `status` to `Written` and `published_date` to the article date. A row Mark has filled with his own images (image_N columns) is used with those images.
+- Branches for the weekly blog tasks are named `blog-computing-YYYY-MM-DD` and `blog-gaming-YYYY-MM-DD`; `.github/workflows/news-automerge.yml` merges them about 20 hours after the pull request opens unless it is closed or labelled `hold`.
