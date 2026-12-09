@@ -22,3 +22,8 @@ images/blog/sega-saturn.webp | https://commons.wikimedia.org/wiki/File:Sega-Satu
 images/blog/sega-dreamcast.webp | https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.png | Evan-Amos | CC BY-SA 3.0 | 2026-12-09
 images/blog/sega-hq-old.webp | https://commons.wikimedia.org/wiki/File:Sega_Office2.jpg | ほしけん | Public domain | 2026-12-09
 images/blog/sega-hq-2018.webp | https://commons.wikimedia.org/wiki/File:Sega_HQ_2018_2.jpg | TarkusAB | CC BY-SA 4.0 | 2026-12-09
+images/blog/univac-nameplate.webp | https://commons.wikimedia.org/wiki/File:Univac_details_(6224955753).jpg | Don DeBold | CC BY 2.0 | 2026-12-09
+images/blog/univac-chassis.webp | https://commons.wikimedia.org/wiki/File:UNIVAC_1_Recirculation_Chassis_Board_(1951).jpg | Mark Greenia | CC BY-SA 4.0 | 2026-12-09
+images/blog/univac-tape-reel.webp | https://commons.wikimedia.org/wiki/File:Uniservo_I.png | Bbrownspsu | CC0 | 2026-12-09
+images/blog/univac-census.webp | https://commons.wikimedia.org/wiki/File:Univac_I_Census_dedication.jpg | U.S. Census Bureau employees | Public domain | 2026-12-09
+images/blog/univac-console.webp | https://commons.wikimedia.org/wiki/File:Museum_of_Science,_Boston,_MA_-_IMG_3163.JPG | Daderot | Public domain | 2026-12-09
