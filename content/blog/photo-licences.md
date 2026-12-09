@@ -27,3 +27,10 @@ images/blog/univac-chassis.webp | https://commons.wikimedia.org/wiki/File:UNIVAC
 images/blog/univac-tape-reel.webp | https://commons.wikimedia.org/wiki/File:Uniservo_I.png | Bbrownspsu | CC0 | 2026-12-09
 images/blog/univac-census.webp | https://commons.wikimedia.org/wiki/File:Univac_I_Census_dedication.jpg | U.S. Census Bureau employees | Public domain | 2026-12-09
 images/blog/univac-console.webp | https://commons.wikimedia.org/wiki/File:Museum_of_Science,_Boston,_MA_-_IMG_3163.JPG | Daderot | Public domain | 2026-12-09
+images/blog/laptop-osborne.webp | https://commons.wikimedia.org/wiki/File:Osborne_1_open.jpg | Bilby | CC BY 3.0 | 2026-12-09
+images/blog/laptop-compaq.webp | https://commons.wikimedia.org/wiki/File:Compaq_Portable_2.jpg | Dmitry Brant | CC BY-SA 4.0 | 2026-12-09
+images/blog/laptop-grid.webp | https://commons.wikimedia.org/wiki/File:GRiD_Compass_at_National_Air_and_Space_Museum_(1).jpg | inazakira | CC BY-SA 2.0 | 2026-12-09
+images/blog/laptop-model100.webp | https://commons.wikimedia.org/wiki/File:TRS-80_Model_100_Bonami.jpg | Prolete | CC0 | 2026-12-09
+images/blog/laptop-powerbook.webp | https://commons.wikimedia.org/wiki/File:Powerbook_100_pose.jpg | Danamania | CC0 | 2026-12-09
+images/blog/laptop-eee.webp | https://commons.wikimedia.org/wiki/File:Asus_Eee_701.jpg | Ashley Pomeroy | CC BY 3.0 | 2026-12-09
+images/blog/laptop-air.webp | https://commons.wikimedia.org/wiki/File:MacBook_Air_on_top_of_MacBook_-_Flickr_-_dan_taylor.jpg | Dan Taylor-Watt | CC BY 2.0 | 2026-12-09
