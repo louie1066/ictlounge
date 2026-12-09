@@ -2346,8 +2346,8 @@ def blog_category_content(key):
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n{picture}'   # picture first, so it floats beside the text
-        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
+        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{picture}'   # after the intro, so phones show the intro first; desktop floats it beside the body text
         + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in category.get("body", []))
         + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
