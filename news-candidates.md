@@ -80,3 +80,111 @@ Search note: tool access was limited this run (some outlet pages could not be fe
 - Enterprise SSD roadmaps and TSMC Texas fab (Tom's Hardware, 5 Dec newsletter): pages could not be opened to confirm facts.
 - BleepingComputer Exchange zero-day and Azure vulnerability items: pages could not be fetched; dates and CVE details unconfirmed.
 - Newsletter-only items (AI "braking" essays, funding rounds, DeepSeek/MiniMax releases): no primary source found.
+
+## Collected 2026-12-09
+
+Search note: several outlet pages (BBC, Microsoft MSRC, DOJ, Guardian, SiliconANGLE, BleepingComputer) could not be opened this run, so only items checked on a fetched, dated page are listed. Window: 5-9 December, plus two clearly marked earlier items. No education technology story could be checked inside the window (see Dropped).
+
+### 1. Microsoft warns of an actively exploited Exchange Server flaw with no patch yet
+- Topic: cybersecurity
+- Story date: 7 December 2026 (updated 8 December)
+- Sources:
+  - https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/ (Help Net Security, 7 Dec, updated 8 Dec)
+  - https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html (The Hacker News weekly recap, 7 Dec; links Microsoft's advisory)
+  - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693 (Microsoft advisory; not opened this run)
+- Facts:
+  - The flaw (CVE-2026-145693) is a cross-site scripting bug in Outlook Web Access: a crafted email can run attacker script in the reader's browser session, possibly letting the attacker read or send mail as that user.
+  - It affects on-premises Exchange Server Subscription Edition; Microsoft says Exchange Online is not affected, and that the out-of-support Exchange 2016 and 2019 should be treated as permanently vulnerable.
+  - Microsoft has no fixed update yet; it recommends its Emergency Mitigation service (or the EOMT tool) as a temporary measure, which can break some OWA features.
+  - CISA has added the flaw to its Known Exploited Vulnerabilities list; the researcher who reported it works at Proofpoint.
+- Uncertain: nobody has been named as the attacker; the CVSS 9.3 score comes from The Hacker News only; Microsoft's own page was not opened.
+- Photo idea: a rack-mounted server in a server room, no logos.
+
+### 2. FBI warns criminals and states are using autonomous AI hacking tools
+- Topic: AI / cybersecurity
+- Story date: 5 December 2026
+- Sources:
+  - https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html (The Hacker News, 5 Dec)
+  - https://www.ic3.gov/PSA/2026/PSA261205 (FBI public service announcement, cited by the article; not opened)
+- Facts:
+  - The FBI says attackers are using AI frameworks that automate intrusion steps from scouting to data theft, with humans still giving the orders; law enforcement is newly listed among the targets.
+  - One open-source tool, ARTEX, was released in July and pulled from GitHub on 8 October, but copies kept spreading: researchers counted 8,427 exposed control consoles between 1 June and 24 November, most appearing after the removal.
+  - Microsoft said on 21 October that a China-linked group used ARTEX in a supply-chain attack and in some cases went from first target to privileged cloud access in under three hours.
+  - Advice includes strong phishing-resistant multi-factor sign-in, least-privilege accounts, patching the riskiest flaws first and short-lived credentials instead of long-lived ones.
+- Uncertain: single outlet; the FBI notice and Microsoft's statement were not opened; the Hacker News weekly recap links a Huntress report that this article does not mention.
+- Photo idea: a network switch with patch cables, no logos.
+
+### 3. Intel lists a Hyper-Threading bug as "No Fix" for many Core chips
+- Topic: hardware
+- Story date: 7 December 2026
+- Sources:
+  - https://tomshardware.com/pc-components/cpus/intel-lists-hyper-threading-bug-as-no-fix-for-12th-13th-and-14th-gen-core-cpus-an-abnormal-thread-delay-can-cause-unexpected-behavior-but-a-bios-update-may-mitigate-it (Tom's Hardware, 7 Dec)
+  - https://techspot.com/news/114841-intel-confirms-hyper-threading-flaw-affecting-three-cpu.html (TechSpot; page shows no date, refers to Intel's November 2026 specification update)
+- Facts:
+  - Intel's documentation describes a case where, with Hyper-Threading on, one thread's long, slow instructions can delay the other thread on the same core, so software "may not behave as expected".
+  - It is listed for 12th, 13th and 14th Gen Core (Alder Lake, Raptor Lake and Raptor Lake Refresh), Meteor Lake and some Core Ultra 200U and Xeon parts; most Arrow Lake chips are unaffected because their performance cores have no Hyper-Threading.
+  - "No Fix" means Intel plans no silicon change; a BIOS or microcode mitigation may be possible but none has been announced.
+  - Turning Hyper-Threading off avoids the issue but costs a thread per core (Tom's Hardware's workaround; TechSpot says Intel does not list it).
+- Uncertain: Intel has not said how often it happens or which software is affected; the two outlets differ on whether disabling Hyper-Threading is suggested; the TechSpot date is unknown; the Intel document itself was not opened.
+- Photo idea: a close-up of an Intel desktop CPU or a CPU socket, no readable logos if possible.
+
+### 4. Meta cuts the price of its small AI model Muse Ember 1.1
+- Topic: AI
+- Story date: 8 December 2026
+- Sources:
+  - https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half (VentureBeat, 8 Dec)
+- Facts:
+  - Muse Ember 1.1 is a lightweight, proprietary model available only through an API, meant for high-volume work in systems where several AI agents cooperate.
+  - Prices fall about 30% (to $0.07 per million input tokens and $0.35 per million output tokens), and a surcharge on very long prompts was removed.
+  - It is free through Meta's API until 15 December 2026 and is offered through partners such as Google Cloud, Cloudflare, Oracle and OpenRouter.
+  - Meta says it scores higher than version 1.0 on the Artificial Analysis index at about half the per-task cost; VentureBeat says independent checks were still pending.
+- Uncertain: all performance and cost figures are Meta's; single outlet; Meta's newsroom page was not found.
+- Photo idea: a data-centre aisle of server racks, no logos.
+
+### 5. Cohere releases Transcribe 2 and a laptop-sized Nano speech model
+- Topic: AI
+- Story date: 7 December 2026
+- Sources:
+  - https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/ (TechCrunch, 7 Dec)
+- Facts:
+  - Cohere launched Transcribe 2 (2 billion parameters) and a smaller Nano version (450 million) that can run on consumer devices.
+  - Cohere says Transcribe 2 makes fewer errors than the first version and ranks first among open models on Hugging Face's OpenASR leaderboard.
+  - It also claims to beat ElevenLabs' Scribe v3; these are Cohere's own claims.
+- Uncertain: TechCrunch does not state the licence or download location (an aggregator headline says Apache 2.0; unconfirmed); language coverage not given; single fetched source. Needs Cohere's blog or the Hugging Face page before use.
+- Photo idea: a studio microphone on a stand, no logos.
+
+### 6. UK plans to ban ransomware payments by public bodies and key infrastructure
+- Topic: cybersecurity / policy
+- Story date: 3 December 2026 (also in the Hacker News recap of 7 December); just outside the 4-day window
+- Sources:
+  - https://helpnetsecurity.com/2026/12/03/uk-ransomware-payments-ban (Help Net Security, 3 Dec)
+  - https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html (7 Dec recap, cites the BBC)
+  - https://www.bbc.com/news/articles/c804wv23dk5yo (BBC; not opened)
+- Facts:
+  - The ban would cover public-sector bodies such as hospitals, councils and schools, and critical national infrastructure providers, including cases where criminals only steal data.
+  - Bodies that break the rule could face fines.
+  - Medium and large private businesses would have to report ransomware attacks; smaller firms are encouraged to.
+  - The Security Minister is due to present details in the National Cyber Action Plan "later this month"; no start date has been given.
+- Uncertain: no effective date; the government's own announcement and the BBC article were not opened. Schools are named as covered, which makes this relevant to the site audience.
+- Photo idea: a school server cabinet or a locked network cabinet, no people, no logos.
+
+### 7. WhatsApp starts forcing out-of-date iPhones to update
+- Topic: cybersecurity / software
+- Story date: 1 December 2026 (rollout continuing "over the coming weeks"); outside the 4-day window, use only as a lower-ranked item
+- Sources:
+  - https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html (The Hacker News, 1 Dec)
+- Facts:
+  - WhatsApp will log users out when it detects signs of compromise and make them update iOS before signing back in.
+  - Over the coming weeks it will require everyone on vulnerable iOS versions to update, and new registrations will need a secure version.
+  - The concern is two leaked iPhone exploit kits, Coruna (iOS 13 to 17.2.1) and DarkSword (iOS 18.4 to 18.7), which infect phones through malicious websites, ads and phishing.
+  - The article says a security firm has not seen successful attacks on versions after iOS 18.7.
+- Uncertain: single source; WhatsApp's own help page and any Apple advisory were not opened; date is a week old.
+- Photo idea: a smartphone lying on a desk with a blank or unbranded screen, no logos.
+
+### Dropped (could not be checked)
+- Samsung and Modexus (about $15 billion): sources conflict. TechTimes (7 Dec) says it is only a Bloomberg report of final talks, not signed, and Samsung could not confirm; an aggregator describes it as an agreement.
+- Nvidia chip-smuggling indictments (Megaspeed, B300 servers via Japan, 8 Dec): only Tom's Hardware and aggregator headlines seen; the pages and DOJ statement could not be opened. Would update 2026-12-07 story 2 if checked.
+- ASA ban on nine TikTok ads for AI study tools (9 Dec, Guardian): page could not be opened; strong education-technology candidate if checked.
+- Education technology in general: DfE edtech and AI safety certification consultation is dated 11 November (too old); Tes DfE AI contract item is from August; K-12 Dive Turnitin item is already covered on the 6 December page.
+- Google Nano Banana 3, Canva Cora, Anthropic cryptanalysis policy, TSMC and chip-tool shortage story, Anthropic CEO AI-pause remarks: pages not opened or only aggregator summaries.
+- BleepingComputer Hugging Face, Cisco FMC and Langflow items: dated July 2026 (old), not this week.
