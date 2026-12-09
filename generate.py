@@ -2183,6 +2183,9 @@ BLOG_CATEGORIES = {
         "label": "Gaming History",
         "description": "The companies, consoles and games that shaped video gaming, including the retro classics.",
         "intro": "The companies, consoles and games that shaped video gaming, from the first arcade machines to retro classics. Every article lists its sources and the credit for every picture.",
+        "image": "images/blog/gaming-history-arcade-cabinets.webp",
+        "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
+        "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
 BLOG = {"posts": []}   # filled by main(): every article, newest first. The menus, home page, site map and search read it.
