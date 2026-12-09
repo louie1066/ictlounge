@@ -2175,6 +2175,11 @@ BLOG_CATEGORIES = {
         "label": "Computing History",
         "description": "How computers, networks and software developed, told as clear stories with their sources.",
         "intro": "How computers, networks and software developed, told as clear stories. Every article lists its sources and the credit for every picture.",
+        "body": [
+            "Computing history is the story of machines that began as room-sized calculators and became the phones, laptops and servers we use every day. The articles here follow the people, companies and inventions behind that change, from early electronic computers and the first commercial machines to the networks and software that connect them today.",
+            "Each article is written for general readers and students. Technical terms are explained when they first appear, and every article lists its sources, so you can check the facts and read further.",
+            "New articles are added every week, so this collection will keep growing.",
+        ],
         "image": "images/blog/computing-history-zx-spectrum.webp",
         "image_alt": "A black ZX Spectrum home computer with its rubber keyboard and a rainbow stripe, photographed on a white background",
         "image_caption": 'Photo: Bill Bertram, <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
@@ -2183,6 +2188,11 @@ BLOG_CATEGORIES = {
         "label": "Gaming History",
         "description": "The companies, consoles and games that shaped video gaming, including the retro classics.",
         "intro": "The companies, consoles and games that shaped video gaming, from the first arcade machines to retro classics. Every article lists its sources and the credit for every picture.",
+        "body": [
+            "Video games grew from simple experiments into a major entertainment industry. The articles here look at the companies, consoles and games that shaped that story, from the first arcade machines and home consoles to the retro classics that many players still remember.",
+            "Each article is written for general readers and students. Technical terms are explained as they appear, and every article lists its sources, so you can check the facts and read further.",
+            "New articles are added every week, so this collection will keep growing.",
+        ],
         "image": "images/blog/gaming-history-arcade-cabinets.webp",
         "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
@@ -2336,8 +2346,10 @@ def blog_category_content(key):
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{picture}</section>\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n{picture}'   # picture first, so it floats beside the text
+        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n'
+        + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in category.get("body", []))
+        + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
         '</article>\n'
         f'{blog_categories_card(key, "../")}'

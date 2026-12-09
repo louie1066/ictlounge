@@ -4078,6 +4078,14 @@ html.js .carousel-btn { display: flex; }
 .cite { font-size: 0.8em; vertical-align: super; line-height: 0; white-space: nowrap; }
 .blog-sources li, .blog-credits li { margin-bottom: 8px; overflow-wrap: anywhere; scroll-margin-top: 120px; }
 .blog-sources li:target { background: color-mix(in srgb, var(--accent-yellow) 22%, transparent); }
+/* Category pages (Computing History, Gaming History): the picture sits to the right of the text from tablets up.
+   On phones it stays full width under the heading. */
+@media (min-width: 768px) {
+  .lesson-head > .lesson-figure { float: right; width: 42%; margin: 0 0 16px 24px; }
+  .lesson-head > .lesson-figure img { width: 100%; height: auto; }
+  .lesson-head::after { content: ""; display: block; clear: both; }   /* keeps the floated picture inside the card */
+}
+.blog-category-text { margin-top: 12px; }
 /* Phones (under 768px): News and blog pictures, and the sources lists, have two lines of space above and below,
    so they stand apart from the text. Tablets and desktop keep their own spacing. */
 @media (max-width: 767px) {
