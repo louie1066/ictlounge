@@ -4063,6 +4063,7 @@ html.js .carousel-btn { display: flex; }
   .blog-body .lesson-figure--block { float: none; clear: both; width: 50%; max-width: 480px; margin: 2lh 0 2lh; }
   /* Two pictures in one row, side by side, each just under half the column. */
   .blog-body .blog-figure-row { clear: both; display: flex; align-items: flex-start; justify-content: center; gap: 24px; margin: 2lh 0 2lh; }
+  .blog-body .table-wrap { clear: both; } /* tables sit full width below a floated picture, not beside it */
   .blog-body .blog-figure-row .lesson-figure { float: none; clear: none; width: calc(50% - 12px); max-width: 480px; margin: 0; }
 }
 /* "At a glance" list of facts: a term on the left and its answer on the right (stacked on narrow phones). */
