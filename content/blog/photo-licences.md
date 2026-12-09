@@ -36,3 +36,4 @@ images/blog/laptop-eee.webp | https://commons.wikimedia.org/wiki/File:Asus_Eee_7
 images/blog/laptop-air.webp | https://commons.wikimedia.org/wiki/File:MacBook_Air_on_top_of_MacBook_-_Flickr_-_dan_taylor.jpg | Dan Taylor-Watt | CC BY 2.0 | 2026-12-09
 images/blog/computing-history-zx-spectrum.webp | https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg | Bill Bertram | CC BY-SA 2.5 (https://creativecommons.org/licenses/by-sa/2.5) | 2026-12-09
 images/blog/gaming-history-arcade-cabinets.webp | https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg | Rob Boudon | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) | 2026-12-09 (game artwork and logos visible; approved by Mark)
+images/blog/laptop-grid-compass-2.webp | https://commons.wikimedia.org/wiki/File:GRiD_Compass_1101_(1).jpg | jmdo | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) | 2026-12-09
