@@ -2177,7 +2177,7 @@ BLOG_CATEGORIES = {
         "intro": "How computers, networks and software developed, told as clear stories. Every article lists its sources and the credit for every picture.",
         "body": [
             "Computing history is the story of machines that began as room-sized calculators and became the phones, laptops and servers we use every day. The articles here follow the people, companies and inventions behind that change, from early electronic computers and the first commercial machines to the networks and software that connect them today.",
-            "Each article is written for general readers and students. Technical terms are explained when they first appear, and every article lists its sources, so you can check the facts and read further.",
+            "Each article is written for a general audience, with no background needed. Technical terms are explained when they first appear, and every article lists its sources, so you can check the facts and read further.",
             "New articles are added every week, so this collection will keep growing.",
         ],
         "image": "images/blog/computing-history-zx-spectrum.webp",
@@ -2190,7 +2190,7 @@ BLOG_CATEGORIES = {
         "intro": "The companies, consoles and games that shaped video gaming, from the first arcade machines to retro classics. Every article lists its sources and the credit for every picture.",
         "body": [
             "Video games grew from simple experiments into a major entertainment industry. The articles here look at the companies, consoles and games that shaped that story, from the first arcade machines and home consoles to the retro classics that many players still remember.",
-            "Each article is written for general readers and students. Technical terms are explained as they appear, and every article lists its sources, so you can check the facts and read further.",
+            "Each article is written for a general audience, with no background needed. Technical terms are explained as they appear, and every article lists its sources, so you can check the facts and read further.",
             "New articles are added every week, so this collection will keep growing.",
         ],
         "image": "images/blog/gaming-history-arcade-cabinets.webp",
