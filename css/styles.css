@@ -3972,17 +3972,6 @@ html.js .carousel-btn { display: flex; }
 /* "Show more" fold in the right-hand card: a <details> element, so it works without JavaScript. */
 /* This week's story headlines in the right-hand card (links to #story-N). scroll-margin keeps the card clear of the header. */
 .news-card { scroll-margin-top: 120px; }
-/* Story number (v323): a small yellow square flush with the top left of each story card. The headline is
-   indented so its text starts to the right of the square. Fixed colours, so it looks the same in light and dark mode. */
-.news-card { position: relative; }
-.news-card > .news-number {
-  position: absolute; top: 0; left: 0;
-  width: 2.25rem; height: 2.25rem;
-  display: flex; align-items: center; justify-content: center;
-  background: #FEF3C7; color: #000;
-  font-size: 1.1rem; font-weight: 700; line-height: 1;
-}
-.news-card > h2:first-child { padding-left: 2.75rem; }
 .news-side-heading { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .news-stories a { display: block; }
 /* The two right-hand cards: "News archive" is first and scrolls away with the page; "This week's stories" is last and

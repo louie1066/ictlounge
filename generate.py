@@ -1992,7 +1992,7 @@ def news_cards(body, root):
         text = story.replace(figure, "").strip()
         desktop = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--desktop"', 1)
         phone = figure.replace('class="lesson-figure"', 'class="lesson-figure lesson-figure--phone is-wide"', 1)
-        text = re.sub(r"</h2>", lambda m: f'</h2>\n<span class="news-number">{number}</span>\n<div class="figure-group">\n{desktop}\n</div>', text, count=1)
+        text = re.sub(r"</h2>", lambda m: f'</h2>\n<div class="figure-group">\n{desktop}\n</div>', text, count=1)
         cards.append(f'<section class="lesson-card news-card" id="story-{number}">\n{text}\n<div class="figure-group">\n{phone}\n</div>\n</section>')
     return "\n".join(cards).replace("{{root}}", root)
 
