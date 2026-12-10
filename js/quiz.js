@@ -139,6 +139,9 @@
     // Go to the score card. The Review link (shown only if something was wrong) jumps to the first wrong question.
     result.scrollIntoView({ behavior: motion, block: "start" });
     result.focus({ preventScroll: true });
+    // A perfect score needs no review paragraph; otherwise show it, with the Review link if something was wrong.
+    var review = result.querySelector(".quiz-review");
+    review.hidden = score === total;
     reviewLink.hidden = !questions.some(function (fs) { return fs.classList.contains("is-wrong"); });
   }
 
