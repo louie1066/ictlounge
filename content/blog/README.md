@@ -20,6 +20,10 @@ Optional meta fields: `updated` (ISO date), `image_alt`. The "In this article" l
 - Pictures: 4:3, 1200x900 webp, stored in `images/blog/`; the `image` meta (hero) must be one of them. Avoid identifiable private people and children.
 - Record every picture in `content/blog/photo-licences.md`.
 - Write in our own words (British English); quotes under 15 words, one per source. Say where sources disagree.
+- Write so the article reads as if a human wrote it (Mark's instruction, 10 Dec 2026). Use British English, and say where sources disagree.
+- Give each source's full name the first time it appears in the article text, then abbreviate it (for example, "British Film Institute (BFI)", then "BFI"). The same applies to the Sources list.
+- The "at a glance" facts are a bulleted list (`<ul class="blog-facts">`), each item starting with a bold label, not a definition list. `check.py` stops the build on a definition list.
+- Checks before any PR: re-check every fact and paraphrase against the full source pages, and build a per-claim table in the PR body (claim, source URL, supporting sentence, change made). Do not say checks are done unless every row is resolved.
 - Title 70 characters or fewer; summary 90 to 170 characters.
 
 ## Adding a category
