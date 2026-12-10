@@ -4174,14 +4174,8 @@ html.js .carousel-btn { display: flex; }
      lost in white space. Phones keep the full column width from the rules above. */
   .blog-body .lesson-figure--portrait { float: right; clear: right; width: 34%; max-width: 260px; margin: 4px 0 12px 24px; }
 }
-/* "At a glance" list of facts: a term on the left and its answer on the right (stacked on narrow phones). */
-.blog-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 20px; }
-.blog-facts dt { font-weight: 700; }
-.blog-facts dd { margin: 0; }
-@media (max-width: 599px) {
-  .blog-facts { grid-template-columns: 1fr; gap: 0; }
-  .blog-facts dd { margin-bottom: 8px; }
-}
+/* "At a glance" facts: a bulleted list, each item starting with a bold label. Normal list styling applies. */
+.blog-facts { margin: 12px 0 20px; }
 /* Numbered source markers in the text, such as [3], link to the Sources list at the end of the article. */
 .cite { font-size: 0.8em; vertical-align: super; line-height: 0; white-space: nowrap; }
 .blog-sources li, .blog-credits li { margin-bottom: 8px; overflow-wrap: anywhere; scroll-margin-top: 120px; }
