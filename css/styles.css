@@ -4232,6 +4232,8 @@ html.js .carousel-btn { display: flex; }
 /* Question set buttons above the questions. The chosen set is shown with a darker green. */
 .quiz-set-picker { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 .quiz-pick[aria-pressed="true"] { background: #86efac; border-color: #16a34a; }
+/* Link to the other question set, under the score card. */
+.quiz-other-set { margin: 16px 0 0; font-weight: 700; }
 .quiz-button[hidden] { display: none; }
 /* On phones, push "New questions" to the right-hand side of the buttons row. */
 @media (max-width: 767.98px) { .quiz-new { margin-left: auto; } }

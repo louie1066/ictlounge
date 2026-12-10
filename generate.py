@@ -1279,8 +1279,9 @@ def test_body(test):
         groups.append(f'<div class="quiz-set" data-set="{set_no}"{hidden}>\n{label}' + "\n".join(cards) + '\n</div>')
     data = base64.b64encode(json.dumps(keys, ensure_ascii=False).encode("utf-8")).decode("ascii")
     total = len(sets[0])
-    new_button = ('<button type="button" class="quiz-button quiz-new">New questions</button>'
-                  if len(sets) > 1 else "")
+    # Link to the other question set, shown under the result. Its text is set by js/quiz.js after marking.
+    new_link = ('<p class="quiz-other-set"><a href="#quiz" class="quiz-new">Try Question set 2</a></p>'
+                if len(sets) > 1 else "")
     new_text = (' or switch between <strong>Question set 1</strong> and <strong>Question set 2</strong> above the questions'
                 if len(sets) > 1 else "")
     picker = ('<div class="quiz-set-picker" role="group" aria-label="Choose a question set">'
@@ -1305,8 +1306,8 @@ def test_body(test):
         '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
         '<div class="progress-bar" style="width:0%">0%</div></div>\n'
         '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
-        '<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>'
-        f'{new_button}</div>\n'
+        '<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button></div>\n'
+        f'{new_link}\n'
         '</section>\n'
         f'<script type="application/json" id="quiz-key">"{data}"</script>'
     )
