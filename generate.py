@@ -1503,11 +1503,43 @@ def with_breadcrumbs(title, body):
             f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
+# Links in the "Explore" box beside the footer pages (paths from the site root).
+FOOTER_EXPLORE = [
+    ("KS3 ICT", "ks3-ict/index.html"),
+    ("IGCSE ICT", "igcse-ict/index.html"),
+    ("IGCSE Computer Science", "igcse-cs/index.html"),
+    ("Blog", "blog/index.html"),
+    ("Tech News", "news/index.html"),
+    ("Gaming News", "gaming/index.html"),
+    ("Site map", "sitemap.html"),
+]
+
+
+def static_side(current_slug):
+    """Right-hand column beside a footer page: the footer pages (current one not linked) and the main sections."""
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(title)}</span></li>' if slug == current_slug
+        else f'<li><a href="{slug}.html">{esc(title)}</a></li>'
+        for slug, title, _ in PAGES)
+    explore = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    return ('<aside class="lesson-side" aria-label="Page menus">\n'
+            '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="page-box-title">Compute Lounge</h2>\n'
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n'
+            '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="explore-box-title">Explore</h2>\n'
+            f'<ul class="unit-list">{explore}</ul>\n</div>\n</aside>\n')
+
+
 def static_pages():
-    """Yield (slug, title, description, content) for each page listed in PAGES."""
+    """Yield (slug, title, description, content) for each page listed in PAGES.
+
+    Each page sits in a white lesson card, with the links column on the right (as on lessons and articles)."""
     for slug, title, description in PAGES:
         text = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
-        yield slug, title, description, with_breadcrumbs(title, text.replace("{{email}}", esc(CONTACT_EMAIL)))
+        body = text.replace("{{email}}", esc(CONTACT_EMAIL))
+        layout = ('<div class="lesson-layout">\n<article class="lesson">\n'
+                  '<section class="lesson-card">\n' + body + '\n</section>\n</article>\n'
+                  + static_side(slug) + '</div>')
+        yield slug, title, description, with_breadcrumbs(title, layout)
 
 
 def sitemap_content(guides, lessons=(), preview=False, news=()):
