@@ -1204,13 +1204,18 @@ def load_tests(lessons):
     return tests
 
 
-def answer_slots(sizes, seed):
-    """The position (0 = A) of the correct answer for each question in a set. Positions are chosen so that
-    each letter is used about equally often and no letter appears three times in a row. Same seed, same result."""
+def answer_slots(sizes, seed, fixed):
+    """The position (0 = A) of the correct answer for each question in a set. Questions in `fixed` (True or
+    False questions) always have their slot given there: True is A, False is B. The other positions are chosen so
+    that each letter is used about equally often and no letter appears three times in a row. Same seed, same result."""
     rng = random.Random(seed)
     used = [0, 0, 0, 0]
     slots = []
-    for size in sizes:
+    for size, fix in zip(sizes, fixed):
+        if fix is not None:
+            slots.append(fix)
+            used[fix] += 1
+            continue
         recent = slots[-2:]
         choices = [k for k in range(size) if not (len(recent) == 2 and recent == [k, k])]
         rng.shuffle(choices)
@@ -1248,7 +1253,8 @@ def test_body(test):
         cards = []
         total = len(qs)
         slots = answer_slots([2 if "tf" in q else 4 for q in qs],
-                             hashlib.sha256((json.dumps(qs, sort_keys=True) + str(set_no)).encode("utf-8")).hexdigest())
+                             hashlib.sha256((json.dumps(qs, sort_keys=True) + str(set_no)).encode("utf-8")).hexdigest(),
+                             [(0 if q["tf"] else 1) if "tf" in q else None for q in qs])
         for n, q in enumerate(qs, 1):
             options, answer = test_options(q, slots[n - 1])
             lesson = test["lessons"][q["lesson"]]

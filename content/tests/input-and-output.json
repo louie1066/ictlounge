@@ -46,15 +46,10 @@
       "lesson": "manual-input-devices-2"
     },
     {
-      "q": "A 12 MP digital camera takes photos that contain about how many pixels?",
-      "correct": "12 million",
-      "wrong": [
-        "12 thousand",
-        "12 billion",
-        "1.2 million"
-      ],
-      "explain": "MP stands for megapixels. One megapixel is one million pixels.",
-      "lesson": "manual-input-devices-2"
+      "tf": false,
+      "q": "A multimedia projector gives a higher-quality image than a computer screen.",
+      "explain": "Projectors let many people watch at once, but their image quality is lower than a computer screen's.",
+      "lesson": "output-devices"
     },
     {
       "tf": false,
@@ -185,10 +180,15 @@
       "lesson": "output-devices"
     },
     {
-      "tf": false,
-      "q": "A multimedia projector gives a higher-quality image than a computer screen.",
-      "explain": "Projectors let many people watch at once, but their image quality is lower than a computer screen's.",
-      "lesson": "output-devices"
+      "q": "A 12 MP digital camera takes photos that contain about how many pixels?",
+      "correct": "12 million",
+      "wrong": [
+        "12 thousand",
+        "12 billion",
+        "1.2 million"
+      ],
+      "explain": "MP stands for megapixels. One megapixel is one million pixels.",
+      "lesson": "manual-input-devices-2"
     },
     {
       "q": "A school network needs a printer for hundreds of pages a day at a low cost per page. Which is most suitable?",
