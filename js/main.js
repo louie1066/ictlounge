@@ -682,13 +682,47 @@ document.addEventListener("click", function (event) {
   btn.textContent = open ? btn.getAttribute("data-less") : btn.getAttribute("data-more");
 });
 
-// 3. Open at a searched word. A search result links to a lesson as lesson.html?find=word. The words are
-//    highlighted in the page text and the page scrolls to the first one. The summary, key words, title and
-//    breadcrumb at the top are skipped, because the word would always be found there first.
+// 3. Open at a searched word. A search result links to a page as page.html?find=word, and usually names the
+//    section to open at too: &sec=heading (&n=2 when several headings share that text, &parent=h2 for an h3).
+//    The words are highlighted in the page text and the page scrolls to the best one inside that section. The
+//    summary, key words, title and breadcrumb at the top are skipped, because the word would always be found
+//    there first.
 (function () {
-  var find = new URLSearchParams(window.location.search).get("find");
+  var params = new URLSearchParams(window.location.search);
+  var find = params.get("find");
   var main = document.getElementById("main");
   if (!find || !main) return;
+  // The section the search chose: its heading and the heading that ends it (the next one of the same or a higher
+  // level). Only visible headings outside the side menus count, so phone and desktop copies are not counted twice.
+  function norm(t) { return (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  var section = null, sectionEnd = null;
+  var sec = params.get("sec");
+  if (sec) {
+    var heads = Array.prototype.slice.call(main.querySelectorAll("h2, h3")).filter(function (h) {
+      return !h.closest(".lesson-side, .pager, .unit-back") && h.getClientRects().length > 0;
+    });
+    var want = norm(sec), parent = norm(params.get("parent")), nth = parseInt(params.get("n") || "0", 10) || 0;
+    var inParent = !parent, matches = [];
+    heads.forEach(function (h) {
+      if (parent && h.tagName === "H2") inParent = norm(h.textContent) === parent;
+      if (norm(h.textContent) === want && (inParent || !parent)) matches.push(h);
+    });
+    // With a parent, the first matching h3 under that h2 is the one; otherwise the nth heading with that text.
+    section = parent ? matches[0] : matches[Math.min(nth, matches.length - 1)];
+    if (section) {
+      var level = section.tagName === "H2" ? 2 : 3;
+      for (var i = heads.indexOf(section) + 1; i < heads.length; i++) {
+        if ((heads[i].tagName === "H2" ? 2 : 3) <= level) { sectionEnd = heads[i]; break; }
+      }
+    }
+  }
+  function inSection(node) {
+    if (!section) return true;
+    if (section === node || section.contains(node)) return true;
+    var after = section.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING;
+    var before = !sectionEnd || (sectionEnd.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING);
+    return !!(after && before);
+  }
   var words = (find.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length >= 2; });
   if (!words.length) return;
   // Several words: highlight them as a phrase when the page has that phrase, otherwise each word on its own.
@@ -727,7 +761,7 @@ document.addEventListener("click", function (event) {
       node.parentNode.replaceChild(frag, node);
     }
   });
-  if (first) {
+  if (first || section) {
     // Go to the most meaningful match, not just the first one. A heading beats a paragraph, a paragraph beats a
     // table cell, and a bullet or a picture caption comes last, so "encryption" opens at the Encryption section
     // and not at a one-word bullet near the top. Matches in a bold term count a little extra. Ties go to the
@@ -737,6 +771,9 @@ document.addEventListener("click", function (event) {
     var allMarks = Array.prototype.slice.call(main.querySelectorAll("mark.find-hit"));
     var marks = allMarks.filter(function (m) { return m.getClientRects().length > 0; });
     if (!marks.length) marks = allMarks;
+    // Inside the chosen section only, when the search named one and the words are there.
+    var inside = marks.filter(inSection);
+    if (inside.length) marks = inside;
     var best = first, bestScore = -1;
     marks.forEach(function (mark) {
       var score = 20;
@@ -760,6 +797,8 @@ document.addEventListener("click", function (event) {
     // A heading is shown at the top of the screen, just under the fixed header, so its section starts there.
     // Anything else is centred.
     var heading = best.closest("h2, h3, h4, h5, h6");
+    // A section whose words are only in its heading's sub-headings still opens at its own heading.
+    if (section && !inside.length) { heading = section; best = section; }
     function go() {
       if (heading) {
         heading.style.scrollMarginTop = "100px";
