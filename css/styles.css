@@ -3993,6 +3993,11 @@ html.js .carousel-btn { display: flex; }
 @media (max-width: 767px) {
   .news-week-box { display: none; }
 }
+/* Blog articles: the "In this article" card shows on desktop only (1024px and up), where it sticks beside the text.
+   Phones and tablets get the article without it. */
+@media (max-width: 1023.98px) {
+  .blog-toc { display: none; }
+}
 /* A year inside "Show more weeks": a second fold, same look as the first. */
 .news-year { border-top: 1px solid var(--border); }
 .news-year > summary { cursor: pointer; list-style: none; padding: 8px 0; font-weight: 700; color: var(--text); }

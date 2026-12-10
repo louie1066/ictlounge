@@ -2489,7 +2489,7 @@ def blog_post_content(post):
     side = ('<aside class="lesson-side" aria-label="Article menus">\n'
             f'<div class="unit-box news-box">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n'
-            '<div class="unit-box news-week-box">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
+            '<div class="unit-box news-week-box blog-toc">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
             f'{contents}</div>\n</aside>\n')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
