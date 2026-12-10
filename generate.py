@@ -1822,75 +1822,86 @@ def time_minutes(text):
 
 
 def search_records(guides, lessons=(), preview=False, news=()):
-    """Records for the site search (js/search.js): every built lesson, unit overview, course page and
-    information page. Each record holds the text the search looks in, split by field so a title match
-    can count for more than a match in the lesson text. Old how-to guides are added only when enabled."""
+    """Records for the site search (js/search.js): every built lesson, unit overview, course page, test, news week,
+    blog article and information page.
+
+    Each record is split into sections ("s"): [heading level, heading text, section text], in page order. Level 0 is
+    the text before the first heading, 2 an h2 and 3 an h3. The search scores a match in the title (the page's h1)
+    highest, then an h2, then an h3, then the text, and opens the page at the best matching section. "area" is the
+    part of the site the record belongs to, used by the filter buttons above the results."""
     records = []
-    # Menu topic name for each unit slug, so the Unit filter shows the same names as the menu.
+    # Menu topic name for each unit slug, so the unit filter shows the same names as the menu.
     topic_of = {(key, slug(t)): t for key, secs in MENU.items() for _, topics in secs for t in topics}
+    SKIP_SECTIONS = {"sources", "picture credits"}   # lists of links, not content worth opening a page at
 
     def text_of(markup):
         """Plain text with a space where each tag was, so table cells do not run together."""
         return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
 
-    def headings_of(markup):
-        found = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", markup, re.S)
-        return [plain_text(h) for h in found]
+    def sections_of(markup):
+        markup = re.sub(r"<(script|style|figcaption)[^>]*>.*?</\1>", " ", markup, flags=re.S)
+        parts = re.split(r"(<h[23]\b[^>]*>.*?</h[23]>)", markup, flags=re.S)
+        out, level, head, buf = [], 0, "", parts[0]
+        for i in range(1, len(parts) + 1, 2):
+            text = text_of(buf)
+            # Pictures and some boxes have a phone copy and a desktop copy, so an identical section is kept once.
+            if (text or head) and head.lower() not in SKIP_SECTIONS and [level, head, text[:5000]] not in out:
+                out.append([level, head, text[:5000]])
+            if i < len(parts):
+                level = int(parts[i][2])
+                head = plain_text(re.sub(r"<[^>]+>", "", re.sub(r"^<h[23][^>]*>|</h[23]>$", "", parts[i])))
+                buf = parts[i + 1] if i + 1 < len(parts) else ""
+        return out
+
+    def record(type_, area, title, href, summary="", course="", unit="", keywords="", body=""):
+        return {"type": type_, "area": area, "title": title, "course": course, "unit": unit, "summary": summary,
+                "keywords": keywords, "href": href, "s": sections_of(body) if body else []}
 
     for key, (name, description) in CATEGORIES.items():
-        records.append({"type": "Course", "title": name, "course": name, "unit": "", "summary": description,
-                        "keywords": "", "headings": [], "text": "", "href": f"{key}/index.html"})
+        records.append(record("Course", "lessons", name, f"{key}/index.html", description, course=name))
     for key, secs in MENU.items():
         for _, topics in secs:
             for topic in topics:
                 page = unit_page(key, topic, lessons, preview)
                 if page is None:
                     continue
-                records.append({"type": "Unit overview", "title": topic, "course": CATEGORIES[key][0], "unit": topic,
-                                "summary": page[1], "keywords": "", "headings": headings_of(page[2]),
-                                "text": text_of(page[2])[:3000], "href": f"{key}/{unit_slug(topic)}.html"})
+                records.append(record("Unit overview", "lessons", topic, f"{key}/{unit_slug(topic)}.html", page[1],
+                                      CATEGORIES[key][0], topic, body=page[2]))
     for lesson in lessons:
         if not lesson_link(lesson, preview):
             continue
         body_file = LESSON_DIR / "body" / f"{lesson['id']}.html"
         body = body_file.read_text(encoding="utf-8") if body_file.exists() else ""
-        body = re.sub(r"<(figcaption)[^>]*>.*?</\1>", " ", body, flags=re.S)
-        records.append({
-            "type": "Test" if lesson.get("is_test") else "Lesson",
-            "title": f"{lesson['unit_title']}: {lesson['title']}" if lesson.get("is_test") else lesson["title"], "course": CATEGORIES[lesson["course_key"]][0],
-            "unit": topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
-            "summary": lesson.get("summary", ""), "keywords": lesson.get("keywords", ""),
-            "headings": headings_of(body), "text": text_of(body)[:6000],
-            "href": f"lessons/{lesson['id']}.html",
-        })
+        test = lesson.get("is_test")
+        records.append(record(
+            "Test" if test else "Lesson", "tests" if test else "lessons",
+            f"{lesson['unit_title']}: {lesson['title']}" if test else lesson["title"], f"lessons/{lesson['id']}.html",
+            lesson.get("summary", ""), CATEGORIES[lesson["course_key"]][0],
+            topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
+            lesson.get("keywords", ""), body))
+    # Information pages (About us, Contact us and so on) can be found by name, but have no filter button.
     for slug_, title, description in PAGES:
-        records.append({"type": "Page", "title": title, "course": "", "unit": "", "summary": description,
-                        "keywords": "", "headings": [], "text": "", "href": f"{slug_}.html"})
-    # News sections: the index page and each weekly page (they appear under "Courses and other pages" in the filter).
+        records.append(record("Page", "pages", title, f"{slug_}.html", description))
+    # News sections: the index page and each weekly page. The area is the section key (news or gaming).
     for key, items in news:
-        records.append({"type": "News", "title": NEWS_SECTIONS[key]["label"], "course": "", "unit": "", "keywords": "", "headings": [],
-                        "summary": NEWS_SECTIONS[key]["search"], "text": "", "href": f"{key}/index.html"})
+        records.append(record("News", key, NEWS_SECTIONS[key]["label"], f"{key}/index.html", NEWS_SECTIONS[key]["search"]))
         for item in items:
-            records.append({"type": "News", "title": item["title"], "course": "", "unit": "", "summary": item["summary"],
-                            "keywords": "", "headings": headings_of(item["body"]),
-                            "text": text_of(item["body"])[:6000], "href": f"{key}/{item['id']}.html"})
+            records.append(record("News", key, item["title"], f"{key}/{item['id']}.html", item["summary"], body=item["body"]))
     # Blog: the index, each category page and each article.
     if BLOG["posts"]:
-        records.append({"type": "Blog", "title": "Blog", "course": "", "unit": "", "keywords": "", "headings": [],
-                        "summary": BLOG_INTRO_SHORT, "text": "", "href": "blog/index.html"})
+        records.append(record("Blog", "blog", "Blog", "blog/index.html", BLOG_INTRO_SHORT))
         for key, category in BLOG_CATEGORIES.items():
-            records.append({"type": "Blog", "title": category["label"], "course": "", "unit": "", "keywords": "", "headings": [],
-                            "summary": category["description"], "text": "", "href": f"blog/{key}/index.html"})
+            records.append(record("Blog", "blog", category["label"], f"blog/{key}/index.html", category["description"],
+                                  unit=category["label"]))
         for post in BLOG["posts"]:
-            records.append({"type": "Blog", "title": post["title"], "course": "", "unit": "", "summary": post["summary"],
-                            "keywords": post.get("keywords", ""), "headings": [plain_text(h) for _, h in BLOG_H2.findall(post["body"])],
-                            "text": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", post["body"]))).strip()[:6000],
-                            "href": f"blog/{post['category']}/{post['id']}.html"})
+            records.append(record("Blog", "blog", post["title"], f"blog/{post['category']}/{post['id']}.html", post["summary"],
+                                  unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
+                                  body=post["body"]))
     for g in guides:
-        records.append({"type": "Guide", "title": g["title"], "course": CATEGORIES[g["category"]][0], "unit": "",
-                        "summary": g["summary"], "keywords": ", ".join(split_list(g["tools"])),
-                        "headings": [], "text": " ".join(split_list(g.get("ingredients"))),
-                        "href": f"guides/{g['id']}.html"})
+        r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
+                   keywords=", ".join(split_list(g["tools"])))
+        r["s"] = [[0, "", " ".join(split_list(g.get("ingredients")))]]
+        records.append(r)
     return records
 
 

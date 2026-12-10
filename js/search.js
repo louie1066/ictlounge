@@ -1,8 +1,11 @@
-/* Site-wide search. The search button in the header opens a panel that searches every lesson, unit
-   overview, course page and information page. The index (js/search-index.js, written by generate.py)
-   is loaded the first time the panel opens, so ordinary page views do not download it. */
-// One search panel is wired up per search box by setupSearch(cfg). cfg holds the element ids:
-// the header search and the phone menu search each have their own box, panel and results.
+/* Site-wide search. The search button in the header opens a panel that searches every lesson, unit overview,
+   test, news week, blog article and information page. The index (js/search-index.js, written by generate.py) is
+   loaded the first time the panel opens, so ordinary page views do not download it.
+
+   Each page in the index is split into sections (heading level, heading, text). A match in the page title (its
+   h1) counts most, then an h2, then an h3, then key words and the summary, then the text. Each result links to the
+   best matching section: the page opens there with the searched words highlighted (js/main.js reads ?find= and
+   &sec=). Buttons above the results narrow them to one part of the site. */
 function setupSearch(cfg) {
   var toggle = document.getElementById(cfg.toggle);
   var panel = document.getElementById(cfg.panel);
@@ -18,19 +21,23 @@ function setupSearch(cfg) {
 
   function loadIndex() {
     if (indexState !== "idle") return;
-    if (window.FIXWISE_SEARCH) { index = window.FIXWISE_SEARCH; indexState = "ready"; buildFilters(); return; }
+    if (window.FIXWISE_SEARCH) { ready(window.FIXWISE_SEARCH); return; }
     indexState = "loading";
     var script = document.createElement("script");
     script.src = root + "js/search-index.js";
-    script.onload = function () {
-      index = window.FIXWISE_SEARCH || [];
-      indexState = "ready";
-      buildFilters();
-      render();
-    };
+    script.onload = function () { ready(window.FIXWISE_SEARCH || []); render(); };
     script.onerror = function () { indexState = "failed"; render(); };
     document.head.appendChild(script);
   }
+
+  function ready(data) {
+    index = data;
+    index.forEach(prepare);
+    indexState = "ready";
+    buildFilters();
+  }
+
+  // ---------- Opening, closing and sizing ----------
 
   // A dark layer over the page while search is open, so the results stand out. It sits just below the
   // header (the header and the search panel stay bright). Clicking it closes search.
@@ -40,20 +47,18 @@ function setupSearch(cfg) {
   document.body.appendChild(backdrop);
   backdrop.addEventListener("click", function () { close(false); });
 
-  // Keep the results list inside the part of the screen that is actually visible. On a phone the on-screen
-  // keyboard covers the bottom half, so the list shrinks to fit above it and scrolls inside itself.
+  // Keep the panel inside the part of the screen that is actually visible. On a phone the on-screen keyboard
+  // covers the bottom half, so the results list shrinks to end GAP pixels above it and scrolls inside itself.
+  var GAP = 16;
   function sizeResults() {
-    // The menu search has no fixed height: the whole menu scrolls instead.
-    if (panel.hidden || cfg.inDrawer) return;
+    if (panel.hidden) return;
     var vv = window.visualViewport;
-    var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-    var top = list.getBoundingClientRect().top;
-    var room = bottom - top - 28;  // 28px = panel padding and a little space
-    list.style.maxHeight = Math.max(110, Math.round(room)) + "px";
-    // If the filters are open and everything still does not fit, the whole panel scrolls instead of running
-    // off the bottom of the screen.
-    panel.style.maxHeight = Math.max(160, Math.round(bottom - panel.getBoundingClientRect().top)) + "px";
-    panel.style.overflowY = "auto";
+    var bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - GAP;
+    var panelTop = panel.getBoundingClientRect().top;
+    var listTop = list.getBoundingClientRect().top;
+    // 18px = the panel's bottom padding (16px) and border (2px).
+    list.style.maxHeight = Math.max(120, Math.round(bottom - listTop - 18)) + "px";
+    panel.style.maxHeight = Math.max(180, Math.round(bottom - panelTop)) + "px";
   }
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", sizeResults);
@@ -79,115 +84,111 @@ function setupSearch(cfg) {
     if (returnFocus) toggle.focus();
   }
 
-  // Filters: three drop-down lists above the results. Course narrows the Unit list to that course's units;
-  // Type picks lessons, unit overviews or the other pages. They work with the typed words, and on their own
-  // too, so a visitor can browse "all lessons in Storage Devices" without typing anything.
-  var filters = { course: "", unit: "", type: "" };
-  var updateFilterButton = function () {};  // replaced when the filters are built
-  var TYPE_CHOICES = [["Lesson", "Lessons"], ["Unit overview", "Unit overviews"], ["Test", "Multiple choice tests"], ["Other", "Courses and other pages"]];
-  var unitSelect = null;
-  var filtersBuilt = false;
+  // ---------- Filters: one row of buttons, one per part of the site ----------
+  // "All" plus Lessons, Tests, each news section and the Blog. Information pages (About us, Contact us and so on)
+  // are still found by name under All, but have no button of their own. When Lessons, Tests or Blog is chosen,
+  // one list appears for narrowing to a unit (or a blog category). Each button shows how many results it has.
 
-  function typeOf(entry) {
-    return entry.type === "Lesson" || entry.type === "Unit overview" || entry.type === "Test" ? entry.type : "Other";
-  }
+  var filters = { area: "all", unit: "" };
+  var FIXED_LABELS = { lessons: "Lessons", tests: "Tests", blog: "Blog" };
+  var AREA_ORDER = ["lessons", "tests"];   // then the news sections, then the blog
+  var areas = [];          // [{ key, label, button, count }]
+  var chipRow = null, unitWrap = null, unitSelect = null, filtersBuilt = false;
 
-  // Fill the Unit list with the units of the chosen course (or of every course), in the order they first appear.
-  function fillUnits() {
-    if (!unitSelect) return;
-    var seen = [];
-    index.forEach(function (e) {
-      if (e.unit && (!filters.course || e.course === filters.course) && seen.indexOf(e.unit) === -1) seen.push(e.unit);
-    });
-    unitSelect.textContent = "";
-    unitSelect.appendChild(new Option("All units", ""));
-    seen.forEach(function (u) { unitSelect.appendChild(new Option(u, u)); });
-    if (seen.indexOf(filters.unit) === -1) filters.unit = "";
-    unitSelect.value = filters.unit;
+  function areaLabel(key) {
+    if (FIXED_LABELS[key]) return FIXED_LABELS[key];
+    for (var i = 0; i < index.length; i++) {
+      if (index[i].href === key + "/index.html") return index[i].title;   // the news section's own name
+    }
+    return key;
   }
 
   function buildFilters() {
     if (filtersBuilt) return;
     filtersBuilt = true;
-    var courses = [];
-    index.forEach(function (e) { if (e.course && courses.indexOf(e.course) === -1) courses.push(e.course); });
-    var wrap = document.createElement("div");
-    wrap.className = "search-filters";
-    wrap.id = "search-filters";
-    // On phones the lists are hidden behind a "Filters" button (the CSS shows the button only on small
-    // screens), so the results keep the room above the keyboard.
-    var filterBtn = document.createElement("button");
-    filterBtn.type = "button";
-    filterBtn.className = "search-filters-toggle";
-    filterBtn.setAttribute("aria-expanded", "false");
-    filterBtn.setAttribute("aria-controls", "search-filters");
-    filterBtn.textContent = "Filters";
-    filterBtn.addEventListener("click", function () {
-      var openNow = wrap.classList.toggle("is-open");
-      filterBtn.setAttribute("aria-expanded", openNow ? "true" : "false");
-      requestAnimationFrame(sizeResults);
+    var keys = [];
+    index.forEach(function (e) { if (e.area !== "pages" && keys.indexOf(e.area) === -1) keys.push(e.area); });
+    keys.sort(function (a, b) {
+      function rank(k) { var i = AREA_ORDER.indexOf(k); return i !== -1 ? i : k === "blog" ? 99 : 50; }
+      return rank(a) - rank(b);
     });
-    var clear = document.createElement("button");
-    clear.type = "button";
-    clear.className = "search-filters-clear";
-    clear.textContent = "Clear filters";
-    clear.hidden = true;
-    updateFilterButton = function () {
-      var n = (filters.course ? 1 : 0) + (filters.unit ? 1 : 0) + (filters.type ? 1 : 0);
-      filterBtn.textContent = n ? "Filters (" + n + " on)" : "Filters";
-      clear.hidden = !n;
-    };
-    function makeSelect(key, label, allText, options) {
-      var field = document.createElement("label");
-      var name = document.createElement("span");
-      var select = document.createElement("select");
-      name.textContent = label;
-      select.appendChild(new Option(allText, ""));
-      options.forEach(function (o) {
-        select.appendChild(typeof o === "string" ? new Option(o, o) : new Option(o[1], o[0]));
+
+    chipRow = document.createElement("div");
+    chipRow.className = "search-chips";
+    chipRow.setAttribute("role", "group");
+    chipRow.setAttribute("aria-label", "Show results from");
+    [{ key: "all", label: "All" }].concat(keys.map(function (k) { return { key: k, label: areaLabel(k) }; }))
+      .forEach(function (area) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-chip";
+        btn.setAttribute("aria-pressed", area.key === filters.area ? "true" : "false");
+        var name = document.createElement("span");
+        name.textContent = area.label;
+        var count = document.createElement("span");
+        count.className = "search-chip-count";
+        btn.appendChild(name);
+        btn.appendChild(count);
+        btn.addEventListener("click", function () {
+          filters.area = area.key;
+          filters.unit = "";
+          areas.forEach(function (a) { a.button.setAttribute("aria-pressed", a.key === area.key ? "true" : "false"); });
+          fillUnits();
+          render();
+          btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        });
+        area.button = btn;
+        area.count = count;
+        areas.push(area);
+        chipRow.appendChild(btn);
       });
-      select.addEventListener("change", function () {
-        filters[key] = select.value;
-        if (key === "course") fillUnits();
-        updateFilterButton();
-        render();
-      });
-      field.appendChild(name);
-      field.appendChild(select);
-      wrap.appendChild(field);
-      return select;
-    }
-    makeSelect("course", "Course", "All courses", courses);
-    unitSelect = makeSelect("unit", "Unit", "All units", []);
-    makeSelect("type", "Type", "All types", TYPE_CHOICES);
-    fillUnits();
-    clear.addEventListener("click", function () {
-      filters.course = filters.unit = filters.type = "";
-      wrap.querySelectorAll("select").forEach(function (sel) { sel.value = ""; });
-      fillUnits();
-      updateFilterButton();
-      render();
-    });
-    wrap.appendChild(clear);
-    statusEl.parentNode.insertBefore(filterBtn, statusEl);
-    statusEl.parentNode.insertBefore(wrap, statusEl);
+
+    unitWrap = document.createElement("label");
+    unitWrap.className = "search-unit";
+    unitWrap.hidden = true;
+    var unitName = document.createElement("span");
+    unitName.className = "visually-hidden";
+    unitName.textContent = "Narrow to";
+    unitSelect = document.createElement("select");
+    unitSelect.addEventListener("change", function () { filters.unit = unitSelect.value; render(); });
+    unitWrap.appendChild(unitName);
+    unitWrap.appendChild(unitSelect);
+
+    statusEl.parentNode.insertBefore(chipRow, statusEl);
+    statusEl.parentNode.insertBefore(unitWrap, statusEl);
   }
 
-  function passesFilters(entry) {
-    return (!filters.course || entry.course === filters.course) &&
-           (!filters.unit || entry.unit === filters.unit) &&
-           (!filters.type || typeOf(entry) === filters.type);
+  // The unit list for the chosen part of the site, grouped by course, in menu order.
+  function fillUnits() {
+    if (!unitSelect) return;
+    var groups = {}, order = [];
+    index.forEach(function (e) {
+      if (e.area !== filters.area || !e.unit) return;
+      var g = e.course || "";
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      if (groups[g].indexOf(e.unit) === -1) groups[g].push(e.unit);
+    });
+    unitSelect.textContent = "";
+    var units = order.reduce(function (n, g) { return n + groups[g].length; }, 0);
+    unitWrap.hidden = filters.area === "all" || units < 2;
+    if (unitWrap.hidden) return;
+    unitSelect.appendChild(new Option(filters.area === "blog" ? "All categories" : "All units", ""));
+    order.forEach(function (g) {
+      var parent = unitSelect;
+      if (g && order.length > 1) { parent = document.createElement("optgroup"); parent.label = g; unitSelect.appendChild(parent); }
+      groups[g].forEach(function (u) { parent.appendChild(new Option(u, u)); });
+    });
+    unitSelect.value = filters.unit;
   }
 
-  // How matching works:
-  //  1. Whole words only, with plurals and a few common pairs matching each other ("cpu" finds processor).
-  //     Every word typed must be found. Where it is found sets the score: title first, then headings, key words, unit
-  //     name, course, summary and finally the lesson text. (A heading is a whole section on the topic, so it
-  //     counts more than the key words list.) A typed phrase found in the title or in
-  //     a heading scores extra, so "operating systems" ranks the lesson of that name first.
-  //  2. If nothing has every word, the typed letters are treated as the start of a word, so a half-typed
-  //     word still finds things ("netw" finds network).
-  //  3. If still nothing, pages with some of the words are listed, the ones with most words first.
+  function inArea(entry) { return filters.area === "all" || entry.area === filters.area; }
+  function passesFilters(entry) { return inArea(entry) && (!filters.unit || entry.unit === filters.unit); }
+
+  // ---------- Matching and ranking ----------
+  //  Whole words, with plurals and a few common pairs matching each other ("cpu" finds processor). Every typed
+  //  word must be found, and the last word may be half typed ("netw" finds network). If nothing matches, each
+  //  word may be a start of a word, then a one-letter typo is corrected from the site's own words, and only then
+  //  are pages with some of the words listed.
   var SYNONYMS = {
     pc: ["computer"], computer: ["pc"], laptop: ["notebook"], notebook: ["laptop"], cpu: ["processor"],
     processor: ["cpu"], ram: ["memory"], memory: ["ram"], ssd: ["solid"], hdd: ["hard"], wifi: ["wireless"],
@@ -195,38 +196,15 @@ function setupSearch(cfg) {
     website: ["web"], db: ["database"], database: ["db"], virus: ["malware"], malware: ["virus"],
     password: ["authentication"], authentication: ["password"], lan: ["network"], wan: ["network"],
     phone: ["mobile", "smartphone"], mobile: ["phone"], smartphone: ["phone"], printer: ["printing"],
-    ict: ["computing"], os: ["operating"]
+    ict: ["computing"], os: ["operating"], ai: ["artificial"], game: ["gaming"], gaming: ["game"],
+    console: ["consoles"], arcade: ["arcades"]
   };
-  // The typed words plus their synonyms, so a result that matches \"cpu\" can open at \"processor\" on the page.
-  function withSynonyms(terms) {
-    var all = terms.slice();
-    terms.forEach(function (t) { (SYNONYMS[t] || []).forEach(function (s) { if (all.indexOf(s) === -1) all.push(s); }); });
-    return all;
-  }
-  // The words to highlight on the page: each typed word, completed to the whole word written on the page
-  // ("netw" becomes "network"). If a typed word is not on the page, its synonym as written there is used.
-  // Only words the visitor typed (or their synonyms) are highlighted, never other words of a heading.
-  function pageWords(entry, terms) {
-    var text = entry.text || "";
-    var out = [];
-    function whole(term) {
-      var m = new RegExp("\\b" + term.replace(/[^a-z0-9]/g, "") + "[a-z0-9]*", "i").exec(text);
-      return m ? m[0] : "";
-    }
-    terms.forEach(function (t) {
-      if (t.length < 2) return;
-      var w = whole(t);
-      if (!w) { var syn = SYNONYMS[t] || []; for (var i = 0; i < syn.length && !w; i++) w = whole(syn[i]); }
-      w = w || t;
-      if (out.indexOf(w) === -1) out.push(w);
-    });
-    return out.slice(0, 4).join(" ");
-  }
-  var FIELD_WEIGHTS = [["title", 10], ["headings", 7], ["keywords", 6], ["unit", 5], ["course", 3], ["summary", 3], ["text", 1]];
+  // Where a word is found, and what it is worth. The title is the page's h1.
+  var W = { title: 12, h2: 8, h3: 6, keywords: 6, unit: 4, summary: 3, course: 2, text: 1 };
 
   function wordsOf(text) {
-    var plain = String(text).toLowerCase();
-    if (plain.normalize) plain = plain.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var plain = String(text || "").toLowerCase();
+    if (plain.normalize) plain = plain.normalize("NFD").replace(/[̀-ͯ]/g, "");
     return plain.match(/[a-z0-9]+/g) || [];
   }
 
@@ -240,86 +218,180 @@ function setupSearch(cfg) {
            (/y$/.test(shorter) && longer === shorter.slice(0, -1) + "ies");
   }
 
-  // The words of each record, split by field (done once per record, the first time it is needed).
-  function fieldsOf(entry) {
-    if (!entry._words) {
-      var words = {};
-      FIELD_WEIGHTS.forEach(function (fw) {
-        var value = entry[fw[0]];
-        words[fw[0]] = wordsOf(Array.isArray(value) ? value.join(" ") : value || "");
-      });
-      entry._words = words;
-      entry._flat = {};
-      entry._flat.title = words.title.join(" ");
-      entry._flat.headings = words.headings.join(" ");
-    }
-    return entry._words;
+  // Split each record into word lists once, when the index loads. Each section remembers its heading words, its
+  // text words, the nearest h2 above it (so an h3 such as "What happened" can be shown with its story) and how
+  // many earlier sections share its heading (so the page can open at the right one of several).
+  var vocabulary = {};
+  function prepare(e) {
+    e._title = wordsOf(e.title);
+    e._keywords = wordsOf(e.keywords);
+    e._unit = wordsOf(e.unit);
+    e._summary = wordsOf(e.summary);
+    e._course = wordsOf(e.course);
+    var seen = {}, parent = "";
+    e._secs = (e.s || []).map(function (sec) {
+      var head = sec[1] || "";
+      if (sec[0] === 2) parent = head;
+      var key = head.toLowerCase();
+      var n = seen[key] || 0;
+      seen[key] = n + 1;
+      var item = { level: sec[0], head: head, text: sec[2] || "", parent: sec[0] === 3 ? parent : "",
+                   n: n, hw: wordsOf(head), tw: wordsOf(sec[2]) };
+      item.hw.concat(item.tw).forEach(function (w) { vocabulary[w] = 1; });
+      return item;
+    });
+    e._title.concat(e._keywords, e._summary).forEach(function (w) { vocabulary[w] = 1; });
   }
 
-  // How well one typed word matches a record: 0 means no match.
-  function termScore(entry, term, allowPrefix) {
-    var fields = fieldsOf(entry);
-    var options = [term].concat(SYNONYMS[term] || []);
+  // How a typed word (with its stand-ins) matches one word on the page: 0 means no match.
+  // options: [{ w: word, f: factor, prefix: true when a half-typed word may match the start of a word }]
+  function matchWord(word, options) {
     var best = 0;
-    FIELD_WEIGHTS.forEach(function (fw) {
-      var words = fields[fw[0]];
-      for (var w = 0; w < words.length; w++) {
-        for (var n = 0; n < options.length; n++) {
-          var weight = n === 0 ? fw[1] : fw[1] * 0.6;       // a synonym counts a little less
-          if (sameWord(words[w], options[n])) {
-            if (weight > best) best = weight;
-          } else if (allowPrefix && options[n].length >= 2 && words[w].indexOf(options[n]) === 0) {
-            if (weight * 0.3 > best) best = weight * 0.3;
-          }
-        }
-        if (best >= fw[1]) break;   // cannot do better inside this field
+    for (var i = 0; i < options.length; i++) {
+      var o = options[i];
+      if (sameWord(word, o.w)) { if (o.f > best) best = o.f; }
+      else if (o.prefix && o.w.length >= 2 && word.lastIndexOf(o.w, 0) === 0) { if (o.f * 0.45 > best) best = o.f * 0.45; }
+    }
+    return best;
+  }
+  function bestIn(words, options) {
+    var best = 0;
+    for (var i = 0; i < words.length && best < 1; i++) { var m = matchWord(words[i], options); if (m > best) best = m; }
+    return best;
+  }
+  function countIn(words, options) {
+    var n = 0;
+    for (var i = 0; i < words.length; i++) if (matchWord(words[i], options)) n++;
+    return n;
+  }
+
+  // Up to two of the site's own words one letter away from a typed word (a typo), for the third pass.
+  function nearWords(term) {
+    if (term.length < 4) return [];
+    var out = [];
+    for (var w in vocabulary) {
+      if (Math.abs(w.length - term.length) > 1 || w === term) continue;
+      if (oneEdit(term, w)) { out.push(w); if (out.length >= 2) break; }
+    }
+    return out;
+  }
+  function oneEdit(a, b) {
+    if (a.length > b.length) { var t = a; a = b; b = t; }
+    var i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (a.length === b.length) {
+        if (a[i + 1] === b[j] && a[i] === b[j + 1]) { i += 2; j += 2; continue; }   // swapped letters
+        i++; j++;
+      } else { j++; }
+    }
+    return edits + (b.length - j) + (a.length - i) <= 1;
+  }
+
+  // The stand-ins for each typed word on a given pass:
+  //  pass 0: the word, its synonyms (worth a little less) and, for the last word only, a half-typed start
+  //  pass 1: every word may be a half-typed start
+  //  pass 2: also one-letter typo corrections
+  var corrections = {};
+  function optionsFor(terms, pass) {
+    return terms.map(function (t, i) {
+      var prefix = pass >= 1 || i === terms.length - 1;
+      var opts = [{ w: t, f: 1, prefix: prefix }];
+      (SYNONYMS[t] || []).forEach(function (s) { opts.push({ w: s, f: 0.6, prefix: false }); });
+      if (pass >= 2) {
+        if (!(t in corrections)) corrections[t] = nearWords(t);
+        corrections[t].forEach(function (s) { opts.push({ w: s, f: 0.5, prefix: false }); });
       }
+      return opts;
     });
-    // A word used often in the lesson text suggests the lesson is about it: a small bonus, so pages that tie
-    // on where the word is found are ordered by how much they say about it.
-    if (best) {
-      var used = 0, text = fields.text;
-      for (var k = 0; k < text.length && used < 20; k++) {
-        for (var m = 0; m < options.length; m++) { if (sameWord(text[k], options[m])) { used++; break; } }
+  }
+
+  // Score one record. Returns null if a typed word is missing (unless some words are enough), otherwise
+  // { score, hits, section } where section is the best place on the page to open.
+  function scoreEntry(e, terms, opts, needAll) {
+    var total = 0, hits = 0;
+    for (var t = 0; t < opts.length; t++) {
+      var o = opts[t];
+      var best = Math.max(W.title * bestIn(e._title, o), W.keywords * bestIn(e._keywords, o),
+                          W.unit * bestIn(e._unit, o), W.summary * bestIn(e._summary, o), W.course * bestIn(e._course, o));
+      var used = 0;
+      for (var s = 0; s < e._secs.length; s++) {
+        var sec = e._secs[s];
+        if (best < W.h2) {
+          var h = bestIn(sec.hw, o);
+          if (h) best = Math.max(best, (sec.level === 2 ? W.h2 : W.h3) * h);
+        }
+        if (used < 12) used += countIn(sec.tw, o);
       }
-      best += Math.min(used, 20) * 0.3;
+      if (!best && used) best = W.text;
+      if (!best) { if (needAll) return null; continue; }
+      hits++;
+      // A word used often suggests the page is about it: a small bonus (at most 3, less than the gap between two
+      // places a word can be found), so pages that tie on where the word is found are ordered by how much they say.
+      total += best + Math.min(used, 12) * 0.25;
+    }
+    if (!hits) return null;
+    var phrase = terms.length > 1 ? terms.join(" ") : "";
+    if (phrase) {
+      if (e._title.join(" ").indexOf(phrase) !== -1) total += 18;
+      else if (e._secs.some(function (sec) { return sec.hw.join(" ").indexOf(phrase) !== -1; })) total += 9;
+    }
+    var titleText = e._title.join(" "), typed = terms.join(" ");
+    if (titleText === typed) total += 20;                          // the page is called exactly what was typed
+    else if (titleText.lastIndexOf(typed + " ", 0) === 0) total += 10;   // the title starts with it
+    return { score: total, hits: hits, section: bestSection(e, opts, phrase) };
+  }
+
+  // The section to open the page at: a heading with the words beats text that mentions them, an h2 beats an h3,
+  // a section with every word beats one with some, and more mentions beat fewer. Null if the words are only in
+  // the title or summary, so the page opens at the top.
+  function bestSection(e, opts, phrase) {
+    var best = null, bestScore = 0;
+    for (var s = 0; s < e._secs.length; s++) {
+      var sec = e._secs[s], score = 0, found = 0;
+      for (var t = 0; t < opts.length; t++) {
+        var h = bestIn(sec.hw, opts[t]);
+        var n = countIn(sec.tw, opts[t]);
+        if (h || n) found++;
+        score += h * (sec.level === 2 ? 12 : sec.level === 3 ? 10 : 0) + Math.min(n, 8);
+      }
+      if (!found) continue;
+      if (found === opts.length) score += 10;
+      if (phrase && (sec.head + " " + sec.text).toLowerCase().indexOf(phrase) !== -1) score += 8;
+      if (score > bestScore) { bestScore = score; best = sec; }
     }
     return best;
   }
 
-  // Extra points when the typed words appear next to each other, in the title or in a heading.
-  function phraseBonus(entry, terms) {
-    if (terms.length < 2) return 0;
-    fieldsOf(entry);
-    var phrase = terms.join(" ");
-    return (entry._flat.title.indexOf(phrase) !== -1 ? 15 : 0) + (entry._flat.headings.indexOf(phrase) !== -1 ? 6 : 0);
-  }
-
-  // The records that match the typed text, best first. "pool" is the list to search (all records by default).
-  // Sets lastMode to "all" (every word found) or "some" (only some words found).
+  // The records that match the typed text, best first. Sets lastMode: "all", "prefix", "typo" or "some".
   var lastMode = "all";
+  var STOP = ["a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "is", "are", "was", "it", "its",
+              "what", "how", "why", "when", "who", "with", "by", "at", "from", "do", "does"];
+  function termsOf(query) {
+    var all = wordsOf(query);
+    var kept = all.filter(function (t) { return STOP.indexOf(t) === -1; });
+    return kept.length ? kept : all;
+  }
   function search(query, pool) {
-    var terms = wordsOf(query);
+    var terms = termsOf(query);
     if (!terms.length) return [];
     pool = pool || index;
-    for (var pass = 0; pass < 3; pass++) {
+    for (var pass = 0; pass < 4; pass++) {
+      var opts = optionsFor(terms, Math.min(pass, 2));
       var results = [];
       pool.forEach(function (entry, position) {
-        var total = 0, hits = 0;
-        for (var i = 0; i < terms.length; i++) {
-          var score = termScore(entry, terms[i], pass >= 1);
-          if (score) { total += score; hits++; }
-          else if (pass < 2) return;
-        }
-        if (!hits) return;
-        total += phraseBonus(entry, terms);
-        if (pass === 2) total += hits * 20;   // most words found comes first
-        results.push({ entry: entry, score: total, position: position });
+        var r = scoreEntry(entry, terms, opts, pass < 3);
+        if (!r) return;
+        if (pass === 3) r.score += r.hits * 25;   // most words found comes first
+        r.entry = entry;
+        r.position = position;
+        results.push(r);
       });
       if (results.length) {
-        lastMode = pass === 2 ? "some" : "all";
+        lastMode = ["all", "prefix", "typo", "some"][pass];
         results.sort(function (a, b) { return b.score - a.score || a.position - b.position; });
-        return results.map(function (r) { return r.entry; });
+        return results;
       }
     }
     return [];
@@ -369,23 +441,24 @@ function setupSearch(cfg) {
     logTimer = setTimeout(function () { sendLog(query, count); }, LOG.waitMs);
   }
 
-  // The phone menu (js/main.js) has its own search box and uses this to look guides up.
-  if (!cfg.inDrawer) window.FixwiseSearch = {
+  // The phone menu (js/main.js) uses this to log its own searches.
+  window.FixwiseSearch = {
     log: logSearch,
-    find: function (query) {
-      return search(query);
-    },
-    total: function () {
-      return index.length;
-    },
+    find: function (query) { return search(query).map(function (r) { return r.entry; }); },
+    total: function () { return index.length; }
   };
 
-  // Put text in an element, wrapping the typed words in <mark> so the visitor sees why a page matched.
-  function highlight(el, text, terms) {
-    var safe = terms.filter(function (t) { return t.length >= 2; })
-      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+  // ---------- Showing the results ----------
+
+  // Put text in an element, wrapping the matched words in <mark> so the visitor sees why a page matched.
+  // Whole words (and their plurals) only, except the half-typed last word, which may be the start of a word.
+  var prefixWord = "";
+  function highlight(el, text, words) {
+    var safe = words.filter(function (t) { return t.length >= 2 && /^[a-z0-9]+$/.test(t); });
     if (!safe.length) { el.textContent = text; return; }
-    var re = new RegExp("(" + safe.map(function (t) { return t + "(?:e?s)?"; }).join("|") + ")", "ig");  // a plural ending is part of the match
+    var re = new RegExp("\\b(" + safe.map(function (t) {
+      return t === prefixWord || prefixWord === "*" ? t + "[a-z0-9]*" : t + "(?:e?s)?\\b";
+    }).join("|") + ")", "ig");
     text.split(re).forEach(function (part, n) {
       if (n % 2) {
         var mark = document.createElement("mark");
@@ -397,162 +470,257 @@ function setupSearch(cfg) {
     });
   }
 
-  // A short piece of text around the first place a typed word is found: the lesson text first (where the page
-  // will open), then the summary.
-  // Returns { text: the snippet, word: the whole word as written on the page, or "" if none was found }.
-  function snippetOf(entry, terms) {
-    var text = entry.text || "";
-    var low = text.toLowerCase();
-    // A heading with a typed word in it comes first (that is where the page opens): the snippet starts at the
-    // heading and shows what follows it. Otherwise the first place a typed word is found in the lesson text,
-    // then in the summary.
-    var heads = entry.headings || [];
-    for (var h = 0; h < heads.length; h++) {
-      var headLow = heads[h].toLowerCase();
-      for (var ht = 0; ht < terms.length; ht++) {
-        if (terms[ht].length >= 2 && headLow.indexOf(terms[ht]) !== -1) {
-          var headAt = low.indexOf(headLow);
-          if (headAt !== -1) {
-            return { text: text.substr(headAt, 90) + (headAt + 90 < text.length ? "\u2026" : ""), word: heads[h] };
-          }
-        }
-      }
-    }
-    var sources = [text, entry.summary || ""];
-    for (var s = 0; s < sources.length; s++) {
-      var lowSource = sources[s].toLowerCase();
-      for (var t = 0; t < terms.length; t++) {
-        var at = terms[t].length >= 2 ? lowSource.indexOf(terms[t]) : -1;
-        if (at !== -1) {
-          // The whole word around the match, as written.
-          var start = at, end = at + terms[t].length;
-          while (start > 0 && /[A-Za-z0-9]/.test(sources[s].charAt(start - 1))) start--;
-          while (end < sources[s].length && /[A-Za-z0-9]/.test(sources[s].charAt(end))) end++;
-          var from = Math.max(0, at - 28);
-          var cut = sources[s].substr(from, 90);
-          return { text: (from > 0 ? "\u2026" : "") + cut + (from + 90 < sources[s].length ? "\u2026" : ""),
-                   word: sources[s].slice(start, end) };
-        }
-      }
-    }
-    var summary = entry.summary || "";
-    return { text: summary.length > 90 ? summary.slice(0, 90) + "\u2026" : summary, word: "" };
+  // The words to highlight: the typed words, their synonyms and any typo corrections.
+  function markWords(terms) {
+    var out = [];
+    terms.forEach(function (t) {
+      [t].concat(SYNONYMS[t] || [], lastMode === "typo" ? corrections[t] || [] : []).forEach(function (w) {
+        if (out.indexOf(w) === -1) out.push(w);
+      });
+    });
+    return out;
+  }
+
+  // The words the page should highlight, as written on the page ("netw" becomes "network").
+  function pageWords(section, entry, words) {
+    var text = section ? section.head + " " + section.text : entry.summary || "";
+    var out = [];
+    words.forEach(function (t) {
+      if (t.length < 2) return;
+      var m = new RegExp("\\b" + t + "[a-z0-9]*", "i").exec(text);
+      if (!m) return;
+      var w = m[0].toLowerCase();
+      // The page highlights a word with or without a plural ending, so "networks" is sent as "network" when the
+      // section uses the singular too (otherwise the singular would not be highlighted).
+      var single = w.replace(/e?s$/, "");
+      if (single !== w && single.length >= 3 && new RegExp("\\b" + single + "\\b", "i").test(text)) w = single;
+      if (out.indexOf(w) === -1) out.push(w);
+    });
+    return out.slice(0, 4).join(" ");
+  }
+
+  // About 150 characters of the section around the first matched word, cut at word boundaries.
+  function snippetOf(entry, section, words) {
+    var text = section ? section.text : "";
+    if (!text) text = entry.summary || "";
+    var low = text.toLowerCase(), at = -1;
+    words.forEach(function (w) {
+      var m = new RegExp("\\b" + w).exec(low);
+      if (m && (at === -1 || m.index < at)) at = m.index;
+    });
+    if (at === -1) at = 0;
+    var from = Math.max(0, at - 50);
+    if (from > 0) { var sp = text.indexOf(" ", from); from = sp !== -1 && sp < at ? sp + 1 : from; }
+    var to = Math.min(text.length, from + 160);
+    if (to < text.length) { var sp2 = text.lastIndexOf(" ", to); if (sp2 > at) to = sp2; }
+    return (from > 0 ? "…" : "") + text.slice(from, to) + (to < text.length ? "…" : "");
+  }
+
+  var TYPE_NAMES = { "Lesson": "Lesson", "Unit overview": "Unit overview", "Test": "Multiple choice test",
+                     "Course": "Course", "News": "News", "Blog": "Blog", "Page": "Page", "Guide": "Guide" };
+
+  function metaOf(entry) {
+    var name = entry.type === "News" ? areaLabel(entry.area) : TYPE_NAMES[entry.type] || entry.type;
+    var parts = [name];
+    if (entry.course && entry.course !== entry.title) parts.push(entry.course);
+    if (entry.unit && entry.unit !== entry.title) parts.push(entry.unit);
+    return parts.join(" › ");
+  }
+
+  // Recent searches (this browser only), shown when the box is empty. Storage can be missing or blocked.
+  var RECENT_KEY = "cl-recent-searches";
+  function recent() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function remember(query) {
+    var q = query.trim().replace(/\s+/g, " ").slice(0, 60);
+    if (q.length < 2 || /@/.test(q) || /\d{5,}/.test(q)) return;
+    var items = recent().filter(function (r) { return r.toLowerCase() !== q.toLowerCase(); });
+    items.unshift(q);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(items.slice(0, 5))); } catch (e) {}
   }
 
   var MAX_SHOWN = 40;
 
+  function updateCounts(counts) {
+    areas.forEach(function (a) {
+      var n = counts ? (a.key === "all" ? counts.all : counts[a.key] || 0) : null;
+      a.count.textContent = n === null ? "" : String(n);
+      a.button.classList.toggle("is-empty", n === 0);
+    });
+  }
+
   function render() {
-    var terms = wordsOf(input.value);
+    var terms = termsOf(input.value);
     list.textContent = "";
     requestAnimationFrame(sizeResults);
 
-    if (indexState === "loading" || indexState === "idle") { statusEl.textContent = "Loading search\u2026"; return; }
+    if (indexState === "loading" || indexState === "idle") { statusEl.textContent = "Loading search…"; return; }
     if (indexState === "failed") { statusEl.textContent = "Search could not be loaded. Please try again later."; return; }
 
-    var filtering = !!(filters.course || filters.unit || filters.type);
-    if (!terms.length && !filtering) {
-      statusEl.textContent = "Type to search " + index.length + " pages, or use the filters to browse by course, unit or type.";
+    // Nothing typed: browse the chosen part of the site, or show recent searches.
+    if (!terms.length) {
+      updateCounts(null);
+      if (filters.area === "all") {
+        statusEl.textContent = "Search " + index.length + " pages: lessons, tests, news and blog articles.";
+        var past = recent();
+        if (past.length) {
+          var li = document.createElement("li");
+          li.className = "search-recent";
+          var label = document.createElement("span");
+          label.textContent = "Recent searches";
+          li.appendChild(label);
+          past.forEach(function (q) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = q;
+            b.addEventListener("click", function () { input.value = q; render(); input.focus(); });
+            li.appendChild(b);
+          });
+          list.appendChild(li);
+        }
+        return;
+      }
+      var browse = index.filter(passesFilters);
+      statusEl.textContent = browse.length + (browse.length === 1 ? " page" : " pages") + ". Type to search them.";
+      browse.slice(0, MAX_SHOWN).forEach(function (entry) { list.appendChild(resultItem({ entry: entry, section: null }, [])); });
       return;
     }
 
-    var allowed = index.filter(passesFilters);
-    var found = terms.length ? search(input.value, allowed) : allowed;
+    // Count every part of the site from one search, so each button shows its number.
+    var all = search(input.value, index);
+    var counts = { all: all.length };
+    all.forEach(function (r) { counts[r.entry.area] = (counts[r.entry.area] || 0) + 1; });
+    updateCounts(counts);
+    var found = all.filter(function (r) { return passesFilters(r.entry); });
 
-    if (terms.length) logSearch(input.value, found.length);
+    logSearch(input.value, found.length);
 
     if (!found.length) {
-      statusEl.textContent = filtering
-        ? "Nothing found. Try a shorter word, or clear the filters."
+      statusEl.textContent = all.length
+        ? "Nothing in this part of the site. Choose All to see " + all.length + (all.length === 1 ? " result." : " results.")
         : "Nothing found. Try a shorter or different word.";
       return;
     }
 
     var shown = found.slice(0, MAX_SHOWN);
-    var count = found.length + (found.length === 1 ? " result" : " results");
-    statusEl.textContent = (terms.length && lastMode === "some" ? "No page has every word. Showing pages with some of them: " : "") +
-      count + (found.length > shown.length ? " (showing the best " + shown.length + ")" : "");
+    var words = markWords(terms);
+    // The last word may still be half typed, and every word may be after a "starts with" match.
+    prefixWord = lastMode === "prefix" || lastMode === "some" ? "*" : terms[terms.length - 1];
+    var note = "";
+    if (lastMode === "some") note = "No page has every word. Showing pages with some of them. ";
+    if (lastMode === "typo") {
+      var fixed = terms.map(function (t) { return (corrections[t] || [])[0] || t; }).join(" ");
+      note = "Showing results for “" + fixed + "”. ";
+    }
+    statusEl.textContent = note + found.length + (found.length === 1 ? " result" : " results") +
+      (found.length > shown.length ? " (showing the best " + shown.length + ")" : "");
 
-    shown.forEach(function (entry) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      var title = document.createElement("strong");
-      var where = document.createElement("small");
-      var snippet = document.createElement("span");
-
-      a.href = root + entry.href;
-      highlight(title, entry.title, terms);
-      where.textContent = [entry.type === "Unit overview" ? "Unit overview" : entry.type === "Lesson" ? "Lesson" : entry.type === "Test" ? "Multiple choice test" : "",
-                           entry.course, entry.unit && entry.unit !== entry.title ? entry.unit : ""]
-        .filter(Boolean).join(" \u203a ");
-      snippet.className = "search-snippet";
-      var found = snippetOf(entry, withSynonyms(terms));
-      var text = found.text;
-      highlight(snippet, text, terms);
-      // Open the lesson at the word: js/main.js reads ?find=, skips the summary and key words at the top of
-      // the page, highlights the word in the lesson text and scrolls to the first one.
-      if (found.word && (entry.type === "Lesson" || entry.type === "Unit overview")) {
-        // Open at the word as it is written on the page (for example 'network' when 'netw' was typed).
-        a.href += "?find=" + encodeURIComponent(pageWords(entry, terms));
-      }
-
-      a.appendChild(title);
-      a.appendChild(document.createElement("br"));
-      a.appendChild(where);
-      if (text) { a.appendChild(snippet); }
-      li.appendChild(a);
-      list.appendChild(li);
-    });
+    shown.forEach(function (r) { list.appendChild(resultItem(r, words)); });
   }
 
-  toggle.addEventListener("click", function () {
-    if (panel.hidden) {
-      open();
-    } else {
-      close(true);
+  // One result: what and where it is, its title, the section it opens at, and the text around the match.
+  function resultItem(r, words) {
+    var entry = r.entry, section = r.section;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    var where = document.createElement("small");
+    var title = document.createElement("strong");
+    a.href = root + entry.href;
+    where.className = "search-meta";
+    where.textContent = metaOf(entry);
+    highlight(title, entry.title, words);
+    a.appendChild(where);
+    a.appendChild(title);
+
+    if (words.length) {
+      if (section && section.head) {
+        var sec = document.createElement("span");
+        sec.className = "search-section";
+        highlight(sec, (section.parent ? section.parent + " › " : "") + section.head, words);
+        a.appendChild(sec);
+      }
+      var snippet = document.createElement("span");
+      snippet.className = "search-snippet";
+      highlight(snippet, snippetOf(entry, section, words), words);
+      a.appendChild(snippet);
+      // Open the page at the section, with the words highlighted (js/main.js reads find, sec, n and parent).
+      if (section && entry.type !== "Test") {
+        var params = "?find=" + encodeURIComponent(pageWords(section, entry, words) || words.join(" "));
+        if (section.head) {
+          params += "&sec=" + encodeURIComponent(section.head);
+          if (section.n) params += "&n=" + section.n;
+          if (section.parent) params += "&parent=" + encodeURIComponent(section.parent);
+        }
+        a.href += params;
+      }
+      a.addEventListener("click", function () { remember(input.value); });
+    } else if (entry.summary) {
+      var summary = document.createElement("span");
+      summary.className = "search-snippet";
+      summary.textContent = entry.summary;
+      a.appendChild(summary);
     }
+    li.appendChild(a);
+    return li;
+  }
+
+  // ---------- Keyboard and clicks ----------
+
+  toggle.addEventListener("click", function () {
+    if (panel.hidden) open(); else close(true);
   });
 
-  input.addEventListener("input", render);
+  var pending = false;
+  input.addEventListener("input", function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; render(); });
+  });
 
   input.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       close(true);
     } else if (event.key === "Enter") {
       var first = list.querySelector("a");
-      if (first) window.location.href = first.href;
+      if (first) { remember(input.value); window.location.href = first.href; }
     } else if (event.key === "ArrowDown") {
-      var link = list.querySelector("a");
-      if (link) {
-        event.preventDefault();
-        link.focus();
-      }
+      var link = list.querySelector("a, button");
+      if (link) { event.preventDefault(); link.focus(); }
     }
   });
 
   // Arrow keys move between results; Up from the first result returns to the search field.
   list.addEventListener("keydown", function (event) {
-    var link = event.target.closest("a");
-    if (!link) return;
-    var items = Array.prototype.slice.call(list.querySelectorAll("a"));
-    var at = items.indexOf(link);
+    var item = event.target.closest("a, button");
+    if (!item) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll("a, button"));
+    var at = items.indexOf(item);
     if (event.key === "ArrowDown" && items[at + 1]) { event.preventDefault(); items[at + 1].focus(); }
     else if (event.key === "ArrowUp") { event.preventDefault(); (items[at - 1] || input).focus(); }
+    else if (event.key === "Escape") { close(true); }
+  });
+
+  // "/" or Ctrl+K (Cmd+K on a Mac) opens search from anywhere on the page.
+  document.addEventListener("keydown", function (event) {
+    var typing = event.target && event.target.closest && event.target.closest("input, textarea, select, [contenteditable='true']");
+    var key = (event.key || "").toLowerCase();
+    if ((key === "/" && !typing && !event.ctrlKey && !event.metaKey) || (key === "k" && (event.ctrlKey || event.metaKey))) {
+      event.preventDefault();
+      if (panel.hidden) open(); else input.focus();
+    }
   });
 
   // Click anywhere outside the header closes the panel.
   document.addEventListener("click", function (event) {
-    if (!panel.hidden && !event.target.closest(cfg.scope)) {
-      close(false);
-    }
+    if (!panel.hidden && !event.target.closest(cfg.scope)) close(false);
   });
 
   // The phone menu button closes an open search panel as it opens the menu. (The menu's own code
   // in main.js runs on the same click; this only closes the search.)
   var menuButton = document.getElementById("menuToggle");
-  if (menuButton && !cfg.inDrawer) {
-    menuButton.addEventListener("click", function () {
-      if (!panel.hidden) close(false);
-    });
+  if (menuButton) {
+    menuButton.addEventListener("click", function () { if (!panel.hidden) close(false); });
   }
 }
 
