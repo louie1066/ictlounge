@@ -392,20 +392,29 @@
   document.body.appendChild(viewer);
 
   var opener = null;
+  var openAttempt = 0;
 
   function open(img) {
     opener = img;
     viewer.classList.toggle("viewer-tall", img.tagName === "A"); // syllabus extracts are tall pages: fit the width and scroll down
     big.src = img.currentSrc || img.src || img.href;
     big.alt = img.alt || img.getAttribute("data-alt") || "";
-    viewer.hidden = false;
-    document.documentElement.classList.add("viewer-open");
-    scroller.scrollLeft = 0;
-    scroller.scrollTop = 0;
-    closeBtn.focus();
+    // Show the viewer only when the picture is decoded, so the zoom and the background fade start together
+    // (otherwise the box can appear first and the picture pops in later). If decoding fails, show it anyway.
+    var attempt = ++openAttempt;
+    var show = function () {
+      if (attempt !== openAttempt || !viewer.hidden) return;
+      viewer.hidden = false;
+      document.documentElement.classList.add("viewer-open");
+      scroller.scrollLeft = 0;
+      scroller.scrollTop = 0;
+      closeBtn.focus();
+    };
+    if (big.decode) big.decode().then(show, show); else show();
   }
 
   function close() {
+    openAttempt++; // cancels a picture that is still decoding
     if (viewer.hidden) return;
     viewer.hidden = true;
     document.documentElement.classList.remove("viewer-open");
