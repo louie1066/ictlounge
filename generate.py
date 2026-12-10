@@ -1204,14 +1204,34 @@ def load_tests(lessons):
     return tests
 
 
-def test_options(q):
-    """The answers for one question, in display order, and the index of the correct one. Four-option answers
-    are shuffled with a fixed seed (the question text), so the order is the same on every build."""
+def answer_slots(sizes, seed):
+    """The position (0 = A) of the correct answer for each question in a set. Positions are chosen so that
+    each letter is used about equally often and no letter appears three times in a row. Same seed, same result."""
+    rng = random.Random(seed)
+    used = [0, 0, 0, 0]
+    slots = []
+    for size in sizes:
+        recent = slots[-2:]
+        choices = [k for k in range(size) if not (len(recent) == 2 and recent == [k, k])]
+        rng.shuffle(choices)
+        pick = min(choices, key=lambda k: used[k])
+        used[pick] += 1
+        slots.append(pick)
+    return slots
+
+
+def test_options(q, slot):
+    """The answers for one question in display order, with the correct one at position slot (see answer_slots).
+    The wrong answers keep a fixed order, shuffled by the question text, so the order is the same on every build."""
     if "tf" in q:
-        return ["True", "False"], (0 if q["tf"] else 1)
-    options = [q["correct"]] + list(q["wrong"])
-    random.Random(hashlib.sha256(q["q"].encode("utf-8")).hexdigest()).shuffle(options)
-    return options, options.index(q["correct"])
+        correct, wrong = ("True", ["False"]) if q["tf"] else ("False", ["True"])
+    else:
+        correct = q["correct"]
+        wrong = list(q["wrong"])
+        random.Random(hashlib.sha256(q["q"].encode("utf-8")).hexdigest()).shuffle(wrong)
+    options = wrong[:]
+    options.insert(slot, correct)
+    return options, slot
 
 
 def test_body(test):
@@ -1227,8 +1247,10 @@ def test_body(test):
         key = []
         cards = []
         total = len(qs)
+        slots = answer_slots([2 if "tf" in q else 4 for q in qs],
+                             hashlib.sha256((json.dumps(qs, sort_keys=True) + str(set_no)).encode("utf-8")).hexdigest())
         for n, q in enumerate(qs, 1):
-            options, answer = test_options(q)
+            options, answer = test_options(q, slots[n - 1])
             lesson = test["lessons"][q["lesson"]]
             key.append({"a": answer, "text": options[answer], "explain": q["explain"],
                         "lesson": lesson["title"], "href": f'{lesson["id"]}.html'})
