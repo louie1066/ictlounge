@@ -1280,7 +1280,8 @@ def test_body(test):
     data = base64.b64encode(json.dumps(keys, ensure_ascii=False).encode("utf-8")).decode("ascii")
     total = len(sets[0])
     # Link to the other question set, shown under the result. Its text is set by js/quiz.js after marking.
-    new_link = ('<p class="quiz-other-set"><a href="#quiz" class="quiz-new">Try Question set 2</a></p>'
+    # The other question set is a button beside "Try the test again". Hidden until the test is marked (js/quiz.js).
+    new_link = ('<button type="button" class="quiz-button quiz-new" hidden>Try Question set 2</button>'
                 if len(sets) > 1 else "")
     new_text = (' or switch between <strong>Question set 1</strong> and <strong>Question set 2</strong> above the questions'
                 if len(sets) > 1 else "")
@@ -1306,8 +1307,7 @@ def test_body(test):
         '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
         '<div class="progress-bar" style="width:0%">0%</div></div>\n'
         '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
-        '<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button></div>\n'
-        f'{new_link}\n'
+        f'<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>{new_link}</div>\n'
         '</section>\n'
         f'<script type="application/json" id="quiz-key">"{data}"</script>'
     )

@@ -153,7 +153,7 @@
     submit.hidden = true;
     result.hidden = false;
     // The link at the bottom of the score card goes to the other question set.
-    if (newBtn) newBtn.textContent = "Try Question set " + (current === 0 ? 2 : 1);
+    if (newBtn) { newBtn.textContent = "Try Question set " + (current === 0 ? 2 : 1); newBtn.hidden = false; }
     // Go to the score card. The Review link (shown only if something was wrong) jumps to the first wrong question.
     result.scrollIntoView({ behavior: motion, block: "start" });
     result.focus({ preventScroll: true });
@@ -188,6 +188,7 @@
     if (typeof setNo === "number") useSet(setNo);
     submit.hidden = false;
     result.hidden = true;
+    if (newBtn) newBtn.hidden = true;
     status.textContent = "";
     var top = sets.length > 1 ? sets[current] : questions[0];
     top.scrollIntoView({ behavior: motion, block: "start" });
