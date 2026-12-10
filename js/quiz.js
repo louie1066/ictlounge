@@ -3,7 +3,9 @@
    one entry per question with the correct option, its text, an explanation and the lesson to revise).
    1. Submit: if any question is unanswered, say how many and ask for a second press.
    2. Marking: each question gets a green or red box with the correct answer, the reason and a lesson link.
-   3. Result card: score, percentage bar and a message, then "Try the test again" clears everything. */
+   3. Result card: score, percentage bar and a message, then "Try the test again" clears everything.
+   4. A unit can have two question sets (.quiz-set). The key is then a list of two lists, and "New questions"
+      clears the test and shows the other set. */
 (function () {
   "use strict";
   var form = document.getElementById("quiz");
@@ -22,7 +24,17 @@
     return;
   }
 
-  var questions = Array.prototype.slice.call(form.querySelectorAll(".quiz-q"));
+  // Older pages had one list of questions; now the key is a list of sets.
+  if (key.length && !Array.isArray(key[0])) key = [key];
+  var sets = Array.prototype.slice.call(form.querySelectorAll(".quiz-set"));
+  var current = 0;
+  var questions = [];
+  function useSet(n) {
+    current = n;
+    sets.forEach(function (el, i) { el.hidden = i !== n; });
+    questions = Array.prototype.slice.call((sets[n] || form).querySelectorAll(".quiz-q"));
+  }
+  useSet(0);
   var status = form.querySelector(".quiz-status");
   var submit = form.querySelector(".quiz-submit");
   var warned = false;
@@ -65,7 +77,7 @@
   function mark() {
     var score = 0;
     questions.forEach(function (fs) {
-      var k = key[Number(fs.getAttribute("data-q"))];
+      var k = key[current][Number(fs.getAttribute("data-q"))];
       var pick = chosen(fs);
       var right = pick === k.a;
       if (right) score++;
@@ -117,10 +129,11 @@
     result.focus({ preventScroll: true });
   }
 
-  result.querySelector(".quiz-retry").addEventListener("click", function () {
+  // Clear every mark and answer. With a set number, switch to that set first.
+  function reset(setNo) {
     form.reset();
     warned = false;
-    questions.forEach(function (fs) {
+    form.querySelectorAll(".quiz-q").forEach(function (fs) {
       fs.classList.remove("is-correct", "is-wrong", "is-unanswered");
       fs.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
       fs.querySelectorAll(".quiz-option").forEach(function (l) { l.classList.remove("is-answer", "is-picked-wrong"); });
@@ -128,11 +141,17 @@
       box.hidden = true;
       box.innerHTML = "";
     });
+    if (typeof setNo === "number") useSet(setNo);
     submit.hidden = false;
     result.hidden = true;
     status.textContent = "";
-    questions[0].scrollIntoView({ behavior: motion, block: "start" });
+    var top = sets.length > 1 ? sets[current] : questions[0];
+    top.scrollIntoView({ behavior: motion, block: "start" });
     var first = questions[0].querySelector("input");
     if (first) first.focus({ preventScroll: true });
-  });
+  }
+
+  result.querySelector(".quiz-retry").addEventListener("click", function () { reset(); });
+  var newBtn = result.querySelector(".quiz-new");
+  if (newBtn) newBtn.addEventListener("click", function () { reset((current + 1) % sets.length); });
 })();

@@ -1163,22 +1163,30 @@ def load_tests(lessons):
         if not unit_lessons:
             sys.exit(f"Build stopped. {path.name}: no lessons in unit {unit}")
         ids = {i["id"]: i for i in unit_lessons}
-        questions = data["questions"]
+        sets = [data["questions"]] + ([data["questions_b"]] if data.get("questions_b") else [])
+        questions = sets[0]
         problems = []
-        if not 1 <= len(questions) <= TEST_MAX:
-            problems.append(f"needs 1 to {TEST_MAX} questions, has {len(questions)}")
-        for n, q in enumerate(questions, 1):
-            if not q.get("q") or not q.get("explain"):
-                problems.append(f"question {n}: needs q and explain")
-            if "tf" in q:
-                if not isinstance(q["tf"], bool):
-                    problems.append(f"question {n}: tf must be true or false")
-            elif not q.get("correct") or len(q.get("wrong", [])) != 3:
-                problems.append(f"question {n}: needs correct and three wrong answers (or tf)")
-            elif q["correct"] in q["wrong"] or len(set(q["wrong"])) != 3:
-                problems.append(f"question {n}: answers must all be different")
-            if q.get("lesson") not in ids:
-                problems.append(f"question {n}: lesson '{q.get('lesson')}' is not a lesson in {unit}")
+        seen = set()
+        for set_no, qs in enumerate(sets):
+            name = "" if len(sets) == 1 else f"set {'AB'[set_no]} "
+            if not 1 <= len(qs) <= TEST_MAX:
+                problems.append(f"{name}needs 1 to {TEST_MAX} questions, has {len(qs)}")
+            for n, q in enumerate(qs, 1):
+                where = f"{name}question {n}"
+                if not q.get("q") or not q.get("explain"):
+                    problems.append(f"{where}: needs q and explain")
+                if q.get("q") in seen:
+                    problems.append(f"{where}: the same question appears twice")
+                seen.add(q.get("q"))
+                if "tf" in q:
+                    if not isinstance(q["tf"], bool):
+                        problems.append(f"{where}: tf must be true or false")
+                elif not q.get("correct") or len(q.get("wrong", [])) != 3:
+                    problems.append(f"{where}: needs correct and three wrong answers (or tf)")
+                elif q["correct"] in q["wrong"] or len(set(q["wrong"])) != 3:
+                    problems.append(f"{where}: answers must all be different")
+                if q.get("lesson") not in ids:
+                    problems.append(f"{where}: lesson '{q.get('lesson')}' is not a lesson in {unit}")
         if problems:
             sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
         first = unit_lessons[0]
@@ -1191,7 +1199,7 @@ def load_tests(lessons):
             "short": f"{len(questions)} questions on the lessons in this unit. Choose one answer for each, then press Submit to see your score.",
             "summary": (f"A {len(questions)}-question multiple choice test on {first['unit_title']} for {first['course']}, "
                         "with your score and feedback on every answer."),
-            "questions": questions, "lessons": ids,
+            "questions": questions, "sets": sets, "lessons": ids,
         })
     return tests
 
@@ -1208,38 +1216,55 @@ def test_options(q):
 
 def test_body(test):
     """The question cards, the Submit button and the (hidden until marked) results card for a test page.
-    The answer key and feedback sit in a base64 JSON block that js/quiz.js reads."""
-    key = []
-    cards = []
-    total = len(test["questions"])
-    for n, q in enumerate(test["questions"], 1):
-        options, answer = test_options(q)
-        lesson = test["lessons"][q["lesson"]]
-        key.append({"a": answer, "text": options[answer], "explain": q["explain"],
-                    "lesson": lesson["title"], "href": f'{lesson["id"]}.html'})
-        kind = "True or false" if "tf" in q else "Choose one answer"
-        opts = "".join(
-            f'<li><label class="quiz-option"><input type="radio" name="q{n}" value="{k}">'
-            f'<span class="quiz-letter" aria-hidden="true">{"AB"[k] if "tf" in q else "ABCD"[k]}</span>'
-            f'<span class="quiz-text">{esc(text)}</span></label></li>'
-            for k, text in enumerate(options))
-        cards.append(
-            f'<fieldset class="quiz-q" id="q{n}" data-q="{n - 1}">'
-            f'<legend><span class="quiz-num">Question {n} of {total}</span>'
-            f'<span class="quiz-ask">{esc(q["q"])}</span></legend>'
-            f'<p class="quiz-kind">{kind}</p><ul class="quiz-options">{opts}</ul>'
-            f'<div class="quiz-feedback" hidden></div></fieldset>')
-    data = base64.b64encode(json.dumps(key, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    A unit can have two sets of questions (questions and questions_b in its JSON file). Both are on the page;
+    the second is hidden until the visitor presses "New questions" on the result card.
+    The answer key and feedback sit in a base64 JSON block (one list per set) that js/quiz.js reads."""
+    sets = test["sets"]
+    keys = []
+    groups = []
+    for set_no, qs in enumerate(sets):
+        prefix = "q" if set_no == 0 else "b"
+        key = []
+        cards = []
+        total = len(qs)
+        for n, q in enumerate(qs, 1):
+            options, answer = test_options(q)
+            lesson = test["lessons"][q["lesson"]]
+            key.append({"a": answer, "text": options[answer], "explain": q["explain"],
+                        "lesson": lesson["title"], "href": f'{lesson["id"]}.html'})
+            kind = "True or false" if "tf" in q else "Choose one answer"
+            opts = "".join(
+                f'<li><label class="quiz-option"><input type="radio" name="{prefix}{n}" value="{k}">'
+                f'<span class="quiz-letter" aria-hidden="true">{"AB"[k] if "tf" in q else "ABCD"[k]}</span>'
+                f'<span class="quiz-text">{esc(text)}</span></label></li>'
+                for k, text in enumerate(options))
+            cards.append(
+                f'<fieldset class="quiz-q" id="{prefix}{n}" data-q="{n - 1}">'
+                f'<legend><span class="quiz-num">Question {n} of {total}</span>'
+                f'<span class="quiz-ask">{esc(q["q"])}</span></legend>'
+                f'<p class="quiz-kind">{kind}</p><ul class="quiz-options">{opts}</ul>'
+                f'<div class="quiz-feedback" hidden></div></fieldset>')
+        keys.append(key)
+        label = (f'<p class="quiz-set-label">Question set {set_no + 1} of {len(sets)}</p>\n'
+                 if len(sets) > 1 else "")
+        hidden = " hidden" if set_no else ""
+        groups.append(f'<div class="quiz-set" data-set="{set_no}"{hidden}>\n{label}' + "\n".join(cards) + '\n</div>')
+    data = base64.b64encode(json.dumps(keys, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    total = len(sets[0])
+    new_button = ('<button type="button" class="quiz-button quiz-new">New questions</button>'
+                  if len(sets) > 1 else "")
+    new_text = (' or press <strong>New questions</strong> for a different set of questions on the same unit'
+                if len(sets) > 1 else "")
     return (
         '<section class="lesson-card quiz-intro">\n<h2>How the test works</h2>\n'
         f'<p>There are {total} questions, taken from the lessons in this unit. Most have four possible answers and '
         'some are True or False. Only one answer is correct for each question.</p>\n'
         '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, '
-        'the correct answer for every question and the lesson to revise. You can then try the test again.</p>\n'
+        f'the correct answer for every question and the lesson to revise. You can then try the test again{new_text}.</p>\n'
         '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n'
         '</section>\n'
-        f'<form class="quiz" id="quiz" novalidate data-total="{total}">\n'
-        '<section class="lesson-card quiz-card">\n' + "\n".join(cards) + '\n'
+        '<form class="quiz" id="quiz" novalidate>\n'
+        '<section class="lesson-card quiz-card">\n' + "\n".join(groups) + '\n'
         '<div class="quiz-actions"><p class="quiz-status" role="status" aria-live="polite"></p>'
         '<button type="submit" class="quiz-button quiz-submit">Submit answers</button></div>\n'
         '</section>\n</form>\n'
@@ -1248,10 +1273,16 @@ def test_body(test):
         '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
         '<div class="progress-bar" style="width:0%">0%</div></div>\n'
         '<p class="quiz-message"></p>\n<p class="quiz-review">Scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
-        '<button type="button" class="quiz-button quiz-retry">Try the test again</button>\n'
+        '<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>'
+        f'{new_button}</div>\n'
         '</section>\n'
         f'<script type="application/json" id="quiz-key">"{data}"</script>'
     )
+
+
+def li_open(item):
+    """Opening <li> for a lesson in a menu list. A test gets class "is-test", which styles.css shows as a light green row."""
+    return '<li class="is-test">' if item.get("is_test") else "<li>"
 
 
 def nav_label(item, word):
@@ -1430,7 +1461,7 @@ def unit_page(key, topic, lessons, preview):
     unit_all = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and not i.get("hidden")]
     def place(i):
         return next((n for n, x in enumerate(unit_all, 1) if x["id"] == i["id"]), 0)
-    link_items = [f'<li><a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
+    link_items = [f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html"><span class="unit-num" aria-hidden="true">{place(i)}</span>'
                   f'<span class="unit-title">{esc(i["title"])}</span></a></li>' for i in built]
     # Layout: text | unit picture | lessons box. On desktop the picture sits to the right of the text; on phones it
     # fills the width under the text (see the unit overview block in styles.css). The drawn overview picture and its
@@ -1506,7 +1537,7 @@ def unit_card(key, topic, lessons, preview):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
         return f'<div class="card card-static" id="{unit}">{head}</div>'
-    links = "".join(f'<li><a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
+    links = "".join(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
     if unit_has_overview(unit):
         links = f'<li><a href="{unit}.html">Unit overview</a></li>' + links
     return (
@@ -1705,7 +1736,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                 unit_href = f"{key}/{unit}.html" if has_overview else f"{key}/index.html#{unit}"
                 # The unit title already links to the unit overview page, so no separate link is listed.
                 lesson_items = "".join(
-                    f'<li><a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
+                    f'{li_open(item)}<a href="lessons/{esc(item["id"])}.html">{esc(item["title"])}</a></li>'
                     for item in lessons
                     if item["course_key"] == key and item["unit"] == unit and lesson_link(item, preview)
                 )
@@ -2018,9 +2049,9 @@ def lesson_content(lesson, lessons, preview=False):
         place_no += 1
         num = f'<span class="unit-num" aria-hidden="true">{place_no}</span><span class="unit-title">{esc(item["title"])}</span>'
         if item["id"] == lesson["id"]:
-            unit_items.append(f'<li><span class="unit-current" aria-current="page">{num}</span></li>')
+            unit_items.append(f'{li_open(item)}<span class="unit-current" aria-current="page">{num}</span></li>')
         elif item["migrated"] and (preview or item.get("status") == "published"):
-            unit_items.append(f'<li><a href="{esc(item["id"])}.html">{num}</a></li>')
+            unit_items.append(f'{li_open(item)}<a href="{esc(item["id"])}.html">{num}</a></li>')
         else:
             unit_items.append(f'<li><span class="unit-todo">{num}</span></li>')
     current_at = next((k for k, text in enumerate(unit_items) if "unit-current" in text), None)

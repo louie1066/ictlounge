@@ -251,5 +251,257 @@
       "explain": "A tape drive can cost £3,500 or more, which makes magnetic tape the most expensive option to set up.",
       "lesson": "comparison-of-storage-media"
     }
+  ],
+  "questions_b": [
+    {
+      "q": "What does 'writing' data to a storage medium mean?",
+      "correct": "Saving data onto the medium",
+      "wrong": [
+        "Opening a saved file to read it",
+        "Deleting files that are not needed",
+        "Checking a file for viruses"
+      ],
+      "explain": "Writing data means storing (saving) it. Reading data means getting it back (opening it).",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "tf": true,
+      "q": "Recovering files means replacing a lost or damaged original with one of the backup copies.",
+      "explain": "A backup is a copy of your files. If the original is lost or damaged, you recover it by using the backup.",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "q": "What is another name for serial access?",
+      "correct": "Sequential access",
+      "wrong": [
+        "Random access",
+        "Direct access",
+        "Instant access"
+      ],
+      "explain": "Serial access is also called sequential access. Direct access is also called random access.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "q": "How does direct access find a piece of data?",
+      "correct": "It works out where the data is and goes straight to it",
+      "wrong": [
+        "It starts at the beginning and checks each bit in turn",
+        "It copies the whole medium into RAM and then searches",
+        "It reads the data in the order it was first saved"
+      ],
+      "explain": "With direct access the computer calculates exactly where the data is stored and goes straight to it, skipping the rest.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "q": "Which is a disadvantage of direct access compared with serial access?",
+      "correct": "Important data could be missed or skipped",
+      "wrong": [
+        "It is a very slow way to find any data",
+        "It can only be used on magnetic tape",
+        "Data must always be read from the start"
+      ],
+      "explain": "Direct access is fast, but data could be missed. Serial access is slow, but no data is missed.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "q": "Roughly how much text can 1 megabyte (MB) hold?",
+      "correct": "About 500 pages",
+      "wrong": [
+        "About 200 words",
+        "About 500,000 pages",
+        "About 5 pages"
+      ],
+      "explain": "1 MB holds about 500 pages of text. A kilobyte holds about 200 words; a gigabyte about 500,000 pages.",
+      "lesson": "introduction-to-storage-medium"
+    },
+    {
+      "q": "How much storage does one character typed on a keyboard usually take up?",
+      "correct": "1 byte",
+      "wrong": [
+        "1 bit",
+        "1 kilobyte",
+        "4 bits"
+      ],
+      "explain": "A character is stored as 8 bits, which is 1 byte. For example, the letter C is 01000011.",
+      "lesson": "introduction-to-storage-medium"
+    },
+    {
+      "tf": false,
+      "q": "Solid-state media store data using moving parts such as spinning disks.",
+      "explain": "Solid-state media have no moving parts. They store data in electrical circuits (transistors).",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Why is magnetic tape no use for real-time applications such as alarm systems?",
+      "correct": "Its serial access is far too slow",
+      "wrong": [
+        "It cannot store enough data",
+        "It is too easily damaged by use",
+        "It can only be written to once"
+      ],
+      "explain": "Real-time systems need data to be read and updated quickly. Tape uses slow serial access. It is robust and holds lots of data.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "Which is a disadvantage of a fixed hard disk drive?",
+      "correct": "It can crash if it is not shut down properly",
+      "wrong": [
+        "It has a small capacity compared with CDs",
+        "It has slow read and write times for files",
+        "Files saved on it are hard to update or delete"
+      ],
+      "explain": "A disk crash can happen if the computer is not shut down properly. Fixed hard disks are fast, have huge capacities and are easy to update.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "Why are portable hard disk drives useful for taking backups off-site?",
+      "correct": "They are portable and have a casing that protects them",
+      "wrong": [
+        "They use serial access, so no data is ever missed",
+        "They are too large to be lost or stolen",
+        "They never get damaged, even if they are dropped"
+      ],
+      "explain": "Portable hard disks connect by USB and have a protective casing, so backups can be moved off-site. They can still be damaged if dropped.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "Which is an advantage of magnetic tape compared with a hard disk drive?",
+      "correct": "It costs less for the same capacity",
+      "wrong": [
+        "It gives much faster access to data",
+        "It is better for real-time systems",
+        "It reads data using direct access"
+      ],
+      "explain": "Tape is less expensive than a hard disk of the same capacity and is very robust, but it is slow and uses serial access.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "Why can't you add your own songs to a music CD-ROM that you bought?",
+      "correct": "It is read only, so nothing can be changed",
+      "wrong": [
+        "It only plays in a Blu-ray drive at home",
+        "It must be recorded with a blue laser",
+        "It uses serial access, like magnetic tape"
+      ],
+      "explain": "ROM means read only memory. The pre-loaded tracks can be played but nothing can be added or changed.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "Which is a disadvantage of CD-R and DVD-R discs?",
+      "correct": "If burning fails, the disc is wasted",
+      "wrong": [
+        "Data on them is easily deleted by accident",
+        "They cost more than RW discs to buy",
+        "They wear out after 1000 recordings"
+      ],
+      "explain": "An -R disc can be recorded once only, so an error during burning means it must be thrown away. RW discs cost more.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "A security system records CCTV footage and records over it again and again. Which disc is the best choice?",
+      "correct": "DVD-RW",
+      "wrong": [
+        "DVD-ROM",
+        "DVD-R",
+        "CD-ROM"
+      ],
+      "explain": "RW discs can be recorded over up to 1000 times, so DVD-RWs are used to record CCTV footage.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "Why are modern video games often sold on Blu-ray discs?",
+      "correct": "Their graphics and sound need lots of storage",
+      "wrong": [
+        "Blu-ray is the cheapest kind of optical disc",
+        "Blu-ray drives cost less than DVD drives",
+        "Blu-ray discs use slow serial access"
+      ],
+      "explain": "High-resolution graphics and high-quality sound need a lot of storage, and Blu-ray discs hold 25 GB to 100 GB.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "tf": false,
+      "q": "A dual-layer DVD holds less data than a regular single-layer DVD.",
+      "explain": "A dual-layer DVD has two recordable layers, so it holds about 8.5 GB compared with 4.7 GB.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "Which is an advantage of a solid-state drive (SSD) compared with a magnetic hard disk?",
+      "correct": "It runs silently and lasts longer",
+      "wrong": [
+        "It is cheaper for the same capacity",
+        "It usually holds much more data",
+        "It is more portable than a portable hard disk"
+      ],
+      "explain": "SSDs have no moving parts, so they run silently and last longer. They cost more and usually hold less.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Why are memory sticks good for moving files between computers?",
+      "correct": "They are small and fit almost any USB port",
+      "wrong": [
+        "Most have a write-protect switch on the side",
+        "They cost less per GB than magnetic hard disks",
+        "They use serial access, so no data is missed"
+      ],
+      "explain": "Memory sticks are small, robust and work with almost any computer that has a USB port. Most have no write-protect switch.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Which is the most common type of memory card?",
+      "correct": "SD card",
+      "wrong": [
+        "xD picture card",
+        "CFast card",
+        "Smart card"
+      ],
+      "explain": "Secure Digital (SD) cards are the most common memory cards. xD cards are obsolete, and CFast cards are used in professional cameras.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "tf": true,
+      "q": "A micro SD card is a smaller version of an SD card and can be used in an SD slot with an adapter.",
+      "explain": "Micro SD cards are the same as SD cards apart from their size, and are often sold with an adapter.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Why might you need to buy an extra device to use an SD card with a desktop PC?",
+      "correct": "Desktops rarely have built-in card readers",
+      "wrong": [
+        "SD cards can only be used in cameras",
+        "SD cards need a Blu-ray drive to be read",
+        "Desktops cannot read any solid-state media"
+      ],
+      "explain": "Desktop PCs don't usually come with built-in memory card readers, so an SD card reader has to be bought.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Which of these has the highest storage capacity?",
+      "correct": "Portable hard disk",
+      "wrong": [
+        "DVD-R",
+        "CD-RW",
+        "xD picture card"
+      ],
+      "explain": "Hard disks are in the high capacity group (8 TB to 40 TB). DVDs are medium; CDs and xD cards are low.",
+      "lesson": "comparison-of-storage-media"
+    },
+    {
+      "q": "Which of these is the cheapest to buy?",
+      "correct": "A pack of 25 CD-Rs",
+      "wrong": [
+        "A magnetic tape drive",
+        "An xD picture card",
+        "A pack of Blu-ray discs"
+      ],
+      "explain": "Packs of CDs cost about £4 to £20. Blu-ray discs cost more, xD cards are expensive, and a tape drive costs £3,500 or more.",
+      "lesson": "comparison-of-storage-media"
+    },
+    {
+      "tf": true,
+      "q": "A memory stick has a faster data access speed than a CD-ROM.",
+      "explain": "Memory sticks are in the fast access group. CDs are medium, and magnetic tape is the slowest.",
+      "lesson": "comparison-of-storage-media"
+    }
   ]
 }
