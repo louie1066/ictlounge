@@ -251,5 +251,257 @@
       "explain": "Body parts are always with you and cannot be forgotten, which makes them harder to misuse than written passwords.",
       "lesson": "protection-of-data"
     }
+  ],
+  "questions_b": [
+    {
+      "q": "Which action helps to prevent electrocution in an ICT room?",
+      "correct": "Keeping drinks away from computers",
+      "wrong": [
+        "Putting trailing wires in cable covers",
+        "Keeping the air vents on laptops clear",
+        "Placing screens away from desk edges"
+      ],
+      "explain": "Spilt drinks can cause electrocution. Cable covers stop tripping, clear vents prevent fires and safe positioning stops falls.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "Why should the air vents on a laptop be kept uncovered?",
+      "correct": "So it does not overheat and start a fire",
+      "wrong": [
+        "So drinks cannot be spilt inside it",
+        "So nobody trips over its power cable",
+        "So it cannot fall off the edge of the desk"
+      ],
+      "explain": "Covered vents can make a device overheat and start a fire. Clear vents let the air circulate.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "Which of these helps stop heavy equipment falling on people?",
+      "correct": "A strong desk, with equipment away from the edge",
+      "wrong": [
+        "A CO2 fire extinguisher kept close to the desk",
+        "Cable covers over every trailing wire",
+        "Unplugging devices when they are not in use"
+      ],
+      "explain": "Heavy equipment should sit on strong desks with plenty of space, positioned well away from the edges.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "tf": true,
+      "q": "Using wireless technology can reduce the risk of people tripping over cables.",
+      "explain": "Wi-Fi and other wireless devices need fewer cables, so there are fewer trailing wires to trip over.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "What is personal data?",
+      "correct": "Information that could identify a living person",
+      "wrong": [
+        "Any data that is stored on a school computer",
+        "Information about a company and its products",
+        "Any data that has been encrypted with a key"
+      ],
+      "explain": "Personal data is any information about a living person that could be used to identify them, such as a name or address.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "A company sends its customers' data to a country with no data protection law. Which principle does this break?",
+      "correct": "Data must not go to countries without such laws",
+      "wrong": [
+        "Data must be accurate and kept up to date",
+        "Data must not be kept longer than necessary",
+        "Data must be adequate, relevant and not excessive"
+      ],
+      "explain": "The eighth principle says data must not be transferred to countries that have no data protection act, where it could be misused.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "Which Data Protection Act principle requires passwords, encryption and backups?",
+      "correct": "Data must be kept secure",
+      "wrong": [
+        "Data must be collected lawfully",
+        "Data must be accurate and up to date",
+        "Data must not be excessive"
+      ],
+      "explain": "Data must be kept secure against theft, unauthorised access and accidental loss, for example with passwords, encryption and backups.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "Why is a Data Protection Act needed?",
+      "correct": "To stop personal data being misused",
+      "wrong": [
+        "To make websites load more quickly",
+        "To stop viruses spreading on networks",
+        "To let companies sell personal data"
+      ],
+      "explain": "The Act sets out clear rules so that personal data is not viewed, changed, stolen or sold without permission.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "tf": true,
+      "q": "Under the Data Protection Act, you have the right to have incorrect data about you changed or deleted.",
+      "explain": "Data must be used in line with your rights, which include seeing your data and having incorrect data changed or deleted.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "What is identity theft?",
+      "correct": "Someone uses your details to pretend to be you",
+      "wrong": [
+        "Someone deletes your files without permission",
+        "Someone sends you unwanted adverts by email",
+        "Someone blocks you on a social media site"
+      ],
+      "explain": "Identity theft is where someone steals your personal information and pretends to be you, for example to commit fraud.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "Why should you never reply to an email from someone you do not know?",
+      "correct": "A reply shows the sender your address is real",
+      "wrong": [
+        "Replying deletes the email from your inbox",
+        "Replying uses up all your storage space",
+        "Replying blocks the sender automatically"
+      ],
+      "explain": "Emails from strangers may contain viruses or scams, and replying shows the sender that your email address is real.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "Which of these is a safe way to use social media?",
+      "correct": "Setting privacy controls on your posts",
+      "wrong": [
+        "Accepting friend requests from anyone",
+        "Posting your phone number on your profile",
+        "Meeting your online friends face to face"
+      ],
+      "explain": "Privacy controls reduce the number of people who can read your posts. Only accept friend requests from people you know.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "tf": true,
+      "q": "Using a search engine with filters helps stop inappropriate content from appearing.",
+      "explain": "Search engines with filters can filter out inappropriate content, which makes searching safer.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "What is vishing?",
+      "correct": "Phishing carried out through phone calls",
+      "wrong": [
+        "Phishing carried out through text messages",
+        "A fake website that copies a real bank",
+        "A virus disguised as a useful program"
+      ],
+      "explain": "Vishing (voice phishing) uses phone calls or voice messages. Smishing uses text messages.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What is a key logger?",
+      "correct": "Software that records keystrokes for a hacker",
+      "wrong": [
+        "A device fitted over the card slot of an ATM",
+        "Software that quickly guesses weak passwords",
+        "A fake copy of a bank's website"
+      ],
+      "explain": "A key logger records keyboard presses and sends them to the hacker, who looks through them for passwords and card numbers.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What does a password sniffer do?",
+      "correct": "Intercepts data packets that hold passwords",
+      "wrong": [
+        "Records each key pressed on a keyboard",
+        "Guesses common or weak passwords quickly",
+        "Redirects you to a fake website"
+      ],
+      "explain": "Password sniffers intercept data packets that contain password information as they travel across a network.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "How can you help to prevent shoulder surfing at an ATM?",
+      "correct": "Cover the keypad with your hand",
+      "wrong": [
+        "Install a firewall on your computer",
+        "Check the website starts with https://",
+        "Keep antivirus software up to date"
+      ],
+      "explain": "Shoulder surfers watch you enter your PIN. Covering the keypad and being aware of who is nearby stops them.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What should you do if you find out that your bank card has been cloned?",
+      "correct": "Contact the bank and cancel the card",
+      "wrong": [
+        "Keep using it until a new one arrives",
+        "Change your email password",
+        "Run a virus scan on your phone"
+      ],
+      "explain": "Cancelling a cloned card straight away stops the fraudster taking more money.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "tf": false,
+      "q": "Banks often ask customers to confirm their passwords by email or text message.",
+      "explain": "Banks never ask for passwords or bank details by email, text or phone. A message that does is a scam.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What is the purpose of a digital certificate?",
+      "correct": "To prove who the owner is so others trust them",
+      "wrong": [
+        "To scramble data into unreadable ciphertext",
+        "To block access to unsafe websites",
+        "To send a one-time code to your phone"
+      ],
+      "explain": "A digital certificate, issued by a certificate authority, proves the owner's identity so others can trust emails and documents from them.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "What is needed to unscramble data that has been encrypted?",
+      "correct": "The decryption key",
+      "wrong": [
+        "The ciphertext",
+        "A firewall",
+        "A digital signature"
+      ],
+      "explain": "Only authorised people who have the decryption key can turn the ciphertext back into readable data.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "What does SSL encrypt?",
+      "correct": "The connection between you and the website",
+      "wrong": [
+        "Only the files stored on your hard disk",
+        "The password you use to unlock your phone",
+        "The emails that are stored in your inbox"
+      ],
+      "explain": "SSL encrypts the connection between your computer (the client) and the website's server, so details sent are secure.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "Which of these is included in a digital certificate?",
+      "correct": "The owner's public key and the expiry date",
+      "wrong": [
+        "The owner's password and PIN number",
+        "The owner's fingerprint and face scan",
+        "A list of the owner's bank transactions"
+      ],
+      "explain": "A digital certificate includes the owner's name, a serial number, issue and expiry dates, the owner's public key and the CA's details.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "tf": false,
+      "q": "A firewall can block hackers, but it cannot block websites or search terms.",
+      "explain": "Firewalls can block websites known to be risky and prohibited key words in searches, as well as hackers and suspicious data.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "In a login, what does the user ID do?",
+      "correct": "It shows which resources the user may access",
+      "wrong": [
+        "It proves that the user has the right to log in",
+        "It scrambles the user's data into ciphertext",
+        "It sends a one-time code to the user's phone"
+      ],
+      "explain": "The user ID identifies which parts of the network the user may access. The password proves they have the right to log in.",
+      "lesson": "protection-of-data"
+    }
   ]
 }

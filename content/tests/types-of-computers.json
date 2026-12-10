@@ -174,14 +174,14 @@
       "lesson": "computer-types"
     },
     {
-      "q": "Which type of computer is the easiest to expand with new components?",
-      "correct": "Desktop PC",
+      "q": "Which is a disadvantage of a laptop compared with a desktop PC?",
+      "correct": "It is more likely to be stolen in public places",
       "wrong": [
-        "Laptop",
-        "Tablet",
-        "Smartphone"
+        "It needs a constant mains power supply",
+        "Work must be copied to a memory stick to move it",
+        "It cannot connect to Wi-Fi without extra hardware"
       ],
-      "explain": "Components can be added to or replaced in a desktop PC. Laptops allow only limited upgrades, and tablets and smartphones very few.",
+      "explain": "Laptops are often used in public places, so they are more at risk of theft. Desktops, not laptops, need constant mains power.",
       "lesson": "computer-types"
     },
     {
@@ -247,8 +247,260 @@
     },
     {
       "tf": true,
-      "q": "In 1997 a computer called Deep Blue defeated a world champion at chess.",
-      "explain": "Deep Blue beat Garry Kasparov in 1997, an example of AI in game playing.",
+      "q": "Artificial intelligence can give wrong or unfair results if it learns from poor or biased data.",
+      "explain": "This is one of the negative impacts of AI: it can make mistakes, or be unfair, when the data it learns from is poor or biased.",
+      "lesson": "emerging-technologies"
+    }
+  ],
+  "questions_b": [
+    {
+      "q": "A CPU has a clock rate of 3 GHz. About how many cycles per second can it perform?",
+      "correct": "3 billion",
+      "wrong": [
+        "3 million",
+        "300 million",
+        "30 billion"
+      ],
+      "explain": "Giga means billion, so 3 GHz is about 3,000,000,000 cycles per second.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Why are the contents of RAM lost when the computer is switched off?",
+      "correct": "RAM is volatile and needs electricity to hold data",
+      "wrong": [
+        "RAM is read only, so it cannot keep any data",
+        "The boot program in ROM writes over it at start-up",
+        "The CPU empties it to save battery power"
+      ],
+      "explain": "RAM only holds data while it has electricity. Without power its contents are erased, so unsaved work is lost.",
+      "lesson": "computer-components"
+    },
+    {
+      "tf": true,
+      "q": "Installing more RAM lets a computer run more programs at once without slowing down.",
+      "explain": "The more RAM a computer has, the more programs it can use at the same time without slowing down.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Which internal component lets a computer send and receive data on a network?",
+      "correct": "Network interface card",
+      "wrong": [
+        "Graphics processing unit",
+        "Sound card",
+        "Read only memory chip"
+      ],
+      "explain": "A NIC connects the computer to a network by cable or Wi-Fi. Most modern computers have one built into the motherboard.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Which of these is a job of the CPU?",
+      "correct": "Executing the instructions in programs",
+      "wrong": [
+        "Keeping data when the power is off",
+        "Turning digital sound into analogue",
+        "Protecting parts from knocks and dust"
+      ],
+      "explain": "The CPU carries out the instructions in programs. Backing storage keeps data, the sound card converts sound and the system case protects parts.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Why are internal components kept inside a system case?",
+      "correct": "The case protects delicate parts and keeps them cool",
+      "wrong": [
+        "The case stores the boot program for the computer",
+        "The case connects the components to the internet",
+        "The case changes analogue signals into digital data"
+      ],
+      "explain": "Internal hardware is delicate. The system case keeps it safe from damage and helps keep the system cool.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Which software rearranges related data next to each other so that files open faster?",
+      "correct": "Defragment software",
+      "wrong": [
+        "Junk cleaner software",
+        "Compiler software",
+        "Firewall software"
+      ],
+      "explain": "A defragmenter puts related data next to each other on the disk. A junk cleaner removes unnecessary files.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "What does a compiler do?",
+      "correct": "Changes code such as Python into binary",
+      "wrong": [
+        "Joins sections of code into one program",
+        "Stops hackers connecting to the computer",
+        "Deletes unnecessary files to free up space"
+      ],
+      "explain": "A compiler turns code written in languages such as Python or C++ into binary so the computer can execute it. Joining sections of code is the linker's job.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "An architect needs to draw building plans with exact measurements. Which software is best?",
+      "correct": "CAD software",
+      "wrong": [
+        "Database software",
+        "Measuring software",
+        "Audio editing software"
+      ],
+      "explain": "CAD software is used to draw accurate designs such as building plans, and measurements can be added and changed easily.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "Which of these is application software?",
+      "correct": "Control software for a washing machine",
+      "wrong": [
+        "A firewall that blocks hackers",
+        "Defragment software for a hard disk",
+        "An operating system such as Windows"
+      ],
+      "explain": "Control software tells devices such as washing machines how to do their jobs, so it is application software. The other three are system software.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "tf": true,
+      "q": "Utility software, such as antivirus and firewalls, is a type of system software.",
+      "explain": "Utility software helps the system run smoothly. It is system software and is often part of the operating system.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "Which device needs a digital to analogue converter (DAC) to work with a computer?",
+      "correct": "Speakers",
+      "wrong": [
+        "A microphone",
+        "A keyboard",
+        "A mouse"
+      ],
+      "explain": "Speakers output analogue sound, so the computer's digital sound must pass through a DAC first. A microphone needs an ADC.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "q": "Why can a computer not control a heater directly?",
+      "correct": "The heater needs an analogue signal, so a DAC is needed",
+      "wrong": [
+        "The heater needs a digital signal, so an ADC is needed",
+        "Heaters can only be switched on by voice commands",
+        "The CPU is too slow to switch a heater on and off"
+      ],
+      "explain": "A computer works with digital data, but the heater needs an analogue signal. A DAC changes the computer's data into that signal.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "tf": false,
+      "q": "Digital data changes smoothly and continuously, like the hands of an analogue clock.",
+      "explain": "Analogue data changes smoothly. Digital data jumps from one value to the next and is stored as binary.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "q": "Which type of computer has its screen, keyboard and touchpad built into one unit that cannot be separated?",
+      "correct": "Laptop",
+      "wrong": [
+        "Desktop PC",
+        "Tablet",
+        "Phablet"
+      ],
+      "explain": "A laptop is an all-in-one unit. Its screen, keyboard and touchpad are built in, which makes it portable. Tablets and phablets have no physical keyboard.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Why are laptops more likely to overheat than desktop PCs?",
+      "correct": "They are compact, so heat escapes less easily",
+      "wrong": [
+        "Their LCD screens produce a lot of heat",
+        "They always have faster CPUs than desktops",
+        "Their batteries must be kept charging all the time"
+      ],
+      "explain": "Laptops are compact, which makes them prone to overheating, especially if the cooling vents are blocked. Desktop cases are designed to let heat escape.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Which is an advantage of a tablet compared with a laptop?",
+      "correct": "It has a longer battery life",
+      "wrong": [
+        "It has more storage space",
+        "It has more processing power",
+        "It is better for detailed graphics editing"
+      ],
+      "explain": "Tablets are lighter and their batteries last longer. Laptops have more storage and power, and a mouse is easier for detailed editing.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Which is a disadvantage of a smartphone compared with a tablet?",
+      "correct": "Its small screen can be hard to see",
+      "wrong": [
+        "It is less practical for phone calls",
+        "It is usually more expensive to buy",
+        "Its battery runs out sooner on one charge"
+      ],
+      "explain": "The very small screen can make video hard to watch. Smartphones are usually cheaper, better for calls and last longer on one charge.",
+      "lesson": "computer-types"
+    },
+    {
+      "tf": true,
+      "q": "Some home alarm systems use AI to tell the difference between the homeowners and intruders.",
+      "explain": "Modern home alarms use AI software that recognises the homeowners and alerts the police when intruders are detected.",
+      "lesson": "emerging-technologies"
+    },
+    {
+      "tf": false,
+      "q": "Portability is how easily new components can be added to a computer.",
+      "explain": "Portability is how easy a computer is to carry around. How easily new parts can be added is called expandability.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "On a touch screen, which gesture zooms in on a photo?",
+      "correct": "Pinching",
+      "wrong": [
+        "Swiping",
+        "Rotating",
+        "Pressing a physical button"
+      ],
+      "explain": "Fingers pinched together or spread apart zoom in and out. Swiping scrolls or turns a page; rotating turns an object.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "How does a kinetic interface know what the user wants it to do?",
+      "correct": "Cameras and depth sensors read their movements",
+      "wrong": [
+        "A microphone picks up their spoken commands",
+        "They type commands into a command prompt",
+        "They click on icons with a mouse pointer"
+      ],
+      "explain": "Kinetic interfaces use cameras and depth sensors to capture body movements, and special software reacts to them.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "Which is a disadvantage of a GUI compared with a command line interface?",
+      "correct": "It needs more computer power for its graphics",
+      "wrong": [
+        "Users must remember many typed commands",
+        "One spelling mistake makes a command fail",
+        "It needs lots of typing for simple tasks"
+      ],
+      "explain": "A GUI uses graphics, so it needs more power. The other three are disadvantages of a command line interface.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "Which of these is a negative impact of virtual reality?",
+      "correct": "Some users feel dizzy or sick",
+      "wrong": [
+        "Surgeons can practise without risk to patients",
+        "Workers can practise evacuating a burning building",
+        "Architects can check a design before it is built"
+      ],
+      "explain": "VR can cause dizziness, sickness and eye strain. The other three are positive impacts.",
+      "lesson": "emerging-technologies"
+    },
+    {
+      "q": "Basic augmented reality needs no more than:",
+      "correct": "A camera, processing and a display",
+      "wrong": [
+        "A headset, gloves and headphones",
+        "A kinetic sensor and a projector",
+        "A powerful computer and a VR room"
+      ],
+      "explain": "Basic AR only needs a camera, computer processing and a graphical display, which is why modern smartphones can run it.",
       "lesson": "emerging-technologies"
     }
   ]

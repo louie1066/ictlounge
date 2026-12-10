@@ -251,5 +251,257 @@
       "explain": "Natural light changes gradually, so a street lamp only needs a reading about every 30 minutes. A patient monitor needs a high input frequency.",
       "lesson": "control-and-monitoring-systems"
     }
+  ],
+  "questions_b": [
+    {
+      "q": "How does an ergonomic keyboard help to reduce repetitive strain injury (RSI)?",
+      "correct": "Its natural shape and hand rest reduce wrist strain",
+      "wrong": [
+        "It has fewer keys, so less typing is needed",
+        "It is wireless, so the hands can move freely",
+        "It turns speech into text, so no typing is needed"
+      ],
+      "explain": "Ergonomic keyboards have a more natural shape and a built-in hand rest, which reduce stress on the wrists and hands.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Which is a typical use of a numeric keypad?",
+      "correct": "Entering a PIN at an ATM",
+      "wrong": [
+        "Drawing on a CRT screen",
+        "Reading a product barcode",
+        "Steering a car in a simulator"
+      ],
+      "explain": "Numeric keypads are used to enter numbers, such as PINs and amounts at ATMs and chip and PIN devices.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Which is an advantage of a touchpad compared with a mouse?",
+      "correct": "It can be used without a flat surface",
+      "wrong": [
+        "It positions the pointer more accurately",
+        "Drag and drop is easier to perform",
+        "It is more comfortable for people with RSI"
+      ],
+      "explain": "A touchpad is built into the laptop and needs no flat surface. A mouse is more accurate and makes drag and drop easier.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "tf": false,
+      "q": "An optical mouse uses a ball underneath it to detect its movement.",
+      "explain": "An optical mouse uses reflected light. A ball mouse uses a ball underneath to detect movement.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Why are remote controls used to operate cranes and to set off explosives in demolition?",
+      "correct": "The machine can be worked from a safe distance",
+      "wrong": [
+        "Infra-red signals never suffer interference",
+        "They are more accurate than any joystick",
+        "They work without any power supply"
+      ],
+      "explain": "Remote controls let people operate devices in unsafe places from a distance. Infra-red signals can suffer interference.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "A driving simulator needs separate control of speed and braking. Which input device is best?",
+      "correct": "A driving wheel with pedals",
+      "wrong": [
+        "A trackball with two buttons",
+        "A light pen and CRT screen",
+        "A numeric keypad with arrows"
+      ],
+      "explain": "A driving wheel steers the car, and its pedals give separate control of speed and braking.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Which type of touch screen is made of two layers that join when pressure is applied?",
+      "correct": "Resistive",
+      "wrong": [
+        "Capacitive",
+        "Infra-red",
+        "Optical"
+      ],
+      "explain": "A resistive screen has two layers that touch when pressed. A capacitive screen uses a layer that carries an electrical charge.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "q": "How is a 2D scanner used at airport security?",
+      "correct": "It scans the passport photo to match the face",
+      "wrong": [
+        "It reads the RFID tags fixed to each bag",
+        "It marks the boxes shaded on landing cards",
+        "It prints the boarding pass for each passenger"
+      ],
+      "explain": "The passport photo page is scanned. Facial recognition software compares it with a photo taken at the booth.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "tf": true,
+      "q": "Speaking text into a computer with a microphone is usually faster than typing it.",
+      "explain": "One advantage of microphones is that it is faster to speak text than to type it on a keyboard.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "q": "Which is a disadvantage of a magnetic stripe card?",
+      "correct": "The stripe is easy to copy (clone)",
+      "wrong": [
+        "Water damages the data on the stripe",
+        "The data can be read by eye",
+        "Entering the data takes a long time"
+      ],
+      "explain": "Magnetic stripes are easily duplicated, which is called card cloning. The stripe is not affected by water and its data cannot be read by eye.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "After a barcode is scanned at an EPOS terminal, how is the stock database updated?",
+      "correct": "The item's quantity in stock is reduced",
+      "wrong": [
+        "The item's price is increased by one",
+        "The barcode is deleted from the database",
+        "A new product id is created for it"
+      ],
+      "explain": "The computer takes the number of items bought away from the quantity field in the database.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Why can RFID tags be placed under the skin of pets?",
+      "correct": "They can be as small as a grain of rice",
+      "wrong": [
+        "They need a direct line of sight to work",
+        "They store data as black and white pixels",
+        "They can only be read by a phone camera"
+      ],
+      "explain": "RFID tags can be made very small, so they can go inside objects, such as under a pet's skin. They do not need line of sight.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "tf": false,
+      "q": "RFID tags are read only, so the data on them can never be changed.",
+      "explain": "RFID tags are writable, so data can be added or changed. Barcodes are read only.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which device can read a QR code?",
+      "correct": "Any device with a camera and a QR reader app",
+      "wrong": [
+        "Only a laser barcode scanner at a checkout",
+        "Only an optical mark reader in a school",
+        "A magnetic stripe reader in a shop"
+      ],
+      "explain": "QR codes can be read by any device with a digital camera and QR reader software, such as a smartphone.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which is a risk of scanning QR codes?",
+      "correct": "They may lead to fake or malicious websites",
+      "wrong": [
+        "They can only hold up to 30 characters each",
+        "They need an expensive laser reader to scan",
+        "They cannot be read when they are upside down"
+      ],
+      "explain": "Anyone can make a QR code that sends users to a fake website or downloads malware. QR codes hold far more than 30 characters.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which is a disadvantage of optical character recognition (OCR)?",
+      "correct": "It is not 100% accurate, so text must be checked",
+      "wrong": [
+        "It can only read pencil marks in shaded boxes",
+        "It is slower than retyping the text by hand",
+        "It costs more than paying someone to type"
+      ],
+      "explain": "OCR can struggle with messy handwriting and is not 100% accurate, so the text has to be checked by hand.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which sensor would an automatic greenhouse use to decide when to switch on the sprinklers?",
+      "correct": "Moisture sensor",
+      "wrong": [
+        "Light sensor",
+        "Pressure sensor",
+        "Proximity sensor"
+      ],
+      "explain": "A moisture sensor measures the water in the soil, and the computer switches the sprinklers on or off.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "q": "Which sensor helps a car warn the driver when reversing too close to a wall?",
+      "correct": "Proximity sensor",
+      "wrong": [
+        "Accelerometer",
+        "Gas sensor",
+        "pH sensor"
+      ],
+      "explain": "Proximity sensors detect nearby objects. The car's computer sounds an alarm when the car gets too close.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "tf": true,
+      "q": "Sensors can take readings all the time because they do not get tired like humans.",
+      "explain": "Sensors can monitor constantly, take readings more often and will not forget to take a reading.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "q": "Which is a disadvantage of an inkjet printer?",
+      "correct": "Printouts can smudge if not left to dry",
+      "wrong": [
+        "It produces ozone gas while printing",
+        "It is very noisy whenever it prints",
+        "It cannot print documents in colour"
+      ],
+      "explain": "Inkjet printouts can smudge if the ink is not dry. Some older laser printers produce ozone; dot matrix printers are noisy.",
+      "lesson": "output-devices-2"
+    },
+    {
+      "q": "An architect needs large, very accurate printouts of building plans. Which output device is best?",
+      "correct": "Plotter",
+      "wrong": [
+        "Dot matrix printer",
+        "Inkjet printer",
+        "3D printer"
+      ],
+      "explain": "Plotters print large, detailed, accurate drawings such as blueprints, on paper up to 42 inches wide.",
+      "lesson": "output-devices-2"
+    },
+    {
+      "q": "Which is a disadvantage of a TFT screen compared with a CRT screen?",
+      "correct": "The image can look unclear from an angle",
+      "wrong": [
+        "It produces more heat than a CRT screen",
+        "It uses more power than a CRT screen",
+        "It takes up more desk space than a CRT"
+      ],
+      "explain": "You need to look straight at a TFT screen for the best image. TFTs use less power, make less heat and take less space.",
+      "lesson": "output-devices"
+    },
+    {
+      "q": "Which actuator is a coil of wire used to open and close valves, for example in a washing machine?",
+      "correct": "Solenoid",
+      "wrong": [
+        "Relay",
+        "Motor",
+        "Sensor"
+      ],
+      "explain": "Solenoids are coils of wire that open and close switches and valves. Relays open or close circuits; motors move objects.",
+      "lesson": "control-and-monitoring-systems"
+    },
+    {
+      "tf": true,
+      "q": "A microprocessor in a burglar alarm usually carries out only one specific job.",
+      "explain": "Unlike a computer's CPU, which has many roles, a microprocessor is usually responsible for one specific job.",
+      "lesson": "control-and-monitoring-systems"
+    },
+    {
+      "q": "Why do companies 3D print prototypes of new products?",
+      "correct": "To find design flaws before mass production",
+      "wrong": [
+        "To sell the prototypes as finished goods",
+        "To avoid using CAD software in the design",
+        "To print products larger than normal printers"
+      ],
+      "explain": "Cheap, quick prototypes let companies check a design from every angle before spending money on mass production.",
+      "lesson": "output-devices-2"
+    }
   ]
 }

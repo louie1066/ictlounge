@@ -256,5 +256,262 @@
       "explain": "Google Chrome is a web browser. Google is the search engine.",
       "lesson": "effective-use-of-the-internet"
     }
+  ],
+  "questions_b": [
+    {
+      "q": "What is an email address book?",
+      "correct": "A store of the addresses you contact often",
+      "wrong": [
+        "A list of the emails you have deleted",
+        "A folder where spam emails are kept",
+        "A record of the files you have attached"
+      ],
+      "explain": "An address book stores the email addresses of people you often contact, so you do not have to type them each time.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "What does forwarding an email do?",
+      "correct": "Sends an email you received on to someone else",
+      "wrong": [
+        "Sends a hidden copy to other people at once",
+        "Replies to everyone who got the first email",
+        "Moves the email into the spam folder"
+      ],
+      "explain": "Forwarding passes an email you have received on to another person. Don't forward chain emails or private messages without permission.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Why should you only open email attachments from people you trust?",
+      "correct": "Attachments can contain viruses",
+      "wrong": [
+        "Attachments use up all your storage",
+        "Attachments break copyright law",
+        "Attachments cannot be downloaded"
+      ],
+      "explain": "An attachment from an unknown sender could contain a virus or other malware.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "tf": true,
+      "q": "Email providers and ISPs can store copies of emails, which may be used as evidence by the police.",
+      "explain": "Emails can be traced. Copies may be stored and used as evidence, for example in cases of harassment.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which is a typical employer guideline about replying to emails at work?",
+      "correct": "Reply within a reasonable time, often 24 hours",
+      "wrong": [
+        "Never reply to emails from your colleagues",
+        "Always reply to every member of staff",
+        "Reply using informal language and slang"
+      ],
+      "explain": "Employers often expect a reply within a reasonable time, typically within 24 hours, in a professional tone.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Why are emails sometimes monitored for words such as 'attack'?",
+      "correct": "For reasons of national security",
+      "wrong": [
+        "To find emails that are too long",
+        "To check the spelling and grammar",
+        "To remove large file attachments"
+      ],
+      "explain": "Emails can be monitored for keywords that might show a threat to a country's security.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "What is netiquette?",
+      "correct": "Rules for communicating politely online",
+      "wrong": [
+        "Software that filters out spam emails",
+        "A law that protects people's personal data",
+        "The address of an email server"
+      ],
+      "explain": "Netiquette combines 'network' and 'etiquette'. It is a set of rules for using online communication respectfully.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Why is spam a problem?",
+      "correct": "It can fill your inbox and hide real emails",
+      "wrong": [
+        "It makes your email password stronger",
+        "It stops you from sending any attachments",
+        "It changes your email address for you"
+      ],
+      "explain": "Spam can overrun your inbox, spread viruses, lead to phishing scams and waste time and bandwidth.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "What does a spam filter do?",
+      "correct": "Separates spam from regular emails",
+      "wrong": [
+        "Sends spam back to the spammer",
+        "Adds your address to a mailing list",
+        "Deletes every email from strangers"
+      ],
+      "explain": "Spam filters automatically move spam away from regular emails. Reporting spam helps providers improve their filters.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "tf": false,
+      "q": "Sending an email to someone in another country is usually expensive.",
+      "explain": "Email is fast and cheap. It usually costs nothing to send, wherever the recipient is.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which code creates the structure and content of a web page, such as its headings and images?",
+      "correct": "HTML",
+      "wrong": [
+        "CSS",
+        "JavaScript",
+        "FTP"
+      ],
+      "explain": "HTML gives a page its structure and content. CSS controls how it looks, and JavaScript makes it interactive.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "What is a URL?",
+      "correct": "The address of a web page or file",
+      "wrong": [
+        "The software used to view web pages",
+        "The rules for uploading files",
+        "A list of the websites you visit"
+      ],
+      "explain": "A URL (Uniform Resource Locator) is a web address. It gives the exact location of a page or file on a server.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "In internet terms, what is a protocol?",
+      "correct": "A set of rules for transferring data",
+      "wrong": [
+        "A website for searching other sites",
+        "A clickable link to another web page",
+        "A company that gives internet access"
+      ],
+      "explain": "A protocol is a set of rules that both computers follow so that data can be transferred between them.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which of these can a hyperlink do?",
+      "correct": "Start a new email to a set address",
+      "wrong": [
+        "Encrypt the data sent from a page",
+        "Block access to unsuitable sites",
+        "Upload a website to a web server"
+      ],
+      "explain": "Hyperlinks can open another page, jump to a place on the same page, download files or start a new email.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "What does an Internet Service Provider (ISP) usually provide?",
+      "correct": "Internet access, often with a router",
+      "wrong": [
+        "The HTML code for every website",
+        "A search engine for finding pages",
+        "The web pages of every company"
+      ],
+      "explain": "An ISP gives homes and businesses access to the internet, usually for a monthly fee, and often supplies a router.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which of these uses the internet but does not need the world wide web?",
+      "correct": "Sending an email",
+      "wrong": [
+        "Viewing a web page",
+        "Clicking a hyperlink",
+        "Reading a wiki page"
+      ],
+      "explain": "The web is one service on the internet. Email uses the internet but not necessarily the web.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "On a forum, what is a thread?",
+      "correct": "A post together with all its replies",
+      "wrong": [
+        "A private message sent to one member",
+        "A page that any reader can edit",
+        "An online diary written by one author"
+      ],
+      "explain": "Forum messages are organised into threads: a post plus all the replies to it.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which of these is a feature of social media?",
+      "correct": "Profiles, connections and shared posts",
+      "wrong": [
+        "Posts by one author, newest first",
+        "Pages that any reader can edit",
+        "Posts that a moderator checks first"
+      ],
+      "explain": "Social media members create profiles, connect with others and share posts. The others describe blogs, wikis and moderated forums.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which is an advantage of using a search engine?",
+      "correct": "Billions of pages are searched in under a second",
+      "wrong": [
+        "Every result has been checked to be correct",
+        "The top results are never adverts",
+        "It is quicker than typing a known URL"
+      ],
+      "explain": "Search engines are fast and cover a huge amount of information. Results are not checked, and some top results are adverts.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "When evaluating online information, what does checking for bias mean?",
+      "correct": "Seeing if only one side is given",
+      "wrong": [
+        "Seeing when it was last updated",
+        "Seeing if evidence backs it up",
+        "Seeing if the author is an expert"
+      ],
+      "explain": "Bias means giving only one side, or trying to persuade or sell. The other checks are for currency, validity and reliability.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which is an example of educational control of internet content?",
+      "correct": "A school's filtering software",
+      "wrong": [
+        "Parents setting time limits",
+        "An ISP blocking sites for everyone",
+        "A moderator removing forum posts"
+      ],
+      "explain": "Schools use filtering software and firewalls to block unsuitable sites. The others are parental control, ISP control and moderation.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "tf": false,
+      "q": "Readers can change the content of a blog post.",
+      "explain": "Blog readers can comment but cannot change the content. Wikis are the websites that readers can edit.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "tf": true,
+      "q": "Fake websites are rarely updated, so checking the date can help show that a site is unreliable.",
+      "explain": "Checking when the information was written or updated is one way to judge whether a website is reliable.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "What is fake news?",
+      "correct": "Information published to mislead people on purpose",
+      "wrong": [
+        "News that is shown on a government website",
+        "Information that was correct when it was written",
+        "A news story that has been shared on a forum"
+      ],
+      "explain": "Some people deliberately publish misleading information online. This is known as fake news.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "What does a web browser do when you visit a website?",
+      "correct": "Requests, downloads and displays the page",
+      "wrong": [
+        "Uploads the site's files to a server",
+        "Searches billions of pages for key words",
+        "Stores the website so others can visit"
+      ],
+      "explain": "The browser requests the page from the web server, downloads its code and files, and renders them as a readable page.",
+      "lesson": "effective-use-of-the-internet"
+    }
   ]
 }

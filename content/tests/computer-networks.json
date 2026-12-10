@@ -85,14 +85,14 @@
       "lesson": "network-devices"
     },
     {
-      "q": "What does a modem do when it 'modulates'?",
-      "correct": "Converts digital data into an analogue signal for the telephone line",
+      "q": "Where does a router keep the IP addresses it uses to decide the best route for data?",
+      "correct": "In a routing table",
       "wrong": [
-        "Converts analogue signals from the telephone line into digital data",
-        "Splits data into packets of about 1500 bytes",
-        "Chooses the fastest route across the internet"
+        "In the payload of each packet",
+        "On each network interface card",
+        "In the memory of a hub"
       ],
-      "explain": "Modulate is digital to analogue. Demodulate is the reverse, turning the analogue signal back into digital data.",
+      "explain": "Routers store IP addresses in a routing table, which maps the possible routes to other networks so the best one can be chosen.",
       "lesson": "network-devices"
     },
     {
@@ -254,6 +254,258 @@
         "It only carries sound, with no video at all"
       ],
       "explain": "A web-conference (webinar) broadcasts one presentation. In a video-conference everyone can see and speak to each other.",
+      "lesson": "electronic-conferencing"
+    }
+  ],
+  "questions_b": [
+    {
+      "q": "What can happen on a network that has too few printers for its users?",
+      "correct": "Printing queues build up",
+      "wrong": [
+        "Viruses spread to the printers",
+        "The network cables stop working",
+        "Files can no longer be shared"
+      ],
+      "explain": "When many people try to print at the same time on too few printers, printing queues develop.",
+      "lesson": "introduction-to-computer-networks"
+    },
+    {
+      "q": "Which is an advantage of a WLAN compared with a wired LAN?",
+      "correct": "It is cheaper to set up, as no cabling is needed",
+      "wrong": [
+        "Data is transferred around it more quickly",
+        "It is harder to hack because it has no cables",
+        "Its signal reaches every part of a large building"
+      ],
+      "explain": "WLANs avoid expensive cabling. Wired LANs are faster and harder to hack, and Wi-Fi range is limited.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "q": "Which is a disadvantage of a WAN?",
+      "correct": "It is hard to monitor, as so many computers are on it",
+      "wrong": [
+        "It can only connect computers in one building",
+        "It cannot be used for online shopping websites",
+        "It is cheaper to build than a LAN, but less reliable"
+      ],
+      "explain": "With so many computers connected, a WAN is hard to monitor, so unsuitable content may be uploaded.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "tf": true,
+      "q": "Computers on a wired LAN are usually connected using ethernet cables.",
+      "explain": "Computers and devices on a LAN are connected with ethernet cables. A WLAN uses Wi-Fi instead.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "q": "Which is an advantage of an intranet for a school?",
+      "correct": "Only school-related information can be reached",
+      "wrong": [
+        "Anyone in the world can log in and use it",
+        "It takes very little time or money to set up",
+        "It gives users almost unlimited information"
+      ],
+      "explain": "An intranet only holds information relevant to the organisation, which stops users reaching unsuitable websites.",
+      "lesson": "network-environments"
+    },
+    {
+      "q": "What does an Internet Service Provider (ISP) give you so that you can connect to the internet?",
+      "correct": "A username and password",
+      "wrong": [
+        "A routing table for data",
+        "A MAC address for the router",
+        "A bridge for the network"
+      ],
+      "explain": "After you pay the ISP's fee, you are given a username and password to connect to the internet.",
+      "lesson": "network-environments"
+    },
+    {
+      "tf": false,
+      "q": "An intranet can be used by anyone who has an internet connection.",
+      "explain": "An intranet is private. Only authorised users of the organisation, with a valid login, can use it.",
+      "lesson": "network-environments"
+    },
+    {
+      "q": "What does a switch read to send a data packet only to the correct device?",
+      "correct": "The receiving device's MAC address",
+      "wrong": [
+        "The IP address of the website",
+        "The SSID of the wireless network",
+        "The password for the Wi-Fi network"
+      ],
+      "explain": "Each device on a LAN has a unique MAC address. The switch checks it and sends the packet only to that device.",
+      "lesson": "network-devices"
+    },
+    {
+      "q": "What is the payload of a data packet?",
+      "correct": "The actual data being sent",
+      "wrong": [
+        "The destination's IP address",
+        "The route the packet will take",
+        "The MAC address of the switch"
+      ],
+      "explain": "A packet has a header, which holds the destination IP address, and a payload, which is the data itself.",
+      "lesson": "network-devices"
+    },
+    {
+      "tf": false,
+      "q": "Data sent over Wi-Fi is usually faster and more secure than data sent over network cables.",
+      "explain": "Cables transfer data faster than wireless, and data on cables is harder for hackers to intercept.",
+      "lesson": "network-devices"
+    },
+    {
+      "q": "What is a Wi-Fi hotspot?",
+      "correct": "An area where devices can reach the internet by Wi-Fi",
+      "wrong": [
+        "An area that the Wi-Fi signal cannot reach at all",
+        "A router that has become too hot to work",
+        "Two Bluetooth devices that have been paired"
+      ],
+      "explain": "Hotspots (access points) are areas where devices can use Wi-Fi to access the internet, such as cafes and airports.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "Which is an advantage of Wi-Fi compared with Bluetooth?",
+      "correct": "Faster data transfer over a longer range",
+      "wrong": [
+        "It only broadcasts on the 2.4 GHz frequency",
+        "It is only suited to simple devices like mice",
+        "It uses weaker 128-bit encryption"
+      ],
+      "explain": "Wi-Fi transfers data at up to 1300 Mbps over 50 to 100 metres. Bluetooth reaches about 3 Mbps over about 10 metres.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "What must two Bluetooth devices do before they can share data?",
+      "correct": "Pair with each other",
+      "wrong": [
+        "Connect to the same router",
+        "Log in to the same intranet",
+        "Get an IP address from the ISP"
+      ],
+      "explain": "A device scans for others in range and sends a request to pair. Once paired, they can share data.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "What is an SSID?",
+      "correct": "The name that identifies a wireless network",
+      "wrong": [
+        "The password that protects a wireless network",
+        "The speed at which a Wi-Fi signal sends data",
+        "The address of a single device on a LAN"
+      ],
+      "explain": "A wireless network is publicly identified by its SSID (Service Set Identifier), which you click to join.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "When setting up a small home network, which software helps protect it from hackers?",
+      "correct": "A firewall",
+      "wrong": [
+        "A web browser",
+        "An email account",
+        "A device driver"
+      ],
+      "explain": "A firewall helps protect the network against hackers and other online threats. Antivirus protects against malware.",
+      "lesson": "setting-up-a-network"
+    },
+    {
+      "q": "What is phishing?",
+      "correct": "Using 'bait' messages to trick people into giving passwords",
+      "wrong": [
+        "Using software to try millions of password combinations",
+        "Recording every key a user presses on the keyboard",
+        "Sending a virus that copies itself to every computer"
+      ],
+      "explain": "Phishing uses bait, usually by email or social media, to trick people into revealing passwords.",
+      "lesson": "network-security-issues"
+    },
+    {
+      "q": "When data is transferred, what does confidentiality mean?",
+      "correct": "Sensitive data is only read by authorised people",
+      "wrong": [
+        "Data always travels faster across the network",
+        "Data is copied to a second place as a backup",
+        "Data can be edited by anyone on the network"
+      ],
+      "explain": "Confidentiality means sensitive information is only read by authorised people. Encryption helps protect it.",
+      "lesson": "network-security-issues"
+    },
+    {
+      "q": "Why should antivirus software be kept up to date?",
+      "correct": "So it can detect newly created viruses",
+      "wrong": [
+        "So it runs faster when the computer starts",
+        "So it can repair damaged network cables",
+        "So it can create stronger passwords"
+      ],
+      "explain": "New viruses are created all the time. Out-of-date antivirus may not recognise them and let them in.",
+      "lesson": "preventing-viruses"
+    },
+    {
+      "tf": true,
+      "q": "Memory sticks and other portable storage should be scanned with antivirus software before they are used.",
+      "explain": "Scanning portable storage and downloads before use helps stop malware from getting onto the network.",
+      "lesson": "preventing-viruses"
+    },
+    {
+      "q": "Why are passwords shown as asterisks (*) when they are typed?",
+      "correct": "So people nearby cannot read them",
+      "wrong": [
+        "To make the password stronger",
+        "To encrypt them for the network",
+        "To stop spyware from recording them"
+      ],
+      "explain": "Masking the password stops shoulder surfing, where someone looks over your shoulder as you type.",
+      "lesson": "using-passwords"
+    },
+    {
+      "q": "What is zero login?",
+      "correct": "Proving who you are with a phone, not a password",
+      "wrong": [
+        "Logging in by leaving the password box empty",
+        "Letting anyone use the network without logging in",
+        "Swiping a magnetic stripe card through a reader"
+      ],
+      "explain": "With zero login, you confirm on your phone that it is you trying to access the account, so no password is needed.",
+      "lesson": "authentication-techniques"
+    },
+    {
+      "q": "Which part of the eye does iris scanning use?",
+      "correct": "The coloured ring around the pupil",
+      "wrong": [
+        "The pattern at the back of the eye",
+        "The shape of the eyelids",
+        "The white part of the eye"
+      ],
+      "explain": "The iris is the coloured ring around the pupil. Retina scanning uses the pattern at the back of the eye.",
+      "lesson": "authentication-techniques"
+    },
+    {
+      "q": "Which is a disadvantage of cloud storage?",
+      "correct": "Data may be lost if the provider closes down",
+      "wrong": [
+        "Files can only be opened on one device",
+        "Files cannot be shared with other people",
+        "Nothing is backed up by the cloud company"
+      ],
+      "explain": "If the cloud company goes out of business, you may lose your data. Cloud companies do back up files, and files can be shared.",
+      "lesson": "cloud-computing"
+    },
+    {
+      "q": "Which is an advantage of audio-conferencing compared with video-conferencing?",
+      "correct": "It still works on a slow internet connection",
+      "wrong": [
+        "You can see people's facial expressions",
+        "Physical products can be passed around",
+        "Hard-copy documents can be shared directly"
+      ],
+      "explain": "Audio needs less internet speed than video. You cannot see facial expressions in an audio-conference.",
+      "lesson": "electronic-conferencing"
+    },
+    {
+      "tf": true,
+      "q": "Video-conferencing reduces travel costs because meetings take place over the internet.",
+      "explain": "People can meet face to face from anywhere without travelling, which saves travel costs and time.",
       "lesson": "electronic-conferencing"
     }
   ]
