@@ -4283,29 +4283,30 @@ html.js .carousel-btn { display: flex; }
 .quiz-actions { border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 10px; justify-items: start; }
 .quiz-status { margin: 0; font-weight: 700; color: var(--text); }
 .quiz-status:empty { display: none; }
-/* Test buttons: light green with dark green text in both themes (about 9:1 contrast). */
+/* Test buttons: a light green with dark green text in both themes (about 10:1 contrast). */
 .quiz-button {
   padding: 12px 20px;
   border: 2px solid #22c55e;
   border-radius: 6px;
-  background: #dcfce7;
+  background: #f0fdf4;
   color: #14532d;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
-.quiz-button:hover, .quiz-button:focus-visible { background: #bbf7d0; border-color: #16a34a; }
+.quiz-button:hover, .quiz-button:focus-visible { background: #dcfce7; border-color: #16a34a; }
 .quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
-.quiz-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.quiz-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+/* Phones: the two buttons share one row (smaller text and padding), so the other set sits to the right of retry. */
+@media (max-width: 767.98px) {
+  .quiz-buttons { gap: 8px; }
+  .quiz-buttons .quiz-button { padding: 10px 12px; font-size: 0.92rem; white-space: nowrap; }
+}
 /* Question set buttons above the questions. The chosen set is shown with a darker green. */
 .quiz-set-picker { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-.quiz-pick[aria-pressed="true"] { background: #86efac; border-color: #16a34a; }
-/* Link to the other question set, under the score card. */
-.quiz-other-set { margin: 16px 0 0; font-weight: 700; }
+.quiz-pick[aria-pressed="true"] { background: #bbf7d0; border-color: #16a34a; }
 .quiz-button[hidden] { display: none; }
-/* On phones, push "New questions" to the right-hand side of the buttons row. */
-@media (max-width: 767.98px) { .quiz-new { margin-left: auto; } }
 .quiz-result:focus { outline: none; }
 .quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
 .quiz-noscript { font-weight: 700; }
