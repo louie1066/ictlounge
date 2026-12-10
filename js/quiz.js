@@ -34,7 +34,19 @@
     current = n;
     sets.forEach(function (el, i) { el.hidden = i !== n; });
     questions = Array.prototype.slice.call((sets[n] || form).querySelectorAll(".quiz-q"));
+    picks.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.getAttribute("data-set")) === n ? "true" : "false"); });
   }
+  // Question set buttons above the questions. Answers already given are kept when switching;
+  // after the test is marked, switching starts that set fresh.
+  var picks = Array.prototype.slice.call(form.querySelectorAll(".quiz-pick"));
+  picks.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = Number(b.getAttribute("data-set"));
+      if (n === current) return;
+      if (!result.hidden) reset(n);
+      else useSet(n);
+    });
+  });
   useSet(0);
   var status = form.querySelector(".quiz-status");
   var submit = form.querySelector(".quiz-submit");
