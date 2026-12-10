@@ -2080,6 +2080,16 @@ html.viewer-open {
   background: rgba(0, 0, 0, 0.88);
 }
 
+/* The dark background fades in over the same 0.22s, with the same curve, as the picture zoom (see viewer-grow below). */
+@keyframes viewer-fade {
+  from { background-color: rgba(0, 0, 0, 0); }
+  to { background-color: rgba(0, 0, 0, 0.88); }
+}
+
+.image-viewer:not([hidden]) {
+  animation: viewer-fade 0.22s ease-out;
+}
+
 .image-viewer[hidden] {
   display: none;
 }
@@ -2097,6 +2107,10 @@ html.viewer-open {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+.image-viewer-close:hover {
+  background: var(--current-row); /* the same grey as the link rows on hover */
 }
 
 .image-viewer-close:hover,
@@ -2226,8 +2240,9 @@ html.viewer-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .image-viewer:not([hidden]) .image-viewer-img {
-    animation: none; /* no zoom for visitors who ask for less motion */
+  .image-viewer:not([hidden]) .image-viewer-img,
+  .image-viewer:not([hidden]) {
+    animation: none; /* no zoom or fade for visitors who ask for less motion */
   }
 }
 
