@@ -1,0 +1,138 @@
+/* Multiple choice unit tests (lessons/<unit>-test.html).
+   The page holds the questions as radio buttons and an answer key in #quiz-key (base64 JSON:
+   one entry per question with the correct option, its text, an explanation and the lesson to revise).
+   1. Submit: if any question is unanswered, say how many and ask for a second press.
+   2. Marking: each question gets a green or red box with the correct answer, the reason and a lesson link.
+   3. Result card: score, percentage bar and a message, then "Try the test again" clears everything. */
+(function () {
+  "use strict";
+  var form = document.getElementById("quiz");
+  var keyEl = document.getElementById("quiz-key");
+  var result = document.getElementById("quiz-result");
+  if (!form || !keyEl || !result) return;
+
+  var key;
+  try {
+    var raw = atob(JSON.parse(keyEl.textContent));
+    // atob gives bytes; decode them as UTF-8 so curly quotes and accents show correctly.
+    var bytes = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    key = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  } catch (e) {
+    return;
+  }
+
+  var questions = Array.prototype.slice.call(form.querySelectorAll(".quiz-q"));
+  var status = form.querySelector(".quiz-status");
+  var submit = form.querySelector(".quiz-submit");
+  var warned = false;
+  // Smooth scrolling only when the visitor has not asked for reduced motion.
+  var motion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  function chosen(fs) {
+    var picked = fs.querySelector("input:checked");
+    return picked ? Number(picked.value) : null;
+  }
+
+  function band(pct) {
+    if (pct >= 85) return "Excellent work. You know this unit well.";
+    if (pct >= 70) return "Good result. Check the questions you missed and revise those lessons.";
+    if (pct >= 50) return "A fair start. Revise the lessons linked next to the questions you missed, then try again.";
+    return "Keep going. Work back through the lessons in this unit, then try the test again.";
+  }
+
+  // Remove the "not answered" mark as soon as a question is answered.
+  form.addEventListener("change", function (e) {
+    var fs = e.target.closest(".quiz-q");
+    if (fs) fs.classList.remove("is-unanswered");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var missing = questions.filter(function (fs) { return chosen(fs) === null; });
+    if (missing.length && !warned) {
+      warned = true;
+      missing.forEach(function (fs) { fs.classList.add("is-unanswered"); });
+      status.textContent = missing.length + (missing.length === 1 ? " question has" : " questions have") +
+        " no answer yet. Answer " + (missing.length === 1 ? "it" : "them") +
+        ", or press Submit answers again to mark the test now.";
+      missing[0].scrollIntoView({ behavior: motion, block: "center" });
+      return;
+    }
+    mark();
+  });
+
+  function mark() {
+    var score = 0;
+    questions.forEach(function (fs) {
+      var k = key[Number(fs.getAttribute("data-q"))];
+      var pick = chosen(fs);
+      var right = pick === k.a;
+      if (right) score++;
+      fs.classList.remove("is-unanswered");
+      fs.classList.add(right ? "is-correct" : "is-wrong");
+      fs.querySelectorAll("input").forEach(function (input) {
+        input.disabled = true;
+        var label = input.closest(".quiz-option");
+        if (Number(input.value) === k.a) label.classList.add("is-answer");
+        else if (input.checked) label.classList.add("is-picked-wrong");
+      });
+      var box = fs.querySelector(".quiz-feedback");
+      box.innerHTML = "";
+      var verdict = document.createElement("p");
+      var strong = document.createElement("strong");
+      strong.textContent = right ? "Correct." : (pick === null ? "Not answered." : "Incorrect.");
+      verdict.appendChild(strong);
+      if (!right) verdict.appendChild(document.createTextNode(" The correct answer is: " + k.text + "."));
+      var why = document.createElement("p");
+      why.textContent = k.explain;
+      var rev = document.createElement("p");
+      rev.className = "quiz-revise";
+      rev.appendChild(document.createTextNode("Revise: "));
+      var a = document.createElement("a");
+      a.href = k.href;
+      a.textContent = k.lesson;
+      rev.appendChild(a);
+      box.appendChild(verdict);
+      box.appendChild(why);
+      box.appendChild(rev);
+      box.hidden = false;
+    });
+    var total = questions.length;
+    var pct = Math.round(score / total * 100);
+    result.querySelector(".quiz-score").innerHTML = "";
+    var s = document.createElement("strong");
+    s.textContent = "You scored " + score + " out of " + total + " (" + pct + "%).";
+    result.querySelector(".quiz-score").appendChild(s);
+    var bar = result.querySelector(".progress");
+    bar.setAttribute("aria-valuenow", String(pct));
+    var fill = bar.querySelector(".progress-bar");
+    fill.style.width = pct + "%";
+    fill.textContent = pct + "%";
+    result.querySelector(".quiz-message").textContent = band(pct);
+    status.textContent = "";
+    submit.hidden = true;
+    result.hidden = false;
+    result.scrollIntoView({ behavior: motion, block: "start" });
+    result.focus({ preventScroll: true });
+  }
+
+  result.querySelector(".quiz-retry").addEventListener("click", function () {
+    form.reset();
+    warned = false;
+    questions.forEach(function (fs) {
+      fs.classList.remove("is-correct", "is-wrong", "is-unanswered");
+      fs.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
+      fs.querySelectorAll(".quiz-option").forEach(function (l) { l.classList.remove("is-answer", "is-picked-wrong"); });
+      var box = fs.querySelector(".quiz-feedback");
+      box.hidden = true;
+      box.innerHTML = "";
+    });
+    submit.hidden = false;
+    result.hidden = true;
+    status.textContent = "";
+    questions[0].scrollIntoView({ behavior: motion, block: "start" });
+    var first = questions[0].querySelector("input");
+    if (first) first.focus({ preventScroll: true });
+  });
+})();

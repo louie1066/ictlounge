@@ -1,0 +1,260 @@
+{
+  "unit": "systems-life-cycle",
+  "questions": [
+    {
+      "q": "Which is the correct order of the six stages of the systems life cycle?",
+      "correct": "Analysis, design, development and testing, implementation, documentation, evaluation",
+      "wrong": [
+        "Design, analysis, implementation, development and testing, evaluation, documentation",
+        "Analysis, development and testing, design, documentation, implementation, evaluation",
+        "Analysis, design, implementation, development and testing, evaluation, documentation"
+      ],
+      "explain": "The order is often remembered as ADDIDE. After evaluation, the cycle starts again.",
+      "lesson": "what-is-the-systems-life-cycle"
+    },
+    {
+      "tf": false,
+      "q": "The systems life cycle ends for good once the evaluation stage is complete.",
+      "explain": "Evaluation finds new improvements, so the cycle starts again. That is why it is called a cycle.",
+      "lesson": "what-is-the-systems-life-cycle"
+    },
+    {
+      "q": "Which fact-finding method gives the most honest answers, because people can stay anonymous?",
+      "correct": "Questionnaires",
+      "wrong": [
+        "Interviews",
+        "Observation",
+        "Looking at existing documentation"
+      ],
+      "explain": "Questionnaires can be answered anonymously. In an interview people may give the answer they think is expected.",
+      "lesson": "stage-1-systems-analysis"
+    },
+    {
+      "q": "Which is a disadvantage of observing staff using the current system?",
+      "correct": "People may work differently from usual because they are being watched",
+      "wrong": [
+        "Staff are taken away from their work, which is expensive",
+        "Questions cannot be explained if they are misunderstood",
+        "Most people do not return their answers"
+      ],
+      "explain": "Being watched can change how people work, and problems that happen rarely may not be seen.",
+      "lesson": "stage-1-systems-analysis"
+    },
+    {
+      "q": "In analysis, what is a cost-benefit analysis used to decide?",
+      "correct": "Whether it is worth it financially to build the new system",
+      "wrong": [
+        "Which validation checks the system will need",
+        "How staff will be trained",
+        "Which changeover method to use"
+      ],
+      "explain": "The analyst works out whether the benefits of the new system justify what it will cost.",
+      "lesson": "stage-1-systems-analysis"
+    },
+    {
+      "q": "In a system specification, what does it mean to justify a choice of hardware?",
+      "correct": "To give a reason why it is suitable for the system",
+      "wrong": [
+        "To check that it is the cheapest one available",
+        "To test it with normal, extreme and abnormal data",
+        "To write instructions for installing it"
+      ],
+      "explain": "For example, a barcode scanner is justified because it reads product codes quickly and accurately.",
+      "lesson": "stage-1-systems-analysis"
+    },
+    {
+      "q": "A validation rule says a learner driver must be at least 17. Which type of check is this?",
+      "correct": "Limit check",
+      "wrong": [
+        "Presence check",
+        "Format check",
+        "Consistency check"
+      ],
+      "explain": "A limit check makes sure a number is not above or below one set limit. A range check uses both an upper and a lower limit.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "q": "The system rejects 'Mrs' as a title because 'Male' has been entered in the gender field. Which check is this?",
+      "correct": "Consistency check",
+      "wrong": [
+        "Length check",
+        "Data type check",
+        "Character check"
+      ],
+      "explain": "A consistency check makes sure data in one field fits with data in another field.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "q": "The last digit of a barcode is worked out from the other digits so that mistyped numbers are detected. What is it called?",
+      "correct": "A check digit",
+      "wrong": [
+        "A presence check",
+        "A double entry check",
+        "A key field"
+      ],
+      "explain": "The computer recalculates the check digit and rejects the number if it does not match.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "q": "What is the difference between validation and verification?",
+      "correct": "Validation checks data is sensible; verification checks it matches the source",
+      "wrong": [
+        "Validation is done by people; verification is done by the computer",
+        "Validation happens after testing; verification happens before design",
+        "They are two names for the same check"
+      ],
+      "explain": "Validation rejects data that is not sensible. Verification, such as a visual check or double entry, makes sure the data was copied correctly.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "tf": true,
+      "q": "Typing a new password twice when creating an account is an example of verification by double entry.",
+      "explain": "The computer compares the two entries and warns you if they are different.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "q": "Why is a code such as M or F used for gender instead of the full word?",
+      "correct": "It saves space and makes data entry quicker",
+      "wrong": [
+        "It makes the data easier to read in reports",
+        "It is needed for a range check to work",
+        "It stops the field from being left empty"
+      ],
+      "explain": "Coding data reduces storage, speeds up typing and leaves less room for errors.",
+      "lesson": "stage-2-design"
+    },
+    {
+      "q": "Which form control lets the user select more than one option?",
+      "correct": "Check boxes",
+      "wrong": [
+        "Option buttons",
+        "A combo box",
+        "A command button"
+      ],
+      "explain": "Option buttons and combo boxes allow only one choice. Command buttons carry out an action such as save.",
+      "lesson": "stage-3a-development"
+    },
+    {
+      "q": "In a database with more than one table, what links the tables together?",
+      "correct": "Key fields",
+      "wrong": [
+        "Validation rules",
+        "Command buttons",
+        "Output formats"
+      ],
+      "explain": "Key fields create relationships between tables, which helps reduce data redundancy.",
+      "lesson": "stage-3a-development"
+    },
+    {
+      "q": "A field should accept whole numbers from 17 to 70. Which is extreme test data?",
+      "correct": "70",
+      "wrong": [
+        "45",
+        "71",
+        "Thirty"
+      ],
+      "explain": "Extreme data sits on the border of what should be accepted, so 17 and 70. 45 is normal data; 71 and 'Thirty' are abnormal.",
+      "lesson": "stage-3b-testing"
+    },
+    {
+      "q": "What kind of data is used for integration testing of the whole system?",
+      "correct": "Live data that the company already uses",
+      "wrong": [
+        "Only abnormal data that should be rejected",
+        "Randomly generated data with no known results",
+        "Only extreme data on the borders of each range"
+      ],
+      "explain": "Live data has known correct results from the old system, so they can be compared with the new system's results.",
+      "lesson": "stage-3b-testing"
+    },
+    {
+      "tf": false,
+      "q": "Testing each module on its own is called integration testing.",
+      "explain": "Testing each part on its own is unit testing. Integration testing checks that all the parts work together.",
+      "lesson": "stage-3b-testing"
+    },
+    {
+      "q": "Which changeover method has the highest risk if the new system fails?",
+      "correct": "Direct changeover",
+      "wrong": [
+        "Parallel running",
+        "Pilot running",
+        "Phased implementation"
+      ],
+      "explain": "The old system is removed completely, so there is nothing to fall back on and data could be lost.",
+      "lesson": "stage-4-implementation"
+    },
+    {
+      "q": "A hospital's new patient records system must never lose data. Which changeover method is most suitable?",
+      "correct": "Parallel running",
+      "wrong": [
+        "Direct changeover",
+        "Pilot running in one ward",
+        "Phased implementation with no backup"
+      ],
+      "explain": "Both systems run side by side, so if the new one fails, the old one is still there. It is expensive but low risk.",
+      "lesson": "stage-4-implementation"
+    },
+    {
+      "q": "A company installs a new system in its warehouse first, then in sales and payroll once it works. Which method is this?",
+      "correct": "Pilot running",
+      "wrong": [
+        "Phased implementation",
+        "Parallel running",
+        "Direct changeover"
+      ],
+      "explain": "Pilot running tries the whole system in one department before rolling it out. Phased implementation brings in one part of the system at a time.",
+      "lesson": "stage-4-implementation"
+    },
+    {
+      "q": "Which is a disadvantage of parallel running?",
+      "correct": "It is expensive, because two systems must be run at the same time",
+      "wrong": [
+        "There is nothing to go back to if the new system fails",
+        "Staff must be fully trained before the first day",
+        "Only one department can use the new system"
+      ],
+      "explain": "Running both systems means paying for extra staff time, electricity and so on.",
+      "lesson": "stage-4-implementation"
+    },
+    {
+      "q": "Which of these would appear in technical documentation but not in user documentation?",
+      "correct": "Listings of the program code",
+      "wrong": [
+        "How to log in and log out",
+        "How to print files",
+        "Frequently asked questions"
+      ],
+      "explain": "Technical documentation is for future developers who maintain or improve the system. User documentation shows people how to use it.",
+      "lesson": "stage-5-documentation"
+    },
+    {
+      "q": "What is the difference between minimum and recommended requirements?",
+      "correct": "Minimum gives basic function; recommended runs smoothly",
+      "wrong": [
+        "Minimum is for users; recommended is for developers",
+        "Minimum lists software; recommended lists hardware",
+        "There is no difference; they are the same list"
+      ],
+      "explain": "A requirements specification gives both, so people know the bare essentials and what is needed to run it well.",
+      "lesson": "stage-5-documentation"
+    },
+    {
+      "q": "During evaluation, what is the new system compared against?",
+      "correct": "The original requirements specification",
+      "wrong": [
+        "The test plan from the design stage only",
+        "A competitor's system",
+        "The minimum hardware requirements"
+      ],
+      "explain": "If every original requirement has been met, the system can be considered a success.",
+      "lesson": "stage-6-evaluation"
+    },
+    {
+      "tf": true,
+      "q": "Users of the system are asked for their views during evaluation, because they can find problems that testing missed.",
+      "explain": "People who use the system every day may notice errors or difficulties that the tests did not show.",
+      "lesson": "stage-6-evaluation"
+    }
+  ]
+}

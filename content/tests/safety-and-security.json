@@ -1,0 +1,255 @@
+{
+  "unit": "safety-and-security",
+  "questions": [
+    {
+      "q": "What is a common cause of electrical fires in an ICT room?",
+      "correct": "Plugging too many devices into one mains outlet",
+      "wrong": [
+        "Using wireless devices instead of cables",
+        "Keeping air vents uncovered",
+        "Using cable covers on the floor"
+      ],
+      "explain": "Overloading one outlet can overload its circuit. Make sure there are enough sockets in the room.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "Which type of fire extinguisher should be kept near computer equipment?",
+      "correct": "A CO2 extinguisher",
+      "wrong": [
+        "A water extinguisher",
+        "A foam extinguisher",
+        "Any extinguisher, as long as it is red"
+      ],
+      "explain": "The lesson recommends having a CO2 extinguisher at hand to put out fires that start in electrical equipment.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "Which action helps prevent people tripping over computer wires?",
+      "correct": "Encasing trailing wires in cable covers",
+      "wrong": [
+        "Plugging every device into one extension lead",
+        "Placing equipment near the edge of the desk",
+        "Opening the computer case to shorten the cables"
+      ],
+      "explain": "Cable covers, tucking wires away and using wireless devices all reduce the risk of tripping.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "tf": true,
+      "q": "Only trained people should open up an electrical device to work on the hardware inside.",
+      "explain": "Opening a device and touching the parts inside is a cause of electrocution, so it should be left to trained professionals.",
+      "lesson": "physical-safety-issues"
+    },
+    {
+      "q": "Which of these is classed as sensitive data rather than ordinary personal data?",
+      "correct": "Religious beliefs",
+      "wrong": [
+        "Home address",
+        "Date of birth",
+        "Name"
+      ],
+      "explain": "Sensitive data could cause serious harm or unfair treatment if disclosed. It includes medical history, religion, political opinions and ethnic origin.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "A website asks for your blood type just to sign up for a newsletter. Which Data Protection Act principle does this break?",
+      "correct": "Data should be adequate, relevant and not excessive",
+      "wrong": [
+        "Data must not be stored for longer than necessary",
+        "Data must not be transferred to countries without data protection laws",
+        "Data should be accurate and kept up to date"
+      ],
+      "explain": "Organisations should only collect the data they need for their stated purpose, and nothing extra.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "Why is it important that personal data held about you is accurate?",
+      "correct": "Wrong medical records could lead to the wrong treatment",
+      "wrong": [
+        "Accurate data takes up less storage space",
+        "Inaccurate data cannot be encrypted or protected",
+        "Only accurate data can be backed up to the cloud"
+      ],
+      "explain": "Wrong data can cause real harm, from the wrong treatment to being refused a loan or blamed for a crime.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "tf": false,
+      "q": "Under the Data Protection Act, an organisation may keep your data for as long as it likes.",
+      "explain": "Data must not be stored for longer than is necessary, and old, out-of-date data must be deleted.",
+      "lesson": "personal-data-and-the-data-protection-act"
+    },
+    {
+      "q": "Why can posting your holiday dates publicly on social media be risky?",
+      "correct": "Burglars can tell when your home will be empty",
+      "wrong": [
+        "It uses up your mobile data allowance",
+        "It makes your account load more slowly",
+        "It breaks the Data Protection Act"
+      ],
+      "explain": "Sharing when you are away tells criminals that your house is an easy target.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "Why should students not post photos of themselves in school uniform?",
+      "correct": "The school badge could help someone find where they are",
+      "wrong": [
+        "School uniforms are protected by copyright",
+        "Photos in uniform take more storage space",
+        "It would break the school's firewall rules"
+      ],
+      "explain": "The badge identifies the school, which could help an online predator locate the student.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "Which is the safest choice of name when playing games online?",
+      "correct": "A made-up nickname",
+      "wrong": [
+        "Your full real name",
+        "Your first name and year of birth",
+        "Your email address"
+      ],
+      "explain": "A nickname keeps personal information private, which helps prevent bullying, scams and identity theft.",
+      "lesson": "esafety-and-personal-data"
+    },
+    {
+      "q": "Malicious code redirects you from a real bank's address to a fake copy of its website. What is this called?",
+      "correct": "Pharming",
+      "wrong": [
+        "Phishing",
+        "Smishing",
+        "Vishing"
+      ],
+      "explain": "Pharming installs code that sends you to a bogus site. Phishing tricks you with emails, smishing with texts and vishing with calls.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "You get a text message, apparently from your bank, asking you to click a link and confirm your account details. What is this?",
+      "correct": "Smishing",
+      "wrong": [
+        "Pharming",
+        "Hacking with a password sniffer",
+        "Card cloning"
+      ],
+      "explain": "Smishing is phishing by SMS text message. Banks never ask for account details this way.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What does a skimmer do?",
+      "correct": "Copies the data from a card inserted into a reader",
+      "wrong": [
+        "Records every key pressed on a keyboard",
+        "Guesses weak passwords very quickly",
+        "Redirects users to a fake website"
+      ],
+      "explain": "A skimmer is fitted over the card slot. The fraudster uses the copied data to make a counterfeit card (card cloning).",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What is a Trojan horse?",
+      "correct": "A virus disguised as harmless software",
+      "wrong": [
+        "A device fitted over an ATM card slot",
+        "A fake text message from a bank",
+        "A firewall rule that blocks websites"
+      ],
+      "explain": "Trojan horses trick you into installing them by looking like useful or harmless programs.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "Which is a sign that an email might be a phishing attempt?",
+      "correct": "The sender's address does not match the company's name",
+      "wrong": [
+        "It comes from someone in your contacts list",
+        "It has no attachments",
+        "It uses the company's correct logo"
+      ],
+      "explain": "Poor grammar, an urgent subject line and a mismatched email address are common signs of phishing.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "tf": true,
+      "q": "Checking your bank statements regularly can help you spot card fraud.",
+      "explain": "Fraudsters often take small amounts that you may not notice unless you check your statements.",
+      "lesson": "threats-to-data"
+    },
+    {
+      "q": "What does encryption do to stolen data?",
+      "correct": "It makes the data unreadable to anyone without the key",
+      "wrong": [
+        "It stops the data from being stolen at all",
+        "It deletes the data as soon as it is copied",
+        "It sends an alert to the police"
+      ],
+      "explain": "Encryption does not prevent theft, but stolen ciphertext cannot be understood without the decryption key.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "What is scrambled, encrypted data called?",
+      "correct": "Ciphertext",
+      "wrong": [
+        "Plaintext",
+        "Payload",
+        "Metadata"
+      ],
+      "explain": "Encryption turns readable data into garbled code called ciphertext.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "How can you tell that a website uses SSL to protect what you enter?",
+      "correct": "The address starts with https:// and a padlock is shown",
+      "wrong": [
+        "The address starts with http:// only",
+        "The site asks for your bank details on the home page",
+        "The site has no adverts"
+      ],
+      "explain": "The 's' in https shows the connection is encrypted. Never buy from a site whose address starts with http:// only.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "Who issues a digital certificate?",
+      "correct": "A trusted certificate authority (CA)",
+      "wrong": [
+        "The person receiving the email",
+        "The user's internet service provider",
+        "The computer's firewall"
+      ],
+      "explain": "The certificate includes the CA's digital signature, which shows that the certificate is genuine.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "Which is an example of two-factor authentication?",
+      "correct": "A password plus a one-time code sent to your phone",
+      "wrong": [
+        "A password that is changed every month",
+        "Two different passwords for two accounts",
+        "A long password with symbols and numbers"
+      ],
+      "explain": "Two-factor authentication adds a second layer, such as a one-time passcode or a token, on top of the password.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "q": "Which is a job that a firewall can do?",
+      "correct": "Block access to websites known to be security risks",
+      "wrong": [
+        "Scramble data so it cannot be read",
+        "Prove that an email came from a trusted sender",
+        "Copy files to a backup drive each night"
+      ],
+      "explain": "Firewalls check data moving between the computer and the internet and block anything that breaks their rules.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "tf": false,
+      "q": "A one-time passcode can be used again for any later login.",
+      "explain": "An OTP only works for one login session and usually expires after a short time.",
+      "lesson": "protection-of-data"
+    },
+    {
+      "tf": true,
+      "q": "An advantage of biometrics is that, unlike a password, a fingerprint cannot be written down and left for someone to find.",
+      "explain": "Body parts are always with you and cannot be forgotten, which makes them harder to misuse than written passwords.",
+      "lesson": "protection-of-data"
+    }
+  ]
+}

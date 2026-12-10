@@ -1,0 +1,166 @@
+{
+  "unit": "audience",
+  "questions": [
+    {
+      "q": "What is meant by the audience of an ICT product?",
+      "correct": "The people the product is aimed at or who will use it",
+      "wrong": [
+        "The company that pays for the product",
+        "The developers who build the product",
+        "The people who test the product before it is released"
+      ],
+      "explain": "Knowing who the product is for lets you design it so they can use it and find it interesting.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "Which design would best suit a website for children aged 6 and under?",
+      "correct": "Bright colours, lots of pictures, little text and large fonts",
+      "wrong": [
+        "Muted colours, bullet points and plenty of white space",
+        "Lots of detailed text with technical terms",
+        "Small fonts so more information fits on each page"
+      ],
+      "explain": "Young children need cheerful colours, animations, pictures, simple wording and buttons to click rather than typing.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "Which feature would most help an audience of seniors?",
+      "correct": "Larger fonts and contrasting colours",
+      "wrong": [
+        "Lots of animations and sound effects",
+        "Childish language and games",
+        "Many technical terms to keep the text short"
+      ],
+      "explain": "Older users may have eyesight problems, so large text and strong contrast make content easier to read.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "Why is it a good idea to keep navigation buttons in the same place on every page for older users?",
+      "correct": "A consistent design makes the product easier to learn and use",
+      "wrong": [
+        "It makes the pages load faster",
+        "It reduces the amount of storage the website needs",
+        "It is a legal requirement under copyright law"
+      ],
+      "explain": "Seniors benefit from a consistent design, with clear instructions and buttons that stay in the same place.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "A website selling expensive houses is mainly targeting which audience characteristic?",
+      "correct": "Income level",
+      "wrong": [
+        "Age",
+        "Physical disability",
+        "Gender"
+      ],
+      "explain": "High prices on display would put off people with lower incomes, so the site is aimed at people who can afford them.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "Which design choices help visually impaired users?",
+      "correct": "High contrast, large fonts and simple content",
+      "wrong": [
+        "Pale grey text on a white background",
+        "Lots of small images packed close together",
+        "Text that only appears when you hover over it"
+      ],
+      "explain": "Contrasting colours, large fonts and simple layouts make content easier to see and read.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "Which is the best reason an ICT product for young children should avoid a lot of typing?",
+      "correct": "It would be too difficult for them to use",
+      "wrong": [
+        "Children's devices do not have keyboards",
+        "Typing uses too much storage space",
+        "Typed text cannot be shown in bright colours"
+      ],
+      "explain": "Complex products with lots of typing or many buttons are hard for children, so they should click buttons instead.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "tf": true,
+      "q": "Using bullet points can help a teenage or adult audience take in information more easily.",
+      "explain": "Bullet points, clear fonts and an uncluttered layout suit teens and adults.",
+      "lesson": "audience-appreciation"
+    },
+    {
+      "q": "What is software piracy?",
+      "correct": "Copying or downloading software without permission",
+      "wrong": [
+        "Buying software from an approved online shop",
+        "Updating software to the latest version",
+        "Sharing a free program that the owner allows"
+      ],
+      "explain": "Because software is digital, it is easy to copy illegally. Copyright laws exist to prevent this.",
+      "lesson": "copyright"
+    },
+    {
+      "q": "A school buys a software licence for 10 users but installs it on 20 network computers. What has it done?",
+      "correct": "Broken copyright law by using more copies than it paid for",
+      "wrong": [
+        "Nothing wrong, because it bought the software legally",
+        "Broken the Data Protection Act",
+        "Carried out product activation"
+      ],
+      "explain": "Software must not be used on a network by more users than the licence allows.",
+      "lesson": "copyright"
+    },
+    {
+      "q": "How does a hologram on software packaging help prevent piracy?",
+      "correct": "It shows the copy is genuine, as holograms are costly to fake",
+      "wrong": [
+        "It stops the disc from being copied by a burner",
+        "It must be scanned before the software will install",
+        "It records the name of the person who bought it"
+      ],
+      "explain": "Packaging without a hologram is usually an illegal copy.",
+      "lesson": "copyright"
+    },
+    {
+      "q": "What is a dongle, when used to protect software?",
+      "correct": "A hardware device that must be plugged in to run the software",
+      "wrong": [
+        "A code typed in during installation",
+        "A sticker on the box that proves the copy is genuine",
+        "A message asking you to agree to terms of use"
+      ],
+      "explain": "A copy of the software will not work without the dongle attached.",
+      "lesson": "copyright"
+    },
+    {
+      "q": "During product activation, what does the software do?",
+      "correct": "Contacts the producer's server to check the serial number",
+      "wrong": [
+        "Checks that the original disc is in the drive",
+        "Asks you to agree to a licence agreement",
+        "Scans the computer for viruses"
+      ],
+      "explain": "A key that has already been used on too many computers is refused.",
+      "lesson": "copyright"
+    },
+    {
+      "q": "Which is a risk for someone who uses a pirated copy of software?",
+      "correct": "It may contain malware and gets no updates or support",
+      "wrong": [
+        "It always runs faster than the genuine version",
+        "The software company must refund them",
+        "It cannot be installed on a network"
+      ],
+      "explain": "Pirated copies can carry viruses, receive no updates or support, and users can be prosecuted and fined.",
+      "lesson": "copyright"
+    },
+    {
+      "tf": false,
+      "q": "Using the name of a well-known program on your own product is allowed, as long as your code is different.",
+      "explain": "Passing your product off with the name of copyrighted software is illegal, even if the code is your own.",
+      "lesson": "copyright"
+    },
+    {
+      "tf": true,
+      "q": "Copyright law encourages new software, because developers know their work will be protected.",
+      "explain": "Protection means owners are paid for their work, so they can afford to invest in making more software.",
+      "lesson": "copyright"
+    }
+  ]
+}

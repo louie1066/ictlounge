@@ -84,12 +84,12 @@ function setupSearch(cfg) {
   // too, so a visitor can browse "all lessons in Storage Devices" without typing anything.
   var filters = { course: "", unit: "", type: "" };
   var updateFilterButton = function () {};  // replaced when the filters are built
-  var TYPE_CHOICES = [["Lesson", "Lessons"], ["Unit overview", "Unit overviews"], ["Other", "Courses and other pages"]];
+  var TYPE_CHOICES = [["Lesson", "Lessons"], ["Unit overview", "Unit overviews"], ["Test", "Multiple choice tests"], ["Other", "Courses and other pages"]];
   var unitSelect = null;
   var filtersBuilt = false;
 
   function typeOf(entry) {
-    return entry.type === "Lesson" || entry.type === "Unit overview" ? entry.type : "Other";
+    return entry.type === "Lesson" || entry.type === "Unit overview" || entry.type === "Test" ? entry.type : "Other";
   }
 
   // Fill the Unit list with the units of the chosen course (or of every course), in the order they first appear.
@@ -481,7 +481,7 @@ function setupSearch(cfg) {
 
       a.href = root + entry.href;
       highlight(title, entry.title, terms);
-      where.textContent = [entry.type === "Unit overview" ? "Unit overview" : entry.type === "Lesson" ? "Lesson" : "",
+      where.textContent = [entry.type === "Unit overview" ? "Unit overview" : entry.type === "Lesson" ? "Lesson" : entry.type === "Test" ? "Multiple choice test" : "",
                            entry.course, entry.unit && entry.unit !== entry.title ? entry.unit : ""]
         .filter(Boolean).join(" \u203a ");
       snippet.className = "search-snippet";

@@ -1,0 +1,255 @@
+{
+  "unit": "input-and-output",
+  "questions": [
+    {
+      "q": "Why is a trackball often recommended for someone with repetitive strain injury (RSI)?",
+      "correct": "It needs less wrist movement than a mouse",
+      "wrong": [
+        "It needs no buttons to select icons",
+        "It uses infra-red signals instead of a cable",
+        "It has a built-in numeric keypad"
+      ],
+      "explain": "The ball is rolled with the hand or thumb while the device stays still, so it is more comfortable and more ergonomic than a mouse.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "How does a wireless mouse send its position data to the computer?",
+      "correct": "By radio signals picked up by a dongle",
+      "wrong": [
+        "By infra-red beams forming a grid",
+        "By reflected red light read by a scanner",
+        "By a magnetic stripe swiped through a reader"
+      ],
+      "explain": "Wireless mice send radio signals to a small receiver, called a dongle, that is plugged into the computer.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Which is a disadvantage of a remote control?",
+      "correct": "The infra-red signal can suffer from interference",
+      "wrong": [
+        "It must be plugged into the device by a cable",
+        "It can only be used by people standing next to the device",
+        "It can only control devices that use a touch screen"
+      ],
+      "explain": "Remote controls send infra-red signals, and interference can stop a signal getting through.",
+      "lesson": "manual-input-devices"
+    },
+    {
+      "q": "Which type of touch screen uses beams of infra-red light that cross at right angles to form a grid?",
+      "correct": "Infra-red screen",
+      "wrong": [
+        "Resistive screen",
+        "Capacitive screen",
+        "TFT screen"
+      ],
+      "explain": "An infra-red screen locates a touch by finding where the grid of beams is broken. A resistive screen uses two layers that join under pressure.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "q": "A 12 MP digital camera takes photos that contain about how many pixels?",
+      "correct": "12 million",
+      "wrong": [
+        "12 thousand",
+        "12 billion",
+        "1.2 million"
+      ],
+      "explain": "MP stands for megapixels. One megapixel is one million pixels.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "tf": false,
+      "q": "Light pens work well with both CRT and LCD screens.",
+      "explain": "Light pens only work effectively with CRT monitors. They do not work well with LCD or TFT screens.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "q": "Voice recognition software types 'sea' when the user said 'see'. What is this a disadvantage of?",
+      "correct": "Microphones used for speech input",
+      "wrong": [
+        "Optical character readers",
+        "Optical mark readers",
+        "Numeric keypads"
+      ],
+      "explain": "Words that sound the same but mean different things (homophones) cause common mistakes when speech is turned into text.",
+      "lesson": "manual-input-devices-2"
+    },
+    {
+      "q": "Why are product prices not stored on the barcode itself?",
+      "correct": "So a price can be changed once in the database instead of on every item",
+      "wrong": [
+        "Because barcodes can only store letters, not numbers",
+        "Because the price would make the barcode too small to read",
+        "So the customer cannot see the price until they pay"
+      ],
+      "explain": "The barcode holds the product id. The computer uses it to look up the current price in a database, which is easy to update.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which is an advantage of an RFID reader compared with a barcode reader?",
+      "correct": "Tags can be read without a direct line of sight",
+      "wrong": [
+        "RFID tags and readers are cheaper",
+        "The radio signal never suffers interference",
+        "RFID tags are read-only, so data cannot be altered"
+      ],
+      "explain": "RFID tags can be read through clothing or wallets and from further away. They are more expensive and can suffer interference, and they are writable.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "About how many characters can a QR code store, compared with a typical barcode's 30?",
+      "correct": "Up to 4296",
+      "wrong": [
+        "Up to 60",
+        "Up to 300",
+        "Up to 1 million"
+      ],
+      "explain": "A QR code can hold up to 4296 characters. This is why QR codes can be used for many more tasks than barcodes.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "What do the three large squares in the corners of a QR code do?",
+      "correct": "Help the scanner read the code even if it is upside down",
+      "wrong": [
+        "Store the web address that the code links to",
+        "Show which country the code was made in",
+        "Encrypt the data that is held in the code"
+      ],
+      "explain": "They are position squares. The small alignment square helps the scanner read the code from different angles.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which device would a school use to mark hundreds of multiple choice answer sheets shaded in pencil?",
+      "correct": "Optical mark reader (OMR)",
+      "wrong": [
+        "Optical character reader (OCR)",
+        "Magnetic stripe reader",
+        "RFID reader"
+      ],
+      "explain": "An OMR reads shaded marks in set positions. Up to 4000 sheets an hour can be processed.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "tf": true,
+      "q": "A stolen contactless card can be used for small payments without the PIN.",
+      "explain": "Contactless payments below the limit need no PIN, which is one of their disadvantages.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Why is chip and PIN more secure than a magnetic stripe card?",
+      "correct": "The user must know the PIN, and the chip is harder to clone",
+      "wrong": [
+        "The card never needs to touch a reader",
+        "The chip cannot be damaged by water",
+        "The chip stores less data, so there is less to steal"
+      ],
+      "explain": "Magnetic stripes are easy to copy (card cloning). With chip and PIN, a thief would also need to know the PIN.",
+      "lesson": "direct-input-devices"
+    },
+    {
+      "q": "Which sensor would a robotic vacuum cleaner use to detect that it has hit a wall?",
+      "correct": "Pressure sensor",
+      "wrong": [
+        "Light sensor",
+        "pH sensor",
+        "Gas sensor"
+      ],
+      "explain": "Pressure sensors measure touch or weight, so they can detect a collision. The computer then turns the vacuum away.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "q": "A phone opens its camera app when it is shaken. Which sensor detects the shake?",
+      "correct": "Accelerometer",
+      "wrong": [
+        "Proximity sensor",
+        "Level sensor",
+        "Magnetism sensor"
+      ],
+      "explain": "An accelerometer measures a change in speed. A sudden rapid change tells the processor to open the camera.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "tf": true,
+      "q": "Data from a sensor must pass through an analogue to digital converter before the computer can process it.",
+      "explain": "Environmental data is analogue. It has to be converted to digital by an ADC before a computer can store or process it.",
+      "lesson": "sensors-as-input-devices"
+    },
+    {
+      "q": "Which is an advantage of a TFT screen compared with a CRT screen?",
+      "correct": "It uses less power and produces less heat",
+      "wrong": [
+        "It has a faster response time",
+        "It works with light pens",
+        "It is cheaper to buy"
+      ],
+      "explain": "TFTs are thin, light, use less power and give off less heat and radiation. CRTs are cheaper, respond faster and work with light pens.",
+      "lesson": "output-devices"
+    },
+    {
+      "tf": false,
+      "q": "A multimedia projector gives a higher-quality image than a computer screen.",
+      "explain": "Projectors let many people watch at once, but their image quality is lower than a computer screen's.",
+      "lesson": "output-devices"
+    },
+    {
+      "q": "A school network needs a printer for hundreds of pages a day at a low cost per page. Which is most suitable?",
+      "correct": "Laser printer",
+      "wrong": [
+        "Inkjet printer",
+        "Dot matrix printer",
+        "Plotter"
+      ],
+      "explain": "Laser printers are fast, have long-lasting toner and a low cost per page, so they keep up with many users on a network.",
+      "lesson": "output-devices-2"
+    },
+    {
+      "q": "Why is a dot matrix printer still used to print copies on carbon paper?",
+      "correct": "Its pins strike the paper, so the sheets below are marked too",
+      "wrong": [
+        "It uses toner that sticks to every sheet at once",
+        "It prints faster than any other type of printer",
+        "It produces the highest-quality output of any printer"
+      ],
+      "explain": "A dot matrix is an impact printer. The force of the pins is picked up by carbon paper below, making instant copies.",
+      "lesson": "output-devices-2"
+    },
+    {
+      "q": "What material do most 3D printers use?",
+      "correct": "PLA, a plastic that melts then hardens",
+      "wrong": [
+        "Toner powder pressed onto paper",
+        "CMYK ink from cartridges",
+        "Continuous paper fed from a roll"
+      ],
+      "explain": "PLA (polylactic acid) is melted, shaped in layers and then solidifies again.",
+      "lesson": "output-devices-2"
+    },
+    {
+      "q": "What is the job of an actuator in a control system?",
+      "correct": "It makes the physical output happen, such as opening a valve",
+      "wrong": [
+        "It compares sensor readings with pre-set values",
+        "It converts analogue readings into digital data",
+        "It stores the pre-set values in memory"
+      ],
+      "explain": "Actuators are like muscles. They carry out the instruction from the microprocessor, for example switching on an alarm or opening a window.",
+      "lesson": "control-and-monitoring-systems"
+    },
+    {
+      "q": "What is the main difference between a monitoring system and a control system?",
+      "correct": "In control, the output can change the next sensor readings",
+      "wrong": [
+        "Only a monitoring system uses sensors to collect data",
+        "Only a control system uses a microprocessor",
+        "A monitoring system can never sound an alarm"
+      ],
+      "explain": "In monitoring, the output has no effect on the next input. In control, for example heating a room, the output changes what the sensor reads next.",
+      "lesson": "control-and-monitoring-systems"
+    },
+    {
+      "tf": false,
+      "q": "An automatic street lamp needs a high input frequency, with readings every few seconds.",
+      "explain": "Natural light changes gradually, so a street lamp only needs a reading about every 30 minutes. A patient monitor needs a high input frequency.",
+      "lesson": "control-and-monitoring-systems"
+    }
+  ]
+}

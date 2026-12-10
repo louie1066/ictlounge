@@ -4142,3 +4142,95 @@ html.js .carousel-btn { display: flex; }
   .nav-row .nav-chip { padding: 8px 7px; font-size: 0.86rem; }
   html.js .nav-group-btn { padding: 8px 7px; gap: 3px; font-size: 0.86rem; }
 }
+
+/* ---------- Multiple choice unit tests (lessons/<unit>-test.html, js/quiz.js) ----------
+   Each question is a fieldset with a numbered heading and a list of answers. After marking, the question
+   gets a green (correct) or red (wrong or not answered) left edge and a feedback box under its answers. */
+.quiz { margin: 0; }
+.quiz-q {
+  margin: 0;
+  padding: 20px 0 22px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.quiz-q:first-child { border-top: 0; padding-top: 4px; }
+.quiz-q legend { display: block; padding: 0; width: 100%; }
+.quiz-num {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--info-heading, var(--title));
+}
+.quiz-ask { display: block; margin-top: 6px; font-size: 1.08rem; font-weight: 700; color: var(--title); }
+.quiz-kind { margin: 4px 0 10px; font-size: 0.9rem; color: var(--text-muted); }
+.quiz-options,
+.lesson .lesson-card ul.quiz-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } /* no bullets; beats the lesson list rules */
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+.quiz-option:hover { border-color: var(--accent-cyan); }
+.quiz-option input { margin: 0.2em 0 0; flex: none; width: 1.1em; height: 1.1em; accent-color: var(--accent-cyan); }
+.quiz-option:has(input:checked) {
+  border-color: var(--accent-cyan);
+  background: color-mix(in srgb, var(--accent-cyan) 12%, var(--surface));
+}
+.quiz-option:has(input:focus-visible) { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.quiz-letter { flex: none; font-weight: 700; color: var(--text-muted); min-width: 1.2em; }
+.quiz-text { flex: 1 1 auto; }
+
+/* Unanswered on the first Submit: a yellow edge until it is answered. */
+.quiz-q.is-unanswered { box-shadow: inset 4px 0 0 var(--panel-yellow-border); padding-left: 14px; }
+
+/* After marking */
+.quiz-q.is-correct, .quiz-q.is-wrong { padding-left: 14px; }
+.quiz-q.is-correct { box-shadow: inset 4px 0 0 var(--panel-green-border); }
+.quiz-q.is-wrong { box-shadow: inset 4px 0 0 var(--panel-red-border); }
+.quiz-q input:disabled, .quiz-q.is-correct .quiz-option, .quiz-q.is-wrong .quiz-option { cursor: default; }
+.quiz-option.is-answer,
+.quiz-option.is-answer:has(input:checked) { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
+.quiz-option.is-picked-wrong,
+.quiz-option.is-picked-wrong:has(input:checked) { border-color: var(--panel-red-border); background: var(--panel-red-bg); }
+.quiz-option.is-answer .quiz-text::after { content: "  (correct answer)"; font-weight: 700; }
+.quiz-option.is-picked-wrong .quiz-text::after { content: "  (your answer)"; font-weight: 700; }
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--panel-green-border);
+  background: var(--panel-green-bg);
+}
+.quiz-q.is-wrong .quiz-feedback { border-left-color: var(--panel-red-border); background: var(--panel-red-bg); }
+.quiz-feedback p { margin: 0 0 6px; }
+.quiz-feedback p:last-child { margin-bottom: 0; }
+
+/* Submit, status message and the result card */
+.quiz-actions { border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 10px; justify-items: start; }
+.quiz-status { margin: 0; font-weight: 700; color: var(--text); }
+.quiz-status:empty { display: none; }
+.quiz-button {
+  padding: 12px 20px;
+  border: 2px solid var(--accent-cyan);
+  background: color-mix(in srgb, var(--accent-cyan) 14%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.quiz-button:hover, .quiz-button:focus-visible { background: color-mix(in srgb, var(--accent-cyan) 26%, var(--surface)); }
+.quiz-button[hidden] { display: none; }
+.quiz-result:focus { outline: none; }
+.quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
+.quiz-noscript { font-weight: 700; }
+
+@media print {
+  .quiz-actions, .quiz-retry { display: none !important; }
+}

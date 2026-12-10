@@ -1,0 +1,260 @@
+{
+  "unit": "computer-networks",
+  "questions": [
+    {
+      "q": "Which is a disadvantage of connecting computers in a network?",
+      "correct": "A virus can spread quickly from one computer to the others",
+      "wrong": [
+        "Printers cannot be shared between users",
+        "Users can only reach their files from one computer",
+        "Data cannot be backed up to another computer"
+      ],
+      "explain": "Because networked computers are linked, malware on one machine can soon reach the rest.",
+      "lesson": "introduction-to-computer-networks"
+    },
+    {
+      "q": "Which is an advantage of a wired LAN compared with a wireless LAN?",
+      "correct": "It is harder to hack, as it cannot be reached remotely",
+      "wrong": [
+        "There are no cables for people to trip over",
+        "It is cheaper to set up because cables cost less",
+        "New devices can be added without any cabling"
+      ],
+      "explain": "A hacker would need a physical connection to a wired LAN. The other three are advantages of a WLAN.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "q": "Which network is commonly called 'the network of networks'?",
+      "correct": "The internet",
+      "wrong": [
+        "A wireless LAN",
+        "An intranet",
+        "A Bluetooth network"
+      ],
+      "explain": "The internet is the world's largest WAN, made by joining many LANs and individual computers together.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "tf": false,
+      "q": "Data is transferred across a WAN faster than across a LAN.",
+      "explain": "Data travels across a WAN at a much slower rate than across a LAN.",
+      "lesson": "types-of-computer-networks"
+    },
+    {
+      "q": "A clothing company lets its suppliers log in to see stock levels on its private network. What kind of network environment is this?",
+      "correct": "An extranet",
+      "wrong": [
+        "An intranet",
+        "The internet",
+        "A personal area network"
+      ],
+      "explain": "An extranet is private but gives limited access to some relevant outside people, such as suppliers and customers.",
+      "lesson": "network-environments"
+    },
+    {
+      "q": "Which statement about the internet is true?",
+      "correct": "It is not owned by anyone",
+      "wrong": [
+        "It is owned by the largest internet service provider",
+        "Only authorised people from one organisation can use it",
+        "It only provides company-related information"
+      ],
+      "explain": "Intranets and extranets are owned by an organisation. The internet is a public network with no single owner.",
+      "lesson": "network-environments"
+    },
+    {
+      "q": "What part of a data packet does a router read to decide where to send it?",
+      "correct": "The IP address in the header",
+      "wrong": [
+        "The MAC address in the payload",
+        "The file name in the payload",
+        "The password in the header"
+      ],
+      "explain": "The header holds the destination IP address. The payload is the actual data being sent.",
+      "lesson": "network-devices"
+    },
+    {
+      "q": "Why does a network connected by a switch run faster than one connected by a hub?",
+      "correct": "A switch sends each packet only to the device it is meant for",
+      "wrong": [
+        "A switch converts digital data into analogue signals",
+        "A switch sends every packet to every device",
+        "A switch connects the network directly to a satellite"
+      ],
+      "explain": "A switch checks MAC addresses and sends data only where it is needed. A hub floods every device with the same data.",
+      "lesson": "network-devices"
+    },
+    {
+      "q": "What does a modem do when it 'modulates'?",
+      "correct": "Converts digital data into an analogue signal for the telephone line",
+      "wrong": [
+        "Converts analogue signals from the telephone line into digital data",
+        "Splits data into packets of about 1500 bytes",
+        "Chooses the fastest route across the internet"
+      ],
+      "explain": "Modulate is digital to analogue. Demodulate is the reverse, turning the analogue signal back into digital data.",
+      "lesson": "network-devices"
+    },
+    {
+      "tf": true,
+      "q": "A bridge can join a cabled network and a wireless network so they act as one LAN.",
+      "explain": "Bridges connect separate networks so that all the devices can communicate as one single network.",
+      "lesson": "network-devices"
+    },
+    {
+      "q": "Which Bluetooth class is the most common, with a range of up to about 10 metres?",
+      "correct": "Class 2",
+      "wrong": [
+        "Class 1",
+        "Class 3",
+        "Class 5"
+      ],
+      "explain": "Class 1 reaches about 100 m, Class 2 about 10 m and Class 3 about 1 m.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "Why is Bluetooth unsuitable for networking several PCs and laptops?",
+      "correct": "Its data transfer speed is very slow, at up to about 3 Mbps",
+      "wrong": [
+        "It needs a cable between each device",
+        "It can only connect two devices that are in different buildings",
+        "It cannot be encrypted"
+      ],
+      "explain": "A network of PCs moves too much data for Bluetooth, so it would become congested. Wi-Fi can reach about 1300 Mbps.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "What is an area outside the range of a Wi-Fi signal called?",
+      "correct": "A dead zone",
+      "wrong": [
+        "A hotspot",
+        "An access point",
+        "A quarantine area"
+      ],
+      "explain": "Devices in a dead zone cannot connect. A hotspot is where a device can pick up the signal.",
+      "lesson": "wi-fi-bluetooth"
+    },
+    {
+      "q": "When setting up a small home network, where are the login details from the ISP entered?",
+      "correct": "Into the router",
+      "wrong": [
+        "Into the antivirus software",
+        "Into each network cable",
+        "Into the firewall on one computer only"
+      ],
+      "explain": "The router is configured with the ISP login details so that every device on the network can share the internet connection.",
+      "lesson": "setting-up-a-network"
+    },
+    {
+      "q": "A hacker sets up a fake banking website that looks like the real one to collect passwords. What is this called?",
+      "correct": "DNS spoofing",
+      "wrong": [
+        "Keylogging",
+        "Password cracking",
+        "Shoulder surfing"
+      ],
+      "explain": "Spoofing creates a site that looks genuine. Logging in hands your password to the hacker.",
+      "lesson": "network-security-issues"
+    },
+    {
+      "q": "Which is the main purpose of spyware?",
+      "correct": "To secretly collect personal data such as passwords",
+      "wrong": [
+        "To copy itself until the computer's storage is full",
+        "To block hackers from reaching the network",
+        "To speed up the computer by deleting junk files"
+      ],
+      "explain": "Spyware is installed secretly and records information such as websites visited and keystrokes, often to commit fraud.",
+      "lesson": "network-security-issues"
+    },
+    {
+      "q": "What does antivirus software do with a suspicious file it cannot safely remove?",
+      "correct": "Moves it to quarantine so it cannot infect other files",
+      "wrong": [
+        "Sends it to every other computer on the network",
+        "Uploads it to the cloud for backup",
+        "Deletes the whole storage drive"
+      ],
+      "explain": "Quarantine is a separate area of storage. The user can then review the file and decide whether to remove it.",
+      "lesson": "preventing-viruses"
+    },
+    {
+      "q": "Which describes using antivirus software proactively?",
+      "correct": "Keeping it running and up to date so it stops viruses early",
+      "wrong": [
+        "Installing it only after you suspect an infection",
+        "Running it once a year to remove any old viruses",
+        "Switching it off so that the computer runs faster"
+      ],
+      "explain": "Reactive use starts after an infection, when damage may already be done. Proactive use prevents infection.",
+      "lesson": "preventing-viruses"
+    },
+    {
+      "q": "Which of these is the strongest password?",
+      "correct": "gre@t2BAf1Gat0r",
+      "wrong": [
+        "Password1",
+        "qwerty123",
+        "Alex2009"
+      ],
+      "explain": "Strong passwords are at least 10 characters, mix upper and lower case, numbers and symbols, and contain no personal information.",
+      "lesson": "using-passwords"
+    },
+    {
+      "q": "What is it called when someone watches over your shoulder as you type your password?",
+      "correct": "Shoulder surfing",
+      "wrong": [
+        "Phishing",
+        "Brute force cracking",
+        "Keylogging"
+      ],
+      "explain": "Passwords are masked with asterisks so that shoulder surfers cannot read them on screen.",
+      "lesson": "using-passwords"
+    },
+    {
+      "q": "What does a physical token add to a bank login?",
+      "correct": "A one-time passcode as a second layer of security",
+      "wrong": [
+        "A scan of the user's fingerprint",
+        "A permanent replacement for the password",
+        "A record of every website the user visits"
+      ],
+      "explain": "Even someone who knows your username and password also needs the token, which is two-factor authentication.",
+      "lesson": "authentication-techniques"
+    },
+    {
+      "tf": true,
+      "q": "An advantage of biometric login is that body parts cannot be lost, forgotten or stolen like passwords and cards.",
+      "explain": "Features such as fingerprints and irises are unique to each person, even identical twins.",
+      "lesson": "authentication-techniques"
+    },
+    {
+      "q": "How is a private cloud different from a public cloud service?",
+      "correct": "Only authorised users from one organisation can use it",
+      "wrong": [
+        "It works without any internet connection",
+        "Data stored in it is never backed up",
+        "Anyone can upload files to it free of charge"
+      ],
+      "explain": "A private cloud is for a single person or organisation, which gives more security and control over the data.",
+      "lesson": "cloud-computing"
+    },
+    {
+      "tf": false,
+      "q": "Files stored in the cloud can still be opened without an internet connection.",
+      "explain": "Cloud data is stored on servers reached through the internet, so without a connection you cannot access it.",
+      "lesson": "cloud-computing"
+    },
+    {
+      "q": "How does a web-conference differ from a video-conference?",
+      "correct": "Viewers watch one presenter and cannot interact",
+      "wrong": [
+        "It works without any internet connection",
+        "Everyone can see and talk to everyone else",
+        "It only carries sound, with no video at all"
+      ],
+      "explain": "A web-conference (webinar) broadcasts one presentation. In a video-conference everyone can see and speak to each other.",
+      "lesson": "electronic-conferencing"
+    }
+  ]
+}
