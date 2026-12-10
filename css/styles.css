@@ -80,7 +80,7 @@
   --panel-red-border: #f44336;
   --panel-blue-bg: #edfafe;      /* old w3-panel-blue: notes and examples */
   --panel-blue-border: #2196f3;
-  --test-row: #dcfce7; --test-row-hover: #bbf7d0; /* multiple choice test rows in menus: light green */
+  --test-row: #f0fdf4; --test-row-hover: #dcfce7; /* multiple choice test rows in menus: lighter green */
   --current-row: #dfe7ef;        /* v292: current lesson and current unit rows, and row hover: the card header bar blue-grey (grey #CCCCCC clashed with the blue links) */
   --pixel-bg: #eef2f6;
   --focus: #36587f;
@@ -4219,14 +4219,14 @@ html.js .carousel-btn { display: flex; }
   padding: 12px 20px;
   border: 2px solid #22c55e;
   border-radius: 6px;
-  background: #bbf7d0;
+  background: #dcfce7;
   color: #14532d;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
-.quiz-button:hover, .quiz-button:focus-visible { background: #86efac; border-color: #16a34a; }
+.quiz-button:hover, .quiz-button:focus-visible { background: #bbf7d0; border-color: #16a34a; }
 .quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
 .quiz-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .quiz-button[hidden] { display: none; }
