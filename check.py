@@ -7,6 +7,7 @@ Reads guides.csv (drafts included) and reports problems the build would not catc
 Exit code is 1 if there are any errors, so it can also run in an automatic check.
 Use:  python3 check.py --drafts-only   to look at unpublished guides only.
 """
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -44,6 +45,11 @@ def main():
         warnings += G.blog_picture_warnings(blog_posts)
     except SystemExit as e:
         errors.append(f"blog: {e}")
+    # "At a glance" facts must be a bulleted list with bold labels (Mark's rule, 9 Dec 2026), not a definition list.
+    for post in sorted((ROOT / "content" / "blog").rglob("*.html")):
+        text = post.read_text(encoding="utf-8")
+        if re.search(r'<dl[^>]*class="[^"]*blog-facts', text):
+            errors.append(f"{post.relative_to(ROOT)}: 'at a glance' facts must be a bulleted list (<ul class=\"blog-facts\">), not a definition list")
     used_images = set()
     status = Counter()
 
