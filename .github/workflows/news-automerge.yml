@@ -9,6 +9,8 @@
 #   - it changes only content/news/, images/news/, content/gaming/, images/gaming/, content/blog/ and images/blog/ files
 #     (anything else needs a person)
 #   - the site builds and check.py reports 0 errors with the PR's files
+# Before the build, a PR that is behind main or conflicts with it is first updated from main.
+# If it cannot be updated (a real conflict), it gets the label "hold" and a comment, and is skipped.
 # A merge made with the built-in token does not start the deploy by itself, so this workflow
 # starts "Build and publish site" (pages.yml) on main after merging.
 name: Tech News auto-merge
@@ -73,12 +75,28 @@ jobs:
             if [ -n "$bad" ]; then
               echo "Skipped: it changes files outside the news, gaming and blog content and image folders:"; echo "$bad"; continue
             fi
+            state=$(gh api "repos/$REPO/pulls/$number" --jq .mergeable_state)
+            if [ "$state" = "behind" ] || [ "$state" = "dirty" ]; then
+              old=$(gh api "repos/$REPO/pulls/$number" --jq .head.sha)
+              if gh api -X PUT "repos/$REPO/pulls/$number/update-branch" > /dev/null 2> update.err; then
+                for i in $(seq 1 12); do
+                  sleep 5
+                  new=$(gh api "repos/$REPO/pulls/$number" --jq .head.sha)
+                  [ "$new" != "$old" ] && break
+                done
+                echo "Updated $branch from main."
+              else
+                gh api -X POST "repos/$REPO/issues/$number/labels" -f "labels[]=hold" > /dev/null
+                gh api -X POST "repos/$REPO/issues/$number/comments" -f body="Auto-merge paused: this branch conflicts with main and could not be updated automatically. Resolve the conflict, then remove the hold label." > /dev/null
+                echo "Held: could not update from main:"; cat update.err; continue
+              fi
+            fi
             git fetch -q origin "pull/$number/head:pr-$number"
             git checkout -q "pr-$number"
             if ! python3 generate.py > build.log 2>&1 || ! python3 check.py >> build.log 2>&1; then
               echo "Skipped: the build or check failed:"; tail -5 build.log; continue
             fi
-            gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=merge -f commit_title="Merge pull request #$number from $branch (auto-merged after review window)"
+            gh api -X PUT "repos/$REPO/pulls/$number/merge" -f merge_method=merge -f sha="$(git rev-parse pr-$number)" -f commit_title="Merge pull request #$number from $branch (auto-merged after review window)"
             merged=1
             git checkout -q main
           done < <(grep -v '^#' candidates.txt)
