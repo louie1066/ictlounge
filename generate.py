@@ -2495,7 +2495,9 @@ def load_blog():
                 sys.exit(f"Build stopped. {name}: the title must be 1 to 70 characters and the summary 90 to 170 characters (it becomes the search-result description)")
             if not (ROOT / image).exists() or not image.startswith("images/blog/") or image.endswith(".svg"):
                 sys.exit(f"Build stopped. {name}: image must be a photo file under images/blog/ (no drawn SVG pictures in the blog)")
-            if "<svg" in body or re.search(r'src="[^"]+\.svg"', body):
+            # Drawn SVG is blocked in blog articles, except small icons marked class="ghost-icon" (Mark's override, 10 Dec 2026).
+            body_no_icons = re.sub(r'<svg class="ghost-icon".*?</svg>', '', body, flags=re.S)
+            if "<svg" in body_no_icons or re.search(r'src="[^"]+\.svg"', body_no_icons):
                 sys.exit(f"Build stopped. {name}: blog articles use photos, not drawn SVG pictures")
             figures = BLOG_FIGURE.findall(body)
             if not figures:
