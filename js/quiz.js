@@ -53,10 +53,22 @@
     return "Keep going. Work back through the lessons in this unit, then try the test again.";
   }
 
-  // Remove the "not answered" mark as soon as a question is answered.
+  // Build the "no answer yet" message for a number of unanswered questions.
+  function warning(n) {
+    return n + (n === 1 ? " question has" : " questions have") +
+      " no answer yet. Answer " + (n === 1 ? "it" : "them") +
+      ", or press Submit answers again to mark the test now.";
+  }
+
+  // Remove the "not answered" mark as soon as a question is answered, and
+  // update the warning count so it never shows a stale number.
   form.addEventListener("change", function (e) {
     var fs = e.target.closest(".quiz-q");
     if (fs) fs.classList.remove("is-unanswered");
+    if (warned) {
+      var left = questions.filter(function (q) { return chosen(q) === null; }).length;
+      status.textContent = left ? warning(left) : "";
+    }
   });
 
   form.addEventListener("submit", function (e) {
@@ -65,9 +77,7 @@
     if (missing.length && !warned) {
       warned = true;
       missing.forEach(function (fs) { fs.classList.add("is-unanswered"); });
-      status.textContent = missing.length + (missing.length === 1 ? " question has" : " questions have") +
-        " no answer yet. Answer " + (missing.length === 1 ? "it" : "them") +
-        ", or press Submit answers again to mark the test now.";
+      status.textContent = warning(missing.length);
       missing[0].scrollIntoView({ behavior: motion, block: "center" });
       return;
     }
