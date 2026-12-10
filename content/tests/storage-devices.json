@@ -207,15 +207,10 @@
       "lesson": "solid-state-storage-media"
     },
     {
-      "q": "A professional photographer needs a memory card with very fast data access for high-resolution video. Which is the best choice?",
-      "correct": "CFast card",
-      "wrong": [
-        "xD picture card",
-        "CD-RW",
-        "Magnetic tape"
-      ],
-      "explain": "CFast cards reach up to 525 MB/s, which suits professional cameras that capture very high-resolution images and video.",
-      "lesson": "solid-state-storage-media"
+      "tf": true,
+      "q": "The tape drive needed for magnetic tape backups costs much more than a portable hard disk.",
+      "explain": "A tape drive can cost £3,500 or more, which makes magnetic tape the most expensive option to set up.",
+      "lesson": "comparison-of-storage-media"
     },
     {
       "tf": false,
@@ -246,10 +241,15 @@
       "lesson": "comparison-of-storage-media"
     },
     {
-      "tf": true,
-      "q": "The tape drive needed for magnetic tape backups costs much more than a portable hard disk.",
-      "explain": "A tape drive can cost £3,500 or more, which makes magnetic tape the most expensive option to set up.",
-      "lesson": "comparison-of-storage-media"
+      "q": "A professional photographer needs a memory card with very fast data access for high-resolution video. Which is the best choice?",
+      "correct": "CFast card",
+      "wrong": [
+        "xD picture card",
+        "CD-RW",
+        "Magnetic tape"
+      ],
+      "explain": "CFast cards reach up to 525 MB/s, which suits professional cameras that capture very high-resolution images and video.",
+      "lesson": "solid-state-storage-media"
     }
   ],
   "questions_b": [
