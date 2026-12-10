@@ -1236,6 +1236,25 @@ def unit_neighbours(key, unit, lessons, preview):
     return (order[pos - 1] if pos > 0 else None), (order[pos + 1] if pos + 1 < len(order) else None)
 
 
+def unit_pager_lessons(key, unit, lessons, preview):
+    """For a unit overview page: (previous, next) lessons. Next is the unit's first built lesson, and
+    Previous is the last built lesson of the nearest earlier unit that has one. If this unit has no built
+    lesson yet, Next moves on to the next unit that has one. Either is None at the ends of the course."""
+    order = [slug(topic) for _, topics in MENU.get(key, []) for topic in topics]
+    if unit not in order:
+        return None, None
+
+    def built(u):
+        return sorted((i for i in lessons if i["course_key"] == key and i["unit"] == u and lesson_link(i, preview)),
+                      key=lambda i: i["order"])
+
+    pos = order.index(unit)
+    here = built(unit)
+    nxt = here[0] if here else next((b[0] for b in (built(u) for u in order[pos + 1:]) if b), None)
+    prev = next((b[-1] for b in (built(u) for u in reversed(order[:pos])) if b), None)
+    return prev, nxt
+
+
 def unit_list_html(items, current_at=None):
     """The "In this unit" list. On desktop (css v303) a list of more than eight lessons shows its first half
     and a button for the rest; js/main.js toggles it. A list whose current lesson is past the first half
@@ -1302,17 +1321,18 @@ def unit_page(key, topic, lessons, preview):
                 f'width="200" height="200"></div>')
     # Syllabus requirements for the unit (content/units/<unit>-syllabus.html), shown under a dividing line
     # below the text and picture. Its h2 carries the line (.lesson h2 in styles.css).
-    prev_unit, next_unit = unit_neighbours(key, unit, lessons, preview)
+    # Previous goes to the last lesson of the previous unit, and Next to the first lesson of this unit.
+    prev_lesson, next_lesson = unit_pager_lessons(key, unit, lessons, preview)
     pager = ""
-    if prev_unit or next_unit:
-        # Same Previous / Next boxes as the lesson and guide pages (guide-nav styles).
-        pl = (f'<a class="guide-nav-link guide-nav-prev" href="{prev_unit[0]}.html" rel="prev">{ARROW_LEFT}'
-              f'<span class="guide-nav-text"><span class="guide-nav-label">Previous unit</span>'
-              f'<span class="guide-nav-title">{esc(prev_unit[1])}</span></span></a>') if prev_unit else ""
-        nl = (f'<a class="guide-nav-link guide-nav-next" href="{next_unit[0]}.html" rel="next">'
-              f'<span class="guide-nav-text"><span class="guide-nav-label">Next unit</span>'
-              f'<span class="guide-nav-title">{esc(next_unit[1])}</span></span>{ARROW_RIGHT}</a>') if next_unit else ""
-        pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next unit">{pl}{nl}</nav>'
+    if prev_lesson or next_lesson:
+        # Same Previous / Next boxes as the lesson pages (guide-nav styles).
+        pl = (f'<a class="guide-nav-link guide-nav-prev" href="../lessons/{esc(prev_lesson["id"])}.html" rel="prev">{ARROW_LEFT}'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Previous lesson</span>'
+              f'<span class="guide-nav-title">{esc(prev_lesson["title"])}</span></span></a>') if prev_lesson else ""
+        nl = (f'<a class="guide-nav-link guide-nav-next" href="../lessons/{esc(next_lesson["id"])}.html" rel="next">'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">Next lesson</span>'
+              f'<span class="guide-nav-title">{esc(next_lesson["title"])}</span></span>{ARROW_RIGHT}</a>') if next_lesson else ""
+        pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next lesson">{pl}{nl}</nav>'
     syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
     syllabus = (f'<section class="lesson-card unit-syllabus">'
                 f'{syllabus_file.read_text(encoding="utf-8").replace("{{root}}", "../")}</section>'
