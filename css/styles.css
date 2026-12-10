@@ -4065,6 +4065,9 @@ html.js .carousel-btn { display: flex; }
   .blog-body .blog-figure-row { clear: both; display: flex; align-items: flex-start; justify-content: center; gap: 24px; margin: 2lh 0 2lh; }
   .blog-body .table-wrap { clear: both; } /* tables sit full width below a floated picture, not beside it */
   .blog-body .blog-figure-row .lesson-figure { float: none; clear: none; width: calc(50% - 12px); max-width: 480px; margin: 0; }
+  /* A tall picture, such as one arcade cabinet cropped to its own edges: narrow and centred on its own row, so it is not
+     lost in white space. Phones keep the full column width from the rules above. */
+  .blog-body .lesson-figure--portrait { float: none; clear: both; width: 34%; max-width: 260px; margin: 2lh auto; }
 }
 /* "At a glance" list of facts: a term on the left and its answer on the right (stacked on narrow phones). */
 .blog-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 20px; }
