@@ -4099,3 +4099,12 @@ html.js .carousel-btn { display: flex; }
   .news-card > .news-source,
   .news-item .news-source { margin-top: 2lh; }
 }
+
+/* Tablets in portrait (768px to 929px): the header row now has seven items (Home, three course groups, Tech News,
+   Gaming News and the Blog group), about 906px wide at the normal chip size, so the last chips ran off the right edge
+   and Blog could not be reached. Smaller chips fit the row from 768px; at 930px and up the normal size fits again. */
+@media (min-width: 768px) and (max-width: 929.98px) {
+  .nav-row { gap: 5px; }
+  .nav-row .nav-chip { padding: 8px 7px; font-size: 0.86rem; }
+  html.js .nav-group-btn { padding: 8px 7px; gap: 3px; font-size: 0.86rem; }
+}

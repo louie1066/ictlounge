@@ -169,6 +169,13 @@
       if (!panel) return;
       panel.classList.toggle("is-open", open);
       button.setAttribute("aria-expanded", open ? "true" : "false");
+      // A panel opens from its chip's left edge. When that would run past the right edge of the screen (tablets, narrow
+      // laptops), slide it left just far enough to keep a 12px margin.
+      panel.style.transform = "";
+      if (open) {
+        var over = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+        if (over > 0) panel.style.transform = "translateX(-" + Math.ceil(over) + "px)";
+      }
     }
 
     function closeGroups(except) {
