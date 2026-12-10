@@ -24,7 +24,9 @@ function setupSearch(cfg) {
     if (window.FIXWISE_SEARCH) { ready(window.FIXWISE_SEARCH); return; }
     indexState = "loading";
     var script = document.createElement("script");
-    script.src = root + "js/search-index.js";
+    // ?v= changes whenever the site's content changes, so an old cached copy of the search data is never used.
+    var version = document.body.getAttribute("data-search-v");
+    script.src = root + "js/search-index.js" + (version ? "?v=" + version : "");
     script.onload = function () { ready(window.FIXWISE_SEARCH || []); render(); };
     script.onerror = function () { indexState = "failed"; render(); };
     document.head.appendChild(script);
@@ -340,25 +342,30 @@ function setupSearch(cfg) {
     var titleText = e._title.join(" "), typed = terms.join(" ");
     if (titleText === typed) total += 20;                          // the page is called exactly what was typed
     else if (titleText.lastIndexOf(typed + " ", 0) === 0) total += 10;   // the title starts with it
-    return { score: total, hits: hits, section: bestSection(e, opts, phrase) };
+    // A page whose title (its h1) has every typed word is about them, so it opens at the top, at the title.
+    var inTitle = opts.every(function (o) { return bestIn(e._title, o) > 0; });
+    return { score: total, hits: hits, section: inTitle ? null : bestSection(e, opts, phrase) };
   }
 
-  // The section to open the page at: a heading with the words beats text that mentions them, an h2 beats an h3,
-  // a section with every word beats one with some, and more mentions beat fewer. Null if the words are only in
-  // the title or summary, so the page opens at the top.
+  // The section to open the page at, in a strict order: an h2 whose heading has the words beats any h3 whose
+  // heading has them, which beats any section that only mentions them in its text. Within the same rank, a section
+  // with every word beats one with some, then a phrase match, then more mentions, then the earlier section.
+  // Null if the words are only in the title or summary, so the page opens at the top.
   function bestSection(e, opts, phrase) {
     var best = null, bestScore = 0;
     for (var s = 0; s < e._secs.length; s++) {
-      var sec = e._secs[s], score = 0, found = 0;
+      var sec = e._secs[s], inHead = 0, found = 0, mentions = 0;
       for (var t = 0; t < opts.length; t++) {
         var h = bestIn(sec.hw, opts[t]);
         var n = countIn(sec.tw, opts[t]);
+        if (h) inHead++;
         if (h || n) found++;
-        score += h * (sec.level === 2 ? 12 : sec.level === 3 ? 10 : 0) + Math.min(n, 8);
+        mentions += Math.min(n, 8);
       }
       if (!found) continue;
-      if (found === opts.length) score += 10;
-      if (phrase && (sec.head + " " + sec.text).toLowerCase().indexOf(phrase) !== -1) score += 8;
+      var rank = inHead && sec.level === 2 ? 3 : inHead && sec.level === 3 ? 2 : 1;
+      var score = rank * 10000 + inHead * 1000 + (found === opts.length ? 500 : found * 50) +
+                  (phrase && (sec.head + " " + sec.text).toLowerCase().indexOf(phrase) !== -1 ? 100 : 0) + mentions;
       if (score > bestScore) { bestScore = score; best = sec; }
     }
     return best;
@@ -483,7 +490,7 @@ function setupSearch(cfg) {
 
   // The words the page should highlight, as written on the page ("netw" becomes "network").
   function pageWords(section, entry, words) {
-    var text = section ? section.head + " " + section.text : entry.summary || "";
+    var text = section ? section.head + " " + section.text : entry.title + " " + (entry.summary || "");
     var out = [];
     words.forEach(function (t) {
       if (t.length < 2) return;
@@ -645,7 +652,10 @@ function setupSearch(cfg) {
       highlight(snippet, snippetOf(entry, section, words), words);
       a.appendChild(snippet);
       // Open the page at the section, with the words highlighted (js/main.js reads find, sec, n and parent).
-      if (section && entry.type !== "Test") {
+      // A page whose title matched opens at the top (top=1), with the words still highlighted.
+      if (!section && entry.type !== "Test" && entry.s && entry.s.length) {
+        a.href += "?find=" + encodeURIComponent(pageWords(null, entry, words) || words.join(" ")) + "&top=1";
+      } else if (section && entry.type !== "Test") {
         var params = "?find=" + encodeURIComponent(pageWords(section, entry, words) || words.join(" "));
         if (section.head) {
           params += "&sec=" + encodeURIComponent(section.head);

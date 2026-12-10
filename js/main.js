@@ -692,6 +692,7 @@ document.addEventListener("click", function (event) {
   var find = params.get("find");
   var main = document.getElementById("main");
   if (!find || !main) return;
+  var atTop = params.get("top") === "1";   // the page's title matched: highlight the words, stay at the top
   // The section the search chose: its heading and the heading that ends it (the next one of the same or a higher
   // level). Only visible headings outside the side menus count, so phone and desktop copies are not counted twice.
   function norm(t) { return (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -761,7 +762,13 @@ document.addEventListener("click", function (event) {
       node.parentNode.replaceChild(frag, node);
     }
   });
-  if (first || section) {
+  // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone
+  // especially) reloads the same address and jumps back to the keyword instead of the top of the page.
+  // The address keeps any #section part. Browsers without history.replaceState skip this.
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.hash);
+  }
+  if ((first || section) && !atTop) {
     // Go to the most meaningful match, not just the first one. A heading beats a paragraph, a paragraph beats a
     // table cell, and a bullet or a picture caption comes last, so "encryption" opens at the Encryption section
     // and not at a one-word bullet near the top. Matches in a bold term count a little extra. Ties go to the
@@ -797,47 +804,67 @@ document.addEventListener("click", function (event) {
     // A heading is shown at the top of the screen, just under the fixed header, so its section starts there.
     // Anything else is centred.
     var heading = best.closest("h2, h3, h4, h5, h6");
-    // A section whose words are only in its heading's sub-headings still opens at its own heading.
-    if (section && !inside.length) { heading = section; best = section; }
+    // When the search named a section, the page always opens at that section's heading (the result shows that
+    // heading, so it is what the visitor expects to see first). The words below it are highlighted.
+    if (section) heading = section;
+    if (section && !inside.length) best = section;
+    // The h2 above an h3, so an h3 can open with the heading of its part of the page in view.
+    var parentH2 = null;
+    if (heading && heading.tagName === "H3") {
+      var all = Array.prototype.slice.call(main.querySelectorAll("h2, h3")).filter(function (h) {
+        return !h.closest(".lesson-side, .pager, .unit-back") && h.getClientRects().length > 0;
+      });
+      for (var k = all.indexOf(heading) - 1; k >= 0; k--) { if (all[k].tagName === "H2") { parentH2 = all[k]; break; } }
+    }
+    // Where to put the top of the screen: the heading, or its h2 when that is less than half a screen above it
+    // (so the h1 > h2 > h3 order stays clear). A match in plain text is centred instead.
+    var GAP_TOP = 90;
+    function anchor() {
+      if (!heading) return null;
+      if (parentH2 && heading.getBoundingClientRect().top - parentH2.getBoundingClientRect().top < window.innerHeight * 0.45) {
+        return parentH2;
+      }
+      return heading;
+    }
+    // Scroll at once ("instant"), not smoothly: a smooth scroll can be cut short when pictures above load and
+    // move the page, which left phones in the wrong place.
     function go() {
-      if (heading) {
-        heading.style.scrollMarginTop = "100px";
-        heading.scrollIntoView({ block: "start" });
+      var a = anchor();
+      if (a) {
+        window.scrollTo({ top: window.scrollY + a.getBoundingClientRect().top - GAP_TOP, behavior: "instant" });
       } else {
-        best.scrollIntoView({ block: "center" });
+        var r = best.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r.top - (window.innerHeight - r.height) / 2, behavior: "instant" });
       }
     }
     // Wait a moment so images above have their space.
     // Pictures above the match load after the page has started, and each one moves the match down the page.
-    // So go again as each picture loads, for up to 5 seconds, and stop as soon as the visitor scrolls or taps.
+    // So go again whenever the page changes size, until 6 seconds after the page has loaded, and stop as soon as the
+    // visitor scrolls or taps.
     var userMoved = false;
-    var stopAt = Date.now() + 5000;
+    var stopAt = Date.now() + 15000;
+    window.addEventListener("load", function () { stopAt = Date.now() + 6000; });
     ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
       window.addEventListener(ev, function () { userMoved = true; }, { passive: true, once: true });
     });
     // Repeated scrolls restart the smooth scrolling and look jerky, so wait until pictures stop loading
     // (250 ms quiet) and only scroll again if the match has drifted more than 60 px from where it should be.
-    var target = heading || best;
     var timer = null;
     function drifted() {
-      var r = target.getBoundingClientRect();
-      var want = heading ? 100 : (window.innerHeight - r.height) / 2;
-      return Math.abs(r.top - want) > 60;
+      var a = anchor();
+      var r = (a || best).getBoundingClientRect();
+      var want = a ? GAP_TOP : (window.innerHeight - r.height) / 2;
+      return Math.abs(r.top - want) > 30;
     }
     function realign() {
       clearTimeout(timer);
       timer = setTimeout(function () { if (!userMoved && Date.now() < stopAt && drifted()) go(); }, 250);
     }
     document.addEventListener("load", realign, true);   // load events of pictures do not bubble, so use capture
+    if (window.ResizeObserver) new ResizeObserver(realign).observe(main);   // anything else that changes the layout
     window.addEventListener("load", go);
     window.addEventListener("load", realign);
-    if (document.readyState === "complete") go();
-    // Remove ?find= from the address bar once the search has been applied. Otherwise a refresh (on a phone
-    // especially) reloads the same address and jumps back to the keyword instead of the top of the page.
-    // The address keeps any #section part. Browsers without history.replaceState skip this.
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.hash);
-    }
+    go();   // straight away, then again as the page settles
   }
 })();
 
