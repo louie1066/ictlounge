@@ -1281,8 +1281,12 @@ def test_body(test):
     total = len(sets[0])
     new_button = ('<button type="button" class="quiz-button quiz-new">New questions</button>'
                   if len(sets) > 1 else "")
-    new_text = (' or press <strong>New questions</strong> for a different set of questions on the same unit'
+    new_text = (' or switch between <strong>Question set 1</strong> and <strong>Question set 2</strong> above the questions'
                 if len(sets) > 1 else "")
+    picker = ('<div class="quiz-set-picker" role="group" aria-label="Choose a question set">'
+              '<button type="button" class="quiz-button quiz-pick" data-set="0" aria-pressed="true">Question set 1</button>'
+              '<button type="button" class="quiz-button quiz-pick" data-set="1" aria-pressed="false">Question set 2</button>'
+              '</div>\n') if len(sets) > 1 else ""
     return (
         '<section class="lesson-card quiz-intro">\n<h2>How the test works</h2>\n'
         f'<p>There are {total} questions, taken from the lessons in this unit. Most have four possible answers and '
@@ -1292,7 +1296,7 @@ def test_body(test):
         '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n'
         '</section>\n'
         '<form class="quiz" id="quiz" novalidate>\n'
-        '<section class="lesson-card quiz-card">\n' + "\n".join(groups) + '\n'
+        '<section class="lesson-card quiz-card">\n' + picker + "\n".join(groups) + '\n'
         '<div class="quiz-actions"><p class="quiz-status" role="status" aria-live="polite"></p>'
         '<button type="submit" class="quiz-button quiz-submit">Submit answers</button></div>\n'
         '</section>\n</form>\n'

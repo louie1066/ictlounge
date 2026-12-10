@@ -92,13 +92,13 @@
     },
     {
       "q": "How does optical media store data?",
-      "correct": "A laser burns dots (pits and lands) onto the surface of a disc",
+      "correct": "A laser burns pits and lands onto the surface of a disc",
       "wrong": [
         "The surface is magnetised to hold the bits",
         "Transistors either conduct a current or do not",
         "Holes are punched in a strip of paper"
       ],
-      "explain": "A high-powered laser writes the dots, and a lower-powered laser reads them by how the light reflects.",
+      "explain": "A high-powered laser burns the pits and lands, and a lower-powered laser reads them by how the light reflects.",
       "lesson": "introduction-to-storage-medium"
     },
     {
@@ -137,29 +137,29 @@
         "It can only be read in a Blu-ray drive",
         "Its capacity doubles to 1.4 GB"
       ],
-      "explain": "'R' means recordable once. The laser makes permanent dots in the dye, so the disc acts like a ROM afterwards.",
+      "explain": "'R' means recordable once. The laser makes permanent pits and lands in the dye, so the disc acts like a ROM afterwards.",
       "lesson": "optical-storage-media"
     },
     {
       "q": "Why can a DVD hold more data than a CD of the same size?",
-      "correct": "A shorter-wavelength laser lets the data dots sit closer together",
+      "correct": "A shorter-wavelength laser lets the pits and lands sit closer together",
       "wrong": [
         "The DVD spins faster in the drive",
         "DVDs store data magnetically as well as optically",
         "DVDs are made of a thicker plastic"
       ],
-      "explain": "Closer dots mean more 1s and 0s on the same surface, so more storage.",
+      "explain": "Closer pits and lands mean more 1s and 0s on the same surface, so more storage.",
       "lesson": "optical-storage-media"
     },
     {
       "q": "What allows data on an RW disc to be erased and recorded again?",
-      "correct": "Phase-changing dye that lets the dots be flattened",
+      "correct": "Phase-changing dye that lets the pits and lands be flattened",
       "wrong": [
         "A blue laser used instead of a red one",
         "A magnetic coating spread across the disc",
         "Transistors inside the disc that store each bit"
       ],
-      "explain": "Flattening the dots makes every bit read as 0, which erases the data so new data can be added.",
+      "explain": "Flattening the pits and lands makes every bit read as 0, which erases the data so new data can be added.",
       "lesson": "optical-storage-media"
     },
     {
@@ -170,7 +170,7 @@
         "Dual-layer DVD",
         "CD-ROM"
       ],
-      "explain": "Blu-ray uses a blue laser, which reads dots placed even closer together than on a DVD. A dual-layer DVD holds about 8.5 GB.",
+      "explain": "Blu-ray uses a blue laser, which reads pits and lands placed even closer together than on a DVD. A dual-layer DVD holds about 8.5 GB.",
       "lesson": "optical-storage-media"
     },
     {

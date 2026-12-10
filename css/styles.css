@@ -4161,7 +4161,7 @@ html.js .carousel-btn { display: flex; }
 .quiz-q legend + * { clear: both; }
 .quiz-num {
   display: block;
-  font-size: 0.85rem;
+  font-size: 1.08rem; /* same size as the question text */
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -4229,6 +4229,9 @@ html.js .carousel-btn { display: flex; }
 .quiz-button:hover, .quiz-button:focus-visible { background: #bbf7d0; border-color: #16a34a; }
 .quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
 .quiz-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+/* Question set buttons above the questions. The chosen set is shown with a darker green. */
+.quiz-set-picker { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.quiz-pick[aria-pressed="true"] { background: #86efac; border-color: #16a34a; }
 .quiz-button[hidden] { display: none; }
 /* On phones, push "New questions" to the right-hand side of the buttons row. */
 @media (max-width: 767.98px) { .quiz-new { margin-left: auto; } }
