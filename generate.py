@@ -681,6 +681,18 @@ def asset_version():
     return digest.hexdigest()[:8]
 
 
+@lru_cache(maxsize=None)
+def search_version():
+    """Fingerprint for js/search-index.js: changes when any content file, guides.csv or the CSS/JS changes, so
+    browsers and Cloudflare fetch the new search data instead of an old cached copy (js/search.js adds it as ?v=)."""
+    digest = hashlib.md5(asset_version().encode("ascii"))
+    for file in sorted((ROOT / "content").rglob("*")):
+        if file.is_file():
+            digest.update(str(file.relative_to(ROOT)).encode("utf-8"))
+            digest.update(file.read_bytes())
+    return digest.hexdigest()[:8]
+
+
 # ---------- Search-engine helpers (descriptions, structured data, image size and alt text) ----------
 
 def meta_description(text, limit=160):
@@ -856,6 +868,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     replacements = {
         "{{root}}": root,
+        "{{search_v}}": search_version(),
         "{{drawer_nav}}": "\n      ".join(drawer),
         "{{title}}": esc(title),
         "{{description}}": esc(description),
