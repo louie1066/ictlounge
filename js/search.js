@@ -92,10 +92,13 @@ function setupSearch(cfg) {
   // one list appears for narrowing to a unit (or a blog category). Each button shows how many results it has.
 
   var filters = { area: "all", unit: "" };
-  var FIXED_LABELS = { lessons: "Lessons", tests: "Tests", blog: "Blog" };
-  var AREA_ORDER = ["lessons", "tests"];   // then the news sections, then the blog
+  var FIXED_LABELS = { lessons: "Lessons", tests: "Tests", news: "News", blog: "Blog" };
+  var AREA_ORDER = ["lessons", "tests", "news"];   // then the blog
   var areas = [];          // [{ key, label, button, count }]
   var chipRow = null, unitWrap = null, unitSelect = null, filtersBuilt = false;
+
+  // All news sections (Tech News, Gaming News and so on) count as one "news" area.
+  function groupOf(entry) { return entry.type === "News" ? "news" : entry.area; }
 
   function areaLabel(key) {
     if (FIXED_LABELS[key]) return FIXED_LABELS[key];
@@ -109,7 +112,7 @@ function setupSearch(cfg) {
     if (filtersBuilt) return;
     filtersBuilt = true;
     var keys = [];
-    index.forEach(function (e) { if (e.area !== "pages" && keys.indexOf(e.area) === -1) keys.push(e.area); });
+    index.forEach(function (e) { var g = groupOf(e); if (e.area !== "pages" && keys.indexOf(g) === -1) keys.push(g); });
     keys.sort(function (a, b) {
       function rank(k) { var i = AREA_ORDER.indexOf(k); return i !== -1 ? i : k === "blog" ? 99 : 50; }
       return rank(a) - rank(b);
@@ -165,7 +168,7 @@ function setupSearch(cfg) {
     if (!unitSelect) return;
     var groups = {}, order = [];
     index.forEach(function (e) {
-      if (e.area !== filters.area || !e.unit) return;
+      if (groupOf(e) !== filters.area || !e.unit) return;
       var g = e.course || "";
       if (!groups[g]) { groups[g] = []; order.push(g); }
       if (groups[g].indexOf(e.unit) === -1) groups[g].push(e.unit);
@@ -183,7 +186,7 @@ function setupSearch(cfg) {
     unitSelect.value = filters.unit;
   }
 
-  function inArea(entry) { return filters.area === "all" || entry.area === filters.area; }
+  function inArea(entry) { return filters.area === "all" || groupOf(entry) === filters.area; }
   function passesFilters(entry) { return inArea(entry) && (!filters.unit || entry.unit === filters.unit); }
 
   // ---------- Matching and ranking ----------
@@ -534,19 +537,6 @@ function setupSearch(cfg) {
     return parts.join(" › ");
   }
 
-  // Recent searches (this browser only), shown when the box is empty. Storage can be missing or blocked.
-  var RECENT_KEY = "cl-recent-searches";
-  function recent() {
-    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch (e) { return []; }
-  }
-  function remember(query) {
-    var q = query.trim().replace(/\s+/g, " ").slice(0, 60);
-    if (q.length < 2 || /@/.test(q) || /\d{5,}/.test(q)) return;
-    var items = recent().filter(function (r) { return r.toLowerCase() !== q.toLowerCase(); });
-    items.unshift(q);
-    try { localStorage.setItem(RECENT_KEY, JSON.stringify(items.slice(0, 5))); } catch (e) {}
-  }
-
   var MAX_SHOWN = 40;
 
   function updateCounts(counts) {
@@ -565,27 +555,11 @@ function setupSearch(cfg) {
     if (indexState === "loading" || indexState === "idle") { statusEl.textContent = "Loading search…"; return; }
     if (indexState === "failed") { statusEl.textContent = "Search could not be loaded. Please try again later."; return; }
 
-    // Nothing typed: browse the chosen part of the site, or show recent searches.
+    // Nothing typed: show the site summary, or browse the chosen part of the site.
     if (!terms.length) {
       updateCounts(null);
       if (filters.area === "all") {
         statusEl.textContent = "Search " + index.length + " pages: lessons, tests, news and blog articles.";
-        var past = recent();
-        if (past.length) {
-          var li = document.createElement("li");
-          li.className = "search-recent";
-          var label = document.createElement("span");
-          label.textContent = "Recent searches";
-          li.appendChild(label);
-          past.forEach(function (q) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.textContent = q;
-            b.addEventListener("click", function () { input.value = q; render(); input.focus(); });
-            li.appendChild(b);
-          });
-          list.appendChild(li);
-        }
         return;
       }
       var browse = index.filter(passesFilters);
@@ -597,7 +571,7 @@ function setupSearch(cfg) {
     // Count every part of the site from one search, so each button shows its number.
     var all = search(input.value, index);
     var counts = { all: all.length };
-    all.forEach(function (r) { counts[r.entry.area] = (counts[r.entry.area] || 0) + 1; });
+    all.forEach(function (r) { var g = groupOf(r.entry); counts[g] = (counts[g] || 0) + 1; });
     updateCounts(counts);
     var found = all.filter(function (r) { return passesFilters(r.entry); });
 
@@ -664,7 +638,6 @@ function setupSearch(cfg) {
         }
         a.href += params;
       }
-      a.addEventListener("click", function () { remember(input.value); });
     } else if (entry.summary) {
       var summary = document.createElement("span");
       summary.className = "search-snippet";
@@ -693,7 +666,7 @@ function setupSearch(cfg) {
       close(true);
     } else if (event.key === "Enter") {
       var first = list.querySelector("a");
-      if (first) { remember(input.value); window.location.href = first.href; }
+      if (first) { window.location.href = first.href; }
     } else if (event.key === "ArrowDown") {
       var link = list.querySelector("a, button");
       if (link) { event.preventDefault(); link.focus(); }

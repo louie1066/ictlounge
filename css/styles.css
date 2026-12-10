@@ -1117,36 +1117,6 @@ html.js .print-btn {
   content: "\2192\00a0";   /* an arrow: "opens at this section" */
 }
 
-/* Recent searches, shown when the box is empty: small buttons that fill the box again. */
-.search-recent {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: #f1f5f9;
-  font-size: 0.9rem;
-}
-
-.search-recent span {
-  margin-right: 4px;
-}
-
-.search-recent button {
-  min-height: 36px;
-  padding: 4px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 999px;
-  background: transparent;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
-}
-
-.search-recent button:hover,
-.search-recent button:focus-visible {
-  background: rgba(255, 255, 255, 0.15);
-}
-
 /* ---------- Footer links ---------- */
 
 .footer-nav {
