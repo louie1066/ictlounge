@@ -12,6 +12,7 @@
   var keyEl = document.getElementById("quiz-key");
   var result = document.getElementById("quiz-result");
   if (!form || !keyEl || !result) return;
+  var reviewLink = result.querySelector(".quiz-review-link");
 
   var key;
   try {
@@ -135,18 +136,21 @@
     status.textContent = "";
     submit.hidden = true;
     result.hidden = false;
-    // If anything was wrong, open the first wrong question so the visitor can review it.
-    // Otherwise go to the result card.
-    var firstWrong = questions.filter(function (fs) { return fs.classList.contains("is-wrong"); })[0];
-    if (firstWrong) {
-      firstWrong.setAttribute("tabindex", "-1");
-      firstWrong.scrollIntoView({ behavior: motion, block: "start" });
-      firstWrong.focus({ preventScroll: true });
-    } else {
-      result.scrollIntoView({ behavior: motion, block: "start" });
-      result.focus({ preventScroll: true });
-    }
+    // Go to the score card. The Review link (shown only if something was wrong) jumps to the first wrong question.
+    result.scrollIntoView({ behavior: motion, block: "start" });
+    result.focus({ preventScroll: true });
+    reviewLink.hidden = !questions.some(function (fs) { return fs.classList.contains("is-wrong"); });
   }
+
+  // Review link: open the first wrong question so the visitor can check it.
+  reviewLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    var firstWrong = questions.filter(function (fs) { return fs.classList.contains("is-wrong"); })[0];
+    if (!firstWrong) return;
+    firstWrong.setAttribute("tabindex", "-1");
+    firstWrong.scrollIntoView({ behavior: motion, block: "start" });
+    firstWrong.focus({ preventScroll: true });
+  });
 
   // Clear every mark and answer. With a set number, switch to that set first.
   function reset(setNo) {

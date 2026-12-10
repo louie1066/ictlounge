@@ -1272,7 +1272,7 @@ def test_body(test):
         '<h2>Your result</h2>\n<p class="quiz-score"></p>\n'
         '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
         '<div class="progress-bar" style="width:0%">0%</div></div>\n'
-        '<p class="quiz-message"></p>\n<p class="quiz-review">Scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
+        '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
         '<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>'
         f'{new_button}</div>\n'
         '</section>\n'
