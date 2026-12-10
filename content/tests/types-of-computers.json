@@ -1,0 +1,255 @@
+{
+  "unit": "types-of-computers",
+  "questions": [
+    {
+      "q": "A 4 GHz CPU has four cores and all four are in use. How many instructions per second can it perform?",
+      "correct": "16 billion",
+      "wrong": [
+        "4 billion",
+        "16 million",
+        "1 billion"
+      ],
+      "explain": "Instructions per second = clock rate x instructions per cycle. 4,000,000,000 Hz x 4 = 16,000,000,000.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Which statement about ROM is correct?",
+      "correct": "It is non-volatile and holds the instructions that start the computer",
+      "wrong": [
+        "It is volatile, so its contents are lost when the power is off",
+        "It holds the programs currently in use so they can be changed",
+        "It is read/write memory used to store open documents"
+      ],
+      "explain": "ROM keeps its contents without power and stores the boot program, which the computer needs every time it starts.",
+      "lesson": "computer-components"
+    },
+    {
+      "tf": false,
+      "q": "Data can be read from ROM faster than from RAM.",
+      "explain": "ROM is fast, but RAM is faster. Data in RAM can be read and written very quickly.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "What is the job of the system BUS on the motherboard?",
+      "correct": "It carries signals between the CPU and other components",
+      "wrong": [
+        "It changes analogue signals into digital data",
+        "It stores the start-up instructions for the computer",
+        "It keeps the CPU cool by moving air past it"
+      ],
+      "explain": "The BUS is a circuit of wires that lets the CPU send data and instructions to the other system hardware.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Why do higher-end graphics cards have their own Graphics Processing Unit (GPU)?",
+      "correct": "To do graphics calculations, so the CPU is free for other tasks",
+      "wrong": [
+        "To store the boot program that starts the computer",
+        "To connect the computer to a wired or wireless network",
+        "To convert sound from a microphone into digital data"
+      ],
+      "explain": "A GPU is similar to a CPU but only does graphical work. This frees up the CPU to concentrate on other tasks.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Compared with internal memory, backing storage is usually:",
+      "correct": "Larger in capacity and cheaper for the amount of data stored",
+      "wrong": [
+        "Smaller in capacity and more expensive",
+        "Volatile, so data is lost when the power is off",
+        "Faster, because it is connected directly to the CPU"
+      ],
+      "explain": "Backing storage holds much more data for less money, keeps data when the power is off, and is slower to reach than RAM and ROM.",
+      "lesson": "computer-components"
+    },
+    {
+      "tf": false,
+      "q": "Peripheral devices are essential hardware, because the computer cannot work without them.",
+      "explain": "Peripherals are non-essential. If you unplug the speakers, the computer still works; it just has no sound.",
+      "lesson": "computer-components"
+    },
+    {
+      "tf": true,
+      "q": "Printers use ROM to store font types that cannot be changed.",
+      "explain": "Fonts are stored in the printer's ROM, so they stay the same and cannot be altered.",
+      "lesson": "computer-components"
+    },
+    {
+      "q": "Which of these is an example of system software?",
+      "correct": "A device driver",
+      "wrong": [
+        "A spreadsheet",
+        "Computer aided design (CAD) software",
+        "Photo-editing software"
+      ],
+      "explain": "Device drivers tell hardware such as a mouse or printer how to do its job. The others are application software.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "What does a linker do?",
+      "correct": "It combines separate sections of code into one program",
+      "wrong": [
+        "It changes code written in Python into binary",
+        "It rearranges related data next to each other on a disk",
+        "It removes unnecessary files to free up space"
+      ],
+      "explain": "Code is usually written in separate sections. The linker joins them into one program. Changing code into binary is the job of a compiler.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "Which is the best description of an applet?",
+      "correct": "A small program that carries out one or two very specific tasks",
+      "wrong": [
+        "Software that draws building plans with exact measurements",
+        "Software that changes program code into binary",
+        "The part of the operating system that manages memory"
+      ],
+      "explain": "Applets are very small and simple applications, such as a weather applet on a web page.",
+      "lesson": "hardware-and-software"
+    },
+    {
+      "q": "To connect a microphone to a computer, which converter is needed?",
+      "correct": "An analogue to digital converter (ADC)",
+      "wrong": [
+        "A digital to analogue converter (DAC)",
+        "A graphics processing unit (GPU)",
+        "A network interface card (NIC)"
+      ],
+      "explain": "A microphone captures analogue sound. The ADC changes it into digital data that the computer can store and process.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "q": "Which of these is an example of analogue data?",
+      "correct": "The temperature of a room",
+      "wrong": [
+        "An MP3 music file",
+        "Text typed into a word processor",
+        "An image taken with a digital camera"
+      ],
+      "explain": "Analogue data changes smoothly and cannot be stored in a computer in its present form. The other three are already digital.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "q": "Which part of a computer performs both analogue-to-digital and digital-to-analogue conversion?",
+      "correct": "The sound card",
+      "wrong": [
+        "The graphics card",
+        "The network interface card",
+        "The ROM chip"
+      ],
+      "explain": "Sound input from a microphone must become digital, and sound sent to speakers must become analogue. The sound card does both.",
+      "lesson": "analogue-and-digital-data"
+    },
+    {
+      "q": "What screen size is typical of a phablet?",
+      "correct": "Between 6.5 and 7 inches",
+      "wrong": [
+        "Under 6.5 inches",
+        "Over 7 inches",
+        "Between 10 and 12 inches"
+      ],
+      "explain": "A phablet sits between a smartphone (under 6.5 inches) and a tablet (over 7 inches).",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Which is an advantage of a desktop PC compared with a laptop?",
+      "correct": "Its internal components are easier to upgrade",
+      "wrong": [
+        "It can run without a mains power supply",
+        "It is easier to carry between locations",
+        "Its battery lasts longer between charges"
+      ],
+      "explain": "Desktop parts can be removed and replaced. Laptop parts are often soldered in and are hard to change.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Why do laptops use LCD screens?",
+      "correct": "They are flat and use little power, saving battery",
+      "wrong": [
+        "They are the only screens that can show full colour",
+        "They let the laptop be used as a touch screen",
+        "They are easy to remove and upgrade later"
+      ],
+      "explain": "Thin, low-power LCD screens keep laptops small and reduce battery drain.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Which type of computer is the easiest to expand with new components?",
+      "correct": "Desktop PC",
+      "wrong": [
+        "Laptop",
+        "Tablet",
+        "Smartphone"
+      ],
+      "explain": "Components can be added to or replaced in a desktop PC. Laptops allow only limited upgrades, and tablets and smartphones very few.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "What is the main difference between 3G, 4G and 5G?",
+      "correct": "The download speed",
+      "wrong": [
+        "Whether a Wi-Fi router is needed",
+        "Whether the device has a SIM card",
+        "The size of the screen they work with"
+      ],
+      "explain": "All three let a device use the internet through mobile phone masts. 5G downloads data faster than 4G, and 4G faster than 3G.",
+      "lesson": "computer-types"
+    },
+    {
+      "q": "Which of these is a task carried out by the operating system?",
+      "correct": "Deciding how much memory each open application is given",
+      "wrong": [
+        "Converting analogue sound into digital data",
+        "Drawing building plans with exact measurements",
+        "Storing font types for a printer"
+      ],
+      "explain": "The operating system shares out memory between applications, which is what lets us run more than one program at a time.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "Why can a command line interface run on an older computer with little power?",
+      "correct": "It uses no graphics, only text typed at a command prompt",
+      "wrong": [
+        "It is controlled with a mouse instead of a keyboard",
+        "It only has a few simple commands",
+        "It is stored in ROM rather than on the hard disk"
+      ],
+      "explain": "A CLI shows white text on a black screen. With no graphics to draw, it needs very little computer power.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "In a graphical user interface, what does WIMP stand for?",
+      "correct": "Windows, Icons, Menus, Pointers",
+      "wrong": [
+        "Windows, Images, Mouse, Programs",
+        "Words, Icons, Monitors, Printers",
+        "Wireless, Internet, Memory, Processor"
+      ],
+      "explain": "Windows, icons, menus and pointers are the main features of a GUI.",
+      "lesson": "operating-systems"
+    },
+    {
+      "tf": true,
+      "q": "A dialogue based interface may not pick up voice commands correctly in a loud place.",
+      "explain": "Dialogue interfaces are prone to interference from background noise, or from a user's voice changing when they have a cold.",
+      "lesson": "operating-systems"
+    },
+    {
+      "q": "Which of these is an example of augmented reality rather than virtual reality?",
+      "correct": "Placing virtual furniture on a photo of your own living room",
+      "wrong": [
+        "Training surgeons on virtual patients in a computer-generated operating room",
+        "A headset game where everything you see is computer-generated",
+        "Practising a fire evacuation in a virtual office building"
+      ],
+      "explain": "Augmented reality adds computer-generated objects to a real scene. Virtual reality replaces the real world completely.",
+      "lesson": "emerging-technologies"
+    },
+    {
+      "tf": true,
+      "q": "In 1997 a computer called Deep Blue defeated a world champion at chess.",
+      "explain": "Deep Blue beat Garry Kasparov in 1997, an example of AI in game playing.",
+      "lesson": "emerging-technologies"
+    }
+  ]
+}

@@ -12,10 +12,12 @@ list of problems if a published row is incomplete, so nothing broken
 or unchecked goes live.
 """
 
+import base64
 import csv
 import hashlib
 import html
 import json
+import random
 import math
 import re
 import shutil
@@ -1137,6 +1139,126 @@ def load_lessons():
     return sorted(items, key=lambda i: (i["course_key"], i["unit"], i["order"]))
 
 
+# ---------- Unit tests (content/tests) ----------
+# One file per unit, content/tests/<unit>.json, becomes a multiple choice test page (lessons/<unit>-test.html).
+# The test is added to the unit's list of lessons as its last item, so the Previous / Next buttons, the
+# "In this unit" box, the unit overview, the course page, the site map and search all list it after the last lesson.
+# A question is either {"q", "correct", "wrong": [3 answers], "explain", "lesson"} (four options, shuffled at
+# build time) or {"q", "tf": true/false, "explain", "lesson"} (True / False). "lesson" is the id of the lesson
+# the answer comes from; the feedback links to it. js/quiz.js marks the test.
+TEST_DIR = ROOT / "content" / "tests"
+TEST_TITLE = "Multiple choice test"
+TEST_MAX = 25
+
+
+def load_tests(lessons):
+    """Test pages as extra items for the lesson list (empty when content/tests is missing)."""
+    tests = []
+    if not TEST_DIR.exists():
+        return tests
+    for path in sorted(TEST_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        unit = data["unit"]
+        unit_lessons = [i for i in lessons if i["unit"] == unit and not i.get("hidden")]
+        if not unit_lessons:
+            sys.exit(f"Build stopped. {path.name}: no lessons in unit {unit}")
+        ids = {i["id"]: i for i in unit_lessons}
+        questions = data["questions"]
+        problems = []
+        if not 1 <= len(questions) <= TEST_MAX:
+            problems.append(f"needs 1 to {TEST_MAX} questions, has {len(questions)}")
+        for n, q in enumerate(questions, 1):
+            if not q.get("q") or not q.get("explain"):
+                problems.append(f"question {n}: needs q and explain")
+            if "tf" in q:
+                if not isinstance(q["tf"], bool):
+                    problems.append(f"question {n}: tf must be true or false")
+            elif not q.get("correct") or len(q.get("wrong", [])) != 3:
+                problems.append(f"question {n}: needs correct and three wrong answers (or tf)")
+            elif q["correct"] in q["wrong"] or len(set(q["wrong"])) != 3:
+                problems.append(f"question {n}: answers must all be different")
+            if q.get("lesson") not in ids:
+                problems.append(f"question {n}: lesson '{q.get('lesson')}' is not a lesson in {unit}")
+        if problems:
+            sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
+        first = unit_lessons[0]
+        tests.append({
+            "id": f"{unit}-test", "is_test": True, "unit": unit, "course_key": first["course_key"],
+            "course": first["course"], "unit_title": first["unit_title"],
+            "unit_short": first.get("unit_short", first["unit_title"]),
+            "migrated": True, "status": "published", "order": max(i["order"] for i in unit_lessons) + 1,
+            "title": TEST_TITLE, "title_short": "Test", "keywords": "",
+            "short": f"{len(questions)} questions on the lessons in this unit. Choose one answer for each, then press Submit to see your score.",
+            "summary": (f"A {len(questions)}-question multiple choice test on {first['unit_title']} for {first['course']}, "
+                        "with your score and feedback on every answer."),
+            "questions": questions, "lessons": ids,
+        })
+    return tests
+
+
+def test_options(q):
+    """The answers for one question, in display order, and the index of the correct one. Four-option answers
+    are shuffled with a fixed seed (the question text), so the order is the same on every build."""
+    if "tf" in q:
+        return ["True", "False"], (0 if q["tf"] else 1)
+    options = [q["correct"]] + list(q["wrong"])
+    random.Random(hashlib.sha256(q["q"].encode("utf-8")).hexdigest()).shuffle(options)
+    return options, options.index(q["correct"])
+
+
+def test_body(test):
+    """The question cards, the Submit button and the (hidden until marked) results card for a test page.
+    The answer key and feedback sit in a base64 JSON block that js/quiz.js reads."""
+    key = []
+    cards = []
+    total = len(test["questions"])
+    for n, q in enumerate(test["questions"], 1):
+        options, answer = test_options(q)
+        lesson = test["lessons"][q["lesson"]]
+        key.append({"a": answer, "text": options[answer], "explain": q["explain"],
+                    "lesson": lesson["title"], "href": f'{lesson["id"]}.html'})
+        kind = "True or false" if "tf" in q else "Choose one answer"
+        opts = "".join(
+            f'<li><label class="quiz-option"><input type="radio" name="q{n}" value="{k}">'
+            f'<span class="quiz-letter" aria-hidden="true">{"AB"[k] if "tf" in q else "ABCD"[k]}</span>'
+            f'<span class="quiz-text">{esc(text)}</span></label></li>'
+            for k, text in enumerate(options))
+        cards.append(
+            f'<fieldset class="quiz-q" id="q{n}" data-q="{n - 1}">'
+            f'<legend><span class="quiz-num">Question {n} of {total}</span>'
+            f'<span class="quiz-ask">{esc(q["q"])}</span></legend>'
+            f'<p class="quiz-kind">{kind}</p><ul class="quiz-options">{opts}</ul>'
+            f'<div class="quiz-feedback" hidden></div></fieldset>')
+    data = base64.b64encode(json.dumps(key, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    return (
+        '<section class="lesson-card quiz-intro">\n<h2>How the test works</h2>\n'
+        f'<p>There are {total} questions, taken from the lessons in this unit. Most have four possible answers and '
+        'some are True or False. Only one answer is correct for each question.</p>\n'
+        '<p>Choose your answers, then press <strong>Submit answers</strong> at the bottom. You will see your score, '
+        'the correct answer for every question and the lesson to revise. You can then try the test again.</p>\n'
+        '<noscript><p class="quiz-noscript">The test needs JavaScript to mark your answers.</p></noscript>\n'
+        '</section>\n'
+        f'<form class="quiz" id="quiz" novalidate data-total="{total}">\n'
+        '<section class="lesson-card quiz-card">\n' + "\n".join(cards) + '\n'
+        '<div class="quiz-actions"><p class="quiz-status" role="status" aria-live="polite"></p>'
+        '<button type="submit" class="quiz-button quiz-submit">Submit answers</button></div>\n'
+        '</section>\n</form>\n'
+        '<section class="lesson-card quiz-result" id="quiz-result" hidden tabindex="-1" aria-live="polite">\n'
+        '<h2>Your result</h2>\n<p class="quiz-score"></p>\n'
+        '<div class="progress" role="progressbar" aria-label="Your score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
+        '<div class="progress-bar" style="width:0%">0%</div></div>\n'
+        '<p class="quiz-message"></p>\n<p class="quiz-review">Scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
+        '<button type="button" class="quiz-button quiz-retry">Try the test again</button>\n'
+        '</section>\n'
+        f'<script type="application/json" id="quiz-key">"{data}"</script>'
+    )
+
+
+def nav_label(item, word):
+    """Label on a Previous / Next button: "Unit test" for a test page, otherwise "<word> lesson"."""
+    return "Unit test" if item.get("is_test") else f"{word} lesson"
+
+
 def lesson_link(item, preview):
     """Link to a lesson only when its page is built: published ones, or any in the preview."""
     return item["migrated"] and not item.get("hidden") and (preview or item.get("status") == "published")
@@ -1160,11 +1282,11 @@ def lesson_pager(lesson, lessons, preview):
     links = []
     if prev:
         links.append(f'<a class="guide-nav-link guide-nav-prev" href="{esc(prev["id"])}.html" rel="prev">'
-                     f'{ARROW_LEFT}<span class="guide-nav-text"><span class="guide-nav-label">Previous lesson</span>'
+                     f'{ARROW_LEFT}<span class="guide-nav-text"><span class="guide-nav-label">{nav_label(prev, "Previous")}</span>'
                      f'<span class="guide-nav-title">{esc(prev["title"])}</span></span></a>')
     if nxt:
         links.append(f'<a class="guide-nav-link guide-nav-next" href="{esc(nxt["id"])}.html" rel="next">'
-                     f'<span class="guide-nav-text"><span class="guide-nav-label">Next lesson</span>'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">{nav_label(nxt, "Next")}</span>'
                      f'<span class="guide-nav-title">{esc(nxt["title"])}</span></span>{ARROW_RIGHT}</a>')
     if not links:
         return ""
@@ -1174,8 +1296,10 @@ def lesson_pager(lesson, lessons, preview):
 def lesson_end(lesson, lessons, preview):
     """End of the topic: the lesson's place among the built lessons of its unit (a green bar), then the next lesson.
     Lessons not yet written are left out of the count, so the percentage only moves when a lesson is published."""
+    if lesson.get("is_test"):
+        return ""
     unit = [i["id"] for i in lessons if i["unit"] == lesson["unit"] and i["course_key"] == lesson["course_key"]
-            and lesson_link(i, preview)]
+            and lesson_link(i, preview) and not i.get("is_test")]
     if lesson["id"] not in unit:
         return ""
     place, total = unit.index(lesson["id"]) + 1, len(unit)
@@ -1327,10 +1451,10 @@ def unit_page(key, topic, lessons, preview):
     if prev_lesson or next_lesson:
         # Same Previous / Next boxes as the lesson pages (guide-nav styles).
         pl = (f'<a class="guide-nav-link guide-nav-prev" href="../lessons/{esc(prev_lesson["id"])}.html" rel="prev">{ARROW_LEFT}'
-              f'<span class="guide-nav-text"><span class="guide-nav-label">Previous lesson</span>'
-              f'<span class="guide-nav-title">{esc(prev_lesson["title"])}</span></span></a>') if prev_lesson else ""
+              f'<span class="guide-nav-text"><span class="guide-nav-label">{nav_label(prev_lesson, "Previous")}</span>'
+              f'<span class="guide-nav-title">{esc(prev_lesson["unit_title"] + ": test" if prev_lesson.get("is_test") else prev_lesson["title"])}</span></span></a>') if prev_lesson else ""
         nl = (f'<a class="guide-nav-link guide-nav-next" href="../lessons/{esc(next_lesson["id"])}.html" rel="next">'
-              f'<span class="guide-nav-text"><span class="guide-nav-label">Next lesson</span>'
+              f'<span class="guide-nav-text"><span class="guide-nav-label">{nav_label(next_lesson, "Next")}</span>'
               f'<span class="guide-nav-title">{esc(next_lesson["title"])}</span></span>{ARROW_RIGHT}</a>') if next_lesson else ""
         pager = f'<nav class="guide-nav unit-pager" aria-label="Previous and next lesson">{pl}{nl}</nav>'
     syllabus_file = UNIT_DIR / f"{unit}-syllabus.html"
@@ -1376,7 +1500,8 @@ def unit_card(key, topic, lessons, preview):
     lessons yet says "Coming soon" and is not clickable."""
     unit = slug(topic)
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
-    label = f"{len(built)} lesson{'' if len(built) == 1 else 's'}" if built else "Coming soon"
+    count = sum(1 for i in built if not i.get("is_test"))
+    label = f"{count} lesson{'' if count == 1 else 's'}" if built else "Coming soon"
     if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
                 f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
@@ -1481,7 +1606,7 @@ def home_content(lessons=(), news=()):
     """Home page: the courses. The wording is a placeholder until the site text is written."""
     cards = []
     for key, (name, description) in CATEGORIES.items():
-        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"])
+        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"] and not item.get("is_test"))
         cards.append(
             f'<a class="card card-link" href="{key}/index.html">'
             f'<div class="card-head"><div><p class="card-label">{f"{count} lesson{'' if count == 1 else 's'} ready" if count else "Coming soon"}</p>'
@@ -1667,7 +1792,8 @@ def search_records(guides, lessons=(), preview=False, news=()):
         body = body_file.read_text(encoding="utf-8") if body_file.exists() else ""
         body = re.sub(r"<(figcaption)[^>]*>.*?</\1>", " ", body, flags=re.S)
         records.append({
-            "type": "Lesson", "title": lesson["title"], "course": CATEGORIES[lesson["course_key"]][0],
+            "type": "Test" if lesson.get("is_test") else "Lesson",
+            "title": f"{lesson['unit_title']}: {lesson['title']}" if lesson.get("is_test") else lesson["title"], "course": CATEGORIES[lesson["course_key"]][0],
             "unit": topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
             "summary": lesson.get("summary", ""), "keywords": lesson.get("keywords", ""),
             "headings": headings_of(body), "text": text_of(body)[:6000],
@@ -1868,7 +1994,10 @@ def lesson_content(lesson, lessons, preview=False):
     """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
     and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
     layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
-    body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
+    if lesson.get("is_test"):
+        body = ""
+    else:
+        body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
     parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(example_boxes(body)))) if p.strip()]
     objectives = ""
@@ -1880,7 +2009,7 @@ def lesson_content(lesson, lessons, preview=False):
             parts[0] = lead.group(0) + parts[0]
             first = first[:lead.start()]
         objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
-    body = wrap_cards("".join(parts))
+    body = test_body(lesson) if lesson.get("is_test") else wrap_cards("".join(parts))
     unit_items = []
     place_no = 0
     for item in lessons:
@@ -1929,7 +2058,7 @@ def lesson_content(lesson, lessons, preview=False):
         '<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<h1>{esc(lesson["title"])}</h1>\n'
+        f'<h1>{esc(lesson["unit_title"] + ": Multiple Choice Test" if lesson.get("is_test") else lesson["title"])}</h1>\n'
         # The short one-line summary is shown on the page; the full summary stays for the meta description,
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
@@ -2593,6 +2722,7 @@ def main():
 
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
+    lessons = sorted(lessons + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
     # News sections: Tech News is always built. Gaming News is built and linked only once it has a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
@@ -2669,11 +2799,13 @@ def main():
     for lesson in lessons:
         if not lesson["migrated"] or (lesson.get("status") != "published" and not preview):
             continue
+        page_title = (f"{lesson['unit_title']}: Multiple Choice Test" if lesson.get("is_test") else lesson["title"])
         write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
-            template, root="../", title=f"{lesson['title']} | Compute Lounge",
+            template, root="../", title=f"{page_title} | Compute Lounge",
             description=lesson["summary"], nav_active=lesson["course_key"],
             content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
-            extra_head=lesson_json_ld(lesson, meta_description(lesson["summary"])),
+            extra_head=('<script src="../js/quiz.js" defer></script>' if lesson.get("is_test")
+                        else lesson_json_ld(lesson, meta_description(lesson["summary"]))),
         ))
         paths.append(f"lessons/{lesson['id']}.html")
         page_count += 1

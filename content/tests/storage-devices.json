@@ -1,0 +1,255 @@
+{
+  "unit": "storage-devices",
+  "questions": [
+    {
+      "q": "Why should backups be kept in a different location from the original data?",
+      "correct": "So a fire or flood at one site does not destroy both copies",
+      "wrong": [
+        "So the backup can be read faster",
+        "So the backup cannot catch a virus from the original",
+        "So the backup takes up less storage space"
+      ],
+      "explain": "If the backup sits next to the original, the same fire or flood would destroy both.",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "tf": true,
+      "q": "If a file already had a virus when it was backed up, the backup copy will also be infected.",
+      "explain": "A backup is an exact copy, so any virus in the original is copied too.",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "q": "When backing up to DVD, which is the storage medium?",
+      "correct": "The DVD disc",
+      "wrong": [
+        "The DVD writer",
+        "The USB port",
+        "The computer's RAM"
+      ],
+      "explain": "The medium holds the data (the disc). The device reads and writes it (the DVD writer).",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "q": "Why does the CPU process data held in RAM rather than on permanent storage?",
+      "correct": "Data can be read from RAM much faster",
+      "wrong": [
+        "RAM keeps data when the power is off",
+        "RAM has a larger capacity than a hard disk",
+        "RAM is cheaper per gigabyte than a hard disk"
+      ],
+      "explain": "RAM gives very fast reading and writing, so the CPU works on data loaded into RAM.",
+      "lesson": "data-storage-and-backing-up"
+    },
+    {
+      "q": "Why is serial access suited to batch processing jobs such as payroll?",
+      "correct": "All the data is processed in order, so no record is missed",
+      "wrong": [
+        "It is the fastest way to find a single record",
+        "It lets you jump straight to any record",
+        "It only works on solid-state media"
+      ],
+      "explain": "Serial access works through every record in sequence, so nobody's wage payment or bill is skipped.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "q": "Which system needs direct access storage rather than serial access?",
+      "correct": "A shop's point-of-sale terminal looking up prices",
+      "wrong": [
+        "A company's overnight backup of all its files",
+        "Printing every customer's utility bill once a month",
+        "Producing payslips for all staff"
+      ],
+      "explain": "Checkouts need each price at once. Direct access goes straight to the data instead of reading from the beginning.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "tf": false,
+      "q": "Optical discs such as DVDs use serial access.",
+      "explain": "Direct access is used on all storage media other than magnetic tape, which is why a DVD can jump straight to a scene.",
+      "lesson": "how-data-is-stored-and-read"
+    },
+    {
+      "q": "How many bits are there in one byte?",
+      "correct": "8",
+      "wrong": [
+        "2",
+        "10",
+        "1024"
+      ],
+      "explain": "A byte is 8 bits, which is enough to store one character such as the letter C (01000011).",
+      "lesson": "introduction-to-storage-medium"
+    },
+    {
+      "q": "Which list is in order from smallest to largest?",
+      "correct": "Kilobyte, megabyte, gigabyte, terabyte",
+      "wrong": [
+        "Megabyte, kilobyte, gigabyte, terabyte",
+        "Kilobyte, gigabyte, megabyte, terabyte",
+        "Bit, terabyte, gigabyte, megabyte"
+      ],
+      "explain": "Each unit is 1024 times the one before it: KB, then MB, then GB, then TB.",
+      "lesson": "introduction-to-storage-medium"
+    },
+    {
+      "q": "How does optical media store data?",
+      "correct": "A laser burns dots (pits and lands) onto the surface of a disc",
+      "wrong": [
+        "The surface is magnetised to hold the bits",
+        "Transistors either conduct a current or do not",
+        "Holes are punched in a strip of paper"
+      ],
+      "explain": "A high-powered laser writes the dots, and a lower-powered laser reads them by how the light reflects.",
+      "lesson": "introduction-to-storage-medium"
+    },
+    {
+      "q": "Why are fixed hard disk drives used in online booking systems?",
+      "correct": "They give very fast direct access to data",
+      "wrong": [
+        "They use serial access, so no booking is missed",
+        "They are easy to remove and carry between offices",
+        "They cannot be damaged if the computer is not shut down properly"
+      ],
+      "explain": "Real-time and online systems must read and update data quickly, and hard disks offer fast direct access.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "Which is a disadvantage of magnetic tape?",
+      "correct": "Data access is very slow",
+      "wrong": [
+        "It has a very small storage capacity",
+        "It is easily damaged",
+        "It can only be read on the computer that wrote it"
+      ],
+      "explain": "Tape uses serial access, so it is slow. The tape itself is cheaper than a hard disk of the same capacity, robust and holds huge amounts of data.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "tf": true,
+      "q": "Large technology companies such as Google still use magnetic tape to back up their data.",
+      "explain": "Tape is still used where very large amounts of data must be backed up and access speed is not a priority.",
+      "lesson": "magnetic-storage-media"
+    },
+    {
+      "q": "What happens to a CD-R once data has been burned onto it?",
+      "correct": "It becomes read only and the data cannot be erased",
+      "wrong": [
+        "It can be re-recorded up to 1000 times",
+        "It can only be read in a Blu-ray drive",
+        "Its capacity doubles to 1.4 GB"
+      ],
+      "explain": "'R' means recordable once. The laser makes permanent dots in the dye, so the disc acts like a ROM afterwards.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "Why can a DVD hold more data than a CD of the same size?",
+      "correct": "A shorter-wavelength laser lets the data dots sit closer together",
+      "wrong": [
+        "The DVD spins faster in the drive",
+        "DVDs store data magnetically as well as optically",
+        "DVDs are made of a thicker plastic"
+      ],
+      "explain": "Closer dots mean more 1s and 0s on the same surface, so more storage.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "What allows data on an RW disc to be erased and recorded again?",
+      "correct": "Phase-changing dye that lets the dots be flattened",
+      "wrong": [
+        "A blue laser used instead of a red one",
+        "A magnetic coating spread across the disc",
+        "Transistors inside the disc that store each bit"
+      ],
+      "explain": "Flattening the dots makes every bit read as 0, which erases the data so new data can be added.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "Which optical medium has capacities of 25 GB, 50 GB or 100 GB?",
+      "correct": "Blu-ray disc",
+      "wrong": [
+        "DVD-RW",
+        "Dual-layer DVD",
+        "CD-ROM"
+      ],
+      "explain": "Blu-ray uses a blue laser, which reads dots placed even closer together than on a DVD. A dual-layer DVD holds about 8.5 GB.",
+      "lesson": "optical-storage-media"
+    },
+    {
+      "q": "How does flash (solid-state) memory store a 1 or a 0?",
+      "correct": "A transistor either conducts a current (1) or does not (0)",
+      "wrong": [
+        "A small area of a spinning platter is magnetised",
+        "A laser burns a pit into a disc",
+        "A reel of tape is read from the beginning"
+      ],
+      "explain": "Solid-state media have no moving parts. Data is held in millions of transistors.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Which is a disadvantage of a solid-state drive compared with a magnetic hard disk?",
+      "correct": "It is more expensive and usually holds less data",
+      "wrong": [
+        "It is slower to start up the computer",
+        "It makes a whirring noise",
+        "It uses more power and produces more heat"
+      ],
+      "explain": "SSDs are faster, silent and cooler, but they cost more and have a smaller capacity than magnetic hard disks.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Why have xD picture cards been replaced by SD cards?",
+      "correct": "They store less, are slower and cost more for the same storage",
+      "wrong": [
+        "They were too large for digital cameras",
+        "They could only be read with a laser",
+        "They were volatile and lost data when switched off"
+      ],
+      "explain": "xD cards hold only up to 2 GB, have a slow access speed and are more expensive, so they are now obsolete.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "A professional photographer needs a memory card with very fast data access for high-resolution video. Which is the best choice?",
+      "correct": "CFast card",
+      "wrong": [
+        "xD picture card",
+        "CD-RW",
+        "Magnetic tape"
+      ],
+      "explain": "CFast cards reach up to 525 MB/s, which suits professional cameras that capture very high-resolution images and video.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "tf": false,
+      "q": "Most memory sticks have a write-protect switch, so data cannot be copied over by accident.",
+      "explain": "Most memory sticks have no write-protect feature, so it is possible to overwrite data by accident.",
+      "lesson": "solid-state-storage-media"
+    },
+    {
+      "q": "Which storage medium has the slowest data access speed?",
+      "correct": "Magnetic tape",
+      "wrong": [
+        "Blu-ray disc",
+        "Fixed hard disk",
+        "SD card"
+      ],
+      "explain": "Magnetic tape uses serial access, so it is the slowest. Solid-state media are the fastest.",
+      "lesson": "comparison-of-storage-media"
+    },
+    {
+      "q": "Which group of storage media is the least portable?",
+      "correct": "Fixed hard disk and fixed solid-state drive",
+      "wrong": [
+        "SD card and memory stick",
+        "CD-R and DVD-R",
+        "Blu-ray disc and micro SD card"
+      ],
+      "explain": "Fixed drives are built into the computer and are not meant to be removed.",
+      "lesson": "comparison-of-storage-media"
+    },
+    {
+      "tf": true,
+      "q": "The tape drive needed for magnetic tape backups costs much more than a portable hard disk.",
+      "explain": "A tape drive can cost £3,500 or more, which makes magnetic tape the most expensive option to set up.",
+      "lesson": "comparison-of-storage-media"
+    }
+  ]
+}

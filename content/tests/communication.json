@@ -1,0 +1,260 @@
+{
+  "unit": "communication",
+  "questions": [
+    {
+      "q": "What is the difference between CC and BCC?",
+      "correct": "BCC hides recipients' addresses from each other; CC does not",
+      "wrong": [
+        "CC sends the email later; BCC sends it straight away",
+        "BCC can only be used to send to one recipient at a time",
+        "CC removes any file attachments from the copied email"
+      ],
+      "explain": "BCC protects the privacy of the other recipients. With CC, everyone can see who else received the email.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "What is an email group?",
+      "correct": "A set of addresses emailed together by choosing one name",
+      "wrong": [
+        "A folder where spam emails are stored automatically",
+        "An email sent to people who have not asked for it",
+        "A list of email rules set by an employer"
+      ],
+      "explain": "Groups save time, because you do not need to type each address separately.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Why might an email attachment be rejected by the email service?",
+      "correct": "The file is over the size limit, often 10 MB to 25 MB",
+      "wrong": [
+        "The file has already been scanned for viruses",
+        "The email was sent to its recipients using BCC",
+        "The file is a document rather than a photo"
+      ],
+      "explain": "Most email services limit attachments to around 10 MB to 25 MB.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "According to netiquette, why should you not type an email all in capital letters?",
+      "correct": "It can come across as shouting or aggressive",
+      "wrong": [
+        "Capital letters take up more storage space",
+        "Spam filters always delete capital letters",
+        "Capital letters cannot be printed"
+      ],
+      "explain": "Netiquette is the set of rules for communicating respectfully online.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which salutation fits a formal email to a professional you do not know?",
+      "correct": "Dear Ms. Smith,",
+      "wrong": [
+        "Hey Smith!",
+        "Hi there,",
+        "Yo Ms. Smith"
+      ],
+      "explain": "Formal emails use 'Dear' and a title. 'Hi Sam' suits colleagues, and 'Hey Michael' is informal.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which is a reason people send spam emails?",
+      "correct": "To try to trick people through phishing",
+      "wrong": [
+        "To reduce the load on the network",
+        "To make inboxes easier to search",
+        "To update the recipient's antivirus software"
+      ],
+      "explain": "Spam is sent to promote products, spread viruses and carry out phishing and pharming attempts.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which action helps reduce the amount of spam you receive?",
+      "correct": "Not posting your email address on social media or forums",
+      "wrong": [
+        "Replying to spam asking to be removed",
+        "Turning off your spam filter",
+        "Signing up to websites without a privacy policy"
+      ],
+      "explain": "Addresses posted publicly can be collected and sold to spammers. Spam filters and reporting also help.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "tf": true,
+      "q": "Sending a copyrighted song as an email attachment breaks copyright law.",
+      "explain": "Copyright law applies to email too, including attached music, books and software.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "tf": false,
+      "q": "Email is a live form of communication, so the recipient must read it as soon as it is sent.",
+      "explain": "Email is not live. Recipients can read messages whenever it suits them.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "Which is a typical employer guideline for using email at work?",
+      "correct": "Use a professional tone with no slang",
+      "wrong": [
+        "Email All Staff for every message",
+        "Use company email for personal shopping",
+        "Leave the subject line blank to save time"
+      ],
+      "explain": "Employers set rules on tone, confidentiality, content, subject lines and who to send emails to.",
+      "lesson": "communicating-with-email"
+    },
+    {
+      "q": "What is the difference between a web browser and a search engine?",
+      "correct": "A browser is software for viewing web pages; a search engine is a website for finding them",
+      "wrong": [
+        "They are two names for the same thing",
+        "A search engine is installed on your device; a browser is a website",
+        "A browser only works with an intranet"
+      ],
+      "explain": "Google Chrome is a browser. Google is a search engine you visit using a browser.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which code controls how a web page looks, such as its colours, fonts and layout?",
+      "correct": "CSS",
+      "wrong": [
+        "HTML",
+        "JavaScript",
+        "FTP"
+      ],
+      "explain": "HTML creates the structure and content, CSS controls the appearance, and JavaScript makes the page interactive.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "A web designer needs to upload a new website's files to a web server. Which protocol is used?",
+      "correct": "FTP",
+      "wrong": [
+        "HTTP",
+        "URL",
+        "SSL"
+      ],
+      "explain": "File Transfer Protocol is used to move files across the internet, both uploading and downloading.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "What is the difference between HTTP and HTTPS?",
+      "correct": "HTTPS encrypts the data so it cannot be read if intercepted",
+      "wrong": [
+        "HTTPS loads web pages without needing an ISP at all",
+        "HTTP is only used for sending and receiving email",
+        "HTTPS is the protocol used to upload files to a server"
+      ],
+      "explain": "HTTPS is used where you enter passwords or bank details, because the data is scrambled.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "In the address https://www.school.edu.mo/ict/notes.pdf, what does .mo show?",
+      "correct": "The country code, for Macau",
+      "wrong": [
+        "That the site is a commercial business",
+        "That the page is secure",
+        "The folder where the file is stored"
+      ],
+      "explain": ".edu shows an education website, .mo is the country code for Macau, and /ict/notes.pdf is the folder and file.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which domain ending normally shows a government website?",
+      "correct": ".gov",
+      "wrong": [
+        ".org",
+        ".com",
+        ".edu"
+      ],
+      "explain": ".com is commercial, .org is often a charity, .edu is education and .gov is government.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "A school lets parents log in to see their child's reports and attendance, but nothing else on the school network. What is this?",
+      "correct": "An extranet",
+      "wrong": [
+        "An intranet",
+        "The world wide web",
+        "A blog"
+      ],
+      "explain": "An extranet gives limited access to trusted outside people who have a link to the organisation.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which statement about the internet and the world wide web is correct?",
+      "correct": "The web is one service that runs on the internet",
+      "wrong": [
+        "The internet is one service that runs on the web",
+        "They are exactly the same thing",
+        "Email needs the world wide web to work"
+      ],
+      "explain": "The internet is the network itself (the roads). The web is the pages shared across it (the shops). Email uses the internet but not necessarily the web.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which type of website is usually written by one author, with posts shown newest first?",
+      "correct": "A blog",
+      "wrong": [
+        "A wiki",
+        "A forum",
+        "An intranet"
+      ],
+      "explain": "A blog (web log) is an online diary. Readers can comment but cannot change the content.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Why should information on a wiki be checked before you rely on it?",
+      "correct": "Anyone can edit it, so it may contain mistakes",
+      "wrong": [
+        "Wikis are never updated after they are written",
+        "Wikis are always written by just one author",
+        "Wiki pages are not allowed to contain hyperlinks"
+      ],
+      "explain": "Wikis are kept up to date by many authors, but because anyone can change them, they are not always factual.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "In a moderated forum, what does the moderator do?",
+      "correct": "Checks posts and removes unsuitable ones",
+      "wrong": [
+        "Writes every post on the forum",
+        "Ranks search results by relevance",
+        "Encrypts messages between members"
+      ],
+      "explain": "In an unmoderated forum, posts appear instantly and nobody checks them.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which is a disadvantage of using a search engine?",
+      "correct": "Top results may be adverts, and results are not checked",
+      "wrong": [
+        "You must know the exact URL before you can search",
+        "It can only search web pages from one country",
+        "It takes hours to return any results at all"
+      ],
+      "explain": "Search engines are fast, but too many results, sponsored links and unchecked content can make reliable information hard to find.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "q": "Which is a good way to check that online information is reliable?",
+      "correct": "Cross-check it against several other websites",
+      "wrong": [
+        "Use the first search result you find",
+        "Trust any site with lots of pictures",
+        "Choose the site with the most adverts"
+      ],
+      "explain": "Also check the date, who wrote it and why, and whether the site has spelling mistakes or poor design.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "tf": true,
+      "q": "An ISP can block websites for all of its customers, which is one way of restricting access to content.",
+      "explain": "Access can be restricted by parental controls, school (educational) filters and ISP controls.",
+      "lesson": "effective-use-of-the-internet"
+    },
+    {
+      "tf": false,
+      "q": "Google Chrome is a search engine.",
+      "explain": "Google Chrome is a web browser. Google is the search engine.",
+      "lesson": "effective-use-of-the-internet"
+    }
+  ]
+}
