@@ -44,7 +44,11 @@
       var n = Number(b.getAttribute("data-set"));
       if (n === current) return;
       if (!result.hidden) reset(n);
-      else useSet(n);
+      else {
+        useSet(n);
+        // Start the chosen set at the top of the questions, not where the page was scrolled.
+        form.querySelector(".quiz-set-picker").scrollIntoView({ behavior: motion, block: "start" });
+      }
     });
   });
   useSet(0);
@@ -148,6 +152,8 @@
     status.textContent = "";
     submit.hidden = true;
     result.hidden = false;
+    // The link at the bottom of the score card goes to the other question set.
+    if (newBtn) newBtn.textContent = "Try Question set " + (current === 0 ? 2 : 1);
     // Go to the score card. The Review link (shown only if something was wrong) jumps to the first wrong question.
     result.scrollIntoView({ behavior: motion, block: "start" });
     result.focus({ preventScroll: true });
@@ -191,5 +197,5 @@
 
   result.querySelector(".quiz-retry").addEventListener("click", function () { reset(); });
   var newBtn = result.querySelector(".quiz-new");
-  if (newBtn) newBtn.addEventListener("click", function () { reset((current + 1) % sets.length); });
+  if (newBtn) newBtn.addEventListener("click", function (e) { e.preventDefault(); reset((current + 1) % sets.length); });
 })();
