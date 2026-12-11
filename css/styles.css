@@ -4273,6 +4273,8 @@ html.js .carousel-btn { display: flex; }
 .quiz-pick[aria-pressed="true"] { background: #bbf7d0; border-color: #16a34a; }
 .quiz-button[hidden] { display: none; }
 .quiz-result:focus { outline: none; }
+/* Test pages: one white card. The parts (how the test works, the questions, the result) are split by dividing lines. */
+.quiz-page > * + * { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }
 .quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
 .quiz-noscript { font-weight: 700; }
 
