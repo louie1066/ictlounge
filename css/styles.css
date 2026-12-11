@@ -4277,6 +4277,7 @@ html.js .carousel-btn { display: flex; }
 .quiz-page { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }   /* divider under the view count in the header card */
 .quiz-page > * + * { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }
 .quiz-page h2 { border-top: 0; padding-top: 0; margin-top: 0; }   /* headings in the test card have no line of their own */
+.quiz-page > form.quiz { border-top: 0; padding-top: 0; }   /* no line between the intro and the set buttons */
 .quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
 .quiz-noscript { font-weight: 700; }
 
@@ -4296,7 +4297,7 @@ html.js .carousel-btn { display: flex; }
 .unit-lessons li.is-test:hover { background: var(--test-row-hover) !important; }
 
 /* "Question set 1 of 2" above the questions when a test has two sets. */
-.quiz-set-label { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
+.quiz-set-label { margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-weight: 700; color: var(--text-muted); }   /* line under the set label */
 .quiz-set-label + .quiz-q { border-top: 0; padding-top: 4px; }
 
 /* Desktop, footer pages (About us, licence and so on): the Explore card is the sticky one. The first card
