@@ -761,7 +761,7 @@ html.js .print-btn {
 
 .print-btn:hover,
 .print-btn:focus-visible {
-  border-color: var(--accent-cyan);
+  background: var(--current-row); /* the same grey as the other buttons on hover */
 }
 
 .print-btn svg {
