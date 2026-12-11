@@ -4278,7 +4278,7 @@ html.js .carousel-btn { display: flex; }
 .quiz-page > * + * { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }
 .quiz-page h2 { border-top: 0; padding-top: 0; margin-top: 0; }   /* headings in the test card have no line of their own */
 .quiz-page > form.quiz { border-top: 0; padding-top: 0; }   /* no line between the intro and the set buttons */
-.quiz-set-picker { scroll-margin-top: 140px; }   /* keeps the set buttons clear of the header when the page scrolls to them */
+.quiz-set-picker, .quiz-q { scroll-margin-top: 140px; }   /* keeps the set buttons and each question clear of the header when the page scrolls to them (set switch, Review link) */
 .quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
 .quiz-noscript { font-weight: 700; }
 
