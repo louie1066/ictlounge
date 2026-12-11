@@ -27,8 +27,8 @@ def d2b_explain(num, bits):
 
 
 QUICK = {
-    "id": "a1",
-    "title": "Activity 1: Quick check",
+    "id": "a2",
+    "title": "Activity 2: Quick check",
     "intro": "Answer these questions about binary and denary. Choose an answer or type it in the box.",
     "items": [
         {"kind": "choice", "ask": "Why do computers store data in binary?",
@@ -70,8 +70,8 @@ QUICK = {
 B2D_LIST = ["0110", "1101", "00101101", "01010110", "10001011", "11000110", "01111100", "11101001",
             "0000001001100101", "0001010000001010"]
 B2D = {
-    "id": "a2",
-    "title": "Activity 2: Binary into denary",
+    "id": "a3",
+    "title": "Activity 3: Binary into denary",
     "intro": "Convert each binary number into denary. Type the denary number in the box.",
     "items": [{"kind": "number", "code": spaced(b), "ask": f"{len(b)}-bit binary:",
                "answer": str(int(b, 2)), "explain": b2d_explain(b)} for b in B2D_LIST] + [
@@ -81,8 +81,8 @@ B2D = {
 
 D2B_LIST = [(11, 4), (5, 4), (37, 8), (92, 8), (150, 8), (177, 8), (205, 8), (64, 8), (700, 16), (3333, 16)]
 D2B = {
-    "id": "a3",
-    "title": "Activity 3: Denary into binary",
+    "id": "a4",
+    "title": "Activity 4: Denary into binary",
     "intro": "Convert each denary number into binary. Use either method. Give the number of bits asked for, "
              "adding 0s on the left if you need to. You can leave spaces between groups of bits.",
     "items": [{"kind": "binary", "bits": bits, "code": str(n), "ask": f"Denary into {bits}-bit binary:",
@@ -90,4 +90,41 @@ D2B = {
                "explain": d2b_explain(n, bits)} for n, bits in D2B_LIST],
 }
 
-ACTIVITIES = [QUICK, B2D, D2B]
+BQUIZ_LIST = ["1010", "00110101", "10011001", "010110000110", "0000101110000011", "1001000001000001"]
+
+
+def b2d_options(bits):
+    """Four answers: the right one and three common slips (bits reversed, top column missed, units column missed)."""
+    right = int(bits, 2)
+    top = 2 ** (len(bits) - 1 - bits.index("1"))
+    wrong = [int(bits[::-1], 2), right - top, right * 2]
+    opts = {right}
+    for w in wrong:
+        while w in opts or w < 0:
+            w += 1 if w >= 0 else 5
+        opts.add(w)
+    return right, sorted(opts)
+
+
+QUIZ_POS = [2, 0, 3, 1, 0, 3]   # where the right answer sits (0 = a ... 3 = d), so the letters vary
+
+
+def b2d_item(bits, pos):
+    right, opts = b2d_options(bits)
+    others = [o for o in opts if o != right]
+    opts = others[:pos] + [right] + others[pos:]
+    letters = "abcd"
+    return {"kind": "choice", "code": spaced(bits), "ask": f"What is the denary value of this {len(bits)}-bit binary number?",
+            "options": [(letters[i], str(v)) for i, v in enumerate(opts)],
+            "answer": letters[opts.index(right)], "show": str(right), "explain": b2d_explain(bits)}
+
+
+BQUIZ = {
+    "id": "a1",
+    "title": "Activity 1: Binary into denary quiz",
+    "intro": "Work out the denary value of each binary number. Use the place values from the tables above, "
+             "then choose the right answer.",
+    "items": [b2d_item(b, QUIZ_POS[i]) for i, b in enumerate(BQUIZ_LIST)],
+}
+
+ACTIVITIES = [BQUIZ, QUICK, B2D, D2B]

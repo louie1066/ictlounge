@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-labelledby="t d">
+<title id="t">Binary column values doubling</title>
+<desc id="d">Eight binary columns with the values 128, 64, 32, 16, 8, 4, 2 and 1, written as the powers 2 to the 7 down to 2 to the 0. Arrows labelled times 2 show that each column is double the column on its right.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="230" fill="#ffffff"/>
+<defs><marker id="d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+<text x="340" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2937">Each column is double the column on its right</text>
+<rect x="24" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="60" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">128</text>
+<text x="60" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">7</tspan><tspan dy="7"></tspan></text>
+<rect x="104" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="140" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">64</text>
+<text x="140" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">6</tspan><tspan dy="7"></tspan></text>
+<rect x="184" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="220" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">32</text>
+<text x="220" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">5</tspan><tspan dy="7"></tspan></text>
+<rect x="264" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="300" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">16</text>
+<text x="300" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">4</tspan><tspan dy="7"></tspan></text>
+<rect x="344" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="380" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">8</text>
+<text x="380" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">3</tspan><tspan dy="7"></tspan></text>
+<rect x="424" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="460" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">4</text>
+<text x="460" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">2</tspan><tspan dy="7"></tspan></text>
+<rect x="504" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="540" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">2</text>
+<text x="540" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">1</tspan><tspan dy="7"></tspan></text>
+<rect x="584" y="86" width="72" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="620" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">1</text>
+<text x="620" y="164" text-anchor="middle" font-size="16" fill="#1f2937">2<tspan dy="-7" font-size="12">0</tspan><tspan dy="7"></tspan></text>
+<path d="M132,80 Q100.0,44 68,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="100.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M212,80 Q180.0,44 148,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="180.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M292,80 Q260.0,44 228,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="260.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M372,80 Q340.0,44 308,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="340.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M452,80 Q420.0,44 388,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="420.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M532,80 Q500.0,44 468,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="500.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<path d="M612,80 Q580.0,44 548,80" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="580.0" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">×2</text>
+<text x="620" y="190" text-anchor="middle" font-size="14" fill="#1f2937">units</text>
+<text x="340" y="214" text-anchor="middle" font-size="15" fill="#1f2937">1 × 2 = 2, 2 × 2 = 4, 4 × 2 = 8 ... and so on up to 128</text>
+</svg>

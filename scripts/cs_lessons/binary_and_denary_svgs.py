@@ -68,3 +68,28 @@ h = y + 10
 open(f"{out}/denary-to-binary-division.svg", "w").write(svg(680, h, "Converting denary 156 into binary by dividing by 2",
     "156 is divided by 2 until the answer is 0. The remainders are 0, 0, 1, 1, 1, 0, 0 and 1. Reading them from the bottom to the top gives the binary number 10011100.", "\n".join(b) + "\n"))
 print(rows)
+
+# 4. Column values doubling in base 2: 1, 2, 4 ... 128
+sup = lambda base, n: f'{base}<tspan dy="-7" font-size="12">{n}</tspan><tspan dy="7"></tspan>'
+b = [f'<defs><marker id="d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{BLUE}"/></marker></defs>',
+     f'<text x="340" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="{DARK}">Each column is double the column on its right</text>']
+for i in range(8):
+    n = 7 - i
+    x = 24 + i * 80
+    cx = x + 36
+    b.append(f'<rect x="{x}" y="86" width="72" height="50" fill="#dbeafe" stroke="{BLUE}" stroke-width="2"/>')
+    b.append(f'<text x="{cx}" y="119" text-anchor="middle" font-size="22" font-weight="bold" fill="{DARK}">{2 ** n}</text>')
+    b.append(f'<text x="{cx}" y="164" text-anchor="middle" font-size="16" fill="{DARK}">{sup(2, n)}</text>')
+    if i < 7:
+        cxl = cx + 80
+        # arrow from this column (right) to the one on its left is drawn in the next loop step
+for i in range(1, 8):
+    cx_right = 24 + i * 80 + 36
+    cx_left = cx_right - 80
+    b.append(f'<path d="M{cx_right - 8},80 Q{(cx_right + cx_left) / 2},44 {cx_left + 8},80" fill="none" stroke="{BLUE}" stroke-width="2.5" marker-end="url(#d)"/>')
+    b.append(f'<text x="{(cx_right + cx_left) / 2}" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="{BLUE}">×2</text>')
+b.append(f'<text x="{24 + 7 * 80 + 36}" y="190" text-anchor="middle" font-size="14" fill="{GREY if False else DARK}">units</text>')
+b.append(f'<text x="340" y="214" text-anchor="middle" font-size="15" fill="{DARK}">1 × 2 = 2, 2 × 2 = 4, 4 × 2 = 8 ... and so on up to 128</text>')
+open(f"{out}/binary-columns-doubling.svg", "w").write(svg(680, 230, "Binary column values doubling",
+    "Eight binary columns with the values 128, 64, 32, 16, 8, 4, 2 and 1, written as the powers 2 to the 7 down to 2 to the 0. "
+    "Arrows labelled times 2 show that each column is double the column on its right.", "\n".join(b) + "\n"))
