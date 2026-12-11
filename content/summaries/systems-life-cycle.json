@@ -58,7 +58,7 @@
         "<strong>Validation</strong>: checks that data entered by the user is sensible and usable; the system is programmed with validation rules and does not accept data that fails them, and an error message is usually given",
         "<strong>Validation example</strong>: a driving school booking system with a rule that learner drivers must be 17 or older (>=17); an age of 16 is rejected and the student cannot book lessons",
         "<strong>Presence check</strong>: data has been entered and not missed out; the system will not let the user progress if required data is missing",
-        "<strong>Length check</strong>: the correct number of characters has been entered; the lesson's example is a date field that requires 8 digits (dd/mm/yyyy)",
+        "<strong>Length check</strong>: the correct number of characters has been entered; for example, a date entered as dd/mm/yyyy must have all 10 characters or the system rejects it",
         "<strong>Range check</strong>: a number or date is within a certain range; the lesson's example is an age between 17 and 90",
         "<strong>Limit check</strong>: a number or date is not above or below a specified limit; the lesson's example is a learner driver's age of at least 17 (>=17)",
         "<strong>Format check</strong>: data is in a specific format, such as dates entered as dd/mm/yyyy",
@@ -129,7 +129,7 @@
         "<strong>Phased implementation</strong>: the new system is phased in one part at a time, and the old system is phased out; each part is introduced once it is fully tested",
         "<strong>Phased implementation (advantages)</strong>: staff are trained gradually, errors are easier to find, and the parts of the old system still in use can be accessed if a new part fails",
         "<strong>Phased implementation (disadvantages)</strong>: more expensive than direct changeover because each phase is tested separately; can take a long time; only suitable for systems that can be split into separate parts",
-        "<strong>Choosing a method</strong>: direct changeover suits a failing or no longer needed old system, or a small system with low risk; parallel running suits critical systems where data must never be lost, such as in a bank or hospital; pilot running suits organisations with several branches or departments; phased implementation suits systems that can be split into parts"
+        "<strong>Choosing a method</strong>: direct changeover is high risk, but suits a failing or no longer needed old system, or a small system; parallel running suits critical systems where data must never be lost, such as in a bank or hospital; pilot running suits organisations with several branches or departments; phased implementation suits systems that can be split into parts"
       ]
     },
     {
