@@ -4364,6 +4364,21 @@ html.js .carousel-btn { display: flex; }
 .activity-result:focus { outline: none; }
 .activity-score { font-size: 1.15rem; margin-bottom: 4px; }
 .activity .quiz-button[hidden] { display: none; }
+/* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
+   right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
+.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 0 4px;
+  cursor: pointer; list-style: none; }
+.activity-summary::-webkit-details-marker { display: none; }
+.activity-summary .activity-title { margin: 0; }
+.activity-count { color: var(--text-muted); font-size: 0.9rem; }
+.activity-summary::after { content: "+"; margin-left: auto; color: var(--text); font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.activity-drop[open] > .activity-summary::after { content: "\2212"; }
+.activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
+/* An activity box starts below any picture floated beside the text above it. */
+.activity { clear: both; }
+/* Long codes (such as an IPv6 address) may break onto the next line, so phones do not scroll sideways. */
+.lesson-card :is(p, li) > code, .activity .quiz-text { overflow-wrap: anywhere; }
 @media print {
   .activity-actions, .activity-result { display: none !important; }
   .activity-input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }

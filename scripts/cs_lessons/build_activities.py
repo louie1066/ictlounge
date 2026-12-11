@@ -38,8 +38,14 @@ def item_html(act_id, n, it):
 
 def activity_html(act):
     items = "\n".join(item_html(act["id"], n, it) for n, it in enumerate(act["items"], 1))
+    title = f'<h3 class="activity-title" id="{act["id"]}-title">{esc(act["title"])}</h3>\n'
+    # COLLAPSE = True in the data file: the activity sits in a drop-down. js/activity.js closes it on phones.
+    collapse = getattr(data, "COLLAPSE", False)
+    head = (f'<details class="activity-drop" open>\n<summary class="activity-summary">{title.strip()}'
+            f'<span class="activity-count">{len(act["items"])} questions</span></summary>\n') if collapse else title
+    tail = '</details>\n' if collapse else ''
     return (f'<section class="activity" data-activity aria-labelledby="{act["id"]}-title">\n'
-            f'<h3 class="activity-title" id="{act["id"]}-title">{esc(act["title"])}</h3>\n'
+            f'{head}'
             f'<p class="activity-intro">{esc(act["intro"])}</p>\n'
             f'<form class="activity-form" novalidate>\n<ol class="activity-list">\n{items}\n</ol>\n'
             '<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p>'
@@ -49,7 +55,7 @@ def activity_html(act):
             '<div class="progress-bar" style="width:0%"></div></div>'
             '<p class="activity-message"></p>'
             '<p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>\n'
-            '</form>\n</section>')
+            f'</form>\n{tail}</section>')
 
 
 text = body_path.read_text(encoding="utf-8")
