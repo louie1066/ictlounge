@@ -752,6 +752,13 @@ html.js .print-btn {
   display: inline-flex;
 }
 
+/* Summary pages: the print button sits on its own line at the right, under the summary. */
+.summary-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+
 .print-btn:hover,
 .print-btn:focus-visible {
   border-color: var(--accent-cyan);
@@ -1728,6 +1735,7 @@ html.js .print-btn {
   .related,
   .report-link,
   .print-btn,
+  .summary-tools,
   .video,
   .pager {
     display: none !important;
