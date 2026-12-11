@@ -826,15 +826,17 @@ document.addEventListener("click", function (event) {
       }
       return heading;
     }
-    // Scroll at once ("instant"), not smoothly: a smooth scroll can be cut short when pictures above load and
-    // move the page, which left phones in the wrong place.
+    // Glide to the match (smooth), or jump at once for visitors who prefer reduced motion. A later scroll that
+    // corrects the position (see below) simply retargets the glide.
     function go() {
       var a = anchor();
+      var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var behavior = reduce ? "instant" : "smooth";
       if (a) {
-        window.scrollTo({ top: window.scrollY + a.getBoundingClientRect().top - GAP_TOP, behavior: "instant" });
+        window.scrollTo({ top: window.scrollY + a.getBoundingClientRect().top - GAP_TOP, behavior: behavior });
       } else {
         var r = best.getBoundingClientRect();
-        window.scrollTo({ top: window.scrollY + r.top - (window.innerHeight - r.height) / 2, behavior: "instant" });
+        window.scrollTo({ top: window.scrollY + r.top - (window.innerHeight - r.height) / 2, behavior: behavior });
       }
     }
     // Wait a moment so images above have their space.
