@@ -971,14 +971,4 @@ document.addEventListener("click", function (event) {
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
     update();
   });
-
-  // Key words box: remember whether the visitor has it open, for the other lessons in this visit
-  // (sessionStorage: kept until the browser tab is closed). The box itself is applied by a small script
-  // right after it in the page, so it is already in the right state when drawn.
-  var box = head.querySelector("details.keywords");
-  if (box) {
-    box.addEventListener("toggle", function () {
-      try { sessionStorage.setItem("keywordsOpen", box.open ? "1" : "0"); } catch (e) { /* storage not available */ }
-    });
-  }
 })();
