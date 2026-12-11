@@ -2225,14 +2225,11 @@ def lesson_content(lesson, lessons, preview=False):
                      if lesson.get("is_summary") else "")
     keywords = ""
     if lesson.get("keywords"):
-        # A collapsible box with a "Key words (n) +" heading line. It starts closed on every lesson. If the visitor
-        # has opened it on an earlier lesson in this visit, the small script after it opens it as the page is drawn
-        # (so it does not jump open after load). js/main.js, section 4, saves the choice when it is toggled.
+        # A collapsible box with a "Key words (n) +" heading line. It is closed on every page load, and the
+        # visitor's choice is not remembered between lessons.
         count = len([w for w in lesson["keywords"].split(",") if w.strip(" .")])
         keywords = (f'<details class="keywords"><summary><strong>Key words</strong> <span class="kw-count">({count})</span></summary>'
-                    f'<p>{esc(lesson["keywords"])}</p></details>'
-                    '<script>(function(){try{if(sessionStorage.getItem("keywordsOpen")==="1")'
-                    'document.currentScript.previousElementSibling.open=true}catch(e){}})();</script>')
+                    f'<p>{esc(lesson["keywords"])}</p></details>')
     return (
         '<div class="lesson-layout">\n'
         '<article class="lesson">\n'
