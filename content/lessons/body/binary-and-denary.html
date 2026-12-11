@@ -53,6 +53,11 @@
 <li>Start with the units column (1) on the right.</li>
 <li>Each column to the left is worth <strong>2 times</strong> more than the one before it.</li>
 </ul>
+<h3 class="section-divider">Powers of 2</h3>
+<p>Each binary column is worth a <strong>power of 2</strong>. The small raised number is the <strong>power</strong> (or index). It tells you how many 2s to multiply together.</p>
+<aside class="callout callout-yellow"><p><em>2<sup>7</sup> is read as “2 to the power of 7”. It means seven 2s multiplied together: 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128.</em></p></aside>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Power</th><th>Working</th><th>Meaning</th></tr></thead><tbody><tr><td>2<sup>0</sup></td><td>1</td><td>Any number to the power of 0 is 1</td></tr><tr><td>2<sup>1</sup></td><td>2</td><td>One 2</td></tr><tr><td>2<sup>2</sup></td><td>2 × 2 = 4</td><td>Two 2s multiplied</td></tr><tr><td>2<sup>3</sup></td><td>2 × 2 × 2 = 8</td><td>Three 2s multiplied</td></tr><tr><td>2<sup>4</sup></td><td>2 × 2 × 2 × 2 = 16</td><td>Four 2s multiplied</td></tr><tr><td>2<sup>7</sup></td><td>2 × 2 × 2 × 2 × 2 × 2 × 2 = 128</td><td>Seven 2s multiplied</td></tr></tbody></table></div>
+<p>Each time the power goes up by 1, the value doubles. That is why the column values go 1, 2, 4, 8, 16 and so on.</p>
 <figure class="lesson-figure is-wide"><img alt="Eight binary columns with the values 128, 64, 32, 16, 8, 4, 2 and 1, written as the powers 2 to the 7 down to 2 to the 0. Arrows labelled times 2 show that each column is double the column on its right." loading="lazy" src="{{root}}images/lessons/binary-columns-doubling.svg"/><figcaption>Start with 1 on the right. Each column to the left is double the one before it.</figcaption></figure>
 <h3 class="section-divider">Start small: 4-bit numbers</h3>
 <p>A 4-bit binary number has four columns, with the place values 8, 4, 2 and 1.</p>
@@ -63,7 +68,7 @@
 <p>Add four more columns, doubling each time, to get the place values for an 8-bit binary number (two nibbles make a byte):</p>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th>2<sup>7</sup></th><th>2<sup>6</sup></th><th>2<sup>5</sup></th><th>2<sup>4</sup></th><th>2<sup>3</sup></th><th>2<sup>2</sup></th><th>2<sup>1</sup></th><th>2<sup>0</sup></th></tr><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
 <p>This binary number is 01001101. The columns with a 1 are 64, 8, 4 and 1, so it has the value 64 + 8 + 4 + 1 = 77. The largest 8-bit number is 11111111, which is 255.</p>
-<aside class="callout callout-blue"><p>Each place value is a power of 2, just as denary place values are powers of 10. The units column is 2<sup>0</sup> = 1, the next is 2<sup>1</sup> = 2, then 2<sup>2</sup> = 2 × 2 = 4, 2<sup>3</sup> = 2 × 2 × 2 = 8, and so on up to 2<sup>7</sup> = 128.</p></aside>
+<aside class="callout callout-blue"><p>Binary place values are powers of 2, just as denary place values are powers of 10. The units column is 2<sup>0</sup> = 1 and the left-most column of an 8-bit number is 2<sup>7</sup> = 128.</p></aside>
 <h3 class="section-divider">Counting in binary</h3>
 <p>Counting in binary follows the same rule as counting in denary. When a column runs out of digits, it goes back to 0 and you add 1 to the next column on the left. In binary this happens after every 1.</p>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th>Denary</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td><strong>Binary</strong></td><td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>110</td><td>111</td><td>1000</td></tr></tbody></table></div>
