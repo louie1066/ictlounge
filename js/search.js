@@ -526,7 +526,7 @@ function setupSearch(cfg) {
     return (from > 0 ? "…" : "") + text.slice(from, to) + (to < text.length ? "…" : "");
   }
 
-  var TYPE_NAMES = { "Lesson": "Lesson", "Unit overview": "Unit overview", "Test": "Multiple choice test",
+  var TYPE_NAMES = { "Lesson": "Lesson", "Unit overview": "Unit overview", "Test": "Multiple choice test", "Summary": "Unit summary",
                      "Course": "Course", "News": "News", "Blog": "Blog", "Page": "Page", "Guide": "Guide" };
 
   function metaOf(entry) {
