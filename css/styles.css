@@ -2362,6 +2362,10 @@ ul + .table-wrap,
 ul + .table-frame,
 .callout + .table-wrap,
 .callout + .table-frame { margin-top: 16px; }
+/* Every lesson table has 24px of space above and below. The wrap inside a frame adds none of its own. */
+.lesson-card .table-wrap,
+.lesson-card .table-frame { margin-top: 24px; margin-bottom: 24px; }
+.lesson-card .table-frame > .table-wrap { margin: 0; }
 /* Wide lesson tables (class lesson-table--scroll), phones only (under 768px): every column is a fixed 11rem wide and
    the text wraps inside it. When the columns add up to more than the screen, the table scrolls left and right
    inside its .table-wrap. Tablets and desktop keep the normal table. */
@@ -4332,14 +4336,14 @@ html.js .carousel-btn { display: flex; }
    A green-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
    unit test option rows (.quiz-option). After marking, each question gets the same green / red feedback box
    as the unit tests, and the score card reuses the green progress bar. */
-.activity { margin: 20px 0; padding: 4px 18px 18px; border: 1px solid var(--border); border-left: 6px solid var(--panel-green-border); border-radius: 6px; }
-.activity-title { margin-top: 14px; color: var(--title); }
-.activity-intro { margin: 6px 0 12px; }
+.activity { margin: 32px 0; padding: 8px 20px 22px; border: 1px solid var(--border); border-radius: 6px; }
+.activity-title { margin-top: 16px; color: var(--title); }
+.activity-intro { margin: 8px 0 16px; }
 .lesson .lesson-card ol.activity-list { list-style: none; margin: 0; padding: 0; counter-reset: act; }
-.activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 12px 0; scroll-margin-top: 140px; }
+.activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 16px 0; scroll-margin-top: 140px; }
 .activity-q:first-child { border-top: 0; }
-.activity-q.is-unanswered { background: var(--panel-yellow-bg); padding: 12px; }
-.activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 8px; }
+.activity-q.is-unanswered { background: var(--panel-yellow-bg); padding: 16px 12px; }
+.activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 10px; }
 .activity-ask::before { content: counter(act, lower-alpha) ") "; color: var(--text-muted); }
 .activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -4349,14 +4353,14 @@ html.js .carousel-btn { display: flex; }
 .activity-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity-q.is-correct .activity-input { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
 .activity-q.is-wrong .activity-input { border-color: var(--panel-red-border); background: var(--panel-red-bg); }
-.activity-feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; background: var(--panel-green-bg); }
+.activity-feedback { margin-top: 12px; padding: 10px 14px; border-radius: 6px; background: var(--panel-green-bg); }
 .activity-q.is-wrong .activity-feedback { background: var(--panel-red-bg); }
 .activity-feedback p { margin: 0 0 6px; }
 .activity-feedback p:last-child { margin-bottom: 0; }
-.activity-actions { padding-top: 14px; display: grid; gap: 10px; justify-items: start; border-top: 1px solid var(--border); }
+.activity-actions { margin-top: 8px; padding-top: 18px; display: grid; gap: 12px; justify-items: start; border-top: 1px solid var(--border); }
 .activity-status { margin: 0; font-weight: 700; }
 .activity-status:empty { display: none; }
-.activity-result { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+.activity-result { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
 .activity-result:focus { outline: none; }
 .activity-score { font-size: 1.15rem; margin-bottom: 4px; }
 .activity .quiz-button[hidden] { display: none; }
@@ -4364,3 +4368,14 @@ html.js .carousel-btn { display: flex; }
   .activity-actions, .activity-result { display: none !important; }
   .activity-input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
 }
+
+/* Lessons with activities (the CS lessons): even spacing between text, lists, callouts and pictures. */
+.lesson-card:has(.activity) :is(p, ul, ol) { margin-top: 0; margin-bottom: 16px; }
+.lesson-card:has(.activity) .callout { margin: 20px 0; }
+.lesson-card:has(.activity) .callout :is(p, ul, ol):last-child { margin-bottom: 0; }
+.lesson-card:has(.activity) .lesson-figure { margin: 24px 0; }
+.lesson-card:has(.activity) li + li { margin-top: 6px; }
+.lesson-card:has(.activity) .activity :is(p, ul, ol) { margin-bottom: 0; }
+.lesson-card:has(.activity) .activity .activity-intro { margin-bottom: 16px; }
+.lesson-card:has(.activity) h3.section-divider { margin-top: 32px; margin-bottom: 14px; }
+.lesson-card:has(.activity) h2 { margin-bottom: 16px; }
