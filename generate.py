@@ -2212,6 +2212,9 @@ def lesson_content(lesson, lessons, preview=False):
     unit_back = (f'<p class="unit-back unit-back--course"><a href="../{course_page}/index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> '
                  f'{esc(lesson["course"])} main page</a></p>\n') if course_page else ""
     crumb = f'<a href="../index.html">Home</a> / {course_crumb} / {unit_crumb} / {lesson_crumb}'
+    # Summary pages get a "Print this summary" button (same button and script as guide pages; the print styles hide it).
+    summary_print = (f'<p class="summary-tools">{PRINT_BUTTON.replace("Print this guide", "Print this summary")}</p>\n'
+                     if lesson.get("is_summary") else "")
     keywords = ""
     if lesson.get("keywords"):
         # A collapsible box with a "Key words (n) +" heading line. It starts closed on every lesson. If the visitor
@@ -2231,6 +2234,7 @@ def lesson_content(lesson, lessons, preview=False):
         # The short one-line summary is shown on the page; the full summary stays for the meta description,
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
+        f'{summary_print}'
         '<p class="view-count" data-view-count hidden></p>\n'
         # A test's questions sit inside the header card, so the page is one white card. Lessons keep their body in their own cards.
         f'{keywords}\n{objectives}{head_body}</section>\n'
