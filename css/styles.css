@@ -4327,3 +4327,40 @@ html.js .carousel-btn { display: flex; }
 .lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:first-child { width: 30%; }
 .lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) th:last-child,
 .lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 70%; }
+
+/* ---------- In-lesson activities (CS lessons, js/activity.js) ----------
+   A green-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
+   unit test option rows (.quiz-option). After marking, each question gets the same green / red feedback box
+   as the unit tests, and the score card reuses the green progress bar. */
+.activity { margin: 20px 0; padding: 4px 18px 18px; border: 1px solid var(--border); border-left: 6px solid var(--panel-green-border); border-radius: 6px; }
+.activity-title { margin-top: 14px; color: var(--title); }
+.activity-intro { margin: 6px 0 12px; }
+.lesson .lesson-card ol.activity-list { list-style: none; margin: 0; padding: 0; counter-reset: act; }
+.activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 12px 0; scroll-margin-top: 140px; }
+.activity-q:first-child { border-top: 0; }
+.activity-q.is-unanswered { background: var(--panel-yellow-bg); padding: 12px; }
+.activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 8px; }
+.activity-ask::before { content: counter(act, lower-alpha) ") "; color: var(--text-muted); }
+.activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
+.activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.activity-q legend { padding: 0; }
+.activity-input { font: inherit; font-family: Consolas, "Courier New", monospace; letter-spacing: 0.1em; width: 14em; max-width: 100%;
+  padding: 6px 10px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface, #ffffff); color: var(--text); }
+.activity-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.activity-q.is-correct .activity-input { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
+.activity-q.is-wrong .activity-input { border-color: var(--panel-red-border); background: var(--panel-red-bg); }
+.activity-feedback { margin-top: 10px; padding: 10px 14px; border-radius: 6px; background: var(--panel-green-bg); }
+.activity-q.is-wrong .activity-feedback { background: var(--panel-red-bg); }
+.activity-feedback p { margin: 0 0 6px; }
+.activity-feedback p:last-child { margin-bottom: 0; }
+.activity-actions { padding-top: 14px; display: grid; gap: 10px; justify-items: start; border-top: 1px solid var(--border); }
+.activity-status { margin: 0; font-weight: 700; }
+.activity-status:empty { display: none; }
+.activity-result { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+.activity-result:focus { outline: none; }
+.activity-score { font-size: 1.15rem; margin-bottom: 4px; }
+.activity .quiz-button[hidden] { display: none; }
+@media print {
+  .activity-actions, .activity-result { display: none !important; }
+  .activity-input { border: 0; border-bottom: 1px solid #000; border-radius: 0; }
+}

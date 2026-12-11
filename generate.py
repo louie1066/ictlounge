@@ -2155,6 +2155,14 @@ def example_boxes(html):
     return EXAMPLE_PARA.sub(lambda m: '<aside class="callout callout-blue"><p>' + m.group(1) + '</p></aside>', html)
 
 
+def lesson_activity_script(lesson):
+    """A lesson body with in-page activities (data-activity) loads js/activity.js, which marks them."""
+    if lesson.get("is_test") or lesson.get("is_summary"):
+        return ""
+    body = LESSON_DIR / "body" / f"{lesson['id']}.html"
+    return '<script src="../js/activity.js" defer></script>' if "data-activity" in body.read_text(encoding="utf-8") else ""
+
+
 def lesson_content(lesson, lessons, preview=False):
     """Body of one teaching lesson: breadcrumb, title, summary, key words, the converted lesson body,
     and an "In this unit" box. The box sits in a sticky right column on desktop (see the lesson
@@ -2982,7 +2990,7 @@ def main():
             description=lesson["summary"], nav_active=lesson["course_key"],
             content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
             extra_head=('<script src="../js/quiz.js" defer></script>' if lesson.get("is_test")
-                        else lesson_json_ld(lesson, meta_description(lesson["summary"]))),
+                        else lesson_json_ld(lesson, meta_description(lesson["summary"])) + lesson_activity_script(lesson)),
         ))
         paths.append(f"lessons/{lesson['id']}.html")
         page_count += 1

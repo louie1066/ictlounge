@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 342" role="img" aria-labelledby="t d">
+<title id="t">Converting denary 156 into binary by dividing by 2</title>
+<desc id="d">156 is divided by 2 until the answer is 0. The remainders are 0, 0, 1, 1, 1, 0, 0 and 1. Reading them from the bottom to the top gives the binary number 10011100.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="342" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold" fill="#1f2937">Divide 156 by 2 again and again</text>
+<text x="30" y="60" font-size="17" fill="#1f2937">156 ÷ 2 = 78</text>
+<text x="230" y="60" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="39" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="60" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">0</text>
+<text x="30" y="94" font-size="17" fill="#1f2937">78 ÷ 2 = 39</text>
+<text x="230" y="94" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="73" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="94" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">0</text>
+<text x="30" y="128" font-size="17" fill="#1f2937">39 ÷ 2 = 19</text>
+<text x="230" y="128" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="107" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="128" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">1</text>
+<text x="30" y="162" font-size="17" fill="#1f2937">19 ÷ 2 = 9</text>
+<text x="230" y="162" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="141" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">1</text>
+<text x="30" y="196" font-size="17" fill="#1f2937">9 ÷ 2 = 4</text>
+<text x="230" y="196" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="175" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="196" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">1</text>
+<text x="30" y="230" font-size="17" fill="#1f2937">4 ÷ 2 = 2</text>
+<text x="230" y="230" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="209" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="230" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">0</text>
+<text x="30" y="264" font-size="17" fill="#1f2937">2 ÷ 2 = 1</text>
+<text x="230" y="264" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="243" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="264" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">0</text>
+<text x="30" y="298" font-size="17" fill="#1f2937">1 ÷ 2 = 0</text>
+<text x="230" y="298" font-size="17" fill="#1f2937">remainder</text>
+<rect x="330" y="277" width="34" height="28" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="347" y="298" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">1</text>
+<defs><marker id="u" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+<line x1="395" y1="292" x2="395" y2="46" stroke="#1d4ed8" stroke-width="4" marker-end="url(#u)"/>
+<text x="420" y="139" font-size="16" fill="#1f2937">Read the remainders</text>
+<text x="420" y="161" font-size="16" fill="#1f2937">from the bottom</text>
+<text x="420" y="183" font-size="16" fill="#1f2937">to the top:</text>
+<text x="420" y="221" font-size="26" font-weight="bold" fill="#1d4ed8">10011100</text>
+</svg>
