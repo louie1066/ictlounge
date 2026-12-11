@@ -5,7 +5,9 @@
    2. Marking: each question gets a green or red box with the correct answer, the reason and a lesson link.
    3. Result card: score, percentage bar and a message, then "Try the test again" clears everything.
    4. A unit can have two question sets (.quiz-set). The key is then a list of two lists, and "New questions"
-      clears the test and shows the other set. */
+      clears the test and shows the other set.
+   5. Order: the questions and the answers inside each question are shuffled on every page load and every reset.
+      The answer key still matches, because each radio keeps its original number and each question keeps its data-q. */
 (function () {
   "use strict";
   var form = document.getElementById("quiz");
@@ -36,6 +38,39 @@
     questions = Array.prototype.slice.call((sets[n] || form).querySelectorAll(".quiz-q"));
     picks.forEach(function (b) { b.setAttribute("aria-pressed", Number(b.getAttribute("data-set")) === n ? "true" : "false"); });
   }
+  // Fisher-Yates shuffle: returns the same array in a random order.
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  // Shuffle the question cards in one set, then the answers inside each card.
+  // Moving a node does not change its radio value, so chosen() and the key still give the right answer.
+  // The A/B/C/D letters and the "Question n of N" numbers are rewritten to match the new positions.
+  function shuffleSet(set) {
+    var cards = Array.prototype.slice.call(set.querySelectorAll(".quiz-q"));
+    if (!cards.length) return;
+    var parent = cards[0].parentNode;
+    var end = cards[cards.length - 1].nextSibling; // the cards are put back in front of this node
+    shuffle(cards).forEach(function (card, i) {
+      parent.insertBefore(card, end);
+      card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
+      var list = card.querySelector(".quiz-options");
+      shuffle(Array.prototype.slice.call(list.children)).forEach(function (li, pos) {
+        list.appendChild(li);
+        li.querySelector(".quiz-letter").textContent = "ABCD".charAt(pos);
+      });
+    });
+  }
+
+  // Every set gets a new order on page load and on each reset (pages with no sets use the form itself).
+  function shuffleAll() {
+    (sets.length ? sets : [form]).forEach(shuffleSet);
+  }
+
   // Question set buttons above the questions. Answers already given are kept when switching;
   // after the test is marked, switching starts that set fresh.
   var picks = Array.prototype.slice.call(form.querySelectorAll(".quiz-pick"));
@@ -51,6 +86,7 @@
       }
     });
   });
+  shuffleAll();
   useSet(0);
   var status = form.querySelector(".quiz-status");
   var submit = form.querySelector(".quiz-submit");
@@ -185,7 +221,9 @@
       box.hidden = true;
       box.innerHTML = "";
     });
-    if (typeof setNo === "number") useSet(setNo);
+    // Shuffle again, then refresh the question list so it follows the new order.
+    shuffleAll();
+    useSet(typeof setNo === "number" ? setNo : current);
     submit.hidden = false;
     result.hidden = true;
     if (newBtn) newBtn.hidden = true;
