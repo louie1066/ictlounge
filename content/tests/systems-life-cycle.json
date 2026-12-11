@@ -365,8 +365,8 @@
     },
     {
       "tf": true,
-      "q": "A length check can make sure that all 8 digits of a date have been entered.",
-      "explain": "A length check makes sure the correct number of characters has been entered, for example all 8 digits of a date.",
+      "q": "A length check can make sure that all 10 characters of a date, including the slashes, have been entered.",
+      "explain": "A length check makes sure the correct number of characters has been entered, for example all 10 characters of a date (dd/mm/yyyy).",
       "lesson": "stage-2-design"
     },
     {
