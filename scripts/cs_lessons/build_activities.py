@@ -54,6 +54,7 @@ def activity_html(act):
             '<div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
             '<div class="progress-bar" style="width:0%"></div></div>'
             '<p class="activity-message"></p>'
+            '<p class="activity-review" hidden><a href="#" class="activity-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer for each question.</p>'
             '<p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>\n'
             f'</form>\n{tail}</section>')
 
