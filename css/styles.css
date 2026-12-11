@@ -4253,7 +4253,9 @@ html.js .carousel-btn { display: flex; }
 .quiz-feedback p:last-child { margin-bottom: 0; }
 
 /* Submit, status message and the result card */
-.quiz-actions { border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 10px; justify-items: start; }
+.quiz-actions { padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border); display: grid; gap: 10px; justify-items: start; }
+/* After marking, the result card's own top line takes over, so the line under Submit is removed. */
+.quiz-page:has(.quiz-result:not([hidden])) .quiz-actions { border-bottom: 0; }
 .quiz-status { margin: 0; font-weight: 700; color: var(--text); }
 .quiz-status:empty { display: none; }
 /* Test buttons: a light green with dark green text in both themes (about 10:1 contrast). */
