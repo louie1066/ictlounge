@@ -57,22 +57,29 @@ QUICK = {
          "explain": "The eight column values are 128, 64, 32, 16, 8, 4, 2 and 1."},
         {"kind": "number", "ask": "What is the largest denary number that can be stored in 8 bits?",
          "answer": "255", "explain": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."},
+        {"kind": "number", "ask": "What is the largest denary number that can be stored in 4 bits?",
+         "answer": "15", "explain": "1111 = 8 + 4 + 2 + 1 = 15."},
+        {"kind": "choice", "yesno": True, "ask": "When an odd denary number is converted into binary, the last bit is always 1.",
+         "answer": "yes", "show": "Yes",
+         "explain": "Only the 1 column can make a number odd. Every other place value is even, so an odd number needs a 1 in the 1 column."},
         {"kind": "number", "ask": "How many different digits does the denary number system use?",
          "answer": "10", "explain": "Denary uses the ten digits 0 to 9. That is why it is called base 10."},
     ],
 }
 
-B2D_LIST = ["00101101", "01010110", "10001011", "11000110", "01111100", "11101001",
+B2D_LIST = ["0110", "1101", "00101101", "01010110", "10001011", "11000110", "01111100", "11101001",
             "0000001001100101", "0001010000001010"]
 B2D = {
     "id": "a2",
     "title": "Activity 2: Binary into denary",
     "intro": "Convert each binary number into denary. Type the denary number in the box.",
     "items": [{"kind": "number", "code": spaced(b), "ask": f"{len(b)}-bit binary:",
-               "answer": str(int(b, 2)), "explain": b2d_explain(b)} for b in B2D_LIST],
+               "answer": str(int(b, 2)), "explain": b2d_explain(b)} for b in B2D_LIST] + [
+        {"kind": "number", "ask": "In a 16-bit binary number, what is the place value of the 11th column from the right?",
+         "answer": "1024", "explain": "Start at 1 and double ten times: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024."}],
 }
 
-D2B_LIST = [(37, 8), (92, 8), (150, 8), (177, 8), (205, 8), (64, 8), (700, 16), (3333, 16)]
+D2B_LIST = [(11, 4), (5, 4), (37, 8), (92, 8), (150, 8), (177, 8), (205, 8), (64, 8), (700, 16), (3333, 16)]
 D2B = {
     "id": "a3",
     "title": "Activity 3: Denary into binary",
