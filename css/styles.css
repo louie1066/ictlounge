@@ -4306,5 +4306,5 @@ html.js .carousel-btn { display: flex; }
 @media (min-width: 1024px) {
   .page-side > .unit-box:first-child { position: static; }
   .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
-  :root.nav-row-hidden .page-side > .explore-box { top: calc(var(--brand-h) + 6px); }
+  :root.nav-row-hidden .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + 6px); }   /* the news-box rule above sets static when the nav row is hidden; this keeps Explore sticky */
 }
