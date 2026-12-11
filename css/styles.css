@@ -2344,7 +2344,7 @@ html.viewer-open {
 .lesson-table th, .lesson-table td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
 .lesson-table thead th { background: var(--table-head); } /* v196: filled top row */
 .table-wrap { overflow-x: auto; }
-.ghost-icon { display: inline-block; width: 2.6em; height: 2.6em; vertical-align: middle; margin-right: 0.3em; }
+.ghost-icon { display: block; width: 2.6em; height: 2.6em; margin-bottom: 0.2em; }   /* block: the name always sits under the ghost, not beside it when there is room */
 /* Pros-and-cons tables (Intro to Networks): two equal columns holding bullet lists, with a gap between stacked tables */
 .table-wrap + .table-wrap,
 .table-frame + .table-frame { margin-top: 24px; }
