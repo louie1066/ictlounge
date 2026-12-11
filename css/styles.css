@@ -4293,3 +4293,11 @@ html.js .carousel-btn { display: flex; }
 /* "Question set 1 of 2" above the questions when a test has two sets. */
 .quiz-set-label { margin: 0 0 4px; font-weight: 700; color: var(--text-muted); }
 .quiz-set-label + .quiz-q { border-top: 0; padding-top: 4px; }
+
+/* Desktop, footer pages (About us, licence and so on): the Explore card is the sticky one. The first card
+   (Compute Lounge) scrolls away, so the two cards do not stack on top of each other. */
+@media (min-width: 1024px) {
+  .page-side > .unit-box:first-child { position: static; }
+  .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
+  :root.nav-row-hidden .page-side > .explore-box { top: calc(var(--brand-h) + 6px); }
+}
