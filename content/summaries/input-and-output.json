@@ -1,0 +1,166 @@
+{
+  "unit": "input-and-output",
+  "sections": [
+    {
+      "heading": "Manual input devices: keyboards, pointing devices and controllers",
+      "points": [
+        "<strong>Input device</strong>: hardware that lets data and instructions be entered into a computer. There are three categories: manual (the user does most of the work), direct or automatic (a machine enters the data) and sensors (completely automatic)",
+        "<strong>Keyboard</strong>: enters text, numbers and commands, usually in a QWERTY layout. Fast and easy to use, but large, and slower than automatic methods. Ergonomic keyboards reduce repetitive strain injury (RSI)",
+        "<strong>Numeric keypad</strong>: enters numbers, for example PINs at ATMs, phone numbers and chip and PIN readers. Faster than a keyboard for numbers and small enough for mobile phones, but poor for text",
+        "<strong>Mouse</strong>: moves a pointer to select icons and menu options. Optical mice use reflected light and ball mice use a ball. It can be wired or wireless (a dongle receives the radio signals). It needs a flat surface and can be painful for people with RSI",
+        "<strong>Touchpad</strong>: replaces the mouse on laptops. It can be used without a flat surface and never clogs with dirt, but the pointer is harder to control accurately",
+        "<strong>Trackball</strong>: like an upside-down mouse. It is more comfortable and more accurate, and has no limit on ball travel, but costs more and is harder to use",
+        "<strong>Remote control</strong>: controls a device from a distance using infra-red signals. Useful for people with disabilities and for dangerous machinery, but the signal can suffer interference",
+        "<strong>Joystick</strong>: a handle and buttons used in games, simulators and to control machinery such as cranes. Simple to use and can be used by disabled people, but not as accurate as a mouse and poor for text",
+        "<strong>Driving wheel</strong>: a steering wheel with foot pedals for driving games and driving simulators. More realistic and accurate than a joystick, but expensive, bulky and only suitable for driving"
+      ]
+    },
+    {
+      "heading": "Touch screens, scanners, cameras, microphones and light pens",
+      "points": [
+        "<strong>Touch screen</strong>: both an input and an output device. Resistive, infra-red and capacitive types exist. Fast and needs no training, and is used on phones, tablets, information kiosks and interactive whiteboards. It is expensive, has limited options and gets dirty",
+        "<strong>2D scanner</strong>: flat-bed or hand-held. It digitises hard copy documents and photographs so they can be edited, copied and backed up. It is also used to scan the passport photo at airport security. Scans are often lower quality and can use a lot of disk space",
+        "<strong>Digital camera</strong>: captures images (and often video and sound) on a memory card. Quality is measured in megapixels, and more megapixels usually means more detail. Images are easy to edit, copy and delete, and need no film, but the user needs computer skills to transfer and edit them",
+        "<strong>Microphone</strong>: converts analogue sound waves into digital data. Used for calls, narration, virtual assistants, VoIP and voice recognition. Faster than typing and useful for people who cannot use their hands, but sound files are large, and background noise and homophones cause mistakes",
+        "<strong>Light pen</strong>: selects or draws directly on a screen by picking up light. It is accurate and small, but only works with CRT screens and is tiring to hold up to the screen"
+      ]
+    },
+    {
+      "heading": "Direct data entry devices",
+      "points": [
+        "<strong>Direct data entry</strong>: data is entered automatically by a device, so the user does very little work",
+        "<strong>Magnetic stripe reader</strong>: reads the stripe on a card when it is swiped, for example at ATMs, EFTPOS terminals and hotel door locks. Fast and robust, but the stripe holds little data, can be damaged and can be cloned",
+        "<strong>Chip and PIN reader</strong>: the card is inserted and a PIN is entered. More secure than a magnetic stripe and the chip holds more data. The PIN can be forgotten or seen by someone looking over your shoulder",
+        "<strong>Contactless card reader</strong>: uses radio waves, so the card, phone or smartwatch is held near the reader. Quick, and no PIN is needed for low-value payments, but there is a limit on each payment",
+        "<strong>Barcode reader</strong>: a red light reads the barcode, which stores only the product ID. The price is looked up in a database, so it is easy to change. Used at EPOS terminals, in libraries and for tracking packages and luggage",
+        "<strong>RFID reader</strong>: uses radio waves to read an RFID tag. It needs no line of sight and can read through clothing, with a longer range than a barcode reader. Used for tracking stock, identifying pets and passports",
+        "<strong>QR code scanner</strong>: reads a grid of black and white pixels with a camera and an app. It stores far more than a barcode (up to 4296 characters, against up to 30) and can open web pages, share Wi-Fi details or show tickets",
+        "<strong>Optical mark reader (OMR)</strong>: reads marks shaded in pen or pencil, for example multiple choice tests and lottery tickets. It is very fast, up to 4000 sheets an hour",
+        "<strong>Optical character reader (OCR)</strong>: a scanner plus software that turns printed text into editable digital text. Used for digitising books, reading passports and reading car number plates"
+      ]
+    },
+    {
+      "heading": "Sensors as input devices",
+      "points": [
+        "<strong>Sensor</strong>: automatically inputs data that is constantly changing and can be measured. It detects analogue data from the environment, and an ADC converts it to digital before it reaches the computer. No human user is needed",
+        "<strong>How sensors are used</strong>: in monitoring and control systems. The computer compares the sensor data with a pre-set value and decides which output to perform",
+        "<strong>Motion (infrared)</strong>: detects movement, for example burglar alarms. <strong>Light</strong>: detects brightness, for example street lights. <strong>Temperature</strong>: detects heat, for example heating systems",
+        "<strong>Pressure</strong>: detects touch or weight, for example robotic vacuum cleaners. <strong>Magnetism</strong>: detects magnetic fields, for example whether a window is open. <strong>Moisture and humidity</strong>: detect water in soil or air, for example automatic greenhouses",
+        "<strong>pH</strong>: detects acidity, for example monitoring a patient's blood. <strong>Acoustic</strong>: detects sound, for example finding leaking pipes. <strong>Gas</strong>: detects oxygen and carbon dioxide, for example environmental monitoring",
+        "<strong>Accelerometer</strong>: detects change in speed, for example car airbags. <strong>Proximity</strong>: detects nearby objects, for example parking sensors. <strong>Flow</strong>: measures the flow of liquids or gases, for example fuel injection. <strong>Level</strong>: measures liquid levels, for example fuel tanks"
+      ]
+    },
+    {
+      "heading": "Output devices: screens and projectors",
+      "points": [
+        "<strong>Output device</strong>: hardware that sends information out of a computer, turning digital data into a form we can understand",
+        "<strong>CRT monitor</strong>: old, bulky and heavy, but the cheapest type. It is rare now and is still used with light pens",
+        "<strong>TFT monitor</strong>: thin and flat with a higher quality image. It has replaced CRT screens on desktops, laptops, tablets and smartphones, where size and weight matter",
+        "<strong>Touch screen as an output device</strong>: displays text, images and video like a monitor, and the same screen is touched to enter commands. Used on phones, ATMs, self-service kiosks and in-car navigation",
+        "<strong>Multimedia projector</strong>: shows the computer's output on a large screen for groups, for example classrooms, training and home cinema. LCD and DLP types exist, connected by an HDMI cable or Wi-Fi and often controlled by remote"
+      ]
+    },
+    {
+      "heading": "Output devices: printers, plotters, 3D printers and speakers",
+      "points": [
+        "<strong>Printers</strong>: produce hard copy output. It is permanent and still available when the computer is off, but is not instant like a screen",
+        "<strong>Laser printer</strong>: uses toner. Fast, quiet and high quality with a low cost per page, so it suits large jobs and networks",
+        "<strong>Inkjet printer</strong>: sprays CMYK ink from cartridges. Slower and better for small jobs and photo-quality colour printing",
+        "<strong>Dot matrix printer</strong>: an impact printer. Slow, noisy and poor quality, but robust, and it prints on continuous paper and makes carbon copies, for example in garages and factories",
+        "<strong>Plotter (wide-area printer)</strong>: uses pens, or cutting tools, to produce large, very accurate drawings such as blueprints, maps and posters. Drum and flatbed types exist",
+        "<strong>3D printer</strong>: builds solid objects layer by layer from a digital CAD design, often using PLA plastic. Used for prosthetics, prototypes and hobby parts",
+        "<strong>Speaker</strong>: outputs sound. The sound card converts digital sound to analogue signals, which the speaker turns into sound waves. Used for entertainment, text to speech and voice assistants"
+      ]
+    },
+    {
+      "heading": "Control and monitoring systems",
+      "points": [
+        "<strong>Microprocessor</strong>: processes data and makes decisions, like a CPU, but usually does only one specific job",
+        "<strong>Pre-set value</strong>: a value stored in memory that the microprocessor compares with the sensor data, for example heating on when the temperature falls below 18 degrees Celsius",
+        "<strong>Actuator</strong>: a mechanical device that makes the physical output happen, like a muscle. Types are relays (open or close a circuit), solenoids (coils that open or close switches and valves) and motors (move objects)",
+        "<strong>Control outputs</strong>: include valves, pumps, buzzers and alarms, lights, heaters and motors. <strong>Input frequency</strong> is how often the sensors send data",
+        "<strong>Monitoring system</strong>: sensors and a microprocessor watch a process, and the output does not affect the next input, for example a vital signs machine or a burglar alarm",
+        "<strong>Control system</strong>: sensors, a microprocessor and actuators control a process, and the output changes the next input, for example street lamps, central heating or anti-lock brakes",
+        "<strong>Conversion</strong>: an ADC converts analogue sensor data to digital for the microprocessor, and a DAC converts digital signals to analogue for an analogue output device"
+      ]
+    }
+  ],
+  "keywords": [
+    ["2D scanner", "Digitises flat documents and photographs."],
+    ["3D printer", "Builds solid objects layer by layer from a digital design."],
+    ["Accelerometer", "Sensor that measures a change in speed."],
+    ["Acoustic sensor", "Sensor that detects sound."],
+    ["Actuator", "Mechanical device that makes the physical output of a system happen."],
+    ["Analogue to digital converter (ADC)", "Changes analogue sensor data into digital data."],
+    ["Analogue data", "Data from the environment that changes smoothly and continuously."],
+    ["Barcode reader", "Reads a barcode, which stores the product ID."],
+    ["CMYK", "The four ink colours used by inkjet printers: cyan, magenta, yellow, black."],
+    ["Contactless card reader", "Takes payment by radio waves when a card or phone is held near."],
+    ["Continuous paper", "Many joined sheets fed through a dot matrix printer."],
+    ["Chip and PIN reader", "Reads a card's chip when a PIN is entered; more secure than a magnetic stripe."],
+    ["Control system", "Uses sensors, a microprocessor and actuators; the output changes the next input."],
+    ["Control output", "What a control system does, such as a valve, pump, alarm, light, heater or motor."],
+    ["CRT monitor (CRT screen)", "Old, bulky cathode ray tube screen that works with light pens."],
+    ["Digital camera", "Input device that captures images on a memory card."],
+    ["Digital to analogue converter (DAC)", "Changes digital signals into analogue for an output device."],
+    ["Direct data entry (direct or automatic input)", "Data entered automatically by a device, with little work by the user."],
+    ["Dot matrix printer", "Impact printer that is slow and noisy but makes carbon copies."],
+    ["Driving wheel", "Steering wheel with pedals for driving games and simulators."],
+    ["Dongle", "Plugs into the computer to receive signals from a wireless mouse."],
+    ["EFTPOS", "Electronic Funds Transfer Point of Sale: paying by card at a terminal."],
+    ["EPOS terminal", "Electronic point of sale checkout that uses a barcode reader."],
+    ["Ergonomic keyboard", "Shaped to reduce strain and repetitive strain injury (RSI)."],
+    ["Feedback loop", "When a control system's output changes the next input from the sensors."],
+    ["Flow sensor", "Sensor that measures the flow of a liquid or gas."],
+    ["Gas sensor", "Sensor that detects gases such as oxygen and carbon dioxide."],
+    ["Hard copy (hard-copy output)", "A permanent printed output on paper."],
+    ["HDMI", "Cable that connects a computer to a projector or screen."],
+    ["Inkjet printer", "Sprays ink; good for photo-quality colour and small jobs."],
+    ["Input device", "Hardware that sends data and instructions into a computer."],
+    ["Input frequency", "How often a sensor sends data to the computer."],
+    ["Joystick", "Handle and buttons for controlling games, simulators and machinery."],
+    ["Keyboard", "Input device for text, numbers and commands, usually QWERTY."],
+    ["Laser printer", "Fast, quiet, high-quality printer that uses toner."],
+    ["Level sensor", "Sensor that measures the level of a liquid."],
+    ["LCD projector", "Projector type that uses a liquid crystal display."],
+    ["DLP projector", "Projector type that uses digital light processing."],
+    ["Light pen", "Selects or draws on a CRT screen by detecting light."],
+    ["Light sensor", "Sensor that detects how bright it is."],
+    ["Magnetic stripe reader", "Reads data from the stripe on a card when it is swiped."],
+    ["Magnetism sensor", "Sensor that detects magnetic fields."],
+    ["Manual input", "Data entered by hand, with the user doing most of the work."],
+    ["Megapixel", "One million pixels; measures the resolution of a camera."],
+    ["Microphone", "Converts sound waves into digital data."],
+    ["Microprocessor", "Processor that usually does one specific job in a system."],
+    ["Moisture sensor", "Sensor that detects water in soil."],
+    ["Monitoring system", "Sensors and a microprocessor watch a process; the output does not change the next input."],
+    ["Motion sensor", "Infrared sensor that detects movement."],
+    ["Motor", "Actuator that moves objects, such as opening a window."],
+    ["Mouse", "Pointing device that moves a pointer; optical or ball."],
+    ["Multimedia projector", "Shows computer output on a large screen for a group."],
+    ["Numeric keypad", "Keypad for entering numbers."],
+    ["Optical character reader (OCR)", "Scanner and software that turns printed text into digital text."],
+    ["Optical mark reader (OMR)", "Reads marks shaded on a form, such as multiple choice answers."],
+    ["Output device", "Hardware that sends information out of a computer."],
+    ["PIN", "Personal identification number used to prove a card holder is genuine."],
+    ["PLA", "Meltable plastic most commonly used in 3D printers."],
+    ["Plotter (wide-area printer)", "Draws large, accurate images with pens on very large paper."],
+    ["Pointing device", "Controls a pointer on the screen, such as a mouse, touchpad or trackball."],
+    ["Pre-set value", "Stored value that a microprocessor compares with sensor data."],
+    ["Pressure sensor", "Sensor that detects touch or weight."],
+    ["Proximity sensor", "Sensor that detects nearby objects."],
+    ["QR code scanner", "Reads a QR code, which stores far more data than a barcode."],
+    ["Relay", "Actuator that opens or closes an electrical circuit."],
+    ["Remote control", "Controls a device from a distance with infra-red signals."],
+    ["Radio frequency identification (RFID) reader", "Uses radio waves to read an RFID tag without line of sight."],
+    ["Sensor", "Automatically inputs data that is constantly changing and can be measured."],
+    ["Solenoid", "Coil actuator that opens or closes switches and valves."],
+    ["Speaker", "Output device that produces sound."],
+    ["Temperature sensor", "Sensor that detects how hot or cold it is."],
+    ["TFT monitor (TFT screen)", "Thin, flat screen that has replaced CRT monitors."],
+    ["Touch screen", "Screen that is both an output and an input device."],
+    ["Touchpad", "Pointing device built into a laptop."],
+    ["Trackball", "Pointing device with the ball on top."],
+    ["pH sensor", "Sensor that detects acidity."]
+  ]
+}
