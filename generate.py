@@ -744,7 +744,7 @@ def lesson_json_ld(lesson, description):
         "description": description,
         "url": f"{SITE_URL}/lessons/{lesson['id']}.html",
         "inLanguage": "en",
-        "learningResourceType": "Lesson",
+        "learningResourceType": "Summary" if lesson.get("is_summary") else "Lesson",
         "educationalLevel": "IGCSE",
         "isPartOf": {"@type": "Course", "name": lesson["course"]},
         "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
@@ -1207,7 +1207,7 @@ def load_tests(lessons):
             "id": f"{unit}-test", "is_test": True, "unit": unit, "course_key": first["course_key"],
             "course": first["course"], "unit_title": first["unit_title"],
             "unit_short": first.get("unit_short", first["unit_title"]),
-            "migrated": True, "status": "published", "order": max(i["order"] for i in unit_lessons) + 1,
+            "migrated": True, "status": "published", "order": max(i["order"] for i in unit_lessons) + 2,   # +1 is the unit summary
             "title": TEST_TITLE, "title_short": "Test", "keywords": "",
             "short": f"{len(questions)} questions on the lessons in this unit. Choose one answer for each, then press Submit to see your score.",
             "summary": (f"A {len(questions)}-question multiple choice test on {first['unit_title']} for {first['course']}, "
@@ -1215,6 +1215,74 @@ def load_tests(lessons):
             "questions": questions, "sets": sets, "lessons": ids,
         })
     return tests
+
+
+# ---------- Unit summaries (content/summaries) ----------
+# One file per unit, content/summaries/<unit>.json, becomes a one-page summary (lessons/<unit>-summary.html).
+# It is listed after the unit's last lesson and just before the unit test, so every menu, the Previous / Next
+# buttons, the unit overview, the course page, the site map and search pick it up like a lesson.
+#   {"unit": "types-of-computers",
+#    "sections": [{"heading": "Computer systems", "points": ["<strong>Lead</strong>: text", ...]}, ...],
+#    "keywords": [["Key word", "Very short meaning."], ...]}
+# "points" are HTML (so lead-ins can be bold). The key words table is sorted A to Z when the page is built.
+SUMMARY_DIR = ROOT / "content" / "summaries"
+SUMMARY_TITLE = "Unit summary"
+
+
+def load_summaries(lessons):
+    """Summary pages as extra items for the lesson list (empty when content/summaries is missing)."""
+    summaries = []
+    if not SUMMARY_DIR.exists():
+        return summaries
+    for path in sorted(SUMMARY_DIR.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        unit = data["unit"]
+        unit_lessons = [i for i in lessons if i["unit"] == unit and not i.get("hidden")]
+        if not unit_lessons:
+            sys.exit(f"Build stopped. {path.name}: no lessons in unit {unit}")
+        problems = []
+        if not data.get("sections"):
+            problems.append("needs at least one section")
+        for n, sec in enumerate(data.get("sections", []), 1):
+            if not sec.get("heading") or not sec.get("points"):
+                problems.append(f"section {n} needs a heading and points")
+        terms = [k[0].lower() for k in data.get("keywords", [])]
+        if not terms:
+            problems.append("needs a keywords table")
+        if len(set(terms)) != len(terms):
+            problems.append("a key word appears twice")
+        if any(len(k) != 2 or not k[0].strip() or not k[1].strip() for k in data.get("keywords", [])):
+            problems.append("every key word needs a term and a meaning")
+        if problems:
+            sys.exit(f"Build stopped. {path.name}: " + "; ".join(problems))
+        first = unit_lessons[0]
+        summaries.append({
+            "id": f"{unit}-summary", "is_summary": True, "unit": unit, "course_key": first["course_key"],
+            "course": first["course"], "unit_title": first["unit_title"],
+            "unit_short": first.get("unit_short", first["unit_title"]),
+            "migrated": True, "status": "published", "order": max(i["order"] for i in unit_lessons) + 1,
+            "title": SUMMARY_TITLE, "title_short": "Summary", "keywords": "",
+            "short": "The key points from every lesson in this unit on one page, with a table of key words and their meanings.",
+            "summary": (f"A one-page summary of {first['unit_title']} for {first['course']}: the key points from every lesson "
+                        f"and a table of {len(terms)} key words with short meanings, for quick revision."),
+            "data": data,
+        })
+    return summaries
+
+
+def summary_body(data):
+    """Lesson-style body for a summary page: one h2 section per lesson topic, then the key words table.
+    The h2 sections become white cards in lesson_content, the same as on a lesson page."""
+    parts = []
+    for sec in data["sections"]:
+        items = "".join(f"<li>{p}</li>\n" for p in sec["points"])
+        parts.append(f'<h2>{esc(sec["heading"])}</h2>\n<ul>\n{items}</ul>\n')
+    rows = "".join(f'<tr><td><strong>{esc(term)}</strong></td><td>{esc(meaning)}</td></tr>\n'
+                   for term, meaning in sorted(data["keywords"], key=lambda k: k[0].lower()))
+    parts.append('<h2>Key words</h2>\n<div class="table-wrap"><table class="lesson-table lesson-table--kw">\n'
+                 '<thead><tr><th>Key word</th><th>Meaning</th></tr></thead>\n'
+                 f'<tbody>\n{rows}</tbody>\n</table></div>\n')
+    return "".join(parts)
 
 
 def answer_slots(sizes, seed, fixed):
@@ -1334,7 +1402,9 @@ def li_open(item):
 
 
 def nav_label(item, word):
-    """Label on a Previous / Next button: "Unit test" for a test page, otherwise "<word> lesson"."""
+    """Label on a Previous / Next button: "Unit test" for a test page, "Unit summary" for a summary page, otherwise "<word> lesson"."""
+    if item.get("is_summary"):
+        return "Unit summary"
     return "Unit test" if item.get("is_test") else f"{word} lesson"
 
 
@@ -1375,10 +1445,10 @@ def lesson_pager(lesson, lessons, preview):
 def lesson_end(lesson, lessons, preview):
     """End of the topic: the lesson's place among the built lessons of its unit (a green bar), then the next lesson.
     Lessons not yet written are left out of the count, so the percentage only moves when a lesson is published."""
-    if lesson.get("is_test"):
+    if lesson.get("is_test") or lesson.get("is_summary"):
         return ""
     unit = [i["id"] for i in lessons if i["unit"] == lesson["unit"] and i["course_key"] == lesson["course_key"]
-            and lesson_link(i, preview) and not i.get("is_test")]
+            and lesson_link(i, preview) and not i.get("is_test") and not i.get("is_summary")]
     if lesson["id"] not in unit:
         return ""
     place, total = unit.index(lesson["id"]) + 1, len(unit)
@@ -1579,7 +1649,7 @@ def unit_card(key, topic, lessons, preview):
     lessons yet says "Coming soon" and is not clickable."""
     unit = slug(topic)
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
-    count = sum(1 for i in built if not i.get("is_test"))
+    count = sum(1 for i in built if not i.get("is_test") and not i.get("is_summary"))
     label = f"{count} lesson{'' if count == 1 else 's'}" if built else "Coming soon"
     if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
@@ -1685,7 +1755,7 @@ def home_content(lessons=(), news=()):
     """Home page: the courses. The wording is a placeholder until the site text is written."""
     cards = []
     for key, (name, description) in CATEGORIES.items():
-        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"] and not item.get("is_test"))
+        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"] and not item.get("is_test") and not item.get("is_summary"))
         cards.append(
             f'<a class="card card-link" href="{key}/index.html">'
             f'<div class="card-head"><div><p class="card-label">{f"{count} lesson{'' if count == 1 else 's'} ready" if count else "Coming soon"}</p>'
@@ -1889,10 +1959,13 @@ def search_records(guides, lessons=(), preview=False, news=()):
             continue
         body_file = LESSON_DIR / "body" / f"{lesson['id']}.html"
         body = body_file.read_text(encoding="utf-8") if body_file.exists() else ""
+        if lesson.get("is_summary"):
+            body = summary_body(lesson["data"])
         test = lesson.get("is_test")
+        summary = lesson.get("is_summary")
         records.append(record(
-            "Test" if test else "Lesson", "tests" if test else "lessons",
-            f"{lesson['unit_title']}: {lesson['title']}" if test else lesson["title"], f"lessons/{lesson['id']}.html",
+            "Test" if test else "Summary" if summary else "Lesson", "tests" if test else "lessons",
+            f"{lesson['unit_title']}: {lesson['title']}" if test or summary else lesson["title"], f"lessons/{lesson['id']}.html",
             lesson.get("summary", ""), CATEGORIES[lesson["course_key"]][0],
             topic_of.get((lesson["course_key"], lesson["unit"]), lesson.get("unit_title", "")),
             lesson.get("keywords", ""), body))
@@ -2088,6 +2161,8 @@ def lesson_content(lesson, lessons, preview=False):
     layout in styles.css). lessons is the full list, used to build the unit's list of lessons."""
     if lesson.get("is_test"):
         body = ""
+    elif lesson.get("is_summary"):
+        body = summary_body(lesson["data"])
     else:
         body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
@@ -2152,7 +2227,7 @@ def lesson_content(lesson, lessons, preview=False):
         '<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<h1>{esc(lesson["unit_title"] + ": Multiple Choice Test" if lesson.get("is_test") else lesson["title"])}</h1>\n'
+        f'<h1>{esc(lesson["unit_title"] + ": Multiple Choice Test" if lesson.get("is_test") else lesson["unit_title"] + ": Unit Summary" if lesson.get("is_summary") else lesson["title"])}</h1>\n'
         # The short one-line summary is shown on the page; the full summary stays for the meta description,
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
@@ -2819,7 +2894,7 @@ def main():
 
     template = LAYOUT_FILE.read_text(encoding="utf-8")
     lessons = load_lessons()
-    lessons = sorted(lessons + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
+    lessons = sorted(lessons + load_summaries(lessons) + load_tests(lessons), key=lambda i: (i["course_key"], i["unit"], i["order"]))
     # News sections: Tech News is always built. Gaming News is built and linked only once it has a weekly page.
     news = []   # [(section key, weekly pages, newest first)]
     for key in NEWS_SECTIONS:
@@ -2896,7 +2971,8 @@ def main():
     for lesson in lessons:
         if not lesson["migrated"] or (lesson.get("status") != "published" and not preview):
             continue
-        page_title = (f"{lesson['unit_title']}: Multiple Choice Test" if lesson.get("is_test") else lesson["title"])
+        page_title = (f"{lesson['unit_title']}: Multiple Choice Test" if lesson.get("is_test")
+                      else f"{lesson['unit_title']}: Unit Summary" if lesson.get("is_summary") else lesson["title"])
         write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
             template, root="../", title=f"{page_title} | Compute Lounge",
             description=lesson["summary"], nav_active=lesson["course_key"],

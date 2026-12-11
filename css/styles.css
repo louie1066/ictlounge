@@ -4308,3 +4308,10 @@ html.js .carousel-btn { display: flex; }
   .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
   :root.nav-row-hidden .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + 6px); }   /* the news-box rule above sets static when the nav row is hidden; this keeps Explore sticky */
 }
+
+/* Unit summary pages: the key words table gives the word a narrower column than the meaning (30% / 70%) instead
+   of the equal two-column split that every two-column lesson table gets. Phones keep the same split. */
+.lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) th:first-child,
+.lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:first-child { width: 30%; }
+.lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) th:last-child,
+.lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 70%; }
