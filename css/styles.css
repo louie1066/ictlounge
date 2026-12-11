@@ -4250,12 +4250,13 @@ html.js .carousel-btn { display: flex; }
 .quiz-status:empty { display: none; }
 /* Test buttons: a light green with dark green text in both themes (about 10:1 contrast). */
 .quiz-button {
-  padding: 12px 20px;
+  padding: 8px 14px;
   border: 2px solid #22c55e;
   border-radius: 6px;
   background: #f0fdf4;
   color: #14532d;
   font: inherit;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
