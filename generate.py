@@ -1529,11 +1529,11 @@ def unit_pager_lessons(key, unit, lessons, preview):
 
 
 def unit_list_html(items, current_at=None):
-    """The "In this unit" list. On desktop (css v303) a list of more than eight lessons shows its first half
+    """The "In this unit" list. On desktop (css v303) a list of more than ten items (lessons, summary and test) shows its first half
     and a button for the rest; js/main.js toggles it. A list whose current lesson is past the first half
     starts open."""
     n = len(items)
-    if n <= 8:
+    if n <= 10:
         return f'<ol class="unit-list">{"".join(items)}</ol>\n'
     shown = (n + 1) // 2
     is_open = current_at is not None and current_at >= shown
