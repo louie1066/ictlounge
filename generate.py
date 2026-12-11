@@ -1735,7 +1735,6 @@ FOOTER_EXPLORE = [
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
-    ("Site map", "sitemap.html"),
 ]
 
 
@@ -1744,7 +1743,7 @@ def static_side(current_slug):
     rows = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(title)}</span></li>' if slug == current_slug
         else f'<li><a href="{slug}.html">{esc(title)}</a></li>'
-        for slug, title, _ in PAGES)
+        for slug, title, _ in PAGES) + '<li><a href="sitemap.html">Site map</a></li>'
     explore = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
     return ('<aside class="lesson-side page-side" aria-label="Page menus">\n'
             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="page-box-title">Compute Lounge</h2>\n'
