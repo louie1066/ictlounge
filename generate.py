@@ -1802,13 +1802,16 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                              for p in BLOG["posts"] if p["category"] == key)
             categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
+    # Same as the About us and licence pages: one white lesson card holding the whole page.
     return with_breadcrumbs("Site map", (
+        '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
         '<h2 class="section-title">Pages</h2>'
         '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
         '<h2 class="section-title">Courses and lessons</h2>'
-        f'<ul class="sitemap">{"".join(sections)}</ul>'
+        f'<ul class="sitemap">{"".join(sections)}</ul>\n'
+        '</section>\n</article>\n</div>'
     ))
 
 
