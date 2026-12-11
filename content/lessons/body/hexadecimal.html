@@ -1,0 +1,199 @@
+<h2>Lesson Objectives</h2>
+<aside class="callout callout-blue">
+<ul>
+<li>Understand the hexadecimal (base 16) number system and its digits 0 to 9 and A to F.</li>
+<li>Convert positive binary numbers into hexadecimal, and hexadecimal into binary, up to 16 bits.</li>
+<li>Convert positive hexadecimal numbers into denary, up to four hex digits.</li>
+<li>Convert positive denary numbers into hexadecimal, using two different methods.</li>
+</ul>
+</aside>
+<h2>What is Hexadecimal?</h2>
+<p>You have already met two number systems: denary, which has ten digits, and binary, which has two. <strong>Hexadecimal</strong> is a third number system. It is often shortened to <strong>hex</strong>.</p>
+<aside class="callout callout-yellow">
+<p><em>Hexadecimal is a number system that uses sixteen digits. It is also called base 16.</em></p>
+</aside>
+<p>Denary only gives us ten digits, 0 to 9. Hexadecimal needs six more, so it uses the letters <strong>A to F</strong> for the values 10 to 15. This means every value from 0 to 15 can be written with just <strong>one symbol</strong>.</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Denary</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><td><strong>Hex</strong></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr></tbody></table></div>
+<aside class="callout callout-blue"><p>A hex number does not always have letters in it. Hex 25, 90 and 1007 are all hexadecimal numbers. If you are not sure which system a number is in, check the question.</p></aside>
+<h3 class="section-divider">Place values in hexadecimal</h3>
+<p>Hex works like denary and binary: a digit’s value depends on its column. Start with the units column (1) on the right. Each column to the left is worth <strong>16 times</strong> more than the one before it.</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>4096</th><th>256</th><th>16</th><th>1</th></tr></thead><tbody><tr><td>16 × 256</td><td>16 × 16</td><td>16 × 1</td><td>units</td></tr></tbody></table></div>
+<p><strong>For example:</strong> the hex number 3E has a 3 in the 16s column and an E in the units column. E stands for 14, so its value is (3 × 16) + 14 = 48 + 14 = 62.</p>
+<aside class="callout callout-blue"><p>Each place value is a power of 16: 16<sup>0</sup> = 1, 16<sup>1</sup> = 16, 16<sup>2</sup> = 256 and 16<sup>3</sup> = 4096. In your exam you will need up to four hex digits.</p></aside>
+<h3 class="section-divider">Why is hexadecimal useful?</h3>
+<p>Computers can only process binary. Hex is a short way for <strong>people</strong> to write binary, so a computer still has to change it back into binary to use it.</p>
+<ul>
+<li>Long binary numbers are hard to read, and it is easy to make a mistake when copying them.</li>
+<li>One hex digit stands for exactly four bits, so hex is four times shorter than binary.</li>
+<li>Changing between binary and hex is quick and simple.</li>
+</ul>
+<p>You will learn more about where hex is used in the next lesson.</p>
+<!-- activity:a1 -->
+<section class="activity" data-activity aria-labelledby="a1-title">
+<h3 class="activity-title" id="a1-title">Activity 1: Quick check</h3>
+<p class="activity-intro">Answer these questions about the hexadecimal number system. Choose an answer or type it in the box.</p>
+<form class="activity-form" novalidate>
+<ol class="activity-list">
+<li class="activity-q" data-kind="number" data-answer="16" data-explain="Hexadecimal uses 0 to 9 and A to F. That is 16 digits, so it is called base 16."><label class="activity-ask" for="a1-q1">How many different digits does the hexadecimal system use?</label><input class="activity-input" id="a1-q1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="D" data-explain="A = 10, B = 11, C = 12, D = 13."><label class="activity-ask" for="a1-q2">Which hexadecimal digit stands for the denary number 13?</label><input class="activity-input" id="a1-q2" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="14" data-explain="A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."><label class="activity-ask" for="a1-q3">What is the denary value of the hexadecimal digit E?</label><input class="activity-input" id="a1-q3" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="choice" data-answer="b" data-show="So each of the values 10 to 15 can be written with one symbol" data-explain="Each hex column holds one digit. 10 to 15 need two denary digits, so the letters A to F are used instead."><fieldset><legend class="activity-ask">Why does hexadecimal use the letters A to F?</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q4" value="a"/> <span class="quiz-text">Letters are easier for a computer to process than numbers</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="b"/> <span class="quiz-text">So each of the values 10 to 15 can be written with one symbol</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="c"/> <span class="quiz-text">Hexadecimal is used to store text</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="d"/> <span class="quiz-text">There are only six numbers bigger than 9</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="4" data-explain="16 = 2 × 2 × 2 × 2, so 4 bits give exactly 16 patterns, from 0000 (0) to 1111 (F)."><label class="activity-ask" for="a1-q5">How many bits does one hexadecimal digit stand for?</label><input class="activity-input" id="a1-q5" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="256" data-explain="Start at 1 and multiply by 16 each time: 1, 16, 256, 4096."><label class="activity-ask" for="a1-q6">What is the place value of the third column from the right in a hexadecimal number?</label><input class="activity-input" id="a1-q6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="choice" data-answer="no" data-show="No" data-explain="Many hex numbers only use the digits 0 to 9. For example, hex 25 is a hex number with no letters (it means 37 in denary)."><fieldset><legend class="activity-ask">Every hexadecimal number has at least one letter in it.</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q7" value="yes"/> <span class="quiz-text">Yes</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q7" value="no"/> <span class="quiz-text">No</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="choice" data-answer="no" data-show="No" data-explain="Computers only process binary. Hexadecimal is a shorter way for people to write binary."><fieldset><legend class="activity-ask">A computer processes hexadecimal numbers directly, without changing them into binary.</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q8" value="yes"/> <span class="quiz-text">Yes</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q8" value="no"/> <span class="quiz-text">No</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="choice" data-answer="b" data-show="FF (denary 255)" data-explain="F is the largest digit. FF = (15 × 16) + 15 = 255, the same as the 8-bit binary number 11111111."><fieldset><legend class="activity-ask">What is the largest number you can write with two hexadecimal digits?</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q9" value="a"/> <span class="quiz-text">99 (denary 99)</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q9" value="b"/> <span class="quiz-text">FF (denary 255)</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q9" value="c"/> <span class="quiz-text">FF (denary 30)</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q9" value="d"/> <span class="quiz-text">1F (denary 31)</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
+</ol>
+<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p><button type="submit" class="quiz-button activity-check">Check answers</button></div>
+<div class="activity-result" tabindex="-1" hidden><p class="activity-score"></p><div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" style="width:0%"></div></div><p class="activity-message"></p><p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>
+</form>
+</section>
+<!-- /activity:a1 -->
+<h2>Hexadecimal and Binary</h2>
+<p>There are 16 hex digits, and there are exactly 16 different 4-bit binary numbers, from 0000 to 1111. So every hex digit matches one group of 4 bits.</p>
+<aside class="callout callout-yellow">
+<p><em>A nibble is a group of 4 bits. It is half a byte. One hex digit stands for one nibble.</em></p>
+</aside>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Denary</th><th>Binary</th><th>Hex</th><th>Denary</th><th>Binary</th><th>Hex</th></tr></thead><tbody>
+<tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td>B</td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td>C</td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td>D</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td>E</td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td>F</td></tr>
+</tbody></table></div>
+<aside class="callout callout-blue"><p>You do not need to learn this table. To make it yourself, write 0 to F down the page, then count up in 4-bit binary next to them. You can also work out any nibble with the place values 8, 4, 2 and 1. For example, 1101 = 8 + 4 + 1 = 13, which is D.</p></aside>
+<h3 class="section-divider">Converting binary into hexadecimal</h3>
+<ol>
+<li>Starting from the <strong>right</strong>, split the binary number into groups of 4 bits.</li>
+<li>If the left-most group has fewer than 4 bits, add 0s on its left.</li>
+<li>Change each group into its hex digit.</li>
+</ol>
+<p><strong>For example:</strong> 1101 0110 splits into 1101 (D) and 0110 (6), so the answer is D6.</p>
+<p>Here is a longer example, where the bits do not split evenly into fours:</p>
+<figure class="lesson-figure is-wide"><img alt="The 13-bit binary number 1011010011100 has three 0s added on the left and is split into four groups of four bits: 0001, 0110, 1001 and 1100. Each group becomes one hex digit: 1, 6, 9 and C. The answer is 169C." loading="lazy" src="{{root}}images/lessons/binary-to-hex-example.svg"/><figcaption>Add 0s on the left, split into nibbles, then change each nibble into one hex digit.</figcaption></figure>
+<aside class="callout callout-blue"><p>Always start grouping from the right. If you start from the left, the groups will be wrong and so will the answer.</p></aside>
+<!-- activity:a2 -->
+<section class="activity" data-activity aria-labelledby="a2-title">
+<h3 class="activity-title" id="a2-title">Activity 2: Binary into hexadecimal</h3>
+<p class="activity-intro">Convert each binary number into hexadecimal. Split the bits into groups of four, starting from the right.</p>
+<form class="activity-form" novalidate>
+<ol class="activity-list">
+<li class="activity-q" data-kind="text" data-answer="E|0E|00E" data-show="E" data-explain="1110 = E. So the answer is E."><label class="activity-ask" for="a2-q1">4-bit binary: <code>1110</code></label><input class="activity-input" id="a2-q1" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="39|039|0039" data-show="39" data-explain="0011 = 3, 1001 = 9. So the answer is 39."><label class="activity-ask" for="a2-q2">8-bit binary: <code>0011 1001</code></label><input class="activity-input" id="a2-q2" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="A7|0A7|00A7" data-show="A7" data-explain="1010 = A, 0111 = 7. So the answer is A7."><label class="activity-ask" for="a2-q3">8-bit binary: <code>1010 0111</code></label><input class="activity-input" id="a2-q3" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="DC|0DC|00DC" data-show="DC" data-explain="1101 = D, 1100 = C. So the answer is DC."><label class="activity-ask" for="a2-q4">8-bit binary: <code>1101 1100</code></label><input class="activity-input" id="a2-q4" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="2D|02D|002D" data-show="2D" data-explain="Add 0s on the left to make groups of four: 0010 1101. 0010 = 2, 1101 = D. So the answer is 2D."><label class="activity-ask" for="a2-q5">6-bit binary: <code>101101</code></label><input class="activity-input" id="a2-q5" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="2C6|02C6|002C6" data-show="2C6" data-explain="Add 0s on the left to make groups of four: 0010 1100 0110. 0010 = 2, 1100 = C, 0110 = 6. So the answer is 2C6."><label class="activity-ask" for="a2-q6">10-bit binary: <code>1011000110</code></label><input class="activity-input" id="a2-q6" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="4EB1" data-show="4EB1" data-explain="0100 = 4, 1110 = E, 1011 = B, 0001 = 1. So the answer is 4EB1."><label class="activity-ask" for="a2-q7">16-bit binary: <code>0100 1110 1011 0001</code></label><input class="activity-input" id="a2-q7" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="F02D" data-show="F02D" data-explain="1111 = F, 0000 = 0, 0010 = 2, 1101 = D. So the answer is F02D."><label class="activity-ask" for="a2-q8">16-bit binary: <code>1111 0000 0010 1101</code></label><input class="activity-input" id="a2-q8" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+</ol>
+<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p><button type="submit" class="quiz-button activity-check">Check answers</button></div>
+<div class="activity-result" tabindex="-1" hidden><p class="activity-score"></p><div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" style="width:0%"></div></div><p class="activity-message"></p><p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>
+</form>
+</section>
+<!-- /activity:a2 -->
+<h3 class="section-divider">Converting hexadecimal into binary</h3>
+<p>This is the same process in reverse. Change each hex digit into its 4-bit binary number, then put the groups together.</p>
+<p><strong>For example:</strong> convert the hex number 2C4A into binary.</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Hex digit</th><th>2</th><th>C</th><th>4</th><th>A</th></tr></thead><tbody><tr><td><strong>4 bits</strong></td><td>0010</td><td>1100</td><td>0100</td><td>1010</td></tr></tbody></table></div>
+<p>So 2C4A in hex is 0010 1100 0100 1010 in binary. Four hex digits always give 16 bits.</p>
+<aside class="callout callout-blue"><p>Write all 4 bits for every digit, even when they start with 0. Hex 7 is 0111, not 111. If you leave out a 0 in the middle of a number, every bit after it moves to the wrong column.</p></aside>
+<!-- activity:a3 -->
+<section class="activity" data-activity aria-labelledby="a3-title">
+<h3 class="activity-title" id="a3-title">Activity 3: Hexadecimal into binary</h3>
+<p class="activity-intro">Convert each hexadecimal number into binary. Write 4 bits for every hex digit. You can leave spaces between groups of bits.</p>
+<form class="activity-form" novalidate>
+<ol class="activity-list">
+<li class="activity-q" data-kind="binary" data-answer="1011" data-show="1011" data-bits="4" data-explain="Write each hex digit as 4 bits: B = 1011."><label class="activity-ask" for="a3-q1">Hex into 4-bit binary: <code>B</code></label><input class="activity-input" id="a3-q1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="00111101" data-show="0011 1101" data-bits="8" data-explain="Write each hex digit as 4 bits: 3 = 0011, D = 1101."><label class="activity-ask" for="a3-q2">Hex into 8-bit binary: <code>3D</code></label><input class="activity-input" id="a3-q2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="10001010" data-show="1000 1010" data-bits="8" data-explain="Write each hex digit as 4 bits: 8 = 1000, A = 1010."><label class="activity-ask" for="a3-q3">Hex into 8-bit binary: <code>8A</code></label><input class="activity-input" id="a3-q3" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="11100110" data-show="1110 0110" data-bits="8" data-explain="Write each hex digit as 4 bits: E = 1110, 6 = 0110."><label class="activity-ask" for="a3-q4">Hex into 8-bit binary: <code>E6</code></label><input class="activity-input" id="a3-q4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="000111110100" data-show="0001 1111 0100" data-bits="12" data-explain="Write each hex digit as 4 bits: 1 = 0001, F = 1111, 4 = 0100."><label class="activity-ask" for="a3-q5">Hex into 12-bit binary: <code>1F4</code></label><input class="activity-input" id="a3-q5" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="110000000111" data-show="1100 0000 0111" data-bits="12" data-explain="Write each hex digit as 4 bits: C = 1100, 0 = 0000, 7 = 0111."><label class="activity-ask" for="a3-q6">Hex into 12-bit binary: <code>C07</code></label><input class="activity-input" id="a3-q6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="0101101100101110" data-show="0101 1011 0010 1110" data-bits="16" data-explain="Write each hex digit as 4 bits: 5 = 0101, B = 1011, 2 = 0010, E = 1110."><label class="activity-ask" for="a3-q7">Hex into 16-bit binary: <code>5B2E</code></label><input class="activity-input" id="a3-q7" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="binary" data-answer="1001000011111100" data-show="1001 0000 1111 1100" data-bits="16" data-explain="Write each hex digit as 4 bits: 9 = 1001, 0 = 0000, F = 1111, C = 1100."><label class="activity-ask" for="a3-q8">Hex into 16-bit binary: <code>90FC</code></label><input class="activity-input" id="a3-q8" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+</ol>
+<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p><button type="submit" class="quiz-button activity-check">Check answers</button></div>
+<div class="activity-result" tabindex="-1" hidden><p class="activity-score"></p><div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" style="width:0%"></div></div><p class="activity-message"></p><p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>
+</form>
+</section>
+<!-- /activity:a3 -->
+<h2>Converting Hexadecimal into Denary</h2>
+<ol>
+<li>Write the hex number under the place values, so that its last digit is in the units (1) column.</li>
+<li>Change any letters into their values (A = 10 up to F = 15).</li>
+<li>Multiply each digit by its place value.</li>
+<li>Add the results together. The total is the denary number.</li>
+</ol>
+<p><strong>For example:</strong> the hex number B7 has B (11) in the 16s column and 7 in the units column. (11 × 16) + 7 = 176 + 7 = 183.</p>
+<p>Longer hex numbers use the same method with more columns:</p>
+<figure class="lesson-figure is-wide"><img alt="The hex number 2C4A is written under the column headings 4096, 256, 16 and 1. C is 12 and A is 10. 2 × 4096 = 8192, 12 × 256 = 3072, 4 × 16 = 64 and 10 × 1 = 10. Adding them gives 11338." loading="lazy" src="{{root}}images/lessons/hex-to-denary-example.svg"/><figcaption>Multiply each digit by its place value, then add: 2C4A is 11338 in denary.</figcaption></figure>
+<aside class="callout callout-blue"><p>Another way is to change the hex into binary first, then change the binary into denary as you did in the last lesson. For example, 4C = 0100 1100 = 64 + 8 + 4 = 76.</p></aside>
+<!-- activity:a4 -->
+<section class="activity" data-activity aria-labelledby="a4-title">
+<h3 class="activity-title" id="a4-title">Activity 4: Hexadecimal into denary</h3>
+<p class="activity-intro">Convert each hexadecimal number into denary. Type the denary number in the box.</p>
+<form class="activity-form" novalidate>
+<ol class="activity-list">
+<li class="activity-q" data-kind="number" data-answer="42" data-explain="(2 × 16) + (10 × 1) = 42."><label class="activity-ask" for="a4-q1">Hex: <code>2A</code></label><input class="activity-input" id="a4-q1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="126" data-explain="(7 × 16) + (14 × 1) = 126."><label class="activity-ask" for="a4-q2">Hex: <code>7E</code></label><input class="activity-input" id="a4-q2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="195" data-explain="(12 × 16) + (3 × 1) = 195."><label class="activity-ask" for="a4-q3">Hex: <code>C3</code></label><input class="activity-input" id="a4-q3" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="240" data-explain="(15 × 16) + (0 × 1) = 240."><label class="activity-ask" for="a4-q4">Hex: <code>F0</code></label><input class="activity-input" id="a4-q4" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="945" data-explain="(3 × 256) + (11 × 16) + (1 × 1) = 945."><label class="activity-ask" for="a4-q5">Hex: <code>3B1</code></label><input class="activity-input" id="a4-q5" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="1250" data-explain="(4 × 256) + (14 × 16) + (2 × 1) = 1250."><label class="activity-ask" for="a4-q6">Hex: <code>4E2</code></label><input class="activity-input" id="a4-q6" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="3333" data-explain="(13 × 256) + (0 × 16) + (5 × 1) = 3333."><label class="activity-ask" for="a4-q7">Hex: <code>D05</code></label><input class="activity-input" id="a4-q7" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="number" data-answer="12042" data-explain="(2 × 4096) + (15 × 256) + (0 × 16) + (10 × 1) = 12042."><label class="activity-ask" for="a4-q8">Hex: <code>2F0A</code></label><input class="activity-input" id="a4-q8" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+</ol>
+<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p><button type="submit" class="quiz-button activity-check">Check answers</button></div>
+<div class="activity-result" tabindex="-1" hidden><p class="activity-score"></p><div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" style="width:0%"></div></div><p class="activity-message"></p><p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>
+</form>
+</section>
+<!-- /activity:a4 -->
+<h2>Converting Denary into Hexadecimal</h2>
+<p>There are two ways to change a denary number into hex. Both give the same answer, so use the one you find easier.</p>
+<h3 class="section-divider">Method 1: Divide by 16</h3>
+<ol>
+<li>Divide the denary number by 16. Write down the answer and the remainder (0 to 15).</li>
+<li>Divide the answer by 16 again, and write down the new remainder.</li>
+<li>Keep going until the answer is 0.</li>
+<li>Change any remainder from 10 to 15 into its letter (A to F).</li>
+<li>Read the remainders from the <strong>bottom to the top</strong>. This is the hex number.</li>
+</ol>
+<figure class="lesson-figure is-wide"><img alt="3000 ÷ 16 = 187 remainder 8. 187 ÷ 16 = 11 remainder 11, which is B. 11 ÷ 16 = 0 remainder 11, which is B. Reading the remainders from the bottom to the top gives the hex number BB8." loading="lazy" src="{{root}}images/lessons/denary-to-hex-division.svg"/><figcaption>Dividing 3000 by 16 gives the remainders 8, B and B, so 3000 is BB8 in hex.</figcaption></figure>
+<aside class="callout callout-blue"><p>For a number up to 255, you only need one division. The answer is the first hex digit and the remainder is the second. For example, 93 ÷ 16 = 5 remainder 13 (D), so 93 is 5D.</p></aside>
+<h3 class="section-divider">Method 2: Go through binary</h3>
+<ol>
+<li>Change the denary number into binary (see the last lesson).</li>
+<li>Split the binary into groups of 4 bits, starting from the right.</li>
+<li>Change each group into its hex digit.</li>
+</ol>
+<p><strong>For example:</strong> convert 173 into hex.</p>
+<ul>
+<li>173 = 128 + 32 + 8 + 4 + 1, so in binary it is 1010 1101.</li>
+<li>1010 = A and 1101 = D.</li>
+<li>So 173 in denary is AD in hex.</li>
+</ul>
+<aside class="callout callout-blue"><p>Check your answer by converting it back into denary. AD = (10 × 16) + 13 = 160 + 13 = 173. It matches, so the answer is correct.</p></aside>
+<!-- activity:a5 -->
+<section class="activity" data-activity aria-labelledby="a5-title">
+<h3 class="activity-title" id="a5-title">Activity 5: Denary into hexadecimal</h3>
+<p class="activity-intro">Convert each denary number into hexadecimal. Use either method.</p>
+<form class="activity-form" novalidate>
+<ol class="activity-list">
+<li class="activity-q" data-kind="text" data-answer="4B|04B|004B" data-show="4B" data-explain="75 ÷ 16 = 4 remainder 11 (B); 4 ÷ 16 = 0 remainder 4. Read the remainders from the bottom to the top: 4B."><label class="activity-ask" for="a5-q1">Denary: <code>75</code></label><input class="activity-input" id="a5-q1" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="C8|0C8|00C8" data-show="C8" data-explain="200 ÷ 16 = 12 remainder 8; 12 ÷ 16 = 0 remainder 12 (C). Read the remainders from the bottom to the top: C8."><label class="activity-ask" for="a5-q2">Denary: <code>200</code></label><input class="activity-input" id="a5-q2" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="1F|01F|001F" data-show="1F" data-explain="31 ÷ 16 = 1 remainder 15 (F); 1 ÷ 16 = 0 remainder 1. Read the remainders from the bottom to the top: 1F."><label class="activity-ask" for="a5-q3">Denary: <code>31</code></label><input class="activity-input" id="a5-q3" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="FA|0FA|00FA" data-show="FA" data-explain="250 ÷ 16 = 15 remainder 10 (A); 15 ÷ 16 = 0 remainder 15 (F). Read the remainders from the bottom to the top: FA."><label class="activity-ask" for="a5-q4">Denary: <code>250</code></label><input class="activity-input" id="a5-q4" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="2BC|02BC|002BC" data-show="2BC" data-explain="700 ÷ 16 = 43 remainder 12 (C); 43 ÷ 16 = 2 remainder 11 (B); 2 ÷ 16 = 0 remainder 2. Read the remainders from the bottom to the top: 2BC."><label class="activity-ask" for="a5-q5">Denary: <code>700</code></label><input class="activity-input" id="a5-q5" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="5DC|05DC|005DC" data-show="5DC" data-explain="1500 ÷ 16 = 93 remainder 12 (C); 93 ÷ 16 = 5 remainder 13 (D); 5 ÷ 16 = 0 remainder 5. Read the remainders from the bottom to the top: 5DC."><label class="activity-ask" for="a5-q6">Denary: <code>1500</code></label><input class="activity-input" id="a5-q6" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="1004" data-show="1004" data-explain="4100 ÷ 16 = 256 remainder 4; 256 ÷ 16 = 16 remainder 0; 16 ÷ 16 = 1 remainder 0; 1 ÷ 16 = 0 remainder 1. Read the remainders from the bottom to the top: 1004."><label class="activity-ask" for="a5-q7">Denary: <code>4100</code></label><input class="activity-input" id="a5-q7" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="text" data-answer="270F" data-show="270F" data-explain="9999 ÷ 16 = 624 remainder 15 (F); 624 ÷ 16 = 39 remainder 0; 39 ÷ 16 = 2 remainder 7; 2 ÷ 16 = 0 remainder 2. Read the remainders from the bottom to the top: 270F."><label class="activity-ask" for="a5-q8">Denary: <code>9999</code></label><input class="activity-input" id="a5-q8" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
+</ol>
+<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p><button type="submit" class="quiz-button activity-check">Check answers</button></div>
+<div class="activity-result" tabindex="-1" hidden><p class="activity-score"></p><div class="progress" role="progressbar" aria-label="Activity score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" style="width:0%"></div></div><p class="activity-message"></p><p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>
+</form>
+</section>
+<!-- /activity:a5 -->
