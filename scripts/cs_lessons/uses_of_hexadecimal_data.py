@@ -53,7 +53,7 @@ WHY = {
          "answer": "8", "explain": "One hex digit stands for 4 bits, so 32 ÷ 4 = 8 hex digits."},
         {"kind": "choice", "yesno": True, "ask": "Writing data in hexadecimal changes how it is stored in the computer's memory.",
          "answer": "no", "show": "No",
-         "explain": "The data is always stored as binary. Hex is only a shorter way of showing it on a screen or on paper."},
+         "explain": "The data is always stored as binary. Hex only changes how the value is shown to people."},
         {"kind": "choice", "ask": "Why is hexadecimal better than denary for showing binary data?",
          "options": [("a", "Denary numbers cannot be stored by a computer"),
                      ("b", "Denary needs more digits than binary"),
