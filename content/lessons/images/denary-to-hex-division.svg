@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 198" role="img" aria-labelledby="t d">
+<title id="t">Converting denary 3000 into hexadecimal by dividing by 16</title>
+<desc id="d">3000 ÷ 16 = 187 remainder 8. 187 ÷ 16 = 11 remainder 11, which is B. 11 ÷ 16 = 0 remainder 11, which is B. Reading the remainders from the bottom to the top gives the hex number BB8.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="198" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold" fill="#1f2937">Divide 3000 by 16 again and again</text>
+<text x="30" y="66" font-size="18" fill="#1f2937">3000 ÷ 16 = 187</text>
+<text x="250" y="66" font-size="18" fill="#1f2937">remainder 8</text>
+<rect x="400" y="43" width="40" height="32" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="420" y="66" text-anchor="middle" font-size="20" font-weight="bold" fill="#15803d">8</text>
+<text x="30" y="110" font-size="18" fill="#1f2937">187 ÷ 16 = 11</text>
+<text x="250" y="110" font-size="18" fill="#1f2937">remainder 11</text>
+<rect x="400" y="87" width="40" height="32" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="420" y="110" text-anchor="middle" font-size="20" font-weight="bold" fill="#15803d">B</text>
+<text x="30" y="154" font-size="18" fill="#1f2937">11 ÷ 16 = 0</text>
+<text x="250" y="154" font-size="18" fill="#1f2937">remainder 11</text>
+<rect x="400" y="131" width="40" height="32" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="420" y="154" text-anchor="middle" font-size="20" font-weight="bold" fill="#15803d">B</text>
+<defs><marker id="u" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+<line x1="470" y1="150" x2="470" y2="50" stroke="#1d4ed8" stroke-width="4" marker-end="url(#u)"/>
+<text x="492" y="62" font-size="15" fill="#1f2937">Change each remainder</text>
+<text x="492" y="82" font-size="15" fill="#1f2937">into a hex digit, then</text>
+<text x="492" y="102" font-size="15" fill="#1f2937">read from the bottom</text>
+<text x="492" y="122" font-size="15" fill="#1f2937">to the top:</text>
+<text x="492" y="164" font-size="30" font-weight="bold" fill="#1d4ed8">BB8</text>
+</svg>

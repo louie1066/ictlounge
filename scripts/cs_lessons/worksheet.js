@@ -15,8 +15,8 @@ const bold = t => new d.TextRun({ text: t, bold: true });
 const mono = t => new d.TextRun({ text: t, font: "Consolas", bold: true });
 const line = () => p("Answer: ______________________________________________", { spacing: { before: 120, after: 160 } });
 
-function grid(bits) {
-  const heads = Array.from({ length: bits }, (_, i) => String(2 ** (bits - 1 - i)));
+function grid(bits, base = 2) {
+  const heads = Array.from({ length: bits }, (_, i) => String(base ** (bits - 1 - i)));
   const cw = Math.floor(W / bits), widths = heads.map(() => cw), tw = cw * bits;
   const cell = (t, shade) => new d.TableCell({ borders, width: { size: cw, type: d.WidthType.DXA },
     shading: shade ? { fill: "DBEAFE", type: d.ShadingType.CLEAR } : undefined,
@@ -51,7 +51,7 @@ function build(key) {
         });
       } else if (!key) {
         if (it.kind === "binary") { kids.push(grid(it.bits)); kids.push(line()); }
-        else if (it.kind === "number" && it.code) { kids.push(grid(it.code.replace(/\s/g, "").length)); kids.push(line()); }
+        else if (it.kind === "number" && it.code) { const c = it.code.replace(/\s/g, ""); kids.push(grid(c.length, /^[01]+$/.test(c) ? 2 : 16)); kids.push(line()); }
         else kids.push(line());
       }
       if (key) {
