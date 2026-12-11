@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">The parts of a MAC address</title>
+<desc id="d">The made-up MAC address 3A-7C-11-0B-E4-95 is split into two halves. The first half, 3A-7C-11, is the manufacturer code, which shows the company that made the network card. The second half, 0B-E4-95, is the serial code, which is different on every card. 12 hex digits × 4 bits = 48 bits.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="200" y="32" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2937">The parts of a MAC address</text>
+<text x="200" y="84" text-anchor="middle" font-size="28" font-weight="bold" font-family="Consolas,monospace"><tspan fill="#1d4ed8">3A-7C-11</tspan><tspan fill="#4b5563">-</tspan><tspan fill="#15803d">0B-E4-95</tspan></text>
+<path d="M52 96 V106 H190 V96 M121 106 V122" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="47" y="124" width="148" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="121" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#1d4ed8">Manufacturer</text>
+<text x="121" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#1d4ed8">code</text>
+<text x="121" y="200" text-anchor="middle" font-size="17" fill="#1f2937">the company</text>
+<text x="121" y="222" text-anchor="middle" font-size="17" fill="#1f2937">that made it</text>
+<path d="M210 96 V106 H348 V96 M279 106 V122" fill="none" stroke="#15803d" stroke-width="2.5"/>
+<rect x="205" y="124" width="148" height="110" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="279" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#15803d">Serial code</text>
+<text x="279" y="186" text-anchor="middle" font-size="17" fill="#1f2937">different on</text>
+<text x="279" y="208" text-anchor="middle" font-size="17" fill="#1f2937">every card</text>
+<text x="200" y="274" text-anchor="middle" font-size="18" fill="#1f2937">12 hex digits × 4 bits = 48 bits</text>
+</svg>

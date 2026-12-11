@@ -170,4 +170,10 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-activity]"), setUp);
+
+  // Activities in a drop-down (.activity-drop) start open, so they work without JavaScript.
+  // On phones (under 768px) they are closed when the page loads, to save screen space.
+  if (window.matchMedia("(max-width: 767px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll(".activity-drop"), function (d) { d.open = false; });
+  }
 })();
