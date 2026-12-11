@@ -1,5 +1,8 @@
 """Questions for the Binary and Denary lesson. One source for the web activities, the worksheet and the answer key."""
 
+# Activities on this page sit in a drop-down (open on tablet and desktop, closed on phones).
+COLLAPSE = True
+
 HEADS8 = [128, 64, 32, 16, 8, 4, 2, 1]
 
 
