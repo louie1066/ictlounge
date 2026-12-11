@@ -4274,7 +4274,9 @@ html.js .carousel-btn { display: flex; }
 .quiz-button[hidden] { display: none; }
 .quiz-result:focus { outline: none; }
 /* Test pages: one white card. The parts (how the test works, the questions, the result) are split by dividing lines. */
+.quiz-page { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }   /* divider under the view count in the header card */
 .quiz-page > * + * { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 24px; }
+.quiz-page h2 { border-top: 0; padding-top: 0; margin-top: 0; }   /* headings in the test card have no line of their own */
 .quiz-score { font-size: 1.2rem; margin-bottom: 4px; }
 .quiz-noscript { font-weight: 700; }
 

@@ -1303,7 +1303,7 @@ def test_body(test):
               '<button type="button" class="quiz-button quiz-pick" data-set="1" aria-pressed="false">Question set 2</button>'
               '</div>\n') if len(sets) > 1 else ""
     return (
-        '<section class="lesson-card quiz-page">\n'
+        '<div class="quiz-page">\n'
         '<div class="quiz-intro">\n<h2>How the test works</h2>\n'
         f'<p>There are {total} questions, taken from the lessons in this unit. Most have four possible answers and '
         'some are True or False. Only one answer is correct for each question.</p>\n'
@@ -1323,7 +1323,7 @@ def test_body(test):
         '<p class="quiz-message"></p>\n<p class="quiz-review"><a href="#quiz" class="quiz-review-link">Review</a> your first wrong answer, or scroll up to see the correct answer and the lesson to revise for each question.</p>\n'
         f'<div class="quiz-buttons"><button type="button" class="quiz-button quiz-retry">Try the test again</button>{new_link}</div>\n'
         '</div>\n'
-        '</section>\n'
+        '</div>\n'
         f'<script type="application/json" id="quiz-key">"{data}"</script>'
     )
 
@@ -2103,6 +2103,8 @@ def lesson_content(lesson, lessons, preview=False):
             first = first[:lead.start()]
         objectives = f'<div class="lesson-objectives">\n{first.strip()}\n</div>\n'
     body = test_body(lesson) if lesson.get("is_test") else wrap_cards("".join(parts))
+    head_body = body if lesson.get("is_test") else ""   # test: inside the header card
+    tail_body = "" if lesson.get("is_test") else body   # lesson: its own cards after the header
     unit_items = []
     place_no = 0
     for item in lessons:
@@ -2156,8 +2158,9 @@ def lesson_content(lesson, lessons, preview=False):
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
         '<p class="view-count" data-view-count hidden></p>\n'
-        f'{keywords}\n{objectives}</section>\n'
-        f'{body}\n'
+        # A test's questions sit inside the header card, so the page is one white card. Lessons keep their body in their own cards.
+        f'{keywords}\n{objectives}{head_body}</section>\n'
+        f'{tail_body}\n'
         # End of the topic, the pager and a breadcrumb sit in one card on desktop (the breadcrumb copy is for desktop only).
         '<section class="lesson-card lesson-foot">\n'
         f'{lesson_end(lesson, lessons, preview)}\n{lesson_pager(lesson, lessons, preview)}\n'
