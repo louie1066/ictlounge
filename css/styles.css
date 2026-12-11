@@ -4272,6 +4272,8 @@ html.js .carousel-btn { display: flex; }
 .quiz-button:hover, .quiz-button:focus-visible { background: #dcfce7; border-color: #16a34a; }
 .quiz-button:focus-visible { outline: 3px solid #16a34a; outline-offset: 2px; }
 .quiz-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+/* After marking: a dividing line under the result buttons, the same line used above Submit (.quiz-actions). */
+.quiz-result .quiz-buttons { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
 /* Phones: a smaller gap only. Every test button (top and bottom) keeps the same size as the question set buttons. */
 @media (max-width: 767.98px) {
   .quiz-buttons { gap: 8px; }
