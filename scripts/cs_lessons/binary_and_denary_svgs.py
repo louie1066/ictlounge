@@ -93,3 +93,17 @@ b.append(f'<text x="340" y="214" text-anchor="middle" font-size="15" fill="{DARK
 open(f"{out}/binary-columns-doubling.svg", "w").write(svg(680, 230, "Binary column values doubling",
     "Eight binary columns with the values 128, 64, 32, 16, 8, 4, 2 and 1, written as the powers 2 to the 7 down to 2 to the 0. "
     "Arrows labelled times 2 show that each column is double the column on its right.", "\n".join(b) + "\n"))
+
+# 5. One bit: a single switch that is off (0) or on (1)
+b = [f'<text x="340" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="{DARK}">One bit is one switch: it is either off or on</text>']
+for cx, on in ((170, False), (510, True)):
+    if on:
+        b.append(f'<circle cx="{cx}" cy="100" r="52" fill="{YEL}" opacity="0.35"/>')
+    b.append(f'<circle cx="{cx}" cy="100" r="38" fill="{YEL if on else "#e5e7eb"}" stroke="{DARK}" stroke-width="2.5"/>')
+    b.append(f'<rect x="{cx-17}" y="134" width="34" height="22" rx="4" fill="{GREY}" stroke="{DARK}" stroke-width="2.5"/>')
+    b.append(f'<text x="{cx}" y="186" text-anchor="middle" font-size="18" fill="{DARK}">{"ON" if on else "OFF"}</text>')
+    b.append(f'<text x="{cx}" y="236" text-anchor="middle" font-size="48" font-weight="bold" fill="{BLUE if on else DARK}">{1 if on else 0}</text>')
+b.append(f'<text x="340" y="112" text-anchor="middle" font-size="15" fill="{DARK}">stored as</text>')
+b.append(f'<text x="340" y="268" text-anchor="middle" font-size="15" fill="{DARK}">1 bit can only ever be a 0 or a 1</text>')
+open(f"{out}/binary-one-bit.svg", "w").write(svg(680, 285, "One bit: a switch that is off or on",
+    "Two light bulbs side by side. The bulb that is off is stored as the bit 0. The bulb that is on is stored as the bit 1. A single bit can only be 0 or 1.", "\n".join(b) + "\n"))
