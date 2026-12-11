@@ -4342,7 +4342,8 @@ html.js .carousel-btn { display: flex; }
 .lesson .lesson-card ol.activity-list { list-style: none; margin: 0; padding: 0; counter-reset: act; }
 .activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 16px 0; scroll-margin-top: 140px; }
 .activity-q:first-child { border-top: 0; }
-.activity-q.is-unanswered { background: var(--panel-yellow-bg); padding: 16px 12px; }
+/* Yellow box for an unanswered question: it grows 12px into the margin on each side, so the text does not move. */
+.activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 16px 12px; }
 .activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 10px; }
 .activity-ask::before { content: counter(act, lower-alpha) ") "; color: var(--text-muted); }
 .activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
@@ -4360,7 +4361,7 @@ html.js .carousel-btn { display: flex; }
 .activity-actions { margin-top: 8px; padding-top: 18px; display: grid; gap: 12px; justify-items: start; border-top: 1px solid var(--border); }
 .activity-status { margin: 0; font-weight: 700; }
 .activity-status:empty { display: none; }
-.activity-result { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
+.activity-result { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; scroll-margin-top: 140px; }
 .activity-result:focus { outline: none; }
 .activity-score { font-size: 1.15rem; margin-bottom: 4px; }
 .activity .quiz-button[hidden] { display: none; }

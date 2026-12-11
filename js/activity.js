@@ -145,9 +145,24 @@
       status.textContent = "";
       submit.hidden = true;
       result.hidden = false;
-      result.scrollIntoView({ behavior: motion, block: "center" });
+      // Go to the score card. A perfect score needs no review link; otherwise the link jumps to the first wrong answer.
+      var review = result.querySelector(".activity-review");
+      if (review) review.hidden = score === total;
+      var reviewLink = result.querySelector(".activity-review-link");
+      if (reviewLink) reviewLink.hidden = !items.some(function (q) { return q.classList.contains("is-wrong"); });
+      result.scrollIntoView({ behavior: motion, block: "start" });
       result.focus({ preventScroll: true });
     }
+
+    var reviewLink = result.querySelector(".activity-review-link");
+    if (reviewLink) reviewLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      var firstWrong = items.filter(function (q) { return q.classList.contains("is-wrong"); })[0];
+      if (!firstWrong) return;
+      firstWrong.setAttribute("tabindex", "-1");
+      firstWrong.scrollIntoView({ behavior: motion, block: "start" });
+      firstWrong.focus({ preventScroll: true });
+    });
 
     result.querySelector(".activity-retry").addEventListener("click", function () {
       form.reset();
@@ -162,6 +177,7 @@
       });
       submit.hidden = false;
       result.hidden = true;
+      var rv = result.querySelector(".activity-review"); if (rv) rv.hidden = true;
       status.textContent = "";
       section.scrollIntoView({ behavior: motion, block: "start" });
       var first = items[0].querySelector("input");
