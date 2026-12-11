@@ -4,16 +4,14 @@
     {
       "heading": "Introduction to Computer Networks",
       "points": [
-        "<strong>Computer network</strong>: two or more computers linked together in order to share data and resources",
-        "<strong>Network size</strong>: networks vary in size. Home and school networks may consist of only a few linked computers, while huge networks such as the internet can consist of billions",
-        "<strong>Stand-alone computer</strong>: a computer that is not connected to a network",
-        "<strong>Smallest possible network</strong>: two smartphones connected via Bluetooth",
-        "<strong>What networks enable users to do</strong>: share files and data, send emails to each other, share resources such as printers or scanners, and share the same internet connection",
-        "<strong>Connecting networked computers</strong>: cables (if the computers are in the same room or building), Wi-Fi signals, or telephone lines and satellites for long-range connections",
-        "<strong>Advantages of a local area network</strong>: resources such as printers, scanners and the internet can be shared; files and data can be shared; it is easy to communicate with people on the network; data can be accessed from any computer; data can be backed up to a separate computer for security; the network administrator can control the network (change passwords, monitor internet usage, roll out updates)",
-        "<strong>Disadvantages of a local area network</strong>: if part of the network fails (for example a severed network cable), the whole network can break down; viruses can spread across the network very easily and quickly; if one computer is hacked, all other computers are prone to attack; networks with too few printers can see printing queues develop",
-        "<strong>Advantages of networks connected across the internet</strong>: users can access a huge amount of information and files; easy to communicate with people around the world; access to large amounts of media and entertainment; use of online services such as shopping and banking",
-        "<strong>Disadvantages of networks connected across the internet</strong>: users are very prone to virus and spyware infection from other internet users; users are open to phishing and other scams that target personal details such as bank numbers; users can be exposed to undesirable material"
+        "<strong>Computer network</strong>: two or more computers linked together to share data and resources; a stand-alone computer is not connected to a network",
+        "<strong>Network size</strong>: home and school networks may have a few computers, while the internet has billions; the smallest possible network is two smartphones connected by Bluetooth",
+        "<strong>What networks allow</strong>: sharing files and data, emailing each other, sharing resources such as printers and scanners, and sharing one internet connection",
+        "<strong>Connecting networked computers</strong>: cables (in the same room or building), Wi-Fi signals, or telephone lines and satellites for long-range connections",
+        "<strong>Advantages of a local area network</strong>:<ul><li><strong>Sharing</strong>: printers, scanners, the internet, files and data can all be shared; data can be accessed from any computer</li><li><strong>Communication and control</strong>: easy communication; data can be backed up to a separate computer; the administrator can change passwords, monitor internet use and roll out updates</li></ul>",
+        "<strong>Disadvantages of a local area network</strong>:<ul><li><strong>Reliability</strong>: if part of the network fails, such as a severed cable, the whole network can break down</li><li><strong>Security</strong>: viruses spread quickly across the network, and if one computer is hacked, all others are at risk</li><li><strong>Capacity</strong>: too few printers can cause printing queues</li></ul>",
+        "<strong>Advantages of networks across the internet</strong>:<ul><li><strong>Access</strong>: a huge amount of information and files, and media and entertainment; easy worldwide communication; online shopping and banking</li></ul>",
+        "<strong>Disadvantages of networks across the internet</strong>:<ul><li><strong>Threats</strong>: virus and spyware infection from other users; phishing and scams targeting personal details such as bank numbers</li><li><strong>Content</strong>: exposure to undesirable material</li></ul>"
       ]
     },
     {
@@ -21,357 +19,561 @@
       "points": [
         "<strong>Definition</strong>: two or more computer devices joined together so they can share resources",
         "<strong>Three main types</strong>: LAN (Local Area Network), WLAN (Wireless Local Area Network) and WAN (Wide Area Network, such as the internet)",
-        "<strong>Local area network (LAN)</strong>: usually located in a single room or small building, and confined to a small area. It is private and can only be accessed by people in the room or building. A school network is an example, used only by students who attend the school",
-        "<strong>LAN connections</strong>: computers and devices on a LAN are connected using ethernet cables",
-        "<strong>Advantages of wired LANs</strong>: saves money because each computer can share resources such as printers; files and data can be shared easily; harder to hack than a WLAN because it cannot be done remotely; files and data can be accessed from any computer; data such as emails can be sent around very fast; a network manager can monitor the network easily, including network health and what people are doing",
-        "<strong>Disadvantages of wired LANs</strong>: viruses can spread around very quickly; physical cables can be tripped over; security can be an issue, as one hacked computer can allow access to the others; the network can become unusable if the main server computer breaks down; slower internet because many computers use the same connection; high initial cost of expensive servers and cabling",
-        "<strong>Wireless local area network (WLAN)</strong>: similar to a LAN but connects computers wirelessly instead of using cables, using Wi-Fi technology",
-        "<strong>WLAN equipment</strong>: routers send and receive data around the network. Devices send and receive data using Wireless Network Interface Cards (WNIC). Most modern laptops, tablets and mobile phones have a built-in Wi-Fi WNIC",
-        "<strong>WLAN range</strong>: a typical router can send and receive data to and from computers indoors within a distance of 45 metres, or 90 metres outdoors, on 2.4 GHz; shorter on 5 GHz",
-        "<strong>Home networks</strong>: most home networks are WLANs. They use a router to allow several computers or devices to use the same internet connection",
-        "<strong>Advantages of WLANs</strong>: physically safer than a LAN because there are no cables to trip over; cheaper to set up because there are no expensive cables to buy; easier to add more computers as long as they have Wi-Fi; devices such as printers and scanners can be connected easily; computers and devices can be used anywhere in the building within range of the Wi-Fi signal",
-        "<strong>Disadvantages of WLANs</strong>: some areas of the building may not pick up the wireless signal; security can be an issue as anyone with a wireless-enabled device can try to access the network; signals can be unreliable because of interference from other electronic devices; data transfer is slower than on a wired LAN; not suitable for a large building because the signal range is limited",
-        "<strong>Wide area network (WAN)</strong>: lots of networks and computers connected together over a large geographical area. WANs are created by connecting lots of LANs and individual computers",
-        "<strong>The internet as a WAN</strong>: the internet is the world's largest WAN, billions of computers all over the world connected so they can share data. It is commonly known as 'the network of networks'",
-        "<strong>Connecting to a WAN</strong>: every time you switch on your Wi-Fi or access mobile data, you connect your device to a WAN. Computers can connect to a WAN using telephone lines, fibre-optic cables and satellites. A router or modem is needed to send and receive data to and from other computers on the WAN",
-        "<strong>Advantages of WANs</strong>: computers can be connected over large areas, even globally; files and data can be shared over a large area; people can communicate very quickly over large areas; e-commerce (shopping) websites can be set up and accessed by people from all over the world",
-        "<strong>Disadvantages of WANs</strong>: security can be an issue, as anyone with access to the internet can potentially access any of the computers on the network; it is very easy to accidentally download viruses; data is transferred much more slowly than across a LAN; monitoring a WAN is difficult because of the number of computers connected, so inappropriate content may be uploaded",
-        "<strong>Comparison of LAN, WLAN and WAN</strong>: LANs and WLANs create a network over a small area and link a limited number of computers in a single room or building. A WAN creates a network over a wide geographical area, covering cities, countries or the globe, and links billions of computers in many buildings, cities and countries",
-        "<strong>Hardware comparison</strong>: LANs use cables and WLANs use wireless radio signals. WANs use more sophisticated telecommunication hardware such as satellite links or expensive cabling. LANs and WLANs are less expensive to build because they use cheaper hardware such as network interface cards and cable"
+        "<strong>Local area network (LAN)</strong>: a private network confined to a single room or small building, accessible only to people there, such as a school network used only by its students; computers are connected with ethernet cables<ul><li><strong>Advantages</strong>: saves money as computers share resources such as printers; files and data are shared easily; harder to hack than a WLAN, as it cannot be attacked remotely; fast email; easy monitoring by a network manager</li><li><strong>Disadvantages</strong>: viruses spread quickly; cables can be tripped over; one hacked computer can expose others; the network stops if the main server fails; slower internet as many computers share one connection; high initial cost of servers and cabling</li></ul>",
+        "<strong>Wireless local area network (WLAN)</strong>: like a LAN, but connects computers wirelessly using Wi-Fi technology<ul><li><strong>Equipment</strong>: routers send and receive data around the network; devices use Wireless Network Interface Cards (WNIC), and most modern laptops, tablets and phones have one built in</li><li><strong>Range</strong>: a typical router sends and receives data indoors within a distance of 45 metres, or 90 metres outdoors, on 2.4 GHz; shorter on 5 GHz</li><li><strong>Home networks</strong>: most are WLANs; a router lets several devices share one internet connection</li><li><strong>Advantages</strong>: safer than a LAN, with no cables to trip over; cheaper to set up; easy to add computers that have Wi-Fi; printers and scanners connect easily; devices can be used anywhere within range</li><li><strong>Disadvantages</strong>: some areas may not get the signal; anyone with a wireless device can try to access the network; interference from other electronic devices; slower than a wired LAN; unsuitable for large buildings</li></ul>",
+        "<strong>Wide area network (WAN)</strong>: many networks and computers connected over a large geographical area, created by connecting LANs and individual computers; the internet is the world's largest WAN, sometimes called 'the network of networks'<ul><li><strong>Connecting</strong>: switching on Wi-Fi or using mobile data connects you to a WAN; computers connect through telephone lines, fibre-optic cables and satellites; a router or modem is needed</li><li><strong>Advantages</strong>: connects computers over large areas, even globally; shares files over large areas; fast communication; e-commerce sites reachable worldwide</li><li><strong>Disadvantages</strong>: security risks, as anyone with internet access can potentially reach the computers on it; easy to download viruses by accident; much slower than a LAN; hard to monitor, so inappropriate content may be uploaded</li></ul>",
+        "<strong>Comparing LAN, WLAN and WAN</strong>:<ul><li><strong>Area</strong>: LANs and WLANs cover a single room or building; a WAN covers cities, countries or the globe</li><li><strong>Hardware</strong>: LANs use cables and WLANs use radio signals; WANs use more sophisticated hardware such as satellite links or expensive cabling; LANs and WLANs are cheaper to build</li></ul>"
       ]
     },
     {
       "heading": "Network Environments",
       "points": [
-        "<strong>Three network environments</strong>: the internet, intranets and extranets",
-        "<strong>Internet</strong>: a global network of connected computer devices. The name stands for INTERnational NETwork. It is the world's largest WAN, with many billions of devices connected, including PCs, laptops, mobile phones and other digital devices",
-        "<strong>Uses of the internet</strong>: browsing web pages using the World Wide Web (www); communication, including sending and receiving emails, sharing files and information, video conferencing and voice calls (such as Zoom, Skype or FaceTime); streaming music and video; online banking; e-commerce (buying and selling goods online); advertising; blogging; social media; playing multi-player online games",
-        "<strong>Reach of the internet</strong>: because so many computers are connected, it is the largest source of shared information in the world. It allows these things across vast distances, for example an email can be sent to someone in a different country in a matter of seconds",
-        "<strong>Connecting to the internet</strong>: you need a computer or device, a router or modem (to send digital data over the telephone network) and an Internet Service Provider (ISP). Mobile phones or tablets do not necessarily need a router, as they can use a paid data plan",
-        "<strong>Internet Service Provider (ISP)</strong>: a company that provides users with access to the internet, usually for a monthly or annual fee. Once the fee is paid, the ISP gives a username and password to connect to the internet. Examples in Macau include CTM and China Telecom",
-        "<strong>Advantages of the internet</strong>: huge amounts of information can be accessed from any location with an internet connection; global communication through email and instant messaging; VoIP (Voice over Internet Protocol) allows international phone calls to be made much more cheaply than regular phone services; people with disabilities can live more independently by buying goods and services online without leaving home",
-        "<strong>Disadvantages of the internet</strong>: misinformation can spread around the world very quickly; cyber-crime such as fraud and hacking is very common; gambling addiction, as people can become addicted to online casinos, horse racing and other betting sites; malware such as viruses and spyware can spread very quickly, infecting many computers and putting data at risk; crimes against children can take place online because offenders have a degree of anonymity; users and their children can be exposed to undesirable material",
-        "<strong>Intranet</strong>: a private network. The name stands for INTernal Restricted Access NETwork. It works in a similar way to the internet but only exists within the building or premises of an organisation, such as a school. Users need a login ID and password, and people without a login cannot connect",
-        "<strong>Uses of an intranet</strong>: viewing web pages, sending emails around the employees of a company, and sharing company or organisation files and information",
-        "<strong>School intranets</strong>: schools use intranets to provide learning resources, course information, homework schedules and school news announcements. Only students in the school that owns the intranet can access this information",
-        "<strong>Connecting to an intranet</strong>: users must enter a valid username and password, and normally have to be physically within the building. Login IDs can restrict access to parts of the intranet, for example students can see course information and homework schedules only, while teachers can see everything",
-        "<strong>Advantages of an intranet</strong>: more secure, because a login ID and password are required; sensitive data can be restricted to the relevant people (for example, school finances only for relevant admin staff); only information relevant to the organisation can be accessed, which prevents access to inappropriate websites and reduces time-wasting",
-        "<strong>Disadvantages of an intranet</strong>: if someone hacks into the system, they have easy access to all company data because it is all stored in one location; it can cost a lot of time and money to set up; intranets can be complex and difficult to learn",
-        "<strong>Extranet</strong>: a private network that allows access to company employees and some relevant people external to the company. It is similar to an intranet because both are private networks, and falls somewhere in between the internet and an intranet. For example, a clothes company may grant limited access to customers, suppliers and vendors",
-        "<strong>Advantages of an extranet</strong>: processes can be automated, for example systems can communicate with suppliers and automatically place orders when stocks fall too low; company information can be shared easily with other people or organisations it deals with; customer service is improved because customers can access delivery schedules or changes to products",
-        "<strong>Disadvantages of an extranet</strong>: expensive to create in terms of hardware, software and training costs; giving access to company systems to people external to the organisation can increase the risk of data breaches",
-        "<strong>Owner and users</strong>: the internet is not owned by anyone and can be used by anyone with an internet connection. An intranet and an extranet are owned by an organisation. An intranet can only be used by its authorised people, while an extranet can be used by authorised people and some relevant external people",
-        "<strong>Size and information</strong>: the internet is a public network with many users and provides almost unlimited information. An intranet and an extranet are private networks with a limited number of users, and only provide company-related information",
-        "<strong>Security</strong>: the internet has potential exposure to malware, fraudsters and other online threats. An intranet is secured against online threats. An extranet is secured against online threats but has additional risks from non-company employees having access"
+        "<strong>Three environments</strong>: the internet, intranets and extranets",
+        "<strong>Internet</strong>: a global network of connected devices (INTERnational NETwork), the world's largest WAN, with many billions of devices<ul><li><strong>Uses</strong>: browsing the World Wide Web; email, file sharing, video conferencing and voice calls (such as Zoom, Skype or FaceTime); streaming; online banking; e-commerce; advertising; blogging; social media; online games</li><li><strong>Reach</strong>: the largest source of shared information in the world; an email can reach another country in seconds</li><li><strong>Connecting</strong>: a device, a router or modem (to send digital data over the telephone network) and an Internet Service Provider (ISP); phones and tablets can use a paid data plan instead of a router</li></ul>",
+        "<strong>Internet Service Provider (ISP)</strong>: a company giving access to the internet, usually for a monthly or annual fee; once paid, it provides a username and password; Macau examples are CTM and China Telecom",
+        "<strong>Advantages of the internet</strong>:<ul><li><strong>Access</strong>: huge amounts of information from any location with a connection; global email and instant messaging; VoIP makes international calls much cheaper; disabled people can shop and use services from home</li></ul>",
+        "<strong>Disadvantages of the internet</strong>:<ul><li><strong>Threats</strong>: misinformation spreads quickly; cyber-crime such as fraud and hacking is common; malware spreads quickly, putting data at risk; gambling addiction through online casinos, horse racing and betting sites</li><li><strong>Content</strong>: crimes against children can take place online because offenders have a degree of anonymity; users and their children can be exposed to undesirable material</li></ul>",
+        "<strong>Intranet</strong>: a private network (INTernal Restricted Access NETwork) that works like the internet but exists only within an organisation's premises, such as a school; users need a login ID and password<ul><li><strong>Uses</strong>: viewing web pages, sending emails between employees, and sharing company or organisation files and information</li><li><strong>School example</strong>: learning resources, course information, homework schedules and news; only students in that school can access it; teachers can see more than students, based on login</li><li><strong>Connecting</strong>: a valid username and password, normally from inside the building; login IDs can restrict access to parts of the intranet</li><li><strong>Advantages</strong>: more secure; sensitive data limited to relevant people, such as school finances for admin staff; only relevant information, which prevents time-wasting and access to inappropriate sites</li><li><strong>Disadvantages</strong>: a hacker who gets in can reach all company data, which is stored in one place; costly and time-consuming to set up; can be complex to learn</li></ul>",
+        "<strong>Extranet</strong>: a private network giving access to company employees and some relevant outside people; it sits between the internet and an intranet, for example a clothes company may give limited access to customers, suppliers and vendors<ul><li><strong>Advantages</strong>: automated processes, such as systems placing orders with suppliers when stock falls too low; easy sharing of company information; better customer service, for example checking delivery schedules</li><li><strong>Disadvantages</strong>: expensive in hardware, software and training; giving outsiders access increases the risk of data breaches</li></ul>",
+        "<strong>Comparing the three environments</strong>:<ul><li><strong>Owner and users</strong>: the internet is owned by no one and can be used by anyone; an intranet is owned by an organisation and used by its authorised people; an extranet is owned by an organisation and used by authorised people and some relevant outsiders</li><li><strong>Size and information</strong>: the internet is public with almost unlimited information; an intranet and extranet are private with limited users and company-related information</li><li><strong>Security</strong>: the internet is exposed to malware, fraudsters and other threats; an intranet is secured against online threats; an extranet has the same protection but additional risk from non-employees having access</li></ul>"
       ]
     },
     {
       "heading": "Network Devices",
       "points": [
         "<strong>Seven main devices</strong>: router, network interface card (NIC), network cable, hub, switch, bridge and modem",
-        "<strong>Router</strong>: enables data packets to be sent (routed) between different types of networks, for example connecting a wired LAN to a wireless LAN. Routers are also commonly used to allow multiple computers to share the same internet connection. Computers can connect to a router through cables or wirelessly",
-        "<strong>How routers work</strong>: routers are intelligent devices. They read data and decide where to send it, decide on the fastest route, and make the format of the data suitable for transmission (for example, binary into radio signals). They re-route data between networks using the best or fastest route possible, which is where the name comes from",
-        "<strong>Data packets</strong>: data travelling across a network is split into smaller packets. A packet is typically about 1500 bytes (equivalent to 1500 keyboard characters). The packets are sent across the network separately and reassembled into the original data at the destination device",
-        "<strong>Structure of a data packet</strong>: the header contains the IP address of the computer or network the data is sent to, and the payload is the actual data being sent. A router uses the IP address in the header to determine where to send the packet",
-        "<strong>IP address</strong>: every computer and device connected to the internet is assigned a unique number, called an Internet Protocol Address (IP address). An IP address can show roughly where a device is connected to the internet. Examples: Macau 202.86.188.84, United Kingdom 80.247.16.0, United States 168.99.0.0",
-        "<strong>Hops</strong>: packets can pass through many other networks' routers before they reach their destination. Each router that the data passes through is known as a hop. In the lesson example, data routed from the USA to Australia takes 3 hops and is re-routed through the UK",
-        "<strong>Public and private IP addresses</strong>: a public IP is usually assigned to the network router and is used to locate the network, and all network devices share the same public IP. A private IP uniquely identifies an individual device on the network. Examples: desktop PC 192.168.0.1, laptop 192.168.0.2, printer 192.168.0.3",
-        "<strong>Routing table</strong>: routers store IP addresses in a routing table, which maps out all the possible routes to other networks. The router uses it to determine the best and most efficient route when sending data to another network",
-        "<strong>Network interface card (NIC)</strong>: connects individual devices to a network. Modern computers usually have one built in. It has ports that network cables can be plugged into",
-        "<strong>Types of NIC</strong>: a wired card connects devices using cables; a wireless card connects devices using Wi-Fi",
-        "<strong>Network cable</strong>: plugged into a computer's wired NIC to connect it to the network, and data is sent around the network through it. Cables are faster than wireless connections, and data sent over cables is more secure because hackers cannot easily intercept it",
-        "<strong>Hub</strong>: connects network computers and devices so they can share files, data and resources. Hubs are non-intelligent and do not manage the data flowing through them. There is no attempt to locate the intended device, so the same data is sent to every device, which floods the network with unnecessary data and makes networks with hubs perform very slowly",
-        "<strong>Status of hubs</strong>: hubs are old technology and have been replaced by switches. They are not used much anymore because of their slow data transmission speed",
-        "<strong>Switch</strong>: performs a similar function to a hub and connects devices together to form a LAN. Switches are intelligent devices and transmit data around the network more efficiently",
-        "<strong>How switches manage data</strong>: each device on a LAN is uniquely identified by a Media Access Control (MAC) address, which is 12 hexadecimal digits in length. Data packets contain the MAC address of the sending device and of the receiving device. The switch checks these addresses and sends the packet only to the relevant device, which reduces unnecessary data and makes the whole network faster",
-        "<strong>MAC addresses in images</strong>: the MAC addresses shown in the lesson images have been simplified and shortened",
-        "<strong>Bridge</strong>: connects separate networks so that they act as one single network. For example, if one network uses cables and another uses wireless, they cannot communicate, but with a bridge all the devices can communicate as one LAN",
-        "<strong>Modem</strong>: stands for Modulator Demodulator. Modems are used to connect computers to the internet. Modern modems have routers built in to allow multiple devices to connect to the same internet connection. A modem without a router allows only ONE device to connect, so a separate router can be bought and connected to the modem",
-        "<strong>Why modems are needed</strong>: older internet connections are made over telephone lines, which carry analogue signals. Computer data is digital, and digital data cannot be sent over an analogue telephone line",
-        "<strong>How modems convert data</strong>: the modem converts digital computer data into an analogue signal (modulate) so it can be sent down the telephone line, and reverses the process to convert analogue signals from the telephone line into digital data (demodulate) so the computer can use it",
-        "<strong>Converters in a modem</strong>: a Digital to Analogue Converter (DAC) converts digital data from the computer into an analogue signal. An Analogue to Digital Converter (ADC) converts the analogue signal in the telephone line into digital data. The modem sits between the computer and the telephone system"
+        "<strong>Router</strong>: sends data packets between different types of network, for example connecting a wired LAN to a wireless LAN; allows several computers to share one internet connection; connects by cable or wirelessly<ul><li><strong>How it works</strong>: an intelligent device that reads data, decides where to send it by the fastest route, and converts the format for transmission, such as binary into radio signals; this is where the name comes from</li><li><strong>Data packets</strong>: data is split into packets of about 1500 bytes; packets are sent separately and reassembled at the destination</li><li><strong>Packet structure</strong>: the header holds the IP address of the destination, and the payload holds the data; the router uses the header to decide where to send the packet</li><li><strong>Hops</strong>: each router a packet passes through is a hop; in the lesson example, data from the USA to Australia takes 3 hops and is re-routed through the UK</li></ul>",
+        "<strong>IP addresses</strong>: each device connected to the internet has a unique Internet Protocol (IP) address that shows roughly where it is connected<ul><li><strong>Examples</strong>: Macau 202.86.188.84; United Kingdom 80.247.16.0; United States 168.99.0.0</li><li><strong>Public IP</strong>: assigned to the router, identifies the network, and is shared by all its devices</li><li><strong>Private IP</strong>: uniquely identifies each device on the network, such as desktop 192.168.0.1, laptop 192.168.0.2 and printer 192.168.0.3</li><li><strong>Routing table</strong>: a router stores the known routes to other networks and uses it to choose the best and most efficient route</li></ul>",
+        "<strong>Network interface card (NIC)</strong>: connects individual devices to a network; modern computers usually have one built in; wired cards take network cables and wireless cards connect by Wi-Fi",
+        "<strong>Network cable</strong>: connects a computer's wired NIC to the network; cables are faster than wireless, and data sent over them is more secure because it is hard to intercept",
+        "<strong>Hub</strong>: connects devices so they can share files and resources; hubs are not intelligent, so the same data goes to every device, which floods the network and slows it down<ul><li><strong>Status</strong>: old technology, replaced by switches</li></ul>",
+        "<strong>Switch</strong>: connects devices to form a LAN, like a hub, but is intelligent and transmits data more efficiently<ul><li><strong>How it works</strong>: each device has a unique 12-digit hexadecimal Media Access Control (MAC) address; packets carry the sender's and receiver's MAC addresses; the switch sends each packet only to the right device, which reduces unnecessary data</li><li><strong>Note</strong>: the MAC addresses in the lesson images are simplified and shortened</li></ul>",
+        "<strong>Bridge</strong>: connects separate networks so they act as one network; for example, a cabled network and a wireless network can communicate as one LAN",
+        "<strong>Modem</strong>: stands for Modulator Demodulator; connects computers to the internet; modern modems have a router built in; a modem without a router allows only ONE device to connect<ul><li><strong>Why it is needed</strong>: older connections use telephone lines, which carry analogue signals, while computer data is digital</li><li><strong>How it converts</strong>: modulates digital data into an analogue signal for the telephone line, and demodulates incoming analogue signals back into digital data</li><li><strong>Converters</strong>: a DAC converts digital data to analogue; an ADC converts analogue signals from the line to digital</li></ul>"
       ]
     },
     {
       "heading": "WiFi and Bluetooth",
       "points": [
-        "<strong>Wireless technology</strong>: allows networks to be created without wires. Wireless means connecting computers or devices without wires or cables, using radio signals instead. The two main technologies are Wi-Fi and Bluetooth",
-        "<strong>Advantages of wireless networks</strong>: devices can be moved freely within signal range, so you can work in different locations; there are no wires, so safety hazards such as tripping are reduced; work areas are easier to keep clear; cheaper to create as there is no expensive cabling",
-        "<strong>Disadvantages of wireless networks</strong>: data is easier to hack into than on wired networks; there may be dead zones where the Wi-Fi signal is weak or unavailable; thick walls and other computer devices can interfere with the signal and reduce network performance; it is not completely certain that Wi-Fi signals have no negative impacts on health",
-        "<strong>Wi-Fi</strong>: allows devices to connect to each other wirelessly, using signals broadcast by radio waves. To use Wi-Fi you need access to the internet and a router. Areas where computers can access the internet using Wi-Fi are known as hotspots or access points, and can be found in cafes, airports, hotels and other public places",
-        "<strong>Role of the router in Wi-Fi</strong>: the router shares the internet connection with other devices. It connects to the internet through an ISP and transmits a wireless signal that multiple wireless devices nearby can tap into, which allows multiple devices to use the same connection",
-        "<strong>Wi-Fi range</strong>: routers broadcast the wireless signal over a limited distance. The range of a typical router Wi-Fi signal is up to 50 m indoors and 100 m outdoors. A device that is out of range cannot tap into the signal. Areas out of signal range are called dead zones, and devices cannot access the internet from a dead zone",
-        "<strong>Wi-Fi frequencies and speeds</strong>: most routers transfer data across two frequencies, 2.4 GHz and 5 GHz. 2.4 GHz transfers data at up to 600 Mbps (a 100 GB file downloads in 22 minutes). 5 GHz transfers data at up to 1300 Mbps, or 1.3 Gbps (a 100 GB file downloads in 10 minutes)",
-        "<strong>SSID</strong>: wireless networks are publicly identified by a Service Set Identifier (SSID). A router can broadcast the 2.4 GHz and 5 GHz channels separately",
-        "<strong>Connecting to a wireless network</strong>: click the name of the network you wish to join, then enter the correct password if one is needed",
-        "<strong>WPA2 and WPA3</strong>: most modern Wi-Fi networks are password protected using WPA2 or WPA3 encryption. WPA2 uses 128-bit encryption (340 billion billion billion billion decryption key combinations). WPA3 uses 128-bit encryption with stronger protection against password guessing, and an optional 192-bit mode is available for enterprise networks, which uses 256-bit encryption (GCMP-256). Both make it almost impossible for hackers to break in, even with supercomputers guessing the password",
-        "<strong>Bluetooth</strong>: also known as a Wireless Personal Area Network (WPAN). It uses radio waves to transfer data over short distances, typically up to 10 metres (Class 1 devices reach up to 100 metres)",
-        "<strong>Bluetooth classes</strong>: Class 1 is the most powerful and can transmit data up to 100 m; Class 2 is the most common and can transmit data up to 10 m; Class 3 is the least powerful and can transmit data up to 1 m",
-        "<strong>Bluetooth personal networks</strong>: devices need to be close together to connect, so Bluetooth networks are known as personal networks",
-        "<strong>Connecting via Bluetooth</strong>: you need a device with Bluetooth technology. Turn Bluetooth on in the device's settings, let the device scan for other Bluetooth devices in range, then send a request to pair (join) with the other device. Once paired (networked), you can share data between the devices while they are in range",
-        "<strong>Uses of Bluetooth</strong>: wireless input and output devices such as keyboards, mice, printers and speakers, which prevents tripping hazards and keeps the workspace neat; sharing mobile phone data such as contact numbers; hands-free headsets, which let drivers keep their hands free and are much safer; wireless controllers and headsets for games consoles",
-        "<strong>Bluetooth speed</strong>: Bluetooth transfers data at up to 3 Mbps, so a 100 GB file would take about 74 hours. Its slow speed makes it unsuitable for networking more than a few simple devices, because a LAN of PCs and laptops would overload it, causing congestion and long wait times",
-        "<strong>Bluetooth security</strong>: most modern Bluetooth connections are secured using AES-128 encryption. Devices can be paired without entering a PIN or passkey (Just Works pairing), which does not confirm the identity of the other device. AES encryption secures the network only after the devices have been paired, and once paired, the devices can share data without nearby devices intercepting it",
-        "<strong>Wi-Fi and Bluetooth: similarities</strong>: both use wireless technology",
-        "<strong>Wi-Fi and Bluetooth: distance and frequency</strong>: Wi-Fi creates a wireless network across typical distances of 45 to 90 metres and can broadcast on 2.4 GHz or 5 GHz. Bluetooth covers typical distances up to 10 metres and broadcasts on 2.4 GHz only",
-        "<strong>Wi-Fi and Bluetooth: speed and suitability</strong>: Wi-Fi transfers data at up to 1300 Mbps and is suitable for networking multiple computer devices in a large room or building. Bluetooth transfers data at up to 3 Mbps and is suitable only for simple devices close together, such as mobile phones, wireless mice, keyboards, speakers and printers",
-        "<strong>Wi-Fi and Bluetooth: encryption</strong>: Wi-Fi can use stronger encryption than Bluetooth. Most home Wi-Fi uses WPA2 or WPA3 with 128-bit keys, while WPA3 Enterprise 192-bit mode and some newer Wi-Fi 7 setups use 256-bit encryption (GCMP-256). Bluetooth uses 128-bit AES encryption"
+        "<strong>Wireless technology</strong>: networks without wires, using radio signals; the two main technologies are Wi-Fi and Bluetooth",
+        "<strong>Advantages of wireless networks</strong>:<ul><li><strong>Mobility and safety</strong>: devices can be moved freely within range, so you can work in different locations; fewer tripping hazards; work areas are easier to keep clear</li><li><strong>Cost</strong>: cheaper to create, as no expensive cabling is needed</li></ul>",
+        "<strong>Disadvantages of wireless networks</strong>:<ul><li><strong>Security</strong>: data is easier to hack than on wired networks</li><li><strong>Coverage and interference</strong>: dead zones with weak or no signal; thick walls and other devices can interfere and reduce performance</li><li><strong>Health</strong>: it is not completely certain that Wi-Fi signals have no negative impacts on health</li></ul>",
+        "<strong>Wi-Fi</strong>: connects devices wirelessly using radio waves; you need internet access and a router; public places with Wi-Fi, such as cafes, airports and hotels, are hotspots or access points<ul><li><strong>Router's role</strong>: shares the internet connection, connecting through an ISP and broadcasting a wireless signal that nearby devices can use</li><li><strong>Range</strong>: up to 45 m indoors and 90 m outdoors on 2.4 GHz, and shorter on 5 GHz; a device out of range cannot use the signal; these areas are dead zones</li><li><strong>Frequencies and speeds</strong>: most routers use 2.4 GHz and 5 GHz; 2.4 GHz transfers up to 600 Mbps (a 100 GB file in 22 minutes); 5 GHz transfers up to 1300 Mbps, or 1.3 Gbps (a 100 GB file in 10 minutes)</li><li><strong>SSID</strong>: a wireless network's public name, the Service Set Identifier; a router can broadcast the 2.4 GHz and 5 GHz channels separately</li><li><strong>Connecting</strong>: click the network's name and enter the password if one is needed</li><li><strong>Encryption</strong>: WPA2 uses 128-bit encryption, with about 340 billion billion billion billion key combinations; WPA3 uses 128-bit encryption with stronger protection against password guessing, and an optional 192-bit enterprise mode uses 256-bit GCMP-256; both make hacking almost impossible, even with supercomputers guessing passwords</li></ul>",
+        "<strong>Bluetooth</strong>: a Wireless Personal Area Network (WPAN) that uses radio waves to transfer data over short distances, typically up to 10 metres<ul><li><strong>Classes</strong>: Class 1 is the most powerful, up to 100 m; Class 2 is the most common, up to 10 m; Class 3 is the least powerful, up to 1 m</li><li><strong>Personal networks</strong>: devices must be close together to connect</li><li><strong>Connecting</strong>: turn Bluetooth on in the device's settings, scan for devices in range, send a pairing request, and share data while in range</li><li><strong>Uses</strong>: wireless keyboards, mice, printers and speakers, which keeps the workspace tidy; sharing contact numbers and data from phones; hands-free headsets, which are much safer for drivers; wireless game controllers and headsets</li><li><strong>Speed</strong>: up to 3 Mbps, so a 100 GB file would take about 74 hours; unsuitable for networking more than a few simple devices, as a LAN of PCs would overload it</li><li><strong>Security</strong>: most connections use AES-128 encryption; devices can pair without a PIN or passkey (Just Works pairing), which does not confirm the other device's identity; encryption protects the network only after pairing</li></ul>",
+        "<strong>Wi-Fi and Bluetooth compared</strong>: both use wireless technology<ul><li><strong>Distance and frequency</strong>: Wi-Fi creates a network across typical distances of 45 to 90 metres and broadcasts on 2.4 GHz or 5 GHz; Bluetooth covers typical distances up to 10 metres and broadcasts on 2.4 GHz only</li><li><strong>Speed and suitability</strong>: Wi-Fi reaches up to 1300 Mbps and suits many computers in a large room or building; Bluetooth reaches up to 3 Mbps and suits simple devices close together, such as phones, mice, keyboards, speakers and printers</li><li><strong>Encryption</strong>: Wi-Fi can use stronger encryption: most home Wi-Fi uses WPA2 or WPA3 with 128-bit keys, while WPA3 Enterprise 192-bit mode and some Wi-Fi 7 setups use 256-bit GCMP-256; Bluetooth uses 128-bit AES</li></ul>"
       ]
     },
     {
       "heading": "Setting up a Small Network",
       "points": [
-        "<strong>Small network</strong>: a network of up to 5 computer devices that share an internet connection. To set one up you need the correct hardware, the correct software and an Internet Service Provider (ISP). A larger network needs more sophisticated hardware and software",
-        "<strong>Hardware</strong>: computers or devices such as laptops, desktop PCs and tablets; other network devices such as printers and scanners; a router/modem, so computers can send data to each other and connect to the internet; network interface cards (wired or wireless) to connect the networked computers; network cables, so devices with wired NICs can plug into the router; a telephone line, cable or fibre connection to link the network to a WAN or the internet",
-        "<strong>Software</strong>: a firewall, to help protect against hackers and other online threats; antivirus, to keep the network clean of viruses and spyware and to protect data; a web browser, so computers can access web pages; an email account, to communicate with people across the internet",
-        "<strong>Internet Service Provider (ISP)</strong>: a company that gives access to the internet and its services, and charges a monthly fee. The amount paid varies depending on how fast the connection is. Popular ISPs in Macau are CTM and China Telecom",
-        "<strong>Step 1: sign up</strong>: sign up with an Internet Service Provider and pay for an account",
-        "<strong>Step 2: connect the line</strong>: connect the router/modem to one end of the telephone line or cable line, and plug the other end into the telephone or cable box",
-        "<strong>Step 3: connect devices</strong>: connect cabled devices to the router using a network cable, and connect wireless devices to the router using Wi-Fi",
-        "<strong>Step 4: install security software</strong>: install and configure a firewall and antivirus software on each device that will form the network",
-        "<strong>Step 5: configure the router</strong>: configure the router with the internet login details supplied by the ISP",
-        "<strong>Step 6: access the internet</strong>: use a web browser on each networked device to access the internet and its services"
+        "<strong>Small network</strong>: up to 5 computer devices sharing an internet connection; you need the right hardware and software and an ISP; larger networks need more sophisticated equipment",
+        "<strong>Hardware</strong>:<ul><li><strong>Devices</strong>: laptops, desktops and tablets; printers and scanners</li><li><strong>Connection</strong>: a router/modem so devices can send data to each other and reach the internet; NICs (wired or wireless); network cables for devices with wired NICs; a telephone line, cable or fibre link to the internet</li></ul>",
+        "<strong>Software</strong>:<ul><li><strong>Security</strong>: a firewall against hackers and online threats; antivirus to keep the network clean of viruses and spyware</li><li><strong>Access</strong>: a web browser to view web pages; an email account to communicate across the internet</li></ul>",
+        "<strong>ISP</strong>: gives access to the internet and its services for a monthly fee that varies with connection speed; popular ISPs in Macau are CTM and China Telecom",
+        "<strong>Setup steps</strong>:<ul><li><strong>Step 1: sign up</strong>: sign up with an ISP and pay for an account</li><li><strong>Step 2: connect the line</strong>: connect the router/modem to the telephone or cable line</li><li><strong>Step 3: connect devices</strong>: cabled devices by network cable, wireless devices by Wi-Fi</li><li><strong>Step 4: install security software</strong>: a firewall and antivirus on each device in the network</li><li><strong>Step 5: configure the router</strong>: enter the internet login details supplied by the ISP</li><li><strong>Step 6: access the internet</strong>: use a web browser on each device</li></ul>"
       ]
     },
     {
       "heading": "Network Security Issues",
       "points": [
-        "<strong>Network security risks</strong>: computer networks are prone to security risks where unauthorised people try to gain access to the data on the network. The risks are higher if the computers are connected to the internet",
-        "<strong>Methods of illegal access</strong>: hacking (guessing or intercepting passwords), and malware, including viruses and spyware",
-        "<strong>Hacking</strong>: the unauthorised access to a computer or a network. Passwords that are too easy to guess give hackers easy access to a computer network",
-        "<strong>Risks from weak passwords</strong>: if passwords are too easy to guess, unauthorised users could log in and access personal files, email accounts, online bank accounts (potentially stealing money) and online shopping accounts (for example, using an Amazon account to buy goods)",
-        "<strong>Financial gain</strong>: obtaining bank information gives hackers access to money. Ransomware is also used to disrupt networks so that the hacker can demand money from a company",
-        "<strong>Stealing data</strong>: data breaches are where users of a website have their data stolen. The lesson gives the example of 400 million Facebook users having their phone numbers stolen in 2021",
-        "<strong>Disruption</strong>: hacktivists are groups that promote agendas by using hacking to draw attention to a topic. The group Anonymous is given as an example, having obtained and released Donald Trump's personal data to the public",
-        "<strong>Espionage</strong>: conflicting countries sometimes try to access state secrets by hacking",
-        "<strong>To prove they are smart</strong>: some hackers break into systems just to prove they can",
-        "<strong>Password cracking</strong>: software and computing power are used to rapidly try millions of password combinations until the correct one is found",
-        "<strong>Keylogging</strong>: a user's computer is infected with software that records keystrokes. The keystrokes are sent back to the hacker, who uses the information to try to identify passwords",
-        "<strong>DNS spoofing</strong>: hackers create fake websites that look like the real thing. If you log into the website, you are handing your account password to the hacker",
-        "<strong>Phishing</strong>: 'bait' is used to trick you into revealing passwords. It usually takes place on email or social media, and hackers trick you into giving up sensitive information such as passwords",
-        "<strong>Viruses</strong>: software programs that copy themselves over and over (replicate) and consume the computer's resources. The virus files clog up the computer and slow it down. Some viruses are designed to damage or delete files on the infected computer",
-        "<strong>Viruses on networks</strong>: computers joined together on a network are very prone to virus infection. If one computer is infected, the virus can easily transfer itself to all the other linked computers",
-        "<strong>Spyware</strong>: a type of malware installed on a computer without the owner's knowledge. It is designed to steal personal data, usually with the intent of committing fraud. It can record which websites you visit, collect your email addresses, collect your bank account details, and record your keystrokes (key logging), which can reveal passwords",
-        "<strong>Access to personal files</strong>: viruses and spyware can access personal files on an infected computer",
-        "<strong>Why malware is created</strong>: viruses and spyware are created for malicious purposes, including slowing computers down and using storage space, causing system crashes, displaying annoying pop-up adverts, stealing personal files and data, deleting files and data, and collecting usernames and passwords so the creator can steal money or make online purchases. Such software is called malware",
-        "<strong>Privacy and confidentiality of data transfer</strong>: data sent across a network can be intercepted (captured) by someone other than the intended recipient. Privacy means personal data is kept private so that only the people who need it can see it. Confidentiality means sensitive information is only read by authorised people",
-        "<strong>Data that must be kept private</strong>: bank details and card numbers, medical records, and students' personal details and exam results",
-        "<strong>Encryption</strong>: data sent without encryption can be read by a hacker, but encrypted data cannot. Encryption scrambles data before it is sent, so intercepted data cannot be read. The Protection of Data lesson in Unit 8 covers this further",
-        "<strong>Protecting privacy during transfer</strong>: encryption; strong passwords and authentication, so only authorised users can access the network; secure websites, whose web addresses start with https and use encryption; password-protected wireless networks, which should use WPA2 or WPA3 encryption"
+        "<strong>Security risks</strong>: unauthorised people trying to gain access to network data; the risk is higher when computers are connected to the internet",
+        "<strong>Methods of illegal access</strong>: hacking, by guessing or intercepting passwords, and malware, including viruses and spyware",
+        "<strong>Hacking</strong>: unauthorised access to a computer or network; passwords that are easy to guess give hackers easy access<ul><li><strong>Risks of weak passwords</strong>: access to personal files, email, online bank accounts (potentially stealing money) and shopping accounts (for example, buying goods on an Amazon account)</li><li><strong>Financial gain</strong>: bank information gives access to money; ransomware disrupts networks so the hacker can demand money</li><li><strong>Data theft</strong>: data breaches, where a website's users have their data stolen; the lesson gives the example of 400 million Facebook users' phone numbers stolen in 2021</li><li><strong>Disruption</strong>: hacktivists use hacking to draw attention to a cause; the group Anonymous is the example, having obtained and released Donald Trump's personal data</li><li><strong>Espionage</strong>: countries in conflict sometimes hack to access state secrets</li><li><strong>Showing off</strong>: some hackers break into systems just to prove they can</li></ul>",
+        "<strong>Password cracking and keylogging</strong>:<ul><li><strong>Password cracking</strong>: software and computing power try millions of combinations until the right password is found</li><li><strong>Keylogging</strong>: software on an infected computer records keystrokes and sends them to the hacker, who uses them to identify passwords</li></ul>",
+        "<strong>Fake websites and phishing</strong>:<ul><li><strong>DNS spoofing</strong>: fake websites look like the real thing; logging in hands your account password to the hacker</li><li><strong>Phishing</strong>: bait used to trick you into revealing passwords, usually through email or social media</li></ul>",
+        "<strong>Malware</strong>:<ul><li><strong>Viruses</strong>: if one computer is infected, the virus can transfer itself to all linked computers</li><li><strong>Spyware</strong>: installed without the owner's knowledge to steal personal data, usually for fraud; it can record websites visited, collect email addresses and bank details, and record keystrokes, which can reveal passwords</li><li><strong>Access</strong>: viruses and spyware can access personal files on an infected computer</li><li><strong>Purpose</strong>: slowing computers, causing crashes, pop-up adverts, stealing or deleting files, and collecting usernames and passwords to steal money or make purchases; such software is called malware</li></ul>",
+        "<strong>Privacy and confidentiality of data transfer</strong>: data sent across a network can be intercepted by someone other than the intended recipient; privacy keeps personal data visible only to those who need it, and confidentiality means sensitive information is read only by authorised people<ul><li><strong>Data to protect</strong>: bank details and card numbers, medical records, and students' personal details and exam results</li><li><strong>Encryption</strong>: scrambles data before sending so intercepted data cannot be read; the Protection of Data lesson in unit 8 covers this further</li><li><strong>Other protection</strong>: strong passwords and authentication; secure websites that start with https; password-protected wireless networks using WPA2 or WPA3</li></ul>"
       ]
     },
     {
       "heading": "Preventing Malware",
       "points": [
-        "<strong>Malware</strong>: software created for malicious purposes, such as viruses and spyware. It can affect the performance of your computer or cause your identity or money to be stolen",
+        "<strong>Malware</strong>: software created for malicious purposes, such as viruses and spyware; it can slow a computer or steal identity and money",
         "<strong>Two ways to reduce the risk</strong>: use antivirus or anti-malware software to block, remove or quarantine malware, and use techniques to avoid infection in the first place",
-        "<strong>Risk to networked computers</strong>: because networked computers are all joined together, if one computer is infected, the others are also at risk of infection. Viruses can cause havoc on a network",
-        "<strong>Preventing virus infection</strong>: use antivirus or anti-malware software, keep it up to date, and use good anti-malware software, which can protect against viruses, spyware and other malicious programs",
-        "<strong>Antivirus software</strong>: a special program designed to find and delete viruses that may have infected a computer or network. It can also act as a shield to prevent viruses infecting computers in the first place",
-        "<strong>Running antivirus constantly</strong>: to prevent viruses entering a system, antivirus software must be running constantly. If the antivirus is switched off, the computer is prone to infection. It can be configured to load automatically when the computer starts",
-        "<strong>Keeping antivirus up to date</strong>: needed to detect and block new versions of viruses. New viruses are being created all the time, and out-of-date antivirus may not recognise newer viruses. Antivirus usually has an auto-update option, so you do not have to remember",
-        "<strong>Reactive use</strong>: you suspect you may have a virus, so you install or turn on antivirus after infection. It (hopefully) detects and removes the infection, but some damage may already have been done",
-        "<strong>Proactive use</strong>: you keep up-to-date antivirus running on your computer at all times. This can detect and stop viruses before they infect your system, so running antivirus at all times can prevent infection rather than removing it",
-        "<strong>Quarantine</strong>: a section of a storage device that is separated from the rest of the computer. Quarantined viruses cannot infect other files, so suspected viruses are held there to stop them spreading",
-        "<strong>What antivirus does when it finds a virus</strong>: if it is sure the file is a known virus, it attempts to remove it. If it cannot remove the virus, or is unsure that it is a virus, the file is moved to quarantine. Antivirus prompts users to review quarantined files to decide whether to remove or keep them",
-        "<strong>Anti-spyware software</strong>: used to detect and remove spyware infections. Like antivirus, it should run constantly to prevent spyware infections, and it should be kept up to date so that it can detect and remove new versions of spyware. Spyware looks for personal information stored on your computer",
-        "<strong>Emails and attachments</strong>: do not open emails or email file attachments from people you do not know",
-        "<strong>Trusted software</strong>: only install software from a trusted source, and do not allow network users to use or install downloaded movies, music, games or software",
-        "<strong>Portable storage and downloads</strong>: users of the network should scan portable storage devices (flash drives, external hard drives) with antivirus software before inputting them into a computer. Any data downloaded from the internet should be scanned by antivirus software before use",
-        "<strong>Changing passwords</strong>: change your passwords regularly. If a password is stolen, hackers can only use it for a short time until it is changed, which minimises the impact",
-        "<strong>Website spoofing</strong>: fake websites are created to resemble genuine sites such as banks or e-commerce sites. If you log into the fake site, you give away your ID and password or download malware",
-        "<strong>Recognising a bogus website</strong>: look for an incorrect URL (web address), poor spelling and grammar, an incomplete website or lack of functionality, and a missing (or unlocked) padlock symbol next to the URL, which indicates the site may be untrustworthy"
+        "<strong>Risk to networks</strong>: if one networked computer is infected, the others are at risk; viruses can cause havoc on a network",
+        "<strong>Antivirus software</strong>: a special program that finds and deletes viruses and can shield computers from infection<ul><li><strong>Keep it running</strong>: antivirus must run constantly to prevent viruses entering; it can be set to load when the computer starts</li><li><strong>Keep it updated</strong>: needed to detect new viruses, which are created all the time; most offer auto-update</li><li><strong>Reactive and proactive use</strong>: reactive means installing or turning it on after you suspect infection, when some damage may already be done; proactive means running up-to-date antivirus at all times to stop infection before it happens</li><li><strong>Quarantine</strong>: a separate section of a storage device where suspected viruses are held so they cannot infect other files</li><li><strong>What it does</strong>: removes a known virus if it can; if it cannot, or is unsure, moves the file to quarantine; users review quarantined files to remove or keep them</li></ul>",
+        "<strong>Anti-spyware software</strong>: detects and removes spyware; it should run constantly, be kept up to date for new versions, and it protects personal information stored on your computer",
+        "<strong>Safe habits</strong>:<ul><li><strong>Email</strong>: do not open emails or attachments from people you do not know</li><li><strong>Software</strong>: install software only from trusted sources; do not let network users use or install downloaded movies, music, games or software</li><li><strong>Portable storage and downloads</strong>: scan flash drives and external hard drives before use, and scan anything downloaded from the internet before using it</li><li><strong>Passwords</strong>: change passwords regularly, so a stolen password is only useful for a short time</li></ul>",
+        "<strong>Website spoofing</strong>: fake sites resemble real banks or shops; logging in gives away your ID and password or downloads malware<ul><li><strong>Warning signs</strong>: an incorrect URL, poor spelling and grammar, an incomplete site or lack of functionality, and a missing or unlocked padlock next to the URL</li></ul>"
       ]
     },
     {
       "heading": "Network Authentication using Passwords",
       "points": [
-        "<strong>Authentication</strong>: the process of ensuring that only authorised people can use the computers and resources on a network. It requires people to prove their identity and that they have the right to use the network",
+        "<strong>Authentication</strong>: ensuring only authorised people use network computers and resources; people must prove their identity and right to use the network",
         "<strong>Authentication techniques</strong>: usernames and passwords, zero login, biometric login, magnetic stripes, smart cards, and physical and electronic tokens",
-        "<strong>Username</strong>: identifies which part of the network, and which resources, the user has permission to access",
-        "<strong>Password</strong>: proves that the user has the right to access the computer. A password is like having the correct key to open a locked door, so a person without a valid password cannot log on. A valid username and password is required to log onto a network",
-        "<strong>What passwords are</strong>: strings of characters, which can be letters, numbers and symbols",
-        "<strong>Masking</strong>: when a password is entered, it is masked by replacing the characters with asterisks, so nobody can look over your shoulder and see it. Looking over someone's shoulder as they enter a password is called shoulder surfing",
-        "<strong>Weak passwords</strong>: can be guessed or cracked quickly. Brute force crackers are programs that quickly try password combinations until they find the right one. The more complex a password is, the longer it takes to crack. If someone guesses or cracks your password, they can access your computer or network and steal your personal information and files",
-        "<strong>Characteristics of weak passwords</strong>: made up of only a few characters; made up of only text or only numbers; too obvious or commonly used (for example 123456); use personal information such as your name. Examples given are abc123, qwerty, 1234567 and Password1",
-        "<strong>Strong passwords</strong>: tend to be longer and more complex than weak passwords, so they are much harder to guess or crack and are more suitable for protecting computers from unauthorised access. They are almost impossible for a human to guess and more difficult (but not impossible) to crack using software. Most hackers would give up and move on to a computer with a weaker, easier-to-crack password",
-        "<strong>Characteristics of strong passwords</strong>: at least 10 characters; a combination of text, numbers and symbols; a mixture of uppercase and lowercase letters; as random as possible and not obvious; no personal information",
-        "<strong>Tips for strong passwords</strong>: use at least 10 characters; do not use personal information such as your date of birth or your pet's name; use random, hard-to-guess combinations; use a mixture of letters, numbers and symbols; mix uppercase and lowercase letters; never tell anyone your password; change your password regularly",
-        "<strong>Checking password strength</strong>: the lesson links to an online password strength checker, which shows roughly how many years each password would take to crack",
-        "<strong>Preventing password interception with anti-spyware</strong>: hackers can infect your computer with spyware and use it to collect your passwords. Anti-spyware software prevents spyware infecting your computer and stops hackers accessing your passwords. It should be kept up to date to detect and remove new versions of spyware",
-        "<strong>Good security software</strong>: good antivirus and anti-spyware software can protect your computer and data"
+        "<strong>Username and password</strong>:<ul><li><strong>Username</strong>: identifies which part of the network, and which resources, the user can access</li><li><strong>Password</strong>: proves the user has the right to access the computer, like the correct key to a locked door; a valid username and password are needed to log on</li><li><strong>What passwords are</strong>: strings of letters, numbers and symbols</li></ul>",
+        "<strong>Masking</strong>: passwords are shown as asterisks so no one can look over your shoulder; watching someone enter a password this way is shoulder surfing",
+        "<strong>Weak passwords</strong>: easy to guess or crack; brute force crackers try combinations until they succeed; a longer, more complex password takes longer to crack<ul><li><strong>Characteristics</strong>: only a few characters; only text or only numbers; too obvious or common, such as 123456; personal information such as your name; the lesson's examples are abc123, qwerty, 1234567 and Password1</li><li><strong>Risk</strong>: a guessed password gives access to your computer or network, personal information and files</li></ul>",
+        "<strong>Strong passwords</strong>: longer and more complex, so almost impossible for a human to guess and harder, though not impossible, to crack with software; most hackers move on to a weaker target<ul><li><strong>Characteristics</strong>: at least 10 characters; a mix of letters, numbers and symbols; a mix of uppercase and lowercase; as random as possible; no personal information</li><li><strong>Tips</strong>: avoid your date of birth or your pet's name; never tell anyone your password; change it regularly</li></ul>",
+        "<strong>Checking password strength</strong>: the lesson links to an online checker that shows roughly how many years each password would take to crack",
+        "<strong>Preventing interception</strong>: anti-spyware stops spyware collecting passwords; keep it up to date; good antivirus and anti-spyware protect your computer and data"
       ]
     },
     {
       "heading": "Other Authentication Methods",
       "points": [
-        "<strong>Alternatives to passwords</strong>: the main ways to authenticate people to access a network, other than passwords, are zero login, biometric scans, magnetic stripe or ID cards, smart cards, and physical and electronic tokens",
-        "<strong>Using alternatives with passwords</strong>: these techniques can all be used in conjunction with a password in case they fail",
-        "<strong>Zero login</strong>: passwords are replaced by smartphones to authenticate a user's identity, which removes the need to log in with a standard username and password. Accounts such as e-commerce or banking can be linked to your phone. At the login screen you open your phone and verify it is you. Clicking 'Yes' gives access to the account, and clicking 'No' blocks access",
-        "<strong>Biometric scans</strong>: use body parts to identify and authenticate users. Examples are fingerprints, eye recognition and face recognition",
-        "<strong>Biometric advantage</strong>: human body parts are unique from person to person and can prove a user's identity, replacing the need for passwords. Even identical twins have slightly different fingerprints and eye patterns. Biometrics have an advantage over passwords and ID cards because body parts cannot be lost, forgotten or stolen",
-        "<strong>Fingerprint scanning</strong>: the user's finger is placed onto the scanner and its patterns are scanned. The patterns are compared with those stored in memory, and access is granted if they match. Most smartphones use fingerprints to authenticate the user",
-        "<strong>Retina and iris scanning</strong>: retina scanning uses the pattern at the back of the eye, and iris scanning uses the coloured section around the pupil. The scanner compares the patterns or colours with those stored in memory, and access is granted if they match",
-        "<strong>Face scanning</strong>: analyses the unique shape of a face and compares it with the faces of the people allowed access to the network. Access is granted if the face matches an authorised user, and denied if it does not",
-        "<strong>Magnetic stripe and ID cards</strong>: used with a magnetic stripe reader to prove that a user is authorised. The stripe holds information such as the user's name, access rights (which parts of the network they can access) and password. If the password is recognised, the holder is granted access to the part of the network they are authenticated to use. Incorrect cards or cards with invalid login information are rejected",
-        "<strong>Lost or stolen cards</strong>: if the card is lost or stolen, systems normally allow users to authenticate with the regular username and password method",
-        "<strong>Smart cards</strong>: similar to ID cards but also hold information about the holder, such as a photograph, name and employee ID number. They contain a microchip with authentication data, and the chip can be scanned to allow access to network computers and resources, buildings, rooms and networked resources such as copiers",
-        "<strong>Two-factor authentication</strong>: a method with two layers of authentication. For example, banks require a regular username and password, then also ask for an additional secret passcode as a second layer of security",
-        "<strong>Physical tokens</strong>: a physical device that generates a one-time passcode, which is required to access the account. Even if someone knows your login details, they also need your physical token. Physical tokens provide a secret passcode for an extra layer of system security",
-        "<strong>Electronic tokens</strong>: serve the same purpose as physical tokens. They provide a secret code as part of two-factor authentication for networks or systems such as banks or e-commerce websites. The code is used alongside another form of authorisation, such as a biometric or password, to give an extra layer of security",
-        "<strong>Codes sent to a phone</strong>: codes generated by electronic tokens are sent to your mobile phone rather than onto a separate physical device. Google Authenticator is an example of an electronic token"
+        "<strong>Alternatives to passwords</strong>: zero login, biometric scans, magnetic stripe or ID cards, smart cards, and physical and electronic tokens; these can be used with a password in case they fail",
+        "<strong>Zero login</strong>: a smartphone replaces the password: at the login screen you open your phone and verify it is you; 'Yes' grants access and 'No' blocks it; e-commerce and banking accounts can be linked to your phone",
+        "<strong>Biometric scans</strong>: use body parts to identify and authenticate users<ul><li><strong>Advantage</strong>: body parts are unique, even identical twins have different fingerprints and eye patterns; they cannot be lost, forgotten or stolen</li><li><strong>Fingerprints</strong>: the scanned pattern is compared with stored patterns; most smartphones use this</li><li><strong>Retina and iris</strong>: retina scans use the pattern at the back of the eye; iris scans use the coloured ring around the pupil</li><li><strong>Face</strong>: analyses the shape of a face and compares it with authorised users</li></ul>",
+        "<strong>Magnetic stripe and ID cards</strong>: read by a magnetic stripe reader; the stripe holds the user's name, access rights and password; a valid card grants access to the parts of the network the holder is authorised to use, and invalid cards are rejected<ul><li><strong>Lost or stolen cards</strong>: users can normally authenticate with the regular username and password</li></ul>",
+        "<strong>Smart cards</strong>: like ID cards, but with a microchip holding authentication data, such as a photograph, name and employee ID; they can open network computers and resources, buildings, rooms and copiers",
+        "<strong>Two-factor authentication</strong>: two layers of authentication; for example, banks ask for a regular username and password and then an additional secret passcode",
+        "<strong>Tokens</strong>:<ul><li><strong>Physical tokens</strong>: a device that generates a one-time passcode; even if someone knows your login details, they need the token</li><li><strong>Electronic tokens</strong>: provide the same secret code for two-factor authentication, used alongside a biometric or password; the code is sent to your mobile phone rather than a separate device; Google Authenticator is an example</li></ul>"
       ]
     },
     {
       "heading": "Cloud Computing",
       "points": [
-        "<strong>Cloud computing</strong>: users store documents, programs and data on the internet rather than on their own computer. With an internet connection you can create, edit, store and share digital files from almost any location. Because data and programs are stored remotely, users save space on their computer's storage devices",
-        "<strong>The cloud and servers</strong>: 'the cloud' is the term given to special computers called servers that you can connect to through the internet",
-        "<strong>Renting storage</strong>: when you pay for a cloud service, you are renting some storage space on the server, and you can upload your data and files to it. You can share your data with people who also have an account with the cloud company, which makes working collaboratively very easy. Data and cloud services can be accessed from anywhere with an internet connection",
-        "<strong>What the cloud is made of</strong>: millions of storage devices, such as hard disk drives and solid-state drives, used to store data in the server computers. These servers are located in data centres. Cloud companies keep adding storage devices to meet demand, and every upload takes up more storage space",
-        "<strong>Popular cloud providers</strong>: Google Cloud, Microsoft Azure and Amazon Web Services",
-        "<strong>Scale of cloud storage</strong>: Google does not publish how much data it stores, and estimates range from about 10 to 100 exabytes. Google does not publish how many servers it uses, but Gartner estimated about 2.5 million in 2016",
-        "<strong>Examples of exabytes</strong>: 1 exabyte can store a video call lasting over 100,000 years; a 64GB phone memory card is 0.000000064 of an exabyte; 50 exabytes equals 50 million 1-terabyte hard disk drives",
-        "<strong>Storing data in the cloud</strong>: users upload data and store it on the cloud servers, which needs an internet connection. Stored data is automatically backed up, and updated files are automatically resaved",
-        "<strong>Managing data in the cloud</strong>: other users can download or access a copy of the stored data, and administrators can control it. Data is automatically synced among all users, so everyone has access to an up-to-date copy. Changes can be tracked, showing both the change and who made it",
-        "<strong>Cloud and private cloud</strong>: the cloud is the technology that allows data to be stored on the internet and shared or accessed by other users. A private cloud is an environment for use by a single person or an organisation. Access is restricted to authorised users only, unauthorised users cannot access the data, and the data is completely controlled by the single user or organisation. Private clouds allow for increased security and control of stored data",
-        "<strong>Google apps</strong>: free software such as spreadsheets, word processors and slideshow creators. The software is stored on the internet, so users do not need to use storage space on their own computer. People in different locations can work on the same documents at the same time (collaboration)",
-        "<strong>Streaming</strong>: music and video can be played directly from the internet without being downloaded to the user's computer. YouTube and Netflix are examples of cloud streaming websites",
-        "<strong>Online storage</strong>: you can store documents and files in the cloud, and most cloud companies also offer backup services. This frees up space on your computer and lets you access your files anywhere and anytime with an internet connection. Most online storage providers give up to 15GB of free storage, and you pay a fee for more space",
-        "<strong>Issues of cloud computing</strong>: the cloud company could go out of business, and you may lose your data; sensitive data such as login information or identification documents should never be stored in the cloud, as anything stored on the internet is prone to hacking and data breaches; if you forget your cloud account login, you cannot access your data until this is resolved; without internet access you cannot access your data; there is always a risk that rogue employees could access your data directly from the cloud company's servers",
-        "<strong>Advantages of cloud computing</strong>: files can be accessed from any device connected to the internet; transferring files between devices is easy, as you drop the file into a shared folder; files can be shared with other people and worked on together at the same time; cloud companies have an obligation to back up and recover your files, which reduces the chance of losing work",
-        "<strong>Disadvantages of cloud computing</strong>: files cannot be accessed without an internet connection; a large amount of storage can cost a lot of money; data stored in the cloud is not 100% secure; if the cloud company goes out of business, you may lose your data; cloud storage does not work well with a slow internet connection"
+        "<strong>Cloud computing</strong>: storing documents, programs and data on the internet rather than on your own computer; you can create, edit, store and share files from almost anywhere, and save space on your own storage",
+        "<strong>The cloud and servers</strong>: the cloud is a term for special computers called servers that you connect to over the internet",
+        "<strong>Renting storage</strong>: paying for a cloud service rents space on the server; you can share data with other account holders and access it from anywhere with a connection<ul><li><strong>Infrastructure</strong>: millions of hard disk and solid-state drives in data centres; companies keep adding storage as demand grows</li><li><strong>Providers</strong>: Google Cloud, Microsoft Azure and Amazon Web Services</li><li><strong>Scale</strong>: Google does not publish its storage, but estimates range from about 10 to 100 exabytes; Gartner estimated about 2.5 million servers in 2016</li><li><strong>Exabyte examples</strong>: 1 exabyte can store a video call lasting over 100,000 years; a 64GB memory card is 0.000000064 of an exabyte; 50 exabytes equals 50 million 1-terabyte hard disks</li></ul>",
+        "<strong>Managing data in the cloud</strong>:<ul><li><strong>Storing</strong>: uploads need an internet connection; stored data is backed up automatically and updated files are resaved automatically</li><li><strong>Sharing</strong>: others can download or access copies, and administrators can control them; data syncs automatically, so everyone has an up-to-date copy; changes are tracked with who made them</li></ul>",
+        "<strong>Private cloud</strong>: a cloud environment used by a single person or organisation; access is limited to authorised users and the owner has full control, giving more security",
+        "<strong>Cloud services</strong>:<ul><li><strong>Google apps</strong>: free online spreadsheets, word processors and slideshows that save space on your computer and let people in different places edit the same document at once</li><li><strong>Streaming</strong>: music and video played directly from the internet, without downloading; YouTube and Netflix are examples</li><li><strong>Online storage</strong>: documents and files stored in the cloud, with backup services from most providers; accessible anywhere; up to 15GB free with most providers, and a fee for more</li></ul>",
+        "<strong>Advantages of cloud computing</strong>:<ul><li><strong>Access</strong>: files can be accessed from any connected device; transferring files is easy by dropping them into a shared folder; files can be shared and worked on together at the same time</li><li><strong>Backup</strong>: cloud companies have an obligation to back up and recover files, which reduces the chance of losing work</li></ul>",
+        "<strong>Disadvantages of cloud computing</strong>:<ul><li><strong>Connection</strong>: files cannot be accessed without internet; cloud storage works poorly on a slow connection</li><li><strong>Security</strong>: data is not 100% secure; sensitive data such as login information or identity documents should never be stored in the cloud; rogue employees could access data on the provider's servers</li><li><strong>Business and access</strong>: the company could go out of business and you could lose data; if you forget your cloud login, you cannot reach your data until it is resolved; large amounts of storage can be expensive</li></ul>"
       ]
     },
     {
       "heading": "Electronic Conferencing",
       "points": [
-        "<strong>Electronic conferencing</strong>: people hold face-to-face virtual meetings using a computing device. It takes place across a network such as the internet, and distances range from within the same building to across the globe",
-        "<strong>Types of electronic conferencing</strong>: video-conferencing, audio-conferencing and web-conferencing",
-        "<strong>Video-conferencing</strong>: enables two or more people in different locations to see and speak to each other over the internet. It allows businesses to carry out meetings from any location in the world without having to travel. For example, managers in an office in New York can hold a face-to-face meeting with managers in Tokyo. It drastically reduces travel costs, and can be used for a few people on a personal call",
-        "<strong>Hardware and software for video-conferencing</strong>: broadband or fibre internet, a computer or mobile device, a webcam, a microphone, a monitor or screen, speakers, and an app to host the conference such as WhatsApp or Zoom. For personal conferences with a couple of people, a smartphone has all these components built in",
-        "<strong>Advantages of video-conferencing</strong>: cheaper, as the company does not spend money on travel; employees can be more productive as they do not spend time travelling; meetings can be held more frequently, so more business decisions and deals can be made; more environmentally friendly, as there is less pollution from planes, trains and cars; more chance of everyone attending, as people can miss meetings because of airport delays and road accidents; safer, as people are not exposed to the risk of travel accidents",
-        "<strong>Disadvantages of video-conferencing</strong>: the initial cost of the computer equipment is high; some people communicate better face-to-face, and not everyone is comfortable going on camera; if the internet goes down, the meeting cannot take place; hard-copy documents cannot be used and would need to be scanned and transferred; you can share digital documents but not pass around a physical product; slow internet can result in low-quality video and out-of-sync sound",
-        "<strong>Audio-conferencing</strong>: pretty much the same as video-conferencing except without the video. VoIP (Voice over Internet Protocol) technology is used to transmit voices across the internet. Using Zoom or FaceTime to talk to a friend with the video option turned off is an example. It is cheaper than talking over a mobile phone, especially between people in different countries",
-        "<strong>Hardware and software for audio-conferencing</strong>: broadband internet, a computer or mobile device, a microphone, a monitor or screen to set up the call and choose a contact, speakers, and an app to host the conference such as WhatsApp or Zoom. FaceTime and Zoom are examples of popular audio-conferencing software",
-        "<strong>Advantages of audio-conferencing</strong>: it can still be carried out if internet connection speed is slow, because audio does not need as strong a connection as video. Sound quality can be better than in video-conferencing. The meeting can still be held if some equipment, such as a video camera, is not available",
-        "<strong>Disadvantages of audio-conferencing</strong>: you cannot see the facial expressions of people in the meeting, which makes it hard to determine their reactions to what you are saying. The other advantages and disadvantages are mostly the same as for video-conferencing",
-        "<strong>Web-conferencing</strong>: one presentation is broadcast to a wider audience across the internet, allowing people from all over the world to view the same presentation. Web-conferences are sometimes called web seminars (webinars). Only the person broadcasting is visible on the screens of the people watching, and they cannot see each other",
-        "<strong>Uses of web-conferencing</strong>: conducting lectures, presentations, seminars and training for people in different locations. For example, one lecturer could conduct a lesson, and hundreds of students from all over the world could watch it",
-        "<strong>Web-conference compared with video-conference</strong>: in a web-conference only the presenter's screen is seen by the whole group, and participants cannot usually interact with each other, as communication is one way. In a video-conference everyone can be seen by each other and can talk to and interact with each other",
-        "<strong>Hardware for web-conferencing</strong>: most computers and smartphones have the screen and speakers needed to attend a web-conference",
-        "<strong>Advantages of web-conferencing</strong>: a very efficient way of training, as many people can receive the same lesson or training no matter where they live. The other advantages are mostly the same as for video-conferences",
-        "<strong>Disadvantages of web-conferencing</strong>: you need a stable and fast internet connection to watch video content without freezing or pausing. If too many people attend, this can affect the quality of the video and audio, unless the host has a very fast internet connection. The other disadvantages are mostly the same as for video-conferences"
+        "<strong>Electronic conferencing</strong>: face-to-face virtual meetings over a network such as the internet, from the same building to across the globe",
+        "<strong>Types</strong>: video-conferencing, audio-conferencing and web-conferencing",
+        "<strong>Video-conferencing</strong>: two or more people in different places see and speak to each other over the internet, so businesses can hold meetings without travelling, for example between managers in New York and Tokyo; it also works for personal calls<ul><li><strong>Hardware and software</strong>: broadband or fibre internet; a computer or mobile device; a webcam, microphone, monitor and speakers; a conference app such as WhatsApp or Zoom; a smartphone has all these built in for small calls</li><li><strong>Advantages</strong>: cheaper, with no travel costs; more productive staff; more frequent meetings and faster decisions; less pollution; more people attend, as airport delays and road accidents are avoided; safer, with no travel risk</li><li><strong>Disadvantages</strong>: high initial equipment cost; some people communicate better face-to-face and are not comfortable on camera; no internet means no meeting; hard copies must be scanned first; a physical product cannot be passed around; slow internet gives poor video and out-of-sync sound</li></ul>",
+        "<strong>Audio-conferencing</strong>: like video-conferencing without the video; uses VoIP (Voice over Internet Protocol) to carry voices across the internet, for example a call on Zoom or FaceTime with video off; cheaper than mobile calls, especially abroad<ul><li><strong>Hardware and software</strong>: broadband; a computer or mobile device; a microphone, screen and speakers; an app such as WhatsApp, Zoom or FaceTime</li><li><strong>Advantages</strong>: works on slow connections, as audio needs less bandwidth; sound quality can be better; it can go ahead without some equipment, such as a camera</li><li><strong>Disadvantages</strong>: facial expressions cannot be seen, so reactions are hard to judge; otherwise the same as video-conferencing</li></ul>",
+        "<strong>Web-conferencing</strong>: one presentation is broadcast to a wider audience across the internet, so people worldwide can watch it; also called a webinar; only the presenter is visible, and viewers cannot see each other<ul><li><strong>Uses</strong>: lectures, presentations, seminars and training for people in different places; one lecturer can teach hundreds of students worldwide</li><li><strong>Compared with video-conferencing</strong>: communication is one-way, with only the presenter's screen shown; in a video-conference everyone can see and talk to each other</li><li><strong>Hardware</strong>: most computers and smartphones have the screen and speakers needed</li><li><strong>Advantages</strong>: an efficient way to train large groups wherever they live; otherwise similar to video-conferencing</li><li><strong>Disadvantages</strong>: needs a stable, fast connection to avoid freezing; many attendees can reduce quality unless the host has a very fast connection; otherwise similar to video-conferencing</li></ul>"
       ]
     }
   ],
   "keywords": [
-    ["Advanced Encryption Standard (AES)", "Encryption used to secure Bluetooth connections."],
-    ["Analogue to digital converter (ADC)", "Converts the analogue signal from the telephone line into digital data that the computer can use."],
-    ["Antivirus software [anti-virus software]", "Software that finds and deletes viruses that may have infected a computer or network."],
-    ["Anti-malware software [anti-malware]", "Software that can block, remove or quarantine malware."],
-    ["Anti-spyware software [anti-spyware]", "Software that detects and removes spyware infections."],
-    ["Audio-conferencing [audio-conference]", "Talking to other people over the internet without video, using VoIP."],
-    ["Authentication", "Ensuring that only authorised people can use the computers and resources on a network."],
-    ["Backing up (backup)", "Copying data to a separate place, such as another computer, so it can be recovered if lost or damaged."],
-    ["Biometric scan [biometric, biometrics, fingerprint, retina, iris, face recognition]", "Authentication using a unique body part, such as a fingerprint, retina, iris or face."],
-    ["Bluetooth", "Wireless technology that uses radio waves to transfer data over short distances."],
-    ["Bluetooth pairing [pairing]", "Joining two Bluetooth devices so that they can share data while in range."],
-    ["Bridge", "Connects separate networks so that they act as one single network."],
-    ["Broadband", "Fast internet connection needed to handle the transmission of large video and sound data."],
-    ["Brute force cracker", "Program that quickly tries password combinations until it finds the right one."],
-    ["Cloud computing [the cloud]", "Storing documents, programs and data on the internet rather than on your own computer."],
-    ["Cloud provider", "Company that offers cloud services, such as Google Cloud, Microsoft Azure or Amazon Web Services."],
-    ["Collaboration", "People in different locations working on the same documents at the same time."],
-    ["Computer network [network]", "Two or more computers linked together to share data and resources."],
-    ["Confidentiality", "Sensitive information is only read by authorised people."],
-    ["Data breach", "When users of a website have their data stolen."],
-    ["Data centre [data centres]", "Special building that houses the servers that form the cloud."],
-    ["Data packet [data packets]", "Small piece of data sent across a network, typically about 1500 bytes."],
-    ["Digital to analogue converter (DAC)", "Converts digital data from the computer into an analogue signal that can be sent down a telephone line."],
-    ["DNS spoofing", "Hackers create fake websites that look like the real thing to collect account passwords."],
-    ["Dead zone", "Area that is out of Wi-Fi signal range, where devices cannot access the internet."],
-    ["E-commerce", "Buying and selling goods online."],
-    ["Electronic conferencing [electronic conference]", "Face-to-face virtual meetings held using a computing device across a network."],
-    ["Electronic token [electronic tokens]", "Secret code sent to your mobile phone as part of two-factor authentication."],
-    ["Encryption [encrypted]", "Scrambling data before it is sent so that intercepted data cannot be read."],
-    ["Espionage", "Conflicting countries sometimes try to access state secrets by hacking."],
-    ["Ethernet cable [ethernet cables]", "Cable used to connect computers and devices on a LAN."],
-    ["Exabyte", "Very large unit of data; 1 exabyte can store a video call lasting over 100,000 years."],
-    ["Extranet", "Private network that allows access to company employees and some relevant external people."],
-    ["Face-to-face [face to face]", "Meeting in person; electronic conferencing allows this to be done virtually."],
-    ["Firewall", "Software that helps protect a device from hackers and other online threats."],
-    ["Hacking", "Unauthorised access to a computer or network."],
-    ["Hacktivist [hacktivists]", "Group that promotes an agenda by using hacking to draw attention to a topic."],
-    ["Header", "Part of a data packet that contains the IP address of the destination."],
-    ["Hop", "Each router a data packet passes through on its way to its destination."],
-    ["Hotspot [access point]", "Area where devices can connect to the internet using Wi-Fi."],
-    ["Hub", "Non-intelligent device that sends the same data to every device on a network."],
-    ["Internet", "Global network of connected computer devices, and the world's largest WAN."],
-    ["Internet Service Provider (ISP) [Internet Service Provider]", "Company that gives users access to the internet, usually for a monthly or annual fee."],
-    ["Intranet", "Private network that exists within an organisation and can only be used by its authorised users."],
-    ["IP address [Internet Protocol Address]", "Unique number assigned to every computer and device connected to the internet."],
-    ["Keylogging [key logging]", "Software that records a user's keystrokes and sends them to a hacker."],
-    ["Local area network (LAN) [LANs]", "Computer network confined to a single room or a small building."],
-    ["Login [login ID]", "Username and password used to access a network or an intranet."],
-    ["MAC address [Media Access Control address]", "Unique identifier of each device on a LAN, made of 12 hexadecimal digits."],
-    ["Magnetic stripe card [ID card]", "Card with a magnetic stripe that holds the user's name, access rights and password."],
-    ["Malware", "Software created for malicious purposes, such as viruses and spyware."],
-    ["Masking [masked]", "Hiding a password as it is entered by replacing its characters with asterisks."],
-    ["Microphone", "Captures and sends voices or sounds in a conference."],
-    ["Modem", "Device that converts between digital and analogue data to connect a computer to the internet."],
-    ["Network cable", "Cable that plugs into a wired NIC to connect a device to the network."],
-    ["Network interface card (NIC) [network interface cards]", "Card that connects a device to a network, with ports for network cables or Wi-Fi."],
-    ["Network security [security issues]", "Risks to data on a network from unauthorised people trying to gain access."],
-    ["Online storage", "Storing your documents and files in the cloud, often with backup services."],
-    ["Password", "String of characters that proves a user has the right to access a computer or network."],
-    ["Password cracking [password cracker]", "Using software and computing power to rapidly try millions of password combinations."],
-    ["Payload", "Part of a data packet that contains the actual data being sent."],
-    ["Phishing", "Tricking you into giving up sensitive information such as passwords, usually by email or social media."],
-    ["Physical token [physical tokens]", "Device that generates a one-time passcode for two-factor authentication."],
-    ["Private cloud", "Cloud environment for use by a single person or organisation, restricted to authorised users."],
-    ["Private IP address [private IP]", "IP address that uniquely identifies an individual device on a network."],
-    ["Privacy", "Personal data is kept private so that only the people who need it can see it."],
-    ["Proactive use [proactive]", "Keeping up-to-date antivirus running at all times to stop viruses before they infect the system."],
-    ["Public IP address [public IP]", "IP address usually assigned to the network router and used to locate the network."],
-    ["Quarantine", "Separate section of storage where suspected viruses are held so they cannot infect other files."],
-    ["Ransomware", "Malware used to disrupt networks so that a hacker can demand money from a company."],
-    ["Reactive use [reactive]", "Installing or turning on antivirus after suspecting an infection."],
-    ["Router", "Intelligent device that sends data packets between networks and shares an internet connection."],
-    ["Routing table", "Table that maps the possible routes to other networks, so the router can find the best route."],
-    ["Shoulder surfing", "Looking over someone's shoulder to see their password as it is entered."],
-    ["Smart card", "Card with a microchip that holds authentication data, used to access computers, buildings and rooms."],
-    ["Spyware", "Malware installed on a computer without the owner's knowledge, usually to commit fraud."],
-    ["SSID [Service Set Identifier]", "Public name that identifies a wireless network."],
-    ["Stand-alone computer", "Computer that is not connected to a network."],
-    ["Streaming", "Playing music or video directly from the internet without downloading it."],
-    ["Strong password [strong passwords]", "Long and complex password that is much harder to guess or crack."],
-    ["Server", "Special computer that you connect to through the internet to store and access data."],
-    ["Switch", "Intelligent device that sends data only to the device it is addressed to on a LAN."],
-    ["Synchronise [synced, sync]", "Automatically updating data so that all users have the same up-to-date copy."],
-    ["Two-factor authentication [two-factor]", "Authentication with two layers, such as a password and a secret passcode."],
-    ["Username", "Identifies which part of the network, and which resources, a user can access."],
-    ["Video-conferencing [video-conference]", "Two or more people in different locations seeing and speaking to each other over the internet."],
-    ["Virtual meeting [virtual meetings]", "Meeting held through a computing device across a network."],
-    ["VoIP [Voice over Internet Protocol]", "Technology used to transmit voices across the internet."],
-    ["Virus", "Software program that copies itself and consumes a computer's resources, and can damage or delete files."],
-    ["Wide area network (WAN) [WANs]", "Network of computers connected over a large geographical area, such as the internet."],
-    ["Webcam", "Captures and sends video images in a video-conference."],
-    ["Web-conferencing [web-conference, webinar]", "One presentation broadcast over the internet to a wider audience."],
-    ["Wi-Fi [WiFi]", "Wireless technology that connects devices to a network using radio signals."],
-    ["Wireless local area network (WLAN) [WLANs]", "Local area network that connects computers wirelessly using Wi-Fi."],
-    ["Wireless network interface card (WNIC) [WNIC]", "Network interface card that connects a device to a wireless network."],
-    ["Website spoofing [bogus website, fake website]", "Fake website made to resemble a genuine site, such as a bank."],
-    ["WPA2 [Wi-Fi Protected Access]", "Wi-Fi encryption using a 128-bit key."],
-    ["WPA3 [Wi-Fi Protected Access]", "Wi-Fi encryption with stronger protection against password guessing, plus an optional 192-bit mode for enterprise networks."],
-    ["Email account", "Software needed to communicate with people across the internet."],
-    ["Frequency [2.4 GHz, 5 GHz]", "Wi-Fi signals are broadcast on different frequencies, which affects data transfer speed."],
-    ["Google apps", "Free online software such as spreadsheets, word processors and slideshow creators, stored in the cloud."],
-    ["Interception [intercepted, password interception]", "Capturing data or passwords sent across a network by someone other than the intended recipient."],
-    ["Scanning [scan, scanned]", "Checking storage media and downloaded data with antivirus software before use."],
-    ["Up-to-date [up to date]", "Antivirus and anti-spyware software must be kept current to detect new versions of viruses and spyware."],
-    ["Web browser", "Software that lets computers connected to the network access web pages."],
-    ["Weak password [weak passwords]", "Short or obvious password that can be guessed or cracked quickly."],
-    ["Zero login", "Using a smartphone to verify a user's identity instead of a password."]
+    [
+      "Advanced Encryption Standard (AES)",
+      "Encryption used to secure Bluetooth connections."
+    ],
+    [
+      "Analogue to digital converter (ADC)",
+      "Converts the analogue signal from the telephone line into digital data that the computer can use."
+    ],
+    [
+      "Antivirus software [anti-virus software]",
+      "Software that finds and deletes viruses that may have infected a computer or network."
+    ],
+    [
+      "Anti-malware software [anti-malware]",
+      "Software that can block, remove or quarantine malware."
+    ],
+    [
+      "Anti-spyware software [anti-spyware]",
+      "Software that detects and removes spyware infections."
+    ],
+    [
+      "Audio-conferencing [audio-conference]",
+      "Talking to other people over the internet without video, using VoIP."
+    ],
+    [
+      "Authentication",
+      "Ensuring that only authorised people can use the computers and resources on a network."
+    ],
+    [
+      "Backing up (backup)",
+      "Copying data to a separate place, such as another computer, so it can be recovered if lost or damaged."
+    ],
+    [
+      "Biometric scan [biometric, biometrics, fingerprint, retina, iris, face recognition]",
+      "Authentication using a unique body part, such as a fingerprint, retina, iris or face."
+    ],
+    [
+      "Bluetooth",
+      "Wireless technology that uses radio waves to transfer data over short distances."
+    ],
+    [
+      "Bluetooth pairing [pairing]",
+      "Joining two Bluetooth devices so that they can share data while in range."
+    ],
+    [
+      "Bridge",
+      "Connects separate networks so that they act as one single network."
+    ],
+    [
+      "Broadband",
+      "Fast internet connection needed to handle the transmission of large video and sound data."
+    ],
+    [
+      "Brute force cracker",
+      "Program that quickly tries password combinations until it finds the right one."
+    ],
+    [
+      "Cloud computing [the cloud]",
+      "Storing documents, programs and data on the internet rather than on your own computer."
+    ],
+    [
+      "Cloud provider",
+      "Company that offers cloud services, such as Google Cloud, Microsoft Azure or Amazon Web Services."
+    ],
+    [
+      "Collaboration",
+      "People in different locations working on the same documents at the same time."
+    ],
+    [
+      "Computer network [network]",
+      "Two or more computers linked together to share data and resources."
+    ],
+    [
+      "Confidentiality",
+      "Sensitive information is only read by authorised people."
+    ],
+    [
+      "Data breach",
+      "When users of a website have their data stolen."
+    ],
+    [
+      "Data centre [data centres]",
+      "Special building that houses the servers that form the cloud."
+    ],
+    [
+      "Data packet [data packets]",
+      "Small piece of data sent across a network, typically about 1500 bytes."
+    ],
+    [
+      "Digital to analogue converter (DAC)",
+      "Converts digital data from the computer into an analogue signal that can be sent down a telephone line."
+    ],
+    [
+      "DNS spoofing",
+      "Hackers create fake websites that look like the real thing to collect account passwords."
+    ],
+    [
+      "Dead zone",
+      "Area that is out of Wi-Fi signal range, where devices cannot access the internet."
+    ],
+    [
+      "E-commerce",
+      "Buying and selling goods online."
+    ],
+    [
+      "Electronic conferencing [electronic conference]",
+      "Face-to-face virtual meetings held using a computing device across a network."
+    ],
+    [
+      "Electronic token [electronic tokens]",
+      "Secret code sent to your mobile phone as part of two-factor authentication."
+    ],
+    [
+      "Encryption [encrypted]",
+      "Scrambling data before it is sent so that intercepted data cannot be read."
+    ],
+    [
+      "Espionage",
+      "Conflicting countries sometimes try to access state secrets by hacking."
+    ],
+    [
+      "Ethernet cable [ethernet cables]",
+      "Cable used to connect computers and devices on a LAN."
+    ],
+    [
+      "Exabyte",
+      "Very large unit of data; 1 exabyte can store a video call lasting over 100,000 years."
+    ],
+    [
+      "Extranet",
+      "Private network that allows access to company employees and some relevant external people."
+    ],
+    [
+      "Face-to-face [face to face]",
+      "Meeting in person; electronic conferencing allows this to be done virtually."
+    ],
+    [
+      "Firewall",
+      "Software that helps protect a device from hackers and other online threats."
+    ],
+    [
+      "Hacking",
+      "Unauthorised access to a computer or network."
+    ],
+    [
+      "Hacktivist [hacktivists]",
+      "Group that promotes an agenda by using hacking to draw attention to a topic."
+    ],
+    [
+      "Header",
+      "Part of a data packet that contains the IP address of the destination."
+    ],
+    [
+      "Hop",
+      "Each router a data packet passes through on its way to its destination."
+    ],
+    [
+      "Hotspot [access point]",
+      "Area where devices can connect to the internet using Wi-Fi."
+    ],
+    [
+      "Hub",
+      "Non-intelligent device that sends the same data to every device on a network."
+    ],
+    [
+      "Internet",
+      "Global network of connected computer devices, and the world's largest WAN."
+    ],
+    [
+      "Internet Service Provider (ISP) [Internet Service Provider]",
+      "Company that gives users access to the internet, usually for a monthly or annual fee."
+    ],
+    [
+      "Intranet",
+      "Private network that exists within an organisation and can only be used by its authorised users."
+    ],
+    [
+      "IP address [Internet Protocol Address]",
+      "Unique number assigned to every computer and device connected to the internet."
+    ],
+    [
+      "Keylogging [key logging]",
+      "Software that records a user's keystrokes and sends them to a hacker."
+    ],
+    [
+      "Local area network (LAN) [LANs]",
+      "Computer network confined to a single room or a small building."
+    ],
+    [
+      "Login [login ID]",
+      "Username and password used to access a network or an intranet."
+    ],
+    [
+      "MAC address [Media Access Control address]",
+      "Unique identifier of each device on a LAN, made of 12 hexadecimal digits."
+    ],
+    [
+      "Magnetic stripe card [ID card]",
+      "Card with a magnetic stripe that holds the user's name, access rights and password."
+    ],
+    [
+      "Malware",
+      "Software created for malicious purposes, such as viruses and spyware."
+    ],
+    [
+      "Masking [masked]",
+      "Hiding a password as it is entered by replacing its characters with asterisks."
+    ],
+    [
+      "Microphone",
+      "Captures and sends voices or sounds in a conference."
+    ],
+    [
+      "Modem",
+      "Device that converts between digital and analogue data to connect a computer to the internet."
+    ],
+    [
+      "Network cable",
+      "Cable that plugs into a wired NIC to connect a device to the network."
+    ],
+    [
+      "Network interface card (NIC) [network interface cards]",
+      "Card that connects a device to a network, with ports for network cables or Wi-Fi."
+    ],
+    [
+      "Network security [security issues]",
+      "Risks to data on a network from unauthorised people trying to gain access."
+    ],
+    [
+      "Online storage",
+      "Storing your documents and files in the cloud, often with backup services."
+    ],
+    [
+      "Password",
+      "String of characters that proves a user has the right to access a computer or network."
+    ],
+    [
+      "Password cracking [password cracker]",
+      "Using software and computing power to rapidly try millions of password combinations."
+    ],
+    [
+      "Payload",
+      "Part of a data packet that contains the actual data being sent."
+    ],
+    [
+      "Phishing",
+      "Tricking you into giving up sensitive information such as passwords, usually by email or social media."
+    ],
+    [
+      "Physical token [physical tokens]",
+      "Device that generates a one-time passcode for two-factor authentication."
+    ],
+    [
+      "Private cloud",
+      "Cloud environment for use by a single person or organisation, restricted to authorised users."
+    ],
+    [
+      "Private IP address [private IP]",
+      "IP address that uniquely identifies an individual device on a network."
+    ],
+    [
+      "Privacy",
+      "Personal data is kept private so that only the people who need it can see it."
+    ],
+    [
+      "Proactive use [proactive]",
+      "Keeping up-to-date antivirus running at all times to stop viruses before they infect the system."
+    ],
+    [
+      "Public IP address [public IP]",
+      "IP address usually assigned to the network router and used to locate the network."
+    ],
+    [
+      "Quarantine",
+      "Separate section of storage where suspected viruses are held so they cannot infect other files."
+    ],
+    [
+      "Ransomware",
+      "Malware used to disrupt networks so that a hacker can demand money from a company."
+    ],
+    [
+      "Reactive use [reactive]",
+      "Installing or turning on antivirus after suspecting an infection."
+    ],
+    [
+      "Router",
+      "Intelligent device that sends data packets between networks and shares an internet connection."
+    ],
+    [
+      "Routing table",
+      "Table that maps the possible routes to other networks, so the router can find the best route."
+    ],
+    [
+      "Shoulder surfing",
+      "Looking over someone's shoulder to see their password as it is entered."
+    ],
+    [
+      "Smart card",
+      "Card with a microchip that holds authentication data, used to access computers, buildings and rooms."
+    ],
+    [
+      "Spyware",
+      "Malware installed on a computer without the owner's knowledge, usually to commit fraud."
+    ],
+    [
+      "SSID [Service Set Identifier]",
+      "Public name that identifies a wireless network."
+    ],
+    [
+      "Stand-alone computer",
+      "Computer that is not connected to a network."
+    ],
+    [
+      "Streaming",
+      "Playing music or video directly from the internet without downloading it."
+    ],
+    [
+      "Strong password [strong passwords]",
+      "Long and complex password that is much harder to guess or crack."
+    ],
+    [
+      "Server",
+      "Special computer that you connect to through the internet to store and access data."
+    ],
+    [
+      "Switch",
+      "Intelligent device that sends data only to the device it is addressed to on a LAN."
+    ],
+    [
+      "Synchronise [synced, sync]",
+      "Automatically updating data so that all users have the same up-to-date copy."
+    ],
+    [
+      "Two-factor authentication [two-factor]",
+      "Authentication with two layers, such as a password and a secret passcode."
+    ],
+    [
+      "Username",
+      "Identifies which part of the network, and which resources, a user can access."
+    ],
+    [
+      "Video-conferencing [video-conference]",
+      "Two or more people in different locations seeing and speaking to each other over the internet."
+    ],
+    [
+      "Virtual meeting [virtual meetings]",
+      "Meeting held through a computing device across a network."
+    ],
+    [
+      "VoIP [Voice over Internet Protocol]",
+      "Technology used to transmit voices across the internet."
+    ],
+    [
+      "Virus",
+      "Software program that copies itself and consumes a computer's resources, and can damage or delete files."
+    ],
+    [
+      "Wide area network (WAN) [WANs]",
+      "Network of computers connected over a large geographical area, such as the internet."
+    ],
+    [
+      "Webcam",
+      "Captures and sends video images in a video-conference."
+    ],
+    [
+      "Web-conferencing [web-conference, webinar]",
+      "One presentation broadcast over the internet to a wider audience."
+    ],
+    [
+      "Wi-Fi [WiFi]",
+      "Wireless technology that connects devices to a network using radio signals."
+    ],
+    [
+      "Wireless local area network (WLAN) [WLANs]",
+      "Local area network that connects computers wirelessly using Wi-Fi."
+    ],
+    [
+      "Wireless network interface card (WNIC) [WNIC]",
+      "Network interface card that connects a device to a wireless network."
+    ],
+    [
+      "Website spoofing [bogus website, fake website]",
+      "Fake website made to resemble a genuine site, such as a bank."
+    ],
+    [
+      "WPA2 [Wi-Fi Protected Access]",
+      "Wi-Fi encryption using a 128-bit key."
+    ],
+    [
+      "WPA3 [Wi-Fi Protected Access]",
+      "Wi-Fi encryption with stronger protection against password guessing, plus an optional 192-bit mode for enterprise networks."
+    ],
+    [
+      "Email account",
+      "Software needed to communicate with people across the internet."
+    ],
+    [
+      "Frequency [2.4 GHz, 5 GHz]",
+      "Wi-Fi signals are broadcast on different frequencies, which affects data transfer speed."
+    ],
+    [
+      "Google apps",
+      "Free online software such as spreadsheets, word processors and slideshow creators, stored in the cloud."
+    ],
+    [
+      "Interception [intercepted, password interception]",
+      "Capturing data or passwords sent across a network by someone other than the intended recipient."
+    ],
+    [
+      "Scanning [scan, scanned]",
+      "Checking storage media and downloaded data with antivirus software before use."
+    ],
+    [
+      "Up-to-date [up to date]",
+      "Antivirus and anti-spyware software must be kept current to detect new versions of viruses and spyware."
+    ],
+    [
+      "Web browser",
+      "Software that lets computers connected to the network access web pages."
+    ],
+    [
+      "Weak password [weak passwords]",
+      "Short or obvious password that can be guessed or cracked quickly."
+    ],
+    [
+      "Zero login",
+      "Using a smartphone to verify a user's identity instead of a password."
+    ]
   ]
 }
