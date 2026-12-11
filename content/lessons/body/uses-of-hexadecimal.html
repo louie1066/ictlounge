@@ -6,19 +6,19 @@
 <li>Describe how hexadecimal is used in MAC addresses, IPv6 addresses and HTML colour codes.</li>
 </ul>
 </aside>
-<h2>Why is Hexadecimal Used?</h2>
+<h2>Why Do We Use Hexadecimal?</h2>
 <p>Everything inside a computer is stored as binary. This includes text, pictures, colours, sounds and program instructions. The computer only ever works with these 1s and 0s.</p>
-<p>People find long binary numbers hard to read. When programmers and technicians need to look at binary data, they almost always show it in <strong>hexadecimal</strong> instead.</p>
+<p>People find long binary numbers hard to read. So when programmers and technicians need to see what a computer is storing, the computer displays it to them in <strong>hexadecimal</strong>.</p>
 <aside class="callout callout-blue"><p>One hex digit represents exactly four binary digits (bits).</p></aside>
 <p>This means a long binary number becomes much shorter. For example, the 16-bit number 1011 0110 0011 1101 is only four hex digits: B63D.</p>
 <aside class="callout callout-blue"><p>Hex is shorter than binary, easier for people to read and write, and makes errors easier to spot.</p></aside>
 <ul>
-<li><strong>Shorter:</strong> it takes up less space on a screen or on paper.</li>
+<li><strong>Shorter:</strong> a value fits in a quarter of the digits, so more fits on one screen or page.</li>
 <li><strong>Easier to read and write:</strong> there are fewer digits to copy, so there are fewer mistakes.</li>
 <li><strong>Easier to debug:</strong> a wrong value stands out more quickly.</li>
 <li><strong>Quick to convert:</strong> each hex digit changes straight into 4 bits, and back again.</li>
 </ul>
-<p>Hex does <strong>not</strong> change how the data is stored. The computer still stores and processes binary. Hex is only a way of showing it to people.</p>
+<p>Hex does <strong>not</strong> change how the data is stored. The computer still stores and processes binary. Hex only changes what people see.</p>
 <h3 class="section-divider">Spot the difference</h3>
 <p>A programmer is checking a value stored in a register. They compare it with the value it should be. Try to find the difference in the binary first, then in the hex.</p>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th></th><th>Binary (32 bits)</th><th>Hex (8 digits)</th></tr></thead><tbody>
@@ -35,7 +35,7 @@
 <ol class="activity-list">
 <li class="activity-q" data-kind="choice" data-answer="b" data-show="It is shorter and easier for people to read than binary" data-explain="Hex is for people. The computer still stores and processes the data as binary."><fieldset><legend class="activity-ask">What is the main reason people write binary data in hexadecimal?</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q1" value="a"/> <span class="quiz-text">Computers process hexadecimal faster than binary</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q1" value="b"/> <span class="quiz-text">It is shorter and easier for people to read than binary</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q1" value="c"/> <span class="quiz-text">Hexadecimal uses less memory inside the computer</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q1" value="d"/> <span class="quiz-text">Hexadecimal can store negative numbers</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
 <li class="activity-q" data-kind="number" data-answer="8" data-explain="One hex digit stands for 4 bits, so 32 ÷ 4 = 8 hex digits."><label class="activity-ask" for="a1-q2">A register holds 32 bits. How many hex digits are needed to write its value?</label><input class="activity-input" id="a1-q2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
-<li class="activity-q" data-kind="choice" data-answer="no" data-show="No" data-explain="The data is always stored as binary. Hex is only a shorter way of showing it on a screen or on paper."><fieldset><legend class="activity-ask">Writing data in hexadecimal changes how it is stored in the computer&#x27;s memory.</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q3" value="yes"/> <span class="quiz-text">Yes</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q3" value="no"/> <span class="quiz-text">No</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
+<li class="activity-q" data-kind="choice" data-answer="no" data-show="No" data-explain="The data is always stored as binary. Hex only changes how the value is shown to people."><fieldset><legend class="activity-ask">Writing data in hexadecimal changes how it is stored in the computer&#x27;s memory.</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q3" value="yes"/> <span class="quiz-text">Yes</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q3" value="no"/> <span class="quiz-text">No</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
 <li class="activity-q" data-kind="choice" data-answer="c" data-show="Each hex digit matches exactly 4 bits, so changing between them is quick" data-explain="16 = 2 × 2 × 2 × 2, so every hex digit lines up with one group of 4 bits. Denary digits do not line up with bits."><fieldset><legend class="activity-ask">Why is hexadecimal better than denary for showing binary data?</legend><ul class="quiz-options"><li><label class="quiz-option"><input type="radio" name="a1-q4" value="a"/> <span class="quiz-text">Denary numbers cannot be stored by a computer</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="b"/> <span class="quiz-text">Denary needs more digits than binary</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="c"/> <span class="quiz-text">Each hex digit matches exactly 4 bits, so changing between them is quick</span></label></li><li><label class="quiz-option"><input type="radio" name="a1-q4" value="d"/> <span class="quiz-text">Hexadecimal has no letters, so it is easier to type</span></label></li></ul></fieldset><div class="activity-feedback" aria-live="polite" hidden></div></li>
 <li class="activity-q" data-kind="text" data-answer="6C2F" data-explain="Split into groups of 4 bits: 0110 = 6, 1100 = C, 0010 = 2, 1111 = F. So the hex value is 6C2F."><label class="activity-ask" for="a1-q5">Write this 16-bit memory value in hex: <code>0110 1100 0010 1111</code></label><input class="activity-input" id="a1-q5" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
 <li class="activity-q" data-kind="text" data-answer="C0A8010A" data-explain="Split into groups of 4 bits: 1100 = C, 0000 = 0, 1010 = A, 1000 = 8, 0000 = 0, 0001 = 1, 0000 = 0, 1010 = A. So the hex value is C0A8010A."><label class="activity-ask" for="a1-q6">Write this 32-bit register value in hex: <code>1100 0000 1010 1000 0000 0001 0000 1010</code></label><input class="activity-input" id="a1-q6" type="text" autocomplete="off" spellcheck="false"/><div class="activity-feedback" aria-live="polite" hidden></div></li>
@@ -49,9 +49,9 @@
 </section>
 <!-- /activity:a1 -->
 <h2>Where is Hexadecimal Used?</h2>
-<p>Hex is used in many areas of computer science. In your exam you should be able to identify these uses and explain why hex is used for them.</p>
+<p>You will meet hex in lots of places in computing. In your exam you should be able to identify these uses and explain why hex is used for them.</p>
 <h3>Memory addresses and registers</h3>
-<p>Main memory (RAM) is made up of millions of locations. Each location has its own <strong>address</strong>, and each address is a binary number. The data stored at that address is binary too, and so are the values held in the CPU's registers.</p>
+<p>Main memory (RAM) is split into millions of numbered locations. The number of a location is called its <strong>address</strong>. Computers store these addresses in binary. The data stored at that address is binary too, and so are the values held in the CPU's registers.</p>
 <p>When programmers look at memory or registers, the addresses and values are shown in hex. Hex numbers are often written with <code>0x</code> in front, such as <code>0x7FF6A2C0</code>, to show that they are hex and not denary.</p>
 <h3 class="section-divider">Error codes</h3>
 <p>When something goes wrong, a computer often shows an <strong>error code</strong> in hex. The code may be a number that identifies the type of error, or the memory location where the error happened. Programmers and technicians look the code up to find out what went wrong.</p>
@@ -62,7 +62,7 @@
 </tbody></table></div>
 <p>These messages are examples to show how error codes look.</p>
 <aside class="callout callout-yellow">
-<p><em>To debug means to find and fix errors in a program.</em></p>
+<p><em>Debugging is the job of tracking down the mistakes in a program and putting them right.</em></p>
 </aside>
 <p>Hex makes debugging easier because the codes are short and easy to read and compare.</p>
 <aside class="callout callout-blue"><p><strong>Find out more:</strong> programmers sometimes use a <strong>memory dump</strong>. This shows the contents of part of the memory in hex, on screen or printed out. Find out why memory dumps are useful when fixing a program.</p></aside>
@@ -72,7 +72,7 @@
 <h3 class="section-divider">MAC addresses</h3>
 <figure class="lesson-figure lesson-figure--desktop"><img alt="The made-up MAC address 3A-7C-11-0B-E4-95 is split into two halves. The first half, 3A-7C-11, is the manufacturer code, which shows the company that made the network card. The second half, 0B-E4-95, is the serial code, which is different on every card. 12 hex digits × 4 bits = 48 bits." loading="lazy" src="{{root}}images/lessons/mac-address-parts.svg"/><figcaption>The manufacturer code and the serial code of a made-up MAC address.</figcaption></figure>
 <aside class="callout callout-yellow">
-<p><em>A MAC (media access control) address is a unique address that identifies a device on a network. It is given to the network interface card (NIC) when it is made.</em></p>
+<p><em>A MAC (media access control) address is a number that no other network card shares. The maker stores it on the network interface card (NIC) in the factory, and networks use it to tell devices apart.</em></p>
 </aside>
 <p>A MAC address is 48 bits long. It is usually written as 12 hex digits in six pairs, split by hyphens or colons, such as <code>3A-7C-11-0B-E4-95</code> or <code>3A:7C:11:0B:E4:95</code>. Lowercase letters are also used, such as <code>3a-7c-11-0b-e4-95</code>.</p>
 <aside class="callout callout-blue"><p>The first half of a MAC address identifies the manufacturer; the second half is the device's serial number.</p></aside>
@@ -122,7 +122,7 @@
 <li>So there are 256 × 256 × 256 = <strong>16,777,216</strong> possible colours.</li>
 </ul>
 <figure class="lesson-figure"><img alt="Red is #FF0000, green is #00FF00, blue is #0000FF, yellow is #FFFF00, cyan is #00FFFF, magenta is #FF00FF, black is #000000 and white is #FFFFFF." loading="lazy" src="{{root}}images/lessons/hex-colour-chart.svg"/><figcaption>Some common colours and their codes. #000000 has no light at all (black); #FFFFFF has full red, green and blue (white).</figcaption></figure>
-<p><strong>For example:</strong> to make a heading red in HTML, a web designer can write <code>&lt;h1 style="color:#FF0000;"&gt;</code>.</p>
+<p><strong>For example:</strong> a web designer who wants a navy-blue paragraph can write <code>&lt;p style="color:#000080;"&gt;</code> in the HTML.</p>
 <aside class="callout callout-blue"><p>Colour codes are usually six digits long. You may also see a short three-digit form, such as <code>#F00</code> for <code>#FF0000</code>, where each digit is written once instead of twice.</p></aside>
 <p>Hex is used because six hex digits are much easier to read, type and remember than 24 binary digits.</p>
 <!-- activity:a3 -->
