@@ -1744,10 +1744,10 @@ def static_side(current_slug):
         else f'<li><a href="{slug}.html">{esc(title)}</a></li>'
         for slug, title, _ in PAGES)
     explore = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
-    return ('<aside class="lesson-side" aria-label="Page menus">\n'
+    return ('<aside class="lesson-side page-side" aria-label="Page menus">\n'
             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="page-box-title">Compute Lounge</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n</div>\n'
-            '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="explore-box-title">Explore</h2>\n'
+            '<div class="unit-box news-box explore-box">\n<h2 class="unit-box-title" id="explore-box-title">Explore</h2>\n'
             f'<ul class="unit-list">{explore}</ul>\n</div>\n</aside>\n')
 
 
