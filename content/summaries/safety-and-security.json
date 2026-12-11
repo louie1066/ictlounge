@@ -59,7 +59,7 @@
         "<strong>Phishing</strong>: thieves trick people into revealing personal data such as bank details and passwords, usually through emails that pretend to be from legitimate organisations like banks, asking for account details to fix a problem",
         "<strong>Phishing prevention</strong>: never reveal bank details or passwords over email, as banks never ask for them; ignore emails that sound too good to be true; report phishing attempts to your email provider so the address can be blacklisted; spot the signs, which include poor grammar, an urgent subject line and an email address that does not match the company",
         "<strong>Pharming</strong>: malicious code installed on a user's computer or web server redirects the user to a bogus version of a legitimate website that looks almost identical, so personal data entered there can be collected",
-        "<strong>Pharming prevention</strong>: check the website URL before entering personal data, as the bogus site will have a slightly different address; make sure the site is secure, using Secure Sockets Layer (SSL) protocols and a web address that starts with https://; never enter personal data into an insecure site that starts with http://",
+        "<strong>Pharming prevention</strong>: check the website URL before entering personal data, as the bogus site will have a slightly different address; make sure the site is secure, using Secure Socket Layer (SSL) protocols and a web address that starts with https://; never enter personal data into an insecure site that starts with http://",
         "<strong>Smishing</strong>: phishing carried out by text message (SMS), such as a text that appears to be from your bank and asks you to contact a bogus number or website; texts can also promise gifts to lead you to a bogus site",
         "<strong>Smishing prevention</strong>: never reveal bank details or passwords over a phone or text message; ignore texts from suspicious or unknown numbers and do not click links or ring numbers in them; report smishing attempts to your mobile phone provider",
         "<strong>Vishing</strong>: phishing carried out by voice call or voice message, where scammers claim to work for a bank or tax agency and ask for account details or money",
@@ -97,7 +97,7 @@
         "<strong>Two-factor methods</strong>: username and password plus a one-time code sent to a mobile phone; username and password plus a physical token; username and password plus a digital token",
         "<strong>One time passcode (OTP)</strong>: a temporary code that works for one login session and expires after a short time; it is sent to the user's registered phone, so only the owner of the phone receives it",
         "<strong>Physical tokens</strong>: a physical device that generates a one-time passcode required to access the account, so someone who knows the login details still cannot get in without the token",
-        "<strong>Digital tokens</strong>: serve the same purpose as physical tokens, but the codes are sent to your mobile phone rather than a separate device; Google Authenticator is given as an example",
+        "<strong>Digital tokens</strong>: serve the same purpose as physical tokens, but the code is generated on your mobile phone rather than a separate device; Google Authenticator is given as an example",
         "<strong>User ids and passwords</strong>: make sure only authorised people have access; the user id identifies which part of the network and which resources the user can access; the password proves the user has the right to access the computer",
         "<strong>Making passwords secure</strong>: each user has their own user id; use a strong password with letters, numbers and symbols and keep it secret; change passwords regularly and use a different password for each account; a hacker cannot read password-protected data without guessing the password"
       ]
@@ -141,7 +141,7 @@
     ["Skimmer", "A device placed over a card slot that copies all the data stored on a card."],
     ["Smishing", "Phishing carried out by text message (SMS)."],
     ["Spyware", "Malware installed without the owner's knowledge to steal personal data, usually for fraud."],
-    ["Secure Socket Layer (SSL) [Secure Sockets Layer]", "Protocol that encrypts data sent between the user's computer and a website's server."],
+    ["Secure Socket Layer (SSL)", "Protocol that encrypts data sent between the user's computer and a website's server."],
     ["Transport Layer Security (TLS)", "The newer, more secure version of SSL."],
     ["Trojan horse", "A virus that pretends to be harmless software to trick you into downloading it."],
     ["Two-factor authentication", "A second layer of security on top of usernames, passwords or biometrics."],
