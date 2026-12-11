@@ -190,7 +190,8 @@
     result.hidden = true;
     if (newBtn) newBtn.hidden = true;
     status.textContent = "";
-    var top = sets.length > 1 ? sets[current] : questions[0];
+    // With two sets, scroll to the set buttons (a little higher than the set label) so the first question can be read.
+    var top = sets.length > 1 ? form.querySelector(".quiz-set-picker") : questions[0];
     top.scrollIntoView({ behavior: motion, block: "start" });
     var first = questions[0].querySelector("input");
     if (first) first.focus({ preventScroll: true });
