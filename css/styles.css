@@ -4373,7 +4373,10 @@ html.js .carousel-btn { display: flex; }
 .lesson-card:has(.activity) :is(p, ul, ol) { margin-top: 0; margin-bottom: 16px; }
 .lesson-card:has(.activity) .callout { margin: 20px 0; }
 .lesson-card:has(.activity) .callout :is(p, ul, ol):last-child { margin-bottom: 0; }
-.lesson-card:has(.activity) .lesson-figure { margin: 24px 0; }
+/* A picture sits in a .figure-group that already has its own margin and padding, so the picture adds none:
+   one 24px gap above and below, not a stack of them. */
+.lesson-card:has(.activity) .figure-group.figure-group { margin: 24px 0; padding: 0; }
+.lesson-card:has(.activity) .figure-group .lesson-figure { margin: 0; }
 .lesson-card:has(.activity) li + li { margin-top: 6px; }
 .lesson-card:has(.activity) .activity :is(p, ul, ol) { margin-bottom: 0; }
 .lesson-card:has(.activity) .activity .activity-intro { margin-bottom: 16px; }
