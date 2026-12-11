@@ -1,5 +1,8 @@
 """Questions for the Hexadecimal lesson. One source for the web activities, the worksheet and the answer key."""
 
+# Activities on this page sit in a drop-down (open on tablet and desktop, closed on phones).
+COLLAPSE = True
+
 HEX_VALUES = {"A": 10, "B": 11, "C": 12, "D": 13, "E": 14, "F": 15}
 
 
