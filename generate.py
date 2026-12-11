@@ -1811,7 +1811,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
         '<h2 class="section-title">Courses and lessons</h2>'
         f'<ul class="sitemap">{"".join(sections)}</ul>\n'
-        '</section>\n</article>\n</div>'
+        '</section>\n</article>\n' + static_side(None) + '</div>'
     ))
 
 
