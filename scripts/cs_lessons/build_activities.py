@@ -13,6 +13,13 @@ body_path = Path(sys.argv[2])
 esc = html.escape
 
 
+# Shown under the intro of activities marked "calc": True in the data file. The link goes to the calculator card
+# (id="converter", see generate.py converter_card()). Exams do not allow calculators, so the note says so.
+CALC_NOTE = ('<p class="activity-calc"><strong>Calculator:</strong> you can use the number calculator to help with these questions. '
+             '<a href="#converter">Go to the calculator</a>. <strong>Calculators are not allowed in the exam</strong>, '
+             'so practise working out each answer by hand too.</p>\n')
+
+
 def item_html(act_id, n, it):
     attrs = f'data-kind="{it["kind"]}" data-answer="{esc(it["answer"])}"'
     if it.get("show"):
@@ -47,6 +54,7 @@ def activity_html(act):
     return (f'<section class="activity" data-activity aria-labelledby="{act["id"]}-title">\n'
             f'{head}'
             f'<p class="activity-intro">{esc(act["intro"])}</p>\n'
+            f'{CALC_NOTE if act.get("calc") else ""}'
             f'<form class="activity-form" novalidate>\n<ol class="activity-list">\n{items}\n</ol>\n'
             '<div class="activity-actions"><p class="activity-status" role="status" aria-live="polite"></p>'
             '<button type="submit" class="quiz-button activity-check">Check answers</button></div>\n'

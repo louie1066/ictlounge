@@ -74,6 +74,7 @@ B2D_LIST = ["0110", "1101", "00101101", "01010110", "10001011", "11000110", "011
             "0000001001100101", "0001010000001010"]
 B2D = {
     "id": "a2",
+    "calc": True,
     "title": "Activity 2: Binary into denary",
     "intro": "Convert each binary number into denary. Type the denary number in the box.",
     "items": [{"kind": "number", "code": spaced(b), "ask": f"{len(b)}-bit binary:",
@@ -85,6 +86,7 @@ B2D = {
 D2B_LIST = [(11, 4), (5, 4), (37, 8), (92, 8), (150, 8), (177, 8), (205, 8), (64, 8), (700, 16), (3333, 16)]
 D2B = {
     "id": "a3",
+    "calc": True,
     "title": "Activity 3: Denary into binary",
     "intro": "Convert each denary number into binary. Use either method. Give the number of bits asked for, "
              "adding 0s on the left if you need to. You can leave spaces between groups of bits.",
