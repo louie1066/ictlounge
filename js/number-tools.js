@@ -257,13 +257,13 @@
     input.addEventListener("input", update);
     from.addEventListener("change", update);
     custom.addEventListener("input", update);
-    extra.addEventListener("input", update);
+    extra.addEventListener("change", update);
     target.addEventListener("change", function () {
       // Only the working changes, so run the whole update (it reads the target again).
       update();
     });
     reset.addEventListener("click", function () {
-      input.value = "156";
+      input.value = "";
       from.value = "10";
       extra.value = "";
       update();

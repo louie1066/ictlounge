@@ -1,14 +1,14 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="nt" data-numtool="base" hidden>
 <div class="nt-controls">
-<div><label for="nb-input">Number</label>
-<input type="text" id="nb-input" class="pdf-text" data-input value="156" autocomplete="off" spellcheck="false"></div>
-<div><label for="nb-from">The number is written in</label>
+<div><label for="nb-from">Select the number system</label>
 <select id="nb-from" class="pdf-text" data-from><option value="10" selected>Denary (base 10)</option><option value="2">Binary (base 2)</option><option value="16">Hexadecimal (base 16)</option><option value="8">Octal (base 8)</option><option value="custom">Another base</option></select></div>
 <div data-custom-wrap hidden><label for="nb-custom">Base (2 to 36)</label>
 <input type="number" id="nb-custom" class="pdf-text" data-custom min="2" max="36" step="1" value="5" inputmode="numeric"></div>
+<div><label for="nb-input">Number</label>
+<input type="text" id="nb-input" class="pdf-text" data-input autocomplete="off" spellcheck="false"></div>
 <div><label for="nb-extra">Also show in base (optional)</label>
-<input type="number" id="nb-extra" class="pdf-text" data-extra min="2" max="36" step="1" placeholder="2 to 36" inputmode="numeric"></div>
+<select id="nb-extra" class="pdf-text" data-extra><option value="" selected>None</option><option value="3">Base 3</option><option value="4">Base 4</option><option value="5">Base 5</option><option value="6">Base 6</option><option value="7">Base 7</option><option value="9">Base 9</option><option value="11">Base 11</option><option value="12">Base 12</option><option value="13">Base 13</option><option value="14">Base 14</option><option value="15">Base 15</option><option value="17">Base 17</option><option value="18">Base 18</option><option value="19">Base 19</option><option value="20">Base 20</option><option value="21">Base 21</option><option value="22">Base 22</option><option value="23">Base 23</option><option value="24">Base 24</option><option value="25">Base 25</option><option value="26">Base 26</option><option value="27">Base 27</option><option value="28">Base 28</option><option value="29">Base 29</option><option value="30">Base 30</option><option value="31">Base 31</option><option value="32">Base 32</option><option value="33">Base 33</option><option value="34">Base 34</option><option value="35">Base 35</option><option value="36">Base 36</option></select></div>
 </div>
 <div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
 <p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
