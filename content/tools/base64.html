@@ -1,0 +1,34 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-base64 hidden>
+<div class="nt-controls">
+<div><label for="b6-mode">What do you want to do?</label>
+<select id="b6-mode" class="pdf-text" data-mode><option value="encode" selected>Encode text into Base64</option><option value="decode">Decode Base64 into text</option></select></div>
+</div>
+<div class="nt-controls">
+<div class="nt-wide"><label for="b6-input" data-input-label>Type your text</label>
+<textarea id="b6-input" class="pdf-text nt-textarea" data-input rows="3" maxlength="5000" spellcheck="false"></textarea></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="nt-controls">
+<div class="nt-wide"><label for="b6-output" data-output-label>Result</label>
+<textarea id="b6-output" class="pdf-text nt-textarea" data-output rows="3" readonly spellcheck="false"></textarea></div>
+</div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to use the Base64 tool</h2>
+<ol>
+<li>Choose <strong>Encode text into Base64</strong> or <strong>Decode Base64 into text</strong>.</li>
+<li>Type or paste your text, or paste the Base64 code.</li>
+<li>The result appears straight away. Use the Result box to copy it.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: the word <code>Hi</code> becomes <code>SGk=</code> in Base64. Decoding <code>SGk=</code> gives <code>Hi</code> again.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Base64 uses 64 characters: the letters A to Z and a to z, the digits 0 to 9, and the symbols + and /. The = sign at the end is padding.</li>
+<li>Base64 turns data into safe text, so it can be sent in email or stored in a web page. It is not a secret code: anyone can decode it.</li>
+<li>Letters from other languages and emoji are changed into bytes first, using UTF-8, so they decode correctly.</li>
+<li>Your text is changed in your browser and is never sent anywhere.</li>
+</ul>
