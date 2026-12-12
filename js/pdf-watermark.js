@@ -64,6 +64,8 @@
     var input = $("[data-input]"), pick = $("[data-pick]"), drop = $("[data-drop]");
     var editor = $("[data-editor]"), summary = $("[data-summary]");
     var textInput = $("[data-text]"), layoutSel = $("[data-layout]"), angleSel = $("[data-angle]"), sizeSel = $("[data-size]");
+    var kindSel = $("[data-wmkind]"), wordsBox = $("[data-words-box]"), pictureBox = $("[data-picture-box]"), colourBox = $("[data-colour-box]");
+    var picPick = $("[data-picpick]"), picInput = $("[data-picinput]"), picNote = $("[data-picnote]");
     var colourSel = $("[data-colour]"), strengthSel = $("[data-strength]"), pagesSel = $("[data-pages]");
     var rangesBox = $("[data-ranges-box]"), rangesInput = $("[data-ranges]");
     var canvas = $("[data-canvas]"), over = $("[data-over]"), previewNote = $("[data-preview-note]");
@@ -73,6 +75,7 @@
 
     var fileName = "", pdfBytes = null, pdfDoc = null, pageCount = 0;
     var busy = false, downloadUrl = null, previewToken = 0, previewDims = null, previewTimer = 0;
+    var pic = null;   // the chosen picture: { img (for the preview), bytes (PNG for the file), aspect (width / height), name }
     var measure = null, allowed = null;   // a Helvetica Bold font used only to measure the words, and the characters it can write
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -84,10 +87,12 @@
     // The settings as they are now, with a problem message when the file cannot be marked yet ("problem" is empty when all is well).
     function settings() {
       var text = textInput.value.replace(/\s+/g, " ").trim();
-      var s = { text: text, mode: layoutSel.value, angle: Number(angleSel.value), sizeKey: sizeSel.value, colour: COLOURS[colourSel.value] || COLOURS.grey,
+      var s = { kind: kindSel.value, text: text, mode: layoutSel.value, angle: Number(angleSel.value), sizeKey: sizeSel.value, colour: COLOURS[colourSel.value] || COLOURS.grey,
                 opacity: Number(strengthSel.value), pages: [], problem: "" };
-      if (!text) { s.problem = "Type the words for the watermark."; return s; }
-      if (allowed) {
+      if (s.kind === "picture") {
+        if (!pic) { s.problem = "Choose a picture for the watermark."; return s; }
+      } else if (!text) { s.problem = "Type the words for the watermark."; return s; }
+      if (s.kind === "text" && allowed) {
         for (var i = 0; i < text.length; i++) {
           if (!allowed[text.charCodeAt(i)]) { s.problem = "The letter “" + text.charAt(i) + "” cannot be used. Use English letters, numbers and common signs."; return s; }
         }
@@ -119,9 +124,11 @@
       ctx.clearRect(0, 0, over.width, over.height);
       if (!previewDims || s.problem || !measure || s.pages.indexOf(previewDims.number) < 0) return;
       var k = over.width / previewDims.width;   // canvas pixels per point
-      var tw1 = measure.widthOfTextAtSize(s.text, 1);
+      var picture = s.kind === "picture";
+      var tw1 = picture ? pic.aspect : measure.widthOfTextAtSize(s.text, 1);   // width at size 1 (a picture's size is its height)
       var size = sizeFor(previewDims.width, previewDims.height, s.angle, s.mode, s.sizeKey, tw1);
       var spots = layout(previewDims.width, previewDims.height, tw1 * size, size, s.angle, s.mode);
+      var lift = picture ? 0.5 : LIFT;
       ctx.fillStyle = "rgb(" + s.colour.join(",") + ")";
       ctx.globalAlpha = s.opacity;
       ctx.font = "bold " + (size * k) + "px Helvetica, Arial, sans-serif";
@@ -131,7 +138,8 @@
         ctx.save();
         ctx.translate(p.x * k, (previewDims.height - p.y) * k);
         ctx.rotate(-s.angle * Math.PI / 180);
-        ctx.fillText(s.text, 0, LIFT * size * k);
+        if (picture) ctx.drawImage(pic.img, -tw1 * size * k / 2, -size * k / 2, tw1 * size * k, size * k);
+        else ctx.fillText(s.text, 0, lift * size * k);
         ctx.restore();
       });
       ctx.globalAlpha = 1;
@@ -181,6 +189,40 @@
       if (!rangesBox.hidden) rangesInput.focus();
       changed(true);
     });
+    // Words or a picture: only the matching settings are shown (the colour belongs to words only).
+    kindSel.addEventListener("change", function () {
+      var picture = kindSel.value === "picture";
+      wordsBox.hidden = picture;
+      colourBox.hidden = picture;
+      pictureBox.hidden = !picture;
+      changed(false);
+    });
+    // A chosen picture is drawn on a canvas (at most 1600 pixels along its longer side) and kept as a PNG, so any picture type the browser
+    // can show works, a see-through background is kept, and a turned phone photo comes out the right way up.
+    picPick.addEventListener("click", function () { picInput.value = ""; picInput.click(); });
+    picInput.addEventListener("change", function () {
+      var file = picInput.files && picInput.files[0];
+      if (!file) return;
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (blob) {
+          URL.revokeObjectURL(url);
+          if (!blob) { picNote.textContent = file.name + " could not be used. Try another picture."; return; }
+          blob.arrayBuffer().then(function (buf) {
+            pic = { img: c, bytes: new Uint8Array(buf), aspect: c.width / c.height, name: file.name };
+            picNote.textContent = "Picture: " + file.name;
+            changed(false);
+          });
+        }, "image/png");
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); picNote.textContent = file.name + " could not be read as a picture. Try a JPG or PNG file."; };
+      img.src = url;
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-chip]"), function (b) {
       b.addEventListener("click", function () { textInput.value = b.getAttribute("data-chip"); changed(false); });
     });
@@ -210,9 +252,12 @@
       progress.show("load", "Adding the watermark…");
       try {
         var doc = await PDFLib.PDFDocument.load(pdfBytes);
-        var font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        var picture = s.kind === "picture";
+        var font = picture ? null : await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+        var emb = picture ? await doc.embedPng(pic.bytes) : null;
+        var lift = picture ? 0.5 : LIFT;
         var pages = doc.getPages();
-        var tw1 = font.widthOfTextAtSize(s.text, 1);
+        var tw1 = picture ? pic.aspect : font.widthOfTextAtSize(s.text, 1);
         var t = s.angle * Math.PI / 180;
         for (var n = 0; n < s.pages.length; n++) {
           var page = pages[s.pages[n] - 1];
@@ -222,9 +267,13 @@
           var size = sizeFor(vw, vh, s.angle, s.mode, s.sizeKey, tw1), tw = tw1 * size;
           layout(vw, vh, tw, size, s.angle, s.mode).forEach(function (p) {
             // where the words start, so that the middle of them lands on the middle point
-            var sx = p.x - tw / 2 * Math.cos(t) + LIFT * size * Math.sin(t);
-            var sy = p.y - tw / 2 * Math.sin(t) - LIFT * size * Math.cos(t);
+            var sx = p.x - tw / 2 * Math.cos(t) + lift * size * Math.sin(t);
+            var sy = p.y - tw / 2 * Math.sin(t) - lift * size * Math.cos(t);
             var at = toPage(page, sx, sy);
+            if (picture) {
+              page.drawImage(emb, { x: at.x, y: at.y, width: tw, height: size, opacity: s.opacity, rotate: PDFLib.degrees(s.angle + at.turn) });
+              return;
+            }
             page.drawText(s.text, { x: at.x, y: at.y, size: size, font: font, color: PDFLib.rgb(s.colour[0] / 255, s.colour[1] / 255, s.colour[2] / 255),
                                     opacity: s.opacity, rotate: PDFLib.degrees(s.angle + at.turn) });
           });
