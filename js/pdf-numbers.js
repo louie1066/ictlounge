@@ -205,7 +205,7 @@
     function reset() {
       previewToken++;
       clearTimeout(previewTimer);
-      if (pdfDoc) pdfDoc.destroy();
+      if (pdfDoc) pdfDoc.loadingTask.destroy();   // PDF.js 6: the document is closed through its loading task
       pdfDoc = null; pdfBytes = null; pageCount = 0; previewDims = null;
       canvas.width = canvas.height = 0;
       editor.hidden = true;
