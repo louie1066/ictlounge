@@ -4488,3 +4488,12 @@ html.js .carousel-btn { display: flex; }
   .calculator-body { padding: 6px 10px 8px; }
   .calculator-warning { margin-top: 6px; padding: 3px 8px; font-size: 0.72rem; }
 }
+
+/* Equal-width columns for the number tables in the Binary and Denary and Hexadecimal lessons (class lesson-table--equal).
+   Tablet and desktop only: fixed layout gives each column the same share of the table width.
+   Phones keep the normal layout so the existing scrolling tables still work. */
+@media (min-width: 768px) {
+  .lesson-table--equal { table-layout: fixed; }
+  .lesson-table--equal th,
+  .lesson-table--equal td { overflow-wrap: anywhere; }
+}
