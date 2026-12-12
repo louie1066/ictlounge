@@ -2332,7 +2332,8 @@ def lesson_content(lesson, lessons, preview=False):
         # structured data and search.
         f'<p class="lead">{esc(lesson.get("short") or lesson["summary"])}</p>\n'
         f'{summary_print}'
-        '<p class="view-count" data-view-count hidden></p>\n'
+        # Only unit tests show a view count (lessons and unit summaries are not counted).
+        f'{"<p class=\"view-count\" data-view-count hidden></p>" + chr(10) if lesson.get("is_test") else ""}'
         # A test's questions sit inside the header card, so the page is one white card. Lessons keep their body in their own cards.
         f'{keywords}\n{objectives}{head_body}</section>\n'
         f'{tail_body}\n'
