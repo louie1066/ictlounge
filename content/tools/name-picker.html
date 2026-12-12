@@ -1,0 +1,56 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="np" data-namepicker hidden>
+
+<div class="np-row">
+<div class="np-field"><label for="np-saved">Saved classes</label>
+<select id="np-saved" class="pdf-text" data-class-select><option value="">No saved classes yet</option></select></div>
+<div class="nt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-load>Open class</button>
+<button type="button" class="quiz-button pdf-secondary" data-delete>Delete class</button>
+</div>
+</div>
+
+<div class="np-field"><label for="np-class-name">Class name</label>
+<input type="text" id="np-class-name" class="pdf-text" data-class-name maxlength="60" placeholder="For example, Form 2A" autocomplete="off"></div>
+
+<div class="np-field"><label for="np-names">Student names, one on each line</label>
+<textarea id="np-names" class="pdf-text nt-textarea" data-names rows="8" maxlength="6000" spellcheck="false"></textarea>
+<p class="np-count" data-count aria-live="polite"></p></div>
+
+<div class="nt-buttons"><button type="button" class="quiz-button" data-save>Save class</button></div>
+
+<div class="np-options"><label><input type="checkbox" data-no-repeat> Do not pick the same name twice</label></div>
+
+<div class="np-stage-wrap">
+<div class="np-stage" data-stage aria-hidden="true"><span data-stage-text>Ready</span></div>
+<button type="button" class="quiz-button np-pick" data-pick>Pick a name</button>
+</div>
+
+<p class="np-result" data-result role="status" aria-live="polite"></p>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+
+<div class="np-picked">
+<h3>Picked so far</h3>
+<ol data-picked></ol>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset picks</button></div>
+</div>
+
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Type a class name, then type one student name on each line.</li>
+<li>Press <strong>Save class</strong>. The class is kept on this device, so you can open it again later.</li>
+<li>Press <strong>Pick a name</strong>. The names scroll and slow down, and then one name is picked.</li>
+<li>Tick <strong>Do not pick the same name twice</strong> to take each name out of the draw after it is picked.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: type Form 2A on the first line of the class box, then one student name on each line below it. Save the class, and next time open it from the list.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Every name has the same chance of being picked. The choice is made by the browser's random number generator, before the names start to scroll.</li>
+<li>Names are saved only in this browser on this device. Clearing the browser's site data, or using a private window, removes them.</li>
+<li>Names that are the same, apart from capital letters, are counted once.</li>
+<li>Picks are kept until you press <strong>Reset picks</strong>, or until you open another class.</li>
+<li>Your names are never sent anywhere. Everything happens in your browser.</li>
+</ul>

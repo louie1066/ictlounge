@@ -3013,6 +3013,7 @@ TOOL_ICONS = {
     "text-to-binary-converter": "M3 4h8v8H3zM5.5 10L7 6l1.5 4M5.8 9h2.4M14 6h7M14 10h7M3 16h18M3 20h12",
     "html-css-js-editor": "M3 4h18v16H3zM3 9h18M9 12l-2 2 2 2M15 12l2 2-2 2M13 11l-2 6",
     "colour-converter": "M12 3.5l6 7a6 6 0 1 1-12 0z",
+    "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
 }
 
 
