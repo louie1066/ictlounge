@@ -5389,6 +5389,8 @@ html.js .share { display: block; }
   .tools-set .tools-block + .tools-cat {
     margin-top: 20px; padding-top: 20px; border-top: 1px solid #d0d1d5;
   }
+  /* No dividing lines between the PDF groups (inside the "PDF Tools" block); the spacing stays. */
+  .tools-set .tools-block .tools-cat + .tools-cat { border-top: 0; }
   :root[data-theme="dark"] .tools-set .tools-cat + .tools-cat,
   :root[data-theme="dark"] .tools-set .tools-block + .tools-cat { border-top-color: var(--border); }
 }
