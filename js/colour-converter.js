@@ -647,10 +647,16 @@
 
   var eyeBtn = root.querySelector("[data-eyedropper]");
   var eyeMsg = root.querySelector("[data-eye-msg]");
-  if ("EyeDropper" in window && eyeBtn) {
+  if (eyeBtn) {
     eyeBtn.hidden = false;
     eyeBtn.addEventListener("click", function () {
       eyeMsg.textContent = "";
+      // The eyedropper needs a computer browser (Chrome or Edge). Phones and other browsers get a message instead.
+      var onPhone = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (onPhone || !("EyeDropper" in window)) {
+        eyeMsg.textContent = "The eyedropper works in Chrome or Edge on a computer. It does not work on phones.";
+        return;
+      }
       var dropper;
       try { dropper = new window.EyeDropper(); } catch (err) { eyeMsg.textContent = "The eyedropper did not start. Try again."; return; }
       dropper.open().then(function (result) {
