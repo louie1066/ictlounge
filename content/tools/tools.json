@@ -80,5 +80,16 @@
     "scripts": [
       "pdf-images-out.js"
     ]
+  },
+  {
+    "id": "protect-pdf",
+    "title": "Protect PDF",
+    "group": "Protect",
+    "blurb": "Lock a PDF with passwords",
+    "summary": "Lock a PDF with a password. Stop other people from copying, editing or printing it, or from opening it at all. It runs in your browser, so your file is never uploaded.",
+    "description": "Protect a PDF for free with AES-256 encryption. Choose a password to open it, and decide whether people may print, copy text, edit or comment. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-protect.js"
+    ]
   }
 ]
