@@ -41,7 +41,7 @@ def activity_html(act):
     title = f'<h3 class="activity-title" id="{act["id"]}-title">{esc(act["title"])}</h3>\n'
     # COLLAPSE = True in the data file: the activity sits in a drop-down. js/activity.js closes it on phones.
     collapse = getattr(data, "COLLAPSE", False)
-    head = (f'<details class="activity-drop" open>\n<summary class="activity-summary">{title.strip()}'
+    head = (f'<details class="activity-drop">\n<summary class="activity-summary">{title.strip()}'
             f'<span class="activity-count">{len(act["items"])} questions</span></summary>\n') if collapse else title
     tail = '</details>\n' if collapse else ''
     return (f'<section class="activity" data-activity aria-labelledby="{act["id"]}-title">\n'
