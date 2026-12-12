@@ -5428,3 +5428,53 @@ html.js .share { display: block; }
 .tt-key { width: min(100%, 40rem); }
 @media (max-width: 479.98px) { .tt-table :is(th, td) { padding: 5px 6px; font-size: 0.9rem; } .tt-table th.tt-work { font-size: 0.8rem; max-width: 8rem; } }
 @media print { .tt-buttons, .tt-check { display: none; } }
+
+/* Logic Gate Simulator (content/tools/logic-gate-simulator.html, js/logic-gates.js). The board is an SVG drawn at 1:1 scale,
+   so parts keep the same size on a phone and a laptop. Parts take drags (touch-action none); the background still scrolls the page. */
+.lg-row { display: flex; gap: 8px; align-items: center; }
+.lg-row .pdf-text { flex: 1 1 auto; min-width: 0; }
+.lg-add-title { margin: 4px 0 6px; font-weight: 700; }
+.lg-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.lg-palette .quiz-button { min-width: 4.2rem; }
+.lg-board { display: block; width: 100%; height: auto; margin: 4px 0 16px; border: 1px solid var(--border); border-radius: 6px;
+  background-color: var(--surface); background-image: radial-gradient(circle, rgba(127, 127, 127, 0.25) 1px, transparent 1.2px);
+  background-size: 20px 20px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.lg-part { cursor: grab; touch-action: none; }
+.lg-part:focus { outline: none; }
+.lg-part:focus-visible .lg-switch { stroke: var(--accent-cyan, #06b6d4); stroke-width: 3; }
+.lg-gate { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.lg-gate-extra, .lg-line { fill: none; stroke: var(--text); stroke-width: 2; }
+.lg-gate-label { font: 700 10px Consolas, monospace; fill: var(--text-muted); text-anchor: middle; pointer-events: none; }
+.lg-name { font: 700 15px Consolas, monospace; fill: var(--text); text-anchor: middle; pointer-events: none; }
+.lg-switch { fill: #e5e7eb; stroke: #6b7280; stroke-width: 2; cursor: pointer; }
+.lg-switch.lg-on { fill: #bbf7d0; stroke: #15803d; }
+.lg-switch-value { font: 700 17px Consolas, monospace; fill: #374151; text-anchor: middle; pointer-events: none; }
+.lg-switch-value.lg-on { fill: #14532d; }
+.lg-lamp { fill: #e5e7eb; stroke: #6b7280; stroke-width: 2; }
+.lg-lamp.lg-on { fill: #facc15; stroke: #a16207; }
+.lg-lamp-value { font: 700 14px Consolas, monospace; fill: #374151; text-anchor: middle; pointer-events: none; }
+.lg-wire { fill: none; stroke: #94a3b8; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.lg-wire.lg-on { stroke: #16a34a; }
+.lg-wire.lg-selected { stroke-dasharray: 7 5; stroke-width: 4; }
+.lg-wire-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; touch-action: none; }
+.lg-pin { cursor: crosshair; }
+.lg-pin-hit { fill: transparent; }
+.lg-pin-dot { fill: var(--text); }
+.lg-pin-dot.lg-free { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.lg-wiring .lg-pin-in .lg-pin-dot, .lg-pending .lg-pin-dot { fill: #2563eb; stroke: #2563eb; }
+.lg-select-box { fill: rgba(37, 99, 235, 0.08); stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 5 4; }
+:root[data-theme="dark"] .lg-switch { fill: #334155; stroke: #94a3b8; }
+:root[data-theme="dark"] .lg-switch.lg-on { fill: #166534; stroke: #4ade80; }
+:root[data-theme="dark"] .lg-switch-value, :root[data-theme="dark"] .lg-lamp-value { fill: #f1f5f9; }
+:root[data-theme="dark"] .lg-switch-value.lg-on { fill: #f0fdf4; }
+:root[data-theme="dark"] .lg-lamp { fill: #334155; stroke: #94a3b8; }
+:root[data-theme="dark"] .lg-lamp.lg-on { fill: #facc15; stroke: #fde68a; }
+:root[data-theme="dark"] .lg-lamp-value.lg-on { fill: #1f2937; }
+:root[data-theme="dark"] .lg-wire { stroke: #64748b; }
+:root[data-theme="dark"] .lg-wire.lg-on { stroke: #4ade80; }
+:root[data-theme="dark"] .lg-wiring .lg-pin-in .lg-pin-dot, :root[data-theme="dark"] .lg-pending .lg-pin-dot { fill: #60a5fa; stroke: #60a5fa; }
+.lg-expressions { margin: 0 0 8px; }
+.lg-expressions code { font-size: 1rem; }
+.lg-results .tt-table tr.lg-now td { outline: 2px solid #f59e0b; outline-offset: -2px; }
+.lg-results .tt-table tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
+@media print { .lg-palette, .lg-row .quiz-button { display: none; } }

@@ -1,0 +1,74 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt lg" data-logicgates hidden>
+<div class="nt-controls">
+<div class="nt-wide"><label for="lg-expression">Draw a circuit from an expression</label>
+<div class="lg-row"><input type="text" id="lg-expression" class="pdf-text tt-input" data-expression value="X = (A AND B) OR NOT C" maxlength="200" autocomplete="off" spellcheck="false" autocapitalize="characters">
+<button type="button" class="quiz-button" data-build>Draw</button></div></div>
+<div><label for="lg-example">Or pick an example</label>
+<select id="lg-example" class="pdf-text" data-example>
+<option value="">Choose an example</option>
+<option value="X = A AND B">AND gate</option>
+<option value="X = A OR B">OR gate</option>
+<option value="X = NOT A">NOT gate</option>
+<option value="X = A NAND B">NAND gate</option>
+<option value="X = A NOR B">NOR gate</option>
+<option value="X = A XOR B">XOR gate</option>
+<option value="X = (A AND B) OR NOT C">(A AND B) OR NOT C</option>
+<option value="X = (A OR B) AND (NOT B OR C)">(A OR B) AND (NOT B OR C)</option>
+<option value="S = A XOR B; C = A AND B">Half adder (two outputs)</option>
+<option value="X = NOT (A NAND B)">NAND gates make AND</option>
+</select></div>
+</div>
+
+<p class="lg-add-title">Add a part</p>
+<div class="lg-palette" role="group" aria-label="Add a part">
+<button type="button" class="quiz-button pdf-secondary" data-add="in">Input</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="AND">AND</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="OR">OR</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="NOT">NOT</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="NAND">NAND</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="NOR">NOR</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="XOR">XOR</button>
+<button type="button" class="quiz-button pdf-secondary" data-add="out">Output</button>
+</div>
+<div class="nt-buttons tt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-delete disabled>Delete selected</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear>Clear the board</button>
+</div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<svg class="lg-board" data-board xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="group" aria-label="Logic circuit. Tap a switch to change it between 0 and 1."></svg>
+<div class="lg-results" data-results aria-live="polite"></div>
+</div>
+
+<h2>How to use the logic gate simulator</h2>
+<ol>
+<li>Type an expression, such as <code>X = (A AND B) OR NOT C</code>, and press <strong>Draw</strong>. The circuit is drawn for you. Or build your own with the <strong>Add a part</strong> buttons.</li>
+<li>Tap a switch on the left to change it between 0 and 1. Wires carrying 1 turn green, and an output lamp lights up when it is 1.</li>
+<li>Drag a gate to move it. To join two parts with a wire, tap a pin on the right of one part (its output), then a pin on the left of another (its input).</li>
+<li>Tap a part or a wire to select it, then press <strong>Delete selected</strong> to remove it.</li>
+<li>Below the board, the truth table and the expression for each output change as you build. The highlighted row matches the switches as they are now.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: the half adder adds two bits. Pick it from the examples. With A = 1 and B = 1, the sum S is 0 and the carry C is 1, because 1 + 1 = 10 in binary.</p></aside>
+
+<h2>The six logic gates</h2>
+<div class="table-wrap"><table class="lesson-table tt-key">
+<thead><tr><th scope="col">Gate</th><th scope="col">Output is 1 when</th></tr></thead>
+<tbody>
+<tr><td><code>NOT</code></td><td>the input is 0. It has one input and flips it.</td></tr>
+<tr><td><code>AND</code></td><td>both inputs are 1</td></tr>
+<tr><td><code>OR</code></td><td>at least one input is 1</td></tr>
+<tr><td><code>NAND</code></td><td>the inputs are not both 1 (the opposite of AND)</td></tr>
+<tr><td><code>NOR</code></td><td>both inputs are 0 (the opposite of OR)</td></tr>
+<tr><td><code>XOR</code></td><td>the two inputs are different</td></tr>
+</tbody>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li>The small circle on the NOT, NAND and NOR symbols means "the opposite". It turns a 1 into a 0 and a 0 into a 1.</li>
+<li>A gate input with no wire counts as 0. In the expression it is shown as <code>?</code>.</li>
+<li>To draw two outputs at once, put a semicolon between them, for example <code>S = A XOR B; C = A AND B</code>.</li>
+<li>The simulator takes up to 6 inputs. Each input can feed as many gates as you like.</li>
+<li>To check a circuit you drew on paper, build it here and compare its truth table with yours. The <a href="truth-table.html">Truth Table Generator</a> shows the working for each step.</li>
+<li>Everything is worked out in your browser and nothing is sent anywhere.</li>
+</ul>
