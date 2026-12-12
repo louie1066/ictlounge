@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="t d">
+<title id="t">Adding 11011010 and 00101101 causes an overflow error</title>
+<desc id="d">The same addition as before, but the first number has a 1 in the 64 column. Carries go into the 16, 32, 64 and 128 columns, and the last carry needs a 9th bit (the 256 column) that the 8-bit register does not have. The register keeps only 00000111, which is 7, but 218 + 45 = 263.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="360" fill="#ffffff"/>
+<text x="340" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">11011010 + 00101101</text>
+<text x="197" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#b91c1c">256</text>
+<text x="251" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">128</text>
+<text x="305" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>
+<text x="359" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">32</text>
+<text x="413" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">16</text>
+<text x="467" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">8</text>
+<text x="521" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">4</text>
+<text x="575" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">2</text>
+<text x="629" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">1</text>
+<rect x="224" y="218" width="432" height="48" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+<text x="20" y="112" font-size="17" fill="#4b5563">First number</text>
+<text x="251" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="305" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="359" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="413" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="467" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="521" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="575" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="629" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="20" y="152" font-size="17" fill="#4b5563">Second number</text>
+<text x="251" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="305" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="359" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="413" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="467" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="521" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="575" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="629" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="210" y="152" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">+</text>
+<text x="20" y="192" font-size="17" fill="#c2410c">Carry</text>
+<text x="251" y="192" text-anchor="middle" font-size="19" font-weight="bold" fill="#c2410c">1</text>
+<text x="305" y="192" text-anchor="middle" font-size="19" font-weight="bold" fill="#c2410c">1</text>
+<text x="359" y="192" text-anchor="middle" font-size="19" font-weight="bold" fill="#c2410c">1</text>
+<text x="413" y="192" text-anchor="middle" font-size="19" font-weight="bold" fill="#c2410c">1</text>
+<text x="197" y="192" text-anchor="middle" font-size="19" font-weight="bold" fill="#b91c1c">1</text>
+<rect x="173" y="218" width="48" height="48" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="197" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#b91c1c">1</text>
+<line x1="196" y1="204" x2="656" y2="204" stroke="#1f2937" stroke-width="2"/>
+<text x="20" y="252" font-size="17" fill="#15803d">Answer</text>
+<text x="251" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">0</text>
+<text x="305" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">0</text>
+<text x="359" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">0</text>
+<text x="413" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">0</text>
+<text x="467" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">0</text>
+<text x="521" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">1</text>
+<text x="575" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">1</text>
+<text x="629" y="252" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">1</text>
+<text x="340" y="304" text-anchor="middle" font-size="18" font-weight="bold" fill="#b91c1c">Overflow: the 9th bit does not fit in the register</text>
+<text x="340" y="334" text-anchor="middle" font-size="17" fill="#4b5563">The register keeps 00000111 = 7, but 218 + 45 = 263</text>
+</svg>
