@@ -2170,29 +2170,32 @@ def lesson_activity_script(lesson):
     # v: tables marked lesson-table--bits (binary place values) load js/bits.js, which makes the bits clickable.
     if "lesson-table--bits" in text:
         scripts += '<script src="../js/bits.js" defer></script>'
-    # Lessons flagged "converter" in lessons.json get the number calculator card in the right-hand column (see converter_card).
-    if lesson.get("converter"):
-        scripts += '<script src="../js/converter.js" defer></script>'
+    # Lessons flagged "calculator" in lessons.json get the calculator card in the right-hand column (see calculator_card).
+    if lesson.get("calculator"):
+        scripts += '<script src="../js/calculator.js" defer></script>'
     return scripts
 
 
-def converter_card():
-    """The number calculator card under "In this unit" (lessons flagged "converter" in lessons.json). Three boxes
-    (denary, binary, hexadecimal) filled in by js/converter.js. The activities link to it with #converter."""
+def calculator_card():
+    """The calculator card under "In this unit" (lessons flagged "calculator" in lessons.json). A plain four-function
+    calculator driven by js/calculator.js. The activities link to it with #calculator."""
+    keys = [("clear", "C", "calc-fn"), ("back", "\u232b", "calc-fn"), ("/", "\u00f7", "calc-op"), ("*", "\u00d7", "calc-op"),
+            ("7", "7", ""), ("8", "8", ""), ("9", "9", ""), ("-", "\u2212", "calc-op"),
+            ("4", "4", ""), ("5", "5", ""), ("6", "6", ""), ("+", "+", "calc-op"),
+            ("1", "1", ""), ("2", "2", ""), ("3", "3", ""), ("=", "=", "calc-eq"),
+            ("0", "0", "calc-zero"), (".", ".", "")]
+    names = {"clear": "Clear", "back": "Delete last digit", "/": "Divide", "*": "Multiply", "-": "Minus", "+": "Plus",
+             "=": "Equals", ".": "Decimal point"}
+    buttons = "".join(
+        f'<button type="button" class="calc-key {cls}" data-key="{k}" aria-label="{names.get(k, k)}">{label}</button>'
+        for k, label, cls in keys)
     return (
-        '<div class="unit-box converter-card" id="converter" role="group" aria-labelledby="converter-title">\n'
-        '<h2 class="unit-box-title" id="converter-title">Calculator</h2>\n'
-        '<div class="converter-body">\n'
-        '<p class="converter-intro">Type a number in any box to change it into the other two number systems.</p>\n'
-        '<label class="converter-label" for="conv-den">Denary</label>'
-        '<input class="converter-input" id="conv-den" data-base="den" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">\n'
-        '<label class="converter-label" for="conv-bin">Binary</label>'
-        '<input class="converter-input" id="conv-bin" data-base="bin" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">\n'
-        '<label class="converter-label" for="conv-hex">Hexadecimal</label>'
-        '<input class="converter-input" id="conv-hex" data-base="hex" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false">\n'
-        '<p class="converter-msg" role="status" aria-live="polite"></p>\n'
-        '<button type="button" class="converter-clear">Clear</button>\n'
-        '<p class="converter-warning"><strong>Calculators are not allowed in the exam.</strong> Use this to practise and to check your answers.</p>\n'
+        '<div class="unit-box calculator-card" id="calculator" role="group" aria-labelledby="calculator-title">\n'
+        '<h2 class="unit-box-title" id="calculator-title">Calculator</h2>\n'
+        '<div class="calculator-body">\n'
+        '<div class="calc-screen"><p class="calc-history">&nbsp;</p><p class="calc-display" role="status" aria-live="polite">0</p></div>\n'
+        f'<div class="calc-keys">{buttons}</div>\n'
+        '<p class="calculator-warning"><strong>Calculators are not allowed in the exam.</strong> Use this to practise and to check your answers.</p>\n'
         '</div>\n'
         '</div>\n'
     )
@@ -2289,13 +2292,13 @@ def lesson_content(lesson, lessons, preview=False):
         f'{quick_links(lesson, lessons, preview)}'
         # A lesson with a calculator keeps the unit box and the calculator together in one sticky block, so the calculator
         # does not slide under the unit box on desktop.
-        f'{"<div class=\"side-sticky\">" if lesson.get("converter") else ""}'
+        f'{"<div class=\"side-sticky\">" if lesson.get("calculator") else ""}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
-        f'{converter_card() + "</div>" if lesson.get("converter") else ""}'
+        f'{calculator_card() + "</div>" if lesson.get("calculator") else ""}'
         '</aside>\n'
         '</div>\n'
         # Bottom copy of the breadcrumb, just above the page footer (same as guide pages).
