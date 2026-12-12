@@ -3065,6 +3065,7 @@ TOOL_ICONS = {
     "number-base-converter": "M3 4h8v6H3zM13 14h8v6h-8zM7 10v3a2 2 0 0 0 2 2h2M9.5 13l2 2-2 2",
     "twos-complement-converter": "M3 6h8v12H3zM13 6h8v12h-8zM5 12h4M17 9v6M15 12h4",
     "text-to-binary-converter": "M3 4h8v8H3zM5.5 10L7 6l1.5 4M5.8 9h2.4M14 6h7M14 10h7M3 16h18M3 20h12",
+    "base64": "M4 7h7v10H4zM13 7h7v10h-7zM11 12h2M7 10v4M17 10v4",
     "caesar-cipher": "M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4M9 10l1.5 4 1.5-4M12 14l1.5-4 1.5 4",
     "morse-code": "M3 12h3M9 12h1.5M13 12h4M20 12h.01M7 8v8M14 8v8",
     "html-css-js-editor": "M3 4h18v16H3zM3 9h18M9 12l-2 2 2 2M15 12l2 2-2 2M13 11l-2 6",
