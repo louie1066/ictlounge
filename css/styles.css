@@ -5164,3 +5164,31 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 @media (prefers-reduced-motion: reduce) {
   .cc *, .cc *::before, .cc *::after { transition: none; animation: none; }
 }
+
+/* Share buttons on lesson, news, blog and tool pages. Hidden without JavaScript, as the menu needs it. */
+.share { display: none; position: relative; margin: 8px 0 16px; }
+html.js .share { display: inline-block; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px;
+  font: inherit; font-weight: 600; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+}
+.share-btn:hover { background: var(--current-row); }
+.share-btn:focus-visible, .share-item:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.share-ico { width: 20px; height: 20px; flex: none; }
+.share-menu {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 220px; margin: 0; padding: 6px;
+  list-style: none; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.share-menu[hidden] { display: none; }
+.share-menu li { margin: 0; }
+.share-native[hidden] { display: none; }
+.share-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px;
+  font: inherit; color: var(--text); text-decoration: none; text-align: left;
+  background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.share-item:hover { background: var(--current-row); }
+.share-status { margin: 6px 0 0; font-size: 0.95rem; color: var(--text-muted); min-height: 1.2em; }
+@media print { .share { display: none !important; } }

@@ -861,8 +861,59 @@ def finish_page_images(page_file):
     page_file.write_text(text, encoding="utf-8")
 
 
+# ---------- Share buttons ----------
+# Simple line icons for the share menu. They are decorative: the link text names each option.
+SHARE_ICONS = {
+    "copy": '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    "email": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "whatsapp": '<path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 18.7z"/>',
+    "facebook": '<path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l.5-3H14V8z"/>',
+    "x": '<path d="M4 4l16 16M20 4L4 20"/>',
+    "telegram": '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',
+    "more": '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+}
+
+
+def share_icon(name):
+    return (f'<svg class="share-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
+            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{SHARE_ICONS[name]}</svg>')
+
+
+def share_bar(root, path, title):
+    """The Share button and its menu: Copy link, Email, WhatsApp, Facebook, X, Telegram, and More options where the
+    browser has its own share sheet (shown by js/share.js). Each option is a plain link to that service."""
+    from urllib.parse import quote
+    url = f"{SITE_URL}/{path}"
+    qu = quote(url, safe="")
+    qt = quote(title, safe="")
+    slug = re.sub(r"[^a-z0-9]+", "-", path.lower()).strip("-")
+    links = [
+        ("email", "Email", f"mailto:?subject={qt}&body={qu}", False),
+        ("whatsapp", "WhatsApp", f"https://wa.me/?text={quote(title + ' ' + url, safe='')}", True),
+        ("facebook", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={qu}", True),
+        ("x", "X", f"https://x.com/intent/post?url={qu}&text={qt}", True),
+        ("telegram", "Telegram", f"https://t.me/share/url?url={qu}&text={qt}", True),
+    ]
+    items = [f'<li><button type="button" class="share-item" data-share-copy>{share_icon("copy")}<span>Copy link</span></button></li>']
+    new_tab_attrs = ' target="_blank" rel="noopener"'
+    for key, label, href, new_tab in links:
+        attrs = new_tab_attrs if new_tab else ""
+        items.append(f'<li><a class="share-item" href="{esc(href)}"{attrs}>{share_icon(key)}<span>{label}</span></a></li>')
+    items.append(f'<li class="share-native" hidden><button type="button" class="share-item" data-share-native>'
+                 f'{share_icon("more")}<span>More options</span></button></li>')
+    return (
+        f'<div class="share" data-share-widget data-share-url="{esc(url)}" data-share-title="{esc(title)}">'
+        f'<button type="button" class="share-btn" data-share-open aria-expanded="false" aria-controls="share-{slug}">'
+        f'{share_icon("copy")}<span>Share</span></button>'
+        f'<ul class="share-menu" id="share-{slug}" hidden data-share-menu>{"".join(items)}</ul>'
+        f'<p class="share-status" data-share-status role="status" aria-live="polite"></p>'
+        f'<script src="{root}js/share.js?v={asset_version()}" defer></script>'
+        '</div>'
+    )
+
+
 def render_page(template, *, root, title, description, nav_active, content, path=None, extra_head="",
-                image="", og_type="website", image_size=("1200", "630")):
+                image="", og_type="website", image_size=("1200", "630"), share=False):
     """Fill the layout template. root is "" on the home page and "../" elsewhere.
 
     path is the page's address relative to SITE_URL, used for the canonical link.
@@ -896,6 +947,9 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
+    if share and path is not None:
+        # The Share button goes straight after the page's first heading (the page title).
+        content = content.replace("</h1>", "</h1>\n" + share_bar(root, path, title.split(" | ")[0]), 1)
     replacements = {
         "{{root}}": root,
         "{{search_v}}": search_version(),
@@ -3297,7 +3351,7 @@ def main():
         write(OUT_DIR / "lessons" / f"{lesson['id']}.html", render_page(
             template, root="../", title=f"{page_title} | Compute Lounge",
             description=lesson["summary"], nav_active=lesson["course_key"],
-            content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html",
+            content=lesson_content(lesson, lessons, preview), path=f"lessons/{lesson['id']}.html", share=True,
             extra_head=('<script src="../js/quiz.js" defer></script>' if lesson.get("is_test")
                         else lesson_json_ld(lesson, meta_description(lesson["summary"])) + lesson_activity_script(lesson)),
         ))
@@ -3320,7 +3374,7 @@ def main():
             page = f"{key}/{item['id']}.html"
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{item['title']} | Compute Lounge", description=item["summary"],
-                nav_active=key, content=news_page_content(item, items, key), path=page,
+                nav_active=key, content=news_page_content(item, items, key), path=page, share=True,
                 extra_head=news_json_ld(item, key), og_type="article",
             ))
             paths.append(page)
@@ -3344,7 +3398,7 @@ def main():
             page = blog_url(post)
             write(OUT_DIR / page, render_page(
                 template, root="../../", title=f"{post['title']} | Compute Lounge", description=post["summary"],
-                nav_active="blog", content=blog_post_content(post), path=page, extra_head=blog_json_ld(post),
+                nav_active="blog", content=blog_post_content(post), path=page, extra_head=blog_json_ld(post), share=True,
                 image=f"{SITE_URL}/{post['image']}", og_type="article", image_size=("1200", "900")))
             paths.append(page)
             page_images[page] = re.findall(r'images/(blog/[A-Za-z0-9_.-]+\.(?:webp|png|jpg))', post["body"])
@@ -3362,6 +3416,7 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=(f"{tool['page_title']} | Compute Lounge" if tool.get("page_title") else f"{tool['title']} Files Online, Free and Private | Compute Lounge"),
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
+                share=not tool.get("share"),   # tools with their own Share button (colour converter) keep it
                 extra_head=tool_json_ld(tool) + tool_scripts(tool)))
             paths.append(page)
             page_count += 1
