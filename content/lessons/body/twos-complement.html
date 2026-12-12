@@ -18,6 +18,7 @@
 <h2>The Sign Bit and the Range</h2>
 <p>The other seven columns (64, 32, 16, 8, 4, 2 and 1) only add up to 127 at most. That is not enough to cancel out −128. So whenever the −128 column holds a 1, the whole number must be negative.</p>
 <aside class="callout callout-blue"><p>The left-most bit tells you the sign. A 0 means the number is positive (or zero). A 1 means it is negative.</p></aside>
+<aside class="callout callout-think"><p class="think-title">Think of it like this</p><p>Think of a bank account. The −128 column is a debt of 128 that you either have or do not have. The other columns are money you have saved. Even if every other column is 1, you only have 127 saved, which is not enough to pay off the debt. So whenever the −128 column holds a 1, the total is below zero.</p></aside>
 <p>The smallest number has only the −128 column switched on. The largest number has every column on except −128:</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Two's complement</th><th>Working</th><th>Denary</th></tr></thead><tbody>
 <tr><td><span class="bits-nowrap">1000 0000</span></td><td>−128</td><td>−128 (the smallest)</td></tr>

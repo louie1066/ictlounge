@@ -4868,6 +4868,7 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
    textbook description in the blue card. Light purple, because green is used for key words. */
 .callout-think { border-left-color: var(--panel-purple-border); background: var(--panel-purple-bg); }
 .lesson-card .callout-think .think-title.think-title { font-weight: 700; color: var(--title); margin-bottom: 4px; }
+.lesson-card .callout-think .think-title.think-title + p { margin-top: 0; }
 .callout-think .think-title::before { content: "\1F4A1\00A0" / ""; }
 
 /* Character code explorer (js/charcodes.js). */

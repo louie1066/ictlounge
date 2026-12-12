@@ -70,9 +70,11 @@
 <div class="table-wrap"><table class="lesson-table lesson-table--bits" data-bits="8"><thead><tr class="nibble-row"><th colspan="4">Nibble 1</th><th colspan="4">Nibble 2</th></tr><tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
 <p>This binary number is 01001101. The columns with a 1 are 64, 8, 4 and 1, so it has the value 64 + 8 + 4 + 1 = 77. The largest 8-bit number is 11111111, which is 255.</p>
 <aside class="callout callout-blue"><p>Binary place values are powers of 2, just as denary place values are powers of 10. The units column is 2<sup>0</sup> = 1 and the left-most column of an 8-bit number is 2<sup>7</sup> = 128.</p></aside>
+<aside class="callout callout-think"><p class="think-title">Think of it like this</p><p>Imagine you have one coin of each value: 1, 2, 4, 8, 16, 32, 64 and 128. Each coin is worth double the one before it. To make any amount from 0 to 255, you choose which coins to use. A 1 means you use that coin, and a 0 means you leave it out.</p></aside>
 <h3 class="section-divider">Counting in binary</h3>
 <p>Counting in binary follows the same rule as counting in denary. When a column runs out of digits, it goes back to 0 and you add 1 to the next column on the left. In binary this happens after every 1.</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Denary</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td><strong>Binary</strong></td><td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>110</td><td>111</td><td>1000</td></tr></tbody></table></div>
+<aside class="callout callout-think"><p class="think-title">Think of it like this</p><p>Counting in binary is like a car's distance counter where each wheel only has the digits 0 and 1. Each time the right-hand wheel goes past 1, it flips back to 0 and pushes the next wheel on by one. In denary the wheels have ten digits, so this only happens after 9.</p></aside>
 <aside class="callout callout-blue"><p>Never read a binary number using denary words. The binary number 101 is not “one hundred and one”. Say each digit on its own: “one zero one”.</p></aside>
 <!-- activity:a1 -->
 <section class="activity" data-activity aria-labelledby="a1-title">
@@ -157,6 +159,7 @@
 <li><strong>Yes</strong> (the place value is the same as, or smaller than, the number left): write a 1, then take the place value away.</li>
 <li><strong>No</strong> (the place value is bigger): write a 0 and move on. Nothing is taken away.</li>
 </ul>
+<aside class="callout callout-think"><p class="think-title">Think of it like this</p><p>This is like paying an exact amount with the coins from earlier, starting with the biggest coin. If the coin is not more than the amount left, use it (write 1) and take its value away. If it is too big, skip it (write 0). Keep going until nothing is left.</p></aside>
 <p><strong>For example:</strong> convert 156 into 8-bit binary.</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Column</th><th>Number left</th><th>Does it fit?</th><th>Write</th><th>Now left</th></tr></thead><tbody>
 <tr><td>128</td><td>156</td><td>Yes</td><td>1</td><td>156 − 128 = 28</td></tr>
