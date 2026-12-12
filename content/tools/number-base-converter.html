@@ -1,0 +1,52 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-numtool="base" hidden>
+<div class="nt-controls">
+<div><label for="nb-input">Number</label>
+<input type="text" id="nb-input" class="pdf-text" data-input value="156" autocomplete="off" spellcheck="false"></div>
+<div><label for="nb-from">The number is written in</label>
+<select id="nb-from" class="pdf-text" data-from><option value="10" selected>Denary (base 10)</option><option value="2">Binary (base 2)</option><option value="16">Hexadecimal (base 16)</option><option value="8">Octal (base 8)</option><option value="custom">Another base</option></select></div>
+<div data-custom-wrap hidden><label for="nb-custom">Base (2 to 36)</label>
+<input type="number" id="nb-custom" class="pdf-text" data-custom min="2" max="36" step="1" value="5" inputmode="numeric"></div>
+<div><label for="nb-extra">Also show in base (optional)</label>
+<input type="number" id="nb-extra" class="pdf-text" data-extra min="2" max="36" step="1" placeholder="2 to 36" inputmode="numeric"></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div data-results-wrap hidden><div class="table-wrap"><table class="lesson-table nt-table nt-results"><thead><tr><th>Number system</th><th>Result</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody data-results></tbody></table></div></div>
+<p class="nt-note" data-note></p>
+<details class="nt-working" data-working hidden><summary>Show the working</summary>
+<div class="nt-working-body">
+<div class="nt-target"><label for="nb-target">Show the working for</label>
+<select id="nb-target" class="pdf-text" data-target></select></div>
+<div data-steps></div>
+</div>
+</details>
+</div>
+
+<h2>How to convert between binary, denary and hexadecimal</h2>
+<ol>
+<li>Type your number in the <strong>Number</strong> box.</li>
+<li>Choose the number system it is written in. Binary is base 2, denary is the everyday base 10, octal is base 8 and hexadecimal is base 16.</li>
+<li>The table shows the same number in binary, denary, hexadecimal and octal. Press <strong>Copy</strong> to copy one of the answers.</li>
+<li>Open <strong>Show the working</strong> to see how the answer is found, step by step. You can change which number system the working shows.</li>
+</ol>
+
+<h2>Worked example</h2>
+<aside class="callout callout-blue"><p>Convert denary 156 into binary and hexadecimal. In binary, 156 is 1001 1100, because 128 + 16 + 8 + 4 = 156. In hexadecimal it is 9C: the left nibble 1001 is 9 and the right nibble 1100 is C (12). Type 156 in the box above to check it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>You can type a prefix such as <code>0b</code> for binary or <code>0x</code> for hexadecimal. Spaces are ignored, so <code>1001 1100</code> works.</li>
+<li>Letters can be capitals or small letters. Hexadecimal uses A to F for the values 10 to 15, and bases above 16 keep going up to Z (base 36).</li>
+<li>The tool works with whole numbers from 0 upwards and up to 64 digits. For negative numbers, use the <a href="twos-complement-converter.html">Two&rsquo;s Complement Converter</a>.</li>
+<li>Each hexadecimal digit stands for exactly four bits (a nibble), which is why programmers use it as a short way to write binary.</li>
+<li>The number is worked out in your browser and is never sent anywhere.</li>
+</ul>
+
+<h2>Learn how it works</h2>
+<p>These lessons explain the methods the working follows:</p>
+<ul>
+<li><a href="../lessons/binary-and-denary.html">Binary and Denary</a></li>
+<li><a href="../lessons/hexadecimal.html">Hexadecimal</a></li>
+<li><a href="../lessons/uses-of-hexadecimal.html">Uses of Hexadecimal</a></li>
+</ul>

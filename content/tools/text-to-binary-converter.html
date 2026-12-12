@@ -1,0 +1,53 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-numtool="text" hidden>
+<div class="nt-controls">
+<div><label for="tb-mode">Direction</label>
+<select id="tb-mode" class="pdf-text" data-mode><option value="text" selected>Text to codes</option><option value="codes">Codes to text</option></select></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+
+<div data-text-section>
+<div class="nt-controls">
+<div class="nt-wide"><label for="tb-text">Type your text</label>
+<textarea id="tb-text" class="pdf-text nt-textarea" data-text rows="3" maxlength="500" spellcheck="false"></textarea></div>
+<div><label for="tb-format">Show the codes in</label>
+<select id="tb-format" class="pdf-text" data-format><option value="binary" selected>Binary</option><option value="hex">Hexadecimal</option><option value="denary">Denary</option></select></div>
+</div>
+<div data-text-out aria-live="polite"></div>
+</div>
+
+<div data-codes-section hidden>
+<div class="nt-controls">
+<div class="nt-wide"><label for="tb-codes">Type your codes</label>
+<textarea id="tb-codes" class="pdf-text nt-textarea" data-codes rows="3" maxlength="2000" spellcheck="false"></textarea></div>
+<div><label for="tb-codes-format">The codes are in</label>
+<select id="tb-codes-format" class="pdf-text" data-codes-format><option value="binary" selected>Binary</option><option value="hex">Hexadecimal</option><option value="denary">Denary</option></select></div>
+</div>
+<p class="pdf-status nt-message" data-codes-message role="status" aria-live="polite"></p>
+<div data-codes-out aria-live="polite"></div>
+</div>
+</div>
+
+<h2>How to turn text into binary</h2>
+<ol>
+<li>Type or paste your text. Each character is looked up in the character set, which gives it a code number.</li>
+<li>The code number is written in binary (or hexadecimal or denary, if you choose). ASCII codes are shown with 8 bits.</li>
+<li>To go the other way, choose <strong>Codes to text</strong>, pick the number system and type the codes with a space between each one.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: the capital letter G has the ASCII code 71. In binary that is 0100 0111, and in hexadecimal it is 47. The small letter g has code 103, which is 0110 0111.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Standard ASCII has 128 characters (codes 0 to 127). Extended ASCII goes up to 255. Unicode has far more, so it can store letters from every language and emoji.</li>
+<li>The last column of the table shows the smallest character set that contains each character.</li>
+<li>Characters above code 255 are shown with 16 or 24 bits so that they can be told apart. Real Unicode files use several methods to store them.</li>
+<li>Binary typed as one long string of 0s and 1s is read in groups of 8 bits.</li>
+<li>Your text is converted in your browser and is never sent anywhere.</li>
+</ul>
+
+<h2>Learn how it works</h2>
+<ul>
+<li><a href="../lessons/character-sets.html">Character Sets: ASCII and Unicode</a></li>
+<li><a href="../lessons/binary-and-denary.html">Binary and Denary</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+</ul>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the icons for the PDF tool cards: images/pdf-tools/<tool id>.svg (14 tools).
+"""Draws the icons for the PDF tool cards: images/pdf-tools/<tool id>.svg (17 tools).
 
 Same style as the unit icons (scripts/make_unit_icons.py): a 16 x 16 pixel grid on the teal tile, flat shaded colours, no outlines,
 shape-rendering="crispEdges". It reuses the Icon class and the palette from make_icons.py. The icons are decorative (alt="").
@@ -240,6 +240,72 @@ def _(i):
         "....NNNNNNNN....",
         "....nnnnnnnn....",
     ], 4)
+
+
+@tool("number-base-converter")        # a blue binary box, an arrow, and a green hex box
+def _(i):
+    art(i, [
+        "................",
+        "...BBBBBBBBBB...",
+        "...BWBWWBWBWB...",
+        "...BWBWWBWBWB...",
+        "...BBBBBBBBBB...",
+        ".......AA.......",
+        ".......AA.......",
+        "......AAAA......",
+        ".......AA.......",
+        "................",
+        "...NNNNNNNNNN...",
+        "...NWWNNWWNNN...",
+        "...NWWNNWWNNN...",
+        "...NNNNNNNNNN...",
+        "................",
+        "................",
+    ])
+
+
+@tool("twos-complement-converter")    # a minus box and a plus box
+def _(i):
+    art(i, [
+        "................",
+        "................",
+        ".WWWWWW..WWWWWW.",
+        ".WWWWWW..WWBWWW.",
+        ".WWWWWW..WWBWWW.",
+        ".WBBBBW..WBBBBW.",
+        ".WWWWWW..WWBWWW.",
+        ".WWWWWW..WWBWWW.",
+        ".WWWWWW..WWWWWW.",
+        "................",
+        ".RRRRRR..NNNNNN.",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ])
+
+
+@tool("text-to-binary-converter")     # the letter A turning into bits
+def _(i):
+    art(i, [
+        "................",
+        ".WWWWWW.........",
+        ".WWBBWW.........",
+        ".WBWWBW.........",
+        ".WBBBBW.........",
+        ".WBWWBW.........",
+        ".WWWWWW.........",
+        "......AAAA......",
+        ".......AAA......",
+        "........A.......",
+        ".WWWWWWWWWWWWWW.",
+        ".WKWWKWKWWKWWKW.",
+        ".WWKWKWWKWKWWKW.",
+        ".WWWWWWWWWWWWWW.",
+        "................",
+        "................",
+    ])
 
 
 def main():

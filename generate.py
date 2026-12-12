@@ -2027,7 +2027,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
                                   body=post["body"]))
     # Tools: the landing page and each tool.
     if TOOLS:
-        records.append(record("Tool", "tools", "PDF Tools", "tools/index.html", TOOLS_INTRO))
+        records.append(record("Tool", "tools", "Tools", "tools/index.html", TOOLS_INTRO))
         for tool in TOOLS:
             records.append(record("Tool", "tools", tool["title"], f"tools/{tool['id']}.html", tool["summary"], body=tool["body"]))
     for g in guides:
@@ -2985,8 +2985,8 @@ def blog_json_ld(post):
 
 TOOLS_DIR = ROOT / "content" / "tools"
 TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
-TOOLS_INTRO = ("Free tools for working with PDF files. Each one runs in your own browser, so your files are never uploaded "
-               "and nothing is stored on our servers.")
+TOOLS_INTRO = ("Free tools for working with PDF files and for converting numbers, such as binary, hexadecimal and text codes. "
+               "Each one runs in your own browser, so your files and numbers are never uploaded and nothing is stored on our servers.")
 
 # One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
 TOOL_ICONS = {
@@ -3004,6 +3004,9 @@ TOOL_ICONS = {
     "unlock-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-1.5M12 15v3",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
     "pdf-to-images": "M3 3h8v11H3zM5.5 7h3M5.5 10h3M13 10h8v11h-8zM13 18l3-3 2 2 1-1 2 2M12 6h5M15 4l2 2-2 2",
+    "number-base-converter": "M3 4h8v6H3zM13 14h8v6h-8zM7 10v3a2 2 0 0 0 2 2h2M9.5 13l2 2-2 2",
+    "twos-complement-converter": "M3 6h8v12H3zM13 6h8v12h-8zM5 12h4M17 9v6M15 12h4",
+    "text-to-binary-converter": "M3 4h8v8H3zM5.5 10L7 6l1.5 4M5.8 9h2.4M14 6h7M14 10h7M3 16h18M3 20h12",
 }
 
 
@@ -3093,7 +3096,7 @@ def tools_index_content():
     return (
         '<div class="course-card">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>PDF Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section>'
+        f'<section class="intro"><h1>Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section>'
         f'{sections}'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         '</div>'
@@ -3134,8 +3137,11 @@ TOOL_SCRIPTS = ('<script src="../js/vendor/pdf-lib.min.js" defer></script>\n  '
 
 def tool_scripts(tool):
     """Scripts for one tool page: pdf-lib, then the tool's own scripts from tools.json ("scripts", e.g. pdf-edit.js),
-    then pdf-tools.js. The tool's scripts come first so they can register their starter before pdf-tools.js starts the boxes."""
+    then pdf-tools.js. The tool's scripts come first so they can register their starter before pdf-tools.js starts the boxes.
+    A tool with "pdf": false (the number tools) loads only its own scripts."""
     own = "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in tool.get("scripts", []))
+    if tool.get("pdf", True) is False:
+        return own
     return TOOL_SCRIPTS.replace('<script src="../js/pdf-tools.js"', own + '<script src="../js/pdf-tools.js"', 1)
 
 
@@ -3294,14 +3300,14 @@ def main():
     # Tools: the landing page and one page per tool (content/tools).
     if TOOLS:
         write(OUT_DIR / "tools" / "index.html", render_page(
-            template, root="../", title="PDF Tools: Free and Private | Compute Lounge", description=TOOLS_INTRO,
+            template, root="../", title="Free Online Tools: PDF and Number Converters | Compute Lounge", description=TOOLS_INTRO,
             nav_active="tools", content=tools_index_content(), path="tools/"))
         paths.append("tools/")
         page_count += 1
         for tool in TOOLS:
             page = f"tools/{tool['id']}.html"
             write(OUT_DIR / page, render_page(
-                template, root="../", title=f"{tool['title']} Files Online, Free and Private | Compute Lounge",
+                template, root="../", title=(f"{tool['page_title']} | Compute Lounge" if tool.get("page_title") else f"{tool['title']} Files Online, Free and Private | Compute Lounge"),
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
                 extra_head=tool_json_ld(tool) + tool_scripts(tool)))
             paths.append(page)

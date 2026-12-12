@@ -146,5 +146,44 @@
     "scripts": [
       "pdf-unlock.js"
     ]
+  },
+  {
+    "id": "number-base-converter",
+    "title": "Number Base Converter",
+    "group": "Number tools",
+    "blurb": "Binary, denary, hex and octal",
+    "page_title": "Binary, Denary and Hex Converter: Free Online Number Base Converter",
+    "summary": "Change a whole number between binary, denary, hexadecimal, octal and any base from 2 to 36. See the working step by step. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Convert numbers between binary, denary (decimal), hexadecimal and octal for free, or use any base from 2 to 36. Shows the working step by step. Everything happens in your browser.",
+    "pdf": false,
+    "scripts": [
+      "number-tools.js"
+    ]
+  },
+  {
+    "id": "twos-complement-converter",
+    "title": "Two's Complement Converter",
+    "group": "Number tools",
+    "blurb": "Negative numbers in binary",
+    "page_title": "Two's Complement Converter: Free Online Binary to Denary Calculator",
+    "summary": "Change a positive or negative whole number into two's complement binary and back again, in 4, 8, 12 or 16 bits. The working is shown. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Convert denary numbers to two's complement binary and back for free, in 4, 8, 12 or 16 bits. Shows the flip-and-add-1 working and the place values. Everything happens in your browser.",
+    "pdf": false,
+    "scripts": [
+      "number-tools.js"
+    ]
+  },
+  {
+    "id": "text-to-binary-converter",
+    "title": "Text to Binary Converter",
+    "group": "Number tools",
+    "blurb": "Text to binary, hex and ASCII codes",
+    "page_title": "Text to Binary, Hex and ASCII Converter: Free Online Tool",
+    "summary": "Turn text into its ASCII or Unicode codes in binary, hexadecimal or denary, and turn codes back into text. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Convert text to binary, hexadecimal or denary character codes for free, or convert codes back to text. Shows ASCII, extended ASCII and Unicode. Everything happens in your browser.",
+    "pdf": false,
+    "scripts": [
+      "number-tools.js"
+    ]
   }
 ]
