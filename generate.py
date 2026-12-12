@@ -2160,7 +2160,12 @@ def lesson_activity_script(lesson):
     if lesson.get("is_test") or lesson.get("is_summary"):
         return ""
     body = LESSON_DIR / "body" / f"{lesson['id']}.html"
-    return '<script src="../js/activity.js" defer></script>' if "data-activity" in body.read_text(encoding="utf-8") else ""
+    text = body.read_text(encoding="utf-8")
+    scripts = '<script src="../js/activity.js" defer></script>' if "data-activity" in text else ""
+    # v: tables marked lesson-table--bits (binary place values) load js/bits.js, which makes the bits clickable.
+    if "lesson-table--bits" in text:
+        scripts += '<script src="../js/bits.js" defer></script>'
+    return scripts
 
 
 def lesson_content(lesson, lessons, preview=False):
