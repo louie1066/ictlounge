@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Draws the icons for the PDF tool cards: images/pdf-tools/<tool id>.svg (14 tools).
+
+Same style as the unit icons (scripts/make_unit_icons.py): a 16 x 16 pixel grid on the teal tile, flat shaded colours, no outlines,
+shape-rendering="crispEdges". It reuses the Icon class and the palette from make_icons.py. The icons are decorative (alt="").
+
+Run from the project folder:  python3 scripts/make_pdf_tool_icons.py
+To change an icon, edit its block below and run the script again. The file name is the tool id in content/tools/tools.json.
+"""
+from pathlib import Path
+
+from make_icons import Icon, W, L, G, D, K, S, B, A, a, O, R, r, N, n, M, P
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = {}
+
+
+def tool(tool_id):
+    def wrap(fn):
+        i = Icon()
+        fn(i)
+        TOOLS[tool_id] = i
+        return fn
+    return wrap
+
+
+def page(i, x, y, w, h, lines=0, fold=True, c=W):
+    """A white page with a folded top-right corner and (optionally) grey text lines."""
+    i.rect(x, y, w, h, c)
+    if fold:
+        i.rect(x + w - 2, y, 2, 2, G); i.dot(x + w - 2, y + 1, D)
+    for k in range(lines):
+        ly = y + 3 + 2 * k
+        if ly < y + h - 1:
+            i.rect(x + 1, ly, w - 3 if k % 2 == 0 else w - 5, 1, G)
+
+
+LEGEND = {"W": W, "L": L, "G": G, "D": D, "K": K, "S": S, "B": B, "A": A, "a": a, "O": O, "R": R, "r": r, "N": N, "n": n, "M": M, "P": P}
+
+
+def art(i, rows, y0=0):
+    """Draws rows of 16 letters (the palette names of make_icons.py); a dot leaves the pixel as it is."""
+    for dy, row in enumerate(rows):
+        assert len(row) == 16, row
+        for x, ch in enumerate(row):
+            if ch != ".":
+                i.dot(x, y0 + dy, LEGEND[ch])
+
+
+@tool("merge-pdf")                    # two pages join into one
+def _(i):
+    art(i, [
+        "................",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGGW..WGGGGW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGWW..WWGGGW.",
+        ".WWWWWW..WWWWWW.",
+        "...AA......AA...",
+        "...AA......AA...",
+        "..AAAA....AAAA..",
+        "...AA......AA...",
+        "..WWWWWWWWWWWW..",
+        "..WBBBBBBGGGGW..",
+        "..WWWWWWWWWWWW..",
+        "..WGGGGGGGGGGW..",
+        "..WWWWWWWWWWWW..",
+        "..WWWWWWWWWWWW..",
+    ])
+
+
+@tool("split-pdf")                    # one page cut into two
+def _(i):
+    for y in range(1, 15):
+        i.rect(1, y, 6, 1, W); i.rect(9, y, 6, 1, W)                                  # the two halves
+    for y in (3, 6, 9, 12):
+        i.rect(2, y, 4, 1, G); i.rect(10, y, 4, 1, G)                                 # text lines
+    for y in (1, 4, 7, 10, 13):
+        i.rect(7, y, 2, 2, R)                                                         # dashed cut line
+    i.rect(13, 1, 2, 2, G); i.dot(13, 2, D)                                           # folded corner on the right half
+
+
+@tool("organise-pdf")                 # four page thumbnails, one being moved
+def _(i):
+    art(i, [
+        "................",
+        ".WWWWWW..aaaaaa.",
+        ".WGGGGW..aOOOOa.",
+        ".WWWWWW..aaaaaa.",
+        ".WGGGWW.AAaOOOa.",
+        ".WWWWWW..aaaaaa.",
+        ".WWWWWW..aaaaaa.",
+        "................",
+        "................",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGGW..WGGGGW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGWW..WGGGWW.",
+        ".WWWWWW..WWWWWW.",
+        ".WWWWWW..WWWWWW.",
+    ])
+    i.rect(7, 3, 2, 3, A); i.dot(6, 4, A)
+
+
+@tool("edit-pdf")                     # page with a pencil
+def _(i):
+    page(i, 2, 1, 10, 14, 4)
+    i.line(14, 6, 7, 13, A); i.line(13, 6, 7, 12, A); i.line(14, 7, 8, 13, A)        # pencil body
+    i.line(15, 5, 14, 6, r); i.dot(15, 6, r)
+    i.dots([(6, 13), (6, 14), (7, 14)], K)                                            # pencil point
+
+
+@tool("page-numbers")                 # page with a number at the foot
+def _(i):
+    page(i, 3, 1, 10, 15, 3)
+    art(i, [
+        ".......B........",
+        "......BB........",
+        ".......B........",
+        ".......B........",
+        "......BBB.......",
+    ], 10)
+
+
+@tool("header-footer")                # page with a band at the top and at the foot
+def _(i):
+    page(i, 3, 1, 10, 14, 0)
+    i.rect(4, 2, 5, 1, B); i.rect(11, 2, 1, 1, B)
+    i.rect(4, 4, 8, 1, L); i.rect(4, 6, 8, 1, G); i.rect(4, 8, 6, 1, G); i.rect(4, 10, 8, 1, G)
+    i.rect(4, 12, 3, 1, B); i.rect(7, 12, 2, 1, B); i.rect(10, 12, 2, 1, B)
+
+
+@tool("add-watermark")                # page with a diagonal stamp
+def _(i):
+    page(i, 2, 1, 12, 14, 5)
+    i.line(4, 12, 12, 4, R); i.line(4, 13, 12, 5, R); i.line(5, 12, 13, 4, r)
+
+
+@tool("crop-pdf")                     # page with crop corners
+def _(i):
+    page(i, 4, 3, 8, 10, 3, fold=False)
+    i.rect(4, 1, 1, 12, A); i.rect(4, 12, 11, 1, A)                                   # crop mark
+    i.rect(11, 3, 1, 12, A); i.rect(1, 3, 11, 1, A)                                   # crop mark
+
+
+@tool("pdf-properties")               # page with an information badge
+def _(i):
+    page(i, 2, 1, 10, 14, 4)
+    i.disc(11.5, 11.5, 3.5, B); i.rect(11, 9, 1, 1, W); i.rect(11, 11, 1, 3, W)     # round "i" badge
+
+
+@tool("compress-pdf")                 # page squeezed from both sides
+def _(i):
+    page(i, 5, 1, 6, 14, 5)
+    art(i, [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "..A.............",
+        "..AA........AA..",
+        "AAAAA......AAAAA",
+        "AAAAA......AAAAA",
+        "..AA........AA..",
+        "..A..........A..",
+    ], 3)
+
+
+@tool("images-to-pdf")                # picture becomes a page
+def _(i):
+    i.rect(0, 3, 7, 10, S); i.rect(0, 10, 7, 3, N); i.rect(1, 9, 3, 1, N); i.rect(2, 8, 1, 1, n)
+    i.rect(4, 5, 2, 2, A)                                                              # sun
+    art(i, [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".......A........",
+        ".......AA.......",
+        ".......AAA......",
+        ".......AA.......",
+        ".......A........",
+    ], 3)
+    page(i, 10, 2, 5, 12, 4)
+    i.rect(11, 3, 2, 1, R)
+
+
+@tool("pdf-to-images")                # page becomes a picture
+def _(i):
+    page(i, 1, 2, 5, 12, 4)
+    i.rect(2, 3, 2, 1, R)
+    art(i, [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".......A........",
+        ".......AA.......",
+        ".......AAA......",
+        ".......AA.......",
+        ".......A........",
+    ], 3)
+    i.rect(9, 3, 7, 10, S); i.rect(9, 10, 7, 3, N); i.rect(10, 9, 3, 1, N); i.rect(11, 8, 1, 1, n)
+    i.rect(13, 5, 2, 2, A)
+
+
+@tool("protect-pdf")                  # page with a closed padlock
+def _(i):
+    page(i, 2, 1, 12, 15, 2)
+    art(i, [
+        "......GGGG......",
+        ".....GG..GG.....",
+        ".....GG..GG.....",
+        ".....GG..GG.....",
+        "....AAAAAAAA....",
+        "....AAAKKAAA....",
+        "....AAAKKAAA....",
+        "....AAAAKAAA....",
+        "....AAAAAAAA....",
+        "....OOOOOOOO....",
+    ], 6)
+
+
+@tool("unlock-pdf")                   # page with an open padlock
+def _(i):
+    page(i, 2, 1, 12, 15, 0)
+    art(i, [
+        ".....GGGGG......",
+        "....GG...GG.....",
+        "....GG...GG.....",
+        "....GG..........",
+        "....GG..........",
+        "....NNNNNNNN....",
+        "....NNNKKNNN....",
+        "....NNNKKNNN....",
+        "....NNNNKNNN....",
+        "....NNNNNNNN....",
+        "....nnnnnnnn....",
+    ], 4)
+
+
+def main():
+    out = ROOT / "images" / "pdf-tools"
+    out.mkdir(exist_ok=True)
+    for name, icon in TOOLS.items():
+        (out / f"{name}.svg").write_text(icon.svg(), encoding="utf-8")
+    print(f"{len(TOOLS)} icons written to {out}")
+
+
+if __name__ == "__main__":
+    main()
