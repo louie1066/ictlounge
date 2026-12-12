@@ -4391,6 +4391,8 @@ html.js .carousel-btn { display: flex; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
 /* An activity box starts below any picture floated beside the text above it. */
 .activity { clear: both; margin: 28px 0; }
+/* An 8-bit register value such as 0000 1101 stays on one line in narrow lesson tables. */
+.bits-nowrap { white-space: nowrap; }
 /* Long codes (such as an IPv6 address) may break onto the next line, so phones do not scroll sideways. */
 .lesson-card :is(p, li) > code, .activity .quiz-text { overflow-wrap: anywhere; }
 @media print {
