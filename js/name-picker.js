@@ -474,13 +474,16 @@
       });
     }
     el.stage.classList.remove("np-stage--winner");
+    el.stage.style.background = "";     // back to the normal look for the new spin
+    el.stage.style.color = "";
+    el.stage.style.textShadow = "";
     raf(frame);
   }
 
   /* The name box under the wheel flashes through 20 bright colours when a name is chosen. */
-  var FLASH = [];
-  for (var h = 0; h < FLASH_STEPS; h++) {
-    FLASH.push("hsl(" + Math.round(h * 360 / FLASH_STEPS) + ", 95%, 55%)");
+  // A random bright colour (any hue), so each flash looks different.
+  function randomBright() {
+    return "hsl(" + Math.floor(Math.random() * 360) + ", 95%, 55%)";
   }
   function flashWinner(name, done) {
     var step = 0;
@@ -488,16 +491,13 @@
     el.stage.style.color = "#FFFFFF";
     el.stage.style.textShadow = "0 0 4px #1B2A3A";
     function next() {
-      if (step < FLASH.length) {
-        el.stage.style.background = FLASH[step];
+      if (step < FLASH_STEPS) {
+        el.stage.style.background = randomBright();
         step += 1;
         setTimeout(next, FLASH_MS);
         return;
       }
-      // Back to the normal look once the flashing ends
-      el.stage.style.background = "";
-      el.stage.style.color = "";
-      el.stage.style.textShadow = "";
+      // The last colour stays on the name box until the next spin starts.
       done();
     }
     next();
