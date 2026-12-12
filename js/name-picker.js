@@ -12,8 +12,8 @@
 
   var STORE_KEY = "computelounge-name-picker-classes";
   var MAX_NAMES = 200;
-  var SPIN_MS = 11000;      // length of one spin
-  var SPIN_TURNS = 18;      // full turns added before the wheel stops
+  var SPIN_MS = 7000;       // length of one spin
+  var SPIN_TURNS = 10;      // full turns added before the wheel stops
   var FLASH_STEPS = 20;     // colours the winning segment flashes through
   var FLASH_MS = 70;        // time each flash colour is shown
   var BRIGHT = ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#FF7F11",
@@ -358,7 +358,7 @@
 
   // Each sound is made fresh in the browser with Web Audio (no recordings are used), so it can speed up and slow down
   // with the wheel. SOUND_LENGTH is how long each one lasts; it stops after that.
-  var SOUND_LENGTH = { frog: 0.08, boing: 0.24, bubble: 0.1, bell: 0.3, drum: 0.14, beep: 0.05, tick: 0.03 };
+  var SOUND_LENGTH = { roulette: 0.035, boing: 0.24, bubble: 0.1, bell: 0.3, drum: 0.14, beep: 0.05, tick: 0.03 };
 
   function playTick() {
     var mode = el.sound.value;
@@ -373,12 +373,12 @@
     filter.type = "lowpass";
     filter.frequency.value = 3000;
     gain.gain.setValueAtTime(0.0001, t);
-    if (mode === "frog") {                       // a croak: pitch falls quickly
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(620, t);
-      osc.frequency.exponentialRampToValueAtTime(240, t + dur);
-      filter.frequency.value = 900;
-      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.008);
+    if (mode === "roulette") {                   // a wooden click, like the ball hitting a pocket
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(2400, t);
+      osc.frequency.exponentialRampToValueAtTime(700, t + dur);
+      filter.frequency.value = 3500;
+      gain.gain.exponentialRampToValueAtTime(0.5, t + 0.002);
     } else if (mode === "boing") {               // a spring: pitch jumps up, then drops
       osc.type = "sine";
       osc.frequency.setValueAtTime(260, t);
