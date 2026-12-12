@@ -5016,6 +5016,84 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .ce .ce-label { display: flex; align-items: center; min-height: 44px; margin: 0; }
 }
 
+/* Python Editor (Tools menu, content/tools/python-editor.html, js/python-editor.js). It reuses the code box rules of the
+   HTML editor above (.ce-panel, .ce-gutter, .ce-highlight, .ce-area and the colour variables), and adds the output box,
+   the input() box, the error help box, the turtle drawing area, the text size variable (--py-fs) and full screen.
+   Nothing here animates, so there is nothing to switch off for prefers-reduced-motion. */
+.py { --py-fs: 14px; --py-help-bg: #3a2f0b; --py-help-line: #fcd34d; }
+:root[data-theme="light"] .py { --py-help-bg: #fff8db; --py-help-line: #b45309; }
+.py-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.py-toolbar--small .quiz-button { font-size: 0.95rem; }
+.py-run { min-width: 7rem; }
+.py-select {
+  min-height: 44px; max-width: 100%; padding: 6px 10px; font: inherit; color: var(--text); background: var(--surface);
+  border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
+}
+.py-select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.py-open { display: inline-flex; align-items: center; cursor: pointer; }
+.py-fileinput:focus-visible + .py-open { outline: 3px solid var(--focus); outline-offset: 2px; }
+.py-size { display: inline-flex; gap: 6px; }
+.py-size-btn { min-width: 3rem; }
+.py-status { min-height: 1.5em; }
+.py-linkbtn { padding: 0; font: inherit; font-weight: 700; color: var(--link, var(--accent-cyan)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.py-linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.py-linkbtn[hidden] { display: none; }
+.py-filebar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 6px; }
+.py-filelabel { flex: none; font-weight: 700; }
+.py-filename {
+  flex: 1 1 auto; min-width: 0; max-width: 18rem; min-height: 40px; padding: 4px 10px; font-family: Consolas, "Courier New", ui-monospace, monospace;
+  font-size: 1rem; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 6px;
+}
+.py-filename:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.py-panel { border-radius: 6px; }
+.py .ce-gutter, .py .ce-highlight, .py .ce-area, .py-console { font-size: var(--py-fs); }
+.py-errline { display: inline-block; min-width: 100%; color: #ffffff; background: #b91c1c; border-radius: 3px; font-weight: 700; }
+.py-outcol { min-width: 0; }
+.py .py-label { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; min-height: 44px; display: flex; align-items: center; }
+.py-console {
+  box-sizing: border-box; height: var(--ce-h); margin: 0; padding: 10px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: Consolas, "Courier New", ui-monospace, monospace; line-height: 1.5; color: var(--ce-text); background: var(--ce-bg);
+  border: 2px solid var(--border); border-radius: 6px;
+}
+.py-console:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.py-errtext { display: block; color: var(--ce-err); font-weight: 700; }
+.py-inwrap { display: inline; }
+.py-in {
+  width: 14em; max-width: 100%; padding: 0 4px; font: inherit; color: var(--ce-text); background: transparent;
+  border: 0; border-bottom: 2px solid var(--accent-cyan); border-radius: 0; caret-color: var(--ce-text);
+}
+.py-in:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.py-help { margin: 12px 0 0; padding: 10px 14px; color: var(--text); background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.py-help[hidden] { display: none; }
+.py .py-help-title { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.05rem; }
+.py-help p { margin: 0 0 8px; }
+.py-help code { overflow-wrap: anywhere; }
+.py-goto { margin-top: 2px; }
+.py-goto[hidden] { display: none; }
+.py-turtlebox { margin: 16px 0 0; }
+.py-turtlebox[hidden] { display: none; }
+/* Skulpt draws on three 400 x 400 canvases stacked with inline styles; these rules stack them in a square box that scales to fit. */
+.py-turtle { position: relative; width: 100%; max-width: 400px; aspect-ratio: 1 / 1; background: #ffffff; border: 2px solid var(--border); border-radius: 6px; overflow: hidden; }
+.py-turtle canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; }
+.py--running .py-run { opacity: 0.45; }
+@media (min-width: 1024px) {
+  .py-workspace { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .py-console { height: calc(var(--ce-h) + 2px); }
+}
+/* Full screen: the editor covers the whole window. The page behind it does not scroll. */
+html.py-full-open, html.py-full-open body { overflow: hidden; }
+.py.py--full {
+  position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 16px; overflow: auto; background: var(--bg);
+  --ce-h: calc(100vh - 230px); --ce-h: calc(100dvh - 230px);
+}
+.py.py--full .ce-keynote { display: none; }
+@media (min-width: 1024px) {
+  .py.py--full { --ce-h: calc(100vh - 210px); --ce-h: calc(100dvh - 210px); }
+  .py.py--full.py--turtle .py-console { height: 28vh; }
+  .py.py--full.py--turtle .py-turtle { max-width: min(400px, calc(100vh - 28vh - 240px)); }
+}
+@media (max-width: 1023px) { .py.py--full { --ce-h: 40vh; } }
+
 /* Colour Converter (Tools menu, content/tools/colour-converter.html, js/colour-converter.js).
    A picker laid out like the Google colour picker: preview on top, colour square, hue bar and opacity bar,
    then value boxes in a row and the binary display. Colours come from the theme variables, so light and dark modes both work. */

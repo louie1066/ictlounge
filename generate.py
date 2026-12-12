@@ -3042,7 +3042,7 @@ def blog_json_ld(post):
 
 TOOLS_DIR = ROOT / "content" / "tools"
 TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
-TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, and for writing web pages. "
+TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, and for writing web pages and Python programs. "
                "Each one runs in your own browser, so your files and numbers are never uploaded and nothing is stored on our servers.")
 
 # One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
@@ -3066,6 +3066,7 @@ TOOL_ICONS = {
     "twos-complement-converter": "M3 6h8v12H3zM13 6h8v12h-8zM5 12h4M17 9v6M15 12h4",
     "text-to-binary-converter": "M3 4h8v8H3zM5.5 10L7 6l1.5 4M5.8 9h2.4M14 6h7M14 10h7M3 16h18M3 20h12",
     "html-css-js-editor": "M3 4h18v16H3zM3 9h18M9 12l-2 2 2 2M15 12l2 2-2 2M13 11l-2 6",
+    "python-editor": "M3 4h18v16H3zM3 9h18M6 12l3 2-3 2M11 17h6",
     "colour-converter": "M12 3.5l6 7a6 6 0 1 1-12 0z",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
 }
