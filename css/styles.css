@@ -5349,12 +5349,27 @@ html.js .share { display: block; }
 .tools-side .tools-side-heading:first-of-type { margin-top: 8px; }
 .tools-side .news-box--sticky { z-index: 2; }
 
-/* Phones: a dividing line between the tool cards on the Tools page (the cards sit one under another, 16px apart,
-   and the line sits in the middle of that gap). Tablets and desktops keep the grid of cards without lines. */
+/* Tools landing page: desktop and tablet keep one card per category. The wrappers (.tools-set, .tools-block) add no box of their own. */
+.tools-set, .tools-block { display: contents; }
+.tools-block-title { display: none; }
+/* Phones: all the categories sit in one white card, with a dividing line between categories (not between tools).
+   The PDF groups sit under one "PDF Tools" heading, with their group names in small capitals as in the phone menu. */
 @media (max-width: 767.98px) {
   .course-card--split .grid { gap: 16px; }
-  .course-card--split .grid > .card { position: relative; }
-  .course-card--split .grid > .card + .card::before {
-    content: ""; position: absolute; left: 0; right: 0; top: -8px; border-top: 1px solid var(--border);
+  .tools-set {
+    display: block; margin: 0 0 28px; padding: 16px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface);
   }
+  :root[data-theme="dark"] .tools-set { border-color: var(--border); }
+  .tools-set .tools-cat { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+  .tools-set .tools-block { display: block; }
+  .tools-set .tools-block-title { display: block; margin: 0 0 4px; }
+  .tools-set .tools-block .tools-cat > .section-title {
+    margin: 16px 0 8px; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .tools-set .tools-cat + .tools-cat,
+  .tools-set .tools-block + .tools-cat {
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid #d0d1d5;
+  }
+  :root[data-theme="dark"] .tools-set .tools-cat + .tools-cat,
+  :root[data-theme="dark"] .tools-set .tools-block + .tools-cat { border-top-color: var(--border); }
 }

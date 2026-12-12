@@ -3206,24 +3206,28 @@ def tool_card(tool):
 
 
 def tools_index_content():
-    """The Tools landing page: one white card for the title and introduction, then one white card for each category of tools.
-    The PDF groups sit in one "PDF Tools" card, each group under a sub-heading (as in the phone menu)."""
+    """The Tools landing page: one white card for the title and introduction, then one white card for each category of tools
+    on desktop. On a phone the categories share one white card, with dividing lines (see the CSS). The PDF groups sit under one
+    "PDF Tools" heading."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
     other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
     cards = ('<div class="course-card course-card--split">'
              f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
              f'<section class="intro"><h1>Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section></div>')
-    if pdf_groups:
-        subs = "".join(
-            f'<h3 class="section-subtitle">{esc(group)}</h3>'
-            f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div>'
-            for group, tools in pdf_groups)
-        cards += f'<div class="course-card course-card--split"><h2 class="section-title">PDF Tools</h2>{subs}</div>'
-    cards += "".join(
-        f'<div class="course-card course-card--split"><h2 class="section-title">{esc(group)}</h2>'
+    # Desktop: one card per category. Phone: one card for all the categories, with a dividing line between them
+    # (CSS in styles.css, "Tools landing page"). The PDF groups sit under one "PDF Tools" heading on the phone.
+    pdf_cats = "".join(
+        f'<div class="course-card course-card--split tools-cat"><h2 class="section-title">{esc(group)}</h2>'
+        f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></div>'
+        for group, tools in pdf_groups)
+    other_cats = "".join(
+        f'<div class="course-card course-card--split tools-cat"><h2 class="section-title">{esc(group)}</h2>'
         f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></div>'
         for group, tools in other_groups)
+    pdf_block = (f'<div class="tools-block"><h2 class="section-title tools-block-title">PDF Tools</h2>{pdf_cats}</div>'
+                 if pdf_groups else "")
+    cards += f'<div class="tools-set">{pdf_block}{other_cats}</div>'
     return cards + f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
 
 
