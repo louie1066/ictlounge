@@ -4439,10 +4439,34 @@ html.js .carousel-btn { display: flex; }
 @media (prefers-reduced-motion: no-preference) { .bit-toggle { transition: background-color .15s, border-color .15s; } }
 @media print { .bits-readout { display: none; } }
 
-/* Calculator card (js/calculator.js), under "In this unit" on the Binary and Denary and Hexadecimal lessons.
-   On desktop the unit box and the calculator stick together; the box inside the wrapper does not stick on its own. */
-.side-sticky > .unit-box { position: static; }
-.calculator-card { margin-top: 10px; scroll-margin-top: 140px; }
+/* Floating calculator (js/calculator.js) on CS lessons flagged "calculator". A "Calculator" button is fixed at the
+   bottom-right of the screen; it opens the panel just above it. Being fixed, the panel stays on screen however long the
+   "In this unit" list is. On phones the panel is nearly full width. */
+.calc-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; border: 2px solid #16a34a;
+  border-radius: 999px; background: #22c55e; color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.25); }
+.calc-fab:hover { background: #16a34a; }
+.calc-fab:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
+.calc-fab.is-open { background: #15803d; }
+.calc-fab-icon { flex: none; }
+.calc-panel { position: fixed; right: 16px; bottom: 76px; z-index: 60; width: 260px; margin: 0;
+  max-height: calc(100vh - var(--brand-h) - 100px); max-height: calc(100dvh - var(--brand-h) - 100px); overflow-y: auto;
+  overscroll-behavior: contain; box-shadow: 0 8px 28px rgb(0 0 0 / 0.3); }
+#calculator.calc-panel { position: fixed; top: auto; }   /* the unit-box sticky "top" rules would stretch a fixed panel up to the header */
+.calc-panel[hidden] { display: none; }
+/* The title band runs the full width of the panel, with the close button inside it. */
+.calc-panel-head { display: flex; align-items: center; margin: -16px -16px 4px; border-radius: 8px 8px 0 0; background: #dfe7ef; }
+:root[data-theme="dark"] .calc-panel-head { background: #2b3a4f; }
+.calc-panel-head .unit-box-title { flex: 1 1 auto; margin: 0; background: transparent; padding-left: 52px; }
+.calc-close { flex: none; width: 36px; height: 36px; margin-right: 4px; padding: 0; font: inherit; font-size: 1.5rem; line-height: 1;
+  cursor: pointer; border: 0; border-radius: 6px; background: transparent; color: var(--title); }
+.calc-close:hover { background: var(--current-row); }
+.calc-close:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+@media (max-width: 480px) {
+  .calc-fab { right: 12px; bottom: 12px; padding: 9px 14px; }
+  .calc-panel { right: 12px; left: 12px; bottom: 68px; width: auto; }
+}
+.calculator-card { scroll-margin-top: 140px; }
 .calculator-card .unit-box-title { padding-top: 6px; padding-bottom: 6px; font-size: 1rem; }
 .calculator-body { padding: 8px 10px 10px; }
 .calc-screen { padding: 4px 10px; border-radius: 6px; background: #1f2937; color: #fff; text-align: right; overflow: hidden; }
@@ -4484,14 +4508,9 @@ html.js .carousel-btn { display: flex; }
 .calc-notes-save:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .activity-calc { margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--panel-red-border); border-left-width: 4px;
   border-radius: 4px; background: var(--panel-red-bg); }
-@media (min-width: 1024px) {
-  .side-sticky { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease;
-    max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 18px); overflow-y: auto; overscroll-behavior: contain; }
-  :root.nav-row-hidden .side-sticky { top: calc(var(--brand-h) + 6px); max-height: calc(100vh - var(--brand-h) - 18px); }
-}
-@media print { .calculator-card { display: none; } }
-/* Short desktop screens (such as a 768px-high laptop): a tighter calculator, so it still fits under a long unit list. */
-@media (min-width: 1024px) and (max-height: 820px) {
+@media print { .calculator-card, .calc-fab { display: none !important; } }
+/* Short screens (such as a 768px-high laptop): a tighter calculator panel. */
+@media (max-height: 820px) {
   .calc-history { display: none; }
   .calc-key { padding: 3px 0; }
   .calc-keys { gap: 3px; margin-top: 4px; }

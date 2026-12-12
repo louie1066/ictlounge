@@ -19,9 +19,10 @@ esc = html.escape
 
 
 # Shown under the intro of activities marked "calc": True in the data file. The link goes to the calculator card
-# (id="calculator", see generate.py calculator_card()). Exams do not allow calculators, so the note says so.
+# (id="calculator", see generate.py calculator_card()); js/calculator.js makes the link open the floating panel.
+# Exams do not allow calculators, so the note says so.
 CALC_NOTE = ('<p class="activity-calc"><strong>Calculator:</strong> you can use the calculator to help with these questions, '
-             'for example to add up place values. <a href="#calculator">Go to the calculator</a>. '
+             'for example to add up place values. <a href="#calculator">Open the calculator</a>. '
              '<strong>Calculators are not allowed in the exam</strong>, so practise working out each answer by hand too.</p>\n')
 
 
