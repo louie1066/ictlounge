@@ -1,0 +1,23 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-filesize hidden>
+<div class="nt-controls">
+<div><label for="fs-value">Size</label>
+<input type="text" id="fs-value" class="pdf-text" data-value autocomplete="off" spellcheck="false" inputmode="decimal"></div>
+<div><label for="fs-unit">Unit of the size</label>
+<select id="fs-unit" class="pdf-text" data-unit><option value="0" selected>Bytes (B)</option><option value="1">Kilobytes (KB)</option><option value="2">Megabytes (MB)</option><option value="3">Gigabytes (GB)</option><option value="4">Terabytes (TB)</option></select></div>
+<div><label for="fs-step">Each unit is</label>
+<select id="fs-step" class="pdf-text" data-step><option value="1000" selected>1000 times the one before (decimal, used on storage labels)</option><option value="1024">1024 times the one before (binary, used by computers)</option></select></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div data-results-wrap hidden><div class="table-wrap"><table class="lesson-table nt-table nt-results"><thead><tr><th>Unit</th><th>Size</th></tr></thead><tbody data-results></tbody></table></div></div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to use the file size calculator</h2>
+<ol>
+<li>Type the size, for example <code>2.5</code>.</li>
+<li>Choose its unit, for example <strong>Megabytes (MB)</strong>.</li>
+<li>Choose <strong>1000</strong> or <strong>1024</strong>. Storage sellers use 1000. Computers count in 1024s, so the same file can show a smaller number on a computer.</li>
+<li>The table shows the size in every unit. A bit is one 0 or 1, and there are 8 bits in a byte.</li>
+</ol>
