@@ -82,6 +82,17 @@
     ]
   },
   {
+    "id": "compress-pdf",
+    "title": "Compress PDF",
+    "group": "Change a PDF",
+    "blurb": "Make a PDF file smaller",
+    "summary": "Make a PDF smaller so it is easier to email or upload. Shrink the photos inside it, or turn the pages into pictures. It runs in your browser, so your file is never uploaded.",
+    "description": "Compress a PDF for free. Shrink the pictures to make the file smaller and keep the text, or turn the pages into pictures for the smallest size. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-compress.js"
+    ]
+  },
+  {
     "id": "images-to-pdf",
     "title": "Images to PDF",
     "group": "Convert",
