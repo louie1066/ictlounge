@@ -60,6 +60,17 @@
     ]
   },
   {
+    "id": "crop-pdf",
+    "title": "Crop PDF Pages",
+    "group": "Change a PDF",
+    "blurb": "Trim the edges of pages",
+    "summary": "Cut away the edges of PDF pages, such as wide margins or a scanner border. Drag the edges on the preview or type the amounts. It runs in your browser, so your file is never uploaded.",
+    "description": "Crop PDF pages for free. Drag the edges on a preview or type how many millimetres to cut from each side, then crop all pages or only some. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-crop.js"
+    ]
+  },
+  {
     "id": "images-to-pdf",
     "title": "Images to PDF",
     "group": "Convert",
