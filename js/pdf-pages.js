@@ -253,13 +253,34 @@
 
     // Dragging with a mouse or pen. The card being dragged follows the pointer, the other cards glide out of the way, and the
     // page scrolls by itself when the pointer is near the top or bottom of the window, so a page can be taken a long way.
-    // Touch screens use the arrow buttons instead, so the page can still be scrolled with a finger.
+    // On a touch screen, press and hold a page for a moment (it lifts and the phone buzzes), then drag it. A quick swipe still
+    // scrolls the page as usual, and the arrow buttons still work.
     var dragging = null;
+    function blockScroll(e) { if (dragging && dragging.moved && e.cancelable) e.preventDefault(); }
+    function blockMenu(e) { if (dragging) e.preventDefault(); }
+    function liftCard() {
+      var d = dragging;
+      if (!d || d.moved) return;
+      d.moved = true;
+      d.page.card.classList.add("is-dragging");
+      document.body.classList.add("pp-dragging");
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) { /* not allowed: carry on */ } }
+      requestDragFrame();
+    }
     function startDrag(p, e) {
-      if (busy || e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (busy || (e.pointerType === "mouse" && e.button !== 0)) return;
       var r = p.card.getBoundingClientRect();
       dragging = { page: p, moved: false, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY,
-                   offX: e.clientX - r.left, offY: e.clientY - r.top, frame: 0 };
+                   offX: e.clientX - r.left, offY: e.clientY - r.top, frame: 0, timer: 0, touch: e.pointerType === "touch" };
+      if (dragging.touch) {
+        dragging.timer = setTimeout(liftCard, 350);   // held still long enough: pick the page up
+        document.addEventListener("touchmove", blockScroll, { passive: false });
+        document.addEventListener("contextmenu", blockMenu);
+        document.addEventListener("pointermove", dragMove);
+        document.addEventListener("pointerup", dragEnd);
+        document.addEventListener("pointercancel", dragEnd);
+        return;   // no preventDefault here, so a quick swipe can still scroll
+      }
       // The listeners are on the document, not on the picture: moving a card in the page makes the browser let go of
       // the pointer, so a listener on the card would stop hearing from it.
       document.addEventListener("pointermove", dragMove);
@@ -272,6 +293,11 @@
       var d = dragging;
       if (!d) return;
       d.px = e.clientX; d.py = e.clientY;
+      if (!d.moved && d.touch) {
+        // moved before the hold finished: the visitor is scrolling, so let go of the page
+        if (Math.abs(d.px - d.x) + Math.abs(d.py - d.y) > 12) dragEnd();
+        return;
+      }
       if (!d.moved) {
         if (Math.abs(d.px - d.x) + Math.abs(d.py - d.y) < 6) return;   // still a click
         d.moved = true;
@@ -309,6 +335,9 @@
       document.removeEventListener("pointermove", dragMove);
       document.removeEventListener("pointerup", dragEnd);
       document.removeEventListener("pointercancel", dragEnd);
+      document.removeEventListener("touchmove", blockScroll);
+      document.removeEventListener("contextmenu", blockMenu);
+      clearTimeout(d.timer);
       if (d.frame) cancelAnimationFrame(d.frame);
       document.body.classList.remove("pp-dragging");
       if (!d.moved) return;
