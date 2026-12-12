@@ -4,11 +4,14 @@
      number  a typed denary number (spaces and commas ignored)
      binary  a typed binary number (spaces ignored); data-bits="8" means the answer must have exactly 8 bits
      text    a typed word or phrase; data-answer lists the accepted answers separated by "|" (case ignored)
-     choice  radio buttons; data-answer is the value of the right option (Yes / No questions are choices too)
+     choice  radio buttons; data-answer is the value of the right option. All CS activities now use this:
+             four answers or True / False, the same rules as the unit tests (scripts/cs_lessons/mcq.py)
    data-show is the answer shown in the feedback (defaults to data-answer); data-explain is the working or reason.
    1. Check answers: if any item is empty, say how many and ask for a second press.
    2. Marking: each item gets a green or red box with the right answer and the working.
-   3. Result: score, percentage bar and a message; "Try again" clears the activity. */
+   3. Result: score, percentage bar and a message; "Try again" clears the activity.
+   4. Order: as in the unit tests (js/quiz.js), the questions and the answers inside each question are shuffled
+      on every page load and every "Try again". Radio values do not change, so data-answer still matches. */
 (function () {
   "use strict";
   var motion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -73,6 +76,33 @@
     return p;
   }
 
+  // Fisher-Yates shuffle: returns the same array in a random order.
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  // New order for the questions and their answers; "Question n of N" and the A/B/C/D letters are rewritten.
+  function shuffleItems(items) {
+    var list = items[0].parentNode;
+    shuffle(items).forEach(function (q, i) {
+      list.appendChild(q);
+      var num = q.querySelector(".quiz-num");
+      if (num) num.textContent = "Question " + (i + 1) + " of " + items.length;
+      var opts = q.querySelector(".quiz-options");
+      if (!opts) return;
+      shuffle(Array.prototype.slice.call(opts.children)).forEach(function (li, pos) {
+        opts.appendChild(li);
+        var letter = li.querySelector(".quiz-letter");
+        if (letter) letter.textContent = "ABCD".charAt(pos);
+      });
+    });
+    return items;
+  }
+
   function setUp(section) {
     var form = section.querySelector(".activity-form");
     var items = Array.prototype.slice.call(section.querySelectorAll(".activity-q"));
@@ -81,6 +111,7 @@
     var result = section.querySelector(".activity-result");
     if (!form || !items.length || !result) return;
     var warned = false;
+    shuffleItems(items);
 
     form.addEventListener("input", function (e) {
       var q = e.target.closest(".activity-q");
@@ -175,6 +206,7 @@
         box.hidden = true;
         box.innerHTML = "";
       });
+      shuffleItems(items);
       submit.hidden = false;
       result.hidden = true;
       var rv = result.querySelector(".activity-review"); if (rv) rv.hidden = true;

@@ -4354,7 +4354,9 @@ html.js .carousel-btn { display: flex; }
 /* Yellow box for an unanswered question: it grows 12px into the margin on each side, so the text does not move. */
 .activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 16px 12px; }
 .activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 10px; }
-.activity-ask::before { content: counter(act, lower-alpha) ") "; color: var(--text-muted); }
+/* Activity questions are numbered "Question n of N" (.quiz-num) like the unit tests, so no a) b) counter. */
+.activity-ask .quiz-ask { margin-top: 6px; }
+.activity-q .quiz-kind { margin: 4px 0 10px; }
 .activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .activity-q legend { padding: 0; }
