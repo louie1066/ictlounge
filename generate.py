@@ -870,7 +870,6 @@ SHARE_ICONS = {
     "facebook": '<path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2l.5-3H14V8z"/>',
     "x": '<path d="M4 4l16 16M20 4L4 20"/>',
     "telegram": '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',
-    "more": '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
 }
 
 
@@ -880,8 +879,9 @@ def share_icon(name):
 
 
 def share_bar(root, path, title):
-    """The Share button and its menu: Copy link, Email, WhatsApp, Facebook, X, Telegram, and More options where the
-    browser has its own share sheet (shown by js/share.js). Each option is a plain link to that service."""
+    """The Share button and its menu, beside the page title in the same style as the colour converter's button.
+    On a phone the button opens the browser's own share sheet (js/share.js). Elsewhere it opens a menu: Copy link,
+    Email, WhatsApp, Facebook, X and Telegram. Each service option is a plain link to that service."""
     from urllib.parse import quote
     url = f"{SITE_URL}/{path}"
     qu = quote(url, safe="")
@@ -899,12 +899,10 @@ def share_bar(root, path, title):
     for key, label, href, new_tab in links:
         attrs = new_tab_attrs if new_tab else ""
         items.append(f'<li><a class="share-item" href="{esc(href)}"{attrs}>{share_icon(key)}<span>{label}</span></a></li>')
-    items.append(f'<li class="share-native" hidden><button type="button" class="share-item" data-share-native>'
-                 f'{share_icon("more")}<span>More options</span></button></li>')
     return (
-        f'<div class="share" data-share-widget data-share-url="{esc(url)}" data-share-title="{esc(title)}">'
-        f'<button type="button" class="share-btn" data-share-open aria-expanded="false" aria-controls="share-{slug}">'
-        f'{share_icon("copy")}<span>Share</span></button>'
+        f'<div class="tool-share share" data-share-widget data-share-url="{esc(url)}" data-share-title="{esc(title)}">'
+        f'<button type="button" class="cc-share-btn" data-share-open aria-expanded="false" aria-controls="share-{slug}">'
+        f'{SHARE_ICON}<span>Share</span></button>'
         f'<ul class="share-menu" id="share-{slug}" hidden data-share-menu>{"".join(items)}</ul>'
         f'<p class="share-status" data-share-status role="status" aria-live="polite"></p>'
         f'<script src="{root}js/share.js?v={asset_version()}" defer></script>'
@@ -948,8 +946,10 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     if share and path is not None:
-        # The Share button goes straight after the page's first heading (the page title).
-        content = content.replace("</h1>", "</h1>\n" + share_bar(root, path, title.split(" | ")[0]), 1)
+        # The Share button sits beside the page's first heading (the page title), in the same row.
+        share_html = share_bar(root, path, title.split(" | ")[0])
+        content = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: '<div class="tool-head-row">' + m.group(0) + share_html + '</div>',
+                         content, count=1, flags=re.S)
     replacements = {
         "{{root}}": root,
         "{{search_v}}": search_version(),
