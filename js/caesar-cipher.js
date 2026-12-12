@@ -15,7 +15,42 @@
     });
   }
 
+  // Draw the alphabet twice, plain on top and coded below, in two halves (A to M and N to Z) so it fits a phone.
+  // Letters that appear in the message are highlighted, so you can see which letter becomes which.
+  function drawAlphabet(box, shift, decoding, message) {
+    var used = {};
+    message.toUpperCase().replace(/[A-Z]/g, function (ch) { used[ch] = true; return ch; });
+    var move = decoding ? -shift : shift;
+    var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    var top = decoding ? "Coded" : "Plain", bottom = decoding ? "Plain" : "Coded";
+    box.innerHTML = "";
+    [0, 13].forEach(function (start) {
+      var grid = document.createElement("div");
+      grid.className = "cc-grid";
+      function row(label, cls, getter) {
+        var l = document.createElement("span");
+        l.className = "cc-label";
+        l.textContent = label;
+        grid.appendChild(l);
+        for (var i = start; i < start + 13; i++) {
+          var c = document.createElement("span");
+          c.className = "cc-cell " + cls;
+          var from = A[i];                                   // the letter in the message
+          var to = A[((i + move) % 26 + 26) % 26];           // the letter it turns into
+          c.textContent = getter(from, to);
+          if (used[from]) { c.classList.add("cc-used"); }
+          grid.appendChild(c);
+        }
+      }
+      row(top, "cc-top", function (from) { return from; });
+      row("", "cc-arrow", function () { return "\u2193"; });
+      row(bottom, "cc-bottom", function (from, to) { return to; });
+      box.appendChild(grid);
+    });
+  }
+
   function setUp(root) {
+    var alphabet = root.querySelector("[data-alphabet]");
     var mode = root.querySelector("[data-mode]");
     var shiftBox = root.querySelector("[data-shift]");
     var input = root.querySelector("[data-input]");
@@ -29,6 +64,7 @@
       message.classList.remove("nt-error");
       note.textContent = "";
       output.value = "";
+      alphabet.innerHTML = "";
 
       var typed = shiftBox.value.trim();
       if (!/^\d+$/.test(typed) || Number(typed) < 1 || Number(typed) > 25) {
@@ -44,6 +80,7 @@
       var shift = Number(typed);
       var decoding = mode.value === "decode";
       output.value = shiftText(input.value, decoding ? -shift : shift);
+      drawAlphabet(alphabet, shift, decoding, input.value);
       note.textContent = decoding
         ? "Each letter was moved " + shift + " places back along the alphabet."
         : "Each letter is moved " + shift + " places forward along the alphabet.";
