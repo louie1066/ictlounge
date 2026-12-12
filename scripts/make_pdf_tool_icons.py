@@ -427,6 +427,28 @@ def _(i):
     art(i, ["".join(r) for r in rows])
 
 
+@tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
+def _(i):
+    art(i, [
+        "................",
+        ".WWWWWWWWWWWWWW.",
+        ".WKKKKKWWKKKKKW.",
+        ".WKWWWKWKKWWWKW.",
+        ".WKWKWKWWKWKWKW.",
+        ".WKWWWKWKKWWWKW.",
+        ".WKKKKKWWKKKKKW.",
+        ".WWWWWWWKWWWWWW.",
+        ".WKWKKWKKWKWKKW.",
+        ".WKKKKKWWKWKKWW.",
+        ".WKWWWKWKKKWWKW.",
+        ".WKWKWKWWKWKKKW.",
+        ".WKWWWKWKWKWWKW.",
+        ".WKKKKKWKKWKWKW.",
+        ".WWWWWWWWWWWWWW.",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

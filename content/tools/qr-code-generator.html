@@ -1,0 +1,71 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt qr" data-qrgen hidden>
+<div class="nt-controls">
+<div><label for="qr-type">What should the QR code hold?</label>
+<select id="qr-type" class="pdf-text" data-type><option value="text" selected>A web link or some text</option><option value="wifi">Wi-Fi network details</option></select></div>
+<div class="nt-wide" data-text-wrap><label for="qr-text">Link or text</label>
+<textarea id="qr-text" class="pdf-text nt-textarea" data-text rows="3" placeholder="https://www.example.com" spellcheck="false"></textarea></div>
+</div>
+<div class="nt-controls" data-wifi-wrap hidden>
+<div><label for="qr-ssid">Network name</label>
+<input type="text" id="qr-ssid" class="pdf-text" data-ssid autocomplete="off" spellcheck="false"></div>
+<div><label for="qr-security">Security</label>
+<select id="qr-security" class="pdf-text" data-security><option value="WPA" selected>WPA, WPA2 or WPA3 (most networks)</option><option value="WEP">WEP (old networks)</option><option value="nopass">None (no password)</option></select></div>
+<div data-pass-wrap><label for="qr-pass">Password</label>
+<input type="text" id="qr-pass" class="pdf-text" data-pass autocomplete="off" spellcheck="false"></div>
+</div>
+<div class="nt-controls">
+<div><label for="qr-level">Error correction</label>
+<select id="qr-level" class="pdf-text" data-level aria-describedby="qr-level-help"><option value="L">Low (7% can be damaged)</option><option value="M" selected>Medium (15% can be damaged)</option><option value="Q">Quartile (25% can be damaged)</option><option value="H">High (30% can be damaged)</option></select></div>
+<div><label for="qr-size">Picture size</label>
+<select id="qr-size" class="pdf-text" data-size><option value="256">Small (about 256 pixels)</option><option value="512" selected>Medium (about 512 pixels)</option><option value="1024">Large (about 1024 pixels)</option></select></div>
+<div class="qr-colours"><div><label for="qr-dark">Squares</label><input type="color" id="qr-dark" class="qr-colour" data-dark value="#000000"></div>
+<div><label for="qr-light">Background</label><input type="color" id="qr-light" class="qr-colour" data-light value="#ffffff"></div></div>
+</div>
+<p class="nt-note" id="qr-level-help">More error correction lets a damaged or dirty code still work, but the code needs more squares.</p>
+<p class="nt-error" data-contrast role="status" aria-live="polite"></p>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="qr-result" data-result-wrap hidden>
+<div class="qr-picture">
+<canvas class="qr-canvas" data-canvas role="img" width="256" height="256"></canvas>
+<label class="pdf-option"><input type="checkbox" data-parts> Show the parts of the QR code</label>
+<ul class="qr-legend" data-legend hidden>
+<li><span class="qr-key qr-key--finder"></span>Finder patterns (with a white edge)</li>
+<li><span class="qr-key qr-key--alignment"></span>Alignment patterns</li>
+<li><span class="qr-key qr-key--timing"></span>Timing patterns</li>
+<li><span class="qr-key qr-key--format"></span>Format information</li>
+<li><span class="qr-key qr-key--version"></span>Version information (version 7 and up)</li>
+<li><span class="qr-key qr-key--data"></span>Data and error correction</li>
+</ul>
+<p class="qr-downloads"><a class="quiz-button" data-png href="#" download="qr-code.png">Download PNG</a> <a class="quiz-button pdf-secondary" data-svg href="#" download="qr-code.svg">Download SVG</a></p>
+</div>
+<div class="table-wrap"><table class="lesson-table nt-table nt-results"><tbody>
+<tr><th scope="row">QR version</th><td data-version></td></tr>
+<tr><th scope="row">Grid size</th><td data-grid></td></tr>
+<tr><th scope="row">Mode</th><td data-mode></td></tr>
+<tr><th scope="row">Space used</th><td data-space></td></tr>
+<tr><th scope="row">Picture size</th><td data-picture></td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h2>How to make a QR code</h2>
+<ol>
+<li>Choose what the QR code should hold: a web link or text, or the details of a Wi-Fi network.</li>
+<li>Type the link or text. The QR code appears and changes as you type.</li>
+<li>Choose the error correction, the picture size and the colours if you want to.</li>
+<li>Scan the code with your phone camera to test it, then click <strong>Download PNG</strong> or <strong>Download SVG</strong>.</li>
+</ol>
+<p>PNG works almost everywhere, such as documents and slides. SVG stays sharp at any size, so it is best for posters. Your text is turned into a QR code inside your own browser. It is never uploaded.</p>
+
+<h2>The parts of a QR code</h2>
+<p>Tick <strong>Show the parts of the QR code</strong> to colour each part.</p>
+<ul>
+<li><strong>Finder patterns</strong> are the three big squares in the corners. They tell the camera where the code is and which way up it is.</li>
+<li><strong>Alignment patterns</strong> are the small squares. They help the camera read a code that is bent or seen at an angle. Bigger codes have more of them.</li>
+<li><strong>Timing patterns</strong> are the two lines of dark and light squares between the finder patterns. They show the camera how wide each square is.</li>
+<li><strong>Format information</strong> says which error correction level and which mask were used. A <strong>mask</strong> is a pattern that flips some squares, so there are no big blocks of one colour that are hard to read.</li>
+<li>The rest is the <strong>data</strong>, plus extra <strong>error correction</strong> bytes. These let the camera rebuild the data if part of the code is dirty, torn or covered.</li>
+</ul>
+<p>QR codes come in 40 sizes, called <strong>versions</strong>. Version 1 is 21 by 21 squares, and each version adds 4 squares to each side, up to 177 by 177. This tool picks the smallest version that fits your text.</p>
