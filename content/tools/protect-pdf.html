@@ -1,0 +1,68 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="protect" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp-top">
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Protect PDF</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+<div class="pp" data-editor hidden>
+<p class="pdf-summary" data-summary></p>
+<fieldset class="pdf-options">
+<legend>Passwords</legend>
+<div class="pi-options pn-options">
+<div><label for="pr-owner">Permissions password (required)</label>
+<input type="password" id="pr-owner" class="pdf-text" data-owner autocomplete="new-password" spellcheck="false">
+<p class="pdf-hint">Needed to change or remove the limits below. Keep it safe.</p></div>
+<div><label for="pr-user">Password to open (optional)</label>
+<input type="password" id="pr-user" class="pdf-text" data-user autocomplete="new-password" spellcheck="false">
+<p class="pdf-hint">Leave empty to let anyone open the file, with the limits below.</p></div>
+</div>
+<label class="pdf-option"><input type="checkbox" data-show> Show the passwords</label>
+</fieldset>
+<fieldset class="pdf-options">
+<legend>What people may do without the permissions password</legend>
+<div class="pi-options pn-options">
+<div><label for="pr-print">Printing</label>
+<select id="pr-print" class="pdf-text" data-print><option value="high" selected>Allowed</option><option value="low">Low quality only</option><option value="none">Not allowed</option></select></div>
+</div>
+<label class="pdf-option"><input type="checkbox" data-copy> Copy text and pictures</label>
+<label class="pdf-option"><input type="checkbox" data-modify> Change the content</label>
+<label class="pdf-option"><input type="checkbox" data-annotate> Add comments and notes</label>
+<label class="pdf-option"><input type="checkbox" data-forms> Fill in form fields</label>
+<label class="pdf-option"><input type="checkbox" data-assemble> Insert, turn or delete pages</label>
+<p class="pdf-hint">Screen readers can always read the file, so it stays usable for blind visitors.</p>
+</fieldset>
+</div>
+</div>
+
+<h2>How to protect a PDF</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Type a <strong>permissions password</strong>. You need it later to change the limits.</li>
+<li>To stop people opening the file at all, also type a <strong>password to open</strong>. Make it different from the permissions password.</li>
+<li>Tick only the things people may still do. To stop copying and editing, leave those boxes empty.</li>
+<li>Press <strong>Protect PDF</strong>, then press the download button.</li>
+</ol>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is locked inside your own browser. The file and your passwords are never sent to Compute Lounge or to any other server. Closing or reloading the page clears them.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>The file is locked with AES-256 encryption. Modern readers such as Adobe Acrobat, Chrome, Edge, Firefox and Apple Preview open it.</li>
+<li><strong>A password to open is real protection.</strong> Without it the pages cannot be read at all.</li>
+<li><strong>Limits without an open password are a request, not a lock.</strong> Anyone can open the file, and well-behaved readers follow the limits, but some programs ignore them. Photographing or taking a screenshot of the screen can never be stopped.</li>
+<li>If you set both passwords, make them different. A reader who opens the file with the permissions password gets full control.</li>
+<li><strong>Passwords cannot be recovered.</strong> Compute Lounge never sees them. Keep a copy of your original file and your passwords.</li>
+<li>Use letters, numbers and common signs. Very long passwords and unusual characters may not work in older readers.</li>
+<li>A PDF that is already protected with a password cannot be changed here. Remove the password first, then add the file again.</li>
+</ul>
