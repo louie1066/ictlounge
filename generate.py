@@ -667,7 +667,7 @@ def drawer_group(root, key, nav_active):
     """One course in the phone menu, nested inside the Courses group. Each section is a nested <details>, so it opens and closes with no JavaScript.
     The course itself is a drawer-section (not drawer-group), so main.js does not animate it; the .drawer-course rules in styles.css indent it."""
     name = CATEGORIES[key][0]
-    opened = " open" if nav_active == key else ""
+    opened = ""   # every group in the phone menu starts closed
     inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
     for heading, topics in MENU.get(key, []):
         links = "".join(drawer_link(topic_url(root, key, topic), topic, False, " drawer-sub drawer-topic")
@@ -680,7 +680,7 @@ def drawer_group(root, key, nav_active):
 
 def courses_drawer_group(root, nav_active):
     """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
-    opened = " open" if nav_active in CATEGORIES else ""
+    opened = ""   # every group in the phone menu starts closed
     courses = "".join(drawer_group(root, key, nav_active) for key in CATEGORIES)
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Courses</summary>'
             f'{courses}</details>')
@@ -2778,7 +2778,7 @@ def blog_nav_group(root, nav_active):
 
 def blog_drawer_group(root, nav_active):
     """The Blog entry in the phone menu."""
-    opened = " open" if nav_active == "blog" else ""
+    opened = ""   # every group in the phone menu starts closed
     inner = [drawer_link(f"{root}blog/index.html", "All Blog", False, " drawer-sub")]
     inner += [drawer_link(f"{root}blog/{key}/index.html", category["label"], False, " drawer-sub")
               for key, category in BLOG_CATEGORIES.items()]
@@ -3120,7 +3120,7 @@ def tools_nav_group(root, nav_active):
 def tools_drawer_group(root, nav_active):
     """The Tools entry in the phone menu. The PDF tool groups sit inside one "PDF Tools" section; the other groups
     (tools with "pdf": false in tools.json) sit at the top level. Each group is a collapsible section, with no separate heading line."""
-    opened = " open" if nav_active == "tools" else ""
+    opened = ""   # every group in the phone menu starts closed
     inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
     pdf_groups = []
     for group, tools in tool_groups():
