@@ -327,5 +327,18 @@
     "scripts": [
       "base64.js"
     ]
+  },
+  {
+    "id": "truth-table",
+    "title": "Truth Table Generator",
+    "group": "Logic tools",
+    "blurb": "Truth table for any logic expression",
+    "page_title": "Truth Table Generator: AND, OR, NOT, XOR, NAND, NOR, Free Online",
+    "summary": "Type a logic expression, such as X = (A AND B) OR NOT C, and see its truth table straight away, with every mix of inputs and each step worked out. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Free truth table generator for logic expressions with AND, OR, NOT, XOR, NAND, NOR and brackets. Shows every input combination in binary order, with working columns for each step. Up to 6 inputs.",
+    "pdf": false,
+    "scripts": [
+      "truth-table.js"
+    ]
   }
 ]
