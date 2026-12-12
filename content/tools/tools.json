@@ -185,5 +185,16 @@
     "scripts": [
       "number-tools.js"
     ]
+  },
+  {
+    "id": "fill-forms",
+    "title": "Fill in PDF Forms",
+    "group": "Change a PDF",
+    "blurb": "Type into the fields of a PDF form",
+    "summary": "Fill in the text boxes, tick boxes and choice lists of a PDF form on a preview of the page, then save the filled form. It runs in your browser, so your file is never uploaded.",
+    "description": "Fill in a PDF form for free. Type into the fields on a preview of each page, tick boxes, pick from lists, then save the form or make the answers permanent. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-forms.js"
+    ]
   }
 ]

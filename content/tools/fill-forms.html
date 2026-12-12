@@ -1,0 +1,64 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="forms" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF form here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF form</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp-top">
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Save the filled form</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+<div class="pp" data-editor hidden>
+<p class="pdf-summary" data-summary></p>
+<div class="pn-layout ff-layout">
+<div class="pn-preview ff-preview">
+<p class="pdf-hint" data-preview-note>Page 1</p>
+<div class="ff-scroll" data-scroll><div class="pn-sheet ff-sheet" data-sheet><canvas class="pn-canvas" data-canvas aria-hidden="true"></canvas><div class="ff-fields" data-fields></div></div></div>
+<div class="ff-nav">
+<button type="button" class="quiz-button pdf-secondary wm-chip" data-prev>Previous page</button>
+<div class="cr-show"><label for="ff-show">Page shown</label>
+<input type="number" id="ff-show" class="pdf-text" data-show min="1" step="1" inputmode="numeric" value="1"></div>
+<button type="button" class="quiz-button pdf-secondary wm-chip" data-next>Next page</button>
+</div>
+</div>
+<fieldset class="pdf-options">
+<legend>Options</legend>
+<div class="pi-options pn-options">
+<div class="wm-wide"><label for="ff-zoom">Size of the page</label>
+<select id="ff-zoom" class="pdf-text" data-zoom><option value="1" selected>Fit the width</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select>
+<p class="pdf-hint">Make the page bigger to reach small boxes on a phone. Scroll sideways to move around.</p></div>
+<div class="wm-wide"><label class="ff-opt"><input type="checkbox" data-flatten> Make the answers permanent</label>
+<p class="pdf-hint">The answers become part of the page. The boxes disappear, so nobody can change the answers later.</p></div>
+<div class="wm-wide wm-chips"><button type="button" class="quiz-button pdf-secondary wm-chip" data-undo>Put back the original answers</button>
+<button type="button" class="quiz-button pdf-secondary wm-chip" data-empty>Empty all the boxes</button></div>
+</div>
+</fieldset>
+</div>
+</div>
+</div>
+
+<h2>How to fill in a PDF form</h2>
+<ol>
+<li>Choose your PDF form, or drag it onto the box above. The page appears with its fillable boxes shaded blue.</li>
+<li>Click a box and type, tick the tick boxes, and pick from the lists. Use <strong>Next page</strong> to move through the form.</li>
+<li>Press <strong>Save the filled form</strong>, then press the download button.</li>
+</ol>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your form is opened and filled in inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with personal details. Closing or reloading the page clears it, so save the filled form before you leave.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Only forms with real fillable fields work here. Many PDFs only look like forms: the boxes are just lines on the page. If this tool says a file has no fillable fields, use <a href="edit-pdf.html">Edit PDF</a> to type text onto the page instead.</li>
+<li>Answers are written with a standard font, so letters such as é and ü work but some alphabets, such as Greek, Cyrillic and Chinese, cannot be saved. The box turns red when an answer has a character that cannot be written.</li>
+<li>Making the answers permanent is a good choice before you email or print a form. Do not choose it if you want to carry on filling in the form later.</li>
+<li>Signature fields and buttons are not supported. Forms that add up numbers or check answers with their own scripts will not do that here, so check any totals yourself.</li>
+<li>A few older forms hold a second, different version of the form (called XFA). Only the standard version is filled in, and the second version is removed from the saved file so programs show your answers.</li>
+<li>A PDF that is protected with a password cannot be changed. Remove the password first, then add the file again.</li>
+</ul>
