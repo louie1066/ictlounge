@@ -3,6 +3,7 @@
 <div class="py-toolbar">
 <button type="button" class="quiz-button py-run" data-run aria-keyshortcuts="Control+Enter">&#9654; Run</button>
 <button type="button" class="quiz-button pdf-secondary" data-stop disabled>&#9632; Stop</button>
+<button type="button" class="quiz-button pdf-secondary" data-trace-start>Trace table</button>
 <label class="visually-hidden" for="py-examples">Example programs</label>
 <select id="py-examples" class="py-select" data-examples>
 <option value="">Example programs&hellip;</option>
@@ -34,6 +35,24 @@
 <div class="py-outcol">
 <h2 class="ce-label py-label" id="py-output-label">Output</h2>
 <div class="py-console" data-console role="log" aria-labelledby="py-output-label" tabindex="0"></div>
+<div class="py-trace" data-trace hidden>
+<h2 class="ce-label py-label" id="py-trace-label">Trace table</h2>
+<div class="py-trace-controls">
+<button type="button" class="quiz-button" data-trace-step disabled>Step</button>
+<button type="button" class="quiz-button pdf-secondary" data-trace-auto aria-pressed="false" disabled>&#9654; Auto</button>
+<label class="py-trace-speed">Speed <input type="range" min="1" max="10" step="1" value="4" data-trace-speed aria-valuetext="2 lines a second"></label>
+<button type="button" class="quiz-button pdf-secondary" data-trace-end disabled>Run to end</button>
+<button type="button" class="quiz-button pdf-secondary" data-trace-stop disabled>&#9632; Stop</button>
+<button type="button" class="quiz-button pdf-secondary" data-trace-copy disabled>Copy table</button>
+</div>
+<p class="py-trace-next" data-trace-next aria-live="polite"></p>
+<div class="py-trace-wrap" data-trace-scroll role="region" aria-labelledby="py-trace-label" tabindex="0">
+<table class="py-trace-table">
+<thead data-trace-head></thead>
+<tbody data-trace-body></tbody>
+</table>
+</div>
+</div>
 <div class="py-help" data-help hidden>
 <h3 class="py-help-title">What does this error mean?</h3>
 <div data-help-text></div>
@@ -57,7 +76,20 @@
 <li>Click <strong>Download .py</strong> to save your program as a file, and <strong>Open .py file</strong> to load it again later. Your code is also kept in this browser, so it is still there when you come back.</li>
 <li>Click <strong>Copy link to this code</strong> to get a web link with your program inside it. Anyone who opens the link sees your code in this editor. This is useful for sending a program to a class.</li>
 <li>Use <strong>A&minus;</strong> and <strong>A+</strong> to change the text size, and <strong>Full screen</strong> to show the editor on a projector.</li>
+<li>Click <strong>Trace table</strong> to run your program one line at a time and watch the values of its variables change.</li>
 </ol>
+
+<h2>Using the trace table</h2>
+<p>A <strong>trace table</strong> shows how the values of the variables change as a program runs, one line at a time. You use them in exams to work out what a program does without a computer. This one fills itself in, so you can check your own answers.</p>
+<ol>
+<li>Click <strong>Trace table</strong>. The program starts, then waits before its first line. The line about to run is marked in yellow in the code box.</li>
+<li>Click <strong>Step</strong> to run that one line. Click <strong>Auto</strong> to keep stepping on its own, and move the <strong>Speed</strong> slider to make it faster or slower. Click <strong>Run to end</strong> to fill in the rest of the table straight away.</li>
+<li>The table has a column for the line number, one column for each variable, and a column for the output. A new row appears only when a line changes a value or prints something, just like the trace tables in exams.</li>
+<li>Text values are shown in quote marks, for example <code>'Ana'</code>, so you can tell the text <code>'5'</code> from the number <code>5</code>.</li>
+<li>A variable that belongs to a function shows the function's name under it, for example <em>in rectangle_area()</em>.</li>
+<li>Click <strong>Copy table</strong> to copy it, then paste it into Word, Excel or Google Sheets.</li>
+</ol>
+<p>The table stops after 500 rows, so a long loop does not fill the page. You cannot change the code while a trace is running.</p>
 
 <h2>Drawing with the turtle</h2>
 <p>The <strong>turtle</strong> is a small arrow that draws a line wherever it moves. Start your program with <code>import turtle</code>, and a drawing area appears under the output.</p>
@@ -85,6 +117,7 @@
 <li><strong>Indentation</strong> means the spaces at the start of a line. In Python, the lines inside an <code>if</code>, a loop or a function are pushed in by four spaces.</li>
 <li>A <strong>syntax error</strong> is a mistake in how the code is written, such as a missing colon or bracket. Python finds it before the program starts.</li>
 <li>A <strong>runtime error</strong> happens while the program is running, such as dividing by zero.</li>
+<li>A <strong>trace table</strong> records the value of each variable, and the output, after each line of a program runs.</li>
 </ul>
 
 <h2>Common errors and how to fix them</h2>
