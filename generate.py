@@ -3065,6 +3065,13 @@ TOOL_SCRIPTS = ('<script src="../js/vendor/pdf-lib.min.js" defer></script>\n  '
                 '<script src="../js/pdf-tools.js" defer></script>\n  ')
 
 
+def tool_scripts(tool):
+    """Scripts for one tool page: pdf-lib, then the tool's own scripts from tools.json ("scripts", e.g. pdf-edit.js),
+    then pdf-tools.js. The tool's scripts come first so they can register their starter before pdf-tools.js starts the boxes."""
+    own = "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in tool.get("scripts", []))
+    return TOOL_SCRIPTS.replace('<script src="../js/pdf-tools.js"', own + '<script src="../js/pdf-tools.js"', 1)
+
+
 def main():
     # "python3 generate.py --preview" builds drafts too, into build-preview/ (never published as the live site).
     global OUT_DIR
@@ -3229,7 +3236,7 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{tool['title']} Files Online, Free and Private | Compute Lounge",
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
-                extra_head=tool_json_ld(tool) + TOOL_SCRIPTS))
+                extra_head=tool_json_ld(tool) + tool_scripts(tool)))
             paths.append(page)
             page_count += 1
 

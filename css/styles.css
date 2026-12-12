@@ -4579,3 +4579,74 @@ html.js .carousel-btn { display: flex; }
   .pdf-bar > span { transition: none; }
 }
 .tool-divider { margin: 24px 0; border: 0; border-top: 1px solid var(--border); }   /* between the summary and the tool: 24px above and below, as the other dividing lines */
+
+/* ---------- Edit PDF (tools/edit-pdf.html, js/pdf-edit.js) ---------- */
+/* Toolbar: one button per tool, icon above its name, wrapping onto more rows on narrow screens. */
+.pe-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.pe-tool { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; font: inherit; font-size: 0.85rem;
+  color: var(--text); cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.pe-tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pe-tool:hover { background: var(--current-row); }
+.pe-tool[aria-pressed="true"] { border-color: #16a34a; background: var(--panel-green-bg); font-weight: 700; }
+.pe-tool:focus-visible, .pe-swatch:focus-visible, .pe-colour:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+/* Options for the tool in use or the selected item: colour, size, font, bold, then Undo and Delete at the end. */
+.pe-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 0; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.pe-opt { display: flex; align-items: center; gap: 6px; }
+.pe-opt[hidden] { display: none; }
+.pe-opt-label { font-weight: 700; }
+.pe-opt:not(.pe-opt--color) { font-weight: 700; }
+.pe-opt input[type="checkbox"] { width: 18px; height: 18px; }
+.pe-swatches { display: flex; gap: 4px; }
+.pe-swatch { width: 26px; height: 26px; padding: 0; cursor: pointer; border: 2px solid var(--border); border-radius: 50%; }
+.pe-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #16a34a; }
+.pe-colour { width: 34px; height: 28px; padding: 0 2px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.pe-select { width: auto; max-width: none; padding: 4px 8px; font-weight: 400; }
+.pe-opt-gap { flex: 1 1 auto; }
+.pe-hint { min-height: 1.4em; margin: 8px 0 0; color: var(--text-muted); font-size: 0.95rem; }
+.pe-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0; }
+.pe-page-no { font-weight: 700; min-width: 7.5em; text-align: center; }
+/* The page: the canvas drawn by PDF.js, with the layer of added items over it. */
+.pe-stage { padding: 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #e5e7eb; }
+:root[data-theme="dark"] .pe-stage { background: #0f172a; }
+.pe-page { position: relative; margin: 0 auto; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+.pe-canvas { display: block; width: 100%; height: 100%; }
+.pe-layer { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.pe-layer[data-mode="select"] { cursor: default; touch-action: pan-x pan-y pinch-zoom; }   /* phones can still scroll the page */
+.pe-layer[data-mode="text"] { cursor: text; }
+.pe-item { position: absolute; box-sizing: border-box; touch-action: none; }
+.pe-layer[data-mode="select"] .pe-item, .pe-layer[data-mode="tick"] .pe-item, .pe-layer[data-mode="cross"] .pe-item { cursor: move; }
+.pe-item svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pe-item img { display: block; width: 100%; height: 100%; }
+/* Lines, arrows and drawings: only the line itself (and the wider see-through copy around it) can be pressed. */
+.pe-item--path, .pe-item--line, .pe-item--arrow { pointer-events: none; }
+.pe-item .pe-hit { pointer-events: stroke; }
+.pe-layer[data-mode="draw"] .pe-hit, .pe-layer[data-mode="highlight"] .pe-hit, .pe-layer[data-mode="whiteout"] .pe-hit,
+.pe-layer[data-mode="box"] .pe-hit, .pe-layer[data-mode="ellipse"] .pe-hit, .pe-layer[data-mode="line"] .pe-hit,
+.pe-layer[data-mode="arrow"] .pe-hit { pointer-events: none; }
+.pe-item--highlight { opacity: 0.4; mix-blend-mode: multiply; }
+.pe-item--whiteout { outline: 1px dashed #9ca3af; }   /* on screen only, so white-out on a white page can still be found */
+.pe-text { display: block; min-width: 0.6em; padding: 0; line-height: 1.2; white-space: pre; outline: none; cursor: inherit; }
+.pe-item--text.is-editing { cursor: text; }
+.pe-item--text.is-editing .pe-text { cursor: text; user-select: text; -webkit-user-select: text; }
+.pe-item.is-selected { outline: 2px dashed #0891b2; outline-offset: 2px; }
+.pe-item--text.is-editing { outline-style: solid; }
+.pe-handle { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; box-sizing: border-box; cursor: nwse-resize; touch-action: none;
+  border: 2px solid #ffffff; border-radius: 3px; background: #0891b2; box-shadow: 0 0 0 1px #0e7490; }
+@media (pointer: coarse) { .pe-handle { width: 22px; height: 22px; margin: -11px 0 0 -11px; } }
+/* Signature box. */
+.pe-dialog { width: min(92vw, 640px); padding: 16px 18px; color: var(--text); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.pe-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+.pe-dialog h2, .tool-card .pe-dialog h2 { margin: 0 0 8px; padding-top: 0; border-top: 0; }   /* no dividing line, unlike lesson h2 headings */
+.pe-dialog p { margin: 0 0 10px; }
+.pe-ink .pdf-small[aria-pressed="true"] { border-color: #16a34a; background: var(--panel-green-bg); }
+.pe-sign-pad { display: block; width: 100%; height: auto; aspect-ratio: 600 / 220; touch-action: none; cursor: crosshair;
+  border: 2px dashed var(--border); border-radius: 6px; background: #ffffff; }
+.pe[hidden], .pdf-drop[hidden] { display: none; }
+/* Phones: the tools sit in one row that scrolls sideways, so the page stays close to the toolbar. */
+@media (max-width: 599.98px) {
+  .pe-bar { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .pe-tool { flex: 0 0 auto; min-width: 66px; font-size: 0.8rem; }
+  .pe-options { gap: 8px 12px; }
+  .pe-stage { padding: 6px; }
+}
