@@ -1,0 +1,38 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-morse hidden>
+<div class="nt-controls">
+<div><label for="mc-mode">What do you want to do?</label>
+<select id="mc-mode" class="pdf-text" data-mode><option value="encode" selected>Change text into Morse code</option><option value="decode">Change Morse code into text</option></select></div>
+</div>
+<div class="nt-controls">
+<div class="nt-wide"><label for="mc-input" data-input-label>Type your text</label>
+<textarea id="mc-input" class="pdf-text nt-textarea" data-input rows="3" maxlength="1000" spellcheck="false"></textarea></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="nt-controls">
+<div class="nt-wide"><label for="mc-output" data-output-label>Result</label>
+<textarea id="mc-output" class="pdf-text nt-textarea" data-output rows="3" readonly spellcheck="false"></textarea></div>
+</div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to use the Morse code tool</h2>
+<ol>
+<li>Choose <strong>Change text into Morse code</strong> or <strong>Change Morse code into text</strong>.</li>
+<li>Type your text, or type the Morse code using dots (<code>.</code>) and dashes (<code>-</code>).</li>
+<li>Leave one space between each letter's code. Use a <code>/</code> between words when you decode.</li>
+<li>The result appears straight away.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: SOS is <code>... --- ...</code>. The word HELLO WORLD is <code>.... . .-.. .-.. --- / .-- --- .-. .-.. -..</code>.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Morse code uses only two signals: a short one (a dot) and a long one (a dash).</li>
+<li>Letters, numbers and some common punctuation marks have a Morse code. Other characters, such as accents, are left out and the tool tells you which ones.</li>
+<li>Capital and small letters give the same code.</li>
+<li>Your message is changed in your browser and is never sent anywhere.</li>
+</ul>
+
+<h2>Morse code chart</h2>
+<div data-chart></div>
