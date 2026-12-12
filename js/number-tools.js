@@ -257,7 +257,7 @@
     input.addEventListener("input", update);
     from.addEventListener("change", update);
     custom.addEventListener("input", update);
-    extra.addEventListener("input", update);
+    extra.addEventListener("change", update);
     target.addEventListener("change", function () {
       // Only the working changes, so run the whole update (it reads the target again).
       update();
