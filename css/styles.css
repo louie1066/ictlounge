@@ -4707,7 +4707,7 @@ html.js .carousel-btn { display: flex; }
 .pp-card { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 10px 8px; border: 1px solid var(--border);
   border-radius: 8px; background: var(--surface); }
 .pp-card.is-gone { opacity: 0.55; border-style: dashed; }
-.pp-thumb { display: flex; align-items: center; justify-content: center; max-width: 100%; background: #e5e7eb; border-radius: 4px; }
+.pp-thumb { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; display: flex; align-items: center; justify-content: center; max-width: 100%; background: #e5e7eb; border-radius: 4px; }
 :root[data-theme="dark"] .pp-thumb { background: #0f172a; }
 .pp-wrap { display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
 .pp-canvas { display: block; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
@@ -5375,10 +5375,9 @@ html.js .share { display: block; }
    The PDF groups sit under one "PDF Tools" heading, with their group names in small capitals as in the phone menu. */
 @media (max-width: 767.98px) {
   .course-card--split .grid { gap: 16px; }
-  .tools-set {
-    display: block; margin: 0 0 28px; padding: 16px; border: 1px solid #d0d1d5; border-radius: 4px; background: var(--surface);
-  }
-  :root[data-theme="dark"] .tools-set { border-color: var(--border); }
+  /* No card box on phones: the categories sit on the page, with dividing lines between them, and each tool is a plain row. */
+  .tools-set { display: block; margin: 0 0 28px; padding: 0; border: 0; background: none; }
+  .tools-set .card-link { border: 0; background: none; box-shadow: none; padding-left: 0; padding-right: 0; }
   .tools-set .tools-cat { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
   .tools-set .tools-block { display: block; }
   .tools-set .tools-block-title { display: block; margin: 0 0 4px; }
