@@ -2366,6 +2366,9 @@ ul + .table-frame,
 .lesson-card .table-wrap,
 .lesson-card .table-frame { margin-top: 24px; margin-bottom: 24px; }
 .lesson-card .table-frame > .table-wrap { margin: 0; }
+/* CS lessons (cards and activities on the page): tables get 28px above and below, to match the cards and pictures. */
+.lesson-card:has(.activity) .table-frame,
+.lesson-card:has(.activity) .table-wrap:not(.table-frame .table-wrap) { margin-top: 28px; margin-bottom: 28px; }
 /* Wide lesson tables (class lesson-table--scroll), phones only (under 768px): every column is a fixed 11rem wide and
    the text wraps inside it. When the columns add up to more than the screen, the table scrolls left and right
    inside its .table-wrap. Tablets and desktop keep the normal table. */
