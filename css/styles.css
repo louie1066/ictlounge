@@ -5036,8 +5036,9 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .cc-label { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text); }
 .cc-label--strong { color: var(--title); }
 .cc-eye-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.cc-eyedropper { justify-self: start; min-height: 44px; padding: 8px 0; font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; border-radius: 0; text-decoration: underline; cursor: pointer; }
-.cc-eyedropper:hover { color: var(--link-hover); }
+.cc-eyedropper { justify-self: start; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.cc-eyedropper:hover { background: var(--current-row); }
+.cc-eyedropper svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cc-eyedropper[hidden] { display: none; }
 .cc-pick-field { display: grid; gap: 4px; min-width: 0; }
 .cc-pick-field .cc-label { margin: 0; }
