@@ -4753,3 +4753,9 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .pn-sheet { position: relative; display: inline-block; line-height: 0; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 .pn-canvas { display: block; max-width: 100%; background: #ffffff; }
 .pn-mark { position: absolute; line-height: 1; white-space: nowrap; color: #000000; font-family: Helvetica, Arial, sans-serif; pointer-events: none; }
+/* Add Watermark (js/pdf-watermark.js): the watermark is drawn on a second canvas laid over the preview page. */
+.pn-over { position: absolute; left: 0; top: 0; pointer-events: none; }
+.wm-wide { grid-column: 1 / -1; }
+.wm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.quiz-button.wm-chip { padding: 4px 12px; font-size: 0.9rem; }
+@media (max-width: 767px) { .wm-layout .pn-preview { order: -1; } }   /* on a phone the preview comes first, so changes can be seen as they are made */
