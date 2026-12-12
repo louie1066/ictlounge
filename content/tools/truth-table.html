@@ -1,0 +1,61 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-truthtable hidden>
+<div class="nt-controls">
+<div class="nt-wide"><label for="tt-input">Type a logic expression</label>
+<input type="text" id="tt-input" class="pdf-text tt-input" data-input value="X = (A AND B) OR NOT C" maxlength="200" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+</div>
+<div class="nt-controls">
+<div><label for="tt-example">Or pick an example</label>
+<select id="tt-example" class="pdf-text" data-example>
+<option value="">Choose an example</option>
+<option value="X = A AND B">AND gate</option>
+<option value="X = A OR B">OR gate</option>
+<option value="X = NOT A">NOT gate</option>
+<option value="X = A NAND B">NAND gate</option>
+<option value="X = A NOR B">NOR gate</option>
+<option value="X = A XOR B">XOR gate</option>
+<option value="X = (A AND B) OR NOT C">Three inputs: (A AND B) OR NOT C</option>
+<option value="X = (A OR B) AND (NOT B OR C)">Three inputs: (A OR B) AND (NOT B OR C)</option>
+<option value="X = NOT (A AND B) XOR C">Three inputs: NOT (A AND B) XOR C</option>
+</select></div>
+<div class="tt-check"><label><input type="checkbox" data-working checked> Show the working columns</label></div>
+</div>
+<div class="nt-buttons tt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+<button type="button" class="quiz-button pdf-secondary" data-copy>Copy table</button>
+</div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div data-output></div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to use the truth table generator</h2>
+<ol>
+<li>Type a logic expression, such as <code>X = (A AND B) OR NOT C</code>. Use single capital letters (A, B, C and so on) for the inputs.</li>
+<li>The truth table appears straight away. It has one row for every possible mix of 0s and 1s on the inputs.</li>
+<li>Tick <strong>Show the working columns</strong> to see each part of the expression worked out on its own. This is how you would build the table by hand.</li>
+<li>Press <strong>Copy table</strong> to paste the table into a document or spreadsheet.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: in <code>X = A AND B</code>, the output X is 1 only when both A and B are 1. With two inputs there are four rows: 00, 01, 10 and 11.</p></aside>
+
+<h2>The words you can use</h2>
+<div class="table-wrap"><table class="lesson-table tt-key">
+<thead><tr><th scope="col">Word</th><th scope="col">Output is 1 when</th><th scope="col">You can also type</th></tr></thead>
+<tbody>
+<tr><td><code>NOT</code></td><td>the input is 0 (it flips the input)</td><td><code>!</code> or <code>~</code></td></tr>
+<tr><td><code>AND</code></td><td>both inputs are 1</td><td><code>&amp;</code> or <code>.</code></td></tr>
+<tr><td><code>OR</code></td><td>at least one input is 1</td><td><code>|</code> or <code>+</code></td></tr>
+<tr><td><code>XOR</code></td><td>the two inputs are different</td><td><code>^</code></td></tr>
+<tr><td><code>NAND</code></td><td>the inputs are not both 1 (NOT AND)</td><td></td></tr>
+<tr><td><code>NOR</code></td><td>both inputs are 0 (NOT OR)</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li>Use brackets to show which part to work out first. Without brackets, NOT is worked out first, then AND and NAND, then XOR, then OR and NOR.</li>
+<li>The rows count up in binary, so with three inputs they go 000, 001, 010 and so on up to 111. This is the order used in exams.</li>
+<li>With n inputs there are 2<sup>n</sup> rows: 4 rows for two inputs, 8 for three and 16 for four. The tool takes up to 6 inputs (64 rows).</li>
+<li>The <code>X =</code> part is optional. If you leave it out, the output column is called X.</li>
+<li>Everything is worked out in your browser and nothing is sent anywhere.</li>
+</ul>
