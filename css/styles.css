@@ -4403,3 +4403,18 @@ html.js .carousel-btn { display: flex; }
 .lesson-card:has(.activity) .activity .activity-intro { margin-bottom: 16px; }
 .lesson-card:has(.activity) h3.section-divider { margin-top: 32px; margin-bottom: 14px; }
 .lesson-card:has(.activity) h2 { margin-bottom: 16px; }
+
+/* Interactive bit tables (js/bits.js): the 0 and 1 are buttons; a line under the table shows the sum. */
+.bit-toggle { font: inherit; font-weight: 700; min-width: 2.2rem; min-height: 2.2rem; padding: 2px 6px; cursor: pointer;
+  border: 2px solid var(--border); border-radius: 6px; background: var(--bg-card, transparent); color: var(--text); }
+.bit-toggle.is-on { background: var(--panel-blue-bg); border-color: var(--panel-blue-border); }
+.bit-toggle:hover { border-color: var(--accent-cyan); }
+.bit-toggle:focus-visible, .bits-reset:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.lesson-table--bits td { text-align: center; }
+.bits-readout { margin: -12px 0 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.bits-readout p { margin: 0; }
+.bits-hint { flex-basis: 100%; color: var(--text-muted); font-size: 0.95rem; }
+.bits-sum { overflow-wrap: anywhere; }
+.bits-reset { font: inherit; padding: 4px 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); }
+@media (prefers-reduced-motion: no-preference) { .bit-toggle { transition: background-color .15s, border-color .15s; } }
+@media print { .bits-readout { display: none; } }
