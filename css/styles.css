@@ -4453,8 +4453,14 @@ html.js .carousel-btn { display: flex; }
 .calculator-warning { margin: 8px 0 0; padding: 4px 8px; font-size: 0.75rem; line-height: 1.3; text-align: left; border: 1px solid var(--panel-red-border);
   border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
 .calc-notes { margin-top: 8px; }
-.calc-notes-label { display: list-item; font-size: 0.8rem; font-weight: 700; color: var(--title); cursor: pointer; padding: 2px 0; }
-.calc-notes[open] > .calc-notes-label { margin-bottom: 3px; }
+.calc-notes-label { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: var(--link); cursor: pointer;
+  padding: 5px 8px; border: 1px solid var(--link); border-radius: 6px; background: var(--surface); list-style: none; user-select: none; }
+.calc-notes-label::-webkit-details-marker { display: none; }
+.calc-notes-label::before { content: "\25B8"; display: inline-block; font-size: 0.9rem; transition: transform 0.15s ease; }
+.calc-notes[open] > .calc-notes-label::before { transform: rotate(90deg); }
+.calc-notes-label:hover { background: var(--current-row); }
+.calc-notes-label:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.calc-notes[open] > .calc-notes-label { margin-bottom: 6px; }
 .calc-notes:not([open]) > :not(summary) { display: none; }
 .calc-notes-text { display: block; box-sizing: border-box; width: 100%; min-height: 4.5em; padding: 4px 6px; font: inherit; font-size: 0.85rem; line-height: 1.3;
   border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); resize: vertical; }
