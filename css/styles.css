@@ -4567,6 +4567,8 @@ html.js .carousel-btn { display: flex; }
 .pdf-anim { display: none; width: min(100%, 220px); height: auto; margin: 0 auto 8px; overflow: visible; }
 .pdf-progress[data-kind="load"] .pdf-anim--load,
 .pdf-progress[data-kind="merge"] .pdf-anim--merge,
+.pdf-progress[data-kind="img"] .pdf-anim--img,
+.pdf-progress[data-kind="toimg"] .pdf-anim--toimg,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -4733,3 +4735,21 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 /* Save, Choose a different file, the message and the download button sit above the pages, so they are found without scrolling
    down a long PDF. After saving, the page scrolls to the download button. */
 .pp-top { margin: 0 0 12px; }
+
+/* Images to PDF (js/pdf-images.js). The picture cards use the Organise PDF Pages card styles (.pp-*). */
+.pi-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 12px 16px; }
+.pi-options label { display: block; margin-bottom: 4px; font-weight: 700; }
+.pi-options .pdf-text { max-width: none; }
+.pi-options .pdf-text:disabled { opacity: 0.55; cursor: not-allowed; }
+.pp-name { max-width: 100%; margin: -2px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--text-muted); }
+
+/* Add Page Numbers (js/pdf-numbers.js): the settings beside a preview of one page with a sample number on it. */
+.pn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; }
+@media (min-width: 768px) { .pn-layout { grid-template-columns: minmax(0, 1fr) 280px; } }
+.pn-layout .pdf-options { margin: 0; }
+.pn-options { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.pn-preview { display: flex; flex-direction: column; align-items: center; }
+.pn-preview .pdf-hint { margin: 0 0 8px; text-align: center; }
+.pn-sheet { position: relative; display: inline-block; line-height: 0; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+.pn-canvas { display: block; max-width: 100%; background: #ffffff; }
+.pn-mark { position: absolute; line-height: 1; white-space: nowrap; color: #000000; font-family: Helvetica, Arial, sans-serif; pointer-events: none; }

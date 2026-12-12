@@ -1,0 +1,59 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="images" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag pictures here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose pictures</button>
+<input type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" multiple hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--img" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="pg m-in" style="--dy:30px"><rect x="20" y="2" width="20" height="26" rx="2"/><path d="M25 10h4M23 24l5-6 3 4 2-2 4 4"/></g><g class="pg m-in" style="--dy:0px"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M25 40h4M23 54l5-6 3 4 2-2 4 4"/></g><g class="pg m-in" style="--dy:-30px"><rect x="20" y="62" width="20" height="26" rx="2"/><path d="M25 70h4M23 84l5-6 3 4 2-2 4 4"/></g><g class="pg m-out"><rect x="150" y="32" width="20" height="26" rx="2"/><path d="M154 40h12M154 45h12M154 50h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp-top">
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Create PDF</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Clear all</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+<div class="pp" data-editor hidden>
+<fieldset class="pdf-options">
+<legend>Page settings</legend>
+<div class="pi-options">
+<div><label for="pi-size">Page size</label>
+<select id="pi-size" class="pdf-text" data-size><option value="fit">Same size as the picture</option><option value="a4" selected>A4</option><option value="letter">US Letter</option></select></div>
+<div><label for="pi-orient">Page direction</label>
+<select id="pi-orient" class="pdf-text" data-orient><option value="auto" selected>Automatic (follows each picture)</option><option value="portrait">Portrait (upright)</option><option value="landscape">Landscape (sideways)</option></select></div>
+<div><label for="pi-margin">Margin</label>
+<select id="pi-margin" class="pdf-text" data-margin><option value="none">None</option><option value="small" selected>Small</option><option value="large">Large</option></select></div>
+</div>
+</fieldset>
+<p class="pdf-summary" data-summary></p>
+<div class="pp-bar">
+<button type="button" class="pdf-small" data-all-left>Turn all pictures left</button>
+<button type="button" class="pdf-small" data-all-right>Turn all pictures right</button>
+<button type="button" class="pdf-small" data-sort>Sort by file name</button>
+</div>
+<ul class="pp-grid" data-grid></ul>
+</div>
+</div>
+
+<h2>How to turn pictures into a PDF</h2>
+<ol>
+<li>Choose your pictures, or drag them onto the box above. You can add more at any time.</li>
+<li>Each picture becomes one page. Press the left or right arrow under a picture to move it earlier or later. On a computer you can also drag a picture to a new place, or press <strong>Sort by file name</strong>.</li>
+<li>Press a turn button under a picture that is lying on its side.</li>
+<li>Choose the page size, page direction and margin.</li>
+<li>Press <strong>Create PDF</strong>, then press the download button.</li>
+</ol>
+
+<h2>Your pictures stay on your device</h2>
+<aside class="callout callout-blue"><p>Your pictures are opened and joined inside your own browser. They are never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal photos. Closing or reloading the page clears them.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>JPG and PNG pictures go into the PDF just as they are, with no loss of quality. Other kinds of picture, such as WebP, GIF and BMP, are saved as high-quality JPG. Any see-through parts of those pictures turn white. An animated GIF uses its first frame.</li>
+<li>With the A4 and US Letter sizes, a picture is made smaller to fit inside the margin. It is never stretched larger than its normal size on screen, so a small picture sits in the middle of the page.</li>
+<li>With <strong>Same size as the picture</strong>, each page takes the shape of its picture, and the page direction setting is not used.</li>
+<li>A page is only as sharp as its picture. A low-quality picture does not become sharper in a PDF.</li>
+<li>Very large photos need a lot of memory. If the page slows down on an older phone, make the PDF from fewer pictures at a time.</li>
+<li>If a file cannot be read as a picture, it is left out and the page tells you its name.</li>
+</ul>
