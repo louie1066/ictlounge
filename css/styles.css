@@ -4419,8 +4419,12 @@ html.js .carousel-btn { display: flex; }
 .bits-sum strong { color: #4ade80; }
 :root[data-theme="light"] .bits-sum strong { color: #166534; }
 /* The 4-bit and 8-bit tables do not stretch across the whole card; 12 and 16 bits use the full width. */
-.lesson-table--bits[data-bits="4"] { width: min(100%, 20rem); }
-.lesson-table--bits[data-bits="8"] { width: min(100%, 34rem); }
+.lesson-table--bits[data-bits="4"] { width: min(100%, 24rem); }
+.lesson-table--bits[data-bits="8"] { width: min(100%, 42rem); }
+/* Nibbles: a label row above each group of 4 columns and a thicker line between the groups. */
+.lesson-table--bits .nibble-row th { background: #dcfce7; color: #14532d; text-align: center; font-size: 0.9rem; }
+.lesson-table--bits .nibble-row th + th { border-left-width: 3px; border-left-color: #22c55e; }
+.lesson-table--bits :is(th, td):nth-child(4n+1):not(:first-child) { border-left: 3px solid #22c55e; }
 .bits-reset { font: inherit; padding: 4px 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { .bit-toggle { transition: background-color .15s, border-color .15s; } }
 @media print { .bits-readout { display: none; } }
