@@ -2707,6 +2707,8 @@ ol li::marker { color: #EF5D15; }
 .card-static { cursor: default; opacity: 0.85; }
 .course-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
 .course-section .section-title { margin: 0 0 12px; }
+/* Sub-heading for a group inside the PDF Tools section on the Tools landing page */
+.course-section .section-subtitle { margin: 16px 0 8px; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 
 /* Mobile (under 768px): a white page background in light mode. Desktop keeps the light grey. */
 @media (max-width: 767.98px) {
