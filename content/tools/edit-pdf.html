@@ -1,0 +1,96 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="edit" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pe" data-editor hidden>
+<div class="pe-bar" role="toolbar" aria-label="Editing tools" data-tools>
+<button type="button" class="pe-tool" data-mode="select" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z"/></svg>Select</button>
+<button type="button" class="pe-tool" data-mode="text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14M9 19h6"/></svg>Text</button>
+<button type="button" class="pe-tool" data-mode="draw" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg>Draw</button>
+<button type="button" class="pe-tool" data-mode="sign" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 5-9 6-7s-3 8-1 8 4-7 6-6-1 5 1 5 3-2 6-3M3 21h18"/></svg>Sign</button>
+<button type="button" class="pe-tool" data-mode="image" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg>Image</button>
+<button type="button" class="pe-tool" data-mode="highlight" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M7 16l-1 3h4l1-2M7 16l8-11 4 3-8 11z"/></svg>Highlight</button>
+<button type="button" class="pe-tool" data-mode="whiteout" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4zM8 7V4h8v3"/></svg>White-out</button>
+<button type="button" class="pe-tool" data-mode="box" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg>Box</button>
+<button type="button" class="pe-tool" data-mode="ellipse" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6.5"/></svg>Circle</button>
+<button type="button" class="pe-tool" data-mode="line" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg>Line</button>
+<button type="button" class="pe-tool" data-mode="arrow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M11 4h9v9"/></svg>Arrow</button>
+<button type="button" class="pe-tool" data-mode="tick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Tick</button>
+<button type="button" class="pe-tool" data-mode="cross" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Cross</button>
+</div>
+<div class="pe-options" data-options>
+<div class="pe-opt" data-opt="color"><span class="pe-opt-label" id="pe-colour-label">Colour</span><span class="pe-swatches" role="group" aria-labelledby="pe-colour-label" data-swatches></span><input type="color" class="pe-colour" data-colour aria-label="Choose another colour"></div>
+<label class="pe-opt" data-opt="size">Size <select class="pdf-text pe-select" data-size></select></label>
+<label class="pe-opt" data-opt="font">Font <select class="pdf-text pe-select" data-font><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Typewriter</option></select></label>
+<label class="pe-opt" data-opt="bold"><input type="checkbox" data-bold> Bold</label>
+<span class="pe-opt-gap"></span>
+<button type="button" class="pdf-small" data-undo disabled>Undo</button>
+<button type="button" class="pdf-small" data-delete disabled>Delete</button>
+</div>
+<p class="pe-hint" data-hint aria-live="polite"></p>
+<div class="pe-nav">
+<button type="button" class="pdf-small" data-prev aria-label="Previous page">&#8592; Previous</button>
+<span class="pe-page-no" data-page-no aria-live="polite"></span>
+<button type="button" class="pdf-small" data-next aria-label="Next page">Next &#8594;</button>
+</div>
+<div class="pe-stage" data-stage>
+<div class="pe-page" data-page><canvas class="pe-canvas" data-canvas></canvas><div class="pe-layer" data-layer></div></div>
+</div>
+<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden data-image-input>
+</div>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Save PDF</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+<dialog class="pe-dialog" data-sign-dialog aria-labelledby="pe-sign-title">
+<h2 id="pe-sign-title">Draw your signature</h2>
+<p>Sign in the box with your mouse, finger or pen.</p>
+<p class="pe-ink">Ink: <button type="button" class="pdf-small" data-ink="#000000" aria-pressed="true">Black</button> <button type="button" class="pdf-small" data-ink="#1d4ed8" aria-pressed="false">Blue</button></p>
+<canvas class="pe-sign-pad" data-sign-pad width="600" height="220"></canvas>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-sign-use>Add signature</button>
+<button type="button" class="quiz-button pdf-secondary" data-sign-clear>Clear</button>
+<button type="button" class="quiz-button pdf-secondary" data-sign-cancel>Cancel</button>
+</div>
+</dialog>
+</div>
+
+<h2>How to edit a PDF file</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Pick a tool from the toolbar, then click or drag on the page. Use <strong>Previous</strong> and <strong>Next</strong> to move between pages.</li>
+<li>To move something you have added, choose <strong>Select</strong> and drag it. Drag the small square to make it bigger or smaller.</li>
+<li>Press <strong>Save PDF</strong>, then press the download button.</li>
+</ol>
+
+<h2>What each tool does</h2>
+<table class="lesson-table">
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td>Click on the page and type. Press Enter for a new line. Click the text again later to change it.</td></tr>
+<tr><td>Draw</td><td>Draw freehand lines with your mouse, finger or pen.</td></tr>
+<tr><td>Sign</td><td>Draw your signature in a box, then place it on the page.</td></tr>
+<tr><td>Image</td><td>Add a picture (PNG, JPG, WebP or GIF) from your device.</td></tr>
+<tr><td>Highlight</td><td>Drag across text to highlight it, like a highlighter pen.</td></tr>
+<tr><td>White-out</td><td>Drag a white box over something to hide it on the printed page.</td></tr>
+<tr><td>Box, Circle, Line, Arrow</td><td>Drag to draw a shape, for example to point at part of a diagram.</td></tr>
+<tr><td>Tick, Cross</td><td>Click to mark answers right or wrong.</td></tr>
+</tbody>
+</table>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and edited inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>This tool adds things on top of the page. It cannot change the words that are already in the PDF.</li>
+<li>White-out only covers what is underneath. The hidden text is still inside the file and can be copied or found by a search, so do not use it to hide private information.</li>
+<li>Text in other alphabets, such as Chinese, is added as a picture of the words, so it looks right but cannot be selected or searched.</li>
+<li>A PDF that is protected with a password cannot be edited. Remove the password first, then add the file again.</li>
+</ul>

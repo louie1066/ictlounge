@@ -8,6 +8,9 @@
   if (!boxes.length) return;
 
   var STARTERS = { merge: startMerge, split: startSplit };
+  // Tools in their own file (such as js/pdf-edit.js) load before this script and add their starter to window.PdfToolStarters.
+  var EXTRA = window.PdfToolStarters || {};
+  Object.keys(EXTRA).forEach(function (name) { STARTERS[name] = EXTRA[name]; });
 
   function isPdf(file) {
     return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
@@ -548,6 +551,7 @@
       return;
     }
     box.hidden = false;
-    start(box);
+    // The shared helpers are passed on, so a tool in its own file can use the same progress panel and file reading.
+    start(box, { makeProgress: makeProgress, readBytes: readBytes, isPdf: isPdf, formatSize: formatSize, plural: plural, wait: wait });
   });
 })();

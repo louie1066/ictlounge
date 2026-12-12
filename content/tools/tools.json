@@ -10,5 +10,12 @@
     "title": "Split PDF",
     "summary": "Pull pages out of a PDF, or split it into several smaller files. It runs in your browser, so your file is never uploaded.",
     "description": "Split a PDF or extract pages from it for free. Choose page ranges, or save every page as its own file. Everything happens in your browser, so nothing is uploaded."
+  },
+  {
+    "id": "edit-pdf",
+    "title": "Edit PDF",
+    "summary": "Add text, pictures, drawings, a signature, highlights, shapes, ticks and crosses to a PDF, or cover parts of it with white-out. It runs in your browser, so your file is never uploaded.",
+    "description": "Edit a PDF for free: add text, images, a signature, highlights, shapes, ticks and crosses, or white out parts of a page. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": ["pdf-edit.js"]
   }
 ]
