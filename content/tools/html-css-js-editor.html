@@ -1,0 +1,70 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="ce" data-codeeditor hidden>
+<div class="ce-toolbar">
+<button type="button" class="quiz-button" data-download>Download ZIP</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset-cancel hidden>Cancel</button>
+</div>
+<p class="pdf-status ce-status" data-status role="status" aria-live="polite"></p>
+<div class="ce-workspace">
+<div class="ce-codecol">
+<div class="ce-tabs" role="tablist" aria-label="Code panels">
+<button type="button" class="ce-tab" role="tab" id="ce-tab-html" aria-controls="ce-panel-html" aria-selected="true" data-tab="html">HTML</button>
+<button type="button" class="ce-tab" role="tab" id="ce-tab-css" aria-controls="ce-panel-css" aria-selected="false" tabindex="-1" data-tab="css">CSS</button>
+<button type="button" class="ce-tab" role="tab" id="ce-tab-js" aria-controls="ce-panel-js" aria-selected="false" tabindex="-1" data-tab="js">JavaScript</button>
+</div>
+<div class="ce-panel" role="tabpanel" id="ce-panel-html" aria-labelledby="ce-tab-html" data-panel="html"></div>
+<div class="ce-panel" role="tabpanel" id="ce-panel-css" aria-labelledby="ce-tab-css" data-panel="css" hidden></div>
+<div class="ce-panel" role="tabpanel" id="ce-panel-js" aria-labelledby="ce-tab-js" data-panel="js" hidden></div>
+<p class="ce-keynote" id="ce-keynote">Keyboard users: the Tab key adds two spaces inside a code box. To move to the next control instead, press Esc, then Tab.</p>
+</div>
+<div class="ce-previewcol">
+<h2 class="ce-label" id="ce-preview-label">Preview</h2>
+<iframe class="ce-preview" data-preview title="Live preview of your web page" sandbox="allow-scripts"></iframe>
+<p class="ce-error" data-error role="status" aria-live="polite"></p>
+</div>
+</div>
+<section class="ce-images" aria-labelledby="ce-images-title">
+<h2 id="ce-images-title">Your pictures</h2>
+<label for="ce-file" class="ce-filelabel">Add images (up to 2 MB each)</label>
+<input type="file" id="ce-file" class="ce-file" data-file accept="image/*" multiple>
+<ul class="ce-imagelist" data-imagelist></ul>
+<ul class="ce-warnings" data-warnings role="status" aria-live="polite"></ul>
+<p class="ce-note">Pictures stay on your computer. They are not uploaded and they are not saved when you reload the page, so add them again next time. If you use a picture from the internet, check that its licence says you may reuse it.</p>
+</section>
+</div>
+
+<h2>How to use the HTML, CSS and JavaScript editor</h2>
+<ol>
+<li>Click the <strong>HTML</strong>, <strong>CSS</strong> or <strong>JavaScript</strong> tab to pick a code box.</li>
+<li>Type your code. The <strong>preview</strong> is a small window that shows your web page. It updates about half a second after you stop typing.</li>
+<li>Click <strong>Add images</strong> to pick pictures from your computer. Then use the file name in your code, for example <code>&lt;img src="cat.jpg" alt="A grey cat"&gt;</code>.</li>
+<li>If something is wrong, a red message under the preview tells you the line number. A warning under your pictures tells you if a picture name does not match.</li>
+<li>Click <strong>Download ZIP</strong> to get all your files in one folder. A <strong>ZIP file</strong> is a folder squashed into one file. Open it with your computer&rsquo;s &ldquo;extract&rdquo; or &ldquo;unzip&rdquo; option, then double-click <code>index.html</code> to see your page in a browser.</li>
+<li>Click <strong>Reset</strong> to start again with the example code. It asks you to click a second time, so you cannot lose your work by accident.</li>
+</ol>
+
+<h2>Words to know</h2>
+<ul>
+<li><strong>HTML</strong> is the code that says what is on the page, such as headings, paragraphs, buttons and pictures.</li>
+<li><strong>CSS</strong> is the code that says how the page looks, such as colours, sizes and fonts.</li>
+<li><strong>JavaScript</strong> is the code that makes the page do things, such as changing words when you click a button.</li>
+<li>A <strong>tag</strong> is a word in angle brackets, like <code>&lt;p&gt;</code>. Most tags come in pairs: one to start and one to end, like <code>&lt;/p&gt;</code>.</li>
+<li>An <strong>error</strong> is a mistake the computer cannot understand. The message tells you where to look.</li>
+</ul>
+
+<h2>Using your own pictures</h2>
+<ul>
+<li>The name in your code must match the file name <strong>exactly</strong>. <code>Cat.JPG</code> and <code>cat.jpg</code> are different names, and so are <code>.jpg</code> and <code>.png</code>.</li>
+<li>In the downloaded ZIP, your pictures are saved in the same folder as <code>index.html</code>. That is why a short name like <code>cat.jpg</code> keeps working after you download.</li>
+<li>Each picture can be up to 2 MB. Bigger pictures are not added, so make them smaller first.</li>
+<li>Do not copy pictures from the internet unless the licence says you may reuse them. Your own photos and drawings are always safe to use.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>Your code is saved in this browser only, so it is still here if you reload the page. Pictures are too big to save, so add them again.</li>
+<li>The HTML box is the part that goes inside the page (the <code>&lt;body&gt;</code>). The download adds the rest and links your <code>style.css</code> and <code>script.js</code> files for you.</li>
+<li>Your JavaScript runs inside the preview window only. It cannot reach the rest of this website.</li>
+<li>Everything happens in your browser. Your code and pictures are never sent anywhere.</li>
+</ul>
