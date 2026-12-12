@@ -408,6 +408,25 @@ def _(i):
     art(i, ["".join(r) for r in rows])
 
 
+@tool("image-converter")              # a picture frame with a mountain and a sun
+def _(i):
+    rows = [["."] * 16 for _ in range(16)]
+    for x in range(2, 14):
+        rows[2][x] = rows[13][x] = "W"
+    for y in range(2, 14):
+        rows[y][2] = rows[y][13] = "W"
+        for x in range(3, 13):
+            if rows[y][x] == ".":
+                rows[y][x] = "B"
+    for y, (a, b) in {6: (7, 8), 7: (6, 9), 8: (5, 10), 9: (4, 11), 10: (3, 12), 11: (3, 12)}.items():
+        for x in range(a, b + 1):
+            rows[y][x] = "G"
+    for y in (4, 5):
+        for x in (10, 11):
+            rows[y][x] = "A"
+    art(i, ["".join(r) for r in rows])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

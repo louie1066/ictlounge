@@ -1,0 +1,32 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-imageconv hidden>
+<div class="nt-controls">
+<div><label for="ic-file">Choose a picture (PNG, JPEG, WebP or BMP)</label>
+<input type="file" id="ic-file" class="pdf-text" data-file accept="image/png,image/jpeg,image/webp,image/bmp"></div>
+<div><label for="ic-format">Convert to</label>
+<select id="ic-format" class="pdf-text" data-format><option value="image/png" selected>PNG (keeps every pixel, bigger file)</option><option value="image/jpeg">JPEG (smaller file, no see-through parts)</option><option value="image/webp">WebP (small file, keeps see-through parts)</option></select></div>
+<div data-quality-wrap hidden><label for="ic-quality">Quality for JPEG and WebP: <span data-quality-out>80</span>%</label>
+<input type="range" id="ic-quality" data-quality min="10" max="100" step="5" value="80" aria-describedby="ic-quality-help"><p class="nt-note" id="ic-quality-help">Higher quality means a bigger file.</p></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div data-result-wrap hidden>
+<img class="ic-preview" data-preview alt="">
+<div class="table-wrap"><table class="lesson-table nt-table nt-results"><tbody>
+<tr><th scope="row">Original file</th><td data-orig></td></tr>
+<tr><th scope="row">New file</th><td data-new></td></tr>
+<tr><th scope="row">Size in pixels</th><td data-dims></td></tr>
+</tbody></table></div>
+<p><a class="quiz-button pdf-secondary" data-download href="#" download="picture.png">Download the new picture</a></p>
+</div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to convert a picture</h2>
+<ol>
+<li>Click <strong>Choose a picture</strong> and pick a file from your device.</li>
+<li>Choose the format you want. PNG keeps every detail. JPEG and WebP make smaller files.</li>
+<li>For JPEG and WebP, use the quality slider. A lower number makes a smaller file, with less detail.</li>
+<li>Check the new picture and its size, then click <strong>Download the new picture</strong>.</li>
+</ol>
+<p>Your picture is changed inside your own browser. It is never uploaded.</p>
