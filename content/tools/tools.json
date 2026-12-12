@@ -338,7 +338,22 @@
     "description": "Free truth table generator for logic expressions with AND, OR, NOT, XOR, NAND, NOR and brackets. Shows every input combination in binary order, with working columns for each step. Up to 6 inputs.",
     "pdf": false,
     "scripts": [
+      "logic-expression.js",
       "truth-table.js"
+    ]
+  },
+  {
+    "id": "logic-gate-simulator",
+    "title": "Logic Gate Simulator",
+    "group": "Logic tools",
+    "blurb": "Build and test logic circuits",
+    "page_title": "Logic Gate Simulator: Build Logic Circuits Free Online",
+    "summary": "Build a logic circuit with AND, OR, NOT, NAND, NOR and XOR gates, tap the switches and watch the output change. Type an expression and the circuit is drawn for you, with its truth table. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Free online logic gate simulator for students. Drag AND, OR, NOT, NAND, NOR and XOR gates, join them with wires and test them with switches. Draw a circuit from an expression and see its truth table. Works on phones.",
+    "pdf": false,
+    "scripts": [
+      "logic-expression.js",
+      "logic-gates.js"
     ]
   }
 ]
