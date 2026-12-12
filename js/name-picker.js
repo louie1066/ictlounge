@@ -14,8 +14,6 @@
   var MAX_NAMES = 200;
   var SPIN_MS = 7000;       // length of one spin
   var SPIN_TURNS = 10;      // full turns added before the wheel stops
-  var FLASH_STEPS = 20;     // colours the winning segment flashes through
-  var FLASH_MS = 70;        // time each flash colour is shown
   var BRIGHT = ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#FF7F11",
                 "#FF006E", "#3A86FF", "#06D6A0", "#FFBE0B", "#FB5607", "#8338EC"];
 
@@ -41,7 +39,8 @@
     canvas: root.querySelector("[data-canvas]"),
     box: root.querySelector("[data-wheel-box]"),
     sound: root.querySelector("[data-sound]"),
-    full: root.querySelector("[data-full]")
+    full: root.querySelector("[data-full]"),
+    pointer: root.querySelector("[data-pointer]")
   };
 
   var history = [];   // names picked since the list was opened or Reset picks was pressed, in order
@@ -423,6 +422,13 @@
     try { playTick(); } catch (e) { /* no sound this time */ }
   }
 
+  // The name box takes a segment's colour, with text that reads on it.
+  function setBoxColour(colour) {
+    el.stage.style.background = colour;
+    el.stage.style.color = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
+    el.stage.style.textShadow = "";
+  }
+
   /* ---------- Spin ---------- */
 
   // The winner was chosen before the spin starts. The wheel turns a few times, then stops with the
@@ -453,20 +459,21 @@
     function frame(now) {
       if (t0 === null) { t0 = now; }
       var t = Math.min(1, (now - t0) / SPIN_MS);
-      var eased = (1 - Math.cos(Math.PI * Math.pow(t, 0.7))) / 2;   // fastest early, then a long, soft slowdown onto the name
+      var eased = t - Math.sin(2 * Math.PI * t) / (2 * Math.PI);   // starts from rest, speeds up smoothly, slows smoothly to a stop
       rotation = start + (stop - start) * eased;
       var k = segmentAtPointer(rotation, a);
       if (k !== last) { last = k; safeTick(); }
+      // The pointer flicks as each segment edge passes it, then springs back, like a roulette wheel.
+      var phase = ((rotation + Math.PI / 2) / a) % 1;
+      if (phase < 0) { phase += 1; }
+      el.pointer.style.transform = "translateX(-50%) rotate(" + (14 * Math.pow(1 - phase, 2)).toFixed(2) + "deg)";
       // The name box shows the name under the pointer, so it changes as the wheel turns.
       var under = Math.min(n - 1, Math.floor(normalise(-Math.PI / 2 - rotation) / a));
       if (under !== shown) {
         // The name box takes the colour of the segment passing the pointer, with text that reads on it.
         shown = under;
-        var passing = segmentColour(under, n);
         showStage(segs[under]);
-        el.stage.style.background = passing;
-        el.stage.style.color = isDark(passing) ? "#FFFFFF" : "#1B2A3A";
-        el.stage.style.textShadow = "";
+        setBoxColour(segmentColour(under, n));
       }
       paint();
       if (t < 1) {
@@ -475,40 +482,17 @@
       }
       rotation = normalise(stop);
       paint();
-      flashWinner(winner, function () {
-        showStage(winner);
-        el.stage.classList.add("np-stage--winner");
-        done();
-      });
+      el.pointer.style.transform = "";
+      showStage(winner);
+      setBoxColour(segmentColour(index, n));
+      el.stage.classList.add("np-stage--winner");
+      done();
     }
     el.stage.classList.remove("np-stage--winner");
     el.stage.style.background = "";     // back to the normal look for the new spin
     el.stage.style.color = "";
     el.stage.style.textShadow = "";
     raf(frame);
-  }
-
-  /* The name box under the wheel flashes through 20 bright colours when a name is chosen. */
-  // A random bright colour (any hue), so each flash looks different.
-  function randomBright() {
-    return "hsl(" + Math.floor(Math.random() * 360) + ", 95%, 55%)";
-  }
-  function flashWinner(name, done) {
-    var step = 0;
-    showStage(name);
-    el.stage.style.color = "#FFFFFF";
-    el.stage.style.textShadow = "0 0 4px #1B2A3A";
-    function next() {
-      if (step < FLASH_STEPS) {
-        el.stage.style.background = randomBright();
-        step += 1;
-        setTimeout(next, FLASH_MS);
-        return;
-      }
-      // The last colour stays on the name box until the next spin starts.
-      done();
-    }
-    next();
   }
 
   /* ---------- Full screen ---------- */
