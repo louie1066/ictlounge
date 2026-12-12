@@ -1549,7 +1549,12 @@ def unit_list_html(items, current_at=None):
 
 # Short unit names for the phone breadcrumb of units that have no lesson yet (lessons.json carries unit_short once they do).
 UNIT_SHORT = {"graphs-and-charts": "Graphs", "document-production": "Documents", "data-manipulation": "Data",
-              "data-analysis": "Analysis", "website-authoring": "Websites", "file-management": "Files"}
+              "data-analysis": "Analysis", "website-authoring": "Websites", "file-management": "Files",
+              # IGCSE Computer Science units
+              "data-transmission": "Transmission", "hardware": "Hardware", "software": "Software",
+              "the-internet-and-its-uses": "Internet", "automated-and-emerging-technologies": "Automation",
+              "algorithm-design-and-problem-solving": "Algorithms", "programming": "Programming",
+              "databases": "Databases", "boolean-logic": "Logic"}
 # Shown in the "In this unit" box of a unit overview page that has no lessons yet.
 UNIT_EMPTY = '<p class="unit-empty">Lessons for this unit are coming soon.</p>\n'
 
