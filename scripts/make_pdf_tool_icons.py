@@ -396,6 +396,18 @@ def _(i):
     ])
 
 
+@tool("file-size-calculator")         # three green bars that grow, on a white baseline (sizes going up)
+def _(i):
+    rows = [["."] * 16 for _ in range(16)]
+    for x, top in [(2, 9), (6, 6), (10, 3)]:
+        for y in range(top, 13):
+            for dx in range(3):
+                rows[y][x + dx] = "G"
+    for x in range(1, 15):
+        rows[13][x] = "W"
+    art(i, ["".join(r) for r in rows])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)
