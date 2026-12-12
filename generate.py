@@ -3138,18 +3138,61 @@ def tools_drawer_group(root, nav_active):
             f'{"".join(inner)}</details>')
 
 
+TOOLS_SIDE_VISIBLE = 6   # a card with more tool links than this shows this many, and a button for the rest (like "In this unit")
+
+
+def tools_side_card(title, groups, current, card_id, sticky=False, subheadings=False):
+    """One right-hand card for the tool pages: a title, then the tools of one or more groups as links (the current tool is
+    not linked). A card with more than TOOLS_SIDE_VISIBLE links is collapsible, in the same style as the "In this unit"
+    list on lesson pages: the first links show and a button (js/main.js) shows the rest. A card whose current tool is
+    in the hidden part starts open. Group sub-headings (PDF Tools only) that have no visible link are hidden with the rest."""
+    ids = [tool["id"] for _, tools in groups for tool in tools]
+    total = len(ids)
+    collapsible = total > TOOLS_SIDE_VISIBLE
+    is_open = collapsible and current in ids and ids.index(current) >= TOOLS_SIDE_VISIBLE
+    n, body = 0, []
+    for group, tools in groups:
+        first, rows = n, []
+        for tool in tools:
+            more = ' class="unit-more"' if collapsible and n >= TOOLS_SIDE_VISIBLE else ""
+            if tool["id"] == current:
+                rows.append(f'<li{more}><span class="unit-current" aria-current="page">{esc(tool["title"])}</span></li>')
+            else:
+                rows.append(f'<li{more}><a href="{tool["id"]}.html">{esc(tool["title"])}</a></li>')
+            n += 1
+        if subheadings:
+            hide = " unit-more" if collapsible and first >= TOOLS_SIDE_VISIBLE else ""
+            body.append(f'<h3 class="tools-side-heading{hide}">{esc(group)}</h3>')
+        body.append(f'<ul class="unit-list">{"".join(rows)}</ul>')
+    inner = "".join(body)
+    if collapsible:
+        more_text = f"Show {total - TOOLS_SIDE_VISIBLE} more tools"
+        less_text = "Show fewer tools"
+        inner = (f'<div class="unit-collapsible{" is-open" if is_open else ""}"><div id="{card_id}-list">{inner}</div>'
+                 f'<button type="button" class="unit-more-btn" aria-controls="{card_id}-list" '
+                 f'aria-expanded="{"true" if is_open else "false"}" data-more="{more_text}" data-less="{less_text}">'
+                 f'{less_text if is_open else more_text}</button></div>')
+    return (f'<div class="unit-box news-box{" news-box--sticky" if sticky else ""}">\n'
+            f'<h2 class="unit-box-title" id="{card_id}-title">{esc(title)}</h2>\n{inner}\n</div>\n')
+
+
 def tools_side(current=None):
-    """Right-hand card beside the tool pages: the tools, one section per tool group (the current one is not linked)."""
-    sections = []
-    for group, tools in tool_groups():
-        rows = "".join(
-            f'<li><span class="unit-current" aria-current="page">{esc(tool["title"])}</span></li>' if tool["id"] == current
-            else f'<li><a href="{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in tools)
-        sections.append(f'<h3 class="tools-side-heading">{esc(group)}</h3>\n<ul class="unit-list">{rows}</ul>\n')
-    return ('<aside class="lesson-side page-side" aria-label="Tools">\n'
-            '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-box-title">Tools</h2>\n'
-            '<ul class="unit-list"><li><a href="index.html">All tools</a></li></ul>\n'
-            + "".join(sections) + '</div>\n</aside>\n')
+    """Right-hand column beside every tool page: one card for each part of the Tools menu.
+    1. The whole-site card (Explore: the main sections), which scrolls away with the page.
+    2. PDF Tools (all the PDF groups, with a sub-heading for each), the sticky card on desktop.
+    3. One card for each other group (Number conversion, Coding tools and so on), in the order of tools.json.
+    A card with more than six links is collapsible. The sticky card is not the last one, so the cards after it slide
+    under it as the page scrolls (it is the opaque card on top)."""
+    explore = "".join(f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    cards = ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
+             f'<ul class="unit-list">{explore}</ul>\n</div>\n')
+    pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
+    other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
+    if pdf_groups:
+        cards += tools_side_card("PDF Tools", pdf_groups, current, "tools-pdf", sticky=True, subheadings=True)
+    for number, (group, tools) in enumerate(other_groups, 1):
+        cards += tools_side_card(group, [(group, tools)], current, f"tools-group-{number}")
+    return f'<aside class="lesson-side page-side tools-side" aria-label="Tools menus">\n{cards}</aside>\n'
 
 
 def tool_card(tool):
@@ -3163,30 +3206,25 @@ def tool_card(tool):
 
 
 def tools_index_content():
-    """The Tools landing page: tool cards in groups, laid out like a course page."""
+    """The Tools landing page: one white card for the title and introduction, then one white card for each category of tools.
+    The PDF groups sit in one "PDF Tools" card, each group under a sub-heading (as in the phone menu)."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
-    # PDF groups sit under one "PDF Tools" section, each group as a sub-heading (as in the phone menu).
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
     other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
-    pdf_section = ""
+    cards = ('<div class="course-card course-card--split">'
+             f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+             f'<section class="intro"><h1>Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section></div>')
     if pdf_groups:
         subs = "".join(
             f'<h3 class="section-subtitle">{esc(group)}</h3>'
             f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div>'
             for group, tools in pdf_groups)
-        pdf_section = f'<section class="course-section"><h2 class="section-title">PDF Tools</h2>{subs}</section>'
-    sections = pdf_section + "".join(
-        f'<section class="course-section"><h2 class="section-title">{esc(group)}</h2>'
-        f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></section>'
+        cards += f'<div class="course-card course-card--split"><h2 class="section-title">PDF Tools</h2>{subs}</div>'
+    cards += "".join(
+        f'<div class="course-card course-card--split"><h2 class="section-title">{esc(group)}</h2>'
+        f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></div>'
         for group, tools in other_groups)
-    return (
-        '<div class="course-card">'
-        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section>'
-        f'{sections}'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
-        '</div>'
-    )
+    return cards + f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
 
 
 SHARE_ICON = ('<svg class="tool-share-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
