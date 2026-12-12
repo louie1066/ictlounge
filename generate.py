@@ -3064,20 +3064,26 @@ def tools_drawer_group(root, nav_active):
     opened = " open" if nav_active == "tools" else ""
     inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
     for group, tools in tool_groups():
-        inner.append(f'<p class="drawer-heading">{esc(group)}</p>')
-        inner += [drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in tools]
+        # Each tool group is a collapsible section, styled like a course section (no separate heading line).
+        links = "".join(drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in tools)
+        inner.append(f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
+                     f'{esc(group)}</summary>{links}</details>')
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Tools</summary>'
             f'{"".join(inner)}</details>')
 
 
 def tools_side(current=None):
-    """Right-hand card beside the tool pages: the list of tools (the current one is not linked)."""
-    rows = "".join(
-        f'<li><span class="unit-current" aria-current="page">{esc(tool["title"])}</span></li>' if tool["id"] == current
-        else f'<li><a href="{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
+    """Right-hand card beside the tool pages: the tools, one section per tool group (the current one is not linked)."""
+    sections = []
+    for group, tools in tool_groups():
+        rows = "".join(
+            f'<li><span class="unit-current" aria-current="page">{esc(tool["title"])}</span></li>' if tool["id"] == current
+            else f'<li><a href="{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in tools)
+        sections.append(f'<h3 class="tools-side-heading">{esc(group)}</h3>\n<ul class="unit-list">{rows}</ul>\n')
     return ('<aside class="lesson-side page-side" aria-label="Tools">\n'
             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-box-title">Tools</h2>\n'
-            f'<ul class="unit-list">{rows}</ul>\n</div>\n</aside>\n')
+            '<ul class="unit-list"><li><a href="index.html">All tools</a></li></ul>\n'
+            + "".join(sections) + '</div>\n</aside>\n')
 
 
 def tool_card(tool):
