@@ -4414,7 +4414,11 @@ html.js .carousel-btn { display: flex; }
 .bits-readout { margin: -12px 0 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .bits-readout p { margin: 0; }
 .bits-hint { flex-basis: 100%; color: var(--text-muted); font-size: 0.95rem; }
-.bits-sum { overflow-wrap: anywhere; }
+.bits-sum { overflow-wrap: anywhere; padding: 10px 16px; border-radius: 8px; background: #14532d; color: #fff; font-size: 1.15rem; }
+.bits-sum strong { font-size: 1.3rem; }
+/* The 4-bit and 8-bit tables do not stretch across the whole card; 12 and 16 bits use the full width. */
+.lesson-table--bits[data-bits="4"] { width: min(100%, 20rem); }
+.lesson-table--bits[data-bits="8"] { width: min(100%, 34rem); }
 .bits-reset { font: inherit; padding: 4px 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { .bit-toggle { transition: background-color .15s, border-color .15s; } }
 @media print { .bits-readout { display: none; } }
