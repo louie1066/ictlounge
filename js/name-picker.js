@@ -50,8 +50,6 @@
   var rotation = 0;    // how far the wheel has turned, in radians
   var wheelSize = 300; // width and height of the wheel, in CSS pixels
   var audioCtx = null;
-  var highlight = null; // { name, colour } for the winning segment while it flashes and after it has stopped
-
   /* ---------- 1. Random choice ---------- */
 
   // Returns a whole number from 0 to n - 1. Every value is equally likely: values that would favour some
@@ -299,8 +297,7 @@
     var a = Math.PI * 2 / n;
     for (var i = 0; i < n; i++) {
       var start = rotation + i * a;
-      var lit = !!highlight && segs[i] === highlight.name;
-      var colour = lit ? highlight.colour : segmentColour(i, n);
+      var colour = segmentColour(i, n);
       ctx.beginPath();
       ctx.moveTo(c, c);
       ctx.arc(c, c, r, start, start + a);
@@ -322,17 +319,8 @@
       ctx.textBaseline = "middle";
       ctx.textAlign = flip ? "left" : "right";
       var x = flip ? -(r - 10) : r - 10;
-      ctx.font = "bold " + (lit ? fs + 3 : fs) + "px sans-serif";
-      if (lit) {
-        // The chosen name: white letters with a dark outline, so they read on any flash colour
-        ctx.lineJoin = "round";
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = "#1B2A3A";
-        ctx.strokeText(label, x, 0);
-        ctx.fillStyle = "#FFFFFF";
-      } else {
-        ctx.fillStyle = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
-      }
+      ctx.font = "bold " + fs + "px sans-serif";
+      ctx.fillStyle = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
       ctx.fillText(label, x, 0);
       ctx.restore();
     }
@@ -451,8 +439,6 @@
     var start = rotation;
     if (reduce || n === 1) {
       rotation = normalise(target);
-      highlight = { name: winner, colour: WINNER_GOLD };
-      paint();
       showStage(winner);
       el.stage.classList.add("np-stage--winner");
       done();
@@ -461,6 +447,7 @@
     var stop = start + normalise(target - start) + SPIN_TURNS * Math.PI * 2;
     var t0 = null;
     var last = segmentAtPointer(start, a);
+    var shown = -1;   // the segment whose name is in the name box
     var raf = window.requestAnimationFrame || function (f) { setTimeout(function () { f(Date.now()); }, 16); };
 
     function frame(now) {
@@ -470,6 +457,9 @@
       rotation = start + (stop - start) * eased;
       var k = segmentAtPointer(rotation, a);
       if (k !== last) { last = k; safeTick(); }
+      // The name box shows the name under the pointer, so it changes as the wheel turns.
+      var under = Math.min(n - 1, Math.floor(normalise(-Math.PI / 2 - rotation) / a));
+      if (under !== shown) { shown = under; showStage(segs[under]); }
       paint();
       if (t < 1) {
         raf(frame);
@@ -484,29 +474,30 @@
       });
     }
     el.stage.classList.remove("np-stage--winner");
-    highlight = null;
     raf(frame);
   }
 
-  /* The chosen segment flashes through 20 bright colours, then stays gold until the next spin. */
+  /* The name box under the wheel flashes through 20 bright colours when a name is chosen. */
   var FLASH = [];
   for (var h = 0; h < FLASH_STEPS; h++) {
     FLASH.push("hsl(" + Math.round(h * 360 / FLASH_STEPS) + ", 95%, 55%)");
   }
-  var WINNER_GOLD = "#FFD60A";
-
   function flashWinner(name, done) {
     var step = 0;
+    showStage(name);
+    el.stage.style.color = "#FFFFFF";
+    el.stage.style.textShadow = "0 0 4px #1B2A3A";
     function next() {
       if (step < FLASH.length) {
-        highlight = { name: name, colour: FLASH[step] };
+        el.stage.style.background = FLASH[step];
         step += 1;
-        paint();
         setTimeout(next, FLASH_MS);
         return;
       }
-      highlight = { name: name, colour: WINNER_GOLD };
-      paint();
+      // Back to the normal look once the flashing ends
+      el.stage.style.background = "";
+      el.stage.style.color = "";
+      el.stage.style.textShadow = "";
       done();
     }
     next();
