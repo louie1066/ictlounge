@@ -42,6 +42,28 @@
     return "#" + hex2(r) + hex2(g) + hex2(b) + (alphaByte === null || alphaByte === undefined ? "" : hex2(alphaByte));
   }
 
+  // "255, 255, 0", "255 255 0" or "255,255,0" -> { value: {r, g, b} } or { error: message }
+  function parseRgbText(text) {
+    var s = String(text).trim();
+    var parts = s.split(/[\s,]+/).filter(function (p) { return p !== ""; });
+    if (parts.length !== 3) {
+      return { error: "RGB needs three numbers, separated by commas, such as 255, 255, 0. You typed " + parts.length + "." };
+    }
+    var nums = [];
+    for (var i = 0; i < 3; i++) {
+      if (!/^\d+$/.test(parts[i]) || parseInt(parts[i], 10) > 255) {
+        return { error: "Each RGB number must be a whole number from 0 to 255." };
+      }
+      nums.push(parseInt(parts[i], 10));
+    }
+    return { value: { r: nums[0], g: nums[1], b: nums[2] } };
+  }
+
+  // RGBA text for the r, g, b (0-255) and opacity pct (0-100); the opacity is shown as a decimal, e.g. 0.9
+  function rgbaText(r, g, b, pct) {
+    return "rgba(" + r + ", " + g + ", " + b + ", " + Number((pct / 100).toFixed(2)) + ")";
+  }
+
   // h 0-360, s and v 0-100 -> r, g, b as decimals 0-255 (the caller rounds them)
   function hsvToRgb(h, s, v) {
     s /= 100; v /= 100;
@@ -127,6 +149,16 @@
 
   function runChecks() {
     var fails = [];
+    var rgbSpot = rgbToHsl(255, 0, 0);
+    if (rgbSpot.h !== 0 || Math.round(rgbSpot.s) !== 100 || Math.round(rgbSpot.l) !== 50) { fails.push("hsl(0,100%,50%) for #FF0000"); }
+    if (toHex(255, 0, 0, null) !== "#FF0000") { fails.push("#FF0000 hex out"); }
+    var pickRgb = parseRgbText("255, 255, 0");
+    if (pickRgb.error || pickRgb.value.r !== 255 || pickRgb.value.g !== 255 || pickRgb.value.b !== 0) { fails.push("RGB text 255, 255, 0"); }
+    if (!parseRgbText("256, 0, 0").error) { fails.push("RGB 256 should be an error"); }
+    if (!parseRgbText("255, 0").error) { fails.push("RGB with 2 numbers should be an error"); }
+    if (parseRgbText("255 255 0").error) { fails.push("RGB with spaces should work"); }
+    if (rgbaText(46, 134, 171, 90) !== "rgba(46, 134, 171, 0.9)") { fails.push("RGBA at 90 opacity"); }
+    if (rgbaText(46, 134, 171, 100) !== "rgba(46, 134, 171, 1)") { fails.push("RGBA at 100 opacity"); }
     function near(label, got, want, tol) {
       if (Math.abs(got - want) > tol) { fails.push(label + ": got " + got + ", wanted " + want); }
     }
@@ -156,13 +188,15 @@
     if (!parseHex("12345").error) { fails.push("5 digits should be an error"); }
     if (toBinary8(26) !== "00011010") { fails.push("26 binary"); }
     if (toBinary8(255) !== "11111111") { fails.push("255 binary"); }
+    var navyBin = [26, 43, 60].map(toBinary8).join(" ");
+    if (navyBin !== "00011010 00101011 00111100") { fails.push("#1A2B3C binary: " + navyBin); }
     return fails.length ? fails : ["all checks passed"];
   }
 
   // Node test hook: the conversion functions only, no page code.
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
-      parseHex: parseHex, toHex: toHex, hsvToRgb: hsvToRgb, rgbToHsv: rgbToHsv, hsvToHsl: hsvToHsl, hslToHsv: hslToHsv,
+      parseHex: parseHex, parseRgbText: parseRgbText, rgbaText: rgbaText, toHex: toHex, hsvToRgb: hsvToRgb, rgbToHsv: rgbToHsv, hsvToHsl: hsvToHsl, hslToHsv: hslToHsv,
       rgbToHsl: rgbToHsl, hslToRgb: hslToRgb, rgbToCmyk: rgbToCmyk, cmykToRgb: cmykToRgb, toBinary8: toBinary8,
       luminance: luminance, contrastRatio: contrastRatio, runChecks: runChecks
     };
@@ -189,6 +223,8 @@
   function alphaByte() { return Math.round(state.a / 100 * 255); }
   function isOpaque() { return Math.round(state.a) >= 100; }
   function currentHex() { var c = rgbInts(); return toHex(c.r, c.g, c.b, isOpaque() ? null : alphaByte()); }
+  // The HEX box and code show 6 digits only; opacity is never part of them (it has its own box).
+  function hexBox() { var c = rgbInts(); return toHex(c.r, c.g, c.b, null); }
 
   // Set from RGB: a grey keeps the hue it had, so the picker does not jump.
   function setFromRgb(r, g, b) {
@@ -210,7 +246,6 @@
   var alphaThumb = root.querySelector("[data-alpha-thumb]");
   var alphaFill = root.querySelector("[data-alpha-fill]");
   var swatch = root.querySelector("[data-swatch]");
-  var swatchText = root.querySelector("[data-swatch-text]");
   var recentList = root.querySelector("[data-recent]");
   var recentEmpty = root.querySelector("[data-recent-empty]");
 
@@ -238,8 +273,7 @@
     alphaEl.setAttribute("aria-valuetext", "Opacity " + ar + "%");
 
     swatch.style.backgroundColor = "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + (state.a / 100) + ")";
-    swatch.setAttribute("aria-label", "Chosen colour " + currentHex() + ", opacity " + ar + "%");
-    swatchText.textContent = currentHex();
+    swatch.setAttribute("aria-label", "Chosen colour " + hexBox() + ", opacity " + ar + "%");
   }
 
   /* ---------- 5. Value boxes ---------- */
@@ -251,15 +285,17 @@
     var cmyk = rgbToCmyk(c.r, c.g, c.b);
     var alphaDec = Number((state.a / 100).toFixed(2));
     var f = {
-      "hex": currentHex(),
-      "rgb-r": String(c.r), "rgb-g": String(c.g), "rgb-b": String(c.b),
+      "hex": hexBox(),
+      "rgb-text": c.r + ", " + c.g + ", " + c.b,
+      "alpha-pct": String(Math.round(state.a)),
       "hsl-h": String(Math.round(hsl.h)), "hsl-s": String(Math.round(hsl.s)), "hsl-l": String(Math.round(hsl.l)),
       "hsv-h": String(Math.round(state.h)), "hsv-s": String(Math.round(state.s)), "hsv-v": String(Math.round(state.v)),
       "cmyk-c": String(Math.round(cmyk.c)), "cmyk-m": String(Math.round(cmyk.m)),
       "cmyk-y": String(Math.round(cmyk.y)), "cmyk-k": String(Math.round(cmyk.k))
     };
     var codes = {
-      hex: currentHex(),
+      hex: hexBox(),
+      rgba: rgbaText(c.r, c.g, c.b, state.a),
       rgb: isOpaque() ? "rgb(" + c.r + ", " + c.g + ", " + c.b + ")" : "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + alphaDec + ")",
       hsl: isOpaque() ? "hsl(" + f["hsl-h"] + ", " + f["hsl-s"] + "%, " + f["hsl-l"] + "%)"
         : "hsla(" + f["hsl-h"] + ", " + f["hsl-s"] + "%, " + f["hsl-l"] + "%, " + alphaDec + ")",
@@ -269,14 +305,21 @@
     return { fields: f, codes: codes, bin: { r: toBinary8(c.r), g: toBinary8(c.g), b: toBinary8(c.b) } };
   }
 
+  // The current code text for each Copy button (set by updateValues)
+  var lastCodes = {};
+
   function updateValues(skipEl) {
     var v = fieldValues();
+    lastCodes = v.codes;
     root.querySelectorAll("[data-field]").forEach(function (el) {
       if (el !== skipEl) { el.value = v.fields[el.getAttribute("data-field")]; }
     });
     root.querySelectorAll("[data-code]").forEach(function (el) {
       el.textContent = v.codes[el.getAttribute("data-code")];
     });
+    // The RGBA line shows only when the colour is see-through
+    var rgbaLine = root.querySelector("[data-rgba-line]");
+    if (rgbaLine) { rgbaLine.hidden = isOpaque(); }
     // Binary: one row per channel (bit cells with place values, as in the Number Base Converter) and the 24-bit string.
     var rows = { r: "Red", g: "Green", b: "Blue" };
     Object.keys(rows).forEach(function (ch) { drawBits(ch, v.bin[ch]); });
@@ -309,8 +352,11 @@
     });
   }
 
-  function showMsg(key, text) {
-    var m = root.querySelector('[data-msg="' + key + '"]');
+  // The message for a box: the one inside the same box as the input (the chosen-colour box or a code box),
+  // or, for the HSL, HSV and CMYK groups, the one for the group.
+  function showMsg(key, text, el) {
+    var box = el && el.closest ? el.closest(".cc-pick-field, .cc-box, .cc-pct") : null;
+    var m = (box && box.querySelector("[data-msg]")) || root.querySelector('[data-msg="' + key + '"]');
     if (m) { m.textContent = text || ""; }
   }
   function clearMsgs() {
@@ -334,8 +380,6 @@
   }
 
   var GROUP_FIELDS = {
-    rgb: [{ field: "rgb-r", label: "Red", min: 0, max: 255 }, { field: "rgb-g", label: "Green", min: 0, max: 255 },
-      { field: "rgb-b", label: "Blue", min: 0, max: 255 }],
     hsl: [{ field: "hsl-h", label: "Hue", min: 0, max: 360 }, { field: "hsl-s", label: "Saturation", min: 0, max: 100 },
       { field: "hsl-l", label: "Lightness", min: 0, max: 100 }],
     hsv: [{ field: "hsv-h", label: "Hue", min: 0, max: 360 }, { field: "hsv-s", label: "Saturation", min: 0, max: 100 },
@@ -345,18 +389,29 @@
   };
 
   // Reads a group and applies it to the colour. Returns an error message or null.
-  function applyGroup(group) {
+  function applyGroup(group, el) {
     if (group === "hex") {
-      var parsed = parseHex(root.querySelector('[data-field="hex"]').value);
+      var parsed = parseHex((el || root.querySelector('[data-field="hex"]')).value);
       if (parsed.error) { return parsed.error; }
       var p = parsed.value;
       setFromRgb(p.r, p.g, p.b);
       if (p.a !== undefined) { state.a = p.a / 255 * 100; }
       return null;
     }
+    if (group === "rgb") {
+      var text = parseRgbText((el || root.querySelector('[data-field="rgb-text"]')).value);
+      if (text.error) { return text.error; }
+      setFromRgb(text.value.r, text.value.g, text.value.b);
+      return null;
+    }
+    if (group === "alpha") {
+      var pct = readNumbers([{ field: "alpha-pct", label: "Opacity", min: 0, max: 100 }]);
+      if (!Array.isArray(pct)) { return pct; }
+      state.a = pct[0];
+      return null;
+    }
     var nums = readNumbers(GROUP_FIELDS[group]);
     if (!Array.isArray(nums)) { return nums; }
-    if (group === "rgb") { setFromRgb(nums[0], nums[1], nums[2]); }
     if (group === "hsl") { var hsv = hslToHsv(nums[0], nums[1], nums[2]); setFromHsv(hsv.h, hsv.s, hsv.v); }
     if (group === "hsv") { setFromHsv(nums[0], nums[1], nums[2]); }
     if (group === "cmyk") { var rgb = cmykToRgb(nums[0], nums[1], nums[2], nums[3]); setFromRgb(rgb.r, rgb.g, rgb.b); }
@@ -364,16 +419,18 @@
   }
 
   function onBoxInput(group, el) {
-    var err = applyGroup(group);
-    if (err) { showMsg(group, err); return; }
+    var err = applyGroup(group, el);
+    if (err) { showMsg(group, err, el); return; }
     clearMsgs();
     updateAll(el);
+    // Typing 8 digits sets the opacity; the HEX box then shows only its 6 digits
+    if (group === "hex" && el.value.replace("#", "").length === 8) { el.value = hexBox(); }
     scheduleSave();
   }
 
-  function onBoxChange(group) {
-    var err = applyGroup(group);
-    if (err) { showMsg(group, err); return; }
+  function onBoxChange(group, el) {
+    var err = applyGroup(group, el);
+    if (err) { showMsg(group, err, el); return; }
     clearMsgs();
     updateAll(null); // tidy the typed text, e.g. "#abc" becomes "#AABBCC"
   }
@@ -389,11 +446,11 @@
   }
 
   function copyCode(key) {
-    var codeEl = root.querySelector('[data-code="' + key + '"]');
+    var codeEl = root.querySelector('[data-code="' + key + '"]') || root.querySelector('[data-code-input="' + key + '"]');
     var status = root.querySelector('[data-copied="' + key + '"]');
-    var text = codeEl.textContent;
+    var text = lastCodes[key] || "";
     function fallback() {
-      selectText(codeEl);
+      if (codeEl.tagName === "INPUT") { codeEl.focus(); codeEl.select(); } else { selectText(codeEl); }
       status.textContent = "Press Ctrl+C to copy.";
     }
     commitSave();
@@ -581,7 +638,7 @@
   root.querySelectorAll("[data-group]").forEach(function (el) {
     var group = el.getAttribute("data-group");
     el.addEventListener("input", function () { onBoxInput(group, el); });
-    el.addEventListener("change", function () { onBoxChange(group); });
+    el.addEventListener("change", function () { onBoxChange(group, el); });
   });
 
   root.querySelectorAll("[data-copy]").forEach(function (btn) {
@@ -609,6 +666,68 @@
         eyeMsg.textContent = "The eyedropper did not work. Try again.";
       });
     });
+  }
+
+  /* ---------- 8b. Share this tool ---------- */
+
+  // The share row sits above the tool and stays hidden until this script runs.
+  // Share sheet if the browser has one; otherwise copy the page address; if copying fails, select it in a box.
+  var shareRow = document.querySelector("[data-share-row]");
+  if (shareRow) {
+    var shareBtn = document.querySelector("[data-share]");
+    var shareMsg = document.querySelector("[data-share-msg]");
+    var shareBox = document.querySelector("[data-share-box]");
+    var shareUrl = document.querySelector("[data-share-url]");
+
+    // The address of this page, without any #hash part
+    function pageAddress() {
+      var u = new URL(window.location.href);
+      u.hash = "";
+      return u.href;
+    }
+
+    function showLinkBox(url) {
+      shareMsg.textContent = "Press Ctrl+C to copy the link";
+      shareUrl.value = url;
+      shareBox.hidden = false;
+      shareUrl.focus();
+      shareUrl.select();
+    }
+
+    function copyAddress(url) {
+      function fail() { showLinkBox(url); }
+      try {
+        navigator.clipboard.writeText(url).then(function () {
+          shareBox.hidden = true;
+          shareMsg.textContent = "Link copied. You can paste it to anyone.";
+        }, fail);
+      } catch (e) {
+        fail();
+      }
+    }
+
+    shareBtn.addEventListener("click", function () {
+      var url = pageAddress();
+      shareMsg.textContent = "";
+      shareBox.hidden = true;
+      if (navigator.share) {
+        var sharing;
+        try {
+          sharing = navigator.share({ title: "Colour Converter", url: url });
+        } catch (e) {
+          copyAddress(url);
+          return;
+        }
+        sharing.then(function () { /* shared */ }, function (err) {
+          if (err && err.name === "AbortError") { return; } // the visitor closed the share sheet: say nothing
+          copyAddress(url);
+        });
+        return;
+      }
+      copyAddress(url);
+    });
+
+    shareRow.hidden = false;
   }
 
   /* ---------- 9. Start-up ---------- */

@@ -7,19 +7,38 @@
 <div class="cc-swatch cc-checker"><span class="cc-swatch-colour" data-swatch role="img" aria-label="Chosen colour"></span></div>
 <div class="cc-preview-text">
 <p class="cc-label cc-label--strong">Chosen colour</p>
-<p class="cc-current" data-swatch-text>#2E86AB</p>
-<button type="button" class="cc-eyedropper" data-eyedropper hidden>Eyedropper: pick a colour from the screen</button>
-<p class="cc-msg" data-eye-msg role="status" aria-live="polite"></p>
+<div class="cc-pick-field">
+<label class="cc-label" for="cc-pick-hex">HEX</label>
+<input type="text" id="cc-pick-hex" class="cc-input" data-field="hex" data-group="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-pick-hex-help cc-pick-hex-msg">
+<p class="cc-help" id="cc-pick-hex-help">A code of letters and numbers, used in web pages. Example: #FF0000.</p>
+<p class="cc-msg" data-msg="hex" id="cc-pick-hex-msg" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-pick-field">
+<label class="cc-label" for="cc-pick-rgb">RGB</label>
+<input type="text" id="cc-pick-rgb" class="cc-input" data-field="rgb-text" data-group="rgb" value="46, 134, 171" autocomplete="off" spellcheck="false" aria-describedby="cc-pick-rgb-help cc-pick-rgb-msg">
+<p class="cc-help" id="cc-pick-rgb-help">Three numbers from 0 to 255, separated by commas. Example: 255, 255, 0 is yellow.</p>
+<p class="cc-msg" data-msg="rgb" id="cc-pick-rgb-msg" role="status" aria-live="polite"></p>
+</div>
 </div>
 </div>
 
-<p class="cc-label" id="cc-square-label">Shade: saturation (left to right) and brightness (top to bottom)</p>
-<div class="cc-square" data-square role="slider" tabindex="0" aria-labelledby="cc-square-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Saturation 100%, brightness 100%">
+<div class="cc-rgba" data-rgba-line hidden>
+<p class="cc-help">RGBA adds opacity (A) to the red, green and blue numbers. A runs from 0 (see-through) to 1 (solid), such as 0.9.</p>
+<div class="cc-copyrow"><span class="cc-label">RGBA:</span><code class="cc-code" data-code="rgba">rgba(46, 134, 171, 1)</code><button type="button" class="cc-copy" data-copy="rgba">Copy</button></div>
+<p class="cc-copied" data-copied="rgba" role="status" aria-live="polite"></p>
+</div>
+
+<div class="cc-eye-row">
+<button type="button" class="cc-eyedropper" data-eyedropper hidden>Eyedropper: pick a colour from the screen</button>
+<p class="cc-msg" data-eye-msg role="status" aria-live="polite"></p>
+</div>
+<div class="cc-square" data-square role="slider" tabindex="0" aria-label="Shade: saturation (left to right) and brightness (top to bottom)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Saturation 100%, brightness 100%">
 <span class="cc-thumb" data-square-thumb></span>
 </div>
 
 <div class="cc-slider">
-<p class="cc-label" id="cc-hue-label">Hue (the colour family)</p>
+<p class="cc-label" id="cc-hue-label">Hue</p>
+<p class="cc-help">The colour family, such as red, green or blue.</p>
 <div class="cc-bar cc-hue" data-hue role="slider" tabindex="0" aria-labelledby="cc-hue-label" aria-valuemin="0" aria-valuemax="360" aria-valuenow="200" aria-valuetext="Hue 200 degrees">
 <span class="cc-bar-track cc-hue-track"></span>
 <span class="cc-thumb cc-thumb--bar" data-hue-thumb></span>
@@ -27,10 +46,18 @@
 </div>
 
 <div class="cc-slider">
-<p class="cc-label" id="cc-alpha-label">Opacity (0% is see-through, 100% is solid)</p>
+<p class="cc-label" id="cc-alpha-label">Opacity</p>
+<p class="cc-help">Opacity is how solid the colour is. 0% is see-through, 100% is solid.</p>
+<div class="cc-alpha-row">
 <div class="cc-bar cc-alpha" data-alpha role="slider" tabindex="0" aria-labelledby="cc-alpha-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Opacity 100%">
 <span class="cc-bar-track cc-checker"><span class="cc-bar-fill" data-alpha-fill></span></span>
 <span class="cc-thumb cc-thumb--bar" data-alpha-thumb></span>
+</div>
+<div class="cc-pct">
+<label for="cc-opacity">Opacity %</label>
+<input type="number" id="cc-opacity" class="cc-input" data-field="alpha-pct" data-group="alpha" min="0" max="100" step="1" inputmode="numeric" aria-describedby="cc-opacity-msg">
+<p class="cc-msg" data-msg="alpha" id="cc-opacity-msg" role="status" aria-live="polite"></p>
+</div>
 </div>
 </div>
 </div>
@@ -39,28 +66,22 @@
 
 <section class="cc-section" aria-labelledby="cc-values-title">
 <h2 id="cc-values-title">Colour codes</h2>
-<p class="cc-note">Type in any box and the others, and the picker, change to match. Press <strong>Copy</strong> to copy a code.</p>
+<p class="cc-note">Type in the HEX, RGB or opacity boxes above, or in the HSL, HSV or CMYK boxes below. The other boxes and the picker change to match. Press <strong>Copy</strong> to copy a code.</p>
 <div class="cc-values">
 
 <div class="cc-box">
-<label class="cc-format" for="cc-hex">HEX</label>
-<input type="text" id="cc-hex" class="cc-input" data-field="hex" data-group="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-hex-help">
-<p class="cc-help" id="cc-hex-help">A code of letters and numbers, used in web pages. Example: #FF0000.</p>
-<p class="cc-msg" data-msg="hex" role="status" aria-live="polite"></p>
-<div class="cc-copyrow"><code class="cc-code" data-code="hex">#2E86AB</code><button type="button" class="cc-copy" data-copy="hex">Copy</button></div>
+<label class="cc-format" for="cc-code-hex">HEX</label>
+<p class="cc-help" id="cc-code-hex-help">A code of letters and numbers, used in web pages. It has 6 digits, and opacity is not part of it.</p>
+<div class="cc-copyrow"><input type="text" id="cc-code-hex" class="cc-input cc-code-input" data-field="hex" data-group="hex" data-code-input="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-code-hex-help cc-code-hex-msg"><button type="button" class="cc-copy" data-copy="hex">Copy</button></div>
+<p class="cc-msg" data-msg="hex" id="cc-code-hex-msg" role="status" aria-live="polite"></p>
 <p class="cc-copied" data-copied="hex" role="status" aria-live="polite"></p>
 </div>
 
 <fieldset class="cc-box">
-<legend class="cc-format">RGB</legend>
-<p class="cc-help">Red, green and blue light, each from 0 to 255. Example: rgb(255, 0, 0) is pure red.</p>
-<div class="cc-triple">
-<div><label for="cc-r">Red</label><input type="number" id="cc-r" class="cc-input" data-field="rgb-r" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
-<div><label for="cc-g">Green</label><input type="number" id="cc-g" class="cc-input" data-field="rgb-g" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
-<div><label for="cc-b">Blue</label><input type="number" id="cc-b" class="cc-input" data-field="rgb-b" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
-</div>
-<p class="cc-msg" data-msg="rgb" role="status" aria-live="polite"></p>
-<div class="cc-copyrow"><code class="cc-code" data-code="rgb">rgb(46, 134, 171)</code><button type="button" class="cc-copy" data-copy="rgb">Copy</button></div>
+<legend class="cc-format" id="cc-code-rgb-label">RGB</legend>
+<p class="cc-help" id="cc-code-rgb-help">Red, green and blue light, each from 0 to 255. Type three numbers separated by commas. Copy gives the rgb(...) form.</p>
+<div class="cc-copyrow"><input type="text" id="cc-code-rgb" class="cc-input cc-code-input" data-field="rgb-text" data-group="rgb" data-code-input="rgb" value="46, 134, 171" autocomplete="off" spellcheck="false" aria-labelledby="cc-code-rgb-label" aria-describedby="cc-code-rgb-help cc-code-rgb-msg"><button type="button" class="cc-copy" data-copy="rgb">Copy</button></div>
+<p class="cc-msg" data-msg="rgb" id="cc-code-rgb-msg" role="status" aria-live="polite"></p>
 <p class="cc-copied" data-copied="rgb" role="status" aria-live="polite"></p>
 </fieldset>
 
@@ -150,6 +171,7 @@
 <ul>
 <li><strong>HEX</strong> is a colour written as <code>#</code> and six letters or numbers, such as <code>#FF0000</code>. Web pages use it. The letters A to F stand for 10 to 15.</li>
 <li><strong>RGB</strong> mixes red, green and blue light. Each number goes from 0 (none) to 255 (full).</li>
+<li><strong>RGBA</strong> is RGB with one more number, the opacity (A). A goes from 0 (see-through) to 1 (solid), with up to 2 decimal places, such as 0.9.</li>
 <li><strong>HSL</strong> uses hue (the colour, from 0 to 360 degrees), saturation (how strong it is) and lightness (how light or dark it is).</li>
 <li><strong>HSV</strong> is like HSL, but its third number is brightness (how much light the colour has). Graphics programs use it.</li>
 <li><strong>CMYK</strong> mixes cyan, magenta, yellow and black ink. Printers use it.</li>
