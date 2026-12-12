@@ -4452,6 +4452,15 @@ html.js .carousel-btn { display: flex; }
 :root[data-theme="dark"] .calc-eq { background: #15803d; }
 .calculator-warning { margin: 8px 0 0; padding: 4px 8px; font-size: 0.75rem; line-height: 1.3; text-align: left; border: 1px solid var(--panel-red-border);
   border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
+.calc-notes { margin-top: 8px; }
+.calc-notes-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--title); margin-bottom: 3px; }
+.calc-notes-text { display: block; box-sizing: border-box; width: 100%; min-height: 4.5em; padding: 4px 6px; font: inherit; font-size: 0.85rem; line-height: 1.3;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); resize: vertical; }
+.calc-notes-text:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.calc-notes-save { margin-top: 4px; padding: 3px 8px; font: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text); }
+.calc-notes-save:hover { background: var(--current-row); }
+.calc-notes-save:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .activity-calc { margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--panel-red-border); border-left-width: 4px;
   border-radius: 4px; background: var(--panel-red-bg); }
 @media (min-width: 1024px) {

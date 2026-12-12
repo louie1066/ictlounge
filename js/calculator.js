@@ -77,6 +77,7 @@
     if (b) press(b.getAttribute("data-key"));
   });
   card.addEventListener("keydown", function (e) {
+    if (e.target.closest("textarea")) return; // typing in the working notes must not press calculator keys
     if (e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return; // the button's own click does it
     var k = e.key;
     if (/^[0-9.+\-*\/=]$/.test(k)) { press(k); e.preventDefault(); }
@@ -84,5 +85,20 @@
     else if (k === "Backspace") { press("back"); e.preventDefault(); }
     else if (k === "Escape") { press("clear"); e.preventDefault(); }
   });
+  // Working notes: download the typed text as a .txt file so students can keep their working.
+  var save = card.querySelector("[data-save-notes]");
+  var notes = card.querySelector("#calc-notes");
+  if (save && notes) {
+    save.addEventListener("click", function () {
+      var blob = new Blob([notes.value], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "working-notes.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  }
   show();
 })();
