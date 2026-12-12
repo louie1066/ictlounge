@@ -4741,3 +4741,14 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .pi-options .pdf-text { max-width: none; }
 .pi-options .pdf-text:disabled { opacity: 0.55; cursor: not-allowed; }
 .pp-name { max-width: 100%; margin: -2px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--text-muted); }
+
+/* Add Page Numbers (js/pdf-numbers.js): the settings beside a preview of one page with a sample number on it. */
+.pn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; }
+@media (min-width: 768px) { .pn-layout { grid-template-columns: minmax(0, 1fr) 280px; } }
+.pn-layout .pdf-options { margin: 0; }
+.pn-options { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.pn-preview { display: flex; flex-direction: column; align-items: center; }
+.pn-preview .pdf-hint { margin: 0 0 8px; text-align: center; }
+.pn-sheet { position: relative; display: inline-block; line-height: 0; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+.pn-canvas { display: block; max-width: 100%; background: #ffffff; }
+.pn-mark { position: absolute; line-height: 1; white-space: nowrap; color: #000000; font-family: Helvetica, Arial, sans-serif; pointer-events: none; }

@@ -2986,6 +2986,7 @@ TOOL_ICONS = {
     "split-pdf": "M5 3h14v6H5zM5 15h14v6H5zM2 12h4M10 12h4M18 12h4",
     "organise-pdf": "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z",
     "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
+    "page-numbers": "M5 3h14v18H5zM10 17h4",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
 }
 
