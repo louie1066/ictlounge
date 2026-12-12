@@ -3215,7 +3215,7 @@ def tools_index_content():
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
     other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
-    cards = ('<div class="course-card course-card--split">'
+    cards = ('<div class="course-card course-card--split tools-intro">'
              f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
              f'<section class="intro"><h1>Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section></div>')
     # Desktop: one card per category. Phone: one card for all the categories, with a dividing line between them
