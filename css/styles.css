@@ -5377,7 +5377,8 @@ html.js .share { display: block; }
   .course-card--split .grid { gap: 16px; }
   /* No card box on phones: the categories sit on the page, with dividing lines between them, and each tool is a plain row. */
   .tools-set { display: block; margin: 0 0 28px; padding: 0; border: 0; background: none; }
-  .tools-set .card-link { border: 0; background: none; box-shadow: none; padding-left: 0; padding-right: 0; }
+  /* Tool links keep the normal card border, as in the IGCSE ICT menu. The intro is plain text, not a card. */
+  .tools-intro { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 20px; }
   .tools-set .tools-cat { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
   .tools-set .tools-block { display: block; }
   .tools-set .tools-block-title { display: block; margin: 0 0 4px; }
