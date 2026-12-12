@@ -308,14 +308,34 @@
   // The current code text for each Copy button (set by updateValues)
   var lastCodes = {};
 
+  // Text colour for a box filled with the chosen colour: black or white, whichever has the higher contrast (WCAG).
+  function channelLinear(v) {
+    v = v / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  }
+  function textColourOn(c) {
+    var lum = 0.2126 * channelLinear(c.r) + 0.7152 * channelLinear(c.g) + 0.0722 * channelLinear(c.b);
+    var withBlack = (lum + 0.05) / 0.05;
+    var withWhite = 1.05 / (lum + 0.05);
+    return withBlack >= withWhite ? "#000000" : "#ffffff";
+  }
+  // Fill a value box or code box with the chosen colour (solid, even when opacity is lower) and set its text colour.
+  function paintBox(el, c) {
+    el.style.backgroundColor = "rgb(" + c.r + ", " + c.g + ", " + c.b + ")";
+    el.style.color = textColourOn(c);
+  }
+
   function updateValues(skipEl) {
     var v = fieldValues();
     lastCodes = v.codes;
+    var c = rgbInts();
     root.querySelectorAll("[data-field]").forEach(function (el) {
       if (el !== skipEl) { el.value = v.fields[el.getAttribute("data-field")]; }
+      paintBox(el, c);
     });
     root.querySelectorAll("[data-code]").forEach(function (el) {
       el.textContent = v.codes[el.getAttribute("data-code")];
+      paintBox(el, c);
     });
     // The RGBA line shows only when the colour is see-through
     var rgbaLine = root.querySelector("[data-rgba-line]");
