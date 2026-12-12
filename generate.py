@@ -2987,6 +2987,7 @@ TOOL_ICONS = {
     "organise-pdf": "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z",
     "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     "page-numbers": "M5 3h14v18H5zM10 17h4",
+    "header-footer": "M5 3h14v18H5zM5 8h14M5 16h14M8 5.5h5M8 18.5h8",
     "add-watermark": "M5 3h14v18H5zM8 16l8-8M8 11l5-5M11 18l5-5",
     "crop-pdf": "M7 2v15h15M2 7h15v15",
     "pdf-properties": "M5 3h14v18H5zM8 8h8M8 12h8M8 16h4",
