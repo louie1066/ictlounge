@@ -587,6 +587,8 @@ CHEVRON = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><
 NAV_TARGETS = {}
 # Unit overview page for each topic that has one (and a built lesson). main() fills this in with overview_targets().
 OVERVIEW_TARGETS = {}
+# Number of built lessons for each (course key, topic slug). main() fills this in; the header Courses panel shows it.
+UNIT_LESSON_COUNT = {}
 
 
 def slug(text):
@@ -632,35 +634,34 @@ def desktop_topic_url(root, key, topic):
     return root + target if target else topic_url(root, key, topic)
 
 
-def course_chips(root, key, nav_active):
-    """The links for one course in the header panel: "All <course>", then its sections (as labels) and topics."""
-    name = CATEGORIES[key][0]
-    chips = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
-    for heading, topics in MENU.get(key, []):
-        chips.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
-        chips += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
-    return chips
-
-
 def courses_nav_group(root, nav_active):
-    """The Courses entry in the tablet and larger header: one button that opens a panel with a tab for each course
-    (KS3, IGCSE ICT, IGCSE Computer Science). The tab for the course being read starts selected.
+    """The Courses entry in the tablet and larger header: one button that opens a wide panel with a column group for each
+    section of each course (KS3 Year 7, IGCSE ICT Theory and so on). Each topic is a card with its unit icon and the number
+    of built lessons. A bar at the bottom links to each course's main page.
 
-    Without JavaScript the tab buttons are hidden and every course's links sit in the row, so every topic stays reachable."""
+    Same layout classes as the Tools panel. Without JavaScript the panel and its groups vanish (display: contents), so every
+    topic stays reachable as a plain chip in the row."""
     current = " is-current" if nav_active in CATEGORIES else ""
-    selected = nav_active if nav_active in CATEGORIES else next(iter(CATEGORIES))
-    courses = []
+    groups = []
     for key in CATEGORIES:
-        active = key == selected
-        courses.append(
-            f'<div class="nav-course{" is-active" if active else ""}">'
-            f'<button class="nav-chip nav-course-tab" type="button" aria-expanded="{"true" if active else "false"}" '
-            f'aria-controls="nav-course-{key}">{esc(CATEGORIES[key][0])}</button>'
-            f'<div class="nav-course-list" id="nav-course-{key}">{"".join(course_chips(root, key, nav_active))}</div></div>')
-    return (f'<div class="nav-group">'
+        course = CATEGORIES[key][0].replace("Computer Science", "CS")   # short in the panel headings; the bottom bar uses the full name
+        for heading, topics in MENU.get(key, []):
+            cards = []
+            for topic in topics:
+                count = UNIT_LESSON_COUNT.get((key, slug(topic)), 0)
+                blurb = f"{count} lesson{'s' if count != 1 else ''}" if count else "Coming soon"
+                cards.append(
+                    f'<a class="nav-chip nav-tool nav-unit" href="{desktop_topic_url(root, key, topic)}">'
+                    f'{unit_icon(slug(topic), root)}'
+                    f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(topic)}</span>'
+                    f'<span class="nav-tool-blurb">{blurb}</span></span></a>')
+            groups.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
+    foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in CATEGORIES)
+    return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--courses" id="nav-group-courses">{"".join(courses)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--mega" id="nav-group-courses">'
+            f'<div class="nav-tool-cols">{"".join(groups)}</div><div class="nav-mega-foot">{foot}</div></div></div>')
 
 
 def drawer_group(root, key, nav_active):
@@ -2765,15 +2766,30 @@ def blog_url(post):
     return f"blog/{post['category']}/{post['id']}.html"
 
 
+BLOG_ICONS = {
+    "all": "M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13",
+    "computing-history": "M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2",
+    "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
+}
+
+
+def blog_card(href, key, title, blurb):
+    icon = BLOG_ICONS.get(key, BLOG_ICONS["all"])
+    return (f'<a class="nav-chip nav-tool" href="{href}"><svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" '
+            f'focusable="false"><path d="{icon}"/></svg><span class="nav-tool-text"><span class="nav-tool-name">{esc(title)}</span>'
+            f'<span class="nav-tool-blurb">{esc(blurb)}</span></span></a>')
+
+
 def blog_nav_group(root, nav_active):
-    """The Blog entry in the tablet and larger header: a button that opens a panel listing the categories."""
+    """The Blog entry in the tablet and larger header: a button that opens a panel with a card for each category."""
     current = " is-current" if nav_active == "blog" else ""
-    panel = [nav_chip(f"{root}blog/index.html", "All Blog", False)]
-    panel += [nav_chip(f"{root}blog/{key}/index.html", category["label"], False) for key, category in BLOG_CATEGORIES.items()]
+    panel = [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")]
+    panel += [blog_card(f"{root}blog/{key}/index.html", key, category["label"], category["description"])
+              for key, category in BLOG_CATEGORIES.items()]
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel" id="nav-group-blog">{"".join(panel)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-blog">{"".join(panel)}</div></div>')
 
 
 def blog_drawer_group(root, nav_active):
@@ -3074,6 +3090,9 @@ TOOL_ICONS = {
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "logic-gate-simulator": "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3",
     "truth-table": "M3 4h18v16H3zM3 9h18M9 4v16M5 6.5h2M11 6.5h2M5 12.5h2M5 16.5h2M14 11v3M14 15.5v3M17 11v3M17 15.5v3",
+    "file-size-calculator": "M5 3h10l4 4v14H5zM15 3v4h4M8 17v-3M11.5 17v-6M15 17v-4",
+    "image-converter": "M3 4h12v10H3zM3 12l3.5-3.5L10 12l2-2 3 3M10 18h11M18 15l3 3-3 3",
+    "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 
 
@@ -3116,10 +3135,14 @@ def tools_nav_group(root, nav_active):
             f'<span class="nav-tool-blurb">{esc(tool.get("blurb", ""))}</span></span></a>' for tool in tools)
         columns.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(group)}</p>{links}</div>')
     columns.append(nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools"))
-    return (f'<div class="nav-group">'
+    # nav-group--wide: the panel spans the page column (it is positioned from the header row, not from its button).
+    # nav-tool-cols: the groups flow into columns inside the panel (display: contents without JavaScript and on phones).
+    all_tools = columns.pop()
+    return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">{"".join(columns)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">'
+            f'<div class="nav-tool-cols">{"".join(columns)}</div><div class="nav-mega-foot">{all_tools}</div></div></div>')
 
 
 def tools_drawer_group(root, nav_active):
@@ -3328,6 +3351,11 @@ def main():
     TOOLS[:] = load_tools()
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
+    UNIT_LESSON_COUNT.clear()
+    for item in lessons:
+        if lesson_link(item, preview):
+            pair = (item["course_key"], item["unit"])
+            UNIT_LESSON_COUNT[pair] = UNIT_LESSON_COUNT.get(pair, 0) + 1
 
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
