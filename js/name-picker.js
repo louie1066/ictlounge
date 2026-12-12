@@ -5,16 +5,17 @@
    1. Random choice: a fair random whole number (crypto.getRandomValues when the browser has it)
    2. Names: one name per line; blank lines and repeats are removed
    3. Saved classes: open, save and delete classes in localStorage
-   4. Picking: the winner is chosen first, then the names scroll and slow down until they land on it
+   4. Wheel: the winner is chosen first, then the wheel spins, speeds up, slows down and stops on it, with a sound per segment
    5. Start-up */
 (function () {
   "use strict";
 
   var STORE_KEY = "computelounge-name-picker-classes";
   var MAX_NAMES = 200;
-  var TOTAL_MS = 4200;      // length of the build-up
-  var FAST_MS = 45;         // time between names at the start
-  var SLOW_MS = 420;        // time between names at the end
+  var SPIN_MS = 6500;       // length of one spin
+  var SPIN_TURNS = 5;       // full turns added before the wheel stops
+  var BRIGHT = ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#FF7F11",
+                "#FF006E", "#3A86FF", "#06D6A0", "#FFBE0B", "#FB5607", "#8338EC"];
 
   var root = document.querySelector("[data-namepicker]");
   if (!root) { return; }
@@ -34,11 +35,19 @@
     load: root.querySelector("[data-load]"),
     save: root.querySelector("[data-save]"),
     remove: root.querySelector("[data-delete]"),
-    reset: root.querySelector("[data-reset]")
+    reset: root.querySelector("[data-reset]"),
+    canvas: root.querySelector("[data-canvas]"),
+    box: root.querySelector("[data-wheel-box]"),
+    sound: root.querySelector("[data-sound]"),
+    full: root.querySelector("[data-full]")
   };
 
   var history = [];   // names picked since the list was opened or Reset picks was pressed, in order
   var busy = false;
+  var segs = [];       // the names on the wheel now: the names still in the draw
+  var rotation = 0;    // how far the wheel has turned, in radians
+  var wheelSize = 300; // width and height of the wheel, in CSS pixels
+  var audioCtx = null;
 
   /* ---------- 1. Random choice ---------- */
 
@@ -199,6 +208,7 @@
       el.picked.appendChild(none);
     }
     showCount();
+    drawWheel();
   }
 
   // The picked list stores lower-case keys, so the list shows the name as it was typed.
@@ -215,32 +225,233 @@
 
   function showStage(text) { el.stageText.textContent = text; }
 
-  // Scrolls through the pool with names that get slower, then lands on the winner.
-  // The winner was chosen before this starts, so the scrolling names cannot change the result.
-  function runAnimation(pool, winner, done) {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || pool.length === 1) { showStage(winner); done(); return; }
-    var startTime = Date.now();
+  // The wheel shows one segment per name still in the draw.
+  function drawWheel() {
+    segs = eligibleNames();
+    paint();
+  }
 
-    function tick() {
-      var elapsed = Date.now() - startTime;
-      if (elapsed >= TOTAL_MS) {
-        el.stage.classList.remove("np-stage--slow");
-        showStage(winner);
-        el.stage.classList.add("np-stage--winner");
-        done();
+  function eligibleNames() {
+    var list = currentNames();
+    return el.noRepeat.checked
+      ? list.filter(function (n) { return history.indexOf(key(n)) === -1; })
+      : list;
+  }
+
+  // Sets the wheel's size from the box it sits in. Full screen uses the height of the window too.
+  function sizeWheel() {
+    var dpr = window.devicePixelRatio || 1;
+    var fit = document.fullscreenElement ? window.innerHeight - 220 : 440;
+    var size = Math.max(200, Math.min(el.box.clientWidth, fit));
+    wheelSize = size;
+    el.canvas.style.width = size + "px";
+    el.canvas.style.height = size + "px";
+    el.canvas.width = Math.round(size * dpr);
+    el.canvas.height = Math.round(size * dpr);
+    paint();
+  }
+
+  function isDark(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var lum = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return lum < 150;
+  }
+
+  // The colour of segment i. The first and last segments never share a colour.
+  function segmentColour(i, n) {
+    var idx = i % BRIGHT.length;
+    if (n > 1 && i === n - 1 && idx === 0) { idx = 1; }
+    return BRIGHT[idx];
+  }
+
+  // Shortens a name with "..." so it fits inside its segment.
+  function fitText(ctx, text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) { return text; }
+    var s = text;
+    while (s.length > 1 && ctx.measureText(s + "…").width > maxWidth) { s = s.slice(0, -1); }
+    return s + "…";
+  }
+
+  function paint() {
+    var ctx = el.canvas.getContext("2d");
+    var dpr = window.devicePixelRatio || 1;
+    var S = wheelSize;
+    var c = S / 2;
+    var r = c - 6;
+    var n = segs.length;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, S, S);
+    if (!n) {
+      ctx.beginPath();
+      ctx.arc(c, c, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#E8EEF5";
+      ctx.fill();
+      ctx.fillStyle = "#1B2A3A";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Add names", c, c);
+      return;
+    }
+    var a = Math.PI * 2 / n;
+    for (var i = 0; i < n; i++) {
+      var start = rotation + i * a;
+      var colour = segmentColour(i, n);
+      ctx.beginPath();
+      ctx.moveTo(c, c);
+      ctx.arc(c, c, r, start, start + a);
+      ctx.closePath();
+      ctx.fillStyle = colour;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+      // The text size follows the width of each segment at the rim.
+      var fs = Math.max(9, Math.min(20, Math.round(a * r * 0.42)));
+      ctx.save();
+      ctx.translate(c, c);
+      ctx.rotate(start + a / 2);
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold " + fs + "px sans-serif";
+      ctx.fillStyle = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
+      ctx.fillText(fitText(ctx, segs[i], r * 0.78 - 10), r - 10, 0);
+      ctx.restore();
+    }
+    // Centre circle
+    ctx.beginPath();
+    ctx.arc(c, c, S * 0.07, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#1B2A3A";
+    ctx.stroke();
+  }
+
+  function normalise(angle) {
+    var full = Math.PI * 2;
+    return ((angle % full) + full) % full;
+  }
+
+  // Which segment is under the pointer (at the top). The value changes each time a segment edge passes it.
+  function segmentAtPointer(angle, a) {
+    return Math.floor((angle + Math.PI / 2) / a);
+  }
+
+  /* ---------- Sound ---------- */
+
+  function getAudio() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { return null; }
+      audioCtx = new Ctx();
+    }
+    if (audioCtx.state === "suspended") { audioCtx.resume(); }
+    return audioCtx;
+  }
+
+  // One short sound for each segment edge that passes the pointer. "Frog" is a croak made here with Web Audio
+  // (no recording is used). "Tick" is a click. Both are made fresh each time, so they speed up and slow down with the wheel.
+  function playTick() {
+    var mode = el.sound.value;
+    if (mode === "off") { return; }
+    var ctx = getAudio();
+    if (!ctx) { return; }
+    var t = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var filter = ctx.createBiquadFilter();
+    var gain = ctx.createGain();
+    filter.type = "lowpass";
+    if (mode === "frog") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(620, t);
+      osc.frequency.exponentialRampToValueAtTime(240, t + 0.07);
+      filter.frequency.value = 900;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.25, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    } else {
+      osc.type = "square";
+      osc.frequency.setValueAtTime(1800, t);
+      filter.frequency.value = 4000;
+      gain.gain.setValueAtTime(0.15, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+    }
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + (mode === "frog" ? 0.1 : 0.03));   // stop only after start
+  }
+
+  // A sound problem must never stop the wheel, so errors are caught here.
+  function safeTick() {
+    try { playTick(); } catch (e) { /* no sound this time */ }
+  }
+
+  /* ---------- Spin ---------- */
+
+  // The winner was chosen before the spin starts. The wheel turns a few times, then stops with the
+  // winner's segment under the pointer. It starts slowly, speeds up, then slows down (smoothstep easing).
+  function runAnimation(pool, winner, done) {
+    segs = pool;
+    var n = pool.length;
+    var index = pool.indexOf(winner);
+    var a = Math.PI * 2 / n;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Stop at a random spot inside the winning segment, away from its edges. Any spot inside gives the same winner.
+    var inside = 0.15 + 0.7 * (randomIndex(1000) / 1000);
+    var target = -Math.PI / 2 - (index + inside) * a;
+    var start = rotation;
+    if (reduce || n === 1) {
+      rotation = normalise(target);
+      paint();
+      showStage(winner);
+      el.stage.classList.add("np-stage--winner");
+      done();
+      return;
+    }
+    var stop = start + normalise(target - start) + SPIN_TURNS * Math.PI * 2;
+    var t0 = null;
+    var last = segmentAtPointer(start, a);
+    var raf = window.requestAnimationFrame || function (f) { setTimeout(function () { f(Date.now()); }, 16); };
+
+    function frame(now) {
+      if (t0 === null) { t0 = now; }
+      var t = Math.min(1, (now - t0) / SPIN_MS);
+      var eased = t * t * (3 - 2 * t);
+      rotation = start + (stop - start) * eased;
+      var k = segmentAtPointer(rotation, a);
+      if (k !== last) { last = k; safeTick(); }
+      paint();
+      if (t < 1) {
+        raf(frame);
         return;
       }
-      var progress = elapsed / TOTAL_MS;
-      if (progress > 0.6) { el.stage.classList.add("np-stage--slow"); }
-      // The gap grows as the build-up goes on, so the names slow down.
-      var gap = FAST_MS + (SLOW_MS - FAST_MS) * progress * progress;
-      // The names shown while scrolling are only for effect (Math.random is fine here).
-      showStage(pool[Math.floor(Math.random() * pool.length)]);
-      setTimeout(tick, gap);
+      rotation = normalise(stop);
+      paint();
+      showStage(winner);
+      el.stage.classList.add("np-stage--winner");
+      done();
     }
     el.stage.classList.remove("np-stage--winner");
-    tick();
+    raf(frame);
+  }
+
+  /* ---------- Full screen ---------- */
+
+  function toggleFullScreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+      return;
+    }
+    if (!el.box.requestFullscreen) {
+      say("Full screen is not available in this browser.");
+      return;
+    }
+    el.box.requestFullscreen().catch(function () {
+      say("This browser did not allow full screen.");
+    });
   }
 
   function pickName() {
@@ -257,7 +468,7 @@
     var winner = pool[randomIndex(pool.length)];
     say("");
     el.result.textContent = "";
-    el.stage.classList.remove("np-stage--winner");
+    getAudio();   // browsers only allow sound after a click, so start it here
     setBusy(true);
     runAnimation(pool, winner, function () {
       history.push(key(winner));
@@ -278,8 +489,18 @@
 
   /* ---------- 5. Start-up ---------- */
 
-  el.names.addEventListener("input", showCount);
-  el.noRepeat.addEventListener("change", showCount);
+  function refresh() {
+    showCount();
+    drawWheel();
+  }
+  el.names.addEventListener("input", refresh);
+  el.noRepeat.addEventListener("change", refresh);
+  el.full.addEventListener("click", toggleFullScreen);
+  document.addEventListener("fullscreenchange", function () {
+    el.full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+    sizeWheel();
+  });
+  window.addEventListener("resize", sizeWheel);
   el.load.addEventListener("click", openSelected);
   el.save.addEventListener("click", saveClass);
   el.remove.addEventListener("click", deleteSelected);
@@ -287,8 +508,8 @@
   el.reset.addEventListener("click", resetPicks);
 
   fillSelect("");
-  renderPicked();
-  showCount();
   showStage("Ready");
-  root.hidden = false;
+  root.hidden = false;   // shown first, so the wheel can measure its box
+  renderPicked();        // also draws the wheel
+  sizeWheel();
 })();

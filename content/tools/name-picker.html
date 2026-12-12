@@ -21,9 +21,18 @@
 
 <div class="np-options"><label><input type="checkbox" data-no-repeat> Do not pick the same name twice</label></div>
 
-<div class="np-stage-wrap">
+<div class="np-wheel-box" data-wheel-box>
+<div class="np-wheel-top">
+<div class="np-sound"><label for="np-sound">Sound</label>
+<select id="np-sound" class="pdf-text" data-sound><option value="frog" selected>Frog</option><option value="tick">Tick</option><option value="off">Off</option></select></div>
+<button type="button" class="quiz-button pdf-secondary" data-full>Full screen</button>
+</div>
+<div class="np-wheel-stage">
+<span class="np-pointer" aria-hidden="true"></span>
+<canvas class="np-canvas" data-canvas role="img" aria-label="Spinning wheel with the names in the draw"></canvas>
+</div>
 <div class="np-stage" data-stage aria-hidden="true"><span data-stage-text>Ready</span></div>
-<button type="button" class="quiz-button np-pick" data-pick>Pick a name</button>
+<button type="button" class="quiz-button np-pick" data-pick>Spin the wheel</button>
 </div>
 
 <p class="np-result" data-result role="status" aria-live="polite"></p>
@@ -41,14 +50,15 @@
 <ol>
 <li>Type a class name, then type one student name on each line.</li>
 <li>Press <strong>Save class</strong>. The class is kept on this device, so you can open it again later.</li>
-<li>Press <strong>Pick a name</strong>. The names scroll and slow down, and then one name is picked.</li>
+<li>Press <strong>Spin the wheel</strong>. The wheel speeds up, then slows down, and stops on one name. Choose a sound, or press <strong>Full screen</strong> to show the wheel on a classroom screen.</li>
 <li>Tick <strong>Do not pick the same name twice</strong> to take each name out of the draw after it is picked.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: type Form 2A on the first line of the class box, then one student name on each line below it. Save the class, and next time open it from the list.</p></aside>
 
 <h2>Good to know</h2>
 <ul>
-<li>Every name has the same chance of being picked. The choice is made by the browser's random number generator, before the names start to scroll.</li>
+<li>Every name has the same chance of being picked. The winner is chosen by the browser's random number generator before the wheel starts to spin. The wheel then stops on that name.</li>
+<li>The sound follows the wheel: it comes faster as the wheel speeds up and slower as it slows down. The Frog sound is a croak made in the browser, not a recording.</li>
 <li>Names are saved only in this browser on this device. Clearing the browser's site data, or using a private window, removes them.</li>
 <li>Names that are the same, apart from capital letters, are counted once.</li>
 <li>Picks are kept until you press <strong>Reset picks</strong>, or until you open another class.</li>
