@@ -352,6 +352,28 @@ def _(i):
     ])
 
 
+@tool("name-picker")                  # a list of names with one line lit up in blue
+def _(i):
+    art(i, [
+        "................",
+        "................",
+        "................",
+        ".WWWWWWWWWWWWWW.",
+        ".WGGGGGGGGWWWWW.",
+        ".WWWWWWWWWWWWWW.",
+        ".WAWBBBBBBBBBBW.",
+        ".WWWWWWWWWWWWWW.",
+        ".WGGGGGGGGWWWWW.",
+        ".WWWWWWWWWWWWWW.",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

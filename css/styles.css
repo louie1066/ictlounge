@@ -5111,6 +5111,37 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .cc-recent-chip { position: relative; flex: 0 0 28px; width: 28px; height: 28px; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; }
 .cc-recent-fill { position: absolute; inset: 0; }
 .cc-recent-hex { font-family: Consolas, monospace; font-size: 0.9rem; }
+
+/* Name Picker (Tools menu, Teacher tools). Uses the form classes shared with the other tools. */
+.np { display: grid; gap: 16px; }
+.np[hidden] { display: none; }
+.np-row { display: grid; gap: 12px; align-items: end; }
+.np-field { display: grid; gap: 6px; }
+.np-field label { font-weight: 600; }
+.np-count, .np-result { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.np-result { color: var(--text); font-weight: 600; min-height: 1.4em; }
+.np-options label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+.np-options input { width: 20px; height: 20px; }
+.np-stage-wrap { display: grid; gap: 12px; justify-items: center; }
+.np-stage {
+  box-sizing: border-box; width: 100%; min-height: 110px; display: flex; align-items: center; justify-content: center;
+  padding: 12px 16px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg);
+  font-size: clamp(1.6rem, 6vw, 2.6rem); font-weight: 700; text-align: center; overflow-wrap: anywhere;
+}
+.np-stage--slow { color: var(--accent-cyan); }
+.np-stage--winner { border-color: var(--accent-cyan); animation: np-land 0.6s ease-out; }
+@keyframes np-land { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.np-pick { min-width: 200px; min-height: 48px; font-size: 1.1rem; }
+.np-pick:disabled { opacity: 0.6; cursor: wait; }
+.np-picked h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+.np-picked ol { margin: 0 0 12px; padding-left: 1.4em; }
+.np-picked .np-none { list-style: none; margin-left: -1.4em; color: var(--text-muted); }
+@media (min-width: 768px) {
+  .np-row { grid-template-columns: 1fr auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .np-stage--winner { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cc *, .cc *::before, .cc *::after { transition: none; animation: none; }
 }
