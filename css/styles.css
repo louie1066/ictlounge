@@ -4535,7 +4535,13 @@ html.js .carousel-btn { display: flex; }
 .pdf-status { min-height: 1.4em; margin: 12px 0 0; }
 .pdf-result { margin: 12px 0 0; }
 .pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; color: #14532d; }
-.pdf-secondary { background: var(--surface); }
+/* Secondary buttons (Choose a different file): the page's own text colour on the card colour, so they read in dark mode too.
+   The hover rule keeps the light background with the dark text, as the green buttons do. */
+.quiz-button.pdf-secondary, .quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible {
+  background: var(--surface);
+  color: var(--text);
+}
+.quiz-button.pdf-secondary:hover, .quiz-button.pdf-secondary:focus-visible { background: var(--current-row); }
 .tool-card h2 { margin-top: 28px; }
 .tool-card > .pdf-tool + h2 { margin-top: 8px; }
 .pdf-options { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
