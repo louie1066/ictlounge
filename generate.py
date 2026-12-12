@@ -877,10 +877,12 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav += [courses_nav_group(root, nav_active)]
     nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
+    nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [drawer_group(root, key, nav_active) for key in CATEGORIES]
     drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
+    drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     replacements = {
         "{{root}}": root,
         "{{search_v}}": search_version(),
@@ -1893,6 +1895,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                              for p in BLOG["posts"] if p["category"] == key)
             categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
+    if TOOLS:
+        items = "".join(f'<li><a href="tools/{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
+        sections.append(f'<li><a href="tools/index.html">Tools</a><ul>{items}</ul></li>')
     # Same as the About us and licence pages: one white lesson card holding the whole page.
     return with_breadcrumbs("Site map", (
         '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
@@ -2007,6 +2012,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
             records.append(record("Blog", "blog", post["title"], f"blog/{post['category']}/{post['id']}.html", post["summary"],
                                   unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
                                   body=post["body"]))
+    # Tools: the landing page and each tool.
+    if TOOLS:
+        records.append(record("Tool", "tools", "PDF Tools", "tools/index.html", TOOLS_INTRO))
+        for tool in TOOLS:
+            records.append(record("Tool", "tools", tool["title"], f"tools/{tool['id']}.html", tool["summary"], body=tool["body"]))
     for g in guides:
         r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
                    keywords=", ".join(split_list(g["tools"])))
@@ -2950,6 +2960,108 @@ def blog_json_ld(post):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
 
 
+# ---------- Tools (PDF tools that run in the visitor's browser) ----------
+
+TOOLS_DIR = ROOT / "content" / "tools"
+TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
+TOOLS_INTRO = ("Free tools for working with PDF files. Each one runs in your own browser, so your files are never uploaded "
+               "and nothing is stored on our servers.")
+
+
+def load_tools():
+    """Tools listed in content/tools/tools.json, each with its page body from content/tools/<id>.html."""
+    listing = TOOLS_DIR / "tools.json"
+    if not listing.exists():
+        return []
+    tools = json.loads(listing.read_text(encoding="utf-8"))
+    for tool in tools:
+        tool["body"] = (TOOLS_DIR / f"{tool['id']}.html").read_text(encoding="utf-8")
+    return tools
+
+
+def tools_nav_group(root, nav_active):
+    """The Tools entry in the tablet and larger header: a button that opens a panel listing the tools."""
+    current = " is-current" if nav_active == "tools" else ""
+    panel = [nav_chip(f"{root}tools/index.html", "All Tools", False)]
+    panel += [nav_chip(f"{root}tools/{tool['id']}.html", tool["title"], False) for tool in TOOLS]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel" id="nav-group-tools">{"".join(panel)}</div></div>')
+
+
+def tools_drawer_group(root, nav_active):
+    """The Tools entry in the phone menu."""
+    opened = " open" if nav_active == "tools" else ""
+    inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
+    inner += [drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in TOOLS]
+    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Tools</summary>'
+            f'{"".join(inner)}</details>')
+
+
+def tools_side(current=None):
+    """Right-hand card beside the tool pages: the list of tools (the current one is not linked)."""
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(tool["title"])}</span></li>' if tool["id"] == current
+        else f'<li><a href="{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
+    return ('<aside class="lesson-side page-side" aria-label="Tools">\n'
+            '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-box-title">Tools</h2>\n'
+            f'<ul class="unit-list">{rows}</ul>\n</div>\n</aside>\n')
+
+
+def tools_index_content():
+    """The Tools landing page: a card for each tool, with the right-hand list of tools."""
+    crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
+    entries = "".join(f'<article class="news-item"><h2><a href="{tool["id"]}.html">{esc(tool["title"])}</a></h2>'
+                      f'<p>{esc(tool["summary"])}</p></article>' for tool in TOOLS)
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        '<h1>PDF Tools</h1>\n'
+        f'<p class="lead no-clamp">{esc(TOOLS_INTRO)}</p>\n'
+        '</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">All tools</h2>{entries}</section>\n'
+        '</article>\n'
+        f'{tools_side()}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def tool_page_content(tool):
+    """One tool page: breadcrumb, title and summary, then the tool and its notes in a second card."""
+    crumb = f'<a href="../index.html">Home</a> / <a href="index.html">Tools</a> / <span aria-current="page">{esc(tool["title"])}</span>'
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(tool["title"])}</h1>\n'
+        f'<p class="lead no-clamp">{esc(tool["summary"])}</p>\n'
+        '</section>\n'
+        f'<section class="lesson-card tool-card">\n{tool["body"]}\n</section>\n'
+        '</article>\n'
+        f'{tools_side(tool["id"])}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def tool_json_ld(tool):
+    """schema.org WebApplication markup for a tool page."""
+    data = {"@context": "https://schema.org", "@type": "WebApplication", "name": tool["title"],
+            "url": f"{SITE_URL}/tools/{tool['id']}.html", "description": tool["description"],
+            "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in a web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "publisher": {"@type": "Organization", "name": "Compute Lounge"}}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+TOOL_SCRIPTS = ('<script src="../js/vendor/pdf-lib.min.js" defer></script>\n  '
+                '<script src="../js/pdf-tools.js" defer></script>\n  ')
+
+
 def main():
     # "python3 generate.py --preview" builds drafts too, into build-preview/ (never published as the live site).
     global OUT_DIR
@@ -2975,6 +3087,7 @@ def main():
             LIVE_SECTIONS.add(key)
             news.append((key, items))
     BLOG["posts"] = load_blog()
+    TOOLS[:] = load_tools()
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
 
@@ -3099,6 +3212,22 @@ def main():
                 image=f"{SITE_URL}/{post['image']}", og_type="article", image_size=("1200", "900")))
             paths.append(page)
             page_images[page] = re.findall(r'images/(blog/[A-Za-z0-9_.-]+\.(?:webp|png|jpg))', post["body"])
+            page_count += 1
+
+    # Tools: the landing page and one page per tool (content/tools).
+    if TOOLS:
+        write(OUT_DIR / "tools" / "index.html", render_page(
+            template, root="../", title="PDF Tools: Free and Private | Compute Lounge", description=TOOLS_INTRO,
+            nav_active="tools", content=tools_index_content(), path="tools/"))
+        paths.append("tools/")
+        page_count += 1
+        for tool in TOOLS:
+            page = f"tools/{tool['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=f"{tool['title']} Files Online, Free and Private | Compute Lounge",
+                description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
+                extra_head=tool_json_ld(tool) + TOOL_SCRIPTS))
+            paths.append(page)
             page_count += 1
 
     # Static pages from pages/, plus the visitor-facing site map.
