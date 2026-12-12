@@ -2208,6 +2208,9 @@ def lesson_activity_script(lesson):
     # v: tables marked lesson-table--bits (binary place values) load js/bits.js, which makes the bits clickable.
     if "lesson-table--bits" in text:
         scripts += '<script src="../js/bits.js" defer></script>'
+    # The character code explorer (data-charcodes, Character Sets lesson) loads js/charcodes.js.
+    if "data-charcodes" in text:
+        scripts += '<script src="../js/charcodes.js" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
