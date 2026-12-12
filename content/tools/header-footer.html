@@ -1,0 +1,78 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="headfoot" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp-top">
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Add header and footer</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+<div class="pp" data-editor hidden>
+<p class="pdf-summary" data-summary></p>
+<div class="pn-layout wm-layout">
+<fieldset class="pdf-options">
+<legend>Header and footer text</legend>
+<p class="hf-group"><strong>Header</strong> (top of the page)</p>
+<div class="pi-options pn-options">
+<div><label for="hf-h-left">Left</label>
+<input type="text" id="hf-h-left" class="pdf-text" data-hf="hl" maxlength="80" autocomplete="off" spellcheck="false"></div>
+<div><label for="hf-h-centre">Middle</label>
+<input type="text" id="hf-h-centre" class="pdf-text" data-hf="hc" maxlength="80" autocomplete="off" spellcheck="false"></div>
+<div><label for="hf-h-right">Right</label>
+<input type="text" id="hf-h-right" class="pdf-text" data-hf="hr" maxlength="80" autocomplete="off" spellcheck="false"></div>
+</div>
+<p class="hf-group"><strong>Footer</strong> (bottom of the page)</p>
+<div class="pi-options pn-options">
+<div><label for="hf-f-left">Left</label>
+<input type="text" id="hf-f-left" class="pdf-text" data-hf="fl" maxlength="80" autocomplete="off" spellcheck="false"></div>
+<div><label for="hf-f-centre">Middle</label>
+<input type="text" id="hf-f-centre" class="pdf-text" data-hf="fc" maxlength="80" autocomplete="off" spellcheck="false" value="Page {page} of {pages}"></div>
+<div><label for="hf-f-right">Right</label>
+<input type="text" id="hf-f-right" class="pdf-text" data-hf="fr" maxlength="80" autocomplete="off" spellcheck="false"></div>
+</div>
+<p class="pdf-hint">Type <strong>{page}</strong> for the page number and <strong>{pages}</strong> for the last number.</p>
+<div class="pi-options pn-options">
+<div><label for="hf-size">Text size</label>
+<select id="hf-size" class="pdf-text" data-size><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+<div><label for="hf-startpage">Start on page</label>
+<input type="number" id="hf-startpage" class="pdf-text" data-startpage min="1" step="1" value="1" inputmode="numeric"></div>
+<div><label for="hf-first">First number</label>
+<input type="number" id="hf-first" class="pdf-text" data-first min="0" step="1" value="1" inputmode="numeric"></div>
+</div>
+</fieldset>
+<div class="pn-preview">
+<p class="pdf-hint" data-preview-note>Preview</p>
+<div class="pn-sheet" data-sheet><canvas class="pn-canvas" data-canvas aria-hidden="true"></canvas></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2>How to add a header and footer to a PDF</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Type your text in any of the six boxes. Leave a box empty to leave that place blank. The preview shows one page.</li>
+<li>To put the page number in the text, type <strong>{page}</strong>. To show the last number as well, type <strong>{pages}</strong>, for example <strong>Page {page} of {pages}</strong>.</li>
+<li>To leave out a cover page, set <strong>Start on page</strong> to 2. Set <strong>First number</strong> to 1 if the second page should be page 1.</li>
+<li>Press <strong>Add header and footer</strong>, then press the download button.</li>
+</ol>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and changed inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>The text is added as plain black text in the Helvetica font, about 10 mm from the edge of the page. Use English letters, numbers and common signs.</li>
+<li>The text is written on top of the page. If the page already has writing at the top or bottom, the two can overlap, so check the preview.</li>
+<li>A long text in the middle may run into the text beside it. Shorten it or use a smaller size.</li>
+<li>Pages that were turned sideways in the file get their text in the right place for the way they are shown.</li>
+<li>Running the tool again on the new file adds a second header and footer, so always start from your original file.</li>
+<li>A PDF that is protected with a password cannot be changed. Remove the password first, then add the file again.</li>
+</ul>

@@ -4753,6 +4753,9 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .pn-sheet { position: relative; display: inline-block; line-height: 0; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 .pn-canvas { display: block; max-width: 100%; background: #ffffff; }
 .pn-mark { position: absolute; line-height: 1; white-space: nowrap; color: #000000; font-family: Helvetica, Arial, sans-serif; pointer-events: none; }
+/* Add Header and Footer (js/pdf-headfoot.js): six small marks on the preview page. */
+.hf-group { margin: 12px 0 6px; }
+.hf-group:first-of-type { margin-top: 4px; }
 /* Add Watermark (js/pdf-watermark.js): the watermark is drawn on a second canvas laid over the preview page. */
 .pn-over { position: absolute; left: 0; top: 0; pointer-events: none; }
 .wm-wide { grid-column: 1 / -1; }
