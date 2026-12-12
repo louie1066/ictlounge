@@ -863,7 +863,7 @@
 
     // ---------- opening a file ----------
     function reset() {
-      if (pdfDoc) pdfDoc.destroy();
+      if (pdfDoc) pdfDoc.loadingTask.destroy();   // PDF.js 6: the document is closed through its loading task
       pdfDoc = null; pdfBytes = null; pages = []; sizes = []; history = []; selected = null; editing = null; editBefore = null;
       Object.keys(images).forEach(function (k) { URL.revokeObjectURL(images[k].url); });
       images = {};
