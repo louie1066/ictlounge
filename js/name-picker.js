@@ -426,7 +426,7 @@
   /* ---------- Spin ---------- */
 
   // The winner was chosen before the spin starts. The wheel turns a few times, then stops with the
-  // winner's segment under the pointer. It starts slowly, speeds up, then slows down (smootherstep easing).
+  // winner's segment under the pointer. It starts slowly, speeds up, then slows down (see the easing line in the spin).
   function runAnimation(pool, winner, done) {
     segs = pool;
     var n = pool.length;
@@ -453,13 +453,21 @@
     function frame(now) {
       if (t0 === null) { t0 = now; }
       var t = Math.min(1, (now - t0) / SPIN_MS);
-      var eased = t * t * t * (t * (6 * t - 15) + 10);   // smootherstep: gentle start, long soft stop
+      var eased = (1 - Math.cos(Math.PI * Math.pow(t, 0.7))) / 2;   // fastest early, then a long, soft slowdown onto the name
       rotation = start + (stop - start) * eased;
       var k = segmentAtPointer(rotation, a);
       if (k !== last) { last = k; safeTick(); }
       // The name box shows the name under the pointer, so it changes as the wheel turns.
       var under = Math.min(n - 1, Math.floor(normalise(-Math.PI / 2 - rotation) / a));
-      if (under !== shown) { shown = under; showStage(segs[under]); }
+      if (under !== shown) {
+        // The name box takes the colour of the segment passing the pointer, with text that reads on it.
+        shown = under;
+        var passing = segmentColour(under, n);
+        showStage(segs[under]);
+        el.stage.style.background = passing;
+        el.stage.style.color = isDark(passing) ? "#FFFFFF" : "#1B2A3A";
+        el.stage.style.textShadow = "";
+      }
       paint();
       if (t < 1) {
         raf(frame);
@@ -474,13 +482,16 @@
       });
     }
     el.stage.classList.remove("np-stage--winner");
+    el.stage.style.background = "";     // back to the normal look for the new spin
+    el.stage.style.color = "";
+    el.stage.style.textShadow = "";
     raf(frame);
   }
 
   /* The name box under the wheel flashes through 20 bright colours when a name is chosen. */
-  var FLASH = [];
-  for (var h = 0; h < FLASH_STEPS; h++) {
-    FLASH.push("hsl(" + Math.round(h * 360 / FLASH_STEPS) + ", 95%, 55%)");
+  // A random bright colour (any hue), so each flash looks different.
+  function randomBright() {
+    return "hsl(" + Math.floor(Math.random() * 360) + ", 95%, 55%)";
   }
   function flashWinner(name, done) {
     var step = 0;
@@ -488,16 +499,13 @@
     el.stage.style.color = "#FFFFFF";
     el.stage.style.textShadow = "0 0 4px #1B2A3A";
     function next() {
-      if (step < FLASH.length) {
-        el.stage.style.background = FLASH[step];
+      if (step < FLASH_STEPS) {
+        el.stage.style.background = randomBright();
         step += 1;
         setTimeout(next, FLASH_MS);
         return;
       }
-      // Back to the normal look once the flashing ends
-      el.stage.style.background = "";
-      el.stage.style.color = "";
-      el.stage.style.textShadow = "";
+      // The last colour stays on the name box until the next spin starts.
       done();
     }
     next();
