@@ -904,7 +904,6 @@ def share_bar(root, path, title):
         f'<button type="button" class="cc-share-btn" data-share-open aria-expanded="false" aria-controls="share-{slug}">'
         f'{SHARE_ICON}<span>Share</span></button>'
         f'<ul class="share-menu" id="share-{slug}" hidden data-share-menu>{"".join(items)}</ul>'
-        f'<p class="share-status" data-share-status role="status" aria-live="polite"></p>'
         f'<script src="{root}js/share.js?v={asset_version()}" defer></script>'
         '</div>'
     )
@@ -948,7 +947,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
     if share and path is not None:
         # The Share button sits beside the page's first heading (the page title), in the same row.
         share_html = share_bar(root, path, title.split(" | ")[0])
-        content = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: '<div class="tool-head-row">' + m.group(0) + share_html + '</div>',
+        content = re.sub(r"<h1[^>]*>.*?</h1>", lambda m: ('<div class="tool-head-row">' + m.group(0) + share_html + '</div>\n'
+                   '<p class="cc-share-msg" data-share-status role="status" aria-live="polite"></p>'),
                          content, count=1, flags=re.S)
     replacements = {
         "{{root}}": root,
