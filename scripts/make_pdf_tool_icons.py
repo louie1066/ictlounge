@@ -308,6 +308,28 @@ def _(i):
     ])
 
 
+@tool("html-css-js-editor")           # a code window with a "</>" on a dark screen
+def _(i):
+    art(i, [
+        "................",
+        ".LLLLLLLLLLLLLL.",
+        ".LRLALNLLLLLLLL.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKSKKKANKKKK.",
+        ".KKKSKKKAKKNKKK.",
+        ".KKSKKKKAKKKNKK.",
+        ".KKKSKKAKKKNKKK.",
+        ".KKKKSKAKKNKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".LLLLLLLLLLLLLL.",
+        "................",
+        "................",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)
