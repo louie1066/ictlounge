@@ -1,0 +1,52 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-numtool="twos" hidden>
+<div class="nt-controls">
+<div><label for="tc-width">Number of bits</label>
+<select id="tc-width" class="pdf-text" data-width><option value="4">4 bits</option><option value="8" selected>8 bits</option><option value="12">12 bits</option><option value="16">16 bits</option></select></div>
+</div>
+<p class="nt-hint" data-range></p>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+
+<h2 class="nt-heading">Denary to two&rsquo;s complement</h2>
+<div class="nt-controls">
+<div><label for="tc-denary">Denary number (negative or positive)</label>
+<input type="text" id="tc-denary" class="pdf-text" data-denary value="-38" autocomplete="off" spellcheck="false" inputmode="text"></div>
+</div>
+<p class="pdf-status nt-message" data-denary-message role="status" aria-live="polite"></p>
+<div data-denary-out></div>
+
+<h2 class="nt-heading">Two&rsquo;s complement to denary</h2>
+<p class="nt-hint">Press the bits to turn them on and off, or type them in the box.</p>
+<div class="nt-bitrow" data-bitrow></div>
+<div class="nt-controls">
+<div><label for="tc-binary">Binary number</label>
+<input type="text" id="tc-binary" class="pdf-text" data-binary autocomplete="off" spellcheck="false" inputmode="numeric"></div>
+</div>
+<p class="pdf-status nt-message" data-binary-message role="status" aria-live="polite"></p>
+<div data-binary-out></div>
+</div>
+
+<h2>How two&rsquo;s complement works</h2>
+<p>Two&rsquo;s complement is the way computers store whole numbers that can be negative. The bits work like ordinary binary, with one change: the left-most bit has a negative place value. In 8 bits it is worth &minus;128 instead of 128. That is why every negative number starts with 1.</p>
+<ol>
+<li>To turn a negative denary number into binary, first write the number without its minus sign in binary.</li>
+<li>Flip every bit, so 0 becomes 1 and 1 becomes 0.</li>
+<li>Add 1 to the result.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example in 8 bits: &minus;38. Write 38 as 0010 0110. Flip the bits to get 1101 1001. Add 1 to get 1101 1010. Check: &minus;128 + 64 + 16 + 8 + 2 = &minus;38.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>With <em>n</em> bits you can store numbers from &minus;2<sup><em>n</em>&minus;1</sup> to 2<sup><em>n</em>&minus;1</sup> &minus; 1. In 8 bits that is &minus;128 to 127.</li>
+<li>A number outside that range overflows: it does not fit. The tool tells you when this happens.</li>
+<li>Zero is written with all bits 0, and there is only one zero.</li>
+<li>For positive numbers the bits are the same as ordinary binary, as long as the left-most bit is 0.</li>
+<li>Everything is worked out in your browser and is never sent anywhere.</li>
+</ul>
+
+<h2>Learn how it works</h2>
+<ul>
+<li><a href="../lessons/twos-complement.html">Two&rsquo;s Complement lesson</a></li>
+<li><a href="../lessons/binary-addition-and-overflow.html">Binary Addition and Overflow</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+</ul>
