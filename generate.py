@@ -2195,7 +2195,7 @@ def calculator_card():
         '<div class="calculator-body">\n'
         '<div class="calc-screen"><p class="calc-history">&nbsp;</p><p class="calc-display" role="status" aria-live="polite">0</p></div>\n'
         f'<div class="calc-keys">{buttons}</div>\n'
-        '<p class="calculator-warning"><strong>Calculators are not allowed in the exam.</strong> Use this to practise and to check your answers.</p>\n'
+        '<p class="calculator-warning"><strong>Calculators are not allowed in the exam.</strong></p>\n'
         '<div class="calc-notes">\n'
         '<label class="calc-notes-label" for="calc-notes">Working notes</label>\n'
         '<textarea id="calc-notes" class="calc-notes-text" rows="3" spellcheck="false"></textarea>\n'
