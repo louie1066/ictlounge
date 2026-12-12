@@ -42,6 +42,7 @@
 <h2>Shifting Right</h2>
 <p>A shift to the right works the other way. Each bit moves into a column worth half as much, so the whole number is halved.</p>
 <aside class="callout callout-blue"><p>Shifting one place right halves the number (÷ 2). Shifting n places right divides it by 2<sup>n</sup>.</p></aside>
+<aside class="callout callout-think"><p class="think-title">Think of it like this</p><p>Shifts work like moving the digits of a denary number. Move every digit of 45 one place left and add a 0: you get 450, which is 10 times bigger. Move 450 one place right and you get 45. Move 45 right again and you get 4, because the 5 falls off the end. In binary, each place is worth × 2 or ÷ 2 instead of × 10 or ÷ 10.</p></aside>
 <p><strong>For example:</strong> start with 184, which is 10111000, and shift it to the right one place at a time.</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Places shifted right</th><th>Register</th><th>Denary value</th><th>Correct answer</th></tr></thead><tbody>
 <tr><td>0 (start)</td><td><span class="bits-nowrap">1011 1000</span></td><td>184</td><td>184</td></tr>
