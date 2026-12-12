@@ -1,0 +1,55 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="split" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<p class="pdf-summary" data-summary></p>
+<fieldset class="pdf-options" data-options hidden>
+<legend>What do you want to do?</legend>
+<label class="pdf-option"><input type="radio" name="split-mode" value="extract" checked> Keep only some pages, as one new PDF</label>
+<label class="pdf-option"><input type="radio" name="split-mode" value="ranges"> Split into one PDF for each range of pages (downloaded as a ZIP)</label>
+<label class="pdf-option"><input type="radio" name="split-mode" value="every"> Save every page as its own PDF (downloaded as a ZIP)</label>
+<div class="pdf-ranges" data-ranges-box>
+<label for="split-ranges">Pages to use</label>
+<input type="text" id="split-ranges" class="pdf-text" data-ranges autocomplete="off" spellcheck="false" placeholder="for example 1-3, 5, 8-10">
+<p class="pdf-hint" data-range-hint>Write page numbers or ranges, separated by commas. A range ends at the last page if you leave out the end, for example 8-.</p>
+</div>
+</fieldset>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled>Split PDF</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+
+<h2>How to split a PDF file</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Pick what you want: some pages in one new file, one file for each range, or every page on its own.</li>
+<li>For the first two choices, type the pages you want, such as <code>1-3, 5, 8-10</code>.</li>
+<li>Press <strong>Split PDF</strong>, then press the download button.</li>
+</ol>
+
+<h2>Examples of page ranges</h2>
+<table class="lesson-table lesson-table--equal">
+<thead><tr><th>You type</th><th>You get</th></tr></thead>
+<tbody>
+<tr><td><code>3</code></td><td>Page 3 only</td></tr>
+<tr><td><code>1-4</code></td><td>Pages 1, 2, 3 and 4</td></tr>
+<tr><td><code>1-3, 7</code></td><td>Pages 1, 2, 3 and 7</td></tr>
+<tr><td><code>5-</code></td><td>Page 5 and every page after it</td></tr>
+</tbody>
+</table>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and split inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>A PDF that is protected with a password cannot be split. Remove the password first, then add the file again.</li>
+<li>The pages are copied exactly as they are. Bookmarks (the outline panel) and fill-in form fields may not carry over to the new files.</li>
+<li>When you choose a ZIP, open it on your computer to get the separate PDF files.</li>
+</ul>
