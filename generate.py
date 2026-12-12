@@ -3115,6 +3115,28 @@ def tools_index_content():
     )
 
 
+SHARE_ICON = ('<svg class="tool-share-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+              '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>'
+              '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
+
+
+def tool_heading(tool):
+    """The tool's title. A tool with "share": true in tools.json gets a Share button at its right, and the
+    share messages and link box (filled in by the tool's script) sit under the title row."""
+    h1 = f'<h1>{esc(tool["title"])}</h1>'
+    if not tool.get("share"):
+        return h1 + "\n"
+    return ('<div class="tool-head">\n<div class="tool-head-row">' + h1 +
+            '<div class="tool-share" data-share-row hidden>'
+            '<button type="button" class="cc-share-btn" data-share aria-label="Share this tool">' + SHARE_ICON +
+            '<span>Share</span></button></div></div>\n'
+            '<p class="cc-share-msg" data-share-msg role="status" aria-live="polite"></p>\n'
+            '<div class="cc-share-box" data-share-box hidden>'
+            '<label class="cc-label" for="cc-share-url">Page link (press Ctrl+C to copy it)</label>'
+            '<input type="text" id="cc-share-url" class="cc-input" data-share-url value="" readonly>'
+            '</div>\n</div>\n')
+
+
 def tool_page_content(tool):
     """One tool page: one card with the breadcrumb, title and summary, a dividing line, then the tool and its notes."""
     crumb = f'<a href="../index.html">Home</a> / <a href="index.html">Tools</a> / <span aria-current="page">{esc(tool["title"])}</span>'
@@ -3122,7 +3144,7 @@ def tool_page_content(tool):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head tool-card">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        f'<h1>{esc(tool["title"])}</h1>\n'
+        f'{tool_heading(tool)}'
         f'<p class="lead no-clamp">{esc(tool["summary"])}</p>\n'
         f'<hr class="tool-divider">\n{tool["body"]}\n</section>\n'
         '</article>\n'

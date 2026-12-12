@@ -1,12 +1,4 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
-<div class="cc-share" data-share-row hidden>
-<button type="button" class="cc-share-btn" data-share>Share this tool</button>
-<p class="cc-share-msg" data-share-msg role="status" aria-live="polite"></p>
-<div class="cc-share-box" data-share-box hidden>
-<label class="cc-label" for="cc-share-url">Page link (press Ctrl+C to copy it)</label>
-<input type="text" id="cc-share-url" class="cc-input" data-share-url value="" readonly>
-</div>
-</div>
 <div class="cc" data-colourconverter hidden>
 <div class="cc-layout">
 
@@ -78,16 +70,18 @@
 <div class="cc-values">
 
 <div class="cc-box">
-<p class="cc-format">HEX</p>
-<p class="cc-help">A code of letters and numbers, used in web pages. It has 6 digits, and opacity is not part of it.</p>
-<div class="cc-copyrow"><code class="cc-code" data-code="hex">#2E86AB</code><button type="button" class="cc-copy" data-copy="hex">Copy</button></div>
+<label class="cc-format" for="cc-code-hex">HEX</label>
+<p class="cc-help" id="cc-code-hex-help">A code of letters and numbers, used in web pages. It has 6 digits, and opacity is not part of it.</p>
+<div class="cc-copyrow"><input type="text" id="cc-code-hex" class="cc-input cc-code-input" data-field="hex" data-group="hex" data-code-input="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-code-hex-help cc-code-hex-msg"><button type="button" class="cc-copy" data-copy="hex">Copy</button></div>
+<p class="cc-msg" data-msg="hex" id="cc-code-hex-msg" role="status" aria-live="polite"></p>
 <p class="cc-copied" data-copied="hex" role="status" aria-live="polite"></p>
 </div>
 
 <fieldset class="cc-box">
-<legend class="cc-format">RGB</legend>
-<p class="cc-help">Red, green and blue light, each from 0 to 255. Example: rgb(255, 0, 0) is pure red.</p>
-<div class="cc-copyrow"><code class="cc-code" data-code="rgb">rgb(46, 134, 171)</code><button type="button" class="cc-copy" data-copy="rgb">Copy</button></div>
+<legend class="cc-format" id="cc-code-rgb-label">RGB</legend>
+<p class="cc-help" id="cc-code-rgb-help">Red, green and blue light, each from 0 to 255. Type three numbers separated by commas. Copy gives the rgb(...) form.</p>
+<div class="cc-copyrow"><input type="text" id="cc-code-rgb" class="cc-input cc-code-input" data-field="rgb-text" data-group="rgb" data-code-input="rgb" value="46, 134, 171" autocomplete="off" spellcheck="false" aria-labelledby="cc-code-rgb-label" aria-describedby="cc-code-rgb-help cc-code-rgb-msg"><button type="button" class="cc-copy" data-copy="rgb">Copy</button></div>
+<p class="cc-msg" data-msg="rgb" id="cc-code-rgb-msg" role="status" aria-live="polite"></p>
 <p class="cc-copied" data-copied="rgb" role="status" aria-live="polite"></p>
 </fieldset>
 

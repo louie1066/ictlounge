@@ -305,8 +305,12 @@
     return { fields: f, codes: codes, bin: { r: toBinary8(c.r), g: toBinary8(c.g), b: toBinary8(c.b) } };
   }
 
+  // The current code text for each Copy button (set by updateValues)
+  var lastCodes = {};
+
   function updateValues(skipEl) {
     var v = fieldValues();
+    lastCodes = v.codes;
     root.querySelectorAll("[data-field]").forEach(function (el) {
       if (el !== skipEl) { el.value = v.fields[el.getAttribute("data-field")]; }
     });
@@ -348,8 +352,11 @@
     });
   }
 
-  function showMsg(key, text) {
-    var m = root.querySelector('[data-msg="' + key + '"]');
+  // The message for a box: the one inside the same box as the input (the chosen-colour box or a code box),
+  // or, for the HSL, HSV and CMYK groups, the one for the group.
+  function showMsg(key, text, el) {
+    var box = el && el.closest ? el.closest(".cc-pick-field, .cc-box, .cc-pct") : null;
+    var m = (box && box.querySelector("[data-msg]")) || root.querySelector('[data-msg="' + key + '"]');
     if (m) { m.textContent = text || ""; }
   }
   function clearMsgs() {
@@ -382,9 +389,9 @@
   };
 
   // Reads a group and applies it to the colour. Returns an error message or null.
-  function applyGroup(group) {
+  function applyGroup(group, el) {
     if (group === "hex") {
-      var parsed = parseHex(root.querySelector('[data-field="hex"]').value);
+      var parsed = parseHex((el || root.querySelector('[data-field="hex"]')).value);
       if (parsed.error) { return parsed.error; }
       var p = parsed.value;
       setFromRgb(p.r, p.g, p.b);
@@ -392,9 +399,9 @@
       return null;
     }
     if (group === "rgb") {
-      var typed = parseRgbText(root.querySelector('[data-field="rgb-text"]').value);
-      if (typed.error) { return typed.error; }
-      setFromRgb(typed.value.r, typed.value.g, typed.value.b);
+      var text = parseRgbText((el || root.querySelector('[data-field="rgb-text"]')).value);
+      if (text.error) { return text.error; }
+      setFromRgb(text.value.r, text.value.g, text.value.b);
       return null;
     }
     if (group === "alpha") {
@@ -412,8 +419,8 @@
   }
 
   function onBoxInput(group, el) {
-    var err = applyGroup(group);
-    if (err) { showMsg(group, err); return; }
+    var err = applyGroup(group, el);
+    if (err) { showMsg(group, err, el); return; }
     clearMsgs();
     updateAll(el);
     // Typing 8 digits sets the opacity; the HEX box then shows only its 6 digits
@@ -421,9 +428,9 @@
     scheduleSave();
   }
 
-  function onBoxChange(group) {
-    var err = applyGroup(group);
-    if (err) { showMsg(group, err); return; }
+  function onBoxChange(group, el) {
+    var err = applyGroup(group, el);
+    if (err) { showMsg(group, err, el); return; }
     clearMsgs();
     updateAll(null); // tidy the typed text, e.g. "#abc" becomes "#AABBCC"
   }
@@ -439,11 +446,11 @@
   }
 
   function copyCode(key) {
-    var codeEl = root.querySelector('[data-code="' + key + '"]');
+    var codeEl = root.querySelector('[data-code="' + key + '"]') || root.querySelector('[data-code-input="' + key + '"]');
     var status = root.querySelector('[data-copied="' + key + '"]');
-    var text = codeEl.textContent;
+    var text = lastCodes[key] || "";
     function fallback() {
-      selectText(codeEl);
+      if (codeEl.tagName === "INPUT") { codeEl.focus(); codeEl.select(); } else { selectText(codeEl); }
       status.textContent = "Press Ctrl+C to copy.";
     }
     commitSave();
@@ -631,7 +638,7 @@
   root.querySelectorAll("[data-group]").forEach(function (el) {
     var group = el.getAttribute("data-group");
     el.addEventListener("input", function () { onBoxInput(group, el); });
-    el.addEventListener("change", function () { onBoxChange(group); });
+    el.addEventListener("change", function () { onBoxChange(group, el); });
   });
 
   root.querySelectorAll("[data-copy]").forEach(function (btn) {
@@ -667,10 +674,10 @@
   // Share sheet if the browser has one; otherwise copy the page address; if copying fails, select it in a box.
   var shareRow = document.querySelector("[data-share-row]");
   if (shareRow) {
-    var shareBtn = shareRow.querySelector("[data-share]");
-    var shareMsg = shareRow.querySelector("[data-share-msg]");
-    var shareBox = shareRow.querySelector("[data-share-box]");
-    var shareUrl = shareRow.querySelector("[data-share-url]");
+    var shareBtn = document.querySelector("[data-share]");
+    var shareMsg = document.querySelector("[data-share-msg]");
+    var shareBox = document.querySelector("[data-share-box]");
+    var shareUrl = document.querySelector("[data-share-url]");
 
     // The address of this page, without any #hash part
     function pageAddress() {
