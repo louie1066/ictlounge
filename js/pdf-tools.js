@@ -13,14 +13,61 @@
     return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   }
 
-  function readBytes(file) {
-    if (file.arrayBuffer) return file.arrayBuffer();
+  // Reads a file into memory. onProgress(bytesRead) is called while it reads (this is real progress, not a pretend bar).
+  function readBytes(file, onProgress) {
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
+      reader.onprogress = function (e) { if (onProgress && e.lengthComputable) onProgress(e.loaded); };
       reader.onload = function () { resolve(reader.result); };
       reader.onerror = function () { reject(reader.error); };
       reader.readAsArrayBuffer(file);
     });
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, Math.max(0, ms)); });
+  }
+
+  // The animated progress panel in a tool box (<div data-progress>). kind picks the picture: load, merge or split.
+  // Small files finish in a blink, so each stage stays on screen for at least a moment (see MIN_SHOW) to be seen.
+  var MIN_SHOW = 1100;
+  function makeProgress(box) {
+    var wrap = box.querySelector("[data-progress]");
+    var track = wrap && wrap.querySelector(".pdf-bar");
+    var bar = wrap && wrap.querySelector("[data-bar]");
+    var text = wrap && wrap.querySelector("[data-progress-text]");
+    return {
+      show: function (kind, label) {
+        if (!wrap) return;
+        wrap.setAttribute("data-kind", kind);
+        wrap.hidden = false;
+        bar.style.transition = "none";   // start from empty without the bar sliding back
+        bar.style.width = "0%";
+        void bar.offsetWidth;
+        bar.style.transition = "";
+        this.set(0, label);
+      },
+      // The work is often finished in a blink. Fill the rest of the bar over the time left up to MIN_SHOW, so the
+      // stage can be seen, then report "Done". Returns a promise that resolves when that time is up.
+      finish: function (started) {
+        var remaining = Math.max(0, MIN_SHOW - (Date.now() - started));
+        if (wrap) {
+          bar.style.transitionDuration = remaining + "ms";
+          this.set(1, "Finishing\u2026");
+        }
+        return wait(remaining).then(function () {
+          if (wrap) { bar.style.transitionDuration = ""; text.textContent = "Done"; }
+        });
+      },
+      set: function (fraction, label) {
+        if (!wrap) return;
+        var pct = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
+        bar.style.width = pct + "%";
+        track.setAttribute("aria-valuenow", String(pct));
+        if (label) text.textContent = label;
+      },
+      hide: function () { if (wrap) wrap.hidden = true; }
+    };
   }
 
   function formatSize(bytes) {
@@ -45,6 +92,7 @@
     var status = box.querySelector("[data-status]");
     var result = box.querySelector("[data-result]");
     var link = box.querySelector("[data-download]");
+    var progress = makeProgress(box);
     var files = [];      // { id, name, size, bytes, pages }
     var nextId = 1;
     var busy = false;
@@ -103,14 +151,25 @@
       var problems = [];
       if (pdfs.length < chosen.length) problems.push(plural(chosen.length - pdfs.length, "file") + " skipped because it is not a PDF.");
       hideResult();
-      status.textContent = pdfs.length ? "Reading files…" : "";
+      if (!pdfs.length) { status.textContent = problems.join(" "); return; }
+      status.textContent = "Reading files…";
+      busy = true;
+      render();
+      var started = Date.now();
+      var total = pdfs.reduce(function (sum, f) { return sum + f.size; }, 0) || 1;
+      var done = 0;
+      progress.show("load", "Loading into your browser…");
       var chain = Promise.resolve();
-      pdfs.forEach(function (file) {
+      pdfs.forEach(function (file, n) {
         chain = chain.then(function () {
-          return readBytes(file).then(function (bytes) {
+          progress.set(done / total, "Loading file " + (n + 1) + " of " + pdfs.length + ": " + file.name);
+          return readBytes(file, function (loaded) { progress.set((done + loaded) / total); }).then(function (bytes) {
             return PDFLib.PDFDocument.load(bytes).then(function (doc) {
               files.push({ id: nextId++, name: file.name, size: file.size, bytes: bytes, pages: doc.getPageCount() });
             });
+          }).then(function () {
+            done += file.size;
+            progress.set(done / total);
           }).catch(function (err) {
             var locked = err && /encrypt/i.test(String(err.name || "") + " " + String(err.message || ""));
             problems.push(file.name + (locked ? " is protected with a password, so it cannot be merged." : " could not be read as a PDF."));
@@ -118,6 +177,10 @@
         });
       });
       chain.then(function () {
+        return progress.finish(started);
+      }).then(function () {
+        progress.hide();
+        busy = false;
         status.textContent = problems.join(" ");
         render();
       });
@@ -129,12 +192,15 @@
       hideResult();
       render();
       status.textContent = "Merging…";
+      var started = Date.now();
+      progress.show("merge", "Joining your files…");
       var out;
       var step = Promise.resolve();
       step = step.then(function () { return PDFLib.PDFDocument.create(); }).then(function (doc) { out = doc; });
       files.forEach(function (f, i) {
         step = step.then(function () {
           status.textContent = "Adding file " + (i + 1) + " of " + files.length + "…";
+          progress.set(i / (files.length + 1), "Adding file " + (i + 1) + " of " + files.length + "…");
           return PDFLib.PDFDocument.load(f.bytes);
         }).then(function (src) {
           return out.copyPages(src, src.getPageIndices());
@@ -142,7 +208,13 @@
           pages.forEach(function (p) { out.addPage(p); });
         });
       });
-      step.then(function () { return out.save(); }).then(function (bytes) {
+      step.then(function () {
+        progress.set(files.length / (files.length + 1), "Saving the new PDF…");
+        return out.save();
+      }).then(function (bytes) {
+        return progress.finish(started).then(function () { return bytes; });
+      }).then(function (bytes) {
+        progress.hide();
         downloadUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
         link.href = downloadUrl;
         status.textContent = "Done. Your merged PDF has " + plural(out.getPageCount(), "page") + " (" + formatSize(bytes.length) + ").";
@@ -151,6 +223,7 @@
         render();
         link.focus();
       }).catch(function () {
+        progress.hide();
         busy = false;
         status.textContent = "Something went wrong while merging. Check that each file opens in a PDF viewer, then try again.";
         render();
@@ -288,6 +361,7 @@
     var status = box.querySelector("[data-status]");
     var result = box.querySelector("[data-result]");
     var link = box.querySelector("[data-download]");
+    var progress = makeProgress(box);
     var current = null;   // { name, bytes, pages }
     var busy = false;
     var downloadUrl = null;
@@ -314,14 +388,25 @@
       if (!isPdf(file)) { status.textContent = file.name + " is not a PDF."; return; }
       hideResult();
       status.textContent = "Reading file\u2026";
-      readBytes(file).then(function (bytes) {
+      var started = Date.now();
+      busy = true;
+      refresh();
+      progress.show("load", "Loading " + file.name + " into your browser\u2026");
+      readBytes(file, function (loaded) { progress.set(loaded / (file.size || 1)); }).then(function (bytes) {
         return PDFLib.PDFDocument.load(bytes).then(function (doc) {
-          current = { name: file.name, size: file.size, bytes: bytes, pages: doc.getPageCount() };
-          status.textContent = "";
-          refresh();
-          if (mode() !== "every") rangesInput.focus(); else run.focus();
+          return progress.finish(started).then(function () {
+            progress.hide();
+            busy = false;
+            current = { name: file.name, size: file.size, bytes: bytes, pages: doc.getPageCount() };
+            status.textContent = "";
+            refresh();
+            if (mode() !== "every") rangesInput.focus(); else run.focus();
+          });
         });
       }).catch(function (err) {
+        progress.hide();
+        busy = false;
+        refresh();
         var locked = err && /encrypt/i.test(String(err.name || "") + " " + String(err.message || ""));
         status.textContent = file.name + (locked ? " is protected with a password, so it cannot be split." : " could not be read as a PDF.");
       });
@@ -368,6 +453,8 @@
       hideResult();
       refresh();
       status.textContent = "Splitting\u2026";
+      var started = Date.now();
+      progress.show("split", "Splitting your PDF\u2026");
       var src;
       var jobs;   // [{ name, pages: [1-based page numbers] }]
       if (kind === "extract") {
@@ -386,12 +473,16 @@
       jobs.forEach(function (job, i) {
         step = step.then(function () {
           if (jobs.length > 1) status.textContent = "Making file " + (i + 1) + " of " + jobs.length + "\u2026";
+          progress.set(i / jobs.length, jobs.length > 1 ? "Making file " + (i + 1) + " of " + jobs.length + "\u2026" : "Making your new PDF\u2026");
           return build(src, job.pages);
         }).then(function (bytes) {
           files.push({ name: job.name, bytes: bytes });
         });
       });
       step.then(function () {
+        return progress.finish(started);
+      }).then(function () {
+        progress.hide();
         if (files.length === 1) {
           finish(new Blob([files[0].bytes], { type: "application/pdf" }), files[0].name,
             "Done. Your new PDF has " + plural(jobs[0].pages.length, "page") + " (" + formatSize(files[0].bytes.length) + ").");
@@ -401,6 +492,7 @@
             "Done. Your ZIP file holds " + plural(files.length, "PDF file") + " (" + formatSize(zip.length) + ").");
         }
       }).catch(function () {
+        progress.hide();
         busy = false;
         status.textContent = "Something went wrong while splitting. Check that the file opens in a PDF viewer, then try again.";
         refresh();
