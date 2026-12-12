@@ -22,7 +22,7 @@ import math
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, urljoin
@@ -568,6 +568,16 @@ def read_guides(include_drafts=False):
 
 # ---------- Shared parts ----------
 
+TITLE_SUFFIX = " | Compute Lounge"
+
+
+def search_title(title):
+    """The <title> text. Search results show about 60 characters, so a long title loses its " | Compute Lounge" ending
+    (the page's own title is the part people search for). Short titles keep it."""
+    if len(title) > 62 and title.endswith(TITLE_SUFFIX):
+        return title[:-len(TITLE_SUFFIX)]
+    return title
+
 def nav_chip(href, label, active):
     current = ' aria-current="page"' if active else ""
     return f'<a class="nav-chip" href="{href}"{current}>{esc(label)}</a>'
@@ -785,8 +795,8 @@ def lesson_json_ld(lesson, description):
 def site_json_ld():
     """schema.org WebSite and Organization markup for the home page."""
     data = [
-        {"@context": "https://schema.org", "@type": "WebSite", "name": "Compute Lounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
-        {"@context": "https://schema.org", "@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/",
          "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
     ]
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
@@ -955,7 +965,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
         "{{root}}": root,
         "{{search_v}}": search_version(),
         "{{drawer_nav}}": "\n      ".join(drawer),
-        "{{title}}": esc(title),
+        "{{title}}": esc(search_title(title)),
         "{{description}}": esc(description),
         "{{head_extra}}": head,
         "{{nav}}": "\n      ".join(nav),
@@ -2149,8 +2159,27 @@ def recipe_json_ld(guide):
     return f'<script type="application/ld+json">{text}</script>'
 
 
+LASTMOD = {}   # page path -> date of its last real change (YYYY-MM-DD), filled in while the pages are written
+
+
+def iso_date(value):
+    """A date as YYYY-MM-DD from a date, an ISO string or text such as "4th Dec 2026"; None when it cannot be read."""
+    if not value:
+        return None
+    if hasattr(value, "isoformat"):
+        return value.isoformat()[:10]
+    text = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", str(value).strip())
+    for pattern, chunk in (("%Y-%m-%d", text[:10]), ("%d %b %Y", text), ("%d %B %Y", text)):
+        try:
+            return datetime.strptime(chunk, pattern).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
 def sitemap_xml(paths, page_images=None):
-    """page_images maps a page path to the image files on it, listed as image sitemap entries."""
+    """page_images maps a page path to the image files on it, listed as image sitemap entries.
+    Pages with a known change date in LASTMOD get a <lastmod>; the others have none (a made-up date would be ignored)."""
     page_images = page_images or {}
     rows = ""
     for path in paths:
@@ -2158,7 +2187,9 @@ def sitemap_xml(paths, page_images=None):
             f"<image:image><image:loc>{SITE_URL}/images/{esc(name)}</image:loc></image:image>"
             for name in page_images.get(path, [])
         )
-        rows += f"  <url><loc>{SITE_URL}/{path}</loc>{pics}</url>\n"
+        # Dates before 2026 are the old site's dates on migrated lessons, not changes to these pages, so they are left out.
+        stamp = f"<lastmod>{LASTMOD[path]}</lastmod>" if LASTMOD.get(path, "") >= "2026-01-01" else ""
+        rows += f"  <url><loc>{SITE_URL}/{path}</loc>{stamp}{pics}</url>\n"
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -3432,6 +3463,8 @@ def main():
                         else lesson_json_ld(lesson, meta_description(lesson["summary"])) + lesson_activity_script(lesson)),
         ))
         paths.append(f"lessons/{lesson['id']}.html")
+        if iso_date(lesson.get("updated")):
+            LASTMOD[f"lessons/{lesson['id']}.html"] = iso_date(lesson.get("updated"))
         page_count += 1
     if any(lesson.get("status") == "published" or preview for lesson in lessons if lesson["migrated"]) \
             and (LESSON_DIR / "images").exists():
@@ -3454,6 +3487,8 @@ def main():
                 extra_head=news_json_ld(item, key), og_type="article",
             ))
             paths.append(page)
+            if iso_date(item["id"]):
+                LASTMOD[page] = iso_date(item["id"])
             page_images[page] = re.findall(r'images/(' + key + r'/[A-Za-z0-9_.-]+\.(?:svg|png|jpg|webp))', item["body"])
             page_count += 1
 
@@ -3477,6 +3512,8 @@ def main():
                 nav_active="blog", content=blog_post_content(post), path=page, extra_head=blog_json_ld(post), share=True,
                 image=f"{SITE_URL}/{post['image']}", og_type="article", image_size=("1200", "900")))
             paths.append(page)
+            if iso_date(post.get("updated") or post.get("published")):
+                LASTMOD[page] = iso_date(post.get("updated") or post.get("published"))
             page_images[page] = re.findall(r'images/(blog/[A-Za-z0-9_.-]+\.(?:webp|png|jpg))', post["body"])
             page_count += 1
 
