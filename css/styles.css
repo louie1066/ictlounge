@@ -5136,6 +5136,25 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .np-picked h3 { margin: 16px 0 8px; font-size: 1.05rem; }
 .np-picked ol { margin: 0 0 12px; padding-left: 1.4em; }
 .np-picked .np-none { list-style: none; margin-left: -1.4em; color: var(--text-muted); }
+
+/* Wheel: the box holds the wheel, the pointer, the result and the buttons. Full screen fills the screen with it. */
+.np-wheel-box { display: grid; gap: 12px; justify-items: center; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }
+.np-wheel-box:fullscreen, .np-wheel-box:-webkit-full-screen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 24px; background: var(--bg); overflow: auto; border: 0; border-radius: 0;
+}
+.np-wheel-top { width: 100%; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.np-sound { display: inline-flex; gap: 8px; align-items: center; }
+.np-sound label { font-weight: 600; }
+.np-sound select { min-height: 44px; width: auto; }
+.np-wheel-stage { position: relative; display: flex; justify-content: center; max-width: 100%; }
+.np-canvas { display: block; max-width: 100%; height: auto; border-radius: 50%; }
+.np-pointer {
+  position: absolute; top: -4px; left: 50%; transform: translateX(-50%); z-index: 2;
+  width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+  border-top: 30px solid #1B2A3A; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+.np-wheel-box:fullscreen .np-stage { max-width: 90vw; }
 @media (min-width: 768px) {
   .np-row { grid-template-columns: 1fr auto; }
 }
