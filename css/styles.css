@@ -4560,12 +4560,12 @@ html.js .carousel-btn { display: flex; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
 .pdf-anim .tray { fill: none; stroke: var(--title); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .pdf-anim .m-out rect { fill: var(--panel-green-bg); stroke: #16a34a; }
-.pdf-anim .pg-drop { transform: translateY(40px); animation: pdf-drop 1.4s ease-in infinite; }
-.pdf-anim .m-in { animation: pdf-merge-in 2.2s ease-in-out infinite; }
-.pdf-anim .m-in:nth-of-type(2) { animation-delay: 0.1s; }
-.pdf-anim .m-in:nth-of-type(3) { animation-delay: 0.2s; }
-.pdf-anim .m-out { animation: pdf-merge-out 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.pdf-anim .s-out { transform: translate(110px, var(--dy)); animation: pdf-split-out 2.2s ease-in-out infinite; }
+.pdf-anim .pg-drop { transform: translateY(40px); animation: pdf-drop 2.1s ease-in infinite; }
+.pdf-anim .m-in { animation: pdf-merge-in 3.3s ease-in-out infinite; }
+.pdf-anim .m-in:nth-of-type(2) { animation-delay: 0.15s; }
+.pdf-anim .m-in:nth-of-type(3) { animation-delay: 0.3s; }
+.pdf-anim .m-out { animation: pdf-merge-out 3.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pdf-anim .s-out { transform: translate(110px, var(--dy)); animation: pdf-split-out 3.3s ease-in-out infinite; }
 .pdf-bar { height: 10px; border-radius: 5px; background: var(--border); overflow: hidden; }
 .pdf-bar > span { display: block; width: 0; height: 100%; background: #22c55e; transition: width 0.3s ease; }
 .pdf-progress-text { margin: 8px 0 0; font-size: 0.9rem; color: var(--text-muted); overflow-wrap: anywhere; }
