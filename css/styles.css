@@ -4663,7 +4663,7 @@ html.js .carousel-btn { display: flex; }
   .pe-stage { padding: 6px; }
 }
 
-/* ---------- Rotate and Delete PDF Pages (tools/rotate-delete-pdf.html, js/pdf-pages.js) ---------- */
+/* ---------- Organise PDF Pages (tools/organise-pdf.html, js/pdf-pages.js) ---------- */
 /* A grid of page cards. Each thumbnail sits in a square box the size of the longest side, so a page turned 90 degrees still fits. */
 .pp[hidden] { display: none; }
 .pp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
@@ -4684,3 +4684,43 @@ html.js .carousel-btn { display: flex; }
 .pp-turn { min-width: 40px; font-size: 1.1rem; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) { .pp-wrap { transition: none; } }
 @media (max-width: 599.98px) { .lesson .lesson-card ul.pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .pp-card { padding: 8px 4px; } }
+/* Reorder: pairs of buttons (move, turn) side by side; "was N" after a moved page's number; the card being dragged is lifted. */
+.pp-pair { display: flex; gap: 4px; }
+.pp-was { font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+.pp-card.is-dragging { opacity: 0.75; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.pp-thumb { cursor: grab; touch-action: pan-y; }
+.pp-card.is-dragging .pp-thumb { cursor: grabbing; }
+.pp-actions { gap: 6px 10px; }
+
+/* ---------- Tools menu: groups with icons ---------- */
+.tool-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Header panel. Without JavaScript the panel and its groups vanish (display: contents) so every link sits in the row as a plain chip;
+   the headings and the one-line blurbs are hidden there. With JavaScript, from tablet width up, the groups become columns. */
+.nav-tool-group { display: contents; }
+.nav-tool-heading, .nav-tool-blurb { display: none; }
+.nav-tool { display: flex; align-items: center; gap: 10px; }
+.nav-tool .tool-ico { display: none; }
+.nav-tool-text { display: flex; flex-direction: column; gap: 1px; }
+@media (min-width: 768px) {
+  html.js .nav-group-panel--tools { grid-template-columns: repeat(2, minmax(0, 1fr)); left: auto; right: 0; width: min(600px, calc(100vw - 32px)); gap: 8px 14px; }
+  html.js .nav-tool-group { display: grid; align-content: start; gap: 8px; }
+  html.js .nav-tool-heading { display: block; margin: 0 0 2px; padding: 0 2px 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-on-chrome, #e2e8f0); border-bottom: 2px solid var(--border); }
+  html.js .nav-tool { padding: 10px 12px; }
+  html.js .nav-tool .tool-ico { display: block; width: 28px; height: 28px; }
+  html.js .nav-tool-name { font-weight: 700; }
+  html.js .nav-tool-blurb { display: block; font-size: 0.82rem; color: var(--text-muted); white-space: normal; }
+  html.js .nav-tool:hover .nav-tool-blurb, html.js .nav-tool:focus-visible .nav-tool-blurb { color: inherit; }
+  html.js .nav-group-panel--tools > .nav-chip:last-child { grid-column: 1 / -1; text-align: center; font-weight: 700; }
+}
+/* Phone menu: a small heading above each group of tools. */
+.drawer-heading { margin: 0; padding: 12px var(--gutter) 4px calc(var(--gutter) + 16px); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted); }
+/* Tools landing page: an icon beside each tool in its group's card. */
+.tool-entry { display: flex; align-items: flex-start; gap: 14px; }
+.tool-ico--big { width: 40px; height: 40px; margin-top: 2px; padding: 8px; box-sizing: border-box; color: var(--title); border: 2px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tool-entry-text { flex: 1 1 auto; min-width: 0; }
+.news-list .tool-entry h3 { margin: 0 0 4px; padding: 0; border: 0; font-size: 1.15em; }
+.news-list .tool-entry h3 a { color: var(--link); }
+.news-list .tool-entry p { margin: 0; }
+.tool-group .tool-entry:last-child { margin-bottom: 0; }
