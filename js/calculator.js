@@ -1,10 +1,35 @@
-/* Calculator card (id="calculator") on the Binary and Denary and Hexadecimal lessons.
+/* Floating calculator (id="calculator") on CS lessons flagged "calculator" in lessons.json.
+   The "Calculator" button fixed at the bottom-right (.calc-fab) opens and closes the panel; the x in the panel
+   closes it, and links to #calculator (in the activities) open it. The panel is not modal: the page still works.
    A plain four-function calculator: + - x / with decimals, clear and backspace. Buttons work by mouse or touch,
    and the keyboard works when the focus is inside the card (digits, + - * /, Enter or =, Backspace, Escape). */
 (function () {
   "use strict";
   var card = document.getElementById("calculator");
   if (!card) return;
+  var fab = document.querySelector(".calc-fab");
+  var closeBtn = card.querySelector(".calc-close");
+
+  // Open or close the panel. On opening, focus moves to the panel so keyboard users can type sums straight away;
+  // on closing, it goes back to the button.
+  function setOpen(open, focus) {
+    card.hidden = !open;
+    if (fab) {
+      fab.setAttribute("aria-expanded", open ? "true" : "false");
+      fab.classList.toggle("is-open", open);
+    }
+    if (focus && open) card.querySelector(".calc-key").focus({ preventScroll: true });
+    if (focus && !open && fab) fab.focus({ preventScroll: true });
+  }
+  if (fab) fab.addEventListener("click", function () { setOpen(card.hidden, true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, true); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#calculator"]');
+    if (!a) return;
+    e.preventDefault();
+    setOpen(true, true);
+  });
+
   var out = card.querySelector(".calc-display");
   var hist = card.querySelector(".calc-history");
   var cur = "0", acc = null, op = null, fresh = false, error = false;

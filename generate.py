@@ -2208,15 +2208,17 @@ def lesson_activity_script(lesson):
     # v: tables marked lesson-table--bits (binary place values) load js/bits.js, which makes the bits clickable.
     if "lesson-table--bits" in text:
         scripts += '<script src="../js/bits.js" defer></script>'
-    # Lessons flagged "calculator" in lessons.json get the calculator card in the right-hand column (see calculator_card).
+    # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
     return scripts
 
 
 def calculator_card():
-    """The calculator card under "In this unit" (lessons flagged "calculator" in lessons.json). A plain four-function
-    calculator driven by js/calculator.js. The activities link to it with #calculator."""
+    """The floating calculator (lessons flagged "calculator" in lessons.json): a "Calculator" button fixed at the
+    bottom-right of the screen opens a panel with a plain four-function calculator and working notes, driven by
+    js/calculator.js. It floats so it stays on screen however long the "In this unit" list is. The activities'
+    links to #calculator open the panel."""
     keys = [("clear", "C", "calc-fn"), ("back", "\u232b", "calc-fn"), ("/", "\u00f7", "calc-op"), ("*", "\u00d7", "calc-op"),
             ("7", "7", ""), ("8", "8", ""), ("9", "9", ""), ("-", "\u2212", "calc-op"),
             ("4", "4", ""), ("5", "5", ""), ("6", "6", ""), ("+", "+", "calc-op"),
@@ -2227,9 +2229,17 @@ def calculator_card():
     buttons = "".join(
         f'<button type="button" class="calc-key {cls}" data-key="{k}" aria-label="{names.get(k, k)}">{label}</button>'
         for k, label, cls in keys)
+    icon = ('<svg class="calc-fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+            '<rect x="4" y="2" width="16" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>'
+            '<rect x="7" y="5" width="10" height="4" rx="1" fill="currentColor"/>'
+            '<g fill="currentColor"><circle cx="8.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="15.5" cy="13" r="1.2"/>'
+            '<circle cx="8.5" cy="17.5" r="1.2"/><circle cx="12" cy="17.5" r="1.2"/><circle cx="15.5" cy="17.5" r="1.2"/></g></svg>')
     return (
-        '<div class="unit-box calculator-card" id="calculator" role="group" aria-labelledby="calculator-title">\n'
-        '<h2 class="unit-box-title" id="calculator-title">Calculator</h2>\n'
+        f'<button type="button" class="calc-fab" aria-controls="calculator" aria-expanded="false">{icon}'
+        '<span class="calc-fab-label">Calculator</span></button>\n'
+        '<div class="unit-box calculator-card calc-panel" id="calculator" role="group" aria-labelledby="calculator-title" hidden>\n'
+        '<div class="calc-panel-head"><h2 class="unit-box-title" id="calculator-title">Calculator</h2>'
+        '<button type="button" class="calc-close" aria-label="Close the calculator">\u00d7</button></div>\n'
         '<div class="calculator-body">\n'
         '<div class="calc-screen"><p class="calc-history">&nbsp;</p><p class="calc-display" role="status" aria-live="polite">0</p></div>\n'
         f'<div class="calc-keys">{buttons}</div>\n'
@@ -2334,17 +2344,15 @@ def lesson_content(lesson, lessons, preview=False):
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
-        # A lesson with a calculator keeps the unit box and the calculator together in one sticky block, so the calculator
-        # does not slide under the unit box on desktop.
-        f'{"<div class=\"side-sticky\">" if lesson.get("calculator") else ""}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
-        f'{calculator_card() + "</div>" if lesson.get("calculator") else ""}'
         '</aside>\n'
         '</div>\n'
+        # The calculator floats (fixed position), so it sits outside the side column.
+        f'{calculator_card() if lesson.get("calculator") else ""}'
         # Bottom copy of the breadcrumb, just above the page footer (same as guide pages).
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
