@@ -682,6 +682,9 @@ def drawer_group(root, key, nav_active):
 # fetch the new file instead of reusing an old cached copy (a stale theme.js or styles.css was
 # showing the old header on some phones).
 ASSET_LINK = re.compile(r'((?:href|src)="\{\{root\}\}(?:css|js)/[A-Za-z0-9_.-]+\.(?:css|js))"')
+# Scripts a page adds in its own <head> (quiz, calculator, bit tables, PDF tools): they get the same "?v=" fingerprint, so a
+# visitor's browser fetches the new file after a change instead of running a cached old copy.
+PAGE_SCRIPT = re.compile(r'(src="(?:\.\./)*js/[A-Za-z0-9_./-]+\.js)"')
 
 
 @lru_cache(maxsize=None)
@@ -883,6 +886,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
+    head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     replacements = {
         "{{root}}": root,
         "{{search_v}}": search_version(),
