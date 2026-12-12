@@ -4568,6 +4568,7 @@ html.js .carousel-btn { display: flex; }
 .pdf-progress[data-kind="load"] .pdf-anim--load,
 .pdf-progress[data-kind="merge"] .pdf-anim--merge,
 .pdf-progress[data-kind="img"] .pdf-anim--img,
+.pdf-progress[data-kind="toimg"] .pdf-anim--toimg,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }

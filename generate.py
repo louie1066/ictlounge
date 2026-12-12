@@ -2988,6 +2988,7 @@ TOOL_ICONS = {
     "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     "page-numbers": "M5 3h14v18H5zM10 17h4",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
+    "pdf-to-images": "M3 3h8v11H3zM5.5 7h3M5.5 10h3M13 10h8v11h-8zM13 18l3-3 2 2 1-1 2 2M12 6h5M15 4l2 2-2 2",
 }
 
 

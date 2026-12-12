@@ -58,5 +58,16 @@
     "scripts": [
       "pdf-images.js"
     ]
+  },
+  {
+    "id": "pdf-to-images",
+    "title": "PDF to Images",
+    "group": "Convert",
+    "blurb": "Save PDF pages as JPG or PNG",
+    "summary": "Turn the pages of a PDF into JPG or PNG pictures, one picture for each page. It runs in your browser, so your file is never uploaded.",
+    "description": "Convert PDF pages to JPG or PNG images for free. Choose the picture type, the sharpness and the pages, and download the pictures. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-images-out.js"
+    ]
   }
 ]
