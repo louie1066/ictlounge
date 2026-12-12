@@ -552,6 +552,7 @@
     }
     box.hidden = false;
     // The shared helpers are passed on, so a tool in its own file can use the same progress panel and file reading.
-    start(box, { makeProgress: makeProgress, readBytes: readBytes, isPdf: isPdf, formatSize: formatSize, plural: plural, wait: wait });
+    start(box, { makeProgress: makeProgress, readBytes: readBytes, isPdf: isPdf, formatSize: formatSize, plural: plural, wait: wait,
+                 makeZip: makeZip, parseRanges: parseRanges });
   });
 })();
