@@ -263,7 +263,7 @@
       update();
     });
     reset.addEventListener("click", function () {
-      input.value = "156";
+      input.value = "";
       from.value = "10";
       extra.value = "";
       update();
