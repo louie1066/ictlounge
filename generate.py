@@ -632,20 +632,35 @@ def desktop_topic_url(root, key, topic):
     return root + target if target else topic_url(root, key, topic)
 
 
-def nav_group(root, key, nav_active):
-    """One course in the tablet and larger header: a button that opens a panel of its sections and topics.
-
-    Without JavaScript the button is hidden and the links sit in the row, so every topic stays reachable."""
+def course_chips(root, key, nav_active):
+    """The links for one course in the header panel: "All <course>", then its sections (as labels) and topics."""
     name = CATEGORIES[key][0]
-    current = " is-current" if nav_active == key else ""
-    panel = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
+    chips = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
     for heading, topics in MENU.get(key, []):
-        panel.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
-        panel += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
+        chips.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
+        chips += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
+    return chips
+
+
+def courses_nav_group(root, nav_active):
+    """The Courses entry in the tablet and larger header: one button that opens a panel with a tab for each course
+    (KS3, IGCSE ICT, IGCSE Computer Science). The tab for the course being read starts selected.
+
+    Without JavaScript the tab buttons are hidden and every course's links sit in the row, so every topic stays reachable."""
+    current = " is-current" if nav_active in CATEGORIES else ""
+    selected = nav_active if nav_active in CATEGORIES else next(iter(CATEGORIES))
+    courses = []
+    for key in CATEGORIES:
+        active = key == selected
+        courses.append(
+            f'<div class="nav-course{" is-active" if active else ""}">'
+            f'<button class="nav-chip nav-course-tab" type="button" aria-expanded="{"true" if active else "false"}" '
+            f'aria-controls="nav-course-{key}">{esc(CATEGORIES[key][0])}</button>'
+            f'<div class="nav-course-list" id="nav-course-{key}">{"".join(course_chips(root, key, nav_active))}</div></div>')
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
-            f'aria-controls="nav-group-{key}"><span>{esc(name)}</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel" id="nav-group-{key}">{"".join(panel)}</div></div>')
+            f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--courses" id="nav-group-courses">{"".join(courses)}</div></div>')
 
 
 def drawer_group(root, key, nav_active):
@@ -859,7 +874,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
             head += f'\n  <meta name="twitter:image" content="{esc(image)}">'
         head += "\n  "
     nav = [nav_chip(f"{root}index.html", "Home", nav_active == "home")]
-    nav += [nav_group(root, key, nav_active) for key in CATEGORIES]
+    nav += [courses_nav_group(root, nav_active)]
     nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]

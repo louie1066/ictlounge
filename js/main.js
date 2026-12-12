@@ -191,6 +191,17 @@
         setGroup(button, willOpen);
       });
     });
+    // Courses panel: a tab for each course; selecting one shows that course's topics (CSS shows .is-active).
+    var courseTabs = Array.prototype.slice.call(document.querySelectorAll(".nav-course-tab"));
+    courseTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        courseTabs.forEach(function (other) {
+          var on = other === tab;
+          other.setAttribute("aria-expanded", on ? "true" : "false");
+          other.parentNode.classList.toggle("is-active", on);
+        });
+      });
+    });
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".nav-group")) closeGroups(null);
     });
