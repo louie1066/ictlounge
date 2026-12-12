@@ -4367,8 +4367,9 @@ html.js .carousel-btn { display: flex; }
 .activity .quiz-button[hidden] { display: none; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
-.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 0 4px;
-  cursor: pointer; list-style: none; }
+.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
+  background: var(--panel-blue-bg); border: 1px solid var(--panel-blue-border); border-left: 6px solid var(--panel-blue-border);
+  border-radius: 8px; cursor: pointer; list-style: none; }
 .activity-summary::-webkit-details-marker { display: none; }
 .activity-summary .activity-title { margin: 0; }
 .activity-count { color: var(--text-muted); font-size: 0.9rem; }
