@@ -2645,6 +2645,10 @@ ol li::marker { color: #EF5D15; }
 .drawer-course .drawer-sub { padding-left: calc(var(--gutter) + 34px); }
 .drawer-course .drawer-topic { padding-left: calc(var(--gutter) + 50px); }
 .drawer-course > .drawer-section-summary { padding-left: calc(var(--gutter) + 18px); }
+/* Phone menu: the PDF tool groups sit inside "PDF Tools". Each group name is indented like a course section (34px),
+   and its tool links one step further (50px). Placed after the rules above so it wins. */
+.drawer-tools-group .drawer-sub { padding-left: calc(var(--gutter) + 50px); }
+.drawer-tools-group > .drawer-section-summary { padding-left: calc(var(--gutter) + 34px); }
 
 /* ---------- v161: numbered sections, end of topic bar, unit cards ---------- */
 :root { --info-heading: #7dd3fc; }                 /* information headings, dark mode (10.7:1 on the dark background) */
