@@ -13,11 +13,11 @@
 <p><em>Hexadecimal is a number system that uses sixteen digits. It is also called base 16.</em></p>
 </aside>
 <p>Denary only gives us ten digits, 0 to 9. Hexadecimal needs six more, so it uses the letters <strong>A to F</strong> for the values 10 to 15. This means every value from 0 to 15 can be written with just <strong>one symbol</strong>.</p>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Denary</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><td><strong>Hex</strong></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Denary</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr></thead><tbody><tr><td><strong>Hex</strong></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr></tbody></table></div>
 <aside class="callout callout-blue"><p>A hex number does not always have letters in it. Hex 25, 90 and 1007 are all hexadecimal numbers. If you are not sure which system a number is in, check the question.</p></aside>
 <h3 class="section-divider">Place values in hexadecimal</h3>
 <p>Hex works like denary and binary: a digit’s value depends on its column. Start with the units column (1) on the right. Each column to the left is worth <strong>16 times</strong> more than the one before it.</p>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>4096</th><th>256</th><th>16</th><th>1</th></tr></thead><tbody><tr><td>16 × 256</td><td>16 × 16</td><td>16 × 1</td><td>units</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>4096</th><th>256</th><th>16</th><th>1</th></tr></thead><tbody><tr><td>16 × 256</td><td>16 × 16</td><td>16 × 1</td><td>units</td></tr></tbody></table></div>
 <p><strong>For example:</strong> the hex number 3E has a 3 in the 16s column and an E in the units column. E stands for 14, so its value is (3 × 16) + 14 = 48 + 14 = 62.</p>
 <aside class="callout callout-blue"><p>Each place value is a power of 16: 16<sup>0</sup> = 1, 16<sup>1</sup> = 16, 16<sup>2</sup> = 256 and 16<sup>3</sup> = 4096. In your exam you will need up to four hex digits.</p></aside>
 <h3 class="section-divider">Why is hexadecimal useful?</h3>
@@ -56,7 +56,7 @@
 <aside class="callout callout-yellow">
 <p><em>A nibble is a group of 4 bits. It is half a byte. One hex digit stands for one nibble.</em></p>
 </aside>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Denary</th><th>Binary</th><th>Hex</th><th>Denary</th><th>Binary</th><th>Hex</th></tr></thead><tbody>
+<div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Denary</th><th>Binary</th><th>Hex</th><th>Denary</th><th>Binary</th><th>Hex</th></tr></thead><tbody>
 <tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr>
 <tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr>
 <tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr>
@@ -103,7 +103,7 @@
 <h3 class="section-divider">Converting hexadecimal into binary</h3>
 <p>This is the same process in reverse. Change each hex digit into its 4-bit binary number, then put the groups together.</p>
 <p><strong>For example:</strong> convert the hex number 2C4A into binary.</p>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Hex digit</th><th>2</th><th>C</th><th>4</th><th>A</th></tr></thead><tbody><tr><td><strong>4 bits</strong></td><td>0010</td><td>1100</td><td>0100</td><td>1010</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Hex digit</th><th>2</th><th>C</th><th>4</th><th>A</th></tr></thead><tbody><tr><td><strong>4 bits</strong></td><td>0010</td><td>1100</td><td>0100</td><td>1010</td></tr></tbody></table></div>
 <p>So 2C4A in hex is 0010 1100 0100 1010 in binary. Four hex digits always give 16 bits.</p>
 <aside class="callout callout-blue"><p>Write all 4 bits for every digit, even when they start with 0. Hex 7 is 0111, not 111. If you leave out a 0 in the middle of a number, every bit after it moves to the wrong column.</p></aside>
 <!-- activity:a3 -->
