@@ -5479,3 +5479,416 @@ html.js .share { display: block; }
 .lg-results .tt-table tr.lg-now td { outline: 2px solid #f59e0b; outline-offset: -2px; }
 .lg-results .tt-table tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
 @media print { .lg-palette, .lg-row .quiz-button { display: none; } }
+
+/* ---------- Header menu redesign (13 Dec 2026) ----------
+   Tablet and up only (768px+). Phones keep the slide-in menu. This block comes last so it overrides the older chip and panel
+   rules above; those stay as the fallback for visitors without JavaScript. No JavaScript changes: main.js still opens and closes
+   the panels (.is-open) and switches the course tabs (.is-active).
+   Top bar: borderless tabs on the header colour, with a brand-colour underline on hover, when open and for the current page.
+   Panels: a rounded card with a brand-colour top edge, soft shadow and a dimmed page behind it.
+   Courses: a rail of course tabs on the left, the course's sections as columns on the right.
+   Tools: the full page width, tool groups flowing into columns, each tool with a coloured icon tile and a one-line blurb.
+   Blog: a short list. */
+.nav-section,
+.nav-tool-cols { display: contents; }
+
+:root {
+  --menu-bg: #101c2d;
+  --menu-rail: #0b1524;
+  --menu-text: #e2e8f0;
+  --menu-muted: #9aa8bb;
+  --menu-hover: rgba(148, 163, 184, 0.14);
+  --menu-line: rgba(148, 163, 184, 0.22);
+  --menu-accent: #5eead4;
+  --menu-scrim: rgba(5, 10, 22, 0.55);
+  --menu-shadow: 0 28px 70px rgba(2, 8, 20, 0.55), 0 8px 20px rgba(2, 8, 20, 0.35);
+  --brand-stripe: linear-gradient(90deg, #f87171, #fb923c, #fbbf24, #4ade80, #22d3ee); /* the colours under the logo */
+}
+:root[data-theme="light"] {
+  --menu-bg: #ffffff;
+  --menu-rail: #eef2f6;
+  --menu-text: #1f2a37;
+  --menu-muted: #56616e;
+  --menu-hover: #e9eff5;
+  --menu-line: #d6dce4;
+  --menu-accent: #1d5f8a;
+  --menu-scrim: rgba(22, 34, 54, 0.4);
+  --menu-shadow: 0 24px 60px rgba(30, 50, 80, 0.3), 0 6px 16px rgba(30, 50, 80, 0.18);
+}
+
+@keyframes navPanelIn {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes navFade {
+  from { opacity: 0; translate: 6px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (min-width: 768px) {
+  /* Group colours: five colours from the logo, used for the dots and icon tiles. Deeper versions in light mode for contrast. */
+  .nav-section, .nav-tool-group, .nav-course { --grp: var(--g-d, #5eead4); }
+  :root[data-theme="light"] .nav-section,
+  :root[data-theme="light"] .nav-tool-group,
+  :root[data-theme="light"] .nav-course { --grp: var(--g-l, #1d5f8a); }
+  div.nav-section:nth-of-type(5n+1), div.nav-tool-group:nth-of-type(5n+1) { --g-d: #fb7185; --g-l: #be123c; }
+  div.nav-section:nth-of-type(5n+2), div.nav-tool-group:nth-of-type(5n+2) { --g-d: #fb923c; --g-l: #c2410c; }
+  div.nav-section:nth-of-type(5n+3), div.nav-tool-group:nth-of-type(5n+3) { --g-d: #fbbf24; --g-l: #a16207; }
+  div.nav-section:nth-of-type(5n+4), div.nav-tool-group:nth-of-type(5n+4) { --g-d: #4ade80; --g-l: #15803d; }
+  div.nav-section:nth-of-type(5n+5), div.nav-tool-group:nth-of-type(5n+5) { --g-d: #22d3ee; --g-l: #0e7490; }
+  .nav-course:nth-of-type(1) { --g-d: #4ade80; --g-l: #15803d; }
+  .nav-course:nth-of-type(2) { --g-d: #fb923c; --g-l: #c2410c; }
+  .nav-course:nth-of-type(3) { --g-d: #22d3ee; --g-l: #0e7490; }
+
+  /* ----- Top bar ----- */
+  .nav-row {
+    gap: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .nav-row > .nav-chip,
+  .nav-row > .nav-group > .nav-group-btn {
+    position: relative;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--chrome-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .nav-row > .nav-chip::after,
+  .nav-row > .nav-group > .nav-group-btn::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 3px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--brand-stripe);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-row > .nav-chip:hover,
+  .nav-row > .nav-chip:focus-visible,
+  .nav-row > .nav-group > .nav-group-btn:hover,
+  .nav-row > .nav-group > .nav-group-btn:focus-visible,
+  .nav-row > .nav-group > .nav-group-btn[aria-expanded="true"] {
+    border: 0;
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+  }
+  .nav-row > .nav-chip:hover::after,
+  .nav-row > .nav-chip:focus-visible::after,
+  .nav-row > .nav-chip[aria-current="page"]::after,
+  .nav-row > .nav-group > .nav-group-btn:hover::after,
+  .nav-row > .nav-group > .nav-group-btn:focus-visible::after,
+  .nav-row > .nav-group > .nav-group-btn[aria-expanded="true"]::after,
+  .nav-row > .nav-group > .nav-group-btn.is-current::after {
+    transform: scaleX(1);
+  }
+  .nav-row > .nav-chip[aria-current="page"],
+  html.js .nav-row > .nav-group > .nav-group-btn.is-current {
+    border: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .nav-row > .nav-chip:focus-visible,
+  .nav-row > .nav-group > .nav-group-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+  html.js .nav-group-btn svg {
+    opacity: 0.75;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  html.js .nav-group-btn:hover svg,
+  html.js .nav-group-btn[aria-expanded="true"] svg { opacity: 1; }
+
+  /* The page behind an open panel is dimmed. The cover sits inside the header's own layer, under the two header rows. */
+  .site-header::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--menu-scrim);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  html.js .site-header:has(.nav-group-panel.is-open)::after { opacity: 1; }
+
+  /* ----- Panels (shared) ----- */
+  html.js .nav-group-panel {
+    top: calc(100% + 11px);
+    min-width: 250px;
+    padding: 10px;
+    border: 1px solid var(--menu-line);
+    border-radius: 16px;
+    background:
+      var(--brand-stripe) top / 100% 3px no-repeat border-box,
+      var(--menu-bg);
+    color: var(--menu-text);
+    box-shadow: var(--menu-shadow);
+    max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 28px);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--menu-line) transparent;
+    transform-origin: top left;
+  }
+  html.js .nav-group-panel.is-open { animation: navPanelIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  html.js .nav-group-panel .nav-chip {
+    position: relative;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--menu-text);
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    white-space: normal;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  html.js .nav-group-panel .nav-chip:hover,
+  html.js .nav-group-panel .nav-chip:focus-visible {
+    border: 0;
+    background: var(--menu-hover);
+    color: var(--menu-accent);
+  }
+  html.js .nav-group-panel .nav-chip:focus-visible { outline: 2px solid var(--menu-accent); outline-offset: -2px; }
+  html.js .nav-group-panel .nav-chip[aria-current="page"] { border: 0; color: var(--menu-accent); font-weight: 700; }
+
+  /* A small arrow that slides in on hover (course links and the Blog list). */
+  html.js .nav-section > .nav-chip,
+  html.js .nav-course-list > .nav-chip,
+  html.js .nav-group-panel--list > .nav-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  html.js .nav-section > .nav-chip::after,
+  html.js .nav-course-list > .nav-chip::after,
+  html.js .nav-group-panel--list > .nav-chip::after,
+  html.js .nav-course-tab::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-4px) rotate(45deg);
+    opacity: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  html.js .nav-section > .nav-chip:hover::after,
+  html.js .nav-section > .nav-chip:focus-visible::after,
+  html.js .nav-course-list > .nav-chip:hover::after,
+  html.js .nav-course-list > .nav-chip:focus-visible::after,
+  html.js .nav-group-panel--list > .nav-chip:hover::after,
+  html.js .nav-group-panel--list > .nav-chip:focus-visible::after,
+  html.js .nav-course-tab[aria-expanded="true"]::after {
+    transform: translateX(0) rotate(45deg);
+    opacity: 0.85;
+  }
+
+  /* Section and group headings: a coloured dot, small capitals and a thin line. */
+  html.js .nav-panel-label,
+  html.js .nav-tool-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    padding: 2px 12px 9px;
+    border-bottom: 1px solid var(--menu-line);
+    color: var(--menu-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    opacity: 1;
+  }
+  html.js .nav-panel-label::before,
+  html.js .nav-tool-heading::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--grp);
+  }
+
+  /* ----- Courses ----- */
+  html.js .nav-group-panel--courses {
+    width: min(900px, calc(100vw - 32px));
+    max-width: none;
+    padding: 0;
+    background:
+      var(--brand-stripe) top / 100% 3px no-repeat border-box,
+      linear-gradient(90deg, var(--menu-rail) 0 14rem, var(--menu-bg) 14rem);
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  html.js .nav-course:first-child > .nav-course-tab { margin-top: 16px; }
+  html.js .nav-course-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 10px;
+    padding: 12px;
+    color: var(--menu-text);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  html.js .nav-course-tab::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--grp);
+  }
+  html.js .nav-course-tab::after { margin-left: auto; }
+  html.js .nav-group-panel .nav-course-tab[aria-expanded="true"] {
+    background: var(--menu-bg);
+    color: var(--menu-accent);
+    box-shadow: 0 0 0 1px var(--menu-line), 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  html.js .nav-course-list {
+    align-content: start;
+    align-items: start;
+    gap: 4px 20px;
+    padding: 16px 20px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Three columns for a course with three or more sections (KS3: Year 7, 8 and 9). */
+  html.js .nav-course-list:has(> .nav-section:nth-of-type(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.js .nav-course.is-active > .nav-course-list { animation: navFade 0.24s ease both; }
+  html.js .nav-section { display: grid; align-content: start; gap: 2px; }
+  /* "All <course>": a wide banner above the sections, tinted with the course colour. */
+  html.js .nav-course-list > .nav-chip:first-child {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+    padding: 13px 16px;
+    border: 1px solid color-mix(in srgb, var(--grp) 40%, transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--grp) 20%, transparent), color-mix(in srgb, var(--grp) 3%, transparent));
+    font-weight: 700;
+  }
+  html.js .nav-course-list > .nav-chip:first-child::after { opacity: 0.85; transform: translateX(0) rotate(45deg); }
+  html.js .nav-course-list > .nav-chip:first-child:hover { border: 1px solid var(--grp); }
+  html.js .nav-course-list > .nav-chip:first-child:hover::after { transform: translateX(4px) rotate(45deg); }
+
+  /* ----- Tools: full page width ----- */
+  html.js .nav-group--wide { position: static; }
+  html.js .nav-group-panel--tools {
+    top: calc(100% + 3px);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: none;
+    padding: 18px 20px 0;
+  }
+  html.js .nav-group-panel--tools.is-open { display: block; }
+  html.js .nav-tool-cols { display: block; columns: 13.25rem; column-gap: 20px; }
+  html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-tool-heading { margin-bottom: 6px; padding-left: 8px; }
+  html.js .nav-tool {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1px;
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+  html.js .nav-tool .tool-ico {
+    display: block;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--grp) 16%, transparent);
+    color: var(--grp);
+    stroke-width: 1.8;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  html.js .nav-tool:hover .tool-ico,
+  html.js .nav-tool:focus-visible .tool-ico {
+    background: var(--grp);
+    color: var(--menu-bg);
+    transform: scale(1.06);
+  }
+  html.js .nav-tool-name { color: var(--menu-text); font-size: 0.92rem; font-weight: 600; line-height: 1.25; }
+  html.js .nav-tool-blurb,
+  html.js .nav-tool:hover .nav-tool-blurb,
+  html.js .nav-tool:focus-visible .nav-tool-blurb { color: var(--menu-muted); font-size: 0.78rem; line-height: 1.3; }
+  html.js .nav-tool:hover .nav-tool-name,
+  html.js .nav-tool:focus-visible .nav-tool-name { color: var(--menu-accent); }
+  /* "All tools": a bar that stays at the bottom of the panel while the list scrolls. */
+  html.js .nav-group-panel--tools > .nav-chip:last-child {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 -20px;
+    padding: 12px 20px;
+    border-radius: 0 0 15px 15px;
+    border-top: 1px solid var(--menu-line);
+    background: var(--menu-rail);
+    font-weight: 700;
+    text-align: center;
+  }
+  html.js .nav-group-panel--tools > .nav-chip:last-child:hover { background: var(--menu-hover); }
+
+  /* ----- Blog: a short list ----- */
+  html.js .nav-group-panel--list {
+    grid-template-columns: 1fr;
+    width: max-content;
+    min-width: 260px;
+    max-width: min(360px, calc(100vw - 32px));
+    gap: 2px;
+    padding: 12px 10px 10px;
+  }
+  html.js .nav-group-panel--list > .nav-chip:first-child {
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--menu-hover);
+    font-weight: 700;
+  }
+  html.js .nav-group-panel--list > .nav-chip:first-child::after { opacity: 0.85; transform: translateX(0) rotate(45deg); }
+}
+
+/* Tablets in portrait (768px to 929px): keep the smaller top-bar chips so every item stays on one row. */
+@media (min-width: 768px) and (max-width: 929.98px) {
+  .nav-row { gap: 2px; }
+  .nav-row > .nav-chip,
+  .nav-row > .nav-group > .nav-group-btn { padding: 9px 9px; font-size: 0.88rem; }
+  .nav-row > .nav-chip::after,
+  .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
+  html.js .nav-group-panel--courses { grid-template-columns: 11.5rem minmax(0, 1fr); background:
+      var(--brand-stripe) top / 100% 3px no-repeat border-box,
+      linear-gradient(90deg, var(--menu-rail) 0 11.5rem, var(--menu-bg) 11.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .nav-group-panel.is-open,
+  html.js .nav-course.is-active > .nav-course-list { animation: none; }
+  .nav-row > .nav-chip,
+  .nav-row > .nav-chip::after,
+  .nav-row > .nav-group > .nav-group-btn,
+  .nav-row > .nav-group > .nav-group-btn::after,
+  html.js .nav-group-btn svg,
+  html.js .nav-group-panel .nav-chip,
+  html.js .nav-group-panel .nav-chip::after,
+  html.js .nav-tool .tool-ico,
+  .site-header::after { transition: none; }
+}

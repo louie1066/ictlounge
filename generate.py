@@ -637,8 +637,9 @@ def course_chips(root, key, nav_active):
     name = CATEGORIES[key][0]
     chips = [nav_chip(f"{root}{key}/index.html", f"All {name}", nav_active == key)]
     for heading, topics in MENU.get(key, []):
-        chips.append(f'<span class="nav-panel-label">{esc(heading)}</span>')
-        chips += [nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics]
+        # One column per section in the desktop panel (display: contents without JavaScript and on phones, so the links stay a plain list).
+        links = "".join(nav_chip(desktop_topic_url(root, key, topic), topic, False) for topic in topics)
+        chips.append(f'<div class="nav-section"><span class="nav-panel-label">{esc(heading)}</span>{links}</div>')
     return chips
 
 
@@ -2773,7 +2774,7 @@ def blog_nav_group(root, nav_active):
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel" id="nav-group-blog">{"".join(panel)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-blog">{"".join(panel)}</div></div>')
 
 
 def blog_drawer_group(root, nav_active):
@@ -3074,6 +3075,9 @@ TOOL_ICONS = {
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
     "logic-gate-simulator": "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3",
     "truth-table": "M3 4h18v16H3zM3 9h18M9 4v16M5 6.5h2M11 6.5h2M5 12.5h2M5 16.5h2M14 11v3M14 15.5v3M17 11v3M17 15.5v3",
+    "file-size-calculator": "M5 3h10l4 4v14H5zM15 3v4h4M8 17v-3M11.5 17v-6M15 17v-4",
+    "image-converter": "M3 4h12v10H3zM3 12l3.5-3.5L10 12l2-2 3 3M10 18h11M18 15l3 3-3 3",
+    "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 
 
@@ -3116,10 +3120,14 @@ def tools_nav_group(root, nav_active):
             f'<span class="nav-tool-blurb">{esc(tool.get("blurb", ""))}</span></span></a>' for tool in tools)
         columns.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(group)}</p>{links}</div>')
     columns.append(nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools"))
-    return (f'<div class="nav-group">'
+    # nav-group--wide: the panel spans the page column (it is positioned from the header row, not from its button).
+    # nav-tool-cols: the groups flow into columns inside the panel (display: contents without JavaScript and on phones).
+    all_tools = columns.pop()
+    return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">{"".join(columns)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">'
+            f'<div class="nav-tool-cols">{"".join(columns)}</div>{all_tools}</div></div>')
 
 
 def tools_drawer_group(root, nav_active):
