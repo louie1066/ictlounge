@@ -22,7 +22,9 @@
     "blurb": "Reorder, rotate and delete pages",
     "summary": "Put the pages in a new order, turn them the right way up and remove the ones you do not want. It runs in your browser, so your file is never uploaded.",
     "description": "Reorder, rotate and delete PDF pages for free. See every page, move it, turn it left or right, remove it, and download the result. Everything happens in your browser, so nothing is uploaded.",
-    "scripts": ["pdf-pages.js"]
+    "scripts": [
+      "pdf-pages.js"
+    ]
   },
   {
     "id": "edit-pdf",
@@ -31,6 +33,19 @@
     "blurb": "Fill in and sign a PDF",
     "summary": "Add text, pictures, drawings, a signature, highlights, shapes, ticks and crosses to a PDF, or cover parts of it with white-out. It runs in your browser, so your file is never uploaded.",
     "description": "Edit a PDF for free: add text, images, a signature, highlights, shapes, ticks and crosses, or white out parts of a page. Everything happens in your browser, so nothing is uploaded.",
-    "scripts": ["pdf-edit.js"]
+    "scripts": [
+      "pdf-edit.js"
+    ]
+  },
+  {
+    "id": "images-to-pdf",
+    "title": "Images to PDF",
+    "group": "Convert",
+    "blurb": "Turn pictures into one PDF",
+    "summary": "Turn JPG, PNG and other pictures into one PDF, one picture on each page, in the order you choose. It runs in your browser, so your pictures are never uploaded.",
+    "description": "Convert JPG, PNG and other images to a PDF for free. Put the pictures in order, turn them, choose the page size and margin, and download one PDF. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-images.js"
+    ]
   }
 ]
