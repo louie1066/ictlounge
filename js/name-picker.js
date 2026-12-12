@@ -12,8 +12,10 @@
 
   var STORE_KEY = "computelounge-name-picker-classes";
   var MAX_NAMES = 200;
-  var SPIN_MS = 6500;       // length of one spin
-  var SPIN_TURNS = 5;       // full turns added before the wheel stops
+  var SPIN_MS = 11000;      // length of one spin
+  var SPIN_TURNS = 18;      // full turns added before the wheel stops
+  var FLASH_STEPS = 20;     // colours the winning segment flashes through
+  var FLASH_MS = 70;        // time each flash colour is shown
   var BRIGHT = ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#FF7F11",
                 "#FF006E", "#3A86FF", "#06D6A0", "#FFBE0B", "#FB5607", "#8338EC"];
 
@@ -48,6 +50,7 @@
   var rotation = 0;    // how far the wheel has turned, in radians
   var wheelSize = 300; // width and height of the wheel, in CSS pixels
   var audioCtx = null;
+  var highlight = null; // { name, colour } for the winning segment while it flashes and after it has stopped
 
   /* ---------- 1. Random choice ---------- */
 
@@ -296,7 +299,8 @@
     var a = Math.PI * 2 / n;
     for (var i = 0; i < n; i++) {
       var start = rotation + i * a;
-      var colour = segmentColour(i, n);
+      var lit = !!highlight && segs[i] === highlight.name;
+      var colour = lit ? highlight.colour : segmentColour(i, n);
       ctx.beginPath();
       ctx.moveTo(c, c);
       ctx.arc(c, c, r, start, start + a);
@@ -306,16 +310,30 @@
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#FFFFFF";
       ctx.stroke();
-      // The text size follows the width of each segment at the rim.
-      var fs = Math.max(9, Math.min(20, Math.round(a * r * 0.42)));
+      // Text size follows the width of the segment at the rim. A name on the left half is turned round,
+      // so it reads the right way up (it used to read upside down).
+      var fs = Math.max(11, Math.min(22, Math.round(a * r * 0.42)));
+      var mid = start + a / 2;
+      var flip = Math.cos(mid) < 0;
+      var label = fitText(ctx, segs[i], r * 0.78 - 10);
       ctx.save();
       ctx.translate(c, c);
-      ctx.rotate(start + a / 2);
-      ctx.textAlign = "right";
+      ctx.rotate(flip ? mid + Math.PI : mid);
       ctx.textBaseline = "middle";
-      ctx.font = "bold " + fs + "px sans-serif";
-      ctx.fillStyle = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
-      ctx.fillText(fitText(ctx, segs[i], r * 0.78 - 10), r - 10, 0);
+      ctx.textAlign = flip ? "left" : "right";
+      var x = flip ? -(r - 10) : r - 10;
+      ctx.font = "bold " + (lit ? fs + 3 : fs) + "px sans-serif";
+      if (lit) {
+        // The chosen name: white letters with a dark outline, so they read on any flash colour
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#1B2A3A";
+        ctx.strokeText(label, x, 0);
+        ctx.fillStyle = "#FFFFFF";
+      } else {
+        ctx.fillStyle = isDark(colour) ? "#FFFFFF" : "#1B2A3A";
+      }
+      ctx.fillText(label, x, 0);
       ctx.restore();
     }
     // Centre circle
@@ -350,38 +368,66 @@
     return audioCtx;
   }
 
-  // One short sound for each segment edge that passes the pointer. "Frog" is a croak made here with Web Audio
-  // (no recording is used). "Tick" is a click. Both are made fresh each time, so they speed up and slow down with the wheel.
+  // Each sound is made fresh in the browser with Web Audio (no recordings are used), so it can speed up and slow down
+  // with the wheel. SOUND_LENGTH is how long each one lasts; it stops after that.
+  var SOUND_LENGTH = { frog: 0.08, boing: 0.24, bubble: 0.1, bell: 0.3, drum: 0.14, beep: 0.05, tick: 0.03 };
+
   function playTick() {
     var mode = el.sound.value;
     if (mode === "off") { return; }
     var ctx = getAudio();
     if (!ctx) { return; }
     var t = ctx.currentTime;
+    var dur = SOUND_LENGTH[mode] || SOUND_LENGTH.tick;
     var osc = ctx.createOscillator();
     var filter = ctx.createBiquadFilter();
     var gain = ctx.createGain();
     filter.type = "lowpass";
-    if (mode === "frog") {
+    filter.frequency.value = 3000;
+    gain.gain.setValueAtTime(0.0001, t);
+    if (mode === "frog") {                       // a croak: pitch falls quickly
       osc.type = "sawtooth";
       osc.frequency.setValueAtTime(620, t);
-      osc.frequency.exponentialRampToValueAtTime(240, t + 0.07);
+      osc.frequency.exponentialRampToValueAtTime(240, t + dur);
       filter.frequency.value = 900;
-      gain.gain.setValueAtTime(0.0001, t);
       gain.gain.exponentialRampToValueAtTime(0.25, t + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    } else {
+    } else if (mode === "boing") {               // a spring: pitch jumps up, then drops
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260, t);
+      osc.frequency.exponentialRampToValueAtTime(900, t + 0.05);
+      osc.frequency.exponentialRampToValueAtTime(160, t + dur);
+      gain.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+    } else if (mode === "bubble") {              // a pop: pitch rises
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(350, t);
+      osc.frequency.exponentialRampToValueAtTime(1200, t + dur);
+      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.01);
+    } else if (mode === "bell") {                // a short ding
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1046, t);
+      filter.frequency.value = 6000;
+      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.005);
+    } else if (mode === "drum") {                // a low thud: pitch falls
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(160, t);
+      osc.frequency.exponentialRampToValueAtTime(50, t + dur);
+      gain.gain.exponentialRampToValueAtTime(0.6, t + 0.005);
+    } else if (mode === "beep") {                // an electronic beep
+      osc.type = "square";
+      osc.frequency.setValueAtTime(880, t);
+      gain.gain.exponentialRampToValueAtTime(0.08, t + 0.005);
+    } else {                                     // tick: a short click
       osc.type = "square";
       osc.frequency.setValueAtTime(1800, t);
       filter.frequency.value = 4000;
-      gain.gain.setValueAtTime(0.15, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.15, t + 0.002);
     }
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
     osc.start(t);
-    osc.stop(t + (mode === "frog" ? 0.1 : 0.03));   // stop only after start
+    osc.stop(t + dur);   // stop only after start
   }
 
   // A sound problem must never stop the wheel, so errors are caught here.
@@ -405,6 +451,7 @@
     var start = rotation;
     if (reduce || n === 1) {
       rotation = normalise(target);
+      highlight = { name: winner, colour: WINNER_GOLD };
       paint();
       showStage(winner);
       el.stage.classList.add("np-stage--winner");
@@ -430,12 +477,39 @@
       }
       rotation = normalise(stop);
       paint();
-      showStage(winner);
-      el.stage.classList.add("np-stage--winner");
-      done();
+      flashWinner(winner, function () {
+        showStage(winner);
+        el.stage.classList.add("np-stage--winner");
+        done();
+      });
     }
     el.stage.classList.remove("np-stage--winner");
+    highlight = null;
     raf(frame);
+  }
+
+  /* The chosen segment flashes through 20 bright colours, then stays gold until the next spin. */
+  var FLASH = [];
+  for (var h = 0; h < FLASH_STEPS; h++) {
+    FLASH.push("hsl(" + Math.round(h * 360 / FLASH_STEPS) + ", 95%, 55%)");
+  }
+  var WINNER_GOLD = "#FFD60A";
+
+  function flashWinner(name, done) {
+    var step = 0;
+    function next() {
+      if (step < FLASH.length) {
+        highlight = { name: name, colour: FLASH[step] };
+        step += 1;
+        paint();
+        setTimeout(next, FLASH_MS);
+        return;
+      }
+      highlight = { name: name, colour: WINNER_GOLD };
+      paint();
+      done();
+    }
+    next();
   }
 
   /* ---------- Full screen ---------- */
