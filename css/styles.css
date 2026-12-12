@@ -4892,3 +4892,28 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 @media (min-width: 1024px) {
   .lesson-card:has(.activity) .figure-group.figure-group:has(> .lesson-figure:only-child:not(.is-wide)) { margin: 4px 0 16px 24px; }
 }
+
+/* Fill in PDF Forms (js/pdf-forms.js): real boxes laid over the fillable fields of a preview page. The page is always white, so the shading is the same in both colour modes. */
+.ff-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .ff-layout { grid-template-columns: minmax(0, 1fr) 260px; } }
+.ff-scroll { align-self: stretch; width: 100%; overflow: auto; text-align: center; padding: 4px 0 8px; }
+.ff-sheet { margin: 0 auto; vertical-align: top; }
+.ff-sheet .pn-canvas { max-width: none; }   /* a zoomed page is wider than the screen; the box around it scrolls sideways */
+.ff-fields { position: absolute; left: 0; top: 0; line-height: normal; }
+.ff-box { position: absolute; box-sizing: border-box; margin: 0; padding: 0 2px; font-family: Helvetica, Arial, sans-serif; color: #000000; text-align: left;
+  background-color: #dbe8fb; border: 1px solid #5a8fd6; border-radius: 2px; }   /* solid, so the field as PDF.js drew it on the page does not show through */
+.ff-box:focus-visible { outline: 2px solid #1d6fd8; outline-offset: 0; background-color: #ffffff; z-index: 2; }
+.ff-box[aria-invalid="true"] { border-color: #c62828; background-color: #fbdcdc; outline: 2px solid #c62828; }
+.ff-box:disabled { background-color: #e4e4e4; border-color: #8a8a8a; cursor: not-allowed; }
+textarea.ff-box { padding-top: 2px; resize: none; line-height: 1.15; }
+.ff-turn90 { writing-mode: vertical-rl; }
+.ff-turn270 { writing-mode: vertical-rl; transform: rotate(180deg); }
+.ff-turn180 { transform: rotate(180deg); }
+.ff-check, .ff-radio { -webkit-appearance: none; appearance: none; padding: 0; cursor: pointer; }
+.ff-radio { border-radius: 50%; }
+.ff-check:checked { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%231d6fd8' stroke-width='2.4'/></svg>"); background-size: 85% 85%; background-position: center; background-repeat: no-repeat; }
+.ff-radio:checked { background-image: radial-gradient(circle, #1d6fd8 0, #1d6fd8 36%, transparent 40%); }
+.ff-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 4px; }
+.ff-nav .cr-show { margin-top: 0; }
+label.ff-opt { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; cursor: pointer; }
+label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6fd8; }
