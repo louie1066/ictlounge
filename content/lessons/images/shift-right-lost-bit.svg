@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 346" role="img" aria-labelledby="t d">
+<title id="t">Shifting 10111000 four places to the right loses a 1</title>
+<desc id="d">The bits of 10111000 (184) move four places to the right. Four new 0s fill the left. The four right-most bits, 1000, are pushed out, and one of them is a 1. The register now holds 00001011, which is 11, but 184 ÷ 16 is 11.5, so the answer is wrong.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="346" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<text x="340" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Shift 10111000 four places to the right</text>
+<text x="85" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">128</text>
+<text x="141" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>
+<text x="197" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">32</text>
+<text x="253" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">16</text>
+<text x="309" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">8</text>
+<text x="365" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">4</text>
+<text x="421" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">2</text>
+<text x="477" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">1</text>
+<text x="48" y="110" text-anchor="end" font-size="17" fill="#4b5563">184</text>
+<rect x="60" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="85" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="116" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="141" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="172" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="197" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="228" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="253" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="284" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="309" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="340" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="365" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="396" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="421" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="452" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="477" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<line x1="172" y1="142" x2="396" y2="142" stroke="#4b5563" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="284" y="168" text-anchor="middle" font-size="17" fill="#4b5563">4 places right</text>
+<text x="48" y="216" text-anchor="end" font-size="17" fill="#4b5563">11</text>
+<rect x="60" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="85" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#c2410c">0</text>
+<rect x="116" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="141" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#c2410c">0</text>
+<rect x="172" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="197" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#c2410c">0</text>
+<rect x="228" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="253" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#c2410c">0</text>
+<rect x="284" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="309" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="340" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="365" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="396" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="421" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="452" y="184" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="477" y="218" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="516" y="178" width="128" height="60" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="534" y="216" text-anchor="middle" font-size="22" font-weight="bold" fill="#b91c1c">1</text>
+<text x="564" y="216" text-anchor="middle" font-size="22" font-weight="bold" fill="#4b5563">0</text>
+<text x="594" y="216" text-anchor="middle" font-size="22" font-weight="bold" fill="#4b5563">0</text>
+<text x="624" y="216" text-anchor="middle" font-size="22" font-weight="bold" fill="#4b5563">0</text>
+<text x="580" y="258" text-anchor="middle" font-size="16" fill="#b91c1c">pushed out</text>
+<text x="172" y="262" text-anchor="middle" font-size="16" fill="#c2410c">four new 0s</text>
+<text x="340" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="#b91c1c">A 1 was pushed out, so the answer is wrong</text>
+<text x="340" y="328" text-anchor="middle" font-size="17" fill="#4b5563">184 ÷ 16 = 11.5, but the register holds 11</text>
+</svg>
