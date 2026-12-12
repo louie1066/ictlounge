@@ -3109,10 +3109,20 @@ def tool_card(tool):
 def tools_index_content():
     """The Tools landing page: tool cards in groups, laid out like a course page."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
-    sections = "".join(
+    # PDF groups sit under one "PDF Tools" section, each group as a sub-heading (as in the phone menu).
+    pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
+    other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
+    pdf_section = ""
+    if pdf_groups:
+        subs = "".join(
+            f'<h3 class="section-subtitle">{esc(group)}</h3>'
+            f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div>'
+            for group, tools in pdf_groups)
+        pdf_section = f'<section class="course-section"><h2 class="section-title">PDF Tools</h2>{subs}</section>'
+    sections = pdf_section + "".join(
         f'<section class="course-section"><h2 class="section-title">{esc(group)}</h2>'
         f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></section>'
-        for group, tools in tool_groups())
+        for group, tools in other_groups)
     return (
         '<div class="course-card">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
