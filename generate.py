@@ -3062,14 +3062,22 @@ def tools_nav_group(root, nav_active):
 
 
 def tools_drawer_group(root, nav_active):
-    """The Tools entry in the phone menu."""
+    """The Tools entry in the phone menu. The PDF tool groups sit inside one "PDF Tools" section; the other groups
+    (tools with "pdf": false in tools.json) sit at the top level. Each group is a collapsible section, with no separate heading line."""
     opened = " open" if nav_active == "tools" else ""
     inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
+    pdf_groups = []
     for group, tools in tool_groups():
-        # Each tool group is a collapsible section, styled like a course section (no separate heading line).
         links = "".join(drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in tools)
-        inner.append(f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
-                     f'{esc(group)}</summary>{links}</details>')
+        if all(tool.get("pdf", True) for tool in tools):
+            pdf_groups.append(f'<details class="drawer-section drawer-tools-group"><summary class="drawer-link drawer-sub drawer-section-summary">'
+                              f'{esc(group)}</summary>{links}</details>')
+        else:
+            inner.append(f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
+                         f'{esc(group)}</summary>{links}</details>')
+    if pdf_groups:
+        inner.insert(1, f'<details class="drawer-section drawer-course"><summary class="drawer-link drawer-sub drawer-section-summary">'
+                        f'PDF Tools</summary>{"".join(pdf_groups)}</details>')
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Tools</summary>'
             f'{"".join(inner)}</details>')
 
