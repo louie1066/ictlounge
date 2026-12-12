@@ -4497,3 +4497,17 @@ html.js .carousel-btn { display: flex; }
   .lesson-table--equal th,
   .lesson-table--equal td { overflow-wrap: anywhere; }
 }
+
+/* Courses menu (header): one Courses button. With JavaScript, from tablet width up, its panel has a tab for each course on the
+   left and the selected course's sections and topics on the right. Without JavaScript the tabs are hidden and every course's
+   links sit in the row as plain chips. */
+.nav-course,
+.nav-course-list { display: contents; }
+.nav-course-tab { display: none; }
+@media (min-width: 768px) {
+  html.js .nav-group-panel--courses { grid-template-columns: 12rem 1fr; grid-template-rows: repeat(3, min-content) 1fr; align-items: start; max-width: min(740px, calc(100vw - 32px)); }
+  html.js .nav-course-tab { display: block; grid-column: 1; font: inherit; font-size: 0.95rem; font-weight: 700; text-align: left; white-space: normal; cursor: pointer; }
+  html.js .nav-course-tab[aria-expanded="true"] { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+  html.js .nav-course-list { display: none; grid-column: 2; grid-row: 1 / -1; grid-template-columns: repeat(2, minmax(190px, 1fr)); gap: 8px; }
+  html.js .nav-course.is-active > .nav-course-list { display: grid; }
+}
