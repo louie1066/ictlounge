@@ -4663,7 +4663,7 @@ html.js .carousel-btn { display: flex; }
   .pe-stage { padding: 6px; }
 }
 
-/* ---------- Rotate and Delete PDF Pages (tools/rotate-delete-pdf.html, js/pdf-pages.js) ---------- */
+/* ---------- Organise PDF Pages (tools/organise-pdf.html, js/pdf-pages.js) ---------- */
 /* A grid of page cards. Each thumbnail sits in a square box the size of the longest side, so a page turned 90 degrees still fits. */
 .pp[hidden] { display: none; }
 .pp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
@@ -4684,3 +4684,10 @@ html.js .carousel-btn { display: flex; }
 .pp-turn { min-width: 40px; font-size: 1.1rem; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) { .pp-wrap { transition: none; } }
 @media (max-width: 599.98px) { .lesson .lesson-card ul.pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .pp-card { padding: 8px 4px; } }
+/* Reorder: pairs of buttons (move, turn) side by side; "was N" after a moved page's number; the card being dragged is lifted. */
+.pp-pair { display: flex; gap: 4px; }
+.pp-was { font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+.pp-card.is-dragging { opacity: 0.75; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.pp-thumb { cursor: grab; touch-action: pan-y; }
+.pp-card.is-dragging .pp-thumb { cursor: grabbing; }
+.pp-actions { gap: 6px 10px; }
