@@ -1,0 +1,88 @@
+/* Calculator card (id="calculator") on the Binary and Denary and Hexadecimal lessons.
+   A plain four-function calculator: + - x / with decimals, clear and backspace. Buttons work by mouse or touch,
+   and the keyboard works when the focus is inside the card (digits, + - * /, Enter or =, Backspace, Escape). */
+(function () {
+  "use strict";
+  var card = document.getElementById("calculator");
+  if (!card) return;
+  var out = card.querySelector(".calc-display");
+  var hist = card.querySelector(".calc-history");
+  var cur = "0", acc = null, op = null, fresh = false, error = false;
+  var SYMBOL = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+  function show() {
+    out.textContent = error ? "Error" : cur;
+    hist.textContent = acc !== null && op ? acc + " " + SYMBOL[op] : " ";
+  }
+
+  function compute(a, o, b) {
+    var r = o === "+" ? a + b : o === "-" ? a - b : o === "*" ? a * b : (b === 0 ? NaN : a / b);
+    if (!isFinite(r)) return NaN;
+    return Number(r.toPrecision(12));
+  }
+
+  function reset() { cur = "0"; acc = null; op = null; fresh = false; error = false; show(); }
+
+  function digit(d) {
+    if (error) reset();
+    if (fresh) { cur = d; fresh = false; }
+    else if (cur.replace(/[-.]/g, "").length < 12) cur = cur === "0" ? d : cur + d;
+    show();
+  }
+
+  function dot() {
+    if (error) reset();
+    if (fresh) { cur = "0"; fresh = false; }
+    if (cur.indexOf(".") === -1) cur += ".";
+    show();
+  }
+
+  function operator(o) {
+    if (error) return;
+    if (op && !fresh) {
+      var r = compute(acc, op, parseFloat(cur));
+      if (isNaN(r)) { error = true; acc = null; op = null; show(); return; }
+      acc = r; cur = String(r);
+    } else {
+      acc = parseFloat(cur);
+    }
+    op = o; fresh = true; show();
+  }
+
+  function equals() {
+    if (error || !op) return;
+    var r = compute(acc, op, parseFloat(cur));
+    if (isNaN(r)) { error = true; } else { cur = String(r); }
+    acc = null; op = null; fresh = true; show();
+  }
+
+  function back() {
+    if (error) { reset(); return; }
+    if (fresh) return;
+    cur = cur.length > 1 ? cur.slice(0, -1) : "0";
+    show();
+  }
+
+  function press(key) {
+    if (/^[0-9]$/.test(key)) digit(key);
+    else if (key === ".") dot();
+    else if (key === "+" || key === "-" || key === "*" || key === "/") operator(key);
+    else if (key === "=") equals();
+    else if (key === "back") back();
+    else if (key === "clear") reset();
+  }
+
+  card.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-key]");
+    if (b) press(b.getAttribute("data-key"));
+  });
+  card.addEventListener("keydown", function (e) {
+    if (e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return; // the button's own click does it
+    var k = e.key;
+    if (/^[0-9.+\-*\/=]$/.test(k)) { press(k); e.preventDefault(); }
+    else if (k === "Enter") { press("="); e.preventDefault(); }
+    else if (k === "Backspace") { press("back"); e.preventDefault(); }
+    else if (k === "Escape") { press("clear"); e.preventDefault(); }
+  });
+  show();
+})();
