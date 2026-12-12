@@ -1,6 +1,6 @@
-/* Share buttons on lesson, news, blog and tool pages. The button opens a menu of links.
-   "Copy link" copies the page address; "More options" opens the browser's own share sheet, where it has one.
-   The other options are plain links to that service, opened when pressed. The site keeps nothing. */
+/* Share buttons on lesson, news, blog and tool pages. On a phone the button opens the browser's own share sheet.
+   Elsewhere it opens a menu: "Copy link" copies the page address; the other options are plain links to that
+   service, opened when pressed. The site keeps nothing. */
 (function () {
   "use strict";
 
@@ -10,7 +10,6 @@
     var menu = w.querySelector("[data-share-menu]");
     var status = w.querySelector("[data-share-status]");
     var copy = w.querySelector("[data-share-copy]");
-    var native = w.querySelector("[data-share-native]");
     var url = w.getAttribute("data-share-url");
     var title = w.getAttribute("data-share-title");
 
@@ -47,8 +46,17 @@
       }
     }
 
+    // A phone with a share sheet gets that sheet. If it cannot open, the menu opens instead.
+    var phone = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
     open.addEventListener("click", function () {
       say("");
+      if (phone && navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function (err) {
+          if (err && err.name === "AbortError") { return; } // the reader closed the sheet: say nothing
+          setOpen(true);
+        });
+        return;
+      }
       setOpen(menu.hidden);
     });
 
@@ -70,13 +78,5 @@
       a.addEventListener("click", function () { setOpen(false); });
     });
 
-    // Only show "More options" where the browser has a share sheet.
-    if (native && navigator.share) {
-      native.hidden = false;
-      native.querySelector("button").addEventListener("click", function () {
-        setOpen(false);
-        navigator.share({ title: title, url: url }).catch(function () { /* cancelled: nothing to do */ });
-      });
-    }
   });
 })();
