@@ -997,5 +997,23 @@
     "title_short": "Hex uses",
     "order": 3,
     "short": "Why hexadecimal is used, and where: memory, error codes, MAC and IPv6 addresses, and colour codes."
+  },
+  {
+    "course": "IGCSE Computer Science",
+    "unit": "data-representation",
+    "unit_title": "Data Representation",
+    "unit_short": "Data",
+    "migrated": true,
+    "summary": "In this lesson we will look at how to add two positive 8-bit binary numbers, using carries, and what happens when the answer is too big for the register: an overflow error.",
+    "keywords": "binary addition, carry, sum, carry row, 8-bit register, register, overflow, overflow error, 9th bit, largest number, 255, 65535, 16-bit register, 32-bit register.",
+    "updated": "12th Dec 2026",
+    "status": "published",
+    "course_key": "igcse-cs",
+    "id": "binary-addition-and-overflow",
+    "title": "Binary Addition and Overflow",
+    "title_short": "Addition",
+    "order": 4,
+    "short": "How to add two 8-bit binary numbers, and why overflow errors happen.",
+    "calculator": true
   }
 ]
