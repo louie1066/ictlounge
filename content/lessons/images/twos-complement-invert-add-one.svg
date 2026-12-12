@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="t d">
+<title id="t">Changing +45 into −45 with invert and add 1</title>
+<desc id="d">Step 1: +45 is 0010 1101. Step 2: invert every bit, swapping 0s and 1s, to get 1101 0010. Step 3: add 1 to get 1101 0011, which is −45. Check: −128 + 64 + 16 + 2 + 1 = −45.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="360" fill="#ffffff"/>
+<text x="340" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Changing +45 into −45</text>
+<text x="245" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#b91c1c">−128</text>
+<text x="301" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>
+<text x="357" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">32</text>
+<text x="413" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">16</text>
+<text x="469" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">8</text>
+<text x="525" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">4</text>
+<text x="581" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">2</text>
+<text x="637" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">1</text>
+<text x="206" y="110" text-anchor="end" font-size="17" fill="#4b5563">1. Write +45</text>
+<rect x="220" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="245" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="276" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="301" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="332" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="357" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="388" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="413" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="444" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="469" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="500" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="525" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="556" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="581" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="612" y="78" width="50" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="637" y="112" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="206" y="178" text-anchor="end" font-size="17" fill="#c2410c">2. Swap 0s and 1s</text>
+<rect x="220" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="245" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="276" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="301" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="332" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="357" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="388" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="413" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="444" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="469" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="500" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="525" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="556" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="581" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="612" y="146" width="50" height="48" rx="6" fill="#fff7ed" stroke="#1d4ed8" stroke-width="2"/>
+<text x="637" y="180" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<text x="206" y="228" text-anchor="end" font-size="17" fill="#4b5563">3. Add 1</text>
+<text x="637" y="228" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">+ 1</text>
+<line x1="216" y1="244" x2="666" y2="244" stroke="#1f2937" stroke-width="2"/>
+<text x="206" y="288" text-anchor="end" font-size="17" fill="#15803d">−45</text>
+<rect x="220" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="245" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="276" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="301" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="332" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="357" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="388" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="413" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="444" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="469" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="500" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="525" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="556" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="581" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="612" y="256" width="50" height="48" rx="6" fill="#f0fdf4" stroke="#1d4ed8" stroke-width="2"/>
+<text x="637" y="290" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">1</text>
+<text x="340" y="340" text-anchor="middle" font-size="17" fill="#4b5563">Check: −128 + 64 + 16 + 2 + 1 = −45</text>
+</svg>

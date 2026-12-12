@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 306" role="img" aria-labelledby="t d">
+<title id="t">In two's complement the left-most column is worth −128</title>
+<desc id="d">Normal 8-bit binary has the column values 128, 64, 32, 16, 8, 4, 2 and 1. In two's complement only the first column changes, to −128. The number 1101 0011 has 1s in the −128, 64, 16, 2 and 1 columns, so it is −128 + 64 + 16 + 2 + 1 = −45.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="680" height="306" fill="#ffffff"/>
+<text x="340" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Only the left-most column changes</text>
+<text x="206" y="74" text-anchor="end" font-size="17" fill="#4b5563">Normal binary</text>
+<text x="245" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">128</text>
+<text x="301" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>
+<text x="357" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">32</text>
+<text x="413" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">16</text>
+<text x="469" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">8</text>
+<text x="525" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">4</text>
+<text x="581" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">2</text>
+<text x="637" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">1</text>
+<text x="206" y="114" text-anchor="end" font-size="17" fill="#b91c1c">Two's complement</text>
+<text x="245" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#b91c1c">−128</text>
+<text x="301" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>
+<text x="357" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">32</text>
+<text x="413" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">16</text>
+<text x="469" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">8</text>
+<text x="525" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">4</text>
+<text x="581" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">2</text>
+<text x="637" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">1</text>
+<rect x="216" y="88" width="58" height="36" rx="6" fill="none" stroke="#b91c1c" stroke-width="2"/>
+<text x="206" y="172" text-anchor="end" font-size="17" fill="#1f2937">1101 0011</text>
+<rect x="220" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="245" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#b91c1c">1</text>
+<rect x="276" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="301" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="332" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="357" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="388" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="413" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="444" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="469" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="500" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="525" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">0</text>
+<rect x="556" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="581" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<rect x="612" y="140" width="50" height="48" rx="6" fill="#fef2f2" stroke="#1d4ed8" stroke-width="2"/>
+<text x="637" y="174" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2937">1</text>
+<text x="245" y="216" text-anchor="middle" font-size="16" fill="#4b5563">−128</text>
+<text x="301" y="216" text-anchor="middle" font-size="16" fill="#4b5563">64</text>
+<text x="413" y="216" text-anchor="middle" font-size="16" fill="#4b5563">16</text>
+<text x="581" y="216" text-anchor="middle" font-size="16" fill="#4b5563">2</text>
+<text x="637" y="216" text-anchor="middle" font-size="16" fill="#4b5563">1</text>
+<text x="340" y="258" text-anchor="middle" font-size="19" font-weight="bold" fill="#15803d">−128 + 64 + 16 + 2 + 1 = −45</text>
+<text x="340" y="288" text-anchor="middle" font-size="16" fill="#4b5563">The 1 in the −128 column makes the number negative.</text>
+</svg>
