@@ -5520,25 +5520,17 @@ html.js .share { display: block; }
   from { opacity: 0; translate: 0 -8px; }
   to { opacity: 1; translate: 0 0; }
 }
-@keyframes navFade {
-  from { opacity: 0; translate: 6px 0; }
-  to { opacity: 1; translate: 0 0; }
-}
 
 @media (min-width: 768px) {
   /* Group colours: five colours from the logo, used for the dots and icon tiles. Deeper versions in light mode for contrast. */
-  .nav-section, .nav-tool-group, .nav-course { --grp: var(--g-d, #5eead4); }
+  .nav-section, .nav-tool-group { --grp: var(--g-d, #5eead4); }
   :root[data-theme="light"] .nav-section,
-  :root[data-theme="light"] .nav-tool-group,
-  :root[data-theme="light"] .nav-course { --grp: var(--g-l, #1d5f8a); }
+  :root[data-theme="light"] .nav-tool-group { --grp: var(--g-l, #1d5f8a); }
   div.nav-section:nth-of-type(5n+1), div.nav-tool-group:nth-of-type(5n+1) { --g-d: #fb7185; --g-l: #be123c; }
   div.nav-section:nth-of-type(5n+2), div.nav-tool-group:nth-of-type(5n+2) { --g-d: #fb923c; --g-l: #c2410c; }
   div.nav-section:nth-of-type(5n+3), div.nav-tool-group:nth-of-type(5n+3) { --g-d: #fbbf24; --g-l: #a16207; }
   div.nav-section:nth-of-type(5n+4), div.nav-tool-group:nth-of-type(5n+4) { --g-d: #4ade80; --g-l: #15803d; }
   div.nav-section:nth-of-type(5n+5), div.nav-tool-group:nth-of-type(5n+5) { --g-d: #22d3ee; --g-l: #0e7490; }
-  .nav-course:nth-of-type(1) { --g-d: #4ade80; --g-l: #15803d; }
-  .nav-course:nth-of-type(2) { --g-d: #fb923c; --g-l: #c2410c; }
-  .nav-course:nth-of-type(3) { --g-d: #22d3ee; --g-l: #0e7490; }
 
   /* ----- Top bar ----- */
   .nav-row {
@@ -5664,40 +5656,6 @@ html.js .share { display: block; }
   html.js .nav-group-panel .nav-chip:focus-visible { outline: 2px solid var(--menu-accent); outline-offset: -2px; }
   html.js .nav-group-panel .nav-chip[aria-current="page"] { border: 0; color: var(--menu-accent); font-weight: 700; }
 
-  /* A small arrow that slides in on hover (course links and the Blog list). */
-  html.js .nav-section > .nav-chip,
-  html.js .nav-course-list > .nav-chip,
-  html.js .nav-group-panel--list > .nav-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  html.js .nav-section > .nav-chip::after,
-  html.js .nav-course-list > .nav-chip::after,
-  html.js .nav-group-panel--list > .nav-chip::after,
-  html.js .nav-course-tab::after {
-    content: "";
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: translateX(-4px) rotate(45deg);
-    opacity: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-  html.js .nav-section > .nav-chip:hover::after,
-  html.js .nav-section > .nav-chip:focus-visible::after,
-  html.js .nav-course-list > .nav-chip:hover::after,
-  html.js .nav-course-list > .nav-chip:focus-visible::after,
-  html.js .nav-group-panel--list > .nav-chip:hover::after,
-  html.js .nav-group-panel--list > .nav-chip:focus-visible::after,
-  html.js .nav-course-tab[aria-expanded="true"]::after {
-    transform: translateX(0) rotate(45deg);
-    opacity: 0.85;
-  }
-
   /* Section and group headings: a coloured dot, small capitals and a thin line. */
   html.js .nav-panel-label,
   html.js .nav-tool-heading {
@@ -5725,68 +5683,10 @@ html.js .share { display: block; }
     background: var(--grp);
   }
 
-  /* ----- Courses ----- */
-  html.js .nav-group-panel--courses {
-    width: min(900px, calc(100vw - 32px));
-    max-width: none;
-    padding: 0;
-    background:
-      var(--brand-stripe) top / 100% 3px no-repeat border-box,
-      linear-gradient(90deg, var(--menu-rail) 0 14rem, var(--menu-bg) 14rem);
-    grid-template-columns: 14rem minmax(0, 1fr);
-  }
-  html.js .nav-course:first-child > .nav-course-tab { margin-top: 16px; }
-  html.js .nav-course-tab {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 2px 10px;
-    padding: 12px;
-    color: var(--menu-text);
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  html.js .nav-course-tab::before {
-    content: "";
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--grp);
-  }
-  html.js .nav-course-tab::after { margin-left: auto; }
-  html.js .nav-group-panel .nav-course-tab[aria-expanded="true"] {
-    background: var(--menu-bg);
-    color: var(--menu-accent);
-    box-shadow: 0 0 0 1px var(--menu-line), 0 4px 12px rgba(0, 0, 0, 0.16);
-  }
-  html.js .nav-course-list {
-    align-content: start;
-    align-items: start;
-    gap: 4px 20px;
-    padding: 16px 20px 20px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* Three columns for a course with three or more sections (KS3: Year 7, 8 and 9). */
-  html.js .nav-course-list:has(> .nav-section:nth-of-type(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  html.js .nav-course.is-active > .nav-course-list { animation: navFade 0.24s ease both; }
-  html.js .nav-section { display: grid; align-content: start; gap: 2px; }
-  /* "All <course>": a wide banner above the sections, tinted with the course colour. */
-  html.js .nav-course-list > .nav-chip:first-child {
-    grid-column: 1 / -1;
-    margin-bottom: 10px;
-    padding: 13px 16px;
-    border: 1px solid color-mix(in srgb, var(--grp) 40%, transparent);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--grp) 20%, transparent), color-mix(in srgb, var(--grp) 3%, transparent));
-    font-weight: 700;
-  }
-  html.js .nav-course-list > .nav-chip:first-child::after { opacity: 0.85; transform: translateX(0) rotate(45deg); }
-  html.js .nav-course-list > .nav-chip:first-child:hover { border: 1px solid var(--grp); }
-  html.js .nav-course-list > .nav-chip:first-child:hover::after { transform: translateX(4px) rotate(45deg); }
-
-  /* ----- Tools: full page width ----- */
+  /* ----- Tools and Courses: full page width ----- */
   html.js .nav-group--wide { position: static; }
-  html.js .nav-group-panel--tools {
+  html.js .nav-group-panel--tools,
+  html.js .nav-group-panel--mega {
     top: calc(100% + 3px);
     left: var(--gutter);
     right: var(--gutter);
@@ -5794,7 +5694,8 @@ html.js .share { display: block; }
     max-width: none;
     padding: 18px 20px 0;
   }
-  html.js .nav-group-panel--tools.is-open { display: block; }
+  html.js .nav-group-panel--tools.is-open,
+  html.js .nav-group-panel--mega.is-open { display: block; }
   html.js .nav-tool-cols { display: block; columns: 13.25rem; column-gap: 20px; }
   html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
   html.js .nav-tool-heading { margin-bottom: 6px; padding-left: 8px; }
@@ -5831,40 +5732,51 @@ html.js .share { display: block; }
   html.js .nav-tool:focus-visible .nav-tool-blurb { color: var(--menu-muted); font-size: 0.78rem; line-height: 1.3; }
   html.js .nav-tool:hover .nav-tool-name,
   html.js .nav-tool:focus-visible .nav-tool-name { color: var(--menu-accent); }
-  /* "All tools": a bar that stays at the bottom of the panel while the list scrolls. */
-  html.js .nav-group-panel--tools > .nav-chip:last-child {
+  /* Bar at the bottom of the panel (All tools, or a link to each course): stays in view while the list scrolls. */
+  html.js .nav-mega-foot {
     position: sticky;
     bottom: 0;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 4px 8px;
     margin: 0 -20px;
-    padding: 12px 20px;
+    padding: 8px 20px;
     border-radius: 0 0 15px 15px;
     border-top: 1px solid var(--menu-line);
     background: var(--menu-rail);
-    font-weight: 700;
-    text-align: center;
   }
-  html.js .nav-group-panel--tools > .nav-chip:last-child:hover { background: var(--menu-hover); }
+  html.js .nav-mega-foot .nav-chip { padding: 8px 16px; font-weight: 700; text-align: center; }
+  /* Unit cards in the Courses panel: the unit's own pixel icon in a tinted tile. */
+  html.js .nav-unit .unit-icon-svg {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--grp) 16%, transparent);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  html.js .nav-unit:hover .unit-icon-svg,
+  html.js .nav-unit:focus-visible .unit-icon-svg { background: color-mix(in srgb, var(--grp) 38%, transparent); transform: scale(1.06); }
 
-  /* ----- Blog: a short list ----- */
+  /* ----- Blog: a short list of cards ----- */
   html.js .nav-group-panel--list {
     grid-template-columns: 1fr;
-    width: max-content;
-    min-width: 260px;
-    max-width: min(360px, calc(100vw - 32px));
+    width: 340px;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
     gap: 2px;
     padding: 12px 10px 10px;
   }
-  html.js .nav-group-panel--list > .nav-chip:first-child {
-    margin-bottom: 6px;
-    border-radius: 10px;
-    background: var(--menu-hover);
-    font-weight: 700;
-  }
-  html.js .nav-group-panel--list > .nav-chip:first-child::after { opacity: 0.85; transform: translateX(0) rotate(45deg); }
+  html.js .nav-group-panel--list .nav-tool { --grp: var(--g-d, #5eead4); }
+  :root[data-theme="light"] .nav-group-panel--list .nav-tool { --grp: var(--g-l, #1d5f8a); }
+  html.js .nav-group-panel--list .nav-tool:nth-of-type(3n+1) { --g-d: #fb7185; --g-l: #be123c; }
+  html.js .nav-group-panel--list .nav-tool:nth-of-type(3n+2) { --g-d: #fbbf24; --g-l: #a16207; }
+  html.js .nav-group-panel--list .nav-tool:nth-of-type(3n+3) { --g-d: #22d3ee; --g-l: #0e7490; }
+  html.js .nav-group-panel--list .nav-tool-blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
 /* Tablets in portrait (768px to 929px): keep the smaller top-bar chips so every item stays on one row. */
@@ -5874,14 +5786,11 @@ html.js .share { display: block; }
   .nav-row > .nav-group > .nav-group-btn { padding: 9px 9px; font-size: 0.88rem; }
   .nav-row > .nav-chip::after,
   .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
-  html.js .nav-group-panel--courses { grid-template-columns: 11.5rem minmax(0, 1fr); background:
-      var(--brand-stripe) top / 100% 3px no-repeat border-box,
-      linear-gradient(90deg, var(--menu-rail) 0 11.5rem, var(--menu-bg) 11.5rem); }
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .nav-group-panel.is-open,
-  html.js .nav-course.is-active > .nav-course-list { animation: none; }
+  html.js .nav-group-panel.is-open { animation: none; }
   .nav-row > .nav-chip,
   .nav-row > .nav-chip::after,
   .nav-row > .nav-group > .nav-group-btn,
