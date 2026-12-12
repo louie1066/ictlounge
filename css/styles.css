@@ -5020,7 +5020,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 @media (min-width: 768px) { .cc-layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; } }
 .cc-picker { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
 .cc-preview-row { display: flex; gap: 14px; align-items: center; }
-.cc-preview-text { display: grid; gap: 4px; min-width: 0; }
+.cc-preview-text { display: grid; gap: 8px; min-width: 0; flex: 1 1 auto; }
 .cc-checker { background-color: #ffffff;
   background-image: linear-gradient(45deg, #d4d4d8 25%, transparent 25%), linear-gradient(-45deg, #d4d4d8 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, #d4d4d8 75%), linear-gradient(-45deg, transparent 75%, #d4d4d8 75%);
@@ -5029,9 +5029,28 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .cc-swatch-colour { position: absolute; inset: 0; }
 .cc-label { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text); }
 .cc-label--strong { color: var(--title); }
-.cc-current { margin: 0; font-family: Consolas, monospace; font-size: 1.2rem; font-weight: 700; color: var(--title); overflow-wrap: anywhere; }
-.cc-eyedropper { justify-self: start; min-height: 44px; padding: 8px 12px; font: inherit; font-weight: 700; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.cc-eye-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.cc-eyedropper { justify-self: start; min-height: 44px; padding: 8px 0; font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; border-radius: 0; text-decoration: underline; cursor: pointer; }
+.cc-eyedropper:hover { color: var(--link-hover); }
 .cc-eyedropper[hidden] { display: none; }
+.cc-pick-field { display: grid; gap: 4px; min-width: 0; }
+.cc-pick-field .cc-label { margin: 0; }
+.cc-rgba { display: grid; gap: 6px; min-width: 0; }
+.cc-rgba .cc-copyrow { align-items: center; }
+.cc-rgba[hidden] { display: none; }
+.cc-alpha-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cc-alpha-row .cc-bar { flex: 1 1 auto; min-width: 0; }
+.cc-pct { flex: 0 0 7.5rem; display: grid; gap: 2px; min-width: 0; }
+.cc-pct label { font-size: 0.85rem; color: var(--text-muted); }
+.cc-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.cc-share[hidden], .cc-share-box[hidden] { display: none; }
+.cc-share-btn { min-height: 44px; padding: 8px 14px; font: inherit; font-weight: 700; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.cc-share-btn:hover { background: var(--current-row); }
+.cc-share-btn:focus-visible, .cc-share-url:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cc-share-msg { margin: 0; font-weight: 700; color: var(--text); }
+.cc-share-msg:empty { display: none; }
+.cc-share-box { flex: 1 1 100%; display: grid; gap: 4px; min-width: 0; }
+.cc-share-url { font-family: Consolas, monospace; font-size: 0.95rem; }
 .cc-square { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; touch-action: none; cursor: crosshair; }
 .cc-square::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0)); }
 .cc-square::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000000, rgba(0, 0, 0, 0)); }
@@ -5043,8 +5062,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .cc-bar-fill { position: absolute; inset: 0; }
 .cc-thumb--bar { top: 50%; }
 .cc-square:focus-visible, .cc-bar:focus-visible, .cc-input:focus-visible, .cc-copy:focus-visible,
-.cc-eyedropper:focus-visible, .cc-recent-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.cc-section { margin-top: 20px; min-width: 0; }
+.cc-eyedropper:focus-visible, .cc-recent-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }.cc-section { margin-top: 20px; min-width: 0; }
 .cc-section h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .cc-note { margin: 0 0 10px; color: var(--text-muted); }
 .cc-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px; }
