@@ -3065,27 +3065,30 @@ def tools_side(current=None):
             f'<ul class="unit-list">{rows}</ul>\n</div>\n</aside>\n')
 
 
+def tool_card(tool):
+    """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, one-line label, title).
+    The icon is images/pdf-tools/<tool id>.svg (drawn by scripts/make_pdf_tool_icons.py)."""
+    icon = tool["id"] if (ROOT / "images" / "pdf-tools" / f'{tool["id"]}.svg').exists() else UNIT_ICON_FALLBACK
+    folder = "pdf-tools" if icon == tool["id"] else "units"
+    return (f'<a class="card card-link" href="{tool["id"]}.html"><div class="card-head">'
+            f'<span class="unit-icon"><img class="unit-icon-svg" src="../images/{folder}/{icon}.svg" alt="" width="40" height="40"></span>'
+            f'<div><p class="card-label">{esc(tool["blurb"])}</p><h3 class="card-title">{esc(tool["title"])}</h3></div></div></a>')
+
+
 def tools_index_content():
-    """The Tools landing page: a card for each tool, with the right-hand list of tools."""
+    """The Tools landing page: tool cards in groups, laid out like a course page."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
     sections = "".join(
-        f'<section class="lesson-card news-list tool-group"><h2 class="news-list-title">{esc(group)}</h2>'
-        + "".join(f'<article class="news-item tool-entry">{tool_icon(tool, " tool-ico--big")}<div class="tool-entry-text">'
-                  f'<h3><a href="{tool["id"]}.html">{esc(tool["title"])}</a></h3><p>{esc(tool["summary"])}</p></div></article>'
-                  for tool in tools)
-        + '</section>' for group, tools in tool_groups())
+        f'<section class="course-section"><h2 class="section-title">{esc(group)}</h2>'
+        f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></section>'
+        for group, tools in tool_groups())
     return (
-        '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
-        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
-        '<h1>PDF Tools</h1>\n'
-        f'<p class="lead no-clamp">{esc(TOOLS_INTRO)}</p>\n'
-        '</section>\n'
-        f'{sections}\n'
-        '</article>\n'
-        f'{tools_side()}'
-        '</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+        '<div class="course-card">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>PDF Tools</h1><p class="lead">{esc(TOOLS_INTRO)}</p></section>'
+        f'{sections}'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        '</div>'
     )
 
 
