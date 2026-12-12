@@ -4759,3 +4759,27 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .wm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .quiz-button.wm-chip { padding: 4px 12px; font-size: 0.9rem; }
 @media (max-width: 767px) { .wm-layout .pn-preview { order: -1; } }   /* on a phone the preview comes first, so changes can be seen as they are made */
+
+/* Crop PDF Pages (js/pdf-crop.js): a blue frame with draggable edges and corners over the preview page, and dark strips over the part that is cut away. */
+.cr-sheet { margin: 12px; }
+.cr-shade { position: absolute; background: rgba(0, 0, 0, 0.5); pointer-events: none; }
+.cr-rect { position: absolute; inset: 0; border: 2px solid #1d6fd8; pointer-events: none; box-sizing: border-box; }
+.cr-sheet:not(.is-ready) .cr-rect { display: none; }
+.cr-h { position: absolute; pointer-events: auto; touch-action: none; }
+.cr-n, .cr-s { left: 14px; right: 14px; height: 24px; cursor: ns-resize; }
+.cr-n { top: -13px; }
+.cr-s { bottom: -13px; }
+.cr-w, .cr-e { top: 14px; bottom: 14px; width: 24px; cursor: ew-resize; }
+.cr-w { left: -13px; }
+.cr-e { right: -13px; }
+.cr-nw, .cr-ne, .cr-sw, .cr-se { width: 28px; height: 28px; }
+.cr-nw { top: -15px; left: -15px; cursor: nwse-resize; }
+.cr-se { bottom: -15px; right: -15px; cursor: nwse-resize; }
+.cr-ne { top: -15px; right: -15px; cursor: nesw-resize; }
+.cr-sw { bottom: -15px; left: -15px; cursor: nesw-resize; }
+.cr-nw::after, .cr-ne::after, .cr-sw::after, .cr-se::after { content: ""; position: absolute; left: 8px; top: 8px; width: 12px; height: 12px; background: #1d6fd8; border: 2px solid #ffffff; border-radius: 2px; box-sizing: border-box; }
+.cr-show { display: flex; align-items: center; gap: 8px; margin-top: 8px; line-height: 1.2; }
+.cr-show label { font-weight: 700; }
+.cr-show .pdf-text { width: 5.5rem; }
+@media (min-width: 768px) { .cr-layout { grid-template-columns: minmax(0, 1fr) 380px; } }
+@media (max-width: 767px) { .cr-layout .pn-preview { order: -1; } }   /* on a phone the preview comes first, so the edges can be dragged and the amounts seen */

@@ -2988,6 +2988,7 @@ TOOL_ICONS = {
     "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     "page-numbers": "M5 3h14v18H5zM10 17h4",
     "add-watermark": "M5 3h14v18H5zM8 16l8-8M8 11l5-5M11 18l5-5",
+    "crop-pdf": "M7 2v15h15M2 7h15v15",
     "protect-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v3",
     "unlock-pdf": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-1.5M12 15v3",
     "images-to-pdf": "M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M8.5 7.5a1.5 1.5 0 1 0 .01 0z",
