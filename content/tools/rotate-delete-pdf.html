@@ -1,0 +1,43 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="pages" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp" data-editor hidden>
+<p class="pdf-summary" data-summary></p>
+<div class="pp-bar">
+<button type="button" class="pdf-small" data-all-left>Turn all pages left</button>
+<button type="button" class="pdf-small" data-all-right>Turn all pages right</button>
+<button type="button" class="pdf-small" data-reset>Undo all changes</button>
+</div>
+<ul class="pp-grid" data-grid></ul>
+</div>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Save PDF</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+
+<h2>How to rotate or delete PDF pages</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Every page appears as a small picture. Press the turn buttons under a page to rotate it left or right.</li>
+<li>Press <strong>Delete</strong> under a page you do not want. Press <strong>Restore</strong> if you change your mind.</li>
+<li>Press <strong>Save PDF</strong>, then press the download button.</li>
+</ol>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and changed inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Turning a page only changes how it is shown. The words and pictures on the page are not changed.</li>
+<li>You cannot delete every page. At least one page must stay.</li>
+<li>A PDF that is protected with a password cannot be changed. Remove the password first, then add the file again.</li>
+<li>Bookmarks (the outline panel) and fill-in form fields that belong to deleted pages may be lost.</li>
+</ul>

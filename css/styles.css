@@ -4662,3 +4662,25 @@ html.js .carousel-btn { display: flex; }
   .pe-options { gap: 8px 12px; }
   .pe-stage { padding: 6px; }
 }
+
+/* ---------- Rotate and Delete PDF Pages (tools/rotate-delete-pdf.html, js/pdf-pages.js) ---------- */
+/* A grid of page cards. Each thumbnail sits in a square box the size of the longest side, so a page turned 90 degrees still fits. */
+.pp[hidden] { display: none; }
+.pp-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+/* .lesson-card ul gets display: flow-root from 1024px up (see "Desktop: boxes and lists beside a floated picture"), which would
+   turn the grid into one column, so the selector here is stronger. */
+.lesson .lesson-card ul.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pp-card { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 10px 8px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); }
+.pp-card.is-gone { opacity: 0.55; border-style: dashed; }
+.pp-thumb { display: flex; align-items: center; justify-content: center; max-width: 100%; background: #e5e7eb; border-radius: 4px; }
+:root[data-theme="dark"] .pp-thumb { background: #0f172a; }
+.pp-wrap { display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
+.pp-canvas { display: block; background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.pp-wrap:not(.is-drawn) .pp-canvas { width: 106px; height: 150px; }   /* a blank page shape until the page is drawn */
+.pp-card.is-gone .pp-canvas { filter: grayscale(1); }
+.pp-label { margin: 0; font-weight: 700; }
+.pp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pp-turn { min-width: 40px; font-size: 1.1rem; line-height: 1.2; }
+@media (prefers-reduced-motion: reduce) { .pp-wrap { transition: none; } }
+@media (max-width: 599.98px) { .lesson .lesson-card ul.pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .pp-card { padding: 8px 4px; } }
