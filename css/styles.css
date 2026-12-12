@@ -5295,3 +5295,27 @@ html.js .share { display: block; }
 }
 .share-item:hover { background: var(--current-row); }
 @media print { .share { display: none !important; } }
+
+/* ---------- Tools menus: separate cards ---------- */
+/* Tools landing page: the title and each category of tools are separate white cards (all widths), with space between them.
+   The tool cards inside are tinted as on the course pages. */
+.course-card--split {
+  background: var(--surface);
+  border: 1px solid #d0d1d5;
+  border-radius: 4px;
+  padding: 16px;
+  margin: 0 0 28px;
+}
+:root[data-theme="dark"] .course-card--split { border-color: var(--border); }
+.course-card--split .card-link { background: #f1f5f9; }
+:root[data-theme="dark"] .course-card--split .card-link { background: var(--bg); }
+.course-card--split .section-title { margin: 0 0 12px; }
+.course-card--split .section-subtitle { margin: 16px 0 8px; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.course-card--split .section-title + .section-subtitle { margin-top: 0; }
+@media (min-width: 1024px) {
+  .course-card--split { padding: 20px 24px; }
+}
+/* Right-hand menu on tool pages: the first heading in a card sits close to the title; the sticky PDF Tools card is above the cards
+   that scroll up behind it. */
+.tools-side .tools-side-heading:first-of-type { margin-top: 8px; }
+.tools-side .news-box--sticky { z-index: 2; }
