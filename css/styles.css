@@ -4547,3 +4547,34 @@ html.js .carousel-btn { display: flex; }
 .pdf-text { box-sizing: border-box; width: 100%; max-width: 28rem; padding: 6px 10px; font: inherit; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
 .pdf-text:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .pdf-options[hidden], .pdf-ranges[hidden] { display: none; }
+
+/* PDF tool progress panel: a picture that matches the stage (loading, merging or splitting) and a bar that fills as the work goes on.
+   Each picture's base style is its finished state, so with reduced motion it is shown still. */
+.pdf-progress { margin: 14px 0 0; padding: 12px 14px 14px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.pdf-progress[hidden] { display: none; }
+.pdf-anim { display: none; width: min(100%, 220px); height: auto; margin: 0 auto 8px; overflow: visible; }
+.pdf-progress[data-kind="load"] .pdf-anim--load,
+.pdf-progress[data-kind="merge"] .pdf-anim--merge,
+.pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
+.pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
+.pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+.pdf-anim .tray { fill: none; stroke: var(--title); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pdf-anim .m-out rect { fill: var(--panel-green-bg); stroke: #16a34a; }
+.pdf-anim .pg-drop { transform: translateY(40px); animation: pdf-drop 1.4s ease-in infinite; }
+.pdf-anim .m-in { animation: pdf-merge-in 2.2s ease-in-out infinite; }
+.pdf-anim .m-in:nth-of-type(2) { animation-delay: 0.1s; }
+.pdf-anim .m-in:nth-of-type(3) { animation-delay: 0.2s; }
+.pdf-anim .m-out { animation: pdf-merge-out 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pdf-anim .s-out { transform: translate(110px, var(--dy)); animation: pdf-split-out 2.2s ease-in-out infinite; }
+.pdf-bar { height: 10px; border-radius: 5px; background: var(--border); overflow: hidden; }
+.pdf-bar > span { display: block; width: 0; height: 100%; background: #22c55e; transition: width 0.3s ease; }
+.pdf-progress-text { margin: 8px 0 0; font-size: 0.9rem; color: var(--text-muted); overflow-wrap: anywhere; }
+@keyframes pdf-drop { 0% { transform: translateY(-6px); opacity: 0; } 15% { opacity: 1; } 75% { transform: translateY(40px); opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+@keyframes pdf-merge-in { 0% { transform: translate(0, 0); opacity: 1; } 55% { transform: translate(115px, var(--dy)); opacity: 1; } 70%, 100% { transform: translate(115px, var(--dy)); opacity: 0; } }
+@keyframes pdf-merge-out { 0%, 50% { opacity: 0; transform: scale(0.7); } 70% { opacity: 1; transform: scale(1.1); } 80%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes pdf-split-out { 0%, 8% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 60% { transform: translate(110px, var(--dy)); opacity: 1; } 90% { transform: translate(110px, var(--dy)); opacity: 1; } 100% { transform: translate(110px, var(--dy)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pdf-anim .pg-drop, .pdf-anim .m-in, .pdf-anim .m-out, .pdf-anim .s-out { animation: none; }
+  .pdf-anim .m-in { opacity: 1; }
+  .pdf-bar > span { transition: none; }
+}
