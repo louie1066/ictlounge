@@ -382,7 +382,7 @@
       queue = [];
       drawing = false;
       if (observer) observer.disconnect();
-      if (pdfDoc) pdfDoc.destroy();
+      if (pdfDoc) pdfDoc.loadingTask.destroy();   // PDF.js 6: the document is closed through its loading task
       pdfDoc = null; pdfBytes = null; pages = [];
       grid.textContent = "";
       dirty = false;
