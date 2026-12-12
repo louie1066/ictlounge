@@ -426,7 +426,7 @@
   /* ---------- Spin ---------- */
 
   // The winner was chosen before the spin starts. The wheel turns a few times, then stops with the
-  // winner's segment under the pointer. It starts slowly, speeds up, then slows down (smoothstep easing).
+  // winner's segment under the pointer. It starts slowly, speeds up, then slows down (smootherstep easing).
   function runAnimation(pool, winner, done) {
     segs = pool;
     var n = pool.length;
@@ -453,7 +453,7 @@
     function frame(now) {
       if (t0 === null) { t0 = now; }
       var t = Math.min(1, (now - t0) / SPIN_MS);
-      var eased = t * t * (3 - 2 * t);
+      var eased = t * t * t * (t * (6 * t - 15) + 10);   // smootherstep: gentle start, long soft stop
       rotation = start + (stop - start) * eased;
       var k = segmentAtPointer(rotation, a);
       if (k !== last) { last = k; safeTick(); }
