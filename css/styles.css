@@ -5093,6 +5093,37 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
   .py.py--full.py--turtle .py-turtle { max-width: min(400px, calc(100vh - 28vh - 240px)); }
 }
 @media (max-width: 1023px) { .py.py--full { --ce-h: 40vh; } }
+/* Trace table: a yellow bar behind the line about to run, and the table under a shorter output box. */
+.py { --py-trace-bar: rgba(252, 211, 77, 0.22); --py-trace-line: #fcd34d; }
+:root[data-theme="light"] .py { --py-trace-bar: rgba(250, 204, 21, 0.35); --py-trace-line: #b45309; }
+.py-tracebar { position: absolute; top: 0; left: 0; right: 0; background: var(--py-trace-bar); border-left: 4px solid var(--py-trace-line); pointer-events: none; }
+.py-tracebar[hidden] { display: none; }
+.py-traceno { display: inline-block; min-width: 100%; color: #0b1220; background: #fcd34d; border-radius: 3px; font-weight: 700; }
+.py.py--trace .py-console { height: 8rem; }
+.py-trace { margin: 12px 0 0; }
+.py-trace[hidden] { display: none; }
+.py-trace-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.py-trace-controls .quiz-button { min-height: 44px; }
+.py-trace-controls .quiz-button:disabled { opacity: 0.45; cursor: default; }
+.py-trace-speed { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+.py-trace-speed input { width: 6.5rem; accent-color: #16a34a; }
+.py-trace-next { min-height: 1.5em; margin: 0 0 8px; overflow-wrap: anywhere; }
+.py-trace-next code { font-family: Consolas, "Courier New", ui-monospace, monospace; }
+.py-trace-wrap { max-height: 20rem; overflow: auto; background: var(--surface); border: 2px solid var(--border); border-radius: 6px; }
+.py-trace-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* The table grows sideways and scrolls inside its box, so names and numbers are never split; only long values such as lists wrap, at their spaces. */
+.py-trace-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: var(--py-fs); }
+.py-trace-table th, .py-trace-table td { padding: 6px 8px; text-align: left; vertical-align: top; white-space: nowrap; border: 1px solid var(--border); }
+.py-trace-table td { max-width: 16em; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
+.py-trace-table th { position: sticky; top: 0; z-index: 1; font-family: inherit; color: var(--title); background: var(--table-head); }
+.py-trace-table td:first-child, .py-trace-table th:first-child { width: 3.5em; text-align: center; font-weight: 700; }
+.py-trace-scope { display: block; font-size: 0.8em; font-weight: 400; color: var(--text-muted); }
+.py-trace-table tr.is-new td { background: var(--current-row); }
+@media (min-width: 1024px) {
+  /* Beside the code box, so the yellow line and the table can be seen together */
+  .py.py--trace .py-console { height: 7rem; }
+  .py.py--trace .py-trace-wrap { max-height: calc(var(--ce-h) - 7rem - 150px); min-height: 10rem; }
+}
 
 /* Colour Converter (Tools menu, content/tools/colour-converter.html, js/colour-converter.js).
    A picker laid out like the Google colour picker: preview on top, colour square, hue bar and opacity bar,

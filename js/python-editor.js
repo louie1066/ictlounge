@@ -9,7 +9,8 @@
    5. Running: loading Skulpt on first use, Run, Stop, the "still running" note, turtle drawing
    6. Friendly error help: plain-English explanations of Python's error messages
    7. Files and links: open and download .py, code inside a link
-   8. Text size, full screen, saving in localStorage, Reset and start-up */
+   8. Text size, full screen, saving in localStorage, Reset and start-up
+   9. Trace table: runs the program one line at a time and shows each variable's value, like an IGCSE trace table */
 (function () {
   "use strict";
 
@@ -282,6 +283,11 @@
   panel.appendChild(wrap);
 
   var errorLine = 0;        // line number marked in red in the gutter (0 = none)
+  var traceLine = 0;        // line about to run while tracing, marked in yellow (0 = none)
+  var traceBar = document.createElement("div");   // yellow bar behind the line about to run
+  traceBar.className = "py-tracebar";
+  traceBar.hidden = true;
+  wrap.insertBefore(traceBar, area);
   var escapeArmed = false;  // true after Esc, so the next Tab leaves the box
 
   function paint() {
@@ -289,7 +295,8 @@
     pre.innerHTML = colourPython(text) + "\n";   // the extra line keeps the last empty line the same height as the textarea
     var lines = text.split("\n").length, numbers = [];
     for (var i = 1; i <= lines; i++) {
-      numbers.push(i === errorLine ? "<span class=\"py-errline\">" + i + "</span>" : String(i));
+      numbers.push(i === errorLine ? "<span class=\"py-errline\">" + i + "</span>" :
+        i === traceLine ? "<span class=\"py-traceno\">" + i + "</span>" : String(i));
     }
     gutter.innerHTML = numbers.join("\n");
     syncScroll();
@@ -299,6 +306,7 @@
     pre.scrollTop = area.scrollTop;
     pre.scrollLeft = area.scrollLeft;
     gutter.scrollTop = area.scrollTop;
+    placeTraceBar();
   }
 
   // Types text at the cursor. insertText keeps Undo working; setRangeText is the fallback.
@@ -357,6 +365,7 @@
   area.addEventListener("blur", function () { escapeArmed = false; });
 
   function setCode(code) {
+    if (tracing && running) { stop(); }
     area.value = code;
     errorLine = 0;
     area.scrollTop = 0;
@@ -401,7 +410,8 @@
     consoleBox.scrollTop = consoleBox.scrollHeight;
   }
 
-  function write(text) {
+  function write(text, isEcho) {
+    if (tracing && !isEcho) { trace.out += text; }
     pending += text;
     if (!flushQueued) { flushQueued = true; requestAnimationFrame(flush); }
   }
@@ -453,10 +463,12 @@
         label.remove();
         inputWait = null;
         waitedMs += Date.now() - waitStarted;
-        write(value + "\n");
+        write(value + "\n", true);   // the typed answer is not output, so it stays out of the trace table
         flush();
+        traceButtons();
         resolve(value);
       });
+      traceButtons();
       say("Waiting for your answer in the output box.");
       box.focus({ preventScroll: true });
       label.scrollIntoView({ block: "nearest" });
@@ -478,6 +490,7 @@
   var runStarted = 0, waitStarted = 0, waitedMs = 0, longTimer = null;
   var skulptLoading = null;
   var STOP = { stopped: true };   // thrown to end a run when Stop is pressed
+  var tracing = false;            // true while a program runs in trace mode
 
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
@@ -511,6 +524,7 @@
   function setRunning(state) {
     running = state;
     runBtn.disabled = state;
+    traceStartBtn.disabled = state;
     stopBtn.disabled = !state;
     root.classList.toggle("py--running", state);
     if (longTimer) { clearInterval(longTimer); longTimer = null; }
@@ -522,9 +536,11 @@
     turtleTarget.textContent = "";
   }
 
-  function run() {
+  function run(traceMode) {
     if (running) { return; }
     var code = area.value;
+    tracing = traceMode === true;
+    showTracePanel(tracing);
     stopRequested = false;
     errorLine = 0;
     paint();
@@ -538,6 +554,7 @@
     }).catch(function (e) {
       if (e === STOP) { finish("Program stopped."); return; }
       setRunning(false);
+      traceEnd();
       say("Python could not be loaded. Check your internet connection and click Run again.", true);
     });
   }
@@ -555,13 +572,16 @@
       inputfunTakesPrompt: true,
       __future__: Sk.python3,
       execLimit: null,       // no time limit: the Stop button ends a program instead
-      yieldLimit: 100        // let the page breathe every 100 ms, so Stop and the output box keep working
+      yieldLimit: 100,       // let the page breathe every 100 ms, so Stop and the output box keep working
+      debugging: tracing,    // trace mode: Skulpt pauses before each line of the visitor's code
+      breakpoints: function (file) { return file === "<stdin>.py"; }
     });
     Sk.TurtleGraphics = { target: turtleTarget, width: 400, height: 400 };
     runStarted = Date.now();
     waitedMs = 0;
-    say("Running…");
-    longTimer = setInterval(function () {
+    say(tracing ? "Tracing. Click Step to run the first line." : "Running…");
+    if (tracing) { traceStart(code); }
+    longTimer = tracing ? null : setInterval(function () {
       var busy = Date.now() - runStarted - waitedMs - (inputWait ? Date.now() - waitStarted : 0);
       if (!inputWait && busy > LONG_RUN_S * 1000) {
         say("Still running after " + LONG_RUN_S + " seconds. If your program is stuck in a loop that never ends, click Stop.");
@@ -569,13 +589,19 @@
         longTimer = null;
       }
     }, 1000);
+    var handlers = { "*": function () { if (stopRequested) { throw STOP; } } };
+    if (tracing) { handlers["Sk.debug"] = tracePause; handlers["Sk.delay"] = tracePause; }
     Sk.misceval.asyncToPromise(function () {
       return Sk.importMainWithBody("<stdin>", false, code, true);
-    }, { "*": function () { if (stopRequested) { throw STOP; } } })
+    }, handlers)
       .then(function () {
-        finish(turtle ? "Program finished. Your drawing is under the output." : "Program finished.");
+        traceFinal();
+        finish(tracing ? "Trace finished. The table shows every change, line by line." :
+          turtle ? "Program finished. Your drawing is under the output." : "Program finished.");
       }, function (err) {
-        if (err === STOP || stopRequested) { finish("Program stopped."); return; }
+        if (err === TRACE_FULL) { traceFinal(); finish("The trace stopped after " + TRACE_MAX_ROWS + " rows, to keep the table readable. Click Run to run the whole program."); return; }
+        if (err === STOP || stopRequested) { traceFinal(); finish("Program stopped."); return; }
+        traceFinal();
         showError(err, code);
       });
   }
@@ -584,6 +610,7 @@
     flush();
     setRunning(false);
     if (inputWait) { inputWait.reject(STOP); }
+    traceEnd();
     say(message);
   }
 
@@ -591,6 +618,7 @@
     if (!running) { return; }
     stopRequested = true;
     if (inputWait) { inputWait.reject(STOP); }
+    if (traceWait) { traceWait.reject(STOP); }
     if (!window.Sk || !window.Sk.builtinFiles) { return; }
     // A program waiting on a turtle animation ends at its next step; this makes sure the buttons come back.
     setTimeout(function () { if (running && stopRequested) { finish("Program stopped."); } }, 400);
@@ -613,6 +641,7 @@
     if (consoleBox.lastChild && !/\n$/.test(consoleBox.textContent)) { write("\n"); flush(); }
     writeLine((info.line ? "Error on line " + info.line + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
     setRunning(false);
+    traceEnd();
     say("Your program stopped because of an error" + (info.line ? " on line " + info.line : "") + ".", true);
     var help = explain(info, code);
     helpText.innerHTML = help.html;
@@ -1010,6 +1039,320 @@
     });
   }
 
+  /* ---------- 9. Trace table ----------
+     Skulpt is run with debugging on, so it pauses before each line of the visitor's code ("Sk.debug"), and at the top of
+     every loop pass ("Sk.delay"). At each pause this part reads the variables, compares them with the last pause, and adds
+     a row for each line that changed a value or printed something, as in an IGCSE trace table.
+     Module variables are in the frame's $loc; a function's own variables (and its parameters) are in its $tmps. */
+
+  var TRACE_MAX_ROWS = 500;
+  var TRACE_FULL = { full: true };                   // thrown when the table reaches TRACE_MAX_ROWS
+  var TRACE_SPEEDS = [0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 20];   // lines per second for Auto, slider 1 to 10
+  var traceBox = $("[data-trace]");
+  var traceStartBtn = $("[data-trace-start]");
+  var traceStepBtn = $("[data-trace-step]");
+  var traceAutoBtn = $("[data-trace-auto]");
+  var traceSpeed = $("[data-trace-speed]");
+  var traceEndBtn = $("[data-trace-end]");
+  var traceStopBtn = $("[data-trace-stop]");
+  var traceCopyBtn = $("[data-trace-copy]");
+  var traceNext = $("[data-trace-next]");
+  var traceHead = $("[data-trace-head]");
+  var traceBody = $("[data-trace-body]");
+  var traceScroll = $("[data-trace-scroll]");
+  var traceWait = null;   // { resolve, reject } while the trace is paused before a line
+  var trace = null;       // the table and what was seen at the last pause
+  var autoTimer = null;
+
+  function showTracePanel(on) {
+    if (on) { traceHead.innerHTML = ""; traceBody.textContent = ""; traceNext.textContent = "Loading Python…"; }
+    traceBox.hidden = !on;
+    root.classList.toggle("py--trace", on);
+  }
+
+  function traceStart(code) {
+    trace = {
+      lines: code.split("\n"), defs: {}, columns: [], names: {}, rows: [], out: "", globals: null,
+      prev: null, snap: {}, auto: false, toEnd: false, lastYield: Date.now()
+    };
+    area.readOnly = true;   // editing would make the line numbers wrong
+    traceHead.innerHTML = "";
+    traceBody.textContent = "";
+    traceCopyBtn.disabled = true;
+    drawHead();
+    setAuto(false);
+    traceButtons();
+    traceNext.textContent = "Starting…";
+  }
+
+  // Name of the function that line n is inside: the nearest "def" above it that is pushed in less.
+  function enclosingDef(n) {
+    if (trace.defs[n] !== undefined) { return trace.defs[n]; }
+    var lines = trace.lines, ind = indentOf(lines[n - 1] || ""), name = "";
+    for (var i = n - 2; i >= 0; i--) {
+      if (!lines[i].trim()) { continue; }
+      var li = indentOf(lines[i]);
+      if (li < ind) {
+        var m = /^\s*def\s+([A-Za-z_]\w*)/.exec(lines[i]);
+        if (m) { name = m[1]; break; }
+        ind = li;
+      }
+    }
+    trace.defs[n] = name;
+    return name;
+  }
+
+  // Where a name is first written in the code; a function's variables are looked for from its def line.
+  function firstUse(v) {
+    var code = trace.lines.join("\n"), from = 0;
+    if (v.fn) {
+      var d = new RegExp("^\\s*def\\s+" + v.fn + "\\b", "m").exec(code);
+      if (d) { from = d.index; }
+    }
+    var m = new RegExp("\\b" + v.name + "\\b").exec(code.slice(from));
+    return m ? from + m.index : code.length;
+  }
+
+  // The loop variables of a "for" line, for example "for i, x in ..." gives i and x.
+  function loopTargets(n) {
+    var m = /^\s*for\s+(.+?)\s+in\b/.exec(trace.lines[n - 1] || ""), names = {};
+    if (m) { m[1].replace(/[()\[\]\s]/g, "").split(",").forEach(function (x) { if (x) { names[x] = true; } }); }
+    return names;
+  }
+
+  // Python's own way of showing a value, for example 'Ana' for text. Modules, functions and other objects are left out.
+  function reprOf(value) {
+    var text;
+    try { text = window.Sk.misceval.objectRepr(value); } catch (e) { return null; }
+    text = String(text && text.v !== undefined ? text.v : text);
+    if (text.charAt(0) === "<" && text.charAt(text.length - 1) === ">") { return null; }
+    return text.length > 200 ? text.slice(0, 199) + "…" : text;
+  }
+
+  function snapshot(frames) {
+    var vals = {};
+    frames.forEach(function (fr, i) {
+      var source = i === 0 ? (fr.frame.$gbl || fr.frame.$loc || {}) : (fr.frame.$tmps || {});
+      var fn = i === 0 ? "" : fr.fn;
+      Object.keys(source).forEach(function (k) {
+        if (k.charAt(0) === "$" || k.slice(0, 2) === "__" || source[k] === undefined) { return; }
+        var text = reprOf(source[k]);
+        if (text === null) { return; }
+        var name = k.replace(/_\$rw\$$/, "");   // Skulpt adds _$rw$ to names that JavaScript keeps for itself, such as length
+        vals[(fn ? fn + "." : "") + name] = { name: name, fn: fn, text: text };
+      });
+    });
+    return vals;
+  }
+
+  // Works out which line each change belongs to, and adds the rows.
+  // prev is the pause before; cur is this pause (null when the program has ended).
+  function record(vals, cur, loopPause) {
+    var prev = trace.prev, out = trace.out, buckets = [];
+    trace.out = "";
+    function bucket(line) {
+      for (var i = 0; i < buckets.length; i++) { if (buckets[i].line === line) { return buckets[i]; } }
+      var b = { line: line, vals: {}, out: "" };
+      buckets.push(b);
+      return b;
+    }
+    if (prev) {
+      var depth = cur ? cur.depth : 1;
+      // After a function returns, a change (such as area = rectangle_area(6, 4)) belongs to the line that called it
+      var changeLine = depth < prev.depth ? prev.lines[depth - 1] : prev.line;
+      var targets = loopPause ? loopTargets(cur.line) : {};
+      var prefix = cur && cur.fn ? cur.fn + "." : "";
+      var isTarget = function (k) { return k === prefix + vals[k].name && targets[vals[k].name] === true; };
+      var changed = Object.keys(vals).filter(function (k) { return !trace.snap[k] || trace.snap[k].text !== vals[k].text; });
+      if (out) { bucket(prev.line).out = out; }
+      changed.forEach(function (k) { if (!isTarget(k)) { bucket(changeLine).vals[k] = vals[k].text; } });
+      // The loop variable gets its next value at the top of the loop, so it belongs to the "for" line
+      changed.forEach(function (k) { if (isTarget(k)) { bucket(cur.line).vals[k] = vals[k].text; } });
+      var newColumn = false;
+      changed.forEach(function (k) { trace.names[k] = vals[k]; });
+      // New columns go in the order the names first appear in the code (Skulpt lists a function's variables A to Z)
+      changed.filter(function (k) { return trace.columns.indexOf(k) === -1; })
+        .sort(function (a, b) { return firstUse(vals[a]) - firstUse(vals[b]); })
+        .forEach(function (k) { trace.columns.push(k); newColumn = true; });
+      if (newColumn) { drawHead(); redrawRows(); }
+      buckets.forEach(addRow);
+    }
+    trace.snap = vals;
+  }
+
+  function drawHead() {
+    var html = "<tr><th scope=\"col\">Line</th>";
+    trace.columns.forEach(function (k) {
+      var v = trace.names[k];
+      html += "<th scope=\"col\">" + escapeHtml(v.name) + (v.fn ? "<span class=\"py-trace-scope\">in " + escapeHtml(v.fn) + "()</span>" : "") + "</th>";
+    });
+    traceHead.innerHTML = html + "<th scope=\"col\">Output</th></tr>";
+  }
+
+  function rowHtml(row) {
+    var html = "<td>" + row.line + "</td>";
+    trace.columns.forEach(function (k) { html += "<td>" + (row.vals[k] !== undefined ? escapeHtml(row.vals[k]) : "") + "</td>"; });
+    return html + "<td>" + escapeHtml(row.out.replace(/\n$/, "")) + "</td>";
+  }
+
+  function redrawRows() {
+    traceBody.innerHTML = trace.rows.map(function (r) { return "<tr>" + rowHtml(r) + "</tr>"; }).join("");
+  }
+
+  function addRow(row) {
+    trace.rows.push(row);
+    var old = traceBody.querySelector(".is-new");
+    if (old) { old.classList.remove("is-new"); }
+    var tr = document.createElement("tr");
+    tr.className = "is-new";
+    tr.innerHTML = rowHtml(row);
+    traceBody.appendChild(tr);
+    traceScroll.scrollTop = traceScroll.scrollHeight;
+    traceCopyBtn.disabled = false;
+  }
+
+  // Called by Skulpt at each pause. Returning nothing lets Skulpt carry on by itself; returning a promise holds the program there.
+  function tracePause(susp) {
+    if (stopRequested) { throw STOP; }
+    var Sk = window.Sk, frames = [], s = susp, last = null;
+    while (s instanceof Sk.misceval.Suspension) {
+      if (s.$filename === "<stdin>.py" && s.$lineno) { frames.push({ frame: s, line: s.$lineno }); }
+      last = s;
+      s = s.child;
+    }
+    if (!frames.length || !last || last.$filename !== "<stdin>.py") { return; }   // not a pause in the visitor's code
+    var loopPause = susp.data.type === "Sk.delay";
+    var here = frames[frames.length - 1];
+    var cur = { line: here.line, depth: frames.length, fn: enclosingDef(here.line), lines: frames.map(function (f) { return f.line; }), loop: loopPause };
+    frames.forEach(function (f, i) { f.fn = i ? enclosingDef(f.line) : ""; });
+    trace.globals = frames[0].frame.$gbl || frames[0].frame.$loc;
+    var prev = trace.prev;
+    // A loop's first pass pauses twice on the same line with nothing in between: keep only the first pause
+    if (loopPause && prev && !prev.loop && prev.line === cur.line && prev.depth === cur.depth) { return; }
+    record(snapshot(frames), cur, loopPause);
+    trace.prev = cur;
+    if (trace.rows.length >= TRACE_MAX_ROWS) { throw TRACE_FULL; }
+    showTraceLine(cur.line);
+    return new Promise(function (resolve, reject) {
+      traceWait = { resolve: resolve, reject: reject };
+      traceButtons();
+      if (trace.toEnd) {
+        // Run to end: carry straight on, but let the page draw about every 30 ms
+        if (Date.now() - trace.lastYield > 30) { trace.lastYield = Date.now(); setTimeout(traceGo, 0); } else { traceGo(); }
+      } else if (trace.auto) {
+        autoTimer = setTimeout(traceGo, 1000 / TRACE_SPEEDS[traceSpeed.value - 1]);
+      }
+    }).then(function () { return susp.resume(); });
+  }
+
+  // Lets the paused program run its next line.
+  function traceGo() {
+    clearTimeout(autoTimer);
+    if (!traceWait) { return; }
+    var w = traceWait;
+    traceWait = null;
+    traceButtons();
+    if (!trace.toEnd) { say(trace.auto ? "Tracing automatically. Click Pause to stop at a line." : "Tracing. Click Step to run the next line."); }
+    w.resolve();
+  }
+
+  function showTraceLine(n) {
+    traceLine = n;
+    paint();
+    var text = (trace.lines[n - 1] || "").trim();
+    traceNext.innerHTML = "Next line to run: <strong>line " + n + "</strong> <code>" + escapeHtml(text) + "</code>";
+    // Scroll the code box so the line is in view
+    var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
+    var top = (n - 1) * lh;
+    if (top < area.scrollTop || top + lh > area.scrollTop + area.clientHeight - 20) {
+      area.scrollTop = Math.max(0, top - 2 * lh);
+      syncScroll();
+    }
+  }
+
+  function placeTraceBar() {
+    if (!traceLine) { traceBar.hidden = true; return; }
+    var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
+    var padTop = parseFloat(getComputedStyle(area).paddingTop) || 0;
+    traceBar.hidden = false;
+    traceBar.style.height = lh + "px";
+    traceBar.style.transform = "translateY(" + (padTop + (traceLine - 1) * lh - area.scrollTop) + "px)";
+  }
+
+  // The program has ended: changes made by the last line go into the table.
+  // Only the main program's variables can still be read, so the function variables seen last are kept as they were.
+  function traceFinal() {
+    if (!tracing || !trace || !trace.prev || !trace.globals) { return; }
+    var vals = snapshot([{ frame: { $gbl: trace.globals }, fn: "" }]);
+    Object.keys(trace.snap).forEach(function (k) { if (trace.snap[k].fn) { vals[k] = trace.snap[k]; } });
+    record(vals, null, false);
+  }
+
+  function traceEnd() {
+    if (!trace || !tracing) { tracing = false; return; }
+    clearTimeout(autoTimer);
+    traceWait = null;
+    tracing = false;
+    traceLine = 0;
+    area.readOnly = false;
+    paint();
+    setAuto(false);
+    trace.toEnd = false;
+    traceButtons();
+    traceNext.textContent = trace.rows.length ? "The trace has ended. " + trace.rows.length + " row" + (trace.rows.length === 1 ? "" : "s") + " in the table." : "The trace has ended. No variable changed and nothing was printed.";
+  }
+
+  function setAuto(on) {
+    if (trace) { trace.auto = on; }
+    traceAutoBtn.textContent = on ? "❚❚ Pause" : "▶ Auto";
+    traceAutoBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function traceButtons() {
+    var live = tracing && running;
+    var paused = live && !!traceWait && !inputWait;
+    traceStepBtn.disabled = !paused || (trace && (trace.auto || trace.toEnd));
+    traceAutoBtn.disabled = !live || (trace && trace.toEnd);
+    traceEndBtn.disabled = !live || (trace && trace.toEnd);
+    traceStopBtn.disabled = !live;
+  }
+
+  traceStartBtn.addEventListener("click", function () { run(true); });
+  traceStepBtn.addEventListener("click", traceGo);
+  traceAutoBtn.addEventListener("click", function () {
+    if (!trace || !tracing) { return; }
+    setAuto(!trace.auto);
+    traceButtons();
+    if (trace.auto) { traceGo(); } else { clearTimeout(autoTimer); say("Paused. Click Step to run the next line, or Auto to carry on."); }
+  });
+  traceEndBtn.addEventListener("click", function () {
+    if (!trace || !tracing) { return; }
+    trace.toEnd = true;
+    setAuto(false);
+    traceButtons();
+    say("Running to the end…");
+    traceGo();
+  });
+  traceStopBtn.addEventListener("click", stop);
+  traceSpeed.addEventListener("input", function () {
+    traceSpeed.setAttribute("aria-valuetext", TRACE_SPEEDS[traceSpeed.value - 1] + " lines a second");
+  });
+
+  // Copy as text: columns split by tabs, so it pastes into Word or Excel as a table.
+  traceCopyBtn.addEventListener("click", function () {
+    if (!trace || !trace.rows.length) { return; }
+    var clean = function (t) { return String(t).replace(/\s*\n\s*/g, " ").replace(/\t/g, " ").trim(); };
+    var head = ["Line"].concat(trace.columns.map(function (k) { var v = trace.names[k]; return v.fn ? v.name + " (in " + v.fn + ")" : v.name; }), ["Output"]);
+    var lines = [head.join("\t")].concat(trace.rows.map(function (r) {
+      return [r.line].concat(trace.columns.map(function (k) { return r.vals[k] !== undefined ? clean(r.vals[k]) : ""; }), [clean(r.out)]).join("\t");
+    }));
+    copyText(lines.join("\n") + "\n").then(function () {
+      say("Trace table copied. Paste it into Word, Excel or Google Sheets.");
+    }, function () {
+      say("The table could not be copied automatically. Your browser blocked it.", true);
+    });
+  });
+
   /* ---------- 8. Text size, full screen, saving, Reset and start-up ---------- */
 
   var sizeIndex = COARSE ? 1 : 0;
@@ -1091,7 +1434,7 @@
   });
   cancelBtn.addEventListener("click", function () { disarm(); say("Reset cancelled."); });
 
-  runBtn.addEventListener("click", run);
+  runBtn.addEventListener("click", function () { run(false); });
   stopBtn.addEventListener("click", stop);
   gotoBtn.addEventListener("click", function () {
     var n = parseInt(gotoBtn.getAttribute("data-line"), 10);
