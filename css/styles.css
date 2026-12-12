@@ -5385,10 +5385,13 @@ html.js .share { display: block; }
   .tools-set .tools-block .tools-cat > .section-title {
     margin: 16px 0 8px; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
   }
-  .tools-set .tools-cat + .tools-cat,
-  .tools-set .tools-block + .tools-cat {
+  .tools-set > .tools-cat + .tools-cat,
+  .tools-set > .tools-block + .tools-cat {
     margin-top: 20px; padding-top: 20px; border-top: 1px solid #d0d1d5;
   }
-  :root[data-theme="dark"] .tools-set .tools-cat + .tools-cat,
-  :root[data-theme="dark"] .tools-set .tools-block + .tools-cat { border-top-color: var(--border); }
+  :root[data-theme="dark"] .tools-set > .tools-cat + .tools-cat,
+  :root[data-theme="dark"] .tools-set > .tools-block + .tools-cat { border-top-color: var(--border); }
+  /* No lines between the PDF groups, and no outline round each tool tile. */
+  .tools-set .tools-block .tools-cat + .tools-cat { margin-top: 0; padding-top: 0; border-top: 0; }
+  .tools-set .card-link { border: 0; }
 }
