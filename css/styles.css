@@ -5348,3 +5348,13 @@ html.js .share { display: block; }
    that scroll up behind it. */
 .tools-side .tools-side-heading:first-of-type { margin-top: 8px; }
 .tools-side .news-box--sticky { z-index: 2; }
+
+/* Phones: a dividing line between the tool cards on the Tools page (the cards sit one under another, 16px apart,
+   and the line sits in the middle of that gap). Tablets and desktops keep the grid of cards without lines. */
+@media (max-width: 767.98px) {
+  .course-card--split .grid { gap: 16px; }
+  .course-card--split .grid > .card { position: relative; }
+  .course-card--split .grid > .card + .card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -8px; border-top: 1px solid var(--border);
+  }
+}
