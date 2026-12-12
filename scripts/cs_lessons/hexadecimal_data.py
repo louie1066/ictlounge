@@ -92,6 +92,7 @@ B2H_LIST = ["1110", "00111001", "10100111", "11011100", "101101", "1011000110",
             "0100111010110001", "1111000000101101"]
 B2H = {
     "id": "a2",
+    "calc": True,
     "title": "Activity 2: Binary into hexadecimal",
     "intro": "Convert each binary number into hexadecimal. Split the bits into groups of four, starting from the right.",
     "items": [{"kind": "text", "code": spaced(b) if len(b) % 4 == 0 else b, "ask": f"{len(b)}-bit binary:",
@@ -102,6 +103,7 @@ B2H = {
 H2B_LIST = ["B", "3D", "8A", "E6", "1F4", "C07", "5B2E", "90FC"]
 H2B = {
     "id": "a3",
+    "calc": True,
     "title": "Activity 3: Hexadecimal into binary",
     "intro": "Convert each hexadecimal number into binary. Write 4 bits for every hex digit. You can leave spaces between groups of bits.",
     "items": [{"kind": "binary", "bits": 4 * len(h), "code": h, "ask": f"Hex into {4 * len(h)}-bit binary:",
@@ -112,6 +114,7 @@ H2B = {
 H2D_LIST = ["2A", "7E", "C3", "F0", "3B1", "4E2", "D05", "2F0A"]
 H2D = {
     "id": "a4",
+    "calc": True,
     "title": "Activity 4: Hexadecimal into denary",
     "intro": "Convert each hexadecimal number into denary. Type the denary number in the box.",
     "items": [{"kind": "number", "code": h, "ask": "Hex:", "answer": str(int(h, 16)),
@@ -121,6 +124,7 @@ H2D = {
 D2H_LIST = [75, 200, 31, 250, 700, 1500, 4100, 9999]
 D2H = {
     "id": "a5",
+    "calc": True,
     "title": "Activity 5: Denary into hexadecimal",
     "intro": "Convert each denary number into hexadecimal. Use either method.",
     "items": [{"kind": "text", "code": str(n), "ask": "Denary:", "answer": hex_answers(format(n, "X")),

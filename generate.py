@@ -2170,7 +2170,32 @@ def lesson_activity_script(lesson):
     # v: tables marked lesson-table--bits (binary place values) load js/bits.js, which makes the bits clickable.
     if "lesson-table--bits" in text:
         scripts += '<script src="../js/bits.js" defer></script>'
+    # Lessons flagged "converter" in lessons.json get the number calculator card in the right-hand column (see converter_card).
+    if lesson.get("converter"):
+        scripts += '<script src="../js/converter.js" defer></script>'
     return scripts
+
+
+def converter_card():
+    """The number calculator card under "In this unit" (lessons flagged "converter" in lessons.json). Three boxes
+    (denary, binary, hexadecimal) filled in by js/converter.js. The activities link to it with #converter."""
+    return (
+        '<div class="unit-box converter-card" id="converter" role="group" aria-labelledby="converter-title">\n'
+        '<h2 class="unit-box-title" id="converter-title">Calculator</h2>\n'
+        '<div class="converter-body">\n'
+        '<p class="converter-intro">Type a number in any box to change it into the other two number systems.</p>\n'
+        '<label class="converter-label" for="conv-den">Denary</label>'
+        '<input class="converter-input" id="conv-den" data-base="den" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">\n'
+        '<label class="converter-label" for="conv-bin">Binary</label>'
+        '<input class="converter-input" id="conv-bin" data-base="bin" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">\n'
+        '<label class="converter-label" for="conv-hex">Hexadecimal</label>'
+        '<input class="converter-input" id="conv-hex" data-base="hex" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false">\n'
+        '<p class="converter-msg" role="status" aria-live="polite"></p>\n'
+        '<button type="button" class="converter-clear">Clear</button>\n'
+        '<p class="converter-warning"><strong>Calculators are not allowed in the exam.</strong> Use this to practise and to check your answers.</p>\n'
+        '</div>\n'
+        '</div>\n'
+    )
 
 
 def lesson_content(lesson, lessons, preview=False):
@@ -2262,11 +2287,15 @@ def lesson_content(lesson, lessons, preview=False):
         '</article>\n'
         '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
         f'{quick_links(lesson, lessons, preview)}'
+        # A lesson with a calculator keeps the unit box and the calculator together in one sticky block, so the calculator
+        # does not slide under the unit box on desktop.
+        f'{"<div class=\"side-sticky\">" if lesson.get("converter") else ""}'
         '<div class="unit-box">\n'
         '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
         f'{unit_list_html(unit_items, current_at)}'
         f'{unit_back}'
         '</div>\n'
+        f'{converter_card() + "</div>" if lesson.get("converter") else ""}'
         '</aside>\n'
         '</div>\n'
         # Bottom copy of the breadcrumb, just above the page footer (same as guide pages).

@@ -4428,3 +4428,29 @@ html.js .carousel-btn { display: flex; }
 .bits-reset { font: inherit; padding: 4px 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); }
 @media (prefers-reduced-motion: no-preference) { .bit-toggle { transition: background-color .15s, border-color .15s; } }
 @media print { .bits-readout { display: none; } }
+
+/* Number calculator card (js/converter.js), under "In this unit" on the Binary and Denary and Hexadecimal lessons.
+   On desktop the unit box and the calculator stick together; the box inside the wrapper does not stick on its own. */
+.side-sticky > .unit-box { position: static; }
+.converter-card { margin-top: 16px; scroll-margin-top: 140px; }
+.converter-body { padding: 12px 14px 14px; }
+.converter-intro { margin: 0 0 10px; font-size: 0.9rem; }
+.converter-label { display: block; margin: 8px 0 3px; font-weight: 700; font-size: 0.9rem; }
+.converter-input { width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit; font-size: 1rem; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text); }
+.converter-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.converter-input[aria-invalid="true"] { border-color: #dc2626; }
+.converter-msg { margin: 8px 0 0; font-size: 0.9rem; font-weight: 700; color: #b91c1c; }
+:root[data-theme="dark"] .converter-msg { color: #fca5a5; }
+.converter-msg:empty { display: none; }
+.converter-clear { margin-top: 10px; padding: 6px 14px; font: inherit; font-size: 0.9rem; cursor: pointer; border: 1px solid var(--border);
+  border-radius: 6px; background: transparent; color: var(--text); }
+.converter-warning { margin: 12px 0 0; padding: 8px 10px; font-size: 0.85rem; border: 1px solid var(--panel-red-border);
+  border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
+.activity-calc { margin: 0 0 14px; padding: 8px 12px; border: 1px solid var(--panel-red-border); border-left-width: 4px;
+  border-radius: 4px; background: var(--panel-red-bg); }
+@media (min-width: 1024px) {
+  .side-sticky { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); transition: top 0.25s ease; }
+  :root.nav-row-hidden .side-sticky { top: calc(var(--brand-h) + 6px); }
+}
+@media print { .converter-card { display: none; } }
