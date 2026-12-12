@@ -1,13 +1,9 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="ce py" data-pyeditor hidden>
-<div class="py-toolbar">
+<div class="py-toolbar py-actions">
 <button type="button" class="quiz-button py-run" data-run aria-keyshortcuts="Control+Enter">&#9654; Run</button>
 <button type="button" class="quiz-button pdf-secondary" data-stop disabled>&#9632; Stop</button>
 <button type="button" class="quiz-button pdf-secondary" data-trace-start>Trace table</button>
-<label class="visually-hidden" for="py-examples">Example programs</label>
-<select id="py-examples" class="py-select" data-examples>
-<option value="">Example programs&hellip;</option>
-</select>
 </div>
 <div class="py-toolbar py-toolbar--small">
 <input type="file" id="py-file" class="visually-hidden py-fileinput" data-file accept=".py,.txt,text/x-python,text/plain">
@@ -28,6 +24,10 @@
 <div class="py-filebar">
 <label class="py-filelabel" for="py-filename">File name</label>
 <input type="text" id="py-filename" class="py-filename" data-filename value="program.py" spellcheck="false" autocomplete="off" maxlength="60">
+<label class="visually-hidden" for="py-examples">Example programs</label>
+<select id="py-examples" class="py-select" data-examples>
+<option value="">Example programs&hellip;</option>
+</select>
 </div>
 <div class="ce-panel py-panel" data-panel></div>
 <p class="ce-keynote" id="py-keynote">Press Ctrl and Enter together to run. The Tab key adds four spaces. To move to the next control instead, press Esc, then Tab.</p>

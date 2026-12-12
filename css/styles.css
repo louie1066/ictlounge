@@ -5093,6 +5093,35 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
   .py.py--full.py--turtle .py-turtle { max-width: min(400px, calc(100vh - 28vh - 240px)); }
 }
 @media (max-width: 1023px) { .py.py--full { --ce-h: 40vh; } }
+/* Layout of the buttons. The file name and the example list sit together above the code box. On phones and tablets (under 1024px)
+   the page is one column in this order: file name and examples, code box, Run / Stop / Trace table directly under the code,
+   the status line, the output (with the trace table, error help and turtle drawing), and last the file and settings buttons.
+   "display: contents" lets each part be placed on its own, so the HTML stays the same for desktop. */
+.py[hidden] { display: none; }
+.py-filebar { flex-wrap: wrap; }
+.py-filebar .py-filename { flex: 1 1 9rem; }
+.py-filebar .py-select { flex: 1 1 11rem; min-width: 0; max-width: 18rem; box-sizing: border-box; }
+@media (max-width: 1023.98px) {
+  .py { display: flex; flex-direction: column; }
+  .py-workspace, .py .ce-codecol, .py-outcol { display: contents; }
+  .py > *, .py .ce-codecol > *, .py-outcol > * { flex-shrink: 0; }   /* in full screen the page is a fixed height: parts scroll, they do not squash */
+  .py .py-filebar { order: 1; }
+  .py .py-filebar .py-select { max-width: none; }
+  .py .py-panel { order: 2; }
+  .py .ce-keynote { order: 3; }
+  .py .py-actions { order: 4; margin: 12px 0 8px; }
+  .py .py-actions .quiz-button { flex: 1 1 auto; }
+  .py .py-status { order: 5; margin: 0 0 8px; }
+  .py .py-outcol > .py-label { order: 6; }
+  .py .py-console { order: 7; }
+  .py .py-trace { order: 8; }
+  .py .py-help { order: 9; }
+  .py .py-turtlebox { order: 10; }
+  .py .py-toolbar--small { order: 11; margin: 20px 0 0; }
+}
+@media (max-width: 767.98px) {
+  .py .ce-keynote { display: none; }   /* the Ctrl+Enter and Tab hints are for a keyboard */
+}
 /* Trace table: a yellow bar behind the line about to run, and the table under a shorter output box. */
 .py { --py-trace-bar: rgba(252, 211, 77, 0.22); --py-trace-line: #fcd34d; }
 :root[data-theme="light"] .py { --py-trace-bar: rgba(250, 204, 21, 0.35); --py-trace-line: #b45309; }
