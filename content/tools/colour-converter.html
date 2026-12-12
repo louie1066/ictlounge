@@ -1,0 +1,170 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="cc" data-colourconverter hidden>
+<div class="cc-layout">
+
+<div class="cc-picker">
+<div class="cc-preview-row">
+<div class="cc-swatch cc-checker"><span class="cc-swatch-colour" data-swatch role="img" aria-label="Chosen colour"></span></div>
+<div class="cc-preview-text">
+<p class="cc-label cc-label--strong">Chosen colour</p>
+<p class="cc-current" data-swatch-text>#2E86AB</p>
+<button type="button" class="cc-eyedropper" data-eyedropper hidden>Eyedropper: pick a colour from the screen</button>
+<p class="cc-msg" data-eye-msg role="status" aria-live="polite"></p>
+</div>
+</div>
+
+<p class="cc-label" id="cc-square-label">Shade: saturation (left to right) and brightness (top to bottom)</p>
+<div class="cc-square" data-square role="slider" tabindex="0" aria-labelledby="cc-square-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Saturation 100%, brightness 100%">
+<span class="cc-thumb" data-square-thumb></span>
+</div>
+
+<div class="cc-slider">
+<p class="cc-label" id="cc-hue-label">Hue (the colour family)</p>
+<div class="cc-bar cc-hue" data-hue role="slider" tabindex="0" aria-labelledby="cc-hue-label" aria-valuemin="0" aria-valuemax="360" aria-valuenow="200" aria-valuetext="Hue 200 degrees">
+<span class="cc-bar-track cc-hue-track"></span>
+<span class="cc-thumb cc-thumb--bar" data-hue-thumb></span>
+</div>
+</div>
+
+<div class="cc-slider">
+<p class="cc-label" id="cc-alpha-label">Opacity (0% is see-through, 100% is solid)</p>
+<div class="cc-bar cc-alpha" data-alpha role="slider" tabindex="0" aria-labelledby="cc-alpha-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Opacity 100%">
+<span class="cc-bar-track cc-checker"><span class="cc-bar-fill" data-alpha-fill></span></span>
+<span class="cc-thumb cc-thumb--bar" data-alpha-thumb></span>
+</div>
+</div>
+</div>
+
+<div class="cc-side">
+
+<section class="cc-section" aria-labelledby="cc-values-title">
+<h2 id="cc-values-title">Colour codes</h2>
+<p class="cc-note">Type in any box and the others, and the picker, change to match. Press <strong>Copy</strong> to copy a code.</p>
+<div class="cc-values">
+
+<div class="cc-box">
+<label class="cc-format" for="cc-hex">HEX</label>
+<input type="text" id="cc-hex" class="cc-input" data-field="hex" data-group="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-hex-help">
+<p class="cc-help" id="cc-hex-help">A code of letters and numbers, used in web pages. Example: #FF0000.</p>
+<p class="cc-msg" data-msg="hex" role="status" aria-live="polite"></p>
+<div class="cc-copyrow"><code class="cc-code" data-code="hex">#2E86AB</code><button type="button" class="cc-copy" data-copy="hex">Copy</button></div>
+<p class="cc-copied" data-copied="hex" role="status" aria-live="polite"></p>
+</div>
+
+<fieldset class="cc-box">
+<legend class="cc-format">RGB</legend>
+<p class="cc-help">Red, green and blue light, each from 0 to 255. Example: rgb(255, 0, 0) is pure red.</p>
+<div class="cc-triple">
+<div><label for="cc-r">Red</label><input type="number" id="cc-r" class="cc-input" data-field="rgb-r" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
+<div><label for="cc-g">Green</label><input type="number" id="cc-g" class="cc-input" data-field="rgb-g" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
+<div><label for="cc-b">Blue</label><input type="number" id="cc-b" class="cc-input" data-field="rgb-b" data-group="rgb" min="0" max="255" step="1" inputmode="numeric"></div>
+</div>
+<p class="cc-msg" data-msg="rgb" role="status" aria-live="polite"></p>
+<div class="cc-copyrow"><code class="cc-code" data-code="rgb">rgb(46, 134, 171)</code><button type="button" class="cc-copy" data-copy="rgb">Copy</button></div>
+<p class="cc-copied" data-copied="rgb" role="status" aria-live="polite"></p>
+</fieldset>
+
+<fieldset class="cc-box">
+<legend class="cc-format">HSL</legend>
+<p class="cc-help">Hue (0 to 360), saturation and lightness (each 0 to 100%). Easy to read by eye.</p>
+<div class="cc-triple">
+<div><label for="cc-hsl-h">Hue</label><input type="number" id="cc-hsl-h" class="cc-input" data-field="hsl-h" data-group="hsl" min="0" max="360" step="1" inputmode="numeric"></div>
+<div><label for="cc-hsl-s">Saturation %</label><input type="number" id="cc-hsl-s" class="cc-input" data-field="hsl-s" data-group="hsl" min="0" max="100" step="1" inputmode="numeric"></div>
+<div><label for="cc-hsl-l">Lightness %</label><input type="number" id="cc-hsl-l" class="cc-input" data-field="hsl-l" data-group="hsl" min="0" max="100" step="1" inputmode="numeric"></div>
+</div>
+<p class="cc-msg" data-msg="hsl" role="status" aria-live="polite"></p>
+<div class="cc-copyrow"><code class="cc-code" data-code="hsl">hsl(200, 60%, 47%)</code><button type="button" class="cc-copy" data-copy="hsl">Copy</button></div>
+<p class="cc-copied" data-copied="hsl" role="status" aria-live="polite"></p>
+</fieldset>
+
+<fieldset class="cc-box">
+<legend class="cc-format">HSV</legend>
+<p class="cc-help">Hue, saturation and brightness (value). Some art programs use it.</p>
+<div class="cc-triple">
+<div><label for="cc-hsv-h">Hue</label><input type="number" id="cc-hsv-h" class="cc-input" data-field="hsv-h" data-group="hsv" min="0" max="360" step="1" inputmode="numeric"></div>
+<div><label for="cc-hsv-s">Saturation %</label><input type="number" id="cc-hsv-s" class="cc-input" data-field="hsv-s" data-group="hsv" min="0" max="100" step="1" inputmode="numeric"></div>
+<div><label for="cc-hsv-v">Brightness %</label><input type="number" id="cc-hsv-v" class="cc-input" data-field="hsv-v" data-group="hsv" min="0" max="100" step="1" inputmode="numeric"></div>
+</div>
+<p class="cc-msg" data-msg="hsv" role="status" aria-live="polite"></p>
+<div class="cc-copyrow"><code class="cc-code" data-code="hsv">hsv(200, 63%, 67%)</code><button type="button" class="cc-copy" data-copy="hsv">Copy</button></div>
+<p class="cc-copied" data-copied="hsv" role="status" aria-live="polite"></p>
+</fieldset>
+
+<fieldset class="cc-box">
+<legend class="cc-format">CMYK</legend>
+<p class="cc-help">Cyan, magenta, yellow and black ink, each 0 to 100%. This is an approximation, because screens use RGB.</p>
+<div class="cc-quad">
+<div><label for="cc-c">Cyan %</label><input type="number" id="cc-c" class="cc-input" data-field="cmyk-c" data-group="cmyk" min="0" max="100" step="1" inputmode="numeric"></div>
+<div><label for="cc-m">Magenta %</label><input type="number" id="cc-m" class="cc-input" data-field="cmyk-m" data-group="cmyk" min="0" max="100" step="1" inputmode="numeric"></div>
+<div><label for="cc-y">Yellow %</label><input type="number" id="cc-y" class="cc-input" data-field="cmyk-y" data-group="cmyk" min="0" max="100" step="1" inputmode="numeric"></div>
+<div><label for="cc-k">Black %</label><input type="number" id="cc-k" class="cc-input" data-field="cmyk-k" data-group="cmyk" min="0" max="100" step="1" inputmode="numeric"></div>
+</div>
+<p class="cc-msg" data-msg="cmyk" role="status" aria-live="polite"></p>
+<div class="cc-copyrow"><code class="cc-code" data-code="cmyk">cmyk(0%, 74%, 67%, 33%)</code><button type="button" class="cc-copy" data-copy="cmyk">Copy</button></div>
+<p class="cc-copied" data-copied="cmyk" role="status" aria-live="polite"></p>
+</fieldset>
+
+</div>
+</section>
+
+<section class="cc-section" aria-labelledby="cc-binary-title">
+<h2 id="cc-binary-title">Binary</h2>
+<p class="cc-note">Each colour channel is one byte: 8 binary digits, worth 128 down to 1. The gap is after the first four digits, as in the Number Base Converter.</p>
+<div class="cc-bin">
+<p class="cc-bin-name">Red</p><div class="nt-bitrow" data-bitrow="r"></div>
+<p class="cc-bin-name">Green</p><div class="nt-bitrow" data-bitrow="g"></div>
+<p class="cc-bin-name">Blue</p><div class="nt-bitrow" data-bitrow="b"></div>
+</div>
+<p class="cc-bin24"><span class="cc-label">All 24 bits (Red, Green, Blue):</span> <code class="cc-code" data-bin24></code></p>
+</section>
+
+<section class="cc-section" aria-labelledby="cc-contrast-title">
+<h2 id="cc-contrast-title">Contrast checker</h2>
+<p class="cc-note">Use this when the chosen colour is the colour of text. The text needs a ratio of at least 4.5 to 1 against its background to pass AA for normal text.</p>
+<ul class="cc-contrast">
+<li><span>Against white</span> <span data-contrast="white"></span> <span class="cc-result" data-contrast-result="white"></span></li>
+<li><span>Against black</span> <span data-contrast="black"></span> <span class="cc-result" data-contrast-result="black"></span></li>
+</ul>
+<p class="cc-note" data-contrast-note hidden>The opacity is not counted in this check.</p>
+</section>
+
+<section class="cc-section" aria-labelledby="cc-recent-title">
+<h2 id="cc-recent-title">Recent colours</h2>
+<p class="cc-note" data-recent-empty>The colours you pick will appear here. The last 8 are kept in this browser.</p>
+<ul class="cc-recent" data-recent></ul>
+</section>
+
+</div>
+</div>
+</div>
+
+<h2>How to use the Colour Converter</h2>
+<ol>
+<li>Drag inside the big <strong>square</strong> to change how <strong>bright</strong> and how <strong>strong</strong> the colour is. Use the <strong>hue</strong> bar to change the colour family, such as red, green or blue.</li>
+<li>Use the <strong>opacity</strong> bar to make the colour see-through. The grey and white squares behind the swatch show the see-through part.</li>
+<li>Or type a code into any box. The square, the bars and the other boxes change at once.</li>
+<li>Press <strong>Copy</strong> next to the code you need, then paste it into your work.</li>
+</ol>
+
+<h2>Words to know</h2>
+<ul>
+<li><strong>HEX</strong> is a colour written as <code>#</code> and six letters or numbers, such as <code>#FF0000</code>. Web pages use it. The letters A to F stand for 10 to 15.</li>
+<li><strong>RGB</strong> mixes red, green and blue light. Each number goes from 0 (none) to 255 (full).</li>
+<li><strong>HSL</strong> uses hue (the colour, from 0 to 360 degrees), saturation (how strong it is) and lightness (how light or dark it is).</li>
+<li><strong>HSV</strong> is like HSL, but its third number is brightness (how much light the colour has). Graphics programs use it.</li>
+<li><strong>CMYK</strong> mixes cyan, magenta, yellow and black ink. Printers use it.</li>
+<li><strong>Binary</strong> is a number written with only 0s and 1s. Each red, green or blue number is one byte of 8 binary digits.</li>
+<li><strong>Opacity</strong> is how solid a colour is. 100% is solid and 0% is invisible.</li>
+<li><strong>Contrast ratio</strong> measures how far apart two colours are in lightness. A bigger number is easier to read. <strong>AA</strong> is a standard for readable text, and it needs at least 4.5 to 1.</li>
+</ul>
+
+<h2>Worked example</h2>
+<aside class="callout callout-blue"><p>Type <code>#FF0000</code> in the HEX box. The RGB box shows 255, 0, 0 because full red is 255 and there is no green or blue. The HSL box shows hue 0, saturation 100% and lightness 50%. The red channel in binary is 11111111, and the green and blue channels are 00000000. Grey text such as <code>#777777</code> fails AA on white, with a ratio of 4.48 to 1.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>The <strong>Eyedropper</strong> button picks a colour from anywhere on your screen. It works in Chrome and Edge only. If you cannot see the button, your browser does not have it.</li>
+<li>Typing 3 or 6 digits in HEX keeps the opacity you already chose. Typing 8 digits sets the opacity too, because the last two digits are the opacity.</li>
+<li>CMYK is an approximation. Screens make colours with light, so the printed colour can look a little different.</li>
+<li>Everything happens in your browser. No colour is sent anywhere.</li>
+</ul>

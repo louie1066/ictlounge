@@ -330,6 +330,28 @@ def _(i):
     ])
 
 
+@tool("colour-converter")             # four colour swatches in a 2 x 2 grid
+def _(i):
+    art(i, [
+        "................",
+        "................",
+        ".RRRRRR..AAAAAA.",
+        ".RRRRRR..AAAAAA.",
+        ".RRRRRR..AAAAAA.",
+        ".RRRRRR..AAAAAA.",
+        ".RRRRRR..AAAAAA.",
+        ".RRRRRR..AAAAAA.",
+        "................",
+        "................",
+        ".BBBBBB..NNNNNN.",
+        ".BBBBBB..NNNNNN.",
+        ".BBBBBB..NNNNNN.",
+        ".BBBBBB..NNNNNN.",
+        ".BBBBBB..NNNNNN.",
+        ".BBBBBB..NNNNNN.",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

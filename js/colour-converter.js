@@ -1,0 +1,621 @@
+/* Colour Converter (Tools menu). Everything runs in the visitor's browser; no colour is sent anywhere.
+   The box marked data-colourconverter starts hidden and this script shows it, so without JavaScript only the <noscript> note is seen.
+
+   Parts of this file:
+   1. Conversions: HEX, RGB, HSL, HSV, CMYK, binary, contrast (plain functions, no page needed)
+   2. Self-checks: known values, run with node (not run on the page)
+   3. Page state: one colour kept as hue, saturation, brightness and opacity; every box is kept in step with it
+   4. Picker: colour square, hue bar and opacity bar, with mouse, touch and keyboard
+   5. Value boxes: typing in one box updates the others and the picker; Copy buttons
+   6. Eyedropper, recent colours (localStorage, wrapped in try/catch) and the contrast checker
+   7. Start-up */
+(function () {
+  "use strict";
+
+  /* ---------- 1. Conversions ---------- */
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function wrapHue(h) { return ((h % 360) + 360) % 360; }
+  function hex2(n) {
+    var s = Math.round(clamp(n, 0, 255)).toString(16).toUpperCase();
+    return s.length < 2 ? "0" + s : s;
+  }
+  function pad8(s) { while (s.length < 8) { s = "0" + s; } return s; }
+
+  // "#1A2B3C", "1a2b3c", "abc", "#1A2B3C80" -> { value: {r, g, b, a?} } or { error: message }
+  function parseHex(text) {
+    var s = String(text).trim();
+    if (s.charAt(0) === "#") { s = s.slice(1); }
+    if (!s) { return { error: "Type a HEX code, such as #1A2B3C." }; }
+    if (!/^[0-9a-fA-F]+$/.test(s)) { return { error: "A HEX code uses only the numbers 0 to 9 and the letters A to F." }; }
+    if (s.length !== 3 && s.length !== 6 && s.length !== 8) {
+      return { error: "A HEX code has 3, 6 or 8 digits. You typed " + s.length + "." };
+    }
+    if (s.length === 3) { s = s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2); }
+    var out = { r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16) };
+    if (s.length === 8) { out.a = parseInt(s.slice(6, 8), 16); }
+    return { value: out };
+  }
+
+  // alpha is a byte (0-255) or null for a solid colour
+  function toHex(r, g, b, alphaByte) {
+    return "#" + hex2(r) + hex2(g) + hex2(b) + (alphaByte === null || alphaByte === undefined ? "" : hex2(alphaByte));
+  }
+
+  // h 0-360, s and v 0-100 -> r, g, b as decimals 0-255 (the caller rounds them)
+  function hsvToRgb(h, s, v) {
+    s /= 100; v /= 100;
+    var c = v * s, hp = wrapHue(h) / 60, x = c * (1 - Math.abs(hp % 2 - 1)), m = v - c;
+    var sector = Math.floor(hp);
+    var t = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][sector] || [0, 0, 0];
+    return { r: (t[0] + m) * 255, g: (t[1] + m) * 255, b: (t[2] + m) * 255 };
+  }
+
+  // r, g, b 0-255 -> h 0-360, s and v 0-100
+  function rgbToHsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    var h = 0;
+    if (d !== 0) {
+      if (max === r) { h = ((g - b) / d) % 6; } else if (max === g) { h = (b - r) / d + 2; } else { h = (r - g) / d + 4; }
+      h = wrapHue(h * 60);
+    }
+    return { h: h, s: max === 0 ? 0 : (d / max) * 100, v: max * 100 };
+  }
+
+  // HSV (s, v in 0-100) -> HSL (s, l in 0-100)
+  function hsvToHsl(h, s, v) {
+    s /= 100; v /= 100;
+    var l = v * (1 - s / 2);
+    var sl = (l === 0 || l === 1) ? 0 : (v - l) / Math.min(l, 1 - l);
+    return { h: h, s: sl * 100, l: l * 100 };
+  }
+
+  // HSL (s, l in 0-100) -> HSV (s, v in 0-100)
+  function hslToHsv(h, s, l) {
+    s /= 100; l /= 100;
+    var v = l + s * Math.min(l, 1 - l);
+    var sv = v === 0 ? 0 : 2 * (1 - l / v);
+    return { h: h, s: sv * 100, v: v * 100 };
+  }
+
+  function rgbToHsl(r, g, b) { var hsv = rgbToHsv(r, g, b); return hsvToHsl(hsv.h, hsv.s, hsv.v); }
+  function hslToRgb(h, s, l) { var hsv = hslToHsv(h, s, l); return hsvToRgb(hsv.h, hsv.s, hsv.v); }
+
+  // r, g, b 0-255 -> c, m, y, k 0-100 (an approximation: screens use RGB, printers use CMYK)
+  function rgbToCmyk(r, g, b) {
+    var R = r / 255, G = g / 255, B = b / 255;
+    var k = 1 - Math.max(R, G, B);
+    if (k >= 1) { return { c: 0, m: 0, y: 0, k: 100 }; }
+    return {
+      c: (1 - R - k) / (1 - k) * 100,
+      m: (1 - G - k) / (1 - k) * 100,
+      y: (1 - B - k) / (1 - k) * 100,
+      k: k * 100
+    };
+  }
+
+  function cmykToRgb(c, m, y, k) {
+    c /= 100; m /= 100; y /= 100; k /= 100;
+    return { r: 255 * (1 - c) * (1 - k), g: 255 * (1 - m) * (1 - k), b: 255 * (1 - y) * (1 - k) };
+  }
+
+  // 8 binary digits for a value 0-255, e.g. 26 -> "00011010"
+  function toBinary8(n) { return pad8(Math.round(clamp(n, 0, 255)).toString(2)); }
+
+  // WCAG relative luminance of r, g, b (0-255)
+  function luminance(r, g, b) {
+    function lin(c) {
+      c /= 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+
+  // WCAG contrast ratio between two colours given as {r, g, b}; 1 to 21
+  function contrastRatio(c1, c2) {
+    var l1 = luminance(c1.r, c1.g, c1.b), l2 = luminance(c2.r, c2.g, c2.b);
+    var hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  var WHITE = { r: 255, g: 255, b: 255 };
+  var BLACK = { r: 0, g: 0, b: 0 };
+  var AA_NORMAL_TEXT = 4.5;
+
+  /* ---------- 2. Self-checks (run with node: node -e "console.log(require('./js/colour-converter.js').runChecks())") ---------- */
+
+  function runChecks() {
+    var fails = [];
+    function near(label, got, want, tol) {
+      if (Math.abs(got - want) > tol) { fails.push(label + ": got " + got + ", wanted " + want); }
+    }
+    var red = parseHex("#FF0000").value;
+    if (red.r !== 255 || red.g !== 0 || red.b !== 0) { fails.push("#FF0000 parse"); }
+    var hsl = rgbToHsl(255, 0, 0);
+    near("red hue", hsl.h, 0, 0.01); near("red sat", hsl.s, 100, 0.01); near("red light", hsl.l, 50, 0.01);
+    var hsv = rgbToHsv(255, 0, 0);
+    near("red hsv value", hsv.v, 100, 0.01); near("red hsv sat", hsv.s, 100, 0.01);
+    var g = hslToRgb(120, 100, 50);
+    near("green r", g.r, 0, 0.01); near("green g", g.g, 255, 0.01); near("green b", g.b, 0, 0.01);
+    var bl = hsvToRgb(240, 100, 100);
+    near("blue b", bl.b, 255, 0.01);
+    var cmyk = rgbToCmyk(255, 0, 0);
+    near("red cmyk m", cmyk.m, 100, 0.01); near("red cmyk y", cmyk.y, 100, 0.01); near("red cmyk c", cmyk.c, 0, 0.01);
+    var back = cmykToRgb(0, 100, 100, 0);
+    near("cmyk back r", back.r, 255, 0.01); near("cmyk back g", back.g, 0, 0.01);
+    near("white vs black", contrastRatio(WHITE, BLACK), 21, 0.005);
+    var grey = contrastRatio({ r: 0x77, g: 0x77, b: 0x77 }, WHITE);
+    near("#777777 vs white", grey, 4.48, 0.01);
+    if (grey >= AA_NORMAL_TEXT) { fails.push("#777777 should fail AA on white"); }
+    var navy = rgbToHsv(26, 43, 60);
+    near("#1A2B3C hue", navy.h, 210, 0.01);
+    if (parseHex("abc").value.r !== 0xAA) { fails.push("3-digit HEX expands"); }
+    if (parseHex("#1A2B3C80").value.a !== 128) { fails.push("8-digit HEX alpha"); }
+    if (!parseHex("GG").error) { fails.push("GG should be an error"); }
+    if (!parseHex("12345").error) { fails.push("5 digits should be an error"); }
+    if (toBinary8(26) !== "00011010") { fails.push("26 binary"); }
+    if (toBinary8(255) !== "11111111") { fails.push("255 binary"); }
+    return fails.length ? fails : ["all checks passed"];
+  }
+
+  // Node test hook: the conversion functions only, no page code.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      parseHex: parseHex, toHex: toHex, hsvToRgb: hsvToRgb, rgbToHsv: rgbToHsv, hsvToHsl: hsvToHsl, hslToHsv: hslToHsv,
+      rgbToHsl: rgbToHsl, hslToRgb: hslToRgb, rgbToCmyk: rgbToCmyk, cmykToRgb: cmykToRgb, toBinary8: toBinary8,
+      luminance: luminance, contrastRatio: contrastRatio, runChecks: runChecks
+    };
+    return;
+  }
+
+  /* ---------- 3. Page state ---------- */
+
+  var root = document.querySelector("[data-colourconverter]");
+  if (!root) { return; }
+
+  var START_HEX = "#2E86AB";
+  var RECENT_KEY = "cc-recent-colours";
+  var RECENT_MAX = 8;
+  var SAVE_DELAY = 900; // ms of stillness before a colour counts as "picked" for Recent colours
+
+  // h: 0-360, s, v, a: 0-100 (a is opacity). Every box and the picker read from this.
+  var state = { h: 0, s: 100, v: 100, a: 100 };
+
+  function rgbInts() {
+    var c = hsvToRgb(state.h, state.s, state.v);
+    return { r: Math.round(c.r), g: Math.round(c.g), b: Math.round(c.b) };
+  }
+  function alphaByte() { return Math.round(state.a / 100 * 255); }
+  function isOpaque() { return Math.round(state.a) >= 100; }
+  function currentHex() { var c = rgbInts(); return toHex(c.r, c.g, c.b, isOpaque() ? null : alphaByte()); }
+
+  // Set from RGB: a grey keeps the hue it had, so the picker does not jump.
+  function setFromRgb(r, g, b) {
+    var hsv = rgbToHsv(clamp(Math.round(r), 0, 255), clamp(Math.round(g), 0, 255), clamp(Math.round(b), 0, 255));
+    if (hsv.s !== 0) { state.h = hsv.h; }
+    if (hsv.v !== 0) { state.s = hsv.s; }
+    state.v = hsv.v;
+  }
+
+  function setFromHsv(h, s, v) { state.h = h; state.s = s; state.v = v; }
+
+  /* ---------- 4. Picker elements ---------- */
+
+  var squareEl = root.querySelector("[data-square]");
+  var squareThumb = root.querySelector("[data-square-thumb]");
+  var hueEl = root.querySelector("[data-hue]");
+  var hueThumb = root.querySelector("[data-hue-thumb]");
+  var alphaEl = root.querySelector("[data-alpha]");
+  var alphaThumb = root.querySelector("[data-alpha-thumb]");
+  var alphaFill = root.querySelector("[data-alpha-fill]");
+  var swatch = root.querySelector("[data-swatch]");
+  var swatchText = root.querySelector("[data-swatch-text]");
+  var recentList = root.querySelector("[data-recent]");
+  var recentEmpty = root.querySelector("[data-recent-empty]");
+
+  function updatePickers() {
+    var c = rgbInts();
+    var pure = hsvToRgb(state.h, 100, 100);
+    var hr = Math.round(state.h), sr = Math.round(state.s), vr = Math.round(state.v), ar = Math.round(state.a);
+    var fill = "rgb(" + c.r + ", " + c.g + ", " + c.b + ")";
+
+    squareEl.style.backgroundColor = "rgb(" + Math.round(pure.r) + ", " + Math.round(pure.g) + ", " + Math.round(pure.b) + ")";
+    squareThumb.style.left = state.s + "%";
+    squareThumb.style.top = (100 - state.v) + "%";
+    squareThumb.style.backgroundColor = fill;
+    squareEl.setAttribute("aria-valuenow", String(sr));
+    squareEl.setAttribute("aria-valuetext", "Saturation " + sr + "%, brightness " + vr + "%");
+
+    hueThumb.style.left = (state.h / 360 * 100) + "%";
+    hueEl.setAttribute("aria-valuenow", String(hr));
+    hueEl.setAttribute("aria-valuetext", "Hue " + hr + " degrees");
+
+    alphaThumb.style.left = state.a + "%";
+    alphaThumb.style.backgroundColor = fill;
+    alphaFill.style.background = "linear-gradient(to right, rgba(" + c.r + ", " + c.g + ", " + c.b + ", 0), " + fill + ")";
+    alphaEl.setAttribute("aria-valuenow", String(ar));
+    alphaEl.setAttribute("aria-valuetext", "Opacity " + ar + "%");
+
+    swatch.style.backgroundColor = "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + (state.a / 100) + ")";
+    swatch.setAttribute("aria-label", "Chosen colour " + currentHex() + ", opacity " + ar + "%");
+    swatchText.textContent = currentHex();
+  }
+
+  /* ---------- 5. Value boxes ---------- */
+
+  // Each box has data-field and sits in a group (hex, rgb, hsl, hsv, cmyk). data-code shows the copyable text.
+  function fieldValues() {
+    var c = rgbInts();
+    var hsl = hsvToHsl(state.h, state.s, state.v);
+    var cmyk = rgbToCmyk(c.r, c.g, c.b);
+    var alphaDec = Number((state.a / 100).toFixed(2));
+    var f = {
+      "hex": currentHex(),
+      "rgb-r": String(c.r), "rgb-g": String(c.g), "rgb-b": String(c.b),
+      "hsl-h": String(Math.round(hsl.h)), "hsl-s": String(Math.round(hsl.s)), "hsl-l": String(Math.round(hsl.l)),
+      "hsv-h": String(Math.round(state.h)), "hsv-s": String(Math.round(state.s)), "hsv-v": String(Math.round(state.v)),
+      "cmyk-c": String(Math.round(cmyk.c)), "cmyk-m": String(Math.round(cmyk.m)),
+      "cmyk-y": String(Math.round(cmyk.y)), "cmyk-k": String(Math.round(cmyk.k))
+    };
+    var codes = {
+      hex: currentHex(),
+      rgb: isOpaque() ? "rgb(" + c.r + ", " + c.g + ", " + c.b + ")" : "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + alphaDec + ")",
+      hsl: isOpaque() ? "hsl(" + f["hsl-h"] + ", " + f["hsl-s"] + "%, " + f["hsl-l"] + "%)"
+        : "hsla(" + f["hsl-h"] + ", " + f["hsl-s"] + "%, " + f["hsl-l"] + "%, " + alphaDec + ")",
+      hsv: "hsv(" + f["hsv-h"] + ", " + f["hsv-s"] + "%, " + f["hsv-v"] + "%)",
+      cmyk: "cmyk(" + f["cmyk-c"] + "%, " + f["cmyk-m"] + "%, " + f["cmyk-y"] + "%, " + f["cmyk-k"] + "%)"
+    };
+    return { fields: f, codes: codes, bin: { r: toBinary8(c.r), g: toBinary8(c.g), b: toBinary8(c.b) } };
+  }
+
+  function updateValues(skipEl) {
+    var v = fieldValues();
+    root.querySelectorAll("[data-field]").forEach(function (el) {
+      if (el !== skipEl) { el.value = v.fields[el.getAttribute("data-field")]; }
+    });
+    root.querySelectorAll("[data-code]").forEach(function (el) {
+      el.textContent = v.codes[el.getAttribute("data-code")];
+    });
+    // Binary: one row per channel (bit cells with place values, as in the Number Base Converter) and the 24-bit string.
+    var rows = { r: "Red", g: "Green", b: "Blue" };
+    Object.keys(rows).forEach(function (ch) { drawBits(ch, v.bin[ch]); });
+    var bin24 = [v.bin.r, v.bin.g, v.bin.b].join(" ");
+    var line = root.querySelector("[data-bin24]");
+    if (line) { line.textContent = bin24; }
+    // Binary line per channel as text, for screen readers and copying
+    root.querySelectorAll("[data-binline]").forEach(function (el) {
+      el.textContent = v.bin[el.getAttribute("data-binline")];
+    });
+  }
+
+  function drawBits(channel, bits) {
+    var box = root.querySelector('[data-bitrow="' + channel + '"]');
+    if (!box) { return; }
+    box.innerHTML = "";
+    var places = [128, 64, 32, 16, 8, 4, 2, 1];
+    bits.split("").forEach(function (bit, i) {
+      var cell = document.createElement("div");
+      cell.className = "nt-bitcell" + (i === 4 ? " nt-nibble" : "");
+      var label = document.createElement("span");
+      label.className = "nt-bitlabel";
+      label.textContent = String(places[i]);
+      var digit = document.createElement("span");
+      digit.className = "cc-bit" + (bit === "1" ? " is-on" : "");
+      digit.textContent = bit;
+      cell.appendChild(label);
+      cell.appendChild(digit);
+      box.appendChild(cell);
+    });
+  }
+
+  function showMsg(key, text) {
+    var m = root.querySelector('[data-msg="' + key + '"]');
+    if (m) { m.textContent = text || ""; }
+  }
+  function clearMsgs() {
+    root.querySelectorAll("[data-msg]").forEach(function (m) { m.textContent = ""; });
+  }
+
+  // Read the boxes of one group and apply them. Returns an error message, or null when it worked.
+  function readNumbers(names) {
+    var out = [];
+    for (var i = 0; i < names.length; i++) {
+      var spec = names[i];
+      var el = root.querySelector('[data-field="' + spec.field + '"]');
+      var txt = el.value.trim();
+      var n = /^-?\d+$/.test(txt) ? parseInt(txt, 10) : NaN;
+      if (isNaN(n) || n < spec.min || n > spec.max) {
+        return spec.label + " must be a whole number from " + spec.min + " to " + spec.max + ".";
+      }
+      out.push(n);
+    }
+    return out;
+  }
+
+  var GROUP_FIELDS = {
+    rgb: [{ field: "rgb-r", label: "Red", min: 0, max: 255 }, { field: "rgb-g", label: "Green", min: 0, max: 255 },
+      { field: "rgb-b", label: "Blue", min: 0, max: 255 }],
+    hsl: [{ field: "hsl-h", label: "Hue", min: 0, max: 360 }, { field: "hsl-s", label: "Saturation", min: 0, max: 100 },
+      { field: "hsl-l", label: "Lightness", min: 0, max: 100 }],
+    hsv: [{ field: "hsv-h", label: "Hue", min: 0, max: 360 }, { field: "hsv-s", label: "Saturation", min: 0, max: 100 },
+      { field: "hsv-v", label: "Brightness", min: 0, max: 100 }],
+    cmyk: [{ field: "cmyk-c", label: "Cyan", min: 0, max: 100 }, { field: "cmyk-m", label: "Magenta", min: 0, max: 100 },
+      { field: "cmyk-y", label: "Yellow", min: 0, max: 100 }, { field: "cmyk-k", label: "Black", min: 0, max: 100 }]
+  };
+
+  // Reads a group and applies it to the colour. Returns an error message or null.
+  function applyGroup(group) {
+    if (group === "hex") {
+      var parsed = parseHex(root.querySelector('[data-field="hex"]').value);
+      if (parsed.error) { return parsed.error; }
+      var p = parsed.value;
+      setFromRgb(p.r, p.g, p.b);
+      if (p.a !== undefined) { state.a = p.a / 255 * 100; }
+      return null;
+    }
+    var nums = readNumbers(GROUP_FIELDS[group]);
+    if (!Array.isArray(nums)) { return nums; }
+    if (group === "rgb") { setFromRgb(nums[0], nums[1], nums[2]); }
+    if (group === "hsl") { var hsv = hslToHsv(nums[0], nums[1], nums[2]); setFromHsv(hsv.h, hsv.s, hsv.v); }
+    if (group === "hsv") { setFromHsv(nums[0], nums[1], nums[2]); }
+    if (group === "cmyk") { var rgb = cmykToRgb(nums[0], nums[1], nums[2], nums[3]); setFromRgb(rgb.r, rgb.g, rgb.b); }
+    return null;
+  }
+
+  function onBoxInput(group, el) {
+    var err = applyGroup(group);
+    if (err) { showMsg(group, err); return; }
+    clearMsgs();
+    updateAll(el);
+    scheduleSave();
+  }
+
+  function onBoxChange(group) {
+    var err = applyGroup(group);
+    if (err) { showMsg(group, err); return; }
+    clearMsgs();
+    updateAll(null); // tidy the typed text, e.g. "#abc" becomes "#AABBCC"
+  }
+
+  /* ---------- 6. Copy, eyedropper, recent colours, contrast ---------- */
+
+  function selectText(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function copyCode(key) {
+    var codeEl = root.querySelector('[data-code="' + key + '"]');
+    var status = root.querySelector('[data-copied="' + key + '"]');
+    var text = codeEl.textContent;
+    function fallback() {
+      selectText(codeEl);
+      status.textContent = "Press Ctrl+C to copy.";
+    }
+    commitSave();
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(); return; }
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = "Copied.";
+      }, fallback);
+    } catch (e) {
+      fallback();
+    }
+  }
+
+  // Recent colours: the last 8 picked colours, newest first. Every localStorage call is inside try/catch.
+  function readRecent() {
+    try {
+      var list = JSON.parse(window.localStorage.getItem(RECENT_KEY));
+      if (!Array.isArray(list)) { return []; }
+      return list.filter(function (s) { return typeof s === "string" && /^#[0-9A-F]{6}([0-9A-F]{2})?$/.test(s); })
+        .slice(0, RECENT_MAX);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeRecent(list) {
+    try { window.localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) { /* storage blocked: the list is simply not kept */ }
+  }
+
+  function renderRecent(list) {
+    recentList.innerHTML = "";
+    recentEmpty.hidden = list.length > 0;
+    list.forEach(function (hex) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cc-recent-btn";
+      btn.setAttribute("aria-label", "Use colour " + hex);
+      var chip = document.createElement("span");
+      chip.className = "cc-recent-chip cc-checker";
+      var fill = document.createElement("span");
+      fill.className = "cc-recent-fill";
+      fill.style.backgroundColor = hex;
+      chip.appendChild(fill);
+      var label = document.createElement("span");
+      label.className = "cc-recent-hex";
+      label.textContent = hex;
+      btn.appendChild(chip);
+      btn.appendChild(label);
+      btn.addEventListener("click", function () {
+        var parsed = parseHex(hex);
+        if (parsed.value) {
+          setFromRgb(parsed.value.r, parsed.value.g, parsed.value.b);
+          state.a = parsed.value.a !== undefined ? parsed.value.a / 255 * 100 : state.a;
+          clearMsgs();
+          updateAll(null);
+        }
+      });
+      li.appendChild(btn);
+      recentList.appendChild(li);
+    });
+  }
+
+  function saveRecentNow() {
+    var hex = currentHex();
+    var list = readRecent().filter(function (x) { return x !== hex; });
+    list.unshift(hex);
+    list = list.slice(0, RECENT_MAX);
+    writeRecent(list);
+    renderRecent(list);
+  }
+
+  var saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveRecentNow, SAVE_DELAY);
+  }
+  function commitSave() {
+    clearTimeout(saveTimer);
+    saveRecentNow();
+  }
+
+  function updateContrast() {
+    var c = rgbInts();
+    var pairs = [["white", WHITE], ["black", BLACK]];
+    pairs.forEach(function (pair) {
+      var ratio = contrastRatio(c, pair[1]);
+      var pass = ratio >= AA_NORMAL_TEXT;
+      root.querySelector('[data-contrast="' + pair[0] + '"]').textContent = ratio.toFixed(2) + " to 1";
+      var res = root.querySelector('[data-contrast-result="' + pair[0] + '"]');
+      res.textContent = pass ? "Passes AA" : "Fails AA";
+      res.className = "cc-result " + (pass ? "cc-pass" : "cc-fail");
+    });
+    root.querySelector("[data-contrast-note]").hidden = isOpaque();
+  }
+
+  /* ---------- 7. Picker input: mouse, touch and keyboard ---------- */
+
+  function updateAll(skipEl) {
+    updatePickers();
+    updateValues(skipEl || null);
+    updateContrast();
+  }
+
+  // Pointer events cover mouse, touch and pen. The control captures the pointer while it is dragged.
+  function bindDrag(el, onPoint) {
+    var dragging = false;
+    function move(e) {
+      var rect = el.getBoundingClientRect();
+      onPoint(
+        rect.width ? clamp((e.clientX - rect.left) / rect.width, 0, 1) : 0,
+        rect.height ? clamp((e.clientY - rect.top) / rect.height, 0, 1) : 0
+      );
+      updateAll(null);
+    }
+    el.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) { return; }
+      dragging = true;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* older browsers: dragging still works inside the box */ }
+      el.focus();
+      e.preventDefault();
+      move(e);
+    });
+    el.addEventListener("pointermove", function (e) { if (dragging) { move(e); } });
+    function end() { if (dragging) { dragging = false; commitSave(); } }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  }
+
+  bindDrag(squareEl, function (x, y) { state.s = x * 100; state.v = (1 - y) * 100; });
+  bindDrag(hueEl, function (x) { state.h = x * 360; });
+  bindDrag(alphaEl, function (x) { state.a = x * 100; });
+
+  // Keyboard: arrows change by 1 (Shift+arrow by 10). Home and End go to the ends of the range.
+  function onKey(e, handler) {
+    var step = e.shiftKey ? 10 : 1;
+    if (handler(e.key, step)) {
+      e.preventDefault();
+      clearMsgs();
+      updateAll(null);
+      scheduleSave();
+    }
+  }
+
+  squareEl.addEventListener("keydown", function (e) {
+    onKey(e, function (key, step) {
+      var s = Math.round(state.s), v = Math.round(state.v);
+      if (key === "ArrowLeft") { state.s = clamp(s - step, 0, 100); }
+      else if (key === "ArrowRight") { state.s = clamp(s + step, 0, 100); }
+      else if (key === "ArrowUp") { state.v = clamp(v + step, 0, 100); }
+      else if (key === "ArrowDown") { state.v = clamp(v - step, 0, 100); }
+      else if (key === "Home") { state.s = 0; }
+      else if (key === "End") { state.s = 100; }
+      else { return false; }
+      return true;
+    });
+  });
+
+  hueEl.addEventListener("keydown", function (e) {
+    onKey(e, function (key, step) {
+      var h = Math.round(state.h);
+      if (key === "ArrowRight" || key === "ArrowUp") { state.h = clamp(h + step, 0, 360); }
+      else if (key === "ArrowLeft" || key === "ArrowDown") { state.h = clamp(h - step, 0, 360); }
+      else if (key === "Home") { state.h = 0; }
+      else if (key === "End") { state.h = 360; }
+      else { return false; }
+      return true;
+    });
+  });
+
+  alphaEl.addEventListener("keydown", function (e) {
+    onKey(e, function (key, step) {
+      var a = Math.round(state.a);
+      if (key === "ArrowRight" || key === "ArrowUp") { state.a = clamp(a + step, 0, 100); }
+      else if (key === "ArrowLeft" || key === "ArrowDown") { state.a = clamp(a - step, 0, 100); }
+      else if (key === "Home") { state.a = 0; }
+      else if (key === "End") { state.a = 100; }
+      else { return false; }
+      return true;
+    });
+  });
+
+  /* ---------- 8. Wiring for boxes, Copy, eyedropper ---------- */
+
+  root.querySelectorAll("[data-group]").forEach(function (el) {
+    var group = el.getAttribute("data-group");
+    el.addEventListener("input", function () { onBoxInput(group, el); });
+    el.addEventListener("change", function () { onBoxChange(group); });
+  });
+
+  root.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyCode(btn.getAttribute("data-copy")); });
+  });
+
+  var eyeBtn = root.querySelector("[data-eyedropper]");
+  var eyeMsg = root.querySelector("[data-eye-msg]");
+  if ("EyeDropper" in window && eyeBtn) {
+    eyeBtn.hidden = false;
+    eyeBtn.addEventListener("click", function () {
+      eyeMsg.textContent = "";
+      var dropper;
+      try { dropper = new window.EyeDropper(); } catch (err) { eyeMsg.textContent = "The eyedropper did not start. Try again."; return; }
+      dropper.open().then(function (result) {
+        var parsed = parseHex(result.sRGBHex);
+        if (parsed.value) {
+          setFromRgb(parsed.value.r, parsed.value.g, parsed.value.b);
+          clearMsgs();
+          updateAll(null);
+          commitSave();
+        }
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") { return; } // the visitor pressed Esc: say nothing
+        eyeMsg.textContent = "The eyedropper did not work. Try again.";
+      });
+    });
+  }
+
+  /* ---------- 9. Start-up ---------- */
+
+  var start = parseHex(START_HEX).value;
+  setFromRgb(start.r, start.g, start.b);
+  updateAll(null);
+  renderRecent(readRecent());
+  root.hidden = false;
+})();
