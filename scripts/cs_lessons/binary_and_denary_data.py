@@ -1,4 +1,6 @@
-"""Questions for the Binary and Denary lesson. One source for the web activities, the worksheet and the answer key."""
+"""Questions for the Binary and Denary lesson. One source for the web activities, the worksheet and the answer key.
+Every question is multiple choice, with the same rules as the unit tests (see mcq.py)."""
+from mcq import choice, tf, denary_wrong, binary_wrong
 
 # Activities on this page sit in a drop-down (open on tablet and desktop, closed on phones).
 COLLAPSE = True
@@ -6,9 +8,7 @@ COLLAPSE = True
 HEADS8 = [128, 64, 32, 16, 8, 4, 2, 1]
 
 
-def spaced(bits):
-    """Binary in groups of four for easy reading."""
-    return " ".join(bits[i:i + 4] for i in range(0, len(bits), 4))
+from mcq import spaced
 
 
 def b2d_explain(bits):
@@ -32,41 +32,31 @@ def d2b_explain(num, bits):
 QUICK = {
     "id": "a1",
     "title": "Activity 1: Quick check",
-    "intro": "Answer these questions about binary and denary. Choose an answer or type it in the box.",
+    "intro": "Answer these questions about binary and denary. Choose one answer for each question.",
     "items": [
-        {"kind": "choice", "ask": "Why do computers store data in binary?",
-         "options": [("a", "Binary numbers are always shorter than denary numbers"),
-                     ("b", "Each switch inside a computer can only be on or off"),
-                     ("c", "Binary uses more digits than denary"),
-                     ("d", "Denary numbers cannot be written down")],
-         "answer": "b", "show": "Each switch inside a computer can only be on or off",
-         "explain": "A switch has two states, on and off. These match the two binary digits, 1 and 0."},
-        {"kind": "text", "ask": "What is the name for one binary digit (a single 1 or 0)?",
-         "answer": "bit|a bit|binary digit|a binary digit", "show": "bit",
-         "explain": "Bit is short for binary digit."},
-        {"kind": "choice", "ask": "In the denary number 452, what is the digit 5 worth?",
-         "options": [("a", "5"), ("b", "50"), ("c", "500"), ("d", "0.5")],
-         "answer": "b", "show": "50",
-         "explain": "The 5 is in the tens column, so it is worth 5 × 10 = 50."},
-        {"kind": "choice", "yesno": True, "ask": "In binary, each column is worth twice as much as the column to its right.",
-         "answer": "yes", "show": "Yes",
-         "explain": "Binary is base 2. Moving one column to the left doubles the value: 1, 2, 4, 8, 16 and so on."},
-        {"kind": "choice", "yesno": True, "ask": "The binary number 110 should be read aloud as “one hundred and ten”.",
-         "answer": "no", "show": "No",
-         "explain": "Denary words give the wrong value. Read binary one digit at a time: “one one zero”."},
-        {"kind": "choice", "ask": "What is the value of the left-most column in an 8-bit binary number?",
-         "options": [("a", "64"), ("b", "255"), ("c", "128"), ("d", "256")],
-         "answer": "c", "show": "128",
-         "explain": "The eight column values are 128, 64, 32, 16, 8, 4, 2 and 1."},
-        {"kind": "number", "ask": "What is the largest denary number that can be stored in 8 bits?",
-         "answer": "255", "explain": "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."},
-        {"kind": "number", "ask": "What is the largest denary number that can be stored in 4 bits?",
-         "answer": "15", "explain": "1111 = 8 + 4 + 2 + 1 = 15."},
-        {"kind": "choice", "yesno": True, "ask": "When an odd denary number is converted into binary, the last bit is always 1.",
-         "answer": "yes", "show": "Yes",
-         "explain": "Only the 1 column can make a number odd. Every other place value is even, so an odd number needs a 1 in the 1 column."},
-        {"kind": "number", "ask": "How many different digits does the denary number system use?",
-         "answer": "10", "explain": "Denary uses the ten digits 0 to 9. That is why it is called base 10."},
+        choice("Why do computers store data in binary?",
+               "Each switch inside a computer can only be on or off",
+               ["Binary numbers are always shorter than denary numbers", "Binary uses more digits than denary",
+                "Denary numbers cannot be written down"],
+               "A switch has two states, on and off. These match the two binary digits, 1 and 0."),
+        choice("What is the name for one binary digit (a single 1 or 0)?", "Bit", ["Byte", "Nibble", "Register"],
+               "Bit is short for binary digit. A nibble is 4 bits and a byte is 8 bits."),
+        choice("In the denary number 452, what is the digit 5 worth?", "50", ["5", "500", "0.5"],
+               "The 5 is in the tens column, so it is worth 5 × 10 = 50."),
+        tf("In binary, each column is worth twice as much as the column to its right.", True,
+           "Binary is base 2. Moving one column to the left doubles the value: 1, 2, 4, 8, 16 and so on."),
+        tf("The binary number 110 should be read aloud as “one hundred and ten”.", False,
+           "Denary words give the wrong value. Read binary one digit at a time: “one one zero”."),
+        choice("What is the value of the left-most column in an 8-bit binary number?", "128", ["64", "255", "256"],
+               "The eight column values are 128, 64, 32, 16, 8, 4, 2 and 1."),
+        choice("What is the largest denary number that can be stored in 8 bits?", "255", ["256", "128", "100"],
+               "11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."),
+        choice("What is the largest denary number that can be stored in 4 bits?", "15", ["16", "8", "4"],
+               "1111 = 8 + 4 + 2 + 1 = 15."),
+        tf("When an odd denary number is converted into binary, the last bit is always 1.", True,
+           "Only the 1 column can make a number odd. Every other place value is even, so an odd number needs a 1 in the 1 column."),
+        choice("How many different digits does the denary number system use?", "10", ["9", "2", "16"],
+               "Denary uses the ten digits 0 to 9. That is why it is called base 10."),
     ],
 }
 
@@ -76,11 +66,12 @@ B2D = {
     "id": "a2",
     "calc": True,
     "title": "Activity 2: Binary into denary",
-    "intro": "Convert each binary number into denary. Type the denary number in the box.",
-    "items": [{"kind": "number", "code": spaced(b), "ask": f"{len(b)}-bit binary:",
-               "answer": str(int(b, 2)), "explain": b2d_explain(b)} for b in B2D_LIST] + [
-        {"kind": "number", "ask": "In a 16-bit binary number, what is the place value of the 11th column from the right?",
-         "answer": "1024", "explain": "Start at 1 and double ten times: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024."}],
+    "intro": "Convert each binary number into denary, then choose the correct answer.",
+    "items": [choice(f"Convert this {len(b)}-bit binary number into denary:", int(b, 2), denary_wrong(b),
+                     b2d_explain(b), code=spaced(b)) for b in B2D_LIST] + [
+        choice("In a 16-bit binary number, what is the place value of the 11th column from the right?",
+               "1024", ["2048", "512", "11"],
+               "Start at 1 and double ten times: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024.")],
 }
 
 D2B_LIST = [(11, 4), (5, 4), (37, 8), (92, 8), (150, 8), (177, 8), (205, 8), (64, 8), (700, 16), (3333, 16)]
@@ -88,11 +79,14 @@ D2B = {
     "id": "a3",
     "calc": True,
     "title": "Activity 3: Denary into binary",
-    "intro": "Convert each denary number into binary. Use either method. Give the number of bits asked for, "
-             "adding 0s on the left if you need to. You can leave spaces between groups of bits.",
-    "items": [{"kind": "binary", "bits": bits, "code": str(n), "ask": f"Denary into {bits}-bit binary:",
-               "answer": format(n, f"0{bits}b"), "show": spaced(format(n, f"0{bits}b")),
-               "explain": d2b_explain(n, bits)} for n, bits in D2B_LIST],
+    "intro": "Convert each denary number into binary, using either method, then choose the correct answer.",
+    "items": [choice(f"Convert this denary number into {bits}-bit binary:", spaced(format(n, f"0{bits}b")),
+                     binary_wrong(n, bits), d2b_explain(n, bits), code=str(n)) for n, bits in D2B_LIST],
 }
 
 ACTIVITIES = [QUICK, B2D, D2B]
+
+if __name__ == "__main__":
+    for act in ACTIVITIES:
+        for it in act["items"]:
+            print(act["id"], it.get("code", ""), "|", it.get("correct", it.get("tf")), "|", it.get("wrong", ""))

@@ -1,8 +1,13 @@
 """Write the activity HTML blocks into a lesson body. The body marks each spot with <!-- activity:ID -->
 and the block between <!-- activity:ID --> and <!-- /activity:ID --> is replaced on each run.
-Usage: python3 build_activities.py DATA_MODULE BODY_FILE"""
+Usage: python3 build_activities.py DATA_MODULE BODY_FILE
+       python3 build_activities.py DATA_MODULE BODY_FILE --json OUT.json "Lesson Title"   (worksheet data)
+Every question is multiple choice (see mcq.py): four answers or True / False, as in the unit tests."""
+import hashlib
 import html
 import importlib
+import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -20,31 +25,62 @@ CALC_NOTE = ('<p class="activity-calc"><strong>Calculator:</strong> you can use 
              '<strong>Calculators are not allowed in the exam</strong>, so practise working out each answer by hand too.</p>\n')
 
 
-def item_html(act_id, n, it):
-    attrs = f'data-kind="{it["kind"]}" data-answer="{esc(it["answer"])}"'
-    if it.get("show"):
-        attrs += f' data-show="{esc(it["show"])}"'
-    if it.get("bits"):
-        attrs += f' data-bits="{it["bits"]}"'
-    attrs += f' data-explain="{esc(it["explain"])}"'
+def answer_slots(items, seed):
+    """Where the correct answer goes (0 = A) for each question, using the unit test rules (generate.py
+    answer_slots): True / False questions always have True as A and False as B; the other correct answers
+    are spread across A to D, with no letter three times in a row. Same questions, same result on every build."""
+    rng = random.Random(seed)
+    used, slots = [0, 0, 0, 0], []
+    for it in items:
+        if "tf" in it:
+            fix = 0 if it["tf"] else 1
+            slots.append(fix)
+            used[fix] += 1
+            continue
+        recent = slots[-2:]
+        options = [k for k in range(4) if not (len(recent) == 2 and recent == [k, k])]
+        rng.shuffle(options)
+        pick = min(options, key=lambda k: used[k])
+        used[pick] += 1
+        slots.append(pick)
+    return slots
+
+
+def options_for(it, slot):
+    """The answers in build order with the correct one at position slot. Wrong answers keep a fixed order,
+    shuffled by the question text, so every build gives the same page."""
+    if "tf" in it:
+        return ["True", "False"]
+    wrong = list(it["wrong"])
+    random.Random(hashlib.sha256((it["ask"] + it.get("code", "")).encode("utf-8")).hexdigest()).shuffle(wrong)
+    wrong.insert(slot, it["correct"])
+    return wrong
+
+
+def item_html(act_id, n, total, it, slot):
+    """One question card, laid out like a unit test card: "Question n of N", the question, the kind of
+    question and lettered answers. data-answer is the value of the correct radio button."""
+    options = options_for(it, slot)
     qid = f"{act_id}-q{n}"
     ask = esc(it["ask"]) + (f' <code>{esc(it["code"])}</code>' if it.get("code") else "")
-    if it["kind"] == "choice":
-        opts = it["options"] if not it.get("yesno") else [("yes", "Yes"), ("no", "No")]
-        rows = "".join(
-            f'<li><label class="quiz-option"><input type="radio" name="{qid}" value="{v}"/> '
-            f'<span class="quiz-text">{esc(t)}</span></label></li>' for v, t in opts)
-        inner = (f'<fieldset><legend class="activity-ask">{ask}</legend>'
-                 f'<ul class="quiz-options">{rows}</ul></fieldset>')
-    else:
-        mode = ' inputmode="numeric"' if it["kind"] in ("number", "binary") else ""
-        inner = (f'<label class="activity-ask" for="{qid}">{ask}</label>'
-                 f'<input class="activity-input" id="{qid}" type="text"{mode} autocomplete="off" spellcheck="false"/>')
-    return f'<li class="activity-q" {attrs}>{inner}<div class="activity-feedback" aria-live="polite" hidden></div></li>'
+    letters = "AB" if "tf" in it else "ABCD"
+    rows = "".join(
+        f'<li><label class="quiz-option"><input type="radio" name="{qid}" value="{k}"/>'
+        f'<span class="quiz-letter" aria-hidden="true">{letters[k]}</span>'
+        f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(options))
+    kind = "True or false" if "tf" in it else "Choose one answer"
+    attrs = (f'data-kind="choice" data-answer="{slot}" data-show="{esc(options[slot])}" '
+             f'data-explain="{esc(it["explain"])}"')
+    return (f'<li class="activity-q" id="{qid}" {attrs}><fieldset><legend class="activity-ask">'
+            f'<span class="quiz-num">Question {n} of {total}</span><span class="quiz-ask">{ask}</span></legend>'
+            f'<p class="quiz-kind">{kind}</p><ul class="quiz-options">{rows}</ul></fieldset>'
+            '<div class="activity-feedback" aria-live="polite" hidden></div></li>')
 
 
 def activity_html(act):
-    items = "\n".join(item_html(act["id"], n, it) for n, it in enumerate(act["items"], 1))
+    slots = answer_slots(act["items"], hashlib.sha256(json.dumps(act, sort_keys=True).encode("utf-8")).hexdigest())
+    total = len(act["items"])
+    items = "\n".join(item_html(act["id"], n, total, it, slots[n - 1]) for n, it in enumerate(act["items"], 1))
     title = f'<h3 class="activity-title" id="{act["id"]}-title">{esc(act["title"])}</h3>\n'
     # COLLAPSE = True in the data file: the activity sits in a drop-down. js/activity.js closes it on phones.
     collapse = getattr(data, "COLLAPSE", False)
@@ -66,6 +102,26 @@ def activity_html(act):
             '<p><button type="button" class="quiz-button activity-retry">Try again</button></p></div>\n'
             f'</form>\n{tail}</section>')
 
+
+def worksheet_json(path, title, unit):
+    """The activities in build order, in the form worksheet.js reads (options, answer, show)."""
+    acts = []
+    for act in data.ACTIVITIES:
+        slots = answer_slots(act["items"], hashlib.sha256(json.dumps(act, sort_keys=True).encode("utf-8")).hexdigest())
+        items = []
+        for it, slot in zip(act["items"], slots):
+            opts = options_for(it, slot)
+            items.append({"kind": "choice", "ask": it["ask"], "code": it.get("code", ""),
+                          "options": [[str(k), t] for k, t in enumerate(opts)], "answer": str(slot),
+                          "show": opts[slot], "explain": it["explain"]})
+        acts.append({"title": act["title"], "intro": act["intro"], "items": items})
+    Path(path).write_text(json.dumps({"title": title, "unit": unit, "activities": acts}, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+
+
+if len(sys.argv) > 3 and sys.argv[3] == "--json":
+    worksheet_json(sys.argv[4], sys.argv[5], sys.argv[6] if len(sys.argv) > 6 else "Data Representation")
+    sys.exit(0)
 
 text = body_path.read_text(encoding="utf-8")
 for act in data.ACTIVITIES:
