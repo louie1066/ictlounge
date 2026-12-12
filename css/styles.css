@@ -2637,6 +2637,12 @@ ol li::marker { color: #EF5D15; }
 }
 .drawer-topic { min-height: 44px; }
 
+/* Phone menu: each course sits inside the Courses group, so its links are indented one step further than
+   the course row. Course row 18px, its sections and "All" link 34px, topics 50px (from the gutter). */
+.drawer-course .drawer-sub { padding-left: calc(var(--gutter) + 34px); }
+.drawer-course .drawer-topic { padding-left: calc(var(--gutter) + 50px); }
+.drawer-course > .drawer-section-summary { padding-left: calc(var(--gutter) + 18px); }
+
 /* ---------- v161: numbered sections, end of topic bar, unit cards ---------- */
 :root { --info-heading: #7dd3fc; }                 /* information headings, dark mode (10.7:1 on the dark background) */
 :root[data-theme="light"] { --info-heading: #1d5f8a; } /* information headings, light mode (5.9:1 on the page) */

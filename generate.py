@@ -664,7 +664,8 @@ def courses_nav_group(root, nav_active):
 
 
 def drawer_group(root, key, nav_active):
-    """One course in the phone menu. Each section is a nested <details>, so it opens and closes with no JavaScript."""
+    """One course in the phone menu, nested inside the Courses group. Each section is a nested <details>, so it opens and closes with no JavaScript.
+    The course itself is a drawer-section (not drawer-group), so main.js does not animate it; the .drawer-course rules in styles.css indent it."""
     name = CATEGORIES[key][0]
     opened = " open" if nav_active == key else ""
     inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
@@ -673,8 +674,16 @@ def drawer_group(root, key, nav_active):
                         for topic in topics)
         inner.append(f'<details class="drawer-section"><summary class="drawer-link drawer-sub drawer-section-summary">'
                      f'{esc(heading)}</summary>{links}</details>')
-    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">'
+    return (f'<details class="drawer-section drawer-course"{opened}><summary class="drawer-link drawer-sub drawer-section-summary">'
             f'{esc(name)}</summary>{"".join(inner)}</details>')
+
+
+def courses_drawer_group(root, nav_active):
+    """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
+    opened = " open" if nav_active in CATEGORIES else ""
+    courses = "".join(drawer_group(root, key, nav_active) for key in CATEGORIES)
+    return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Courses</summary>'
+            f'{courses}</details>')
 
 
 # The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
@@ -882,7 +891,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
-    drawer += [drawer_group(root, key, nav_active) for key in CATEGORIES]
+    drawer += [courses_drawer_group(root, nav_active)]
     drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
