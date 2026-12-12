@@ -3030,16 +3030,15 @@ def tools_index_content():
 
 
 def tool_page_content(tool):
-    """One tool page: breadcrumb, title and summary, then the tool and its notes in a second card."""
+    """One tool page: one card with the breadcrumb, title and summary, a dividing line, then the tool and its notes."""
     crumb = f'<a href="../index.html">Home</a> / <a href="index.html">Tools</a> / <span aria-current="page">{esc(tool["title"])}</span>'
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        '<section class="lesson-card lesson-head">\n'
+        '<section class="lesson-card lesson-head tool-card">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<h1>{esc(tool["title"])}</h1>\n'
         f'<p class="lead no-clamp">{esc(tool["summary"])}</p>\n'
-        '</section>\n'
-        f'<section class="lesson-card tool-card">\n{tool["body"]}\n</section>\n'
+        f'<hr class="tool-divider">\n{tool["body"]}\n</section>\n'
         '</article>\n'
         f'{tools_side(tool["id"])}'
         '</div>\n'
