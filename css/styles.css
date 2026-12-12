@@ -4550,7 +4550,7 @@ html.js .carousel-btn { display: flex; }
 
 /* PDF tool progress panel: a picture that matches the stage (loading, merging or splitting) and a bar that fills as the work goes on.
    Each picture's base style is its finished state, so with reduced motion it is shown still. */
-.pdf-progress { margin: 14px 0 0; padding: 12px 14px 14px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.pdf-progress { scroll-margin: 140px 0 24px; margin: 16px 0; padding: 12px 14px 14px; text-align: center; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .pdf-progress[hidden] { display: none; }
 .pdf-anim { display: none; width: min(100%, 220px); height: auto; margin: 0 auto 8px; overflow: visible; }
 .pdf-progress[data-kind="load"] .pdf-anim--load,

@@ -41,9 +41,10 @@
         if (!wrap) return;
         wrap.setAttribute("data-kind", kind);
         wrap.hidden = false;
-        // The panel sits under the buttons, which can be below the bottom of the screen: scroll it into view.
+        // The panel sits under the drop box, where the options or file list are hidden while it runs. If it is still partly off
+        // screen (a short window), scroll it into view.
         var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+        if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
         bar.style.transition = "none";   // start from empty without the bar sliding back
         bar.style.width = "0%";
         void bar.offsetWidth;
@@ -135,6 +136,8 @@
       });
       var total = files.reduce(function (sum, f) { return sum + f.pages; }, 0);
       summary.textContent = files.length ? plural(files.length, "file") + ", " + plural(total, "page") + " in total." : "";
+      list.hidden = busy;      // the animation takes the list's place while a stage runs
+      summary.hidden = busy;
       run.disabled = busy || files.length < 2;
       clear.hidden = !files.length;
       clear.disabled = busy;
@@ -379,7 +382,7 @@
     }
 
     function refresh() {
-      options.hidden = !current;
+      options.hidden = !current || busy;   // the animation takes the options' place while a stage runs
       clear.hidden = !current;
       rangesBox.hidden = mode() === "every";
       run.disabled = busy || !current;
