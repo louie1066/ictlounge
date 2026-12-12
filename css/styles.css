@@ -4371,12 +4371,13 @@ html.js .carousel-btn { display: flex; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
 .activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
-  background: var(--panel-blue-bg); border: 1px solid var(--panel-blue-border); border-left: 6px solid var(--panel-blue-border);
+  background: #dcfce7; border: 2px solid #22c55e; color: #14532d;
   border-radius: 8px; cursor: pointer; list-style: none; }
+.activity-summary:hover { background: #bbf7d0; border-color: #16a34a; }
 .activity-summary::-webkit-details-marker { display: none; }
-.activity-summary .activity-title { margin: 0; }
-.activity-count { color: var(--text-muted); font-size: 0.9rem; }
-.activity-summary::after { content: "+"; margin-left: auto; color: var(--text); font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.activity-summary .activity-title { margin: 0; color: #14532d; }
+.activity-count { color: #166534; font-size: 0.9rem; }
+.activity-summary::after { content: "+"; margin-left: auto; color: #14532d; font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .activity-drop[open] > .activity-summary::after { content: "\2212"; }
 .activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
