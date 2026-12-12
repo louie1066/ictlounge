@@ -30,7 +30,7 @@
 
   // The animated progress panel in a tool box (<div data-progress>). kind picks the picture: load, merge or split.
   // Small files finish in a blink, so each stage stays on screen for at least a moment (see MIN_SHOW) to be seen.
-  var MIN_SHOW = 1100;
+  var MIN_SHOW = 1700;
   function makeProgress(box) {
     var wrap = box.querySelector("[data-progress]");
     var track = wrap && wrap.querySelector(".pdf-bar");
@@ -41,6 +41,9 @@
         if (!wrap) return;
         wrap.setAttribute("data-kind", kind);
         wrap.hidden = false;
+        // The panel sits under the buttons, which can be below the bottom of the screen: scroll it into view.
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
         bar.style.transition = "none";   // start from empty without the bar sliding back
         bar.style.width = "0%";
         void bar.offsetWidth;
