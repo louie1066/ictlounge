@@ -41,6 +41,9 @@
         if (!wrap) return;
         wrap.setAttribute("data-kind", kind);
         wrap.hidden = false;
+        // The panel sits under the buttons, which can be below the bottom of the screen: scroll it into view.
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (wrap.scrollIntoView) wrap.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
         bar.style.transition = "none";   // start from empty without the bar sliding back
         bar.style.width = "0%";
         void bar.offsetWidth;
