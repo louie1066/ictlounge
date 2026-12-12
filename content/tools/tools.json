@@ -38,6 +38,17 @@
     ]
   },
   {
+    "id": "page-numbers",
+    "title": "Add Page Numbers",
+    "group": "Change a PDF",
+    "blurb": "Number the pages of a PDF",
+    "summary": "Put page numbers on a PDF. Choose where they go, how they are written and which page to start on. It runs in your browser, so your file is never uploaded.",
+    "description": "Add page numbers to a PDF for free. Choose the position, the style such as Page 1 of 10, the text size, the first number and the start page. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-numbers.js"
+    ]
+  },
+  {
     "id": "images-to-pdf",
     "title": "Images to PDF",
     "group": "Convert",
@@ -46,6 +57,17 @@
     "description": "Convert JPG, PNG and other images to a PDF for free. Put the pictures in order, turn them, choose the page size and margin, and download one PDF. Everything happens in your browser, so nothing is uploaded.",
     "scripts": [
       "pdf-images.js"
+    ]
+  },
+  {
+    "id": "pdf-to-images",
+    "title": "PDF to Images",
+    "group": "Convert",
+    "blurb": "Save PDF pages as JPG or PNG",
+    "summary": "Turn the pages of a PDF into JPG or PNG pictures, one picture for each page. It runs in your browser, so your file is never uploaded.",
+    "description": "Convert PDF pages to JPG or PNG images for free. Choose the picture type, the sharpness and the pages, and download the pictures. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-images-out.js"
     ]
   }
 ]

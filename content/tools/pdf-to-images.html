@@ -1,0 +1,70 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="toimages" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><svg class="pdf-anim pdf-anim--toimg" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="pg s-src"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M24 40h12M24 45h12M24 50h8"/></g><g class="pg s-out" style="--dy:-30px"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M25 40h4M23 54l5-6 3 4 2-2 4 4"/></g><g class="pg s-out" style="--dy:0px"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M25 40h4M23 54l5-6 3 4 2-2 4 4"/></g><g class="pg s-out" style="--dy:30px"><rect x="20" y="32" width="20" height="26" rx="2"/><path d="M25 40h4M23 54l5-6 3 4 2-2 4 4"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="pp-top">
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled hidden>Make pictures</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+</div>
+<div class="pp" data-editor hidden>
+<p class="pdf-summary" data-summary></p>
+<fieldset class="pdf-options">
+<legend>Picture settings</legend>
+<div class="pi-options">
+<div><label for="toimg-format">Picture type</label>
+<select id="toimg-format" class="pdf-text" data-format><option value="jpg" selected>JPG (smaller files, best for photos)</option><option value="png">PNG (sharp text and diagrams, larger files)</option></select></div>
+<div><label for="toimg-dpi">Sharpness</label>
+<select id="toimg-dpi" class="pdf-text" data-dpi><option value="72">Low (72 DPI): on screen</option><option value="150" selected>Medium (150 DPI): slides, web</option><option value="300">High (300 DPI): printing</option></select></div>
+</div>
+</fieldset>
+<fieldset class="pdf-options">
+<legend>Which pages?</legend>
+<label class="pdf-option"><input type="radio" name="toimg-pages" value="all" checked> Every page</label>
+<label class="pdf-option"><input type="radio" name="toimg-pages" value="some"> Only some pages</label>
+<div class="pdf-ranges" data-ranges-box hidden>
+<label for="toimg-ranges">Pages to use</label>
+<input type="text" id="toimg-ranges" class="pdf-text" data-ranges autocomplete="off" spellcheck="false" placeholder="for example 1-3, 5, 8-10">
+<p class="pdf-hint">Write page numbers or ranges, separated by commas. A range ends at the last page if you leave out the end, for example 8-.</p>
+</div>
+</fieldset>
+</div>
+</div>
+
+<h2>How to turn PDF pages into pictures</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Pick JPG or PNG, and how sharp the pictures should be.</li>
+<li>Choose every page, or type the pages you want, such as <code>1-3, 5</code>.</li>
+<li>Press <strong>Make pictures</strong>, then press the download button. One page downloads as a picture. Two or more pages download together in a ZIP file.</li>
+</ol>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and turned into pictures inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Which settings to choose</h2>
+<table class="lesson-table lesson-table--equal">
+<thead><tr><th>You want to</th><th>Choose</th></tr></thead>
+<tbody>
+<tr><td>Put a page into slides, a document or a web page</td><td>JPG, Medium</td></tr>
+<tr><td>Keep small text and diagrams crisp</td><td>PNG, Medium</td></tr>
+<tr><td>Print the pictures</td><td>JPG or PNG, High</td></tr>
+<tr><td>Send a quick look at a page in a message</td><td>JPG, Low</td></tr>
+</tbody>
+</table>
+
+<h2>Good to know</h2>
+<ul>
+<li>DPI means dots per inch. An A4 page at 150 DPI is about 1240 by 1754 pixels. At 300 DPI it is twice as wide and twice as tall, so the file is about four times larger.</li>
+<li>Each picture shows the whole page, with a white background. The words in the picture cannot be selected or searched.</li>
+<li>A very large page, such as a poster, is made a little less sharp if it is too big for the browser to draw. The page tells you when this happens.</li>
+<li>Many pages at High sharpness need a lot of memory. If the page slows down on an older phone, choose fewer pages or a lower sharpness.</li>
+<li>A PDF that is protected with a password cannot be opened here. Remove the password first, then add the file again.</li>
+</ul>
