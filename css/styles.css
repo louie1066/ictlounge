@@ -4724,3 +4724,12 @@ html.js .carousel-btn { display: flex; }
 .news-list .tool-entry h3 a { color: var(--link); }
 .news-list .tool-entry p { margin: 0; }
 .tool-group .tool-entry:last-child { margin-bottom: 0; }
+/* Smoother reordering: the dragged card follows the pointer (JavaScript sets its transform) and does not take the pointer, so the
+   card under it can be found; a dropped card keeps its lift while it glides into place. */
+.pp-card.is-dragging { position: relative; z-index: 20; pointer-events: none; opacity: 0.92; transition: none !important; will-change: transform; }
+.pp-card.is-dropping { position: relative; z-index: 20; }
+body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+@media (prefers-reduced-motion: reduce) { .pp-card { transition: none !important; } }
+/* Save, Choose a different file, the message and the download button sit above the pages, so they are found without scrolling
+   down a long PDF. After saving, the page scrolls to the download button. */
+.pp-top { margin: 0 0 12px; }

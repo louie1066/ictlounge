@@ -56,18 +56,30 @@
     // The cards are the truth for the order: read the list back from them after any move.
     function syncOrder() { pages = Array.prototype.map.call(grid.children, function (li) { return li.__page; }); }
 
-    // Updates the summary line, the buttons and the look of every card.
+    // Updates the summary line, the buttons and the look of the cards. Each card remembers what it last showed (p.shown), so only
+    // the cards that changed are touched. With hundreds of pages this keeps moving pages smooth.
+    var refreshFrame = 0;
+    function scheduleRefresh() {
+      if (!refreshFrame) refreshFrame = requestAnimationFrame(function () { refreshFrame = 0; refresh(); });
+    }
     function refresh() {
-      var left = kept(), turned = pages.filter(function (p) { return !p.gone && p.turn; }).length;
+      var left = 0, turned = 0, moved = false, touched = false, place = 0, last = pages.length - 1;
+      pages.forEach(function (p, i) {
+        if (p.number !== i + 1) moved = true;
+        if (p.gone || p.turn) touched = true;
+        if (!p.gone) { left++; if (p.turn) turned++; }
+      });
       summary.textContent = h.plural(pages.length, "page") + ": " + left + " to keep, " + (pages.length - left) + " to delete, " +
-        turned + " turned" + (orderChanged() ? ", order changed." : ".");
+        turned + " turned" + (moved ? ", order changed." : ".");
       run.disabled = busy || left === 0 || !dirty;
-      resetBtn.disabled = busy || !(orderChanged() || pages.some(function (p) { return p.gone || p.turn; }));
+      resetBtn.disabled = busy || !(moved || touched);
       if (left === 0) status.textContent = "At least one page must stay. Press Restore on a page.";
       else if (/At least one page/.test(status.textContent)) status.textContent = "";
-      var place = 0;
       pages.forEach(function (p, i) {
         if (!p.gone) place++;
+        var sig = (p.gone ? "g" + p.number : place) + "|" + (place !== p.number) + "|" + p.turn + "|" + (i === 0) + "|" + (i === last) + "|" + busy;
+        if (p.shown === sig) return;
+        p.shown = sig;
         // The number is the page's place in the saved file; "was" shows the old number when it has changed.
         p.label.textContent = p.gone ? "Deleted (was page " + p.number + ")" : "Page " + place;
         if (!p.gone && place !== p.number) {
@@ -82,7 +94,7 @@
         p.earlier.setAttribute("aria-label", "Move " + name + " earlier");
         p.later.setAttribute("aria-label", "Move " + name + " later");
         p.earlier.disabled = busy || p.gone || i === 0;   // a deleted page has no place to move from
-        p.later.disabled = busy || p.gone || i === pages.length - 1;
+        p.later.disabled = busy || p.gone || i === last;
         p.card.classList.toggle("is-gone", p.gone);
         p.wrap.style.transform = "rotate(" + p.turn + "deg)";
         p.del.textContent = p.gone ? "Restore" : "Delete";
@@ -127,6 +139,16 @@
       queue.push(p);
       pump();
     }
+    // A picture that has scrolled far away is cleared, so a very long PDF does not fill the browser's memory.
+    // The box keeps its size (the canvas keeps its CSS width and height) and the picture is drawn again when it comes back.
+    function release(p) {
+      var at = queue.indexOf(p);
+      if (at >= 0) queue.splice(at, 1);
+      if (!p.drawn) return;
+      p.canvas.width = p.canvas.height = 0;
+      p.drawn = false;
+      p.wrap.classList.remove("is-drawn");
+    }
 
     function build() {
       grid.textContent = "";
@@ -134,9 +156,9 @@
       if (observer) observer.disconnect();
       observer = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { want(e.target.__page); observer.unobserve(e.target); }
+          if (e.isIntersecting) want(e.target.__page); else release(e.target.__page);
         });
-      }, { rootMargin: "400px 0px" }) : null;
+      }, { rootMargin: "1200px 0px" }) : null;
       for (var n = 1; n <= pdfDoc.numPages; n++) {
         var li = document.createElement("li");
         li.className = "pp-card";
@@ -192,25 +214,52 @@
       p.turn = ((p.turn + degrees) % 360 + 360) % 360;
       changed();
     }
+    var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    // Puts `card` before `ref` (or last when ref is null). The cards that slide along to make room glide into their new places:
+    // note where they were, make the move, then start each one back at its old place and let it go (the "FLIP" way).
+    function placeCard(card, ref) {
+      var from = pages.indexOf(card.__page), to = ref ? pages.indexOf(ref.__page) : pages.length;
+      var lo = Math.min(from, to), hi = Math.max(from, to);
+      var slide = (reduceMotion || hi - lo > 80) ? [] :
+        pages.slice(lo, hi + 1).map(function (q) { return q.card; }).filter(function (c) { return c !== card; });
+      var first = slide.map(function (c) { return c.getBoundingClientRect(); });
+      grid.insertBefore(card, ref);
+      syncOrder();
+      slide.forEach(function (c) { c.style.transition = "none"; c.style.transform = ""; });
+      var last = slide.map(function (c) { return c.getBoundingClientRect(); });
+      var gliding = [];
+      slide.forEach(function (c, i) {
+        var dx = first[i].left - last[i].left, dy = first[i].top - last[i].top;
+        if (dx || dy) { c.style.transform = "translate(" + dx + "px," + dy + "px)"; gliding.push(c); }
+      });
+      if (!gliding.length) return;
+      void grid.offsetWidth;   // lets the browser see the starting places before they are released
+      gliding.forEach(function (c) { c.style.transition = "transform 180ms ease"; c.style.transform = ""; });
+      setTimeout(function () { gliding.forEach(function (c) { c.style.transition = ""; }); }, 220);
+    }
+
     // Moves a card one place earlier or later, and keeps the focus on a move button.
     function moveBy(p, step) {
       if (busy) return;
       var other = step < 0 ? p.card.previousElementSibling : p.card.nextElementSibling;
       if (!other) return;
-      if (step < 0) grid.insertBefore(p.card, other); else grid.insertBefore(other, p.card);
-      syncOrder();
+      placeCard(p.card, step < 0 ? other : other.nextElementSibling);
       changed();
       var first = step < 0 ? p.earlier : p.later, second = step < 0 ? p.later : p.earlier;
-      (first.disabled ? second : first).focus();
+      (first.disabled ? second : first).focus({ preventScroll: true });
       p.card.scrollIntoView({ block: "nearest", behavior: "auto" });
     }
 
-    // Dragging with a mouse or pen: drag a picture over another card to put the page there. Touch screens use the arrow
-    // buttons instead, so the page can still be scrolled with a finger.
+    // Dragging with a mouse or pen. The card being dragged follows the pointer, the other cards glide out of the way, and the
+    // page scrolls by itself when the pointer is near the top or bottom of the window, so a page can be taken a long way.
+    // Touch screens use the arrow buttons instead, so the page can still be scrolled with a finger.
     var dragging = null;
     function startDrag(p, e) {
       if (busy || e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
-      dragging = { page: p, moved: false, x: e.clientX, y: e.clientY };
+      var r = p.card.getBoundingClientRect();
+      dragging = { page: p, moved: false, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY,
+                   offX: e.clientX - r.left, offY: e.clientY - r.top, frame: 0 };
       // The listeners are on the document, not on the picture: moving a card in the page makes the browser let go of
       // the pointer, so a listener on the card would stop hearing from it.
       document.addEventListener("pointermove", dragMove);
@@ -218,18 +267,40 @@
       document.addEventListener("pointercancel", dragEnd);
       e.preventDefault();
     }
+    function requestDragFrame() { if (dragging && !dragging.frame) dragging.frame = requestAnimationFrame(dragFrame); }
     function dragMove(e) {
-      if (!dragging) return;
-      var p = dragging.page;
-      if (!dragging.moved && Math.abs(e.clientX - dragging.x) + Math.abs(e.clientY - dragging.y) < 6) return;   // still a click
-      if (!dragging.moved) { dragging.moved = true; p.card.classList.add("is-dragging"); }
-      var el = document.elementFromPoint(e.clientX, e.clientY), target = el && el.closest && el.closest(".pp-card");
-      if (!target || target === p.card || target.parentNode !== grid) return;
-      var r = target.getBoundingClientRect();
-      var before = e.clientX < r.left + r.width / 2;   // left half: before the card under the pointer; right half: after it
-      if (before) grid.insertBefore(p.card, target); else grid.insertBefore(p.card, target.nextSibling);
-      syncOrder();
-      refresh();
+      var d = dragging;
+      if (!d) return;
+      d.px = e.clientX; d.py = e.clientY;
+      if (!d.moved) {
+        if (Math.abs(d.px - d.x) + Math.abs(d.py - d.y) < 6) return;   // still a click
+        d.moved = true;
+        d.page.card.classList.add("is-dragging");
+        document.body.classList.add("pp-dragging");
+      }
+      requestDragFrame();
+    }
+    // Once per screen frame: scroll if the pointer is near an edge, swap places with the card under the pointer, and keep the
+    // dragged card under the pointer.
+    function dragFrame() {
+      var d = dragging;
+      if (!d) return;
+      d.frame = 0;
+      var card = d.page.card, speed = 0, edge = 90, vh = window.innerHeight;
+      if (d.py < edge) speed = -Math.ceil((edge - Math.max(d.py, 0)) / edge * 22);
+      else if (d.py > vh - edge) speed = Math.ceil((Math.min(d.py, vh) - (vh - edge)) / edge * 22);
+      if (speed) window.scrollBy(0, speed);
+      var el = document.elementFromPoint(d.px, d.py), target = el && el.closest && el.closest(".pp-card");
+      if (target && target !== card && target.parentNode === grid) {
+        var r = target.getBoundingClientRect();
+        if (d.px < r.left + r.width / 2) { if (card.nextElementSibling !== target) placeCard(card, target); }   // left half: before it
+        else if (card.previousElementSibling !== target) placeCard(card, target.nextElementSibling);             // right half: after it
+        scheduleRefresh();
+      }
+      card.style.transform = "";   // read where its place is in the grid, then lay it over the pointer
+      var home = card.getBoundingClientRect();
+      card.style.transform = "translate(" + (d.px - d.offX - home.left) + "px," + (d.py - d.offY - home.top) + "px)";
+      if (speed) requestDragFrame();   // keep scrolling while the pointer rests near the edge
     }
     function dragEnd() {
       var d = dragging;
@@ -238,8 +309,16 @@
       document.removeEventListener("pointermove", dragMove);
       document.removeEventListener("pointerup", dragEnd);
       document.removeEventListener("pointercancel", dragEnd);
-      d.page.card.classList.remove("is-dragging");
-      if (d.moved) changed();
+      if (d.frame) cancelAnimationFrame(d.frame);
+      document.body.classList.remove("pp-dragging");
+      if (!d.moved) return;
+      var card = d.page.card;
+      card.classList.remove("is-dragging");
+      card.classList.add("is-dropping");
+      card.style.transition = reduceMotion ? "" : "transform 160ms ease";   // glides from where it was dropped into its place
+      card.style.transform = "";
+      setTimeout(function () { card.style.transition = ""; card.classList.remove("is-dropping"); }, 200);
+      changed();
     }
 
     allLeft.addEventListener("click", function () { pages.forEach(function (p) { if (!p.gone) p.turn = (p.turn + 270) % 360; }); changed(); });
@@ -285,6 +364,9 @@
         result.hidden = false;
         dirty = false;
         status.textContent = "Your PDF is ready: " + h.plural(kept(), "page") + ", " + h.formatSize(bytes.length) + ".";
+        // On a long PDF the visitor may be a long way down: bring the download button into view and give it the focus.
+        result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        link.focus({ preventScroll: true });
       } catch (err) {
         progress.hide();
         status.textContent = "The PDF could not be saved." + (err && err.message ? " (" + err.message + ")" : "");
@@ -305,6 +387,7 @@
       grid.textContent = "";
       dirty = false;
       editor.hidden = true;
+      box.classList.remove("has-file");
       run.hidden = true;
       clear.hidden = true;
       drop.hidden = false;
@@ -335,6 +418,7 @@
         progress.hide();
         busy = false;
         drop.hidden = true;
+        box.classList.add("has-file");
         editor.hidden = false;
         run.hidden = false;
         clear.hidden = false;
