@@ -5049,8 +5049,9 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .cc-alpha-row .cc-bar { flex: 1 1 auto; min-width: 0; }
 .cc-pct { flex: 0 0 7.5rem; display: grid; gap: 2px; min-width: 0; }
 .cc-pct label { font-size: 0.85rem; color: var(--text-muted); }
-.tool-head-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.tool-head-row h1 { flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+/* The Share button always sits at the top right of the title row, level with the first line of the title. */
+.tool-head-row { display: flex; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.tool-head-row h1 { display: flex; align-items: center; min-height: 44px; flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .tool-share { flex: 0 0 auto; }
 .tool-share[hidden], .cc-share-box[hidden] { display: none; }
 .tool-share-ico { width: 20px; height: 20px; margin-right: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -5184,5 +5185,4 @@ html.js .share { display: block; }
   background: none; border: 0; border-radius: 8px; cursor: pointer;
 }
 .share-item:hover { background: var(--current-row); }
-.share-status { margin: 6px 0 0; font-size: 0.95rem; color: var(--text-muted); min-height: 1.2em; }
 @media print { .share { display: none !important; } }

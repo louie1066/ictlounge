@@ -459,7 +459,16 @@
     function frame(now) {
       if (t0 === null) { t0 = now; }
       var t = Math.min(1, (now - t0) / SPIN_MS);
-      var eased = t - Math.sin(2 * Math.PI * t) / (2 * Math.PI);   // starts from rest, speeds up smoothly, slows smoothly to a stop
+      // Speed curve: a gentle start (first 30% of the time), then a long smooth slowdown (the other 70%) where the
+      // speed eases down to nothing, so the wheel never slows suddenly and keeps moving gently until it stops.
+      var ACCEL = 0.3, eased;
+      if (t < ACCEL) {
+        var s = t / ACCEL;
+        eased = 2 * ACCEL * (s * s * s - s * s * s * s / 2);
+      } else {
+        var u = (t - ACCEL) / (1 - ACCEL);
+        eased = ACCEL + 2 * (1 - ACCEL) * (u - u * u * u + u * u * u * u / 2);
+      }
       rotation = start + (stop - start) * eased;
       var k = segmentAtPointer(rotation, a);
       if (k !== last) { last = k; safeTick(); }

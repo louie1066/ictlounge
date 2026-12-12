@@ -8,7 +8,7 @@
   Array.prototype.forEach.call(widgets, function (w) {
     var open = w.querySelector("[data-share-open]");
     var menu = w.querySelector("[data-share-menu]");
-    var status = w.querySelector("[data-share-status]");
+    var status = document.querySelector("[data-share-status]");   // the message line under the title row
     var copy = w.querySelector("[data-share-copy]");
     var url = w.getAttribute("data-share-url");
     var title = w.getAttribute("data-share-title");
