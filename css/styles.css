@@ -4534,7 +4534,16 @@ html.js .carousel-btn { display: flex; }
 .pdf-summary { margin: 10px 0 0; font-weight: 700; }
 .pdf-status { min-height: 1.4em; margin: 12px 0 0; }
 .pdf-result { margin: 12px 0 0; }
-.pdf-result a { display: inline-block; text-decoration: none; }
+.pdf-result a.quiz-button, .pdf-result a.quiz-button:visited, .pdf-result a.quiz-button:hover, .pdf-result a.quiz-button:focus { display: inline-block; text-decoration: none; color: #14532d; }
 .pdf-secondary { background: var(--surface); }
 .tool-card h2 { margin-top: 28px; }
 .tool-card > .pdf-tool + h2 { margin-top: 8px; }
+.pdf-options { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.pdf-options legend { padding: 0 6px; font-weight: 700; color: var(--title); }
+.pdf-option { display: block; margin: 6px 0; cursor: pointer; }
+.pdf-option input { margin-right: 8px; }
+.pdf-ranges { margin-top: 12px; }
+.pdf-ranges > label { display: block; font-weight: 700; margin-bottom: 4px; }
+.pdf-text { box-sizing: border-box; width: 100%; max-width: 28rem; padding: 6px 10px; font: inherit; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
+.pdf-text:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.pdf-options[hidden], .pdf-ranges[hidden] { display: none; }

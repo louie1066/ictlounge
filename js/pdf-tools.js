@@ -1,13 +1,13 @@
 /* PDF tools (pages under /tools/). Everything runs in the visitor's browser with the pdf-lib library (js/vendor/pdf-lib.min.js).
    The files are read into memory, changed there and saved as a new download. Nothing is uploaded.
    Each tool box is <div class="pdf-tool" data-tool="NAME" hidden>; this script shows the box and starts the matching tool.
-   Tools so far: merge. */
+   Tools so far: merge, split. */
 (function () {
   "use strict";
   var boxes = document.querySelectorAll(".pdf-tool");
   if (!boxes.length) return;
 
-  var STARTERS = { merge: startMerge };
+  var STARTERS = { merge: startMerge, split: startSplit };
 
   function isPdf(file) {
     return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
@@ -203,6 +203,241 @@
     });
     run.addEventListener("click", merge);
     render();
+  }
+
+  // ---------- ZIP file (no compression) ----------
+  // A ZIP made of the files exactly as they are: enough to bundle several small PDFs into one download.
+  var CRC_TABLE = (function () {
+    var table = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  // entries: [{ name, bytes (Uint8Array) }]. Returns a Uint8Array holding the ZIP file.
+  function makeZip(entries) {
+    var encoder = new TextEncoder();
+    var now = new Date();
+    var time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    var date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    var parts = [], central = [], offset = 0;
+
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+
+    entries.forEach(function (entry) {
+      var name = encoder.encode(entry.name);
+      var crc = crc32(entry.bytes);
+      var size = entry.bytes.length;
+      // bit 11 of the flags says the file name is UTF-8
+      var local = [0x50, 0x4b, 3, 4].concat(u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc), u32(size), u32(size),
+        u16(name.length), u16(0));
+      parts.push(new Uint8Array(local), name, entry.bytes);
+      central.push(new Uint8Array([0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc),
+        u32(size), u32(size), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset))), name);
+      offset += local.length + name.length + size;
+    });
+    var centralSize = central.reduce(function (sum, p) { return sum + p.length; }, 0);
+    var end = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(entries.length), u16(entries.length),
+      u32(centralSize), u32(offset), u16(0)));
+    var all = parts.concat(central, [end]);
+    var out = new Uint8Array(all.reduce(function (sum, p) { return sum + p.length; }, 0));
+    var at = 0;
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
+  }
+
+  // ---------- Split PDF ----------
+  // Turns "1-3, 5, 8-" into [[1, 3], [5, 5], [8, lastPage]]. Returns { error } when the text cannot be used.
+  function parseRanges(text, lastPage) {
+    var pieces = text.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!pieces.length) return { error: "Type the pages you want, for example 1-3, 5." };
+    var ranges = [];
+    for (var i = 0; i < pieces.length; i++) {
+      var m = /^(\d+)\s*(?:(-)\s*(\d*))?$/.exec(pieces[i]);
+      if (!m) return { error: "\u201c" + pieces[i] + "\u201d is not a page or a range. Use numbers like 3 or 1-3." };
+      var from = Number(m[1]);
+      var to = m[2] ? (m[3] ? Number(m[3]) : lastPage) : from;
+      if (from < 1 || to < 1) return { error: "Page numbers start at 1." };
+      if (from > lastPage || to > lastPage) return { error: "This file has " + plural(lastPage, "page") + ", so \u201c" + pieces[i] + "\u201d is too high." };
+      if (to < from) return { error: "\u201c" + pieces[i] + "\u201d goes backwards. Write the smaller page number first." };
+      ranges.push([from, to]);
+    }
+    return { ranges: ranges };
+  }
+
+  function startSplit(box) {
+    var input = box.querySelector("[data-input]");
+    var pick = box.querySelector("[data-pick]");
+    var drop = box.querySelector("[data-drop]");
+    var summary = box.querySelector("[data-summary]");
+    var options = box.querySelector("[data-options]");
+    var rangesBox = box.querySelector("[data-ranges-box]");
+    var rangesInput = box.querySelector("[data-ranges]");
+    var run = box.querySelector("[data-run]");
+    var clear = box.querySelector("[data-clear]");
+    var status = box.querySelector("[data-status]");
+    var result = box.querySelector("[data-result]");
+    var link = box.querySelector("[data-download]");
+    var current = null;   // { name, bytes, pages }
+    var busy = false;
+    var downloadUrl = null;
+
+    function mode() {
+      return box.querySelector('input[name="split-mode"]:checked').value;
+    }
+
+    function hideResult() {
+      result.hidden = true;
+      if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
+    }
+
+    function refresh() {
+      options.hidden = !current;
+      clear.hidden = !current;
+      rangesBox.hidden = mode() === "every";
+      run.disabled = busy || !current;
+      clear.disabled = busy;
+      summary.textContent = current ? current.name + ": " + plural(current.pages, "page") + ", " + formatSize(current.size) + "." : "";
+    }
+
+    function loadFile(file) {
+      if (!isPdf(file)) { status.textContent = file.name + " is not a PDF."; return; }
+      hideResult();
+      status.textContent = "Reading file\u2026";
+      readBytes(file).then(function (bytes) {
+        return PDFLib.PDFDocument.load(bytes).then(function (doc) {
+          current = { name: file.name, size: file.size, bytes: bytes, pages: doc.getPageCount() };
+          status.textContent = "";
+          refresh();
+          if (mode() !== "every") rangesInput.focus(); else run.focus();
+        });
+      }).catch(function (err) {
+        var locked = err && /encrypt/i.test(String(err.name || "") + " " + String(err.message || ""));
+        status.textContent = file.name + (locked ? " is protected with a password, so it cannot be split." : " could not be read as a PDF.");
+      });
+    }
+
+    // Builds one PDF from the 1-based page numbers in list.
+    function build(src, list) {
+      return PDFLib.PDFDocument.create().then(function (out) {
+        return out.copyPages(src, list.map(function (n) { return n - 1; })).then(function (pages) {
+          pages.forEach(function (p) { out.addPage(p); });
+          return out.save();
+        });
+      });
+    }
+
+    function range(from, to) {
+      var list = [];
+      for (var n = from; n <= to; n++) list.push(n);
+      return list;
+    }
+
+    function finish(blob, filename, message) {
+      downloadUrl = URL.createObjectURL(blob);
+      link.href = downloadUrl;
+      link.setAttribute("download", filename);
+      link.textContent = "Download " + filename;
+      status.textContent = message;
+      result.hidden = false;
+      busy = false;
+      refresh();
+      link.focus();
+    }
+
+    function split() {
+      if (busy || !current) return;
+      var base = current.name.replace(/\.pdf$/i, "");
+      var kind = mode();
+      var parsed = null;
+      if (kind !== "every") {
+        parsed = parseRanges(rangesInput.value, current.pages);
+        if (parsed.error) { status.textContent = parsed.error; rangesInput.focus(); return; }
+      }
+      busy = true;
+      hideResult();
+      refresh();
+      status.textContent = "Splitting\u2026";
+      var src;
+      var jobs;   // [{ name, pages: [1-based page numbers] }]
+      if (kind === "extract") {
+        var all = [];
+        parsed.ranges.forEach(function (r) { all = all.concat(range(r[0], r[1])); });
+        jobs = [{ name: base + "-pages.pdf", pages: all }];
+      } else if (kind === "ranges") {
+        jobs = parsed.ranges.map(function (r) {
+          return { name: base + "-pages-" + (r[0] === r[1] ? r[0] : r[0] + "-" + r[1]) + ".pdf", pages: range(r[0], r[1]) };
+        });
+      } else {
+        jobs = range(1, current.pages).map(function (n) { return { name: base + "-page-" + n + ".pdf", pages: [n] }; });
+      }
+      var files = [];
+      var step = PDFLib.PDFDocument.load(current.bytes).then(function (doc) { src = doc; });
+      jobs.forEach(function (job, i) {
+        step = step.then(function () {
+          if (jobs.length > 1) status.textContent = "Making file " + (i + 1) + " of " + jobs.length + "\u2026";
+          return build(src, job.pages);
+        }).then(function (bytes) {
+          files.push({ name: job.name, bytes: bytes });
+        });
+      });
+      step.then(function () {
+        if (files.length === 1) {
+          finish(new Blob([files[0].bytes], { type: "application/pdf" }), files[0].name,
+            "Done. Your new PDF has " + plural(jobs[0].pages.length, "page") + " (" + formatSize(files[0].bytes.length) + ").");
+        } else {
+          var zip = makeZip(files);
+          finish(new Blob([zip], { type: "application/zip" }), base + "-split.zip",
+            "Done. Your ZIP file holds " + plural(files.length, "PDF file") + " (" + formatSize(zip.length) + ").");
+        }
+      }).catch(function () {
+        busy = false;
+        status.textContent = "Something went wrong while splitting. Check that the file opens in a PDF viewer, then try again.";
+        refresh();
+      });
+    }
+
+    pick.addEventListener("click", function () { input.click(); });
+    input.addEventListener("change", function () {
+      if (input.files && input.files.length) loadFile(input.files[0]);
+      input.value = "";
+    });
+    ["dragenter", "dragover"].forEach(function (name) {
+      drop.addEventListener(name, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+    });
+    ["dragleave", "drop"].forEach(function (name) {
+      drop.addEventListener(name, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('input[name="split-mode"]'), function (radio) {
+      radio.addEventListener("change", function () { hideResult(); status.textContent = ""; refresh(); });
+    });
+    rangesInput.addEventListener("input", function () { hideResult(); status.textContent = ""; });
+    rangesInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); split(); }
+    });
+    clear.addEventListener("click", function () {
+      if (busy) return;
+      current = null;
+      hideResult();
+      status.textContent = "";
+      refresh();
+      pick.focus();
+    });
+    run.addEventListener("click", split);
+    refresh();
   }
 
   // ---------- Start ----------
