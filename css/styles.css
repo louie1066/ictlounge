@@ -5391,3 +5391,16 @@ html.js .share { display: block; }
   :root[data-theme="dark"] .tools-set .tools-cat + .tools-cat,
   :root[data-theme="dark"] .tools-set .tools-block + .tools-cat { border-top-color: var(--border); }
 }
+
+/* Caesar cipher: the alphabet drawn plain and coded, in two halves so it fits a phone. Letters used in the message are highlighted. */
+.cc-alphabet { margin-top: 16px; }
+.cc-grid { display: grid; grid-template-columns: 3.4rem repeat(13, 1fr); gap: 2px; margin: 0 0 16px; font-family: Consolas, monospace; text-align: center; }
+.cc-label { font: 0.75rem/1.6 inherit; font-family: inherit; color: var(--text-muted); text-align: left; align-self: center; }
+.cc-cell { padding: 3px 0; border-radius: 3px; font-size: 0.95rem; font-weight: 700; }
+.cc-top { background: #e5e7eb; color: #1f2937; }
+.cc-bottom { background: #dbeafe; color: #1e3a8a; }
+:root[data-theme="dark"] .cc-top { background: #334155; color: #f1f5f9; }
+:root[data-theme="dark"] .cc-bottom { background: #1e3a8a; color: #f1f5f9; }
+.cc-arrow { color: var(--text-muted); font-weight: 400; padding: 0; }
+.cc-cell.cc-used.cc-top, .cc-cell.cc-used.cc-bottom { background: #fde68a; color: #1f2937; outline: 2px solid #b45309; }
+@media (max-width: 420px) { .cc-grid { grid-template-columns: 3rem repeat(13, 1fr); gap: 1px; } .cc-label { font-size: 0.7rem; } .cc-cell { font-size: 0.85rem; } }

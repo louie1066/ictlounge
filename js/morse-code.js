@@ -76,7 +76,48 @@
     container.appendChild(wrap);
   }
 
+  // Play Morse code as beeps. A dot is 1 unit long and a dash is 3. Each unit is 80 ms.
+  // Gaps: 1 unit between the beeps of a letter, 3 between letters and 7 between words (a "/").
+  var audio = null, stopTimer = 0;
+  function playMorse(code, onDone) {
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { return null; }
+    if (!audio) { audio = new AudioCtx(); }
+    if (audio.state === "suspended") { audio.resume(); }
+    var unit = 0.08, t = audio.currentTime + 0.1;
+    var gain = audio.createGain();
+    gain.gain.value = 0;
+    gain.connect(audio.destination);
+    var osc = audio.createOscillator();
+    osc.frequency.value = 600;
+    osc.connect(gain);
+    code.split("").forEach(function (ch, i, all) {
+      if (ch === "." || ch === "-") {
+        var length = (ch === "." ? 1 : 3) * unit;
+        gain.gain.setValueAtTime(0.4, t);          // beep on (the tiny ramp stops clicking)
+        gain.gain.setValueAtTime(0.4, t + length - 0.005);
+        gain.gain.linearRampToValueAtTime(0, t + length);
+        t += length + unit;                        // the beep, then 1 unit of silence
+      } else if (ch === " " && all[i - 1] !== "/" && all[i + 1] !== "/") {
+        t += 2 * unit;                             // a letter gap is 3 units: 1 already added, 2 more
+      } else if (ch === "/") {
+        t += 6 * unit;                             // 1 unit after the last beep + 6 = a 7 unit word gap
+      }
+    });
+    osc.start();
+    osc.stop(t + 0.1);
+    osc.onended = onDone;
+    return osc;
+  }
+
   function setUp(root) {
+    var playButton = root.querySelector("[data-play]");
+    var playing = null;
+    function stop() {
+      if (playing) { try { playing.onended = null; playing.stop(); } catch (err) { /* already stopped */ } }
+      playing = null;
+      playButton.textContent = "Play the sound";
+    }
     var mode = root.querySelector("[data-mode]");
     var input = root.querySelector("[data-input]");
     var inputLabel = root.querySelector("[data-input-label]");
@@ -119,6 +160,24 @@
       }
     }
 
+    playButton.addEventListener("click", function () {
+      if (playing) { stop(); return; }
+      // The Morse code is the result when coding text, and the typed text when decoding.
+      var code = (mode.value === "decode" ? input.value : output.value).trim();
+      if (!/[.\-]/.test(code)) {
+        message.textContent = "Type something first, so there is Morse code to play.";
+        return;
+      }
+      playing = playMorse(code, stop);
+      if (!playing) {
+        message.textContent = "Your browser cannot play sound here.";
+        message.classList.add("nt-error");
+        return;
+      }
+      playButton.textContent = "Stop the sound";
+    });
+    mode.addEventListener("change", function () { stop(); });
+    input.addEventListener("input", stop);
     mode.addEventListener("change", update);
     input.addEventListener("input", update);
     reset.addEventListener("click", function () {
