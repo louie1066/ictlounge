@@ -374,6 +374,28 @@ def _(i):
     ])
 
 
+@tool("python-editor")                # a code window with a ">>>" prompt, text lines and a green Run arrow
+def _(i):
+    art(i, [
+        "................",
+        ".LLLLLLLLLLLLLL.",
+        ".LRLALNLLLLLLLL.",
+        ".KKKKKKKKKKKKKK.",
+        ".KSKKSKKSKKKKKK.",
+        ".KKSKKSKKSKKKKK.",
+        ".KSKKSKKSKAAAKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KAAAAAKKKKKKKK.",
+        ".KKKKKKKKKNKKKK.",
+        ".KMMMMKKKKNNKKK.",
+        ".KKKKKKKKKNNNKK.",
+        ".KAAAKKKKKNNKKK.",
+        ".KKKKKKKKKNKKKK.",
+        ".LLLLLLLLLLLLLL.",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

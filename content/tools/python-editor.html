@@ -1,0 +1,97 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="ce py" data-pyeditor hidden>
+<div class="py-toolbar">
+<button type="button" class="quiz-button py-run" data-run aria-keyshortcuts="Control+Enter">&#9654; Run</button>
+<button type="button" class="quiz-button pdf-secondary" data-stop disabled>&#9632; Stop</button>
+<label class="visually-hidden" for="py-examples">Example programs</label>
+<select id="py-examples" class="py-select" data-examples>
+<option value="">Example programs&hellip;</option>
+</select>
+</div>
+<div class="py-toolbar py-toolbar--small">
+<input type="file" id="py-file" class="visually-hidden py-fileinput" data-file accept=".py,.txt,text/x-python,text/plain">
+<label class="quiz-button pdf-secondary py-open" for="py-file">Open .py file</label>
+<button type="button" class="quiz-button pdf-secondary" data-download>Download .py</button>
+<button type="button" class="quiz-button pdf-secondary" data-codelink>Copy link to this code</button>
+<span class="py-size" role="group" aria-label="Text size">
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-smaller aria-label="Smaller text">A&minus;</button>
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-bigger aria-label="Larger text">A+</button>
+</span>
+<button type="button" class="quiz-button pdf-secondary" data-full aria-pressed="false">Full screen</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset-cancel hidden>Cancel</button>
+</div>
+<p class="pdf-status ce-status py-status" data-status role="status" aria-live="polite"><span data-status-text></span> <button type="button" class="py-linkbtn" data-restore hidden>Bring back my previous code</button></p>
+<div class="ce-workspace py-workspace">
+<div class="ce-codecol">
+<div class="py-filebar">
+<label class="py-filelabel" for="py-filename">File name</label>
+<input type="text" id="py-filename" class="py-filename" data-filename value="program.py" spellcheck="false" autocomplete="off" maxlength="60">
+</div>
+<div class="ce-panel py-panel" data-panel></div>
+<p class="ce-keynote" id="py-keynote">Press Ctrl and Enter together to run. The Tab key adds four spaces. To move to the next control instead, press Esc, then Tab.</p>
+</div>
+<div class="py-outcol">
+<h2 class="ce-label py-label" id="py-output-label">Output</h2>
+<div class="py-console" data-console role="log" aria-labelledby="py-output-label" tabindex="0"></div>
+<div class="py-help" data-help hidden>
+<h3 class="py-help-title">What does this error mean?</h3>
+<div data-help-text></div>
+<button type="button" class="quiz-button pdf-secondary py-goto" data-goto hidden>Show me the line</button>
+</div>
+<div class="py-turtlebox" data-turtlebox hidden>
+<h2 class="ce-label py-label" id="py-turtle-label">Turtle drawing</h2>
+<div class="py-turtle" id="py-turtle" data-turtle role="img" aria-label="The drawing made by your turtle program"></div>
+</div>
+</div>
+</div>
+</div>
+
+<h2>How to use the Python editor</h2>
+<ol>
+<li>Type your program in the code box, or pick one from <strong>Example programs</strong>.</li>
+<li>Click <strong>Run</strong> (or press <kbd>Ctrl</kbd> and <kbd>Enter</kbd> together). What your program prints appears in the <strong>Output</strong> box.</li>
+<li>If your program uses <code>input()</code>, a box appears in the output. Type your answer and press <kbd>Enter</kbd>.</li>
+<li>If something goes wrong, a red error message tells you the line number, and a yellow box under it explains the error in plain English. Click <strong>Show me the line</strong> to jump to it.</li>
+<li>Click <strong>Stop</strong> if your program does not end, for example a <code>while</code> loop that never finishes.</li>
+<li>Click <strong>Download .py</strong> to save your program as a file, and <strong>Open .py file</strong> to load it again later. Your code is also kept in this browser, so it is still there when you come back.</li>
+<li>Click <strong>Copy link to this code</strong> to get a web link with your program inside it. Anyone who opens the link sees your code in this editor. This is useful for sending a program to a class.</li>
+<li>Use <strong>A&minus;</strong> and <strong>A+</strong> to change the text size, and <strong>Full screen</strong> to show the editor on a projector.</li>
+</ol>
+
+<h2>Drawing with the turtle</h2>
+<p>The <strong>turtle</strong> is a small arrow that draws a line wherever it moves. Start your program with <code>import turtle</code>, and a drawing area appears under the output.</p>
+<ul>
+<li><code>t = turtle.Turtle()</code> makes a turtle called <code>t</code>.</li>
+<li><code>t.forward(100)</code> moves it 100 steps. <code>t.right(90)</code> turns it 90 degrees to the right.</li>
+<li><code>t.color("red")</code> changes the pen colour, and <code>t.speed(0)</code> makes it draw as fast as possible.</li>
+<li>To change the background, make a screen first: <code>screen = turtle.Screen()</code>, then <code>screen.bgcolor("lightblue")</code>.</li>
+</ul>
+
+<h2>What works in this editor</h2>
+<p>This editor runs Python inside your browser using <strong>Skulpt</strong>, a version of Python written for web pages. Your code is never uploaded. It covers the Python you need for school: variables, <code>input()</code> and <code>print()</code>, <code>if</code> statements, <code>for</code> and <code>while</code> loops, lists, dictionaries, strings, functions and classes.</p>
+<ul>
+<li>You can use the <code>math</code>, <code>random</code>, <code>time</code>, <code>string</code> and <code>turtle</code> modules.</li>
+<li>Programs cannot save files. <code>open()</code> for writing does not work here.</li>
+<li>Big add-on modules, such as <code>numpy</code> or <code>pygame</code>, are not available.</li>
+<li>Skulpt is slower than Python on a computer. A loop that runs millions of times can take several seconds.</li>
+</ul>
+
+<h2>Words to know</h2>
+<ul>
+<li>A <strong>program</strong> is a list of instructions that the computer carries out in order.</li>
+<li>A <strong>variable</strong> is a name that stores a value, such as <code>score = 10</code>.</li>
+<li><strong>Input</strong> is data that goes into a program, for example what the user types. <strong>Output</strong> is what the program shows.</li>
+<li><strong>Indentation</strong> means the spaces at the start of a line. In Python, the lines inside an <code>if</code>, a loop or a function are pushed in by four spaces.</li>
+<li>A <strong>syntax error</strong> is a mistake in how the code is written, such as a missing colon or bracket. Python finds it before the program starts.</li>
+<li>A <strong>runtime error</strong> happens while the program is running, such as dividing by zero.</li>
+</ul>
+
+<h2>Common errors and how to fix them</h2>
+<ul>
+<li><strong>Missing colon:</strong> lines that start with <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code>, <code>while</code> or <code>def</code> must end with <code>:</code>.</li>
+<li><strong>Wrong indentation:</strong> the lines inside a block must all start with the same number of spaces.</li>
+<li><strong>Joining text and numbers:</strong> <code>"Age: " + 15</code> does not work. Use <code>"Age: " + str(15)</code>, or a comma in <code>print()</code>.</li>
+<li><strong>Numbers from input():</strong> <code>input()</code> always gives text. Use <code>int(input())</code> for a whole number or <code>float(input())</code> for a decimal.</li>
+<li><strong>Capital letters:</strong> Python is case-sensitive, so <code>Print</code> is not the same as <code>print</code>.</li>
+</ul>
