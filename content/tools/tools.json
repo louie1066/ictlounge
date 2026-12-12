@@ -288,5 +288,18 @@
     "scripts": [
       "name-picker.js"
     ]
+  },
+  {
+    "id": "caesar-cipher",
+    "title": "Caesar Cipher",
+    "group": "Codes and ciphers",
+    "blurb": "Shift letters to code a message",
+    "page_title": "Caesar Cipher: Code and Decode Messages Free Online",
+    "summary": "Code a message by moving each letter a set number of places along the alphabet, or decode it by moving back. Pick any shift from 1 to 25. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Free Caesar cipher tool. Code or decode a message with any shift from 1 to 25. Capital and small letters are kept, and numbers and punctuation stay the same. Everything happens in your browser.",
+    "pdf": false,
+    "scripts": [
+      "caesar-cipher.js"
+    ]
   }
 ]

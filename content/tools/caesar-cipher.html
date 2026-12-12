@@ -1,0 +1,37 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt" data-caesar hidden>
+<div class="nt-controls">
+<div><label for="cc-mode">What do you want to do?</label>
+<select id="cc-mode" class="pdf-text" data-mode><option value="encode" selected>Code (encrypt) a message</option><option value="decode">Decode a message</option></select></div>
+<div><label for="cc-shift">Shift (1 to 25)</label>
+<input type="text" id="cc-shift" class="pdf-text" data-shift value="3" autocomplete="off" spellcheck="false" inputmode="numeric"></div>
+</div>
+<div class="nt-controls">
+<div class="nt-wide"><label for="cc-input">Type your message</label>
+<textarea id="cc-input" class="pdf-text nt-textarea" data-input rows="3" maxlength="1000" spellcheck="false"></textarea></div>
+</div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="nt-controls">
+<div class="nt-wide"><label for="cc-output">Result</label>
+<textarea id="cc-output" class="pdf-text nt-textarea" data-output rows="3" readonly spellcheck="false"></textarea></div>
+</div>
+<p class="nt-note" data-note></p>
+</div>
+
+<h2>How to use the Caesar cipher</h2>
+<ol>
+<li>Choose <strong>Code (encrypt) a message</strong> or <strong>Decode a message</strong>.</li>
+<li>Type a shift from 1 to 25. This is the key: each letter moves that many places along the alphabet.</li>
+<li>Type your message. The result appears straight away.</li>
+<li>To decode, use the same shift in the other direction. If you coded with a shift of 3, decode with the same shift of 3 and choose <strong>Decode a message</strong>.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: with a shift of 3, A becomes D, B becomes E and Z becomes C. So <code>HELLO</code> becomes <code>KHOOR</code>.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>Only the letters A to Z change. Numbers, spaces, punctuation and symbols stay the same.</li>
+<li>Capital letters stay capitals and small letters stay small.</li>
+<li>The Caesar cipher is named after Julius Caesar, who is said to have used it. It is easy to break: there are only 25 shifts to try, so a computer can test them all in a moment.</li>
+<li>Your message is changed in your browser and is never sent anywhere.</li>
+</ul>
