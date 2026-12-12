@@ -2980,6 +2980,31 @@ TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", 
 TOOLS_INTRO = ("Free tools for working with PDF files. Each one runs in your own browser, so your files are never uploaded "
                "and nothing is stored on our servers.")
 
+# One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
+TOOL_ICONS = {
+    "merge-pdf": "M3 3h7v7H3zM14 3h7v7h-7zM6.5 10v3H17.5v-3M12 13v3M7 16h10v5H7z",
+    "split-pdf": "M5 3h14v6H5zM5 15h14v6H5zM2 12h4M10 12h4M18 12h4",
+    "organise-pdf": "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z",
+    "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
+}
+
+
+def tool_icon(tool, extra=""):
+    """The tool's icon as inline SVG (the colour follows the text), or an empty string."""
+    path = TOOL_ICONS.get(tool["id"])
+    if not path:
+        return ""
+    return (f'<svg class="tool-ico{extra}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            f'<path d="{path}"/></svg>')
+
+
+def tool_groups():
+    """The tools in groups, as [(group name, [tools])]. Groups and tools keep the order they have in tools.json."""
+    groups = {}
+    for tool in TOOLS:
+        groups.setdefault(tool.get("group", "More tools"), []).append(tool)
+    return list(groups.items())
+
 
 def load_tools():
     """Tools listed in content/tools/tools.json, each with its page body from content/tools/<id>.html."""
@@ -2995,19 +3020,27 @@ def load_tools():
 def tools_nav_group(root, nav_active):
     """The Tools entry in the tablet and larger header: a button that opens a panel listing the tools."""
     current = " is-current" if nav_active == "tools" else ""
-    panel = [nav_chip(f"{root}tools/index.html", "All Tools", False)]
-    panel += [nav_chip(f"{root}tools/{tool['id']}.html", tool["title"], False) for tool in TOOLS]
+    columns = []
+    for group, tools in tool_groups():
+        links = "".join(
+            f'<a class="nav-chip nav-tool" href="{root}tools/{tool["id"]}.html">{tool_icon(tool)}'
+            f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(tool["title"])}</span>'
+            f'<span class="nav-tool-blurb">{esc(tool.get("blurb", ""))}</span></span></a>' for tool in tools)
+        columns.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(group)}</p>{links}</div>')
+    columns.append(nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools"))
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel" id="nav-group-tools">{"".join(panel)}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">{"".join(columns)}</div></div>')
 
 
 def tools_drawer_group(root, nav_active):
     """The Tools entry in the phone menu."""
     opened = " open" if nav_active == "tools" else ""
     inner = [drawer_link(f"{root}tools/index.html", "All Tools", False, " drawer-sub")]
-    inner += [drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in TOOLS]
+    for group, tools in tool_groups():
+        inner.append(f'<p class="drawer-heading">{esc(group)}</p>')
+        inner += [drawer_link(f"{root}tools/{tool['id']}.html", tool["title"], False, " drawer-sub") for tool in tools]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Tools</summary>'
             f'{"".join(inner)}</details>')
 
@@ -3025,8 +3058,12 @@ def tools_side(current=None):
 def tools_index_content():
     """The Tools landing page: a card for each tool, with the right-hand list of tools."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
-    entries = "".join(f'<article class="news-item"><h2><a href="{tool["id"]}.html">{esc(tool["title"])}</a></h2>'
-                      f'<p>{esc(tool["summary"])}</p></article>' for tool in TOOLS)
+    sections = "".join(
+        f'<section class="lesson-card news-list tool-group"><h2 class="news-list-title">{esc(group)}</h2>'
+        + "".join(f'<article class="news-item tool-entry">{tool_icon(tool, " tool-ico--big")}<div class="tool-entry-text">'
+                  f'<h3><a href="{tool["id"]}.html">{esc(tool["title"])}</a></h3><p>{esc(tool["summary"])}</p></div></article>'
+                  for tool in tools)
+        + '</section>' for group, tools in tool_groups())
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
@@ -3034,7 +3071,7 @@ def tools_index_content():
         '<h1>PDF Tools</h1>\n'
         f'<p class="lead no-clamp">{esc(TOOLS_INTRO)}</p>\n'
         '</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">All tools</h2>{entries}</section>\n'
+        f'{sections}\n'
         '</article>\n'
         f'{tools_side()}'
         '</div>\n'
