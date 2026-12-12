@@ -91,5 +91,16 @@
     "scripts": [
       "pdf-protect.js"
     ]
+  },
+  {
+    "id": "unlock-pdf",
+    "title": "Unlock PDF",
+    "group": "Protect",
+    "blurb": "Remove a password you know",
+    "summary": "Remove the password from a PDF when you know it, so it opens without asking. It runs in your browser, so your file and password are never uploaded.",
+    "description": "Unlock a password-protected PDF for free. Type the password you already know and download a copy that opens without one. Everything happens in your browser, so nothing is uploaded.",
+    "scripts": [
+      "pdf-unlock.js"
+    ]
   }
 ]
