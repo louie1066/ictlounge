@@ -85,7 +85,8 @@
   /* The turtle recorder. It is imported on line 1 of a turtle program (on the same line, so error line numbers
      do not change). It swaps turtle.Turtle for a wrapper that passes every command on to a real turtle and then
      reports the turtle's position, heading, pen and colours to __course_log__. In a Submit run (__course_fast__),
-     the turtle draws at full speed. */
+     the turtle draws at full speed; in a Run it starts at RUN_SPEED. */
+  var RUN_SPEED = 2;   // Run (not Submit): the turtle starts a little slower than Skulpt's default (3), so learners can follow it; t.speed() in their code still wins
   var RECORDER = [
     "import turtle as _tm",
     "_Real = getattr(_tm.Turtle, '_real', _tm.Turtle)",   // Skulpt keeps modules between runs: never wrap a wrapper
@@ -95,8 +96,7 @@
     "        _count[0] += 1",
     "        object.__setattr__(self, '_n', _count[0])",
     "        object.__setattr__(self, '_t', _Real(*a, **k))",
-    "        if __course_fast__():",
-    "            self._t.speed(0)",
+    "        object.__setattr__(self, '_paced', False)",
     "        self._note('new', [])",
     "    def _note(self, name, a):",
     "        t = self._t",
@@ -109,6 +109,14 @@
     "            return lambda *a, **k: None",
     "        pen = self",
     "        def call(*a, **k):",
+    // Set the pace just before the first command (a speed set in __init__ is ignored by Skulpt):
+    // Submit draws at full speed; Run draws a little slower, unless the learner's first command chooses a speed.
+    "            if not pen._paced:",
+    "                object.__setattr__(pen, '_paced', True)",
+    "                if __course_fast__():",
+    "                    pen._t.speed(0)",
+    "                elif name != 'speed':",
+    "                    pen._t.speed(" + RUN_SPEED + ")",
     "            r = attr(*a, **k)",
     "            pen._note(name, list(a))",
     "            return r",
@@ -130,6 +138,28 @@
   }
 
   function stopActive() { if (active) { active.stop(); } }
+
+  /* Phones: after Run, Submit or Check, close the soft keyboard and bring the result into view. */
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function closeKeyboard() {   // true if a text box had focus (the keyboard then needs a moment to close)
+    var a = document.activeElement;
+    if (a && (a.tagName === "TEXTAREA" || a.tagName === "INPUT") && a.type !== "radio") { a.blur(); return true; }
+    return false;
+  }
+  function reveal(target, wait) {   // scrolls just enough to show target below the header, smoothly
+    if (!target) { return; }
+    setTimeout(function () {
+      if (target.hidden || !target.getClientRects().length) { return; }
+      var r = target.getBoundingClientRect();
+      var head = document.querySelector(".site-header");
+      var top = head ? Math.max(0, head.getBoundingClientRect().bottom) + 12 : 12;
+      var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      var y = null;
+      if (r.top < top || r.height > view - top) { y = window.scrollY + r.top - top; }   // above the screen, or taller than it: show its top
+      else if (r.bottom > view - 12) { y = window.scrollY + r.bottom - view + 12; }     // below the screen: show its bottom edge
+      if (y !== null) { window.scrollTo({ top: y, behavior: REDUCE ? "auto" : "smooth" }); }
+    }, wait ? 350 : 30);
+  }
 
   /* Runs one program. o = { code, fast, inputs (array or null), write(text), ask(prompt) -> Promise, turtle (element) }.
      Resolves with { ok, stopped, loadFailed, error, output, log }. */
@@ -601,6 +631,7 @@
     }
 
     function start(fast, inputs) {
+      var typing = closeKeyboard();
       flush();
       pending = "";
       consoleBox.textContent = "";
@@ -613,6 +644,7 @@
       root.classList.toggle("py--turtle", turtle);
       setRunning(true);
       say(fast ? "Checking your program…" : "Loading Python…");
+      if (!fast) { reveal(turtle ? turtleBox : outCol, typing); }   // Run: show the output (or the drawing) straight away
       var p = runProgram({ code: area.value, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl });
       if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
       return p.then(function (res) {
@@ -620,7 +652,7 @@
         setRunning(false);
         if (res.loadFailed) { say("Python could not be loaded. Check your internet connection and try again.", true); }
         else if (res.stopped) { say("Program stopped."); }
-        else if (!res.ok) { say("Your program stopped because of an error" + (res.error.line ? " on line " + res.error.line : "") + ".", true); showError(res.error); }
+        else if (!res.ok) { say("Your program stopped because of an error" + (res.error.line ? " on line " + res.error.line : "") + ".", true); showError(res.error); reveal(outCol); }
         else { say(turtle ? "Program finished. Your drawing is under the output." : "Program finished."); }
         return res;
       });
@@ -643,6 +675,7 @@
           if (!res.ok) {
             result.classList.add("is-fail");
             result.innerHTML = "<p><strong>Not checked yet.</strong> Your program has an error, so it could not be checked. Read the yellow box to fix it, then click Submit again.</p>";
+            reveal(outCol);
             return;
           }
           var marks = runChecks(opts.task.checks, res, area.value);
@@ -657,6 +690,7 @@
           result.innerHTML = passed ? "<p><strong>Great work!</strong> Your program passed every check.</p>"
             : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your code, then click Submit again.</p>";
           say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
+          reveal(result);
           if (passed && opts.onPass) { opts.onPass(); }
         });
       });
@@ -853,6 +887,7 @@
       if (!picked) { return; }
       var right = Number(picked.value) === answer;
       tries++;
+      reveal(feedback);
       feedback.hidden = false;
       feedback.className = "pc-feedback " + (right ? "is-right" : "is-wrong");
       if (right) {
@@ -900,6 +935,9 @@
         g.button.setAttribute("aria-label", "Gap " + (k + 1) + ": " + (g.tile ? g.tile.textContent + ". Click to take it out" : "empty"));
         g.button.classList.toggle("is-filled", !!g.tile);
       });
+      // The first empty gap is where the next word goes, so it is highlighted
+      var next = done ? null : gaps.filter(function (g) { return !g.tile; })[0];
+      gaps.forEach(function (g) { g.button.classList.toggle("is-next", g === next); });
       check.disabled = gaps.some(function (g) { return !g.tile; }) || done;
     }
     tiles.forEach(function (tile) {
@@ -934,6 +972,7 @@
       });
       feedback.hidden = false;
       feedback.className = "pc-feedback " + (wrong ? "is-wrong" : "is-right");
+      reveal(feedback);
       if (!wrong) {
         done = true;
         tiles.forEach(function (t) { t.disabled = true; });
