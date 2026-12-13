@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Defining and calling a procedure. The main program calls draw_square, the program jumps to the def and runs its instructions, then comes back to the next line of the main program. The def only writes the instructions. Calling runs them</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="30" width="240" height="260" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="130" y="68" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Main program</text>
+  <rect x="22" y="100" width="216" height="52" rx="8" fill="#b45309" opacity="0.9"/>
+  <text x="130" y="136" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" font-family="Consolas, 'Courier New', monospace">draw_square()</text>
+  <text x="130" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">print("Done")</text>
+  <rect x="340" y="30" width="290" height="260" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="485" y="68" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">def draw_square():</text>
+  <text x="485" y="126" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">draw 4 sides</text>
+  <text x="485" y="166" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">and turn 4 times</text>
+  <path d="M250 126H336" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#ab45309)"/>
+  <text x="293" y="108" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700">1 call</text>
+  <path d="M340 214H254" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a15803d)"/>
+  <text x="297" y="250" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">2 back</text>
+  <rect x="10" y="330" width="300" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="160" y="372" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">def writes the</text>
+  <text x="160" y="408" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">instructions</text>
+  <rect x="330" y="330" width="300" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480" y="372" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">calling runs</text>
+  <text x="480" y="408" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">the instructions</text>
+</svg>
