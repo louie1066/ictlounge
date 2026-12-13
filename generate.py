@@ -3453,6 +3453,24 @@ def pc_fill_code(lines):
     return "\n".join(out), answers
 
 
+PC_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z<])")
+
+
+def pc_bullets(html):
+    """Explanations under an example: a paragraph of two or more sentences becomes a bulleted list, one sentence per bullet.
+    One-sentence paragraphs, lists and callout boxes (<aside>) are left as they are."""
+    def one(m):
+        inner = m.group(1).strip()
+        if re.search(r"</?(p|ul|ol|li|aside)\b", inner):
+            return m.group(0)
+        parts = PC_SENTENCE.split(inner)
+        if len(parts) < 2:
+            return m.group(0)
+        return '<ul class="pc-points">' + "".join(f"<li>{part}</li>" for part in parts) + "</ul>"
+    pieces = re.split(r"(<aside\b.*?</aside>)", html, flags=re.S)
+    return "".join(piece if piece.startswith("<aside") else re.sub(r"<p>(.*?)</p>", one, piece, flags=re.S) for piece in pieces)
+
+
 def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
@@ -3470,7 +3488,7 @@ def pc_step_html(lesson, number, step):
                      f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy"></figure>\n')
         if step.get("code"):
             body += pc_code(step["code"], tryit=True)
-        body += step.get("after", "")
+        body += pc_bullets(step.get("after", ""))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         if step.get("code"):

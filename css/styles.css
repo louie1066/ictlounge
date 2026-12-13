@@ -5823,9 +5823,12 @@ html.js .share { display: block; }
 .ce.pc-example, .ce.pc-fill { margin: 14px 0 0; }
 .pc-code {
   margin: 0; padding: 12px 14px; overflow-x: auto; border-radius: 6px; background: var(--ce-bg); color: var(--ce-text);
-  border: 2px solid var(--border); font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: 15px; line-height: 1.6;
-  white-space: pre; tab-size: 4;
+  border: 2px solid var(--border); font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 16px; line-height: 1.6;
+  white-space: pre; tab-size: 4;   /* no "Courier New": on phones it is a thin font that looks pale */
 }
+:root[data-theme="light"] .pc-code { --ce-text: #0b1220; --ce-num: #7c2d12; --ce-str: #14532d; --ce-com: #475569; --ce-kw: #6b21a8; --ce-fn: #1e40af; }   /* darker colours on white */
+.lesson ul.pc-points { margin: 14px 0 0; padding-left: 1.3em; }
+.lesson ul.pc-points > li + li { margin-top: 0.5em; }
 .pc-code code { font: inherit; background: none; padding: 0; color: inherit; }
 .pc-try-bar { margin: 10px 0 0; }
 
