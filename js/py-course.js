@@ -1101,6 +1101,7 @@
     function finishedCount() { return Object.keys(progress.done).filter(function (k) { return progress.done[k]; }).length; }
 
     saveBtn.addEventListener("click", function () {
+      writeProgress();   // includes code typed a moment ago
       var data = { app: PROGRESS_APP, version: 1, saved: new Date().toISOString(), progress: progress };
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
@@ -1137,15 +1138,15 @@
         writeProgress();
         markLinks();
         var n = finishedCount();
-        say("Progress loaded: " + n + (n === 1 ? " lesson" : " lessons") + " finished.");
+        say("Progress loaded: " + n + (n === 1 ? " lesson" : " lessons") + " finished." + (box.hasAttribute("data-pc-reload") ? " Updating this page…" : ""));
+        if (box.hasAttribute("data-pc-reload")) { setTimeout(function () { window.location.reload(); }, 1200); }   // a lesson page shows the loaded steps and code
       };
       reader.onerror = function () { say("The file could not be read. Try again.", true); };
       reader.readAsText(file);
     });
   }
 
-  var progressTools = document.querySelector("[data-pc-progress-tools]");
-  if (progressTools) { initProgressTools(progressTools); }
+  document.querySelectorAll("[data-pc-progress-tools]").forEach(initProgressTools);   // the course page and every lesson page
 
   /* ---------- 6. Course page and side menu ---------- */
 
