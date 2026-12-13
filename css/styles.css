@@ -4366,10 +4366,10 @@ html.js .carousel-btn { display: flex; }
 /* Activity questions are numbered "Question n of N" (.quiz-num) like the unit tests, so no a) b) counter. */
 .activity-ask .quiz-ask { margin-top: 6px; }
 .activity-q .quiz-kind { margin: 4px 0 10px; }
-.activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
+.activity-ask code, .activity-sum { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .activity-q legend { padding: 0; }
-.activity-input { font: inherit; font-family: Consolas, "Courier New", monospace; letter-spacing: 0.1em; width: 14em; max-width: 100%;
+.activity-input { font: inherit; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; width: 14em; max-width: 100%;
   padding: 6px 10px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface, #ffffff); color: var(--text); }
 .activity-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity-q.is-correct .activity-input { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
@@ -5156,11 +5156,11 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .py-trace-speed { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
 .py-trace-speed input { width: 6.5rem; accent-color: #16a34a; }
 .py-trace-next { min-height: 1.5em; margin: 0 0 8px; overflow-wrap: anywhere; }
-.py-trace-next code { font-family: Consolas, "Courier New", ui-monospace, monospace; }
+.py-trace-next code { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
 .py-trace-wrap { max-height: 20rem; overflow: auto; background: var(--surface); border: 2px solid var(--border); border-radius: 6px; }
 .py-trace-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* The table grows sideways and scrolls inside its box, so names and numbers are never split; only long values such as lists wrap, at their spaces. */
-.py-trace-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: var(--py-fs); }
+.py-trace-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: var(--py-fs); }
 .py-trace-table th, .py-trace-table td { padding: 6px 8px; text-align: left; vertical-align: top; white-space: nowrap; border: 1px solid var(--border); }
 .py-trace-table td { max-width: 16em; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
 .py-trace-table th { position: sticky; top: 0; z-index: 1; font-family: inherit; color: var(--title); background: var(--table-head); }
@@ -5875,7 +5875,7 @@ html.js .share { display: block; }
 .pc-tiles, .lesson .lesson-card ul.pc-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pc-tiles li { margin: 0; }
 .pc-tile {
-  min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: 1rem;
+  min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1rem;
   font-weight: 700; color: var(--text); background: var(--surface); border: 2px solid var(--accent-cyan); border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 .pc-tile:hover { background: var(--current-row); }
