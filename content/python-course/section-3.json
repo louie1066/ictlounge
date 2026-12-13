@@ -123,7 +123,8 @@
          "html": "<p>Python works things out in the same order as in maths: <code>**</code> first, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. Brackets change the order, because anything in brackets is worked out first.</p>",
          "code": ["print(3 + 4 * 2)", "print((3 + 4) * 2)"],
          "after": "<p>The first line shows 11, because 4 &times; 2 is worked out first. The second line shows 14, because 3 + 4 in the brackets is worked out first.</p>",
-         "cheat": [{"code": "(3 + 4) * 2", "say": "Brackets first, then **, then * and /, then + and -."}]},
+         "cheat": [{"code": "(3 + 4) * 2", "say": "Brackets first, then **, then * and /, then + and -."}],
+         "image": {"src": "python-course/bidmas.svg", "alt": "BIDMAS, the order Python works things out. First Brackets, then Indices (powers) with **, then Division and Multiplication with / and *, then Addition and Subtraction with + and -. Operators in the same row are worked out from left to right.", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "What does this line show?",
          "code": ["print(2 + 3 * 4)"],
