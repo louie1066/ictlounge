@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A variable is like a labelled box that holds a value</title>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="185" y="70" font-size="30" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">score = 10</text>
+  <text x="475" y="70" font-size="30" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">name = "Sam"</text>
+  <g transform="translate(70 120)">
+    <path d="M0 60L50 20H230L180 60Z" fill="#fde68a" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="0" y="60" width="180" height="150" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+    <path d="M180 60L230 20V170L180 210Z" fill="#f59e0b" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="85" width="130" height="44" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="90" y="116" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">score</text>
+    <text x="90" y="186" font-size="44" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">10</text>
+  </g>
+  <g transform="translate(360 120)">
+    <path d="M0 60L50 20H230L180 60Z" fill="#bbf7d0" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="0" y="60" width="180" height="150" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+    <path d="M180 60L230 20V170L180 210Z" fill="#22c55e" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="85" width="130" height="44" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="90" y="116" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">name</text>
+    <text x="90" y="186" font-size="36" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">"Sam"</text>
+  </g>
+  <text x="320" y="384" font-size="28" text-anchor="middle" fill="#1e293b">The label is the variable's name.</text>
+  <text x="320" y="424" font-size="28" text-anchor="middle" fill="#1e293b">Inside is the value it holds.</text>
+</svg>
