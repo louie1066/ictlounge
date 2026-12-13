@@ -409,6 +409,7 @@
     var submitBtn, saveBtn, fileInput;
     if (isTask) {
       submitBtn = el("button", "quiz-button pc-submit", "✓ Submit");
+      submitBtn.setAttribute("data-pc-action", "");   // gold while it is the next button to press
       submitBtn.type = "button";
       saveBtn = el("button", "quiz-button pdf-secondary", "Save");
       saveBtn.type = "button";
@@ -817,6 +818,8 @@
 
   /* ---------- 5. Lesson player ---------- */
 
+  var refreshNext = function () {};   // set by initLesson: moves the gold "next button" highlight
+
   function initLesson(lesson) {
     var id = lesson.getAttribute("data-pc-lesson");
     if (progress.last !== id) { progress.last = id; saveProgress(); }   // Load progress opens this lesson
@@ -886,7 +889,14 @@
     function update() {
       nextBtn.disabled = !passed[current];
       navNote.textContent = passed[current] ? "" : lockNote(current);
+      // Gold marks the next button to press: Continue once the step is passed (or Try it after a "Predict, then run"),
+      // otherwise the step's own Check or Submit button (the CSS shows the gold only while that button can be pressed).
+      var step = steps[current];
+      var target = passed[current] ? (step.querySelector("[data-pc-suggest]") || nextBtn) : step.querySelector("[data-pc-action]");
+      lesson.querySelectorAll(".is-next-action").forEach(function (b) { b.classList.remove("is-next-action"); });
+      if (target) { target.classList.add("is-next-action"); }
     }
+    refreshNext = update;
 
     function complete(i) {
       passed[i] = true;
@@ -956,6 +966,7 @@
     var row = el("p", "quiz-buttons");
     var check = el("button", "quiz-button", "Check");
     check.type = "button";
+    check.setAttribute("data-pc-action", "");
     check.disabled = true;
     row.appendChild(check);
     field.parentNode.insertBefore(row, feedback);
@@ -983,7 +994,13 @@
         check.hidden = true;
         var later = step.querySelector("[data-pc-try-later]");   // "Predict, then run": now the code can be run
         verdict.innerHTML = "<strong>Correct!</strong>" + (later ? " Click <strong>Try it</strong> to run the program and see for yourself." : "");
-        if (later) { later.removeAttribute("data-pc-try-later"); initTry(later); }
+        if (later) {
+          later.removeAttribute("data-pc-try-later");
+          initTry(later);
+          var tryBtn = later.querySelector(".pc-try");   // Try it is the next button to press, then Continue
+          tryBtn.setAttribute("data-pc-suggest", "");
+          tryBtn.addEventListener("click", function () { tryBtn.removeAttribute("data-pc-suggest"); refreshNext(); });
+        }
         explain.hidden = false;
         onPass();
       } else {
@@ -1013,6 +1030,7 @@
     var row = el("p", "quiz-buttons");
     var check = el("button", "quiz-button", "Check");
     check.type = "button";
+    check.setAttribute("data-pc-action", "");
     row.appendChild(check);
     box.parentNode.insertBefore(row, feedback);
     var done = false;
