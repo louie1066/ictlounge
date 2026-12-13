@@ -14,7 +14,8 @@
         {"type": "learn", "title": "The comparison operators",
          "html": "<ul><li><code>==</code> equal to</li><li><code>!=</code> not equal to</li><li><code>&gt;</code> greater than</li><li><code>&lt;</code> less than</li><li><code>&gt;=</code> greater than or equal to</li><li><code>&lt;=</code> less than or equal to</li></ul><p>Be careful: one <code>=</code> stores a value in a variable. Two, <code>==</code>, ask whether two values are equal.</p>",
          "code": ["colour = \"blue\"", "print(colour == \"blue\")", "print(colour != \"red\")"],
-         "cheat": [{"code": "==  !=", "say": "Equal to, not equal to. One = stores a value. Two == compare."}, {"code": ">  <", "say": "Greater than, less than."}, {"code": ">=  <=", "say": "Greater than or equal to, less than or equal to."}]},
+         "cheat": [{"code": "==  !=", "say": "Equal to, not equal to. One = stores a value. Two == compare."}, {"code": ">  <", "say": "Greater than, less than."}, {"code": ">=  <=", "say": "Greater than or equal to, less than or equal to."}],
+         "image": {"src": "python-course/comparison-operators.svg", "alt": "The comparison operators with examples: 3 == 3 is True, 3 != 3 is False, 5 > 3 is True, 5 < 3 is False, 5 >= 5 is True and 4 <= 2 is False.", "width": 640, "height": 480}},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["score = 8", "print(score >= 8)"],
@@ -58,7 +59,8 @@
          "html": "<aside class=\"callout callout-blue\"><p><strong>Indentation</strong> means starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it.</p></aside><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "answer = input(\"Draw a star? (yes or no) \")", "if answer == \"yes\":", "    t.color(\"gold\")", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "print(\"Finished\")"],
          "after": "<p>Type <code>yes</code> and the turtle draws a star. Type anything else and it draws nothing.</p>",
-         "cheat": [{"code": "if answer == \"yes\":\n    print(\"OK\")", "say": "Lines indented by 4 spaces belong to the if."}]},
+         "cheat": [{"code": "if answer == \"yes\":\n    print(\"OK\")", "say": "Lines indented by 4 spaces belong to the if."}],
+         "image": {"src": "python-course/if-indent.svg", "alt": "Indentation in an if. The two lines indented by 4 spaces under if answer == \"yes\": are inside the if and run only when the condition is True. The line print(\"Finished\") is not indented, so it always runs.", "width": 640, "height": 480}},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["x = 5", "if x > 10:", "    print(\"Big\")", "print(\"Done\")"],
@@ -136,7 +138,8 @@
          "html": "<p><code>elif</code> means \"else if\". It adds another condition to check. Python checks the conditions from the top down, and runs only the <strong>first</strong> one that is True.</p>",
          "code": ["score = int(input(\"Score: \"))", "if score >= 80:", "    print(\"Gold medal\")", "elif score >= 60:", "    print(\"Silver medal\")", "elif score >= 40:", "    print(\"Bronze medal\")", "else:", "    print(\"Keep practising\")"],
          "after": "<p>A score of 85 is more than 60 and more than 40 too, but it only gets <strong>Gold medal</strong>, because that condition comes first.</p>",
-         "cheat": [{"code": "elif score >= 60:", "say": "Else if: another condition. Only the first True one runs."}]},
+         "cheat": [{"code": "elif score >= 60:", "say": "Else if: another condition. Only the first True one runs."}],
+         "image": {"src": "python-course/elif-ladder.svg", "alt": "An if, elif, else ladder. Python checks score >= 80 first: if True, Gold medal. If False it checks score >= 60 for Silver medal, then score >= 40 for Bronze medal. If all are False, else gives Keep practising. Only the first True condition runs.", "width": 640, "height": 480}},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["temp = 25", "if temp > 30:", "    print(\"Hot\")", "elif temp > 20:", "    print(\"Warm\")", "elif temp > 10:", "    print(\"Cool\")", "else:", "    print(\"Cold\")"],
@@ -184,7 +187,8 @@
         {"type": "learn", "title": "and, or, not",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>Boolean operator</strong> joins or changes conditions. Python has three: <code>and</code>, <code>or</code> and <code>not</code>.</p></aside><ul><li><code>and</code>: True only if <strong>both</strong> conditions are True</li><li><code>or</code>: True if <strong>at least one</strong> condition is True</li><li><code>not</code>: turns True into False, and False into True</li></ul>",
          "code": ["age = 12", "height = 140", "if age >= 10 and height >= 130:", "    print(\"You can ride the roller coaster\")"],
-         "cheat": [{"code": "a and b", "say": "True only if both conditions are True."}, {"code": "a or b", "say": "True if at least one condition is True."}, {"code": "not a", "say": "Turns True into False, and False into True."}]},
+         "cheat": [{"code": "a and b", "say": "True only if both conditions are True."}, {"code": "a or b", "say": "True if at least one condition is True."}, {"code": "not a", "say": "Turns True into False, and False into True."}],
+         "image": {"src": "python-course/and-or-table.svg", "alt": "A table for and and or. a and b is True only when a and b are both True. a or b is True when at least one of them is True, so it is only False when both are False.", "width": 640, "height": 480}},
 
         {"type": "learn", "title": "Using or and not",
          "html": "<p>Use <code>or</code> when any one of several answers is fine. Use <code>not</code> to check the opposite.</p>",

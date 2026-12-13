@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How lives = lives - 1 works: first look inside lives, which holds 2. Then work out 2 - 1, which is 1. Then store 1 in lives. The old value 2 is gone</title>
+  <defs>
+    <marker id="lu-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="52" font-size="34" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">lives = lives - 1</text>
+  <rect x="40" y="90" width="560" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="86" cy="130" r="26" fill="#b45309"/>
+  <text x="86" y="140" font-size="30" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+  <text x="130" y="140" font-size="28" text-anchor="start" fill="#1e293b">Look inside lives: it holds 2</text>
+  <path d="M320 172V196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#lu-a)"/>
+  <rect x="40" y="200" width="560" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="86" cy="240" r="26" fill="#1d4ed8"/>
+  <text x="86" y="250" font-size="30" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+  <text x="130" y="250" font-size="28" text-anchor="start" fill="#1e293b">Work out 2 - 1, which is 1</text>
+  <path d="M320 282V306" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#lu-a)"/>
+  <rect x="40" y="310" width="560" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="86" cy="350" r="26" fill="#15803d"/>
+  <text x="86" y="360" font-size="30" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+  <text x="130" y="360" font-size="28" text-anchor="start" fill="#1e293b">Store 1 in lives</text>
+  <text x="320" y="450" font-size="28" text-anchor="middle" fill="#1e293b">The old value, 2, is gone.</text>
+</svg>

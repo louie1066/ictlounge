@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How input() works: the prompt What is your name? is shown, the user types Mia and presses Enter, input() gives back the text "Mia", and it is stored in the variable name</title>
+  <defs>
+    <marker id="in-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">name = input("What is your name? ")</text>
+  <rect x="40" y="58" width="560" height="70" rx="10" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <text x="62" y="104" font-size="28" font-family="Consolas, monospace" xml:space="preserve"><tspan fill="#e2e8f0">What is your name? </tspan><tspan fill="#86efac" font-weight="700">Mia</tspan></text>
+  <rect x="484" y="72" width="100" height="42" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <text x="534" y="102" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Enter</text>
+  <text x="320" y="168" font-size="26" text-anchor="middle" fill="#1e293b">The user types Mia and presses Enter.</text>
+  <path d="M150 182V214" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#in-a)"/>
+  <g transform="translate(50 200) scale(1.0)">
+    <path d="M0 60L50 20H230L180 60Z" fill="#bbf7d0" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="0" y="60" width="180" height="150" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+    <path d="M180 60L230 20V170L180 210Z" fill="#22c55e" stroke="#14532d" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="85" width="130" height="44" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <text x="90" y="116" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">name</text>
+    <text x="90" y="186" font-size="40" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">"Mia"</text>
+  </g>
+  <text x="330" y="270" font-size="28" text-anchor="start" fill="#1e293b">input() gives back</text>
+  <text x="330" y="310" font-size="28" text-anchor="start" fill="#1e293b">the text "Mia".</text>
+  <text x="330" y="350" font-size="28" text-anchor="start" fill="#1e293b">It is stored in</text>
+  <text x="330" y="390" font-size="28" text-anchor="start" fill="#1e293b">the variable name.</text>
+</svg>

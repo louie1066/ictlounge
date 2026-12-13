@@ -12,7 +12,8 @@
          "html": "<p>The <code>print()</code> command shows a message on the screen. Put the message inside the brackets, between quote marks.</p>",
          "code": ["print(\"Hello, world!\")"],
          "after": "<aside class=\"callout callout-blue\"><p>A <strong>string</strong> is text inside quote marks.</p></aside><p>Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>",
-         "cheat": [{"code": "print(\"Hello\")", "say": "Shows a message on the screen."}, {"code": "\"Hello\"", "say": "A string: text inside quote marks."}]},
+         "cheat": [{"code": "print(\"Hello\")", "say": "Shows a message on the screen."}, {"code": "\"Hello\"", "say": "A string: text inside quote marks."}],
+         "image": {"src": "python-course/print-output.svg", "alt": "print() shows the text between the quote marks on the screen, without the quote marks.", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "What will this program show on the screen?",
          "code": ["print(\"Good morning\")"],
@@ -176,7 +177,8 @@
          "html": "<p><code>t.penup()</code> lifts the pen, so the turtle moves without drawing. <code>t.pendown()</code> puts the pen back down, so it draws again.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(50)", "t.penup()", "t.forward(50)", "t.pendown()", "t.forward(50)"],
          "after": "<p>This program draws two lines with a gap between them.</p>",
-         "cheat": [{"code": "t.penup()", "say": "Lifts the pen, so the turtle moves without drawing."}, {"code": "t.pendown()", "say": "Puts the pen down, so the turtle draws again."}]},
+         "cheat": [{"code": "t.penup()", "say": "Lifts the pen, so the turtle moves without drawing."}, {"code": "t.pendown()", "say": "Puts the pen down, so the turtle draws again."}],
+         "image": {"src": "python-course/pen-up-down.svg", "alt": "The turtle draws a line with the pen down, moves without drawing after t.penup(), and draws again after t.pendown().", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "Which command lets the turtle move without drawing a line?",
          "options": ["t.pendown()", "t.penup()", "t.backward(50)", "t.pensize(5)"],
