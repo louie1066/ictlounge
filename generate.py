@@ -3494,11 +3494,15 @@ def pc_step_html(lesson, number, step):
         if step.get("code"):
             body += pc_code(step["code"], later=bool(step.get("predict")))
         letters = "ABCD"
+        # The content lists the right answer first, so the order is shuffled here (the same order on every build)
+        order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
+        shown = [step["options"][k] for k in order]
+        right = order.index(step["answer"])
         opts = "".join(
             f'<li><label class="quiz-option"><input type="radio" name="q-{sid}" value="{k}">'
             f'<span class="quiz-letter">{letters[k]}</span><span class="quiz-text">{esc(text)}</span></label></li>'
-            for k, text in enumerate(step["options"]))
-        body += (f'<fieldset class="pc-quiz" data-pc-quiz data-answer="{step["answer"]}"><legend class="visually-hidden">{esc(step["ask"])}</legend>'
+            for k, text in enumerate(shown))
+        body += (f'<fieldset class="pc-quiz" data-pc-quiz data-answer="{right}"><legend class="visually-hidden">{esc(step["ask"])}</legend>'
                  f'<ul class="quiz-options">{opts}</ul></fieldset>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "fill":
