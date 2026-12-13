@@ -1002,6 +1002,67 @@
     });
   }
 
+  /* ---------- 5b. Save progress / Load progress (course page) ----------
+     Progress lives in localStorage, which is lost when the browser's data is cleared. Save progress downloads it as a
+     small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
+     the furthest step wins, and code from the file replaces code here). */
+
+  var PROGRESS_APP = "computelounge-python-course";
+
+  function initProgressTools(box) {
+    var saveBtn = box.querySelector("[data-pc-save-progress]");
+    var fileIn = box.querySelector("[data-pc-load-progress]");
+    var status = box.querySelector("[data-pc-progress-status]");
+    function say(text, bad) { status.textContent = text; status.classList.toggle("ce-bad", !!bad); }
+    function finishedCount() { return Object.keys(progress.done).filter(function (k) { return progress.done[k]; }).length; }
+
+    saveBtn.addEventListener("click", function () {
+      var data = { app: PROGRESS_APP, version: 1, saved: new Date().toISOString(), progress: progress };
+      var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "python-course-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      var n = finishedCount();
+      say("Progress saved: " + n + (n === 1 ? " lesson" : " lessons") + " finished. Keep the file somewhere safe.");
+    });
+
+    fileIn.addEventListener("change", function () {
+      var file = fileIn.files && fileIn.files[0];
+      fileIn.value = "";   // the same file can be chosen again
+      if (!file) { return; }
+      if (file.size > 2000000) { say("That file is too big to be a progress file.", true); return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = null;
+        try { data = JSON.parse(reader.result); } catch (e) { data = null; }
+        var p = data && data.app === PROGRESS_APP && data.progress;
+        if (!p || typeof p !== "object") {
+          say("This is not a Python Course progress file. Choose the .json file that Save progress made.", true);
+          return;
+        }
+        Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
+        Object.keys(p.reached || {}).forEach(function (k) {
+          var v = Number(p.reached[k]);
+          if (isFinite(v) && v > (progress.reached[k] || 0)) { progress.reached[k] = v; }
+        });
+        Object.keys(p.code || {}).forEach(function (k) { if (typeof p.code[k] === "string") { progress.code[k] = p.code[k]; } });
+        writeProgress();
+        markLinks();
+        var n = finishedCount();
+        say("Progress loaded: " + n + (n === 1 ? " lesson" : " lessons") + " finished.");
+      };
+      reader.onerror = function () { say("The file could not be read. Try again.", true); };
+      reader.readAsText(file);
+    });
+  }
+
+  var progressTools = document.querySelector("[data-pc-progress-tools]");
+  if (progressTools) { initProgressTools(progressTools); }
+
   /* ---------- 6. Course page and side menu ---------- */
 
   function markLinks() {
