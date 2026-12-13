@@ -644,17 +644,40 @@ def desktop_topic_url(root, key, topic):
     return root + target if target else topic_url(root, key, topic)
 
 
-def courses_nav_group(root, nav_active):
-    """The Courses entry in the tablet and larger header: one button that opens a wide panel with a column group for each
-    section of each course (KS3 Year 7, IGCSE ICT Theory and so on). Each topic is a card with its unit icon and the number
-    of built lessons. A bar at the bottom links to each course's main page.
+SPLIT_ARROW = ('<svg class="nav-split-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
+               '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+               'stroke-linejoin="round"/></svg>')
 
-    Same layout classes as the Tools panel. Without JavaScript the panel and its groups vanish (display: contents), so every
-    topic stays reachable as a plain chip in the row."""
+
+def split_panel(panel_id, panel_class, items, list_class="", foot=""):
+    """A header panel with two columns on desktop: a row (tab) for each item on the left, with an arrow, and the
+    selected item's links on the right. items: (id, label, active, body_html). The first item is selected when none is
+    active. Tablets and browsers without JavaScript show every item's links in the columns, as before (css nav-split)."""
+    if items and not any(active for _, _, active, _ in items):
+        items = [(i, l, n == 0, b) for n, (i, l, _, b) in enumerate(items)]
+    tabs, lists = [], []
+    for item_id, label, active, body in items:
+        on = " is-active" if active else ""
+        tabs.append(f'<button class="nav-split-tab{on}" type="button" aria-expanded="{"true" if active else "false"}" '
+                    f'aria-controls="{item_id}"><span>{esc(label)}</span>{SPLIT_ARROW}</button>')
+        extra = (" " + list_class) if list_class else ""
+        if list_class and item_id == "nav-tools-pdf":
+            extra += " nav-split-list--pdf"
+        lists.append(f'<div class="nav-split-list{on}{extra}" id="{item_id}">{body}</div>')
+    return (f'<div class="nav-group-panel {panel_class}" id="{panel_id}">'
+            f'<div class="nav-tool-cols"><div class="nav-split-tabs">{"".join(tabs)}</div>'
+            f'<div class="nav-split-lists">{"".join(lists)}</div></div>{foot}</div>')
+
+
+def courses_nav_group(root, nav_active):
+    """The Courses entry in the tablet and larger header: one button that opens a panel. On desktop the panel has a row
+    for each course on the left (with an arrow); hovering or clicking one shows its sections and topics on the right.
+    Each topic is a card with its unit icon and the number of built lessons."""
     current = " is-current" if nav_active in CATEGORIES else ""
-    groups = []
+    items = []
     for key in CATEGORIES:
-        course = CATEGORIES[key][0].replace("Computer Science", "CS")   # short in the panel headings; the bottom bar uses the full name
+        course = CATEGORIES[key][0].replace("Computer Science", "CS")   # short in the section headings
+        sections = []
         for heading, topics in MENU.get(key, []):
             cards = []
             for topic in topics:
@@ -665,13 +688,15 @@ def courses_nav_group(root, nav_active):
                     f'{unit_icon(slug(topic), root)}'
                     f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(topic)}</span>'
                     f'<span class="nav-tool-blurb">{blurb}</span></span></a>')
-            groups.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
+            sections.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
+        items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
     foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in CATEGORIES)
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--mega" id="nav-group-courses">'
-            f'<div class="nav-tool-cols">{"".join(groups)}</div><div class="nav-mega-foot">{foot}</div></div></div>')
+            + split_panel("nav-group-courses", "nav-group-panel--mega nav-group-panel--split", items,
+                          foot=f'<div class="nav-mega-foot">{foot}</div>')
+            + '</div>')
 
 
 def drawer_group(root, key, nav_active):
@@ -3184,24 +3209,34 @@ def load_tools():
 
 
 def tools_nav_group(root, nav_active):
-    """The Tools entry in the tablet and larger header: a button that opens a panel listing the tools."""
+    """The Tools entry in the tablet and larger header: a button that opens a panel. On desktop the panel has a row on the
+    left for each part of the menu, and the selected row's tools show on the right. All the PDF tool groups are one row,
+    "PDF Tools", with a heading for each PDF group on the right. The other groups each have their own row."""
     current = " is-current" if nav_active == "tools" else ""
-    columns = []
-    for group, tools in tool_groups():
+
+    def group_block(group, tools):
         links = "".join(
             f'<a class="nav-chip nav-tool" href="{root}tools/{tool["id"]}.html">{tool_icon(tool)}'
             f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(tool["title"])}</span>'
             f'<span class="nav-tool-blurb">{esc(tool.get("blurb", ""))}</span></span></a>' for tool in tools)
-        columns.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(group)}</p>{links}</div>')
-    columns.append(nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools"))
-    # nav-group--wide: the panel spans the page column (it is positioned from the header row, not from its button).
-    # nav-tool-cols: the groups flow into columns inside the panel (display: contents without JavaScript and on phones).
-    all_tools = columns.pop()
+        return f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(group)}</p>{links}</div>'
+
+    pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
+    other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
+    items = []
+    if pdf_groups:
+        body = "".join(group_block(g, t) for g, t in pdf_groups)
+        items.append(("nav-tools-pdf", "PDF Tools", True, body))
+    for number, (group, tools) in enumerate(other_groups, 1):
+        items.append((f"nav-tools-{number}", group, False, group_block(group, tools)))
+    all_tools = nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools")
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--tools" id="nav-group-tools">'
-            f'<div class="nav-tool-cols">{"".join(columns)}</div><div class="nav-mega-foot">{all_tools}</div></div></div>')
+            + split_panel("nav-group-tools", "nav-group-panel--tools nav-group-panel--split", items,
+                          list_class="nav-split-list--tools",
+                          foot=f'<div class="nav-mega-foot">{all_tools}</div>')
+            + '</div>')
 
 
 def tools_drawer_group(root, nav_active):
