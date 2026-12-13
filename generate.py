@@ -3578,7 +3578,7 @@ def pycourse_index_content():
         '<li><strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to run the example code.</li>'
         '<li><strong>Check:</strong> answer quick quiz questions and fill in the gaps in code as you go.</li>'
         '<li><strong>Code:</strong> write your own programs in the editor. <strong>Submit</strong> checks them for you, and if there is a mistake it explains it in plain English.</li>'
-        '<li><strong>Save:</strong> your progress and your code are kept in this browser. Use <strong>Save</strong> to keep a copy of a program on your computer, and <strong>Upload</strong> to open it again.</li>'
+        '<li><strong>Save:</strong> your progress and your code are kept in this browser. Use <strong>Save</strong> to keep a copy of a program on your computer, and <strong>Upload</strong> to open it again. <strong>Reset code</strong> brings back the starter code if you want to start again.</li>'
         '</ul></div>'
         f'<div class="pc-sections">{"".join(sections)}</div>'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'

@@ -377,6 +377,19 @@
     root.appendChild(panel);
     var keynote = el("p", "ce-keynote pc-keynote", "Tab adds four spaces. To move to the next button instead, press Esc, then Tab.");
     if (!COARSE) { root.appendChild(keynote); }
+    // Task editors: "Reset code" under the code box puts the starter code back; "Undo" brings the learner's code back.
+    var resetRow = null, resetBtn = null, undoBtn = null, beforeReset = null;
+    if (isTask) {
+      resetRow = el("p", "pc-reset-row");
+      resetBtn = el("button", "py-linkbtn", "Reset code");
+      resetBtn.type = "button";
+      undoBtn = el("button", "py-linkbtn", "Undo reset");
+      undoBtn.type = "button";
+      undoBtn.hidden = true;
+      resetRow.appendChild(resetBtn);
+      resetRow.appendChild(undoBtn);
+      root.appendChild(resetRow);
+    }
 
     // Output, error help and drawing
     var outWrap = el("div", "pc-outputs");
@@ -647,6 +660,22 @@
           if (passed && opts.onPass) { opts.onPass(); }
         });
       });
+      resetBtn.addEventListener("click", function () {
+        if (running) { stopActive(); }
+        beforeReset = area.value;
+        setCode(opts.task.starter);
+        undoBtn.hidden = false;
+        say("The starter code is back. Click Undo reset to get your own code back.");
+      });
+      undoBtn.addEventListener("click", function () {
+        if (beforeReset === null) { return; }
+        setCode(beforeReset);
+        beforeReset = null;
+        undoBtn.hidden = true;
+        say("Your code is back.");
+        area.focus();
+      });
+      area.addEventListener("input", function () { if (!undoBtn.hidden) { undoBtn.hidden = true; beforeReset = null; } });
       saveBtn.addEventListener("click", function () {
         download(opts.fileName, area.value);
         say("Saved as " + opts.fileName + " in your downloads.");
