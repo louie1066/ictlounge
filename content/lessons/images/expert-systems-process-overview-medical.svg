@@ -54,14 +54,14 @@
 <text x="360" y="1012" text-anchor="middle" font-size="38" font-weight="bold" fill="#222">Rules base</text>
 <text x="360" y="1046" text-anchor="middle" font-size="24" fill="#333">IF ... THEN rules, with AND / OR</text>
 <rect x="85" y="1062" width="550" height="125" rx="14" fill="#ffffff" stroke="#548235" stroke-width="3"/>
-<text x="108" y="1100" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#1f4e79">IF</tspan> engine will not turn</text>
-<text x="108" y="1135" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#c55a11">AND</tspan> lights do not work</text>
-<text x="108" y="1170" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#548235">THEN</tspan> flat battery</text>
+<text x="108" y="1100" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#1f4e79">IF</tspan> high temperature</text>
+<text x="108" y="1135" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#c55a11">AND</tspan> aching muscles</text>
+<text x="108" y="1170" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#548235">THEN</tspan> flu</text>
 
 <rect x="85" y="1195" width="550" height="125" rx="14" fill="#ffffff" stroke="#548235" stroke-width="3"/>
-<text x="108" y="1233" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#1f4e79">IF</tspan> fuel gauge is empty</text>
-<text x="108" y="1268" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#c55a11">OR</tspan> fuel light is on</text>
-<text x="108" y="1303" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#548235">THEN</tspan> no fuel</text>
+<text x="108" y="1233" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#1f4e79">IF</tspan> sneezing</text>
+<text x="108" y="1268" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#c55a11">OR</tspan> itchy eyes</text>
+<text x="108" y="1303" font-size="25" fill="#222" font-family="Consolas,'DejaVu Sans Mono',monospace"><tspan font-weight="bold" fill="#548235">THEN</tspan> hay fever</text>
 
 
 <!-- knowledge base -->
@@ -70,9 +70,9 @@
 <text x="1040" y="1125" text-anchor="middle" font-size="38" font-weight="bold" fill="#222">Knowledge base</text>
 <text x="1040" y="1160" text-anchor="middle" font-size="24" fill="#333">expert information</text>
 <rect x="770" y="1178" width="540" height="125" rx="14" fill="#ffffff" stroke="#2f5597" stroke-width="3"/>
-<text x="1040" y="1214" text-anchor="middle" font-size="26" fill="#222">Flat battery: ...</text>
-<text x="1040" y="1251" text-anchor="middle" font-size="26" fill="#222">No fuel: ...</text>
-<text x="1040" y="1288" text-anchor="middle" font-size="26" fill="#222">Starter motor fault: ...</text>
+<text x="1040" y="1214" text-anchor="middle" font-size="26" fill="#222">Flu: ...</text>
+<text x="1040" y="1251" text-anchor="middle" font-size="26" fill="#222">Hay fever: ...</text>
+<text x="1040" y="1288" text-anchor="middle" font-size="26" fill="#222">Common cold: ...</text>
 
 <text x="800" y="1395" text-anchor="middle" font-size="29" fill="#1f4e79" font-weight="bold">Numbers show the order: 1 answers, 2 passed to the engine,</text>
 <text x="800" y="1433" text-anchor="middle" font-size="29" fill="#1f4e79" font-weight="bold">3 rules search the facts, 4 the answer is explained</text>
