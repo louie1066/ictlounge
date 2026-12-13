@@ -6066,3 +6066,11 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 :root[data-theme="dark"] .quiz-button.pc-gold:hover, :root[data-theme="dark"] .quiz-button.pc-gold:focus-visible,
 :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):hover, :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):focus-visible { background: #fecaca; border-color: #fecaca; }
 :root[data-theme="dark"] .quiz-button.pc-gold:focus-visible, :root[data-theme="dark"] .quiz-button.is-next-action:focus-visible { outline-color: #fecaca; }
+
+/* 2026-12-13: desktop (1024px and up). The short intro under the lesson title (the .lead paragraph, about three lines)
+   and its + button are hidden on lesson pages, so the title is followed by the key words box. The full summary stays
+   in the meta description and search. Phones and tablets (under 1024px) keep the intro and its + button (js/main.js). */
+@media (min-width: 1024px) {
+  .lesson-head > .lead,
+  .lesson-head > .lead + .clamp-toggle { display: none; }
+}
