@@ -462,6 +462,43 @@
       root.appendChild(resetRow);
     }
 
+    /* Phones: while the code box is being typed in, the keyboard covers the Run button. The button bar then floats just above the keyboard.
+       Tapping it must not take focus from the code box (that would close the keyboard and move the bar before the tap lands), so its mousedown is cancelled. */
+    var floatSpacer = null;
+    function barFloating() { return !!floatSpacer; }
+    function placeBar() {
+      var vv = window.visualViewport;
+      if (!vv || !barFloating()) { return; }
+      bar.style.top = Math.max(0, vv.offsetTop + vv.height - bar.offsetHeight) + "px";
+    }
+    function floatBar() {
+      if (barFloating() || !PHONE.matches || !window.visualViewport || document.activeElement !== area || !keyboardOpen()) { return; }
+      floatSpacer = el("div", "pc-toolbar-spacer");
+      floatSpacer.style.height = (bar.offsetHeight + 8) + "px";   // 8 = the bar's top margin on phones   // keeps the page from jumping while the bar is lifted out of it
+      bar.parentNode.insertBefore(floatSpacer, bar);
+      bar.classList.add("pc-toolbar--float");
+      placeBar();
+    }
+    function unfloatBar() {
+      if (!barFloating()) { return; }
+      floatSpacer.remove();
+      floatSpacer = null;
+      bar.classList.remove("pc-toolbar--float");
+      bar.style.top = "";
+    }
+    area.addEventListener("focus", function () { setTimeout(floatBar, 400); });   // the keyboard needs a moment to open
+    area.addEventListener("blur", unfloatBar);
+    bar.addEventListener("mousedown", function (e) { if (barFloating()) { e.preventDefault(); } });
+    if (window.visualViewport) {
+      var syncBar = function () {
+        if (barFloating() && (document.activeElement !== area || !keyboardOpen())) { unfloatBar(); }
+        else if (barFloating()) { placeBar(); }
+        else if (document.activeElement === area) { floatBar(); }
+      };
+      window.visualViewport.addEventListener("resize", syncBar);
+      window.visualViewport.addEventListener("scroll", placeBar);
+    }
+
     // Output, error help and drawing
     var outWrap = el("div", "pc-outputs");
     var outCol = el("div", "pc-outcol");
