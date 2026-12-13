@@ -5862,6 +5862,12 @@ html.js .share { display: block; }
 .pc-gap.is-wrong { background: rgba(248, 113, 113, 0.35); border-bottom-color: #ef4444; }
 .pc-gap.is-right { background: rgba(34, 197, 94, 0.28); }
 .pc-gap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* The gap the next word will go into: orange tint and solid orange underline, with a gentle pulse. */
+.pc-gap.is-next { background: rgba(249, 115, 22, 0.22); border-bottom: 3px solid #f97316; box-shadow: inset 0 0 0 2px rgba(249, 115, 22, 0.55); }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-gap.is-next { animation: pc-next-gap 1.6s ease-in-out infinite; }
+}
+@keyframes pc-next-gap { 50% { background: rgba(249, 115, 22, 0.4); } }
 .pc-tiles-label { margin: 14px 0 6px; font-weight: 700; }
 .pc-tiles, .lesson .lesson-card ul.pc-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pc-tiles li { margin: 0; }

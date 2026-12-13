@@ -1,0 +1,310 @@
+{
+  "lessons": [
+    {
+      "id": "asking-for-input",
+      "title": "Asking for Input",
+      "summary": "Make programs that talk to the user. Ask a question with input(), store the answer in a variable, and use it in a message.",
+      "steps": [
+        {"type": "learn", "title": "Getting input from the user",
+         "html": "<aside class=\"callout callout-blue\"><p><strong>Input</strong> is data that goes into a program, for example text that the user types on the keyboard.</p></aside><p><code>input()</code> waits for the user to type something and press Enter. The answer is stored in a variable, so the program can use it later.</p>",
+         "code": ["name = input(\"What is your name? \")", "print(\"Hello\", name)"],
+         "after": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. Type your name in the output box and press <strong>Enter</strong>.</p>"},
+
+        {"type": "learn", "title": "Prompts",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>prompt</strong> is a message that tells the user what to type.</p></aside><p>Put the prompt inside the brackets of <code>input()</code>. End it with a space, so the user's answer does not touch the question.</p>",
+         "code": ["town = input(\"Where do you live? \")", "food = input(\"What is your favourite food? \")", "print(\"You live in\", town, \"and you like\", food)"]},
+
+        {"type": "quiz", "ask": "The user types Ravi and presses Enter. What does the last line show?",
+         "code": ["name = input(\"Name: \")", "print(\"Hi\", name)"],
+         "options": ["Hi Ravi", "Hi name", "Hi Name: Ravi", "Hi input"],
+         "answer": 0,
+         "explain": "input() stores Ravi in the variable name. print(\"Hi\", name) shows the word Hi, then the value of name."},
+
+        {"type": "fill", "ask": "Complete the program. It asks for a colour, then shows the user's answer.",
+         "code": ["colour = [[input]](\"Favourite colour? \")", "[[print]](\"You chose\", colour)"],
+         "extra": ["output", "read", "ask"],
+         "explain": "input() asks the user and gives back what they typed. print() shows it on the screen."},
+
+        {"type": "code", "title": "Your turn: a quick chat",
+         "html": "<p>Write a program that asks the user <strong>two questions</strong>: their name and their favourite animal.</p><p>Then print <strong>one sentence</strong> that uses both answers and the word <strong>likes</strong>, for example <code>Sam likes cats</code>.</p>",
+         "starter": ["name = input(\"What is your name? \")", ""],
+         "hint": "Use input() twice and store each answer in its own variable. Then print both variables, with a comma between each item.",
+         "inputs": ["Sam", "cats"],
+         "checks": [
+           {"type": "code_has", "pattern": "input\\(", "min": 2, "label": "Asks 2 questions", "fail": "Use input() twice: one for the name and one for the animal."},
+           {"type": "output_has", "text": "Sam likes cats", "ignore_case": true, "label": "Prints a sentence with both answers", "fail": "Print the name, the word likes, then the animal: print(name, \"likes\", animal). The check types Sam and cats."}
+         ]}
+      ]
+    },
+    {
+      "id": "changing-data-types",
+      "title": "Changing Data Types",
+      "summary": "Learn why input() always gives a string, and change values from one data type to another with int(), float() and str().",
+      "steps": [
+        {"type": "learn", "title": "input() always gives a string",
+         "html": "<p>Whatever the user types, <code>input()</code> gives back a <strong>string</strong>, even if they type only digits.</p>",
+         "code": ["a = input(\"First number: \")", "b = input(\"Second number: \")", "print(a + b)"],
+         "after": "<p>Run it and type 5 and 3. The answer is <strong>53</strong>, not 8! The two answers are strings, and <code>+</code> joins strings together.</p><aside class=\"callout callout-blue\"><p><strong>Concatenation</strong> means joining strings together, end to end, with <code>+</code>.</p></aside>"},
+
+        {"type": "learn", "title": "Changing a string into a number",
+         "html": "<aside class=\"callout callout-blue\"><p><strong>Type conversion</strong> (also called <strong>casting</strong>) means changing a value from one data type to another.</p></aside><ul><li><code>int()</code> changes a value into an integer</li><li><code>float()</code> changes a value into a real number</li><li><code>str()</code> changes a value into a string</li></ul>",
+         "image": {"src": "python-course/input-convert.svg", "alt": "The user types 5 and presses Enter. input() gives the string \"5\", then int() changes it into the integer 5.", "width": 640, "height": 480},
+         "code": ["a = int(input(\"First number: \"))", "b = int(input(\"Second number: \"))", "print(a + b)"],
+         "after": "<p><code>int(input(...))</code> does two jobs: <code>input()</code> gets the text, then <code>int()</code> changes it into an integer. Now 5 and 3 give 8.</p>"},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(\"4\" + \"4\")"],
+         "options": ["44", "8", "\"4\" + \"4\"", "An error message"],
+         "answer": 0,
+         "explain": "Both values are strings, because they are in quote marks. + joins the two strings to make 44."},
+
+        {"type": "learn", "title": "Changing a number into a string",
+         "html": "<p><code>+</code> can only join a string to another string. To join a number to a string, change the number with <code>str()</code> first.</p>",
+         "code": ["age = 12", "print(\"I am \" + str(age) + \" years old\")"],
+         "after": "<p>Without <code>str()</code>, Python stops with a <strong>TypeError</strong>. Commas in <code>print()</code> avoid the problem, because <code>print()</code> changes each value for you.</p>"},
+
+        {"type": "learn", "title": "When the conversion fails",
+         "html": "<p><code>int()</code> only works on text that looks like a whole number.</p>",
+         "code": ["number = int(input(\"Type a number: \"))", "print(\"Double your number is\", number * 2)"],
+         "after": "<p>Run it and type the word <code>ten</code>. Python stops with a <strong>ValueError</strong>, because ten is not made of digits. In Section 6 you will learn how to check what the user types.</p>"},
+
+        {"type": "quiz", "ask": "Which line gets a real number, such as 1.75, from the user?",
+         "options": ["height = float(input(\"Height: \"))", "height = int(input(\"Height: \"))", "height = input(float(\"Height: \"))", "height = str(input(\"Height: \"))"],
+         "answer": 0,
+         "explain": "float() changes the text into a real number. int() would stop with an error, because 1.75 is not a whole number."},
+
+        {"type": "quiz", "ask": "True or false? int(\"7\") gives the integer 7.",
+         "options": ["True", "False"],
+         "answer": 0,
+         "explain": "int() changes the string \"7\" into the integer 7, so you can use it in a calculation."},
+
+        {"type": "fill", "ask": "Complete the program. It asks for an age, then shows the age next year.",
+         "code": ["age = [[int]](input(\"How old are you? \"))", "next_year = age [[+]] 1", "print(\"Next year you will be\", [[next_year]])"],
+         "extra": ["str", "-", "\"next_year\""],
+         "explain": "int() changes the answer into a number, so you can add 1 to it. print() then shows the value of next_year."},
+
+        {"type": "code", "title": "Your turn: in five years",
+         "html": "<p>Ask the user how old they are. Then print how old they will be in <strong>5 years</strong>.</p>",
+         "starter": ["age = input(\"How old are you? \")", ""],
+         "hint": "The starter stores a string. Change the first line to age = int(input(\"How old are you? \")), then print age + 5.",
+         "inputs": ["12"],
+         "checks": [
+           {"type": "code_has", "pattern": "int\\(\\s*input\\(", "min": 1, "label": "Changes the answer into an integer", "fail": "Use int(input(...)) so that the age is a number, not a string."},
+           {"type": "output_has", "text": "17", "label": "Shows the age in 5 years", "fail": "The check types 12, so your program should show 17. Add 5 to the age and print the answer."}
+         ]}
+      ]
+    },
+    {
+      "id": "maths-in-python",
+      "title": "Maths in Python",
+      "summary": "Do calculations with the arithmetic operators, follow the order of operations, and work out answers from numbers the user types.",
+      "steps": [
+        {"type": "learn", "title": "Arithmetic operators",
+         "html": "<aside class=\"callout callout-blue\"><p>An <strong>arithmetic operator</strong> is a symbol that does a calculation, such as <code>+</code> or <code>*</code>.</p></aside><ul><li><code>+</code> add</li><li><code>-</code> subtract</li><li><code>*</code> multiply</li><li><code>/</code> divide</li><li><code>**</code> to the power of, so <code>2 ** 3</code> is 2 &times; 2 &times; 2</li></ul>",
+         "code": ["print(7 + 3)", "print(7 - 3)", "print(7 * 3)", "print(7 / 2)", "print(2 ** 3)"],
+         "after": "<p><code>/</code> always gives a real number: <code>7 / 2</code> is 3.5, and even <code>10 / 2</code> gives 5.0.</p>"},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(10 / 2)"],
+         "options": ["5.0", "5", "10 / 2", "2"],
+         "answer": 0,
+         "explain": "/ always gives a real number, so 10 / 2 gives 5.0, not 5."},
+
+        {"type": "learn", "title": "Order of operations",
+         "html": "<p>Python works things out in the same order as in maths: <code>**</code> first, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>. Brackets change the order, because anything in brackets is worked out first.</p>",
+         "code": ["print(3 + 4 * 2)", "print((3 + 4) * 2)"],
+         "after": "<p>The first line shows 11, because 4 &times; 2 is worked out first. The second line shows 14, because 3 + 4 in the brackets is worked out first.</p>"},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(2 + 3 * 4)"],
+         "options": ["14", "20", "24", "9"],
+         "answer": 0,
+         "explain": "Multiplication comes before addition: 3 * 4 is 12, then 2 + 12 is 14."},
+
+        {"type": "learn", "title": "Calculating with input",
+         "html": "<p>Change the user's answers into numbers, and you can calculate with them.</p>",
+         "code": ["length = int(input(\"Length: \"))", "width = int(input(\"Width: \"))", "area = length * width", "print(\"Area:\", area)"]},
+
+        {"type": "fill", "ask": "Complete the program. It works out the perimeter of a rectangle: add the length and width, then multiply by 2.",
+         "code": ["length = int(input(\"Length: \"))", "width = int(input(\"Width: \"))", "perimeter = [[(]]length + width[[)]] [[*]] 2", "print(\"Perimeter:\", perimeter)"],
+         "extra": ["[", "/", "+"],
+         "explain": "The brackets make Python add the length and width first. Then * 2 doubles the answer."},
+
+        {"type": "code", "title": "Your turn: rectangle calculator",
+         "html": "<p>Ask the user for the <strong>length</strong> and the <strong>width</strong> of a rectangle. Print its <strong>area</strong> and its <strong>perimeter</strong>.</p>",
+         "starter": ["length = int(input(\"Length: \"))", ""],
+         "hint": "area = length * width. perimeter = (length + width) * 2. Print each one with a message.",
+         "inputs": ["6", "4"],
+         "checks": [
+           {"type": "code_has", "pattern": "int\\(\\s*input\\(", "min": 2, "label": "Asks for 2 numbers", "fail": "Ask for the length and the width, each with int(input(...))."},
+           {"type": "output_has", "text": "24", "label": "Shows the area", "fail": "The check types 6 and 4, so the area should be 24. Multiply the length by the width."},
+           {"type": "output_has", "text": "20", "label": "Shows the perimeter", "fail": "The check types 6 and 4, so the perimeter should be 20. Use (length + width) * 2."}
+         ]}
+      ]
+    },
+    {
+      "id": "div-mod-and-rounding",
+      "title": "DIV, MOD and Rounding",
+      "summary": "Share things out with DIV and MOD, find out whether a number is odd or even, and round answers to a number of decimal places.",
+      "steps": [
+        {"type": "learn", "title": "Sharing sweets",
+         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
+         "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
+         "code": ["print(17 // 5)", "print(17 % 5)"]},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(20 // 6)"],
+         "options": ["3", "2", "3.33", "120"],
+         "answer": 0,
+         "explain": "6 goes into 20 three whole times (3 × 6 = 18), so 20 // 6 is 3."},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(20 % 6)"],
+         "options": ["2", "3", "0", "6"],
+         "answer": 0,
+         "explain": "6 goes into 20 three times, making 18. The remainder is 20 - 18 = 2."},
+
+        {"type": "learn", "title": "Minutes into hours",
+         "html": "<p>DIV and MOD work well together. There are 60 minutes in an hour, so DIV 60 gives the hours and MOD 60 gives the minutes left over.</p>",
+         "code": ["minutes = 135", "hours = minutes // 60", "left = minutes % 60", "print(hours, \"hours\", left, \"minutes\")"],
+         "after": "<p>This shows <strong>2 hours 15 minutes</strong>.</p>"},
+
+        {"type": "learn", "title": "Odd or even?",
+         "html": "<p>A number is <strong>even</strong> if MOD 2 gives 0, and <strong>odd</strong> if MOD 2 gives 1.</p>",
+         "code": ["print(14 % 2)", "print(15 % 2)"],
+         "after": "<p>In Section 4 you will use this with <code>if</code> to make a program decide.</p>"},
+
+        {"type": "learn", "title": "Rounding",
+         "html": "<p><code>round()</code> rounds a number. Put the number first, then how many decimal places to keep. With no decimal places, it rounds to a whole number.</p>",
+         "code": ["print(round(7.6))", "print(round(7.4))", "print(round(3.14159, 2))", "share = 10 / 3", "print(round(share, 2))"],
+         "after": "<p><code>round(3.14159, 2)</code> keeps 2 decimal places and gives 3.14. Rounding is useful for money and measurements.</p>"},
+
+        {"type": "quiz", "ask": "True or false? round(4.567, 1) gives 4.6.",
+         "options": ["True", "False"],
+         "answer": 0,
+         "explain": "Keeping 1 decimal place, 4.567 is closer to 4.6 than to 4.5, so round(4.567, 1) gives 4.6."},
+
+        {"type": "fill", "ask": "Complete the program. 26 slices of pizza are shared fairly between 4 people.",
+         "code": ["slices = 26", "people = 4", "each = slices [[//]] people", "spare = slices [[%]] people", "print(\"Each person gets\", each, \"slices and\", spare, \"are left\")"],
+         "extra": ["/", "*", "**"],
+         "explain": "// gives the whole number of slices each person gets (6). % gives the slices left over (2)."},
+
+        {"type": "code", "title": "Your turn: minutes into hours",
+         "html": "<p>Ask the user for a number of <strong>minutes</strong>. Show it in hours and minutes, like this: <code>2 hours 15 minutes</code>.</p><p>Use <code>//</code> and <code>%</code>.</p>",
+         "starter": ["minutes = int(input(\"How many minutes? \"))", ""],
+         "hint": "hours = minutes // 60 and left = minutes % 60. Then print(hours, \"hours\", left, \"minutes\").",
+         "inputs": ["135"],
+         "checks": [
+           {"type": "code_has", "pattern": "//", "min": 1, "label": "Uses // (DIV)", "fail": "Use // 60 to work out the whole hours."},
+           {"type": "code_has", "pattern": "%", "min": 1, "label": "Uses % (MOD)", "fail": "Use % 60 to work out the minutes left over."},
+           {"type": "output_has", "text": "2 hours 15 minutes", "label": "Shows 2 hours 15 minutes for 135", "fail": "The check types 135, so your program should show 2 hours 15 minutes. Print it as: print(hours, \"hours\", left, \"minutes\")."}
+         ]}
+      ]
+    },
+    {
+      "id": "input-and-the-turtle",
+      "title": "Input and the Turtle",
+      "summary": "Let the user control the drawing. Ask for a size and a colour, change the size into a number, and draw the shape they choose.",
+      "steps": [
+        {"type": "learn", "title": "Let the user choose the size",
+         "html": "<p>Ask the user for the side length. <code>t.forward()</code> needs a number, so change the answer with <code>int()</code>.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "side = int(input(\"Side length: \"))", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)"],
+         "after": "<p>Type a number between 50 and 150, so that the square fits in the drawing area.</p>"},
+
+        {"type": "learn", "title": "Let the user choose the colour",
+         "html": "<p>A colour name is text, so it does not need <code>int()</code>.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "colour = input(\"Colour: \")", "t.color(colour)", "t.pensize(5)", "t.forward(150)"],
+         "after": "<p>Use simple colour names, such as red, blue, green or orange.</p>"},
+
+        {"type": "quiz", "ask": "Why does this line need int()?",
+         "code": ["side = int(input(\"Side: \"))"],
+         "options": ["t.forward() needs a number, and input() gives a string", "int() makes the line thicker", "input() only works inside int()", "int() draws the side of the shape"],
+         "answer": 0,
+         "explain": "input() always gives a string. The turtle needs a number of pixels, so int() changes the answer into an integer."},
+
+        {"type": "fill", "ask": "Complete the program. It asks for a size, then moves the turtle forward by that many pixels.",
+         "code": ["import turtle", "t = turtle.Turtle()", "size = [[int]]([[input]](\"Size: \"))", "t.[[forward]](size)"],
+         "extra": ["str", "print", "left"],
+         "explain": "input() asks the question, int() changes the answer into a number, and t.forward(size) moves the turtle."},
+
+        {"type": "code", "title": "Your turn: a triangle you choose",
+         "html": "<p>Ask the user for a <strong>side length</strong> and a <strong>colour</strong>. Draw an <strong>equilateral triangle</strong> with that side length, in that colour.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "hint": "side = int(input(\"Side length: \")) and colour = input(\"Colour: \"). Use t.color(colour), then t.forward(side) and t.left(120) three times.",
+         "inputs": ["120", "blue"],
+         "checks": [
+           {"type": "code_has", "pattern": "int\\(\\s*input\\(", "min": 1, "label": "Asks for the side length as a number", "fail": "Ask for the side length with int(input(...))."},
+           {"type": "code_has", "pattern": "input\\(", "min": 2, "label": "Asks for the colour", "fail": "Ask for the colour with a second input()."},
+           {"type": "shape", "sides": 3, "equal": true, "lengths": [120, 120, 120], "min": 1, "label": "Draws a triangle with the user's side length", "fail": "The check types 120. Draw an equilateral triangle with t.forward(side) and t.left(120) three times."}
+         ]}
+      ]
+    },
+    {
+      "id": "section-3-quiz-and-project",
+      "title": "Section 3 Quiz and Project",
+      "review": true,
+      "summary": "Check what you have learned in Section 3 with a quiz and code to complete, then build a square calculator that draws the square and works out its area and perimeter.",
+      "steps": [
+        {"type": "learn", "title": "Section 3 review",
+         "html": "<p>Time to check what you have learned in Section 3.</p><ol><li>Answer six quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Build the section project: a square calculator.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"},
+
+        {"type": "quiz", "ask": "What data type does input() always give?",
+         "options": ["String", "Integer", "Real", "Boolean"],
+         "answer": 0,
+         "explain": "input() always gives a string, even if the user types digits. Use int() or float() to change it into a number."},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(23 % 10)"],
+         "options": ["3", "2", "2.3", "230"],
+         "answer": 0,
+         "explain": "10 goes into 23 twice, making 20. The remainder is 3, so 23 % 10 is 3."},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(23 // 10)"],
+         "options": ["2", "3", "2.3", "20"],
+         "answer": 0,
+         "explain": "// gives the whole number part of the division. 10 goes into 23 two whole times."},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print((2 + 4) * 3)"],
+         "options": ["18", "14", "9", "24"],
+         "answer": 0,
+         "explain": "The brackets are worked out first: 2 + 4 is 6. Then 6 * 3 is 18."},
+
+        {"type": "quiz", "ask": "True or false? print(\"3\" + \"2\") shows 5.",
+         "options": ["True", "False"],
+         "answer": 1,
+         "explain": "\"3\" and \"2\" are strings, so + joins them together and shows 32."},
+
+        {"type": "quiz", "ask": "Which line stops the program with an error?",
+         "options": ["print(\"Age: \" + 12)", "print(\"Age:\", 12)", "print(\"Age: \" + str(12))", "age = int(\"12\")"],
+         "answer": 0,
+         "explain": "+ cannot join a string to an integer, so Python stops with a TypeError. Use str(12) or a comma instead."},
+
+        {"type": "fill", "ask": "Complete the program. It shows the answer to 17 / 3, rounded to 2 decimal places.",
+         "code": ["answer = 17 / 3", "print([[round]](answer, [[2]]))"],
+         "extra": ["int", "str", "0"],
+         "explain": "round(answer, 2) keeps 2 decimal places, so it shows 5.67."},
+
+        {"type": "fill", "ask": "Complete the program. It works out the total cost of some cinema tickets.",
+         "code": ["cost = [[float]](input(\"Price of one ticket: \"))", "tickets = [[int]](input(\"How many tickets? \"))", "print(\"Total:\", cost [[*]] tickets)"],
+         "extra": ["str", "+", "//"],
+         "explain": "A price can have a decimal point, so it needs float(). The number of tickets is a whole number, so it needs int(). * multiplies them."},
+
+        {"type": "code", "title": "Project: a square calculator", "project": true,
+         "html": "<p>Build a program that asks the user for a square's <strong>side length</strong> and a <strong>colour</strong>. Your program must:</p><ul><li>draw the square, <strong>filled</strong> with the user's colour</li><li>print the square's <strong>area</strong> (side &times; side)</li><li>print the square's <strong>perimeter</strong> (side &times; 4)</li></ul><p><strong>Extra challenge:</strong> ask for a tile size too, then use <code>//</code> and <code>%</code> to print how many whole tiles fit along one side, and how many pixels are left over.</p>",
+         "starter": ["# Section 3 project: a square calculator", "import turtle", "t = turtle.Turtle()", ""],
+         "hint": "side = int(input(\"Side length: \")) and colour = input(\"Colour: \"). Set t.fillcolor(colour), call t.begin_fill(), draw the square, then t.end_fill(). Print side * side and side * 4.",
+         "inputs": ["90", "orange"],
+         "checks": [
+           {"type": "code_has", "pattern": "int\\(\\s*input\\(", "min": 1, "label": "Asks for the side length as a number", "fail": "Ask for the side length with int(input(...))."},
+           {"type": "code_has", "pattern": "input\\(", "min": 2, "label": "Asks for the colour", "fail": "Ask for the colour with a second input()."},
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "lengths": [90, 90, 90, 90], "min": 1, "label": "Draws a square with the user's side length", "fail": "The check types 90. Draw a square with t.forward(side) and t.left(90) four times."},
+           {"type": "used", "name": "begin_fill", "min": 1, "label": "Fills the square", "fail": "Fill the square: call t.begin_fill() before you draw it and t.end_fill() after."},
+           {"type": "output_has", "text": "8100", "label": "Shows the area", "fail": "The check types 90, so the area should be 8100. Print side * side."},
+           {"type": "output_has", "text": "360", "label": "Shows the perimeter", "fail": "The check types 90, so the perimeter should be 360. Print side * 4."}
+         ]}
+      ]
+    }
+  ]
+}
