@@ -9,7 +9,8 @@
          "html": "<aside class=\"callout callout-blue\"><p><strong>Input</strong> is data that goes into a program, for example text that the user types on the keyboard.</p></aside><p><code>input()</code> waits for the user to type something and press Enter. The answer is stored in a variable, so the program can use it later.</p>",
          "code": ["name = input(\"What is your name? \")", "print(\"Hello\", name)"],
          "after": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. Type your name in the output box and press <strong>Enter</strong>.</p>",
-         "cheat": [{"code": "name = input(\"Name? \")", "say": "Waits for the user to type and press Enter, then stores the answer."}]},
+         "cheat": [{"code": "name = input(\"Name? \")", "say": "Waits for the user to type and press Enter, then stores the answer."}],
+         "image": {"src": "python-course/input-flow.svg", "alt": "How input() works: the prompt What is your name? is shown, the user types Mia and presses Enter, input() gives back the text \"Mia\", and it is stored in the variable name.", "width": 640, "height": 480}},
 
         {"type": "learn", "title": "Prompts",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>prompt</strong> is a message that tells the user what to type.</p></aside><p>Put the prompt inside the brackets of <code>input()</code>. End it with a space, so the user's answer does not touch the question.</p>",
@@ -109,7 +110,8 @@
          "html": "<aside class=\"callout callout-blue\"><p>An <strong>arithmetic operator</strong> is a symbol that does a calculation, such as <code>+</code> or <code>*</code>.</p></aside><ul><li><code>+</code> add</li><li><code>-</code> subtract</li><li><code>*</code> multiply</li><li><code>/</code> divide</li><li><code>**</code> to the power of, so <code>2 ** 3</code> is 2 &times; 2 &times; 2</li></ul>",
          "code": ["print(7 + 3)", "print(7 - 3)", "print(7 * 3)", "print(7 / 2)", "print(2 ** 3)"],
          "after": "<p><code>/</code> always gives a real number: <code>7 / 2</code> is 3.5, and even <code>10 / 2</code> gives 5.0.</p>",
-         "cheat": [{"code": "+  -  *  /", "say": "Add, subtract, multiply, divide. / always gives a real number."}, {"code": "2 ** 3", "say": "To the power of: 2 × 2 × 2 = 8."}]},
+         "cheat": [{"code": "+  -  *  /", "say": "Add, subtract, multiply, divide. / always gives a real number."}, {"code": "2 ** 3", "say": "To the power of: 2 × 2 × 2 = 8."}],
+         "image": {"src": "python-course/maths-operators.svg", "alt": "The arithmetic operators: + add, 7 + 3 is 10. - subtract, 7 - 3 is 4. * multiply, 7 * 3 is 21. / divide, 7 / 2 is 3.5. ** power, 2 ** 3 is 8.", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "What does this line show?",
          "code": ["print(10 / 2)"],

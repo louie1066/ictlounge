@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An if, elif, else ladder. Python checks score &gt;= 80 first: if True, Gold medal. If False it checks score &gt;= 60 for Silver medal, then score &gt;= 40 for Bronze medal. If all are False, else gives Keep practising. Only the first True condition runs</title>
+  <defs>
+    <marker id="el-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="24" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="66" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">score &gt;= 80 ?</text>
+  <rect x="400" y="24" width="220" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510" y="66" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Gold medal</text>
+  <path d="M300 56H392" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="348" y="46" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">True</text>
+  <path d="M165 88V122" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="180" y="114" font-size="26" text-anchor="start" fill="#b91c1c" font-weight="700">False</text>
+  <rect x="30" y="128" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="170" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">score &gt;= 60 ?</text>
+  <rect x="400" y="128" width="220" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510" y="170" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Silver medal</text>
+  <path d="M300 160H392" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="348" y="150" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">True</text>
+  <path d="M165 192V226" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="180" y="218" font-size="26" text-anchor="start" fill="#b91c1c" font-weight="700">False</text>
+  <rect x="30" y="232" width="270" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="274" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">score &gt;= 40 ?</text>
+  <rect x="400" y="232" width="220" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510" y="274" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Bronze medal</text>
+  <path d="M300 264H392" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="348" y="254" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">True</text>
+  <path d="M165 296V330" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="180" y="322" font-size="26" text-anchor="start" fill="#b91c1c" font-weight="700">False</text>
+  <rect x="30" y="336" width="270" height="64" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="378" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">else</text>
+  <rect x="400" y="336" width="220" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="510" y="378" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Keep practising</text>
+  <path d="M300 368H392" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#el-a)"/>
+  <text x="320" y="464" font-size="28" text-anchor="middle" fill="#1e293b">Only the first True condition runs.</text>
+</svg>

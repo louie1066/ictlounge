@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle draws a line with the pen down, moves without drawing after t.penup(), and draws again after t.pendown()</title>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="120" y="70" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">pen down</text>
+  <text x="320" y="70" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">pen up</text>
+  <text x="520" y="70" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">pen down</text>
+  <text x="120" y="150" font-size="26" text-anchor="middle" fill="#1e293b">draws</text>
+  <text x="320" y="150" font-size="26" text-anchor="middle" fill="#1e293b">moves, no line</text>
+  <text x="520" y="150" font-size="26" text-anchor="middle" fill="#1e293b">draws</text>
+  <path d="M40 200H200" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M206 200H434" stroke="#94a3b8" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+  <path d="M440 200H580" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M578 182L612 200L578 218Z" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+  <path d="M200 226V250M440 226V250" stroke="#475569" stroke-width="3"/>
+  <text x="200" y="284" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">t.penup()</text>
+  <text x="440" y="284" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">t.pendown()</text>
+  <rect x="40" y="330" width="270" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="175" y="378" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Pen down:</text>
+  <text x="175" y="418" font-size="26" text-anchor="middle" fill="#1e293b">the turtle draws</text>
+  <rect x="330" y="330" width="270" height="120" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="465" y="378" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Pen up:</text>
+  <text x="465" y="418" font-size="26" text-anchor="middle" fill="#1e293b">it moves, no line</text>
+</svg>

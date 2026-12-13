@@ -25,7 +25,8 @@
          "html": "<p>You can give a variable a new value at any time. The new value replaces the old one.</p>",
          "code": ["lives = 3", "print(lives)", "lives = 2", "print(lives)", "lives = lives - 1", "print(lives)"],
          "after": "<p>Python works out the right side of <code>=</code> first. In <code>lives = lives - 1</code> it works out 2 - 1, then stores the answer, 1, in <code>lives</code>.</p>",
-         "cheat": [{"code": "lives = lives - 1", "say": "Works out the right side first, then stores the answer in lives."}]},
+         "cheat": [{"code": "lives = lives - 1", "say": "Works out the right side first, then stores the answer in lives."}],
+         "image": {"src": "python-course/assign-update.svg", "alt": "How lives = lives - 1 works: first look inside lives, which holds 2. Then work out 2 - 1, which is 1. Then store 1 in lives. The old value 2 is gone.", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "What will this program show?",
          "code": ["points = 5", "points = points + 10", "print(points)"],
@@ -193,7 +194,8 @@
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>constant</strong> is a named value that does not change while the program runs.</p></aside><p>Python does not stop you changing a constant. Instead, programmers write constant names in CAPITAL LETTERS to show that the value must not be changed.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "SIDE = 100", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)"],
          "after": "<p>Use a constant for a fixed value, such as the number of days in a week. Use a variable for a value that changes, such as a score in a game.</p>",
-         "cheat": [{"code": "SIDE = 100", "say": "A constant: a value that does not change. Write its name in CAPITALS."}]},
+         "cheat": [{"code": "SIDE = 100", "say": "A constant: a value that does not change. Write its name in CAPITALS."}],
+         "image": {"src": "python-course/variable-vs-constant.svg", "alt": "A variable and a constant. The variable lives held 3 and now holds 2, because its value can change. The constant SIDE holds 100 and has a padlock, because its value never changes.", "width": 640, "height": 480}},
 
         {"type": "quiz", "ask": "A game stores the number of lives the player has left. The number goes down when the player is hit. Should it be a variable or a constant?",
          "options": ["A variable, because the value changes during the game", "A constant, because every game starts with 3 lives", "A constant, because it is a whole number", "A variable, because it must be written in capital letters"],
