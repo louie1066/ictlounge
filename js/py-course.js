@@ -168,21 +168,60 @@
       }, 100);
     })();
   }
-  function reveal(target, wait) {   // scrolls just enough to show target below the header, smoothly
-    if (!target) { return; }
-    var go = function () {
-      if (target.hidden || !target.getClientRects().length) { return; }
-      var r = target.getBoundingClientRect();
-      var head = document.querySelector(".site-header");
-      var top = head ? Math.max(0, head.getBoundingClientRect().bottom) + 12 : 12;
-      var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      var y = null;
-      if (r.top < top || r.height > view - top) { y = window.scrollY + r.top - top; }   // above the screen, or taller than it: show its top
-      else if (r.bottom > view - 12) { y = window.scrollY + r.bottom - view + 12; }     // below the screen: show its bottom edge
-      if (y !== null) { window.scrollTo({ top: y, behavior: REDUCE ? "auto" : "smooth" }); }
-    };
-    if (wait || keyboardOpen()) { waitForViewport(go, wait ? 300 : 0); } else { setTimeout(go, 30); }   // keyboard up or closing: wait for the screen to settle first
+  /* The part of the page the visitor can see, in getBoundingClientRect numbers: below the header, above the keyboard (visualViewport). */
+  function visibleBox(coverBottom) {
+    var vv = window.visualViewport;
+    var vTop = vv ? vv.offsetTop : 0, vH = viewH();
+    var head = document.querySelector(".site-header");
+    var top = Math.max(vTop, head ? head.getBoundingClientRect().bottom : 0) + 12;
+    return { top: top, bottom: vTop + vH - 12 - (coverBottom || 0) };
   }
+  /* Where to scroll so rectangle r is in view, or null if it already is. coverBottom: pixels hidden at the bottom (the floating button bar). */
+  function scrollFor(r, coverBottom) {
+    var v = visibleBox(coverBottom);
+    if (r.top < v.top || r.height > v.bottom - v.top) { return window.scrollY + r.top - v.top; }   // above the screen, or taller than it: show its top
+    if (r.bottom > v.bottom) { return window.scrollY + r.bottom - v.bottom; }                     // below the screen: show its bottom edge
+    return null;
+  }
+  function scrollSettled() {   // resolves when a smooth scroll has stopped (the page has not moved for 3 checks), at most about 1 s
+    return new Promise(function (done) {
+      var last = window.scrollY, still = 0, t0 = Date.now();
+      (function tick() {
+        setTimeout(function () {
+          if (Math.abs(window.scrollY - last) < 1) { still++; } else { still = 0; last = window.scrollY; }
+          if (still >= 3 || Date.now() - t0 > 1000) { done(); } else { tick(); }
+        }, 50);
+      })();
+    });
+  }
+  function scrollToNow(target, coverBottom) {   // scrolls straight away; resolves true (after the scroll ends) if the page moved
+    if (!target || target.hidden || !target.getClientRects().length) { return Promise.resolve(false); }
+    var y = scrollFor(target.getBoundingClientRect(), coverBottom);
+    if (y === null) { return Promise.resolve(false); }
+    window.scrollTo({ top: y, behavior: REDUCE ? "auto" : "smooth" });
+    return scrollSettled().then(function () { return true; });
+  }
+  /* Scrolls just enough to show target below the header, smoothly. Waits first if the keyboard is up or closing.
+     Resolves true once the page has stopped moving (false if nothing needed to move and no keyboard closed), so a program can start only when its output is in view. */
+  function reveal(target, wait) {
+    return new Promise(function (done) {
+      if (!target) { done(false); return; }
+      var closing = wait || keyboardOpen();
+      var go = function () { scrollToNow(target).then(function (moved) { done(moved || closing); }); };
+      if (closing) { waitForViewport(go, wait ? 300 : 0); } else { setTimeout(go, 30); }   // keyboard up or closing: wait for the screen to settle first
+    });
+  }
+  function waitForSettle(fn) {   // calls fn when the visible height has stopped changing (the keyboard has finished opening or closing), 250 ms to 1.2 s
+    var last = viewH(), stable = 0, t0 = Date.now();
+    (function tick() {
+      setTimeout(function () {
+        var h = viewH(), spent = Date.now() - t0;
+        if (Math.abs(h - last) < 1) { stable++; } else { stable = 0; last = h; }
+        if ((stable >= 2 && spent >= 250) || spent > 1200) { fn(); } else { tick(); }
+      }, 100);
+    })();
+  }
+  function pause(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
 
   /* Phones, after a passed Submit: scroll so the Continue / Finish lesson button is on screen with the preview (drawing or output) still in view.
      If both cannot fit, the top of the preview wins. Nothing moves if both are already visible. */
@@ -502,7 +541,22 @@
       bar.classList.remove("pc-toolbar--float");
       bar.style.top = "";
     }
-    area.addEventListener("focus", function () { setTimeout(floatBar, 400); });   // the keyboard needs a moment to open
+    /* Phones: keeps the line being typed on screen, above the keyboard and the floating button bar (the code box can be taller than the space left). */
+    function keepCaretVisible(smooth) {
+      if (!PHONE.matches || document.activeElement !== area || !keyboardOpen()) { return; }
+      var cs = getComputedStyle(area);
+      var lh = parseFloat(cs.lineHeight) || 20;
+      var row = area.value.slice(0, area.selectionStart).split("\n").length - 1;
+      var box = area.getBoundingClientRect();
+      var lineTop = box.top + (parseFloat(cs.paddingTop) || 0) + row * lh - area.scrollTop;
+      var y = scrollFor({ top: lineTop - lh, bottom: lineTop + 2 * lh, height: 3 * lh }, barFloating() ? bar.offsetHeight + 8 : 0);   // the line, with one line of space above and below
+      if (y !== null) { window.scrollTo({ top: y, behavior: smooth && !REDUCE ? "smooth" : "auto" }); }
+    }
+    area.addEventListener("focus", function () {
+      setTimeout(floatBar, 400);   // the keyboard needs a moment to open
+      waitForSettle(function () { floatBar(); keepCaretVisible(true); });   // then bring the line being typed into view
+    });
+    area.addEventListener("input", function () { requestAnimationFrame(function () { keepCaretVisible(false); }); });
     area.addEventListener("blur", unfloatBar);
     bar.addEventListener("mousedown", function (e) { if (barFloating()) { e.preventDefault(); } });
     if (window.visualViewport) {
@@ -558,7 +612,7 @@
     }
     mount.appendChild(root);
 
-    var errorLine = 0, running = false;
+    var errorLine = 0, running = false, stopEarly = false;
 
     function paint() {
       pre.innerHTML = H.colour(area.value) + "\n";
@@ -699,8 +753,13 @@
           resolve(value);
           armGuard();
         });
+        consoleBox.scrollTop = consoleBox.scrollHeight;   // the answer box is the last line of the output box
+        // Bring the answer box into view once the keyboard has finished opening, so it is never hidden under the keyboard.
+        // It runs again when the learner taps the box (some phones only open the keyboard on a tap).
+        var showBox = function () { waitForSettle(function () { if (label.isConnected) { consoleBox.scrollTop = consoleBox.scrollHeight; scrollToNow(label); } }); };
+        box.addEventListener("focus", showBox);
         box.focus({ preventScroll: true });
-        label.scrollIntoView({ block: "nearest" });
+        if (document.activeElement !== box) { showBox(); }
       });
     }
 
@@ -751,9 +810,17 @@
       root.classList.toggle("py--turtle", turtle);
       setRunning(true);
       say(fast ? "Checking your program…" : "Loading Python…");
-      if (!fast) { reveal(turtle ? turtleBox : outCol, typing); }   // Run: show the output (or the drawing) straight away
-      var p = runProgram({ code: area.value, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
-      if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
+      // Show the output (or the drawing) first: close the keyboard, scroll there, and only then start the program,
+      // so the learner sees it from the first line. A short pause after a scroll lets the eye catch up.
+      stopEarly = false;
+      var code = area.value;
+      var p = reveal(turtle ? turtleBox : outCol, typing).then(function (moved) {
+        return moved ? pause(150) : null;
+      }).then(function () {
+        if (stopEarly) { return { stopped: true, output: "", log: [], turtle: turtle }; }   // Stop was clicked while the page was scrolling
+        if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
+        return runProgram({ code: code, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
+      });
       return p.then(function (res) {
         flush();
         setRunning(false);
@@ -767,7 +834,7 @@
 
     function run() { if (!running) { start(false, null); } }
     runBtn.addEventListener("click", run);
-    stopBtn.addEventListener("click", function () { stopActive(); });
+    stopBtn.addEventListener("click", function () { stopEarly = true; stopActive(); });
 
     if (isTask) {
       var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
