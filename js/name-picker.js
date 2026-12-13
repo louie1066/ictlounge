@@ -13,7 +13,8 @@
   var STORE_KEY = "computelounge-name-picker-classes";
   var MAX_NAMES = 200;
   var SPIN_MS = 7000;       // length of one spin
-  var SPIN_TURNS = 10;      // full turns added before the wheel stops
+  var SPIN_TURNS = 10;      // full turns added before the wheel stops (at least, for many names)
+  var MIN_SEGMENT_PASSES = 40;  // a spin passes at least this many segment edges, so few names spin as fast as many
   var BRIGHT = ["#FF595E", "#FFCA3A", "#8AC926", "#1982C4", "#6A4C93", "#FF7F11",
                 "#FF006E", "#3A86FF", "#06D6A0", "#FFBE0B", "#FB5607", "#8338EC"];
 
@@ -450,7 +451,10 @@
       done();
       return;
     }
-    var stop = start + normalise(target - start) + SPIN_TURNS * Math.PI * 2;
+    // Turns for this spin: 10 for many names. Fewer names get more turns in the same 7 seconds, so the wheel
+    // passes at least MIN_SEGMENT_PASSES edges (2 names: 20 turns, 3 names: 14, 4 or more: 10).
+    var turns = Math.max(SPIN_TURNS, Math.ceil(MIN_SEGMENT_PASSES / n));
+    var stop = start + normalise(target - start) + turns * Math.PI * 2;
     var t0 = null;
     var last = segmentAtPointer(start, a);
     var shown = -1;   // the segment whose name is in the name box
