@@ -873,7 +873,9 @@
       top.hidden = true;
       donePanel.hidden = false;
       donePanel.focus({ preventScroll: true });
-      donePanel.scrollIntoView({ block: "start", behavior: "smooth" });
+      var head = document.querySelector(".site-header");   // the header slides back in when the page jumps up, so always leave room for it
+      var y = donePanel.getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0) - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: REDUCE ? "auto" : "smooth" });   // top of the "Well done" screen
       markLinks();
     }
     lesson.querySelector("[data-pc-restart]").addEventListener("click", function () { show(0, true); });
