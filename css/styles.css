@@ -6034,11 +6034,19 @@ html.js .share { display: block; }
   border-radius: 999px; background: #22c55e; color: #fff; vertical-align: 1px; }
 :root[data-theme="dark"] .pc-cheat-new { background: #15803d; }
 body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
-/* Phones and tablets: a round icon button, and the Back / Continue row keeps clear of it on the right. */
+/* Phones and tablets: a round icon button. On tablets the Back / Continue row keeps clear of it on the right. */
 @media (max-width: 1023.98px) {
   .pc-cheat-fab { padding: 11px; }
   .pc-cheat-fab .calc-fab-label { display: none; }
-  .pc-lesson .pc-nav { padding-right: 60px; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) { .pc-lesson .pc-nav { padding-right: 60px; } }
+/* Phones: Back and Continue sit side by side, the same width as Save progress and Load progress below them. */
+@media (max-width: 767.98px) {
+  .pc-lesson .pc-continue { margin-left: 0; }
+  .pc-lesson .pc-nav { column-gap: 8px; }   /* the same gap as Save / Load, so the buttons line up */
+  .pc-lesson .pc-nav .quiz-button, .pc-progress-tools--lesson .quiz-button {
+    box-sizing: border-box; width: min(9.5rem, calc(50% - 4px)); padding-left: 8px; padding-right: 8px;
+    white-space: nowrap; justify-content: center; text-align: center; }
 }
 @media (max-width: 480px) { .pc-cheat-panel { width: auto; } }
 @media print { .pc-cheat-panel, .pc-cheat-fab { display: none !important; } }
