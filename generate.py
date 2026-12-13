@@ -3595,8 +3595,8 @@ def pycourse_lesson_content(section, lesson):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">Python Course</a> / '
              f'<span aria-current="page">{esc(lesson["title"])}</span>')
     steps = "".join(pc_step_html(lesson, n, step) for n, step in enumerate(lesson["steps"], 1))
-    next_link = (f'<a class="quiz-button pc-next" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
-                 else '<a class="quiz-button pc-next" href="index.html">Back to all sections</a>')
+    next_link = (f'<a class="quiz-button pc-next pc-gold" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
+                 else '<a class="quiz-button pc-next pc-gold" href="index.html">Back to all sections</a>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         f'<section class="lesson-card lesson-head pc-lesson" data-pc-lesson="{lesson["id"]}">\n'
@@ -3652,7 +3652,7 @@ def pycourse_index_content():
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(PYCOURSE["title"])}</h1><p class="lead">{esc(PYCOURSE["intro"])}</p>'
-        f'<p class="quiz-buttons"><a class="quiz-button pc-start" href="{first}.html" data-pc-start>Start the course</a></p></section>'
+        f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         '<h2 class="section-title">How the course works</h2>'
         '<ul class="pc-how">'
         '<li><strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to run the example code.</li>'
