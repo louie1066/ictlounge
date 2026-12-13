@@ -244,6 +244,7 @@
         yieldLimit: 100
       });
       Sk.TurtleGraphics = { target: o.turtle, width: 400, height: 400 };
+      if (o.onStart) { o.onStart(); }
       var source = turtle ? "import _course_check; " + o.code : o.code;
       return Sk.misceval.asyncToPromise(function () {
         return Sk.importMainWithBody("<stdin>", false, source, true);
@@ -642,6 +643,14 @@
     }
     gotoBtn.addEventListener("click", function () { goToLine(Number(gotoBtn.getAttribute("data-line")) || 1); });
 
+    // Submit stops a program that runs for too long (for example an infinite loop). The clock waits while the learner types an answer.
+    var SUBMIT_LIMIT = 8000, guard = null, guardOn = false, timedOut = false;
+    function armGuard() {
+      clearTimeout(guard);
+      if (guardOn) { guard = setTimeout(function () { timedOut = true; stopActive(); }, SUBMIT_LIMIT); }
+    }
+    function stopGuard() { guardOn = false; clearTimeout(guard); }
+
     // Output box
     var pending = "", queued = false;
     function flush() {
@@ -665,6 +674,7 @@
       consoleBox.scrollTop = consoleBox.scrollHeight;
     }
     function ask(prompt) {
+      clearTimeout(guard);
       write(prompt == null ? "" : String(prompt));
       flush();
       return new Promise(function (resolve) {
@@ -688,6 +698,7 @@
           flush();
           say("Running…");
           resolve(value);
+          armGuard();
         });
         box.focus({ preventScroll: true });
         label.scrollIntoView({ block: "nearest" });
@@ -726,7 +737,7 @@
       paint();
     }
 
-    function start(fast, inputs) {
+    function start(fast, inputs, onStart) {
       var typing = keyboardOpen();   // measured before the keyboard closes (Android moves focus to the button, so focus alone is not enough)
       typing = closeKeyboard() || typing;
       flush();
@@ -742,7 +753,7 @@
       setRunning(true);
       say(fast ? "Checking your program…" : "Loading Python…");
       if (!fast) { reveal(turtle ? turtleBox : outCol, typing); }   // Run: show the output (or the drawing) straight away
-      var p = runProgram({ code: area.value, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl });
+      var p = runProgram({ code: area.value, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
       if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
       return p.then(function (res) {
         flush();
@@ -765,7 +776,17 @@
         if (running) { return; }
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg, .pc-check-note"); if (m) { m.remove(); } });
         result.hidden = true;
-        start(true, opts.task.inputs).then(function (res) {
+        timedOut = false;
+        start(true, opts.task.inputs, function () { guardOn = true; armGuard(); }).then(function (res) {
+          stopGuard();
+          if (timedOut) {
+            result.hidden = false;
+            result.className = "pc-result is-fail";
+            result.innerHTML = "<p><strong>Not checked yet.</strong> Your program ran for too long, so it was stopped. It may have an infinite loop. Does a line inside the loop change the variable in the condition?</p>";
+            say("Program stopped: it ran for too long.", true);
+            reveal(result);
+            return;
+          }
           if (res.stopped || res.loadFailed) { return; }
           result.hidden = false;
           result.className = "pc-result";

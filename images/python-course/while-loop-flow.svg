@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Flowchart of a while loop: the program checks the condition before every iteration; if it is True the loop body runs and the program checks again; if it is False the program carries on after the loop</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <path d="M6 170H38" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <polygon points="200,80 360,170 200,260 40,170" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="200" y="166" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Condition</text>
+  <text x="200" y="198" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">True?</text>
+  <path d="M360 170H424" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a15803d)"/>
+  <text x="392" y="150" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">Yes</text>
+  <rect x="430" y="125" width="195" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="527" y="163" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Run the</text>
+  <text x="527" y="196" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">loop body</text>
+  <path d="M527 125V44H200V74" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <text x="366" y="36" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">go back and check again</text>
+  <path d="M200 260V300" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#ab91c1c)"/>
+  <text x="234" y="288" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">No</text>
+  <rect x="70" y="306" width="260" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="200" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Carry on after</text>
+  <text x="200" y="376" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">the loop</text>
+  <text x="320" y="450" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">while battery &lt; 4:</text>
+</svg>
