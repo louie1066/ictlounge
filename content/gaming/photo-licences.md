@@ -22,3 +22,7 @@ images/gaming/2026-11-22-ps5-console.webp | https://commons.wikimedia.org/wiki/F
 images/gaming/2026-11-22-steam-machine.webp | https://commons.wikimedia.org/wiki/File:Steam_machine_front.jpg | Masem | CC BY-SA 4.0 | 2026-12-08
 images/gaming/2026-11-29-dualsense.webp | https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(front).jpg | Chris Woodrich | CC BY-SA 4.0 | 2026-12-08
 images/gaming/2026-11-29-switch2-docked.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-08
+
+images/gaming/2026-12-13-switch2-joycon.webp | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_Joy-Con_2_Blue_and_Orange.jpg | Crisco 1492 | CC BY-SA 4.0 | 2026-12-13
+images/gaming/2026-12-13-valve-lobby.webp | https://commons.wikimedia.org/wiki/File:Valve_Lobby_2016.jpg | Tim Eulitz | CC BY 4.0 | 2026-12-13
+images/gaming/2026-12-13-gta6-awards.svg, 2026-12-13-bioshock-timeline.svg, 2026-12-13-simpsons-checklist.svg, 2026-12-13-unreal-browser.svg and 2026-12-13-lol-esports-awards.svg are drawn in code (no photo): game screenshots, key art and logos are copyrighted and the Commons searches found no usable free photo of the awards show, BioShock, the Simpsons remaster, Unreal Engine or the esports winners. The SVGs have no logos or characters.
