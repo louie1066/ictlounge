@@ -5978,6 +5978,18 @@ html.js .share { display: block; }
   .pc-editor--task .pc-toolbar .quiz-button { justify-content: center; min-width: 0; height: 44px; margin: 0; padding: 6px 4px; font-size: 0.88rem; text-align: center; }
   .pc-editor--task .pc-toolbar .py-open { display: inline-flex; }
 }
+/* Phones: the buttons sit under the code box (code, buttons, reset link, status, output, drawing, result). */
+@media (max-width: 767.98px) {
+  .py.pc-editor { display: flex; flex-direction: column; }
+  .py.pc-editor > * { min-width: 0; }
+  .py.pc-editor > .ce-panel { order: 1; }
+  .py.pc-editor > .pc-keynote { order: 2; }
+  .py.pc-editor > .pc-toolbar { order: 3; margin: 8px 0 0; }
+  .py.pc-editor > .pc-reset-row { order: 4; }
+  .py.pc-editor > .pc-status { order: 5; }
+  .py.pc-editor > .pc-outputs { order: 6; }
+  .py.pc-editor > .pc-result { order: 7; }
+}
 /* Task editors: "Reset code" and "Undo reset" links under the code box, on the right. */
 .pc-reset-row { display: flex; justify-content: flex-end; gap: 16px; min-height: 44px; align-items: center; margin: 2px 0 0; }
 .pc-reset-row .py-linkbtn { min-height: 44px; }

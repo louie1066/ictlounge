@@ -1,0 +1,283 @@
+{
+  "lessons": [
+    {
+      "id": "true-or-false",
+      "title": "True or False?",
+      "summary": "Compare values with comparison operators. Every comparison gives a Boolean answer: True or False.",
+      "steps": [
+        {"type": "learn", "title": "Asking a question",
+         "html": "<p>Programs often need to ask a question, such as \"Is the score more than 100?\" The answer is always <code>True</code> or <code>False</code>.</p><aside class=\"callout callout-blue\"><p>A <strong>condition</strong> is a question in a program that is either True or False.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>comparison operator</strong> compares two values, such as <code>&gt;</code> (greater than) or <code>==</code> (equal to).</p></aside>",
+         "code": ["print(5 > 3)", "print(10 == 7)", "age = 12", "print(age >= 13)"],
+         "after": "<p>The first line shows <code>True</code>. The other two show <code>False</code>.</p>"},
+
+        {"type": "learn", "title": "The comparison operators",
+         "html": "<ul><li><code>==</code> equal to</li><li><code>!=</code> not equal to</li><li><code>&gt;</code> greater than</li><li><code>&lt;</code> less than</li><li><code>&gt;=</code> greater than or equal to</li><li><code>&lt;=</code> less than or equal to</li></ul><p>Be careful: one <code>=</code> stores a value in a variable. Two, <code>==</code>, ask whether two values are equal.</p>",
+         "code": ["colour = \"blue\"", "print(colour == \"blue\")", "print(colour != \"red\")"]},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["score = 8", "print(score >= 8)"],
+         "options": ["True", "False", "8", "score >= 8"],
+         "answer": 0,
+         "explain": ">= means greater than or equal to. score is 8, which is equal to 8, so the answer is True."},
+
+        {"type": "quiz", "ask": "Which operator means \"not equal to\"?",
+         "options": ["!=", "==", "<>", "=!"],
+         "answer": 0,
+         "explain": "!= means not equal to. == means equal to."},
+
+        {"type": "fill", "ask": "Complete the program. It checks whether the user's guess is the same as the secret number.",
+         "code": ["secret = 7", "guess = int(input(\"Guess: \"))", "print(guess [[==]] secret)"],
+         "extra": ["=", "!=", ">="],
+         "explain": "== asks whether two values are equal. A single = would try to store a value, which is not allowed inside print()."},
+
+        {"type": "code", "title": "Your turn: is it a big number?",
+         "html": "<p>Ask the user for a number. Print <code>True</code> if the number is <strong>greater than 100</strong>, and <code>False</code> if it is not.</p>",
+         "starter": ["number = int(input(\"Type a number: \"))", ""],
+         "hint": "You do not need if yet. print(number > 100) shows True or False.",
+         "inputs": ["150"],
+         "checks": [
+           {"type": "code_has", "pattern": ">\\s*100", "min": 1, "label": "Compares the number with 100", "fail": "Use the > operator to compare the number with 100: number > 100."},
+           {"type": "output_has", "text": "True", "label": "Shows True for 150", "fail": "The check types 150, so your program should show True. Use print(number > 100)."}
+         ]}
+      ]
+    },
+    {
+      "id": "making-a-choice-with-if",
+      "title": "Making a Choice with if",
+      "summary": "Use if to run some code only when a condition is True. Learn why the colon and the indented lines matter.",
+      "steps": [
+        {"type": "learn", "title": "Selection",
+         "html": "<aside class=\"callout callout-blue\"><p><strong>Selection</strong> means choosing which code to run, depending on whether a condition is True or False.</p></aside><p>In Python, selection starts with <code>if</code>, then a condition, then a colon <code>:</code>.</p>",
+         "code": ["points = int(input(\"Points: \"))", "if points >= 50:", "    print(\"You win a club badge!\")", "print(\"Thanks for playing\")"],
+         "after": "<p>Run it twice: type 70, then type 20. The badge message only shows when the condition is True. The last line always runs.</p>"},
+
+        {"type": "learn", "title": "Indentation",
+         "html": "<aside class=\"callout callout-blue\"><p><strong>Indentation</strong> means starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it.</p></aside><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "answer = input(\"Draw a star? (yes or no) \")", "if answer == \"yes\":", "    t.color(\"gold\")", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "print(\"Finished\")"],
+         "after": "<p>Type <code>yes</code> and the turtle draws a star. Type anything else and it draws nothing.</p>"},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["x = 5", "if x > 10:", "    print(\"Big\")", "print(\"Done\")"],
+         "options": ["Done", "Big, then Done", "Big", "Nothing"],
+         "answer": 0,
+         "explain": "5 is not greater than 10, so the condition is False and the indented line is skipped. print(\"Done\") is not indented, so it always runs."},
+
+        {"type": "fill", "ask": "Complete the program. It shows a message only when the user types the password tiger.",
+         "code": ["word = input(\"Password: \")", "[[if]] word == \"tiger\"[[:]]", "    print(\"Welcome back!\")"],
+         "extra": ["when", ";", "else"],
+         "explain": "Selection starts with if, then the condition, then a colon. The line underneath is indented, so it only runs when the condition is True."},
+
+        {"type": "code", "title": "Spot the bug: the pass mark",
+         "html": "<p>This program should print <strong>Pass</strong> when the mark is 50 or more. But it has a bug, so it does not run.</p><p>Click <strong>Run</strong> to see the error message, then find the bug and fix it.</p>",
+         "starter": ["mark = int(input(\"Mark: \"))", "if mark >= 50", "    print(\"Pass\")"],
+         "hint": "Look at the end of the if line. What must every if line end with?",
+         "inputs": ["72"],
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*if\\s.*:\\s*(#.*)?$", "min": 1, "label": "The if line ends with a colon", "fail": "Every if line must end with a colon (:)."},
+           {"type": "output_has", "text": "Pass", "label": "Prints Pass for a mark of 72", "fail": "The check types 72, so your program should print Pass."}
+         ]}
+      ]
+    },
+    {
+      "id": "if-and-else",
+      "title": "if and else",
+      "summary": "Use else to choose between two paths: one runs when the condition is True, and the other runs when it is False.",
+      "steps": [
+        {"type": "learn", "title": "Two paths",
+         "html": "<p><code>else</code> gives the program a second path. The <code>else</code> lines run when the condition is False.</p>",
+         "image": {"src": "python-course/if-else-flow.svg", "alt": "A flowchart. The condition points >= 50 is checked. If it is True, the if block runs. If it is False, the else block runs. Then the program carries on.", "width": 640, "height": 480},
+         "code": ["points = int(input(\"Points: \"))", "if points >= 50:", "    print(\"You win!\")", "else:", "    print(\"Try again\")", "print(\"Game over\")"],
+         "after": "<p><code>else</code> has no condition, but it still needs a colon, and its lines are indented too.</p>"},
+
+        {"type": "learn", "title": "Odd or even?",
+         "html": "<p>In Section 3, you learned that a number is even if MOD 2 gives 0. Now the program can decide.</p>",
+         "code": ["number = int(input(\"Type a whole number: \"))", "if number % 2 == 0:", "    print(number, \"is even\")", "else:", "    print(number, \"is odd\")"]},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["n = 7", "if n % 2 == 0:", "    print(\"Even\")", "else:", "    print(\"Odd\")"],
+         "options": ["Odd", "Even", "Even, then Odd", "7"],
+         "answer": 0,
+         "explain": "7 % 2 is 1, not 0, so the condition is False and the else line runs."},
+
+        {"type": "learn", "title": "Choosing how to draw",
+         "html": "<p>The turtle can decide too. Here, a big square is drawn in red and a small one in green.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "size = int(input(\"Size: \"))", "if size > 100:", "    t.color(\"red\")", "else:", "    t.color(\"green\")", "t.forward(size)", "t.left(90)", "t.forward(size)", "t.left(90)", "t.forward(size)", "t.left(90)", "t.forward(size)"],
+         "after": "<p>Only the colour is inside the <code>if</code> and <code>else</code>. The square is drawn after the decision, whatever the size.</p>"},
+
+        {"type": "fill", "ask": "Complete the program. It tells the user whether they are old enough to join the coding club (13 or over).",
+         "code": ["age = int(input(\"Age: \"))", "if age [[>=]] 13:", "    print(\"Welcome to the club!\")", "[[else]]:", "    print(\"Come back when you are 13\")"],
+         "extra": ["=", "elif", "if"],
+         "explain": ">= 13 means 13 or more. else runs the second message when the condition is False."},
+
+        {"type": "code", "title": "Your turn: big or small",
+         "html": "<p>Ask the user for a side length. If it is <strong>more than 100</strong>, set the colour to red, <strong>otherwise</strong> set it to blue. Then draw a square with that side length.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", "side = int(input(\"Side length: \"))", ""],
+         "hint": "Write if side > 100: with t.color(\"red\") indented under it. Then else: with t.color(\"blue\") indented. Draw the square after both, with no indent.",
+         "inputs": ["150"],
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*if\\s.*>.*:", "min": 1, "label": "Uses if to compare the size", "fail": "Use if side > 100: to check the size."},
+           {"type": "code_has", "pattern": "^\\s*else\\s*:", "min": 1, "label": "Uses else", "fail": "Add else: for the size that is not more than 100."},
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "lengths": [150, 150, 150, 150], "min": 1, "label": "Draws a square with the user's side length", "fail": "The check types 150. Draw a square with t.forward(side) and t.left(90) four times, after the if and else."}
+         ]}
+      ]
+    },
+    {
+      "id": "more-choices-with-elif",
+      "title": "More Choices with elif",
+      "summary": "Use elif to choose between more than two paths, and learn why the order of the conditions matters.",
+      "steps": [
+        {"type": "learn", "title": "More than two paths",
+         "html": "<p><code>elif</code> means \"else if\". It adds another condition to check. Python checks the conditions from the top down, and runs only the <strong>first</strong> one that is True.</p>",
+         "code": ["score = int(input(\"Score: \"))", "if score >= 80:", "    print(\"Gold medal\")", "elif score >= 60:", "    print(\"Silver medal\")", "elif score >= 40:", "    print(\"Bronze medal\")", "else:", "    print(\"Keep practising\")"],
+         "after": "<p>A score of 85 is more than 60 and more than 40 too, but it only gets <strong>Gold medal</strong>, because that condition comes first.</p>"},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["temp = 25", "if temp > 30:", "    print(\"Hot\")", "elif temp > 20:", "    print(\"Warm\")", "elif temp > 10:", "    print(\"Cool\")", "else:", "    print(\"Cold\")"],
+         "options": ["Warm", "Hot", "Warm, then Cool", "Cold"],
+         "answer": 0,
+         "explain": "25 is not more than 30, so Hot is skipped. 25 is more than 20, so Warm is shown. Python then stops checking, so Cool is not shown."},
+
+        {"type": "quiz", "ask": "A program has if, two elif parts and an else. How many of the blocks can run each time?",
+         "options": ["Exactly one", "All of them", "Up to two", "None of them"],
+         "answer": 0,
+         "explain": "Python runs the first block whose condition is True. If none is True, the else block runs. So exactly one block runs."},
+
+        {"type": "code", "title": "Spot the bug: the medal table",
+         "html": "<p>This program gives out medals, but a score of 85 gets <strong>Bronze</strong> instead of <strong>Gold</strong>! The conditions are in the wrong order.</p><p>Fix the program so that 80 or more gets Gold, 60 or more gets Silver and 40 or more gets Bronze.</p>",
+         "starter": ["score = int(input(\"Score: \"))", "if score >= 40:", "    print(\"Bronze\")", "elif score >= 60:", "    print(\"Silver\")", "elif score >= 80:", "    print(\"Gold\")", "else:", "    print(\"No medal\")"],
+         "hint": "Python stops at the first True condition. Put the highest score check first: if score >= 80.",
+         "inputs": ["85"],
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*elif\\s", "min": 2, "label": "Still uses elif", "fail": "Keep the if, elif, elif, else shape. Only the order of the conditions needs to change."},
+           {"type": "output_has", "text": "Gold", "label": "Gives Gold for a score of 85", "fail": "The check types 85, which should get Gold. Check for 80 or more first."}
+         ]},
+
+        {"type": "fill", "ask": "Complete the program. It turns a number from 1 to 3 into a word.",
+         "code": ["n = int(input(\"1, 2 or 3? \"))", "if n == 1:", "    print(\"one\")", "[[elif]] n == 2:", "    print(\"two\")", "[[elif]] n == 3:", "    print(\"three\")", "[[else]]:", "    print(\"That is not 1, 2 or 3\")"],
+         "extra": ["if", "then", "otherwise"],
+         "explain": "Each extra condition uses elif. The last part, for every other number, uses else with no condition."},
+
+        {"type": "code", "title": "Your turn: shape picker",
+         "html": "<p>Ask the user how many sides to draw. If they type <strong>3</strong>, draw an equilateral triangle. If they type <strong>4</strong>, draw a square. For any other number, print <code>Sorry, I can only draw 3 or 4 sides</code>.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", "sides = int(input(\"How many sides? \"))", ""],
+         "hint": "if sides == 3: then the triangle moves (turn 120). elif sides == 4: then the square moves (turn 90). else: then the print().",
+         "inputs": ["3"],
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*elif\\s", "min": 1, "label": "Uses elif", "fail": "Use elif sides == 4: for the square."},
+           {"type": "code_has", "pattern": "^\\s*else\\s*:", "min": 1, "label": "Uses else for other numbers", "fail": "Add else: with a print() for any other number."},
+           {"type": "shape", "sides": 3, "equal": true, "min": 1, "label": "Draws a triangle when the user types 3", "fail": "The check types 3. Draw an equilateral triangle: 3 equal sides with 120 degree turns."}
+         ]}
+      ]
+    },
+    {
+      "id": "combining-conditions",
+      "title": "Combining Conditions",
+      "summary": "Join conditions with and, or and not, and use them to check whether a value is inside a range.",
+      "steps": [
+        {"type": "learn", "title": "and, or, not",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>Boolean operator</strong> joins or changes conditions. Python has three: <code>and</code>, <code>or</code> and <code>not</code>.</p></aside><ul><li><code>and</code>: True only if <strong>both</strong> conditions are True</li><li><code>or</code>: True if <strong>at least one</strong> condition is True</li><li><code>not</code>: turns True into False, and False into True</li></ul>",
+         "code": ["age = 12", "height = 140", "if age >= 10 and height >= 130:", "    print(\"You can ride the roller coaster\")"]},
+
+        {"type": "learn", "title": "Using or and not",
+         "html": "<p>Use <code>or</code> when any one of several answers is fine. Use <code>not</code> to check the opposite.</p>",
+         "code": ["day = input(\"What day is it? \")", "if day == \"Saturday\" or day == \"Sunday\":", "    print(\"It is the weekend!\")", "raining = False", "if not raining:", "    print(\"Let's play outside\")"],
+         "after": "<p>Each side of <code>or</code> needs a full comparison. <code>day == \"Saturday\" or \"Sunday\"</code> does not work the way you might expect.</p>"},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["a = 5", "b = 12", "print(a > 3 and b < 10)"],
+         "options": ["False", "True", "5", "An error message"],
+         "answer": 0,
+         "explain": "a > 3 is True, but b < 10 is False. and needs both to be True, so the answer is False."},
+
+        {"type": "quiz", "ask": "True or false? (4 > 9) or (2 == 2) is True.",
+         "options": ["True", "False"],
+         "answer": 0,
+         "explain": "4 > 9 is False, but 2 == 2 is True. or only needs one side to be True."},
+
+        {"type": "learn", "title": "Range checks",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>range check</strong> makes sure a value is between a lowest and a highest value.</p></aside><p>Use <code>and</code> to join the two limits.</p>",
+         "code": ["mark = int(input(\"Test mark (0 to 100): \"))", "if mark >= 0 and mark <= 100:", "    print(\"Mark saved\")", "else:", "    print(\"That mark is not possible\")"]},
+
+        {"type": "fill", "ask": "Complete the program. It only accepts a size from 10 to 200.",
+         "code": ["size = int(input(\"Size: \"))", "if size >= 10 [[and]] size [[<=]] 200:", "    print(\"Good size\")", "else:", "    print(\"Choose a size from 10 to 200\")"],
+         "extra": ["or", ">=", "not"],
+         "explain": "Both limits must be True at the same time, so use and. <= 200 means 200 or less."},
+
+        {"type": "code", "title": "Your turn: ticket checker",
+         "html": "<p>A cinema sells a <strong>teen ticket</strong> to anyone aged <strong>13 to 19</strong>. Ask the user's age. Print <code>Teen ticket</code> if the age is from 13 to 19, otherwise print <code>Standard ticket</code>.</p>",
+         "starter": ["age = int(input(\"Age: \"))", ""],
+         "hint": "if age >= 13 and age <= 19: then print(\"Teen ticket\"). Use else: for Standard ticket.",
+         "inputs": ["15"],
+         "checks": [
+           {"type": "code_has", "pattern": "\\band\\b", "min": 1, "label": "Uses and to join two conditions", "fail": "Use and to check both limits: age >= 13 and age <= 19."},
+           {"type": "code_has", "pattern": "^\\s*else\\s*:", "min": 1, "label": "Uses else", "fail": "Add else: to print Standard ticket for every other age."},
+           {"type": "output_has", "text": "Teen ticket", "label": "Gives a teen ticket to a 15-year-old", "fail": "The check types 15, so your program should print Teen ticket."}
+         ]}
+      ]
+    },
+    {
+      "id": "section-4-quiz-and-project",
+      "title": "Section 4 Quiz and Project",
+      "review": true,
+      "summary": "Check what you have learned in Section 4 with a quiz and code to complete, then build a traffic light helper that prints advice and draws the light.",
+      "steps": [
+        {"type": "learn", "title": "Section 4 review",
+         "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer six quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Build the section project: a traffic light helper.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"},
+
+        {"type": "quiz", "ask": "What is selection?",
+         "options": ["Choosing which code to run, depending on a condition", "Running lines one after another", "Repeating the same code", "Storing a value in a variable"],
+         "answer": 0,
+         "explain": "Selection uses a condition to choose which code runs. Running lines in order is sequence."},
+
+        {"type": "quiz", "ask": "What does print(6 != 6) show?",
+         "options": ["False", "True", "6", "0"],
+         "answer": 0,
+         "explain": "!= means not equal to. 6 is equal to 6, so 6 != 6 is False."},
+
+        {"type": "quiz", "ask": "Which line is correct Python?",
+         "options": ["if size == 10:", "if size = 10:", "if size == 10", "if (size == 10) then:"],
+         "answer": 0,
+         "explain": "A comparison uses ==, and the if line ends with a colon."},
+
+        {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+         "code": ["lives = 0", "if lives > 0:", "    print(\"Keep going\")", "elif lives == 0:", "    print(\"Game over\")", "else:", "    print(\"Error\")"],
+         "options": ["Game over", "Keep going", "Error", "Game over, then Error"],
+         "answer": 0,
+         "explain": "lives > 0 is False, but lives == 0 is True, so Game over is shown. Only one block runs."},
+
+        {"type": "quiz", "ask": "True or false? not (5 > 2) is True.",
+         "options": ["True", "False"],
+         "answer": 1,
+         "explain": "5 > 2 is True, and not turns True into False."},
+
+        {"type": "quiz", "ask": "A program must accept a percentage from 0 to 100. Which condition is a correct range check?",
+         "options": ["p >= 0 and p <= 100", "p >= 0 or p <= 100", "p > 0 and p < 100", "p == 0 and p == 100"],
+         "answer": 0,
+         "explain": "Both limits must be True, so use and. >= and <= include 0 and 100 themselves."},
+
+        {"type": "fill", "ask": "Complete the program. It tells the user whether a number is positive, negative or zero.",
+         "code": ["n = int(input(\"Number: \"))", "[[if]] n > 0:", "    print(\"Positive\")", "[[elif]] n < 0:", "    print(\"Negative\")", "[[else]]:", "    print(\"Zero\")"],
+         "extra": ["when", "then", "or"],
+         "explain": "The first condition uses if, the next uses elif, and the last part, with no condition, uses else."},
+
+        {"type": "fill", "ask": "Complete the program. It draws a line only if the user types yes.",
+         "code": ["import turtle", "t = turtle.Turtle()", "answer = input(\"Draw? \")", "if answer [[==]] \"yes\":", "    t.[[forward]](100)"],
+         "extra": ["=", "!=", "left"],
+         "explain": "== compares the answer with \"yes\". The indented line under the if moves the turtle forward, only when the answer is yes."},
+
+        {"type": "code", "title": "Project: traffic light helper", "project": true,
+         "html": "<p>Build a program that asks the user for a traffic light colour: <strong>red</strong>, <strong>amber</strong> or <strong>green</strong>. Your program must:</p><ul><li>print <code>Stop</code> for red, <code>Get ready</code> for amber and <code>Go</code> for green</li><li>print <code>That is not a traffic light colour</code> for anything else</li><li>draw a <strong>filled circle</strong> in the matching colour, using <code>t.circle(60)</code> (use <code>\"orange\"</code> for amber)</li></ul><p><strong>Extra challenge:</strong> accept answers in capital letters too, such as RED. Hint: <code>colour.lower()</code> changes text to small letters.</p>",
+         "starter": ["# Section 4 project: traffic light helper", "import turtle", "t = turtle.Turtle()", "colour = input(\"Light colour: \")", ""],
+         "hint": "if colour == \"red\": print Stop and set t.fillcolor(\"red\"). Then elif for amber and green, and else for anything else. Then t.begin_fill(), t.circle(60), t.end_fill().",
+         "inputs": ["green"],
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*elif\\s", "min": 2, "label": "Uses elif for the other colours", "fail": "Use if for red, then elif for amber and elif for green."},
+           {"type": "code_has", "pattern": "^\\s*else\\s*:", "min": 1, "label": "Uses else for other answers", "fail": "Add else: to print That is not a traffic light colour."},
+           {"type": "output_has", "text": "Go", "label": "Prints Go for green", "fail": "The check types green, so your program should print Go."},
+           {"type": "used", "name": "circle", "min": 1, "label": "Draws a circle", "fail": "Draw the light with t.circle(60)."},
+           {"type": "used", "name": "begin_fill", "min": 1, "label": "Fills the circle", "fail": "Fill the circle: call t.begin_fill() before t.circle(60) and t.end_fill() after it."}
+         ]}
+      ]
+    }
+  ]
+}

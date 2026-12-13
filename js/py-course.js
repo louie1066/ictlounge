@@ -161,6 +161,24 @@
     }, wait ? 350 : 30);
   }
 
+  /* Phones, after a passed Submit: scroll so the Continue / Finish lesson button is on screen with the preview (drawing or output) still in view.
+     If both cannot fit, the top of the preview wins. Nothing moves if both are already visible. */
+  var PHONE = window.matchMedia ? window.matchMedia("(max-width: 767.98px)") : { matches: false };
+  function revealFinish(preview) {
+    setTimeout(function () {   // wait for the Continue button to be switched on and its note to disappear
+      var btn = document.querySelector(".pc-continue");
+      if (!btn || !preview || !preview.getClientRects().length) { return; }
+      var head = document.querySelector(".site-header");
+      var top = head ? Math.max(0, head.getBoundingClientRect().bottom) + 12 : 12;
+      var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      var b = btn.getBoundingClientRect(), p = preview.getBoundingClientRect();
+      if (b.bottom <= view - 12 && p.top >= top) { return; }
+      var yButton = window.scrollY + b.bottom - view + 12;   // puts the button at the bottom of the screen
+      var yPreview = window.scrollY + p.top - top;           // puts the top of the preview just under the header
+      window.scrollTo({ top: Math.min(yButton, yPreview), behavior: REDUCE ? "auto" : "smooth" });
+    }, 120);
+  }
+
   /* Runs one program. o = { code, fast, inputs (array or null), write(text), ask(prompt) -> Promise, turtle (element) }.
      Resolves with { ok, stopped, loadFailed, error, output, log }. */
   function runProgram(o) {
@@ -690,8 +708,9 @@
           result.innerHTML = passed ? "<p><strong>Great work!</strong> Your program passed every check.</p>"
             : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your code, then click Submit again.</p>";
           say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
-          reveal(result);
           if (passed && opts.onPass) { opts.onPass(); }
+          if (passed && PHONE.matches) { revealFinish(turtleBox.hidden ? outCol : turtleBox); }   // phones: show Continue with the preview
+          else { reveal(result); }
         });
       });
       resetBtn.addEventListener("click", function () {
@@ -895,7 +914,9 @@
         picked.closest(".quiz-option").classList.add("is-answer");
         inputs.forEach(function (inp) { inp.disabled = true; });
         check.hidden = true;
-        verdict.innerHTML = "<strong>Correct!</strong>";
+        var later = step.querySelector("[data-pc-try-later]");   // "Predict, then run": now the code can be run
+        verdict.innerHTML = "<strong>Correct!</strong>" + (later ? " Click <strong>Try it</strong> to run the program and see for yourself." : "");
+        if (later) { later.removeAttribute("data-pc-try-later"); initTry(later); }
         explain.hidden = false;
         onPass();
       } else {
