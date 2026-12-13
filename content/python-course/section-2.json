@@ -1,0 +1,277 @@
+{
+  "lessons": [
+    {
+      "id": "variables",
+      "title": "Variables",
+      "summary": "Store values in variables. Learn how assignment works, how to change a variable's value, and how to print words and values together.",
+      "steps": [
+        {"type": "learn", "title": "What is a variable?",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>variable</strong> is a named place in memory that holds a value. The value can change while the program runs.</p></aside><p>Think of a variable as a box with a label on it. The label is the variable's name, and the value is what is inside the box.</p>",
+         "image": {"src": "python-course/variable-box.svg", "alt": "Two labelled boxes. The box labelled score holds the value 10. The box labelled name holds the string Sam.", "width": 640, "height": 480}},
+
+        {"type": "learn", "title": "Making a variable",
+         "html": "<p>You make a variable by giving it a value with the <code>=</code> sign.</p><aside class=\"callout callout-blue\"><p><strong>Assignment</strong> means giving a variable a value. The name goes on the left of <code>=</code>, and the value goes on the right.</p></aside>",
+         "code": ["score = 10", "print(score)"],
+         "after": "<p><code>print(score)</code> shows the value <strong>10</strong>, not the word score. Without quote marks, Python looks inside the variable.</p>"},
+
+        {"type": "quiz", "ask": "What will this program show?",
+         "code": ["age = 12", "print(\"age\")"],
+         "options": ["age", "12", "\"age\"", "An error message"],
+         "answer": 0,
+         "explain": "\"age\" is in quote marks, so it is a string. print() shows the word age. To show the value 12, write print(age) with no quote marks."},
+
+        {"type": "learn", "title": "Changing a variable",
+         "html": "<p>You can give a variable a new value at any time. The new value replaces the old one.</p>",
+         "code": ["lives = 3", "print(lives)", "lives = 2", "print(lives)", "lives = lives - 1", "print(lives)"],
+         "after": "<p>Python works out the right side of <code>=</code> first. In <code>lives = lives - 1</code> it works out 2 - 1, then stores the answer, 1, in <code>lives</code>.</p>"},
+
+        {"type": "quiz", "ask": "What will this program show?",
+         "code": ["points = 5", "points = points + 10", "print(points)"],
+         "options": ["15", "5", "10", "points + 10"],
+         "answer": 0,
+         "explain": "points starts at 5. The second line works out 5 + 10 and stores 15 in points, replacing the 5."},
+
+        {"type": "learn", "title": "Printing words and values together",
+         "html": "<p>Put a comma between items inside <code>print()</code> to show them on one line. Python puts a space between the items.</p>",
+         "code": ["name = \"Mia\"", "age = 12", "print(\"My name is\", name)", "print(\"I am\", age, \"years old\")"],
+         "after": "<p>The words in quote marks are shown as they are. The variables are replaced by their values.</p>"},
+
+        {"type": "fill", "ask": "Complete the program. It stores 20 in a variable called coins, then shows the value 20.",
+         "code": ["coins [[=]] 20", "print([[coins]])"],
+         "extra": ["==", "\"coins\"", "input"],
+         "explain": "A single = stores a value in a variable. print(coins) with no quote marks shows the value inside coins."},
+
+        {"type": "code", "title": "Your turn: my favourites",
+         "html": "<p>Make <strong>three variables</strong>: your favourite food, your favourite number and your favourite colour.</p><p>Then print each one with a message, for example <code>print(\"My favourite food is\", food)</code>.</p>",
+         "starter": ["# My favourites", "food = \"...\"", ""],
+         "hint": "Make each variable with =, for example number = 7. Then use print() with a comma between the message and the variable.",
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*[A-Za-z_]\\w*\\s*=[^=]", "min": 3, "label": "Makes 3 variables", "fail": "Make three variables, one on each line, for example colour = \"blue\"."},
+           {"type": "output_lines", "min": 3, "label": "Prints at least 3 lines", "fail": "Print three lines, one for each favourite."},
+           {"type": "code_has", "pattern": "print\\(\\s*[\"'][^\"']*[\"']\\s*,\\s*[A-Za-z_]", "min": 1, "label": "Prints a message and a variable together", "fail": "Print a message and a variable on the same line, with a comma between them: print(\"My favourite food is\", food)."}
+         ]}
+      ]
+    },
+    {
+      "id": "variables-and-the-turtle",
+      "title": "Variables and the Turtle",
+      "summary": "Use variables to control the turtle. Store a side length or a colour in a variable, and change one value to change the whole drawing.",
+      "steps": [
+        {"type": "learn", "title": "A square of any size",
+         "html": "<p>Store the length of each side in a variable. Then change one number at the top, and the whole square changes size.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "side = 120", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)"],
+         "after": "<p>Try it: change <code>side = 120</code> to <code>side = 50</code>, then run the program again.</p>"},
+
+        {"type": "quiz", "ask": "The program has the line side = 80. Which line moves the turtle forward 80 pixels?",
+         "options": ["t.forward(side)", "t.forward(\"side\")", "t.forward(side80)", "t.forward(80side)"],
+         "answer": 0,
+         "explain": "t.forward(side) uses the value stored in side, which is 80. With quote marks, \"side\" is a string, not a number, so the turtle cannot use it."},
+
+        {"type": "learn", "title": "A colour in a variable",
+         "html": "<p>A variable can hold a colour name too.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "colour = \"purple\"", "t.color(colour)", "t.pensize(5)", "t.forward(150)"],
+         "after": "<p><code>colour</code> holds a string, so it can go anywhere a colour name can go. Notice there are no quote marks around <code>colour</code> inside <code>t.color()</code>.</p>"},
+
+        {"type": "learn", "title": "Working out a value",
+         "html": "<p>A variable can hold the answer to a sum. <code>*</code> means multiply.</p>",
+         "code": ["side = 60", "big_side = side * 2", "print(big_side)"],
+         "after": "<p><code>big_side</code> holds 120. You will learn more about maths in Python in Section 3.</p>"},
+
+        {"type": "quiz", "ask": "What value does total hold at the end?",
+         "code": ["a = 30", "b = a + 20", "total = b * 2"],
+         "options": ["100", "50", "80", "60"],
+         "answer": 0,
+         "explain": "a is 30. b is 30 + 20 = 50. total is 50 * 2 = 100."},
+
+        {"type": "fill", "ask": "Complete the program. It stores 150 in a variable called length, then draws a line that long.",
+         "code": ["import turtle", "t = turtle.Turtle()", "length [[=]] 150", "t.[[forward]]([[length]])"],
+         "extra": ["==", "\"length\"", "right"],
+         "explain": "= stores 150 in length. t.forward(length) moves the turtle forward by the value in length, with no quote marks."},
+
+        {"type": "code", "title": "Your turn: a square you can resize",
+         "html": "<p>Draw a <strong>square</strong>. Store the side length in a variable called <code>side</code>, and the line colour in a variable called <code>colour</code>.</p><p>Use <code>side</code> in every <code>t.forward()</code>, so that changing one number resizes the whole square.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", "side = 100", ""],
+         "hint": "Make colour = \"red\" and use t.color(colour). Then repeat t.forward(side) and t.left(90) four times.",
+         "checks": [
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 1, "label": "Draws a square", "fail": "Draw a square: 4 sides of the same length, with a 90 degree turn at each corner."},
+           {"type": "code_has", "pattern": "forward\\(\\s*[A-Za-z_]\\w*\\s*\\)", "min": 4, "label": "Uses a variable in every forward()", "fail": "Use the variable in all four moves: t.forward(side), not t.forward(100)."},
+           {"type": "code_has", "pattern": "color\\(\\s*[A-Za-z_]\\w*\\s*\\)", "min": 1, "label": "Uses a variable for the colour", "fail": "Store the colour in a variable, for example colour = \"red\", then use t.color(colour)."}
+         ]}
+      ]
+    },
+    {
+      "id": "data-types",
+      "title": "Data Types",
+      "summary": "Meet the four main data types: integer, real, string and Boolean. Choose the right data type for a value, and use type() to check it.",
+      "steps": [
+        {"type": "learn", "title": "What is a data type?",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>data type</strong> tells the computer what kind of value is stored, and what it can do with that value.</p></aside><p>There are four main data types to know:</p>",
+         "image": {"src": "python-course/data-types.svg", "alt": "Four data types. An integer is a whole number such as 15. A real is a decimal number such as 3.75. A string is text such as Hello. A Boolean is True or False.", "width": 640, "height": 480}},
+
+        {"type": "learn", "title": "Integers and real numbers",
+         "html": "<aside class=\"callout callout-blue\"><p>An <strong>integer</strong> is a whole number with no decimal point, such as 15, 0 or -3.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>real</strong> number has a decimal point, such as 3.75 or -0.5. Python calls real numbers <code>float</code>.</p></aside>",
+         "code": ["pupils = 28", "height = 1.52", "print(pupils)", "print(height)"],
+         "after": "<p>Use an integer for things you count, such as pupils in a class. Use a real number for things you measure, such as a height in metres.</p>"},
+
+        {"type": "learn", "title": "Strings and Booleans",
+         "html": "<p>A <strong>string</strong> is text inside quote marks. It can hold letters, digits, spaces and symbols.</p><aside class=\"callout callout-blue\"><p>A <strong>Boolean</strong> can only be <code>True</code> or <code>False</code>. In Python, both start with a capital letter and have no quote marks.</p></aside>",
+         "code": ["name = \"Leo\"", "phone = \"0123 456 789\"", "is_raining = False", "print(name, phone, is_raining)"],
+         "after": "<p><code>phone</code> is a string, not a number. You never do maths with a phone number, and a string keeps the 0 at the start.</p>"},
+
+        {"type": "learn", "title": "A single character",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>character</strong> is one letter, digit or symbol, such as <code>\"A\"</code>, <code>\"7\"</code> or <code>\"?\"</code>.</p></aside><p>Some programming languages have a separate character data type. Python does not: in Python, a character is a string that is one character long.</p>",
+         "code": ["grade = \"A\"", "print(grade)"]},
+
+        {"type": "learn", "title": "Finding the data type",
+         "html": "<p><code>type()</code> tells you the data type of a value.</p>",
+         "code": ["print(type(28))", "print(type(1.52))", "print(type(\"Leo\"))", "print(type(False))"],
+         "after": "<p>Python shows <code>int</code> for integer, <code>float</code> for real, <code>str</code> for string and <code>bool</code> for Boolean.</p>"},
+
+        {"type": "quiz", "ask": "What is the data type of 7.0?",
+         "options": ["Real (float)", "Integer (int)", "String (str)", "Boolean (bool)"],
+         "answer": 0,
+         "explain": "7.0 has a decimal point, so it is a real number, even though the part after the point is 0."},
+
+        {"type": "quiz", "ask": "What is the data type of \"42\"?",
+         "options": ["String (str)", "Integer (int)", "Real (float)", "Boolean (bool)"],
+         "answer": 0,
+         "explain": "\"42\" is inside quote marks, so it is a string. It looks like a number, but Python treats it as text."},
+
+        {"type": "quiz", "ask": "True or false? \"False\" (with quote marks) is a Boolean.",
+         "options": ["True", "False"],
+         "answer": 1,
+         "explain": "With quote marks, \"False\" is a string. The Boolean value False has no quote marks."},
+
+        {"type": "fill", "ask": "Complete the program so that each variable holds the data type in its comment.",
+         "code": ["age = [[14]]  # integer", "price = [[2.50]]  # real", "town = [[\"Paris\"]]  # string", "found = [[True]]  # Boolean"],
+         "extra": ["\"14\"", "true", "Paris"],
+         "explain": "14 is a whole number, 2.50 has a decimal point, \"Paris\" needs quote marks to be a string, and True must start with a capital T."},
+
+        {"type": "code", "title": "Your turn: one of each",
+         "html": "<p>Make <strong>four variables</strong>, one of each data type: an integer, a real number, a string and a Boolean.</p><p>Print the data type of each variable with <code>type()</code>, for example <code>print(type(age))</code>.</p>",
+         "starter": ["# One variable of each data type", "age = 12", "print(type(age))", ""],
+         "hint": "A real number needs a decimal point, such as 1.5. A string needs quote marks. A Boolean is True or False with no quote marks.",
+         "checks": [
+           {"type": "output_has", "text": "int", "label": "Shows int (integer)", "fail": "Make an integer variable, such as age = 12, and print its type."},
+           {"type": "output_has", "text": "float", "label": "Shows float (real)", "fail": "Make a real number variable, such as height = 1.5, and print its type."},
+           {"type": "output_has", "text": "str", "label": "Shows str (string)", "fail": "Make a string variable, such as name = \"Sam\", and print its type."},
+           {"type": "output_has", "text": "bool", "label": "Shows bool (Boolean)", "fail": "Make a Boolean variable, such as happy = True, and print its type."}
+         ]}
+      ]
+    },
+    {
+      "id": "names-and-constants",
+      "title": "Good Names and Constants",
+      "summary": "Follow the rules for naming variables, choose names that explain what a value means, and use constants for values that never change.",
+      "steps": [
+        {"type": "learn", "title": "Rules for variable names",
+         "html": "<aside class=\"callout callout-blue\"><p>An <strong>identifier</strong> is the name you give to a variable, a constant or another part of a program.</p></aside><p>A Python name:</p><ul><li>can use letters, digits and the underscore <code>_</code></li><li>cannot start with a digit: <code>player2</code> is fine, but <code>2player</code> is not</li><li>cannot have spaces: write <code>high_score</code>, not <code>high score</code></li><li>cannot be a word that Python already uses, such as <code>if</code>, <code>for</code> or <code>True</code></li></ul><p>Python is <strong>case-sensitive</strong>: <code>score</code>, <code>Score</code> and <code>SCORE</code> are three different names.</p>"},
+
+        {"type": "quiz", "ask": "Which of these is a valid variable name?",
+         "options": ["high_score", "2nd_place", "high score", "for"],
+         "answer": 0,
+         "explain": "high_score uses letters and an underscore. 2nd_place starts with a digit, high score has a space, and for is a word Python already uses."},
+
+        {"type": "learn", "title": "Choose meaningful names",
+         "html": "<p>A good name says what the variable holds. Both programs below work, but only the second one is easy to understand.</p>",
+         "code": ["# Hard to understand", "a = 3.5", "b = 4", "", "# Easy to understand", "pen_price = 3.5", "pens_bought = 4"],
+         "after": "<p>In Python, variable names are usually written in small letters, with <code>_</code> between words.</p>"},
+
+        {"type": "learn", "title": "Constants",
+         "html": "<aside class=\"callout callout-blue\"><p>A <strong>constant</strong> is a named value that does not change while the program runs.</p></aside><p>Python does not stop you changing a constant. Instead, programmers write constant names in CAPITAL LETTERS to show that the value must not be changed.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "SIDE = 100", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)"],
+         "after": "<p>Use a constant for a fixed value, such as the number of days in a week. Use a variable for a value that changes, such as a score in a game.</p>"},
+
+        {"type": "quiz", "ask": "A game stores the number of lives the player has left. The number goes down when the player is hit. Should it be a variable or a constant?",
+         "options": ["A variable, because the value changes during the game", "A constant, because every game starts with 3 lives", "A constant, because it is a whole number", "A variable, because it must be written in capital letters"],
+         "answer": 0,
+         "explain": "The number of lives changes while the program runs, so it must be a variable. Constants are for values that stay the same."},
+
+        {"type": "quiz", "ask": "A program has the line MAX_SPEED = 120. What do the capital letters tell a programmer?",
+         "options": ["The value should not be changed", "The value is a string", "Python will stop the program if the value changes", "The value is a Boolean"],
+         "answer": 0,
+         "explain": "Capital letters show that MAX_SPEED is a constant. Python does not check this: it is a rule that programmers agree to follow."},
+
+        {"type": "fill", "ask": "Complete the program. It uses a constant for the side length of a triangle.",
+         "code": ["import turtle", "t = turtle.Turtle()", "[[LENGTH]] = 90", "t.[[forward]](LENGTH)", "t.left([[120]])", "t.forward(LENGTH)", "t.left(120)", "t.forward(LENGTH)", "t.left(120)"],
+         "extra": ["Length", "60", "backward"],
+         "explain": "The constant is written in capital letters, LENGTH, and the same name is used in every forward(). An equilateral triangle needs 120 degree turns."},
+
+        {"type": "code", "title": "Your turn: a triangle with a constant",
+         "html": "<p>Draw an <strong>equilateral triangle</strong>. Store the side length in a <strong>constant</strong> with a name in capital letters, and use it in every <code>t.forward()</code>.</p><p>Store the line colour in a variable with a meaningful name.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "hint": "Start with a line such as SIDE = 120. Then repeat t.forward(SIDE) and t.left(120) three times.",
+         "checks": [
+           {"type": "shape", "sides": 3, "equal": true, "min": 1, "label": "Draws an equilateral triangle", "fail": "Draw a triangle with 3 sides of the same length and a 120 degree turn at each corner."},
+           {"type": "code_has", "pattern": "^\\s*[A-Z][A-Z0-9_]*\\s*=[^=]", "min": 1, "label": "Has a constant in capital letters", "fail": "Make a constant with a name in capital letters, for example SIDE = 120."},
+           {"type": "code_has", "pattern": "forward\\(\\s*[A-Z][A-Z0-9_]*\\s*\\)", "min": 3, "label": "Uses the constant in every forward()", "fail": "Use the constant in all three moves: t.forward(SIDE), not t.forward(120)."}
+         ]}
+      ]
+    },
+    {
+      "id": "section-2-quiz-and-project",
+      "title": "Section 2 Quiz and Project",
+      "review": true,
+      "summary": "Check what you have learned in Section 2 with a quiz and code to complete, then make a pet card that stores facts in variables and draws a frame.",
+      "steps": [
+        {"type": "learn", "title": "Section 2 review",
+         "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Build the section project: a pet card.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"},
+
+        {"type": "quiz", "ask": "What is a variable?",
+         "options": ["A named place in memory that holds a value that can change", "A value that never changes while the program runs", "A message that is shown on the screen", "A command that moves the turtle"],
+         "answer": 0,
+         "explain": "A variable has a name and holds a value. The value can change while the program runs."},
+
+        {"type": "quiz", "ask": "What will this program show?",
+         "code": ["x = 4", "x = x + 3", "x = x * 2", "print(x)"],
+         "options": ["14", "11", "7", "8"],
+         "answer": 0,
+         "explain": "x starts at 4. Then x becomes 4 + 3 = 7. Then x becomes 7 * 2 = 14."},
+
+        {"type": "quiz", "ask": "Which data type is best for storing whether a door is locked?",
+         "options": ["Boolean", "String", "Integer", "Real"],
+         "answer": 0,
+         "explain": "A door is either locked or not locked, so the value is True or False. That is a Boolean."},
+
+        {"type": "quiz", "ask": "Which data type is best for storing a temperature such as 21.5 degrees?",
+         "options": ["Real", "Integer", "Boolean", "String"],
+         "answer": 0,
+         "explain": "21.5 has a decimal point, so it needs a real number (float in Python)."},
+
+        {"type": "quiz", "ask": "True or false? Score and score are the same variable in Python.",
+         "options": ["True", "False"],
+         "answer": 1,
+         "explain": "Python is case-sensitive. A capital S makes Score a different name from score."},
+
+        {"type": "quiz", "ask": "Which line has a mistake in it?",
+         "options": ["my name = \"Ali\"", "my_name = \"Ali\"", "age2 = 13", "AGE_LIMIT = 18"],
+         "answer": 0,
+         "explain": "A variable name cannot have a space in it. Use an underscore instead: my_name."},
+
+        {"type": "fill", "ask": "Complete the program. It stores a name and an age, then shows them on one line.",
+         "code": ["name = [[\"Zara\"]]", "age = [[13]]", "print(\"I am\", name, \"and I am\", [[age]])"],
+         "extra": ["Zara", "\"13\"", "\"age\""],
+         "explain": "A string needs quote marks, and an integer has none. print(..., age) shows the value of age, so age has no quote marks."},
+
+        {"type": "fill", "ask": "Complete the program. It draws a line in a colour that is stored in a variable.",
+         "code": ["import turtle", "t = turtle.Turtle()", "pen_colour = \"blue\"", "t.[[color]]([[pen_colour]])", "t.forward(100)"],
+         "extra": ["\"pen_colour\"", "colour", "fillcolor"],
+         "explain": "t.color() sets the line colour. Python commands use the American spelling color. The variable pen_colour goes in the brackets with no quote marks."},
+
+        {"type": "code", "title": "Project: a pet card", "project": true,
+         "html": "<p>Make a program that shows facts about a pet (real or made up) and draws a frame for its card. Your program must have:</p><ul><li>a <strong>string</strong> variable for the pet's name</li><li>an <strong>integer</strong> variable for its age</li><li>a <strong>real</strong> variable for its weight in kilograms</li><li>a <strong>Boolean</strong> variable that says if it is friendly</li><li>at least <strong>4 lines</strong> printed, each with a message and a variable</li><li>a <strong>constant</strong> called <code>SIZE</code>, used to draw a <strong>square</strong> frame</li></ul><p><strong>Extra challenge:</strong> fill the frame with a colour stored in a variable, and print the data type of each variable with <code>type()</code>.</p>",
+         "starter": ["# Section 2 project: a pet card", "import turtle", "t = turtle.Turtle()", "", "pet_name = \"...\"", ""],
+         "hint": "Make the four variables first, then print each one, for example print(\"Age:\", pet_age). Then set SIZE = 150 and draw a square with t.forward(SIZE) and t.left(90).",
+         "checks": [
+           {"type": "code_has", "pattern": "^\\s*[a-z_]\\w*\\s*=\\s*[\"']", "min": 1, "label": "Has a string variable", "fail": "Make a string variable for the name, for example pet_name = \"Biscuit\"."},
+           {"type": "code_has", "pattern": "^\\s*[a-z_]\\w*\\s*=\\s*-?\\d+\\s*(#.*)?$", "min": 1, "label": "Has an integer variable", "fail": "Make an integer variable for the age, for example pet_age = 3."},
+           {"type": "code_has", "pattern": "^\\s*[a-z_]\\w*\\s*=\\s*-?\\d+\\.\\d+", "min": 1, "label": "Has a real variable", "fail": "Make a real variable for the weight, with a decimal point, for example weight = 4.5."},
+           {"type": "code_has", "pattern": "^\\s*[a-z_]\\w*\\s*=\\s*(True|False)\\b", "min": 1, "label": "Has a Boolean variable", "fail": "Make a Boolean variable, for example is_friendly = True (no quote marks)."},
+           {"type": "output_lines", "min": 4, "label": "Prints at least 4 lines", "fail": "Print at least 4 lines, one for each fact about your pet."},
+           {"type": "code_has", "pattern": "^\\s*SIZE\\s*=[^=]", "min": 1, "label": "Has a constant called SIZE", "fail": "Make a constant called SIZE, in capital letters, for example SIZE = 150."},
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 1, "label": "Draws a square frame", "fail": "Draw a square frame: use t.forward(SIZE) and t.left(90) four times."}
+         ]}
+      ]
+    }
+  ]
+}
