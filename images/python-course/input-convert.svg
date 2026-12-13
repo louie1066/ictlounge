@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>input() gives the string "5"; int() changes it into the integer 5</title>
+  <defs>
+    <marker id="ic-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="110" width="160" height="110" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="55" y="135" width="44" height="40" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="77" y="164" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">5</text>
+  <rect x="113" y="135" width="56" height="40" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="141" y="166" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">&#8629;</text>
+  <text x="110" y="260" font-size="26" text-anchor="middle" fill="#1e293b">user types 5</text>
+  <path d="M200 165H248" stroke="#475569" stroke-width="5" marker-end="url(#ic-a)"/>
+  <rect x="255" y="110" width="150" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="180" font-size="42" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">"5"</text>
+  <text x="330" y="260" font-size="26" text-anchor="middle" fill="#14532d" font-weight="700">string</text>
+  <path d="M415 165H463" stroke="#475569" stroke-width="5" marker-end="url(#ic-a)"/>
+  <rect x="470" y="110" width="150" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="545" y="180" font-size="42" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">5</text>
+  <text x="545" y="260" font-size="26" text-anchor="middle" fill="#1e3a8a" font-weight="700">integer</text>
+  <text x="224" y="96" font-size="24" text-anchor="middle" font-family="Consolas, monospace" fill="#475569" font-weight="700">input()</text>
+  <text x="439" y="96" font-size="24" text-anchor="middle" font-family="Consolas, monospace" fill="#475569" font-weight="700">int()</text>
+  <text x="320" y="352" font-size="30" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">n = int(input("Number: "))</text>
+  <text x="320" y="410" font-size="26" text-anchor="middle" fill="#475569">input() always gives a string.</text>
+  <text x="320" y="446" font-size="26" text-anchor="middle" fill="#475569">int() turns it into a number you can use in maths.</text>
+</svg>
