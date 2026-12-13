@@ -146,9 +146,30 @@
     if (a && (a.tagName === "TEXTAREA" || a.tagName === "INPUT") && a.type !== "radio") { a.blur(); return true; }
     return false;
   }
+  /* Soft keyboard detection: the visible height shrinks while the keyboard is open (visualViewport on iOS, the window itself on Android).
+     We remember the tallest height seen for this screen width; much less than that means the keyboard is up or still closing. */
+  function viewH() { return window.visualViewport ? window.visualViewport.height : window.innerHeight; }
+  var maxView = viewH(), lastW = window.innerWidth;
+  function noteView() {
+    if (window.innerWidth !== lastW) { lastW = window.innerWidth; maxView = viewH(); }   // rotated or resized: start again
+    else if (viewH() > maxView) { maxView = viewH(); }
+  }
+  window.addEventListener("resize", noteView);
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", noteView); }
+  function keyboardOpen() { noteView(); return viewH() < maxView - 120; }
+  function waitForViewport(fn, minWait) {   // calls fn once the visible height has stopped changing (keyboard fully closed), after at least minWait ms, at most about 1.5 s
+    var last = viewH(), stable = 0, t0 = Date.now();
+    (function tick() {
+      setTimeout(function () {
+        var h = viewH(), spent = Date.now() - t0;
+        if (Math.abs(h - last) < 1) { stable++; } else { stable = 0; last = h; }
+        if ((stable >= 2 && spent >= minWait && !keyboardOpen()) || spent > 1500) { fn(); } else { tick(); }
+      }, 100);
+    })();
+  }
   function reveal(target, wait) {   // scrolls just enough to show target below the header, smoothly
     if (!target) { return; }
-    setTimeout(function () {
+    var go = function () {
       if (target.hidden || !target.getClientRects().length) { return; }
       var r = target.getBoundingClientRect();
       var head = document.querySelector(".site-header");
@@ -158,14 +179,15 @@
       if (r.top < top || r.height > view - top) { y = window.scrollY + r.top - top; }   // above the screen, or taller than it: show its top
       else if (r.bottom > view - 12) { y = window.scrollY + r.bottom - view + 12; }     // below the screen: show its bottom edge
       if (y !== null) { window.scrollTo({ top: y, behavior: REDUCE ? "auto" : "smooth" }); }
-    }, wait ? 350 : 30);
+    };
+    if (wait || keyboardOpen()) { waitForViewport(go, wait ? 300 : 0); } else { setTimeout(go, 30); }   // keyboard up or closing: wait for the screen to settle first
   }
 
   /* Phones, after a passed Submit: scroll so the Continue / Finish lesson button is on screen with the preview (drawing or output) still in view.
      If both cannot fit, the top of the preview wins. Nothing moves if both are already visible. */
   var PHONE = window.matchMedia ? window.matchMedia("(max-width: 767.98px)") : { matches: false };
   function revealFinish(preview) {
-    setTimeout(function () {   // wait for the Continue button to be switched on and its note to disappear
+    var go = function () {   // runs after the Continue button is switched on, its note has gone and the keyboard (if any) has closed
       var btn = document.querySelector(".pc-continue");
       if (!btn || !preview || !preview.getClientRects().length) { return; }
       var head = document.querySelector(".site-header");
@@ -176,7 +198,8 @@
       var yButton = window.scrollY + b.bottom - view + 12;   // puts the button at the bottom of the screen
       var yPreview = window.scrollY + p.top - top;           // puts the top of the preview just under the header
       window.scrollTo({ top: Math.min(yButton, yPreview), behavior: REDUCE ? "auto" : "smooth" });
-    }, 120);
+    };
+    if (keyboardOpen()) { waitForViewport(go, 120); } else { setTimeout(go, 120); }
   }
 
   /* Runs one program. o = { code, fast, inputs (array or null), write(text), ask(prompt) -> Promise, turtle (element) }.
@@ -649,7 +672,8 @@
     }
 
     function start(fast, inputs) {
-      var typing = closeKeyboard();
+      var typing = keyboardOpen();   // measured before the keyboard closes (Android moves focus to the button, so focus alone is not enough)
+      typing = closeKeyboard() || typing;
       flush();
       pending = "";
       consoleBox.textContent = "";
