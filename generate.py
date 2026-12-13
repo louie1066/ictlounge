@@ -3519,13 +3519,27 @@ def pc_step_html(lesson, number, step):
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "code":
-        checks = "".join(f'<li data-pc-check="{k}">{esc(c["label"])}</li>' for k, c in enumerate(step["checks"]))
+        checks = "".join(
+            f'<li data-pc-check="{k}">{esc(c["label"])}'
+            + (f' <span class="pc-check-looks">Looks for <code>{esc(c["text"])}</code></span>' if c["type"] == "output_has" else "")
+            + '</li>' for k, c in enumerate(step["checks"]))
+        given = [str(a) for a in step.get("inputs", [])]
+        if len(given) == 1:
+            typed = f'It types <code>{esc(given[0])}</code> when your program asks its question.'
+        elif given:
+            typed = "It types " + ", then ".join(f'<code>{esc(a)}</code>' for a in given) + ", answering your program's questions in order."
+        else:
+            typed = ""
+        test_box = (f'<p class="pc-test"><strong>Submit tests your program for you.</strong> {typed} '
+                    'You do not type these yourself. Use Run to try your own answers.</p>') if typed else ""
+        loose = ('<p class="pc-loose">Capital letters, commas and extra spaces do not matter.</p>'
+                 if any(c["type"] == "output_has" for c in step["checks"]) else "")
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step["checks"], "inputs": step.get("inputs", [])}
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
         body += (f'{step.get("html", "")}'
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
-                 f'<p class="pc-checks-title">Submit checks that your program:</p><ul class="pc-checks">{checks}</ul>'
+                 f'{test_box}<p class="pc-checks-title">Submit checks that your program:</p><ul class="pc-checks">{checks}</ul>{loose}'
                  f'{hint}<div data-pc-editor></div>'
                  '<noscript><p class="tool-noscript">The code editor needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
