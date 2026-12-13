@@ -639,13 +639,14 @@
     var info = errorInfo(err);
     flush();
     if (consoleBox.lastChild && !/\n$/.test(consoleBox.textContent)) { write("\n"); flush(); }
-    writeLine((info.line ? "Error on line " + info.line + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
+    // Python reports a missing bracket on the line where it gives up (the next line), so the line shown is the one the help points to
+    var help = explain(info, code);
+    var target = help.line || info.line;
+    writeLine((target ? "Error on line " + target + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
     setRunning(false);
     traceEnd();
-    say("Your program stopped because of an error" + (info.line ? " on line " + info.line : "") + ".", true);
-    var help = explain(info, code);
+    say("Your program stopped because of an error" + (target ? " on line " + target : "") + ".", true);
     helpText.innerHTML = help.html;
-    var target = help.line || info.line;
     gotoBtn.hidden = !target;
     gotoBtn.textContent = target ? "Show me line " + target : "";
     gotoBtn.setAttribute("data-line", target || "");
