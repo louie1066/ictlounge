@@ -3498,6 +3498,8 @@ def pc_step_html(lesson, number, step):
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
+        if sorted(step["options"]) == ["False", "True"]:
+            order = sorted(range(2), key=lambda k: step["options"][k] != "True")  # True / False questions: True first
         shown = [step["options"][k] for k in order]
         right = order.index(step["answer"])
         opts = "".join(
