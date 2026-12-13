@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Building a garden in three stages. Stage 1 draws one flower with draw_flower. Stage 2 uses a loop and goto to draw a row of flowers. Stage 3 adds input, a count and a summary that shows Petals: 18</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="10" width="190" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="105" y="92" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">Stage 1</text>
+  <rect x="214" y="10" width="416" height="140" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="224" y="56" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">One flower</text>
+  <text x="224" y="96" font-size="26" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'Courier New', monospace">draw_flower(30, red)</text>
+  <rect x="10" y="166" width="190" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="105" y="248" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">Stage 2</text>
+  <rect x="214" y="166" width="416" height="140" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="224" y="212" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">A row of flowers</text>
+  <text x="224" y="252" font-size="26" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'Courier New', monospace">loop and goto</text>
+  <rect x="10" y="322" width="190" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="105" y="404" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">Stage 3</text>
+  <rect x="214" y="322" width="416" height="140" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="224" y="368" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">Input and a count</text>
+  <text x="224" y="408" font-size="26" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'Courier New', monospace">Petals: 18</text>
+  <circle cx="590" cy="80" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="581" cy="96" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="563" cy="96" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="554" cy="80" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="563" cy="64" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="581" cy="64" r="16" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="521" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="514" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="502" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="495" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="502" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="514" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="569" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="562" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="550" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="543" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="550" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="562" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="617" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="610" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="598" cy="247" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="591" cy="236" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="598" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+  <circle cx="610" cy="225" r="7" fill="none" stroke="#15803d" stroke-width="3"/>
+</svg>

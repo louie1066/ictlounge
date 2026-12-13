@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Clear and unclear names. The unclear names x, n and f(a, b) are shown beside clear names side, lives_left and draw_star(size). Below, a comment above a procedure says what it is for. Names say what, comments say why</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="8" width="300" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="160" y="46" font-size="30" text-anchor="middle" fill="#b91c1c" font-weight="700">Unclear</text>
+  <rect x="330" y="8" width="300" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480" y="46" font-size="30" text-anchor="middle" fill="#15803d" font-weight="700">Clear</text>
+  <rect x="10" y="78" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="118" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">x = 50</text>
+  <rect x="330" y="78" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="346" y="118" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">side = 50</text>
+  <rect x="10" y="152" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="192" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">n = 3</text>
+  <rect x="330" y="152" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="346" y="192" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">lives_left = 3</text>
+  <rect x="10" y="226" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="266" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">f(a, b)</text>
+  <rect x="330" y="226" width="300" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="346" y="266" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">draw_star(size)</text>
+  <rect x="10" y="310" width="620" height="90" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="348" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"># Draw one petal of the flower</text>
+  <text x="26" y="386" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">def draw_petal(size):</text>
+  <text x="320" y="436" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Names say what, comments say why</text>
+  <text x="320" y="468" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">Use both</text>
+</svg>
