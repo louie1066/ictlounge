@@ -1,0 +1,1005 @@
+/* Python Course (python-course/ pages, built by generate.py from content/python-course).
+   Runs Python in the visitor's browser with Skulpt (js/vendor/skulpt.min.js), the same as the Python Editor tool.
+   Error explanations and syntax colouring come from js/py-help.js (window.PyHelp), which must load first.
+
+   Parts of this file:
+   1. Progress, kept in localStorage: lessons finished, how far each lesson got, and the code typed in each task
+   2. Running Python: loading Skulpt, one program at a time, Stop, input(), and a hidden turtle recorder used by Submit
+   3. Checking a drawing: turns the recorded turtle moves into lines, then looks for shapes, lengths and colours
+   4. The editor: code box with colouring and auto-indent, output, turtle drawing, error help;
+      Try it editors have Run only, task editors have Run, Submit, Save and Upload
+   5. Lesson player: one step at a time with a progress bar, Back and Continue; quizzes and fill-in-the-gaps
+   6. Course page and side menu: ticks for finished lessons, and "Continue the course" */
+(function () {
+  "use strict";
+
+  var H = window.PyHelp;
+  if (!H) { return; }
+
+  var SCRIPT_BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/[^\/]*$/, "") : "../js/";
+  }());
+
+  /* ---------- 1. Progress ---------- */
+
+  var STORE = "computelounge-pycourse-v1";
+  var progress = (function () {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
+    p = p && typeof p === "object" ? p : {};
+    p.done = p.done || {};       // lesson id -> true when the lesson was finished
+    p.reached = p.reached || {}; // lesson id -> number of steps completed
+    p.code = p.code || {};       // task id -> the code in its editor
+    return p;
+  }());
+  var saveTimer = null;
+  function writeProgress() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* private browsing: progress lasts until the page closes */ }
+  }
+  // Lesson progress is saved at once; typing in an editor is saved a moment after the last key (and when the page closes).
+  function saveProgress(soon) {
+    if (!soon) { writeProgress(); return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(writeProgress, 400);
+  }
+  window.addEventListener("pagehide", function () { if (saveTimer) { writeProgress(); } });
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  /* ---------- 2. Running Python ---------- */
+
+  var STOP = { stopped: true };
+  var skulptLoading = null;
+  var active = null;   // the program running now: { stop() }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("load")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadSkulpt() {
+    if (window.Sk && window.Sk.builtinFiles) { return Promise.resolve(); }
+    if (!skulptLoading) {
+      skulptLoading = loadScript(SCRIPT_BASE + "vendor/skulpt.min.js")
+        .then(function () { return loadScript(SCRIPT_BASE + "vendor/skulpt-stdlib.js"); })
+        .catch(function (e) { skulptLoading = null; throw e; });
+    }
+    return skulptLoading;
+  }
+
+  function usesTurtle(code) { return /^\s*(import\s+turtle|from\s+turtle\s+import)\b/m.test(code); }
+
+  /* The turtle recorder. It is imported on line 1 of a turtle program (on the same line, so error line numbers
+     do not change). It swaps turtle.Turtle for a wrapper that passes every command on to a real turtle and then
+     reports the turtle's position, heading, pen and colours to __course_log__. In a Submit run (__course_fast__),
+     the turtle draws at full speed. */
+  var RECORDER = [
+    "import turtle as _tm",
+    "_Real = getattr(_tm.Turtle, '_real', _tm.Turtle)",   // Skulpt keeps modules between runs: never wrap a wrapper
+    "_count = [0]",
+    "class Turtle:",
+    "    def __init__(self, *a, **k):",
+    "        _count[0] += 1",
+    "        object.__setattr__(self, '_n', _count[0])",
+    "        object.__setattr__(self, '_t', _Real(*a, **k))",
+    "        if __course_fast__():",
+    "            self._t.speed(0)",
+    "        self._note('new', [])",
+    "    def _note(self, name, a):",
+    "        t = self._t",
+    "        __course_log__(self._n, name, a, t.xcor(), t.ycor(), t.heading(), t.isdown(), str(t.pencolor()), str(t.fillcolor()))",
+    "    def __getattr__(self, name):",
+    "        attr = getattr(self._t, name)",
+    "        if not callable(attr):",
+    "            return attr",
+    "        if name in ('speed', 'tracer', 'delay') and __course_fast__():",
+    "            return lambda *a, **k: None",
+    "        pen = self",
+    "        def call(*a, **k):",
+    "            r = attr(*a, **k)",
+    "            pen._note(name, list(a))",
+    "            return r",
+    "        return call",
+    "Turtle._real = _Real",
+    "_tm.Turtle = Turtle",
+    ""
+  ].join("\n");
+
+  function readModule(name) {
+    var files = window.Sk.builtinFiles && window.Sk.builtinFiles.files;
+    if (!files || files[name] === undefined) { throw "File not found: '" + name + "'"; }
+    return files[name];
+  }
+
+  function resetTurtle() {
+    var old = window.Sk && window.Sk.TurtleGraphics;
+    if (old && typeof old.reset === "function") { try { old.reset(); } catch (e) { /* nothing to stop */ } }
+  }
+
+  function stopActive() { if (active) { active.stop(); } }
+
+  /* Runs one program. o = { code, fast, inputs (array or null), write(text), ask(prompt) -> Promise, turtle (element) }.
+     Resolves with { ok, stopped, loadFailed, error, output, log }. */
+  function runProgram(o) {
+    stopActive();
+    var me = { stopped: false, rejectInput: null };
+    me.stop = function () { me.stopped = true; if (me.rejectInput) { me.rejectInput(STOP); } };
+    active = me;
+    var output = "", log = [], inputs = (o.inputs || []).slice();
+    var turtle = usesTurtle(o.code);
+
+    return loadSkulpt().then(function () {
+      if (me.stopped) { throw STOP; }
+      var Sk = window.Sk;
+      resetTurtle();
+      o.turtle.textContent = "";
+      Sk.builtins.__course_log__ = new Sk.builtin.func(function () {
+        log.push(Array.prototype.map.call(arguments, function (v) { return Sk.ffi.remapToJs(v); }));
+        return Sk.builtin.none.none$;
+      });
+      Sk.builtins.__course_fast__ = new Sk.builtin.func(function () { return o.fast ? Sk.builtin.bool.true$ : Sk.builtin.bool.false$; });
+      Sk.builtinFiles.files["src/lib/_course_check.py"] = RECORDER;
+      Sk.configure({
+        output: function (text) { output += text; o.write(text); },
+        read: readModule,
+        inputfun: function (prompt) {
+          if (inputs.length) {   // a Submit run types the task's test answers for the learner
+            var answer = String(inputs.shift());
+            o.write((prompt == null ? "" : String(prompt)) + answer + "\n");
+            return answer;
+          }
+          return new Promise(function (resolve, reject) {
+            me.rejectInput = reject;
+            o.ask(prompt).then(function (v) { me.rejectInput = null; resolve(v); }, reject);
+          });
+        },
+        inputfunTakesPrompt: true,
+        __future__: Sk.python3,
+        execLimit: null,
+        yieldLimit: 100
+      });
+      Sk.TurtleGraphics = { target: o.turtle, width: 400, height: 400 };
+      var source = turtle ? "import _course_check; " + o.code : o.code;
+      return Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, source, true);
+      }, { "*": function () { if (me.stopped) { throw STOP; } } });
+    }).then(function () {
+      return { ok: true, output: output, log: log, turtle: turtle };
+    }, function (err) {
+      if (err === STOP || me.stopped) { return { stopped: true, output: output, log: log, turtle: turtle }; }
+      if (err && err.message === "load") { return { loadFailed: true, output: output, log: log, turtle: turtle }; }
+      return { ok: false, error: H.errorInfo(err), output: output, log: log, turtle: turtle };
+    }).then(function (result) {
+      if (active === me) { active = null; }
+      return result;
+    });
+  }
+
+  /* ---------- 3. Checking a drawing ---------- */
+
+  var NEAR = 3;   // pixels: points this close count as the same point, and sides this close count as the same length
+
+  function lengthOf(s) { return Math.hypot(s.x2 - s.x1, s.y2 - s.y1); }
+  function angleOf(s) { return Math.atan2(s.y2 - s.y1, s.x2 - s.x1) * 180 / Math.PI; }
+  function turnBetween(a, b) {   // the turn from line a to line b, from -180 to 180 degrees
+    var d = angleOf(b) - angleOf(a);
+    while (d > 180) { d -= 360; }
+    while (d <= -180) { d += 360; }
+    return d;
+  }
+  function same(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by) <= NEAR; }
+
+  // Log rows: [turtle number, command, arguments, x, y, heading, pen down, pen colour, fill colour]
+  function analyse(log) {
+    var lines = [], arcs = 0, total = 0, colours = {}, used = {}, last = {};
+    log.forEach(function (row) {
+      var n = row[0], name = row[1], args = row[2] || [], x = row[3], y = row[4], down = row[6], pen = String(row[7]).toLowerCase();
+      used[name] = (used[name] || 0) + 1;
+      var before = last[n];
+      if (before && name !== "new" && before.down) {
+        if (name === "circle") {
+          var r = Math.abs(Number(args[0]) || 0), extent = args.length > 1 ? Math.abs(Number(args[1]) || 0) : 360;
+          total += 2 * Math.PI * r * extent / 360;
+          arcs++;
+          colours[pen] = true;
+          lines.push(null);   // an arc breaks a run of straight lines
+        } else if (!same(before.x, before.y, x, y)) {
+          var line = { x1: before.x, y1: before.y, x2: x, y2: y };
+          total += lengthOf(line);
+          colours[pen] = true;
+          var prev = lines[lines.length - 1];
+          // Two moves in the same direction, one after the other, make one longer line (forward(50) twice = forward(100))
+          if (prev && same(prev.x2, prev.y2, line.x1, line.y1) && Math.abs(turnBetween(prev, line)) < 1) {
+            prev.x2 = line.x2; prev.y2 = line.y2;
+          } else {
+            lines.push(line);
+          }
+        } else if (name === "dot") {
+          colours[pen] = true;
+        }
+      }
+      if (before && !before.down && !same(before.x, before.y, x, y)) { lines.push(null); }   // a move with the pen up
+      if (name === "end_fill") { colours[String(row[8]).toLowerCase()] = true; }
+      last[n] = { x: x, y: y, down: down };
+    });
+    var straight = lines.filter(Boolean);
+    return { lines: lines, count: straight.length, arcs: arcs, total: total, colours: Object.keys(colours), used: used };
+  }
+
+  // Counts the closed shapes with this many sides: runs of joined lines that end where they started.
+  function countShapes(lines, check) {
+    var sides = check.sides, found = 0, i = 0;
+    while (i + sides <= lines.length) {
+      var win = lines.slice(i, i + sides);
+      if (win.indexOf(null) === -1 && isShape(win, check)) { found++; i += sides; } else { i++; }
+    }
+    return found;
+  }
+
+  function isShape(win, check) {
+    for (var k = 1; k < win.length; k++) {
+      if (!same(win[k - 1].x2, win[k - 1].y2, win[k].x1, win[k].y1)) { return false; }
+    }
+    var first = win[0], end = win[win.length - 1];
+    if (!same(end.x2, end.y2, first.x1, first.y1)) { return false; }
+    var lengths = win.map(lengthOf);
+    if (lengths.some(function (L) { return L < 5; })) { return false; }
+    if (check.equal) {
+      var lo = Math.min.apply(null, lengths), hi = Math.max.apply(null, lengths);
+      if (hi - lo > NEAR) { return false; }
+    }
+    if (check.lengths) {
+      var want = check.lengths.slice().sort(function (a, b) { return a - b; });
+      var got = lengths.slice().sort(function (a, b) { return a - b; });
+      for (var j = 0; j < want.length; j++) { if (Math.abs(want[j] - got[j]) > NEAR) { return false; } }
+    }
+    if (check.right) {
+      for (var t = 0; t < win.length; t++) {
+        var turn = Math.abs(turnBetween(win[t], win[(t + 1) % win.length]));
+        if (Math.abs(turn - 90) > 3) { return false; }
+      }
+    }
+    return true;
+  }
+
+  /* Runs every check of a task. Returns [{ ok, message }] in the same order as the checks. */
+  function runChecks(checks, result, code) {
+    var drawing = analyse(result.log);
+    var outLines = result.output.split("\n").filter(function (l) { return l.trim() !== ""; });
+    return checks.map(function (c) {
+      var ok = false, message = c.fail, count;
+      switch (c.type) {
+        case "output_lines": ok = outLines.length >= c.min; break;
+        case "output_has":
+          ok = c.ignore_case ? result.output.toLowerCase().indexOf(c.text.toLowerCase()) !== -1 : result.output.indexOf(c.text) !== -1;
+          break;
+        case "code_has":
+          count = (code.match(new RegExp(c.pattern, "gm")) || []).length;
+          ok = count >= (c.min || 1);
+          break;
+        case "code_lacks": ok = !new RegExp(c.pattern, "m").test(code); break;
+        case "length":
+          ok = Math.abs(drawing.total - c.value) <= (c.tol || NEAR);
+          message = c.fail.replace("{got}", Math.round(drawing.total) + " pixels");
+          break;
+        case "shape": ok = countShapes(drawing.lines, c) >= (c.min || 1); break;
+        case "colours": ok = drawing.colours.length >= c.min; break;
+        case "used": ok = (drawing.used[c.name] || 0) >= (c.min || 1); break;
+        case "segments": ok = drawing.count >= c.min; break;
+      }
+      return { ok: ok, message: message };
+    });
+  }
+
+  /* ---------- 4. The editor ---------- */
+
+  var editorCount = 0;
+  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+  function download(name, text) {
+    var url = URL.createObjectURL(new Blob([text], { type: "text/x-python" }));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  /* opts: { code, taskId, task: { checks, inputs, starter }, fileName, onPass } — without task it is a Try it editor (Run only). */
+  function Editor(mount, opts) {
+    var self = this, n = ++editorCount, isTask = !!opts.task;
+    var root = el("div", "ce py pc-editor" + (isTask ? " pc-editor--task" : ""));
+
+    // Buttons
+    var bar = el("div", "pc-toolbar");
+    var runBtn = el("button", "quiz-button py-run", "▶ Run");
+    runBtn.type = "button";
+    var stopBtn = el("button", "quiz-button pdf-secondary", "■ Stop");
+    stopBtn.type = "button";
+    stopBtn.hidden = true;
+    bar.appendChild(runBtn);
+    bar.appendChild(stopBtn);
+    var submitBtn, saveBtn, fileInput;
+    if (isTask) {
+      submitBtn = el("button", "quiz-button pc-submit", "✓ Submit");
+      submitBtn.type = "button";
+      saveBtn = el("button", "quiz-button pdf-secondary", "Save");
+      saveBtn.type = "button";
+      saveBtn.title = "Save your program as a .py file on this device";
+      fileInput = el("input", "visually-hidden py-fileinput");
+      fileInput.type = "file";
+      fileInput.id = "pc-file-" + n;
+      fileInput.accept = ".py,.txt,text/x-python,text/plain";
+      var upLabel = el("label", "quiz-button pdf-secondary py-open", "Upload");
+      upLabel.htmlFor = fileInput.id;
+      upLabel.title = "Open a .py file from this device";
+      bar.appendChild(submitBtn);
+      bar.appendChild(saveBtn);
+      bar.appendChild(fileInput);
+      bar.appendChild(upLabel);
+    }
+    root.appendChild(bar);
+    var status = el("p", "pc-status");
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    root.appendChild(status);
+
+    // Code box: a transparent textarea over a coloured <pre>, with line numbers (same idea as the Python Editor tool)
+    var panel = el("div", "ce-panel py-panel pc-panel");
+    var gutter = el("pre", "ce-gutter");
+    gutter.setAttribute("aria-hidden", "true");
+    var wrap = el("div", "ce-codewrap");
+    var pre = el("pre", "ce-highlight");
+    pre.setAttribute("aria-hidden", "true");
+    var area = el("textarea", "ce-area");
+    area.setAttribute("aria-label", isTask ? "Your Python code" : "Example Python code");
+    ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
+    area.setAttribute("wrap", "off");
+    wrap.appendChild(pre);
+    wrap.appendChild(area);
+    panel.appendChild(gutter);
+    panel.appendChild(wrap);
+    root.appendChild(panel);
+    var keynote = el("p", "ce-keynote pc-keynote", "Tab adds four spaces. To move to the next button instead, press Esc, then Tab.");
+    if (!COARSE) { root.appendChild(keynote); }
+    // Task editors: "Reset code" under the code box puts the starter code back; "Undo" brings the learner's code back.
+    var resetRow = null, resetBtn = null, undoBtn = null, beforeReset = null;
+    if (isTask) {
+      resetRow = el("p", "pc-reset-row");
+      resetBtn = el("button", "py-linkbtn", "Reset code");
+      resetBtn.type = "button";
+      undoBtn = el("button", "py-linkbtn", "Undo reset");
+      undoBtn.type = "button";
+      undoBtn.hidden = true;
+      resetRow.appendChild(resetBtn);
+      resetRow.appendChild(undoBtn);
+      root.appendChild(resetRow);
+    }
+
+    // Output, error help and drawing
+    var outWrap = el("div", "pc-outputs");
+    var outCol = el("div", "pc-outcol");
+    var outLabel = el("h3", "pc-label", "Output");
+    outLabel.id = "pc-out-" + n;
+    var consoleBox = el("div", "py-console pc-console");
+    consoleBox.setAttribute("role", "log");
+    consoleBox.setAttribute("aria-labelledby", outLabel.id);
+    consoleBox.tabIndex = 0;
+    outCol.appendChild(outLabel);
+    outCol.appendChild(consoleBox);
+    var help = el("div", "py-help pc-help");
+    help.hidden = true;
+    help.appendChild(el("h3", "py-help-title", "What does this error mean?"));
+    var helpText = el("div");
+    help.appendChild(helpText);
+    var gotoBtn = el("button", "quiz-button pdf-secondary py-goto");
+    gotoBtn.type = "button";
+    gotoBtn.hidden = true;
+    help.appendChild(gotoBtn);
+    outCol.appendChild(help);
+    outWrap.appendChild(outCol);
+    var turtleBox = el("div", "py-turtlebox pc-turtlebox");
+    turtleBox.hidden = true;
+    var tLabel = el("h3", "pc-label", "Turtle drawing");
+    var turtleEl = el("div", "py-turtle");
+    turtleEl.id = "pc-turtle-" + n;
+    turtleEl.setAttribute("role", "img");
+    turtleEl.setAttribute("aria-label", "The drawing made by the turtle program");
+    turtleBox.appendChild(tLabel);
+    turtleBox.appendChild(turtleEl);
+    outWrap.appendChild(turtleBox);
+    root.appendChild(outWrap);
+
+    var result = null;
+    if (isTask) {
+      result = el("div", "pc-result");
+      result.hidden = true;
+      result.tabIndex = -1;
+      root.appendChild(result);
+    }
+    mount.appendChild(root);
+
+    var errorLine = 0, running = false;
+
+    function paint() {
+      pre.innerHTML = H.colour(area.value) + "\n";
+      var count = area.value.split("\n").length, nums = [];
+      for (var i = 1; i <= count; i++) { nums.push(i === errorLine ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); }
+      gutter.innerHTML = nums.join("\n");
+      // The box grows with the code, from 6 to 18 lines tall, so short examples do not leave a big empty box.
+      var shown = Math.max(6, Math.min(18, count + 1));
+      root.style.setProperty("--pc-lines", shown);
+      sync();
+    }
+    function sync() {
+      pre.scrollTop = area.scrollTop;
+      pre.scrollLeft = area.scrollLeft;
+      gutter.scrollTop = area.scrollTop;
+    }
+    function typeText(text) {
+      var done = false;
+      try { done = document.execCommand("insertText", false, text); } catch (e) { done = false; }
+      if (!done) {
+        area.setRangeText(text, area.selectionStart, area.selectionEnd, "end");
+        area.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    }
+    var escapeArmed = false;
+    area.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
+      if (e.key === "Escape") { escapeArmed = true; return; }
+      if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        if (escapeArmed) { escapeArmed = false; return; }
+        e.preventDefault();
+        if (e.shiftKey) {
+          var start = area.value.lastIndexOf("\n", area.selectionStart - 1) + 1;
+          var spaces = /^ {0,4}/.exec(area.value.slice(start))[0].length;
+          if (spaces) {
+            var keep = area.selectionStart;
+            area.setSelectionRange(start, start + spaces);
+            typeText("");
+            area.setSelectionRange(Math.max(start, keep - spaces), Math.max(start, keep - spaces));
+          }
+        } else { typeText("    "); }
+        return;
+      }
+      if (e.key === "Enter" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && !e.isComposing) {
+        var lineStart = area.value.lastIndexOf("\n", area.selectionStart - 1) + 1;
+        var before = area.value.slice(lineStart, area.selectionStart);
+        var indent = /^[ \t]*/.exec(before)[0];
+        if (/:\s*(#.*)?$/.test(before)) { indent += "    "; }
+        e.preventDefault();
+        typeText("\n" + indent);
+        return;
+      }
+      escapeArmed = false;
+    });
+    area.addEventListener("blur", function () { escapeArmed = false; });
+    area.addEventListener("scroll", sync);
+    area.addEventListener("input", function () {
+      errorLine = 0;
+      paint();
+      if (isTask) { progress.code[opts.taskId] = area.value; saveProgress(true); }
+    });
+
+    function setCode(code) {
+      area.value = code;
+      errorLine = 0;
+      area.scrollTop = 0;
+      paint();
+      if (isTask) { progress.code[opts.taskId] = code; saveProgress(); }
+    }
+
+    function goToLine(line) {
+      var lines = area.value.split("\n");
+      line = Math.max(1, Math.min(line, lines.length));
+      var start = 0;
+      for (var i = 0; i < line - 1; i++) { start += lines[i].length + 1; }
+      area.focus();
+      area.setSelectionRange(start, start + lines[line - 1].length);
+      var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
+      area.scrollTop = Math.max(0, (line - 3) * lh);
+      sync();
+    }
+    gotoBtn.addEventListener("click", function () { goToLine(Number(gotoBtn.getAttribute("data-line")) || 1); });
+
+    // Output box
+    var pending = "", queued = false;
+    function flush() {
+      queued = false;
+      if (!pending) { return; }
+      var inBox = consoleBox.querySelector(".py-inwrap");
+      consoleBox.insertBefore(document.createTextNode(pending), inBox);
+      pending = "";
+      if (consoleBox.textContent.length > 100000) { consoleBox.textContent = consoleBox.textContent.slice(-50000); }
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+    function write(text) {
+      outCol.hidden = false;
+      pending += text;
+      if (!queued) { queued = true; requestAnimationFrame(flush); }
+    }
+    function writeLine(text, cls) {
+      flush();
+      var line = el("span", cls, text);
+      consoleBox.appendChild(line);
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+    function ask(prompt) {
+      write(prompt == null ? "" : String(prompt));
+      flush();
+      return new Promise(function (resolve) {
+        outCol.hidden = false;
+        var label = el("label", "py-inwrap");
+        label.appendChild(el("span", "visually-hidden", "Type your answer, then press Enter"));
+        var box = el("input", "py-in");
+        box.type = "text";
+        box.setAttribute("autocomplete", "off");
+        box.setAttribute("autocapitalize", "off");
+        box.setAttribute("spellcheck", "false");
+        label.appendChild(box);
+        consoleBox.appendChild(label);
+        say("Type your answer in the output box, then press Enter.");
+        box.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" || e.isComposing) { return; }
+          e.preventDefault();
+          var value = box.value;
+          label.remove();
+          write(value + "\n");
+          flush();
+          say("Running…");
+          resolve(value);
+        });
+        box.focus({ preventScroll: true });
+        label.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function say(text, bad) {
+      status.textContent = text;
+      status.classList.toggle("ce-bad", !!bad);
+    }
+
+    function setRunning(on) {
+      running = on;
+      runBtn.hidden = on;
+      stopBtn.hidden = !on;
+      if (submitBtn) { submitBtn.disabled = on; }
+      if (on && document.activeElement === runBtn) { stopBtn.focus(); }
+      if (!on && document.activeElement === stopBtn) { runBtn.focus(); }
+    }
+
+    function showError(info) {
+      outCol.hidden = false;
+      flush();
+      if (consoleBox.textContent && !/\n$/.test(consoleBox.textContent)) { write("\n"); flush(); }
+      writeLine((info.line ? "Error on line " + info.line + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
+      var explained = H.explain(info, area.value);
+      helpText.innerHTML = explained.html;
+      var target = explained.line || info.line;
+      gotoBtn.hidden = !target;
+      gotoBtn.textContent = target ? "Show me line " + target : "";
+      gotoBtn.setAttribute("data-line", target || "");
+      help.hidden = false;
+      errorLine = target || 0;
+      paint();
+    }
+
+    function start(fast, inputs) {
+      flush();
+      pending = "";
+      consoleBox.textContent = "";
+      help.hidden = true;
+      errorLine = 0;
+      paint();
+      var turtle = usesTurtle(area.value);
+      turtleBox.hidden = !turtle;
+      outCol.hidden = turtle;   // a drawing program that prints nothing shows only its drawing
+      root.classList.toggle("py--turtle", turtle);
+      setRunning(true);
+      say(fast ? "Checking your program…" : "Loading Python…");
+      var p = runProgram({ code: area.value, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl });
+      if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
+      return p.then(function (res) {
+        flush();
+        setRunning(false);
+        if (res.loadFailed) { say("Python could not be loaded. Check your internet connection and try again.", true); }
+        else if (res.stopped) { say("Program stopped."); }
+        else if (!res.ok) { say("Your program stopped because of an error" + (res.error.line ? " on line " + res.error.line : "") + ".", true); showError(res.error); }
+        else { say(turtle ? "Program finished. Your drawing is under the output." : "Program finished."); }
+        return res;
+      });
+    }
+
+    function run() { if (!running) { start(false, null); } }
+    runBtn.addEventListener("click", run);
+    stopBtn.addEventListener("click", function () { stopActive(); });
+
+    if (isTask) {
+      var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
+      submitBtn.addEventListener("click", function () {
+        if (running) { return; }
+        checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
+        result.hidden = true;
+        start(true, opts.task.inputs).then(function (res) {
+          if (res.stopped || res.loadFailed) { return; }
+          result.hidden = false;
+          result.className = "pc-result";
+          if (!res.ok) {
+            result.classList.add("is-fail");
+            result.innerHTML = "<p><strong>Not checked yet.</strong> Your program has an error, so it could not be checked. Read the yellow box to fix it, then click Submit again.</p>";
+            return;
+          }
+          var marks = runChecks(opts.task.checks, res, area.value);
+          var passed = marks.every(function (m) { return m.ok; });
+          marks.forEach(function (m, k) {
+            var li = checkItems[k];
+            if (!li) { return; }
+            li.classList.add(m.ok ? "is-pass" : "is-fail");
+            if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); }
+          });
+          result.classList.add(passed ? "is-pass" : "is-fail");
+          result.innerHTML = passed ? "<p><strong>Great work!</strong> Your program passed every check.</p>"
+            : "<p><strong>Not yet.</strong> Read the red notes in the list above, change your code, then click Submit again.</p>";
+          say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
+          if (passed && opts.onPass) { opts.onPass(); }
+        });
+      });
+      resetBtn.addEventListener("click", function () {
+        if (running) { stopActive(); }
+        beforeReset = area.value;
+        setCode(opts.task.starter);
+        undoBtn.hidden = false;
+        say("The starter code is back. Click Undo reset to get your own code back.");
+      });
+      undoBtn.addEventListener("click", function () {
+        if (beforeReset === null) { return; }
+        setCode(beforeReset);
+        beforeReset = null;
+        undoBtn.hidden = true;
+        say("Your code is back.");
+        area.focus();
+      });
+      area.addEventListener("input", function () { if (!undoBtn.hidden) { undoBtn.hidden = true; beforeReset = null; } });
+      saveBtn.addEventListener("click", function () {
+        download(opts.fileName, area.value);
+        say("Saved as " + opts.fileName + " in your downloads.");
+      });
+      fileInput.addEventListener("change", function () {
+        var file = fileInput.files && fileInput.files[0];
+        fileInput.value = "";
+        if (!file) { return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a .py file smaller than 500 KB.", true); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          setCode(String(reader.result).replace(/\r\n?/g, "\n"));
+          say("Opened “" + file.name + "”.");
+        };
+        reader.onerror = function () { say("“" + file.name + "” could not be read.", true); };
+        reader.readAsText(file);
+      });
+    }
+
+    this.focus = function () { area.focus(); };
+    setCode(opts.code);
+    if (isTask && opts.task.starter !== opts.code) { say("Your saved code is back from last time."); }
+  }
+
+  /* ---------- 5. Lesson player ---------- */
+
+  function initLesson(lesson) {
+    var id = lesson.getAttribute("data-pc-lesson");
+    var stepsBox = lesson.querySelector("[data-pc-steps]");
+    var steps = Array.prototype.slice.call(lesson.querySelectorAll("[data-pc-step]"));
+    var donePanel = lesson.querySelector("[data-pc-done]");
+    var passed = steps.map(function (s, i) { return i < (progress.reached[id] || 0) || s.getAttribute("data-pc-step") === "learn"; });
+    var current = 0;
+
+    lesson.classList.add("pc-js");
+    var top = el("div", "pc-progress");
+    var barOuter = el("div", "pc-bar");
+    barOuter.setAttribute("role", "progressbar");
+    barOuter.setAttribute("aria-label", "Lesson progress");
+    barOuter.setAttribute("aria-valuemin", "0");
+    barOuter.setAttribute("aria-valuemax", String(steps.length));
+    var barFill = el("span", "pc-bar-fill");
+    barOuter.appendChild(barFill);
+    var count = el("p", "pc-count");
+    top.appendChild(barOuter);
+    top.appendChild(count);
+    stepsBox.parentNode.insertBefore(top, stepsBox);
+
+    var nav = el("div", "pc-nav");
+    var backBtn = el("button", "quiz-button pdf-secondary", "← Back");
+    backBtn.type = "button";
+    var nextBtn = el("button", "quiz-button pc-continue", "Continue →");
+    nextBtn.type = "button";
+    var navNote = el("p", "pc-nav-note");
+    navNote.setAttribute("aria-live", "polite");
+    nav.appendChild(backBtn);
+    nav.appendChild(nextBtn);
+    nav.appendChild(navNote);
+    stepsBox.parentNode.insertBefore(nav, stepsBox.nextSibling);
+
+    function lockNote(i) {
+      var kind = steps[i].getAttribute("data-pc-step");
+      return kind === "quiz" ? "Answer the question to continue." : kind === "fill" ? "Fill in every gap correctly to continue."
+        : kind === "code" ? "Submit a program that passes every check to continue." : "";
+    }
+
+    function show(i, focus) {
+      stopActive();
+      current = i;
+      steps.forEach(function (s, k) { s.classList.toggle("is-current", k === i); });
+      donePanel.hidden = true;
+      top.hidden = false;
+      nav.hidden = false;
+      var reached = Math.max(progress.reached[id] || 0, i);
+      barFill.style.width = (100 * i / steps.length) + "%";
+      barOuter.setAttribute("aria-valuenow", String(i));
+      count.textContent = "Step " + (i + 1) + " of " + steps.length;
+      backBtn.disabled = i === 0;
+      nextBtn.textContent = i === steps.length - 1 ? "Finish lesson ✓" : "Continue →";
+      update();
+      if (focus) {
+        var title = steps[i].querySelector(".pc-step-title");
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+        var y = top.getBoundingClientRect().top;
+        if (y < 0 || y > window.innerHeight * 0.4) { top.scrollIntoView({ block: "start", behavior: "smooth" }); }
+      }
+      return reached;
+    }
+
+    function update() {
+      nextBtn.disabled = !passed[current];
+      navNote.textContent = passed[current] ? "" : lockNote(current);
+    }
+
+    function complete(i) {
+      passed[i] = true;
+      if ((progress.reached[id] || 0) < i + 1) { progress.reached[id] = i + 1; saveProgress(); }
+      if (i === current) { update(); }
+    }
+
+    backBtn.addEventListener("click", function () { if (current > 0) { show(current - 1, true); } });
+    nextBtn.addEventListener("click", function () {
+      if (!passed[current]) { return; }
+      complete(current);
+      if (current < steps.length - 1) { show(current + 1, true); return; }
+      finish();
+    });
+
+    function finish() {
+      stopActive();
+      progress.done[id] = true;
+      progress.reached[id] = steps.length;
+      saveProgress();
+      steps.forEach(function (s) { s.classList.remove("is-current"); });
+      barFill.style.width = "100%";
+      nav.hidden = true;
+      top.hidden = true;
+      donePanel.hidden = false;
+      donePanel.focus({ preventScroll: true });
+      donePanel.scrollIntoView({ block: "start", behavior: "smooth" });
+      markLinks();
+    }
+    lesson.querySelector("[data-pc-restart]").addEventListener("click", function () { show(0, true); });
+
+    steps.forEach(function (step, i) {
+      var kind = step.getAttribute("data-pc-step");
+      if (kind === "quiz") { initQuiz(step, function () { complete(i); }); }
+      if (kind === "fill") { initFill(step, function () { complete(i); }); }
+      if (kind === "code") { initTask(step, id, function () { complete(i); }); }
+      step.querySelectorAll("[data-pc-try]").forEach(initTry);
+    });
+
+    var resume = Math.min(progress.reached[id] || 0, steps.length - 1);
+    show(progress.done[id] ? 0 : resume, false);
+  }
+
+  function initTry(box) {
+    var code = box.querySelector("code").textContent;
+    var bar = el("p", "pc-try-bar");
+    var btn = el("button", "quiz-button pc-try", "Try it");
+    btn.type = "button";
+    bar.appendChild(btn);
+    box.appendChild(bar);
+    btn.addEventListener("click", function () {
+      bar.remove();
+      box.querySelector("pre").hidden = true;
+      new Editor(box, { code: code }).focus();
+    });
+  }
+
+  function initQuiz(step, onPass) {
+    var field = step.querySelector("[data-pc-quiz]");
+    var answer = Number(field.getAttribute("data-answer"));
+    var feedback = step.querySelector("[data-pc-feedback]");
+    var verdict = feedback.querySelector("[data-pc-verdict]");
+    var explain = verdict.nextElementSibling;
+    var row = el("p", "quiz-buttons");
+    var check = el("button", "quiz-button", "Check");
+    check.type = "button";
+    check.disabled = true;
+    row.appendChild(check);
+    field.parentNode.insertBefore(row, feedback);
+    var tries = 0;
+    var inputs = field.querySelectorAll("input");
+    inputs.forEach(function (input) {
+      input.addEventListener("change", function () {
+        check.disabled = false;
+        field.querySelectorAll(".quiz-option").forEach(function (l) { l.classList.remove("is-picked-wrong"); });
+        if (!step.classList.contains("is-right")) { feedback.hidden = true; }
+      });
+    });
+    check.addEventListener("click", function () {
+      var picked = field.querySelector("input:checked");
+      if (!picked) { return; }
+      var right = Number(picked.value) === answer;
+      tries++;
+      feedback.hidden = false;
+      feedback.className = "pc-feedback " + (right ? "is-right" : "is-wrong");
+      if (right) {
+        step.classList.add("is-right");
+        picked.closest(".quiz-option").classList.add("is-answer");
+        inputs.forEach(function (inp) { inp.disabled = true; });
+        check.hidden = true;
+        verdict.innerHTML = "<strong>Correct!</strong>";
+        explain.hidden = false;
+        onPass();
+      } else {
+        picked.closest(".quiz-option").classList.add("is-picked-wrong");
+        verdict.innerHTML = "<strong>Not quite.</strong> Try again." + (tries >= 2 ? " Here is a clue:" : "");
+        explain.hidden = tries < 2;
+        check.disabled = true;
+      }
+    });
+  }
+
+  function initFill(step, onPass) {
+    var box = step.querySelector("[data-pc-fill]");
+    var answers = JSON.parse(box.getAttribute("data-answers"));
+    var feedback = step.querySelector("[data-pc-feedback]");
+    var verdict = feedback.querySelector("[data-pc-verdict]");
+    var explain = verdict.nextElementSibling;
+    var tiles = Array.prototype.slice.call(box.querySelectorAll("[data-pc-tile]"));
+    var gaps = Array.prototype.slice.call(box.querySelectorAll("[data-pc-gap]")).map(function (span, k) {
+      var b = el("button", "pc-gap");
+      b.type = "button";
+      b.setAttribute("data-pc-gap", k);
+      b.style.minWidth = (Math.max(3, answers[k].length) + 1) + "ch";
+      span.replaceWith(b);
+      return { button: b, tile: null };
+    });
+    var row = el("p", "quiz-buttons");
+    var check = el("button", "quiz-button", "Check");
+    check.type = "button";
+    row.appendChild(check);
+    box.parentNode.insertBefore(row, feedback);
+    var done = false;
+
+    function label() {
+      gaps.forEach(function (g, k) {
+        g.button.textContent = g.tile ? g.tile.textContent : " ";
+        g.button.setAttribute("aria-label", "Gap " + (k + 1) + ": " + (g.tile ? g.tile.textContent + ". Click to take it out" : "empty"));
+        g.button.classList.toggle("is-filled", !!g.tile);
+      });
+      check.disabled = gaps.some(function (g) { return !g.tile; }) || done;
+    }
+    tiles.forEach(function (tile) {
+      tile.addEventListener("click", function () {
+        if (done || tile.disabled) { return; }
+        var gap = gaps.filter(function (g) { return !g.tile; })[0];
+        if (!gap) { return; }
+        gap.tile = tile;
+        gap.button.classList.remove("is-wrong");
+        tile.disabled = true;
+        feedback.hidden = true;
+        label();
+      });
+    });
+    gaps.forEach(function (g) {
+      g.button.addEventListener("click", function () {
+        if (done || !g.tile) { return; }
+        g.tile.disabled = false;
+        g.tile = null;
+        g.button.classList.remove("is-wrong");
+        feedback.hidden = true;
+        label();
+      });
+    });
+    check.addEventListener("click", function () {
+      var wrong = 0;
+      gaps.forEach(function (g, k) {
+        var ok = g.tile && g.tile.textContent === answers[k];
+        g.button.classList.toggle("is-wrong", !ok);
+        g.button.classList.toggle("is-right", !!ok);
+        if (!ok) { wrong++; }
+      });
+      feedback.hidden = false;
+      feedback.className = "pc-feedback " + (wrong ? "is-wrong" : "is-right");
+      if (!wrong) {
+        done = true;
+        tiles.forEach(function (t) { t.disabled = true; });
+        check.hidden = true;
+        verdict.innerHTML = "<strong>Correct!</strong>";
+        explain.hidden = false;
+        onPass();
+      } else {
+        verdict.innerHTML = "<strong>Not quite.</strong> " + (wrong === 1 ? "One gap is" : wrong + " gaps are") +
+          " wrong (shown in red). Click a red word to take it out, then try another word.";
+        explain.hidden = true;
+      }
+      label();
+    });
+    label();
+  }
+
+  function initTask(step, lessonId, onPass) {
+    var box = step.querySelector("[data-pc-task]");
+    var taskId = box.getAttribute("data-pc-task");
+    var task = JSON.parse(box.getAttribute("data-task"));
+    var saved = progress.code[taskId];
+    var title = step.querySelector(".pc-step-title").textContent.replace(/^(Your turn|Project):\s*/i, "");
+    var fileName = (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + ".py";
+    new Editor(box.querySelector("[data-pc-editor]"), {
+      code: typeof saved === "string" ? saved : task.starter, task: task, taskId: taskId, fileName: fileName, onPass: onPass
+    });
+  }
+
+  /* ---------- 6. Course page and side menu ---------- */
+
+  function markLinks() {
+    document.querySelectorAll("[data-pc-link]").forEach(function (a) {
+      var done = !!progress.done[a.getAttribute("data-pc-link")];
+      a.classList.toggle("is-done", done);
+      var tick = a.querySelector(".pc-tick");
+      if (done && !tick) {
+        tick = el("span", "pc-tick");
+        tick.innerHTML = "<span aria-hidden=\"true\">✓</span><span class=\"visually-hidden\"> (finished)</span>";
+        a.appendChild(tick);
+      }
+    });
+    document.querySelectorAll("[data-pc-section]").forEach(function (sec) {
+      var ids = (sec.getAttribute("data-pc-ids") || "").split(",").filter(Boolean);
+      var text = sec.querySelector("[data-pc-section-progress]");
+      if (!ids.length || !text) { return; }
+      var done = ids.filter(function (i) { return progress.done[i]; }).length;
+      text.textContent = done === ids.length ? "Section finished ✓" : done + " of " + ids.length + " lessons finished";
+      text.classList.toggle("is-complete", done === ids.length);
+    });
+    var startBtn = document.querySelector("[data-pc-start]");
+    if (startBtn) {
+      var all = Array.prototype.map.call(document.querySelectorAll(".pc-lesson-list [data-pc-link]"), function (a) { return a; });
+      var any = all.some(function (a) { return progress.done[a.getAttribute("data-pc-link")] || progress.reached[a.getAttribute("data-pc-link")]; });
+      var next = all.filter(function (a) { return !progress.done[a.getAttribute("data-pc-link")]; })[0];
+      if (any && next) {
+        startBtn.href = next.getAttribute("href");
+        startBtn.textContent = "Continue the course: " + next.querySelector(".pc-lesson-name").textContent;
+      }
+    }
+  }
+
+  document.querySelectorAll(".pc-code code").forEach(function (c) {
+    if (!c.closest(".pc-fillcode")) { c.innerHTML = H.colour(c.textContent); }
+  });
+  var lessonEl = document.querySelector("[data-pc-lesson]");
+  if (lessonEl) { initLesson(lessonEl); }
+  markLinks();
+}());

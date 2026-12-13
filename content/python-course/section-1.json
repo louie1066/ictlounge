@@ -1,0 +1,269 @@
+{
+  "lessons": [
+    {
+      "id": "your-first-program",
+      "title": "Your First Program",
+      "summary": "Write your first Python program. Learn how print() shows a message, how lines run in order, and how comments leave notes in your code.",
+      "steps": [
+        {"type": "learn", "title": "What is a program?",
+         "html": "<p>A <strong>program</strong> is a list of instructions that a computer follows.</p><p>The computer carries out the instructions one at a time, from the top line to the bottom line. Running instructions in order like this is called <strong>sequence</strong>.</p><p>In this course you will write programs in <strong>Python</strong>. Python is a programming language: a way of writing instructions that a computer can understand. Beginners use it, and so do big organisations such as Google and NASA.</p>"},
+
+        {"type": "learn", "title": "Showing a message with print()",
+         "html": "<p>The <code>print()</code> command shows a message on the screen. Put the message inside the brackets, between quote marks.</p>",
+         "code": ["print(\"Hello, world!\")"],
+         "after": "<p>Text inside quote marks is called a <strong>string</strong>. Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>"},
+
+        {"type": "quiz", "ask": "What will this program show on the screen?",
+         "code": ["print(\"Good morning\")"],
+         "options": ["Good morning", "print(\"Good morning\")", "\"Good morning\"", "Nothing, because the program has no name"],
+         "answer": 0,
+         "explain": "print() shows the text that is inside the quote marks. The word print, the brackets and the quote marks are not shown."},
+
+        {"type": "learn", "title": "One line after another",
+         "html": "<p>Each <code>print()</code> shows its message on a new line. The lines run in order, from top to bottom.</p>",
+         "code": ["print(\"3\")", "print(\"2\")", "print(\"1\")", "print(\"Lift off!\")"],
+         "after": "<p>Try changing the order of the lines, then run the program again. The messages come out in the new order.</p>"},
+
+        {"type": "quiz", "ask": "What is shown on the first line of the output?",
+         "code": ["print(\"Apple\")", "print(\"Banana\")"],
+         "options": ["Banana", "Apple", "Apple Banana", "Nothing"],
+         "answer": 1,
+         "explain": "Python runs the lines in order, from top to bottom. The first line prints Apple, so Apple comes first."},
+
+        {"type": "learn", "title": "Comments",
+         "html": "<p>A line that starts with <code>#</code> is a <strong>comment</strong>. Python ignores comments. They are notes for the people who read the code.</p><p>Good programmers use comments to explain what each part of a program does. This makes the program easier to understand and to fix later.</p>",
+         "code": ["# This program says hello", "print(\"Hello!\")  # a comment can go at the end of a line too"]},
+
+        {"type": "quiz", "ask": "What does Python do with a comment?",
+         "options": ["It prints the comment on the screen", "It stops the program", "It ignores the comment", "It runs the comment twice"],
+         "answer": 2,
+         "explain": "Python skips every comment. Comments are only there to help people understand the code."},
+
+        {"type": "fill", "ask": "Complete the program. The first line is a comment, and the second line shows a message.",
+         "code": ["[[#]] My first program", "[[print]](\"I am learning Python\")"],
+         "extra": ["//", "show", "input"],
+         "explain": "A comment starts with #. The print() command shows a message on the screen."},
+
+        {"type": "code", "title": "Your turn: about me",
+         "html": "<p>Write a program that prints <strong>three lines</strong>: your first name, your favourite food and your favourite animal.</p><p>Add a comment on the first line that says what the program does.</p>",
+         "starter": ["# This program ...", "print(\"My name is ...\")"],
+         "hint": "Use print() three times, one for each line. Every message needs a quote mark at the start and at the end.",
+         "checks": [
+           {"type": "output_lines", "min": 3, "label": "Prints at least 3 lines", "fail": "Your program should print at least 3 lines. Use one print() for each line."},
+           {"type": "code_has", "pattern": "^\\s*#", "min": 1, "label": "Has a comment", "fail": "Add a comment. A comment is a line that starts with #."}
+         ]}
+      ]
+    },
+
+    {
+      "id": "meet-the-turtle",
+      "title": "Meet the Turtle",
+      "summary": "Start drawing with the Python turtle. Load the turtle tools, make a turtle, and move it forward and backward to draw lines.",
+      "steps": [
+        {"type": "learn", "title": "Drawing with a turtle",
+         "html": "<p>Python has a drawing tool called <strong>turtle</strong>. A turtle is a small arrow that moves around a drawing area. As it moves, it draws a line behind it, like a pen on paper.</p><p>Every turtle program in this course starts with the same two lines:</p>",
+         "code": ["import turtle", "t = turtle.Turtle()"],
+         "after": "<ul><li><code>import turtle</code> loads the turtle tools into your program.</li><li><code>t = turtle.Turtle()</code> makes a new turtle and calls it <code>t</code>.</li></ul>"},
+
+        {"type": "learn", "title": "Moving forward",
+         "html": "<p><code>t.forward(100)</code> moves the turtle 100 steps forward. Each step is one <strong>pixel</strong>, a tiny dot on the screen.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)"],
+         "after": "<p>The dot between <code>t</code> and <code>forward</code> means \"turtle t, do this\". The number in the brackets says how far to go.</p>"},
+
+        {"type": "learn", "title": "Where does the turtle start?",
+         "html": "<p>The drawing area is 400 pixels wide and 400 pixels tall. The turtle starts in the middle, facing right.</p>",
+         "image": {"src": "python-course/drawing-area.svg", "alt": "A square drawing area 400 pixels wide and 400 pixels tall. The turtle starts in the middle and faces right.", "width": 640, "height": 480},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(150)", "t.backward(50)"],
+         "after": "<p><code>t.backward(50)</code> moves the turtle 50 pixels back, without turning round. The turtle still faces right.</p>"},
+
+        {"type": "quiz", "ask": "The turtle starts in the middle, facing right. What does t.forward(150) do?",
+         "options": ["It turns the turtle 150 degrees", "It moves the turtle 150 pixels to the right and draws a line", "It moves the turtle 150 pixels up", "It makes 150 new turtles"],
+         "answer": 1,
+         "explain": "forward() moves the turtle the way it is facing. It starts facing right, so it moves 150 pixels to the right and draws a line as it goes."},
+
+        {"type": "quiz", "ask": "What does the line import turtle do?",
+         "options": ["It draws a picture of a turtle", "It moves the turtle forward", "It loads the turtle drawing tools", "It prints the word turtle"],
+         "answer": 2,
+         "explain": "import turtle loads the turtle tools, so the rest of the program can use them. Without it, Python does not know what a turtle is."},
+
+        {"type": "fill", "ask": "Complete the program. It loads the turtle tools, moves forward 100 pixels, then moves back to the start.",
+         "code": ["import [[turtle]]", "t = turtle.Turtle()", "t.[[forward]](100)", "t.[[backward]](100)"],
+         "extra": ["print", "left"],
+         "explain": "import turtle loads the tools. forward() moves the way the turtle faces, and backward() moves the other way without turning round."},
+
+        {"type": "code", "title": "Your turn: a long line",
+         "html": "<p>Draw a straight line that is <strong>200 pixels</strong> long.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "hint": "Add one line under the starter code: t.forward( ) with the right number inside the brackets.",
+         "checks": [
+           {"type": "length", "value": 200, "tol": 2, "label": "Draws 200 pixels of line", "fail": "Your turtle should draw 200 pixels of line. It drew {got}."}
+         ]}
+      ]
+    },
+
+    {
+      "id": "turning-corners",
+      "title": "Turning Corners",
+      "summary": "Turn the turtle left and right by a number of degrees, and use turns to draw corners, squares and triangles.",
+      "steps": [
+        {"type": "learn", "title": "Turning left and right",
+         "html": "<p><code>t.left(90)</code> turns the turtle 90 <strong>degrees</strong> to its left. <code>t.right(90)</code> turns it 90 degrees to its right.</p><p>Turning does not move the turtle or draw anything. It only changes the way the turtle is facing.</p>",
+         "image": {"src": "python-course/turns.svg", "alt": "Three turns: 90 degrees is a quarter turn, 180 degrees is a half turn so the turtle faces the other way, and 360 degrees is a full turn back to where it started.", "width": 640, "height": 480}},
+
+        {"type": "learn", "title": "Drawing a corner",
+         "html": "<p>Move, turn, then move again, and the turtle draws a corner.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(90)", "t.forward(100)"],
+         "after": "<p>The turtle draws a line to the right, turns to face up, then draws a line going up.</p>"},
+
+        {"type": "quiz", "ask": "Which command turns the turtle a quarter turn to its right?",
+         "options": ["t.right(90)", "t.right(180)", "t.left(90)", "t.forward(90)"],
+         "answer": 0,
+         "explain": "A quarter turn is 90 degrees. right() turns to the turtle's right, so the answer is t.right(90)."},
+
+        {"type": "learn", "title": "Drawing a square",
+         "html": "<p>A square has 4 sides of the same length and 4 corners. At each corner the turtle turns 90 degrees.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)"],
+         "after": "<p>Count the turns: 4 &times; 90 = 360 degrees. The turtle ends up back where it started, facing the same way.</p>"},
+
+        {"type": "quiz", "ask": "A square has sides 80 pixels long. Which pair of commands draws one side and one corner?",
+         "options": ["t.forward(90) then t.left(80)", "t.forward(80) then t.left(90)", "t.left(80) then t.left(90)", "t.forward(80) then t.forward(90)"],
+         "answer": 1,
+         "explain": "forward(80) draws a side 80 pixels long, and left(90) turns the corner of the square."},
+
+        {"type": "learn", "title": "Drawing a triangle",
+         "html": "<p>A triangle with 3 sides of the same length is called an <strong>equilateral triangle</strong>. Each corner inside it is 60 degrees.</p><p>But the turtle must turn <strong>120 degrees</strong> at each corner. This is because it turns from the way it was going, not from the inside of the shape. For any shape that ends where it started, the turns add up to 360 degrees: 3 &times; 120 = 360.</p>",
+         "image": {"src": "python-course/triangle-turn.svg", "alt": "A triangle. The angle inside each corner is 60 degrees, but the turtle turns 120 degrees from the way it was going.", "width": 640, "height": 480},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)"]},
+
+        {"type": "quiz", "ask": "True or false? To draw an equilateral triangle, the turtle turns 60 degrees at each corner.",
+         "options": ["True", "False"],
+         "answer": 1,
+         "explain": "False. The angle inside each corner is 60 degrees, but the turtle turns 120 degrees. Try it: with 60 degree turns, the shape does not close."},
+
+        {"type": "fill", "ask": "Complete the program so that it draws a square.",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.[[left]](90)", "t.[[forward]](100)", "t.left([[90]])", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)"],
+         "extra": ["120", "right", "print"],
+         "explain": "Every side of a square is the same length, and every corner is a 90 degree turn in the same direction."},
+
+        {"type": "code", "title": "Your turn: a rectangle",
+         "html": "<p>Draw a rectangle that is <strong>200 pixels wide</strong> and <strong>100 pixels tall</strong>.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "hint": "Start with the square program. Use 200 for two of the sides and 100 for the other two. Every corner is still a 90 degree turn.",
+         "checks": [
+           {"type": "shape", "sides": 4, "lengths": [200, 100, 200, 100], "right": true, "label": "Draws a closed rectangle, 200 by 100", "fail": "Draw 4 sides (200, 100, 200, 100) with a 90 degree turn at each corner. The last side must end where the first one started."}
+         ]}
+      ]
+    },
+
+    {
+      "id": "pen-and-colour",
+      "title": "Pen and Colour",
+      "summary": "Change the colour and thickness of the turtle's line, move without drawing, fill shapes with colour, and change the turtle's speed and shape.",
+      "steps": [
+        {"type": "learn", "title": "Colours and thick lines",
+         "html": "<p><code>t.color(\"red\")</code> changes the colour of the line. Put the colour name in quote marks, for example <code>\"blue\"</code>, <code>\"green\"</code> or <code>\"orange\"</code>.</p><p><code>t.pensize(5)</code> makes the line 5 pixels thick.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.pensize(5)", "t.color(\"red\")", "t.forward(100)", "t.color(\"blue\")", "t.forward(100)"]},
+
+        {"type": "learn", "title": "Moving without drawing",
+         "html": "<p><code>t.penup()</code> lifts the pen, so the turtle moves without drawing. <code>t.pendown()</code> puts the pen back down, so it draws again.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(50)", "t.penup()", "t.forward(50)", "t.pendown()", "t.forward(50)"],
+         "after": "<p>This program draws two lines with a gap between them.</p>"},
+
+        {"type": "quiz", "ask": "Which command lets the turtle move without drawing a line?",
+         "options": ["t.pendown()", "t.penup()", "t.backward(50)", "t.pensize(5)"],
+         "answer": 1,
+         "explain": "penup() lifts the pen off the paper, so the turtle can move without drawing. pendown() puts it back."},
+
+        {"type": "learn", "title": "Filling a shape",
+         "html": "<p>To colour in a shape:</p><ol><li>Choose the fill colour, for example <code>t.fillcolor(\"yellow\")</code>.</li><li>Write <code>t.begin_fill()</code> before you draw the shape.</li><li>Write <code>t.end_fill()</code> when the shape is finished.</li></ol>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.fillcolor(\"yellow\")", "t.begin_fill()", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.end_fill()"]},
+
+        {"type": "learn", "title": "Speed and shape",
+         "html": "<p><code>t.speed(1)</code> makes the turtle move slowly, and <code>t.speed(10)</code> makes it move fast. <code>t.speed(0)</code> is the fastest of all.</p><p><code>t.shape(\"turtle\")</code> changes the arrow into a turtle. <code>t.hideturtle()</code> hides the turtle at the end, so you can see your drawing clearly.</p>",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.shape(\"turtle\")", "t.speed(1)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.hideturtle()"]},
+
+        {"type": "quiz", "ask": "Which line makes the turtle's line thicker?",
+         "options": ["t.color(\"thick\")", "t.speed(10)", "t.forward(10)", "t.pensize(10)"],
+         "answer": 3,
+         "explain": "pensize() sets how thick the line is, in pixels. t.pensize(10) makes a line 10 pixels thick."},
+
+        {"type": "fill", "ask": "Complete the program. It draws a green line, leaves a gap, then draws another green line.",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.[[color]](\"green\")", "t.forward(50)", "t.[[penup]]()", "t.forward(50)", "t.[[pendown]]()", "t.forward(50)"],
+         "extra": ["fill", "pensize", "print"],
+         "explain": "color() sets the line colour. penup() stops drawing, and pendown() starts drawing again."},
+
+        {"type": "code", "title": "Your turn: two squares",
+         "html": "<p>Draw <strong>two squares</strong> that do not touch. Make each square a <strong>different colour</strong>.</p><p>Use <code>penup()</code> and <code>pendown()</code> to move to the second square without drawing a line between them.</p>",
+         "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "hint": "Draw the first square. Then lift the pen, move forward 150, put the pen down, change the colour and draw the second square.",
+         "checks": [
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 2, "label": "Draws 2 squares", "fail": "Draw two squares. Each square needs 4 sides of the same length, with a 90 degree turn at each corner."},
+           {"type": "colours", "min": 2, "label": "Uses 2 different colours", "fail": "Use a different colour for each square, for example t.color(\"red\") and t.color(\"blue\")."},
+           {"type": "used", "name": "penup", "min": 1, "label": "Uses penup()", "fail": "Use t.penup() to move between the squares without drawing."}
+         ]}
+      ]
+    },
+
+    {
+      "id": "section-1-quiz-and-project",
+      "title": "Section 1 Quiz and Project",
+      "review": true,
+      "summary": "Check what you have learned in Section 1 with a quiz and code to complete, then draw a house with the turtle for the section project.",
+      "steps": [
+        {"type": "learn", "title": "Section 1 review",
+         "html": "<p>Time to check what you have learned in Section 1.</p><ol><li>Answer six quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Build the section project: a house drawn by the turtle.</li></ol><p>If you get stuck, go back to the lesson and read it again. That is what good programmers do!</p>"},
+
+        {"type": "quiz", "ask": "What is it called when a computer runs instructions one after another, from top to bottom?",
+         "options": ["Selection", "Iteration", "Sequence", "A comment"],
+         "answer": 2,
+         "explain": "Sequence means the instructions run in order, one after another. You will meet selection and iteration later in the course."},
+
+        {"type": "quiz", "ask": "What will this program show?",
+         "code": ["# print(\"Hello\")", "print(\"Bye\")"],
+         "options": ["Hello", "Hello and then Bye", "Bye", "Nothing"],
+         "answer": 2,
+         "explain": "The first line starts with #, so it is a comment and Python ignores it. Only Bye is shown."},
+
+        {"type": "quiz", "ask": "The turtle faces right. After t.left(180), which way does it face?",
+         "options": ["Up", "Left", "Down", "Right"],
+         "answer": 1,
+         "explain": "180 degrees is a half turn, so the turtle now faces the opposite way: left."},
+
+        {"type": "quiz", "ask": "The turtle draws a shape and ends where it started. What do all its turns add up to?",
+         "options": ["90 degrees", "180 degrees", "270 degrees", "360 degrees"],
+         "answer": 3,
+         "explain": "For any shape that ends where it started, the turtle's turns add up to 360 degrees: one full turn."},
+
+        {"type": "quiz", "ask": "True or false? t.begin_fill() must come before the shape is drawn.",
+         "options": ["True", "False"],
+         "answer": 0,
+         "explain": "True. begin_fill() goes before the shape and end_fill() goes after it. The shape is coloured in when end_fill() runs."},
+
+        {"type": "quiz", "ask": "Which line has a mistake in it?",
+         "options": ["print(\"Hi\")", "t.forward(100)", "print(Hi\")", "t.left(90)"],
+         "answer": 2,
+         "explain": "print(Hi\") is missing the quote mark at the start of the text. Every string needs a quote mark at the start and at the end."},
+
+        {"type": "fill", "ask": "Complete the program. It draws a triangle and fills it with red.",
+         "code": ["import turtle", "t = turtle.Turtle()", "t.[[fillcolor]](\"red\")", "t.[[begin_fill]]()", "t.forward(100)", "t.left([[120]])", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.[[end_fill]]()"],
+         "extra": ["60", "90", "penup"],
+         "explain": "Set the fill colour, call begin_fill() before the shape and end_fill() after it. A triangle needs 120 degree turns."},
+
+        {"type": "fill", "ask": "Complete the program. The turtle moves 100 pixels without drawing, then draws a line 50 pixels long.",
+         "code": ["[[import]] turtle", "t = turtle.Turtle()", "t.[[penup]]()", "t.forward(100)", "t.[[pendown]]()", "t.forward(50)"],
+         "extra": ["print", "right", "begin_fill"],
+         "explain": "import loads the turtle tools. penup() stops drawing while the turtle moves, and pendown() starts drawing again."},
+
+        {"type": "code", "title": "Project: draw a house", "project": true,
+         "html": "<p>Use everything from Section 1 to draw a house. Your house must have:</p><ul><li>a <strong>square</strong> for the walls</li><li>a <strong>triangle</strong> for the roof, on top of the walls</li><li>at least <strong>2 colours</strong></li></ul><p><strong>Extra challenge:</strong> fill the walls and the roof with colour, and add a door or a window.</p>",
+         "starter": ["# Section 1 project: a house", "import turtle", "t = turtle.Turtle()", ""],
+         "hint": "Draw the square first. When it is finished, the turtle is back at the start. Turn left 90, move forward to the top-left corner of the square, turn right 90, then draw the triangle with 120 degree turns.",
+         "checks": [
+           {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 1, "label": "Draws a square for the walls", "fail": "Draw a square: 4 sides of the same length, with a 90 degree turn at each corner."},
+           {"type": "shape", "sides": 3, "equal": true, "min": 1, "label": "Draws a triangle for the roof", "fail": "Draw a triangle: 3 sides of the same length, with a 120 degree turn at each corner."},
+           {"type": "colours", "min": 2, "label": "Uses at least 2 colours", "fail": "Use at least 2 colours, for example t.color(\"brown\") for the walls and t.color(\"red\") for the roof."}
+         ]}
+      ]
+    }
+  ]
+}
