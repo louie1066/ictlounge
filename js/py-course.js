@@ -31,6 +31,7 @@
     p.done = p.done || {};       // lesson id -> true when the lesson was finished
     p.reached = p.reached || {}; // lesson id -> number of steps completed
     p.code = p.code || {};       // task id -> the code in its editor
+    p.last = typeof p.last === "string" ? p.last : "";   // id of the lesson opened most recently
     return p;
   }());
   var saveTimer = null;
@@ -818,6 +819,7 @@
 
   function initLesson(lesson) {
     var id = lesson.getAttribute("data-pc-lesson");
+    if (progress.last !== id) { progress.last = id; saveProgress(); }   // Load progress opens this lesson
     var stepsBox = lesson.querySelector("[data-pc-steps]");
     var steps = Array.prototype.slice.call(lesson.querySelectorAll("[data-pc-step]"));
     var donePanel = lesson.querySelector("[data-pc-done]");
@@ -1135,11 +1137,20 @@
           if (isFinite(v) && v > (progress.reached[k] || 0)) { progress.reached[k] = v; }
         });
         Object.keys(p.code || {}).forEach(function (k) { if (typeof p.code[k] === "string") { progress.code[k] = p.code[k]; } });
+        // Which lesson to open: the one saved as the last one. Older files have none, so use the last lesson that was started but not finished, or the last one finished.
+        var lastId = typeof p.last === "string" ? p.last : "";
+        if (!lastId) {
+          var started = Object.keys(p.reached || {}).filter(function (k) { return !(p.done && p.done[k]); });
+          var finished = Object.keys(p.done || {}).filter(function (k) { return p.done[k] === true; });
+          lastId = started.length ? started[started.length - 1] : (finished.length ? finished[finished.length - 1] : "");
+        }
+        if (/^[a-z0-9-]+$/.test(lastId)) { progress.last = lastId; } else { lastId = ""; }
         writeProgress();
         markLinks();
         var n = finishedCount();
-        say("Progress loaded: " + n + (n === 1 ? " lesson" : " lessons") + " finished." + (box.hasAttribute("data-pc-reload") ? " Updating this page…" : ""));
-        if (box.hasAttribute("data-pc-reload")) { setTimeout(function () { window.location.reload(); }, 1200); }   // a lesson page shows the loaded steps and code
+        say("Progress loaded: " + n + (n === 1 ? " lesson" : " lessons") + " finished." + (lastId ? " Opening your last lesson…" : (box.hasAttribute("data-pc-reload") ? " Updating this page…" : "")));
+        if (lastId) { setTimeout(function () { window.location.href = lastId + ".html"; }, 1000); }   // lessons are all in the course folder, next to the course page
+        else if (box.hasAttribute("data-pc-reload")) { setTimeout(function () { window.location.reload(); }, 1200); }
       };
       reader.onerror = function () { say("The file could not be read. Try again.", true); };
       reader.readAsText(file);

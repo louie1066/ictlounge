@@ -3616,7 +3616,7 @@ def pycourse_index_content():
         '<h2 class="section-title" id="your-progress">Your progress</h2>'
         '<aside class="callout callout-red pc-progress-warning"><p><strong>Warning:</strong> your progress and your code are saved only in this web browser, on this device. '
         'They will be lost if you clear your browser\'s cache, cookies or history, or use private browsing. They do not move to another device or browser.</p></aside>'
-        '<p>Click <strong>Save progress</strong> now and then to download a progress file. To get your progress back, or to carry on using another device, click <strong>Load progress</strong> and choose that file.</p>'
+        '<p>Click <strong>Save progress</strong> now and then to download a progress file. To get your progress back, or to carry on using another device, click <strong>Load progress</strong> and choose that file. The course then opens the lesson you were last on.</p>'
         '<div class="pc-progress-tools" data-pc-progress-tools>'
         '<p class="quiz-buttons"><button type="button" class="quiz-button" data-pc-save-progress>Save progress</button>'
         '<input type="file" id="pc-load-progress" class="visually-hidden" accept=".json,application/json" data-pc-load-progress>'
