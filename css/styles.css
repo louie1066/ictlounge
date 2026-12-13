@@ -5830,6 +5830,11 @@ html.js .share { display: block; }
 .lesson ul.pc-points { margin: 14px 0 0; padding-left: 1.3em; }
 .lesson ul.pc-points > li + li { margin-top: 0.5em; }
 .pc-code code { font: inherit; background: none; padding: 0; color: inherit; }
+/* Code words inside lesson sentences (variable names, commands) stand out: bold, heading colour, a soft chip behind them */
+.pc-step :not(pre) > code, .pc-done :not(pre) > code {
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95em; font-weight: 700; color: var(--title);
+  background: var(--current-row); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere;
+}
 .pc-try-bar { margin: 10px 0 0; }
 
 /* Progress bar, Back and Continue */
