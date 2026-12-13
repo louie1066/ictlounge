@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>17 divided by 5 as jumps on a number line. Starting at 0, three jumps of 5 land on 5, 10 and 15. The 2 left to reach 17 is the remainder. So 17 // 5 is 3 whole jumps and 17 % 5 is 2 left over</title>
+  <defs>
+    <marker id="dm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">17 ÷ 5: count in jumps of 5</text>
+  <line x1="40" y1="270" x2="611" y2="270" stroke="#1e293b" stroke-width="4"/>
+  <path d="M40 264Q122 120 202 258" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#dm-a)"/>
+  <circle cx="122" cy="174" r="20" fill="#1d4ed8"/>
+  <text x="122" y="183" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700">1</text>
+  <path d="M205 264Q287 120 367 258" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#dm-a)"/>
+  <circle cx="287" cy="174" r="20" fill="#1d4ed8"/>
+  <text x="287" y="183" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700">2</text>
+  <path d="M370 264Q452 120 532 258" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#dm-a)"/>
+  <circle cx="452" cy="174" r="20" fill="#1d4ed8"/>
+  <text x="452" y="183" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700">3</text>
+  <line x1="40" y1="260" x2="40" y2="280" stroke="#1e293b" stroke-width="4"/>
+  <text x="40" y="312" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">0</text>
+  <line x1="205" y1="260" x2="205" y2="280" stroke="#1e293b" stroke-width="4"/>
+  <text x="205" y="312" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">5</text>
+  <line x1="370" y1="260" x2="370" y2="280" stroke="#1e293b" stroke-width="4"/>
+  <text x="370" y="312" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">10</text>
+  <line x1="535" y1="260" x2="535" y2="280" stroke="#1e293b" stroke-width="4"/>
+  <text x="535" y="312" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">15</text>
+  <line x1="601" y1="260" x2="601" y2="280" stroke="#b45309" stroke-width="4"/>
+  <text x="601" y="312" font-size="28" text-anchor="middle" font-family="Consolas, monospace" fill="#b45309" font-weight="700">17</text>
+  <path d="M535 332V346H601V332" fill="none" stroke="#b45309" stroke-width="4"/>
+  <text x="568" y="378" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700">2 left</text>
+  <rect x="24" y="392" width="592" height="76" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="422" font-size="26" text-anchor="start" fill="#1e293b">3 whole jumps</text>
+  <text x="596" y="422" font-size="28" text-anchor="end" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">17 // 5 = 3</text>
+  <text x="44" y="454" font-size="26" text-anchor="start" fill="#b45309" font-weight="700">2 left over</text>
+  <text x="596" y="454" font-size="28" text-anchor="end" font-family="Consolas, monospace" fill="#b45309" font-weight="700">17 % 5 = 2</text>
+</svg>

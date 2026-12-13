@@ -159,10 +159,29 @@
       "summary": "Share things out with DIV and MOD, find out whether a number is odd or even, and round answers to a number of decimal places.",
       "steps": [
         {"type": "learn", "title": "Sharing sweets",
-         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
-         "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
-         "code": ["print(17 // 5)", "print(17 % 5)"],
-         "cheat": [{"code": "17 // 5", "say": "DIV: the whole number part of a division. Gives 3."}, {"code": "17 % 5", "say": "MOD: the remainder after a division. Gives 2."}]},
+         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><p>Normal division with <code>/</code> does not help here. It gives 3.4, but you cannot hand out 0.4 of a sweet. Python has two special operators for sharing out whole things.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
+         "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Normal division, 17 / 5, gives 3.4, which does not make sense for sweets. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
+         "code": ["print(17 / 5)", "print(17 // 5)", "print(17 % 5)"],
+         "after": "<p>The first line shows 3.4, which is no use for whole sweets. The second shows 3 (DIV) and the third shows 2 (MOD).</p>",
+         "cheat": [{"code": "17 / 5", "say": "Normal division. Gives 3.4, with a decimal part."}, {"code": "17 // 5", "say": "DIV: the whole number part of a division. Gives 3."}, {"code": "17 % 5", "say": "MOD: the remainder after a division. Gives 2."}]},
+
+        {"type": "learn", "title": "Work it out with jumps",
+         "html": "<p>Here is a trick to work out DIV and MOD in your head. Count in jumps of the number you divide by. Stop before you go past the big number.</p><ol><li>Jump in 5s from 0: 5, 10, 15. The next jump would be 20, which is past 17, so stop at 15.</li><li>You made <strong>3 jumps</strong>. That is the DIV answer.</li><li>From 15 to 17 is <strong>2 more</strong>. That is the MOD answer.</li></ol><p>Now try 23 and 4. Count 4, 8, 12, 16, 20 in your head first, then run the code to check.</p>",
+         "image": {"src": "python-course/div-mod-jumps.svg", "alt": "17 divided by 5 as jumps on a number line. Starting at 0, three jumps of 5 land on 5, 10 and 15. The 2 left to reach 17 is the remainder. So 17 // 5 is 3 whole jumps and 17 % 5 is 2 left over.", "width": 640, "height": 480},
+         "code": ["print(23 // 4)", "print(23 % 4)"],
+         "after": "<p>That is 5 jumps of 4 (up to 20), and 3 left to reach 23. So 23 // 4 is 5 and 23 % 4 is 3.</p>"},
+
+        {"type": "learn", "title": "Two tricky cases",
+         "html": "<p>DIV and MOD can both give 0. This is normal, so do not let it surprise you.</p>",
+         "code": ["print(20 // 5)", "print(20 % 5)", "print(3 // 5)", "print(3 % 5)"],
+         "after": "<ul><li>The first two lines show 4 and 0. 5 fits into 20 exactly, so nothing is left over. A MOD of 0 means the number divides exactly.</li><li>The last two lines show 0 and 3. 5 does not fit into 3 even once, so DIV is 0 and the whole 3 is left over.</li></ul>",
+         "cheat": [{"code": "20 % 5", "say": "A MOD of 0 means it divides exactly, with nothing left over."}, {"code": "3 % 5", "say": "A small number MOD a bigger one is the small number itself. Gives 3."}]},
+
+        {"type": "quiz", "ask": "What does this line show?",
+         "code": ["print(3 % 5)"],
+         "options": ["3", "0", "5", "0.6"],
+         "answer": 0,
+         "explain": "5 does not fit into 3 even once, so nothing is taken away and all 3 is left over. 3 % 5 is 3."},
 
         {"type": "quiz", "ask": "What does this line show?",
          "code": ["print(20 // 6)"],
