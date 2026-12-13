@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Squares inside squares, all starting from the same corner. The outer loop changes the size from 20 to 100 in steps of 20 and the inner loop draws a square of that size</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="50" y="66.0" width="250.0" height="250.0" fill="none" stroke="#475569" stroke-width="5"/>
+  <rect x="50" y="116.0" width="200.0" height="200.0" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <rect x="50" y="166.0" width="150.0" height="150.0" fill="none" stroke="#b45309" stroke-width="5"/>
+  <rect x="50" y="216.0" width="100.0" height="100.0" fill="none" stroke="#15803d" stroke-width="5"/>
+  <rect x="50" y="266.0" width="50.0" height="50.0" fill="none" stroke="#1d6fa5" stroke-width="5"/>
+  <circle cx="50" cy="316" r="8" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="370" y="46" width="40" height="14" rx="4" fill="#1d6fa5"/>
+  <text x="422" y="66" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">size 20</text>
+  <rect x="370" y="98" width="40" height="14" rx="4" fill="#15803d"/>
+  <text x="422" y="118" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">size 40</text>
+  <rect x="370" y="150" width="40" height="14" rx="4" fill="#b45309"/>
+  <text x="422" y="170" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">size 60</text>
+  <rect x="370" y="202" width="40" height="14" rx="4" fill="#b91c1c"/>
+  <text x="422" y="222" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">size 80</text>
+  <rect x="370" y="254" width="40" height="14" rx="4" fill="#475569"/>
+  <text x="422" y="274" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">size 100</text>
+  <rect x="10" y="340" width="620" height="128" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <rect x="16" y="360" width="608" height="44" rx="6" fill="#b45309" opacity="0.55"/>
+  <text x="26" y="388" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for size in range(20, 101, 20):</text>
+  <text x="26" y="434" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    for side in range(4):</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A family of polygons drawn from the same starting point: a triangle in blue, a square in green, a pentagon in amber and a hexagon in red. The outer loop changes the number of sides and the inner loop draws that many sides</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <path d="M100 310 L220.0 310.0 L280.0 206.1 L220.0 102.2 L100.0 102.2 L40.0 206.1 L100.0 310.0" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 310 L220.0 310.0 L257.1 195.9 L160.0 125.3 L62.9 195.9 L100.0 310.0" fill="none" stroke="#b45309" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 310 L220.0 310.0 L220.0 190.0 L100.0 190.0 L100.0 310.0" fill="none" stroke="#15803d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M100 310 L220.0 310.0 L160.0 206.1 L100.0 310.0" fill="none" stroke="#1d6fa5" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="100" cy="310" r="8" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="360" y="52" width="44" height="14" rx="4" fill="#1d6fa5"/>
+  <text x="416" y="70" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">3 sides</text>
+  <rect x="360" y="108" width="44" height="14" rx="4" fill="#15803d"/>
+  <text x="416" y="126" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">4 sides</text>
+  <rect x="360" y="164" width="44" height="14" rx="4" fill="#b45309"/>
+  <text x="416" y="182" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">5 sides</text>
+  <rect x="360" y="220" width="44" height="14" rx="4" fill="#b91c1c"/>
+  <text x="416" y="238" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">6 sides</text>
+  <rect x="10" y="340" width="620" height="128" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <rect x="16" y="406" width="608" height="44" rx="6" fill="#15803d" opacity="0.55"/>
+  <text x="26" y="388" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for sides in range(3, 7):</text>
+  <text x="26" y="434" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    for i in range(sides):</text>
+</svg>

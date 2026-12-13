@@ -281,6 +281,7 @@
     log.forEach(function (row) {
       var n = row[0], name = row[1], args = row[2] || [], x = row[3], y = row[4], down = row[6], pen = String(row[7]).toLowerCase();
       used[name] = (used[name] || 0) + 1;
+      if (name === "dot") { colours[pen] = true; }   // a dot has a colour even when the pen is up
       var before = last[n];
       if (before && name !== "new" && before.down) {
         if (name === "circle") {
@@ -300,8 +301,6 @@
           } else {
             lines.push(line);
           }
-        } else if (name === "dot") {
-          colours[pen] = true;
         }
       }
       if (before && !before.down && !same(before.x, before.y, x, y)) { lines.push(null); }   // a move with the pen up

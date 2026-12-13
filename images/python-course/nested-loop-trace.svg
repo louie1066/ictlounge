@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A nested loop. The outer loop has 2 rounds. In each round the inner loop runs all 3 steps, so round 1 does steps 1, 2 and 3, and then round 2 does steps 1, 2 and 3 again</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="44" width="150" height="74" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="85" y="91" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Round 1</text>
+  <path d="M160 81H196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="200" y="44" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="260" y="91" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 1</text>
+  <path d="M320 81H348" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="350" y="44" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="410" y="91" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 2</text>
+  <path d="M470 81H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="500" y="44" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="560" y="91" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 3</text>
+  <rect x="10" y="164" width="150" height="74" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="85" y="211" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Round 2</text>
+  <path d="M160 201H196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="200" y="164" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="260" y="211" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 1</text>
+  <path d="M320 201H348" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="350" y="164" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="410" y="211" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 2</text>
+  <path d="M470 201H498" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="500" y="164" width="120" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="560" y="211" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">step 3</text>
+  <path d="M85 118V160" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#ab91c1c)"/>
+  <text x="320" y="290" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">Every round runs all the steps again</text>
+  <rect x="10" y="318" width="620" height="150" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="362" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for round in range(2):</text>
+  <text x="26" y="404" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    for step in range(3):</text>
+  <text x="26" y="446" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">        print(step + 1)</text>
+</svg>

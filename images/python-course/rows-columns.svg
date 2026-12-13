@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A grid of stars made with nested loops. The outer loop counts the rows. The inner loop prints the stars in one row. The print line with nothing in the brackets, indented under the outer loop, starts a new row</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="14" y="30" width="400" height="62" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <circle cx="54" cy="61" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="134" cy="61" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="214" cy="61" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="294" cy="61" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="374" cy="61" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="54" cy="131" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="134" cy="131" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="214" cy="131" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="294" cy="131" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="374" cy="131" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="54" cy="201" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="134" cy="201" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="214" cy="201" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="294" cy="201" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="374" cy="201" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="436" y="30" width="194" height="90" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="533" y="68" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Outer loop</text>
+  <text x="533" y="100" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">= the rows</text>
+  <rect x="436" y="140" width="194" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="533" y="178" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Inner loop</text>
+  <text x="533" y="210" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">= the stars</text>
+  <rect x="10" y="262" width="620" height="206" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <rect x="16" y="415" width="608" height="43" rx="6" fill="#1d6fa5" opacity="0.55"/>
+  <text x="26" y="308" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for row in range(3):</text>
+  <text x="26" y="353" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    for column in range(5):</text>
+  <text x="26" y="398" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">        print("*", end="")</text>
+  <text x="26" y="443" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    print()</text>
+</svg>
