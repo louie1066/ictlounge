@@ -2,6 +2,8 @@
 <aside class="callout callout-blue"><ul><li>Know the characteristics, uses and purpose of expert systems.</li><li>Know the five components of an expert system.</li><li>Understand how an expert system produces possible solutions for different scenarios.</li></ul></aside>
 <h2>What is an expert system?</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s03.png"/></figure>
+<aside class="callout callout-yellow"><p>An expert system is a computer program that copies the knowledge and decision making of a human expert in one subject.</p></aside>
+<p>It works like a conversation. The system asks a question, you answer, and your answer decides the next question. At the end it gives its best answers, with how likely each one is to be correct.</p>
 <ul><li>A computer program that mimics a human expert</li><li>Built from the knowledge of many experts</li><li>Asks the user questions</li><li>Gives possible answers with a % probability</li><li>Explains how it reached the answer</li><li><strong>Purpose:</strong> give expert advice to non-experts</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s03.png"/></figure>
 <h2>Components of an expert system</h2>
@@ -12,10 +14,14 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s05.png"/></figure>
 <ul><li>A database of facts</li><li>Knowledge collected from human experts<ul><li>e.g. illnesses and their symptoms</li></ul></li><li>Searched by the inference engine</li><li>Can be updated with new knowledge</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s05.png"/></figure>
+<p>A knowledge base stores <strong>objects</strong> (the things it knows about) and their <strong>attributes</strong> (facts about each one). Here is a tiny example about fruit:</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Object</th><th>Colour</th><th>Shape</th><th>Taste</th></tr></thead><tbody><tr><td>Lemon</td><td>Yellow</td><td>Oval</td><td>Sour</td></tr><tr><td>Banana</td><td>Yellow</td><td>Long</td><td>Sweet</td></tr><tr><td>Strawberry</td><td>Red</td><td>Heart</td><td>Sweet</td></tr></tbody></table></div>
+<p>If the user answers &quot;Is it yellow?&quot; YES and &quot;Is it long?&quot; NO, the only match is <strong>lemon</strong>.</p>
 <h3 class="section-divider">Component: rules base</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s06.png"/></figure>
 <ul><li>A set of IF ... THEN rules</li><li>Links the user's answers to facts in the knowledge base</li><li>Rules can use AND / OR</li><li>Used by the inference engine to reach a conclusion</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s06.png"/></figure>
+<aside class="callout callout-blue"><p>For example: IF it has feathers AND it cannot fly AND it swims THEN it is a penguin.</p></aside>
 <h3 class="section-divider">Component: inference engine</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Diagram of the inference engine. The inference engine, the brain of the expert system, follows the rules in the rules base and searches the knowledge base of expert information. Two example rules use IF, THEN, AND and OR: if the engine will not turn and the lights do not work then the fault is a flat battery; if the fuel gauge is empty or the fuel light is on then there is no fuel." loading="lazy" src="{{root}}images/lessons/expert-systems-inference-engine.svg"/></figure>
 <ul><li>The "brain" of the expert system</li><li>Takes the user's answers from the user interface</li><li>Uses the rules base to search the knowledge base</li><li>Decides which question to ask next</li><li>Works out the possible solutions</li></ul>
@@ -24,12 +30,17 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s08.png"/></figure>
 <ul><li>Explains how and why a solution was reached</li><li>Shows which answers and rules were used</li><li>Shows the % probability of each solution</li><li>Helps the user trust and check the answer</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s08.png"/></figure>
+<aside class="callout callout-blue"><p>For example: &quot;Flat battery - 85% likely. Reason: the engine will not turn over AND the lights do not work.&quot;</p></aside>
 <h3 class="section-divider">Component: user interface</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s09.png"/></figure>
 <ul><li>The screen the user works with</li><li>Asks the user questions</li><li>User answers, e.g. Yes / No, or picks from a list</li><li>Shows the possible solutions and explanations</li><li>Must be easy for a non-expert to use</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s09.png"/></figure>
 <h3 class="section-divider">How the parts work together</h3>
 <figure class="lesson-figure lesson-figure--fit is-wide"><img alt="Diagram of the whole expert system process. The user answers questions through the user interface. The user interface passes them to the inference engine, the brain of the expert system, which applies the IF THEN rules in the rules base, using AND and OR, and searches the knowledge base of expert information. The user interface shows possible solutions with a percentage chance, and the explanation system explains how and why a solution was reached." loading="lazy" src="{{root}}images/lessons/expert-systems-process-overview.svg"/></figure>
+<h2>Setting up an expert system</h2>
+<p>Building an expert system takes a team of experts and programmers, and it is done in this order:</p>
+<figure class="lesson-figure is-wide"><img alt="Six steps to set up an expert system: 1 gather knowledge, 2 build the knowledge base, 3 write the rules base, 4 set up the inference engine, 5 design the user interface, 6 test with known answers." loading="lazy" src="{{root}}images/lessons/u68-setup-steps.svg"/><figcaption>The six steps in building an expert system.</figcaption></figure>
+<aside class="callout callout-blue"><p>Testing uses cases where the right answer is already known. If the system gives a different answer, the knowledge or rules are corrected.</p></aside>
 <h2>How an expert system finds possible solutions</h2>
 <figure class="lesson-figure lesson-figure--fit is-wide"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s10.jpg"/></figure>
 <h3 class="section-divider">Example scenario: car engine fault</h3>
@@ -62,11 +73,11 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s17.png"/></figure>
 <h3 class="section-divider">Expert systems: route scheduling for delivery vehicles</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s18.png"/></figure>
-<ul><li><strong>Inputs:</strong> addresses, traffic, delivery times</li><li>Works out the best order for drops</li><li>Shortest route for each van</li><li>Saves fuel and time</li></ul>
+<ul><li><strong>Inputs:</strong> number and location of drop-off points, distances between them, type of vehicle, delivery times, road layout and traffic</li><li>Works out the best order for drops</li><li>Shortest route for each van</li><li>Saves fuel and time</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s18.png"/></figure>
 <h3 class="section-divider">Expert systems: plant and animal identification</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s19.png"/></figure>
 <ul><li>User answers questions about features<ul><li>e.g. leaf shape, colour, number of legs</li></ul></li><li>System names the species</li><li>Used by students and scientists</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u68-s19.png"/></figure>
 <h2>Expert systems: advantages and disadvantages</h2>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Expert advice available to anyone, 24/7</td><td>No common sense</td></tr><tr><td>Fast and consistent answers</td><td>Only as good as its knowledge and rules</td></tr><tr><td>Does not forget knowledge</td><td>Expensive to set up and update</td></tr><tr><td>Can hold the knowledge of many experts</td><td>Errors could lead to wrong decisions</td></tr><tr><td>Gives probabilities and explanations</td><td>Users may trust it too much</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Expert advice available to anyone, 24/7</td><td>No common sense</td></tr><tr><td>Fast and consistent answers</td><td>Only as good as its knowledge and rules</td></tr><tr><td>Does not forget knowledge</td><td>Expensive to set up and update</td></tr><tr><td>Can hold the knowledge of many experts</td><td>Errors could lead to wrong decisions</td></tr><tr><td>Gives probabilities and explanations</td><td>Users may trust it too much</td></tr><tr><td>Unbiased - not affected by feelings or tiredness</td><td>Users need training to use it correctly</td></tr><tr><td>Much faster than a human expert</td><td>Answers can feel cold, for example when giving bad news to a patient</td></tr></tbody></table></div>
