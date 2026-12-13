@@ -5912,6 +5912,8 @@ html.js .share { display: block; }
 .pc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 4px; }
 .pc-toolbar .quiz-button { min-height: 44px; }
 .pc-toolbar .quiz-button[hidden] { display: none; }
+/* Phones, keyboard open: the button bar floats just above the keyboard (js/py-course.js sets its top) */
+.pc-toolbar.pc-toolbar--float, .py.pc-editor > .pc-toolbar.pc-toolbar--float { position: fixed; left: 0; right: 0; z-index: 90; margin: 0; padding: 8px 12px; background: var(--bg, #fff); border-top: 2px solid var(--border); box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18); }
 .pc-submit { background: #dcfce7; }
 .pc-status { min-height: 1.5em; margin: 6px 0 8px; overflow-wrap: anywhere; }
 .pc-status.ce-bad { color: var(--ce-err); font-weight: 700; }
@@ -5988,6 +5990,7 @@ html.js .share { display: block; }
   .py.pc-editor > .ce-panel { order: 1; }
   .py.pc-editor > .pc-keynote { order: 2; }
   .py.pc-editor > .pc-toolbar { order: 3; margin: 8px 0 0; }
+  .py.pc-editor > .pc-toolbar-spacer { order: 3; }   /* holds the bar's place while it floats above the keyboard */
   .py.pc-editor > .pc-reset-row { order: 4; }
   .py.pc-editor > .pc-status { order: 5; }
   .py.pc-editor > .pc-outputs { order: 6; }
