@@ -202,7 +202,8 @@
 
         {"type": "learn", "title": "Odd or even?",
          "html": "<p>A number is <strong>even</strong> if MOD 2 gives 0, and <strong>odd</strong> if MOD 2 gives 1.</p>",
-         "code": ["print(14 % 2)", "print(15 % 2)"],
+         "image": {"src": "python-course/odd-even.svg", "alt": "Dots shared into pairs. Six dots make three pairs with none left over, so 6 % 2 is 0 and 6 is even. Five dots make two pairs with one dot left over, so 5 % 2 is 1 and 5 is odd.", "width": 640, "height": 480},
+         "code": ["print(6 % 2)", "print(5 % 2)"],
          "after": "<p>In Section 4 you will use this with <code>if</code> to make a program decide.</p>",
          "cheat": [{"code": "n % 2", "say": "0 means n is even. 1 means n is odd."}]},
 
