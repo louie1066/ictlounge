@@ -895,7 +895,9 @@
         picked.closest(".quiz-option").classList.add("is-answer");
         inputs.forEach(function (inp) { inp.disabled = true; });
         check.hidden = true;
-        verdict.innerHTML = "<strong>Correct!</strong>";
+        var later = step.querySelector("[data-pc-try-later]");   // "Predict, then run": now the code can be run
+        verdict.innerHTML = "<strong>Correct!</strong>" + (later ? " Click <strong>Try it</strong> to run the program and see for yourself." : "");
+        if (later) { later.removeAttribute("data-pc-try-later"); initTry(later); }
         explain.hidden = false;
         onPass();
       } else {

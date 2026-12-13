@@ -3429,10 +3429,11 @@ def pc_lessons():
     return [(section, lesson) for section in PYCOURSE.get("sections", []) for lesson in section["lessons"]]
 
 
-def pc_code(lines, tryit=False):
-    """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor."""
+def pc_code(lines, tryit=False, later=False):
+    """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
+    With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen."""
     code = "\n".join(lines)
-    attrs = ' data-pc-try' if tryit else ""
+    attrs = ' data-pc-try' if tryit else (' data-pc-try-later' if later else "")
     return (f'<div class="ce pc-example"{attrs}><pre class="pc-code"><code>{esc(code)}</code></pre></div>\n')
 
 
@@ -3457,6 +3458,8 @@ def pc_step_html(lesson, number, step):
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
     titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps"}
+    if kind == "quiz" and step.get("predict"):
+        titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
     body = ""
     if kind == "learn":
@@ -3471,7 +3474,7 @@ def pc_step_html(lesson, number, step):
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         if step.get("code"):
-            body += pc_code(step["code"])
+            body += pc_code(step["code"], later=bool(step.get("predict")))
         letters = "ABCD"
         opts = "".join(
             f'<li><label class="quiz-option"><input type="radio" name="q-{sid}" value="{k}">'
