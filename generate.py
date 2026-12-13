@@ -3421,6 +3421,8 @@ def load_pycourse():
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
                 if step.get("image") and not (ROOT / "images" / step["image"]["src"]).exists():
                     sys.exit(f"{where}: images/{step['image']['src']} does not exist")
+                if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
+                    sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
     return course
 
 
@@ -3543,6 +3545,47 @@ def pc_side(section, current):
             '<p class="unit-back"><a href="index.html">All sections</a></p>\n</div>\n</aside>\n')
 
 
+PC_CHEAT_ICON = ('<svg class="calc-fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
+                 '<rect x="4" y="2" width="16" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>'
+                 '<path d="M8 7h8M8 11h8M8 15h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+
+
+def pc_cheat_sheet(section, lesson):
+    """The floating cheat sheet on a lesson page: a "Cheat sheet" button fixed at the bottom-right opens a panel with
+    the code taught so far, grouped by section. Learn steps list their entries in "cheat" ({code, say}).
+    Entries from earlier lessons are always shown. This lesson's entries carry data-pc-cheat-at (the step number, from 0),
+    and js/py-course.js hides those after the screen on show, so the sheet grows as the learner goes through the lesson."""
+    groups = []
+    for sec in PYCOURSE["sections"]:
+        if sec["number"] > section["number"]:
+            break
+        rows = []
+        for les in sec["lessons"]:
+            here = les["id"] == lesson["id"]
+            for n, step in enumerate(les["steps"]):
+                for entry in step.get("cheat", []):
+                    attrs = f' class="is-new" data-pc-cheat-at="{n}"' if here else ""
+                    new = '<span class="pc-cheat-new">New</span>' if here else ""
+                    rows.append(f'<li{attrs}><code class="pc-cheat-code">{esc(entry["code"])}</code>'
+                                f'<span class="pc-cheat-say">{new}{esc(entry["say"])}</span></li>')
+            if here:
+                break
+        if rows:
+            groups.append(f'<section class="pc-cheat-group" data-pc-cheat-group>'
+                          f'<h3 class="pc-cheat-head">Section {sec["number"]}: {esc(sec["title"])}</h3>'
+                          f'<ul class="pc-cheat-list">{"".join(rows)}</ul></section>')
+    return (
+        f'<button type="button" class="calc-fab pc-cheat-fab" aria-controls="pc-cheat" aria-expanded="false" '
+        f'aria-label="Cheat sheet" title="Cheat sheet">{PC_CHEAT_ICON}<span class="calc-fab-label">Cheat sheet</span></button>\n'
+        '<div class="unit-box calc-panel pc-cheat-panel" id="pc-cheat" role="region" aria-labelledby="pc-cheat-title" hidden>\n'
+        '<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">Cheat sheet</h2>'
+        '<button type="button" class="calc-close" aria-label="Close the cheat sheet">×</button></div>\n'
+        '<div class="pc-cheat-body ce">\n'
+        '<p class="pc-cheat-note">The code you have learned so far, up to this screen.</p>\n'
+        '<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New code appears here as you learn it.</p>\n'
+        f'{"".join(groups)}\n</div>\n</div>\n')
+
+
 def pycourse_lesson_content(section, lesson):
     """One lesson page: breadcrumb, title and summary, then the steps, then the "lesson complete" panel."""
     order = pc_lessons()
@@ -3578,7 +3621,8 @@ def pycourse_lesson_content(section, lesson):
         '<p class="pc-status" role="status" aria-live="polite" data-pc-progress-status></p>\n</div>\n'
         '</section>\n</article>\n'
         f'{pc_side(section, lesson["id"])}</div>\n'
-        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
+        f'{pc_cheat_sheet(section, lesson)}'
     )
 
 

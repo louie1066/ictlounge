@@ -11,7 +11,8 @@
         {"type": "learn", "title": "Showing a message with print()",
          "html": "<p>The <code>print()</code> command shows a message on the screen. Put the message inside the brackets, between quote marks.</p>",
          "code": ["print(\"Hello, world!\")"],
-         "after": "<aside class=\"callout callout-blue\"><p>A <strong>string</strong> is text inside quote marks.</p></aside><p>Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>"},
+         "after": "<aside class=\"callout callout-blue\"><p>A <strong>string</strong> is text inside quote marks.</p></aside><p>Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>",
+         "cheat": [{"code": "print(\"Hello\")", "say": "Shows a message on the screen."}, {"code": "\"Hello\"", "say": "A string: text inside quote marks."}]},
 
         {"type": "quiz", "ask": "What will this program show on the screen?",
          "code": ["print(\"Good morning\")"],
@@ -32,7 +33,8 @@
 
         {"type": "learn", "title": "Comments",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>comment</strong> is a line that starts with <code>#</code>. Python ignores it. Comments are notes for the people who read the code.</p></aside><p>Good programmers use comments to explain what each part of a program does. This makes the program easier to understand and to fix later.</p>",
-         "code": ["# This program says hello", "print(\"Hello!\")  # a comment can go at the end of a line too"]},
+         "code": ["# This program says hello", "print(\"Hello!\")  # a comment can go at the end of a line too"],
+         "cheat": [{"code": "# my note", "say": "A comment. Python ignores it. It is a note for people reading the code."}]},
 
         {"type": "quiz", "ask": "What does Python do with a comment?",
          "options": ["It prints the comment on the screen", "It stops the program", "It ignores the comment", "It runs the comment twice"],
@@ -63,18 +65,21 @@
         {"type": "learn", "title": "Drawing with a turtle",
          "html": "<p>Python has a drawing tool called <strong>turtle</strong>. A turtle is a small arrow that moves around a drawing area. As it moves, it draws a line behind it, like a pen on paper.</p><p>Every turtle program in this course starts with the same two lines:</p>",
          "code": ["import turtle", "t = turtle.Turtle()"],
-         "after": "<ul><li><code>import turtle</code> loads the turtle tools into your program.</li><li><code>t = turtle.Turtle()</code> makes a new turtle and calls it <code>t</code>.</li></ul>"},
+         "after": "<ul><li><code>import turtle</code> loads the turtle tools into your program.</li><li><code>t = turtle.Turtle()</code> makes a new turtle and calls it <code>t</code>.</li></ul>",
+         "cheat": [{"code": "import turtle", "say": "Loads the turtle drawing tool."}, {"code": "t = turtle.Turtle()", "say": "Makes a turtle called t."}]},
 
         {"type": "learn", "title": "Moving forward",
          "html": "<p><code>t.forward(100)</code> moves the turtle 100 steps forward. Each step is one pixel.</p><aside class=\"callout callout-blue\"><p>A <strong>pixel</strong> is one tiny dot on the screen.</p></aside>",
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)"],
-         "after": "<p>The dot between <code>t</code> and <code>forward</code> means \"turtle t, do this\". The number in the brackets says how far to go.</p>"},
+         "after": "<p>The dot between <code>t</code> and <code>forward</code> means \"turtle t, do this\". The number in the brackets says how far to go.</p>",
+         "cheat": [{"code": "t.forward(100)", "say": "Moves the turtle 100 pixels forward and draws a line."}]},
 
         {"type": "learn", "title": "Where does the turtle start?",
          "html": "<p>The drawing area is 400 pixels wide and 400 pixels tall. The turtle starts in the middle, facing right.</p>",
          "image": {"src": "python-course/drawing-area.svg", "alt": "A square drawing area 400 pixels wide and 400 pixels tall. The turtle starts in the middle and faces right.", "width": 640, "height": 480},
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(150)", "t.backward(50)"],
-         "after": "<p><code>t.backward(50)</code> moves the turtle 50 pixels back, without turning round. The turtle still faces right.</p>"},
+         "after": "<p><code>t.backward(50)</code> moves the turtle 50 pixels back, without turning round. The turtle still faces right.</p>",
+         "cheat": [{"code": "t.backward(50)", "say": "Moves the turtle 50 pixels back without turning round."}]},
 
         {"type": "quiz", "ask": "The turtle starts in the middle, facing right. What does t.forward(150) do?",
          "options": ["It turns the turtle 150 degrees", "It moves the turtle 150 pixels to the right and draws a line", "It moves the turtle 150 pixels up", "It makes 150 new turtles"],
@@ -108,7 +113,8 @@
       "steps": [
         {"type": "learn", "title": "Turning left and right",
          "html": "<p><code>t.left(90)</code> turns the turtle 90 <strong>degrees</strong> to its left. <code>t.right(90)</code> turns it 90 degrees to its right.</p><p>Turning does not move the turtle or draw anything. It only changes the way the turtle is facing.</p>",
-         "image": {"src": "python-course/turns.svg", "alt": "Three turns: 90 degrees is a quarter turn, 180 degrees is a half turn so the turtle faces the other way, and 360 degrees is a full turn back to where it started.", "width": 640, "height": 480}},
+         "image": {"src": "python-course/turns.svg", "alt": "Three turns: 90 degrees is a quarter turn, 180 degrees is a half turn so the turtle faces the other way, and 360 degrees is a full turn back to where it started.", "width": 640, "height": 480},
+         "cheat": [{"code": "t.left(90)", "say": "Turns the turtle 90 degrees to its left."}, {"code": "t.right(90)", "say": "Turns the turtle 90 degrees to its right."}]},
 
         {"type": "learn", "title": "Drawing a corner",
          "html": "<p>Move, turn, then move again, and the turtle draws a corner.</p>",
@@ -133,7 +139,8 @@
         {"type": "learn", "title": "Drawing a triangle",
          "html": "<p>A triangle with 3 sides of the same length is called an <strong>equilateral triangle</strong>. Each corner inside it is 60 degrees.</p><p>But the turtle must turn <strong>120 degrees</strong> at each corner. This is because it turns from the way it was going, not from the inside of the shape. For any shape that ends where it started, the turns add up to 360 degrees: 3 &times; 120 = 360.</p>",
          "image": {"src": "python-course/triangle-turn.svg", "alt": "A triangle. The angle inside each corner is 60 degrees, but the turtle turns 120 degrees from the way it was going.", "width": 640, "height": 480},
-         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)"]},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)"],
+         "cheat": [{"code": "t.left(120)", "say": "The turn at each corner of an equal-sided triangle (360 ÷ 3)."}]},
 
         {"type": "quiz", "ask": "True or false? To draw an equilateral triangle, the turtle turns 60 degrees at each corner.",
          "options": ["True", "False"],
@@ -162,12 +169,14 @@
       "steps": [
         {"type": "learn", "title": "Colours and thick lines",
          "html": "<p><code>t.color(\"red\")</code> changes the colour of the line. Put the colour name in quote marks, for example <code>\"blue\"</code>, <code>\"green\"</code> or <code>\"orange\"</code>.</p><p><code>t.pensize(5)</code> makes the line 5 pixels thick.</p>",
-         "code": ["import turtle", "t = turtle.Turtle()", "t.pensize(5)", "t.color(\"red\")", "t.forward(100)", "t.color(\"blue\")", "t.forward(100)"]},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.pensize(5)", "t.color(\"red\")", "t.forward(100)", "t.color(\"blue\")", "t.forward(100)"],
+         "cheat": [{"code": "t.color(\"red\")", "say": "Changes the colour of the line."}, {"code": "t.pensize(5)", "say": "Makes the line 5 pixels thick."}]},
 
         {"type": "learn", "title": "Moving without drawing",
          "html": "<p><code>t.penup()</code> lifts the pen, so the turtle moves without drawing. <code>t.pendown()</code> puts the pen back down, so it draws again.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(50)", "t.penup()", "t.forward(50)", "t.pendown()", "t.forward(50)"],
-         "after": "<p>This program draws two lines with a gap between them.</p>"},
+         "after": "<p>This program draws two lines with a gap between them.</p>",
+         "cheat": [{"code": "t.penup()", "say": "Lifts the pen, so the turtle moves without drawing."}, {"code": "t.pendown()", "say": "Puts the pen down, so the turtle draws again."}]},
 
         {"type": "quiz", "ask": "Which command lets the turtle move without drawing a line?",
          "options": ["t.pendown()", "t.penup()", "t.backward(50)", "t.pensize(5)"],
@@ -176,11 +185,13 @@
 
         {"type": "learn", "title": "Filling a shape",
          "html": "<p>To colour in a shape:</p><ol><li>Choose the fill colour, for example <code>t.fillcolor(\"yellow\")</code>.</li><li>Write <code>t.begin_fill()</code> before you draw the shape.</li><li>Write <code>t.end_fill()</code> when the shape is finished.</li></ol>",
-         "code": ["import turtle", "t = turtle.Turtle()", "t.fillcolor(\"yellow\")", "t.begin_fill()", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.end_fill()"]},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.fillcolor(\"yellow\")", "t.begin_fill()", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.end_fill()"],
+         "cheat": [{"code": "t.fillcolor(\"yellow\")", "say": "Chooses the colour to fill a shape with."}, {"code": "t.begin_fill()\nt.end_fill()", "say": "Colours in the shape drawn between these two lines."}]},
 
         {"type": "learn", "title": "Speed and shape",
          "html": "<p><code>t.speed(1)</code> makes the turtle move slowly, and <code>t.speed(10)</code> makes it move fast. <code>t.speed(0)</code> is the fastest of all.</p><p><code>t.shape(\"turtle\")</code> changes the arrow into a turtle. <code>t.hideturtle()</code> hides the turtle at the end, so you can see your drawing clearly.</p>",
-         "code": ["import turtle", "t = turtle.Turtle()", "t.shape(\"turtle\")", "t.speed(1)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.hideturtle()"]},
+         "code": ["import turtle", "t = turtle.Turtle()", "t.shape(\"turtle\")", "t.speed(1)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.hideturtle()"],
+         "cheat": [{"code": "t.speed(1)", "say": "Slow turtle. 10 is fast, and 0 is the fastest of all."}, {"code": "t.shape(\"turtle\")", "say": "Changes the arrow into a turtle."}, {"code": "t.hideturtle()", "say": "Hides the turtle, so you can see the drawing."}]},
 
         {"type": "quiz", "ask": "Which line makes the turtle's line thicker?",
          "options": ["t.color(\"thick\")", "t.speed(10)", "t.forward(10)", "t.pensize(10)"],

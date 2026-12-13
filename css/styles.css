@@ -6009,3 +6009,36 @@ html.js .share { display: block; }
 /* Task editors: "Reset code" and "Undo reset" links under the code box, on the right. */
 .pc-reset-row { display: flex; justify-content: flex-end; gap: 16px; min-height: 44px; align-items: center; margin: 2px 0 0; }
 .pc-reset-row .py-linkbtn { min-height: 44px; }
+
+/* Python Course cheat sheet (generate.py pc_cheat_sheet, js/py-course.js cheatUpTo). It reuses the floating calculator's
+   button and panel (.calc-fab, .calc-panel), wider so a line of code fits. Each entry: the code in the editor colours, then
+   what it does. This lesson's entries have a "New" tag. On phones the button shows only its icon so it covers less of the page,
+   and it is hidden while the editor's button bar floats above the keyboard. */
+.pc-cheat-panel { width: 380px; padding-top: 0; padding-bottom: 6px; }
+/* The title bar with the close button stays at the top while the list scrolls. */
+.pc-cheat-panel .calc-panel-head { position: sticky; top: 0; z-index: 1; margin-top: 0; }
+#pc-cheat.calc-panel { position: fixed; top: auto; }   /* as #calculator: a fixed panel, not the sticky unit-box */
+.pc-cheat-body { margin: 0; padding: 6px 4px 4px; text-align: left; }
+.pc-cheat-note { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted, var(--text)); }
+.pc-cheat-empty { margin: 0; font-size: 0.95rem; }
+.pc-cheat-empty[hidden], .pc-cheat-group[hidden], .pc-cheat-list > li[hidden] { display: none; }
+.pc-cheat-group + .pc-cheat-group { margin-top: 14px; }
+.pc-cheat-head { margin: 0 0 6px; padding-bottom: 4px; font-size: 0.95rem; color: var(--title); border-bottom: 1px solid var(--border); }
+.pc-cheat-list { margin: 0; padding: 0; list-style: none; }
+.pc-cheat-list > li { margin: 0; padding: 6px 0; }
+.pc-cheat-list > li + li { border-top: 1px dashed var(--border); }
+.pc-cheat-code { display: block; padding: 4px 8px; overflow-x: auto; white-space: pre; border-radius: 4px; background: var(--ce-bg); color: var(--ce-text);
+  border: 1px solid var(--border); font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+.pc-cheat-say { display: block; margin-top: 3px; font-size: 0.92rem; line-height: 1.4; }
+.pc-cheat-new { display: inline-block; margin-right: 6px; padding: 0 6px; font-size: 0.75rem; font-weight: 700; line-height: 1.5;
+  border-radius: 999px; background: #22c55e; color: #fff; vertical-align: 1px; }
+:root[data-theme="dark"] .pc-cheat-new { background: #15803d; }
+body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
+/* Phones and tablets: a round icon button, and the Back / Continue row keeps clear of it on the right. */
+@media (max-width: 1023.98px) {
+  .pc-cheat-fab { padding: 11px; }
+  .pc-cheat-fab .calc-fab-label { display: none; }
+  .pc-lesson .pc-nav { padding-right: 60px; }
+}
+@media (max-width: 480px) { .pc-cheat-panel { width: auto; } }
+@media print { .pc-cheat-panel, .pc-cheat-fab { display: none !important; } }
