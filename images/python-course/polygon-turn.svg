@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A hexagon with six equal sides. At each corner the turtle turns 60 degrees, because 360 divided by 6 is 60.</title>
+  <defs>
+    <marker id="pt-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="52" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700">Turn = 360 ÷ sides</text>
+  <polygon points="430,230 375,325 265,325 210,230 265,135 375,135" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M430 230L482 140" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M455 187A50 50 0 0 0 405 187" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#pt-a)"/>
+  <text x="430" y="150" font-size="34" text-anchor="middle" font-weight="700" fill="#b45309">60°</text>
+  <text x="320" y="238" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">6 sides</text>
+  <text x="320" y="416" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">360 ÷ 6 = 60 degrees</text>
+  <text x="320" y="456" font-size="28" text-anchor="middle" fill="#475569">at every corner</text>
+</svg>
