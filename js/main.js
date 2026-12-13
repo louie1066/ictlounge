@@ -191,16 +191,25 @@
         setGroup(button, willOpen);
       });
     });
-    // Courses panel: a tab for each course; selecting one shows that course's topics (CSS shows .is-active).
-    var courseTabs = Array.prototype.slice.call(document.querySelectorAll(".nav-course-tab"));
-    courseTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        courseTabs.forEach(function (other) {
+    // Courses and Tools panels (desktop): a row for each course or tool group on the left. Hovering, clicking or
+    // tabbing to a row shows its units or tools on the right (the list with the same id as the row gets .is-active).
+    // Only the rows in the same panel change.
+    var splitTabs = Array.prototype.slice.call(document.querySelectorAll(".nav-split-tab"));
+    splitTabs.forEach(function (tab) {
+      var select = function () {
+        var panel = tab.closest(".nav-group-panel");
+        if (!panel) return;
+        panel.querySelectorAll(".nav-split-tab").forEach(function (other) {
           var on = other === tab;
           other.setAttribute("aria-expanded", on ? "true" : "false");
-          other.parentNode.classList.toggle("is-active", on);
+          other.classList.toggle("is-active", on);
+          var list = document.getElementById(other.getAttribute("aria-controls"));
+          if (list) list.classList.toggle("is-active", on);
         });
-      });
+      };
+      tab.addEventListener("mouseenter", select);
+      tab.addEventListener("focus", select);
+      tab.addEventListener("click", select);
     });
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".nav-group")) closeGroups(null);

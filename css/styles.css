@@ -4536,19 +4536,13 @@ html.js .carousel-btn { display: flex; }
   .lesson-table--equal td { overflow-wrap: anywhere; }
 }
 
-/* Courses menu (header): one Courses button. With JavaScript, from tablet width up, its panel has a tab for each course on the
-   left and the selected course's sections and topics on the right. Without JavaScript the tabs are hidden and every course's
-   links sit in the row as plain chips. */
-.nav-course,
-.nav-course-list { display: contents; }
-.nav-course-tab { display: none; }
-@media (min-width: 768px) {
-  html.js .nav-group-panel--courses { grid-template-columns: 12rem 1fr; grid-template-rows: repeat(3, min-content) 1fr; align-items: start; max-width: min(740px, calc(100vw - 32px)); }
-  html.js .nav-course-tab { display: block; grid-column: 1; font: inherit; font-size: 0.95rem; font-weight: 700; text-align: left; white-space: normal; cursor: pointer; }
-  html.js .nav-course-tab[aria-expanded="true"] { border-color: var(--accent-yellow); color: var(--accent-yellow); }
-  html.js .nav-course-list { display: none; grid-column: 2; grid-row: 1 / -1; grid-template-columns: repeat(2, minmax(190px, 1fr)); gap: 8px; }
-  html.js .nav-course.is-active > .nav-course-list { display: grid; }
-}
+/* Courses and Tools menus (header), split panels. Each item is a row (.nav-split-tab) with an arrow, and its links sit in
+   .nav-split-list. Only desktop (1024px and up, with JavaScript) shows one list at a time, beside the rows. Tablets and
+   phones, and browsers without JavaScript, show every list in the columns as before, so the tabs are hidden and the
+   wrappers add no box. */
+.nav-split-tabs { display: none; }
+.nav-split-lists { display: contents; }
+.nav-split-tab { display: none; }
 
 /* PDF tools (tools/*.html, js/pdf-tools.js). */
 .tool-noscript { padding: 10px 14px; border: 1px solid var(--panel-red-border); border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
@@ -6097,4 +6091,54 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 @media (min-width: 1024px) {
   .lesson-head > .lead,
   .lesson-head > .lead + .clamp-toggle { display: none; }
+}
+
+/* 2026-12-13, desktop (1024px and up, with JavaScript): the Courses and Tools panels are two columns. The left column
+   (.nav-split-tabs) has a row for each course or tool group, with an arrow. The right column (.nav-split-lists) shows the
+   selected row's units or tools. Hovering, clicking or tabbing to a row selects it (js/main.js, splitTabs). Tablets and
+   browsers without JavaScript keep the columns as they were. */
+@media (min-width: 1024px) {
+  html.js .nav-group-panel--split { overflow-y: auto; left: var(--gutter); right: var(--gutter); width: auto; max-width: none; }
+  html.js .nav-group-panel--split > .nav-tool-cols {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 24px;
+    columns: auto;
+  }
+  html.js .nav-split-tabs { display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; }
+  html.js .nav-split-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 4px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--menu-text);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  html.js .nav-split-tab:hover,
+  html.js .nav-split-tab.is-active { background: var(--menu-hover); color: var(--menu-accent); }
+  html.js .nav-split-tab:focus-visible { outline: 2px solid var(--menu-accent); outline-offset: -2px; }
+  html.js .nav-split-arrow { flex: none; }
+  html.js .nav-split-lists { display: block; grid-column: 2; grid-row: 1; min-width: 0; }
+  html.js .nav-split-list { display: none; }
+  html.js .nav-split-list.is-active { display: block; columns: 16rem 2; column-gap: 24px; }
+  html.js .nav-split-list .nav-tool-group { break-inside: avoid; }
+  /* Tools: the group name is on the left, so the cards on the right sit in a grid of two or three per row. */
+  html.js .nav-split-list--tools.is-active { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 12px; align-content: start; columns: auto; }
+  html.js .nav-split-list--tools .nav-tool-group { display: contents; }
+  /* PDF Tools: headings for each PDF group, in one column list like the course units. */
+  html.js .nav-split-list--pdf.is-active { display: block; columns: 16rem 2; column-gap: 24px; }
+  html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
 }
