@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four list methods. nums.append(9) changes the list 5, 8 into 5, 8, 9. nums.insert(0, 1) changes it into 1, 5, 8. nums.remove(5) changes it into 8. nums.pop() removes the last item and the list becomes 5</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="8" width="620" height="108" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="48" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">nums.append(9)</text>
+  <text x="320" y="96" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">[5, 8]   becomes   [5, 8, 9]</text>
+  <rect x="10" y="126" width="620" height="108" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="320" y="166" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">nums.insert(0, 1)</text>
+  <text x="320" y="214" font-size="26" text-anchor="middle" fill="#1d6fa5" font-weight="700">[5, 8]   becomes   [1, 5, 8]</text>
+  <rect x="10" y="244" width="620" height="108" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="284" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">nums.remove(5)</text>
+  <text x="320" y="332" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700">[5, 8]   becomes   [8]</text>
+  <rect x="10" y="362" width="620" height="108" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="402" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">nums.pop()</text>
+  <text x="320" y="450" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700">[5, 8]   becomes   [5]</text>
+</svg>
