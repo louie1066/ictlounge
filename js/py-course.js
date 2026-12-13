@@ -698,10 +698,12 @@
       outCol.hidden = false;
       flush();
       if (consoleBox.textContent && !/\n$/.test(consoleBox.textContent)) { write("\n"); flush(); }
-      writeLine((info.line ? "Error on line " + info.line + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
+      // Python reports a missing bracket on the line where it gives up (the next line), so the line shown is the one the help points to
       var explained = H.explain(info, area.value);
-      helpText.innerHTML = explained.html;
       var target = explained.line || info.line;
+      writeLine((target ? "Error on line " + target + ": " : "Error: ") + info.type + ": " + info.message, "py-errtext");
+      say("Your program stopped because of an error" + (target ? " on line " + target : "") + ".", true);
+      helpText.innerHTML = explained.html;
       gotoBtn.hidden = !target;
       gotoBtn.textContent = target ? "Show me line " + target : "";
       gotoBtn.setAttribute("data-line", target || "");
@@ -733,7 +735,7 @@
         setRunning(false);
         if (res.loadFailed) { say("Python could not be loaded. Check your internet connection and try again.", true); }
         else if (res.stopped) { say("Program stopped."); }
-        else if (!res.ok) { say("Your program stopped because of an error" + (res.error.line ? " on line " + res.error.line : "") + ".", true); showError(res.error); reveal(outCol); }
+        else if (!res.ok) { showError(res.error); reveal(outCol); }
         else { say(turtle ? "Program finished. Your drawing is under the output." : "Program finished."); }
         return res;
       });
