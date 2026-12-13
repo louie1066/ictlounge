@@ -912,7 +912,7 @@ def share_bar(root, path, title):
         items.append(f'<li><a class="share-item" href="{esc(href)}"{attrs}>{share_icon(key)}<span>{label}</span></a></li>')
     return (
         f'<div class="tool-share share" data-share-widget data-share-url="{esc(url)}" data-share-title="{esc(title)}">'
-        f'<button type="button" class="cc-share-btn" data-share-open aria-expanded="false" aria-controls="share-{slug}">'
+        f'<button type="button" class="cc-share-btn" data-share-open aria-label="Share this page" aria-expanded="false" aria-controls="share-{slug}">'
         f'{SHARE_ICON}<span>Share</span></button>'
         f'<ul class="share-menu" id="share-{slug}" hidden data-share-menu>{"".join(items)}</ul>'
         f'<script src="{root}js/share.js?v={asset_version()}" defer></script>'
@@ -1905,6 +1905,7 @@ FOOTER_EXPLORE = [
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
+    ("Tools", "tools/index.html"),
 ]
 
 

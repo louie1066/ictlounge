@@ -5215,6 +5215,12 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .cc-share-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; font: inherit; font-weight: 700; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
 .cc-share-btn:hover { background: var(--current-row); }
 .cc-share-btn:focus-visible, .cc-share-url:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Phones: the Share button shows only its icon, to save room on the title line. The button keeps its accessible name (aria-label). */
+@media (max-width: 767.98px) {
+  .cc-share-btn { justify-content: center; width: 44px; padding: 0; }
+  .cc-share-btn span { display: none; }
+  .cc-share-btn .tool-share-ico { margin-right: 0; }
+}
 .cc-share-msg { margin: 8px 0 0; font-weight: 700; color: var(--text); }
 .cc-share-msg:empty { display: none; }
 .cc-share-box { display: grid; gap: 4px; margin-top: 8px; min-width: 0; }
