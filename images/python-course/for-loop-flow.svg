@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Flowchart of a for loop: the program checks whether there is another value left, runs the loop body if there is, then goes back and checks again; when no values are left it carries on after the loop</title>
+  <defs>
+    <marker id="fl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <path d="M8 170H54" stroke="#475569" stroke-width="4" marker-end="url(#fl-a)"/>
+  <polygon points="200,90 340,170 200,250 60,170" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="200" y="164" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Another</text>
+  <text x="200" y="196" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">value left?</text>
+  <path d="M340 170H414" stroke="#15803d" stroke-width="4" marker-end="url(#fl-a)"/>
+  <text x="378" y="150" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">Yes</text>
+  <rect x="420" y="125" width="200" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="163" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Run the</text>
+  <text x="520" y="196" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">loop body</text>
+  <path d="M520 125V50H200V84" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#fl-a)"/>
+  <text x="360" y="40" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">go back and check again</text>
+  <path d="M200 250V300" stroke="#b91c1c" stroke-width="4" marker-end="url(#fl-a)"/>
+  <text x="232" y="282" font-size="28" fill="#b91c1c" font-weight="700">No</text>
+  <rect x="70" y="306" width="260" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="200" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Carry on after</text>
+  <text x="200" y="376" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">the loop</text>
+  <text x="320" y="450" font-size="30" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">for i in range(3):</text>
+</svg>
