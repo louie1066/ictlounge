@@ -3563,7 +3563,16 @@ def pycourse_lesson_content(section, lesson):
         '<p class="pc-progress-note">Clearing your browser\'s cache or history deletes your progress, so use '
         '<a href="index.html#your-progress">Save progress</a> on the course page now and then.</p>\n'
         f'<p class="quiz-buttons">{next_link}<button type="button" class="quiz-button pdf-secondary" data-pc-restart>Go through the lesson again</button></p>\n'
-        '</div>\n</section>\n</article>\n'
+        '</div>\n'
+        # Save progress / Load progress on every lesson screen (js/py-course.js; the page reloads after a file is loaded)
+        '<div class="pc-progress-tools pc-progress-tools--lesson" data-pc-progress-tools data-pc-reload>\n'
+        '<p class="pc-savebar-note"><strong>Your progress</strong> is kept in this browser only. Save it to a file now and then. '
+        'Load it again at any time, even after clearing your browser.</p>\n'
+        '<p class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-save-progress>Save progress</button>'
+        '<input type="file" id="pc-load-progress" class="visually-hidden" accept=".json,application/json" data-pc-load-progress>'
+        '<label for="pc-load-progress" class="quiz-button pdf-secondary">Load progress</label></p>\n'
+        '<p class="pc-status" role="status" aria-live="polite" data-pc-progress-status></p>\n</div>\n'
+        '</section>\n</article>\n'
         f'{pc_side(section, lesson["id"])}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )

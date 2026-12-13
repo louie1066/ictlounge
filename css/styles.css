@@ -5845,6 +5845,11 @@ html.js .share { display: block; }
 .pc-count { flex: none; margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
 .pc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
 .pc-nav[hidden] { display: none; }
+.pc-progress-tools--lesson { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
+.pc-progress-tools--lesson .pc-savebar-note { margin: 0 0 10px; font-size: 0.95rem; }
+.pc-progress-tools--lesson .quiz-buttons { margin: 0; }
+.pc-progress-tools--lesson .quiz-button { min-height: 44px; }
+@media print { .pc-progress-tools--lesson { display: none; } }
 .pc-nav .quiz-button { min-height: 44px; }
 .pc-continue { margin-left: auto; }
 .quiz-button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
