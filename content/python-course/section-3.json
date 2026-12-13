@@ -158,10 +158,11 @@
       "summary": "Share things out with DIV and MOD, find out whether a number is odd or even, and round answers to a number of decimal places.",
       "steps": [
         {"type": "learn", "title": "Sharing sweets",
-         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
-         "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
-         "code": ["print(17 // 5)", "print(17 % 5)"],
-         "cheat": [{"code": "17 // 5", "say": "DIV: the whole number part of a division. Gives 3."}, {"code": "17 % 5", "say": "MOD: the remainder after a division. Gives 2."}]},
+         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><p>Normal division with <code>/</code> does not help here. It gives 3.4, but you cannot hand out 0.4 of a sweet. Python has two special operators for sharing out whole things.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
+         "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Normal division, 17 / 5, gives 3.4, which does not make sense for sweets. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
+         "code": ["print(17 / 5)", "print(17 // 5)", "print(17 % 5)"],
+         "after": "<p>The first line shows 3.4, which is no use for whole sweets. The second shows 3 (DIV) and the third shows 2 (MOD).</p>",
+         "cheat": [{"code": "17 / 5", "say": "Normal division. Gives 3.4, with a decimal part."}, {"code": "17 // 5", "say": "DIV: the whole number part of a division. Gives 3."}, {"code": "17 % 5", "say": "MOD: the remainder after a division. Gives 2."}]},
 
         {"type": "quiz", "ask": "What does this line show?",
          "code": ["print(20 // 6)"],

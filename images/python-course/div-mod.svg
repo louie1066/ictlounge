@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>17 sweets shared between 5 friends: 17 // 5 is 3 each, and 17 % 5 is 2 left over</title>
+  <title>17 sweets shared between 5 friends: 17 / 5 is 3.4, which does not make sense for sweets, 17 // 5 is 3 each, and 17 % 5 is 2 left over</title>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="52" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">17 sweets shared by 5 friends</text>
   <rect x="40" y="80" width="88" height="230" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
@@ -36,8 +36,10 @@
   <circle cx="582" cy="220" r="16" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
   <rect x="555" y="150" width="54" height="100" rx="10" fill="none" stroke="#ef5d15" stroke-width="3" stroke-dasharray="8 5"/>
   <text x="582" y="286" font-size="26" text-anchor="middle" fill="#c2410c" font-weight="700">left</text>
-  <text x="40" y="380" font-size="30" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">17 // 5 = 3</text>
-  <text x="300" y="380" font-size="28" fill="#1e293b">sweets each (DIV)</text>
-  <text x="40" y="436" font-size="30" font-family="Consolas, monospace" fill="#c2410c" font-weight="700">17 % 5 = 2</text>
-  <text x="300" y="436" font-size="28" fill="#1e293b">left over (MOD)</text>
+  <text x="40" y="342" font-size="30" font-family="Consolas, monospace" fill="#b91c1c" font-weight="700">17 / 5 = 3.4</text>
+  <text x="300" y="342" font-size="28" fill="#b91c1c" font-weight="700">3.4 sweets each?</text>
+  <text x="40" y="396" font-size="30" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">17 // 5 = 3</text>
+  <text x="300" y="396" font-size="28" fill="#1e293b">sweets each (DIV)</text>
+  <text x="40" y="450" font-size="30" font-family="Consolas, monospace" fill="#c2410c" font-weight="700">17 % 5 = 2</text>
+  <text x="300" y="450" font-size="28" fill="#1e293b">left over (MOD)</text>
 </svg>
