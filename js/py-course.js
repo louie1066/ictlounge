@@ -352,11 +352,16 @@
     var drawing = analyse(result.log);
     var outLines = result.output.split("\n").filter(function (l) { return l.trim() !== ""; });
     return checks.map(function (c) {
-      var ok = false, message = c.fail, count;
+      var ok = false, message = c.fail, note = "", count;
       switch (c.type) {
         case "output_lines": ok = outLines.length >= c.min; break;
         case "output_has":
-          ok = c.ignore_case ? result.output.toLowerCase().indexOf(c.text.toLowerCase()) !== -1 : result.output.indexOf(c.text) !== -1;
+          // Small differences do not fail a check: capital letters, commas and other punctuation, and extra spaces are ignored
+          ok = looseText(result.output).indexOf(looseText(c.text)) !== -1;
+          if (ok && result.output.indexOf(c.text) === -1) {
+            note = "Your output was a little different from the example (for example a comma or a capital letter). That is fine.";
+          }
+          if (!ok) { message = c.fail + " The check looks for: " + c.text; }
           break;
         case "code_has":
           count = (code.match(new RegExp(c.pattern, "gm")) || []).length;
@@ -372,8 +377,17 @@
         case "used": ok = (drawing.used[c.name] || 0) >= (c.min || 1); break;
         case "segments": ok = drawing.count >= c.min; break;
       }
-      return { ok: ok, message: message };
+      return { ok: ok, message: message, note: note };
     });
+  }
+
+  /* Text with the small differences removed, so that "2 hours, 15 minutes" and "2 Hours 15 minutes" count as the same. Full stops inside numbers (3.4) stay. */
+  function looseText(text) {
+    return String(text).toLowerCase()
+      .replace(/[,;:!?"'()]/g, " ")
+      .replace(/(?<!\d)\.|\.(?!\d)/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   /* ---------- 4. The editor ---------- */
@@ -747,7 +761,7 @@
       var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
       submitBtn.addEventListener("click", function () {
         if (running) { return; }
-        checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
+        checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg, .pc-check-note"); if (m) { m.remove(); } });
         result.hidden = true;
         start(true, opts.task.inputs).then(function (res) {
           if (res.stopped || res.loadFailed) { return; }
@@ -766,6 +780,7 @@
             if (!li) { return; }
             li.classList.add(m.ok ? "is-pass" : "is-fail");
             if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); }
+            else if (m.note) { li.appendChild(el("span", "pc-check-note", m.note)); }
           });
           result.classList.add(passed ? "is-pass" : "is-fail");
           result.innerHTML = passed ? "<p><strong>Great work!</strong> Your program passed every check.</p>"
