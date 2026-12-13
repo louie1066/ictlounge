@@ -5960,6 +5960,7 @@ html.js .share { display: block; }
 :root[data-theme="dark"] .pc-progress-text.is-complete { color: #4ade80; }
 .pc-soon { display: inline-block; margin: 0; padding: 2px 10px; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border); border-radius: 999px; }
 .pc-section--soon .pc-section-num { background: #8a96a3; }
+@media (max-width: 767px) { .pc-section-num { display: none; } }
 .pc-lesson-list { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: pcl; }
 .pc-lesson-list li { counter-increment: pcl; margin: 0 0 8px; }
 .pc-lesson-link {
