@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Verdana, Geneva, sans-serif">
+<title id="t">Flow: an Unreal Engine 5.9 game built from source runs in a Chrome browser tab</title>
+<desc id="d">Three steps joined by arrows: a C++ project built from engine source, converted with WebAssembly and WebGPU, then played in a Chrome browser tab. A label says this is experimental.</desc>
+<rect width="400" height="300" fill="#f1f5f9"/>
+<text x="200" y="36" font-size="19" font-weight="bold" fill="#1e293b" text-anchor="middle">Browser builds (experimental)</text>
+<rect x="60" y="56" width="280" height="50" rx="10" fill="#1d5f8a"/>
+<text x="200" y="88" font-size="17" fill="#ffffff" text-anchor="middle">C++ project + engine source</text>
+<path d="M200 110 V134" stroke="#1e293b" stroke-width="3"/><path d="M192 128 L200 138 L208 128" stroke="#1e293b" stroke-width="3" fill="none"/>
+<rect x="60" y="142" width="280" height="50" rx="10" fill="#0f766e"/>
+<text x="200" y="174" font-size="17" fill="#ffffff" text-anchor="middle">WebAssembly + WebGPU</text>
+<path d="M200 196 V220" stroke="#1e293b" stroke-width="3"/><path d="M192 214 L200 224 L208 214" stroke="#1e293b" stroke-width="3" fill="none"/>
+<rect x="60" y="228" width="280" height="50" rx="10" fill="#ffffff" stroke="#EF5D15" stroke-width="3"/>
+<text x="200" y="260" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">Plays in a Chrome tab</text>
+</svg>
