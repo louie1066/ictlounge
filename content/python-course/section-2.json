@@ -12,7 +12,8 @@
         {"type": "learn", "title": "Making a variable",
          "html": "<p>You make a variable by giving it a value with the <code>=</code> sign.</p><aside class=\"callout callout-blue\"><p><strong>Assignment</strong> means giving a variable a value. The name goes on the left of <code>=</code>, and the value goes on the right.</p></aside>",
          "code": ["score = 10", "print(score)"],
-         "after": "<p><code>print(score)</code> shows the value <strong>10</strong>, not the word score. Without quote marks, Python looks inside the variable.</p>"},
+         "after": "<p><code>print(score)</code> shows the value <strong>10</strong>, not the word score. Without quote marks, Python looks inside the variable.</p>",
+         "cheat": [{"code": "score = 10", "say": "Assignment: stores 10 in a variable called score."}, {"code": "print(score)", "say": "Shows the value inside score (no quote marks)."}]},
 
         {"type": "quiz", "ask": "What will this program show?",
          "code": ["age = 12", "print(\"age\")"],
@@ -23,7 +24,8 @@
         {"type": "learn", "title": "Changing a variable",
          "html": "<p>You can give a variable a new value at any time. The new value replaces the old one.</p>",
          "code": ["lives = 3", "print(lives)", "lives = 2", "print(lives)", "lives = lives - 1", "print(lives)"],
-         "after": "<p>Python works out the right side of <code>=</code> first. In <code>lives = lives - 1</code> it works out 2 - 1, then stores the answer, 1, in <code>lives</code>.</p>"},
+         "after": "<p>Python works out the right side of <code>=</code> first. In <code>lives = lives - 1</code> it works out 2 - 1, then stores the answer, 1, in <code>lives</code>.</p>",
+         "cheat": [{"code": "lives = lives - 1", "say": "Works out the right side first, then stores the answer in lives."}]},
 
         {"type": "quiz", "ask": "What will this program show?",
          "code": ["points = 5", "points = points + 10", "print(points)"],
@@ -34,7 +36,8 @@
         {"type": "learn", "title": "Printing words and values together",
          "html": "<p>Put a comma between items inside <code>print()</code> to show them on one line. Python puts a space between the items.</p>",
          "code": ["name = \"Mia\"", "age = 12", "print(\"My name is\", name)", "print(\"I am\", age, \"years old\")"],
-         "after": "<p>The words in quote marks are shown as they are. The variables are replaced by their values.</p>"},
+         "after": "<p>The words in quote marks are shown as they are. The variables are replaced by their values.</p>",
+         "cheat": [{"code": "print(\"I am\", age)", "say": "Commas show words and values on one line, with spaces between."}]},
 
         {"type": "fill", "ask": "Complete the program. It stores 20 in a variable called coins, then shows the value 20.",
          "code": ["coins [[=]] 20", "print([[coins]])"],
@@ -60,7 +63,8 @@
         {"type": "learn", "title": "A square of any size",
          "html": "<p>Store the length of each side in a variable. Then change one number at the top, and the whole square changes size.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "side = 120", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)"],
-         "after": "<p>Try it: change <code>side = 120</code> to <code>side = 50</code>, then run the program again.</p>"},
+         "after": "<p>Try it: change <code>side = 120</code> to <code>side = 50</code>, then run the program again.</p>",
+         "cheat": [{"code": "t.forward(side)", "say": "Uses the value stored in side as the distance."}]},
 
         {"type": "quiz", "ask": "The program has the line side = 80. Which line moves the turtle forward 80 pixels?",
          "options": ["t.forward(side)", "t.forward(\"side\")", "t.forward(side80)", "t.forward(80side)"],
@@ -70,12 +74,14 @@
         {"type": "learn", "title": "A colour in a variable",
          "html": "<p>A variable can hold a colour name too.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "colour = \"purple\"", "t.color(colour)", "t.pensize(5)", "t.forward(150)"],
-         "after": "<p><code>colour</code> holds a string, so it can go anywhere a colour name can go. Notice there are no quote marks around <code>colour</code> inside <code>t.color()</code>.</p>"},
+         "after": "<p><code>colour</code> holds a string, so it can go anywhere a colour name can go. Notice there are no quote marks around <code>colour</code> inside <code>t.color()</code>.</p>",
+         "cheat": [{"code": "t.color(colour)", "say": "No quote marks: uses the colour name stored in the variable."}]},
 
         {"type": "learn", "title": "Working out a value",
          "html": "<p>A variable can hold the answer to a sum. <code>*</code> means multiply.</p>",
          "code": ["side = 60", "big_side = side * 2", "print(big_side)"],
-         "after": "<p><code>big_side</code> holds 120. You will learn more about maths in Python in Section 3.</p>"},
+         "after": "<p><code>big_side</code> holds 120. You will learn more about maths in Python in Section 3.</p>",
+         "cheat": [{"code": "big_side = side * 2", "say": "* means multiply. The answer is stored in big_side."}]},
 
         {"type": "quiz", "ask": "What value does total hold at the end?",
          "code": ["a = 30", "b = a + 20", "total = b * 2"],
@@ -111,21 +117,25 @@
         {"type": "learn", "title": "Integers and real numbers",
          "html": "<aside class=\"callout callout-blue\"><p>An <strong>integer</strong> is a whole number with no decimal point, such as 15, 0 or -3.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>real</strong> number has a decimal point, such as 3.75 or -0.5. Python calls real numbers <code>float</code>.</p></aside>",
          "code": ["pupils = 28", "height = 1.52", "print(pupils)", "print(height)"],
-         "after": "<p>Use an integer for things you count, such as pupils in a class. Use a real number for things you measure, such as a height in metres.</p>"},
+         "after": "<p>Use an integer for things you count, such as pupils in a class. Use a real number for things you measure, such as a height in metres.</p>",
+         "cheat": [{"code": "28", "say": "int (integer): a whole number."}, {"code": "1.52", "say": "float (real): a number with a decimal point."}]},
 
         {"type": "learn", "title": "Strings and Booleans",
          "html": "<p>A <strong>string</strong> is text inside quote marks. It can hold letters, digits, spaces and symbols.</p><aside class=\"callout callout-blue\"><p>A <strong>Boolean</strong> can only be <code>True</code> or <code>False</code>. In Python, both start with a capital letter and have no quote marks.</p></aside>",
          "code": ["name = \"Leo\"", "phone = \"0123 456 789\"", "is_raining = False", "print(name, phone, is_raining)"],
-         "after": "<p><code>phone</code> is a string, not a number. You never do maths with a phone number, and a string keeps the 0 at the start.</p>"},
+         "after": "<p><code>phone</code> is a string, not a number. You never do maths with a phone number, and a string keeps the 0 at the start.</p>",
+         "cheat": [{"code": "\"Leo\"", "say": "str (string): text inside quote marks."}, {"code": "True  False", "say": "bool (Boolean): can only be True or False. No quote marks."}]},
 
         {"type": "learn", "title": "A single character",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>character</strong> is one letter, digit or symbol, such as <code>\"A\"</code>, <code>\"7\"</code> or <code>\"?\"</code>.</p></aside><p>Some programming languages have a separate character data type. Python does not: in Python, a character is a string that is one character long.</p>",
-         "code": ["grade = \"A\"", "print(grade)"]},
+         "code": ["grade = \"A\"", "print(grade)"],
+         "cheat": [{"code": "\"A\"", "say": "A character: a string that is one character long."}]},
 
         {"type": "learn", "title": "Finding the data type",
          "html": "<p><code>type()</code> tells you the data type of a value.</p>",
          "code": ["print(type(28))", "print(type(1.52))", "print(type(\"Leo\"))", "print(type(False))"],
-         "after": "<p>Python shows <code>int</code> for integer, <code>float</code> for real, <code>str</code> for string and <code>bool</code> for Boolean.</p>"},
+         "after": "<p>Python shows <code>int</code> for integer, <code>float</code> for real, <code>str</code> for string and <code>bool</code> for Boolean.</p>",
+         "cheat": [{"code": "type(28)", "say": "Tells you the data type: int, float, str or bool."}]},
 
         {"type": "quiz", "ask": "What is the data type of 7.0?",
          "options": ["Real (float)", "Integer (int)", "String (str)", "Boolean (bool)"],
@@ -165,7 +175,8 @@
       "summary": "Follow the rules for naming variables, choose names that explain what a value means, and use constants for values that never change.",
       "steps": [
         {"type": "learn", "title": "Rules for variable names",
-         "html": "<aside class=\"callout callout-blue\"><p>An <strong>identifier</strong> is the name you give to a variable, a constant or another part of a program.</p></aside><p>A Python name:</p><ul><li>can use letters, digits and the underscore <code>_</code></li><li>cannot start with a digit: <code>player2</code> is fine, but <code>2player</code> is not</li><li>cannot have spaces: write <code>high_score</code>, not <code>high score</code></li><li>cannot be a word that Python already uses, such as <code>if</code>, <code>for</code> or <code>True</code></li></ul><p>Python is <strong>case-sensitive</strong>: <code>score</code>, <code>Score</code> and <code>SCORE</code> are three different names.</p>"},
+         "html": "<aside class=\"callout callout-blue\"><p>An <strong>identifier</strong> is the name you give to a variable, a constant or another part of a program.</p></aside><p>A Python name:</p><ul><li>can use letters, digits and the underscore <code>_</code></li><li>cannot start with a digit: <code>player2</code> is fine, but <code>2player</code> is not</li><li>cannot have spaces: write <code>high_score</code>, not <code>high score</code></li><li>cannot be a word that Python already uses, such as <code>if</code>, <code>for</code> or <code>True</code></li></ul><p>Python is <strong>case-sensitive</strong>: <code>score</code>, <code>Score</code> and <code>SCORE</code> are three different names.</p>",
+         "cheat": [{"code": "high_score", "say": "Names use letters, digits and _. No spaces, and no digit at the start."}]},
 
         {"type": "quiz", "ask": "Which of these is a valid variable name?",
          "options": ["high_score", "2nd_place", "high score", "for"],
@@ -175,12 +186,14 @@
         {"type": "learn", "title": "Choose meaningful names",
          "html": "<p>A good name says what the variable holds. Both programs below work, but only the second one is easy to understand.</p>",
          "code": ["# Hard to understand", "a = 3.5", "b = 4", "", "# Easy to understand", "pen_price = 3.5", "pens_bought = 4"],
-         "after": "<p>In Python, variable names are usually written in small letters, with <code>_</code> between words.</p>"},
+         "after": "<p>In Python, variable names are usually written in small letters, with <code>_</code> between words.</p>",
+         "cheat": [{"code": "pen_price = 3.5", "say": "Choose a name that says what the variable holds."}]},
 
         {"type": "learn", "title": "Constants",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>constant</strong> is a named value that does not change while the program runs.</p></aside><p>Python does not stop you changing a constant. Instead, programmers write constant names in CAPITAL LETTERS to show that the value must not be changed.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "SIDE = 100", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)"],
-         "after": "<p>Use a constant for a fixed value, such as the number of days in a week. Use a variable for a value that changes, such as a score in a game.</p>"},
+         "after": "<p>Use a constant for a fixed value, such as the number of days in a week. Use a variable for a value that changes, such as a score in a game.</p>",
+         "cheat": [{"code": "SIDE = 100", "say": "A constant: a value that does not change. Write its name in CAPITALS."}]},
 
         {"type": "quiz", "ask": "A game stores the number of lives the player has left. The number goes down when the player is hit. Should it be a variable or a constant?",
          "options": ["A variable, because the value changes during the game", "A constant, because every game starts with 3 lives", "A constant, because it is a whole number", "A variable, because it must be written in capital letters"],

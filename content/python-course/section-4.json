@@ -8,11 +8,13 @@
         {"type": "learn", "title": "Asking a question",
          "html": "<p>Programs often need to ask a question, such as \"Is the score more than 100?\" The answer is always <code>True</code> or <code>False</code>.</p><aside class=\"callout callout-blue\"><p>A <strong>condition</strong> is a question in a program that is either True or False.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>comparison operator</strong> compares two values, such as <code>&gt;</code> (greater than) or <code>==</code> (equal to).</p></aside>",
          "code": ["print(5 > 3)", "print(10 == 7)", "age = 12", "print(age >= 13)"],
-         "after": "<p>The first line shows <code>True</code>. The other two show <code>False</code>.</p>"},
+         "after": "<p>The first line shows <code>True</code>. The other two show <code>False</code>.</p>",
+         "cheat": [{"code": "5 > 3", "say": "A condition: a question that is either True or False."}]},
 
         {"type": "learn", "title": "The comparison operators",
          "html": "<ul><li><code>==</code> equal to</li><li><code>!=</code> not equal to</li><li><code>&gt;</code> greater than</li><li><code>&lt;</code> less than</li><li><code>&gt;=</code> greater than or equal to</li><li><code>&lt;=</code> less than or equal to</li></ul><p>Be careful: one <code>=</code> stores a value in a variable. Two, <code>==</code>, ask whether two values are equal.</p>",
-         "code": ["colour = \"blue\"", "print(colour == \"blue\")", "print(colour != \"red\")"]},
+         "code": ["colour = \"blue\"", "print(colour == \"blue\")", "print(colour != \"red\")"],
+         "cheat": [{"code": "==  !=", "say": "Equal to, not equal to. One = stores a value. Two == compare."}, {"code": ">  <", "say": "Greater than, less than."}, {"code": ">=  <=", "say": "Greater than or equal to, less than or equal to."}]},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["score = 8", "print(score >= 8)"],
@@ -49,12 +51,14 @@
         {"type": "learn", "title": "Selection",
          "html": "<aside class=\"callout callout-blue\"><p><strong>Selection</strong> means choosing which code to run, depending on whether a condition is True or False.</p></aside><p>In Python, selection starts with <code>if</code>, then a condition, then a colon <code>:</code>.</p>",
          "code": ["points = int(input(\"Points: \"))", "if points >= 50:", "    print(\"You win a club badge!\")", "print(\"Thanks for playing\")"],
-         "after": "<p>Run it twice: type 70, then type 20. The badge message only shows when the condition is True. The last line always runs.</p>"},
+         "after": "<p>Run it twice: type 70, then type 20. The badge message only shows when the condition is True. The last line always runs.</p>",
+         "cheat": [{"code": "if points >= 50:", "say": "Runs the indented lines only when the condition is True. Needs a colon."}]},
 
         {"type": "learn", "title": "Indentation",
          "html": "<aside class=\"callout callout-blue\"><p><strong>Indentation</strong> means starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it.</p></aside><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
          "code": ["import turtle", "t = turtle.Turtle()", "answer = input(\"Draw a star? (yes or no) \")", "if answer == \"yes\":", "    t.color(\"gold\")", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "print(\"Finished\")"],
-         "after": "<p>Type <code>yes</code> and the turtle draws a star. Type anything else and it draws nothing.</p>"},
+         "after": "<p>Type <code>yes</code> and the turtle draws a star. Type anything else and it draws nothing.</p>",
+         "cheat": [{"code": "if answer == \"yes\":\n    print(\"OK\")", "say": "Lines indented by 4 spaces belong to the if."}]},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["x = 5", "if x > 10:", "    print(\"Big\")", "print(\"Done\")"],
@@ -87,11 +91,13 @@
          "html": "<p><code>else</code> gives the program a second path. The <code>else</code> lines run when the condition is False.</p>",
          "image": {"src": "python-course/if-else-flow.svg", "alt": "A flowchart. The condition points >= 50 is checked. If it is True, the if block runs. If it is False, the else block runs. Then the program carries on.", "width": 640, "height": 480},
          "code": ["points = int(input(\"Points: \"))", "if points >= 50:", "    print(\"You win!\")", "else:", "    print(\"Try again\")", "print(\"Game over\")"],
-         "after": "<p><code>else</code> has no condition, but it still needs a colon, and its lines are indented too.</p>"},
+         "after": "<p><code>else</code> has no condition, but it still needs a colon, and its lines are indented too.</p>",
+         "cheat": [{"code": "else:", "say": "Runs its indented lines when the condition is False."}]},
 
         {"type": "learn", "title": "Odd or even?",
          "html": "<p>In Section 3, you learned that a number is even if MOD 2 gives 0. Now the program can decide.</p>",
-         "code": ["number = int(input(\"Type a whole number: \"))", "if number % 2 == 0:", "    print(number, \"is even\")", "else:", "    print(number, \"is odd\")"]},
+         "code": ["number = int(input(\"Type a whole number: \"))", "if number % 2 == 0:", "    print(number, \"is even\")", "else:", "    print(number, \"is odd\")"],
+         "cheat": [{"code": "if n % 2 == 0:", "say": "Checks whether a number is even."}]},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["n = 7", "if n % 2 == 0:", "    print(\"Even\")", "else:", "    print(\"Odd\")"],
@@ -129,7 +135,8 @@
         {"type": "learn", "title": "More than two paths",
          "html": "<p><code>elif</code> means \"else if\". It adds another condition to check. Python checks the conditions from the top down, and runs only the <strong>first</strong> one that is True.</p>",
          "code": ["score = int(input(\"Score: \"))", "if score >= 80:", "    print(\"Gold medal\")", "elif score >= 60:", "    print(\"Silver medal\")", "elif score >= 40:", "    print(\"Bronze medal\")", "else:", "    print(\"Keep practising\")"],
-         "after": "<p>A score of 85 is more than 60 and more than 40 too, but it only gets <strong>Gold medal</strong>, because that condition comes first.</p>"},
+         "after": "<p>A score of 85 is more than 60 and more than 40 too, but it only gets <strong>Gold medal</strong>, because that condition comes first.</p>",
+         "cheat": [{"code": "elif score >= 60:", "say": "Else if: another condition. Only the first True one runs."}]},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["temp = 25", "if temp > 30:", "    print(\"Hot\")", "elif temp > 20:", "    print(\"Warm\")", "elif temp > 10:", "    print(\"Cool\")", "else:", "    print(\"Cold\")"],
@@ -176,12 +183,14 @@
       "steps": [
         {"type": "learn", "title": "and, or, not",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>Boolean operator</strong> joins or changes conditions. Python has three: <code>and</code>, <code>or</code> and <code>not</code>.</p></aside><ul><li><code>and</code>: True only if <strong>both</strong> conditions are True</li><li><code>or</code>: True if <strong>at least one</strong> condition is True</li><li><code>not</code>: turns True into False, and False into True</li></ul>",
-         "code": ["age = 12", "height = 140", "if age >= 10 and height >= 130:", "    print(\"You can ride the roller coaster\")"]},
+         "code": ["age = 12", "height = 140", "if age >= 10 and height >= 130:", "    print(\"You can ride the roller coaster\")"],
+         "cheat": [{"code": "a and b", "say": "True only if both conditions are True."}, {"code": "a or b", "say": "True if at least one condition is True."}, {"code": "not a", "say": "Turns True into False, and False into True."}]},
 
         {"type": "learn", "title": "Using or and not",
          "html": "<p>Use <code>or</code> when any one of several answers is fine. Use <code>not</code> to check the opposite.</p>",
          "code": ["day = input(\"What day is it? \")", "if day == \"Saturday\" or day == \"Sunday\":", "    print(\"It is the weekend!\")", "raining = False", "if not raining:", "    print(\"Let's play outside\")"],
-         "after": "<p>Each side of <code>or</code> needs a full comparison. <code>day == \"Saturday\" or \"Sunday\"</code> does not work the way you might expect.</p>"},
+         "after": "<p>Each side of <code>or</code> needs a full comparison. <code>day == \"Saturday\" or \"Sunday\"</code> does not work the way you might expect.</p>",
+         "cheat": [{"code": "day == \"Sat\" or day == \"Sun\"", "say": "Each side of or needs a full comparison."}]},
 
         {"type": "quiz", "predict": true, "ask": "Predict what this program shows. Choose your answer, then run it to check.",
          "code": ["a = 5", "b = 12", "print(a > 3 and b < 10)"],
@@ -196,7 +205,8 @@
 
         {"type": "learn", "title": "Range checks",
          "html": "<aside class=\"callout callout-blue\"><p>A <strong>range check</strong> makes sure a value is between a lowest and a highest value.</p></aside><p>Use <code>and</code> to join the two limits.</p>",
-         "code": ["mark = int(input(\"Test mark (0 to 100): \"))", "if mark >= 0 and mark <= 100:", "    print(\"Mark saved\")", "else:", "    print(\"That mark is not possible\")"]},
+         "code": ["mark = int(input(\"Test mark (0 to 100): \"))", "if mark >= 0 and mark <= 100:", "    print(\"Mark saved\")", "else:", "    print(\"That mark is not possible\")"],
+         "cheat": [{"code": "if mark >= 0 and mark <= 100:", "say": "A range check: is the value between a lowest and a highest value?"}]},
 
         {"type": "fill", "ask": "Complete the program. It only accepts a size from 10 to 200.",
          "code": ["size = int(input(\"Size: \"))", "if size >= 10 [[and]] size [[<=]] 200:", "    print(\"Good size\")", "else:", "    print(\"Choose a size from 10 to 200\")"],

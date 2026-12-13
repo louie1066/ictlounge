@@ -871,6 +871,7 @@
       count.textContent = "Step " + (i + 1) + " of " + steps.length;
       backBtn.disabled = i === 0;
       nextBtn.textContent = i === steps.length - 1 ? "Finish lesson ✓" : "Continue →";
+      cheatUpTo(i);   // the cheat sheet shows this lesson's code up to this screen
       update();
       if (focus) {
         var title = steps[i].querySelector(".pc-step-title");
@@ -906,6 +907,7 @@
       progress.done[id] = true;
       progress.reached[id] = steps.length;
       saveProgress();
+      cheatUpTo(steps.length);   // lesson finished: all of its code
       steps.forEach(function (s) { s.classList.remove("is-current"); });
       barFill.style.width = "100%";
       nav.hidden = true;
@@ -1192,7 +1194,40 @@
     }
   }
 
-  document.querySelectorAll(".pc-code code").forEach(function (c) {
+  /* Cheat sheet (generate.py pc_cheat_sheet): the floating "Cheat sheet" button opens and closes the panel; the x and Escape close it.
+     cheatUpTo(i) shows this lesson's entries only up to screen i (data-pc-cheat-at), hides section groups left empty,
+     and shows a "Nothing yet" line when no entry is visible. */
+  var cheat = document.getElementById("pc-cheat");
+  var cheatFab = document.querySelector(".pc-cheat-fab");
+  function cheatOpen(open, focus) {
+    if (!cheat) { return; }
+    cheat.hidden = !open;
+    cheatFab.setAttribute("aria-expanded", open ? "true" : "false");
+    cheatFab.classList.toggle("is-open", open);
+    if (focus) { (open ? cheat.querySelector(".calc-close") : cheatFab).focus({ preventScroll: true }); }
+    if (open) {   // start at this lesson's first new entry, or at the end of the list
+      var first = cheat.querySelector("li.is-new:not([hidden])");
+      cheat.scrollTop = first ? first.offsetTop - cheat.querySelector(".calc-panel-head").offsetHeight - 40 : cheat.scrollHeight;
+    }
+  }
+  function cheatUpTo(i) {
+    if (!cheat) { return; }
+    cheat.querySelectorAll("[data-pc-cheat-at]").forEach(function (li) { li.hidden = Number(li.getAttribute("data-pc-cheat-at")) > i; });
+    var any = false;
+    cheat.querySelectorAll("[data-pc-cheat-group]").forEach(function (g) {
+      var shown = g.querySelector("li:not([hidden])") !== null;
+      g.hidden = !shown;
+      any = any || shown;
+    });
+    cheat.querySelector("[data-pc-cheat-empty]").hidden = any;
+  }
+  if (cheat) {
+    cheatFab.addEventListener("click", function () { cheatOpen(cheat.hidden, true); });
+    cheat.querySelector(".calc-close").addEventListener("click", function () { cheatOpen(false, true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cheat.hidden) { cheatOpen(false, true); } });
+  }
+
+  document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
     if (!c.closest(".pc-fillcode")) { c.innerHTML = H.colour(c.textContent); }
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");
