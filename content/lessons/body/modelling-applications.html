@@ -1,11 +1,18 @@
 <h2>Lesson Objectives</h2>
-<aside class="callout callout-blue"><ul><li>Know what a computer model is.</li><li>Understand how models are used for finance, buildings, floods, traffic and weather.</li><li>Give advantages and disadvantages of using models rather than humans.</li></ul></aside>
+<aside class="callout callout-blue"><ul><li>Know what a computer model is.</li><li>Understand how models are used for finance, buildings, floods, traffic and weather.</li><li>Be able to give advantages and disadvantages of using models rather than humans.</li></ul></aside>
 <h2>What is a computer model?</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s03.jpg"/></figure>
+<aside class="callout callout-yellow"><p>A computer model (or simulation) is a program that copies how a real system behaves, using data, rules and formulas.</p></aside>
+<p>We build models to understand how something works, to predict what will happen in the future, and to test changes before trying them for real.</p>
 <ul><li>A computer model uses data, rules and formulas to copy a real-life situation</li><li>Made with spreadsheets or special software</li><li>Ask "what if?" questions:<ul><li>Change an input</li><li>See how the output changes</li></ul></li><li>Used to predict what will happen</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s03.jpg"/></figure>
+<h3 class="section-divider">Inputs, process and outputs</h3>
+<p>Every model has three parts. The <strong>inputs</strong> are the data and values you can change. The <strong>process</strong> is the rules and formulas. The <strong>outputs</strong> are the results, which are often predictions.</p>
+<figure class="lesson-figure is-wide"><img alt="A computer model diagram. Inputs (price $8, number sold 60, cost $5 each, design fee $100) go into a model of rules and formulas, which outputs a predicted profit of $80. A What if? arrow leads from the output back to the inputs." loading="lazy" src="{{root}}images/lessons/u62-model-inputs-outputs.svg"/><figcaption>Change an input and run the model again to answer a &quot;what if?&quot; question.</figcaption></figure>
+<aside class="callout callout-blue"><p>A model is only as good as its data and its rules. If either is wrong, the predictions will be wrong too.</p></aside>
 <h2>Personal finance</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s04.jpg"/></figure>
+<p>Spreadsheets are the most common tool for money models. Each value sits in a cell, and formulas use those cells to work out totals. Change one number and every result that depends on it updates straight away.</p>
 <h3>Characteristics</h3>
 <ul><li>Inputs: income, spending, interest rates</li><li>Outputs: savings, loan payments, balance</li><li>Shown in a spreadsheet and graphs</li><li>Change inputs to ask "what if?"</li></ul>
 <h3 class="section-divider">Uses</h3>
@@ -22,11 +29,19 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s06.jpg"/></figure>
 <h3 class="section-divider">Personal finance: loan and mortgage payments</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Bar chart of total interest paid: Loan A $116,702 and Loan B $150,754. Loan A is cheaper by $34,052 in interest." loading="lazy" src="{{root}}images/lessons/modelling-loan-interest.svg"/></figure>
+<p>A mortgage is a loan to buy a home. Interest is the extra money you pay back for borrowing.</p>
 <ul><li>Enter amount borrowed, interest rate and years</li><li>Model works out monthly payments</li><li>Compare different loans</li><li>Shows total interest paid</li></ul>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th></th><th>Loan A</th><th>Loan B</th></tr></thead><tbody><tr><td colspan="3"><strong>INPUTS</strong></td></tr><tr><td>Amount borrowed</td><td>$200,000</td><td>$200,000</td></tr><tr><td>Interest rate</td><td>4%</td><td>5%</td></tr><tr><td>Years</td><td>25</td><td>25</td></tr><tr><td colspan="3"><strong>OUTPUTS (calculated)</strong></td></tr><tr><td>Monthly payment</td><td>$1,056</td><td>$1,169</td></tr><tr><td>Total paid</td><td>$316,702</td><td>$350,754</td></tr><tr><td>Total interest</td><td>$116,702</td><td>$150,754</td></tr></tbody></table></div>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Bar chart of total interest paid: Loan A $116,702 and Loan B $150,754. Loan A is cheaper by $34,052 in interest." loading="lazy" src="{{root}}images/lessons/modelling-loan-interest.svg"/></figure>
+<h3 class="section-divider">Personal finance: a spreadsheet model</h3>
+<p>A class plans to sell T-shirts to raise money. The design costs $100, each shirt costs $5 to print, and the class will sell them for $8.</p>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Cell</th><th>Item</th><th>Value</th><th>Formula</th></tr></thead><tbody><tr><td>B1</td><td>Selling price ($)</td><td>8</td><td>typed in</td></tr><tr><td>B2</td><td>Cost per shirt ($)</td><td>5</td><td>typed in</td></tr><tr><td>B3</td><td>Number sold</td><td>60</td><td>typed in</td></tr><tr><td>B4</td><td>Design fee ($)</td><td>100</td><td>typed in</td></tr><tr><td>B5</td><td>Profit per shirt ($)</td><td>3</td><td>=B1-B2</td></tr><tr><td>B6</td><td>Total profit ($)</td><td>80</td><td>=B5*B3-B4</td></tr></tbody></table></div>
+<p>Now the class can ask &quot;what if?&quot;:</p>
+<ul><li><strong>Price $10, 60 sold:</strong> profit rises to $200</li><li><strong>Price $10, only 45 sold:</strong> profit is $125</li><li><strong>Price $8, only 30 sold:</strong> profit is -$10 (a loss)</li></ul>
+<aside class="callout callout-blue"><p>The model answers each question in seconds, without the class having to print a single T-shirt.</p></aside>
 <h2>Bridge and building design</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s08.jpg"/></figure>
+<p>Engineers and architects must test a design long before building starts. A mistake found on screen costs very little to fix. A mistake found after building could cost lives.</p>
 <h3>Characteristics</h3>
 <ul><li>A 3D model of the design is made</li><li>Inputs: materials, weight, wind speed, earthquakes</li><li>Shows weak points and stress</li><li>Design is changed and tested again</li></ul>
 <h3 class="section-divider">Uses</h3>
@@ -36,18 +51,33 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s09.jpg"/></figure>
 <ul><li>Model the bridge with heavy traffic</li><li>Test strong winds and floods</li><li>Weak points shown in red</li><li>Change the design until it is safe</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s09.jpg"/></figure>
+<aside class="callout callout-blue"><p>Computer results are checked with a small-scale model of the bridge or building, tested in a wind tunnel.</p></aside>
+<figure class="lesson-figure is-wide"><img alt="A bridge model with labels for the tests it must pass: heavy traffic on the deck, strong wind from the side, an earthquake, and flood water and ice pushing on the pillars." loading="lazy" src="{{root}}images/lessons/u62-bridge-tests.svg"/><figcaption>A bridge model is tested against many dangers.</figcaption></figure>
 <h3 class="section-divider">Modelling: tall buildings and earthquakes</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s10.jpg"/></figure>
 <ul><li>Model shakes the building like an earthquake</li><li>Shows how much it sways</li><li>Test different materials and shapes</li><li>Cheapest safe design chosen</li></ul>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Design</th><th>Sway</th><th>Cost</th><th>Result</th></tr></thead><tbody><tr><td>A: concrete box</td><td>30 cm</td><td>$40m</td><td>Too unsafe</td></tr><tr><td>B: steel frame</td><td>15 cm</td><td>$45m</td><td>Chosen</td></tr><tr><td>C: steel + dampers</td><td>8 cm</td><td>$60m</td><td>Too costly</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Design</th><th>Sway</th><th>Cost</th><th>Result</th></tr></thead><tbody><tr><td>A: concrete box</td><td>30 cm</td><td>$40 million</td><td>Too unsafe</td></tr><tr><td>B: steel frame</td><td>15 cm</td><td>$45 million</td><td>Chosen</td></tr><tr><td>C: steel + dampers</td><td>8 cm</td><td>$60 million</td><td>Too costly</td></tr></tbody></table></div>
+<p>Dampers are heavy weights or shock absorbers that reduce swaying.</p>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s10.jpg"/></figure>
+<h3 class="section-divider">Tall buildings: other tests</h3>
+<ul><li><strong>Fire:</strong> how long the structure stays strong and how people get out</li><li><strong>Lifts:</strong> how to move thousands of people up and down quickly</li><li><strong>Comfort:</strong> whether swaying in strong winds would scare the people inside</li></ul>
+<h3 class="section-divider">Features of 3D design models</h3>
+<ul><li>Zoom in to see small details</li><li>Rotate the design to see it from any angle</li><li>Find design faults before building starts</li><li>Change the design and test it again quickly</li></ul>
 <h2>Flood water management</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s11.jpg"/></figure>
+<p>A flood model works out where water could come from, how far it would spread and how deep it would get. Planners use it to see how well different flood defences would work.</p>
 <h3>Characteristics</h3>
 <ul><li>Inputs: rainfall, river levels, land height, tides</li><li>Predicts where water will go and how deep</li><li>Shows areas at risk on a map</li></ul>
 <h3 class="section-divider">Uses</h3>
 <ul><li>Plan flood defences (walls, barriers)</li><li>Warn people and plan evacuations</li><li>Decide where to build homes</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s11.jpg"/></figure>
+<h3 class="section-divider">Flood models: what data goes in?</h3>
+<ul><li>The shape of rivers and coasts, including narrow points where water backs up</li><li>The size of bridges, gates and weirs (low walls across a river) in the area</li><li>Tides, wind and the time of year</li><li>How much water is flowing in from upstream</li><li>Records of real floods in the past, to check the model is accurate</li></ul>
+<figure class="lesson-figure is-wide"><img alt="A sensor beside a river measures water and rain levels and sends them to a flood model. The model produces a flood risk map and a flood warning." loading="lazy" src="{{root}}images/lessons/u62-flood-model.svg"/><figcaption>Sensors send live readings to the flood model.</figcaption></figure>
+<h3 class="section-divider">Sensors instead of people</h3>
+<p>Many flood systems use sensors to measure water levels, waves and wind, instead of people taking readings. Sensors:</p>
+<ul><li>Take readings all day and night, more often and more accurately</li><li>Keep people away from dangerous water</li><li>Spot rising water faster, so warnings go out earlier</li><li>Feed new data into the model, so it gets closer to reality</li></ul>
+<aside class="callout callout-blue"><p>For example, London&#39;s Thames Barrier is closed when computer forecasts predict a dangerously high tide.</p></aside>
 <h3 class="section-divider">Flood models: planning flood defences</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s12.jpg"/></figure>
 <ul><li>Shows where water will overflow</li><li>Test walls, barriers and drains on screen</li><li>Choose the best place to build them</li></ul>
@@ -62,30 +92,45 @@
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s14.jpg"/></figure>
 <h2>Traffic management</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s15.jpg"/></figure>
+<p>A traffic model copies how vehicles move through roads and junctions. Planners can test changes on screen at no risk, instead of causing real traffic jams.</p>
 <h3>Characteristics</h3>
 <ul><li>Inputs: number of vehicles, road layout, light timings</li><li>Shows where queues build up</li><li>Test changes safely on screen</li></ul>
 <h3 class="section-divider">Uses</h3>
 <ul><li>Change traffic light timings</li><li>Plan new roads, lanes or roundabouts</li><li>Reduce jams, journey times and pollution</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s15.jpg"/></figure>
+<h3 class="section-divider">Traffic models: collecting the data</h3>
+<p>A model must match real traffic, so data is collected over many days. <strong>Induction loop sensors</strong> (wire loops under the road surface) count each vehicle that passes over them. They record:</p>
+<ul><li>How many vehicles pass in each direction</li><li>The time of day, and whether it is a weekday, weekend or holiday</li><li>How long the queues get</li><li>How long a vehicle takes to clear the junction</li><li>Nearby pedestrian crossings and turning lanes</li></ul>
+<aside class="callout callout-blue"><p>Before it is used, the model is checked against real traffic counts. Only when its results match reality can it be trusted to test new ideas.</p></aside>
 <h3 class="section-divider">Traffic models: changing light timings</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s16.jpg"/></figure>
 <ul><li>Model counts cars at each junction</li><li>Try longer green lights on busy roads</li><li>See which timing gives the shortest queues</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s16.jpg"/></figure>
+<h3 class="section-divider">Traffic lights in real life</h3>
+<figure class="lesson-figure is-wide"><img alt="An induction loop sensor in the road counts cars and sends the count to a computer. The computer compares it with model data and changes the traffic light timing." loading="lazy" src="{{root}}images/lessons/u62-traffic-loop.svg"/><figcaption>Sensors, a computer and the model work together to control the lights.</figcaption></figure>
+<p>Sensors in the road count the vehicles. The computer compares the count with the best timings found by the model, then changes the lights if needed.</p>
 <h3 class="section-divider">Traffic models: planning new roads</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s17.jpg"/></figure>
 <ul><li>Test a new lane, road or roundabout on screen</li><li>See how traffic would change</li><li>Avoid building something that does not work</li></ul>
+<aside class="callout callout-blue"><p>For example, before a new school opens near a junction, a model can add hundreds of extra cars at 8 am and show whether the junction will cope.</p></aside>
+
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s17.jpg"/></figure>
 <h3 class="section-divider">Traffic models: less pollution and shorter journeys</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s18.jpg"/></figure>
-<ul><li>Smoother traffic = fewer stops</li><li>Less fuel used and less pollution</li><li>Shorter journey times for buses and cars</li></ul>
+<ul><li>Smoother traffic means fewer stops</li><li>Less fuel used and less pollution</li><li>Shorter journey times for buses and cars</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s18.jpg"/></figure>
 <h2>Weather forecasting</h2>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s19.jpg"/></figure>
+<p>Automatic weather stations collect data every hour of every day. They use sensors to measure rainfall, temperature, wind speed, wind direction, air pressure and humidity (how much water is in the air).</p>
 <h3>Characteristics</h3>
 <ul><li>Data from satellites, sensors, balloons, ships and radar</li><li>Supercomputers run the model</li><li>Compares with past weather patterns</li><li>Predicts temperature, rain, wind and storms</li></ul>
 <h3 class="section-divider">Uses</h3>
 <ul><li>Daily forecasts</li><li>Storm and flood warnings</li><li>Planning for farmers, airlines and events</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s19.jpg"/></figure>
+<h3 class="section-divider">How a weather model works</h3>
+<p>The model splits the air above the Earth into a 3D grid of boxes. Sensor data goes into each box, and the model uses formulas to work out how heat, water and air will move between the boxes over time.</p>
+<figure class="lesson-figure is-wide"><img alt="On the left, layers of grid boxes show the air split into a 3D grid. On the right, a cycle: collect data, run the model, make the forecast, compare with the real weather, improve the model." loading="lazy" src="{{root}}images/lessons/u62-weather-model.svg"/><figcaption>A weather model keeps improving by comparing its forecasts with the real weather.</figcaption></figure>
+<aside class="callout callout-blue"><p>The model is so large that only supercomputers can run it fast enough to give a forecast in time.</p></aside>
 <h3 class="section-divider">Weather models: daily forecasts</h3>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s20.jpg"/></figure>
 <ul><li>Forecast for the next few days</li><li>Shown on TV, websites and apps</li><li>Temperature, rain and wind</li></ul>
@@ -99,4 +144,6 @@
 <ul><li>Farmers choose when to plant and harvest</li><li>Airlines plan routes around storms</li><li>Events planned for good weather</li></ul>
 <figure class="lesson-figure lesson-figure--fit lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u62-s22.jpg"/></figure>
 <h2>Computer modelling vs humans: advantages and disadvantages</h2>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Cheaper: no need to build real versions</td><td>Only as good as its data and rules</td></tr><tr><td>Safer: nobody is put at risk</td><td>Cannot include every real-life factor</td></tr><tr><td>Faster: many tests in a short time</td><td>Software, hardware and experts are expensive</td></tr><tr><td>Can test things that are hard to do for real (e.g. earthquakes)</td><td rowspan="2">Programmer errors give wrong results</td></tr><tr><td>Easy to repeat with changes</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Cheaper: no need to build real versions.</td><td>Only as good as its data and rules.</td></tr><tr><td>Safer: nobody is put at risk.</td><td>Cannot include every real-life factor.</td></tr><tr><td>Faster: many tests in a short time.</td><td>Software, hardware and experts are expensive.</td></tr><tr><td>Can test things that are hard to do for real (e.g. earthquakes).</td><td rowspan="2">Programmer errors give wrong results</td></tr><tr><td>Results that would take years in real life come quickly (e.g. climate change).</td><td>People may not trust the results.</td></tr><tr><td>Places that are hard to reach can be tested (e.g. space, deep sea).</td><td>Results always differ a little from real life.</td></tr><tr><td>Easy to repeat with changes.</td></tr></tbody></table></div>
+<aside class="callout callout-blue"><p>Building a model can also be expensive. Its cost must be compared with the cost of testing for real before deciding which to use.</p></aside>
+
