@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A maths toolbox. math.sqrt(16) gives 4.0, math.pi gives 3.14159, math.floor(3.9) gives 3, round(3.67) gives 4, round(3.14159, 2) gives 3.14 and abs(-5) gives 5. The math routines need import math first. round and abs are always ready</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="8" width="300" height="136" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="160" y="62" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">math.sqrt(16)</text>
+  <text x="160" y="116" font-size="30" text-anchor="middle" fill="#1d6fa5" font-weight="700">gives 4.0</text>
+  <rect x="330" y="8" width="300" height="136" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="480" y="62" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">round(3.67)</text>
+  <text x="480" y="116" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">gives 4</text>
+  <rect x="10" y="156" width="300" height="136" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="160" y="210" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">math.pi</text>
+  <text x="160" y="264" font-size="30" text-anchor="middle" fill="#1d6fa5" font-weight="700">gives 3.14159...</text>
+  <rect x="330" y="156" width="300" height="136" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="480" y="210" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">round(3.14159, 2)</text>
+  <text x="480" y="264" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">gives 3.14</text>
+  <rect x="10" y="304" width="300" height="136" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="160" y="358" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">math.floor(3.9)</text>
+  <text x="160" y="412" font-size="30" text-anchor="middle" fill="#1d6fa5" font-weight="700">gives 3</text>
+  <rect x="330" y="304" width="300" height="136" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="480" y="358" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">abs(-5)</text>
+  <text x="480" y="412" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">gives 5</text>
+  <text x="160" y="466" font-size="26" text-anchor="middle" fill="#1d6fa5" font-weight="700">Blue: import math first</text>
+  <text x="480" y="466" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700">Amber: always ready</text>
+</svg>
