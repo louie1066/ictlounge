@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A validation loop: ask the user, then check the answer. If it is not OK, show a message and ask again. If it is OK, carry on. The while condition describes the bad answers</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="55" width="180" height="80" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="100" y="91" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Ask the</text>
+  <text x="100" y="123" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">user</text>
+  <path d="M190 95H210" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <polygon points="210,95 330,25 450,95 330,165" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="330" y="91" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Answer</text>
+  <text x="330" y="123" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">OK?</text>
+  <path d="M450 95H508" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a15803d)"/>
+  <text x="479" y="82" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700">Yes</text>
+  <rect x="510" y="55" width="120" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="570" y="106" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Carry on</text>
+  <path d="M330 165V218" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#ab91c1c)"/>
+  <text x="362" y="198" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">No</text>
+  <rect x="190" y="224" width="280" height="70" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="330" y="270" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Show a message</text>
+  <path d="M190 259H100V140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <text x="112" y="212" font-size="26" text-anchor="start" fill="#475569" font-weight="700">ask again</text>
+  <rect x="10" y="318" width="620" height="150" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="364" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">sides = int(input("Sides: "))</text>
+  <text x="26" y="408" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">while sides &lt; 3 or sides &gt; 12:</text>
+  <text x="26" y="452" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    sides = int(input("Sides: "))</text>
+</svg>

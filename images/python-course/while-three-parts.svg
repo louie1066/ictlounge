@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A while loop has three parts: 1 start, set the variable before the loop; 2 check, the condition on the while line; 3 change, a line inside the loop that changes the variable so the condition can become False</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="40" width="440" height="214" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <rect x="16" y="60" width="428" height="48" rx="6" fill="#15803d" opacity="0.55"/>
+  <rect x="16" y="110" width="428" height="48" rx="6" fill="#b45309" opacity="0.55"/>
+  <rect x="16" y="210" width="428" height="48" rx="6" fill="#1d6fa5" opacity="0.55"/>
+  <text x="26" y="88" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">lives = 3</text>
+  <text x="26" y="138" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">while lives &gt; 0:</text>
+  <text x="26" y="188" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    print("Lives:", lives)</text>
+  <text x="26" y="238" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    lives = lives - 1</text>
+  <rect x="462" y="53" width="168" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="546" y="87" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">1  Start</text>
+  <path d="M462 78H452" stroke="#15803d" stroke-width="4"/>
+  <rect x="462" y="103" width="168" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="546" y="137" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">2  Check</text>
+  <path d="M462 128H452" stroke="#b45309" stroke-width="4"/>
+  <rect x="462" y="203" width="168" height="50" rx="10" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="546" y="237" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">3  Change</text>
+  <path d="M462 228H452" stroke="#1d6fa5" stroke-width="4"/>
+  <text x="320" y="330" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">Start it.  Check it.  Change it.</text>
+  <rect x="40" y="365" width="560" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="400" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700">No change inside the loop,</text>
+  <text x="320" y="432" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700">and the loop never ends.</text>
+</svg>
