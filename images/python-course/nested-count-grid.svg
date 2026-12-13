@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Counting a nested loop. The outer loop runs 3 times and the inner loop runs 4 times each round, so the inner lines run 3 times 4, which is 12 times in total. The 12 steps are shown as dots in 3 rows of 4</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">3 rows of 4 = 12 times in total</text>
+  <text x="20" y="99" font-size="26" text-anchor="start" fill="#1d6fa5" font-weight="700">Round 1</text>
+  <circle cx="230" cy="90" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="230" y="99" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">1</text>
+  <circle cx="330" cy="90" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="99" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">2</text>
+  <circle cx="430" cy="90" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="430" y="99" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">3</text>
+  <circle cx="530" cy="90" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="530" y="99" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">4</text>
+  <text x="20" y="177" font-size="26" text-anchor="start" fill="#1d6fa5" font-weight="700">Round 2</text>
+  <circle cx="230" cy="168" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="230" y="177" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">5</text>
+  <circle cx="330" cy="168" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="177" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">6</text>
+  <circle cx="430" cy="168" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="430" y="177" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">7</text>
+  <circle cx="530" cy="168" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="530" y="177" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">8</text>
+  <text x="20" y="255" font-size="26" text-anchor="start" fill="#1d6fa5" font-weight="700">Round 3</text>
+  <circle cx="230" cy="246" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="230" y="255" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">9</text>
+  <circle cx="330" cy="246" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="255" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">10</text>
+  <circle cx="430" cy="246" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="430" y="255" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">11</text>
+  <circle cx="530" cy="246" r="28" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="530" y="255" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">12</text>
+  <text x="320" y="338" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">outer 3  ×  inner 4  =  12</text>
+  <rect x="10" y="362" width="620" height="106" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="26" y="408" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for i in range(3):</text>
+  <text x="26" y="452" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    for j in range(4):</text>
+</svg>
