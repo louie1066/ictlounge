@@ -6054,7 +6054,11 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 
 /* Python Course: the next button the learner should press is golden yellow (js/py-course.js update(): Continue, Check,
    Submit or Try it; generate.py: Next lesson and Start the course). Dark brown text keeps the contrast high in both themes. */
-.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled) { background: #facc15; border-color: #ca8a04; color: #422006; }
+.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled) { background: #fca5a5; border-color: #dc2626; color: #450a0a; }
 .quiz-button.pc-gold:hover, .quiz-button.pc-gold:focus-visible,
-.quiz-button.is-next-action:not(:disabled):hover, .quiz-button.is-next-action:not(:disabled):focus-visible { background: #eab308; border-color: #a16207; color: #422006; }
-.quiz-button.pc-gold:focus-visible, .quiz-button.is-next-action:focus-visible { outline-color: #a16207; }
+.quiz-button.is-next-action:not(:disabled):hover, .quiz-button.is-next-action:not(:disabled):focus-visible { background: #f87171; border-color: #b91c1c; color: #450a0a; }
+.quiz-button.pc-gold:focus-visible, .quiz-button.is-next-action:focus-visible { outline-color: #b91c1c; }
+:root[data-theme="dark"] .quiz-button.pc-gold, :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled) { border-color: #f87171; }
+:root[data-theme="dark"] .quiz-button.pc-gold:hover, :root[data-theme="dark"] .quiz-button.pc-gold:focus-visible,
+:root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):hover, :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):focus-visible { background: #fecaca; border-color: #fecaca; }
+:root[data-theme="dark"] .quiz-button.pc-gold:focus-visible, :root[data-theme="dark"] .quiz-button.is-next-action:focus-visible { outline-color: #fecaca; }
