@@ -4366,10 +4366,10 @@ html.js .carousel-btn { display: flex; }
 /* Activity questions are numbered "Question n of N" (.quiz-num) like the unit tests, so no a) b) counter. */
 .activity-ask .quiz-ask { margin-top: 6px; }
 .activity-q .quiz-kind { margin: 4px 0 10px; }
-.activity-ask code, .activity-sum { font-family: Consolas, "Courier New", monospace; font-size: 1.05em; letter-spacing: 0.12em; }
+.activity-ask code, .activity-sum { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .activity-q legend { padding: 0; }
-.activity-input { font: inherit; font-family: Consolas, "Courier New", monospace; letter-spacing: 0.1em; width: 14em; max-width: 100%;
+.activity-input { font: inherit; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; width: 14em; max-width: 100%;
   padding: 6px 10px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface, #ffffff); color: var(--text); }
 .activity-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .activity-q.is-correct .activity-input { border-color: var(--panel-green-border); background: var(--panel-green-bg); }
@@ -4956,9 +4956,9 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   margin: 16px 0 0;
 }
 :root[data-theme="light"] .ce {
-  --ce-bg: #ffffff; --ce-text: #1e293b; --ce-gutter-bg: #f1f5f9; --ce-gutter-text: #5a6470;
-  --ce-tag: #1d4ed8; --ce-attr: #0f766e; --ce-str: #166534; --ce-com: #5a6470; --ce-kw: #7e22ce;
-  --ce-num: #9a3412; --ce-fn: #1d4ed8; --ce-sel: #1d4ed8; --ce-prop: #0f766e;
+  --ce-bg: #ffffff; --ce-text: #0b1220; --ce-gutter-bg: #f1f5f9; --ce-gutter-text: #475569;
+  --ce-tag: #1e40af; --ce-attr: #0f766e; --ce-str: #14532d; --ce-com: #475569; --ce-kw: #6b21a8;
+  --ce-num: #7c2d12; --ce-fn: #1e40af; --ce-sel: #1d4ed8; --ce-prop: #0f766e;
   --ce-err: #b91c1c; --ce-warn: #8a5a00; --ce-on-accent: #ffffff; --ce-select: rgba(54, 88, 127, 0.28);
 }
 .ce[hidden] { display: none; }
@@ -4983,7 +4983,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .ce-panel[hidden] { display: none; }
 .ce-panel:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ce-gutter, .ce-highlight, .ce-area {
-  font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: 0.9rem; line-height: 1.5; tab-size: 2;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.5; tab-size: 2;
   letter-spacing: 0; font-variant-ligatures: none; white-space: pre; text-size-adjust: none; -webkit-text-size-adjust: none;
 }
 .ce-gutter { margin: 0; padding: 10px 8px 30px; overflow: hidden; text-align: right; user-select: none; color: var(--ce-gutter-text); background: var(--ce-gutter-bg); border-right: 1px solid var(--border); }
@@ -5060,7 +5060,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .py-filebar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 6px; }
 .py-filelabel { flex: none; font-weight: 700; }
 .py-filename {
-  flex: 1 1 auto; min-width: 0; max-width: 18rem; min-height: 40px; padding: 4px 10px; font-family: Consolas, "Courier New", ui-monospace, monospace;
+  flex: 1 1 auto; min-width: 0; max-width: 18rem; min-height: 40px; padding: 4px 10px; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
   font-size: 1rem; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 6px;
 }
 .py-filename:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -5071,7 +5071,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .py .py-label { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; min-height: 44px; display: flex; align-items: center; }
 .py-console {
   box-sizing: border-box; height: var(--ce-h); margin: 0; padding: 10px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
-  font-family: Consolas, "Courier New", ui-monospace, monospace; line-height: 1.5; color: var(--ce-text); background: var(--ce-bg);
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; line-height: 1.5; color: var(--ce-text); background: var(--ce-bg);
   border: 2px solid var(--border); border-radius: 6px;
 }
 .py-console:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -5156,11 +5156,11 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .py-trace-speed { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
 .py-trace-speed input { width: 6.5rem; accent-color: #16a34a; }
 .py-trace-next { min-height: 1.5em; margin: 0 0 8px; overflow-wrap: anywhere; }
-.py-trace-next code { font-family: Consolas, "Courier New", ui-monospace, monospace; }
+.py-trace-next code { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
 .py-trace-wrap { max-height: 20rem; overflow: auto; background: var(--surface); border: 2px solid var(--border); border-radius: 6px; }
 .py-trace-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* The table grows sideways and scrolls inside its box, so names and numbers are never split; only long values such as lists wrap, at their spaces. */
-.py-trace-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: var(--py-fs); }
+.py-trace-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: var(--py-fs); }
 .py-trace-table th, .py-trace-table td { padding: 6px 8px; text-align: left; vertical-align: top; white-space: nowrap; border: 1px solid var(--border); }
 .py-trace-table td { max-width: 16em; white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
 .py-trace-table th { position: sticky; top: 0; z-index: 1; font-family: inherit; color: var(--title); background: var(--table-head); }
@@ -5875,7 +5875,7 @@ html.js .share { display: block; }
 .pc-tiles, .lesson .lesson-card ul.pc-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pc-tiles li { margin: 0; }
 .pc-tile {
-  min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; font-family: Consolas, "Courier New", ui-monospace, monospace; font-size: 1rem;
+  min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1rem;
   font-weight: 700; color: var(--text); background: var(--surface); border: 2px solid var(--accent-cyan); border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 .pc-tile:hover { background: var(--current-row); }
