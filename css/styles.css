@@ -5968,6 +5968,7 @@ html.js .share { display: block; }
 }
 :root[data-theme="dark"] .pc-lesson-link { background: var(--bg); }
 .pc-lesson-link::before { content: counter(pcl) "."; min-width: 1.6em; color: var(--text-muted); }
+@media (max-width: 767px) { .pc-lesson-link::before { display: none; } }
 .pc-lesson-link:hover, .pc-lesson-link:focus-visible { background: var(--current-row); border-left-color: #EF5D15; }
 .pc-lesson-link .pc-lesson-name { flex: 1 1 auto; }
 .pc-tick { flex: none; margin-left: auto; color: #15803d; font-weight: 700; }
