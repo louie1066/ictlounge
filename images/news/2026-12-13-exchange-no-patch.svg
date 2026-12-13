@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Exchange flaw CVE-2026-145693: no patch yet, temporary mitigation available</title>
+<desc id="d">A box for the exploited Exchange flaw splits into two boxes: a permanent patch, not yet available, and a temporary emergency mitigation, which is available.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;text-anchor:middle}</style>
+<rect width="400" height="300" fill="#f1f5f9"/>
+<rect x="70" y="20" width="260" height="70" rx="10" fill="#fff" stroke="#EF5D15" stroke-width="4"/>
+<text x="200" y="51" font-size="19" font-weight="700" fill="#1e293b">Exchange flaw</text>
+<text x="200" y="75" font-size="17" fill="#475569">used in attacks</text>
+<path d="M105 90 V136" stroke="#475569" stroke-width="6" fill="none"/>
+<path d="M91 134 L105 150 L119 134 Z" fill="#475569"/>
+<path d="M295 90 V136" stroke="#475569" stroke-width="6" fill="none"/>
+<path d="M281 134 L295 150 L309 134 Z" fill="#475569"/>
+<rect x="16" y="152" width="178" height="120" rx="10" fill="#fff" stroke="#475569" stroke-width="4"/>
+<text x="105" y="208" font-size="19" font-weight="700" fill="#1e293b">Permanent patch</text>
+<text x="105" y="232" font-size="17" fill="#475569">not yet available</text>
+<rect x="206" y="152" width="178" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+<text x="295" y="208" font-size="19" font-weight="700" fill="#1e293b">Temporary fix</text>
+<text x="295" y="232" font-size="17" fill="#475569">emergency mitigation</text>
+</svg>

@@ -13,3 +13,7 @@ images/news/section-tech-sycamore.webp | https://commons.wikimedia.org/wiki/File
 (Cropped to 4:3 and resized to 800x600 webp. The earlier drawn picture images/news/section-tech.svg was removed from the Tech News home page.)
 images/news/2026-11-15-nvidia-hq.webp | https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg | Coolcaesar | CC BY-SA 4.0 | 2026-12-08
 images/news/2026-11-15-tsmc-fab.webp | https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_01.jpg | 曾 成訓 | CC BY 2.0 | 2026-12-08
+images/news/2026-12-13-ram-modules.webp | https://commons.wikimedia.org/wiki/File:TWSC_8GB_DDR5-4800_SO-DIMM_memory_module_-_rear_view.jpg | ITEagle Europe - Sebastiaan Broekhoven | CC BY-SA 4.0 | 2026-12-13
+images/news/2026-12-13-tess-spacecraft.webp | https://commons.wikimedia.org/wiki/File:TESS_alone_high_res.jpg | Orbital ATK / NASA | Public domain | 2026-12-13
+images/news/2026-12-13-quantum-chip.webp | https://commons.wikimedia.org/wiki/File:Google_Sycamore_Chip_001.png | Google | CC BY 3.0 | 2026-12-13
+images/news/2026-12-13-exchange-no-patch.svg, 2026-12-13-google-school-defaults.svg, 2026-12-13-study-ads-rules.svg, 2026-12-13-f5-timeline.svg | drawn by us (SVG diagrams, no photo needed or usable) | ComputeLounge | own work | 2026-12-13
