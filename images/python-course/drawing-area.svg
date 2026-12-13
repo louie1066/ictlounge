@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle drawing area</title>
+  <defs>
+    <marker id="da-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="200" y="70" width="380" height="380" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <path d="M390 70V450M200 260H580" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 8"/>
+  <path d="M206 40H574" stroke="#475569" stroke-width="3" marker-start="url(#da-a)" marker-end="url(#da-a)"/>
+  <rect x="310" y="14" width="160" height="40" fill="#ffffff"/>
+  <text x="390" y="46" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700">400 pixels</text>
+  <path d="M160 76V444" stroke="#475569" stroke-width="3" marker-start="url(#da-a)" marker-end="url(#da-a)"/>
+  <rect x="140" y="180" width="40" height="160" fill="#ffffff"/>
+  <text x="171" y="260" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" transform="rotate(-90 160 260)">400 pixels</text>
+  <polygon points="428,260 380,238 390,260 380,282" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M438 260H520" stroke="#16a34a" stroke-width="5" marker-end="url(#da-a)"/>
+  <rect x="236" y="308" width="308" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="390" y="346" font-size="28" text-anchor="middle" fill="#1e293b">The turtle starts</text>
+  <text x="390" y="380" font-size="28" text-anchor="middle" fill="#1e293b">in the middle,</text>
+  <text x="390" y="414" font-size="28" text-anchor="middle" fill="#1e293b">facing right.</text>
+</svg>

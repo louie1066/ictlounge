@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Turns of 90, 180 and 360 degrees</title>
+  <defs>
+    <marker id="tn-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef5d15"/></marker>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <path d="M213 50V400M427 50V400" stroke="#e2e8f0" stroke-width="2"/>
+  <g transform="translate(107 180)">
+    <path d="M66 0A66 66 0 0 0 0 -66" fill="none" stroke="#ef5d15" stroke-width="6" marker-end="url(#tn-a)"/>
+    <polygon points="0,-40 -18,6 0,-6 18,6" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M4 0H46" stroke="#94a3b8" stroke-width="4" stroke-dasharray="7 5"/>
+  </g>
+  <text x="107" y="310" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">left(90)</text>
+  <text x="107" y="350" font-size="28" text-anchor="middle" fill="#1e293b">quarter</text>
+  <text x="107" y="384" font-size="28" text-anchor="middle" fill="#1e293b">turn</text>
+  <g transform="translate(320 180)">
+    <path d="M66 0A66 66 0 1 0 -66 0" fill="none" stroke="#ef5d15" stroke-width="6" marker-end="url(#tn-a)"/>
+    <polygon points="-40,0 6,-18 -6,0 6,18" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M8 0H46" stroke="#94a3b8" stroke-width="4" stroke-dasharray="7 5"/>
+  </g>
+  <text x="320" y="310" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">left(180)</text>
+  <text x="320" y="350" font-size="28" text-anchor="middle" fill="#1e293b">half</text>
+  <text x="320" y="384" font-size="28" text-anchor="middle" fill="#1e293b">turn</text>
+  <g transform="translate(533 180)">
+    <path d="M66 0A66 66 0 1 0 -66 0A66 66 0 0 0 60 27" fill="none" stroke="#ef5d15" stroke-width="6" marker-end="url(#tn-a)"/>
+    <polygon points="40,0 -6,-18 6,0 -6,18" fill="#16a34a" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="533" y="310" font-size="26" text-anchor="middle" font-family="Consolas, monospace" fill="#1e293b" font-weight="700">left(360)</text>
+  <text x="533" y="350" font-size="28" text-anchor="middle" fill="#1e293b">full</text>
+  <text x="533" y="384" font-size="28" text-anchor="middle" fill="#1e293b">turn</text>
+  <text x="320" y="450" font-size="26" text-anchor="middle" fill="#475569">Grey dashes: where it faced before</text>
+</svg>
