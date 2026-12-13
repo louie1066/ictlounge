@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of three colours in numbered boxes. The list colours holds red, green and blue. They sit at index 0, 1 and 2, and also at -3, -2 and -1 counting from the end. colours[1] gives green and len(colours) gives 3</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="10" width="580" height="62" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="46" y="50" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">colours = ["red", "green", "blue"]</text>
+  <rect x="40" y="100" width="170" height="90" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="125" y="156" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">"red"</text>
+  <text x="125" y="232" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">index 0</text>
+  <text x="125" y="272" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">or -3</text>
+  <rect x="230" y="100" width="170" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="315" y="156" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">"green"</text>
+  <text x="315" y="232" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">index 1</text>
+  <text x="315" y="272" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">or -2</text>
+  <rect x="420" y="100" width="170" height="90" rx="12" fill="#dbeafe" stroke="#1d6fa5" stroke-width="3"/>
+  <text x="505" y="156" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">"blue"</text>
+  <text x="505" y="232" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">index 2</text>
+  <text x="505" y="272" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">or -1</text>
+  <rect x="20" y="322" width="290" height="140" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="372" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">colours[1]</text>
+  <text x="165" y="408" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">gives</text>
+  <text x="165" y="444" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'Courier New', monospace">"green"</text>
+  <rect x="330" y="322" width="290" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="372" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">len(colours)</text>
+  <text x="475" y="408" font-size="26" text-anchor="middle" fill="#475569" font-weight="700">gives</text>
+  <text x="475" y="444" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700">3</text>
+</svg>

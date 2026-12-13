@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Looping through a list. The line for colour in colours runs the loop body once for each item. On pass 1 the variable colour holds red, on pass 2 it holds green, and on pass 3 it holds blue</title>
+  <defs><marker id="a475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="10" width="600" height="110" rx="12" fill="#0b1220" stroke="#0b1220" stroke-width="3"/>
+  <text x="36" y="56" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">for colour in colours:</text>
+  <text x="36" y="98" font-size="26" fill="#f1f5f9" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    t.color(colour)</text>
+  <rect x="20" y="148" width="150" height="86" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="95" y="202" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">Pass 1</text>
+  <path d="M172 191H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="210" y="148" width="410" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="232" y="202" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">colour = "red"</text>
+  <circle cx="570" cy="191" r="26" fill="#b91c1c"/>
+  <rect x="20" y="252" width="150" height="86" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="95" y="306" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">Pass 2</text>
+  <path d="M172 295H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="210" y="252" width="410" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="232" y="306" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">colour = "green"</text>
+  <circle cx="570" cy="295" r="26" fill="#15803d"/>
+  <rect x="20" y="356" width="150" height="86" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="95" y="410" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700">Pass 3</text>
+  <path d="M172 399H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a475569)"/>
+  <rect x="210" y="356" width="410" height="86" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="232" y="410" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'Courier New', monospace">colour = "blue"</text>
+  <circle cx="570" cy="399" r="26" fill="#1d6fa5"/>
+</svg>
