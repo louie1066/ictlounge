@@ -2282,7 +2282,18 @@ def example_boxes(html):
     """v174: a paragraph that starts "For example" is shown in the blue card (callout-blue).
     v231: every "For example:" or "For example -" on the site is bold ("For example" only)."""
     html = BOLD_EXAMPLE.sub('<strong>For example</strong>', html)
-    return EXAMPLE_PARA.sub(lambda m: '<aside class="callout callout-blue"><p>' + m.group(1) + '</p></aside>', html)
+    out, last = [], 0
+    for m in EXAMPLE_PARA.finditer(html):
+        out.append(html[last:m.start()])
+        # A paragraph already inside a callout (source: <aside class="callout callout-blue"><p>For example...) keeps
+        # its own card. Wrapping it again gave two blue cards, one inside the other, and a double left line.
+        if re.search(r'<aside class="callout[^"]*">\s*$', html[:m.start()]):
+            out.append(m.group(0))
+        else:
+            out.append('<aside class="callout callout-blue"><p>' + m.group(1) + '</p></aside>')
+        last = m.end()
+    out.append(html[last:])
+    return ''.join(out)
 
 
 def lesson_activity_script(lesson):
