@@ -477,6 +477,7 @@
     filesStatus: $("[data-files-status]"),
     keepSummary: $("[data-keep-summary]"), create: $("[data-create]"), createStatus: $("[data-create-status]"), dlBox: $("[data-downloads]"),
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
+    nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
     heading: $("#ppf-h5"),
@@ -1095,6 +1096,11 @@
       return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
     });
   }
+  // The file name the teacher typed, without any .pdf ending and without characters that cannot be in a file name.
+  function fileBase(typed, fallback) {
+    var s = String(typed || "").replace(/\.pdf$/i, "").replace(/[\\\/:*?"<>|\x00-\x1f]/g, "").replace(/\s+/g, " ").trim().slice(0, 80).trim();
+    return s || fallback;
+  }
   function setDownload(a, result, fileName) {
     if (a.href && a.href.indexOf("blob:") === 0) { URL.revokeObjectURL(a.href); }
     if (!result) { a.hidden = true; a.removeAttribute("href"); return; }
@@ -1116,8 +1122,8 @@
         return joinKept(lib, msItems).then(function (ms) { return [qp, ms]; });
       });
     }).then(function (r) {
-      setDownload(el.dlPaper, r[0], "past-paper.pdf");
-      setDownload(el.dlMs, r[1], "past-paper-mark-scheme.pdf");
+      setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
+      setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
       el.dlBox.hidden = false;
       el.createStatus.textContent = "Done. " +
         (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
