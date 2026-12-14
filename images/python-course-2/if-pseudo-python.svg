@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>IF, THEN, ELSE and ENDIF in pseudocode next to if and else in Python, with matching lines in the same colour</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="160" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pseudocode</text>
+  <text x="480" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Python</text>
+  <rect x="12" y="56" width="298" height="196" rx="8" fill="#0b1220"/>
+  <text x="26" y="88.0" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IF Mark &gt;= 50</text>
+  <rect x="16" y="96.1" width="290" height="26.099999999999998" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="26" y="114.1" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  THEN</text>
+  <rect x="16" y="122.19999999999999" width="290" height="26.099999999999998" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="26" y="140.2" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    OUTPUT "Pass"</text>
+  <rect x="16" y="148.3" width="290" height="26.099999999999998" rx="4" fill="#fbbf24" fill-opacity="0.35"/>
+  <text x="26" y="166.3" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  ELSE</text>
+  <rect x="16" y="174.39999999999998" width="290" height="26.099999999999998" rx="4" fill="#fbbf24" fill-opacity="0.35"/>
+  <text x="26" y="192.39999999999998" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    OUTPUT "Try again"</text>
+  <text x="26" y="218.5" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ENDIF</text>
+  <rect x="330" y="56" width="298" height="196" rx="8" fill="#0b1220"/>
+  <text x="344" y="88.0" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">if mark &gt;= 50:</text>
+  <rect x="334" y="96.1" width="290" height="26.099999999999998" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="344" y="114.1" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    print("Pass")</text>
+  <text x="344" y="140.2" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">else:</text>
+  <rect x="334" y="148.3" width="290" height="26.099999999999998" rx="4" fill="#fbbf24" fill-opacity="0.35"/>
+  <text x="344" y="166.3" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    print("Try again")</text>
+  <text x="320" y="306" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same colour = same job</text>
+  <text x="320" y="358" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">THEN lines are the indented lines under if.</text>
+  <text x="320" y="392" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">ELSE lines are the indented lines under else.</text>
+  <text x="320" y="436" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Python uses colons and indents. No ENDIF.</text>
+</svg>

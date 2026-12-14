@@ -50,10 +50,11 @@ def main():
         text = post.read_text(encoding="utf-8")
         if re.search(r'<dl[^>]*class="[^"]*blog-facts', text):
             errors.append(f"{post.relative_to(ROOT)}: 'at a glance' facts must be a bulleted list (<ul class=\"blog-facts\">), not a definition list")
-    try:                         # Python Course: every step and check must be one the course script understands
-        G.load_pycourse()
-    except SystemExit as e:
-        errors.append(f"python course: {e}")
+    for folder in ("python-course", "python-course-2"):   # Python Courses 1 and 2: every step and check must be one the course script understands
+        try:
+            G.load_pycourse(folder)
+        except SystemExit as e:
+            errors.append(f"{folder}: {e}")
     used_images = set()
     status = Counter()
 

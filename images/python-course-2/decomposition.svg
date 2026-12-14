@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Decomposition: one big problem is broken down into three small jobs that are each easier to write, test and fix</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="150" width="210" height="180" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="125" y="225" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One big</text>
+  <text x="125" y="265" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">problem</text>
+  <path d="M230 240C300 240 310 80 376 80" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="380" y="50" width="240" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="500" y="90" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Small job 1</text>
+  <path d="M230 240C300 240 310 230 376 230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="380" y="200" width="240" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="500" y="240" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Small job 2</text>
+  <path d="M230 240C300 240 310 380 376 380" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="380" y="350" width="240" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="500" y="390" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Small job 3</text>
+  <text x="320" y="440" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Small jobs are easier to write, test and fix.</text>
+</svg>

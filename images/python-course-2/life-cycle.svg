@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The four stages of making a program as a cycle: analysis, design, coding and testing, then back round until it works</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="40" y="40" width="230" height="140" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="72" cy="74" r="20" fill="#1d4ed8"/><text x="72" y="83" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="170" y="92" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Analysis</text>
+  <text x="155" y="140" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">What must it do?</text>
+  <rect x="370" y="40" width="230" height="140" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="402" cy="74" r="20" fill="#6d28d9"/><text x="402" y="83" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="500" y="92" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Design</text>
+  <text x="485" y="140" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Plan the steps</text>
+  <rect x="370" y="300" width="230" height="140" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="402" cy="334" r="20" fill="#15803d"/><text x="402" y="343" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="500" y="352" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Coding</text>
+  <text x="485" y="400" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Write the Python</text>
+  <rect x="40" y="300" width="230" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="72" cy="334" r="20" fill="#b45309"/><text x="72" y="343" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="170" y="352" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Testing</text>
+  <text x="155" y="400" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Does it work?</text>
+  <path d="M272 110H366" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M485 184V296" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M368 370H274" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M155 296V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="228" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Repeat until</text>
+  <text x="320" y="258" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">it works</text>
+</svg>

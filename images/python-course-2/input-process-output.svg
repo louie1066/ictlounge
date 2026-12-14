@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three boxes in a row: input, process and output, with a bike hire shop example: hours go in, hours times 4 gives the price, and the price comes out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="40" width="170" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="105" y="93" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">INPUT</text>
+  <rect x="20" y="200" width="170" height="130" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="105" y="255" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">hours the</text>
+  <text x="105" y="292" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">bike is hired</text>
+  <path d="M105 122V196" stroke="#475569" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <rect x="235" y="40" width="170" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="93" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PROCESS</text>
+  <rect x="235" y="200" width="170" height="130" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="255" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">hours × 4</text>
+  <text x="320" y="292" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">= the price</text>
+  <path d="M320 122V196" stroke="#475569" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <rect x="450" y="40" width="170" height="80" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="535" y="93" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OUTPUT</text>
+  <rect x="450" y="200" width="170" height="130" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="535" y="255" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">show the</text>
+  <text x="535" y="292" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">price</text>
+  <path d="M535 122V196" stroke="#475569" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <path d="M192 80H231" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M407 80H446" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="385" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Bike hire shop example</text>
+  <text x="320" y="428" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ask: what goes in? what must happen? what comes out?</text>
+</svg>
