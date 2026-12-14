@@ -482,9 +482,11 @@
     heading: $("#ppf-h5"),
     viewer: $("[data-viewer]"), vTitle: $("[data-viewer-title]"), vPage: $("[data-viewer-page]"), vPrev: $("[data-viewer-prev]"),
     vNext: $("[data-viewer-next]"), vClose: $("[data-viewer-close]"), vBody: $("[data-viewer-body]"), vCanvas: $("[data-viewer-canvas]"),
-    vNote: $("[data-viewer-note]"), vKeep: $("[data-viewer-keep]")
+    vNote: $("[data-viewer-note]"), vKeep: $("[data-viewer-keep]"),
+    vStage: $("[data-viewer-stage]"), vBoxes: $("[data-viewer-boxes]"), vWhite: $("[data-viewer-whiteout]"),
+    vWhiteUndo: $("[data-viewer-whiteout-undo]"), vWhiteClear: $("[data-viewer-whiteout-clear]")
   };
-  var view = { paper: null, doc: null, page: 1, total: 0, token: 0, opener: null };
+  var view = { paper: null, doc: null, page: 1, total: 0, token: 0, opener: null, white: false };
   var sylTf = null;     // how many times each word (stem) is used in the syllabus extract; null when no syllabus was added
   // Past papers and mark schemes share one shape: { id, kind: "qp" | "ms", name, file, pages, info, state: "reading" | "ready" | "error",
   // note, keep: { page number: true } }. Papers also have segs (the questions); mark schemes have index (5b) and pairId (the paper's id,
@@ -800,6 +802,7 @@
     el.vNext.disabled = n >= view.total;
     el.vNote.textContent = "";
     showKeepButton();
+    drawBoxes();
     view.doc.getPage(n).then(function (page) {
       if (token !== view.token) { return; }
       var base = page.getViewport({ scale: 1 });
@@ -832,11 +835,123 @@
     keepChanged();
   }
   function closeViewer() {
+    if (view.white) { toggleWhite(); }
     el.viewer.hidden = true;
     document.body.classList.remove("ppf-viewing");
     view.token++;
     closeDoc();
     if (view.opener && document.contains(view.opener)) { view.opener.focus(); }
+  }
+
+  // Whiteout: the teacher drags a white box over part of a page, such as a question that does not apply. Boxes belong to a page of a
+  // file: they are stored per paper and page as fractions of the page size (0 to 1, from the top left), and painted white on the
+  // page when the PDF files are made. A whited-out page is kept, because only kept pages are put in the new files.
+  function boxesOn(paper, n) { return (paper && paper.whiteouts && paper.whiteouts[n]) || []; }
+  function setRect(b, r) {
+    b.style.left = (r.x * 100) + "%"; b.style.top = (r.y * 100) + "%";
+    b.style.width = (r.w * 100) + "%"; b.style.height = (r.h * 100) + "%";
+  }
+  function drawBoxes() {
+    el.vBoxes.textContent = "";
+    var list = boxesOn(view.paper, view.page);
+    list.forEach(function (r, i) {
+      var b = document.createElement("div");
+      b.className = "ppf-box";
+      b.setAttribute("data-box", String(i));
+      b.setAttribute("title", "Click to remove this white box");
+      setRect(b, r);
+      el.vBoxes.appendChild(b);
+    });
+    el.vWhiteUndo.disabled = !list.length;
+    el.vWhiteClear.disabled = !list.length;
+  }
+  function fraction(e) {
+    var r = el.vStage.getBoundingClientRect();
+    return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
+  }
+  function toggleWhite() {
+    view.white = !view.white;
+    el.vWhite.setAttribute("aria-pressed", view.white ? "true" : "false");
+    el.vWhite.textContent = view.white ? "Whiteout on" : "Whiteout";
+    el.vStage.classList.toggle("is-whiting", view.white);
+    el.vNote.textContent = view.white ? "Whiteout on: drag over an area of the page to hide it. Click a white box to remove it." : "";
+  }
+  function addBox(paper, n, r) {
+    if (!paper.whiteouts) { paper.whiteouts = Object.create(null); }
+    (paper.whiteouts[n] = paper.whiteouts[n] || []).push(r);
+    var wasKept = !!paper.keep[n];
+    setKeep(paper, [n], true);
+    keepChanged();
+    showKeepButton();
+    drawBoxes();
+    el.vNote.textContent = wasKept ? "" : "This page is now kept too, because a whited-out page is kept.";
+  }
+  function removeBox(paper, n, i) {
+    var list = boxesOn(paper, n);
+    if (i < 0 || i >= list.length) { return; }
+    list.splice(i, 1);
+    if (!list.length) { delete paper.whiteouts[n]; }
+    drawBoxes();
+  }
+  function undoBox() {
+    var list = boxesOn(view.paper, view.page);
+    if (list.length) { removeBox(view.paper, view.page, list.length - 1); }
+  }
+  function clearBoxes() {
+    if (view.paper && view.paper.whiteouts) { delete view.paper.whiteouts[view.page]; }
+    drawBoxes();
+  }
+  // A drag on the page draws a box. A click on a box removes it.
+  function startBox(e) {
+    if (!view.white || !view.paper || !view.doc || e.button > 0) { return; }
+    var paper = view.paper, n = view.page;
+    var hit = e.target.getAttribute ? e.target.getAttribute("data-box") : null;
+    if (hit !== null) { removeBox(paper, n, Number(hit)); return; }
+    e.preventDefault();
+    var start = fraction(e);
+    var draft = document.createElement("div");
+    draft.className = "ppf-box is-draft";
+    el.vBoxes.appendChild(draft);
+    var rectTo = function (p) {
+      return { x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y) };
+    };
+    var move = function (ev) { setRect(draft, rectTo(fraction(ev))); };
+    var end = function () {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", end);
+      draft.remove();
+    };
+    var up = function (ev) {
+      var r = rectTo(fraction(ev));
+      end();
+      if (r.w >= 0.01 && r.h >= 0.01) { addBox(paper, n, r); }
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", end);
+  }
+  // Paints the white boxes on one page of the new PDF. PDF pages can be rotated, so the box corners are turned into the
+  // page's own coordinates (origin bottom left) for each rotation.
+  function whiteOut(lib, pg, rects) {
+    if (!rects || !rects.length) { return; }
+    var size = pg.getSize(), W = size.width, H = size.height;
+    var angle = ((pg.getRotation().angle % 360) + 360) % 360;
+    var dispW = angle % 180 === 0 ? W : H, dispH = angle % 180 === 0 ? H : W;
+    var toUser = function (px, py) {
+      if (angle === 90) { return [py, px]; }
+      if (angle === 180) { return [W - px, py]; }
+      if (angle === 270) { return [W - py, H - px]; }
+      return [px, H - py];
+    };
+    rects.forEach(function (r) {
+      var corners = [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].map(function (c) {
+        return toUser(c[0] * dispW, c[1] * dispH);
+      });
+      var xs = corners.map(function (c) { return c[0]; }), ys = corners.map(function (c) { return c[1]; });
+      var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+      pg.drawRectangle({ x: x0, y: y0, width: Math.max.apply(null, xs) - x0, height: Math.max.apply(null, ys) - y0, color: lib.rgb(1, 1, 1) });
+    });
   }
 
   function cell(tr, tag, text) {
@@ -972,7 +1087,10 @@
         step = step.then(function () { return item.file.arrayBuffer(); })
           .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
           .then(function (src) { return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })); })
-          .then(function (pages) { pages.forEach(function (pg) { out.addPage(pg); }); });
+          .then(function (pages) {
+            var nums = keptList(item);
+            pages.forEach(function (pg, k) { whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]); out.addPage(pg); });
+          });
       });
       return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
     });
@@ -1064,6 +1182,10 @@
   el.msInput.addEventListener("change", function () { addFiles(el.msInput.files, "ms"); el.msInput.value = ""; });
   dropBox(el.msDrop, function (files) { addFiles(files, "ms"); });
   el.vKeep.addEventListener("click", toggleViewerKeep);
+el.vWhite.addEventListener("click", toggleWhite);
+el.vWhiteUndo.addEventListener("click", undoBox);
+el.vWhiteClear.addEventListener("click", clearBoxes);
+el.vStage.addEventListener("pointerdown", startBox);
   el.create.addEventListener("click", createPdfs);
   el.unkeepAll.addEventListener("click", function () {
     papers.concat(schemes).forEach(function (item) { item.keep = Object.create(null); });

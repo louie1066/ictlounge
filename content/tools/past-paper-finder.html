@@ -88,12 +88,18 @@
 <button type="button" class="pdf-small" data-viewer-prev>Previous</button>
 <span class="ppf-viewer-page" data-viewer-page aria-live="polite"></span>
 <button type="button" class="pdf-small" data-viewer-next>Next</button>
+<button type="button" class="pdf-small ppf-whiteout" data-viewer-whiteout aria-pressed="false">Whiteout</button>
+<button type="button" class="pdf-small" data-viewer-whiteout-undo disabled>Undo box</button>
+<button type="button" class="pdf-small" data-viewer-whiteout-clear disabled>Clear page</button>
 <button type="button" class="pdf-small ppf-keep" data-viewer-keep aria-pressed="false">Keep this page</button>
 <button type="button" class="pdf-small" data-viewer-close>Close</button>
 </div>
 </div>
 <div class="ppf-viewer-body" data-viewer-body tabindex="0">
+<div class="ppf-page" data-viewer-stage>
 <canvas data-viewer-canvas role="img" aria-label="Page of the past paper"></canvas>
+<div class="ppf-boxes" data-viewer-boxes></div>
+</div>
 <p class="ppf-viewer-note" data-viewer-note role="status"></p>
 </div>
 </div>
@@ -106,7 +112,7 @@
 <li>Read the list of key words. Remove general words that would match almost any question, and add words of your own.</li>
 <li>Add up to 5 past question papers, then their mark schemes.</li>
 <li>Press <strong>Find matching questions</strong>. Each paper is listed in year order, oldest first, with the question number, the paper page, the mark scheme page and the key words that matched.</li>
-<li>Tick <strong>Keep</strong> for each question you want. Press a page number to see the page inside the tool, and press <strong>Keep this page</strong> to keep extra pages, such as a page with a picture the question needs.</li>
+<li>Tick <strong>Keep</strong> for each question you want. Press a page number to see the page inside the tool, and press <strong>Keep this page</strong> to keep extra pages, such as a page with a picture the question needs. Press <strong>Whiteout</strong>, then drag over parts of a page that do not apply, such as another question. Click a white box to remove it.</li>
 <li>Press <strong>Create Past Paper</strong>. The kept pages become one past paper PDF and one mark scheme PDF, oldest paper first. Pages that are not kept are left out.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: add the syllabus pages for storage devices and media, then five years of Paper 1. The results show every question that mentions key words such as magnetic tape, solid state or optical storage, paper by paper.</p></aside>
