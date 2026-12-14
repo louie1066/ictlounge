@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>A screen shows what the user typed: Name Zoe and Age 12, and asks if this is right. If the user answers y the data is accepted. If they answer n they type it again. The person does the checking, because the program cannot know what they meant</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Visual check</text>
+  <rect x="60" y="64" width="520" height="180" rx="12" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="108" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">You typed:</text>
+  <text x="90" y="146" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Name: Zoe</text>
+  <text x="90" y="184" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Age: 12</text>
+  <text x="90" y="222" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Is this right? (y/n)</text>
+  <path d="M200 248V300" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="230" y="282" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y</text>
+  <rect x="100" y="302" width="200" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="200" y="338" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Accept</text>
+  <path d="M440 248V300" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="470" y="282" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">n</text>
+  <rect x="340" y="302" width="200" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="440" y="338" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type again</text>
+  <text x="320" y="408" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The person checks. The program cannot know what they meant.</text>
+</svg>

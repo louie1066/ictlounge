@@ -6022,6 +6022,34 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-check-msg { display: block; margin-top: 2px; padding: 6px 10px; font-size: 0.95rem; background: var(--panel-red-bg); border-radius: 4px; }
 .pc-check-note { display: block; margin-top: 2px; font-size: 0.95rem; color: var(--text-muted); }
 .pc-check-looks { display: block; font-size: 0.95rem; color: var(--text-muted); }
+/* Tasks with tests (Course 2, Section 3 on): a table of test data, one row per Submit run. Kind chips use the panel colours and always carry their word. */
+.pc-test-table { font-size: 0.95rem; }
+.pc-test-table th, .pc-test-table td { padding: 6px 8px; }
+.pc-test-table code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pc-kind { display: inline-block; padding: 1px 10px; font-size: 0.9rem; font-weight: 700; color: var(--text); border: 2px solid; border-radius: 999px; }
+.pc-kind--normal { background: var(--panel-blue-bg); border-color: var(--panel-blue-border); }
+.pc-kind--abnormal { background: var(--panel-red-bg); border-color: var(--panel-red-border); }
+.pc-kind--extreme { background: var(--panel-yellow-bg); border-color: var(--panel-yellow-border); }
+.pc-kind--boundary { background: var(--panel-purple-bg); border-color: var(--panel-purple-border); }
+.pc-test-table tr.is-pass td:first-child { box-shadow: inset 5px 0 var(--panel-green-border); }
+.pc-test-table tr.is-fail td:first-child { box-shadow: inset 5px 0 var(--panel-red-border); }
+.pc-test-verdict { display: block; }
+.pc-test-result .pc-check-msg { font-weight: 400; }
+.pc-fail-list, .lesson .lesson-card ul.pc-fail-list { margin: 8px 0 0; padding-left: 1.2em; }
+.pc-fail-list li { margin: 0 0 4px; }
+@media (max-width: 639.98px) {
+  .pc-test-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pc-test-table, .pc-test-table tbody, .pc-test-table tr, .pc-test-table td { display: block; width: 100%; }
+  .pc-test-table td { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; align-items: start; border: 0; padding: 4px 4px; }
+  .pc-cell { min-width: 0; }
+  .pc-kind { margin: 0; }
+  .pc-test-table td::before { content: attr(data-label); font-weight: 700; color: var(--text-muted); }
+  .pc-test-table tr { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .pc-test-table tr:last-child { border-bottom: 0; }
+  .pc-test-table tr.is-pass td:first-child, .pc-test-table tr.is-fail td:first-child { box-shadow: none; }
+  .pc-test-table tr.is-pass { box-shadow: inset 5px 0 var(--panel-green-border); padding-left: 8px; }
+  .pc-test-table tr.is-fail { box-shadow: inset 5px 0 var(--panel-red-border); padding-left: 8px; }
+}
 .pc-test { margin: 14px 0 0; padding: 10px 14px; background: var(--panel-blue-bg); border-left: 6px solid var(--panel-blue-border); border-radius: 0 6px 6px 0; }
 .pc-loose { margin: 0 0 12px; font-size: 0.95rem; color: var(--text-muted); }
 .pc-hint { margin: 0 0 14px; }

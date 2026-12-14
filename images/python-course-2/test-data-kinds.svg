@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" font-family="Arial, Helvetica, sans-serif">
+  <title>A number line from 9 to 17 with 11 to 15 shaded green as accepted and the rest red as rejected. Normal data is 13, inside the range. Extreme data is 11 and 15. Boundary data is 10, 11, 15 and 16, the values on the edges. Abnormal data is 3, 40 or abc, which should be rejected</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="490" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test data for ages 11 to 15</text>
+  <rect x="44" y="100" width="50" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="69" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="102" y="100" width="50" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="127" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="160" y="100" width="50" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="185" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <rect x="218" y="100" width="50" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="243" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="276" y="100" width="50" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="301" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13</text>
+  <rect x="334" y="100" width="50" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="359" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <rect x="392" y="100" width="50" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="417" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="450" y="100" width="50" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">16</text>
+  <rect x="508" y="100" width="50" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="533" y="134" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17</text>
+  <path d="M301 188V154" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="267" y="188" width="68" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="301" y="219" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13</text>
+  <text x="40" y="90" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">rejected</text>
+  <text x="210" y="90" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">accepted</text>
+  <rect x="20" y="262" width="140" height="44" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="90" y="292" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal</text>
+  <text x="176" y="292" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">13: inside the range</text>
+  <rect x="20" y="316" width="140" height="44" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="90" y="346" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Extreme</text>
+  <text x="176" y="346" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">11 and 15: smallest, largest</text>
+  <rect x="20" y="370" width="140" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="90" y="400" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Boundary</text>
+  <text x="176" y="400" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">10, 11, 15, 16: the edges</text>
+  <rect x="20" y="424" width="140" height="44" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="90" y="454" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Abnormal</text>
+  <text x="176" y="454" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3, 40 or "abc": reject</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels. Without try, int of abc raises a ValueError and the program stops. With try, the error is caught, the except part runs and shows a message, and the program carries on</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">int("abc") is a problem</text>
+  <rect x="20" y="66" width="290" height="330" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="102" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No try</text>
+  <rect x="50" y="128" width="230" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="165" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">age = int(text)</text>
+  <path d="M165 186V230" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="50" y="232" width="230" height="70" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="254" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ValueError</text>
+  <text x="165" y="280" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">program stops</text>
+  <path d="M147 332L183 368M183 332L147 368" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="330" y="66" width="290" height="330" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="102" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With try</text>
+  <rect x="360" y="128" width="230" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="165" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">try: int(text)</text>
+  <path d="M475 186V230" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="232" width="230" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="254" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">except runs:</text>
+  <text x="475" y="279" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">message shown</text>
+  <path d="M475 304V330" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="475" y="372" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Program carries on</text>
+</svg>

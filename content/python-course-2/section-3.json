@@ -1,0 +1,2620 @@
+{
+ "lessons": [
+  {
+   "id": "validation-and-verification",
+   "title": "Validation and Verification",
+   "summary": "Learn why programs check the data they are given. Write a first range check and see why valid data is not always correct data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Programs believe what they are told",
+     "html": "<p>People make mistakes when they type. They slip on a key, forget a digit or type something silly on purpose. A program that believes everything gives silly answers.</p><p>Look at the program below. It works out next year's age. Run it with an age of <code>-5</code> and see what happens.</p><aside class=\"callout callout-blue\"><p><strong>Validation</strong> is an automatic check that the data a user enters is possible and sensible. It does not prove that the data is correct.</p></aside><p>A validation check sits between the user and the program. Data that fails the check is sent back, with a message.</p>",
+     "code": [
+      "age = -5",
+      "print(\"Next year:\", age + 1)"
+     ],
+     "after": "<p>The program says <code>Next year: -4</code>. Nobody is minus five years old. A validation check would have stopped this.</p>",
+     "image": {
+      "src": "python-course-2/validation-gate.svg",
+      "alt": "A flowchart. The user types some data. A decision asks if the data is possible and sensible. If yes, the program uses the data. If no, a message is shown and the user is asked again, so bad data never reaches the program",
+      "width": 640,
+      "height": 445
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A first check: if and else",
+     "html": "<p>The simplest validation check is an <code>if</code> and an <code>else</code>. The program tests the data. If it passes, the program carries on. If not, it shows a message.</p><p>Robo Club is for ages 11 to 15. The check below tests if the age is in that range. Python lets you write it in one go, with the age in the middle.</p><p>Pseudocode cannot do that. It tests each end with <code>AND</code>.</p>",
+     "code": [
+      "age = 12",
+      "if 11 <= age <= 15:",
+      "    print(\"Welcome!\")",
+      "else:",
+      "    print(\"Not allowed\")"
+     ],
+     "pseudo": [
+      "Age ← 12",
+      "IF Age >= 11 AND Age <= 15",
+      "  THEN",
+      "    OUTPUT \"Welcome!\"",
+      "  ELSE",
+      "    OUTPUT \"Not allowed\"",
+      "ENDIF"
+     ],
+     "after": "<p>Change <code>age</code> to <code>16</code> and run it again. The else part runs.</p>",
+     "cheat": [
+      {
+       "code": "if 11 <= age <= 15:",
+       "say": "A range check: is the age from 11 to 15?"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence describes validation best?",
+     "options": [
+      "An automatic check that data is possible and sensible",
+      "Typing the data twice and comparing it",
+      "Checking that a program has no errors",
+      "Making sure the data is correct"
+     ],
+     "answer": 0,
+     "explain": "Validation checks that data is reasonable. It cannot know if the data is correct. Typing data twice is verification."
+    },
+    {
+     "type": "learn",
+     "title": "Valid is not the same as correct",
+     "html": "<p>Imagine a user means to type 15 but types 12. Both are in the range 11 to 15. The validation check says yes. The data is valid, but it is wrong.</p><p>To catch that kind of mistake, programs use a second idea.</p><aside class=\"callout callout-blue\"><p><strong>Verification</strong> is a check that the data entered is what the user meant to enter, for example by typing it twice.</p></aside><p>Validation asks, <em>is this possible?</em> Verification asks, <em>is this what you meant?</em> You will meet two ways to verify in lesson 4.</p>",
+     "image": {
+      "src": "python-course-2/valid-not-correct.svg",
+      "alt": "Two panels. The user meant 15 but typed 12. Validation asks if 12 is possible in the range 11 to 15, so the data is accepted even though it is wrong. Verification asks the user to type it again as 15, the two entries differ, and the mistake is caught",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: Validation proves that the data is correct.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Validation only checks that data is possible and sensible. The age 12 passes a range check of 11 to 15 even if the user meant 15."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "age = 16",
+      "if 11 <= age <= 15:",
+      "    print(\"Welcome!\")",
+      "else:",
+      "    print(\"Too old\")",
+      "print(\"Done\")"
+     ],
+     "pseudo": [
+      "Age ← 16",
+      "IF Age >= 11 AND Age <= 15",
+      "  THEN",
+      "    OUTPUT \"Welcome!\"",
+      "  ELSE",
+      "    OUTPUT \"Too old\"",
+      "ENDIF",
+      "OUTPUT \"Done\""
+     ],
+     "options": [
+      "Too old, then Done",
+      "Welcome!, then Done",
+      "Too old only",
+      "Welcome!, then Too old"
+     ],
+     "answer": 0,
+     "explain": "16 is not from 11 to 15, so the else part runs and shows Too old. Then the last line runs, because it is outside the if. The program shows Too old and then Done."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the range check so that it accepts ages from 11 to 15.",
+     "pseudo": [
+      "INPUT Age",
+      "IF Age >= 11 AND Age <= 15",
+      "  THEN",
+      "    OUTPUT \"Welcome!\"",
+      "  ELSE",
+      "    OUTPUT \"Not allowed\"",
+      "ENDIF"
+     ],
+     "code": [
+      "age = int(input(\"Age: \"))",
+      "if [[11]] <= age [[<=]] 15:",
+      "    print(\"Welcome!\")",
+      "[[else]]:",
+      "    print(\"Not allowed\")"
+     ],
+     "extra": [
+      "or",
+      "elif",
+      "10"
+     ],
+     "explain": "The age must be 11 or more and 15 or less, so the test is 11 <= age <= 15. The else part runs when the test fails."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: everyone gets in",
+     "html": "<p>This Robo Club program should only let in ages 11 to 15. But it welcomes everybody. Click <strong>Run</strong> and type <code>5</code> to see.</p><p>Find the bug and fix it. Submit then tests the program with several ages.</p>",
+     "starter": [
+      "age = int(input(\"Age: \"))",
+      "if age >= 11 or age <= 15:",
+      "    print(\"Welcome!\")",
+      "else:",
+      "    print(\"Not allowed\")"
+     ],
+     "hint": "Think about the age 5. Is 5 >= 11 true? Is 5 <= 15 true? The word or needs only one side to be true.",
+     "tests": [
+      {
+       "name": "Age 5",
+       "inputs": [
+        5
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Not allowed",
+         "label": "Shows Not allowed",
+         "fail": "The program should show Not allowed."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Welcome",
+         "label": "Does not show Welcome",
+         "fail": "The program should not show Welcome here."
+        }
+       ]
+      },
+      {
+       "name": "Age 40",
+       "inputs": [
+        40
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Not allowed",
+         "label": "Shows Not allowed",
+         "fail": "The program should show Not allowed."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Welcome",
+         "label": "Does not show Welcome",
+         "fail": "The program should not show Welcome here."
+        }
+       ]
+      },
+      {
+       "name": "Age 13",
+       "inputs": [
+        13
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome",
+         "label": "Shows Welcome",
+         "fail": "The program should show Welcome."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Not allowed",
+         "label": "Does not show Not allowed",
+         "fail": "The program should not show Not allowed here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "age = int(input(\"Age: \"))",
+      "if age >= 11 and age <= 15:",
+      "    print(\"Welcome!\")",
+      "else:",
+      "    print(\"Not allowed\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Robo Club age gate",
+     "html": "<p>Write a program that:</p><ul><li>asks for an age with <code>input()</code> and turns it into a whole number</li><li>shows <code>Welcome to Robo Club</code> if the age is from 11 to 15</li><li>shows <code>Sorry, not this age</code> for any other age</li></ul><p>Use these exact messages. Submit tests your program with five different ages.</p>",
+     "starter": [
+      "# Robo Club age gate",
+      "age = int(input(\"Age: \"))",
+      ""
+     ],
+     "hint": "Use the range check from this lesson: if 11 <= age <= 15: then print the welcome. Put the other message in else.",
+     "tests": [
+      {
+       "name": "Age 12",
+       "inputs": [
+        12
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome to Robo Club",
+         "label": "Shows Welcome to Robo Club",
+         "fail": "The program should show Welcome to Robo Club."
+        }
+       ]
+      },
+      {
+       "name": "Age 11",
+       "inputs": [
+        11
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome to Robo Club",
+         "label": "Shows Welcome to Robo Club",
+         "fail": "The program should show Welcome to Robo Club."
+        }
+       ]
+      },
+      {
+       "name": "Age 15",
+       "inputs": [
+        15
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome to Robo Club",
+         "label": "Shows Welcome to Robo Club",
+         "fail": "The program should show Welcome to Robo Club."
+        }
+       ]
+      },
+      {
+       "name": "Age 10",
+       "inputs": [
+        10
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Sorry, not this age",
+         "label": "Shows Sorry, not this age",
+         "fail": "The program should show Sorry, not this age."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Welcome",
+         "label": "Does not show Welcome",
+         "fail": "The program should not show Welcome here."
+        }
+       ]
+      },
+      {
+       "name": "Age 16",
+       "inputs": [
+        16
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Sorry, not this age",
+         "label": "Shows Sorry, not this age",
+         "fail": "The program should show Sorry, not this age."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Welcome",
+         "label": "Does not show Welcome",
+         "fail": "The program should not show Welcome here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "age = int(input(\"Age: \"))",
+      "if 11 <= age <= 15:",
+      "    print(\"Welcome to Robo Club\")",
+      "else:",
+      "    print(\"Sorry, not this age\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-length-and-type-checks",
+   "title": "Range, Length and Type Checks",
+   "summary": "Write three of the six validation checks: range, length and type. Test each character of a string to see if it is a digit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Range check: how big, how small?",
+     "html": "<p>You met the range check in the last lesson. It works on numbers. It needs two limits, the lowest and the highest value that is allowed.</p><aside class=\"callout callout-blue\"><p>A <strong>range check</strong> tests that a number is between the lowest and the highest value allowed.</p></aside><p>A test mark must be from 0 to 100. A mark of 150 or -3 cannot be right.</p>",
+     "code": [
+      "mark = 72",
+      "if mark >= 0 and mark <= 100:",
+      "    print(\"Mark accepted\")",
+      "else:",
+      "    print(\"Mark rejected\")"
+     ],
+     "pseudo": [
+      "Mark ← 72",
+      "IF Mark >= 0 AND Mark <= 100",
+      "  THEN",
+      "    OUTPUT \"Mark accepted\"",
+      "  ELSE",
+      "    OUTPUT \"Mark rejected\"",
+      "ENDIF"
+     ],
+     "after": "<p>Try the marks <code>0</code>, <code>100</code>, <code>101</code> and <code>-1</code>. Which ones are accepted?</p>",
+     "cheat": [
+      {
+       "code": "mark >= 0 and mark <= 100",
+       "say": "Range check with a lowest and a highest value."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/range-check-line.svg",
+      "alt": "A number line from 9 to 17. The ages 11 to 15 are shaded green as accepted. 10 is rejected as too low and 16 is rejected as too high. The Python test is 11 <= age <= 15",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Length check: how many characters?",
+     "html": "<p>A length check works on text. It counts the characters. A password needs at least 8. A phone code may need exactly 6.</p><aside class=\"callout callout-blue\"><p>A <strong>length check</strong> tests that data has the right number of characters.</p></aside><p>Python counts characters with <code>len()</code>. Pseudocode uses <code>LENGTH()</code>. You used both in Section 2.</p>",
+     "code": [
+      "password = \"robot\"",
+      "if len(password) >= 8:",
+      "    print(\"Strong enough\")",
+      "else:",
+      "    print(\"Too short\")"
+     ],
+     "pseudo": [
+      "Password ← \"robot\"",
+      "IF LENGTH(Password) >= 8",
+      "  THEN",
+      "    OUTPUT \"Strong enough\"",
+      "  ELSE",
+      "    OUTPUT \"Too short\"",
+      "ENDIF"
+     ],
+     "after": "<p>Change the password to <code>\"rocket42\"</code>. It has 8 characters, so it passes.</p>",
+     "cheat": [
+      {
+       "code": "len(password) >= 8",
+       "say": "Length check: at least 8 characters."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/length-check.svg",
+      "alt": "The password robot has 5 characters so it is rejected when 8 are needed. The password rocket42 has 8 characters so it is accepted. The Python test is len(password) >= 8",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A form needs a code of exactly 6 characters. Which test is the length check?",
+     "options": [
+      "len(code) == 6",
+      "code >= 6",
+      "code == 6",
+      "int(code) == 6"
+     ],
+     "answer": 0,
+     "explain": "A length check counts the characters with len(). Comparing the code itself with 6 mixes up text and a number."
+    },
+    {
+     "type": "learn",
+     "title": "Type check: is it the right kind of data?",
+     "html": "<p>A program may need a whole number but get the word <code>fourteen</code>. A type check stops that.</p><aside class=\"callout callout-blue\"><p>A <strong>type check</strong> tests that data is the right type, such as a whole number and not text.</p></aside><p>What you type with <code>input()</code> is always a string. So the program tests each character. In a whole number, every character is a digit from <code>\"0\"</code> to <code>\"9\"</code>.</p><p>The IGCSE pseudocode has no ready-made command for this, so pseudocode tests one character at a time with <code>SUBSTRING</code>, just like Python.</p>",
+     "code": [
+      "text = \"14\"",
+      "ok = True",
+      "for ch in text:",
+      "    if ch < \"0\" or ch > \"9\":",
+      "        ok = False",
+      "print(ok)"
+     ],
+     "pseudo": [
+      "Text ← \"14\"",
+      "Ok ← TRUE",
+      "FOR Pos ← 1 TO LENGTH(Text)",
+      "  Ch ← SUBSTRING(Text, Pos, 1)",
+      "  IF Ch < \"0\" OR Ch > \"9\"",
+      "    THEN",
+      "      Ok ← FALSE",
+      "  ENDIF",
+      "NEXT Pos",
+      "OUTPUT Ok"
+     ],
+     "after": "<p>Change the text to <code>\"1a\"</code> and run it again. It shows <code>False</code>.</p><p>Python has a shortcut. <code>text.isdigit()</code> is <code>True</code> when every character is a digit. It is <code>False</code> for an empty string, for <code>\"1.5\"</code> and for <code>\"-3\"</code>.</p>",
+     "cheat": [
+      {
+       "code": "text.isdigit()",
+       "say": "True if every character is a digit (a type check for whole numbers)."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/type-check.svg",
+      "alt": "Four typed values tested for being a whole number. 14 has digits only so it is accepted. fourteen has letters, 1.5 has a dot and -3 has a minus sign, so they are rejected. The rule is that every character must be between 0 and 9",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A program needs a whole number, but the user types ten. Which check rejects it?",
+     "options": [
+      "A type check",
+      "A range check",
+      "A length check",
+      "A presence check"
+     ],
+     "answer": 0,
+     "explain": "The word ten is text, not digits, so it is the wrong type. A range check works on numbers. It would crash on text."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "code = \"A7\"",
+      "ok = len(code) == 2",
+      "print(ok)",
+      "last = code[1]",
+      "print(last >= \"0\" and last <= \"9\")",
+      "print(code.isdigit())"
+     ],
+     "pseudo": [
+      "Code ← \"A7\"",
+      "OUTPUT LENGTH(Code) = 2",
+      "Last ← SUBSTRING(Code, 2, 1)",
+      "OUTPUT Last >= \"0\" AND Last <= \"9\""
+     ],
+     "options": [
+      "True, True, False",
+      "True, False, False",
+      "False, True, False",
+      "True, True, True"
+     ],
+     "answer": 0,
+     "explain": "The code A7 has 2 characters, so the first line shows True. The character at index 1 is 7, which is a digit, so the second line shows True. A7 has a letter in it, so isdigit() is False."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program. A username must have 4 to 12 characters.",
+     "code": [
+      "name = input(\"Username: \")",
+      "if [[len]](name) >= 4 [[and]] len(name) <= 12:",
+      "    print(\"Username OK\")",
+      "else:",
+      "    print(\"Use 4 to 12 characters\")"
+     ],
+     "extra": [
+      "or",
+      "int",
+      "max"
+     ],
+     "explain": "len() counts the characters. Both limits must be true at the same time, so the two tests are joined with and."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: eight is not enough",
+     "html": "<p>A password needs at least 8 characters. This program rejects a password with exactly 8. Find the bug and fix it.</p>",
+     "starter": [
+      "password = input(\"Password: \")",
+      "if len(password) > 8:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Too short\")"
+     ],
+     "hint": "The password robotics has exactly 8 characters. Should 8 be allowed? Look at the sign between len(password) and 8.",
+     "tests": [
+      {
+       "name": "Eight characters",
+       "inputs": [
+        "robotics"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Accepted",
+         "label": "Shows Accepted",
+         "fail": "The program should show Accepted."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Too short",
+         "label": "Does not show Too short",
+         "fail": "The program should not show Too short here."
+        }
+       ]
+      },
+      {
+       "name": "Five characters",
+       "inputs": [
+        "robot"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Too short",
+         "label": "Shows Too short",
+         "fail": "The program should show Too short."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Accepted",
+         "label": "Does not show Accepted",
+         "fail": "The program should not show Accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Eleven characters",
+       "inputs": [
+        "spaceship42"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Accepted",
+         "label": "Shows Accepted",
+         "fail": "The program should show Accepted."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "password = input(\"Password: \")",
+      "if len(password) >= 8:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Too short\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check a test mark",
+     "html": "<p>Write a program that asks for a test mark and checks it. The mark must be a whole number from 0 to 100.</p><ul><li>If the text is not a whole number, show <code>Not a number</code>.</li><li>If it is a number over 100, show <code>Out of range</code>.</li><li>Otherwise, show <code>Mark accepted</code>.</li></ul><p>Do the type check first. Then turn the text into a number with <code>int()</code>.</p>",
+     "starter": [
+      "# Check a test mark",
+      "text = input(\"Mark: \")",
+      ""
+     ],
+     "hint": "Use if not text.isdigit(): for the type check, then elif int(text) > 100: for the range check, then else.",
+     "tests": [
+      {
+       "name": "Good mark",
+       "inputs": [
+        "85"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Mark accepted",
+         "label": "Shows Mark accepted",
+         "fail": "The program should show Mark accepted."
+        }
+       ]
+      },
+      {
+       "name": "Top mark",
+       "inputs": [
+        "100"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Mark accepted",
+         "label": "Shows Mark accepted",
+         "fail": "The program should show Mark accepted."
+        }
+       ]
+      },
+      {
+       "name": "Zero",
+       "inputs": [
+        "0"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Mark accepted",
+         "label": "Shows Mark accepted",
+         "fail": "The program should show Mark accepted."
+        }
+       ]
+      },
+      {
+       "name": "Too big",
+       "inputs": [
+        "150"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Out of range",
+         "label": "Shows Out of range",
+         "fail": "The program should show Out of range."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Mark accepted",
+         "label": "Does not show Mark accepted",
+         "fail": "The program should not show Mark accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Letters",
+       "inputs": [
+        "abc"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Not a number",
+         "label": "Shows Not a number",
+         "fail": "The program should show Not a number."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Mark accepted",
+         "label": "Does not show Mark accepted",
+         "fail": "The program should not show Mark accepted here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "text = input(\"Mark: \")",
+      "if not text.isdigit():",
+      "    print(\"Not a number\")",
+      "elif int(text) > 100:",
+      "    print(\"Out of range\")",
+      "else:",
+      "    print(\"Mark accepted\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presence-format-and-check-digits",
+   "title": "Presence, Format and Check Digits",
+   "summary": "Write the other three validation checks. Test for empty input, match a pattern and work out a check digit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Presence check: did they type anything?",
+     "html": "<p>If a user just presses Enter, <code>input()</code> gives an empty string. A form may not allow that for a name.</p><aside class=\"callout callout-blue\"><p>A <strong>presence check</strong> tests that something was entered and the field was not left empty.</p></aside><p>An empty string has a length of 0. You can test with <code>!=</code>, which means <em>is not equal to</em>. Pseudocode writes it as <code>&lt;&gt;</code>.</p>",
+     "code": [
+      "name = \"\"",
+      "if name != \"\":",
+      "    print(\"Hello,\", name)",
+      "else:",
+      "    print(\"Please type a name\")"
+     ],
+     "pseudo": [
+      "Name ← \"\"",
+      "IF Name <> \"\"",
+      "  THEN",
+      "    OUTPUT \"Hello,\", Name",
+      "  ELSE",
+      "    OUTPUT \"Please type a name\"",
+      "ENDIF"
+     ],
+     "after": "<p>Change the name to <code>\"Zoe\"</code> and run it again.</p>",
+     "cheat": [
+      {
+       "code": "name != \"\"",
+       "say": "Presence check: something was typed."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/presence-check.svg",
+      "alt": "Two Name fields. The empty field is rejected by the presence check. The field containing Zoe is accepted. The Python test is name != empty string, because an empty string has a length of 0",
+      "width": 640,
+      "height": 410
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Format check: does it fit the pattern?",
+     "html": "<p>Some data follows a pattern. A robot part code might be two letters, a dash and three digits, like <code>RB-204</code>.</p><aside class=\"callout callout-blue\"><p>A <strong>format check</strong> tests that data follows a set pattern, such as two letters, a dash, then three digits.</p></aside><p>The program checks one part at a time: the length, then each group of characters. Slices from Section 2 pick out each group.</p>",
+     "code": [
+      "code = \"RB-204\"",
+      "ok = len(code) == 6",
+      "ok = ok and code[:2].isalpha()",
+      "ok = ok and code[2] == \"-\"",
+      "ok = ok and code[3:].isdigit()",
+      "print(ok)"
+     ],
+     "pseudo": [
+      "Code ← \"RB-204\"",
+      "Ok ← LENGTH(Code) = 6",
+      "// positions 1 and 2: letters",
+      "IF SUBSTRING(Code, 3, 1) <> \"-\"",
+      "  THEN",
+      "    Ok ← FALSE",
+      "ENDIF",
+      "// positions 4 to 6: digits"
+     ],
+     "after": "<p><code>isalpha()</code> is <code>True</code> when every character is a letter. Change the code to <code>\"R4-20B\"</code> and run it again. It shows <code>False</code>.</p>",
+     "cheat": [
+      {
+       "code": "code[:2].isalpha()",
+       "say": "True if the first two characters are letters."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/format-check.svg",
+      "alt": "The pattern is two letters, a dash, then three digits. The code RB-204 matches the pattern. The code R4-20B does not, because the second character is a digit and the last character is a letter",
+      "width": 640,
+      "height": 465
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code matches the pattern two letters, a dash, then three digits?",
+     "options": [
+      "KT-481",
+      "K4-T81",
+      "KT481",
+      "KT-48"
+     ],
+     "answer": 0,
+     "explain": "KT-481 has two letters, a dash and three digits. K4-T81 has a digit in the second place. KT481 has no dash. KT-48 has only two digits."
+    },
+    {
+     "type": "learn",
+     "title": "Check digits: a clever last digit",
+     "html": "<p>Barcodes and book numbers end with a special digit. It is worked out from all the other digits.</p><aside class=\"callout callout-blue\"><p>A <strong>check digit</strong> is an extra digit added to the end of a number. It is worked out from the other digits, so a program can spot most typing mistakes.</p></aside><p>Here is one method, the one used by book numbers called ISBN-13. Other systems use other sums.</p><ol><li>Multiply the digits by 1, 3, 1, 3 and so on.</li><li>Add up the answers.</li><li>Find the total <code>MOD 10</code>.</li><li>Take that away from 10. If you get 10, use 0.</li></ol><p>The code works this out for the digits <code>472916</code>. The pseudocode needs a digit <code>D</code>, which is the Ith digit of the code.</p>",
+     "code": [
+      "digits = \"472916\"",
+      "total = 0",
+      "for i in range(6):",
+      "    d = int(digits[i])",
+      "    w = 1",
+      "    if i % 2 == 1:",
+      "        w = 3",
+      "    total = total + d * w",
+      "check = (10 - total % 10) % 10",
+      "print(check)"
+     ],
+     "pseudo": [
+      "Total ← 0",
+      "FOR I ← 1 TO 6",
+      "  // D is the Ith digit",
+      "  IF I MOD 2 = 0",
+      "    THEN",
+      "      Total ← Total + D * 3",
+      "    ELSE",
+      "      Total ← Total + D",
+      "  ENDIF",
+      "NEXT I",
+      "Check ← (10 - Total MOD 10) MOD 10"
+     ],
+     "after": "<p>The program shows <code>7</code>, so the full code is <code>4729167</code>.</p><p>Python counts from 0, so the digits at odd indexes get the weight 3. Pseudocode counts from 1, so it is the even positions.</p>",
+     "cheat": [
+      {
+       "code": "(10 - total % 10) % 10",
+       "say": "Works out the check digit from the total."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/check-digit-calc.svg",
+      "alt": "The digits 4 7 2 9 1 6 are multiplied by the weights 1 3 1 3 1 3, giving 4 21 2 27 1 and 18. They add up to 73. 73 MOD 10 is 3, and 10 minus 3 is 7. The check digit is 7, so the full code is 4729167",
+      "width": 640,
+      "height": 495
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Checking a typed code",
+     "html": "<p>When a user types the whole code, the program works out the check digit again from the first six digits. Then it compares the answer with the last digit that was typed.</p><p>This time the working is inside a <strong>function</strong> called <code>check_digit</code>. It takes the digits and returns the check digit.</p>",
+     "code": [
+      "def check_digit(digits):",
+      "    total = 0",
+      "    for i in range(len(digits)):",
+      "        d = int(digits[i])",
+      "        if i % 2 == 1:",
+      "            d = d * 3",
+      "        total = total + d",
+      "    return (10 - total % 10) % 10",
+      "",
+      "typed = \"4729163\"",
+      "want = check_digit(typed[:6])",
+      "print(want == int(typed[6]))"
+     ],
+     "after": "<p>The program shows <code>False</code>. The first six digits give a check digit of 7, but the user typed 3. One wrong digit is enough to spot the mistake.</p>",
+     "image": {
+      "src": "python-course-2/check-digit-check.svg",
+      "alt": "The user types 4729163. The program works out the check digit from the first six digits, which is 7. The typed last digit is 3. They are different, so the code is rejected",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def check_digit(digits):",
+      "    total = 0",
+      "    for i in range(len(digits)):",
+      "        d = int(digits[i])",
+      "        if i % 2 == 1:",
+      "            d = d * 3",
+      "        total = total + d",
+      "    return (10 - total % 10) % 10",
+      "",
+      "print(check_digit(\"25\"))"
+     ],
+     "options": [
+      "3",
+      "7",
+      "5",
+      "17"
+     ],
+     "answer": 0,
+     "explain": "The digits are 2 and 5. 2 times 1 is 2. 5 times 3 is 15. The total is 17. 17 MOD 10 is 7, and 10 minus 7 is 3."
+    },
+    {
+     "type": "quiz",
+     "ask": "A user types the code 4729167 as 4729176 by mistake. What does the check digit check do?",
+     "options": [
+      "It rejects the code, because the last digit no longer matches",
+      "It accepts the code, because both digits are valid",
+      "It corrects the code for the user",
+      "It asks the user to type the code twice"
+     ],
+     "answer": 0,
+     "explain": "The first six digits are now 472917, which give a check digit of 4. The user typed a 6 at the end. They do not match, so the code is rejected."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the format check for a code such as RB-204.",
+     "code": [
+      "code = input(\"Code: \")",
+      "ok = len(code) == [[6]]",
+      "ok = ok and code[2] == \"[[-]]\"",
+      "ok = ok and code[3:].[[isdigit]]()",
+      "print(ok)"
+     ],
+     "extra": [
+      "isalpha",
+      "5",
+      "+"
+     ],
+     "explain": "The code RB-204 has 6 characters. The character at index 2 must be the dash. The characters from index 3 to the end must all be digits."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the upside-down check",
+     "html": "<p>This program should say hello to a name, or ask for a name if the user typed nothing. It does it the wrong way round. Find the bug and fix it.</p>",
+     "starter": [
+      "name = input(\"Name: \")",
+      "if name == \"\":",
+      "    print(\"Hello,\", name)",
+      "else:",
+      "    print(\"Please type a name\")"
+     ],
+     "hint": "When the user types Zoe, is name equal to the empty string? Which line should run?",
+     "tests": [
+      {
+       "name": "A name",
+       "inputs": [
+        "Zoe"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Hello Zoe",
+         "label": "Shows Hello Zoe",
+         "fail": "The program should show Hello Zoe."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Please type a name",
+         "label": "Does not show Please type a name",
+         "fail": "The program should not show Please type a name here."
+        }
+       ]
+      },
+      {
+       "name": "Nothing typed",
+       "inputs": [
+        ""
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Please type a name",
+         "label": "Shows Please type a name",
+         "fail": "The program should show Please type a name."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Hello",
+         "label": "Does not show Hello",
+         "fail": "The program should not show Hello here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "name = input(\"Name: \")",
+      "if name != \"\":",
+      "    print(\"Hello,\", name)",
+      "else:",
+      "    print(\"Please type a name\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the check digit machine",
+     "html": "<p>Write a function called <code>check_digit</code>. It takes a string of digits and returns the check digit, using the method from this lesson.</p><p>The function must <strong>return</strong> the answer. It must not print it. Submit calls your function with different codes.</p>",
+     "starter": [
+      "def check_digit(digits):",
+      "    # work out the total",
+      "    # return the check digit",
+      "    return 0"
+     ],
+     "hint": "Loop over the indexes with for i in range(len(digits)). Turn each digit into a number with int(). Multiply it by 3 when i % 2 == 1. At the end return (10 - total % 10) % 10.",
+     "tests": [
+      {
+       "name": "The lesson code",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "check_digit",
+         "args": [
+          "472916"
+         ],
+         "expect": 7,
+         "label": "check_digit(\"472916\") returns 7",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "Two digits",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "check_digit",
+         "args": [
+          "25"
+         ],
+         "expect": 3,
+         "label": "check_digit(\"25\") returns 3",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "Total ends in 0",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "check_digit",
+         "args": [
+          "55"
+         ],
+         "expect": 0,
+         "label": "check_digit(\"55\") returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "Six digits",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "check_digit",
+         "args": [
+          "123456"
+         ],
+         "expect": 5,
+         "label": "check_digit(\"123456\") returns 5",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "All zeros",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "check_digit",
+         "args": [
+          "000000"
+         ],
+         "expect": 0,
+         "label": "check_digit(\"000000\") returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def check_digit(digits):",
+      "    total = 0",
+      "    for i in range(len(digits)):",
+      "        d = int(digits[i])",
+      "        if i % 2 == 1:",
+      "            d = d * 3",
+      "        total = total + d",
+      "    return (10 - total % 10) % 10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "double-entry-and-visual-checks",
+   "title": "Double Entry and Visual Checks",
+   "summary": "Learn the two ways to verify data: typing it twice and reading it back. Build a double entry loop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Typing it twice: double entry",
+     "html": "<p>Passwords and email addresses are easy to mistype. One way to catch a slip is to ask for the data two times.</p><aside class=\"callout callout-blue\"><p><strong>Double entry</strong> means typing the data twice and comparing the two entries. If they are different, the data is rejected.</p></aside><p>The program compares the two strings with <code>==</code>. Pseudocode uses a single <code>=</code> to compare.</p>",
+     "code": [
+      "first = \"robot99\"",
+      "second = \"robot9\"",
+      "if first == second:",
+      "    print(\"Match\")",
+      "else:",
+      "    print(\"They do not match\")"
+     ],
+     "pseudo": [
+      "First ← \"robot99\"",
+      "Second ← \"robot9\"",
+      "IF First = Second",
+      "  THEN",
+      "    OUTPUT \"Match\"",
+      "  ELSE",
+      "    OUTPUT \"They do not match\"",
+      "ENDIF"
+     ],
+     "after": "<p>Make the two strings the same and run it again.</p>",
+     "cheat": [
+      {
+       "code": "first == second",
+       "say": "Double entry: are the two entries the same?"
+      }
+     ],
+     "image": {
+      "src": "python-course-2/double-entry.svg",
+      "alt": "A flowchart. The user types the password, then types it again. A decision asks if the two are the same. If yes, accept. If no, reject and start again",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Double entry in a loop",
+     "html": "<p>If the two entries are different, the program asks again. That needs a loop.</p><p>Pseudocode can use <code>REPEAT</code> ... <code>UNTIL</code>. Python has no keyword for that. The usual way is <code>while True</code> with a <code>break</code> that leaves the loop when the entries match.</p><p>Double entry cannot catch everything. If the user types the same mistake twice, both entries match.</p>",
+     "code": [
+      "while True:",
+      "    p1 = input(\"Password: \")",
+      "    p2 = input(\"Again: \")",
+      "    if p1 == p2:",
+      "        break",
+      "    print(\"Try again\")",
+      "print(\"Saved\")"
+     ],
+     "pseudo": [
+      "REPEAT",
+      "  INPUT Pass1",
+      "  INPUT Pass2",
+      "  IF Pass1 <> Pass2",
+      "    THEN",
+      "      OUTPUT \"Try again\"",
+      "  ENDIF",
+      "UNTIL Pass1 = Pass2",
+      "OUTPUT \"Saved\""
+     ],
+     "cheat": [
+      {
+       "code": "if p1 == p2: break",
+       "say": "Leave the loop when the two entries match."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a verification check?",
+     "options": [
+      "Double entry",
+      "Range check",
+      "Presence check",
+      "Check digit"
+     ],
+     "answer": 0,
+     "explain": "Verification checks that data is what the user meant. Double entry and visual checks are the two verification methods. The other three are validation checks."
+    },
+    {
+     "type": "learn",
+     "title": "Reading it back: the visual check",
+     "html": "<p>The second way to verify is to show the data back to the user.</p><aside class=\"callout callout-blue\"><p>A <strong>visual check</strong> means the user reads the data on the screen and confirms it is what they meant to type.</p></aside><p>The program cannot tell if <em>Zoe</em> is the right name. Only the person knows. So the program shows the data and asks.</p>",
+     "code": [
+      "name = \"Zoe\"",
+      "print(\"You typed:\", name)",
+      "answer = input(\"Is this right? (y/n) \")",
+      "if answer == \"y\":",
+      "    print(\"Saved\")",
+      "else:",
+      "    print(\"Type it again\")"
+     ],
+     "pseudo": [
+      "Name ← \"Zoe\"",
+      "OUTPUT \"You typed: \", Name",
+      "INPUT Answer",
+      "IF Answer = \"y\"",
+      "  THEN",
+      "    OUTPUT \"Saved\"",
+      "  ELSE",
+      "    OUTPUT \"Type it again\"",
+      "ENDIF"
+     ],
+     "cheat": [
+      {
+       "code": "answer == \"y\"",
+       "say": "Visual check: the user says the data is right."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/visual-check.svg",
+      "alt": "A screen shows what the user typed: Name Zoe and Age 12, and asks if this is right. If the user answers y the data is accepted. If they answer n they type it again. The person does the checking, because the program cannot know what they meant",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: In a visual check, the program decides if the data is right.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "In a visual check the person decides. The program only shows the data and asks. The program cannot know what the user meant to type."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "a = \"robot\"",
+      "b = \"Robot\"",
+      "print(a == b)",
+      "print(a == b.lower())"
+     ],
+     "options": [
+      "False, then True",
+      "True, then True",
+      "False, then False",
+      "True, then False"
+     ],
+     "answer": 0,
+     "explain": "Python treats capital letters as different from small ones, so robot and Robot are not equal. The first line shows False. Turning b into small letters with lower() makes them match, so the second line shows True."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the double entry loop for an email address.",
+     "code": [
+      "while True:",
+      "    a = input(\"Email: \")",
+      "    b = input(\"Again: \")",
+      "    if a [[==]] b:",
+      "        [[break]]",
+      "    print(\"They differ\")",
+      "print(\"Thanks\")"
+     ],
+     "extra": [
+      "!=",
+      "continue",
+      "if"
+     ],
+     "explain": "The loop goes round until the two entries are equal. When a == b, break leaves the loop and Thanks is shown."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong way round",
+     "html": "<p>This program should save the password when the two entries match. It does the opposite. Find the bug and fix it.</p>",
+     "starter": [
+      "p1 = input(\"Password: \")",
+      "p2 = input(\"Again: \")",
+      "if p1 != p2:",
+      "    print(\"Saved\")",
+      "else:",
+      "    print(\"They differ\")"
+     ],
+     "hint": "When the two entries are the same, which line should run? Look at the sign in the if line.",
+     "tests": [
+      {
+       "name": "Same entries",
+       "inputs": [
+        "robot",
+        "robot"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Saved",
+         "label": "Shows Saved",
+         "fail": "The program should show Saved."
+        },
+        {
+         "type": "output_lacks",
+         "text": "They differ",
+         "label": "Does not show They differ",
+         "fail": "The program should not show They differ here."
+        }
+       ]
+      },
+      {
+       "name": "Different entries",
+       "inputs": [
+        "robot",
+        "rocket"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "They differ",
+         "label": "Shows They differ",
+         "fail": "The program should show They differ."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Saved",
+         "label": "Does not show Saved",
+         "fail": "The program should not show Saved here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "p1 = input(\"Password: \")",
+      "p2 = input(\"Again: \")",
+      "if p1 == p2:",
+      "    print(\"Saved\")",
+      "else:",
+      "    print(\"They differ\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: email double entry",
+     "html": "<p>Write a program that asks for an email address and then asks for it again.</p><ul><li>If the two are the same, show <code>Email saved</code> and stop.</li><li>If they are different, show <code>Emails do not match</code> and ask for both again.</li></ul><p>Use a <code>while True</code> loop with a <code>break</code>.</p>",
+     "starter": [
+      "# Email double entry",
+      "while True:",
+      "    a = input(\"Email: \")",
+      "    "
+     ],
+     "hint": "Ask for the second entry inside the loop. Use if a == b: then break. Print the message after the if, so it only shows when you did not break.",
+     "tests": [
+      {
+       "name": "Match first time",
+       "inputs": [
+        "a@b.com",
+        "a@b.com"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Email saved",
+         "label": "Shows Email saved",
+         "fail": "The program should show Email saved."
+        },
+        {
+         "type": "output_lacks",
+         "text": "do not match",
+         "label": "Does not show do not match",
+         "fail": "The program should not show do not match here."
+        }
+       ]
+      },
+      {
+       "name": "Mismatch then match",
+       "inputs": [
+        "a@b.com",
+        "a@b.org",
+        "x@y.com",
+        "x@y.com"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Emails do not match",
+         "label": "Shows Emails do not match",
+         "fail": "The program should show Emails do not match."
+        },
+        {
+         "type": "output_has",
+         "text": "Email saved",
+         "label": "Shows Email saved",
+         "fail": "The program should show Email saved."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "while True:",
+      "    a = input(\"Email: \")",
+      "    b = input(\"Again: \")",
+      "    if a == b:",
+      "        break",
+      "    print(\"Emails do not match\")",
+      "print(\"Email saved\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-data",
+   "title": "Test Data",
+   "summary": "Choose normal, abnormal, extreme and boundary test data. Plan the expected results before running, and watch a test table find a bug.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choosing data to test a program",
+     "html": "<p>How do you know a validation check works? You try it with data you chose on purpose.</p><aside class=\"callout callout-blue\"><p><strong>Test data</strong> is the set of values chosen to try a program, with the result each one should give.</p></aside><p>Good testers write a <strong>test plan</strong> first. It lists each input and the result that is expected. Only then do they run the program and fill in what actually happened.</p><p>Writing the expected result first stops you from believing whatever the program shows.</p>",
+     "image": {
+      "src": "python-course-2/test-plan-table.svg",
+      "alt": "A test plan table with four rows. Normal 13 should be accepted. Extreme 15 should be accepted. Boundary 16 should be rejected. Abnormal abc should be rejected. The Actual column is left empty until the program is run. The expected result is written before running",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Normal and abnormal data",
+     "html": "<p>The program below is the Robo Club check for ages 11 to 15. It checks the type first, then the range. It is the program you will test in this lesson.</p><aside class=\"callout callout-blue\"><p><strong>Normal data</strong> is valid data that the program should accept.</p></aside><aside class=\"callout callout-blue\"><p><strong>Abnormal data</strong> is data that the program should reject, such as the wrong data type or a value far outside the range.</p></aside><p>For this program, <code>13</code> is normal data. The word <code>abc</code> is abnormal, and so is <code>40</code>.</p>",
+     "code": [
+      "text = input(\"Age: \")",
+      "if not text.isdigit():",
+      "    print(\"Rejected\")",
+      "elif 11 <= int(text) <= 15:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Rejected\")"
+     ],
+     "after": "<p>Run it with <code>13</code>, then <code>abc</code>, then <code>40</code>. Does it give the results you expected?</p>",
+     "cheat": [
+      {
+       "code": "elif 11 <= int(text) <= 15:",
+       "say": "Type check first, then a range check on the number."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Extreme and boundary data",
+     "html": "<p>Mistakes love to hide at the edges of a range. So testers pick the edge values on purpose.</p><aside class=\"callout callout-blue\"><p><strong>Extreme data</strong> is the largest and the smallest value that the program should accept.</p></aside><aside class=\"callout callout-blue\"><p><strong>Boundary data</strong> is a value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them.</p></aside><p>For ages 11 to 15, the extreme values are <code>11</code> and <code>15</code>. The boundary values are <code>10</code>, <code>11</code>, <code>15</code> and <code>16</code>.</p><p>Exam mark schemes often accept either word for the largest and smallest accepted values. The values just outside the range, such as 10 and 16, are the ones that should be rejected.</p>",
+     "image": {
+      "src": "python-course-2/test-data-kinds.svg",
+      "alt": "A number line from 9 to 17 with 11 to 15 shaded green as accepted and the rest red as rejected. Normal data is 13, inside the range. Extreme data is 11 and 15. Boundary data is 10, 11, 15 and 16, the values on the edges. Abnormal data is 3, 40 or abc, which should be rejected",
+      "width": 640,
+      "height": 490
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A program accepts marks from 0 to 100. Which value is abnormal data?",
+     "options": [
+      "\"fifty\"",
+      "0",
+      "100",
+      "57"
+     ],
+     "answer": 0,
+     "explain": "The word fifty is the wrong type, so the program should reject it. 0 and 100 are the extreme values, and 57 is normal data."
+    },
+    {
+     "type": "quiz",
+     "ask": "A program accepts ages from 11 to 15. Which value is extreme data?",
+     "options": [
+      "15",
+      "13",
+      "abc",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "15 is the largest age that should be accepted. 13 is normal data. abc and 40 are abnormal data."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "for v in [\"15\", \"16\", \"abc\", \"11\"]:",
+      "    ok = v.isdigit()",
+      "    if ok and 11 <= int(v) <= 15:",
+      "        print(v, \"yes\")",
+      "    else:",
+      "        print(v, \"no\")"
+     ],
+     "options": [
+      "15 yes, 16 no, abc no, 11 yes",
+      "15 yes, 16 yes, abc no, 11 yes",
+      "15 no, 16 no, abc no, 11 yes",
+      "15 yes, 16 no, abc no, 11 no"
+     ],
+     "answer": 0,
+     "explain": "15 and 11 are digits and in the range, so they are yes. 16 is too big, and abc is not made of digits, so both are no. Because ok is False for abc, the int() part never runs."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program that runs a list of test values.",
+     "code": [
+      "for t in [\"13\", \"11\", \"abc\"]:",
+      "    ok = t.[[isdigit]]()",
+      "    if ok and 11 <= int(t) <= [[15]]:",
+      "        print(t, \"accepted\")",
+      "    [[else]]:",
+      "        print(t, \"rejected\")"
+     ],
+     "extra": [
+      "isalpha",
+      "14",
+      "elif"
+     ],
+     "explain": "isdigit() is the type check. The top of the range is 15. The else part shows rejected for every value that fails."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing edge",
+     "html": "<p>This program should accept ages 11 to 15. It looks fine with normal data. But one of the extreme values fails. Click <strong>Submit</strong> and read the test table to find which one.</p><p>Fix the bug so that every test passes.</p>",
+     "starter": [
+      "text = input(\"Age: \")",
+      "if not text.isdigit():",
+      "    print(\"Rejected\")",
+      "elif 11 < int(text) <= 15:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Rejected\")"
+     ],
+     "hint": "The table shows that one extreme value is rejected. Look at the sign next to the 11. Should 11 itself be allowed?",
+     "tests": [
+      {
+       "name": "Middle age",
+       "kind": "normal",
+       "inputs": [
+        "13"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Accepted",
+         "label": "Shows Accepted",
+         "fail": "The program should show Accepted."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Rejected",
+         "label": "Does not show Rejected",
+         "fail": "The program should not show Rejected here."
+        }
+       ]
+      },
+      {
+       "name": "Smallest age",
+       "kind": "extreme",
+       "inputs": [
+        "11"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Accepted",
+         "label": "Shows Accepted",
+         "fail": "The program should show Accepted."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Rejected",
+         "label": "Does not show Rejected",
+         "fail": "The program should not show Rejected here."
+        }
+       ]
+      },
+      {
+       "name": "Largest age",
+       "kind": "extreme",
+       "inputs": [
+        "15"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Accepted",
+         "label": "Shows Accepted",
+         "fail": "The program should show Accepted."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Rejected",
+         "label": "Does not show Rejected",
+         "fail": "The program should not show Rejected here."
+        }
+       ]
+      },
+      {
+       "name": "Just under",
+       "kind": "boundary",
+       "inputs": [
+        "10"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Rejected",
+         "label": "Shows Rejected",
+         "fail": "The program should show Rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Accepted",
+         "label": "Does not show Accepted",
+         "fail": "The program should not show Accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Just over",
+       "kind": "boundary",
+       "inputs": [
+        "16"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Rejected",
+         "label": "Shows Rejected",
+         "fail": "The program should show Rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Accepted",
+         "label": "Does not show Accepted",
+         "fail": "The program should not show Accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Letters",
+       "kind": "abnormal",
+       "inputs": [
+        "abc"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Rejected",
+         "label": "Shows Rejected",
+         "fail": "The program should show Rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Accepted",
+         "label": "Does not show Accepted",
+         "fail": "The program should not show Accepted here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "text = input(\"Age: \")",
+      "if not text.isdigit():",
+      "    print(\"Rejected\")",
+      "elif 11 <= int(text) <= 15:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Rejected\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ticket office",
+     "html": "<p>Write a program for a ticket office. An order can have from 1 to 6 tickets.</p><ul><li>Ask <code>How many tickets?</code> with <code>input()</code>.</li><li>If the text is a whole number from 1 to 6, show <code>Order accepted</code>.</li><li>In every other case, show <code>Order rejected</code>.</li></ul><p>Submit runs seven tests. Read the table: it shows which kind of test data each row is.</p>",
+     "starter": [
+      "# Ticket office",
+      "text = input(\"How many tickets? \")",
+      ""
+     ],
+     "hint": "Use the same shape as the age program. Check isdigit() first. Then use 1 <= int(text) <= 6.",
+     "tests": [
+      {
+       "name": "Three tickets",
+       "kind": "normal",
+       "inputs": [
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order accepted",
+         "label": "Shows Order accepted",
+         "fail": "The program should show Order accepted."
+        }
+       ]
+      },
+      {
+       "name": "One ticket",
+       "kind": "extreme",
+       "inputs": [
+        "1"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order accepted",
+         "label": "Shows Order accepted",
+         "fail": "The program should show Order accepted."
+        }
+       ]
+      },
+      {
+       "name": "Six tickets",
+       "kind": "extreme",
+       "inputs": [
+        "6"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order accepted",
+         "label": "Shows Order accepted",
+         "fail": "The program should show Order accepted."
+        }
+       ]
+      },
+      {
+       "name": "Zero tickets",
+       "kind": "boundary",
+       "inputs": [
+        "0"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order rejected",
+         "label": "Shows Order rejected",
+         "fail": "The program should show Order rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Order accepted",
+         "label": "Does not show Order accepted",
+         "fail": "The program should not show Order accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Seven tickets",
+       "kind": "boundary",
+       "inputs": [
+        "7"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order rejected",
+         "label": "Shows Order rejected",
+         "fail": "The program should show Order rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Order accepted",
+         "label": "Does not show Order accepted",
+         "fail": "The program should not show Order accepted here."
+        }
+       ]
+      },
+      {
+       "name": "A word",
+       "kind": "abnormal",
+       "inputs": [
+        "two"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order rejected",
+         "label": "Shows Order rejected",
+         "fail": "The program should show Order rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Order accepted",
+         "label": "Does not show Order accepted",
+         "fail": "The program should not show Order accepted here."
+        }
+       ]
+      },
+      {
+       "name": "Nothing typed",
+       "kind": "abnormal",
+       "inputs": [
+        ""
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Order rejected",
+         "label": "Shows Order rejected",
+         "fail": "The program should show Order rejected."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Order accepted",
+         "label": "Does not show Order accepted",
+         "fail": "The program should not show Order accepted here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "text = input(\"How many tickets? \")",
+      "if not text.isdigit():",
+      "    print(\"Order rejected\")",
+      "elif 1 <= int(text) <= 6:",
+      "    print(\"Order accepted\")",
+      "else:",
+      "    print(\"Order rejected\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stopping-crashes-with-try-and-except",
+   "title": "Stopping Crashes with try and except",
+   "summary": "An extra for real programs: catch an error so the program carries on, and ask again until the user types a good number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When a program crashes",
+     "html": "<p>Run the program below. Turning the text <code>\"abc\"</code> into a number is impossible, so Python stops with an error.</p><aside class=\"callout callout-blue\"><p>An <strong>exception</strong> is an error that happens while a program is running. A <strong>try ... except</strong> block catches it, so the program carries on instead of crashing.</p></aside><p>This lesson is an extra. The IGCSE syllabus does not ask for it, but real programs use it all the time. It is a second way to do a type check.</p>",
+     "code": [
+      "text = \"abc\"",
+      "age = int(text)",
+      "print(\"Age:\", age)"
+     ],
+     "after": "<p>The error is a <code>ValueError</code>. The last line never runs.</p>",
+     "image": {
+      "src": "python-course-2/try-except.svg",
+      "alt": "Two panels. Without try, int of abc raises a ValueError and the program stops. With try, the error is caught, the except part runs and shows a message, and the program carries on",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "learn",
+     "title": "try and except",
+     "html": "<p>Put the risky line after <code>try:</code>. Put the plan B after <code>except ValueError:</code>. If a ValueError happens, Python jumps straight to the except part. If not, the except part is skipped.</p><p>Only the lines inside <code>try</code> are protected. Keep that block short.</p>",
+     "code": [
+      "text = \"abc\"",
+      "try:",
+      "    age = int(text)",
+      "    print(\"Age:\", age)",
+      "except ValueError:",
+      "    print(\"Not a number\")",
+      "print(\"Program goes on\")"
+     ],
+     "after": "<p>Change the text to <code>\"14\"</code> and run it again. Now the except part is skipped.</p>",
+     "cheat": [
+      {
+       "code": "try: ... except ValueError:",
+       "say": "Run risky code. If it fails, run plan B instead."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An exception is caught by except. What happens next?",
+     "options": [
+      "The except part runs and the program carries on",
+      "The program stops with an error",
+      "The try part runs again by itself",
+      "Python fixes the data"
+     ],
+     "answer": 0,
+     "explain": "The except part runs instead of the rest of the try part. Then the program carries on with the lines after it."
+    },
+    {
+     "type": "learn",
+     "title": "Ask again until it works",
+     "html": "<p>Put try and except inside a loop. The loop asks again until <code>int()</code> works. When it works, <code>break</code> leaves the loop.</p>",
+     "code": [
+      "while True:",
+      "    text = input(\"Age: \")",
+      "    try:",
+      "        age = int(text)",
+      "        break",
+      "    except ValueError:",
+      "        print(\"Numbers only\")",
+      "print(\"Age is\", age)"
+     ],
+     "after": "<p>Type <code>abc</code> and then <code>14</code> to see both paths.</p>",
+     "cheat": [
+      {
+       "code": "while True: try: ... break",
+       "say": "Keep asking until the input works."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/retry-loop.svg",
+      "alt": "A flowchart. A while True loop tries to turn the typed text into a whole number. If it works, break leaves the loop and the program carries on. If a ValueError happens, the except part shows a message and the loop goes round again",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "for t in [\"12\", \"x\", \"7\"]:",
+      "    try:",
+      "        print(int(t) + 1)",
+      "    except ValueError:",
+      "        print(\"bad\")"
+     ],
+     "options": [
+      "13, bad, 8",
+      "13, bad, bad",
+      "13, x, 8",
+      "bad, bad, 8"
+     ],
+     "answer": 0,
+     "explain": "The loop tries each text. 12 becomes 12 and 12 + 1 is 13. The letter x cannot become a number, so bad is shown. 7 + 1 is 8."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of exception does int(\"abc\") cause?",
+     "options": [
+      "ValueError",
+      "IndexError",
+      "NameError",
+      "ZeroDivisionError"
+     ],
+     "answer": 0,
+     "explain": "ValueError means the value has the right type but cannot be used. The text abc cannot become a whole number."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so that it does not crash on text.",
+     "code": [
+      "try:",
+      "    n = [[int]](input(\"Number: \"))",
+      "    print(n * 2)",
+      "[[except]] ValueError:",
+      "    print(\"Not a number\")"
+     ],
+     "extra": [
+      "catch",
+      "float",
+      "else"
+     ],
+     "explain": "int() turns the text into a number. If that fails, the except part runs and shows the message."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the loop that gives up",
+     "html": "<p>This program should keep asking until the user types a whole number. But it gives up after one wrong answer and then crashes. Find the bug and fix it.</p>",
+     "starter": [
+      "while True:",
+      "    text = input(\"Age: \")",
+      "    try:",
+      "        age = int(text)",
+      "    except ValueError:",
+      "        print(\"Numbers only\")",
+      "    break",
+      "print(\"Age is\", age)"
+     ],
+     "hint": "Look at where break is. It runs every time round the loop. When should the loop end?",
+     "tests": [
+      {
+       "name": "A good number",
+       "inputs": [
+        "12"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Age is 12",
+         "label": "Shows Age is 12",
+         "fail": "The program should show Age is 12."
+        }
+       ]
+      },
+      {
+       "name": "Text then number",
+       "inputs": [
+        "abc",
+        "14"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Numbers only",
+         "label": "Shows Numbers only",
+         "fail": "The program should show Numbers only."
+        },
+        {
+         "type": "output_has",
+         "text": "Age is 14",
+         "label": "Shows Age is 14",
+         "fail": "The program should show Age is 14."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "while True:",
+      "    text = input(\"Age: \")",
+      "    try:",
+      "        age = int(text)",
+      "        break",
+      "    except ValueError:",
+      "        print(\"Numbers only\")",
+      "print(\"Age is\", age)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many robots?",
+     "html": "<p>Write a program that asks <code>How many robots?</code> until the user types a whole number from 1 to 20.</p><ul><li>If the text is not a number, show <code>Numbers only</code>.</li><li>If the number is not from 1 to 20, show <code>Choose 1 to 20</code>.</li><li>When the answer is good, show <code>You chose</code> and the number.</li></ul><p>Use <code>try</code> and <code>except</code> for the type check and an <code>if</code> for the range check.</p>",
+     "starter": [
+      "# How many robots?",
+      "while True:",
+      "    text = input(\"How many robots? \")",
+      "    "
+     ],
+     "hint": "Put int(text) in a try block. Catch ValueError and show Numbers only. After the try, use if 1 <= n <= 20: break, else show the range message. You can use continue after the except message.",
+     "tests": [
+      {
+       "name": "A good number",
+       "kind": "normal",
+       "inputs": [
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "You chose 5",
+         "label": "Shows You chose 5",
+         "fail": "The program should show You chose 5."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Numbers only",
+         "label": "Does not show Numbers only",
+         "fail": "The program should not show Numbers only here."
+        }
+       ]
+      },
+      {
+       "name": "Text then number",
+       "kind": "abnormal",
+       "inputs": [
+        "many",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Numbers only",
+         "label": "Shows Numbers only",
+         "fail": "The program should show Numbers only."
+        },
+        {
+         "type": "output_has",
+         "text": "You chose 5",
+         "label": "Shows You chose 5",
+         "fail": "The program should show You chose 5."
+        }
+       ]
+      },
+      {
+       "name": "Zero then smallest",
+       "kind": "boundary",
+       "inputs": [
+        "0",
+        "1"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Choose 1 to 20",
+         "label": "Shows Choose 1 to 20",
+         "fail": "The program should show Choose 1 to 20."
+        },
+        {
+         "type": "output_has",
+         "text": "You chose 1",
+         "label": "Shows You chose 1",
+         "fail": "The program should show You chose 1."
+        }
+       ]
+      },
+      {
+       "name": "Over then largest",
+       "kind": "boundary",
+       "inputs": [
+        "21",
+        "20"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Choose 1 to 20",
+         "label": "Shows Choose 1 to 20",
+         "fail": "The program should show Choose 1 to 20."
+        },
+        {
+         "type": "output_has",
+         "text": "You chose 20",
+         "label": "Shows You chose 20",
+         "fail": "The program should show You chose 20."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "while True:",
+      "    text = input(\"How many robots? \")",
+      "    try:",
+      "        n = int(text)",
+      "    except ValueError:",
+      "        print(\"Numbers only\")",
+      "        continue",
+      "    if 1 <= n <= 20:",
+      "        break",
+      "    print(\"Choose 1 to 20\")",
+      "print(\"You chose\", n)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "validation-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you have learned about validation, verification and test data with a quiz. Then build the Robo Club sign-up form.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>Time to check what you have learned in Section 3.</p><ol><li>Answer five quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>Look at how the sign-up form fits together.</li><li>Find a bug.</li><li>Build the section project: a sign-up form.</li></ol><p>If you get stuck, go back to the lesson and read it again. That is what good programmers do!</p>",
+     "cheat": [
+      {
+       "code": "validate  verify  test",
+       "say": "Section 3 in three words: check it, check it again, test it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which check makes sure that a password has at least 8 characters?",
+     "options": [
+      "A length check",
+      "A range check",
+      "A presence check",
+      "A format check"
+     ],
+     "answer": 0,
+     "explain": "A length check counts the characters. A range check works on the size of a number."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: A check digit is a verification check.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A check digit is a validation check. The program works it out and checks it. The two verification methods are double entry and visual checks."
+    },
+    {
+     "type": "quiz",
+     "ask": "What kind of test data is 16 for a program that accepts ages 11 to 15?",
+     "options": [
+      "Boundary data, which should be rejected",
+      "Normal data, which should be accepted",
+      "Extreme data, which should be accepted",
+      "Boundary data, which should be accepted"
+     ],
+     "answer": 0,
+     "explain": "16 is just outside the range. It is a boundary value, and the program should reject it. Normal and extreme data are accepted."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "code = \"KT-48\"",
+      "print(len(code) == 6)",
+      "print(code[2] == \"-\")"
+     ],
+     "pseudo": [
+      "Code ← \"KT-48\"",
+      "OUTPUT LENGTH(Code) = 6",
+      "OUTPUT SUBSTRING(Code, 3, 1) = \"-\""
+     ],
+     "options": [
+      "False, then True",
+      "True, then True",
+      "False, then False",
+      "True, then False"
+     ],
+     "answer": 0,
+     "explain": "KT-48 has 5 characters, so the length test is False. The character at index 2 is the dash, so the second test is True."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pair are the two methods of verification?",
+     "options": [
+      "Double entry and visual check",
+      "Range check and length check",
+      "Presence check and format check",
+      "Normal data and abnormal data"
+     ],
+     "answer": 0,
+     "explain": "Verification checks that the data is what the user meant. Double entry compares two entries, and a visual check lets the user read it back."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check that a name has 1 to 10 characters.",
+     "code": [
+      "name = input(\"Name: \")",
+      "ok = len(name) [[>=]] 1",
+      "ok = ok and len(name) [[<=]] 10",
+      "print([[ok]])"
+     ],
+     "extra": [
+      "==",
+      "name",
+      "<"
+     ],
+     "explain": "The name needs at least 1 character and at most 10. The result of both tests is kept in ok, which is then shown."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program that asks again until the answer is a number.",
+     "code": [
+      "while True:",
+      "    text = input(\"Number: \")",
+      "    [[try]]:",
+      "        n = int(text)",
+      "        break",
+      "    except [[ValueError]]:",
+      "        print(\"Numbers only\")"
+     ],
+     "extra": [
+      "IndexError",
+      "if",
+      "catch"
+     ],
+     "explain": "The risky line int(text) goes inside try. If the text is not a number, the ValueError is caught and the loop asks again."
+    },
+    {
+     "type": "learn",
+     "title": "How the sign-up form fits together",
+     "html": "<p>The Robo Club sign-up form uses most of this section. Each step is a loop that keeps asking until the answer passes its check.</p><p>Here is the loop for step 1. It uses a presence check and two length checks.</p>",
+     "code": [
+      "while True:",
+      "    name = input(\"Username: \")",
+      "    if len(name) == 0:",
+      "        print(\"Name needed\")",
+      "    elif len(name) < 4:",
+      "        print(\"Name too short\")",
+      "    else:",
+      "        break"
+     ],
+     "after": "<p>Try an empty answer, then <code>abc</code>, then <code>abcd</code>.</p>",
+     "cheat": [
+      {
+       "code": "while True: ... break",
+       "say": "A validation loop: ask until the answer passes the checks."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/signup-plan.svg",
+      "alt": "A plan for the sign-up form with five steps, each with its check. Step 1 username has a presence check and a length check. Step 2 age has a type check and a range check. Step 3 password has a length check. Step 4 password again has double entry. Step 5 show the details has a visual check. A wrong answer repeats the step",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the crash",
+     "html": "<p>This program should reject an age that is not a number. But when the user types <code>abc</code>, it crashes with an error. Find the bug and fix it.</p>",
+     "starter": [
+      "age = input(\"Age: \")",
+      "if not age.isdigit():",
+      "    print(\"Numbers only\")",
+      "if int(age) < 11:",
+      "    print(\"Too young\")"
+     ],
+     "hint": "After Numbers only, the program still runs the next if and tries int(\"abc\"). Which word joins two tests so that only one of them runs?",
+     "tests": [
+      {
+       "name": "Letters",
+       "inputs": [
+        "abc"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Numbers only",
+         "label": "Shows Numbers only",
+         "fail": "The program should show Numbers only."
+        }
+       ]
+      },
+      {
+       "name": "Too young",
+       "inputs": [
+        "9"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Too young",
+         "label": "Shows Too young",
+         "fail": "The program should show Too young."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Numbers only",
+         "label": "Does not show Numbers only",
+         "fail": "The program should not show Numbers only here."
+        }
+       ]
+      },
+      {
+       "name": "Old enough",
+       "inputs": [
+        "13"
+       ],
+       "checks": [
+        {
+         "type": "output_lacks",
+         "text": "Too young",
+         "label": "Does not show Too young",
+         "fail": "The program should not show Too young here."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Numbers only",
+         "label": "Does not show Numbers only",
+         "fail": "The program should not show Numbers only here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "age = input(\"Age: \")",
+      "if not age.isdigit():",
+      "    print(\"Numbers only\")",
+      "elif int(age) < 11:",
+      "    print(\"Too young\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: Robo Club sign-up form",
+     "html": "<p>Build the Robo Club sign-up form. It has four parts, shown as five steps in the diagram, because the password is typed twice. A wrong answer repeats the step.</p><ol><li><strong>Username.</strong> Show <code>Name needed</code> if it is empty, <code>Name too short</code> if it has fewer than 4 characters and <code>Name too long</code> if it has more than 12.</li><li><strong>Age.</strong> Show <code>Numbers only</code> if it is not a whole number, <code>Age too low</code> if it is under 11 and <code>Age too high</code> if it is over 15.</li><li><strong>Password, then Again.</strong> Ask for the password and then <code>Again:</code>. Show <code>Short password</code> if it has fewer than 8 characters. Show <code>Passwords differ</code> if the two are not the same.</li><li><strong>Visual check.</strong> Show <code>Name:</code> and <code>Age:</code> with the details. Ask <code>Is this right? (y/n)</code>. If the answer is y, show <code>Welcome,</code> and the name. Otherwise show <code>Form cancelled</code>.</li></ol><p>The prompts are <code>Username: </code>, <code>Age: </code>, <code>Password: </code> and <code>Again: </code>. Submit runs nine tests. Read the table to see which kind of test data each one uses.</p><p><strong>Extra challenge:</strong> add a format check so that a username may only have letters, digits and underscores.</p>",
+     "project": true,
+     "image": {
+      "src": "python-course-2/signup-plan.svg",
+      "alt": "A plan for the sign-up form with five steps, each with its check. Step 1 username has a presence check and a length check. Step 2 age has a type check and a range check. Step 3 password has a length check. Step 4 password again has double entry. Step 5 show the details has a visual check. A wrong answer repeats the step",
+      "width": 640,
+      "height": 500
+     },
+     "starter": [
+      "# Robo Club sign-up form",
+      "# 1 Username: 4 to 12 characters",
+      "# 2 Age: a number from 11 to 15",
+      "# 3 Password: 8 or more, twice",
+      "# 4 Show the details, ask y or n",
+      ""
+     ],
+     "hint": "Write one while True loop for each step. Use if, elif and else to pick the message, and break in the else part. You can copy the style of the loop in the step before the bug.",
+     "tests": [
+      {
+       "name": "Good form",
+       "kind": "normal",
+       "inputs": [
+        "zoe_r",
+        "13",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Name needed",
+         "label": "Does not show Name needed",
+         "fail": "The program should not show Name needed here."
+        }
+       ]
+      },
+      {
+       "name": "Empty username",
+       "kind": "abnormal",
+       "inputs": [
+        "",
+        "zoe_r",
+        "13",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Name needed",
+         "label": "Shows Name needed",
+         "fail": "The program should show Name needed."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        }
+       ]
+      },
+      {
+       "name": "Username 3 long",
+       "kind": "boundary",
+       "inputs": [
+        "abc",
+        "abcd",
+        "13",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Name too short",
+         "label": "Shows Name too short",
+         "fail": "The program should show Name too short."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome abcd",
+         "label": "Shows Welcome abcd",
+         "fail": "The program should show Welcome abcd."
+        }
+       ]
+      },
+      {
+       "name": "Username 13 long",
+       "kind": "boundary",
+       "inputs": [
+        "abcdefghijklm",
+        "abcdefghijkl",
+        "13",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Name too long",
+         "label": "Shows Name too long",
+         "fail": "The program should show Name too long."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome abcdefghijkl",
+         "label": "Shows Welcome abcdefghijkl",
+         "fail": "The program should show Welcome abcdefghijkl."
+        }
+       ]
+      },
+      {
+       "name": "Age is a word",
+       "kind": "abnormal",
+       "inputs": [
+        "zoe_r",
+        "abc",
+        "13",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Numbers only",
+         "label": "Shows Numbers only",
+         "fail": "The program should show Numbers only."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        }
+       ]
+      },
+      {
+       "name": "Age 16",
+       "kind": "boundary",
+       "inputs": [
+        "zoe_r",
+        "16",
+        "15",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Age too high",
+         "label": "Shows Age too high",
+         "fail": "The program should show Age too high."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        }
+       ]
+      },
+      {
+       "name": "Short password",
+       "kind": "abnormal",
+       "inputs": [
+        "zoe_r",
+        "13",
+        "robot",
+        "robot",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Short password",
+         "label": "Shows Short password",
+         "fail": "The program should show Short password."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        }
+       ]
+      },
+      {
+       "name": "Passwords differ",
+       "kind": "abnormal",
+       "inputs": [
+        "zoe_r",
+        "13",
+        "robot2026",
+        "robot2025",
+        "robot2026",
+        "robot2026",
+        "y"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Passwords differ",
+         "label": "Shows Passwords differ",
+         "fail": "The program should show Passwords differ."
+        },
+        {
+         "type": "output_has",
+         "text": "Welcome zoe_r",
+         "label": "Shows Welcome zoe_r",
+         "fail": "The program should show Welcome zoe_r."
+        }
+       ]
+      },
+      {
+       "name": "Answer n",
+       "kind": "normal",
+       "inputs": [
+        "zoe_r",
+        "13",
+        "robot2026",
+        "robot2026",
+        "n"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Form cancelled",
+         "label": "Shows Form cancelled",
+         "fail": "The program should show Form cancelled."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Welcome",
+         "label": "Does not show Welcome",
+         "fail": "The program should not show Welcome here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "while True:",
+      "    name = input(\"Username: \")",
+      "    if len(name) == 0:",
+      "        print(\"Name needed\")",
+      "    elif len(name) < 4:",
+      "        print(\"Name too short\")",
+      "    elif len(name) > 12:",
+      "        print(\"Name too long\")",
+      "    else:",
+      "        break",
+      "while True:",
+      "    age = input(\"Age: \")",
+      "    if not age.isdigit():",
+      "        print(\"Numbers only\")",
+      "    elif int(age) < 11:",
+      "        print(\"Age too low\")",
+      "    elif int(age) > 15:",
+      "        print(\"Age too high\")",
+      "    else:",
+      "        break",
+      "while True:",
+      "    pw = input(\"Password: \")",
+      "    again = input(\"Again: \")",
+      "    if len(pw) < 8:",
+      "        print(\"Short password\")",
+      "    elif pw != again:",
+      "        print(\"Passwords differ\")",
+      "    else:",
+      "        break",
+      "print(\"Name:\", name)",
+      "print(\"Age:\", age)",
+      "ok = input(\"Is this right? (y/n) \")",
+      "if ok == \"y\":",
+      "    print(\"Welcome,\", name)",
+      "else:",
+      "    print(\"Form cancelled\")"
+     ]
+    }
+   ]
+  }
+ ]
+}

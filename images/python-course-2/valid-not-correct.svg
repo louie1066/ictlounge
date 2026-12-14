@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels. The user meant 15 but typed 12. Validation asks if 12 is possible in the range 11 to 15, so the data is accepted even though it is wrong. Verification asks the user to type it again as 15, the two entries differ, and the mistake is caught</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The user meant 15 but typed 12</text>
+  <rect x="30" y="66" width="270" height="330" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="102" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Validation</text>
+  <text x="165" y="146" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Is 12 possible?</text>
+  <text x="165" y="172" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Range 11 to 15</text>
+  <path d="M165 196V226" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="75" y="230" width="180" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="267" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes: accepted</text>
+  <path d="M149 330L160.2 342.8L181 317.2" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="165" y="378" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Passes, but is wrong</text>
+  <rect x="340" y="66" width="270" height="330" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="475" y="102" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Verification</text>
+  <text x="475" y="146" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Did you mean 12?</text>
+  <text x="475" y="172" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Type it again: 15</text>
+  <path d="M475 196V226" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="385" y="230" width="180" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="267" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No: they differ</text>
+  <path d="M459 314L491 346M491 314L459 346" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="475" y="378" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Catches the mistake</text>
+</svg>
