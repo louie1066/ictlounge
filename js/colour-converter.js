@@ -734,13 +734,11 @@
       var ok = root.querySelector('[data-shade-ok="' + mode + '"]');
       if (ok) { ok.hidden = !status[mode].pass; }
     });
-    // The find button shows whenever the colour does not pass on both; its message and the 3 to 1 button reset
+    // The find button shows whenever the colour does not pass on both; its message resets
     var fixBtn = root.querySelector("[data-fixit]");
     if (fixBtn) { fixBtn.hidden = bothPass; }
     var fixMsg = root.querySelector("[data-fixit-msg]");
     if (fixMsg) { fixMsg.hidden = true; fixMsg.textContent = ""; }
-    var fixLarge = root.querySelector("[data-fixit-large]");
-    if (fixLarge) { fixLarge.hidden = true; }
 
     // The shade boxes: the same hue and saturation at nine lightness steps
     shadeBoxes.forEach(function (box, i) {
@@ -947,44 +945,43 @@
   });
   syncLevelButtons();
 
-  // The shade of the chosen colour whose weakest contrast on the given backgrounds is highest (used when none passes on both)
-  function bestSharedShade(h, s, bgs) {
-    var best = null, bestMin = -1;
-    for (var i = 0; i <= 1000; i++) {
-      var c = shadeColour(h, s, i / 10);
-      var m = Math.min.apply(null, bgs.map(function (bg) { return contrastRatio(c, bg); }));
-      if (m > bestMin) { bestMin = m; best = c; }
-    }
-    return { rgb: best, ratio: bestMin };
-  }
-
-  // Find a shade that passes on both backgrounds: use it, or say why there is none and what to try
+  // Find a shade that passes on both backgrounds, and use it. When no shade can pass on both (for example 4.5 to 1 on white and
+  // #121212), the backgrounds are moved a little towards white and black, as little as possible, until one can. The message says what changed.
   var fixitBtn = root.querySelector("[data-fixit]");
   var fixitMsg = root.querySelector("[data-fixit-msg]");
-  var fixitLarge = root.querySelector("[data-fixit-large]");
+  function mixBg(c, target, t) {
+    return { r: Math.round(c.r + (target - c.r) * t), g: Math.round(c.g + (target - c.g) * t), b: Math.round(c.b + (target - c.b) * t) };
+  }
   if (fixitBtn) {
     fixitBtn.addEventListener("click", function () {
       if (shadeNow.both) { useShade(shadeNow.both); return; }
       var hsl = hsvToHsl(state.h, state.s, state.v);
-      var bgs = [shadeBgs.light, shadeBgs.dark];
-      var big = shadeLevelEl.value === "large";
-      var need = big ? AA_LARGE_TEXT : AA_NORMAL_TEXT;
-      var best = bestSharedShade(state.h, hsl.s, bgs);
-      var text = "No shade of this colour reaches " + need + " to 1 on both backgrounds. The closest is " + hexOf(best.rgb) +
-        ", which gets " + ratioText(best.ratio, need) + " on both. To pass, you can make the dark background darker or the light background lighter";
-      var canLarge = !big && findNearestShade(state.h, hsl.s, hsl.l, bgs, AA_LARGE_TEXT);
-      text += canLarge ? ", or check it as large text, icons or buttons (3 to 1)." : ".";
-      fixitMsg.textContent = text;
-      fixitMsg.hidden = false;
-      if (fixitLarge) { fixitLarge.hidden = !canLarge; }
-    });
-  }
-  if (fixitLarge) {
-    fixitLarge.addEventListener("click", function () {
-      shadeLevelEl.value = "large";
-      syncLevelButtons();
+      var need = shadeLevelEl.value === "large" ? AA_LARGE_TEXT : AA_NORMAL_TEXT;
+      var oldLight = shadeBgs.light, oldDark = shadeBgs.dark;
+      var light = oldLight, dark = oldDark, found = null;
+      for (var step = 1; step <= 100 && !found; step++) {
+        light = mixBg(oldLight, 255, step / 100);
+        dark = mixBg(oldDark, 0, step / 100);
+        found = findNearestShade(state.h, hsl.s, hsl.l, [light, dark], need);
+      }
+      if (!found) { return; } // not possible: white and black always work, so this does not happen
+      // Put the new backgrounds in the boxes (the boxes then update the page), then use the shade
+      var changed = [];
+      [["light", oldLight, light], ["dark", oldDark, dark]].forEach(function (row) {
+        if (hexOf(row[1]) !== hexOf(row[2])) {
+          var box = root.querySelector('[data-shade-bg="' + row[0] + '"]');
+          box.value = hexOf(row[2]);
+          box.dispatchEvent(new Event("input"));
+          changed.push("the " + row[0] + " mode background from " + hexOf(row[1]) + " to " + hexOf(row[2]));
+        }
+      });
       updateShades();
-      if (shadeNow.both) { useShade(shadeNow.both); }
+      var shade = shadeNow.both;
+      if (!shade) { return; }
+      useShade(shade);
+      fixitMsg.textContent = "No colour can reach " + need + " to 1 on " + hexOf(oldLight) + " and " + hexOf(oldDark) + ". So I changed " +
+        changed.join(" and ") + ", and chose " + hexOf(shade) + ", which passes on both. Press a quick choice in step 2 to change a background back.";
+      fixitMsg.hidden = false;
     });
   }
 
