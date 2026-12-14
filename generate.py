@@ -649,17 +649,21 @@ SPLIT_ARROW = ('<svg class="nav-split-arrow" viewBox="0 0 24 24" width="16" heig
                'stroke-linejoin="round"/></svg>')
 
 
-def split_panel(panel_id, panel_class, items, list_class="", foot=""):
+def split_panel(panel_id, panel_class, items, list_class="", foot="", hrefs=None):
     """A header panel with two columns on desktop: a row (tab) for each item on the left, with an arrow, and the
     selected item's links on the right. items: (id, label, active, body_html). The first item is selected when none is
-    active. Tablets and browsers without JavaScript show every item's links in the columns, as before (css nav-split)."""
+    active. Tablets and browsers without JavaScript show every item's links in the columns, as before (css nav-split).
+    hrefs: optional {item id: address}. A row with an address is a link (hover or focus still shows its list on the
+    right; a click follows the link); a row without one is a button."""
     if items and not any(active for _, _, active, _ in items):
         items = [(i, l, n == 0, b) for n, (i, l, _, b) in enumerate(items)]
     tabs, lists = [], []
     for item_id, label, active, body in items:
         on = " is-active" if active else ""
-        tabs.append(f'<button class="nav-split-tab{on}" type="button" aria-expanded="{"true" if active else "false"}" '
-                    f'aria-controls="{item_id}"><span>{esc(label)}</span>{SPLIT_ARROW}</button>')
+        href = (hrefs or {}).get(item_id)
+        opener = (f'<a class="nav-split-tab{on}" href="{href}"' if href else f'<button class="nav-split-tab{on}" type="button"')
+        tabs.append(f'{opener} aria-expanded="{"true" if active else "false"}" '
+                    f'aria-controls="{item_id}"><span>{esc(label)}</span>{SPLIT_ARROW}</{"a" if href else "button"}>')
         extra = (" " + list_class) if list_class else ""
         if list_class and item_id == "nav-tools-pdf":
             extra += " nav-split-list--pdf"
@@ -3235,12 +3239,16 @@ def tools_nav_group(root, nav_active):
     for number, (group, tools) in enumerate(other_groups, 1):
         items.append((f"nav-tools-{number}", group, False, group_block(group, tools)))
     all_tools = nav_chip(f"{root}tools/index.html", "All tools", nav_active == "tools")
+    # Each row is also a link to its category on the Tools landing page (the id is set in tools_index_content)
+    hrefs = {"nav-tools-pdf": f"{root}tools/index.html#{slug('PDF Tools')}"}
+    for number, (group, _) in enumerate(other_groups, 1):
+        hrefs[f"nav-tools-{number}"] = f"{root}tools/index.html#{slug(group)}"
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-tools"><span>Tools</span>{CHEVRON}</button>'
             + split_panel("nav-group-tools", "nav-group-panel--tools nav-group-panel--split", items,
                           list_class="nav-split-list--tools",
-                          foot=f'<div class="nav-mega-foot">{all_tools}</div>')
+                          foot=f'<div class="nav-mega-foot">{all_tools}</div>', hrefs=hrefs)
             + '</div>')
 
 
@@ -3303,22 +3311,32 @@ def tools_side_card(title, groups, current, card_id, sticky=False, subheadings=F
             f'<h2 class="unit-box-title" id="{card_id}-title">{esc(title)}</h2>\n{inner}\n</div>\n')
 
 
-def tools_side(current=None):
-    """Right-hand column beside every tool page: one card for each part of the Tools menu.
-    1. The whole-site card (Explore: the main sections), which scrolls away with the page.
-    2. PDF Tools (all the PDF groups, with a sub-heading for each), the sticky card on desktop.
-    3. One card for each other group (Number conversion, Coding tools and so on), in the order of tools.json.
-    A card with more than six links is collapsible. The sticky card is not the last one, so the cards after it slide
-    under it as the page scrolls (it is the opaque card on top)."""
-    explore = "".join(f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
-    cards = ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
-             f'<ul class="unit-list">{explore}</ul>\n</div>\n')
+def tool_categories():
+    """The categories of the Tools menu in order, as [(title, anchor, groups, is_pdf)]. All the PDF groups are one category,
+    "PDF Tools"; every other group is a category of its own. The anchor is the id of the category on the Tools landing page."""
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
     other_groups = [(g, t) for g, t in tool_groups() if not all(tool.get("pdf", True) for tool in t)]
-    if pdf_groups:
-        cards += tools_side_card("PDF Tools", pdf_groups, current, "tools-pdf", sticky=True, subheadings=True)
-    for number, (group, tools) in enumerate(other_groups, 1):
-        cards += tools_side_card(group, [(group, tools)], current, f"tools-group-{number}")
+    cats = [("PDF Tools", slug("PDF Tools"), pdf_groups, True)] if pdf_groups else []
+    return cats + [(group, slug(group), [(group, tools)], False) for group, tools in other_groups]
+
+
+def tools_side(current=None):
+    """Right-hand column beside every tool page: three cards.
+    1. Explore (the main sections), which scrolls away with the page.
+    2. Tool categories: a link to each category's place on the Tools landing page. It scrolls away too.
+    3. The category of the tool being viewed, with a link to each tool in it (the current tool is not linked). This is the
+    sticky card. A card with more than six links is collapsible. It is the last card, so nothing slides under it."""
+    explore = "".join(f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    cats = tool_categories()
+    rows = "".join(f'<li><a href="index.html#{anchor}">{esc(title)}</a></li>' for title, anchor, _, _ in cats)
+    cards = ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
+             f'<ul class="unit-list">{explore}</ul>\n</div>\n'
+             '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-cats-title">Tool categories</h2>\n'
+             f'<ul class="unit-list">{rows}</ul>\n</div>\n')
+    for title, _, groups, is_pdf in cats:
+        if any(tool["id"] == current for _, tools in groups for tool in tools):
+            cards += tools_side_card(title, groups, current, "tools-current", sticky=True, subheadings=is_pdf)
+            break
     return f'<aside class="lesson-side page-side tools-side" aria-label="Tools menus">\n{cards}</aside>\n'
 
 
@@ -3349,10 +3367,11 @@ def tools_index_content():
         f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></div>'
         for group, tools in pdf_groups)
     other_cats = "".join(
-        f'<div class="course-card course-card--split tools-cat"><h2 class="section-title">{esc(group)}</h2>'
+        f'<div class="course-card course-card--split tools-cat" id="{slug(group)}"><h2 class="section-title">{esc(group)}</h2>'
         f'<div class="grid">{"".join(tool_card(tool) for tool in tools)}</div></div>'
         for group, tools in other_groups)
-    pdf_block = (f'<div class="tools-block"><h2 class="section-title tools-block-title">PDF Tools</h2>{pdf_cats}</div>'
+    pdf_block = (f'<div class="tools-block"><span class="tools-anchor" id="{slug("PDF Tools")}"></span>'
+                 f'<h2 class="section-title tools-block-title">PDF Tools</h2>{pdf_cats}</div>'
                  if pdf_groups else "")
     cards += f'<div class="tools-set">{pdf_block}{other_cats}</div>'
     return cards + f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'

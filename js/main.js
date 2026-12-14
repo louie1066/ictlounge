@@ -209,7 +209,14 @@
       };
       tab.addEventListener("mouseenter", select);
       tab.addEventListener("focus", select);
-      tab.addEventListener("click", select);
+      // A row that is a link (Tools) goes to its category on the Tools page when clicked. On a touch screen there is no
+      // hover, so the first tap only shows the row's tools on the right; tapping the same row again follows the link.
+      tab.addEventListener("click", function (event) {
+        if (tab.tagName === "A" && window.matchMedia("(hover: none)").matches && !tab.classList.contains("is-active")) {
+          event.preventDefault();
+        }
+        select();
+      });
     });
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".nav-group")) closeGroups(null);
