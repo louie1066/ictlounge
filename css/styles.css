@@ -6333,6 +6333,9 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 /* 2026-12-14: Python Course landing page is a main column and a right-hand "Course sections" card, as on the lesson pages.
    The section links jump to a section of this page, so the sections stop below the fixed header. Phones hide the jump list. */
 .pc-section[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+/* A new lesson step starts with its progress bar at the top of the screen, under the header (py-course.js). */
+.pc-progress { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+@media (max-width: 767.98px) { .pc-progress { scroll-margin-top: 16px; } }
 /* The section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away) */
 @media (min-width: 1024px) { .page-side.pc-side--home > .unit-box:first-child { position: sticky; } }
 @media (max-width: 767.98px) {
