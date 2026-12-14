@@ -8,6 +8,7 @@
    4. Picker: colour square, hue bar and opacity bar, with mouse, touch and keyboard
    5. Value boxes: typing in one box updates the others and the picker; Copy buttons
    6. Eyedropper, recent colours (localStorage, wrapped in try/catch) and the contrast checker
+   6b. Accessible shades: the chosen colour checked on a light and a dark background, with the nearest shade that passes AA
    7. Start-up */
 (function () {
   "use strict";
@@ -144,6 +145,39 @@
   var WHITE = { r: 255, g: 255, b: 255 };
   var BLACK = { r: 0, g: 0, b: 0 };
   var AA_NORMAL_TEXT = 4.5;
+  var AA_LARGE_TEXT = 3; // large text, icons and buttons
+
+  // The ratio as shown: 2 decimals. A ratio just under the pass mark (4.499) gets a third decimal,
+  // so it is never shown as "4.50" next to "Fails".
+  function ratioText(ratio, need) {
+    var text = ratio.toFixed(2);
+    if (ratio < need && Number(text) >= need) { text = (Math.floor(ratio * 1000) / 1000).toFixed(3); }
+    return text + " to 1";
+  }
+
+  // The colour with this hue and HSL saturation at lightness l (0-100), as whole-number RGB
+  function shadeColour(h, s, l) {
+    var c = hslToRgb(h, s, l);
+    return { r: Math.round(clamp(c.r, 0, 255)), g: Math.round(clamp(c.g, 0, 255)), b: Math.round(clamp(c.b, 0, 255)) };
+  }
+
+  // Looks through every lightness from 0 to 100 (steps of 0.1) for the shade of the same hue and saturation
+  // whose lightness is nearest to l and whose contrast is at least `need` on EVERY background in bgs
+  // (a list of {r, g, b}). Returns {r, g, b, l}, or null if no shade passes. The contrast is worked out
+  // from the rounded RGB numbers, so the colour returned is exactly the colour that was checked.
+  function findNearestShade(h, s, l, bgs, need) {
+    var best = null, bestDist = Infinity;
+    for (var i = 0; i <= 1000; i++) {
+      var l2 = i / 10;
+      var dist = Math.abs(l2 - l);
+      if (dist >= bestDist) { continue; }
+      var c = shadeColour(h, s, l2);
+      var ok = true;
+      for (var j = 0; j < bgs.length && ok; j++) { ok = contrastRatio(c, bgs[j]) >= need; }
+      if (ok) { best = { r: c.r, g: c.g, b: c.b, l: l2 }; bestDist = dist; }
+    }
+    return best;
+  }
 
   /* ---------- 2. Self-checks (run with node: node -e "console.log(require('./js/colour-converter.js').runChecks())") ---------- */
 
@@ -190,6 +224,29 @@
     if (toBinary8(255) !== "11111111") { fails.push("255 binary"); }
     var navyBin = [26, 43, 60].map(toBinary8).join(" ");
     if (navyBin !== "00011010 00101011 00111100") { fails.push("#1A2B3C binary: " + navyBin); }
+
+    // Shade finder: #777777 fails on white, and #767676 is the lightest grey that passes (4.54 to 1).
+    var DARK = { r: 18, g: 18, b: 18 }; // #121212
+    var greyL = rgbToHsl(0x77, 0x77, 0x77).l;
+    var onWhite = findNearestShade(0, 0, greyL, [WHITE], AA_NORMAL_TEXT);
+    if (!onWhite || toHex(onWhite.r, onWhite.g, onWhite.b, null) !== "#767676") { fails.push("#777777 on white should move to #767676"); }
+    // On #121212 the grey must pass, and a grey one step darker must fail (so it is the nearest).
+    var onDark = findNearestShade(0, 0, greyL, [DARK], AA_NORMAL_TEXT);
+    if (!onDark || contrastRatio(onDark, DARK) < AA_NORMAL_TEXT) { fails.push("grey on #121212 should pass 4.5"); }
+    else if (contrastRatio({ r: onDark.r - 1, g: onDark.g - 1, b: onDark.b - 1 }, DARK) >= AA_NORMAL_TEXT) { fails.push("grey on #121212 is not the nearest"); }
+    // No colour can reach 4.5 to 1 on white and on #121212 at once (it would need luminance of 0.2022 or more and 0.1833 or less).
+    if (findNearestShade(200, 60, 50, [WHITE, DARK], AA_NORMAL_TEXT) !== null) { fails.push("no shade should pass 4.5 on white and #121212"); }
+    // At 3 to 1 one shade can pass on both, and the one returned does.
+    var both3 = findNearestShade(200, 60, 47, [WHITE, DARK], AA_LARGE_TEXT);
+    if (!both3 || contrastRatio(both3, WHITE) < AA_LARGE_TEXT || contrastRatio(both3, DARK) < AA_LARGE_TEXT) { fails.push("a shade should pass 3 to 1 on white and #121212"); }
+    // A shade that already passes stays where it is.
+    var kept = findNearestShade(0, 0, 20, [WHITE], AA_NORMAL_TEXT);
+    if (!kept || kept.l !== 20) { fails.push("a passing shade should not move"); }
+    // Nothing reaches 7 to 1 on mid grey, so there is no answer.
+    if (findNearestShade(0, 0, 50, [{ r: 0x77, g: 0x77, b: 0x77 }], 7) !== null) { fails.push("7 to 1 on #777777 should have no answer"); }
+    if (ratioText(4.5, AA_NORMAL_TEXT) !== "4.50 to 1") { fails.push("ratioText 4.5"); }
+    if (ratioText(4.4996, AA_NORMAL_TEXT) !== "4.499 to 1") { fails.push("ratioText 4.4996 must not show as 4.50"); }
+    if (ratioText(4.478, AA_NORMAL_TEXT) !== "4.48 to 1") { fails.push("ratioText 4.478"); }
     return fails.length ? fails : ["all checks passed"];
   }
 
@@ -198,7 +255,8 @@
     module.exports = {
       parseHex: parseHex, parseRgbText: parseRgbText, rgbaText: rgbaText, toHex: toHex, hsvToRgb: hsvToRgb, rgbToHsv: rgbToHsv, hsvToHsl: hsvToHsl, hslToHsv: hslToHsv,
       rgbToHsl: rgbToHsl, hslToRgb: hslToRgb, rgbToCmyk: rgbToCmyk, cmykToRgb: cmykToRgb, toBinary8: toBinary8,
-      luminance: luminance, contrastRatio: contrastRatio, runChecks: runChecks
+      luminance: luminance, contrastRatio: contrastRatio, ratioText: ratioText, shadeColour: shadeColour, findNearestShade: findNearestShade,
+      runChecks: runChecks
     };
     return;
   }
@@ -539,12 +597,171 @@
     pairs.forEach(function (pair) {
       var ratio = contrastRatio(c, pair[1]);
       var pass = ratio >= AA_NORMAL_TEXT;
-      root.querySelector('[data-contrast="' + pair[0] + '"]').textContent = ratio.toFixed(2) + " to 1";
+      root.querySelector('[data-contrast="' + pair[0] + '"]').textContent = ratioText(ratio, AA_NORMAL_TEXT);
       var res = root.querySelector('[data-contrast-result="' + pair[0] + '"]');
       res.textContent = pass ? "Passes AA" : "Fails AA";
       res.className = "cc-result " + (pass ? "cc-pass" : "cc-fail");
     });
     root.querySelector("[data-contrast-note]").hidden = isOpaque();
+  }
+
+  /* ---------- 6b. Accessible shades for light and dark mode ---------- */
+
+  var SHADE_STEPS = [10, 20, 30, 40, 50, 60, 70, 80, 90]; // lightness of the boxes in "Shades of this colour"
+  var shadeBgs = { light: { r: 255, g: 255, b: 255 }, dark: { r: 18, g: 18, b: 18 } }; // the last valid background HEX of each mode
+  var shadeNow = {};      // what the Use and Copy buttons act on: light, dark and both (colours), css (text)
+  var shadeBoxes = [];    // the nine shade boxes, built once so keyboard focus stays on a box when the values change
+  var shadeLevelEl = root.querySelector("[data-shade-level]");
+  var shadeVerdict = root.querySelector("[data-shade-verdict]");
+  var shadeBothBox = root.querySelector("[data-shade-both]");
+
+  // The element with data-<name>="<key>", such as sel("shade-ratio", "light")
+  function sel(name, key) { return root.querySelector("[data-" + name + '="' + key + '"]'); }
+  function rgbCss(c) { return "rgb(" + c.r + ", " + c.g + ", " + c.b + ")"; }
+  function hexOf(c) { return toHex(c.r, c.g, c.b, null); }
+
+  // A sample box: background colour bg, text colour fg; large text is drawn bigger
+  function paintSample(el, bg, fg, large) {
+    el.style.backgroundColor = rgbCss(bg);
+    el.style.color = rgbCss(fg);
+    el.classList.toggle("is-large", large);
+  }
+
+  function buildShadeBoxes() {
+    var list = root.querySelector("[data-shade-list]");
+    SHADE_STEPS.forEach(function () {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cc-shade-btn";
+      var box = { btn: btn, rgb: null };
+      box.chip = document.createElement("span"); box.chip.className = "cc-shade-chip";
+      box.hex = document.createElement("span"); box.hex.className = "cc-shade-hex";
+      var flags = document.createElement("span"); flags.className = "cc-shade-flags";
+      box.light = document.createElement("span");
+      box.dark = document.createElement("span");
+      flags.appendChild(box.light); flags.appendChild(box.dark);
+      btn.appendChild(box.chip); btn.appendChild(box.hex); btn.appendChild(flags);
+      btn.addEventListener("click", function () { useShade(box.rgb); });
+      li.appendChild(btn);
+      list.appendChild(li);
+      shadeBoxes.push(box);
+    });
+  }
+
+  // Makes c the chosen colour. The colour we leave is kept in Recent colours first.
+  function useShade(c) {
+    if (!c) { return; }
+    commitSave();
+    setFromRgb(c.r, c.g, c.b);
+    clearMsgs();
+    updateAll(null);
+    commitSave();
+    shadeVerdict.focus(); // the button that was pressed may be hidden now
+  }
+
+  function flagText(label, ok) {
+    return label + " " + (ok ? "✓" : "✗");
+  }
+
+  function updateShades() {
+    var big = shadeLevelEl.value === "large";
+    var need = big ? AA_LARGE_TEXT : AA_NORMAL_TEXT;
+    var c = rgbInts();
+    var hsl = hsvToHsl(state.h, state.s, state.v);
+    var status = {};
+
+    root.querySelectorAll("[data-shade-copied]").forEach(function (p) { p.textContent = ""; });
+    root.querySelector("[data-shade-note]").hidden = isOpaque();
+
+    // One card for each mode: the chosen colour, and the nearest shade that passes if it fails
+    ["light", "dark"].forEach(function (mode) {
+      var bg = shadeBgs[mode];
+      var ratio = contrastRatio(c, bg);
+      var pass = ratio >= need;
+      var fix = pass ? null : findNearestShade(state.h, hsl.s, hsl.l, [bg], need);
+      status[mode] = { pass: pass, fix: fix };
+      paintSample(sel("shade-sample", mode), bg, c, big);
+      sel("shade-ratio", mode).textContent = ratioText(ratio, need);
+      var res = sel("shade-result", mode);
+      res.textContent = pass ? "Passes AA" : "Fails AA";
+      res.className = "cc-result " + (pass ? "cc-pass" : "cc-fail");
+      sel("shade-fix", mode).hidden = !fix;
+      sel("shade-none", mode).hidden = pass || !!fix;
+      shadeNow[mode] = fix;
+      if (fix) {
+        paintSample(sel("shade-fixsample", mode), bg, fix, big);
+        sel("shade-fixhex", mode).textContent = hexOf(fix);
+        sel("shade-fixratio", mode).textContent = ratioText(contrastRatio(fix, bg), need);
+      }
+    });
+
+    // A single shade that passes on both backgrounds, only worth showing when the chosen colour does not
+    var bothPass = status.light.pass && status.dark.pass;
+    var shared = bothPass ? null : findNearestShade(state.h, hsl.s, hsl.l, [shadeBgs.light, shadeBgs.dark], need);
+    shadeNow.both = shared;
+    shadeBothBox.hidden = !shared;
+    if (shared) {
+      paintSample(sel("shade-both-sample", "light"), shadeBgs.light, shared, big);
+      paintSample(sel("shade-both-sample", "dark"), shadeBgs.dark, shared, big);
+      shadeBothBox.querySelector("[data-shade-both-hex]").textContent = hexOf(shared);
+      shadeBothBox.querySelector("[data-shade-both-ratios]").textContent =
+        "Light " + ratioText(contrastRatio(shared, shadeBgs.light), need) + ", dark " + ratioText(contrastRatio(shared, shadeBgs.dark), need);
+    }
+
+    var text;
+    if (bothPass) {
+      text = "Your colour passes AA on both backgrounds, so you can use it in light mode and dark mode.";
+    } else {
+      text = status.light.pass ? "Your colour passes AA on the light background but fails on the dark one."
+        : status.dark.pass ? "Your colour passes AA on the dark background but fails on the light one."
+        : "Your colour fails AA on both backgrounds.";
+      text += shared ? " One shade of it passes on both backgrounds, so you can use a single colour for both modes."
+        : " No single shade of it passes on both backgrounds at this level, so use one shade for each mode, as most websites do.";
+    }
+    shadeVerdict.textContent = text;
+
+    // The shade boxes: the same hue and saturation at nine lightness steps
+    shadeBoxes.forEach(function (box, i) {
+      var shade = shadeColour(state.h, hsl.s, SHADE_STEPS[i]);
+      var okLight = contrastRatio(shade, shadeBgs.light) >= need;
+      var okDark = contrastRatio(shade, shadeBgs.dark) >= need;
+      box.rgb = shade;
+      box.chip.style.backgroundColor = rgbCss(shade);
+      box.hex.textContent = hexOf(shade);
+      box.light.textContent = flagText("Light", okLight);
+      box.light.className = "cc-flag " + (okLight ? "is-pass" : "is-fail");
+      box.dark.textContent = flagText("Dark", okDark);
+      box.dark.className = "cc-flag " + (okDark ? "is-pass" : "is-fail");
+      box.btn.classList.toggle("is-both", okLight && okDark);
+      box.btn.setAttribute("aria-label", hexOf(shade) + ": " + (okLight ? "passes" : "fails") + " on the light background, " +
+        (okDark ? "passes" : "fails") + " on the dark background. Press to use this colour.");
+    });
+
+    // The CSS: a colour for each mode (the chosen colour if it passes, else the nearest shade that does)
+    function colourLine(mode) {
+      var s = status[mode];
+      if (s.pass) { return hexOf(c) + ";"; }
+      if (s.fix) { return hexOf(s.fix) + ";"; }
+      return hexOf(c) + "; /* no shade passes on this background */";
+    }
+    shadeNow.css = ":root {\n  --bg: " + hexOf(shadeBgs.light) + ";\n  --accent: " + colourLine("light") + "\n}\n" +
+      "@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: " + hexOf(shadeBgs.dark) + ";\n    --accent: " + colourLine("dark") + "\n  }\n}";
+    root.querySelector("[data-shade-css]").textContent = shadeNow.css;
+  }
+
+  // Copy text to the clipboard; if that is not allowed, select it so Ctrl+C works.
+  function copyPlain(text, statusEl, selectEl) {
+    function fallback() {
+      if (selectEl) { selectText(selectEl); }
+      statusEl.textContent = "Press Ctrl+C to copy.";
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { fallback(); return; }
+    try {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = "Copied."; }, fallback);
+    } catch (e) {
+      fallback();
+    }
   }
 
   /* ---------- 7. Picker input: mouse, touch and keyboard ---------- */
@@ -553,6 +770,7 @@
     updatePickers();
     updateValues(skipEl || null);
     updateContrast();
+    updateShades();
   }
 
   // Pointer events cover mouse, touch and pen. The control captures the pointer while it is dragged.
@@ -643,6 +861,45 @@
 
   root.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () { copyCode(btn.getAttribute("data-copy")); });
+  });
+
+  // Accessible shades: the two background boxes, the level, and the Use and Copy buttons
+  root.querySelectorAll("[data-shade-bg]").forEach(function (input) {
+    var mode = input.getAttribute("data-shade-bg");
+    // Returns false (and shows a message) if the text is not a 6-digit or 3-digit HEX code
+    function readBg() {
+      var msg = sel("shade-msg", mode);
+      var parsed = parseHex(input.value);
+      if (parsed.error) { msg.textContent = parsed.error; return false; }
+      if (parsed.value.a !== undefined) { msg.textContent = "Use a HEX code with 3 or 6 digits. Opacity is not used here."; return false; }
+      msg.textContent = "";
+      shadeBgs[mode] = { r: parsed.value.r, g: parsed.value.g, b: parsed.value.b };
+      sel("shade-dot", mode).style.backgroundColor = rgbCss(shadeBgs[mode]);
+      return true;
+    }
+    input.addEventListener("input", function () { if (readBg()) { updateShades(); } });
+    input.addEventListener("change", function () {
+      if (readBg()) { input.value = hexOf(shadeBgs[mode]); updateShades(); } // tidy the typed text, e.g. "#abc" becomes "#AABBCC"
+    });
+    sel("shade-dot", mode).style.backgroundColor = rgbCss(shadeBgs[mode]);
+  });
+
+  shadeLevelEl.addEventListener("change", updateShades);
+
+  root.querySelectorAll("[data-shade-use]").forEach(function (btn) {
+    btn.addEventListener("click", function () { useShade(shadeNow[btn.getAttribute("data-shade-use")]); });
+  });
+
+  root.querySelectorAll("[data-shade-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-shade-copy");
+      var status = sel("shade-copied", key);
+      if (key === "css") { copyPlain(shadeNow.css, status, root.querySelector("[data-shade-css]")); return; }
+      var colour = shadeNow[key];
+      if (!colour) { return; }
+      var hexEl = key === "both" ? shadeBothBox.querySelector("[data-shade-both-hex]") : sel("shade-fixhex", key);
+      copyPlain(hexOf(colour), status, hexEl);
+    });
   });
 
   var eyeBtn = root.querySelector("[data-eyedropper]");
@@ -740,6 +997,7 @@
 
   var start = parseHex(START_HEX).value;
   setFromRgb(start.r, start.g, start.b);
+  buildShadeBoxes();
   updateAll(null);
   renderRecent(readRecent());
   root.hidden = false;
