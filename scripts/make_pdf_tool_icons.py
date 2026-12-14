@@ -471,6 +471,28 @@ def _(i):
     ])
 
 
+@tool("past-paper-finder")            # an exam paper with text lines and a yellow magnifying glass over one line
+def _(i):
+    art(i, [
+        "................",
+        "..WWWWWWWWGG....",
+        "..WWWWWWWWWGG...",
+        "..WGGGGGGWWWW...",
+        "..WWWWWWWWWWW...",
+        "..WGGGGWWWWWW...",
+        "..WWWWWWWAAAW...",
+        "..WGGGGGWA..A...",
+        "..WWWWWWA.BB.A..",
+        "..WGGGGWA.BB.A..",
+        "..WWWWWWWA..A...",
+        "..WWWWWWWWAAAA..",
+        "..............A.",
+        "...............A",
+        "................",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)

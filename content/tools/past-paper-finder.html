@@ -1,0 +1,79 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="ppf" data-ppf hidden>
+
+<section class="ppf-step" aria-labelledby="ppf-h1">
+<h2 class="ppf-h" id="ppf-h1">1. Add the syllabus extract</h2>
+<p class="pdf-hint">Choose the pages of the syllabus for the topic you are teaching. Only have the whole syllabus? Use the <a href="split-pdf.html">Split PDF tool</a> to save just the pages you need, then come back and add that file here.</p>
+<div class="pdf-drop" data-drop="syllabus">
+<p><strong>Drag the syllabus PDF here</strong> or</p>
+<button type="button" class="quiz-button" data-pick="syllabus">Choose syllabus PDF</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input="syllabus">
+</div>
+<p class="ppf-file" data-syllabus-name></p>
+</section>
+
+<section class="ppf-step" aria-labelledby="ppf-h2">
+<h2 class="ppf-h" id="ppf-h2">2. Check the key words</h2>
+<p class="pdf-hint">The key words from the syllabus appear here, one on each line. Delete any that are too general and add any of your own. You can also type key words here without adding a syllabus.</p>
+<label class="ppf-label" for="ppf-terms">Key words and phrases</label>
+<textarea id="ppf-terms" class="pdf-text nt-textarea ppf-terms" data-terms rows="10" spellcheck="false"></textarea>
+<p class="np-count" data-term-count aria-live="polite"></p>
+</section>
+
+<section class="ppf-step" aria-labelledby="ppf-h3">
+<h2 class="ppf-h" id="ppf-h3">3. Add up to 10 past papers</h2>
+<p class="pdf-hint">Add question papers, not mark schemes. Keep the Cambridge file names (for example 0417_s23_qp_12.pdf) so each paper's year and series can be found.</p>
+<div class="pdf-drop" data-drop="papers">
+<p><strong>Drag past papers here</strong> or</p>
+<button type="button" class="quiz-button" data-pick="papers">Choose past papers</button>
+<input type="file" accept="application/pdf,.pdf" multiple hidden data-input="papers">
+</div>
+<ol class="pdf-files ppf-papers" data-papers aria-label="Past papers"></ol>
+</section>
+
+<section class="ppf-step" aria-labelledby="ppf-h4">
+<h2 class="ppf-h" id="ppf-h4">4. Find the questions</h2>
+<div class="np-field"><label for="ppf-strict">How close must a match be?</label>
+<select id="ppf-strict" class="pdf-text" data-strict>
+<option value="loose">Show more questions (looser match)</option>
+<option value="normal" selected>Balanced</option>
+<option value="strict">Show fewer, closer matches</option>
+</select></div>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled>Find matching questions</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear>Start again</button>
+</div>
+<p class="pdf-status nt-message" data-status role="status" aria-live="polite"></p>
+</section>
+
+<section class="ppf-results" data-results hidden aria-labelledby="ppf-h5">
+<h2 class="ppf-h" id="ppf-h5" tabindex="-1">Results</h2>
+<p class="ppf-summary" data-summary></p>
+<div data-list></div>
+<div class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-copy>Copy results</button></div>
+<p class="pdf-status nt-message" data-copy-status role="status" aria-live="polite"></p>
+</section>
+
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add the syllabus pages for one topic. If you only have the full syllabus, cut out the pages you need with the <a href="split-pdf.html">Split PDF tool</a> first.</li>
+<li>Read the list of key words. Remove general words that would match almost any question, and add words of your own.</li>
+<li>Add up to 10 past question papers.</li>
+<li>Press <strong>Find matching questions</strong>. Each paper is listed in year order, oldest first, with the question number, the page number and the key words that matched.</li>
+<li>Press a page number to open the paper at that page, or press <strong>Copy results</strong> to paste the list into a worksheet or lesson plan.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: add the syllabus pages for storage devices and media, then five years of Paper 1. The results show every question that mentions key words such as magnetic tape, solid state or optical storage, paper by paper.</p></aside>
+
+<h2>Your files stay on your device</h2>
+<aside class="callout callout-blue"><p>The syllabus and past papers are read inside your own browser. They are never sent to Compute Lounge or to any other server. Closing or reloading the page clears them.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>The tool matches key words, it does not read questions the way a teacher does. Always check a question before you use it with a class.</li>
+<li>If a topic finds too many questions, choose <strong>Show fewer, closer matches</strong> or delete general key words. If it finds too few, choose <strong>Show more questions</strong> or add key words.</li>
+<li>Question numbers such as 3(b)(ii) are read from the layout of Cambridge papers. Papers with a different layout may only show page numbers.</li>
+<li>A scanned paper is a picture of the page with no text in it, so the tool cannot read it.</li>
+<li>The year comes from the file name (for example s23 means May/June 2023) or from the front page of the paper.</li>
+</ul>

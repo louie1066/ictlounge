@@ -369,5 +369,18 @@
       "logic-expression.js",
       "logic-gates.js"
     ]
+  },
+  {
+    "id": "past-paper-finder",
+    "title": "Past Paper Question Finder",
+    "group": "Teacher tools",
+    "blurb": "Find past paper questions on a topic",
+    "page_title": "Past Paper Question Finder: Match Syllabus Topics to Exam Questions, Free",
+    "summary": "Add the syllabus pages for a topic and up to 10 past papers. The tool lists the questions that match the topic, with the paper, question number and page number, oldest paper first.",
+    "description": "Free tool for teachers. Add a syllabus extract and up to 10 past question papers, and see which questions match the topic, with question and page numbers in year order. Files are read in your browser and never uploaded.",
+    "pdf": false,
+    "scripts": [
+      "past-paper-finder.js"
+    ]
   }
 ]
