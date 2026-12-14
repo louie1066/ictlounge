@@ -21,8 +21,8 @@
 </section>
 
 <section class="ppf-step" aria-labelledby="ppf-h3">
-<h2 class="ppf-h" id="ppf-h3">3. Add up to 10 past papers</h2>
-<p class="pdf-hint">Add question papers, not mark schemes. Keep the Cambridge file names (for example 0417_s23_qp_12.pdf) so each paper's year and series can be found.</p>
+<h2 class="ppf-h" id="ppf-h3">3. Add up to 5 past papers</h2>
+<p class="pdf-hint">Add the question papers here and their mark schemes in step 4. Keep the Cambridge file names (for example 0417_s23_qp_12.pdf) so each paper's year and series can be found.</p>
 <div class="pdf-drop" data-drop="papers">
 <p><strong>Drag past papers here</strong> or</p>
 <button type="button" class="quiz-button" data-pick="papers">Choose past papers</button>
@@ -31,8 +31,20 @@
 <ol class="pdf-files ppf-papers" data-papers aria-label="Past papers"></ol>
 </section>
 
+<section class="ppf-step" aria-labelledby="ppf-hms">
+<h2 class="ppf-h" id="ppf-hms">4. Add the mark schemes (optional)</h2>
+<p class="pdf-hint">Add up to 5 mark schemes. Each one goes with its paper when the file names match (0417_s23_ms_12 goes with 0417_s23_qp_12). If a name does not match, choose the paper from the list under the mark scheme.</p>
+<div class="pdf-drop" data-drop="schemes">
+<p><strong>Drag mark schemes here</strong> or</p>
+<button type="button" class="quiz-button" data-pick="schemes">Choose mark schemes</button>
+<input type="file" accept="application/pdf,.pdf" multiple hidden data-input="schemes">
+</div>
+<ol class="pdf-files ppf-papers" data-schemes aria-label="Mark schemes"></ol>
+<p class="pdf-status nt-message" data-files-status role="status" aria-live="polite"></p>
+</section>
+
 <section class="ppf-step" aria-labelledby="ppf-h4">
-<h2 class="ppf-h" id="ppf-h4">4. Find the questions</h2>
+<h2 class="ppf-h" id="ppf-h4">5. Find the questions</h2>
 <div class="np-field"><label for="ppf-strict">How close must a match be?</label>
 <select id="ppf-strict" class="pdf-text" data-strict>
 <option value="loose">Show more questions (looser match)</option>
@@ -49,9 +61,24 @@
 <section class="ppf-results" data-results hidden aria-labelledby="ppf-h5">
 <h2 class="ppf-h" id="ppf-h5" tabindex="-1">Results</h2>
 <p class="ppf-summary" data-summary></p>
+<p class="pdf-hint">Tick <strong>Keep</strong> to keep the pages of a question and its mark scheme. Press a page number to see the page, and press <strong>Keep this page</strong> to keep any other page you want.</p>
 <div data-list></div>
 <div class="quiz-buttons"><button type="button" class="quiz-button pdf-secondary" data-copy>Copy results</button></div>
 <p class="pdf-status nt-message" data-copy-status role="status" aria-live="polite"></p>
+</section>
+
+<section class="ppf-step" aria-labelledby="ppf-h6">
+<h2 class="ppf-h" id="ppf-h6">6. Create Past Paper</h2>
+<p class="ppf-file" data-keep-summary role="status" aria-live="polite"></p>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-create disabled>Create Past Paper</button>
+<button type="button" class="quiz-button pdf-secondary" data-unkeep hidden>Clear kept pages</button>
+</div>
+<p class="pdf-status nt-message" data-create-status role="status" aria-live="polite"></p>
+<div class="quiz-buttons ppf-downloads" data-downloads hidden>
+<a class="quiz-button" data-dl-paper href="#" download="past-paper.pdf" hidden>Download past paper</a>
+<a class="quiz-button" data-dl-ms href="#" download="past-paper-mark-scheme.pdf" hidden>Download mark scheme</a>
+</div>
 </section>
 
 <div class="ppf-viewer" data-viewer role="dialog" aria-modal="true" aria-labelledby="ppf-viewer-title" hidden>
@@ -61,6 +88,7 @@
 <button type="button" class="pdf-small" data-viewer-prev>Previous</button>
 <span class="ppf-viewer-page" data-viewer-page aria-live="polite"></span>
 <button type="button" class="pdf-small" data-viewer-next>Next</button>
+<button type="button" class="pdf-small ppf-keep" data-viewer-keep aria-pressed="false">Keep this page</button>
 <button type="button" class="pdf-small" data-viewer-close>Close</button>
 </div>
 </div>
@@ -76,9 +104,10 @@
 <ol>
 <li>Add the syllabus pages for one topic. If you only have the full syllabus, cut out the pages you need with the <a href="split-pdf.html">Split PDF tool</a> first.</li>
 <li>Read the list of key words. Remove general words that would match almost any question, and add words of your own.</li>
-<li>Add up to 10 past question papers.</li>
-<li>Press <strong>Find matching questions</strong>. Each paper is listed in year order, oldest first, with the question number, the page number and the key words that matched.</li>
-<li>Press a page number to see that page of the paper without leaving the tool, or press <strong>Copy results</strong> to paste the list into a worksheet or lesson plan.</li>
+<li>Add up to 5 past question papers, then their mark schemes.</li>
+<li>Press <strong>Find matching questions</strong>. Each paper is listed in year order, oldest first, with the question number, the paper page, the mark scheme page and the key words that matched.</li>
+<li>Tick <strong>Keep</strong> for each question you want. Press a page number to see the page inside the tool, and press <strong>Keep this page</strong> to keep extra pages, such as a page with a picture the question needs.</li>
+<li>Press <strong>Create Past Paper</strong>. The kept pages become one past paper PDF and one mark scheme PDF, oldest paper first. Pages that are not kept are left out.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: add the syllabus pages for storage devices and media, then five years of Paper 1. The results show every question that mentions key words such as magnetic tape, solid state or optical storage, paper by paper.</p></aside>
 
@@ -91,6 +120,8 @@
 <li>Ordinary words such as data, computer, company or media are never enough on their own to match a question. A question needs a specific key word or phrase, such as serial access or router. A word that the syllabus uses inside longer phrases, such as magnetic in magnetic tape, needs a second key word.</li>
 <li>If a topic finds too many questions, choose <strong>Show fewer, closer matches</strong> or delete general key words. If it finds too few, choose <strong>Show more questions</strong> or add key words.</li>
 <li>Question numbers such as 3(b)(ii) are read from the layout of Cambridge papers. Papers with a different layout may only show page numbers.</li>
+<li>The mark scheme page is found from the question numbers in the mark scheme's Question column. Check it in the viewer before you keep it. If it says Not found, press View next to the mark scheme in step 4 and keep the right page yourself.</li>
+<li>Your original files are not changed. Create Past Paper copies the kept pages into new files.</li>
 <li>A scanned paper is a picture of the page with no text in it, so the tool cannot read it.</li>
 <li>The year comes from the file name (for example s23 means May/June 2023) or from the front page of the paper.</li>
 </ul>
