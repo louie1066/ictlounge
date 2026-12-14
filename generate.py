@@ -703,6 +703,41 @@ def courses_nav_group(root, nav_active):
             + '</div>')
 
 
+# The Python entry in the header: a dropdown with a card for each Python course (same style as the Blog and Tools panels).
+# Course 2 is listed only once its content exists. Icons are 24x24 stroke paths drawn by .tool-ico.
+PYTHON_CARDS = [
+    ("python-course", "Python Course 1", "Learn Python by drawing with the turtle",
+     "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
+    ("python-course-2", "Python Course 2", "Real projects and Cambridge pseudocode",
+     "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"),
+]
+
+
+def python_courses():
+    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if (PYCOURSE if key == "python-course" else PYCOURSE2)]
+
+
+def python_nav_group(root, nav_active):
+    """The Python entry in the tablet and larger header: a button that opens a panel with a card for each course."""
+    current = " is-current" if nav_active in ("python-course", "python-course-2") else ""
+    cur = lambda key: ' aria-current="page"' if nav_active == key else ""
+    panel = "".join(
+        f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
+        f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+        f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
+        for key, label, blurb, icon in python_courses())
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-python"><span>Python</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-python">{panel}</div></div>')
+
+
+def python_drawer_group(root, nav_active):
+    """The Python entry in the phone menu."""
+    inner = "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in python_courses())
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Python</summary>{inner}</details>')
+
+
 def drawer_group(root, key, nav_active):
     """One course in the phone menu, nested inside the Courses group. Each section is a nested <details>, so it opens and closes with no JavaScript.
     The course itself is a drawer-section (not drawer-group), so main.js does not animate it; the .drawer-course rules in styles.css indent it."""
@@ -975,13 +1010,13 @@ def render_page(template, *, root, title, description, nav_active, content, path
         head += "\n  "
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
-    nav += [nav_chip(f"{root}python-course/index.html", "Python Course", nav_active == "python-course")] if PYCOURSE else []
+    nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
     nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
-    drawer += [drawer_link(f"{root}python-course/index.html", "Python Course", nav_active == "python-course")] if PYCOURSE else []
+    drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
     drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
@@ -1934,6 +1969,7 @@ FOOTER_EXPLORE = [
     ("IGCSE ICT", "igcse-ict/index.html"),
     ("IGCSE Computer Science", "igcse-cs/index.html"),
     ("Python Course", "python-course/index.html"),
+    ("Python Course 2", "python-course-2/index.html"),
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
@@ -2006,12 +2042,14 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
                              for p in BLOG["posts"] if p["category"] == key)
             categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
-    if PYCOURSE:
+    for course in PYCOURSES:
+        if not course:
+            continue
         groups = "".join(
             f'<li>Section {sec["number"]}: {esc(sec["title"])}<ul>'
-            + "".join(f'<li><a href="python-course/{l["id"]}.html">{esc(l["title"])}</a></li>' for l in sec["lessons"]) + '</ul></li>'
-            for sec in PYCOURSE["sections"] if sec["lessons"])
-        sections.append(f'<li><a href="python-course/index.html">Python Course</a><ul>{groups}</ul></li>')
+            + "".join(f'<li><a href="{course["slug"]}/{l["id"]}.html">{esc(l["title"])}</a></li>' for l in sec["lessons"]) + '</ul></li>'
+            for sec in course["sections"] if sec["lessons"])
+        sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
     if TOOLS:
         items = "".join(f'<li><a href="tools/{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
         sections.append(f'<li><a href="tools/index.html">Tools</a><ul>{items}</ul></li>')
@@ -2130,16 +2168,20 @@ def search_records(guides, lessons=(), preview=False, news=()):
                                   unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
                                   body=post["body"]))
     # Python Course: the landing page and each lesson (its steps as the searchable text).
-    if PYCOURSE:
-        records.append(record("Course", "python-course", "Python Course", "python-course/index.html", PYCOURSE["intro"]))
-        for section, lesson in pc_lessons():
-            records.append(record("Course", "python-course", lesson["title"], f"python-course/{lesson['id']}.html", lesson["summary"],
-                                  unit=f"Section {section['number']}: {section['title']}",
+    # Both courses share one "python-course" search area; Course 2 units are named "Course 2, Section N".
+    for course in PYCOURSES:
+        if not course:
+            continue
+        folder, where = course["slug"], ("Course 2, " if course["slug"] == "python-course-2" else "")
+        records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
+        for section, lesson in pc_lessons(course):
+            records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
+                                  unit=f"{where}Section {section['number']}: {section['title']}",
                                   body="".join(pc_step_html(lesson, n, st) for n, st in enumerate(lesson["steps"], 1))))
-        for section in PYCOURSE["sections"]:
+        for section in course["sections"]:
             if section.get("notes_data"):
-                records.append(record("Course", "python-course", section["notes_data"]["title"], f"python-course/{pc_notes_href(section)}",
-                                      section["notes_data"]["summary"], unit=f"Section {section['number']}: {section['title']}",
+                records.append(record("Course", "python-course", section["notes_data"]["title"], f"{folder}/{pc_notes_href(section)}",
+                                      section["notes_data"]["summary"], unit=f"{where}Section {section['number']}: {section['title']}",
                                       body=pycourse_notes_content(section)))
     # Tools: the landing page and each tool.
     if TOOLS:
@@ -3449,27 +3491,41 @@ def tool_scripts(tool):
 # "quiz" (multiple choice, four options or True/False), "fill" (code with gaps filled by tapping word tiles) and
 # "code" (a task in the editor: Run, Submit, Save, Upload; Submit runs the program and checks it, see js/py-course.js).
 # Without JavaScript every step is shown in order, with the quiz answers hidden.
-PYCOURSE_DIR = ROOT / "content" / "python-course"
-PYCOURSE = {}   # filled by main() from load_pycourse()
+# Two courses share this code. Course 1 (turtle graphics) is at /python-course/ and Course 2 ("Python for Real Projects", text
+# output, Cambridge pseudocode beside the Python) is at /python-course-2/. Each course dict gets "slug" (its folder and URL),
+# "nav" (the nav_active value), "crumb" (its short name in breadcrumbs), "store" and "app" (the browser storage key and the
+# Save progress file id, read by js/py-course.js from the script tag's data-course), and every section gets "course".
+PYCOURSE = {}    # Course 1, filled by main() from load_pycourse()
+PYCOURSE2 = {}   # Course 2
+PYCOURSES = [PYCOURSE, PYCOURSE2]
+PC_COURSE_SETUP = {
+    "python-course": {"nav": "python-course", "crumb": "Python Course", "store": "computelounge-pycourse-v1",
+                      "app": "computelounge-python-course", "script_course": ""},
+    "python-course-2": {"nav": "python-course-2", "crumb": "Python Course 2", "store": "computelounge-pycourse2-v1",
+                        "app": "computelounge-python-course-2", "script_course": "python-course-2"},
+}
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
 PC_CHECK_TYPES = {"output_lines", "output_has", "code_has", "code_lacks", "length", "shape", "colours", "used", "segments"}
 
 
-def load_pycourse():
-    """The course outline from course.json, with each written section's lessons from its own JSON file.
-    Stops the build with a clear message if a step or check is not one the course script understands."""
-    listing = PYCOURSE_DIR / "course.json"
+def load_pycourse(slug):
+    """The outline of one course (slug is its folder under content/) from course.json, with each written section's lessons
+    from its own JSON file. Stops the build with a clear message if a step or check is not one the course script understands."""
+    folder = ROOT / "content" / slug
+    listing = folder / "course.json"
     if not listing.exists():
         return {}
     course = json.loads(listing.read_text(encoding="utf-8"))
+    course.update(PC_COURSE_SETUP[slug], slug=slug)
     for section in course["sections"]:
+        section["course"] = course
         section["lessons"] = []
         if section.get("file"):
-            data = json.loads((PYCOURSE_DIR / section["file"]).read_text(encoding="utf-8"))
+            data = json.loads((folder / section["file"]).read_text(encoding="utf-8"))
             section["lessons"] = data["lessons"]
         for lesson in section["lessons"]:
             for n, step in enumerate(lesson["steps"], 1):
-                where = f"python-course {lesson['id']} step {n}"
+                where = f"{slug} {lesson['id']} step {n}"
                 if step.get("type") not in PC_STEP_TYPES:
                     sys.exit(f"{where}: unknown step type {step.get('type')!r}")
                 if step["type"] == "quiz" and not (0 <= step["answer"] < len(step["options"]) and len(step["options"]) in (2, 4)):
@@ -3481,14 +3537,19 @@ def load_pycourse():
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
                 if step.get("image") and not (ROOT / "images" / step["image"]["src"]).exists():
                     sys.exit(f"{where}: images/{step['image']['src']} does not exist")
+                if step.get("image") and not step["image"].get("alt"):
+                    sys.exit(f"{where}: images/{step['image']['src']} needs alt text")
+                for key in ("pseudo",):   # Cambridge pseudocode shown with the step: a list of lines
+                    if key in step and not (isinstance(step[key], list) and step[key] and all(isinstance(l, str) for l in step[key])):
+                        sys.exit(f"{where}: \"{key}\" must be a list of lines (strings)")
                 if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
                     sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
         # Section notes (optional): one long page of explanations, diagrams and practice tasks for the whole section
         section["notes_data"] = None
         if section.get("notes"):
-            notes = json.loads((PYCOURSE_DIR / section["notes"]).read_text(encoding="utf-8"))
+            notes = json.loads((folder / section["notes"]).read_text(encoding="utf-8"))
             for concept in notes["concepts"]:
-                where = f"python-course section {section['number']} notes, {concept['id']}"
+                where = f"{slug} section {section['number']} notes, {concept['id']}"
                 for img in concept.get("images", []):
                     if not (ROOT / "images" / img["src"]).exists():
                         sys.exit(f"{where}: images/{img['src']} does not exist")
@@ -3501,9 +3562,9 @@ def load_pycourse():
     return course
 
 
-def pc_lessons():
-    """Every written lesson in course order, as (section, lesson) pairs."""
-    return [(section, lesson) for section in PYCOURSE.get("sections", []) for lesson in section["lessons"]]
+def pc_lessons(course):
+    """Every written lesson of a course in order, as (section, lesson) pairs."""
+    return [(section, lesson) for section in course.get("sections", []) for lesson in section["lessons"]]
 
 
 def pc_code(lines, tryit=False, later=False):
@@ -3528,6 +3589,52 @@ def pc_fill_code(lines):
                 html_line += esc(part)
         out.append(html_line)
     return "\n".join(out), answers
+
+
+# Cambridge pseudocode (Course 2): shown beside or instead of the Python. Keywords are upper case; the colours reuse the
+# editor's classes (ce-kw, ce-str, ce-num, ce-com), so the card follows light and dark mode with no script.
+PC_PSEUDO_WORDS = ("DECLARE|CONSTANT|INPUT|OUTPUT|IF|THEN|ELSE|ENDIF|CASE|OF|OTHERWISE|ENDCASE|FOR|TO|STEP|NEXT|WHILE|DO|ENDWHILE|"
+                   "REPEAT|UNTIL|PROCEDURE|ENDPROCEDURE|FUNCTION|RETURNS|RETURN|ENDFUNCTION|CALL|AND|OR|NOT|DIV|MOD|ROUND|RANDOM|"
+                   "INTEGER|REAL|STRING|CHAR|BOOLEAN|TRUE|FALSE")
+PC_PSEUDO_TOKEN = re.compile(r'(?P<com>//.*)|(?P<str>"[^"]*")|(?P<num>\b\d+(?:\.\d+)?\b)|(?P<kw>\b(?:' + PC_PSEUDO_WORDS + r')\b)')
+PC_PSEUDO_CLASS = {"com": "ce-com", "str": "ce-str", "num": "ce-num", "kw": "ce-kw"}
+
+
+def pc_pseudo_line(line):
+    out, pos = [], 0
+    for m in PC_PSEUDO_TOKEN.finditer(line):
+        out.append(esc(line[pos:m.start()]))
+        out.append(f'<span class="{PC_PSEUDO_CLASS[m.lastgroup]}">{esc(m.group())}</span>')
+        pos = m.end()
+    out.append(esc(line[pos:]))
+    return "".join(out)
+
+
+def pc_pseudo(lines, label="Cambridge pseudocode"):
+    """The Cambridge pseudocode card: a label and a code box (js/py-course.js leaves .pc-pseudocode alone, it is not Python)."""
+    code = "\n".join(pc_pseudo_line(l) for l in lines)
+    return (f'<div class="pc-pseudo"><p class="pc-pair-label pc-pair-label--pseudo">{esc(label)}</p>'
+            f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
+
+
+def pc_pair(code_lines, pseudo_lines, tryit=False, later=False):
+    """Python and its pseudocode side by side (stacked on narrow screens). With only one of the two, that one is shown alone.
+    Try it opens the editor across the full width (the pair gets .has-editor)."""
+    if code_lines and pseudo_lines:
+        return ('<div class="pc-pair"><div class="pc-pair-col"><p class="pc-pair-label">Python</p>'
+                + pc_code(code_lines, tryit=tryit, later=later) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
+    if pseudo_lines:
+        return pc_pseudo(pseudo_lines)
+    return pc_code(code_lines, tryit=tryit, later=later) if code_lines else ""
+
+
+def pc_figure(step):
+    """A step's picture (a diagram or a flowchart), with the alt text from the content file."""
+    img = step.get("image")
+    if not img:
+        return ""
+    return (f'<figure class="lesson-figure pc-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
+            f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy"></figure>\n')
 
 
 PC_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z<])")
@@ -3559,17 +3666,13 @@ def pc_step_html(lesson, number, step):
     body = ""
     if kind == "learn":
         body += step.get("html", "")
-        if step.get("image"):
-            img = step["image"]
-            body += (f'<figure class="lesson-figure pc-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
-                     f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy"></figure>\n')
-        if step.get("code"):
-            body += pc_code(step["code"], tryit=True)
+        body += pc_figure(step)
+        body += pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")))
         body += pc_bullets(step.get("after", ""))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
-        if step.get("code"):
-            body += pc_code(step["code"], later=bool(step.get("predict")))
+        body += pc_figure(step)
+        body += pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")))
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
@@ -3588,7 +3691,8 @@ def pc_step_html(lesson, number, step):
         code, answers = pc_fill_code(step["code"])
         tiles = sorted(answers + step.get("extra", []), key=lambda w: hashlib.md5((sid + w).encode()).hexdigest())
         tile_html = "".join(f'<li><button type="button" class="pc-tile" data-pc-tile>{esc(w)}</button></li>' for w in tiles)
-        body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
+        body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}'
+                 + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="ce pc-fill" data-pc-fill data-answers="{esc(json.dumps(answers))}">'
                  f'<pre class="pc-code pc-fillcode"><code>{code}</code></pre>'
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
@@ -3612,7 +3716,8 @@ def pc_step_html(lesson, number, step):
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step["checks"], "inputs": step.get("inputs", [])}
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
-        body += (f'{step.get("html", "")}'
+        body += (f'{step.get("html", "")}{pc_figure(step)}'
+                 + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
                  f'{test_box}<p class="pc-checks-title">Submit checks that your program:</p><ul class="pc-checks">{checks}</ul>{loose}'
                  f'{hint}<div data-pc-editor></div>'
@@ -3634,7 +3739,7 @@ def pc_side(section, current):
         rows += (f'<li class="pc-side-notes"><span class="unit-current" aria-current="page">{PC_NOTES_ICON}Section notes</span></li>'
                  if current == "notes" else
                  f'<li class="pc-side-notes"><a href="{pc_notes_href(section)}">{PC_NOTES_ICON}Section notes</a></li>')
-    return ('<aside class="lesson-side page-side pc-side" aria-label="Python Course menu">\n'
+    return (f'<aside class="lesson-side page-side pc-side" aria-label="{esc(section["course"]["crumb"])} menu">\n'
             '<div class="unit-box news-box news-box--sticky">\n'
             f'<h2 class="unit-box-title" id="pc-side-title">Section {section["number"]}: {esc(section["title"])}</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n'
@@ -3671,7 +3776,7 @@ def pc_cheat_sheet(section, lesson):
     Entries from earlier lessons are always shown. This lesson's entries carry data-pc-cheat-at (the step number, from 0),
     and js/py-course.js hides those after the screen on show, so the sheet grows as the learner goes through the lesson."""
     groups = []
-    for sec in PYCOURSE["sections"]:
+    for sec in section["course"]["sections"]:
         if sec["number"] > section["number"]:
             break
         rows = []
@@ -3705,11 +3810,12 @@ def pc_cheat_sheet(section, lesson):
 
 def pycourse_lesson_content(section, lesson):
     """One lesson page: breadcrumb, title and summary, then the steps, then the "lesson complete" panel."""
-    order = pc_lessons()
+    course = section["course"]
+    order = pc_lessons(course)
     index = [l["id"] for _, l in order].index(lesson["id"])
     nxt = order[index + 1][1] if index + 1 < len(order) else None
     number = section["lessons"].index(lesson) + 1
-    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">Python Course</a> / '
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course["crumb"])}</a> / '
              f'<span aria-current="page">{esc(lesson["title"])}</span>')
     steps = "".join(pc_step_html(lesson, n, step) for n, step in enumerate(lesson["steps"], 1))
     next_link = (f'<a class="quiz-button pc-next pc-gold" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
@@ -3745,13 +3851,13 @@ def pycourse_lesson_content(section, lesson):
     )
 
 
-def pycourse_index_content():
+def pycourse_index_content(course):
     """The course landing page: introduction, how the course works, then every section with its lessons.
     Sections not written yet are listed as "Coming soon", so learners can see the whole course."""
-    crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Python Course</span>'
-    first = pc_lessons()[0][1]["id"] if pc_lessons() else ""
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(course["crumb"])}</span>'
+    first = pc_lessons(course)[0][1]["id"] if pc_lessons(course) else ""
     sections = []
-    for section in PYCOURSE["sections"]:
+    for section in course["sections"]:
         if section["lessons"]:
             rows = "".join(
                 f'<li><a class="pc-lesson-link" href="{lesson["id"]}.html" data-pc-link="{lesson["id"]}">'
@@ -3772,8 +3878,8 @@ def pycourse_index_content():
     side_rows = "".join(
         f'<li><a href="#section-{sec["number"]}">{sec["number"]}. {esc(sec["title"])}</a></li>' if sec["lessons"]
         else f'<li><span class="unit-current">{sec["number"]}. {esc(sec["title"])} (coming soon)</span></li>'
-        for sec in PYCOURSE["sections"])
-    side = ('<aside class="lesson-side page-side pc-side pc-side--home" aria-label="Python Course menu">\n'
+        for sec in course["sections"])
+    side = (f'<aside class="lesson-side page-side pc-side pc-side--home" aria-label="{esc(course["crumb"])} menu">\n'
             '<div class="unit-box news-box news-box--sticky">\n'
             '<h2 class="unit-box-title" id="pc-side-title">Course sections</h2>\n'
             f'<ul class="unit-list">{side_rows}</ul>\n'
@@ -3782,7 +3888,7 @@ def pycourse_index_content():
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{esc(PYCOURSE["title"])}</h1><p class="lead">{esc(PYCOURSE["intro"])}</p>'
+        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
         f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         '<h2 class="section-title">How the course works</h2>'
         '<ul class="pc-how">'
@@ -3871,7 +3977,7 @@ def pycourse_notes_content(section):
     """The section notes page: a top card (breadcrumb, title, how to use, Print notes, contents), one card per concept,
     then the course side menu. js/py-course.js adds Try it to the examples and solutions, and runs Print notes."""
     notes = section["notes_data"]
-    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">Python Course</a> / '
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(section["course"]["crumb"])}</a> / '
              f'<span aria-current="page">Section {section["number"]} notes</span>')
     toc = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in notes["concepts"])
     first = section["lessons"][0]["id"] if section["lessons"] else ""
@@ -3904,18 +4010,18 @@ def pycourse_notes_json_ld(section):
         "description": notes["summary"], "inLanguage": "en", "educationalLevel": "Beginner",
         "learningResourceType": "Study guide", "isAccessibleForFree": True,
         "teaches": [c["title"] for c in notes["concepts"]],
-        "isPartOf": {"@type": "Course", "name": PYCOURSE["page_title"], "url": f"{SITE_URL}/python-course/"},
+        "isPartOf": {"@type": "Course", "name": section["course"]["page_title"], "url": f"{SITE_URL}/{section['course']['slug']}/"},
         "provider": {"@type": "Organization", "name": "Compute Lounge", "sameAs": SITE_URL},
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
-def pycourse_json_ld():
+def pycourse_json_ld(course):
     """schema.org Course markup for the landing page (free, online, self-paced)."""
     data = {
-        "@context": "https://schema.org", "@type": "Course", "name": PYCOURSE["page_title"],
-        "description": PYCOURSE["description"], "inLanguage": "en", "educationalLevel": "Beginner",
-        "isAccessibleForFree": True, "teaches": "Python programming with turtle graphics",
+        "@context": "https://schema.org", "@type": "Course", "name": course["page_title"],
+        "description": course["description"], "inLanguage": "en", "educationalLevel": course.get("level", "Beginner"),
+        "isAccessibleForFree": True, "teaches": course.get("teaches", "Python programming with turtle graphics"),
         "provider": {"@type": "Organization", "name": "Compute Lounge", "sameAs": SITE_URL},
         "offers": {"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "USD"},
         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT20H"},
@@ -3923,7 +4029,10 @@ def pycourse_json_ld():
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
-PC_SCRIPTS = '<script src="../js/py-help.js" defer></script>\n  <script src="../js/py-course.js" defer></script>\n  '
+def pc_scripts(course):
+    """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
+    mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
+    return f'<script src="../js/py-help.js" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
 
 
 
@@ -3953,7 +4062,8 @@ def main():
             news.append((key, items))
     BLOG["posts"] = load_blog()
     TOOLS[:] = load_tools()
-    PYCOURSE.update(load_pycourse())
+    PYCOURSE.update(load_pycourse("python-course"))
+    PYCOURSE2.update(load_pycourse("python-course-2"))
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
     UNIT_LESSON_COUNT.clear()
@@ -4108,30 +4218,33 @@ def main():
             paths.append(page)
             page_count += 1
 
-    # Python Course: the landing page and one page per written lesson (content/python-course).
-    if PYCOURSE:
-        write(OUT_DIR / "python-course" / "index.html", render_page(
-            template, root="../", title=f"{PYCOURSE['page_title']} | Compute Lounge", description=PYCOURSE["description"],
-            nav_active="python-course", content=pycourse_index_content(), path="python-course/",
-            extra_head=pycourse_json_ld() + PC_SCRIPTS))
-        paths.append("python-course/")
+    # Python Courses: each course has a landing page, one page per written lesson and optional section notes pages (content/<course>).
+    for course in PYCOURSES:
+        if not course:
+            continue
+        slug, scripts = course["slug"], pc_scripts(course)
+        write(OUT_DIR / slug / "index.html", render_page(
+            template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
+            nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",
+            extra_head=pycourse_json_ld(course) + scripts))
+        paths.append(f"{slug}/")
         page_count += 1
-        for section, lesson in pc_lessons():
-            page = f"python-course/{lesson['id']}.html"
+        for section, lesson in pc_lessons(course):
+            page = f"{slug}/{lesson['id']}.html"
             write(OUT_DIR / page, render_page(
-                template, root="../", title=f"{lesson['title']}: Python Course Section {section['number']} | Compute Lounge",
-                description=lesson["summary"], nav_active="python-course", content=pycourse_lesson_content(section, lesson),
-                path=page, share=True, extra_head=PC_SCRIPTS))
+                template, root="../", title=f"{lesson['title']}: {course['crumb']} Section {section['number']} | Compute Lounge",
+                description=lesson["summary"], nav_active=course["nav"], content=pycourse_lesson_content(section, lesson),
+                path=page, share=True, extra_head=scripts))
             paths.append(page)
             page_count += 1
-        for section in PYCOURSE["sections"]:   # section notes pages (content/python-course/notes-N.json)
+        for section in course["sections"]:   # section notes pages (content/<course>/notes-N.json)
             if not section.get("notes_data"):
                 continue
-            page = f"python-course/{pc_notes_href(section)}"
+            page = f"{slug}/{pc_notes_href(section)}"
             write(OUT_DIR / page, render_page(
-                template, root="../", title=f"{section['notes_data']['title']} | Python Course | Compute Lounge",
-                description=section["notes_data"]["summary"], nav_active="python-course", content=pycourse_notes_content(section),
-                path=page, share=True, extra_head=pycourse_notes_json_ld(section) + PC_SCRIPTS))
+                template, root="../", title=f"{section['notes_data']['title']} | {course['crumb']} | Compute Lounge",
+                description=section["notes_data"]["summary"], nav_active=course["nav"], content=pycourse_notes_content(section),
+                path=page, share=True, extra_head=pycourse_notes_json_ld(section) + scripts))
             paths.append(page)
             page_count += 1
 

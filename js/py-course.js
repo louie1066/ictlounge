@@ -23,7 +23,11 @@
 
   /* ---------- 1. Progress ---------- */
 
-  var STORE = "computelounge-pycourse-v1";
+  // Which course this page belongs to: generate.py puts data-course="python-course-2" on this script tag for Course 2 and
+  // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
+  var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
+  var COURSE2 = COURSE === "python-course-2";
+  var STORE = COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1057,6 +1061,8 @@
     btn.addEventListener("click", function () {
       bar.remove();
       box.querySelector("pre").hidden = true;
+      var pair = box.closest(".pc-pair");   // Python beside pseudocode: the editor needs the full width, so the pair stacks
+      if (pair) { pair.classList.add("has-editor"); }
       new Editor(box, { code: code }).focus();
     });
   }
@@ -1217,7 +1223,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = "computelounge-python-course";
+  var PROGRESS_APP = COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = COURSE2 ? "Python Course 2" : "Python Course";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1232,7 +1239,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "python-course-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1252,7 +1259,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a Python Course progress file. Choose the .json file that Save progress made.", true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : "."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
@@ -1350,7 +1357,7 @@
   }
 
   document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
-    if (!c.closest(".pc-fillcode")) { c.innerHTML = H.colour(c.textContent); }
+    if (!c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");
   if (lessonEl) { initLesson(lessonEl); }

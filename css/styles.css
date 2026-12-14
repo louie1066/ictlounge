@@ -5927,6 +5927,25 @@ html.js .share { display: block; }
 }
 .pc-try-bar { margin: 10px 0 0; }
 
+/* Course 2: Python beside its Cambridge pseudocode. Two columns when there is room (each at least 19rem), one column on phones.
+   Try it makes the pair one column (.has-editor) so the editor gets the full width. */
+.pc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 16px; align-items: start; margin: 14px 0 0; }
+.pc-pair.has-editor { display: block; }
+.pc-pair.has-editor .pc-pseudo { margin-top: 14px; }
+.pc-pair-col, .pc-pseudo { min-width: 0; }
+.pc-pseudo { margin: 14px 0 0; }
+.pc-pair .pc-pseudo, .pc-pair .ce.pc-example { margin-top: 0; }
+.pc-pair-label { margin: 0 0 6px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.pc-pseudocode { border-left: 6px solid #7c3aed; }   /* purple edge: this is pseudocode, not Python */
+.pc-pseudocode:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Course 2: a worked trace table (written out in the lesson, not filled in by the learner) */
+.pc-trace-wrap { margin: 14px 0 0; overflow-x: auto; }
+table.pc-trace { border-collapse: collapse; margin: 0; }
+.pc-trace caption { padding: 0 0 6px; text-align: left; font-weight: 700; color: var(--title); }
+.pc-trace th, .pc-trace td { padding: 6px 14px; text-align: center; border: 1px solid var(--border); font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1rem; }
+.pc-trace th { background: var(--current-row); color: var(--title); }
+
 /* Progress bar, Back and Continue */
 .pc-progress { display: flex; align-items: center; gap: 14px; margin: 20px 0 4px; }
 .pc-progress[hidden] { display: none; }

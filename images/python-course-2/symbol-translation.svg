@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of six things written one way in Cambridge pseudocode and another way in Python: storing a value, equal to, not equal to, DIV, MOD and comments</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="10" y="8" width="620" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="110" y="44" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Meaning</text>
+  <text x="320" y="44" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pseudocode</text>
+  <text x="530" y="44" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Python</text>
+  <rect x="10" y="72" width="620" height="56" rx="6" fill="#f1f5f9"/>
+  <text x="24" y="109" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">store a value</text>
+  <text x="262" y="109" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Score ← 5</text>
+  <text x="450" y="109" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score = 5</text>
+  <text x="24" y="171" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">is equal to</text>
+  <text x="262" y="171" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Score = 5</text>
+  <text x="450" y="171" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score == 5</text>
+  <rect x="10" y="196" width="620" height="56" rx="6" fill="#f1f5f9"/>
+  <text x="24" y="233" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">is not equal to</text>
+  <text x="262" y="233" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Score &lt;&gt; 5</text>
+  <text x="450" y="233" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score != 5</text>
+  <text x="24" y="295" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">whole-number divide</text>
+  <text x="262" y="295" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DIV(17, 5)</text>
+  <text x="450" y="295" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">17 // 5</text>
+  <rect x="10" y="320" width="620" height="56" rx="6" fill="#f1f5f9"/>
+  <text x="24" y="357" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">remainder</text>
+  <text x="262" y="357" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MOD(17, 5)</text>
+  <text x="450" y="357" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">17 % 5</text>
+  <text x="24" y="419" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">comment</text>
+  <text x="262" y="419" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">// note</text>
+  <text x="450" y="419" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"># note</text>
+  <text x="320" y="470" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Careful: = is not the same in both!</text>
+</svg>

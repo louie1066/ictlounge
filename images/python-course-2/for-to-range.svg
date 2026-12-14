@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FOR Count from 1 TO 4 counts 1, 2, 3 and 4, but Python range(1, 5) also counts 1, 2, 3 and 4 because it stops just before 5</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="20" y="40" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FOR Count ← 1 TO 4</text>
+  <text x="20" y="90" font-size="22" text-anchor="start" fill="#475569" xml:space="preserve">counts:</text>
+  <rect x="140" y="62" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="178" y="104" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="230" y="62" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="268" y="104" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="320" y="62" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="358" y="104" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="410" y="62" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="448" y="104" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="20" y="190" font-size="24" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">TO includes the last number.</text>
+  <text x="20" y="270" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for count in range(1, 5):</text>
+  <text x="20" y="320" font-size="22" text-anchor="start" fill="#475569" xml:space="preserve">counts:</text>
+  <rect x="140" y="292" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="178" y="334" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="230" y="292" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="268" y="334" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="320" y="292" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="358" y="334" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="410" y="292" width="76" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="448" y="334" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="500" y="292" width="76" height="60" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="538" y="334" font-size="30" text-anchor="middle" fill="#64748b" font-weight="700" xml:space="preserve">5</text>
+  <text x="538" y="378" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">stop</text>
+  <text x="20" y="420" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">range() stops just before the end number.</text>
+  <text x="20" y="456" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">To count to 4, write range(1, 5).</text>
+</svg>

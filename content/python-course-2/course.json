@@ -1,0 +1,32 @@
+{
+  "title": "Python Course 2: Python for Real Projects",
+  "page_title": "Python for Real Projects: Free Python Course for IGCSE Computer Science",
+  "intro": "Turn what you learned in the turtle course into real programs. Plan a program before you write it, read and write Cambridge pseudocode, and build projects that use text, numbers, lists and files. Every lesson shows the Python next to the pseudocode that exam questions use.",
+  "description": "A free Python course for students aged 13 to 16 preparing for IGCSE Computer Science. Plan programs, read Cambridge pseudocode and build real projects in your browser.",
+  "level": "Intermediate",
+  "teaches": "Python programming and Cambridge IGCSE pseudocode: planning, flowcharts, strings, validation, arrays, files and testing",
+  "sections": [
+    {"number": 1, "title": "Plan Before You Code", "file": "section-1.json",
+     "summary": "Follow the four stages of making a program. Break a problem into parts, read flowcharts and Cambridge pseudocode, and turn a flowchart into a working Python program."},
+    {"number": 2, "title": "Working with Strings",
+     "summary": "Join, slice and search text. Loop over letters and tidy output with f-strings."},
+    {"number": 3, "title": "Validation, Verification and Test Data",
+     "summary": "Make programs reject bad input. Choose normal, abnormal, extreme and boundary test data."},
+    {"number": 4, "title": "Procedures, Functions and Menus",
+     "summary": "Build programs from procedures and functions, pass values in and out, and make menus."},
+    {"number": 5, "title": "1D Arrays and the Standard Methods",
+     "summary": "Store many values in a list. Total, count, find the largest and smallest, and work out an average."},
+    {"number": 6, "title": "Linear Search, Bubble Sort and Trace Tables",
+     "summary": "Search a list, sort it with a bubble sort, and dry run algorithms in a trace table."},
+    {"number": 7, "title": "2D Arrays",
+     "summary": "Use rows and columns. Loop through a grid and total each row and column."},
+    {"number": 8, "title": "File Handling",
+     "summary": "Save data in a file, read it back and add to it."},
+    {"number": 9, "title": "Data Analysis",
+     "summary": "Read data from a file, run the standard methods on it, and print a report and a text bar chart."},
+    {"number": 10, "title": "Testing, Debugging and Exam-style Problems",
+     "summary": "Trace whole algorithms, find and fix errors, and practise exam-style scenario problems."},
+    {"number": 11, "title": "Final Project",
+     "summary": "Build a bigger scenario-style program that uses everything in this course."}
+  ]
+}
