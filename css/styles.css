@@ -5403,34 +5403,20 @@ html.js .share { display: block; }
 @media (min-width: 1024px) {
   .course-card--split { padding: 20px 24px; }
 }
-/* Right-hand menu on tool pages: the first heading in a card sits close to the title; the sticky PDF Tools card is above the cards
-   that scroll up behind it. */
+/* Right-hand menu on tool pages: the first heading in a card sits close to the title. Only the last card (the category of the tool
+   being viewed, class news-box--sticky) is sticky, as on the news pages; the Explore and Tool categories cards scroll away. */
 .tools-side .tools-side-heading:first-of-type { margin-top: 8px; }
 .tools-side .news-box--sticky { z-index: 2; }
-/* 2026-12-13, desktop (1024px and up): the whole right-hand column is the sticky part, not only the PDF Tools card.
-   The column sticks below the header and scrolls inside itself when it is taller than the screen, so no card slides
-   under another. The cards inside are not sticky of their own. Under the category row (nav-row-hidden) it sticks higher. */
 @media (min-width: 1024px) {
-  .tools-side {
-    position: sticky;
-    top: calc(var(--brand-h) + var(--nav-h) + 6px);
-    align-self: start;
-    max-height: calc(100vh - var(--brand-h) - var(--nav-h) - 12px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  :root.nav-row-hidden .tools-side {
-    top: calc(var(--brand-h) + 6px);
-    max-height: calc(100vh - var(--brand-h) - 12px);
-  }
-  .tools-side .unit-box,
-  .tools-side .news-box--sticky {
-    position: static;
-    max-height: none;
-    overflow: visible;
-    transition: none;
-  }
+  .tools-side .news-box:not(.news-box--sticky) { position: static; }
 }
+
+/* 2026-12-14: the Tools landing page categories can be reached by a link (#pdf-tools, #number-conversion and so on) from the
+   header Tools menu and the right-hand menu, so they stop below the fixed header. .tools-anchor marks the PDF Tools block,
+   which has no box of its own on desktop and tablet. */
+.tools-cat[id], .tools-anchor { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+@media (max-width: 767.98px) { .tools-cat[id], .tools-anchor { scroll-margin-top: 16px; } }
+.tools-anchor { display: block; height: 0; }
 
 /* Tools landing page: desktop and tablet keep one card per category. The wrappers (.tools-set, .tools-block) add no box of their own. */
 .tools-set, .tools-block { display: contents; }
@@ -6161,6 +6147,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
     border-radius: 10px;
     cursor: pointer;
   }
+  html.js a.nav-split-tab { text-decoration: none; }
   html.js .nav-split-tab:hover,
   html.js .nav-split-tab.is-active { background: var(--menu-hover); color: var(--menu-accent); }
   html.js .nav-split-tab:focus-visible { outline: 2px solid var(--menu-accent); outline-offset: -2px; }
