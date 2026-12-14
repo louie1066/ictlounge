@@ -946,6 +946,200 @@ def check_diagrams_3():
     b += [text(320, 478, "A wrong answer repeats the step.", 22, bold=True)]
     save("signup-plan.svg", "A plan for the sign-up form with five steps, each with its check. Step 1 username has a presence check and a length check. Step 2 age has a type check and a range check. Step 3 password has a length check. Step 4 password again has double entry. Step 5 show the details has a visual check. A wrong answer repeats the step", b, h=500)
 
+def proc_diagrams():
+    # --- Section 4: Procedures, Functions and Menus -------------------------------------------------------
+    G, R = "#15803d", "#b91c1c"
+    # 1 Calling a procedure
+    b = [text(320, 34, "Calling a procedure", 28, bold=True)]
+    b += code_panel(20, 66, 290, 124, ['print("Start")', 'greet("Zoe")', 'print("End")'], size=22, bands={1: "#f59e0b"})
+    b += [text(20, 214, "main program", 20, anchor="start", fill=LINE, bold=True)]
+    b += code_panel(340, 230, 280, 100, ["def greet(name):", '    print("Hi", name)'], size=20)
+    b += [text(480, 224, "procedure", 20, fill="#6d28d9", bold=True)]
+    b += [arrow("M312 128H326V268H338", color="#b45309"), text(314, 248, "1  call", 22, anchor="end", bold=True, fill="#b45309")]
+    b += [arrow("M480 332V372H200V192", color=G), text(472, 362, "2  back to the next line", 20, anchor="end", bold=True, fill=G)]
+    b += [box(20, 396, 600, 44, GREY), text(320, 426, "Screen shows:  Start,  Hi Zoe,  End", 22, bold=True)]
+    save("proc-call.svg", "Calling a procedure. The main program prints Start, then calls greet with Zoe. The program jumps to the procedure, which prints Hi Zoe. It then goes back to the line after the call and prints End", b, h=460)
+
+    # 2 Parameter and argument
+    b = [text(320, 34, "Parameter and argument", 28, bold=True)]
+    b += [box(20, 70, 260, 60, BLUE), text(150, 110, 'greet("Zoe")', 24, mono=True, bold=True)]
+    b += [box(360, 70, 260, 60, PURPLE), text(490, 110, "def greet(name):", 24, mono=True, bold=True)]
+    b += [arrow("M282 100H356"), text(319, 90, "sent in", 18, bold=True)]
+    b += [text(150, 164, "the call has", 20), text(150, 190, "an argument:", 20), text(150, 222, '"Zoe"', 24, mono=True, bold=True, fill="#1d4ed8")]
+    b += [text(490, 164, "the definition has", 20), text(490, 190, "a parameter:", 20), text(490, 222, "name", 24, mono=True, bold=True, fill="#6d28d9")]
+    b += [arrow("M490 240V274", color="#6d28d9"), box(360, 276, 260, 56, GREEN), text(490, 312, 'name = "Zoe"', 24, mono=True, bold=True)]
+    b += [box(20, 356, 600, 70, WHITE), *lines2(320, 380, "A new call can send a new argument.", 'greet("Sam") makes name = "Sam"', 22, bold=False)]
+    save("params-args.svg", "The call greet with the argument Zoe sends the value in. The definition def greet with the parameter name receives it, so name is set to Zoe. A new call such as greet with Sam makes name equal to Sam", b, h=450)
+
+    # 3 Procedure vs function
+    b = [text(320, 34, "Procedure or function?", 28, bold=True)]
+    b += [box(20, 66, 290, 380, BLUE, rx=14), text(165, 104, "Procedure", 28, bold=True, fill="#1d4ed8")]
+    b += [box(45, 130, 240, 56, WHITE), text(165, 166, "show_total(5)", 23, mono=True)]
+    b += [arrow("M165 188V232"), box(45, 234, 240, 56, GREY), text(165, 270, "Total: 5", 24, bold=True), text(165, 306, "on the screen", 20)]
+    b += [box(45, 340, 240, 80, WHITE), *lines2(165, 366, "Nothing is sent back.", "Use it to do a job.", 20)]
+    b += [box(330, 66, 290, 380, GREEN, rx=14), text(475, 104, "Function", 28, bold=True, fill=G)]
+    b += [box(355, 130, 240, 56, WHITE), text(475, 166, "x = double(5)", 23, mono=True)]
+    b += [arrow("M475 188V232", color=G), box(355, 234, 240, 56, GREEN), text(475, 270, "return 10", 24, mono=True, bold=True), text(475, 306, "sent back", 20)]
+    b += [box(355, 340, 240, 80, WHITE), *lines2(475, 366, "A value comes back.", "Use it in the program.", 20)]
+    save("proc-vs-func.svg", "Two panels. A procedure such as show_total prints Total 5 on the screen and sends nothing back. A function such as double returns 10, a value that comes back to the program so it can be used", b, h=460)
+
+    # 4 Return flow
+    b = [text(320, 34, "How a function returns a value", 28, bold=True)]
+    b += [box(110, 66, 420, 60, BLUE), text(320, 106, "a = area(3, 4)", 26, mono=True, bold=True)]
+    b += [arrow("M200 128V196"), text(190, 168, "3 and 4 go in", 20, anchor="end", bold=True)]
+    b += code_panel(110, 198, 420, 104, ["def area(w, h):", "    return w * h"], size=24, bands={1: "#22c55e"})
+    b += [arrow("M440 196V130", color=G), text(450, 168, "12 comes back", 20, anchor="start", bold=True, fill=G)]
+    b += [box(110, 340, 420, 56, GREEN), text(320, 376, "a is now 12", 26, bold=True)]
+    b += [arrow("M320 304V338", color=G, head=True), text(340, 326, "w * h = 3 * 4", 20, anchor="start")]
+    save("return-flow.svg", "The call a equals area with 3 and 4 sends 3 and 4 into the function. The function works out w times h and returns 12. The value 12 comes back and is stored in a", b, h=420)
+
+    # 5 print vs return
+    b = [text(320, 34, "print is not the same as return", 28, bold=True)]
+    b += [box(20, 66, 290, 360, RED, rx=14), text(165, 102, "print", 28, bold=True, fill=R)]
+    b += code_panel(40, 120, 250, 76, ["def f(x):", "    print(x * 2)"], size=20)
+    b += [box(40, 214, 250, 50, WHITE), text(165, 246, "y = f(5)", 22, mono=True), box(40, 282, 250, 50, GREY), text(165, 314, "screen: 10", 22, bold=True)]
+    b += [box(40, 348, 250, 56, WHITE), text(165, 384, "y is None", 22, mono=True, bold=True, fill=R)]
+    b += [box(330, 66, 290, 360, GREEN, rx=14), text(475, 102, "return", 28, bold=True, fill=G)]
+    b += code_panel(350, 120, 250, 76, ["def f(x):", "    return x * 2"], size=20)
+    b += [box(350, 214, 250, 50, WHITE), text(475, 246, "y = f(5)", 22, mono=True), box(350, 282, 250, 50, GREY), text(475, 314, "screen: nothing", 22, bold=True)]
+    b += [box(350, 348, 250, 56, WHITE), text(475, 384, "y is 10", 22, mono=True, bold=True, fill=G)]
+    save("print-vs-return.svg", "Two panels. With print, the function shows 10 on the screen but the variable y is None, so the answer is lost. With return, nothing is shown, but y is 10 and the program can use it", b, h=450)
+
+    # 6 Local and global
+    b = [text(320, 34, "Where a variable can be used", 28, bold=True)]
+    b += [box(20, 60, 600, 400, GREY, rx=14), text(40, 92, "Outside every function", 20, anchor="start", bold=True, fill=LINE)]
+    b += [box(50, 110, 250, 56, BLUE), text(175, 146, "score = 10", 24, mono=True, bold=True), text(175, 186, "global", 20, bold=True, fill="#1d4ed8")]
+    b += [box(50, 214, 300, 226, AMBER, rx=12), text(70, 244, "def show():", 22, anchor="start", mono=True, bold=True)]
+    b += [box(74, 262, 250, 56, WHITE), text(199, 298, "bonus = 5", 24, mono=True, bold=True), text(199, 340, "local", 20, bold=True, fill="#b45309")]
+    b += [box(74, 356, 250, 54, WHITE), text(199, 391, "print(score)", 22, mono=True), tick(300, 383, 12)]
+    b += [box(390, 110, 210, 56, RED), text(495, 146, "print(bonus)", 24, mono=True, bold=True), cross(585, 206, 12)]
+    b += [text(495, 214, "NameError", 22, bold=True, fill=R), text(495, 242, "bonus is only", 20), text(495, 266, "inside show()", 20)]
+    b += [box(390, 300, 210, 140, WHITE), *lines2(495, 340, "Global: used", "everywhere.", 20, bold=True), *lines2(495, 400, "Local: used only", "in its function.", 20, bold=True)]
+    save("local-global.svg", "A large box for the whole program holds the global variable score equal to 10. Inside it a smaller box for the function show holds the local variable bonus equal to 5. The function can read score. Code outside the function that prints bonus gives a NameError, because bonus is only inside show", b, h=480)
+
+    # 7 Same name, different variables
+    b = [text(320, 34, "Same name, two different boxes", 28, bold=True)]
+    b += [box(20, 66, 290, 250, BLUE, rx=14), text(165, 102, "Outside", 26, bold=True, fill="#1d4ed8")]
+    b += [box(60, 130, 210, 80, WHITE), text(165, 160, "x", 22, mono=True, bold=True), text(165, 196, "1", 36, bold=True)]
+    b += [text(165, 250, "global x", 22, bold=True), text(165, 282, 'x = 1', 22, mono=True)]
+    b += [box(330, 66, 290, 250, AMBER, rx=14), text(475, 102, "Inside def f():", 26, bold=True, fill="#b45309")]
+    b += [box(370, 130, 210, 80, WHITE), text(475, 160, "x", 22, mono=True, bold=True), text(475, 196, "5", 36, bold=True)]
+    b += [text(475, 250, "local x", 22, bold=True), text(475, 282, 'x = 5', 22, mono=True)]
+    b += [box(20, 340, 600, 100, GREEN), *lines2(320, 376, "f() prints 5, the local x.", "After f() ends, print(x) shows 1.", 24, bold=True)]
+    save("same-name.svg", "Two separate boxes both called x. The global x holds 1. The local x inside the function f holds 5. The function prints 5. After the function ends, printing x shows 1, because the global x never changed", b, h=460)
+
+    # 8 Library routines
+    b = [text(320, 34, "Library routines are ready-made", 28, bold=True)]
+    b += [box(20, 66, 270, 300, PURPLE, rx=14), text(155, 102, "Library", 28, bold=True, fill="#6d28d9")]
+    for i, (a, c) in enumerate([("random.randint(1, 6)", "dice number"), ("math.sqrt(16)", "square root"), ("round(3.14159, 2)", "tidy number")]):
+        y = 124 + i * 78
+        b += [box(36, y, 238, 66, WHITE), text(155, y + 28, a, 17, mono=True, bold=True), text(155, y + 53, c, 18)]
+    b += [arrow("M292 216H348"), text(320, 204, "use", 20, bold=True)]
+    b += code_panel(350, 120, 270, 172, ["import random", "", "n = random.randint(", "          1, 6)", "print(n)"], size=20)
+    b += [box(350, 306, 270, 60, GREY), text(485, 344, "screen: 4", 24, bold=True)]
+    b += [box(20, 388, 600, 74, WHITE), *lines2(320, 414, "You use them. You do not write them.", "Pseudocode has ROUND and RANDOM too.", 22, bold=True)]
+    save("library-routines.svg", "A library box holds ready-made routines: random.randint for a dice number, math.sqrt for a square root and round to tidy a number. A program imports random, calls random.randint with 1 and 6 and prints a number such as 4. You use library routines but do not write them", b, h=480)
+
+    # 9 Menu flow
+    b = [term(320, 30, 150, 44), text(320, 38, "START", 22, bold=True), arrow("M320 54V76")]
+    b += [box(200, 78, 240, 52, BLUE), text(320, 112, "show_menu()", 24, mono=True, bold=True), arrow("M320 132V158")]
+    b += [para(320, 184, 250, 52, BLUE), text(320, 192, "choice = input()", 21, mono=True), arrow("M320 212V234")]
+    b += [diamond(320, 276, 220, 80), text(320, 284, "Which?", 24, bold=True)]
+    b += [arrow("M210 276H120V332"), text(160, 266, "1", 22, bold=True), arrow("M320 316V332"), text(306, 328, "2", 22, bold=True, anchor="end"), arrow("M430 276H520V332"), text(480, 266, "3", 22, bold=True)]
+    b += [box(30, 334, 180, 54, GREEN), text(120, 369, "add_item()", 22, mono=True, bold=True)]
+    b += [box(230, 334, 180, 54, GREEN), text(320, 369, "show_bill()", 22, mono=True, bold=True)]
+    b += [box(430, 334, 180, 54, RED), text(520, 369, "quit", 22, mono=True, bold=True)]
+    b += [arrow("M120 390V430H20V104H198"), f'<path d="M320 390V430H120" fill="none" stroke="{LINE}" stroke-width="4"/>', text(320, 456, "go round again", 20, bold=True, fill=LINE)]
+    b += [arrow("M520 390V428"), term(520, 452, 130, 44), text(520, 460, "END", 22, bold=True)]
+    save("menu-flow.svg", "A menu loop. The program shows the menu, asks for a choice, then a decision picks the path. Choice 1 calls add_item, choice 2 calls show_bill, and both go back to show the menu again. Choice 3 quits and the program ends", b, h=490)
+
+    # 10 Maintainable code
+    b = [text(320, 34, "Easy to read and change", 28, bold=True)]
+    b += [box(20, 66, 290, 340, RED, rx=14), text(165, 100, "Hard to maintain", 24, bold=True, fill=R)]
+    b += code_panel(36, 118, 258, 100, ["x = 7", "y = x * 0.15", "z = x + y"], size=20)
+    b += [text(165, 250, "What are x, y, z?", 20, bold=True), text(165, 282, "Where does 0.15 come from?", 20), text(165, 314, "Copied again and again.", 20), cross(165, 366, 16)]
+    b += [box(330, 66, 290, 340, GREEN, rx=14), text(475, 100, "Easy to maintain", 24, bold=True, fill=G)]
+    b += code_panel(346, 118, 258, 100, ["TAX = 0.15", "def tax(price):", "    return price * TAX"], size=18)
+    b += [text(475, 276, "Meaningful names", 20, bold=True), text(475, 304, "A comment", 20, bold=True), text(475, 332, "A constant for 0.15", 20, bold=True), text(475, 360, "A function to reuse", 20, bold=True), tick(475, 386, 14)]
+    save("maintainable-code.svg", "Two panels. Hard to maintain code uses names like x, y and z, an unexplained 0.15 and copies the same lines again and again. Easy to maintain code uses meaningful names, a comment, a constant for the tax rate and a function that can be reused", b, h=430)
+
+    # 11 Logic gates
+    b = [text(320, 34, "Three logic gates", 28, bold=True)]
+    def table(cx, rows, head):
+        out = []
+        cw = 44
+        n = len(head)
+        x0 = cx - n * cw / 2
+        for j, h_ in enumerate(head):
+            out += [box(x0 + j * cw, 214, cw, 34, GREY, rx=3, sw=2), text(x0 + j * cw + cw / 2, 238, h_, 20, bold=True)]
+        for r, row in enumerate(rows):
+            for j, v in enumerate(row):
+                col = (GREEN if v == 1 else WHITE) if j == n - 1 else WHITE
+                out += [box(x0 + j * cw, 250 + r * 34, cw, 34, col, rx=3, sw=2), text(x0 + j * cw + cw / 2, 274 + r * 34, str(v), 20, mono=True, bold=True)]
+        return out
+    # AND
+    b += [text(107, 78, "AND", 26, bold=True, fill="#1d4ed8")]
+    b += ['<path d="M62 98H97A30 30 0 0 1 97 158H62Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>', '<path d="M42 113H62M42 143H62M127 128H152" stroke="#475569" stroke-width="3" fill="none"/>']
+    b += table(107, [(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 1)], ["A", "B", "Out"])
+    b += [text(107, 408, "1 only if both", 19, bold=True), text(107, 432, "inputs are 1", 19, bold=True)]
+    # OR
+    b += [text(320, 78, "OR", 26, bold=True, fill=G)]
+    b += ['<path d="M268 98Q310 98 346 128Q310 158 268 158Q288 128 268 98Z" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>', '<path d="M248 113H278M248 143H278M346 128H372" stroke="#475569" stroke-width="3" fill="none"/>']
+    b += table(320, [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 1)], ["A", "B", "Out"])
+    b += [text(320, 408, "1 if at least one", 19, bold=True), text(320, 432, "input is 1", 19, bold=True)]
+    # NOT
+    b += [text(533, 78, "NOT", 26, bold=True, fill="#b45309")]
+    b += ['<path d="M493 98L533 128L493 158Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><circle cx="539" cy="128" r="6" fill="#fff" stroke="#b45309" stroke-width="3"/>', '<path d="M468 128H493M545 128H578" stroke="#475569" stroke-width="3" fill="none"/>']
+    b += table(533, [(0, 1), (1, 0)], ["A", "Out"])
+    b += [text(533, 340, "the opposite of", 19, bold=True), text(533, 364, "the input", 19, bold=True)]
+    save("logic-gates.svg", "Three logic gates with their truth tables. The AND gate gives 1 only when both inputs are 1. The OR gate gives 1 when at least one input is 1. The NOT gate gives the opposite of its input", b, h=450)
+
+    # 12 Rows in a truth table
+    b = [text(320, 34, "How many rows? It doubles", 28, bold=True)]
+    for k, (n, cols) in enumerate([(1, 2), (2, 4), (3, 8)]):
+        x = 20 + k * 205
+        b += [box(x, 66, 190, 330, [BLUE, GREEN, AMBER][k], rx=14), text(x + 95, 104, f"{n} input" + ("s" if n > 1 else ""), 24, bold=True)]
+        for r in range(cols):
+            bits = format(r, f"0{n}b")
+            b += [box(x + 30, 124 + r * 32, 130, 28, WHITE, rx=3, sw=2), text(x + 95, 146 + r * 32, "  ".join(bits), 19, mono=True, bold=True)]
+        b += [text(x + 95, 124 + cols * 32 + 36 if cols < 8 else 400, f"{cols} rows", 22, bold=True) if cols < 8 else text(x + 95, 424, "8 rows", 22, bold=True)]
+    save("truth-table-rows.svg", "Three panels showing every combination of inputs. One input has 2 rows. Two inputs have 4 rows. Three inputs have 8 rows. Each extra input doubles the number of rows", b, h=440)
+
+    # 13 A gate as a function
+    b = [text(320, 34, "A gate is a function", 28, bold=True)]
+    b += [box(20, 66, 300, 120, PURPLE), text(170, 100, "and_gate(a, b)", 24, mono=True, bold=True)]
+    b += [text(170, 134, "inputs a and b: 0 or 1", 19), text(170, 162, "returns 1 or 0", 19, bold=True)]
+    b += code_panel(20, 210, 300, 150, ["for a in (0, 1):", "  for b in (0, 1):", "    print(a, b,", "      and_gate(a, b))"], size=19)
+    b += [arrow("M322 285H350"), text(336, 270, "", 10)]
+    b += [box(352, 210, 268, 150, GREY)]
+    for r, row in enumerate(["0 0 0", "0 1 0", "1 0 0", "1 1 1"]):
+        b += [text(486, 246 + r * 32, row, 22, mono=True, bold=True)]
+    b += [text(486, 198, "screen shows", 20, bold=True)]
+    b += [box(20, 380, 600, 56, GREEN), text(320, 416, "Loops run every row of the truth table.", 24, bold=True)]
+    save("gate-function.svg", "The function and_gate takes inputs a and b, each 0 or 1, and returns 1 or 0. Two nested loops call it for every pair of inputs. The screen shows four rows: 0 0 0, 0 1 0, 1 0 0 and 1 1 1", b, h=460)
+
+    # 14 Canteen app plan
+    b = [text(320, 34, "Canteen order app", 28, bold=True)]
+    b += [box(200, 60, 240, 56, BLUE), text(320, 96, "main loop", 24, bold=True)]
+    kids = [("show_menu()", "prints the list", 20), ("add_item()", "asks, checks, adds", 230), ("show_bill()", "totals the order", 440)]
+    for a, c, x in kids:
+        b += [arrow(f"M320 118V140H{x + 90}V170")]
+        b += [box(x, 172, 180, 56, GREEN), text(x + 90, 208, a, 22, mono=True, bold=True), text(x + 90, 252, c, 19)]
+    b += [box(20, 290, 600, 150, WHITE, rx=14), text(320, 322, "Data the procedures share", 22, bold=True)]
+    b += [box(40, 340, 170, 80, AMBER), *lines2(125, 372, "ITEMS", "names", 19, bold=True), box(235, 340, 170, 80, AMBER), *lines2(320, 372, "PRICES", "costs", 19, bold=True), box(430, 340, 170, 80, AMBER), *lines2(515, 372, "order", "so far", 19, bold=True)]
+    save("canteen-plan.svg", "A structure diagram for the canteen app. A main loop calls three procedures: show_menu prints the list, add_item asks, checks and adds, and show_bill totals the order. They share the data ITEMS, PRICES and the order so far", b, h=460)
+
+    # 15 Function that answers a question (bool)
+    b = [text(320, 34, "A function can answer yes or no", 28, bold=True)]
+    b += [box(20, 70, 250, 56, BLUE), text(145, 106, "is_even(6)", 24, mono=True, bold=True)]
+    b += [arrow("M272 98H320"), box(322, 70, 298, 56, PURPLE), text(471, 106, "return n % 2 == 0", 22, mono=True, bold=True)]
+    b += [arrow("M471 128V176", color=G), text(481, 158, "True", 22, anchor="start", bold=True, fill=G)]
+    b += [diamond(471, 224, 240, 90, AMBER), text(471, 232, "if is_even(6):", 20, mono=True)]
+    b += [arrow("M351 224H240", color=G), text(300, 214, "True", 20, bold=True, fill=G), box(60, 196, 180, 56, GREEN), text(150, 232, 'print("Even")', 21, mono=True)]
+    b += [arrow("M471 270V312", color=R), text(481, 296, "False", 20, anchor="start", bold=True, fill=R), box(371, 314, 200, 56, RED), text(471, 350, 'print("Odd")', 21, mono=True)]
+    save("bool-function.svg", "The call is_even with 6 runs a function that returns n mod 2 equals 0, which is True. The if test uses that True, so the program prints Even. If the function returned False it would print Odd", b, h=400)
+
+
 
 if __name__ == "__main__":
     diagrams()
@@ -960,4 +1154,5 @@ if __name__ == "__main__":
     check_diagrams_1()
     check_diagrams_2()
     check_diagrams_3()
+    proc_diagrams()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

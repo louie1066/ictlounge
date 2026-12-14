@@ -1,0 +1,2234 @@
+{
+ "lessons": [
+  {
+   "id": "procedures-and-parameters",
+   "title": "Procedures and Parameters",
+   "summary": "Give a block of code a name and call it whenever you need it. Send values in with parameters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A named block of code",
+     "html": "<p>Long programs are hard to read if everything is in one big pile. A <strong>procedure</strong> lets you give a block of code a name. Then you can run it with just that name.</p><aside class=\"callout callout-blue\"><p>A <strong>procedure</strong> is a named block of code that does a job. It runs when you call it, and it does not send a value back.</p></aside><p>You make a procedure with <code>def</code>. This is called <em>defining</em> it. The code inside does not run yet. It runs when you <em>call</em> the procedure by writing its name and brackets.</p>",
+     "code": [
+      "def greet(name):",
+      "    print(\"Hi\", name)",
+      "",
+      "print(\"Start\")",
+      "greet(\"Zoe\")",
+      "print(\"End\")"
+     ],
+     "pseudo": [
+      "PROCEDURE Greet(Name : STRING)",
+      "  OUTPUT \"Hi \", Name",
+      "ENDPROCEDURE",
+      "",
+      "OUTPUT \"Start\"",
+      "CALL Greet(\"Zoe\")",
+      "OUTPUT \"End\""
+     ],
+     "after": "<p>The program shows <code>Start</code>, <code>Hi Zoe</code> and <code>End</code>. The <code>def</code> lines only teach Python what <code>greet</code> means. They show nothing by themselves.</p><p>In pseudocode you run a procedure with <code>CALL</code>. Python has no CALL word. You just write the name.</p>",
+     "cheat": [
+      {
+       "code": "def greet(name):",
+       "say": "Define a procedure. PROCEDURE in pseudocode."
+      },
+      {
+       "code": "greet(\"Zoe\")",
+       "say": "Call the procedure. CALL in pseudocode."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/proc-call.svg",
+      "alt": "Calling a procedure. The main program prints Start, then calls greet with Zoe. The program jumps to the procedure, which prints Hi Zoe. It then goes back to the line after the call and prints End",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Parameter and argument",
+     "html": "<p>The word in the brackets of <code>def greet(name):</code> is a box that waits for a value. The value is sent in when you call the procedure.</p><aside class=\"callout callout-blue\"><p>A <strong>parameter</strong> is a variable in the brackets of a procedure or function. It receives the value that is sent in.</p></aside><aside class=\"callout callout-blue\"><p>An <strong>argument</strong> is the actual value you send in when you call a procedure or function.</p></aside><p>Each call can send a different argument. So one procedure can do the same job for many values.</p>",
+     "code": [
+      "def greet(name):",
+      "    print(\"Hi\", name)",
+      "",
+      "greet(\"Zoe\")",
+      "greet(\"Sam\")"
+     ],
+     "pseudo": [
+      "PROCEDURE Greet(Name : STRING)",
+      "  OUTPUT \"Hi \", Name",
+      "ENDPROCEDURE",
+      "",
+      "CALL Greet(\"Zoe\")",
+      "CALL Greet(\"Sam\")"
+     ],
+     "after": "<p>The first call sets <code>name</code> to <code>\"Zoe\"</code>. The second call sets it to <code>\"Sam\"</code>.</p>",
+     "image": {
+      "src": "python-course-2/params-args.svg",
+      "alt": "The call greet with the argument Zoe sends the value in. The definition def greet with the parameter name receives it, so name is set to Zoe. A new call such as greet with Sam makes name equal to Sam",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In the line def greet(name): what is name?",
+     "options": [
+      "A parameter",
+      "An argument",
+      "A return value",
+      "A procedure call"
+     ],
+     "answer": 0,
+     "explain": "The word in the brackets of the definition is the parameter. The value that you send in when you call is the argument."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: In the call greet(\"Zoe\"), the value \"Zoe\" is the argument.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "An argument is the actual value that you send in when you call. The parameter name receives it."
+    },
+    {
+     "type": "learn",
+     "title": "More than one parameter",
+     "html": "<p>A procedure can have more than one parameter. Separate them with commas. The arguments go in the same order.</p><p>Exam pseudocode writes the whole first line in one go. Here it is split so it fits on a phone.</p>",
+     "code": [
+      "def show_area(w, h):",
+      "    print(\"Area:\", w * h)",
+      "",
+      "show_area(3, 4)",
+      "show_area(5, 2)"
+     ],
+     "pseudo": [
+      "PROCEDURE ShowArea(W : INTEGER,",
+      "                  H : INTEGER)",
+      "  OUTPUT \"Area: \", W * H",
+      "ENDPROCEDURE",
+      "",
+      "CALL ShowArea(3, 4)",
+      "CALL ShowArea(5, 2)"
+     ],
+     "after": "<p>The first call sets <code>w</code> to 3 and <code>h</code> to 4. The program shows <code>Area: 12</code>, then <code>Area: 10</code>.</p>",
+     "cheat": [
+      {
+       "code": "def show_area(w, h):",
+       "say": "Two parameters. Send two arguments in the same order."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def box(size):",
+      "    print(\"Size:\", size)",
+      "",
+      "box(2)",
+      "box(5)"
+     ],
+     "pseudo": [
+      "PROCEDURE Box(Size : INTEGER)",
+      "  OUTPUT \"Size: \", Size",
+      "ENDPROCEDURE",
+      "",
+      "CALL Box(2)",
+      "CALL Box(5)"
+     ],
+     "options": [
+      "Size: 2, then Size: 5",
+      "Size: 5, then Size: 2",
+      "Size: size, then Size: size",
+      "Size: 2, then Size: 2"
+     ],
+     "answer": 0,
+     "explain": "The first call sends 2, so size is 2. The second call sends 5, so size is 5. The calls run in order."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the procedure and call it.",
+     "code": [
+      "[[def]] cheer(team):",
+      "    print(\"Go,\", team)",
+      "",
+      "[[cheer]](\"Robo Club\")"
+     ],
+     "extra": [
+      "return",
+      "greet",
+      "call"
+     ],
+     "explain": "def starts the definition. The last line calls the procedure by its name, with the argument in brackets."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the silent menu",
+     "html": "<p>This program should show a menu. But when you click <strong>Run</strong>, nothing appears. Find the bug and fix it.</p>",
+     "starter": [
+      "def show_menu():",
+      "    print(\"1 Play\")",
+      "    print(\"2 Quit\")",
+      "",
+      "show_menu"
+     ],
+     "hint": "A procedure only runs when you call it. What must you write after the name to call it?",
+     "tests": [
+      {
+       "name": "Menu shown",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "1 Play",
+         "label": "Shows 1 Play",
+         "fail": "The program should show 1 Play."
+        },
+        {
+         "type": "output_has",
+         "text": "2 Quit",
+         "label": "Shows 2 Quit",
+         "fail": "The program should show 2 Quit."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def show_menu():",
+      "    print(\"1 Play\")",
+      "    print(\"2 Quit\")",
+      "",
+      "show_menu()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the welcome desk",
+     "html": "<p>Write a procedure called <code>welcome</code> with one parameter, <code>name</code>. It shows <code>Welcome,</code> and the name.</p><p>Then ask for a name with <code>input()</code> and call <code>welcome</code> with it. Submit tests two different names.</p>",
+     "starter": [
+      "# Welcome desk",
+      "def welcome(name):",
+      "    ",
+      "user = input(\"Name: \")",
+      ""
+     ],
+     "hint": "Inside the procedure use print(\"Welcome,\", name). At the bottom, call welcome(user).",
+     "tests": [
+      {
+       "name": "First name",
+       "inputs": [
+        "Zoe"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome Zoe",
+         "label": "Shows Welcome Zoe",
+         "fail": "The program should show Welcome Zoe."
+        }
+       ]
+      },
+      {
+       "name": "Second name",
+       "inputs": [
+        "Sam"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Welcome Sam",
+         "label": "Shows Welcome Sam",
+         "fail": "The program should show Welcome Sam."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "def\\s+welcome\\(\\s*\\w+\\s*\\)",
+       "min": 1,
+       "label": "Defines welcome with a parameter",
+       "fail": "Start with def welcome(name):."
+      }
+     ],
+     "solution": [
+      "def welcome(name):",
+      "    print(\"Welcome,\", name)",
+      "",
+      "user = input(\"Name: \")",
+      "welcome(user)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functions-and-return-values",
+   "title": "Functions and Return Values",
+   "summary": "Write functions that send a value back with return. See why print and return are not the same.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A function sends a value back",
+     "html": "<p>A procedure does a job. A <strong>function</strong> does a job and gives you an answer to use later.</p><aside class=\"callout callout-blue\"><p>A <strong>function</strong> is a named block of code that does a job and sends a value back with <code>return</code>.</p></aside><p>You use the answer by storing it in a variable or using it in a calculation.</p>",
+     "code": [
+      "def double(n):",
+      "    return n * 2",
+      "",
+      "x = double(5)",
+      "print(x)"
+     ],
+     "pseudo": [
+      "FUNCTION Double(N : INTEGER)",
+      "    RETURNS INTEGER",
+      "  RETURN N * 2",
+      "ENDFUNCTION",
+      "",
+      "X ← Double(5)",
+      "OUTPUT X"
+     ],
+     "after": "<p>The program shows <code>10</code>. Exam pseudocode writes <code>RETURNS INTEGER</code> on the same line as the name. Here it is split so it fits on a phone.</p>",
+     "cheat": [
+      {
+       "code": "return n * 2",
+       "say": "Send a value back to the code that called the function."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/proc-vs-func.svg",
+      "alt": "Two panels. A procedure such as show_total prints Total 5 on the screen and sends nothing back. A function such as double returns 10, a value that comes back to the program so it can be used",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "How the value gets back",
+     "html": "<p>When Python reaches <code>return</code>, the function stops. The value after <code>return</code> goes back to the place where the function was called.</p><aside class=\"callout callout-blue\"><p>A <strong>return value</strong> is the value that a function sends back to the code that called it.</p></aside><p>The call <code>area(3, 4)</code> is replaced by the answer, <code>12</code>.</p>",
+     "code": [
+      "def area(w, h):",
+      "    return w * h",
+      "",
+      "a = area(3, 4)",
+      "print(\"Area:\", a)"
+     ],
+     "pseudo": [
+      "FUNCTION Area(W : INTEGER,",
+      "                H : INTEGER)",
+      "    RETURNS INTEGER",
+      "  RETURN W * H",
+      "ENDFUNCTION",
+      "",
+      "A ← Area(3, 4)",
+      "OUTPUT \"Area: \", A"
+     ],
+     "after": "<p>You can also use the call straight away: <code>print(area(3, 4) + 1)</code> shows <code>13</code>.</p>",
+     "image": {
+      "src": "python-course-2/return-flow.svg",
+      "alt": "The call a equals area with 3 and 4 sends 3 and 4 into the function. The function works out w times h and returns 12. The value 12 comes back and is stored in a",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which word sends a value back from a function?",
+     "options": [
+      "return",
+      "print",
+      "input",
+      "def"
+     ],
+     "answer": 0,
+     "explain": "return sends the value back. print only shows it on the screen. def starts the definition."
+    },
+    {
+     "type": "learn",
+     "title": "print is not the same as return",
+     "html": "<p>This is the mistake that beginners make most. <code>print</code> shows a value on the screen, but the program cannot use it afterwards. <code>return</code> hands the value to the program.</p>",
+     "code": [
+      "def f(x):",
+      "    print(x * 2)",
+      "",
+      "y = f(5)",
+      "print(y)"
+     ],
+     "after": "<p>The program shows <code>10</code> and then <code>None</code>. <code>None</code> means no value. The function printed its answer, but it sent nothing back, so <code>y</code> is empty.</p>",
+     "cheat": [
+      {
+       "code": "None",
+       "say": "What you get from a function that has no return."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/print-vs-return.svg",
+      "alt": "Two panels. With print, the function shows 10 on the screen but the variable y is None, so the answer is lost. With return, nothing is shown, but y is 10 and the program can use it",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: A function that only prints its answer gives that answer back to the program.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "print shows the value on the screen. Only return gives it back to the program. Without return, the variable gets None."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def cube(n):",
+      "    return n * n * n",
+      "",
+      "print(cube(2) + cube(3))"
+     ],
+     "pseudo": [
+      "FUNCTION Cube(N : INTEGER)",
+      "    RETURNS INTEGER",
+      "  RETURN N * N * N",
+      "ENDFUNCTION",
+      "",
+      "OUTPUT Cube(2) + Cube(3)"
+     ],
+     "options": [
+      "35",
+      "13",
+      "cube(2)cube(3)",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "cube(2) is 2 * 2 * 2, which is 8. cube(3) is 27. The two answers come back and are added: 8 + 27 is 35."
+    },
+    {
+     "type": "learn",
+     "title": "A function that answers yes or no",
+     "html": "<p>A function can return <code>True</code> or <code>False</code>. Then you can use the call straight inside an <code>if</code>. This makes the program easy to read.</p><p>The test <code>n % 2 == 0</code> is True when n is even. Python writes MOD as <code>%</code>.</p>",
+     "code": [
+      "def is_even(n):",
+      "    return n % 2 == 0",
+      "",
+      "if is_even(6):",
+      "    print(\"Even\")",
+      "else:",
+      "    print(\"Odd\")"
+     ],
+     "pseudo": [
+      "FUNCTION IsEven(N : INTEGER)",
+      "    RETURNS BOOLEAN",
+      "  RETURN N MOD 2 = 0",
+      "ENDFUNCTION",
+      "",
+      "IF IsEven(6)",
+      "  THEN",
+      "    OUTPUT \"Even\"",
+      "  ELSE",
+      "    OUTPUT \"Odd\"",
+      "ENDIF"
+     ],
+     "after": "<p>Change the 6 to a 7 and run it again.</p>",
+     "cheat": [
+      {
+       "code": "return n % 2 == 0",
+       "say": "Return True or False from a test."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/bool-function.svg",
+      "alt": "The call is_even with 6 runs a function that returns n mod 2 equals 0, which is True. The if test uses that True, so the program prints Even. If the function returned False it would print Odd",
+      "width": 640,
+      "height": 400
+     }
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the function that finds the bigger number.",
+     "code": [
+      "def bigger(a, b):",
+      "    if a [[>]] b:",
+      "        [[return]] a",
+      "    return b",
+      "",
+      "print(bigger(4, 9))"
+     ],
+     "extra": [
+      "<",
+      "print",
+      "def"
+     ],
+     "explain": "If a is bigger than b, the function returns a. If not, it carries on to the last line and returns b."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the empty answer",
+     "html": "<p>This program should show <code>Double: 10</code>. But it crashes. Click <strong>Run</strong> and read the error. Then find the bug and fix it.</p>",
+     "starter": [
+      "def total(a, b):",
+      "    print(a + b)",
+      "",
+      "t = total(2, 3)",
+      "print(\"Double:\", t * 2)"
+     ],
+     "hint": "The function prints its answer, so t is None. Change the function so that it sends the answer back.",
+     "tests": [
+      {
+       "name": "Double",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Double 10",
+         "label": "Shows Double 10",
+         "fail": "The program should show Double 10."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def total(a, b):",
+      "    return a + b",
+      "",
+      "t = total(2, 3)",
+      "print(\"Double:\", t * 2)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: shop total",
+     "html": "<p>Write a function called <code>total_cost</code> with two parameters, <code>price</code> and <code>count</code>. It must <strong>return</strong> the price times the count.</p><p>Do not use <code>print</code> or <code>input</code> in the function. Submit calls your function with different numbers.</p>",
+     "starter": [
+      "# Work out a total cost",
+      "def total_cost(price, count):",
+      "    # return the total",
+      "    return 0"
+     ],
+     "hint": "Replace the last line with return price * count.",
+     "tests": [
+      {
+       "name": "Three at 4",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "total_cost",
+         "args": [
+          4,
+          3
+         ],
+         "expect": 12,
+         "label": "total_cost(4, 3) returns 12",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "Ten at 10",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "total_cost",
+         "args": [
+          10,
+          10
+         ],
+         "expect": 100,
+         "label": "total_cost(10, 10) returns 100",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "None bought",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "total_cost",
+         "args": [
+          5,
+          0
+         ],
+         "expect": 0,
+         "label": "total_cost(5, 0) returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "One at 7",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "total_cost",
+         "args": [
+          7,
+          1
+         ],
+         "expect": 7,
+         "label": "total_cost(7, 1) returns 7",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def total_cost(price, count):",
+      "    return price * count"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-and-global-variables",
+   "title": "Local and Global Variables",
+   "summary": "Learn where a variable can be used. See why a function should get values in and send values out.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Local variables",
+     "html": "<p>A variable made inside a function lives only while the function runs. Nothing outside can see it.</p><aside class=\"callout callout-blue\"><p>A <strong>local variable</strong> is a variable made inside a procedure or function. It can only be used there.</p></aside><p>Run the program below. The last line causes an error on purpose. Read the message: <code>bonus</code> is not defined outside the function.</p>",
+     "code": [
+      "def show():",
+      "    bonus = 5",
+      "    print(\"Bonus:\", bonus)",
+      "",
+      "show()",
+      "print(bonus)"
+     ],
+     "pseudo": [
+      "PROCEDURE Show()",
+      "  Bonus ← 5",
+      "  OUTPUT \"Bonus: \", Bonus",
+      "ENDPROCEDURE",
+      "",
+      "CALL Show()",
+      "OUTPUT Bonus  // error"
+     ],
+     "after": "<p>The program shows <code>Bonus: 5</code> and then a <code>NameError</code>. That is a good thing. Local variables keep each function tidy.</p>",
+     "cheat": [
+      {
+       "code": "NameError",
+       "say": "The name is not known here, for example a local variable used outside its function."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/local-global.svg",
+      "alt": "A large box for the whole program holds the global variable score equal to 10. Inside it a smaller box for the function show holds the local variable bonus equal to 5. The function can read score. Code outside the function that prints bonus gives a NameError, because bonus is only inside show",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Global variables",
+     "html": "<p>A variable made outside every function can be used all over the program. Functions can read it.</p><aside class=\"callout callout-blue\"><p>A <strong>global variable</strong> is a variable made outside every procedure and function. All of the program can use it.</p></aside><p>Global variables are fine for values that never change, such as a tax rate. Writing them in CAPITAL LETTERS is a good habit.</p>",
+     "code": [
+      "TAX = 0.2",
+      "",
+      "def show_tax(price):",
+      "    print(\"Tax:\", price * TAX)",
+      "",
+      "show_tax(50)"
+     ],
+     "pseudo": [
+      "CONSTANT Tax ← 0.2",
+      "",
+      "PROCEDURE ShowTax(Price : REAL)",
+      "  OUTPUT \"Tax: \", Price * Tax",
+      "ENDPROCEDURE",
+      "",
+      "CALL ShowTax(50)"
+     ],
+     "after": "<p>The function reads <code>TAX</code> even though it was made outside. The program shows <code>Tax: 10.0</code>.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The same name can be two variables",
+     "html": "<p>If a function makes a variable with the same name as a global one, they are two different boxes. The function changes its own local box only.</p>",
+     "code": [
+      "x = 1",
+      "",
+      "def f():",
+      "    x = 5",
+      "    print(x)",
+      "",
+      "f()",
+      "print(x)"
+     ],
+     "after": "<p>The program shows <code>5</code> and then <code>1</code>. The global <code>x</code> never changed.</p>",
+     "image": {
+      "src": "python-course-2/same-name.svg",
+      "alt": "Two separate boxes both called x. The global x holds 1. The local x inside the function f holds 5. The function prints 5. After the function ends, printing x shows 1, because the global x never changed",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A better way: values in, values out",
+     "html": "<p>Instead of changing a variable from inside a function, send the value in as an argument and send the new value back with <code>return</code>. Then it is clear what the function does.</p>",
+     "code": [
+      "def add_point(score):",
+      "    return score + 1",
+      "",
+      "score = 10",
+      "score = add_point(score)",
+      "print(score)"
+     ],
+     "pseudo": [
+      "FUNCTION AddPoint(Score : INTEGER)",
+      "    RETURNS INTEGER",
+      "  RETURN Score + 1",
+      "ENDFUNCTION",
+      "",
+      "Score ← 10",
+      "Score ← AddPoint(Score)",
+      "OUTPUT Score"
+     ],
+     "after": "<p>The program shows <code>11</code>. Python also has a word <code>global</code> that lets a function change a global variable. Avoid it. Passing values in and out is easier to test.</p>",
+     "cheat": [
+      {
+       "code": "score = add_point(score)",
+       "say": "Send a value in, and keep the answer that comes back."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A variable is made inside a function. What happens if the program prints it outside the function?",
+     "options": [
+      "It gives a NameError",
+      "It shows the value",
+      "It shows None",
+      "It shows 0"
+     ],
+     "answer": 0,
+     "explain": "A local variable only exists inside its function, so outside the function the name is not known."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "n = 3",
+      "",
+      "def change():",
+      "    n = 10",
+      "",
+      "change()",
+      "print(n)"
+     ],
+     "pseudo": [
+      "N ← 3",
+      "",
+      "PROCEDURE Change()",
+      "  N ← 10  // a local N",
+      "ENDPROCEDURE",
+      "",
+      "CALL Change()",
+      "OUTPUT N"
+     ],
+     "options": [
+      "3",
+      "10",
+      "13",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "The function makes its own local n, which is 10. The global n is not changed, so print(n) shows 3."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the counter that crashes",
+     "html": "<p>This program should add 1 to <code>count</code> and show <code>1</code>. But it crashes. Click <strong>Run</strong> and read the error. Fix it by passing the value in and returning the answer.</p>",
+     "starter": [
+      "count = 0",
+      "",
+      "def add():",
+      "    count = count + 1",
+      "",
+      "add()",
+      "print(count)"
+     ],
+     "hint": "Give add() a parameter, for example c. Return c + 1. Then write count = add(count).",
+     "tests": [
+      {
+       "name": "Count shown",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "1",
+         "label": "Shows 1",
+         "fail": "The program should show 1."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "count = 0",
+      "",
+      "def add(c):",
+      "    return c + 1",
+      "",
+      "count = add(count)",
+      "print(count)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: lose a life",
+     "html": "<p>Write a function <code>lose_life</code> with one parameter, <code>lives</code>. It returns one less than <code>lives</code>.</p><p>Then start <code>lives</code> at 3, call the function two times, and show <code>Lives left:</code> and the number.</p>",
+     "starter": [
+      "# Lives",
+      "def lose_life(lives):",
+      "    ",
+      "lives = 3",
+      ""
+     ],
+     "hint": "Inside the function: return lives - 1. In the main program: lives = lose_life(lives), two times. Then print.",
+     "tests": [
+      {
+       "name": "Two lives lost",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Lives left 1",
+         "label": "Shows Lives left 1",
+         "fail": "The program should show Lives left 1."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "def\\s+lose_life\\(\\s*\\w+\\s*\\)",
+       "min": 1,
+       "label": "Defines lose_life with a parameter",
+       "fail": "Start with def lose_life(lives):."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\breturn\\b",
+       "min": 1,
+       "label": "Uses return",
+       "fail": "The function must send the new value back with return."
+      }
+     ],
+     "solution": [
+      "def lose_life(lives):",
+      "    return lives - 1",
+      "",
+      "lives = 3",
+      "lives = lose_life(lives)",
+      "lives = lose_life(lives)",
+      "print(\"Lives left:\", lives)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "library-routines",
+   "title": "Library Routines",
+   "summary": "Use ready-made routines to roll dice, round numbers and find square roots, without writing them yourself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ready-made routines",
+     "html": "<p>You do not have to write everything yourself. Python comes with a <strong>library</strong> of routines that other people already wrote and tested.</p><aside class=\"callout callout-blue\"><p>A <strong>library routine</strong> is a ready-made procedure or function that is saved in a library, so you can use it without writing it.</p></aside><p>Some routines need an <code>import</code> line at the top. It tells Python which part of the library to open. <code>random</code> is one of them.</p>",
+     "code": [
+      "import random",
+      "",
+      "roll = random.randint(1, 6)",
+      "print(\"You rolled\", roll)"
+     ],
+     "after": "<p>Run it a few times. The number changes. <code>random.randint(1, 6)</code> gives a whole number from 1 to 6, and both ends are included.</p>",
+     "cheat": [
+      {
+       "code": "import random",
+       "say": "Open the random library."
+      },
+      {
+       "code": "random.randint(1, 6)",
+       "say": "A random whole number from 1 to 6."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/library-routines.svg",
+      "alt": "A library box holds ready-made routines: random.randint for a dice number, math.sqrt for a square root and round to tidy a number. A program imports random, calls random.randint with 1 and 6 and prints a number such as 4. You use library routines but do not write them",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Routines that need no import",
+     "html": "<p>Some routines are always ready. You have already used <code>len</code> and <code>int</code>. Here are four more.</p><ul><li><code>round(x, 2)</code> rounds to 2 decimal places.</li><li><code>abs(x)</code> removes a minus sign.</li><li><code>max(...)</code> gives the biggest value.</li><li><code>min(...)</code> gives the smallest value.</li></ul>",
+     "code": [
+      "print(round(3.14159, 2))",
+      "print(abs(-7))",
+      "print(max(4, 9, 2))",
+      "print(min(4, 9, 2))"
+     ],
+     "pseudo": [
+      "OUTPUT ROUND(3.14159, 2)",
+      "// Cambridge also has these:",
+      "// ROUND(x, places)",
+      "// RANDOM()  gives 0 to 1"
+     ],
+     "after": "<p>The program shows <code>3.14</code>, <code>7</code>, <code>9</code> and <code>2</code>.</p>",
+     "cheat": [
+      {
+       "code": "round(3.14159, 2)",
+       "say": "Round to 2 decimal places. ROUND in pseudocode."
+      },
+      {
+       "code": "max(4, 9, 2)",
+       "say": "The biggest value."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The math library",
+     "html": "<p>The <code>math</code> library has routines for number work. Import it first. Then write the library name, a dot and the routine.</p>",
+     "code": [
+      "import math",
+      "",
+      "print(math.sqrt(16))",
+      "print(math.floor(3.7))",
+      "print(math.ceil(3.2))"
+     ],
+     "after": "<p>The program shows <code>4.0</code>, <code>3</code> and <code>4</code>. <code>floor</code> rounds down and <code>ceil</code> rounds up.</p>",
+     "cheat": [
+      {
+       "code": "math.sqrt(16)",
+       "say": "Square root. Gives 4.0."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a library routine?",
+     "options": [
+      "A ready-made procedure or function that you can use",
+      "A routine that you write in your own program",
+      "A list of books about programming",
+      "A comment that explains the code"
+     ],
+     "answer": 0,
+     "explain": "A library routine is already written and tested. You only call it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these needs an import line at the top of the program?",
+     "options": [
+      "random.randint(1, 6)",
+      "round(2.7)",
+      "len(word)",
+      "max(1, 2)"
+     ],
+     "answer": 0,
+     "explain": "random is in a library that must be opened with import. round, len and max are always ready to use."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "import math",
+      "",
+      "print(math.sqrt(25))",
+      "print(abs(-3) + max(1, 4))"
+     ],
+     "options": [
+      "5.0, then 7",
+      "5, then 7",
+      "5.0, then -3",
+      "25, then 7"
+     ],
+     "answer": 0,
+     "explain": "math.sqrt(25) is 5.0. Then abs(-3) is 3, max(1, 4) is 4, and 3 + 4 is 7."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program that rolls a die and rounds a number.",
+     "code": [
+      "[[import]] random",
+      "roll = random.[[randint]](1, 6)",
+      "print(roll)",
+      "print([[round]](3.14159, 2))"
+     ],
+     "extra": [
+      "input",
+      "int",
+      "len"
+     ],
+     "explain": "import opens the library. randint picks the random number. round tidies the second number to 2 decimal places."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing import",
+     "html": "<p>This program should roll a die. But it crashes. Click <strong>Run</strong> and read the error. Find the bug and fix it.</p>",
+     "starter": [
+      "roll = random.randint(1, 6)",
+      "print(\"Rolled:\", roll)"
+     ],
+     "hint": "Python does not know the word random yet. Which line at the top opens the library?",
+     "tests": [
+      {
+       "name": "Rolled",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Rolled",
+         "label": "Shows Rolled",
+         "fail": "The program should show Rolled."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "import random",
+      "roll = random.randint(1, 6)",
+      "print(\"Rolled:\", roll)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: share the bill",
+     "html": "<p>Friends share a bill. Ask for the <code>Bill:</code> as a number with <code>float()</code>. Ask for the number of <code>Friends:</code> as a whole number.</p><p>Show <code>Each pays:</code> and the bill divided by the friends, rounded to 2 decimal places.</p>",
+     "starter": [
+      "# Share the bill",
+      "bill = float(input(\"Bill: \"))",
+      "friends = int(input(\"Friends: \"))",
+      ""
+     ],
+     "hint": "Work out share = round(bill / friends, 2). Then print(\"Each pays:\", share).",
+     "tests": [
+      {
+       "name": "Even share",
+       "inputs": [
+        "30",
+        "4"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Each pays 7.5",
+         "label": "Shows Each pays 7.5",
+         "fail": "The program should show Each pays 7.5."
+        }
+       ]
+      },
+      {
+       "name": "Uneven share",
+       "inputs": [
+        "10",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Each pays 3.33",
+         "label": "Shows Each pays 3.33",
+         "fail": "The program should show Each pays 3.33."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "round\\(",
+       "min": 1,
+       "label": "Uses round",
+       "fail": "Use the round() routine to tidy the answer."
+      }
+     ],
+     "solution": [
+      "bill = float(input(\"Bill: \"))",
+      "friends = int(input(\"Friends: \"))",
+      "share = round(bill / friends, 2)",
+      "print(\"Each pays:\", share)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menus-and-maintainable-programs",
+   "title": "Menus and Maintainable Programs",
+   "summary": "Build a menu from procedures that keeps asking until the user quits. Write programs that are easy to read and change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A menu",
+     "html": "<p>Programs with many jobs show a list of choices. The user picks one, and the program runs the matching code.</p><aside class=\"callout callout-blue\"><p>A <strong>menu</strong> is a list of choices shown to the user. The program runs the part of the code that matches the choice.</p></aside><p>Put the printing of the menu in a procedure. Then you can show it again with one line.</p>",
+     "code": [
+      "def show_menu():",
+      "    print(\"1 Add item\")",
+      "    print(\"2 Show bill\")",
+      "    print(\"3 Quit\")",
+      "",
+      "show_menu()",
+      "choice = input(\"Choice: \")"
+     ],
+     "pseudo": [
+      "PROCEDURE ShowMenu()",
+      "  OUTPUT \"1 Add item\"",
+      "  OUTPUT \"2 Show bill\"",
+      "  OUTPUT \"3 Quit\"",
+      "ENDPROCEDURE",
+      "",
+      "CALL ShowMenu()",
+      "INPUT Choice"
+     ],
+     "after": "<p>Run it and type a choice. The program stops after one go. Next you will make it go round again.</p>",
+     "image": {
+      "src": "python-course-2/menu-flow.svg",
+      "alt": "A menu loop. The program shows the menu, asks for a choice, then a decision picks the path. Choice 1 calls add_item, choice 2 calls show_bill, and both go back to show the menu again. Choice 3 quits and the program ends",
+      "width": 640,
+      "height": 490
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A menu loop",
+     "html": "<p>A menu should keep coming back until the user chooses to quit. Use a loop. Python uses <code>while True</code> with a <code>break</code> to leave. Pseudocode uses <code>REPEAT ... UNTIL</code>.</p>",
+     "code": [
+      "def show_menu():",
+      "    print(\"1 Hello\")",
+      "    print(\"2 Quit\")",
+      "",
+      "while True:",
+      "    show_menu()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        print(\"Hello, Robo Club!\")",
+      "    elif choice == \"2\":",
+      "        break",
+      "    else:",
+      "        print(\"Choose 1 or 2\")",
+      "print(\"Bye\")"
+     ],
+     "pseudo": [
+      "REPEAT",
+      "  CALL ShowMenu()",
+      "  INPUT Choice",
+      "  IF Choice = \"1\"",
+      "    THEN",
+      "      OUTPUT \"Hello, Robo Club!\"",
+      "  ENDIF",
+      "UNTIL Choice = \"2\"",
+      "OUTPUT \"Bye\""
+     ],
+     "after": "<p>Try <code>1</code>, then <code>7</code>, then <code>2</code>. The menu comes back each time until you type 2.</p>",
+     "cheat": [
+      {
+       "code": "while True: ... break",
+       "say": "A menu loop: repeat until the user quits."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a menu loop do after it has run the chosen job?",
+     "options": [
+      "Shows the menu again",
+      "Stops the program",
+      "Deletes the choice",
+      "Asks for the password"
+     ],
+     "answer": 0,
+     "explain": "The loop goes round again, so the menu comes back. The loop only ends when the user picks Quit."
+    },
+    {
+     "type": "learn",
+     "title": "Each choice calls a procedure",
+     "html": "<p>Give every choice its own procedure. The menu code then only picks which procedure to call. This keeps each job small, so it is easy to test.</p>",
+     "code": [
+      "def say_hi():",
+      "    print(\"Hello!\")",
+      "",
+      "def say_bye():",
+      "    print(\"Goodbye!\")",
+      "",
+      "choice = input(\"1 Hi or 2 Bye: \")",
+      "if choice == \"1\":",
+      "    say_hi()",
+      "elif choice == \"2\":",
+      "    say_bye()"
+     ],
+     "pseudo": [
+      "PROCEDURE SayHi()",
+      "  OUTPUT \"Hello!\"",
+      "ENDPROCEDURE",
+      "",
+      "PROCEDURE SayBye()",
+      "  OUTPUT \"Goodbye!\"",
+      "ENDPROCEDURE",
+      "",
+      "INPUT Choice",
+      "IF Choice = \"1\"",
+      "  THEN CALL SayHi()",
+      "ENDIF"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Programs that are easy to change",
+     "html": "<p>Programs are changed many times. A good program is easy for another person to read, and easy to fix or add to.</p><aside class=\"callout callout-blue\"><p>A <strong>maintainable program</strong> is a program that is easy to read, test and change later, for example by using procedures, meaningful names and comments.</p></aside><ul><li>Use <strong>meaningful names</strong>, such as <code>total_price</code> and not <code>x</code>.</li><li>Add <strong>comments</strong> that explain why.</li><li>Put a fixed value in a <strong>constant</strong>, such as <code>TAX</code>.</li><li>Put a repeated job in a <strong>procedure or function</strong>.</li></ul>",
+     "code": [
+      "# Tax on a price",
+      "TAX = 0.15",
+      "",
+      "def tax(price):",
+      "    return price * TAX",
+      "",
+      "print(tax(100))"
+     ],
+     "after": "<p>To change the tax rate, you change one line. Without the constant, you would have to find the number everywhere.</p>",
+     "cheat": [
+      {
+       "code": "TAX = 0.15",
+       "say": "A constant: a fixed value with a name."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/maintainable-code.svg",
+      "alt": "Two panels. Hard to maintain code uses names like x, y and z, an unexplained 0.15 and copies the same lines again and again. Easy to maintain code uses meaningful names, a comment, a constant for the tax rate and a function that can be reused",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which change makes a program easier to maintain?",
+     "options": [
+      "Rename x to total_price",
+      "Delete all the comments",
+      "Copy the same lines three times",
+      "Use one-letter names"
+     ],
+     "answer": 0,
+     "explain": "A meaningful name tells the reader what the value is. The other changes make the program harder to read or change."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def show(n):",
+      "    if n == 1:",
+      "        print(\"Pizza\")",
+      "    elif n == 2:",
+      "        print(\"Soup\")",
+      "    else:",
+      "        print(\"Sold out\")",
+      "",
+      "show(2)",
+      "show(3)",
+      "show(1)"
+     ],
+     "options": [
+      "Soup, then Sold out, then Pizza",
+      "Pizza, then Soup, then Sold out",
+      "Soup, then Pizza, then Sold out",
+      "Soup, then Sold out, then Soup"
+     ],
+     "answer": 0,
+     "explain": "show(2) shows Soup. show(3) matches nothing, so the else part shows Sold out. show(1) shows Pizza."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the menu loop.",
+     "code": [
+      "def show_menu():",
+      "    print(\"1 Hello\")",
+      "    print(\"2 Quit\")",
+      "",
+      "[[while]] True:",
+      "    [[show_menu]]()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"2\":",
+      "        [[break]]"
+     ],
+     "extra": [
+      "for",
+      "if",
+      "stop"
+     ],
+     "explain": "while True repeats the loop. The loop calls show_menu() each time. When the user types 2, break leaves the loop."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the menu that gives up",
+     "html": "<p>This menu should keep going until the user types <code>2</code>. But it quits after the first hello. Submit tests three goes at the menu. Find the bug and fix it.</p>",
+     "starter": [
+      "def show_menu():",
+      "    print(\"1 Hello\")",
+      "    print(\"2 Quit\")",
+      "",
+      "while True:",
+      "    show_menu()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        print(\"Hello!\")",
+      "        break",
+      "    elif choice == \"2\":",
+      "        break",
+      "print(\"Bye\")"
+     ],
+     "hint": "Look at the line after print(\"Hello!\"). Should choosing 1 leave the loop?",
+     "tests": [
+      {
+       "name": "Hello twice, then quit",
+       "inputs": [
+        "1",
+        "1",
+        "2"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Bye",
+         "label": "Shows Bye",
+         "fail": "The program should show Bye."
+        },
+        {
+         "type": "output_lines",
+         "min": 9,
+         "label": "Shows at least 9 lines",
+         "fail": "The program should show at least 9 lines for this test. Does the menu loop go round again?"
+        }
+       ]
+      },
+      {
+       "name": "Quit at once",
+       "inputs": [
+        "2"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Bye",
+         "label": "Shows Bye",
+         "fail": "The program should show Bye."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def show_menu():",
+      "    print(\"1 Hello\")",
+      "    print(\"2 Quit\")",
+      "",
+      "while True:",
+      "    show_menu()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        print(\"Hello!\")",
+      "    elif choice == \"2\":",
+      "        break",
+      "print(\"Bye\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the snack menu",
+     "html": "<p>Build a snack menu with a procedure called <code>show_menu</code> that shows <code>1 Cookie</code>, <code>2 Juice</code> and <code>3 Quit</code>.</p><ul><li>Choice 1 shows <code>Cookie please</code>.</li><li>Choice 2 shows <code>Juice please</code>.</li><li>Choice 3 leaves the loop and shows <code>Bye</code>.</li><li>Anything else shows <code>Choose 1 to 3</code>.</li></ul>",
+     "starter": [
+      "# Snack menu",
+      "def show_menu():",
+      "    ",
+      "while True:",
+      "    "
+     ],
+     "hint": "Copy the menu loop from this lesson. Change the messages. Use choice == \"1\", \"2\" and \"3\" with elif.",
+     "tests": [
+      {
+       "name": "Cookie",
+       "inputs": [
+        "1",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Cookie please",
+         "label": "Shows Cookie please",
+         "fail": "The program should show Cookie please."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye",
+         "label": "Shows Bye",
+         "fail": "The program should show Bye."
+        }
+       ]
+      },
+      {
+       "name": "Juice",
+       "inputs": [
+        "2",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Juice please",
+         "label": "Shows Juice please",
+         "fail": "The program should show Juice please."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Cookie please",
+         "label": "Does not show Cookie please",
+         "fail": "The program should not show Cookie please here."
+        }
+       ]
+      },
+      {
+       "name": "Bad choice",
+       "inputs": [
+        "9",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Choose 1 to 3",
+         "label": "Shows Choose 1 to 3",
+         "fail": "The program should show Choose 1 to 3."
+        },
+        {
+         "type": "output_has",
+         "text": "Bye",
+         "label": "Shows Bye",
+         "fail": "The program should show Bye."
+        }
+       ]
+      },
+      {
+       "name": "Quit at once",
+       "inputs": [
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Bye",
+         "label": "Shows Bye",
+         "fail": "The program should show Bye."
+        },
+        {
+         "type": "output_lacks",
+         "text": "please",
+         "label": "Does not show please",
+         "fail": "The program should not show please here."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "def\\s+show_menu\\(\\s*\\)",
+       "min": 1,
+       "label": "Defines show_menu",
+       "fail": "Define a procedure called show_menu."
+      }
+     ],
+     "solution": [
+      "def show_menu():",
+      "    print(\"1 Cookie\")",
+      "    print(\"2 Juice\")",
+      "    print(\"3 Quit\")",
+      "",
+      "while True:",
+      "    show_menu()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        print(\"Cookie please\")",
+      "    elif choice == \"2\":",
+      "        print(\"Juice please\")",
+      "    elif choice == \"3\":",
+      "        break",
+      "    else:",
+      "        print(\"Choose 1 to 3\")",
+      "print(\"Bye\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logic-gates-as-functions",
+   "title": "Extra: Logic Gates as Functions",
+   "summary": "Write AND, OR and NOT as functions and print a truth table with loops.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Gates and truth tables",
+     "html": "<p>Inside every computer are tiny parts that work with on and off, written as 1 and 0.</p><aside class=\"callout callout-blue\"><p>A <strong>logic gate</strong> is a tiny part that takes one or two inputs, each 1 or 0, and gives one output.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>truth table</strong> is a table that lists every possible set of inputs and the output each one gives.</p></aside><p>With 1 input there are 2 rows. With 2 inputs there are 4 rows. Each extra input doubles the rows. This lesson is an extra that helps with the logic part of the course.</p>",
+     "image": {
+      "src": "python-course-2/truth-table-rows.svg",
+      "alt": "Three panels showing every combination of inputs. One input has 2 rows. Two inputs have 4 rows. Three inputs have 8 rows. Each extra input doubles the number of rows",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "learn",
+     "title": "AND, OR and NOT",
+     "html": "<p>There are three basic gates.</p><aside class=\"callout callout-blue\"><p>An <strong>AND gate</strong> gives 1 only when both inputs are 1.</p></aside><aside class=\"callout callout-blue\"><p>An <strong>OR gate</strong> gives 1 when at least one input is 1.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>NOT gate</strong> gives the opposite of its input.</p></aside><p>A function is a good way to write a gate. The inputs are the parameters, and the output is the return value.</p>",
+     "code": [
+      "def and_gate(a, b):",
+      "    if a == 1 and b == 1:",
+      "        return 1",
+      "    return 0",
+      "",
+      "print(and_gate(1, 1))",
+      "print(and_gate(1, 0))"
+     ],
+     "pseudo": [
+      "FUNCTION AndGate(A : INTEGER,",
+      "                  B : INTEGER)",
+      "    RETURNS INTEGER",
+      "  IF A = 1 AND B = 1",
+      "    THEN RETURN 1",
+      "  ENDIF",
+      "  RETURN 0",
+      "ENDFUNCTION"
+     ],
+     "after": "<p>The program shows <code>1</code> and then <code>0</code>.</p>",
+     "image": {
+      "src": "python-course-2/logic-gates.svg",
+      "alt": "Three logic gates with their truth tables. The AND gate gives 1 only when both inputs are 1. The OR gate gives 1 when at least one input is 1. The NOT gate gives the opposite of its input",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Print a whole truth table",
+     "html": "<p>Two loops, one inside the other, go through every row. The loop for <code>a</code> is the outside loop. The loop for <code>b</code> is the inside loop.</p>",
+     "code": [
+      "def and_gate(a, b):",
+      "    if a == 1 and b == 1:",
+      "        return 1",
+      "    return 0",
+      "",
+      "for a in (0, 1):",
+      "    for b in (0, 1):",
+      "        r = and_gate(a, b)",
+      "        print(a, b, r)"
+     ],
+     "pseudo": [
+      "FOR A ← 0 TO 1",
+      "  FOR B ← 0 TO 1",
+      "    OUTPUT A, B, AndGate(A, B)",
+      "  NEXT B",
+      "NEXT A"
+     ],
+     "after": "<p>The program shows the four rows: <code>0 0 0</code>, <code>0 1 0</code>, <code>1 0 0</code> and <code>1 1 1</code>.</p>",
+     "image": {
+      "src": "python-course-2/gate-function.svg",
+      "alt": "The function and_gate takes inputs a and b, each 0 or 1, and returns 1 or 0. Two nested loops call it for every pair of inputs. The screen shows four rows: 0 0 0, 0 1 0, 1 0 0 and 1 1 1",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A NOT gate has an input of 1. What is the output?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "A NOT gate gives the opposite of its input. The opposite of 1 is 0."
+    },
+    {
+     "type": "quiz",
+     "ask": "How many rows does the truth table for a gate with 3 inputs have?",
+     "options": [
+      "8",
+      "6",
+      "4",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "Each input doubles the number of rows: 2, then 4, then 8."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def or_gate(a, b):",
+      "    if a == 1 or b == 1:",
+      "        return 1",
+      "    return 0",
+      "",
+      "x = or_gate(0, 0)",
+      "y = or_gate(1, 0)",
+      "print(x, y)"
+     ],
+     "options": [
+      "0 1",
+      "0 0",
+      "1 1",
+      "1 0"
+     ],
+     "answer": 0,
+     "explain": "or_gate(0, 0) is 0, because neither input is 1. or_gate(1, 0) is 1, because one input is 1. print shows them on one line."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the NOT gate.",
+     "code": [
+      "def not_gate(a):",
+      "    if a == [[1]]:",
+      "        return 0",
+      "    [[return]] 1"
+     ],
+     "extra": [
+      "0",
+      "print",
+      "and"
+     ],
+     "explain": "If the input is 1, return 0. Otherwise the input is 0, so return 1."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the AND that lets too much through",
+     "html": "<p>This <code>and_gate</code> gives 1 for some inputs where it should give 0. Find the bug and fix it. Submit tests all four rows.</p>",
+     "starter": [
+      "def and_gate(a, b):",
+      "    if a == 1 or b == 1:",
+      "        return 1",
+      "    return 0"
+     ],
+     "hint": "An AND gate needs both inputs to be 1. Which word makes both tests have to be true?",
+     "tests": [
+      {
+       "name": "0 and 0",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "and_gate",
+         "args": [
+          0,
+          0
+         ],
+         "expect": 0,
+         "label": "and_gate(0, 0) returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "0 and 1",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "and_gate",
+         "args": [
+          0,
+          1
+         ],
+         "expect": 0,
+         "label": "and_gate(0, 1) returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "1 and 0",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "and_gate",
+         "args": [
+          1,
+          0
+         ],
+         "expect": 0,
+         "label": "and_gate(1, 0) returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "1 and 1",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "and_gate",
+         "args": [
+          1,
+          1
+         ],
+         "expect": 1,
+         "label": "and_gate(1, 1) returns 1",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def and_gate(a, b):",
+      "    if a == 1 and b == 1:",
+      "        return 1",
+      "    return 0"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the NAND gate",
+     "html": "<p>A NAND gate is an AND gate followed by a NOT gate. It gives 0 only when both inputs are 1. In every other case it gives 1.</p><p>Write a function <code>nand_gate</code> with two parameters that returns 0 or 1. Submit tests all four rows.</p>",
+     "starter": [
+      "# NAND gate",
+      "def nand_gate(a, b):",
+      "    return 0"
+     ],
+     "hint": "Return 0 when a == 1 and b == 1. Otherwise return 1.",
+     "tests": [
+      {
+       "name": "0 and 0",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "nand_gate",
+         "args": [
+          0,
+          0
+         ],
+         "expect": 1,
+         "label": "nand_gate(0, 0) returns 1",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "0 and 1",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "nand_gate",
+         "args": [
+          0,
+          1
+         ],
+         "expect": 1,
+         "label": "nand_gate(0, 1) returns 1",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "1 and 0",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "nand_gate",
+         "args": [
+          1,
+          0
+         ],
+         "expect": 1,
+         "label": "nand_gate(1, 0) returns 1",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      },
+      {
+       "name": "1 and 1",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "call",
+         "fn": "nand_gate",
+         "args": [
+          1,
+          1
+         ],
+         "expect": 0,
+         "label": "nand_gate(1, 1) returns 0",
+         "fail": "The function gave the wrong answer."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def nand_gate(a, b):",
+      "    if a == 1 and b == 1:",
+      "        return 0",
+      "    return 1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "procedures-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know about procedures, functions, variables, library routines and menus. Then build the canteen order app.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer five quiz questions.</li><li>Complete two programs by filling in the gaps.</li><li>See how the canteen app fits together.</li><li>Find a bug.</li><li>Build the section project: the canteen order app.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>",
+     "cheat": [
+      {
+       "code": "procedure  function  menu",
+       "say": "Section 4 in three words: do a job, give an answer, offer a choice."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between a procedure and a function?",
+     "options": [
+      "A function sends a value back and a procedure does not",
+      "A procedure sends a value back and a function does not",
+      "A function can only be used once",
+      "A procedure needs an import line"
+     ],
+     "answer": 0,
+     "explain": "A function sends a value back with return. A procedure just does a job."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: A local variable can be used anywhere in the program.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A local variable only exists inside the function that made it. A global variable can be used anywhere."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "def add(a, b):",
+      "    return a + b",
+      "",
+      "t = add(3, 4)",
+      "print(\"Total:\", t)"
+     ],
+     "pseudo": [
+      "FUNCTION Add(A : INTEGER,",
+      "                B : INTEGER)",
+      "    RETURNS INTEGER",
+      "  RETURN A + B",
+      "ENDFUNCTION",
+      "",
+      "T ← Add(3, 4)",
+      "OUTPUT \"Total: \", T"
+     ],
+     "options": [
+      "Total: 7",
+      "Total: 4",
+      "Total: 3",
+      "Total: None"
+     ],
+     "answer": 0,
+     "explain": "add(3, 4) returns 7, and the answer is stored in t. Then the program prints Total: 7."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a menu keep going until the user quits?",
+     "options": [
+      "while True: with a break to leave",
+      "for i in range(1):",
+      "if choice == \"1\":",
+      "import random"
+     ],
+     "answer": 0,
+     "explain": "A while True loop repeats. A break inside it leaves the loop when the user picks Quit."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is the argument in the call double(5)?",
+     "options": [
+      "5",
+      "double",
+      "n",
+      "return"
+     ],
+     "answer": 0,
+     "explain": "The argument is the value sent in, which is 5. The parameter is the name that receives it in the definition."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the function and use its answer.",
+     "code": [
+      "def square(n):",
+      "    [[return]] n * n",
+      "",
+      "answer = [[square]](6)",
+      "print(answer)"
+     ],
+     "extra": [
+      "print",
+      "def",
+      "input"
+     ],
+     "explain": "return sends n * n back. The call square(6) is replaced by 36 and stored in answer."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program that uses a library routine.",
+     "code": [
+      "[[import]] math",
+      "",
+      "print(math.[[sqrt]](49))"
+     ],
+     "extra": [
+      "round",
+      "input",
+      "abs"
+     ],
+     "explain": "import opens the math library. math.sqrt(49) gives 7.0."
+    },
+    {
+     "type": "learn",
+     "title": "How the canteen app fits together",
+     "html": "<p>The canteen app has a main loop that shows a menu and asks for a choice. Each choice calls a small procedure or function. The prices are constants near the top, so they are easy to change.</p><p>Here is the add-and-bill part of the plan. Notice how <code>total</code> goes into the function and the new total comes back.</p>",
+     "code": [
+      "PIZZA = 3",
+      "",
+      "def add_item(total, price):",
+      "    return total + price",
+      "",
+      "def show_bill(total):",
+      "    print(\"Total:\", total)",
+      "",
+      "total = 0",
+      "total = add_item(total, PIZZA)",
+      "show_bill(total)"
+     ],
+     "after": "<p>The program shows <code>Total: 3</code>.</p>",
+     "cheat": [
+      {
+       "code": "total = add_item(total, PIZZA)",
+       "say": "Send the total in and keep the new total that comes back."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/canteen-plan.svg",
+      "alt": "A structure diagram for the canteen app. A main loop calls three procedures: show_menu prints the list, add_item asks, checks and adds, and show_bill totals the order. They share the data ITEMS, PRICES and the order so far",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the total that stays zero",
+     "html": "<p>This program should show <code>Total: 3</code>. But it shows <code>Total: 0</code>. Find the bug and fix it.</p>",
+     "starter": [
+      "def add_item(total, price):",
+      "    total = total + price",
+      "",
+      "total = 0",
+      "add_item(total, 3)",
+      "print(\"Total:\", total)"
+     ],
+     "hint": "The function changes its own local total and then throws it away. What must it send back? And what must the main program do with the answer?",
+     "tests": [
+      {
+       "name": "Total shown",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Total 3",
+         "label": "Shows Total 3",
+         "fail": "The program should show Total 3."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Total 0",
+         "label": "Does not show Total 0",
+         "fail": "The program should not show Total 0 here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "def add_item(total, price):",
+      "    return total + price",
+      "",
+      "total = 0",
+      "total = add_item(total, 3)",
+      "print(\"Total:\", total)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: the canteen order app",
+     "html": "<p>Build the canteen order app. It has a menu that keeps coming back until the user quits.</p><ul><li>Put the prices in constants: <code>PIZZA = 3</code>, <code>JUICE = 2</code>, <code>COOKIE = 1</code>.</li><li>A procedure <code>show_menu</code> shows <code>1 Pizza</code>, <code>2 Juice</code>, <code>3 Cookie</code>, <code>4 Bill</code> and <code>5 Quit</code>.</li><li>A function <code>add_item(total, price)</code> returns the new total.</li><li>A procedure <code>show_bill(total)</code> shows <code>Total:</code> and the total.</li><li>Choices 1 to 3 add an item and show <code>Added Pizza</code>, <code>Added Juice</code> or <code>Added Cookie</code>.</li><li>Choice 4 shows the bill. Choice 5 leaves the loop. Then show <code>Thank you</code>.</li><li>Anything else shows <code>Choose 1 to 5</code>.</li></ul><p>The prompt is <code>Choice: </code>. Submit runs six tests. Read the table to see which kind of test data each one uses.</p><p><strong>Extra challenge:</strong> add a choice that takes away the last item.</p>",
+     "project": true,
+     "image": {
+      "src": "python-course-2/canteen-plan.svg",
+      "alt": "A structure diagram for the canteen app. A main loop calls three procedures: show_menu prints the list, add_item asks, checks and adds, and show_bill totals the order. They share the data ITEMS, PRICES and the order so far",
+      "width": 640,
+      "height": 460
+     },
+     "starter": [
+      "# Canteen order app",
+      "# Constants for the prices",
+      "# show_menu procedure",
+      "# add_item function",
+      "# show_bill procedure",
+      "# Main menu loop",
+      ""
+     ],
+     "hint": "Write the constants and the three small routines first. Then write the loop. In the loop, use total = add_item(total, PIZZA) for choice 1, and the same for 2 and 3.",
+     "tests": [
+      {
+       "name": "An order",
+       "kind": "normal",
+       "inputs": [
+        "1",
+        "2",
+        "4",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Added Pizza",
+         "label": "Shows Added Pizza",
+         "fail": "The program should show Added Pizza."
+        },
+        {
+         "type": "output_has",
+         "text": "Added Juice",
+         "label": "Shows Added Juice",
+         "fail": "The program should show Added Juice."
+        },
+        {
+         "type": "output_has",
+         "text": "Total 5",
+         "label": "Shows Total 5",
+         "fail": "The program should show Total 5."
+        },
+        {
+         "type": "output_has",
+         "text": "Thank you",
+         "label": "Shows Thank you",
+         "fail": "The program should show Thank you."
+        }
+       ]
+      },
+      {
+       "name": "Two cookies",
+       "kind": "normal",
+       "inputs": [
+        "3",
+        "3",
+        "4",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Added Cookie",
+         "label": "Shows Added Cookie",
+         "fail": "The program should show Added Cookie."
+        },
+        {
+         "type": "output_has",
+         "text": "Total 2",
+         "label": "Shows Total 2",
+         "fail": "The program should show Total 2."
+        }
+       ]
+      },
+      {
+       "name": "Bill with nothing",
+       "kind": "boundary",
+       "inputs": [
+        "4",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Total 0",
+         "label": "Shows Total 0",
+         "fail": "The program should show Total 0."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Added",
+         "label": "Does not show Added",
+         "fail": "The program should not show Added here."
+        }
+       ]
+      },
+      {
+       "name": "Quit at once",
+       "kind": "boundary",
+       "inputs": [
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Thank you",
+         "label": "Shows Thank you",
+         "fail": "The program should show Thank you."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Total",
+         "label": "Does not show Total",
+         "fail": "The program should not show Total here."
+        }
+       ]
+      },
+      {
+       "name": "Number not on the menu",
+       "kind": "abnormal",
+       "inputs": [
+        "9",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Choose 1 to 5",
+         "label": "Shows Choose 1 to 5",
+         "fail": "The program should show Choose 1 to 5."
+        },
+        {
+         "type": "output_has",
+         "text": "Thank you",
+         "label": "Shows Thank you",
+         "fail": "The program should show Thank you."
+        }
+       ]
+      },
+      {
+       "name": "Word not a number",
+       "kind": "abnormal",
+       "inputs": [
+        "pizza",
+        "5"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Choose 1 to 5",
+         "label": "Shows Choose 1 to 5",
+         "fail": "The program should show Choose 1 to 5."
+        },
+        {
+         "type": "output_has",
+         "text": "Thank you",
+         "label": "Shows Thank you",
+         "fail": "The program should show Thank you."
+        }
+       ]
+      }
+     ],
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "def\\s+show_menu\\(\\s*\\)",
+       "min": 1,
+       "label": "Defines show_menu",
+       "fail": "Define a procedure called show_menu."
+      },
+      {
+       "type": "code_has",
+       "pattern": "def\\s+add_item\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)",
+       "min": 1,
+       "label": "Defines add_item with two parameters",
+       "fail": "Define add_item(total, price)."
+      },
+      {
+       "type": "code_has",
+       "pattern": "def\\s+show_bill\\(\\s*\\w+\\s*\\)",
+       "min": 1,
+       "label": "Defines show_bill with a parameter",
+       "fail": "Define show_bill(total)."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\breturn\\b",
+       "min": 1,
+       "label": "Uses return",
+       "fail": "add_item must send the new total back with return."
+      }
+     ],
+     "solution": [
+      "PIZZA = 3",
+      "JUICE = 2",
+      "COOKIE = 1",
+      "",
+      "def show_menu():",
+      "    print(\"1 Pizza\")",
+      "    print(\"2 Juice\")",
+      "    print(\"3 Cookie\")",
+      "    print(\"4 Bill\")",
+      "    print(\"5 Quit\")",
+      "",
+      "def add_item(total, price):",
+      "    return total + price",
+      "",
+      "def show_bill(total):",
+      "    print(\"Total:\", total)",
+      "",
+      "total = 0",
+      "while True:",
+      "    show_menu()",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        total = add_item(total, PIZZA)",
+      "        print(\"Added Pizza\")",
+      "    elif choice == \"2\":",
+      "        total = add_item(total, JUICE)",
+      "        print(\"Added Juice\")",
+      "    elif choice == \"3\":",
+      "        total = add_item(total, COOKIE)",
+      "        print(\"Added Cookie\")",
+      "    elif choice == \"4\":",
+      "        show_bill(total)",
+      "    elif choice == \"5\":",
+      "        break",
+      "    else:",
+      "        print(\"Choose 1 to 5\")",
+      "print(\"Thank you\")"
+     ]
+    }
+   ]
+  }
+ ]
+}
