@@ -722,6 +722,231 @@ def string_diagrams_6():
     save("word-guess-plan.svg", "A flowchart for the word guess game. Start, then set secret to robot and guessed to an empty string. Build the shown word from each letter that was guessed, or an underscore. Output shown. If shown equals secret, output You got it and end. If not, input a guess, add it to guessed, and go back to build shown again", b, h=760)
 
 
+def tick(cx, cy, s=14, color="#15803d"):
+    return f'<path d="M{cx - s} {cy}L{cx - s * 0.3} {cy + s * 0.8}L{cx + s} {cy - s * 0.8}" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def cross(cx, cy, s=12, color="#b91c1c"):
+    return (f'<path d="M{cx - s} {cy - s}L{cx + s} {cy + s}M{cx + s} {cy - s}L{cx - s} {cy + s}" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"/>')
+
+
+def lines2(cx, cy, a, b, size=22, mono=False, bold=False):
+    return [text(cx, cy - 4, a, size, mono=mono, bold=bold), text(cx, cy + size, b, size, mono=mono, bold=bold)]
+
+
+def check_diagrams_1():
+    # --- Lessons 1 and 2 -----------------------------------------------------------------------------------
+    # 1 The validation gate
+    G, R = "#15803d", "#b91c1c"
+    b = [text(320, 36, "Validation sits between the user and the program", 24, bold=True)]
+    b += [box(20, 110, 150, 84, BLUE)] + lines2(95, 146, "User types", "some data", 22)
+    b += [arrow("M170 152H238"), diamond(330, 152, 184, 130), *lines2(330, 146, "Possible and", "sensible?", 20)]
+    b += [arrow("M422 152H470", color=G), text(446, 138, "Yes", 22, fill=G, bold=True)]
+    b += [box(472, 110, 150, 84, GREEN)] + lines2(547, 146, "Program uses", "the data", 21)
+    b += [arrow("M330 217V290", color=R), text(364, 262, "No", 22, fill=R, bold=True)]
+    b += [box(220, 292, 220, 84, RED)] + lines2(330, 328, "Show a message", "and ask again", 21)
+    b += [f'<path d="M220 334H95V198" fill="none" stroke="{LINE}" stroke-width="4" marker-end="url(#a)"/>']
+    b += [text(320, 420, "Bad data never reaches the program.", 23, bold=True)]
+    save("validation-gate.svg", "A flowchart. The user types some data. A decision asks if the data is possible and sensible. If yes, the program uses the data. If no, a message is shown and the user is asked again, so bad data never reaches the program", b, h=445)
+
+    # 2 Valid but not correct
+    b = [text(320, 34, "The user meant 15 but typed 12", 26, bold=True)]
+    b += [box(30, 66, 270, 330, BLUE, rx=14), text(165, 102, "Validation", 28, bold=True, fill=BLUE[1])]
+    b += lines2(165, 150, "Is 12 possible?", "Range 11 to 15", 22)
+    b += [arrow("M165 196V226"), box(75, 230, 180, 56, GREEN), text(165, 267, "Yes: accepted", 23, bold=True)]
+    b += [tick(165, 330, 16), text(165, 378, "Passes, but is wrong", 21, bold=True)]
+    b += [box(340, 66, 270, 330, PURPLE, rx=14), text(475, 102, "Verification", 28, bold=True, fill=PURPLE[1])]
+    b += lines2(475, 150, "Did you mean 12?", "Type it again: 15", 22)
+    b += [arrow("M475 196V226"), box(385, 230, 180, 56, RED), text(475, 267, "No: they differ", 23, bold=True)]
+    b += [cross(475, 330, 16), text(475, 378, "Catches the mistake", 21, bold=True)]
+    save("valid-not-correct.svg", "Two panels. The user meant 15 but typed 12. Validation asks if 12 is possible in the range 11 to 15, so the data is accepted even though it is wrong. Verification asks the user to type it again as 15, the two entries differ, and the mistake is caught", b, h=420)
+
+    # 3 Range check number line
+    b = [text(320, 36, "Range check: ages 11 to 15", 28, bold=True)]
+    x0, step = 40, 60
+    b += [f'<rect x="{x0 + 2 * step}" y="120" width="{5 * step}" height="56" rx="8" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>']
+    b += [f'<path d="M{x0 - 20} 148H600" stroke="{LINE}" stroke-width="4"/>']
+    for i, v in enumerate(range(9, 18)):
+        cx = x0 + i * step + 30
+        ok = 11 <= v <= 15
+        b += [box(cx - 26, 122, 52, 52, GREEN if ok else WHITE, rx=8, sw=3 if ok else 2), text(cx, 158, str(v), 24, bold=True, fill=INK if ok else "#64748b")]
+    b += [text(310, 108, "accepted", 22, bold=True, fill="#15803d")]
+    b += [arrow("M130 250V184", color="#b91c1c"), box(80, 252, 100, 60, RED), *lines2(130, 278, "10 is", "too low", 18)]
+    b += [arrow("M490 250V184", color="#b91c1c"), box(440, 252, 100, 60, RED), *lines2(490, 278, "16 is", "too high", 18)]
+    b += [box(60, 350, 520, 64, GREEN), text(320, 392, "11 <= age <= 15", 28, mono=True, bold=True)]
+    save("range-check-line.svg", "A number line from 9 to 17. The ages 11 to 15 are shaded green as accepted. 10 is rejected as too low and 16 is rejected as too high. The Python test is 11 <= age <= 15", b, h=440)
+
+    # 4 Length check
+    b = [text(320, 36, "Length check: at least 8 characters", 26, bold=True)]
+    b += [text(20, 98, "robot", 20, anchor="start", mono=True, bold=True)] + cells(130, 62, "robot", 48, 56, None, 26)
+    b += [f'<rect x="{130 + 5 * 48}" y="62" width="{3 * 48}" height="56" rx="6" fill="none" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="8 6"/>']
+    b += [box(530, 62, 90, 56, RED), text(575, 98, "5: no", 22, bold=True)]
+    b += [text(20, 218, "rocket42", 20, anchor="start", mono=True, bold=True)] + cells(130, 182, "rocket42", 48, 56, {}, 26)
+    b += [box(530, 182, 90, 56, GREEN), text(575, 218, "8: yes", 22, bold=True)]
+    b += [box(60, 290, 520, 64, GREEN), text(320, 332, "len(password) >= 8", 28, mono=True, bold=True)]
+    b += [text(320, 396, "Count the characters, then compare.", 23, bold=True)]
+    save("length-check.svg", "The password robot has 5 characters so it is rejected when 8 are needed. The password rocket42 has 8 characters so it is accepted. The Python test is len(password) >= 8", b, h=420)
+
+    # 5 Type check
+    b = [text(320, 36, "Type check: is it a whole number?", 27, bold=True)]
+    for i, (v, ok, why) in enumerate([("14", True, "digits only"), ("fourteen", False, "letters"), ("1.5", False, "has a dot"), ("-3", False, "has a minus")]):
+        y = 66 + i * 72
+        b += [box(40, y, 170, 56, WHITE), text(125, y + 37, v, 26, mono=True, bold=True)]
+        b += [arrow(f"M214 {y + 28}H290"), box(294, y, 180, 56, GREEN if ok else RED), text(384, y + 37, "Accept" if ok else "Reject", 24, bold=True)]
+        b += [text(490, y + 36, why, 21, anchor="start")]
+    b += [box(40, 366, 560, 70, BLUE), *lines2(320, 400, "Every character must be", 'between "0" and "9"', 23, bold=True)]
+    save("type-check.svg", "Four typed values tested for being a whole number. 14 has digits only so it is accepted. fourteen has letters, 1.5 has a dot and -3 has a minus sign, so they are rejected. The rule is that every character must be between 0 and 9", b, h=460)
+
+
+def check_diagrams_2():
+    # --- Lesson 3 ------------------------------------------------------------------------------------------
+    G, R = "#15803d", "#b91c1c"
+    # 6 Presence check
+    b = [text(320, 36, "Presence check: is anything there?", 27, bold=True)]
+    b += [text(30, 112, "Name", 24, anchor="start", bold=True), box(110, 80, 300, 56, WHITE, rx=6), text(120, 117, '""', 26, anchor="start", mono=True, fill="#64748b")]
+    b += [arrow("M414 108H460"), box(464, 80, 150, 56, RED), text(539, 117, "Reject", 24, bold=True)]
+    b += [text(30, 212, "Name", 24, anchor="start", bold=True), box(110, 180, 300, 56, WHITE, rx=6), text(120, 217, '"Zoe"', 26, anchor="start", mono=True, bold=True)]
+    b += [arrow("M414 208H460"), box(464, 180, 150, 56, GREEN), text(539, 217, "Accept", 24, bold=True)]
+    b += [box(60, 280, 520, 64, GREEN), text(320, 322, 'name != ""', 28, mono=True, bold=True)]
+    b += [text(320, 386, "An empty string has a length of 0.", 23, bold=True)]
+    save("presence-check.svg", "Two Name fields. The empty field is rejected by the presence check. The field containing Zoe is accepted. The Python test is name != empty string, because an empty string has a length of 0", b, h=410)
+
+    # 7 Format check
+    b = [text(320, 36, "Format check: a pattern", 28, bold=True)]
+    b += [text(320, 78, "Pattern: 2 letters, a dash, 3 digits", 23, bold=True)]
+    pat = [("L", BLUE), ("L", BLUE), ("-", AMBER), ("D", GREEN), ("D", GREEN), ("D", GREEN)]
+    for i, (t, c) in enumerate(pat):
+        b += [box(110 + i * 70, 98, 64, 56, c, rx=8), text(142 + i * 70, 136, t, 28, bold=True)]
+    for row, (code, ok) in enumerate([("RB-204", True), ("R4-20B", False)]):
+        y = 206 + row * 96
+        b += [text(30, y + 38, code, 22, anchor="start", mono=True, bold=True)] if False else []
+        b += cells(110, y, code, 70, 64, {i: GREEN for i in range(6)}, 30) if ok else cells(110, y, code, 70, 64, {1: RED, 5: RED}, 30)
+        if ok:
+            b += [tick(560, y + 32, 18)]
+        else:
+            b += [cross(560, y + 32, 16)]
+    b += [text(320, 440, "RB-204 matches.   R4-20B breaks the pattern.", 23, bold=True)]
+    b += [text(320, 184, "L = letter     D = digit", 20, fill=LINE)]
+    save("format-check.svg", "The pattern is two letters, a dash, then three digits. The code RB-204 matches the pattern. The code R4-20B does not, because the second character is a digit and the last character is a letter", b, h=465)
+
+    # 8 Working out a check digit
+    b = [text(320, 34, "Working out a check digit", 28, bold=True)]
+    digs, wts = [4, 7, 2, 9, 1, 6], [1, 3, 1, 3, 1, 3]
+    b += [text(24, 96, "digit", 20, anchor="start", bold=True), text(24, 162, "weight", 20, anchor="start", bold=True), text(24, 230, "product", 20, anchor="start", bold=True)]
+    for i, (d, w) in enumerate(zip(digs, wts)):
+        x = 130 + i * 78
+        b += [box(x, 66, 68, 44, WHITE, rx=6), text(x + 34, 98, str(d), 26, bold=True), box(x, 134, 68, 44, AMBER, rx=6), text(x + 34, 166, f"x{w}", 24, bold=True), arrow(f"M{x + 34} 112V132"), box(x, 202, 68, 44, BLUE, rx=6), text(x + 34, 234, str(d * w), 26, bold=True), arrow(f"M{x + 34} 180V200")]
+    b += [box(60, 268, 520, 56, GREEN), text(320, 305, "4 + 21 + 2 + 27 + 1 + 18 = 73", 25, mono=True, bold=True)]
+    b += [box(60, 338, 520, 56, GREEN), text(320, 375, "73 MOD 10 = 3,  10 - 3 = 7", 25, mono=True, bold=True)]
+    b += [box(160, 410, 320, 64, PURPLE), text(320, 452, "Code: 472916 + 7", 27, mono=True, bold=True)]
+    save("check-digit-calc.svg", "The digits 4 7 2 9 1 6 are multiplied by the weights 1 3 1 3 1 3, giving 4 21 2 27 1 and 18. They add up to 73. 73 MOD 10 is 3, and 10 minus 3 is 7. The check digit is 7, so the full code is 4729167", b, h=495)
+
+    # 9 Checking a typed code
+    b = [text(320, 34, "Checking a typed code", 28, bold=True)]
+    b += [text(320, 76, "The user types 4729163", 24, bold=True)]
+    b += cells(110, 92, "4729163", 60, 56, {6: AMBER}, 28)
+    b += [arrow("M200 152V196"), text(200, 224, "first 6 digits", 21)]
+    b += [box(100, 232, 200, 56, BLUE), text(200, 268, "work out 7", 25, bold=True)]
+    b += [arrow("M470 152V232", color=LINE), text(470, 258, "last digit: 3", 21, fill=LINE, bold=True)]
+    b += [arrow("M300 260H410"), diamond(470, 300, 130, 100)] if False else []
+    b += [box(360, 232, 220, 56, AMBER), text(470, 268, "typed digit: 3", 24, bold=True)]
+    b += [arrow("M200 292V330"), arrow("M470 292V330")]
+    b += [box(110, 334, 420, 64, RED), *lines2(320, 362, "7 is not 3", "so reject the code", 23, bold=True)]
+    b += [text(320, 440, "One wrong digit changes the answer, so the mistake is spotted.", 20)]
+    save("check-digit-check.svg", "The user types 4729163. The program works out the check digit from the first six digits, which is 7. The typed last digit is 3. They are different, so the code is rejected", b, h=460)
+
+    # --- Lesson 4 ------------------------------------------------------------------------------------------
+    # 10 Double entry
+    b = [text(320, 34, "Double entry", 28, bold=True)]
+    b += [box(30, 70, 190, 70, BLUE)] + lines2(125, 98, "Type the", "password", 22)
+    b += [arrow("M222 105H250"), box(252, 70, 190, 70, BLUE)] + lines2(347, 98, "Type it", "again", 22)
+    b += [arrow("M347 142V184"), diamond(347, 232, 230, 96), *lines2(347, 226, "Are the two", "the same?", 20)]
+    b += [arrow("M347 282V330", color=G), text(380, 312, "Yes", 22, fill=G, bold=True), box(247, 332, 200, 56, GREEN), text(347, 368, "Accept", 24, bold=True)]
+    b += [arrow("M462 232H516", color=R), text(490, 218, "No", 22, fill=R, bold=True), box(518, 204, 112, 56, RED), *lines2(574, 228, "Reject,", "start again", 17)]
+    b += [f'<path d="M565 242V105H442" fill="none" stroke="{R}" stroke-width="4" stroke-dasharray="8 6"/>'] if False else []
+    save("double-entry.svg", "A flowchart. The user types the password, then types it again. A decision asks if the two are the same. If yes, accept. If no, reject and start again", b, h=420)
+
+    # 11 Visual check
+    b = [text(320, 34, "Visual check", 28, bold=True)]
+    b += [box(60, 64, 520, 180, "#0b1220" and ("#0f172a", "#475569"), rx=12)]
+    for i, t in enumerate(["You typed:", "Name: Zoe", "Age: 12", "Is this right? (y/n)"]):
+        b += [text(90, 108 + i * 38, t, 24, anchor="start", mono=True, fill="#e2e8f0")]
+    b += [arrow("M200 248V300", color=G), text(230, 282, "y", 24, fill=G, bold=True, mono=True), box(100, 302, 200, 56, GREEN), text(200, 338, "Accept", 24, bold=True)]
+    b += [arrow("M440 248V300", color=R), text(470, 282, "n", 24, fill=R, bold=True, mono=True), box(340, 302, 200, 56, RED), text(440, 338, "Type again", 24, bold=True)]
+    b += [text(320, 408, "The person checks. The program cannot know what they meant.", 20, bold=True)]
+    save("visual-check.svg", "A screen shows what the user typed: Name Zoe and Age 12, and asks if this is right. If the user answers y the data is accepted. If they answer n they type it again. The person does the checking, because the program cannot know what they meant", b, h=430)
+
+
+def check_diagrams_3():
+    # --- Lessons 5, 6 and 7 --------------------------------------------------------------------------------
+    G, R = "#15803d", "#b91c1c"
+    # 12 The four kinds of test data on a number line (accepted range 11 to 15)
+    b = [text(320, 34, "Test data for ages 11 to 15", 28, bold=True)]
+    x0, step = 40, 58
+    for i, v in enumerate(range(9, 18)):
+        cx = x0 + i * step + 29
+        ok = 11 <= v <= 15
+        b += [box(cx - 25, 100, 50, 50, GREEN if ok else RED, rx=8, sw=3), text(cx, 134, str(v), 23, bold=True)]
+    def tag(v, y, label, col, h=46):
+        cx = x0 + (v - 9) * step + 29
+        return [arrow(f"M{cx} {y}V154", color=LINE), box(cx - 34, y, 68, h, col, rx=8), text(cx, y + 31, label, 21, bold=True)]
+    b += tag(13, 188, "13", BLUE)
+    b += [text(40, 90, "rejected", 20, anchor="start", bold=True, fill=R), text(40 + 2 * step + 29 + 25, 90, "accepted", 20, anchor="start", bold=True, fill=G)]
+    b += [box(20, 262, 140, 44, BLUE), text(90, 292, "Normal", 22, bold=True), text(176, 292, "13: inside the range", 20, anchor="start")]
+    b += [box(20, 316, 140, 44, AMBER), text(90, 346, "Extreme", 22, bold=True), text(176, 346, "11 and 15: smallest, largest", 20, anchor="start")]
+    b += [box(20, 370, 140, 44, PURPLE), text(90, 400, "Boundary", 22, bold=True), text(176, 400, "10, 11, 15, 16: the edges", 20, anchor="start")]
+    b += [box(20, 424, 140, 44, RED), text(90, 454, "Abnormal", 22, bold=True), text(176, 454, '3, 40 or "abc": reject', 20, anchor="start")]
+    save("test-data-kinds.svg", "A number line from 9 to 17 with 11 to 15 shaded green as accepted and the rest red as rejected. Normal data is 13, inside the range. Extreme data is 11 and 15. Boundary data is 10, 11, 15 and 16, the values on the edges. Abnormal data is 3, 40 or abc, which should be rejected", b, h=490)
+
+    # 13 A test plan table
+    b = [text(320, 34, "A test plan: choose data, then expected result", 24, bold=True)]
+    heads = [("Kind", 40, 130), ("Input", 170, 110), ("Expected", 280, 160), ("Actual", 440, 160)]
+    for h, x, w in heads:
+        b += [box(x, 60, w, 44, GREY, rx=4), text(x + w / 2, 90, h, 22, bold=True)]
+    rows = [("Normal", BLUE, "13", "Accepted"), ("Extreme", AMBER, "15", "Accepted"), ("Boundary", PURPLE, "16", "Rejected"), ("Abnormal", RED, "abc", "Rejected")]
+    for r, (k, c, i_, e) in enumerate(rows):
+        y = 108 + r * 56
+        b += [box(40, y, 130, 48, c, rx=4), text(105, y + 32, k, 21, bold=True), box(170, y, 110, 48, WHITE, rx=4), text(225, y + 32, i_, 23, mono=True, bold=True), box(280, y, 160, 48, WHITE, rx=4), text(360, y + 32, e, 22), box(440, y, 160, 48, WHITE, rx=4)]
+        b += [text(520, y + 32, "run it, then fill in", 16, fill="#64748b")] if False else []
+    b += [box(40, 350, 560, 64, GREEN), *lines2(320, 376, "Write the expected result BEFORE", "you run the program.", 22, bold=True)]
+    save("test-plan-table.svg", "A test plan table with four rows. Normal 13 should be accepted. Extreme 15 should be accepted. Boundary 16 should be rejected. Abnormal abc should be rejected. The Actual column is left empty until the program is run. The expected result is written before running", b, h=440)
+
+    # 14 Crash vs try/except
+    b = [text(320, 34, 'int("abc") is a problem', 28, mono=True, bold=True)]
+    b += [box(20, 66, 290, 330, RED, rx=14), text(165, 102, "No try", 28, bold=True, fill=R)]
+    b += [box(50, 128, 230, 56, WHITE), text(165, 165, "age = int(text)", 22, mono=True)]
+    b += [arrow("M165 186V230", color=R), box(50, 232, 230, 70, RED), *lines2(165, 258, "ValueError", "program stops", 22, bold=True)]
+    b += [cross(165, 350, 18)]
+    b += [box(330, 66, 290, 330, GREEN, rx=14), text(475, 102, "With try", 28, bold=True, fill=G)]
+    b += [box(360, 128, 230, 56, WHITE), text(475, 165, "try: int(text)", 22, mono=True)]
+    b += [arrow("M475 186V230", color=G), box(360, 232, 230, 70, AMBER), *lines2(475, 258, "except runs:", "message shown", 21, bold=True)]
+    b += [arrow("M475 304V330", color=G), text(475, 372, "Program carries on", 23, bold=True)]
+    save("try-except.svg", "Two panels. Without try, int of abc raises a ValueError and the program stops. With try, the error is caught, the except part runs and shows a message, and the program carries on", b, h=420)
+
+    # 15 Retry loop with try
+    X = 250
+    b = [term(X, 34, 150, 46), text(X, 43, "START", 22, bold=True), arrow(f"M{X} 58V84")]
+    b += [box(X - 120, 86, 240, 50, BLUE), text(X, 118, "while True:", 22, mono=True), arrow(f"M{X} 138V170")]
+    b += [box(X - 140, 172, 280, 56, AMBER), text(X, 208, "try: age = int(...)", 22, mono=True), arrow(f"M{X} 230V268", color=G), text(X + 60, 256, "works", 21, fill=G, bold=True)]
+    b += [box(X - 140, 270, 280, 56, GREEN), text(X, 306, "break (leave loop)", 22, mono=True), arrow(f"M{X} 328V362", color=G)]
+    b += [term(X, 388, 150, 46), text(X, 397, "NEXT", 22, bold=True)]
+    b += [arrow(f"M{X + 142} 200H446", color=R), text(520, 160, "ValueError", 20, fill=R, bold=True)]
+    b += [box(448, 172, 144, 56, RED), *lines2(520, 196, "except: show", "a message", 18)]
+    b += [f'<path d="M592 200H616V111H{X + 122}" fill="none" stroke="{LINE}" stroke-width="4" marker-end="url(#a)"/>']
+    save("retry-loop.svg", "A flowchart. A while True loop tries to turn the typed text into a whole number. If it works, break leaves the loop and the program carries on. If a ValueError happens, the except part shows a message and the loop goes round again", b, h=420)
+
+    # 16 Sign-up form plan
+    b = [text(320, 34, "Sign-up form: five steps", 28, bold=True)]
+    steps = [("1  Username", "presence + length", BLUE), ("2  Age", "type + range", GREEN), ("3  Password", "length check", AMBER), ("4  Password again", "double entry", PURPLE), ("5  Show details", "visual check", RED)]
+    for i, (a, c, col) in enumerate(steps):
+        y = 62 + i * 80
+        b += [box(60, y, 250, 52, col), text(185, y + 35, a, 24, bold=True), arrow(f"M312 {y + 26}H340"), box(342, y, 250, 52, WHITE), text(467, y + 35, c, 23)]
+        if i < 4:
+            b += [arrow(f"M185 {y + 54}V{y + 78}")]
+    b += [text(320, 478, "A wrong answer repeats the step.", 22, bold=True)]
+    save("signup-plan.svg", "A plan for the sign-up form with five steps, each with its check. Step 1 username has a presence check and a length check. Step 2 age has a type check and a range check. Step 3 password has a length check. Step 4 password again has double entry. Step 5 show the details has a visual check. A wrong answer repeats the step", b, h=500)
+
+
 if __name__ == "__main__":
     diagrams()
     more_diagrams()
@@ -732,4 +957,7 @@ if __name__ == "__main__":
     string_diagrams_4()
     string_diagrams_5()
     string_diagrams_6()
+    check_diagrams_1()
+    check_diagrams_2()
+    check_diagrams_3()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

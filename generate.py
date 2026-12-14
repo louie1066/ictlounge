@@ -3696,7 +3696,7 @@ def pc_tests_table(tests):
     rows = ""
     has_kind = any(t.get("kind") for t in tests)
     for k, test in enumerate(tests):
-        parts = [", then ".join(f"<code>{esc(str(a))}</code>" for a in test.get("inputs", []))] if test.get("inputs") else []
+        parts = [", then ".join((f"<code>{esc(str(a))}</code>" if str(a) != "" else "<em>nothing, just Enter</em>") for a in test.get("inputs", []))] if test.get("inputs") else []
         parts += [f"<code>{esc(c['fn'] + '(' + ', '.join(pc_py(a) for a in c['args']) + ')')}</code>" for c in test["checks"] if c["type"] == "call"]
         data = "<br>".join(parts) or "No input"
         expected = "<br>".join(esc(c["label"]) for c in test["checks"])

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 445" width="640" height="445" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart. The user types some data. A decision asks if the data is possible and sensible. If yes, the program uses the data. If no, a message is shown and the user is asked again, so bad data never reaches the program</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="445" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Validation sits between the user and the program</text>
+  <rect x="20" y="110" width="150" height="84" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="95" y="142" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">User types</text>
+  <text x="95" y="168" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">some data</text>
+  <path d="M170 152H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="330,87.0 422.0,152 330,217.0 238.0,152" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="330" y="142" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Possible and</text>
+  <text x="330" y="166" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">sensible?</text>
+  <path d="M422 152H470" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="446" y="138" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="472" y="110" width="150" height="84" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="547" y="142" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Program uses</text>
+  <text x="547" y="167" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the data</text>
+  <path d="M330 217V290" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="364" y="262" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No</text>
+  <rect x="220" y="292" width="220" height="84" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="330" y="324" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Show a message</text>
+  <text x="330" y="349" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and ask again</text>
+  <path d="M220 334H95V198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="420" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bad data never reaches the program.</text>
+</svg>

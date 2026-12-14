@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for the sign-up form with five steps, each with its check. Step 1 username has a presence check and a length check. Step 2 age has a type check and a range check. Step 3 password has a length check. Step 4 password again has double entry. Step 5 show the details has a visual check. A wrong answer repeats the step</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="500" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sign-up form: five steps</text>
+  <rect x="60" y="62" width="250" height="52" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="185" y="97" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1  Username</text>
+  <path d="M312 88H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="342" y="62" width="250" height="52" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="467" y="97" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">presence + length</text>
+  <path d="M185 116V140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="142" width="250" height="52" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="185" y="177" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2  Age</text>
+  <path d="M312 168H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="342" y="142" width="250" height="52" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="467" y="177" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">type + range</text>
+  <path d="M185 196V220" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="222" width="250" height="52" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="185" y="257" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3  Password</text>
+  <path d="M312 248H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="342" y="222" width="250" height="52" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="467" y="257" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">length check</text>
+  <path d="M185 276V300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="302" width="250" height="52" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="185" y="337" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4  Password again</text>
+  <path d="M312 328H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="342" y="302" width="250" height="52" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="467" y="337" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">double entry</text>
+  <path d="M185 356V380" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="382" width="250" height="52" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="185" y="417" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5  Show details</text>
+  <path d="M312 408H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="342" y="382" width="250" height="52" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="467" y="417" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">visual check</text>
+  <text x="320" y="478" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A wrong answer repeats the step.</text>
+</svg>
