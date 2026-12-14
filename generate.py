@@ -973,8 +973,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
         if image:
             head += f'\n  <meta name="twitter:image" content="{esc(image)}">'
         head += "\n  "
-    nav = [nav_chip(f"{root}index.html", "Home", nav_active == "home")]
-    nav += [courses_nav_group(root, nav_active)]
+    # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
+    nav = [courses_nav_group(root, nav_active)]
     nav += [nav_chip(f"{root}python-course/index.html", "Python Course", nav_active == "python-course")] if PYCOURSE else []
     nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
