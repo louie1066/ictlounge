@@ -15,7 +15,7 @@
   var me = document.currentScript;
   var PDFJS = new URL("vendor/pdfjs-6.5.438/", me ? me.src : location.href).href;
   var MAX_PAPERS = 10;
-  var NEED = { loose: 2, normal: 3, strict: 5 };   // score a question needs to count as a match
+  var NEED = { loose: 2, normal: 3, strict: 4 };   // score a question needs to count as a match (see "5. Matching")
 
   var root = document.querySelector("[data-ppf]");
   if (!root) { return; }
@@ -93,9 +93,21 @@
     if (w.length > 4 && /ies$/.test(w)) { return w.slice(0, -3) + "y"; }
     if (w.length > 4 && /sses$/.test(w)) { return w.slice(0, -2); }
     if (w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) { return w.slice(0, -1); }
-    if (w.length > 6 && /ing$/.test(w)) { return w.slice(0, -3); }   // backing -> back, printing -> print
+    if (w.length > 7 && /ing$/.test(w)) { return w.slice(0, -3); }   // printing -> print (backing stays, so it is not "back")
     return w;
   }
+  // Ordinary words that turn up in questions about every topic. Taken from the syllabus they are allowed as key words, but they can only
+  // add to a match that already has a stronger key word. (They count fully if the syllabus extract uses them 3 or more times,
+  // or if the teacher types them in.)
+  var WEAK = Object.create(null);
+  ("data information computer computers system systems file files user users program programs software hardware network networks internet web " +
+    "website websites online device devices memory media medium card cards drive drives company companies business businesses customer " +
+    "customers shop shops store stores stored bank money cost costs price prices product products service services person people staff worker " +
+    "workers manager employee employees office home house family friend doctor hospital school email message messages picture pictures image " +
+    "images photo photos video videos music sound text document documents page pages item items object objects process processes method methods " +
+    "size sizes speed speeds amount quantity back function functions").split(" ").forEach(function (w) { WEAK[stem(w)] = true; });
+  var ACRO_SKIP = { ICT: 1, IGCSE: 1, UCLES: 1, UK: 1, USA: 1, NB: 1, OK: 1 };   // capital-letter words that are not topic words
+
   function isBreak(w) {
     return STOP[w] || SYLLABUS[w] || /^\d+$/.test(w) || w.length < 2;
   }
@@ -126,7 +138,7 @@
       piece.split(/\s+/).forEach(function (raw) {
         var w = raw.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9+#]+$/g, "");
         if (!w) { return; }
-        if (/^[A-Z][A-Z0-9]{1,5}s?$/.test(w) && w !== "IGCSE" && w !== "UCLES") {   // RAM, CPUs: keep in capitals
+        if (/^[A-Z][A-Z0-9]{1,5}s?$/.test(w) && !ACRO_SKIP[w.replace(/s$/, "")]) {   // RAM, CPUs: keep in capitals
           flush();
           add(w.replace(/s$/, ""));
           return;
@@ -146,7 +158,8 @@
       var key = stems.join(" ");
       if (!stems.length || seen[key]) { return; }
       seen[key] = true;
-      list.push({ text: raw, stems: stems, acronym: /^[A-Z0-9]{2,6}$/.test(raw) });
+      // tf: how many times the syllabus extract uses this word. null = no syllabus added; 0 = typed in by the teacher.
+      list.push({ text: raw, stems: stems, acronym: /^[A-Z0-9]{2,6}$/.test(raw), tf: sylTf && stems.length === 1 ? (sylTf[stems[0]] || 0) : null });
     });
     return list;
   }
@@ -287,13 +300,16 @@
   }
 
   /* ---------- 5. Matching ---------- */
-  // For each key word: in how many questions (of all papers) it appears. A word found in many questions ("data", "computer")
-  // says little about the topic, so it counts for less, or not at all. A whole syllabus phrase ("serial access") counts 3,
-  // so it is a match on its own; a single word needs to be rare, or to come with another key word.
-  function wordWeight(df, n) {
-    var f = n ? df / n : 1;
-    return df <= 2 || f <= 0.05 ? 3 : f <= 0.15 ? 2 : f <= 0.3 ? 1 : 0;
-  }
+  // A question is a match only if it holds real evidence of the topic. Each key word that appears in the question gives a "hit":
+  //   phrase hit    4   a whole syllabus phrase ("serial access", "magnetic tape") - enough on its own
+  //   acronym hit   4   RAM, SSD, HDD - enough on its own
+  //   word hit      3   a specific single word ("router", "phishing") - enough on its own
+  //   word hit      2   a single word the syllabus also uses inside longer phrases ("magnetic" in "magnetic tape"): too ambiguous alone
+  //   apart hit     2   all the words of a phrase, but not next to each other
+  //   phrase hit    3   a phrase made only of ordinary words ("memory card"): enough on its own, but not next to other words
+  //   weak hit      1   an ordinary word (data, computer, company, media) - never starts a match, and all together adds at most 1.5
+  // Overlapping hits count once: "magnetic tape" is one piece of evidence, not "magnetic" and "tape" and "magnetic tape".
+  // Needed to match: loose 2, balanced 3, closer matches 4. A single word found in more than 15% of all the questions is treated as weak.
   function hasRun(arr, run) {
     outer: for (var i = 0; i + run.length <= arr.length; i++) {
       for (var j = 0; j < run.length; j++) { if (arr[i + j] !== run[j]) { continue outer; } }
@@ -320,28 +336,49 @@
       });
     });
     var n = all.length;
-    var weight = terms.map(function (term) {
+    // For each key word: its kind, and the weight of an exact hit (base) and of an apart hit
+    var info = terms.map(function (term) {
       var df = 0;
       all.forEach(function (seg) { if (hit(term, seg)) { df++; } });
-      if (term.stems.length > 1) { return df / Math.max(n, 1) <= 0.5 ? 3 : 1; }
-      if (term.stems[0].length < 4 && !term.acronym) { return 0; }
-      return wordWeight(df, n);
+      var f = n ? df / n : 1;
+      var out = { base: 0, apart: 0, weak: false };
+      if (f > 0.6) { return out; }   // in most questions: tells nothing
+      if (term.stems.length > 1) {
+        var allWeak = term.stems.every(function (st) { return WEAK[st]; });   // "memory card": a real phrase, but made of everyday words
+        if (f > 0.3) { out.base = 1; out.weak = true; } else if (allWeak) { out.base = 3; } else { out.base = 4; out.apart = 2; }
+        return out;
+      }
+      var st = term.stems[0];
+      if (st.length < 4 && !term.acronym) { return out; }
+      if (term.acronym) { if (f > 0.3) { out.base = 1; out.weak = true; } else { out.base = 4; } return out; }
+      var typed = term.tf === null || term.tf === 0;   // typed in by the teacher, or no syllabus added: the teacher chose it
+      if ((WEAK[st] && !typed && term.tf < 3) || f > 0.15) { out.base = 1; out.weak = true; return out; }
+      var inPhrase = terms.some(function (t) { return t.stems.length > 1 && t.stems.indexOf(st) >= 0; });
+      out.base = inPhrase ? 2 : 3;
+      return out;
     });
     return papers.slice().sort(byYear).map(function (paper) {
       var rows = [];
       paper.segs.forEach(function (seg) {
-        var score = 0, found = [];
+        var hits = [];
         terms.forEach(function (term, k) {
-          if (!weight[k]) { return; }
           var h = hit(term, seg);
-          if (!h) { return; }
-          var w = h === 2 ? weight[k] : weight[k] / 2;
-          score += w;
-          found.push({ text: term.text, w: w });
+          if (!h || !info[k].base) { return; }
+          var w = h === 2 ? info[k].base : info[k].apart;
+          if (w) { hits.push({ text: term.text, stems: term.stems, w: w, weak: info[k].weak }); }
         });
+        // Overlaps count once: drop a hit whose words are all inside another, longer hit
+        hits = hits.filter(function (a) {
+          return !hits.some(function (b) {
+            return b !== a && b.stems.length > a.stems.length && a.stems.every(function (st) { return b.stems.indexOf(st) >= 0; });
+          });
+        });
+        var strong = 0, weak = 0;
+        hits.forEach(function (x) { if (x.weak) { weak += x.w; } else { strong += x.w; } });
+        var score = strong ? strong + Math.min(weak, 1.5) : 0;   // no match without at least one real key word
         if (score >= need) {
-          found.sort(function (a, b) { return b.w - a.w; });
-          rows.push({ seg: seg, score: score, words: found.slice(0, 5).map(function (f) { return f.text; }) });
+          hits.sort(function (x, y) { return (x.weak ? 1 : 0) - (y.weak ? 1 : 0) || y.w - x.w; });
+          rows.push({ seg: seg, score: score, words: hits.slice(0, 5).map(function (x) { return x.text; }) });
         }
       });
       return { paper: paper, rows: rows };
@@ -362,6 +399,7 @@
     vNote: $("[data-viewer-note]")
   };
   var view = { paper: null, doc: null, page: 1, total: 0, token: 0, opener: null };
+  var sylTf = null;     // how many times each word (stem) is used in the syllabus extract; null when no syllabus was added
   var papers = [];     // { id, name, file, url, pages, segs, info, state: "reading" | "ready" | "error", note }
   var queue = Promise.resolve();
   var nextId = 1;
@@ -414,6 +452,8 @@
           return p.lines.filter(function (l) { return !NOT_TOPIC.test(l.text); }).map(function (l) { return l.text; }).join("\n");
         }).join("\n");
         var found = keyTerms(text);
+        sylTf = Object.create(null);
+        tokens(text).map(stem).forEach(function (st) { sylTf[st] = (sylTf[st] || 0) + 1; });
         if (!found.length) {
           el.sylName.textContent = file.name + ": no text found. It may be a scanned picture. Type the key words in step 2 instead.";
           return;
@@ -646,6 +686,7 @@
   function clearAll() {
     closeViewer();
     papers = [];
+    sylTf = null;
     lastResults = null;
     el.terms.value = "";
     el.sylName.textContent = "";
