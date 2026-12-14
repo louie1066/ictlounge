@@ -5271,6 +5271,46 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .cc-recent-fill { position: absolute; inset: 0; }
 .cc-recent-hex { font-family: Consolas, monospace; font-size: 0.9rem; }
 
+/* Colour Converter: "Accessible shades for light and dark mode" (js/colour-converter.js, section 6b). The sample boxes get their colours
+   from the script (inline), so they look the same in the site's light and dark themes. Boxes that are sometimes hidden have a [hidden] rule,
+   because display: grid would otherwise override the hidden attribute. */
+.cc-shade-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 12px; margin: 0 0 12px; }
+.cc-shade-field { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.cc-shade-field label { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.cc-shade-bgrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cc-shade-bgrow .cc-input { flex: 1 1 auto; width: auto; min-width: 0; font-family: Consolas, monospace; }
+.cc-shade-dot { flex: 0 0 44px; width: 44px; height: 44px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 10px; }
+.cc-shade-verdict { margin: 0 0 12px; font-weight: 700; }
+.cc-shade-verdict:focus { outline: none; }
+.cc-shade-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 10px; margin: 0 0 12px; }
+.cc-shade-card, .cc-shade-both { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.cc-shade-both { margin: 0 0 12px; border: 2px solid var(--cc-ok); }
+.cc-shade-both[hidden], .cc-shade-fix[hidden], .cc-shade-none[hidden] { display: none; }
+.cc-shade-fix { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.cc-shade-title { margin: 0; font-size: 1.05rem; color: var(--title); }
+.cc-shade-sample { box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.cc-shade-sample.is-large { font-size: 1.5rem; }
+.cc-shade-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cc-shade-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; min-width: 0; }
+.cc-shade-line .cc-code { flex: 0 0 auto; }
+.cc-shade-sub { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.cc-shade-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-shade-none { margin: 0; color: var(--text-muted); }
+.cc-shade-heading { margin: 16px 0 6px; font-size: 1.05rem; color: var(--title); }
+/* The longer selector beats the lesson list rules (square bullets, and display: flow-root from 1024px up), as for .pp-grid. */
+.lesson .lesson-card ul.cc-shade-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.lesson .lesson-card ul.cc-shade-list > li { margin: 0; padding: 0; }
+.cc-shade-btn { display: grid; align-content: start; gap: 4px; box-sizing: border-box; width: 100%; min-height: 44px; padding: 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; }
+.cc-shade-btn:hover { background: var(--current-row); }
+.cc-shade-btn:focus-visible, .cc-shade-field .cc-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cc-shade-btn.is-both { padding: 4px; border: 3px solid var(--cc-ok); }
+.cc-shade-chip { display: block; height: 32px; border: 1px solid var(--border); border-radius: 6px; }
+.cc-shade-hex { font-family: Consolas, monospace; font-size: 0.8rem; }
+.cc-shade-flags { display: grid; font-size: 0.8rem; font-weight: 700; }
+.cc-flag.is-pass { color: var(--cc-ok); }
+.cc-flag.is-fail { color: var(--cc-bad); }
+.cc-shade-css { margin: 0 0 8px; padding: 12px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9rem; line-height: 1.5; color: var(--text); background: var(--table-head); border-radius: 10px; white-space: pre; }
+
 /* Name Picker (Tools menu, Teacher tools). Uses the form classes shared with the other tools. */
 .np { display: grid; gap: 16px; }
 .np[hidden] { display: none; }

@@ -149,6 +149,85 @@
 <p class="cc-note" data-contrast-note hidden>The opacity is not counted in this check.</p>
 </section>
 
+<section class="cc-section cc-shades" aria-labelledby="cc-shades-title">
+<h2 id="cc-shades-title">Accessible shades for light and dark mode</h2>
+<p class="cc-note">Many websites have a light mode and a dark mode, and the text colour must be easy to read in both. This checks the chosen colour on a light and a dark background. If it fails AA, it finds the closest shade of the same colour that passes.</p>
+
+<div class="cc-shade-settings">
+<div class="cc-shade-field">
+<label for="cc-shade-light">Light mode background</label>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="light" aria-hidden="true"></span><input type="text" id="cc-shade-light" class="cc-input" data-shade-bg="light" value="#FFFFFF" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-light-msg"></div>
+<p class="cc-msg" id="cc-shade-light-msg" data-shade-msg="light" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-shade-field">
+<label for="cc-shade-dark">Dark mode background</label>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="dark" aria-hidden="true"></span><input type="text" id="cc-shade-dark" class="cc-input" data-shade-bg="dark" value="#121212" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-dark-msg"></div>
+<p class="cc-msg" id="cc-shade-dark-msg" data-shade-msg="dark" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-shade-field">
+<label for="cc-shade-level">The colour is used for</label>
+<select id="cc-shade-level" class="cc-input" data-shade-level aria-describedby="cc-shade-level-help">
+<option value="text">Normal text (needs 4.5 to 1)</option>
+<option value="large">Large text, icons and buttons (needs 3 to 1)</option>
+</select>
+<p class="cc-help" id="cc-shade-level-help">Large text is 24 pixels or bigger, or about 19 pixels or bigger in bold.</p>
+</div>
+</div>
+<p class="cc-note" data-shade-note hidden>The opacity is not counted in these checks.</p>
+
+<p class="cc-shade-verdict" data-shade-verdict tabindex="-1"></p>
+
+<div class="cc-shade-both" data-shade-both hidden>
+<h3 class="cc-shade-title">One shade for both modes</h3>
+<div class="cc-shade-pair">
+<div class="cc-shade-sample" data-shade-both-sample="light"><span>Light mode</span></div>
+<div class="cc-shade-sample" data-shade-both-sample="dark"><span>Dark mode</span></div>
+</div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-both-hex></code><span data-shade-both-ratios></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="both">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="both">Copy</button></div>
+<p class="cc-copied" data-shade-copied="both" role="status" aria-live="polite"></p>
+</div>
+
+<div class="cc-shade-modes">
+<div class="cc-shade-card">
+<h3 class="cc-shade-title">Light mode</h3>
+<div class="cc-shade-sample" data-shade-sample="light"><span>Sample text</span></div>
+<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="light"></span><span class="cc-result" data-shade-result="light"></span></div>
+<div class="cc-shade-fix" data-shade-fix="light" hidden>
+<p class="cc-shade-sub">Closest shade that passes</p>
+<div class="cc-shade-sample" data-shade-fixsample="light"><span>Sample text</span></div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="light"></code><span data-shade-fixratio="light"></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="light">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="light">Copy</button></div>
+<p class="cc-copied" data-shade-copied="light" role="status" aria-live="polite"></p>
+</div>
+<p class="cc-shade-none" data-shade-none="light" hidden>No shade of this colour passes on this background. Try a different background colour.</p>
+</div>
+<div class="cc-shade-card">
+<h3 class="cc-shade-title">Dark mode</h3>
+<div class="cc-shade-sample" data-shade-sample="dark"><span>Sample text</span></div>
+<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="dark"></span><span class="cc-result" data-shade-result="dark"></span></div>
+<div class="cc-shade-fix" data-shade-fix="dark" hidden>
+<p class="cc-shade-sub">Closest shade that passes</p>
+<div class="cc-shade-sample" data-shade-fixsample="dark"><span>Sample text</span></div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="dark"></code><span data-shade-fixratio="dark"></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="dark">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="dark">Copy</button></div>
+<p class="cc-copied" data-shade-copied="dark" role="status" aria-live="polite"></p>
+</div>
+<p class="cc-shade-none" data-shade-none="dark" hidden>No shade of this colour passes on this background. Try a different background colour.</p>
+</div>
+</div>
+
+<h3 class="cc-shade-heading">Shades of this colour</h3>
+<p class="cc-note">Each box is the same colour at a different lightness. It shows whether that shade passes on the light and the dark background. A box with a thick green outline passes on both. Press a box to use that shade.</p>
+<ul class="cc-shade-list" data-shade-list></ul>
+
+<h3 class="cc-shade-heading">CSS for both modes</h3>
+<p class="cc-note">Copy this into your style sheet. The page uses the light shade normally, and the dark shade when the visitor's device is set to dark mode.</p>
+<pre class="cc-shade-css"><code data-shade-css></code></pre>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-copy="css">Copy CSS</button></div>
+<p class="cc-copied" data-shade-copied="css" role="status" aria-live="polite"></p>
+</section>
+
 <section class="cc-section" aria-labelledby="cc-recent-title">
 <h2 id="cc-recent-title">Recent colours</h2>
 <p class="cc-note" data-recent-empty>The colours you pick will appear here. The last 8 are kept in this browser.</p>
@@ -165,6 +244,7 @@
 <li>Use the <strong>opacity</strong> bar to make the colour see-through. The grey and white squares behind the swatch show the see-through part.</li>
 <li>Or type a code into any box. The square, the bars and the other boxes change at once.</li>
 <li>Press <strong>Copy</strong> next to the code you need, then paste it into your work.</li>
+<li>To check a text colour in light and dark mode, go to <strong>Accessible shades</strong>. Type the two background colours, choose what the colour is used for, and press <strong>Use this colour</strong> next to a shade that passes.</li>
 </ol>
 
 <h2>Words to know</h2>
@@ -177,7 +257,9 @@
 <li><strong>CMYK</strong> mixes cyan, magenta, yellow and black ink. Printers use it.</li>
 <li><strong>Binary</strong> is a number written with only 0s and 1s. Each red, green or blue number is one byte of 8 binary digits.</li>
 <li><strong>Opacity</strong> is how solid a colour is. 100% is solid and 0% is invisible.</li>
-<li><strong>Contrast ratio</strong> measures how far apart two colours are in lightness. A bigger number is easier to read. <strong>AA</strong> is a standard for readable text, and it needs at least 4.5 to 1.</li>
+<li><strong>Contrast ratio</strong> measures how far apart two colours are in lightness. A bigger number is easier to read. <strong>AA</strong> is a standard for readable text, and it needs at least 4.5 to 1 for normal text, or 3 to 1 for large text, icons and buttons.</li>
+<li><strong>Light mode</strong> and <strong>dark mode</strong> are two colour schemes for a website: dark text on a light background, and light text on a dark background.</li>
+<li><strong>Shade</strong> is a lighter or darker version of the same colour, such as light blue and dark blue.</li>
 </ul>
 
 <h2>Worked example</h2>
@@ -187,6 +269,7 @@
 <ul>
 <li>The <strong>Eyedropper</strong> button picks a colour from anywhere on your screen. It works in Chrome and Edge only. If you cannot see the button, your browser does not have it.</li>
 <li>Typing 3 or 6 digits in HEX keeps the opacity you already chose. Typing 8 digits sets the opacity too, because the last two digits are the opacity.</li>
+<li>On white and a very dark grey such as <code>#121212</code>, no colour reaches 4.5 to 1 on both, so most websites use one shade for each mode. At 3 to 1 (large text, icons and buttons), one shade can pass on both.</li>
 <li>CMYK is an approximation. Screens make colours with light, so the printed colour can look a little different.</li>
 <li>Everything happens in your browser. No colour is sent anywhere.</li>
 </ul>
