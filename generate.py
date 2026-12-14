@@ -3225,6 +3225,7 @@ TOOL_ICONS = {
     "colour-converter": "M12 3.5l6 7a6 6 0 1 1-12 0z",
     "accessible-colour-finder": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7a5 5 0 0 1 0 10",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",
+    "past-paper-finder": "M5 3h9l4 4v5M14 3v4h4M5 3v18h7M8 9h6M8 12h4M16 13a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM18.5 18.5l2.5 2.5",
     "logic-gate-simulator": "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3",
     "truth-table": "M3 4h18v16H3zM3 9h18M9 4v16M5 6.5h2M11 6.5h2M5 12.5h2M5 16.5h2M14 11v3M14 15.5v3M17 11v3M17 15.5v3",
     "file-size-calculator": "M5 3h10l4 4v14H5zM15 3v4h4M8 17v-3M11.5 17v-6M15 17v-4",

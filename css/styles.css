@@ -6369,3 +6369,27 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-section[id] { scroll-margin-top: 16px; }
   .pc-side--home { display: none; }
 }
+
+/* Past Paper Question Finder (js/past-paper-finder.js, Teacher tools). Drop boxes, file list and buttons reuse the PDF tool classes. */
+.ppf { display: grid; gap: 24px; }
+.ppf[hidden], .ppf-results[hidden] { display: none; }
+.ppf-step, .ppf-results { display: grid; gap: 10px; }
+.ppf-step > .pdf-hint, .ppf-step > .pdf-files { margin: 0; }
+.ppf-h { margin: 0; font-size: 1.15rem; }
+.ppf-h:focus { outline: none; }
+.ppf-label { font-weight: 700; }
+.ppf-terms { max-width: 44rem; }
+.ppf-file:empty, .ppf-step .np-count:empty { display: none; }
+.ppf-file, .ppf-summary { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ppf-results { scroll-margin-top: 140px; }
+.ppf-paper { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.ppf-paper + .ppf-paper { margin-top: 12px; }
+.ppf-paper h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ppf-meta { margin: 4px 0 8px; color: var(--text-muted); }
+.ppf-table { width: 100%; margin: 0; border-collapse: collapse; }
+.ppf-paper .table-wrap { margin: 0; }
+.ppf-table th, .ppf-table td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ppf-table th:nth-child(1), .ppf-table td:nth-child(1) { width: 6.5rem; font-weight: 700; white-space: nowrap; }
+.ppf-table th:nth-child(2), .ppf-table td:nth-child(2) { width: 4rem; white-space: nowrap; }
+.ppf-table td:nth-child(3) { font-size: 0.9rem; }
+@media print { .ppf-step, .ppf-results .quiz-buttons { display: none; } }
