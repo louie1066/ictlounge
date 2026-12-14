@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>The call greet with the argument Zoe sends the value in. The definition def greet with the parameter name receives it, so name is set to Zoe. A new call such as greet with Sam makes name equal to Sam</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Parameter and argument</text>
+  <rect x="20" y="70" width="260" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150" y="110" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">greet("Zoe")</text>
+  <rect x="360" y="70" width="260" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="490" y="110" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">def greet(name):</text>
+  <path d="M282 100H356" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="319" y="90" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">sent in</text>
+  <text x="150" y="164" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the call has</text>
+  <text x="150" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">an argument:</text>
+  <text x="150" y="222" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Zoe"</text>
+  <text x="490" y="164" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the definition has</text>
+  <text x="490" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a parameter:</text>
+  <text x="490" y="222" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <path d="M490 240V274" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="276" width="260" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="312" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name = "Zoe"</text>
+  <rect x="20" y="356" width="600" height="70" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="376" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A new call can send a new argument.</text>
+  <text x="320" y="402" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">greet("Sam") makes name = "Sam"</text>
+</svg>

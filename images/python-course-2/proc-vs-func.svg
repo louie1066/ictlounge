@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels. A procedure such as show_total prints Total 5 on the screen and sends nothing back. A function such as double returns 10, a value that comes back to the program so it can be used</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="460" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Procedure or function?</text>
+  <rect x="20" y="66" width="290" height="380" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="104" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Procedure</text>
+  <rect x="45" y="130" width="240" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="166" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">show_total(5)</text>
+  <path d="M165 188V232" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="45" y="234" width="240" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="270" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Total: 5</text>
+  <text x="165" y="306" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">on the screen</text>
+  <rect x="45" y="340" width="240" height="80" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Nothing is sent back.</text>
+  <text x="165" y="386" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Use it to do a job.</text>
+  <rect x="330" y="66" width="290" height="380" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="104" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Function</text>
+  <rect x="355" y="130" width="240" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="166" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x = double(5)</text>
+  <path d="M475 188V232" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="355" y="234" width="240" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="270" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">return 10</text>
+  <text x="475" y="306" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">sent back</text>
+  <rect x="355" y="340" width="240" height="80" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A value comes back.</text>
+  <text x="475" y="386" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Use it in the program.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Arial, Helvetica, sans-serif">
+  <title>The call is_even with 6 runs a function that returns n mod 2 equals 0, which is True. The if test uses that True, so the program prints Even. If the function returned False it would print Odd</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="400" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A function can answer yes or no</text>
+  <rect x="20" y="70" width="250" height="56" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="145" y="106" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">is_even(6)</text>
+  <path d="M272 98H320" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="322" y="70" width="298" height="56" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="471" y="106" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">return n % 2 == 0</text>
+  <path d="M471 128V176" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="481" y="158" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">True</text>
+  <polygon points="471,179.0 591.0,224 471,269.0 351.0,224" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="471" y="232" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">if is_even(6):</text>
+  <path d="M351 224H240" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="300" y="214" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">True</text>
+  <rect x="60" y="196" width="180" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="150" y="232" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print("Even")</text>
+  <path d="M471 270V312" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="481" y="296" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">False</text>
+  <rect x="371" y="314" width="200" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="471" y="350" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print("Odd")</text>
+</svg>

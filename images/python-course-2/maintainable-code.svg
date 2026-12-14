@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels. Hard to maintain code uses names like x, y and z, an unexplained 0.15 and copies the same lines again and again. Easy to maintain code uses meaningful names, a comment, a constant for the tax rate and a function that can be reused</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Easy to read and change</text>
+  <rect x="20" y="66" width="290" height="340" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="100" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Hard to maintain</text>
+  <rect x="36" y="118" width="258" height="100" rx="8" fill="#0b1220"/>
+  <text x="50" y="152.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x = 7</text>
+  <text x="50" y="181.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y = x * 0.15</text>
+  <text x="50" y="210.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">z = x + y</text>
+  <text x="165" y="250" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What are x, y, z?</text>
+  <text x="165" y="282" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Where does 0.15 come from?</text>
+  <text x="165" y="314" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Copied again and again.</text>
+  <path d="M149 350L181 382M181 350L149 382" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="330" y="66" width="290" height="340" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="100" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Easy to maintain</text>
+  <rect x="346" y="118" width="258" height="100" rx="8" fill="#0b1220"/>
+  <text x="360" y="150.0" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TAX = 0.15</text>
+  <text x="360" y="176.1" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">def tax(price):</text>
+  <text x="360" y="202.2" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    return price * TAX</text>
+  <text x="475" y="276" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Meaningful names</text>
+  <text x="475" y="304" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A comment</text>
+  <text x="475" y="332" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A constant for 0.15</text>
+  <text x="475" y="360" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A function to reuse</text>
+  <path d="M461 386L470.8 397.2L489 374.8" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

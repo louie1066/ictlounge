@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels. With print, the function shows 10 on the screen but the variable y is None, so the answer is lost. With return, nothing is shown, but y is 10 and the program can use it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">print is not the same as return</text>
+  <rect x="20" y="66" width="290" height="360" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="102" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">print</text>
+  <rect x="40" y="120" width="250" height="76" rx="8" fill="#0b1220"/>
+  <text x="54" y="154.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">def f(x):</text>
+  <text x="54" y="183.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    print(x * 2)</text>
+  <rect x="40" y="214" width="250" height="50" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y = f(5)</text>
+  <rect x="40" y="282" width="250" height="50" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="314" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">screen: 10</text>
+  <rect x="40" y="348" width="250" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="384" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y is None</text>
+  <rect x="330" y="66" width="290" height="360" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="102" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">return</text>
+  <rect x="350" y="120" width="250" height="76" rx="8" fill="#0b1220"/>
+  <text x="364" y="154.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">def f(x):</text>
+  <text x="364" y="183.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    return x * 2</text>
+  <rect x="350" y="214" width="250" height="50" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y = f(5)</text>
+  <rect x="350" y="282" width="250" height="50" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="314" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">screen: nothing</text>
+  <rect x="350" y="348" width="250" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="384" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y is 10</text>
+</svg>
