@@ -1,6 +1,8 @@
 /* Past Paper Question Finder (Tools menu, Teacher tools). tools/past-paper-finder.html.
-   The teacher adds a syllabus extract (PDF) and up to 10 past question papers (PDF). The tool lists, paper by paper in year order,
-   the questions whose text matches key words from the syllabus, with the question number and page number.
+   The teacher adds a syllabus extract (PDF), up to 5 past question papers and up to 5 mark schemes (PDF). The tool lists, paper by paper in
+   year order, the questions whose text matches key words from the syllabus, with the question number, the page number and the page of
+   the mark scheme that goes with it. The teacher marks the pages to keep (tick box in the table, or Keep this page in the viewer) and
+   Create Past Paper joins the kept pages into one past paper PDF and one mark scheme PDF (pdf-lib, loaded when needed).
    Everything runs in the browser with PDF.js (js/vendor/pdfjs-6.5.438/). Nothing is uploaded.
 
    Parts of this file:
@@ -9,12 +11,14 @@
    3. Papers: read each page's text lines, then cut the paper into questions by their numbers 1, (a), (i) in the left margin
    4. Year: the exam series and year from the file name (0417_s23_qp_12) or the front page (May/June 2023)
    5. Matching: score each question by the key words in it; rare words count more than words found in most questions
-   6. Screen: drop boxes, paper list, results, Copy results */
+   5b. Mark schemes: find the page of each question number (1, 2(a), 2(b)(i)) in the mark scheme's Question column
+   6. Screen: drop boxes, file lists, results, page viewer with Keep this page, Create Past Paper, Copy results */
 (function () {
   "use strict";
   var me = document.currentScript;
   var PDFJS = new URL("vendor/pdfjs-6.5.438/", me ? me.src : location.href).href;
-  var MAX_PAPERS = 10;
+  var MAX_PAPERS = 5;
+  var MAX_SCHEMES = 5;
   var NEED = { loose: 2, normal: 3, strict: 4 };   // score a question needs to count as a match (see "5. Matching")
 
   var root = document.querySelector("[data-ppf]");
@@ -385,22 +389,110 @@
     });
   }
 
+  /* ---------- 5b. Mark schemes ---------- */
+  // Cambridge mark schemes are tables with the columns Question, Answer and Marks. Each row starts with the question number in the
+  // left column (1, 2(a), 2(b)(i)). Only pages with that table heading are searched, so the numbered lists on the "generic marking
+  // principles" pages at the front are not taken for questions. An older mark scheme with no such heading is searched on every page.
+  var MS_NOISE = /mark\s*scheme|^page\s*\d|syllabus|ucles|^\d{4}\/\d{2}|published|^\s*\d+\s*$/i;
+  function msIndex(pages) {
+    // The table heading row: starts with "Question" and has "Answer" (capitals as printed, so answer text is not taken for it)
+    var HEAD = function (t) { return /^Question\b/.test(t) && /\bAnswers?\b/.test(t); };
+    var withHead = pages.map(function (p) {
+      return p.lines.some(function (l) { return HEAD(l.text) && /\bMarks?\b/.test(l.text); });
+    });
+    var useAll = !withHead.some(Boolean);
+    var at = Object.create(null), order = [], seq = [], body = [];
+    pages.forEach(function (p, i) {
+      body[i + 1] = false;
+      if (!useAll && !withHead[i]) { return; }
+      var started = useAll, above = 0;   // above: answer lines between the table heading and this line
+      p.lines.forEach(function (line) {
+        if (!started) { if (HEAD(line.text)) { started = true; } return; }
+        if (MS_NOISE.test(line.text) || HEAD(line.text)) { return; }
+        body[i + 1] = true;
+        var m = line.x <= p.width * 0.25 && /^([1-9]\d?)\s*((?:\(\s*[a-z]{1,4}\s*\)\s*)*)(?=[\s,\u2013-]|$)/.exec(line.text);
+        if (m && +m[1] <= 40) {
+          var label = m[1] + m[2].replace(/\s+/g, "");
+          if (!at[label]) { at[label] = []; order.push(label); }
+          if (at[label].indexOf(i + 1) < 0) { at[label].push(i + 1); }
+          seq.push({ label: label, page: i + 1, above: above });
+        }
+        above++;
+      });
+    });
+    return { at: at, order: order, seq: seq, body: body, total: pages.length };
+  }
+  // The mark scheme pages for one question label: the pages of the label and its parts ("2" also takes 2(a), 2(b)(i)...).
+  // A label not in the mark scheme falls back to its parent ("2(b)(i)" to "2(b)" to "2"). An answer can run on past its last page:
+  // the pages up to the next question's row are added, and that row's page too when answer lines sit above the row
+  // (at most 2 more pages). After the last question, following pages with answer lines are added (at most 2).
+  function msPagesFor(ms, label) {
+    var idx = ms && ms.index;
+    if (!idx || !label) { return []; }
+    var inFam = function (k, lab) { return k === lab || k.indexOf(lab + "(") === 0; };
+    var lab = label, pages = [];
+    while (lab) {
+      pages = [];
+      idx.seq.forEach(function (o) { if (inFam(o.label, lab) && pages.indexOf(o.page) < 0) { pages.push(o.page); } });
+      if (pages.length) { break; }
+      var up = lab.replace(/\([a-z]+\)$/, "");
+      lab = up === lab ? "" : up;
+    }
+    if (!pages.length) { return []; }
+    var lo = Math.min.apply(null, pages), hi = Math.max.apply(null, pages), cap = hi + 2;
+    var last = -1;
+    idx.seq.forEach(function (o, k) { if (inFam(o.label, lab)) { last = k; } });
+    var next = null;
+    for (var k = last + 1; k < idx.seq.length; k++) { if (!inFam(idx.seq[k].label, lab)) { next = idx.seq[k]; break; } }
+    if (next) {
+      if (next.page > hi) { hi = Math.min(cap, next.above > 0 ? next.page : next.page - 1); }
+    } else {
+      while (hi < Math.min(cap, idx.total) && idx.body[hi + 1]) { hi++; }
+    }
+    var list = [];
+    for (var n = lo; n <= hi; n++) { list.push(n); }
+    return list;
+  }
+  // Pairs a mark scheme with its paper by the Cambridge file name: 0417_s23_ms_12 goes with 0417_s23_qp_12
+  function pairKey(name) {
+    var m = /(\d{4})[_\- ]?([msw]\d{2})[_\- ]?(?:qp|ms)[_\- ]?(\d{1,2})/i.exec(name);
+    if (m) { return (m[1] + "_" + m[2] + "_" + m[3]).toLowerCase(); }
+    m = /([msw]\d{2})[_\- ]?(?:qp|ms)[_\- ]?(\d{1,2})/i.exec(name);
+    return m ? (m[1] + "_" + m[2]).toLowerCase() : "";
+  }
+  // "ms" or "qp" from the file name, or "" when the name does not say
+  function fileKind(name) {
+    if (/mark\s*scheme|(^|[^a-z])ms([^a-z]|$)/i.test(name)) { return "ms"; }
+    if (/question\s*paper|(^|[^a-z])qp([^a-z]|$)/i.test(name)) { return "qp"; }
+    return "";
+  }
+
   /* ---------- 6. Screen ---------- */
   var $ = function (sel) { return root.querySelector(sel); };
   var el = {
     sylDrop: $('[data-drop="syllabus"]'), sylPick: $('[data-pick="syllabus"]'), sylInput: $('[data-input="syllabus"]'), sylName: $("[data-syllabus-name]"),
     terms: $("[data-terms]"), termCount: $("[data-term-count]"),
     papDrop: $('[data-drop="papers"]'), papPick: $('[data-pick="papers"]'), papInput: $('[data-input="papers"]'), papList: $("[data-papers]"),
+    msDrop: $('[data-drop="schemes"]'), msPick: $('[data-pick="schemes"]'), msInput: $('[data-input="schemes"]'), msList: $("[data-schemes]"),
+    filesStatus: $("[data-files-status]"),
+    keepSummary: $("[data-keep-summary]"), create: $("[data-create]"), createStatus: $("[data-create-status]"), dlBox: $("[data-downloads]"),
+    dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
     heading: $("#ppf-h5"),
     viewer: $("[data-viewer]"), vTitle: $("[data-viewer-title]"), vPage: $("[data-viewer-page]"), vPrev: $("[data-viewer-prev]"),
     vNext: $("[data-viewer-next]"), vClose: $("[data-viewer-close]"), vBody: $("[data-viewer-body]"), vCanvas: $("[data-viewer-canvas]"),
-    vNote: $("[data-viewer-note]")
+    vNote: $("[data-viewer-note]"), vKeep: $("[data-viewer-keep]")
   };
   var view = { paper: null, doc: null, page: 1, total: 0, token: 0, opener: null };
   var sylTf = null;     // how many times each word (stem) is used in the syllabus extract; null when no syllabus was added
-  var papers = [];     // { id, name, file, url, pages, segs, info, state: "reading" | "ready" | "error", note }
+  // Past papers and mark schemes share one shape: { id, kind: "qp" | "ms", name, file, pages, info, state: "reading" | "ready" | "error",
+  // note, keep: { page number: true } }. Papers also have segs (the questions); mark schemes have index (5b) and pairId (the paper's id,
+  // 0 for none) and userSet (true once the teacher chose the paper in the list).
+  var papers = [];
+  var schemes = [];
+  var rowControls = [];   // the Keep tick box of each results row, with the pages it keeps
+  var creating = false;
   var queue = Promise.resolve();
   var nextId = 1;
   var lastResults = null;
@@ -467,76 +559,204 @@
     });
   }
 
-  // Past papers
-  function addPapers(files) {
+  // Past papers and mark schemes. A file whose name says it is the other kind (qp / ms) is put in the other list.
+  function addFiles(files, want) {
     var list = Array.prototype.slice.call(files || []);
-    var skipped = 0;
+    var notPdf = 0, full = 0, moved = 0;
     list.forEach(function (file) {
-      if (!isPdf(file)) { skipped++; return; }
-      if (papers.length >= MAX_PAPERS) { skipped++; return; }
-      var paper = { id: nextId++, name: cleanName(file.name), file: file, segs: [], pages: 0, info: findSession(file.name, ""), state: "reading", note: "Waiting…" };
-      papers.push(paper);
+      if (!isPdf(file)) { notPdf++; return; }
+      var kind = fileKind(file.name) || want;
+      var target = kind === "ms" ? schemes : papers;
+      if (target.length >= (kind === "ms" ? MAX_SCHEMES : MAX_PAPERS)) { full++; return; }
+      if (kind !== want) { moved++; }
+      var item = { id: nextId++, kind: kind, name: cleanName(file.name), file: file, segs: [], index: null, pages: 0, keep: Object.create(null),
+        info: findSession(file.name, ""), state: "reading", note: "Waiting…", pairId: 0, userSet: false };
+      target.push(item);
       queue = queue.then(function () {
-        if (papers.indexOf(paper) < 0) { return; }   // removed before it was read
-        return readPdf(file, function (i, n) { paper.note = "Reading page " + i + " of " + n; drawPapers(); }).then(function (pages) {
+        if (papers.indexOf(item) < 0 && schemes.indexOf(item) < 0) { return; }   // removed before it was read
+        return readPdf(file, function (i, n) { item.note = "Reading page " + i + " of " + n; drawLists(); }).then(function (pages) {
           var front = pages.slice(0, 2).map(function (p) { return p.lines.map(function (l) { return l.text; }).join(" "); }).join(" ");
-          paper.pages = pages.length;
-          paper.info = findSession(file.name, front);
-          paper.segs = cutQuestions(pages);
-          var numbered = paper.segs.filter(function (s) { return s.q > 0; });
-          var lastQ = numbered.length ? numbered[numbered.length - 1].q : 0;
-          if (!paper.segs.length) {
-            paper.state = "error"; paper.note = "No text found. It may be a scanned picture of the paper.";
+          item.pages = pages.length;
+          item.info = findSession(file.name, front);
+          var hasText = pages.some(function (p) { return p.lines.length; });
+          if (!hasText) {
+            item.state = "error"; item.note = "No text found. It may be a scanned picture of the " + (kind === "ms" ? "mark scheme." : "paper.");
+          } else if (kind === "ms") {
+            item.index = msIndex(pages);
+            var qs = Object.create(null);
+            item.index.order.forEach(function (k) { qs[k.replace(/\(.*$/, "")] = true; });
+            var nq = Object.keys(qs).length;
+            item.state = "ready";
+            item.note = plural(pages.length, "page") + ", " + (nq ? "answers for " + plural(nq, "question") + " found" : "question numbers not found");
           } else {
-            paper.state = "ready";
-            paper.note = plural(pages.length, "page") + ", " + (lastQ ? plural(lastQ, "question") : "question numbers not found (page numbers only)");
+            item.segs = cutQuestions(pages);
+            var numbered = item.segs.filter(function (sg) { return sg.q > 0; });
+            var lastQ = numbered.length ? numbered[numbered.length - 1].q : 0;
+            item.state = "ready";
+            item.note = plural(pages.length, "page") + ", " + (lastQ ? plural(lastQ, "question") : "question numbers not found (page numbers only)");
           }
-          drawPapers();
+          drawLists();
+          if (lastResults) { render(false); }
         }).catch(function (err) {
-          paper.state = "error"; paper.note = "Not read because " + readError(err) + ".";
-          drawPapers();
+          item.state = "error"; item.note = "Not read because " + readError(err) + ".";
+          drawLists();
         });
       });
     });
-    if (skipped) {
-      say(papers.length >= MAX_PAPERS ? "Up to " + MAX_PAPERS + " papers can be added. " + plural(skipped, "file was", "files were") + " left out."
-        : plural(skipped, "file was", "files were") + " left out because only PDF files can be added.");
-    } else { say(""); }
-    drawPapers();
+    var msg = [];
+    if (moved) { msg.push(plural(moved, "file was", "files were") + " put in the other list, because the file name says it is " + (want === "ms" ? "a past paper." : "a mark scheme.")); }
+    if (full) { msg.push("Up to " + MAX_PAPERS + " past papers and " + MAX_SCHEMES + " mark schemes can be added. " + plural(full, "file was", "files were") + " left out."); }
+    if (notPdf) { msg.push(plural(notPdf, "file was", "files were") + " left out because only PDF files can be added."); }
+    el.filesStatus.textContent = msg.join(" ");
+    drawLists();
   }
 
-  function drawPapers() {
-    el.papList.textContent = "";
-    papers.slice().sort(byYear).forEach(function (paper) {
-      var li = document.createElement("li");
-      var name = document.createElement("span");
-      name.className = "pdf-file-name";
-      name.textContent = paper.name;
-      var meta = document.createElement("span");
-      meta.className = "pdf-file-meta";
-      meta.textContent = sessionText(paper.info) + ". " + paper.note;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pdf-small";
-      btn.textContent = "Remove";
-      btn.setAttribute("aria-label", "Remove " + paper.name);
-      btn.addEventListener("click", function () {
-        papers = papers.filter(function (p) { return p !== paper; });
-        if (view.paper === paper) { closeViewer(); }
-        drawPapers();
+  // Each mark scheme the teacher has not paired by hand is paired by file name, one mark scheme to a paper
+  function autoPair() {
+    schemes.forEach(function (ms) { if (!ms.userSet) { ms.pairId = 0; } });
+    schemes.forEach(function (ms) {
+      if (ms.userSet) { return; }
+      var key = pairKey(ms.name);
+      if (!key) { return; }
+      papers.some(function (p) {
+        if (pairKey(p.name) !== key || schemes.some(function (o) { return o.pairId === p.id; })) { return false; }
+        ms.pairId = p.id;
+        return true;
       });
-      li.appendChild(name); li.appendChild(meta); li.appendChild(btn);
-      el.papList.appendChild(li);
     });
+  }
+  function schemeFor(paper) {
+    var found = null;
+    schemes.some(function (ms) { if (ms.pairId === paper.id && ms.state === "ready") { found = ms; return true; } return false; });
+    return found;
+  }
+  // Mark schemes in the order of their papers (oldest first), then any not paired, by year
+  function orderedSchemes() {
+    var out = [];
+    papers.slice().sort(byYear).forEach(function (p) {
+      schemes.forEach(function (ms) { if (ms.pairId === p.id) { out.push(ms); } });
+    });
+    schemes.slice().sort(byYear).forEach(function (ms) { if (out.indexOf(ms) < 0) { out.push(ms); } });
+    return out;
+  }
+
+  function smallButton(text, label, onClick) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pdf-small";
+    btn.textContent = text;
+    btn.setAttribute("aria-label", label);
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+  function removeItem(item) {
+    papers = papers.filter(function (p) { return p !== item; });
+    schemes = schemes.filter(function (p) { return p !== item; });
+    schemes.forEach(function (ms) { if (ms.pairId === item.id) { ms.pairId = 0; ms.userSet = false; } });
+    if (view.paper === item) { closeViewer(); }
+    drawLists();
+    if (lastResults) {
+      lastResults = lastResults.filter(function (r) { return r.paper !== item; });
+      render(false);
+    }
+    keepChanged();
+  }
+  function fileRow(item) {
+    var li = document.createElement("li");
+    var name = document.createElement("span");
+    name.className = "pdf-file-name";
+    name.textContent = item.name;
+    var meta = document.createElement("span");
+    meta.className = "pdf-file-meta";
+    meta.textContent = sessionText(item.info) + ". " + item.note;
+    var kept = document.createElement("span");
+    kept.className = "ppf-kept";
+    item.keptEl = kept;
+    li.appendChild(name); li.appendChild(meta); li.appendChild(kept);
+    if (item.kind === "ms") {
+      var wrap = document.createElement("label");
+      wrap.className = "ppf-pair";
+      wrap.appendChild(document.createTextNode("Goes with "));
+      var sel = document.createElement("select");
+      sel.className = "pdf-text";
+      var none = document.createElement("option");
+      none.value = "0"; none.textContent = "No paper chosen";
+      sel.appendChild(none);
+      papers.slice().sort(byYear).forEach(function (p) {
+        var o = document.createElement("option");
+        o.value = String(p.id); o.textContent = p.name;
+        sel.appendChild(o);
+      });
+      sel.value = String(item.pairId || 0);
+      sel.addEventListener("change", function () {
+        var id = +sel.value;
+        schemes.forEach(function (o) { if (o !== item && id && o.pairId === id) { o.pairId = 0; o.userSet = true; } });   // one mark scheme to a paper
+        item.pairId = id; item.userSet = true;
+        drawLists();
+        if (lastResults) { render(false); }
+      });
+      wrap.appendChild(sel);
+      li.appendChild(wrap);
+    }
+    var btns = document.createElement("span");
+    btns.className = "pdf-file-actions";
+    if (item.state === "ready") {
+      btns.appendChild(smallButton("View", "View " + item.name, function (e) { openViewer(item, 1, e.currentTarget); }));
+    }
+    btns.appendChild(smallButton("Remove", "Remove " + item.name, function () { removeItem(item); }));
+    li.appendChild(btns);
+    return li;
+  }
+  function drawLists() {
+    autoPair();
+    el.papList.textContent = "";
+    papers.slice().sort(byYear).forEach(function (p) { el.papList.appendChild(fileRow(p)); });
+    el.msList.textContent = "";
+    orderedSchemes().forEach(function (ms) { el.msList.appendChild(fileRow(ms)); });
     update();
+    refreshKeep();
   }
 
   function update() {
     var terms = parseTerms(el.terms.value);
     el.termCount.textContent = terms.length ? plural(terms.length, "key word") : "";
     var ready = papers.filter(function (p) { return p.state === "ready"; }).length;
-    var busy = papers.some(function (p) { return p.state === "reading"; });
+    var busy = papers.concat(schemes).some(function (p) { return p.state === "reading"; });
     el.run.disabled = !terms.length || !ready || busy;
+  }
+
+  // Kept pages
+  function keptList(item) {
+    return Object.keys(item.keep).map(Number).filter(function (n) { return item.keep[n]; }).sort(function (a, b) { return a - b; });
+  }
+  function setKeep(item, pages, on) {
+    pages.forEach(function (n) { if (on) { item.keep[n] = true; } else { delete item.keep[n]; } });
+  }
+  function refreshKeep() {
+    rowControls.forEach(function (rc) {
+      var total = 0, kept = 0;
+      rc.parts.forEach(function (part) { part.pages.forEach(function (n) { total++; if (part.item.keep[n]) { kept++; } }); });
+      rc.cb.checked = total > 0 && kept === total;
+      rc.cb.indeterminate = kept > 0 && kept < total;
+    });
+    var qp = 0, ms = 0;
+    papers.concat(schemes).forEach(function (item) {
+      var n = keptList(item).length;
+      if (item.kind === "ms") { ms += n; } else { qp += n; }
+      if (item.keptEl) { item.keptEl.textContent = n ? plural(n, "page") + " kept" : ""; }
+    });
+    el.keepSummary.textContent = qp || ms
+      ? "Pages kept: " + plural(qp, "past paper page") + " and " + plural(ms, "mark scheme page") + ". Every other page is left out."
+      : "No pages kept yet. Tick Keep in the results table, or press Keep this page when you view a page.";
+    el.create.disabled = creating || !(qp || ms);
+    el.unkeepAll.hidden = !(qp || ms);
+    if (!el.viewer.hidden && view.paper) { showKeepButton(); }
+  }
+  // After any change to the kept pages, PDFs made before no longer match: hide their links
+  function keepChanged() {
+    el.dlBox.hidden = true;
+    el.createStatus.textContent = "";
+    refreshKeep();
   }
 
   function pageText(pages) {
@@ -550,7 +770,7 @@
   }
   function openViewer(paper, pageNo, opener) {
     view.opener = opener || view.opener;
-    el.vTitle.textContent = paper.name;
+    el.vTitle.textContent = paper.name + (paper.kind === "ms" ? " (mark scheme)" : "");
     el.vNote.textContent = "";
     el.viewer.hidden = false;
     document.body.classList.add("ppf-viewing");
@@ -579,6 +799,7 @@
     el.vPrev.disabled = n <= 1;
     el.vNext.disabled = n >= view.total;
     el.vNote.textContent = "";
+    showKeepButton();
     view.doc.getPage(n).then(function (page) {
       if (token !== view.token) { return; }
       var base = page.getViewport({ scale: 1 });
@@ -597,6 +818,18 @@
     }).catch(function () {
       if (token === view.token) { el.vNote.textContent = "This page could not be drawn."; }
     });
+  }
+  function showKeepButton() {
+    var on = !!(view.paper && view.paper.keep[view.page]);
+    el.vKeep.setAttribute("aria-pressed", on ? "true" : "false");
+    el.vKeep.textContent = on ? "Kept \u2713" : "Keep this page";
+    el.vKeep.disabled = !view.doc;
+    el.vBody.classList.toggle("is-kept", on);
+  }
+  function toggleViewerKeep() {
+    if (!view.paper || !view.doc) { return; }
+    setKeep(view.paper, [view.page], !view.paper.keep[view.page]);
+    keepChanged();
   }
   function closeViewer() {
     el.viewer.hidden = true;
@@ -617,20 +850,36 @@
     var terms = parseTerms(el.terms.value);
     var ready = papers.filter(function (p) { return p.state === "ready"; });
     if (!terms.length || !ready.length) { return; }
-    var results = match(ready, terms, NEED[el.strict.value] || NEED.normal);
-    lastResults = results;
+    lastResults = match(ready, terms, NEED[el.strict.value] || NEED.normal);
+    render(true);
+  }
+  function pageLink(item, pages, label) {
+    var a = document.createElement("a");
+    a.href = "#";
+    a.setAttribute("role", "button");
+    a.textContent = pageText(pages);
+    a.setAttribute("aria-label", label);
+    a.addEventListener("click", function (e) { e.preventDefault(); openViewer(item, pages[0], e.currentTarget); });
+    return a;
+  }
+  // Draws the results. moveTo: scroll to the results (after Find); false when only the mark scheme pairing or a file changed.
+  function render(moveTo) {
+    if (!lastResults) { return; }
     el.list.textContent = "";
+    rowControls = [];
     var total = 0, withHits = 0;
-    results.forEach(function (r) {
+    lastResults.forEach(function (r) {
       total += r.rows.length;
       if (r.rows.length) { withHits++; }
+      var ms = schemeFor(r.paper);
       var box = document.createElement("div");
       box.className = "ppf-paper";
       var h = document.createElement("h3");
       h.textContent = r.paper.name;
       var meta = document.createElement("p");
       meta.className = "ppf-meta";
-      meta.textContent = sessionText(r.paper.info) + ". " + (r.rows.length ? plural(r.rows.length, "matching question") : "No matching questions.");
+      meta.textContent = sessionText(r.paper.info) + ". " + (r.rows.length ? plural(r.rows.length, "matching question") + "." : "No matching questions.") +
+        " " + (ms ? "Mark scheme: " + ms.name + "." : "No mark scheme added for this paper.");
       box.appendChild(h); box.appendChild(meta);
       if (r.rows.length) {
         var wrap = document.createElement("div");
@@ -638,23 +887,49 @@
         var table = document.createElement("table");
         table.className = "ppf-table";
         var head = document.createElement("thead"), hr = document.createElement("tr");
-        cell(hr, "th", "Question"); cell(hr, "th", "Page"); cell(hr, "th", "Key words found");
+        cell(hr, "th", "Keep").className = "ppf-c-keep";
+        cell(hr, "th", "Question").className = "ppf-c-q";
+        cell(hr, "th", "Paper page").className = "ppf-c-pg";
+        cell(hr, "th", "Mark scheme page").className = "ppf-c-pg";
+        cell(hr, "th", "Key words found").className = "ppf-c-words";
         head.appendChild(hr); table.appendChild(head);
         var body = document.createElement("tbody");
         r.rows.forEach(function (row) {
+          var label = row.seg.label || "not numbered";
+          row.ms = ms;
+          row.msPages = ms ? msPagesFor(ms, row.seg.label) : [];
           var tr = document.createElement("tr");
-          cell(tr, "td", row.seg.label || "Not numbered");
-          var td = cell(tr, "td");
-          var a = document.createElement("a");
-          a.href = "#";
-          a.setAttribute("role", "button");
-          a.textContent = pageText(row.seg.pages);
-          a.setAttribute("aria-label", "View " + r.paper.name + " at page " + row.seg.pages[0]);
-          a.addEventListener("click", (function (paper, pageNo) {
-            return function (e) { e.preventDefault(); openViewer(paper, pageNo, e.currentTarget); };
-          })(r.paper, row.seg.pages[0]));
-          td.appendChild(a);
-          cell(tr, "td", row.words.join(", "));
+          var keepTd = cell(tr, "td");
+          keepTd.className = "ppf-c-keep";
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.setAttribute("aria-label", "Keep the pages of question " + label + " in " + r.paper.name + (row.msPages.length ? " and its mark scheme" : ""));
+          keepTd.appendChild(cb);
+          var parts = [{ item: r.paper, pages: row.seg.pages }];
+          if (row.msPages.length) { parts.push({ item: ms, pages: row.msPages }); }
+          rowControls.push({ cb: cb, parts: parts });
+          cb.addEventListener("change", function () {
+            parts.forEach(function (part) { setKeep(part.item, part.pages, cb.checked); });
+            keepChanged();
+          });
+          var qTd = cell(tr, "td", row.seg.label || "Not numbered");
+          qTd.className = "ppf-c-q";
+          var inline = document.createElement("span");   // the key words under the question number, shown on phones only
+          inline.className = "ppf-words-inline";
+          inline.textContent = row.words.join(", ");
+          qTd.appendChild(inline);
+          var pTd = cell(tr, "td");
+          pTd.className = "ppf-c-pg";
+          pTd.appendChild(pageLink(r.paper, row.seg.pages, "View " + r.paper.name + " at page " + row.seg.pages[0]));
+          var mTd = cell(tr, "td");
+          mTd.className = "ppf-c-pg";
+          if (row.msPages.length) {
+            mTd.appendChild(pageLink(ms, row.msPages, "View the mark scheme " + ms.name + " at page " + row.msPages[0]));
+          } else {
+            mTd.textContent = ms ? "Not found" : "None";
+            mTd.classList.add("ppf-none");
+          }
+          cell(tr, "td", row.words.join(", ")).className = "ppf-c-words";
           body.appendChild(tr);
         });
         table.appendChild(body); wrap.appendChild(table); box.appendChild(wrap);
@@ -662,13 +937,79 @@
       el.list.appendChild(box);
     });
     el.summary.textContent = total
-      ? plural(total, "matching question") + " in " + withHits + " of " + plural(results.length, "paper") + ", oldest paper first."
+      ? plural(total, "matching question") + " in " + withHits + " of " + plural(lastResults.length, "paper") + ", oldest paper first."
       : "No questions matched. Try Show more questions, or add more key words.";
-    el.copyStatus.textContent = "";
     el.results.hidden = false;
+    refreshKeep();
+    if (!moveTo) { return; }
+    el.copyStatus.textContent = "";
     say("");
     el.heading.focus({ preventScroll: true });
     el.results.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  // Create Past Paper: the kept pages of the papers (oldest first, pages in order) become one PDF, and the kept pages of the mark
+  // schemes (in the order of their papers) another. pdf-lib copies the pages, so the text in them stays sharp and searchable.
+  var pdfLibPromise = null;
+  function loadPdfLib() {
+    if (window.PDFLib) { return Promise.resolve(window.PDFLib); }
+    if (!pdfLibPromise) {
+      pdfLibPromise = new Promise(function (resolve, reject) {
+        var sc = document.createElement("script");
+        sc.src = new URL("vendor/pdf-lib.min.js", me ? me.src : location.href).href;
+        sc.onload = function () { if (window.PDFLib) { resolve(window.PDFLib); } else { reject(new Error("pdf-lib")); } };
+        sc.onerror = function () { pdfLibPromise = null; reject(new Error("pdf-lib")); };
+        document.head.appendChild(sc);
+      });
+    }
+    return pdfLibPromise;
+  }
+  function joinKept(lib, items) {
+    if (!items.length) { return Promise.resolve(null); }
+    return lib.PDFDocument.create().then(function (out) {
+      var step = Promise.resolve();
+      items.forEach(function (item) {
+        step = step.then(function () { return item.file.arrayBuffer(); })
+          .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
+          .then(function (src) { return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })); })
+          .then(function (pages) { pages.forEach(function (pg) { out.addPage(pg); }); });
+      });
+      return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
+    });
+  }
+  function setDownload(a, result, fileName) {
+    if (a.href && a.href.indexOf("blob:") === 0) { URL.revokeObjectURL(a.href); }
+    if (!result) { a.hidden = true; a.removeAttribute("href"); return; }
+    a.href = URL.createObjectURL(new Blob([result.bytes], { type: "application/pdf" }));
+    a.download = fileName;
+    a.hidden = false;
+  }
+  function createPdfs() {
+    var hasKept = function (item) { return item.state === "ready" && keptList(item).length; };
+    var qpItems = papers.slice().sort(byYear).filter(hasKept);
+    var msItems = orderedSchemes().filter(hasKept);
+    if (!qpItems.length && !msItems.length) { return; }
+    creating = true;
+    el.create.disabled = true;
+    el.dlBox.hidden = true;
+    el.createStatus.textContent = "Creating the PDF files…";
+    loadPdfLib().then(function (lib) {
+      return joinKept(lib, qpItems).then(function (qp) {
+        return joinKept(lib, msItems).then(function (ms) { return [qp, ms]; });
+      });
+    }).then(function (r) {
+      setDownload(el.dlPaper, r[0], "past-paper.pdf");
+      setDownload(el.dlMs, r[1], "past-paper-mark-scheme.pdf");
+      el.dlBox.hidden = false;
+      el.createStatus.textContent = "Done. " +
+        (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
+        (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + "." : "No mark scheme pages were kept.");
+    }).catch(function () {
+      el.createStatus.textContent = "The PDF files could not be created. One of the files may be damaged or protected with a password.";
+    }).then(function () {
+      creating = false;
+      refreshKeep();
+    });
   }
 
   function copyText() {
@@ -677,7 +1018,8 @@
       var lines = [r.paper.name + " (" + sessionText(r.paper.info) + ")"];
       if (!r.rows.length) { lines.push("  No matching questions"); }
       r.rows.forEach(function (row) {
-        lines.push("  Question " + (row.seg.label || "not numbered") + ", page " + pageText(row.seg.pages) + ": " + row.words.join(", "));
+        lines.push("  Question " + (row.seg.label || "not numbered") + ", page " + pageText(row.seg.pages) +
+          (row.msPages && row.msPages.length ? ", mark scheme page " + pageText(row.msPages) : "") + ": " + row.words.join(", "));
       });
       return lines.join("\n");
     }).join("\n\n");
@@ -686,14 +1028,20 @@
   function clearAll() {
     closeViewer();
     papers = [];
+    schemes = [];
+    rowControls = [];
     sylTf = null;
     lastResults = null;
+    setDownload(el.dlPaper, null); setDownload(el.dlMs, null);
+    el.dlBox.hidden = true;
+    el.createStatus.textContent = "";
+    el.filesStatus.textContent = "";
     el.terms.value = "";
     el.sylName.textContent = "";
     el.results.hidden = true;
     el.list.textContent = "";
     say("");
-    drawPapers();
+    drawLists();
   }
 
   function dropBox(drop, onFiles) {
@@ -710,8 +1058,17 @@
   el.sylInput.addEventListener("change", function () { addSyllabus(el.sylInput.files[0]); el.sylInput.value = ""; });
   dropBox(el.sylDrop, function (files) { addSyllabus(files[0]); });
   el.papPick.addEventListener("click", function () { el.papInput.click(); });
-  el.papInput.addEventListener("change", function () { addPapers(el.papInput.files); el.papInput.value = ""; });
-  dropBox(el.papDrop, addPapers);
+  el.papInput.addEventListener("change", function () { addFiles(el.papInput.files, "qp"); el.papInput.value = ""; });
+  dropBox(el.papDrop, function (files) { addFiles(files, "qp"); });
+  el.msPick.addEventListener("click", function () { el.msInput.click(); });
+  el.msInput.addEventListener("change", function () { addFiles(el.msInput.files, "ms"); el.msInput.value = ""; });
+  dropBox(el.msDrop, function (files) { addFiles(files, "ms"); });
+  el.vKeep.addEventListener("click", toggleViewerKeep);
+  el.create.addEventListener("click", createPdfs);
+  el.unkeepAll.addEventListener("click", function () {
+    papers.concat(schemes).forEach(function (item) { item.keep = Object.create(null); });
+    keepChanged();
+  });
   el.terms.addEventListener("input", update);
   el.run.addEventListener("click", find);
   el.vPrev.addEventListener("click", function () { drawPage(view.page - 1); });
@@ -723,6 +1080,7 @@
     if (e.key === "Escape") { closeViewer(); }
     else if (e.key === "ArrowLeft" && !el.vPrev.disabled) { drawPage(view.page - 1); }
     else if (e.key === "ArrowRight" && !el.vNext.disabled) { drawPage(view.page + 1); }
+    else if ((e.key === "k" || e.key === "K") && !e.ctrlKey && !e.metaKey && !e.altKey) { toggleViewerKeep(); }
   });
   el.clear.addEventListener("click", clearAll);
   el.copy.addEventListener("click", function () {
@@ -734,8 +1092,9 @@
   });
 
   // Exposed for testing in the browser console only
-  window.PastPaperFinder = { keyTerms: keyTerms, cutQuestions: cutQuestions, findSession: findSession };
+  window.PastPaperFinder = { keyTerms: keyTerms, cutQuestions: cutQuestions, findSession: findSession, msIndex: msIndex, pairKey: pairKey };
 
   root.hidden = false;
   update();
+  refreshKeep();
 })();
