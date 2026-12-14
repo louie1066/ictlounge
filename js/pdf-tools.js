@@ -4,6 +4,7 @@
    Tools so far: merge, split. */
 (function () {
   "use strict";
+  var me = document.currentScript;   // this file's own address, used to find the PDF.js folder
   var boxes = document.querySelectorAll(".pdf-tool");
   if (!boxes.length) return;
 
@@ -87,6 +88,41 @@
     return n + " " + word + (n === 1 ? "" : "s");
   }
 
+  // ---------- first-page pictures for the Merge list ----------
+  // PDF.js (the copy in js/vendor/, as js/pdf-pages.js uses) draws the first page of each file as a small picture.
+  // If it cannot, the list shows a plain "PDF" box instead, and merging still works.
+  var THUMB = 160;   // longest side of a picture, in CSS pixels
+  var PDFJS = new URL("vendor/pdfjs-6.5.438/", me ? me.src : location.href).href;
+  var pdfjsPromise = null;
+  function loadPdfJs() {
+    if (!pdfjsPromise) {
+      pdfjsPromise = import(PDFJS + "pdf.min.mjs").then(function (lib) {
+        lib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+        return lib;
+      });
+      pdfjsPromise.catch(function () { pdfjsPromise = null; });   // allow another try after a network problem
+    }
+    return pdfjsPromise;
+  }
+  // Resolves to a PNG address (data URL) of the first page, or "" if it cannot be drawn. Never rejects.
+  function makeThumb(bytes) {
+    return loadPdfJs().then(function (lib) {
+      return lib.getDocument({ data: bytes.slice(0), cMapUrl: PDFJS + "cmaps/", cMapPacked: true, standardFontDataUrl: PDFJS + "standard_fonts/" }).promise.then(function (doc) {
+        return doc.getPage(1).then(function (page) {
+          var base = page.getViewport({ scale: 1 });
+          var fit = THUMB / Math.max(base.width, base.height);
+          var vp = page.getViewport({ scale: fit * Math.min(window.devicePixelRatio || 1, 2) });
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.floor(vp.width);
+          canvas.height = Math.floor(vp.height);
+          return page.render({ canvas: canvas, canvasContext: canvas.getContext("2d"), viewport: vp }).promise.then(function () {
+            return canvas.toDataURL("image/png");
+          });
+        }).then(function (url) { doc.loadingTask.destroy(); return url; }, function (err) { doc.loadingTask.destroy(); throw err; });
+      });
+    }).catch(function () { return ""; });
+  }
+
   // ---------- Merge PDF ----------
   function startMerge(box) {
     var input = box.querySelector("[data-input]");
@@ -100,7 +136,7 @@
     var result = box.querySelector("[data-result]");
     var link = box.querySelector("[data-download]");
     var progress = makeProgress(box);
-    var files = [];      // { id, name, size, bytes, pages }
+    var files = [];      // { id, name, size, bytes, pages, thumb }
     var nextId = 1;
     var busy = false;
     var downloadUrl = null;
@@ -114,6 +150,14 @@
       list.textContent = "";
       files.forEach(function (f, i) {
         var li = document.createElement("li");
+        li.setAttribute("data-file-id", f.id);
+        // The picture of the first page. Press and hold it (touch) or drag it (mouse) to move the file; see startDrag.
+        var thumb = document.createElement("span");
+        thumb.className = "pdf-file-thumb";
+        thumb.setAttribute("aria-hidden", "true");
+        if (f.thumb) { var img = document.createElement("img"); img.src = f.thumb; img.alt = ""; img.draggable = false; thumb.appendChild(img); }
+        else { thumb.classList.add("is-empty"); thumb.textContent = "PDF"; }
+        thumb.addEventListener("pointerdown", startDrag.bind(null, f.id));
         var name = document.createElement("span");
         name.className = "pdf-file-name";
         name.textContent = f.name;
@@ -134,7 +178,7 @@
           b.setAttribute("data-act", a[0]);
           actions.appendChild(b);
         });
-        li.appendChild(name); li.appendChild(meta); li.appendChild(actions);
+        li.appendChild(thumb); li.appendChild(name); li.appendChild(meta); li.appendChild(actions);
         list.appendChild(li);
       });
       var total = files.reduce(function (sum, f) { return sum + f.pages; }, 0);
@@ -174,7 +218,10 @@
           progress.set(done / total, "Loading file " + (n + 1) + " of " + pdfs.length + ": " + file.name);
           return readBytes(file, function (loaded) { progress.set((done + loaded) / total); }).then(function (bytes) {
             return PDFLib.PDFDocument.load(bytes).then(function (doc) {
-              files.push({ id: nextId++, name: file.name, size: file.size, bytes: bytes, pages: doc.getPageCount() });
+              var pages = doc.getPageCount();
+              return makeThumb(bytes).then(function (thumb) {
+                files.push({ id: nextId++, name: file.name, size: file.size, bytes: bytes, pages: pages, thumb: thumb });
+              });
             });
           }).then(function () {
             done += file.size;
@@ -237,6 +284,94 @@
         status.textContent = "Something went wrong while merging. Check that each file opens in a PDF viewer, then try again.";
         render();
       });
+    }
+
+    // Reordering by dragging a file's picture. A mouse or pen drags at once. On a touch screen, press and hold the picture for
+    // a moment (the file lifts and the phone buzzes), then drag; a quick swipe still scrolls the page. The arrow buttons still work.
+    // The listeners sit on the document, because moving a row in the list makes the browser let go of the pointer.
+    var drag = null;
+    function blockScroll(e) { if (drag && drag.moved && e.cancelable) e.preventDefault(); }
+    function blockMenu(e) { if (drag) e.preventDefault(); }
+    function liftRow() {
+      var d = drag;
+      if (!d || d.moved) return;
+      d.moved = true;
+      d.row.classList.add("is-dragging");
+      document.body.classList.add("pdf-dragging");
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) { /* not allowed: carry on */ } }
+      requestDragFrame();
+    }
+    function startDrag(id, e) {
+      if (busy || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var row = e.currentTarget.parentNode;   // the list item that holds this picture
+      var r = row.getBoundingClientRect();
+      drag = { id: id, row: row, moved: false, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY,
+               offY: e.clientY - r.top, frame: 0, timer: 0, touch: e.pointerType === "touch" };
+      document.addEventListener("pointermove", dragMove);
+      document.addEventListener("pointerup", dragEnd);
+      document.addEventListener("pointercancel", dragEnd);
+      if (drag.touch) {
+        drag.timer = setTimeout(liftRow, 350);   // held still long enough: pick the file up
+        document.addEventListener("touchmove", blockScroll, { passive: false });
+        document.addEventListener("contextmenu", blockMenu);
+        return;   // no preventDefault here, so a quick swipe can still scroll
+      }
+      e.preventDefault();   // mouse: stop text selection while dragging
+    }
+    function requestDragFrame() { if (drag && !drag.frame) drag.frame = requestAnimationFrame(dragFrame); }
+    function dragMove(e) {
+      var d = drag;
+      if (!d) return;
+      d.px = e.clientX; d.py = e.clientY;
+      if (!d.moved) {
+        var dist = Math.abs(d.px - d.x) + Math.abs(d.py - d.y);
+        if (d.touch) { if (dist > 12) dragEnd(); return; }   // moved before the hold finished: the visitor is scrolling
+        if (dist < 6) return;                                 // still a click
+        liftRow();
+        return;
+      }
+      requestDragFrame();
+    }
+    // Once per screen frame: scroll if the pointer is near the top or bottom edge, move the row past the neighbour under the
+    // pointer, and keep the row under the pointer.
+    function dragFrame() {
+      var d = drag;
+      if (!d) return;
+      d.frame = 0;
+      var row = d.row, speed = 0, edge = 90, vh = window.innerHeight;
+      if (d.py < edge) speed = -Math.ceil((edge - Math.max(d.py, 0)) / edge * 22);
+      else if (d.py > vh - edge) speed = Math.ceil((Math.min(d.py, vh) - (vh - edge)) / edge * 22);
+      if (speed) window.scrollBy(0, speed);
+      var el = document.elementFromPoint(d.px, d.py), target = el && el.closest && el.closest(".pdf-files li");
+      if (target && target !== row && target.parentNode === list) {
+        var r = target.getBoundingClientRect();
+        if (d.py < r.top + r.height / 2) { if (row.nextElementSibling !== target) list.insertBefore(row, target); }   // upper half: before it
+        else if (row.previousElementSibling !== target) list.insertBefore(row, target.nextElementSibling);            // lower half: after it
+      }
+      row.style.transform = "";   // read where the row's place is in the list, then lay it over the pointer
+      var home = row.getBoundingClientRect();
+      row.style.transform = "translateY(" + (d.py - d.offY - home.top) + "px)";
+      if (speed) requestDragFrame();   // keep scrolling while the pointer rests near the edge
+    }
+    function dragEnd() {
+      var d = drag;
+      drag = null;
+      if (!d) return;
+      document.removeEventListener("pointermove", dragMove);
+      document.removeEventListener("pointerup", dragEnd);
+      document.removeEventListener("pointercancel", dragEnd);
+      document.removeEventListener("touchmove", blockScroll);
+      document.removeEventListener("contextmenu", blockMenu);
+      clearTimeout(d.timer);
+      if (d.frame) cancelAnimationFrame(d.frame);
+      document.body.classList.remove("pdf-dragging");
+      if (!d.moved) return;
+      // The rows are now in their new order on screen. Copy that order to the list of files, then draw the list again.
+      var order = Array.prototype.map.call(list.children, function (li) { return Number(li.getAttribute("data-file-id")); });
+      files.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+      hideResult();
+      status.textContent = "";
+      render();
     }
 
     pick.addEventListener("click", function () { input.click(); });
