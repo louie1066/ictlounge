@@ -3102,10 +3102,10 @@ select,
   }
 }
 
-/* Desktop: a smaller gap between the header and the first card of a lesson, and the "In this unit" heading
-   uses the same blue as the course menu heading above it. */
+/* Desktop: a smaller gap between the header and the first card on every page, and the "In this unit" heading
+   uses the same blue as the course menu heading above it. (2026-12-14: was lesson pages only.) */
 @media (min-width: 1024px) {
-  main:has(.lesson-layout) { padding-top: 12px; }
+  main { padding-top: 12px; }
   .unit-box-title { color: var(--info-heading); }
 }
 
