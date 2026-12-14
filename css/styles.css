@@ -6075,10 +6075,12 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   font-size: 1.2rem; font-weight: 700; color: #ffffff; background: #1d6fa5;
 }
 .course-card--split .pc-section-title { margin: 4px 0 4px; font-size: 1.2rem; }
-/* Desktop and tablet (cards): smaller number circle, and no dividing line above each section heading (the line is for phones). */
+/* Desktop and tablet (cards): the section number is a square flush in the card's top-left corner, the heading sits beside it,
+   and there is no dividing line above each section heading (the line is for phones). */
 @media (min-width: 768px) {
-  .pc-section-head { gap: 12px; }
-  .pc-section-num { width: 32px; height: 32px; font-size: 0.95rem; }
+  .course-card--split.pc-section { position: relative; }
+  .pc-section-head { display: block; padding-left: 48px; }
+  .pc-section-num { position: absolute; top: 0; left: 0; width: 36px; height: 36px; border-radius: 0; font-size: 1rem; }
   .course-card--split .pc-section-title { border-top: 0; padding-top: 0; margin-top: 0; }
 }
 .pc-section-summary { margin: 0 0 6px; }
