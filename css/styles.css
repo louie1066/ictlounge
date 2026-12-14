@@ -6075,11 +6075,13 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   font-size: 1.2rem; font-weight: 700; color: #ffffff; background: #1d6fa5;
 }
 .course-card--split .pc-section-title { margin: 4px 0 4px; font-size: 1.2rem; }
-/* Desktop and tablet (cards): no section number, and no dividing line above each section heading (the line is for phones). */
+/* Desktop and tablet (cards): no section number, no dividing line above each section heading (the line is for phones),
+   and a 3px blue top edge on each section card to tell the sections apart. */
 @media (min-width: 768px) {
   .pc-section-num { display: none; }
   .pc-section-head { display: block; }
   .course-card--split .pc-section-title { border-top: 0; padding-top: 0; margin-top: 0; }
+  .course-card--split.pc-section { border-top: 3px solid #1d6fa5; }
 }
 .pc-section-summary { margin: 0 0 6px; }
 .pc-progress-text { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
