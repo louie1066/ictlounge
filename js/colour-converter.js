@@ -726,6 +726,17 @@
     }
     shadeVerdict.textContent = text;
 
+    // Accessible Colour Finder page only: the "fix it" area shows when something fails, a note shows for a mode that
+    // already passes, and the Make it pass button shows when one shade fixes both modes.
+    var fixArea = root.querySelector("[data-fix-area]");
+    if (fixArea) { fixArea.hidden = bothPass; }
+    ["light", "dark"].forEach(function (mode) {
+      var ok = root.querySelector('[data-shade-ok="' + mode + '"]');
+      if (ok) { ok.hidden = !status[mode].pass; }
+    });
+    var fixBtn = root.querySelector("[data-fixit]");
+    if (fixBtn) { fixBtn.hidden = !shared; }
+
     // The shade boxes: the same hue and saturation at nine lightness steps
     shadeBoxes.forEach(function (box, i) {
       var shade = shadeColour(state.h, hsl.s, SHADE_STEPS[i]);
@@ -871,6 +882,15 @@
   // Accessible shades: the two background boxes, the level, and the Use and Copy buttons
   root.querySelectorAll("[data-shade-bg]").forEach(function (input) {
     var mode = input.getAttribute("data-shade-bg");
+    var nativePicker = root.querySelector('[data-bg-native="' + mode + '"]'); // the colour picker box (Accessible Colour Finder page)
+    // Keeps the colour picker box and the quick-colour buttons in step with the background
+    function syncBgControls() {
+      var hex = hexOf(shadeBgs[mode]);
+      if (nativePicker) { nativePicker.value = hex.toLowerCase(); }
+      root.querySelectorAll('[data-bg-preset="' + mode + '"]').forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-value") === hex ? "true" : "false");
+      });
+    }
     // Returns false (and shows a message) if the text is not a 6-digit or 3-digit HEX code
     function readBg() {
       var msg = sel("shade-msg", mode);
@@ -880,6 +900,7 @@
       msg.textContent = "";
       shadeBgs[mode] = { r: parsed.value.r, g: parsed.value.g, b: parsed.value.b };
       sel("shade-dot", mode).style.backgroundColor = rgbCss(shadeBgs[mode]);
+      syncBgControls();
       return true;
     }
     input.addEventListener("input", function () { if (readBg()) { updateShades(); } });
@@ -887,9 +908,43 @@
       if (readBg()) { input.value = hexOf(shadeBgs[mode]); updateShades(); } // tidy the typed text, e.g. "#abc" becomes "#AABBCC"
     });
     sel("shade-dot", mode).style.backgroundColor = rgbCss(shadeBgs[mode]);
+    syncBgControls();
+    // Quick colours: press one to use it as the background
+    root.querySelectorAll('[data-bg-preset="' + mode + '"]').forEach(function (b) {
+      b.addEventListener("click", function () {
+        input.value = b.getAttribute("data-value");
+        if (readBg()) { updateShades(); }
+      });
+    });
+    // The colour picker box
+    if (nativePicker) {
+      nativePicker.addEventListener("input", function () {
+        input.value = nativePicker.value.toUpperCase();
+        if (readBg()) { updateShades(); }
+      });
+    }
   });
 
   shadeLevelEl.addEventListener("change", updateShades);
+
+  // Accessible Colour Finder page: two buttons choose normal or large text (they set the hidden menu above)
+  function syncLevelButtons() {
+    root.querySelectorAll("[data-level-btn]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-level-btn") === shadeLevelEl.value ? "true" : "false");
+    });
+  }
+  root.querySelectorAll("[data-level-btn]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      shadeLevelEl.value = b.getAttribute("data-level-btn");
+      syncLevelButtons();
+      updateShades();
+    });
+  });
+  syncLevelButtons();
+
+  // Make it pass: use the one shade that passes on both backgrounds
+  var fixitBtn = root.querySelector("[data-fixit]");
+  if (fixitBtn) { fixitBtn.addEventListener("click", function () { useShade(shadeNow.both); }); }
 
   root.querySelectorAll("[data-shade-use]").forEach(function (btn) {
     btn.addEventListener("click", function () { useShade(shadeNow[btn.getAttribute("data-shade-use")]); });
