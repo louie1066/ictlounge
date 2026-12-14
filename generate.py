@@ -3763,12 +3763,23 @@ def pycourse_index_content():
             badge = '<p class="pc-soon">Coming soon</p>'
         ids = ",".join(l["id"] for l in section["lessons"])
         sections.append(
-            f'<section class="course-card--split pc-section{"" if section["lessons"] else " pc-section--soon"}" data-pc-section="{section["number"]}" data-pc-ids="{ids}">'
+            f'<section class="course-card--split pc-section{"" if section["lessons"] else " pc-section--soon"}" id="section-{section["number"]}" data-pc-section="{section["number"]}" data-pc-ids="{ids}">'
             f'<div class="pc-section-head"><span class="pc-section-num" aria-hidden="true">{section["number"]}</span>'
             f'<div><h2 class="pc-section-title">Section {section["number"]}: {esc(section["title"])}</h2>'
             f'<p class="pc-section-summary">{esc(section["summary"])}</p>{badge}'
             f'{pc_notes_button(section, " pc-notes-link--home")}</div></div>{body}</section>')
+    # Right-hand card: a link to each section on this page (as the lesson pages have their section menu)
+    side_rows = "".join(
+        f'<li><a href="#section-{sec["number"]}">{sec["number"]}. {esc(sec["title"])}</a></li>' if sec["lessons"]
+        else f'<li><span class="unit-current">{sec["number"]}. {esc(sec["title"])} (coming soon)</span></li>'
+        for sec in PYCOURSE["sections"])
+    side = ('<aside class="lesson-side page-side pc-side pc-side--home" aria-label="Python Course menu">\n'
+            '<div class="unit-box news-box news-box--sticky">\n'
+            '<h2 class="unit-box-title" id="pc-side-title">Course sections</h2>\n'
+            f'<ul class="unit-list">{side_rows}</ul>\n'
+            '<p class="unit-back"><a href="#your-progress">Save or load progress</a></p>\n</div>\n</aside>\n')
     return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(PYCOURSE["title"])}</h1><p class="lead">{esc(PYCOURSE["intro"])}</p>'
@@ -3791,7 +3802,8 @@ def pycourse_index_content():
         '<label for="pc-load-progress" class="quiz-button pdf-secondary">Load progress</label></p>'
         '<p class="pc-status" role="status" aria-live="polite" data-pc-progress-status></p></div>'
         '</div>'
-        f'<div class="pc-sections">{"".join(sections)}</div>'
+        f'<div class="pc-sections">{"".join(sections)}</div>\n'
+        f'</article>\n{side}</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
     )
 
