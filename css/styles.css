@@ -5265,6 +5265,10 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .cc-pass { color: var(--cc-ok); }
 .cc-fail { color: var(--cc-bad); }
 .cc-recent { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* The site's list rules (.lesson-card ul, bullets) would otherwise give the Recent colours list bullets and one column on desktop */
+.lesson .lesson-card ul.cc-recent { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lesson .lesson-card ul.cc-recent > li { margin: 0; padding: 0; }
+.lesson .lesson-card ul.cc-recent > li::before { content: none; }
 .cc-recent-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px 6px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
 .cc-recent-btn:hover { background: var(--current-row); }
 .cc-recent-chip { position: relative; flex: 0 0 28px; width: 28px; height: 28px; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; }
