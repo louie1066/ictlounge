@@ -3699,7 +3699,7 @@ def pycourse_lesson_content(section, lesson):
         f'<section class="lesson-card lesson-head pc-lesson" data-pc-lesson="{lesson["id"]}">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Lesson {number} of {len(section["lessons"])}</p>\n'
-        f'<h1>{esc(lesson["title"])}</h1>\n<p class="lead no-clamp">{esc(lesson["summary"])}</p>\n'
+        f'<h1>{esc(lesson["title"])}</h1>\n<p class="lead">{esc(lesson["summary"])}</p>\n'
         + (f'<p class="pc-notes-top">{pc_notes_button(section)}<span>Stuck, or want more practice? Read the detailed notes for this section.</span></p>\n'
            if section.get("notes_data") else "") +
         f'<div class="pc-steps" data-pc-steps>\n{steps}</div>\n'
@@ -3849,7 +3849,7 @@ def pycourse_notes_content(section):
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
-        f'<h1>{esc(notes["title"])}</h1>\n<p class="lead no-clamp">{esc(notes["summary"])}</p>\n'
+        f'<h1>{esc(notes["title"])}</h1>\n<p class="lead">{esc(notes["summary"])}</p>\n'
         '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
         'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
         '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.</p>\n'

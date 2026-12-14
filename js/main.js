@@ -890,8 +890,8 @@ document.addEventListener("click", function (event) {
   }
 })();
 
-// 4. Lesson header. (a) A summary longer than 3 lines is cut to 3 lines with a + button at the right edge under
-//    it. (b) The key words box is a <details>: open when its list fits in 3 lines, closed when it is longer.
+// 4. Lesson header. (a) Under 1024px, a summary longer than 3 lines is cut to 3 lines with a + button at the right
+//    edge under it. At 1024px and up the full summary shows and there is no button. (b) The key words box is a <details>: open when its list fits in 3 lines, closed when it is longer.
 //    The line count is measured on the real screen, so it follows the screen width. Without this script the
 //    summary shows in full and the key words box starts closed.
 (function () {
@@ -909,8 +909,14 @@ document.addEventListener("click", function (event) {
     button.setAttribute("aria-label", "Show more");
     button.setAttribute("aria-expanded", "false");
     lead.parentNode.insertBefore(button, lead.nextSibling);
+    var wideScreen = window.matchMedia("(min-width: 1024px)");
     var updateLead = function () {
       lead.classList.remove("is-clamped");
+      if (wideScreen.matches) {   // desktop: full summary, no + button
+        button.hidden = true;
+        lead.classList.remove("has-toggle");
+        return;
+      }
       var lineHeight = parseFloat(window.getComputedStyle(lead).lineHeight) || 24;
       var tooLong = Math.round(lead.getBoundingClientRect().height / lineHeight) > 3;
       button.hidden = !tooLong;
