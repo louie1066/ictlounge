@@ -62,6 +62,8 @@
   /* ---------- 2. Running Python ---------- */
 
   var STOP = { stopped: true };
+  var NEEDMORE = { needMore: true };   // a test run asked for more typed answers than the test gives
+  var NOINPUT = { noInput: true };     // a function called by a "call" check used input()
   var skulptLoading = null;
   var active = null;   // the program running now: { stop() }
 
@@ -246,11 +248,13 @@
     if (keyboardOpen()) { waitForViewport(go, 120); } else { setTimeout(go, 120); }
   }
 
-  /* Runs one program. o = { code, fast, inputs (array or null), write(text), ask(prompt) -> Promise, turtle (element) }.
-     Resolves with { ok, stopped, loadFailed, error, output, log }. */
+  /* Runs one program. o = { code, fast, inputs (array or null), strict, write(text), ask(prompt) -> Promise, turtle (element) }.
+     With strict (a test run) the program may not ask for more answers than o.inputs holds: the run ends and ranOut is true.
+     Resolves with { ok, stopped, loadFailed, error, output, log, ranOut, call }.
+     call(name, args) -> Promise runs a function the program defined (for the "call" check): { value } | { missing } | { error } | { stopped }. */
   function runProgram(o) {
     stopActive();
-    var me = { stopped: false, rejectInput: null };
+    var me = { stopped: false, rejectInput: null, quiet: false, calling: false };
     me.stop = function () { me.stopped = true; if (me.rejectInput) { me.rejectInput(STOP); } };
     active = me;
     var output = "", log = [], inputs = (o.inputs || []).slice();
@@ -268,13 +272,19 @@
       Sk.builtins.__course_fast__ = new Sk.builtin.func(function () { return o.fast ? Sk.builtin.bool.true$ : Sk.builtin.bool.false$; });
       Sk.builtinFiles.files["src/lib/_course_check.py"] = RECORDER;
       Sk.configure({
-        output: function (text) { output += text; o.write(text); },
+        output: function (text) { if (me.quiet) { return; } output += text; o.write(text); },
         read: readModule,
         inputfun: function (prompt) {
+          if (me.calling) { me.sawInput = true; return Promise.reject(NOINPUT); }   // a function called by a check may not ask questions
           if (inputs.length) {   // a Submit run types the task's test answers for the learner
             var answer = String(inputs.shift());
             o.write((prompt == null ? "" : String(prompt)) + answer + "\n");
             return answer;
+          }
+          if (o.strict) {   // a test run: no answer left to type, so the program is stopped instead of waiting for the learner
+            o.write((prompt == null ? "" : String(prompt)) + "\n");
+            me.ranOut = true;   // Skulpt wraps the rejection in its own error, so the flag is what the catch below looks for
+            return Promise.reject(NEEDMORE);
           }
           return new Promise(function (resolve, reject) {
             me.rejectInput = reject;
@@ -292,9 +302,10 @@
       return Sk.misceval.asyncToPromise(function () {
         return Sk.importMainWithBody("<stdin>", false, source, true);
       }, { "*": function () { if (me.stopped) { throw STOP; } } });
-    }).then(function () {
-      return { ok: true, output: output, log: log, turtle: turtle };
+    }).then(function (mod) {
+      return { ok: true, output: output, log: log, turtle: turtle, call: callFunction(me, mod) };
     }, function (err) {
+      if (err === NEEDMORE || me.ranOut) { return { ok: true, ranOut: true, output: output, log: log, turtle: turtle, call: null }; }
       if (err === STOP || me.stopped) { return { stopped: true, output: output, log: log, turtle: turtle }; }
       if (err && err.message === "load") { return { loadFailed: true, output: output, log: log, turtle: turtle }; }
       return { ok: false, error: H.errorInfo(err), output: output, log: log, turtle: turtle };
@@ -302,6 +313,32 @@
       if (active === me) { active = null; }
       return result;
     });
+  }
+
+  /* Gives a finished run a way to call a function that the program defined (used by the "call" check). It runs the way the
+     program did, so Stop and the 8 second guard can end a function that never returns, and nothing the function prints
+     reaches the output box. Resolves { value } | { missing } | { usedInput } | { error } | { stopped }. */
+  function callFunction(me, mod) {
+    return function (name, args) {
+      var Sk = window.Sk;
+      var fn = mod && mod.$d ? mod.$d[name] : null;
+      if (!fn) { return Promise.resolve({ missing: true }); }
+      me.stopped = false; me.quiet = true; me.calling = true; me.sawInput = false;
+      active = me;
+      return Sk.misceval.asyncToPromise(function () {
+        return Sk.misceval.callsimOrSuspendArray(fn, args.map(function (a) { return Sk.ffi.remapToPy(a); }));
+      }, { "*": function () { if (me.stopped) { throw STOP; } } }).then(function (r) {
+        return { value: Sk.ffi.remapToJs(r) };
+      }, function (err) {
+        if (err === STOP || me.stopped) { return { stopped: true }; }
+        if (me.sawInput) { return { usedInput: true }; }
+        return { error: H.errorInfo(err) };
+      }).then(function (res) {
+        me.quiet = false; me.calling = false;
+        if (active === me) { active = null; }
+        return res;
+      });
+    };
   }
 
   /* ---------- 3. Checking a drawing ---------- */
@@ -390,14 +427,64 @@
     return true;
   }
 
-  /* Runs every check of a task. Returns [{ ok, message }] in the same order as the checks. */
+  /* The value of a Python result or argument as Python would print it inside a message: True, "text", [1, 2], None. */
+  function showValue(v) {
+    if (v === null || v === undefined) { return "None"; }
+    if (v === true) { return "True"; }
+    if (v === false) { return "False"; }
+    if (typeof v === "string") { return '"' + v + '"'; }
+    if (Array.isArray(v)) { return "[" + v.map(showValue).join(", ") + "]"; }
+    return String(v);
+  }
+  function callText(c) { return c.fn + "(" + (c.args || []).map(showValue).join(", ") + ")"; }
+  function sameValue(a, b) {
+    if (typeof a === "number" && typeof b === "number") { return Math.abs(a - b) < 1e-9; }
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+
+  /* Runs the "call" checks of a task before runChecks: each one calls the learner's function and keeps what happened in
+     result.calls[index of the check]. Resolves when every call is done. */
+  function resolveCalls(checks, result) {
+    result.calls = {};
+    var chain = Promise.resolve();
+    checks.forEach(function (c, k) {
+      if (c.type !== "call") { return; }
+      chain = chain.then(function () {
+        if (!result.call) { result.calls[k] = { missing: true }; return null; }
+        return result.call(c.fn, c.args || []).then(function (r) { result.calls[k] = r; });
+      });
+    });
+    return chain;
+  }
+
+  /* Runs every check of a task. Returns [{ ok, message }] in the same order as the checks. A "call" check needs resolveCalls first. */
   function runChecks(checks, result, code) {
     var drawing = analyse(result.log);
     var outLines = result.output.split("\n").filter(function (l) { return l.trim() !== ""; });
-    return checks.map(function (c) {
-      var ok = false, message = c.fail, note = "", count;
+    return checks.map(function (c, idx) {
+      var ok = false, message = c.fail, note = "", count, got;
       switch (c.type) {
         case "output_lines": ok = outLines.length >= c.min; break;
+        case "output_lacks":   // the output must NOT contain this text (same loose matching as output_has)
+          ok = looseText(result.output).indexOf(looseText(c.text)) === -1;
+          if (!ok) { message = c.fail + " Your program showed: " + c.text; }
+          break;
+        case "call":   // call the learner's function with set arguments and compare what it returns
+          got = (result.calls || {})[idx] || { missing: true };
+          if (got.missing) { message = "Your program does not define a function called " + c.fn + ". Check the name, and that the line starts with def."; }
+          else if (got.usedInput) { message = c.fn + " must not use input(). It gets its value from the arguments."; }
+          else if (got.stopped) { message = "Calling " + callText(c) + " ran for too long. Does the function have a loop that never ends?"; }
+          else if (got.error) { message = "Calling " + callText(c) + " gave an error: " + got.error.type + ": " + got.error.message; }
+          else {
+            ok = sameValue(got.value, c.expect);
+            if (!ok) { message = c.fail + " " + callText(c) + " returned " + showValue(got.value) + " but should return " + showValue(c.expect) + "."; }
+          }
+          break;
+        case "file_has":   // a file the program wrote (virtual files arrive with result.files; no lesson uses this check yet)
+          got = result.files && result.files[c.name];
+          ok = typeof got === "string" && looseText(got).indexOf(looseText(c.text)) !== -1;
+          if (!ok) { message = c.fail + " The check looks in " + c.name + " for: " + c.text; }
+          break;
         case "output_has":
           // Small differences do not fail a check: capital letters, commas and other punctuation, and extra spaces are ignored
           ok = looseText(result.output).indexOf(looseText(c.text)) !== -1;
@@ -799,15 +886,20 @@
       paint();
     }
 
-    function start(fast, inputs, onStart) {
+    // opt (test runs): keep = leave the output box as it is (the next test adds to it), strict = never wait for the learner to type,
+    // heading = a line written before the program starts
+    function start(fast, inputs, onStart, opt) {
+      opt = opt || {};
       var typing = keyboardOpen();   // measured before the keyboard closes (Android moves focus to the button, so focus alone is not enough)
       typing = closeKeyboard() || typing;
       flush();
-      pending = "";
-      consoleBox.textContent = "";
-      help.hidden = true;
-      errorLine = 0;
-      paint();
+      if (!opt.keep) {
+        pending = "";
+        consoleBox.textContent = "";
+        help.hidden = true;
+        errorLine = 0;
+        paint();
+      }
       var turtle = usesTurtle(area.value);
       turtleBox.hidden = !turtle;
       outCol.hidden = turtle;   // a drawing program that prints nothing shows only its drawing
@@ -818,12 +910,13 @@
       // so the learner sees it from the first line. A short pause after a scroll lets the eye catch up.
       stopEarly = false;
       var code = area.value;
-      var p = reveal(turtle ? turtleBox : outCol, typing).then(function (moved) {
+      var p = (opt.keep ? Promise.resolve(false) : reveal(turtle ? turtleBox : outCol, typing)).then(function (moved) {
         return moved ? pause(150) : null;
       }).then(function () {
         if (stopEarly) { return { stopped: true, output: "", log: [], turtle: turtle }; }   // Stop was clicked while the page was scrolling
         if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
-        return runProgram({ code: code, fast: fast, inputs: inputs, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
+        if (opt.heading) { write((consoleBox.textContent && !/\n$/.test(consoleBox.textContent + pending) ? "\n" : "") + opt.heading + "\n"); }
+        return runProgram({ code: code, fast: fast, inputs: inputs, strict: opt.strict, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
       });
       return p.then(function (res) {
         flush();
@@ -840,6 +933,85 @@
     runBtn.addEventListener("click", run);
     stopBtn.addEventListener("click", function () { stopEarly = true; stopActive(); });
 
+    /* Submit for a task with "tests": the program runs once for each test (its own typed answers), each run is checked
+       on its own, and the test table shows a result for every row. A test run never waits for the learner to type. */
+    function showTest(row, ok, message) {
+      var cell = row.querySelector(".pc-test-result .pc-cell");
+      row.classList.remove("is-pass", "is-fail");
+      if (ok === null) { cell.textContent = row.querySelector(".pc-test-result").getAttribute("data-idle"); return; }
+      row.classList.add(ok ? "is-pass" : "is-fail");
+      cell.textContent = "";
+      cell.appendChild(el("strong", "pc-test-verdict", ok ? "\u2713 Pass" : "\u2717 Fail"));
+      if (message) { cell.appendChild(el("span", "pc-check-msg", message)); }
+    }
+
+    function submitTests() {
+      var tests = opts.task.tests, code = area.value, outcomes = [], aborted = false;
+      var rows = mount.parentNode.querySelectorAll("[data-pc-test]");
+      var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
+      rows.forEach(function (row) { showTest(row, null); });
+      var chain = Promise.resolve();
+      tests.forEach(function (t, k) {
+        chain = chain.then(function () {
+          if (aborted) { return null; }
+          timedOut = false;
+          return start(true, t.inputs || [], function () { guardOn = true; armGuard(); },
+            { keep: k > 0, strict: true, heading: "--- Test " + (k + 1) + ": " + t.name + " ---" }).then(function (res) {
+            stopGuard();
+            if (res.loadFailed || (res.stopped && !timedOut)) { aborted = true; return null; }   // Stop was clicked
+            outcomes[k] = { res: res, timedOut: timedOut };
+            if (timedOut || !res.ok || res.ranOut) { return null; }
+            guardOn = true; armGuard();   // calling the learner's functions gets the same time limit
+            return resolveCalls(t.checks, res).then(stopGuard);
+          });
+        });
+      });
+      return chain.then(function () {
+        stopGuard();
+        if (aborted) { rows.forEach(function (row) { showTest(row, null); }); return; }
+        var failed = 0, problems = [];
+        tests.forEach(function (t, k) {
+          var o = outcomes[k], ok = false, message = "";
+          if (o.timedOut) { message = "Your program ran for too long and was stopped. Does a loop never end?"; }
+          else if (!o.res.ok) { message = "Your program stopped with an error: " + o.res.error.type + ": " + o.res.error.message + "."; }
+          else if (o.res.ranOut) { message = "Your program asked for more answers than this test types (" + (t.inputs || []).join(", ") + "). Does it ask again after a good answer?"; }
+          else {
+            var bad = runChecks(t.checks, o.res, code).filter(function (m) { return !m.ok; });
+            ok = bad.length === 0;
+            message = bad.map(function (m) { return m.message; }).join(" ");
+          }
+          if (!ok) { failed += 1; problems.push({ name: t.name, message: message }); }
+          showTest(rows[k], ok, message);
+        });
+        // checks on the code itself (code_has, code_lacks) are listed above the table, like in any task
+        var marks = runChecks(opts.task.checks || [], { output: "", log: [] }, code);
+        marks.forEach(function (m, k) {
+          var li = checkItems[k];
+          if (!li) { return; }
+          li.classList.add(m.ok ? "is-pass" : "is-fail");
+          if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); failed += 1; problems.push({ name: "Check", message: m.message }); }
+        });
+        var passed = failed === 0;
+        result.hidden = false;
+        result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
+        result.textContent = "";
+        var head = el("p");
+        head.appendChild(el("strong", null, passed ? "Great work!" : "Not yet."));
+        head.appendChild(document.createTextNode(passed ? " Your program passed all " + tests.length + " tests."
+          : " " + failed + (failed === 1 ? " test or check did" : " tests or checks did") + " not pass. Change your code, then click Submit again."));
+        result.appendChild(head);
+        if (problems.length) {   // the failures are repeated here, under the code, so the learner need not scroll up to the table
+          var list = el("ul", "pc-fail-list");
+          problems.forEach(function (pr) { var li = el("li"); li.appendChild(el("strong", null, pr.name + ": ")); li.appendChild(document.createTextNode(pr.message)); list.appendChild(li); });
+          result.appendChild(list);
+        }
+        say(passed ? "Every test passed." : "Some tests did not pass yet.", !passed);
+        if (passed && opts.onPass) { opts.onPass(); }
+        if (passed && PHONE.matches) { revealFinish(outCol); }
+        else { reveal(result); }
+      });
+    }
+
     if (isTask) {
       var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
       submitBtn.addEventListener("click", function () {
@@ -847,6 +1019,7 @@
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg, .pc-check-note"); if (m) { m.remove(); } });
         result.hidden = true;
         timedOut = false;
+        if (opts.task.tests) { submitTests(); return; }
         start(true, opts.task.inputs, function () { guardOn = true; armGuard(); }).then(function (res) {
           stopGuard();
           if (timedOut) {

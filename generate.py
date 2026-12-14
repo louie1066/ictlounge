@@ -3505,7 +3505,10 @@ PC_COURSE_SETUP = {
                         "app": "computelounge-python-course-2", "script_course": "python-course-2"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
-PC_CHECK_TYPES = {"output_lines", "output_has", "code_has", "code_lacks", "length", "shape", "colours", "used", "segments"}
+PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "call", "file_has",
+                  "length", "shape", "colours", "used", "segments"}
+PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
+PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
 
 def load_pycourse(slug):
@@ -3535,6 +3538,22 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in PC_CHECK_TYPES:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
+                    if step.get("tests") and check["type"] not in PC_CODE_ONLY_CHECKS:
+                        sys.exit(f"{where}: with \"tests\", the step's own checks may only look at the code; put output and call checks inside a test")
+                if step.get("tests"):   # several runs on Submit: [{name, kind, inputs, checks}], shown as a table of tests
+                    if step["type"] != "code":
+                        sys.exit(f"{where}: only a code step can have tests")
+                    for t, test in enumerate(step["tests"], 1):
+                        here = f"{where}, test {t}"
+                        if test.get("kind") and test["kind"] not in PC_TEST_KINDS:   # kind is optional: lessons before the kinds are taught leave it out
+                            sys.exit(f"{here}: kind must be one of {', '.join(PC_TEST_KINDS)}")
+                        if not test.get("name") or not test.get("checks"):
+                            sys.exit(f"{here}: a test needs a name and at least one check")
+                        for check in test["checks"]:
+                            if check.get("type") not in PC_CHECK_TYPES - PC_CODE_ONLY_CHECKS or not check.get("label") or not check.get("fail"):
+                                sys.exit(f"{here}: each check needs a type that looks at a run, a label and a fail message")
+                            if check["type"] == "call" and not (check.get("fn") and "args" in check and "expect" in check):
+                                sys.exit(f"{here}: a call check needs fn, args and expect")
                 if step.get("image") and not (ROOT / "images" / step["image"]["src"]).exists():
                     sys.exit(f"{where}: images/{step['image']['src']} does not exist")
                 if step.get("image") and not step["image"].get("alt"):
@@ -3655,6 +3674,44 @@ def pc_bullets(html):
     return "".join(piece if piece.startswith("<aside") else re.sub(r"<p>(.*?)</p>", one, piece, flags=re.S) for piece in pieces)
 
 
+def pc_py(value):
+    """A JSON value as Python source (True, None, "text", [1, 2]) for the test table."""
+    if value is True:
+        return "True"
+    if value is False:
+        return "False"
+    if value is None:
+        return "None"
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ", ".join(pc_py(v) for v in value) + "]"
+    return str(value)
+
+
+def pc_tests_table(tests):
+    """The table of a code step with "tests": one row per test with its kind, the test data, what should happen and a Result
+    cell that js/py-course.js fills in on Submit. On phones each row is stacked (the cells carry data-label). The Kind column
+    appears only when the tests name their kinds (lessons 1 to 4 of Section 3 come before the kinds are taught)."""
+    rows = ""
+    has_kind = any(t.get("kind") for t in tests)
+    for k, test in enumerate(tests):
+        parts = [", then ".join(f"<code>{esc(str(a))}</code>" for a in test.get("inputs", []))] if test.get("inputs") else []
+        parts += [f"<code>{esc(c['fn'] + '(' + ', '.join(pc_py(a) for a in c['args']) + ')')}</code>" for c in test["checks"] if c["type"] == "call"]
+        data = "<br>".join(parts) or "No input"
+        expected = "<br>".join(esc(c["label"]) for c in test["checks"])
+        kind = (f'<td data-label="Kind"><div class="pc-cell"><span class="pc-kind pc-kind--{test["kind"]}">{test["kind"].capitalize()}</span></div></td>'
+                if has_kind else "")
+        rows += (f'<tr data-pc-test="{k}"><td data-label="Test"><div class="pc-cell">{esc(test["name"])}</div></td>{kind}'
+                 f'<td data-label="Test data"><div class="pc-cell">{data}</div></td><td data-label="Expected"><div class="pc-cell">{expected}</div></td>'
+                 '<td class="pc-test-result" data-label="Result" data-idle="Not run yet"><div class="pc-cell">Not run yet</div></td></tr>')
+    return ('<p class="pc-checks-title">Submit runs your program once for each test:</p>'
+            '<div class="table-wrap"><table class="lesson-table pc-test-table"><thead><tr><th scope="col">Test</th>'
+            + ('<th scope="col">Kind</th>' if has_kind else "") +
+            '<th scope="col">Test data</th><th scope="col">Expected</th><th scope="col">Result</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
 def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
@@ -3698,10 +3755,12 @@ def pc_step_html(lesson, number, step):
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "code":
+        step_checks = step.get("checks", [])
+        tests = step.get("tests")
         checks = "".join(
             f'<li data-pc-check="{k}">{esc(c["label"])}'
             + (f' <span class="pc-check-looks">Looks for <code>{esc(c["text"])}</code></span>' if c["type"] == "output_has" else "")
-            + '</li>' for k, c in enumerate(step["checks"]))
+            + '</li>' for k, c in enumerate(step_checks))
         given = [str(a) for a in step.get("inputs", [])]
         if len(given) == 1:
             typed = f'It types <code>{esc(given[0])}</code> when your program asks its question.'
@@ -3711,15 +3770,23 @@ def pc_step_html(lesson, number, step):
             typed = ""
         test_box = (f'<p class="pc-test"><strong>Submit tests your program for you.</strong> {typed} '
                     'You do not type these yourself. Use Run to try your own answers.</p>') if typed else ""
+        if tests:
+            test_box = ('<p class="pc-test"><strong>Submit tests your program for you.</strong> It runs your program once for each test in the table '
+                        'and types the test data itself. You do not type these yourself. Use Run to try your own answers.</p>')
         loose = ('<p class="pc-loose">Capital letters, commas and extra spaces do not matter.</p>'
-                 if any(c["type"] == "output_has" for c in step["checks"]) else "")
-        task = {"starter": "\n".join(step.get("starter", [])), "checks": step["checks"], "inputs": step.get("inputs", [])}
+                 if any(c["type"] == "output_has" for c in step_checks + [c for t in (tests or []) for c in t["checks"]]) else "")
+        task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
+        if tests:
+            task["tests"] = tests
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
         body += (f'{step.get("html", "")}{pc_figure(step)}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
-                 f'{test_box}<p class="pc-checks-title">Submit checks that your program:</p><ul class="pc-checks">{checks}</ul>{loose}'
+                 f'{test_box}'
+                 + (f'<p class="pc-checks-title">Submit checks that your program:</p><ul class="pc-checks">{checks}</ul>' if step_checks else "")
+                 + (pc_tests_table(tests) if tests else "") +
+                 f'{loose}'
                  f'{hint}<div data-pc-editor></div>'
                  '<noscript><p class="tool-noscript">The code editor needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
