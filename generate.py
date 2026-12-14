@@ -3329,7 +3329,7 @@ def tools_side(current=None):
     explore = "".join(f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
     cats = tool_categories()
     rows = "".join(f'<li><a href="index.html#{anchor}">{esc(title)}</a></li>' for title, anchor, _, _ in cats)
-    cards = ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
+    cards = ('<div class="unit-box news-box explore-box">\n<h2 class="unit-box-title" id="tools-site-title">Explore</h2>\n'
              f'<ul class="unit-list">{explore}</ul>\n</div>\n'
              '<div class="unit-box news-box">\n<h2 class="unit-box-title" id="tools-cats-title">Tool categories</h2>\n'
              f'<ul class="unit-list">{rows}</ul>\n</div>\n')

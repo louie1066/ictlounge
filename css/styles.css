@@ -6241,3 +6241,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-solution > summary { display: none; }
   .pc-code { white-space: pre-wrap; }
 }
+
+/* 2026-12-14: the Explore card (footer pages and tool pages) is shown on phones only. From 768px up the header menus do the same job. */
+@media (min-width: 768px) { .explore-box { display: none; } }
