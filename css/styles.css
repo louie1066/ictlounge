@@ -6433,3 +6433,13 @@ body.ppf-viewing { overflow: hidden; }
 .ppf-keep[aria-pressed="true"] { background: #16a34a; border-color: #15803d; color: #fff; }
 .ppf-keep[aria-pressed="true"]:hover:not(:disabled) { background: #15803d; color: #fff; }
 .ppf-viewer-body.is-kept canvas { outline: 4px solid #22c55e; outline-offset: 2px; }
+/* Viewer: whiteout boxes laid over the page (white in the new PDF; dashed red on screen so they are easy to see) */
+.ppf-page { position: relative; display: inline-block; vertical-align: top; }
+.ppf-page > canvas { display: block; }
+.ppf-boxes { position: absolute; inset: 0; }
+.ppf-box { position: absolute; background: #fff; outline: 2px dashed #dc2626; outline-offset: -2px; pointer-events: none; }
+.ppf-box.is-draft { outline-style: solid; }
+.ppf-page.is-whiting { cursor: crosshair; touch-action: none; user-select: none; }
+.ppf-page.is-whiting .ppf-box { pointer-events: auto; cursor: pointer; }
+.ppf-whiteout[aria-pressed="true"] { background: #b45309; border-color: #92400e; color: #fff; }
+.ppf-whiteout[aria-pressed="true"]:hover:not(:disabled) { background: #92400e; color: #fff; }
