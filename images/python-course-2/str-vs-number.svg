@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" width="640" height="470" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left, plus joins strings, so the strings 5 and 3 make 53. On the right, plus adds numbers, so 5 plus 3 makes 8. Below, joining the text Score and the number 7 is a TypeError, but joining it with str of 7 gives Score: 7</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="470" fill="#ffffff"/>
+  <rect x="15" y="16" width="300" height="214" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="56" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Strings: + joins</text>
+  <text x="165" y="112" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"5" + "3"</text>
+  <text x="165" y="156" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">↓</text>
+  <text x="165" y="204" font-size="32" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"53"</text>
+  <rect x="325" y="16" width="300" height="214" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="56" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Numbers: + adds</text>
+  <text x="475" y="112" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5 + 3</text>
+  <text x="475" y="156" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">↓</text>
+  <text x="475" y="204" font-size="32" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8</text>
+  <rect x="15" y="258" width="300" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="296" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text + number</text>
+  <text x="165" y="338" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Score: " + 7</text>
+  <text x="165" y="384" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">TypeError</text>
+  <rect x="325" y="258" width="300" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="296" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change it with str()</text>
+  <text x="475" y="338" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Score: " + str(7)</text>
+  <text x="475" y="384" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Score: 7</text>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">str() turns a number into a string.</text>
+</svg>

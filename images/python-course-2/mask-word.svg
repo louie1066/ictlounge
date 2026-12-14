@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>The secret word robot with the guessed letters o and b. Each letter is tested with in guessed. The letters r and t are not guessed, so they show as an underscore. The letters o, b and o are guessed, so they show as themselves. The word shown is _obo_</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">guessed = "ob"</text>
+  <text x="10" y="112" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">secret</text>
+  <rect x="130" y="70" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="170.0" y="117.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">r</text>
+  <rect x="210" y="70" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="250.0" y="117.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
+  <rect x="290" y="70" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="330.0" y="117.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">b</text>
+  <rect x="370" y="70" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="410.0" y="117.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
+  <rect x="450" y="70" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="490.0" y="117.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">t</text>
+  <text x="10" y="214" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">in guessed?</text>
+  <rect x="136" y="188" width="68" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="170.0" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <path d="M170.0 144V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="216" y="188" width="68" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="250.0" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <path d="M250.0 144V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="296" y="188" width="68" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330.0" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <path d="M330.0 144V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="376" y="188" width="68" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="410.0" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <path d="M410.0 144V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="456" y="188" width="68" height="44" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="490.0" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <path d="M490.0 144V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="10" y="332" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">shown</text>
+  <rect x="130" y="290" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="170.0" y="337.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">_</text>
+  <rect x="210" y="290" width="80" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="250.0" y="337.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
+  <rect x="290" y="290" width="80" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330.0" y="337.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">b</text>
+  <rect x="370" y="290" width="80" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="410.0" y="337.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
+  <rect x="450" y="290" width="80" height="70" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="490.0" y="337.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">_</text>
+  <path d="M170.0 236V286" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M250.0 236V286" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M330.0 236V286" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M410.0 236V286" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M490.0 236V286" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes: show the letter.   No: show _</text>
+</svg>

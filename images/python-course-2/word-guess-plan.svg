@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart for the word guess game. Start, then set secret to robot and guessed to an empty string. Build the shown word from each letter that was guessed, or an underscore. Output shown. If shown equals secret, output You got it and end. If not, input a guess, add it to guessed, and go back to build shown again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="760" fill="#ffffff"/>
+  <rect x="150.0" y="10.0" width="150" height="48" rx="24.0" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="225" y="43" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">START</text>
+  <path d="M225 58V92" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="94" width="330" height="74" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="225" y="122" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">secret ← "robot"</text>
+  <text x="225" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">guessed ← ""</text>
+  <path d="M225 168V202" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="45" y="204" width="360" height="84" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="225" y="236" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Build shown: each letter</text>
+  <text x="225" y="266" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">if guessed, else _</text>
+  <path d="M225 288V322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="112.0,322.0 360.0,322.0 338.0,378.0 90.0,378.0" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="225" y="358" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">OUTPUT shown</text>
+  <path d="M225 378V412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="225,414.0 360.0,470 225,526.0 90.0,470" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="225" y="478" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">shown = secret ?</text>
+  <path d="M225 526V572" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <text x="267" y="556" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <polygon points="112.0,574.0 360.0,574.0 338.0,630.0 90.0,630.0" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="225" y="610" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">OUTPUT You got it</text>
+  <path d="M225 630V664" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="150.0" y="666.0" width="150" height="48" rx="24.0" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="225" y="699" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">END</text>
+  <path d="M360 470H505V518" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="400" y="452" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No</text>
+  <polygon points="417.0,520.0 615.0,520.0 593.0,584.0 395.0,584.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="505" y="560" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INPUT guess</text>
+  <path d="M505 584V626" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="395" y="628" width="220" height="68" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="505" y="656" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">guessed ←</text>
+  <text x="505" y="682" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">guessed + guess</text>
+  <path d="M505 696V738H14V246H41" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+</svg>
