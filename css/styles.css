@@ -4558,6 +4558,15 @@ html.js .carousel-btn { display: flex; }
 .pdf-file-name { flex: 1 1 12rem; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .pdf-file-meta { color: var(--text-muted); font-size: 0.9rem; }
 .pdf-file-actions { display: flex; gap: 6px; }
+/* First-page picture of each file in the Merge list. Drag it to reorder (mouse, or press and hold on a touch screen). */
+.pdf-file-thumb { flex: none; display: flex; align-items: center; justify-content: center; width: 4.5rem; height: 5.5rem; overflow: hidden;
+  border-radius: 4px; background: #e5e7eb; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:root[data-theme="dark"] .pdf-file-thumb { background: #0f172a; }
+.pdf-file-thumb img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.pdf-file-thumb.is-empty { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+.pdf-files li.is-dragging { position: relative; z-index: 20; pointer-events: none; opacity: 0.85; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.pdf-file-thumb:active { cursor: grabbing; }
+body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .pdf-small { padding: 4px 10px; font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border); border-radius: 6px;
   background: var(--surface); color: var(--text); }
 .pdf-small:hover:not(:disabled) { background: var(--current-row); }
