@@ -33,19 +33,49 @@
   }
 
   /* ---------- 1. Words ---------- */
-  var STOP = words("a about above after again against all also am an and any are as at be because been before being below between both but by " +
-    "can could did do does doing down during each either few for from further had has have having he her here hers him his how i if in into is " +
-    "it its itself just may me might more most my no nor not now of off on once one only or other our out over own same she should so some such " +
-    "than that the their them then there these they this those through to too two three under until up upon very was we were what when where " +
-    "which while who whom why will with within without would you your yours eg ie etc via per its many much well like");
-  // Words that describe the syllabus itself rather than the topic
-  var SYLLABUS = words("candidate candidates able understand understanding describe description describing explain explanation define definition " +
-    "identify know knowledge including include includes included example examples use uses used using different difference differences type types " +
-    "advantage advantages disadvantage disadvantages benefit benefits drawback drawbacks note notes guidance learner learners student students " +
-    "need needs way ways range following given give topic topics section sections syllabus content contents back page cambridge igcse assessment " +
-    "compare comparison comparing state recognise recognize appreciate awareness aware discuss evaluate consider demonstrate show apply analyse " +
-    "analyze purpose purposes main common various simple basic key important effect effects relevant appropriate suitable specific general " +
-    "situation situations scenario scenarios context contexts how work works working making make made");
+  // Everyday English words. They never make a useful key word, so they are dropped from the syllabus and never matched in questions.
+  var STOP = words("a about above across after again against all almost along already also although always am among an and another any anyone " +
+    "anything are around as at away be became because become becomes been before behind being below beside besides between beyond both but by " +
+    "came can cannot could did do does doing done down during each either else enough especially even ever every everything few first for " +
+    "found from further get gets getting give given gives go goes going gone got had has have having he her here hers herself him himself his " +
+    "how however i if in indeed instead into is it its itself just keep kept last later least less let like likely little long made make makes " +
+    "making many may maybe me might more most mostly much must my myself near nearly sure need needed needs neither never next no nobody none nor " +
+    "not nothing now of off often old on once one ones only onto or other others otherwise our ours out over own part parts per perhaps put " +
+    "quite rather really same say says see seen set several shall she should since so some someone something sometimes still such take taken " +
+    "takes than that the their theirs them themselves then there therefore these they thing things this those though three through thus to " +
+    "together too took toward towards two under unless until up upon us used uses using usually very want wants was way ways we well were what " +
+    "whatever when whenever where whereas whether which while who whom whose why will with within without would yet you your yours " +
+    "eg ie etc via vs also able lot lots new good best better bad high low large small big little full whole half own another next previous " +
+    "include includes included including involve involves involved involving provide provides provided providing allow allows allowed " +
+    "require requires required requiring ensure ensures ensured relate relates related relating depend depends depending based according " +
+    "become begin begins start starts end ends finish call called calls name named names refer refers referred mean means meant meaning " +
+    "show shows shown showing tell tells told ask asks asked look looks looked find finds found try tries tried work works worked working " +
+    "come comes coming know knows known think thinks thought help helps helped lead leads led move moves moved run runs ran running add adds " +
+    "added adding choose chooses chosen pick picks kind kinds number numbers amount amounts level " +
+    "levels time times day days year years week weeks people person user users someone anyone everyone");
+  // Words from exam papers and syllabuses that describe the exam or the wording of the syllabus, not the topic
+  var SYLLABUS = words("back candidate candidates student students learner learners teacher teachers examiner examiners school class lesson lessons " +
+    "mark marks marked marking scheme total question questions answer answers answered paper papers page pages section sections part parts " +
+    "figure figures diagram diagrams example examples eg exercise task tasks activity activities " +
+    "understand understanding describe describes described description describing explain explains explained explanation explaining " +
+    "define defined definition definitions identify identified identifies state states stated give gives given name names list lists " +
+    "outline outlines suggest suggests suggested justify justifies discuss discusses discussed discussion evaluate evaluation evaluating " +
+    "compare compares compared comparison comparing analyse analyses analyze analysis demonstrate demonstrates demonstrated " +
+    "apply applies applied application consider considers considered recognise recognize recognised appreciate awareness aware " +
+    "know knowledge skill skills ability abilities competence assess assessed assessment assessments objective objectives outcome outcomes " +
+    "syllabus syllabuses specification curriculum course courses unit units topic topics subject subjects content contents chapter chapters " +
+    "cambridge igcse gcse ucles edexcel ocr aqa pearson international education examination examinations exam exams test tests " +
+    "contents introduction overview summary notes note guidance guide reminder reminders see refer " +
+    "advantage advantages disadvantage disadvantages benefit benefits drawback drawbacks strength strengths weakness weaknesses " +
+    "positive negative effect effects impact impacts reason reasons cause causes result results use uses purpose purposes " +
+    "difference differences similarity similarities feature features characteristic characteristics property properties " +
+    "main common general various simple basic important importance relevant appropriate suitable specific particular typical " +
+    "different similar same another additional further extra possible necessary essential recommended optional " +
+    "situation situations scenario scenarios context contexts case cases problem problems solution solutions " +
+    "following above below previous next first second third fourth fifth final tick circle underline complete completes completed " +
+    "write written writes draw drawn show tick shade fill put choose ring space spaces " +
+    "blank dotted correct incorrect true false statement statements sentence sentences word words phrase phrases tick " +
+    "copyright permission reproduce reproduced publisher publishers owner owners acknowledge acknowledged third party parties blank");
   function words(s) {
     var set = Object.create(null);
     s.split(" ").forEach(function (w) { if (w) { set[w] = true; } });
@@ -77,7 +107,7 @@
     var out = [], seen = Object.create(null);
     function add(term) {
       var key = tokens(term).map(stem).join(" ");
-      if (!key || seen[key]) { return; }
+      if (!key || seen[key] || !/[a-z]/i.test(term)) { return; }   // not repeats, not numbers such as 2023-2025
       seen[key] = true;
       out.push(term);
     }
@@ -378,7 +408,11 @@
     el.sylName.textContent = "Reading " + file.name + "…";
     queue = queue.then(function () {
       return readPdf(file, function (i, n) { el.sylName.textContent = "Reading " + file.name + ": page " + i + " of " + n; }).then(function (pages) {
-        var text = pages.map(function (p) { return p.lines.map(function (l) { return l.text; }).join("\n"); }).join("\n");
+        // Page headers and footers (exam board name, syllabus years, web address, "Back to contents") are not topic words
+        var NOT_TOPIC = /cambridge|syllabus|www\.|\.org|\.com|back to contents|^\s*page\s*\d+\s*$|^\s*\d+\s*$/i;
+        var text = pages.map(function (p) {
+          return p.lines.filter(function (l) { return !NOT_TOPIC.test(l.text); }).map(function (l) { return l.text; }).join("\n");
+        }).join("\n");
         var found = keyTerms(text);
         if (!found.length) {
           el.sylName.textContent = file.name + ": no text found. It may be a scanned picture. Type the key words in step 2 instead.";
