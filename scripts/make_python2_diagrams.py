@@ -1,4 +1,4 @@
-"""Draws the SVG diagrams for Python Course 2, Section 1 into images/python-course-2/.
+"""Draws the SVG diagrams for Python Course 2 (Section 1, then Section 2 Working with Strings) into images/python-course-2/.
 
 Run:  python3 scripts/make_python2_diagrams.py
 Same look as the Course 1 diagrams (images/python-course): white background, Arial text, thick lines, 640 wide.
@@ -359,8 +359,377 @@ def flowchart_car_park():
     save("car-park-flowchart.svg", "A flowchart for a car park charge calculator: input the hours; if the hours are 1 or less the charge is 0, otherwise the charge is the hours minus 1, times 2; if the charge is more than 10 it becomes 10; then output the charge", b, h=870)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Section 2: Working with Strings
+# ---------------------------------------------------------------------------------------------------------------
+
+def cells(x, y, s, cell=64, h=64, fills=None, size=30, space_label=False):
+    """A row of boxes, one character per box, left edge x, top y. fills: {character number: colour pair}."""
+    out = []
+    for i, ch in enumerate(s):
+        col = (fills or {}).get(i, GREY if ch == " " else WHITE)
+        cx = x + i * cell
+        out.append(box(cx, y, cell, h, col, rx=6))
+        if ch == " ":
+            if space_label:
+                out.append(text(cx + cell / 2, y + h / 2 + 6, "space", 17, fill=LINE))
+        else:
+            out.append(text(cx + cell / 2, y + h / 2 + size * 0.36, ch, size, bold=True, mono=True))
+    return out
+
+
+def numbers(x, y, items, cell=64, size=22, fill=INK, bold=False):
+    """Small numbers centred under (or over) each box of a row."""
+    return [text(x + i * cell + cell / 2, y, str(t), size, fill=fill, bold=bold) for i, t in enumerate(items)]
+
+
+def number_boxes(x, y, items, cell, h, col, size=24, hi=None, hicol=AMBER):
+    out = []
+    for i, t in enumerate(items):
+        c = hicol if hi and i in hi else col
+        out.append(box(x + i * cell, y, cell, h, c, rx=6))
+        out.append(text(x + i * cell + cell / 2, y + h / 2 + size * 0.36, str(t), size, bold=True))
+    return out
+
+
+def chip(x, y, w, h, label, col, size=24, mono=False, bold=True):
+    return [box(x, y, w, h, col, rx=10), text(x + w / 2, y + h / 2 + size * 0.35, label, size, bold=bold, mono=mono)]
+
+
+def string_diagrams_1():
+    # --- Lesson 1 ------------------------------------------------------------------------------------------
+    # 1 A string is a row of characters
+    s, cell = "ROBO-7", 76
+    x0 = (640 - cell * len(s)) / 2
+    fills = {0: BLUE, 1: BLUE, 2: BLUE, 3: BLUE, 4: AMBER, 5: GREEN}
+    b = [text(320, 46, "A string is a row of characters", 28, bold=True)]
+    b += [text(x0 - 24, 178, '"', 72, bold=True, fill=LINE), text(x0 + cell * len(s) + 24, 178, '"', 72, bold=True, fill=LINE)]
+    b += cells(x0, 100, s, cell, cell, fills, 38)
+    yb = 100 + cell + 24
+    b.append(f'<path d="M{x0} {yb}V{yb + 18}H{x0 + cell * len(s)}V{yb}" fill="none" stroke="{LINE}" stroke-width="4"/>')
+    b.append(text(320, yb + 58, "6 characters", 28, bold=True))
+    for k, (col, name) in enumerate([(BLUE, "letters"), (AMBER, "symbols"), (GREEN, "digits")]):
+        lx = 70 + k * 190
+        b += [box(lx, 318, 34, 34, col, rx=6), text(lx + 48, 346, name, 24, anchor="start")]
+    b += [text(320, 420, "A space is a character too.", 24, bold=True)]
+    save("string-letters.svg", "A string drawn as a row of boxes inside quote marks. The string ROBO-7 has six characters: four letters, one symbol and one digit", b, h=450)
+
+    # 2 Length counts every character
+    s, cell = "Hi Zoe!", 70
+    x0 = (640 - cell * len(s)) / 2
+    b = [text(320, 42, 'How many characters are in "Hi Zoe!"?', 26, bold=True)]
+    b += cells(x0, 80, s, cell, 70, {6: AMBER}, 36, space_label=True)
+    for i in range(len(s)):
+        b.append(f'<circle cx="{x0 + i * cell + cell / 2}" cy="188" r="21" fill="{BLUE[1]}"/>' + text(x0 + i * cell + cell / 2, 196, str(i + 1), 22, fill="#ffffff", bold=True))
+    yb = 232
+    b.append(f'<path d="M{x0} {yb}V{yb + 18}H{x0 + cell * len(s)}V{yb}" fill="none" stroke="{LINE}" stroke-width="4"/>')
+    b += [text(320, 298, "The length is 7", 30, bold=True), text(320, 342, "The space and the ! count too.", 24)]
+    b += [box(60, 372, 520, 60, GREEN), text(320, 411, 'len("Hi Zoe!")   →   7', 25, mono=True, bold=True)]
+    save("string-length.svg", "The string Hi Zoe! drawn as seven boxes numbered one to seven. The space and the exclamation mark are counted, so the length is 7", b, h=455)
+
+    # 3 Position (pseudocode) and index (Python)
+    s, cell = "PLANET", 80
+    x0 = 80
+    b = [text(320, 36, "Two ways to count the same letters", 27, bold=True)]
+    b += [text(x0, 84, "Pseudocode position: starts at 1", 22, anchor="start", bold=True, fill=PURPLE[1])]
+    b += number_boxes(x0, 96, [1, 2, 3, 4, 5, 6], cell, 50, PURPLE, hi={2})
+    b += cells(x0, 146, s, cell, 80, {2: AMBER}, 40)
+    b += number_boxes(x0, 226, [0, 1, 2, 3, 4, 5], cell, 50, GREEN, hi={2})
+    b += [text(x0, 306, "Python index: starts at 0", 22, anchor="start", bold=True, fill=GREEN[1])]
+    b += [text(320, 372, "index = position − 1", 30, bold=True)]
+    b += [text(320, 420, "Python:  word[2]", 24, mono=True), text(320, 456, "Pseudocode:  SUBSTRING(Word, 3, 1)", 24, mono=True)]
+    save("index-positions.svg", "The word PLANET with two rows of numbers. Pseudocode positions run 1 to 6 above the letters. Python indexes run 0 to 5 below them. The letter A is position 3 and index 2", b, h=490)
+
+    # 4 Counting from the end
+    b = [text(320, 36, "Counting from the end", 28, bold=True)]
+    b += [text(x0, 84, "Index from the start", 22, anchor="start", bold=True, fill=GREEN[1])]
+    b += number_boxes(x0, 96, [0, 1, 2, 3, 4, 5], cell, 50, GREEN, hi={5})
+    b += cells(x0, 146, s, cell, 80, {5: AMBER}, 40)
+    b += number_boxes(x0, 226, [-6, -5, -4, -3, -2, -1], cell, 50, BLUE, hi={5})
+    b += [text(x0, 306, "Index from the end: starts at -1", 22, anchor="start", bold=True, fill=BLUE[1])]
+    b += [text(320, 372, "word[-1] is the last letter", 28, bold=True)]
+    b += [text(320, 416, "word[len(word) - 1] is the same letter", 24)]
+    save("negative-index.svg", "The word PLANET with Python indexes 0 to 5 counted from the start above the letters, and indexes minus 6 to minus 1 counted from the end below them. The last letter T is index 5 and index minus 1", b, h=450)
+
+    # 5 IndexError
+    s, cell = "PLANET", 80
+    x0 = 40
+    b = [text(520, 62, "word[6]", 28, mono=True, bold=True, fill="#b91c1c"), arrow("M520 76V132", color="#b91c1c")]
+    b += cells(x0, 140, s, cell, 80, None, 40)
+    b += [f'<rect x="{x0 + 6 * cell}" y="140" width="{cell}" height="80" rx="6" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="8 6"/>', text(x0 + 6 * cell + cell / 2, 190, "?", 40, bold=True, fill=RED[1])]
+    b += number_boxes(x0, 232, [0, 1, 2, 3, 4, 5, 6], cell, 46, GREEN, size=22)
+    b += [box(x0 + 6 * cell, 232, cell, 46, RED, rx=6), text(x0 + 6 * cell + cell / 2, 263, "6", 22, bold=True)]
+    b += [box(40, 312, 560, 64, RED), text(320, 353, "IndexError: string index out of range", 23, mono=True, bold=True)]
+    b += [box(40, 392, 560, 64, GREEN), text(320, 433, "Last index = length − 1 = 6 − 1 = 5", 25, bold=True)]
+    save("index-error.svg", "The word PLANET with indexes 0 to 5. Index 6 is drawn as a dashed red box with a question mark, because there is no letter there. Asking for word[6] gives an IndexError. The last index is the length minus 1", b, h=480)
+
+
+def string_diagrams_2():
+    # --- Lesson 2 ------------------------------------------------------------------------------------------
+    s, cell = "pineapple", 62
+    x0 = 41
+    # 6 A slice window
+    b = [text(320, 40, 'word[2:5] cuts out "nea"', 28, bold=True)]
+    b += cells(x0, 150, s, cell, 70, {2: GREEN, 3: GREEN, 4: GREEN}, 34)
+    b += numbers(x0, 262, range(9), cell, 24, fill=GREEN[1], bold=True)
+    xs, xe = x0 + 2 * cell, x0 + 5 * cell
+    b.append(f'<path d="M{xs} 108V238" stroke="#b91c1c" stroke-width="5"/><path d="M{xe} 108V238" stroke="#b91c1c" stroke-width="5" stroke-dasharray="10 6"/>')
+    b += [text(xs, 90, "start 2", 24, bold=True, fill="#b91c1c"),
+          text(xe, 90, "stop 5", 24, bold=True, fill="#b91c1c")]
+    b += [text(x0 + 2 * cell + cell / 2, 298, "included", 22, fill=GREEN[1], bold=True), text(x0 + 5 * cell + cell / 2, 298, "left out", 22, fill="#b91c1c", bold=True)]
+    b += [text(320, 380, "Length of the piece = stop − start = 3", 25, bold=True)]
+    b += [box(160, 408, 320, 56, GREEN), text(320, 445, "word[2:5]   →   nea", 25, mono=True, bold=True)]
+    save("slice-window.svg", "The word pineapple with indexes 0 to 8. A slice from index 2 to index 5 picks out the letters n, e and a. The start index 2 is included. The stop index 5 is not included. The piece has 3 characters", b, h=490)
+
+    # 7 Slice shortcuts
+    cell = 46
+    x0 = (640 - cell * 9) / 2
+    rows = [("word[:4]", "pine", {0, 1, 2, 3}), ("word[4:]", "apple", {4, 5, 6, 7, 8}), ("word[-3:]", "ple", {6, 7, 8})]
+    b = []
+    for k, (label, result, hi) in enumerate(rows):
+        y = 20 + k * 124
+        b += [text(x0, y + 28, label, 25, anchor="start", mono=True, bold=True), text(x0 + cell * 9, y + 28, result, 25, anchor="end", mono=True, bold=True, fill=GREEN[1])]
+        b += cells(x0, y + 44, s, cell, 52, {i: GREEN for i in hi}, 26)
+    b += [text(320, 420, "No start number: begin at the front.", 24), text(320, 454, "No stop number: go to the end.", 24)]
+    save("slice-shortcuts.svg", "Three slices of the word pineapple. word[:4] gives pine, the first four letters. word[4:] gives apple, everything from index 4 to the end. word[-3:] gives ple, the last three letters", b, h=480)
+
+    # 8 SUBSTRING to a slice
+    cell = 62
+    x0 = 41
+    b = [text(x0, 30, "Position (pseudocode)", 21, anchor="start", bold=True, fill=PURPLE[1])]
+    b += number_boxes(x0, 40, range(1, 10), cell, 46, PURPLE, size=22, hi={2, 3, 4, 5})
+    b += cells(x0, 86, s, cell, 66, {2: AMBER, 3: AMBER, 4: AMBER, 5: AMBER}, 32)
+    b += number_boxes(x0, 152, range(9), cell, 46, GREEN, size=22, hi={2, 3, 4, 5})
+    b += [text(x0, 224, "Index (Python)", 21, anchor="start", bold=True, fill=GREEN[1])]
+    b += [box(30, 262, 270, 62, PURPLE), text(165, 302, "SUBSTRING(Word, 3, 4)", 20, mono=True, bold=True), arrow("M304 293H334"), box(338, 262, 270, 62, GREEN), text(473, 302, "word[2:6]", 24, mono=True, bold=True)]
+    b += [text(320, 384, "start index = Start − 1 = 3 − 1 = 2", 24), text(320, 424, "stop = start index + Length = 2 + 4 = 6", 24), text(320, 472, 'The piece is "neap"', 26, bold=True)]
+    save("substring-to-slice.svg", "The word pineapple with pseudocode positions 1 to 9 above and Python indexes 0 to 8 below. SUBSTRING(Word, 3, 4) takes positions 3 to 6, which are the letters n, e, a and p. In Python this is the slice word[2:6]. Start index equals Start minus 1, and stop equals the start index plus the length", b, h=500)
+
+    # 9 The last letters
+    b = [text(320, 38, "The last 3 letters", 28, bold=True)]
+    b += cells(x0, 62, s, cell, 66, {6: GREEN, 7: GREEN, 8: GREEN}, 32)
+    b += numbers(x0, 168, range(-9, 0), cell, 22, fill=BLUE[1], bold=True)
+    b += [text(320, 202, "negative index (counting from the end)", 21, fill=LINE)]
+    b += [text(30, 248, "Python", 24, anchor="start", bold=True, fill=GREEN[1])]
+    b += code_panel(30, 258, 580, 58, ['word[-3:]    →    "ple"'], size=25)
+    b += [text(30, 360, "Cambridge pseudocode", 24, anchor="start", bold=True, fill=PURPLE[1])]
+    b += code_panel(30, 370, 580, 122, ["Start ← LENGTH(Word) - 3 + 1", "OUTPUT SUBSTRING(Word, Start, 3)", "( Start is 9 - 3 + 1 = 7 )"], size=22)
+    save("last-letters.svg", "The word pineapple with the last three letters ple highlighted and negative indexes minus 9 to minus 1 below. In Python the slice word[-3:] gives them. In pseudocode the start position is the length minus 3 plus 1, which is 7, then SUBSTRING takes 3 characters", b, h=516)
+
+
+def string_diagrams_3():
+    # --- Lesson 3 ------------------------------------------------------------------------------------------
+    # 10 Joining strings
+    b = [text(320, 36, "Concatenation: joining strings end to end", 26, bold=True)]
+    b += chip(60, 66, 140, 70, "Good", BLUE, 32, mono=True) + [text(225, 112, "+", 40, bold=True)]
+    b += chip(250, 66, 140, 70, '" "', GREY, 32, mono=True) + [text(415, 112, "+", 40, bold=True)]
+    b += chip(440, 66, 140, 70, "luck", GREEN, 32, mono=True)
+    b += [arrow("M130 138V166H320V196"), arrow("M320 138V196", head=False), arrow("M510 138V166H320V196", head=False)]
+    b += chip(150, 200, 340, 76, "Good luck", GREEN, 36, mono=True)
+    b += [text(320, 326, "A space is a character, so add it yourself.", 24)]
+    b += [text(30, 372, "Python", 24, anchor="start", bold=True, fill=GREEN[1])]
+    b += code_panel(30, 380, 270, 52, ['first + " " + second'], size=21)
+    b += [text(330, 372, "Cambridge pseudocode", 24, anchor="start", bold=True, fill=PURPLE[1])]
+    b += code_panel(330, 380, 280, 52, ['First & " " & Second'], size=21)
+    save("joining-text.svg", "Three strings joined end to end: Good, a single space and luck make Good luck. Python joins strings with a plus sign. Cambridge pseudocode joins strings with an ampersand", b, h=460)
+
+    # 11 Text and numbers
+    b = [box(15, 16, 300, 214, BLUE), text(165, 56, "Strings: + joins", 26, bold=True),
+         text(165, 112, '"5" + "3"', 30, mono=True, bold=True), text(165, 156, "↓", 30, bold=True), text(165, 204, '"53"', 32, mono=True, bold=True, fill=BLUE[1]),
+         box(325, 16, 300, 214, GREEN), text(475, 56, "Numbers: + adds", 26, bold=True),
+         text(475, 112, "5 + 3", 30, mono=True, bold=True), text(475, 156, "↓", 30, bold=True), text(475, 204, "8", 32, mono=True, bold=True, fill=GREEN[1])]
+    b += [box(15, 258, 300, 150, RED), text(165, 296, "Text + number", 25, bold=True), text(165, 338, '"Score: " + 7', 24, mono=True, bold=True),
+          text(165, 384, "TypeError", 26, bold=True, fill=RED[1])]
+    b += [box(325, 258, 300, 150, GREEN), text(475, 296, "Change it with str()", 25, bold=True), text(475, 338, '"Score: " + str(7)', 23, mono=True, bold=True),
+          text(475, 384, "Score: 7", 26, bold=True, fill=GREEN[1], mono=True)]
+    b += [text(320, 446, "str() turns a number into a string.", 24, bold=True)]
+    save("str-vs-number.svg", "On the left, plus joins strings, so the strings 5 and 3 make 53. On the right, plus adds numbers, so 5 plus 3 makes 8. Below, joining the text Score and the number 7 is a TypeError, but joining it with str of 7 gives Score: 7", b, h=470)
+
+    # 12 upper() and lower()
+    b = chip(170, 20, 300, 76, 'name = "zoe Khan"', GREY, 24, mono=True)
+    b += [arrow("M250 98V124H160V150"), arrow("M390 98V124H480V150")]
+    b += [text(160, 172, "name.lower()", 22, mono=True, bold=True), text(480, 172, "name.upper()", 22, mono=True, bold=True)]
+    b += chip(20, 190, 280, 76, '"zoe khan"', BLUE, 28, mono=True) + chip(340, 190, 280, 76, '"ZOE KHAN"', GREEN, 28, mono=True)
+    b += [text(160, 306, "LCASE(Name)", 21, mono=True, fill=PURPLE[1], bold=True), text(480, 306, "UCASE(Name)", 21, mono=True, fill=PURPLE[1], bold=True)]
+    b += [box(60, 344, 520, 76, WHITE), text(320, 376, "The original is not changed.", 25, bold=True), text(320, 408, 'name is still "zoe Khan"', 23, mono=True)]
+    save("upper-lower.svg", "The string zoe Khan goes through lower to make zoe khan and through upper to make ZOE KHAN. The pseudocode names are LCASE and UCASE. The original string is not changed", b, h=450)
+
+    # 13 Compare without worrying about case
+    b = []
+    for k, w in enumerate(["YES", "Yes", "yes"]):
+        y = 30 + k * 100
+        b += chip(20, y, 150, 60, f'"{w}"', BLUE, 26, mono=True)
+    b += [arrow("M172 60H198V135H226"), arrow("M172 160H226"), arrow("M172 260H198V185H226")]
+    b += chip(230, 100, 180, 120, ".lower()", PURPLE, 28, mono=True)
+    b += [arrow("M412 160H466")]
+    b += chip(470, 124, 150, 72, '"yes"', GREEN, 30, mono=True)
+    b += code_panel(40, 336, 560, 56, ['answer.lower() == "yes"    →    True'], size=24)
+    b += [text(320, 440, "Capital letters no longer matter.", 26, bold=True)]
+    save("compare-case.svg", "The answers YES, Yes and yes all go through lower and come out as yes. Then answer.lower() == yes is True for all three, so capital letters no longer matter", b, h=470)
+
+    # 14 f-string slots
+    b = code_panel(30, 20, 580, 60, ['print(f"{name} paid ${price:.2f}")'], size=24)
+    b += [text(30, 120, "Each pair of curly brackets is a slot.", 24, anchor="start", bold=True)]
+    b += chip(30, 146, 250, 62, "{name}", AMBER, 26, mono=True) + [arrow("M356 177H290", head=True)] + chip(360, 146, 250, 62, 'name = "Zoe"', GREEN, 24, mono=True)
+    b += chip(30, 232, 250, 62, "{price:.2f}", AMBER, 26, mono=True) + [arrow("M356 263H290", head=True)] + chip(360, 232, 250, 62, "price = 3.5", GREEN, 24, mono=True)
+    b += [text(320, 332, ".2f means 2 decimal places", 24)]
+    b += [text(320, 384, "The program shows", 24), box(130, 400, 380, 64, GREEN), text(320, 442, "Zoe paid $3.50", 29, mono=True, bold=True)]
+    save("fstring-slots.svg", "An f-string with two slots. The slot name is filled with Zoe. The slot price with the format .2f is filled with 3.5 shown to 2 decimal places as 3.50. The program shows Zoe paid $3.50", b, h=490)
+
+
+def string_diagrams_4():
+    # --- Lesson 4 ------------------------------------------------------------------------------------------
+    # 15 for letter in word
+    b = []
+    for k, (ch, rnd) in enumerate([("C", 1), ("A", 2), ("T", 3)]):
+        y = 20 + k * 140
+        b += [text(30, y + 54, f"Round {rnd}", 26, anchor="start", bold=True)]
+        b += cells(190, y, "CAT", 70, 70, {k: GREEN}, 36)
+        b += [text(420, y + 44, f'letter = "{ch}"', 25, anchor="start", mono=True, bold=True)]
+    b += [text(320, 458, "The loop ends after the last letter.", 26, bold=True)]
+    save("loop-over-letters.svg", "A for loop over the word CAT. In round 1 the variable letter is C, in round 2 it is A, and in round 3 it is T. The loop then ends", b, h=490)
+
+    # 16 loop by index
+    b = code_panel(20, 16, 600, 56, ["for i in range(len(word)):"], size=25)
+    b += code_panel(20, 88, 600, 56, ["FOR Index ← 1 TO LENGTH(Word)"], size=25)
+    b += chip(20, 172, 292, 48, "Python: index i", GREEN, 23) + chip(328, 172, 292, 48, "Pseudocode: position", PURPLE, 23)
+    for k, ch in enumerate("CAT"):
+        y = 232 + k * 62
+        b += [box(20, y, 292, 52, WHITE, rx=8), text(166, y + 34, f'i = {k}     word[{k}] = "{ch}"', 20, mono=True, bold=True)]
+        b += [box(328, y, 292, 52, WHITE, rx=8), text(474, y + 34, f'Index = {k + 1}     "{ch}"', 22, mono=True, bold=True)]
+    b += [text(320, 458, "Same letters, different counting.", 26, bold=True)]
+    save("loop-by-index.svg", "Looping by position over the word CAT. In Python the loop variable i counts 0, 1, 2 and word[i] gives C, A, T. In pseudocode the loop variable Index counts 1, 2, 3 and SUBSTRING gives the same letters", b, h=490)
+
+    # 17 Counting letters
+    s, cell, x0 = "pepper", 80, 80
+    b = [text(320, 40, 'Counting the letter "p"', 27, bold=True)]
+    b += cells(x0, 70, s, cell, 80, {0: AMBER, 2: AMBER, 3: AMBER}, 40)
+    for i, v in enumerate([1, 1, 2, 3, 3, 3]):
+        cx = x0 + i * cell + cell / 2
+        b.append(f'<circle cx="{cx}" cy="212" r="26" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>' + text(cx, 221, str(v), 26, bold=True))
+        b.append(arrow(f"M{cx} 152V180", color=LINE))
+    b += [text(320, 276, "count after each letter", 24, fill=LINE, bold=True)]
+    b += [box(40, 312, 560, 56, GREY), text(320, 349, 'if letter == "p":', 24, mono=True, bold=True)]
+    b += [text(320, 420, "count = 3", 32, bold=True, mono=True, fill=BLUE[1])]
+    save("count-letters.svg", "The word pepper with the three letters p highlighted. The count after each letter is 1, 1, 2, 3, 3, 3, so the final count is 3", b, h=450)
+
+    # 18 Build a new string
+    b = [text(320, 34, 'Hide the letter "o" in "robot"', 26, bold=True)]
+    b += [text(60, 82, "letter", 21, bold=True, anchor="start", fill=LINE), text(210, 82, "hidden after this letter", 21, bold=True, anchor="start", fill=LINE)]
+    rows = [("", '""', "start with an empty string", GREY), ("r", '"r"', "add r", BLUE), ("o", '"r*"', "o is hidden, add *", AMBER), ("b", '"r*b"', "add b", BLUE), ("o", '"r*b*"', "o is hidden, add *", AMBER), ("t", '"r*b*t"', "add t", BLUE)]
+    for k, (ch, res, note, col) in enumerate(rows):
+        y = 96 + k * 64
+        if ch:
+            b += [box(50, y, 70, 52, col, rx=8), text(85, y + 36, ch, 28, mono=True, bold=True), arrow(f"M124 {y + 26}H168")]
+        b += [box(172, y, 200, 52, WHITE if k < 5 else GREEN, rx=8), text(272, y + 35, res, 25, mono=True, bold=True), text(388, y + 34, note, 20, anchor="start", fill=INK)]
+    save("build-string.svg", "Building a new string from the word robot, one letter at a time. It starts empty, then becomes r, r*, r*b, r*b* and finally r*b*t, because each letter o is replaced by a star", b, h=510)
+
+    # 19 Build backwards
+    b = [text(320, 36, "Add each letter to the front", 27, bold=True)]
+    b += [text(60, 84, "letter", 21, bold=True, anchor="start", fill=LINE), text(200, 84, "backwards = letter + backwards", 21, bold=True, anchor="start", fill=LINE)]
+    rows = [("", 'start: ""', "", GREY), ("c", '"c" + ""', '"c"', BLUE), ("a", '"a" + "c"', '"ac"', BLUE), ("t", '"t" + "ac"', '"tac"', GREEN)]
+    for k, (ch, calc, res, col) in enumerate(rows):
+        y = 100 + k * 76
+        if ch:
+            b += [box(50, y, 70, 58, col, rx=8), text(85, y + 40, ch, 30, mono=True, bold=True)]
+        b += [box(150, y, 220, 58, WHITE if res else GREY, rx=8), text(260, y + 38, calc, 24, mono=True, bold=True)]
+        if res:
+            b += [arrow(f"M374 {y + 29}H420"), box(424, y, 180, 58, col, rx=8), text(514, y + 40, res, 27, mono=True, bold=True)]
+    b += [text(320, 440, 'The word "cat" comes out as "tac".', 25, bold=True)]
+    save("reverse-build.svg", "Building a reversed string. Start with an empty string. Join c in front to make c, then a in front to make ac, then t in front to make tac, so cat becomes tac", b, h=470)
+
+
+def string_diagrams_5():
+    # --- Lesson 5 ------------------------------------------------------------------------------------------
+    cell = 40
+    # 20 The in test
+    b = []
+    for k, (mail, hi, ans) in enumerate([("zoe@school.org", {3}, True), ("zoeschool.org", set(), False)]):
+        y = 18 + k * 200
+        x0 = (640 - cell * len(mail)) / 2
+        b += [text(x0, y + 24, f'email = "{mail}"', 22, anchor="start", mono=True, bold=True)]
+        b += cells(x0, y + 40, mail, cell, 46, {i: AMBER for i in hi}, 22)
+        col = GREEN if ans else RED
+        b += [box(120, y + 106, 400, 56, col), text(320, y + 143, f'"@" in email   →   {ans}', 25, mono=True, bold=True)]
+    b += [text(320, 440, "in gives True or False.", 25, bold=True)]
+    save("in-test.svg", 'Two emails tested with the word in. The email zoe@school.org contains an at sign, so "@" in email is True. The text zoeschool.org has no at sign, so "@" in email is False', b, h=470)
+
+    # 21 find
+    s, cell, x0 = "pineapple", 62, 41
+    b = [text(320, 40, 'word.find("app")', 28, mono=True, bold=True)]
+    b += cells(x0, 70, s, cell, 70, {4: GREEN, 5: GREEN, 6: GREEN}, 34)
+    b += numbers(x0, 178, range(9), cell, 24, fill=GREEN[1], bold=True)
+    b += [arrow(f"M{x0 + 4 * cell + 31} 232V196", color="#15803d"), text(x0 + 4 * cell + 31, 262, "app starts at index 4", 23, bold=True, fill=GREEN[1])]
+    b += [text(320, 340, 'word.find("z")', 28, mono=True, bold=True)]
+    b += [box(160, 360, 320, 64, RED), text(320, 402, "-1   (not found)", 27, mono=True, bold=True)]
+    save("find-position.svg", "The word pineapple. Calling find with app gives 4, the index where app starts. Calling find with z gives minus 1, which means not found", b, h=450)
+
+    # 22 count and replace
+    cell, x0 = 52, 8
+    s = "see you soon"
+    os_ = {5, 9, 10}
+    b = [text(320, 38, 'text.count("o")   →   3', 27, mono=True, bold=True)]
+    b += cells(x0, 56, s, cell, 56, {i: AMBER for i in os_}, 26)
+    b += [text(320, 160, "↓", 30, bold=True), text(320, 214, 'text.replace("o", "0")', 27, mono=True, bold=True)]
+    new = s.replace("o", "0")
+    b += cells(x0, 234, new, cell, 56, {i: GREEN for i in os_}, 26)
+    b += [box(60, 332, 520, 76, WHITE), text(320, 364, "replace gives a new string.", 25, bold=True), text(320, 396, "The old string is not changed.", 23)]
+    save("count-replace.svg", 'The string see you soon has three letter o characters, so count of o is 3. Replace swaps every o for a zero and gives the new string see y0u s00n. The old string is not changed', b, h=440)
+
+    # 23 split and join
+    b = code_panel(30, 16, 580, 58, ['line = "Ana,12,9,15"'], size=25)
+    b += [arrow("M320 78V128"), text(332, 108, 'line.split(",")', 23, mono=True, bold=True, anchor="start")]
+    for k, item in enumerate(["Ana", "12", "9", "15"]):
+        x = 30 + k * 150
+        b += [box(x, 134, 130, 62, BLUE if k == 0 else GREEN, rx=8), text(x + 65, 174, f'"{item}"', 25, mono=True, bold=True), text(x + 65, 226, str(k), 22, fill=GREEN[1], bold=True)]
+    b += [text(320, 262, "a list of 4 strings", 24, fill=LINE, bold=True)]
+    b += [arrow("M320 280V332"), text(332, 314, '" - ".join(parts)', 23, mono=True, bold=True, anchor="start")]
+    b += [box(100, 340, 440, 64, GREEN), text(320, 382, '"Ana - 12 - 9 - 15"', 25, mono=True, bold=True)]
+    save("split-join.svg", 'The string Ana,12,9,15 is cut by split on the comma into a list of four strings: Ana, 12, 9 and 15, with indexes 0 to 3. The join method puts the list back together with a dash between the items to make Ana - 12 - 9 - 15', b, h=430)
+
+
+def string_diagrams_6():
+    # --- Lesson 6 ------------------------------------------------------------------------------------------
+    # 24 Mask the word
+    s, cell, x0 = "robot", 80, 130
+    b = [text(320, 36, 'guessed = "ob"', 27, mono=True, bold=True)]
+    b += [text(10, 112, "secret", 20, anchor="start", bold=True)] + cells(x0, 70, s, cell, 70, None, 36)
+    ins = [False, True, True, True, False]
+    b += [text(10, 214, "in guessed?", 19, anchor="start", bold=True)]
+    for i, yes in enumerate(ins):
+        b += [box(x0 + i * cell + 6, 188, cell - 12, 44, GREEN if yes else RED, rx=8), text(x0 + i * cell + cell / 2, 218, "Yes" if yes else "No", 23, bold=True)]
+        b += [arrow(f"M{x0 + i * cell + cell / 2} 144V184")]
+    b += [text(10, 332, "shown", 20, anchor="start", bold=True)] + cells(x0, 290, "_obo_", cell, 70, {1: GREEN, 2: GREEN, 3: GREEN}, 36)
+    for i in range(5):
+        b += [arrow(f"M{x0 + i * cell + cell / 2} 236V286")]
+    b += [text(320, 420, "Yes: show the letter.   No: show _", 24, bold=True)]
+    save("mask-word.svg", 'The secret word robot with the guessed letters o and b. Each letter is tested with in guessed. The letters r and t are not guessed, so they show as an underscore. The letters o, b and o are guessed, so they show as themselves. The word shown is _obo_', b, h=450)
+
+    # 25 Plan for the word guess game
+    X, R = 225, 505
+    b = [term(X, 34, 150, 48), text(X, 43, "START", 24, bold=True), arrow(f"M{X} 58V92"),
+         box(X - 165, 94, 330, 74, GREEN, rx=4), text(X, 122, 'secret ← "robot"', 22, mono=True), text(X, 152, 'guessed ← ""', 22, mono=True), arrow(f"M{X} 168V202"),
+         box(X - 180, 204, 360, 84, GREEN, rx=4), text(X, 236, "Build shown: each letter", 22, mono=True), text(X, 266, "if guessed, else _", 22, mono=True), arrow(f"M{X} 288V322"),
+         para(X, 350, 270, 56, PURPLE), text(X, 358, "OUTPUT shown", 22, mono=True), arrow(f"M{X} 378V412"),
+         diamond(X, 470, 270, 112), text(X, 478, "shown = secret ?", 21, mono=True),
+         arrow(f"M{X} 526V572", color="#15803d"), text(X + 42, 556, "Yes", 24, fill="#15803d", bold=True),
+         para(X, 602, 270, 56, PURPLE), text(X, 610, "OUTPUT You got it", 20, mono=True), arrow(f"M{X} 630V664"),
+         term(X, 690, 150, 48), text(X, 699, "END", 24, bold=True),
+         arrow(f"M{X + 135} 470H{R}V518", color="#b91c1c"), text(X + 175, 452, "No", 24, fill="#b91c1c", bold=True),
+         para(R, 552, 220, 64, BLUE), text(R, 560, "INPUT guess", 21, mono=True), arrow(f"M{R} 584V626"),
+         box(R - 110, 628, 220, 68, GREEN, rx=4), text(R, 656, "guessed ←", 20, mono=True), text(R, 682, "guessed + guess", 20, mono=True),
+         f'<path d="M{R} 696V738H14V246H{X - 184}" fill="none" stroke="{LINE}" stroke-width="4" marker-end="url(#a)"/>']
+    save("word-guess-plan.svg", "A flowchart for the word guess game. Start, then set secret to robot and guessed to an empty string. Build the shown word from each letter that was guessed, or an underscore. Output shown. If shown equals secret, output You got it and end. If not, input a guess, add it to guessed, and go back to build shown again", b, h=760)
+
+
 if __name__ == "__main__":
     diagrams()
     more_diagrams()
     flowchart_car_park()
+    string_diagrams_1()
+    string_diagrams_2()
+    string_diagrams_3()
+    string_diagrams_4()
+    string_diagrams_5()
+    string_diagrams_6()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

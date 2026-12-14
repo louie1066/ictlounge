@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three slices of the word pineapple. word[:4] gives pine, the first four letters. word[4:] gives apple, everything from index 4 to the end. word[-3:] gives ple, the last three letters</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="113.0" y="48" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">word[:4]</text>
+  <text x="527.0" y="48" font-size="25" text-anchor="end" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pine</text>
+  <rect x="113.0" y="64" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="136.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="159.0" y="64" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="182.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">i</text>
+  <rect x="205.0" y="64" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="228.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">n</text>
+  <rect x="251.0" y="64" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="274.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <rect x="297.0" y="64" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <rect x="343.0" y="64" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="389.0" y="64" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="412.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="435.0" y="64" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="458.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">l</text>
+  <rect x="481.0" y="64" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="504.0" y="99.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <text x="113.0" y="172" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">word[4:]</text>
+  <text x="527.0" y="172" font-size="25" text-anchor="end" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">apple</text>
+  <rect x="113.0" y="188" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="136.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="159.0" y="188" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="182.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">i</text>
+  <rect x="205.0" y="188" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="228.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">n</text>
+  <rect x="251.0" y="188" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="274.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <rect x="297.0" y="188" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <rect x="343.0" y="188" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="366.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="389.0" y="188" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="412.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="435.0" y="188" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="458.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">l</text>
+  <rect x="481.0" y="188" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="504.0" y="223.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <text x="113.0" y="296" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">word[-3:]</text>
+  <text x="527.0" y="296" font-size="25" text-anchor="end" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ple</text>
+  <rect x="113.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="136.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="159.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="182.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">i</text>
+  <rect x="205.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="228.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">n</text>
+  <rect x="251.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="274.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <rect x="297.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a</text>
+  <rect x="343.0" y="312" width="46" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="389.0" y="312" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="412.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p</text>
+  <rect x="435.0" y="312" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="458.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">l</text>
+  <rect x="481.0" y="312" width="46" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="504.0" y="347.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">e</text>
+  <text x="320" y="420" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">No start number: begin at the front.</text>
+  <text x="320" y="454" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">No stop number: go to the end.</text>
+</svg>
