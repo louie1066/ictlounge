@@ -5315,6 +5315,45 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .cc-flag.is-fail { color: var(--cc-bad); }
 .cc-shade-css { margin: 0 0 8px; padding: 12px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9rem; line-height: 1.5; color: var(--text); background: var(--table-head); border-radius: 10px; white-space: pre; }
 
+/* Accessible Colour Finder (content/tools/accessible-colour-finder.html, same script as the Colour Converter).
+   Four numbered steps; the live result sits at the top of the right column, so on a phone it comes just under the picker. */
+.cc-step-title { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.2rem; color: var(--title); }
+.cc-step-num { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; font-weight: 700; color: #ffffff; background: #1d4e89; }
+.cc-picker > .cc-step-title, .cc-picker > .cc-step-note { margin: 0; }
+.cc--finder .cc-side > .cc-section:first-child { margin-top: 0; }
+/* Inside the two cards the heading has no divider line above it (the site's heading rule adds one) */
+.cc-picker > h2.cc-step-title, .cc-live > h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.cc-live { padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.cc-live h2 { margin: 0 0 4px; color: var(--title); }
+.cc-live-rows { display: grid; gap: 12px; margin: 0 0 12px; }
+.cc-live-row { display: grid; gap: 6px; min-width: 0; }
+.cc-live-sample { padding: 10px 14px; font-size: 1.1rem; }
+.cc-live-sample.is-large { font-size: 1.5rem; }
+.cc-live-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
+.cc-live-mode { font-weight: 700; color: var(--text); }
+.cc-live .cc-pass::before { content: "\2713\00a0"; }
+.cc-live .cc-fail::before { content: "\2717\00a0"; }
+.cc-primary { min-height: 48px; padding: 10px 20px; color: #ffffff; background: #1d4e89; border-color: #1d4e89; }
+.cc-primary:hover { color: #ffffff; background: #163e6f; }
+.cc-primary[hidden], .cc--finder [data-fix-area][hidden] { display: none; }
+.cc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-preset { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 8px; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+.cc-preset:hover { background: var(--current-row); }
+.cc-preset[aria-pressed="true"] { font-weight: 700; border-color: var(--title); box-shadow: inset 0 0 0 1px var(--title); }
+.cc-preset-dot { flex: 0 0 20px; width: 20px; height: 20px; box-sizing: border-box; border: 1px solid #94a3b8; border-radius: 50%; }
+.cc-bg-native { flex: 0 0 44px; width: 44px; height: 44px; box-sizing: border-box; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.cc-preset:focus-visible, .cc-toggle-btn:focus-visible, .cc-bg-native:focus-visible, .cc-more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cc-toggle { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 8px; margin: 0 0 6px; }
+.cc-toggle-btn { display: grid; gap: 2px; align-content: center; min-height: 56px; padding: 10px 12px; font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 12px; cursor: pointer; }
+.cc-toggle-btn span { font-size: 0.9rem; color: var(--text-muted); }
+.cc-toggle-btn:hover { background: var(--current-row); }
+.cc-toggle-btn[aria-pressed="true"] { border-color: var(--title); background: var(--current-row); }
+.cc-toggle-btn[aria-pressed="true"] strong::before { content: "\2713\00a0"; }
+.cc-more { margin-top: 20px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.cc-more summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--title); cursor: pointer; }
+.cc-more[open] summary { margin-bottom: 4px; }
+.cc-more .cc-shade-css { margin-bottom: 8px; }
+
 /* Name Picker (Tools menu, Teacher tools). Uses the form classes shared with the other tools. */
 .np { display: grid; gap: 16px; }
 .np[hidden] { display: none; }

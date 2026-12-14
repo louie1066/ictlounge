@@ -1,8 +1,10 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
-<div class="cc" data-colourconverter hidden>
+<div class="cc cc--finder" data-colourconverter hidden>
 <div class="cc-layout">
 
 <div class="cc-picker">
+<h2 class="cc-step-title" id="cc-step1-title"><span class="cc-step-num" aria-hidden="true">1</span>Pick your text colour</h2>
+<p class="cc-note cc-step-note">Drag in the big square and on the hue bar, use the eyedropper, or type a code.</p>
 <div class="cc-preview-row">
 <div class="cc-swatch cc-checker"><span class="cc-swatch-colour" data-swatch role="img" aria-label="Chosen colour"></span></div>
 <div class="cc-preview-text">
@@ -43,36 +45,71 @@
 
 <div class="cc-side">
 
-<section class="cc-section cc-shades" aria-labelledby="cc-shades-title">
-<h2 id="cc-shades-title">Check a colour in light and dark mode</h2>
-<p class="cc-note">Many websites have a light mode and a dark mode, and the text colour must be easy to read in both. This checks the chosen colour on a light and a dark background. If it fails AA, it finds the closest shade of the same colour that passes.</p>
+<section class="cc-section cc-live" aria-labelledby="cc-live-title">
+<h2 id="cc-live-title">Live result</h2>
+<p class="cc-note">Your text colour on a light and a dark background. This changes as you pick.</p>
+<div class="cc-live-rows">
+<div class="cc-live-row">
+<div class="cc-shade-sample cc-live-sample" data-shade-sample="light"><span>Sample text</span></div>
+<p class="cc-live-score"><span class="cc-live-mode">Light mode</span><span data-shade-ratio="light"></span><span class="cc-result" data-shade-result="light"></span></p>
+</div>
+<div class="cc-live-row">
+<div class="cc-shade-sample cc-live-sample" data-shade-sample="dark"><span>Sample text</span></div>
+<p class="cc-live-score"><span class="cc-live-mode">Dark mode</span><span data-shade-ratio="dark"></span><span class="cc-result" data-shade-result="dark"></span></p>
+</div>
+</div>
+<p class="cc-shade-verdict" data-shade-verdict tabindex="-1"></p>
+<div class="cc-shade-actions"><button type="button" class="cc-copy cc-primary" data-fixit hidden>Make it pass on both</button></div>
+<p class="cc-note" data-shade-note hidden>The opacity is not counted in these checks.</p>
+</section>
 
+<section class="cc-section" aria-labelledby="cc-step2-title">
+<h2 class="cc-step-title" id="cc-step2-title"><span class="cc-step-num" aria-hidden="true">2</span>Choose the backgrounds</h2>
+<p class="cc-note">This is the colour behind your text on the page. Press a quick choice, use the colour box, or type a HEX code.</p>
 <div class="cc-shade-settings">
 <div class="cc-shade-field">
 <label for="cc-shade-light">Light mode background</label>
-<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="light" aria-hidden="true"></span><input type="text" id="cc-shade-light" class="cc-input" data-shade-bg="light" value="#FFFFFF" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-light-msg"></div>
+<div class="cc-presets" role="group" aria-label="Quick choices for the light mode background">
+<button type="button" class="cc-preset" data-bg-preset="light" data-value="#FFFFFF" aria-pressed="false"><span class="cc-preset-dot" style="background:#FFFFFF" aria-hidden="true"></span>White</button>
+<button type="button" class="cc-preset" data-bg-preset="light" data-value="#F3F4F6" aria-pressed="false"><span class="cc-preset-dot" style="background:#F3F4F6" aria-hidden="true"></span>Light grey</button>
+<button type="button" class="cc-preset" data-bg-preset="light" data-value="#E5E7EB" aria-pressed="false"><span class="cc-preset-dot" style="background:#E5E7EB" aria-hidden="true"></span>Soft grey</button>
+</div>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="light" aria-hidden="true" hidden></span><input type="color" class="cc-bg-native" data-bg-native="light" value="#ffffff" aria-label="Open the colour picker for the light mode background"><input type="text" id="cc-shade-light" class="cc-input" data-shade-bg="light" value="#FFFFFF" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-light-msg"></div>
 <p class="cc-msg" id="cc-shade-light-msg" data-shade-msg="light" role="status" aria-live="polite"></p>
 </div>
 <div class="cc-shade-field">
 <label for="cc-shade-dark">Dark mode background</label>
-<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="dark" aria-hidden="true"></span><input type="text" id="cc-shade-dark" class="cc-input" data-shade-bg="dark" value="#121212" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-dark-msg"></div>
+<div class="cc-presets" role="group" aria-label="Quick choices for the dark mode background">
+<button type="button" class="cc-preset" data-bg-preset="dark" data-value="#121212" aria-pressed="false"><span class="cc-preset-dot" style="background:#121212" aria-hidden="true"></span>Near black</button>
+<button type="button" class="cc-preset" data-bg-preset="dark" data-value="#1F2937" aria-pressed="false"><span class="cc-preset-dot" style="background:#1F2937" aria-hidden="true"></span>Dark grey</button>
+<button type="button" class="cc-preset" data-bg-preset="dark" data-value="#0F172A" aria-pressed="false"><span class="cc-preset-dot" style="background:#0F172A" aria-hidden="true"></span>Navy</button>
+<button type="button" class="cc-preset" data-bg-preset="dark" data-value="#000000" aria-pressed="false"><span class="cc-preset-dot" style="background:#000000" aria-hidden="true"></span>Black</button>
+</div>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="dark" aria-hidden="true" hidden></span><input type="color" class="cc-bg-native" data-bg-native="dark" value="#121212" aria-label="Open the colour picker for the dark mode background"><input type="text" id="cc-shade-dark" class="cc-input" data-shade-bg="dark" value="#121212" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-dark-msg"></div>
 <p class="cc-msg" id="cc-shade-dark-msg" data-shade-msg="dark" role="status" aria-live="polite"></p>
 </div>
-<div class="cc-shade-field">
-<label for="cc-shade-level">The colour is used for</label>
-<select id="cc-shade-level" class="cc-input" data-shade-level aria-describedby="cc-shade-level-help">
-<option value="text">Normal text (needs 4.5 to 1)</option>
-<option value="large">Large text, icons and buttons (needs 3 to 1)</option>
-</select>
-<p class="cc-help" id="cc-shade-level-help">Large text is 24 pixels or bigger, or about 19 pixels or bigger in bold.</p>
 </div>
-</div>
-<p class="cc-note" data-shade-note hidden>The opacity is not counted in these checks.</p>
+</section>
 
-<p class="cc-shade-verdict" data-shade-verdict tabindex="-1"></p>
+<section class="cc-section" aria-labelledby="cc-step3-title">
+<h2 class="cc-step-title" id="cc-step3-title"><span class="cc-step-num" aria-hidden="true">3</span>What is the colour for?</h2>
+<div class="cc-toggle" role="group" aria-labelledby="cc-step3-title">
+<button type="button" class="cc-toggle-btn" data-level-btn="normal" aria-pressed="true"><strong>Normal text</strong><span>Needs 4.5 to 1</span></button>
+<button type="button" class="cc-toggle-btn" data-level-btn="large" aria-pressed="false"><strong>Large text, icons and buttons</strong><span>Needs 3 to 1</span></button>
+</div>
+<p class="cc-help">Large text is 24 pixels or bigger, or about 19 pixels or bigger in bold.</p>
+<select class="cc-level-hidden" data-shade-level hidden aria-hidden="true" tabindex="-1">
+<option value="normal" selected>Normal text</option>
+<option value="large">Large text</option>
+</select>
+</section>
+
+<section class="cc-section" data-fix-area aria-labelledby="cc-step4-title">
+<h2 class="cc-step-title" id="cc-step4-title"><span class="cc-step-num" aria-hidden="true">4</span>Fix it</h2>
+<p class="cc-note">Your colour does not pass on at least one background. These are the closest colours that do.</p>
 
 <div class="cc-shade-both" data-shade-both hidden>
-<h3 class="cc-shade-title">One shade for both modes</h3>
+<h3 class="cc-shade-title">One colour for both modes</h3>
 <div class="cc-shade-pair">
 <div class="cc-shade-sample" data-shade-both-sample="light"><span>Light mode</span></div>
 <div class="cc-shade-sample" data-shade-both-sample="dark"><span>Dark mode</span></div>
@@ -85,10 +122,9 @@
 <div class="cc-shade-modes">
 <div class="cc-shade-card">
 <h3 class="cc-shade-title">Light mode</h3>
-<div class="cc-shade-sample" data-shade-sample="light"><span>Sample text</span></div>
-<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="light"></span><span class="cc-result" data-shade-result="light"></span></div>
+<p class="cc-shade-none" data-shade-ok="light" hidden>Your colour already passes here.</p>
 <div class="cc-shade-fix" data-shade-fix="light" hidden>
-<p class="cc-shade-sub">Closest shade that passes</p>
+<p class="cc-shade-sub">Closest colour that passes</p>
 <div class="cc-shade-sample" data-shade-fixsample="light"><span>Sample text</span></div>
 <div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="light"></code><span data-shade-fixratio="light"></span></div>
 <div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="light">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="light">Copy</button></div>
@@ -98,10 +134,9 @@
 </div>
 <div class="cc-shade-card">
 <h3 class="cc-shade-title">Dark mode</h3>
-<div class="cc-shade-sample" data-shade-sample="dark"><span>Sample text</span></div>
-<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="dark"></span><span class="cc-result" data-shade-result="dark"></span></div>
+<p class="cc-shade-none" data-shade-ok="dark" hidden>Your colour already passes here.</p>
 <div class="cc-shade-fix" data-shade-fix="dark" hidden>
-<p class="cc-shade-sub">Closest shade that passes</p>
+<p class="cc-shade-sub">Closest colour that passes</p>
 <div class="cc-shade-sample" data-shade-fixsample="dark"><span>Sample text</span></div>
 <div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="dark"></code><span data-shade-fixratio="dark"></span></div>
 <div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="dark">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="dark">Copy</button></div>
@@ -110,17 +145,20 @@
 <p class="cc-shade-none" data-shade-none="dark" hidden>No shade of this colour passes on this background. Try a different background colour.</p>
 </div>
 </div>
+</section>
 
+<details class="cc-more">
+<summary>More options: nine shades and the CSS</summary>
 <h3 class="cc-shade-heading">Shades of this colour</h3>
 <p class="cc-note">Each box is the same colour at a different lightness. It shows whether that shade passes on the light and the dark background. A box with a thick green outline passes on both. Press a box to use that shade.</p>
 <ul class="cc-shade-list" data-shade-list></ul>
 
 <h3 class="cc-shade-heading">CSS for both modes</h3>
-<p class="cc-note">Copy this into your style sheet. The page uses the light shade normally, and the dark shade when the visitor's device is set to dark mode.</p>
+<p class="cc-note">Copy this into your style sheet. The page uses the light colour normally, and the dark colour when the visitor's device is set to dark mode.</p>
 <pre class="cc-shade-css"><code data-shade-css></code></pre>
 <div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-copy="css">Copy CSS</button></div>
 <p class="cc-copied" data-shade-copied="css" role="status" aria-live="polite"></p>
-</section>
+</details>
 
 <section class="cc-section" aria-labelledby="cc-recent-title">
 <h2 id="cc-recent-title">Recent colours</h2>
@@ -134,11 +172,11 @@
 
 <h2>How to use the Accessible Colour Finder</h2>
 <ol>
-<li>Choose the colour of your text. Drag inside the big <strong>square</strong> to change how bright and how strong it is, and use the <strong>hue</strong> bar to change the colour family. Or type a HEX or RGB code. The <strong>eyedropper</strong> button can pick a colour from your screen.</li>
-<li>Type the <strong>light mode</strong> and <strong>dark mode</strong> background colours. They start as white and a very dark grey.</li>
-<li>Choose what the colour is for: normal text, or large text, icons and buttons.</li>
-<li>Read the verdict. If the colour fails, press <strong>Use this colour</strong> next to the closest shade that passes, or press one of the nine shades.</li>
-<li>Press <strong>Copy</strong> to copy a code, or <strong>Copy CSS</strong> to copy the style rules for both modes.</li>
+<li><strong>Pick your text colour.</strong> Drag inside the big <strong>square</strong> to change how bright and how strong it is, and use the <strong>hue</strong> bar to change the colour family. Or type a HEX or RGB code, or use the <strong>eyedropper</strong> to pick a colour from your screen.</li>
+<li><strong>Choose the backgrounds.</strong> Press a quick choice, use the colour box, or type a HEX code. They start as white and a very dark grey.</li>
+<li><strong>Choose what the colour is for:</strong> normal text, or large text, icons and buttons.</li>
+<li>Look at the <strong>Live result</strong>. If the colour fails, press <strong>Make it pass on both</strong>, or use the closest colour for each mode in <strong>Fix it</strong>.</li>
+<li>Press <strong>Copy</strong> to copy a code. Under <strong>More options</strong>, <strong>Copy CSS</strong> copies the style rules for both modes.</li>
 </ol>
 
 <h2>Words to know</h2>
