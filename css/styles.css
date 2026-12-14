@@ -5706,6 +5706,9 @@ html.js .share { display: block; }
   }
   html.js .nav-group-btn:hover svg,
   html.js .nav-group-btn[aria-expanded="true"] svg { opacity: 1; }
+  /* No coloured underline under header items (removed). Hover and current-page backgrounds still show. */
+  .nav-row > .nav-chip::after,
+  .nav-row > .nav-group > .nav-group-btn::after { display: none; }
 
   /* The page behind an open panel is dimmed. The cover sits inside the header's own layer, under the two header rows. */
   .site-header::after {
