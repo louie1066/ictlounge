@@ -6370,7 +6370,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-side--home { display: none; }
 }
 
-/* Past Paper Question Finder (js/past-paper-finder.js, Teacher tools). Drop boxes, file list and buttons reuse the PDF tool classes. */
+/* Past Paper Question Builder (js/past-paper-finder.js, Teacher tools). Drop boxes, file list and buttons reuse the PDF tool classes. */
 .ppf { display: grid; gap: 24px; }
 .ppf[hidden], .ppf-results[hidden] { display: none; }
 .ppf-step, .ppf-results { display: grid; gap: 10px; }
@@ -6416,7 +6416,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .ppf-words-inline { display: block; margin-top: 2px; font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
 }@media print { .ppf-step, .ppf-results .quiz-buttons { display: none; } }
 
-/* Past Paper Question Finder: page viewer. A full-screen panel over the page; the page is drawn on a canvas by PDF.js. */
+/* Past Paper Question Builder: page viewer. A full-screen panel over the page; the page is drawn on a canvas by PDF.js. */
 .ppf-viewer[hidden] { display: none; }
 .ppf-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.8); }
 .ppf-viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px;
