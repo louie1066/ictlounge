@@ -988,8 +988,8 @@
         var title = steps[i].querySelector(".pc-step-title");
         title.tabIndex = -1;
         title.focus({ preventScroll: true });
-        var y = top.getBoundingClientRect().top;
-        if (y < 0 || y > window.innerHeight * 0.4) { top.scrollIntoView({ block: "start", behavior: "smooth" }); }
+        // Every new step starts at the top of the screen (below the header; see .pc-progress scroll-margin in styles.css).
+        top.scrollIntoView({ block: "start", behavior: REDUCE ? "auto" : "smooth" });
       }
       return reached;
     }
