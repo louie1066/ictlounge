@@ -2132,6 +2132,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
             records.append(record("Course", "python-course", lesson["title"], f"python-course/{lesson['id']}.html", lesson["summary"],
                                   unit=f"Section {section['number']}: {section['title']}",
                                   body="".join(pc_step_html(lesson, n, st) for n, st in enumerate(lesson["steps"], 1))))
+        for section in PYCOURSE["sections"]:
+            if section.get("notes_data"):
+                records.append(record("Course", "python-course", section["notes_data"]["title"], f"python-course/{pc_notes_href(section)}",
+                                      section["notes_data"]["summary"], unit=f"Section {section['number']}: {section['title']}",
+                                      body=pycourse_notes_content(section)))
     # Tools: the landing page and each tool.
     if TOOLS:
         records.append(record("Tool", "tools", "Tools", "tools/index.html", TOOLS_INTRO))
@@ -3458,6 +3463,21 @@ def load_pycourse():
                     sys.exit(f"{where}: images/{step['image']['src']} does not exist")
                 if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
                     sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
+        # Section notes (optional): one long page of explanations, diagrams and practice tasks for the whole section
+        section["notes_data"] = None
+        if section.get("notes"):
+            notes = json.loads((PYCOURSE_DIR / section["notes"]).read_text(encoding="utf-8"))
+            for concept in notes["concepts"]:
+                where = f"python-course section {section['number']} notes, {concept['id']}"
+                for img in concept.get("images", []):
+                    if not (ROOT / "images" / img["src"]).exists():
+                        sys.exit(f"{where}: images/{img['src']} does not exist")
+                    if not img.get("alt"):
+                        sys.exit(f"{where}: images/{img['src']} needs alt text")
+                for task in concept.get("practice", []):
+                    if not (task.get("starter") and task.get("solution")):
+                        sys.exit(f"{where}: every practice task needs a starter and a solution")
+            section["notes_data"] = notes
     return course
 
 
@@ -3584,16 +3604,40 @@ def pc_step_html(lesson, number, step):
 
 
 def pc_side(section, current):
-    """The right-hand card on a lesson page: the lessons of this section (ticks are added by the script) and a link to all sections."""
+    """The right-hand card on a lesson page: the lessons of this section (ticks are added by the script), the section notes
+    (current="notes" on the notes page itself) and a link to all sections."""
     rows = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(lesson["title"])}</span></li>' if lesson["id"] == current
         else f'<li><a href="{lesson["id"]}.html" data-pc-link="{lesson["id"]}">{esc(lesson["title"])}</a></li>'
         for lesson in section["lessons"])
+    if section.get("notes_data"):
+        rows += (f'<li class="pc-side-notes"><span class="unit-current" aria-current="page">{PC_NOTES_ICON}Section notes</span></li>'
+                 if current == "notes" else
+                 f'<li class="pc-side-notes"><a href="{pc_notes_href(section)}">{PC_NOTES_ICON}Section notes</a></li>')
     return ('<aside class="lesson-side page-side pc-side" aria-label="Python Course menu">\n'
             '<div class="unit-box news-box news-box--sticky">\n'
             f'<h2 class="unit-box-title" id="pc-side-title">Section {section["number"]}: {esc(section["title"])}</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n'
             '<p class="unit-back"><a href="index.html">All sections</a></p>\n</div>\n</aside>\n')
+
+
+# Section notes: a book icon for the "Section notes" buttons and links
+PC_NOTES_ICON = ('<svg class="pc-notes-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+                 '<path d="M4 4.5C4 3.7 4.7 3 5.5 3H11v17H5.5C4.7 20 4 19.3 4 18.5zM20 4.5c0-.8-.7-1.5-1.5-1.5H13v17h5.5c.8 0 1.5-.7 1.5-1.5z" '
+                 'fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+                 '<path d="M7 8h1.5M7 12h1.5M15.5 8H17M15.5 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+
+
+def pc_notes_href(section):
+    return f'section-{section["number"]}-notes.html'
+
+
+def pc_notes_button(section, extra=""):
+    """The "Section N notes" button used on the course page, at the top of each lesson and in the cheat sheet. Empty if the section has no notes."""
+    if not section.get("notes_data"):
+        return ""
+    return (f'<a class="pc-notes-link{extra}" href="{pc_notes_href(section)}">{PC_NOTES_ICON}'
+            f'<span>Section {section["number"]} notes</span></a>')
 
 
 PC_CHEAT_ICON = ('<svg class="calc-fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'
@@ -3633,6 +3677,8 @@ def pc_cheat_sheet(section, lesson):
         '<button type="button" class="calc-close" aria-label="Close the cheat sheet">×</button></div>\n'
         '<div class="pc-cheat-body ce">\n'
         '<p class="pc-cheat-note">The code you have learned so far, up to this screen.</p>\n'
+        + (f'<p class="pc-cheat-notes">{pc_notes_button(section)}<span>Explanations, diagrams and extra practice</span></p>\n'
+           if section.get("notes_data") else "") +
         '<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New code appears here as you learn it.</p>\n'
         f'{"".join(groups)}\n</div>\n</div>\n')
 
@@ -3654,6 +3700,8 @@ def pycourse_lesson_content(section, lesson):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Lesson {number} of {len(section["lessons"])}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n<p class="lead no-clamp">{esc(lesson["summary"])}</p>\n'
+        + (f'<p class="pc-notes-top">{pc_notes_button(section)}<span>Stuck, or want more practice? Read the detailed notes for this section.</span></p>\n'
+           if section.get("notes_data") else "") +
         f'<div class="pc-steps" data-pc-steps>\n{steps}</div>\n'
         '<div class="pc-done" data-pc-done hidden tabindex="-1">\n'
         '<h2 class="pc-done-title">Lesson complete!</h2>\n'
@@ -3698,7 +3746,8 @@ def pycourse_index_content():
             f'<section class="course-card--split pc-section{"" if section["lessons"] else " pc-section--soon"}" data-pc-section="{section["number"]}" data-pc-ids="{ids}">'
             f'<div class="pc-section-head"><span class="pc-section-num" aria-hidden="true">{section["number"]}</span>'
             f'<div><h2 class="pc-section-title">Section {section["number"]}: {esc(section["title"])}</h2>'
-            f'<p class="pc-section-summary">{esc(section["summary"])}</p>{badge}</div></div>{body}</section>')
+            f'<p class="pc-section-summary">{esc(section["summary"])}</p>{badge}'
+            f'{pc_notes_button(section, " pc-notes-link--home")}</div></div>{body}</section>')
     return (
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
@@ -3725,6 +3774,108 @@ def pycourse_index_content():
         f'<div class="pc-sections">{"".join(sections)}</div>'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
     )
+
+
+def pc_editor_link(lines, name):
+    """A link that opens code in the site's Python Editor (tools/python-editor.html reads #code=p<base64url of the UTF-8 text>)."""
+    packed = base64.urlsafe_b64encode("\n".join(lines).encode("utf-8")).decode("ascii").rstrip("=")
+    return f'../tools/python-editor.html#code=p{packed}&amp;name={quote(name)}'
+
+
+PC_LEVELS = {"Easy": "easy", "Medium": "medium", "Challenge": "challenge"}
+
+
+def pc_notes_concept(section, concept, number):
+    """One concept on a notes page, as a white card: what it is (with blue key-term cards), step by step, diagrams,
+    a worked example (Try it), common mistakes, and practice tasks with an Open in Python Editor button and a hidden solution."""
+    cid = concept["id"]
+    out = [f'<section class="lesson-card pc-notes-card" id="{cid}" aria-labelledby="{cid}-title">',
+           f'<h2 id="{cid}-title">{number}. {esc(concept["title"])}</h2>', concept["intro"]]
+    out += [f'<aside class="callout callout-blue"><p><strong>{esc(t["term"])}</strong> {t["say"]}</p></aside>' for t in concept.get("terms", [])]
+    if concept.get("steps"):
+        out.append('<h3 class="section-divider">Step by step</h3><ol class="pc-notes-steps">'
+                   + "".join(f"<li>{s}</li>" for s in concept["steps"]) + "</ol>")
+    for img in concept.get("images", []):
+        cap = f'<figcaption>{img["caption"]}</figcaption>' if img.get("caption") else ""
+        out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
+                   f'width="640" height="480" loading="lazy">{cap}</figure>')
+    ex = concept.get("example")
+    if ex:
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
+        out.append(pc_code(ex["code"], tryit=True))
+        out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
+    if concept.get("mistakes"):
+        rows = "".join(
+            '<li class="pc-mistake">'
+            f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--bad">Wrong</span><code>{esc(m["wrong"])}</code></p>'
+            f'<p class="pc-mistake-why">{m["why"]}</p>'
+            f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--good">Right</span><code>{esc(m["right"])}</code></p></li>'
+            for m in concept["mistakes"])
+        out.append(f'<h3 class="section-divider">Common mistakes</h3><ul class="pc-mistakes">{rows}</ul>')
+    if concept.get("practice"):
+        tasks = []
+        for k, task in enumerate(concept["practice"], 1):
+            level = task["level"]
+            name = f'section{section["number"]}_{cid}_{PC_LEVELS[level]}.py'.replace("-", "_")
+            tasks.append(
+                f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
+                f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
+                f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name)}" '
+                f'target="_blank" rel="noopener">Open in Python Editor<span class="visually-hidden"> (opens in a new tab)</span></a></p>'
+                f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
+                f'{pc_code(task["solution"], tryit=True)}{task.get("explain", "")}</details></div>')
+        out.append('<h3 class="section-divider">Practice tasks</h3>'
+                   '<p class="pc-practice-intro">Click <strong>Open in Python Editor</strong> to start a task with its starter code. '
+                   'Try it yourself before you look at the solution.</p>' + "".join(tasks))
+    if concept.get("lesson"):
+        les = next((l for l in section["lessons"] if l["id"] == concept["lesson"]), None)
+        if les:
+            out.append(f'<p class="pc-notes-back">Back to the lesson: <a href="{les["id"]}.html">{esc(les["title"])}</a></p>')
+    out.append("</section>")
+    return "\n".join(out)
+
+
+def pycourse_notes_content(section):
+    """The section notes page: a top card (breadcrumb, title, how to use, Print notes, contents), one card per concept,
+    then the course side menu. js/py-course.js adds Try it to the examples and solutions, and runs Print notes."""
+    notes = section["notes_data"]
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">Python Course</a> / '
+             f'<span aria-current="page">Section {section["number"]} notes</span>')
+    toc = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in notes["concepts"])
+    first = section["lessons"][0]["id"] if section["lessons"] else ""
+    concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
+    return (
+        '<div class="lesson-layout">\n<article class="lesson pc-notes" data-pc-notes>\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
+        f'<h1>{esc(notes["title"])}</h1>\n<p class="lead no-clamp">{esc(notes["summary"])}</p>\n'
+        '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
+        'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
+        '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.</p>\n'
+        '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
+        + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
+        f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ol>{toc}</ol></nav>\n'
+        '</section>\n'
+        f'{concepts}\n'
+        '</article>\n'
+        f'{pc_side(section, "notes")}</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
+    )
+
+
+def pycourse_notes_json_ld(section):
+    """schema.org LearningResource markup for a section notes page."""
+    notes = section["notes_data"]
+    data = {
+        "@context": "https://schema.org", "@type": "LearningResource", "name": notes["title"],
+        "description": notes["summary"], "inLanguage": "en", "educationalLevel": "Beginner",
+        "learningResourceType": "Study guide", "isAccessibleForFree": True,
+        "teaches": [c["title"] for c in notes["concepts"]],
+        "isPartOf": {"@type": "Course", "name": PYCOURSE["page_title"], "url": f"{SITE_URL}/python-course/"},
+        "provider": {"@type": "Organization", "name": "Compute Lounge", "sameAs": SITE_URL},
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
 def pycourse_json_ld():
@@ -3939,6 +4090,16 @@ def main():
                 template, root="../", title=f"{lesson['title']}: Python Course Section {section['number']} | Compute Lounge",
                 description=lesson["summary"], nav_active="python-course", content=pycourse_lesson_content(section, lesson),
                 path=page, share=True, extra_head=PC_SCRIPTS))
+            paths.append(page)
+            page_count += 1
+        for section in PYCOURSE["sections"]:   # section notes pages (content/python-course/notes-N.json)
+            if not section.get("notes_data"):
+                continue
+            page = f"python-course/{pc_notes_href(section)}"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=f"{section['notes_data']['title']} | Python Course | Compute Lounge",
+                description=section["notes_data"]["summary"], nav_active="python-course", content=pycourse_notes_content(section),
+                path=page, share=True, extra_head=pycourse_notes_json_ld(section) + PC_SCRIPTS))
             paths.append(page)
             page_count += 1
 

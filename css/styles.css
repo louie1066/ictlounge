@@ -6142,3 +6142,80 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
   html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
 }
+
+/* ---------- Python Course: section notes (python-course/section-N-notes.html) and the "Section notes" buttons ---------- */
+.pc-notes-icon { flex: none; }
+/* The button: course page section cards, top of each lesson, cheat sheet */
+.pc-notes-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid var(--link); border-radius: 8px;
+  color: var(--link); font-weight: 700; text-decoration: none; background: transparent; line-height: 1.2;
+}
+.pc-notes-link:hover, .pc-notes-link:focus-visible { background: var(--current-row); color: var(--link); }
+.pc-notes-link:active { color: var(--link); }
+.pc-notes-link--home { margin-top: 10px; }
+.pc-notes-top, .pc-cheat-notes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 4px; }
+.pc-notes-top > span, .pc-cheat-notes > span { font-size: 0.92rem; color: var(--text-muted); }
+.pc-cheat-notes { margin: 0 0 12px; }
+.pc-side-notes .pc-notes-icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+/* The notes page */
+.pc-notes :not(pre) > code {
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95em; font-weight: 700; color: var(--title);
+  background: var(--current-row); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere;
+}
+.pc-notes-how { margin: 12px 0 0; }
+.pc-notes-buttons { margin-top: 14px; }
+.pc-notes-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--current-row); }
+.lesson .pc-notes-toc-title { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; }
+.pc-notes-toc ol { margin: 0; padding-left: 1.4em; }
+.pc-notes-toc li + li { margin-top: 4px; }
+.pc-notes-card { scroll-margin-top: 90px; }
+.pc-notes-card .callout { margin: 14px 0 0; }
+.pc-notes-steps { margin: 10px 0 0; padding-left: 1.4em; }
+.pc-notes-steps > li + li { margin-top: 6px; }
+.pc-notes-figure figcaption { margin-top: 6px; font-size: 0.92rem; color: var(--text-muted); }
+/* Common mistakes: a Wrong line, why, and a Right line */
+.lesson ul.pc-mistakes { list-style: none; margin: 10px 0 0; padding: 0; }   /* cards, not bullets: beats the square bullet rule for lesson lists */
+.pc-mistake { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.pc-mistake + .pc-mistake { margin-top: 10px; }
+.pc-mistake-row { display: flex; gap: 10px; align-items: flex-start; margin: 0; }
+.pc-mistake-row + .pc-mistake-why, .pc-mistake-why + .pc-mistake-row { margin-top: 8px; }
+.pc-mistake-why { margin: 0; }
+.pc-notes .pc-mistake-row code { white-space: pre; overflow-x: auto; overflow-wrap: normal; max-width: 100%; font-weight: 600; }
+.pc-mistake-tag { flex: none; min-width: 4.2em; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 700; text-align: center; color: #fff; }
+.pc-mistake-tag--bad { background: #b91c1c; }
+.pc-mistake-tag--good { background: #15803d; }
+/* Practice tasks */
+.pc-practice-intro { margin: 10px 0 0; }
+.pc-practice { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--border); border-left-width: 5px; border-radius: 8px; }
+.pc-practice--easy { border-left-color: #16a34a; }
+.pc-practice--medium { border-left-color: #d97706; }
+.pc-practice--challenge { border-left-color: #b91c1c; }
+.lesson .pc-practice-title { margin: 0 0 6px; font-size: 1.05rem; color: var(--title); }
+.pc-level { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 4px; font-size: 0.85rem; color: #fff; background: #15803d; }
+.pc-practice--medium .pc-level { background: #b45309; }
+.pc-practice--challenge .pc-level { background: #b91c1c; }
+.pc-practice p { margin: 8px 0 0; }
+.pc-practice-actions { margin: 10px 0 0; }
+.pc-notes .pc-solution { margin: 14px 0 0; }
+.pc-sol-hide, .pc-solution[open] .pc-sol-show { display: none; }
+.pc-solution[open] .pc-sol-hide { display: inline; }
+.pc-solution > summary {
+  display: inline-block; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-weight: 700; color: var(--link); background: var(--current-row); list-style: none;
+}
+.pc-solution > summary::-webkit-details-marker { display: none; }
+.pc-solution > summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 700; }
+.pc-solution[open] > summary::before { content: "\2212"; }
+.pc-notes-back { margin: 16px 0 0; font-size: 0.95rem; }
+@media (max-width: 767.98px) {
+  .pc-notes-top { flex-direction: column; align-items: flex-start; }
+  .pc-practice { padding: 10px 12px; }
+}
+@media print {
+  .pc-notes-buttons, .pc-practice-actions, .pc-try-bar, .pc-side, .share-bar, .share, .calc-fab { display: none !important; }
+  .pc-notes-card, .pc-practice, .pc-mistake, .pc-notes-figure { break-inside: avoid; }
+  .pc-solution > summary { border: 0; padding: 0; background: none; }
+  .pc-solution > summary::before { content: ""; }
+  .pc-solution > summary { display: none; }
+  .pc-code { white-space: pre-wrap; }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Python skips comments: everything after a # is a note for people</title>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" font-weight="700" text-anchor="middle" fill="#1e293b">Python skips comments</text>
+  <text x="40" y="84" font-size="26" font-weight="700" fill="#1d5f8a">Code</text>
+  <rect x="30" y="96" width="580" height="150" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="44" y="108" width="300" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="268" y="196" width="118" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="26" font-family="Consolas, Menlo, monospace">
+    <text x="52" y="137" fill="#166534"># Greet the class</text>
+    <text x="52" y="181" fill="#1e293b">print("Good morning")</text>
+    <text x="52" y="225" fill="#1e293b">print("Hi")</text>
+    <text x="276" y="225" fill="#166534"># short</text>
+  </g>
+  <rect x="30" y="262" width="34" height="30" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="76" y="286" font-size="26" fill="#1e293b">= skipped (a note for people)</text>
+  <text x="40" y="340" font-size="26" font-weight="700" fill="#1d5f8a">Output</text>
+  <rect x="30" y="352" width="580" height="104" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <g font-size="26" fill="#1e293b">
+    <text x="52" y="393">Good morning</text>
+    <text x="52" y="433">Hi</text>
+  </g>
+</svg>

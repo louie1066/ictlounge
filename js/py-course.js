@@ -1354,5 +1354,22 @@
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");
   if (lessonEl) { initLesson(lessonEl); }
+
+  /* Section notes page: Try it on every example and solution. Print notes opens every hidden solution first,
+     so the printout has them, and closes them again afterwards. */
+  var notesEl = document.querySelector("[data-pc-notes]");
+  if (notesEl) {
+    notesEl.querySelectorAll("[data-pc-try]").forEach(initTry);
+    var printBtn = notesEl.querySelector("[data-pc-print]");
+    var opened = [];
+    var reclose = function () { opened.forEach(function (d) { d.open = false; }); opened = []; };
+    window.addEventListener("afterprint", reclose);
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        notesEl.querySelectorAll("details.pc-solution:not([open])").forEach(function (d) { d.open = true; opened.push(d); });
+        window.print();
+      });
+    }
+  }
   markLinks();
 }());

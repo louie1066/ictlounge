@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turns in a closed shape add up to 360 degrees: triangle 3 turns of 120, square 4 turns of 90, hexagon 6 turns of 60</title>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" font-weight="700" text-anchor="middle" fill="#1e293b">The turns always add up to 360°</text>
+  <path d="M213 64V370M427 64V370" stroke="#e2e8f0" stroke-width="2"/>
+  <g fill="none" stroke="#16a34a" stroke-width="6" stroke-linejoin="round">
+    <polygon points="107,88 169.4,196 44.6,196"/>
+    <rect x="265" y="105" width="110" height="110"/>
+    <polygon points="603,160 568,220.6 498,220.6 463,160 498,99.4 568,99.4"/>
+  </g>
+  <g fill="#ef5d15">
+    <circle cx="107" cy="88" r="7"/><circle cx="169.4" cy="196" r="7"/><circle cx="44.6" cy="196" r="7"/>
+    <circle cx="265" cy="105" r="7"/><circle cx="375" cy="105" r="7"/><circle cx="375" cy="215" r="7"/><circle cx="265" cy="215" r="7"/>
+    <circle cx="603" cy="160" r="7"/><circle cx="568" cy="220.6" r="7"/><circle cx="498" cy="220.6" r="7"/><circle cx="463" cy="160" r="7"/><circle cx="498" cy="99.4" r="7"/><circle cx="568" cy="99.4" r="7"/>
+  </g>
+  <g font-size="26" text-anchor="middle" fill="#1e293b">
+    <text x="107" y="276" font-weight="700">Triangle</text>
+    <text x="107" y="314">turn 120°</text>
+    <text x="107" y="352">3 × 120 = 360</text>
+    <text x="320" y="276" font-weight="700">Square</text>
+    <text x="320" y="314">turn 90°</text>
+    <text x="320" y="352">4 × 90 = 360</text>
+    <text x="533" y="276" font-weight="700">Hexagon</text>
+    <text x="533" y="314">turn 60°</text>
+    <text x="533" y="352">6 × 60 = 360</text>
+  </g>
+  <rect x="60" y="386" width="520" height="70" rx="10" fill="#fff7ed" stroke="#ef5d15" stroke-width="2"/>
+  <text x="320" y="432" font-size="28" font-weight="700" text-anchor="middle" fill="#1e293b">turn = 360 ÷ number of sides</text>
+</svg>
