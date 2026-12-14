@@ -352,6 +352,28 @@ def _(i):
     ])
 
 
+@tool("accessible-colour-finder")     # a light tile and a dark tile, each with a letter A that is easy to read
+def _(i):
+    art(i, [
+        "................",
+        ".WWWWWWW.KKKKKKK",
+        ".WWWKWWW.KKKWKKK",
+        ".WWKWKWW.KKWKWKK",
+        ".WWKWKWW.KKWKWKK",
+        ".WKKKKKW.KWWWWWK",
+        ".WKWWWKW.KWKKKWK",
+        ".WKWWWKW.KWKKKWK",
+        ".WWWWWWW.KKKKKKK",
+        "................",
+        ".NNNNNNNNNNNNNN.",
+        "................",
+        ".WW.SS.BB.AA.RR.",
+        ".WW.SS.BB.AA.RR.",
+        "................",
+        "................",
+    ])
+
+
 @tool("name-picker")                  # a list of names with one line lit up in blue
 def _(i):
     art(i, [

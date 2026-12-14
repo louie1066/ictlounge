@@ -1,0 +1,161 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="cc" data-colourconverter hidden>
+<div class="cc-layout">
+
+<div class="cc-picker">
+<div class="cc-preview-row">
+<div class="cc-swatch cc-checker"><span class="cc-swatch-colour" data-swatch role="img" aria-label="Chosen colour"></span></div>
+<div class="cc-preview-text">
+<p class="cc-label cc-label--strong">Chosen colour</p>
+<div class="cc-pick-field">
+<label class="cc-label" for="cc-pick-hex">HEX</label>
+<input type="text" id="cc-pick-hex" class="cc-input" data-field="hex" data-group="hex" value="#2E86AB" autocomplete="off" spellcheck="false" aria-describedby="cc-pick-hex-help cc-pick-hex-msg">
+<p class="cc-help" id="cc-pick-hex-help">A code of letters and numbers, used in web pages. Example: #FF0000.</p>
+<p class="cc-msg" data-msg="hex" id="cc-pick-hex-msg" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-pick-field">
+<label class="cc-label" for="cc-pick-rgb">RGB</label>
+<input type="text" id="cc-pick-rgb" class="cc-input" data-field="rgb-text" data-group="rgb" value="46, 134, 171" autocomplete="off" spellcheck="false" aria-describedby="cc-pick-rgb-help cc-pick-rgb-msg">
+<p class="cc-help" id="cc-pick-rgb-help">Three numbers from 0 to 255, separated by commas. Example: 255, 255, 0 is yellow.</p>
+<p class="cc-msg" data-msg="rgb" id="cc-pick-rgb-msg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+
+<div class="cc-eye-row">
+<button type="button" class="cc-eyedropper" data-eyedropper hidden aria-label="Eyedropper: pick a colour from the screen" title="Eyedropper: pick a colour from the screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21l1-4L15 6l3 3L7 20z"/><path d="M14 7l3 3"/><path d="M16 4l4 4-2 2-4-4z"/></svg></button>
+<p class="cc-msg" data-eye-msg role="status" aria-live="polite"></p>
+</div>
+<div class="cc-square" data-square role="slider" tabindex="0" aria-label="Shade: saturation (left to right) and brightness (top to bottom)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Saturation 100%, brightness 100%">
+<span class="cc-thumb" data-square-thumb></span>
+</div>
+
+<div class="cc-slider">
+<p class="cc-label" id="cc-hue-label">Hue</p>
+<p class="cc-help">The colour family, such as red, green or blue.</p>
+<div class="cc-bar cc-hue" data-hue role="slider" tabindex="0" aria-labelledby="cc-hue-label" aria-valuemin="0" aria-valuemax="360" aria-valuenow="200" aria-valuetext="Hue 200 degrees">
+<span class="cc-bar-track cc-hue-track"></span>
+<span class="cc-thumb cc-thumb--bar" data-hue-thumb></span>
+</div>
+</div>
+
+</div>
+
+<div class="cc-side">
+
+<section class="cc-section cc-shades" aria-labelledby="cc-shades-title">
+<h2 id="cc-shades-title">Check a colour in light and dark mode</h2>
+<p class="cc-note">Many websites have a light mode and a dark mode, and the text colour must be easy to read in both. This checks the chosen colour on a light and a dark background. If it fails AA, it finds the closest shade of the same colour that passes.</p>
+
+<div class="cc-shade-settings">
+<div class="cc-shade-field">
+<label for="cc-shade-light">Light mode background</label>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="light" aria-hidden="true"></span><input type="text" id="cc-shade-light" class="cc-input" data-shade-bg="light" value="#FFFFFF" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-light-msg"></div>
+<p class="cc-msg" id="cc-shade-light-msg" data-shade-msg="light" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-shade-field">
+<label for="cc-shade-dark">Dark mode background</label>
+<div class="cc-shade-bgrow"><span class="cc-shade-dot" data-shade-dot="dark" aria-hidden="true"></span><input type="text" id="cc-shade-dark" class="cc-input" data-shade-bg="dark" value="#121212" autocomplete="off" spellcheck="false" aria-describedby="cc-shade-dark-msg"></div>
+<p class="cc-msg" id="cc-shade-dark-msg" data-shade-msg="dark" role="status" aria-live="polite"></p>
+</div>
+<div class="cc-shade-field">
+<label for="cc-shade-level">The colour is used for</label>
+<select id="cc-shade-level" class="cc-input" data-shade-level aria-describedby="cc-shade-level-help">
+<option value="text">Normal text (needs 4.5 to 1)</option>
+<option value="large">Large text, icons and buttons (needs 3 to 1)</option>
+</select>
+<p class="cc-help" id="cc-shade-level-help">Large text is 24 pixels or bigger, or about 19 pixels or bigger in bold.</p>
+</div>
+</div>
+<p class="cc-note" data-shade-note hidden>The opacity is not counted in these checks.</p>
+
+<p class="cc-shade-verdict" data-shade-verdict tabindex="-1"></p>
+
+<div class="cc-shade-both" data-shade-both hidden>
+<h3 class="cc-shade-title">One shade for both modes</h3>
+<div class="cc-shade-pair">
+<div class="cc-shade-sample" data-shade-both-sample="light"><span>Light mode</span></div>
+<div class="cc-shade-sample" data-shade-both-sample="dark"><span>Dark mode</span></div>
+</div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-both-hex></code><span data-shade-both-ratios></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="both">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="both">Copy</button></div>
+<p class="cc-copied" data-shade-copied="both" role="status" aria-live="polite"></p>
+</div>
+
+<div class="cc-shade-modes">
+<div class="cc-shade-card">
+<h3 class="cc-shade-title">Light mode</h3>
+<div class="cc-shade-sample" data-shade-sample="light"><span>Sample text</span></div>
+<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="light"></span><span class="cc-result" data-shade-result="light"></span></div>
+<div class="cc-shade-fix" data-shade-fix="light" hidden>
+<p class="cc-shade-sub">Closest shade that passes</p>
+<div class="cc-shade-sample" data-shade-fixsample="light"><span>Sample text</span></div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="light"></code><span data-shade-fixratio="light"></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="light">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="light">Copy</button></div>
+<p class="cc-copied" data-shade-copied="light" role="status" aria-live="polite"></p>
+</div>
+<p class="cc-shade-none" data-shade-none="light" hidden>No shade of this colour passes on this background. Try a different background colour.</p>
+</div>
+<div class="cc-shade-card">
+<h3 class="cc-shade-title">Dark mode</h3>
+<div class="cc-shade-sample" data-shade-sample="dark"><span>Sample text</span></div>
+<div class="cc-shade-line"><span>Your colour:</span><span data-shade-ratio="dark"></span><span class="cc-result" data-shade-result="dark"></span></div>
+<div class="cc-shade-fix" data-shade-fix="dark" hidden>
+<p class="cc-shade-sub">Closest shade that passes</p>
+<div class="cc-shade-sample" data-shade-fixsample="dark"><span>Sample text</span></div>
+<div class="cc-shade-line"><code class="cc-code" data-shade-fixhex="dark"></code><span data-shade-fixratio="dark"></span></div>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-use="dark">Use this colour</button><button type="button" class="cc-copy" data-shade-copy="dark">Copy</button></div>
+<p class="cc-copied" data-shade-copied="dark" role="status" aria-live="polite"></p>
+</div>
+<p class="cc-shade-none" data-shade-none="dark" hidden>No shade of this colour passes on this background. Try a different background colour.</p>
+</div>
+</div>
+
+<h3 class="cc-shade-heading">Shades of this colour</h3>
+<p class="cc-note">Each box is the same colour at a different lightness. It shows whether that shade passes on the light and the dark background. A box with a thick green outline passes on both. Press a box to use that shade.</p>
+<ul class="cc-shade-list" data-shade-list></ul>
+
+<h3 class="cc-shade-heading">CSS for both modes</h3>
+<p class="cc-note">Copy this into your style sheet. The page uses the light shade normally, and the dark shade when the visitor's device is set to dark mode.</p>
+<pre class="cc-shade-css"><code data-shade-css></code></pre>
+<div class="cc-shade-actions"><button type="button" class="cc-copy" data-shade-copy="css">Copy CSS</button></div>
+<p class="cc-copied" data-shade-copied="css" role="status" aria-live="polite"></p>
+</section>
+
+<section class="cc-section" aria-labelledby="cc-recent-title">
+<h2 id="cc-recent-title">Recent colours</h2>
+<p class="cc-note" data-recent-empty>The colours you pick will appear here. The last 8 are kept in this browser.</p>
+<ul class="cc-recent" data-recent></ul>
+</section>
+
+</div>
+</div>
+</div>
+
+<h2>How to use the Accessible Colour Finder</h2>
+<ol>
+<li>Choose the colour of your text. Drag inside the big <strong>square</strong> to change how bright and how strong it is, and use the <strong>hue</strong> bar to change the colour family. Or type a HEX or RGB code. The <strong>eyedropper</strong> button can pick a colour from your screen.</li>
+<li>Type the <strong>light mode</strong> and <strong>dark mode</strong> background colours. They start as white and a very dark grey.</li>
+<li>Choose what the colour is for: normal text, or large text, icons and buttons.</li>
+<li>Read the verdict. If the colour fails, press <strong>Use this colour</strong> next to the closest shade that passes, or press one of the nine shades.</li>
+<li>Press <strong>Copy</strong> to copy a code, or <strong>Copy CSS</strong> to copy the style rules for both modes.</li>
+</ol>
+
+<h2>Words to know</h2>
+<ul>
+<li><strong>Contrast ratio</strong> measures how far apart two colours are in lightness. A bigger number is easier to read.</li>
+<li><strong>AA</strong> is a standard for readable text. It needs at least 4.5 to 1 for normal text, or 3 to 1 for large text, icons and buttons.</li>
+<li><strong>Light mode</strong> and <strong>dark mode</strong> are two colour schemes for a website: dark text on a light background, and light text on a dark background.</li>
+<li><strong>Shade</strong> is a lighter or darker version of the same colour, such as light blue and dark blue.</li>
+<li><strong>HEX</strong> is a colour written as <code>#</code> and six letters or numbers, such as <code>#FF0000</code>. <strong>RGB</strong> mixes red, green and blue light, each from 0 to 255.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>On white and a very dark grey such as <code>#121212</code>, no colour reaches 4.5 to 1 on both, so most websites use one shade for each mode. At 3 to 1 (large text, icons and buttons), one shade can pass on both.</li>
+<li>Large text is 24 pixels or bigger, or about 19 pixels or bigger in bold.</li>
+<li>The <strong>Eyedropper</strong> button works in Chrome and Edge on a computer. If you cannot see the button, your browser does not have it.</li>
+<li>This page checks text colours. It does not check colours that sit next to each other, such as two bars in a chart.</li>
+<li>The page uses the same picker as the <a href="colour-converter.html">Colour Converter</a>, which also gives HSL, HSV, CMYK and binary codes. The last 8 colours you pick are shared between the two pages.</li>
+<li>Everything happens in your browser. No colour is sent anywhere.</li>
+</ul>

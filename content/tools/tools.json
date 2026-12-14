@@ -277,6 +277,20 @@
     ]
   },
   {
+    "id": "accessible-colour-finder",
+    "title": "Accessible Colour Finder",
+    "group": "Colour tools",
+    "blurb": "Find text colours that pass AA contrast in light and dark mode",
+    "page_title": "Accessible Colour Finder: Check AA Contrast in Light and Dark Mode",
+    "share": true,
+    "summary": "Pick a colour and see if it is easy to read on a light and a dark background. If it is not, the tool finds the closest shade that passes AA contrast. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Free online tool to check a text colour against a light and a dark background (WCAG AA contrast), find the closest shade that passes, and copy the CSS for both modes. Pick with a square and hue slider, an eyedropper, or a HEX or RGB code. Everything happens in your browser.",
+    "pdf": false,
+    "scripts": [
+      "colour-converter.js"
+    ]
+  },
+  {
     "id": "name-picker",
     "title": "Name Picker",
     "group": "Teacher tools",

@@ -324,11 +324,14 @@
     hueEl.setAttribute("aria-valuenow", String(hr));
     hueEl.setAttribute("aria-valuetext", "Hue " + hr + " degrees");
 
-    alphaThumb.style.left = state.a + "%";
-    alphaThumb.style.backgroundColor = fill;
-    alphaFill.style.background = "linear-gradient(to right, rgba(" + c.r + ", " + c.g + ", " + c.b + ", 0), " + fill + ")";
-    alphaEl.setAttribute("aria-valuenow", String(ar));
-    alphaEl.setAttribute("aria-valuetext", "Opacity " + ar + "%");
+    // The Accessible Colour Finder page has no opacity bar, so these are skipped there
+    if (alphaEl) {
+      alphaThumb.style.left = state.a + "%";
+      alphaThumb.style.backgroundColor = fill;
+      alphaFill.style.background = "linear-gradient(to right, rgba(" + c.r + ", " + c.g + ", " + c.b + ", 0), " + fill + ")";
+      alphaEl.setAttribute("aria-valuenow", String(ar));
+      alphaEl.setAttribute("aria-valuetext", "Opacity " + ar + "%");
+    }
 
     swatch.style.backgroundColor = "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + (state.a / 100) + ")";
     swatch.setAttribute("aria-label", "Chosen colour " + hexBox() + ", opacity " + ar + "%");
@@ -539,6 +542,7 @@
   }
 
   function renderRecent(list) {
+    if (!recentList) { return; }
     recentList.innerHTML = "";
     recentEmpty.hidden = list.length > 0;
     list.forEach(function (hex) {
@@ -592,6 +596,7 @@
   }
 
   function updateContrast() {
+    if (!root.querySelector("[data-contrast-note]")) { return; } // the Accessible Colour Finder page has no contrast checker
     var c = rgbInts();
     var pairs = [["white", WHITE], ["black", BLACK]];
     pairs.forEach(function (pair) {
@@ -800,7 +805,7 @@
 
   bindDrag(squareEl, function (x, y) { state.s = x * 100; state.v = (1 - y) * 100; });
   bindDrag(hueEl, function (x) { state.h = x * 360; });
-  bindDrag(alphaEl, function (x) { state.a = x * 100; });
+  if (alphaEl) { bindDrag(alphaEl, function (x) { state.a = x * 100; }); }
 
   // Keyboard: arrows change by 1 (Shift+arrow by 10). Home and End go to the ends of the range.
   function onKey(e, handler) {
@@ -839,7 +844,7 @@
     });
   });
 
-  alphaEl.addEventListener("keydown", function (e) {
+  if (alphaEl) alphaEl.addEventListener("keydown", function (e) {
     onKey(e, function (key, step) {
       var a = Math.round(state.a);
       if (key === "ArrowRight" || key === "ArrowUp") { state.a = clamp(a + step, 0, 100); }
@@ -976,7 +981,7 @@
       if (navigator.share) {
         var sharing;
         try {
-          sharing = navigator.share({ title: "Colour Converter", url: url });
+          sharing = navigator.share({ title: document.title.split(":")[0] || "Colour Converter", url: url });
         } catch (e) {
           copyAddress(url);
           return;
