@@ -1,4 +1,4 @@
-/* Past Paper Question Finder (Tools menu, Teacher tools). tools/past-paper-finder.html.
+/* Past Paper Question Builder (Tools menu, Teacher tools). tools/past-paper-finder.html.
    The teacher adds a syllabus extract (PDF), up to 5 past question papers and up to 5 mark schemes (PDF). The tool lists, paper by paper in
    year order, the questions whose text matches key words from the syllabus, with the question number, the page number and the page of
    the mark scheme that goes with it. The teacher marks the pages to keep (tick box in the table, or Keep this page in the viewer) and
