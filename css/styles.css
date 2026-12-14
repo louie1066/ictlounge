@@ -6443,3 +6443,7 @@ body.ppf-viewing { overflow: hidden; }
 .ppf-page.is-whiting .ppf-box { pointer-events: auto; cursor: pointer; }
 .ppf-whiteout[aria-pressed="true"] { background: #b45309; border-color: #92400e; color: #fff; }
 .ppf-whiteout[aria-pressed="true"]:hover:not(:disabled) { background: #92400e; color: #fff; }
+/* Past Paper Question Builder: the file names typed before Create Past Paper */
+.ppf-names { display: grid; gap: 6px; max-width: 32rem; }
+.ppf-name-label { font-weight: 700; }
+.ppf-name-input { width: 100%; }
