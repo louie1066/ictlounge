@@ -734,8 +734,13 @@
       var ok = root.querySelector('[data-shade-ok="' + mode + '"]');
       if (ok) { ok.hidden = !status[mode].pass; }
     });
+    // The find button shows whenever the colour does not pass on both; its message and the 3 to 1 button reset
     var fixBtn = root.querySelector("[data-fixit]");
-    if (fixBtn) { fixBtn.hidden = !shared; }
+    if (fixBtn) { fixBtn.hidden = bothPass; }
+    var fixMsg = root.querySelector("[data-fixit-msg]");
+    if (fixMsg) { fixMsg.hidden = true; fixMsg.textContent = ""; }
+    var fixLarge = root.querySelector("[data-fixit-large]");
+    if (fixLarge) { fixLarge.hidden = true; }
 
     // The shade boxes: the same hue and saturation at nine lightness steps
     shadeBoxes.forEach(function (box, i) {
@@ -942,9 +947,46 @@
   });
   syncLevelButtons();
 
-  // Make it pass: use the one shade that passes on both backgrounds
+  // The shade of the chosen colour whose weakest contrast on the given backgrounds is highest (used when none passes on both)
+  function bestSharedShade(h, s, bgs) {
+    var best = null, bestMin = -1;
+    for (var i = 0; i <= 1000; i++) {
+      var c = shadeColour(h, s, i / 10);
+      var m = Math.min.apply(null, bgs.map(function (bg) { return contrastRatio(c, bg); }));
+      if (m > bestMin) { bestMin = m; best = c; }
+    }
+    return { rgb: best, ratio: bestMin };
+  }
+
+  // Find a shade that passes on both backgrounds: use it, or say why there is none and what to try
   var fixitBtn = root.querySelector("[data-fixit]");
-  if (fixitBtn) { fixitBtn.addEventListener("click", function () { useShade(shadeNow.both); }); }
+  var fixitMsg = root.querySelector("[data-fixit-msg]");
+  var fixitLarge = root.querySelector("[data-fixit-large]");
+  if (fixitBtn) {
+    fixitBtn.addEventListener("click", function () {
+      if (shadeNow.both) { useShade(shadeNow.both); return; }
+      var hsl = hsvToHsl(state.h, state.s, state.v);
+      var bgs = [shadeBgs.light, shadeBgs.dark];
+      var big = shadeLevelEl.value === "large";
+      var need = big ? AA_LARGE_TEXT : AA_NORMAL_TEXT;
+      var best = bestSharedShade(state.h, hsl.s, bgs);
+      var text = "No shade of this colour reaches " + need + " to 1 on both backgrounds. The closest is " + hexOf(best.rgb) +
+        ", which gets " + ratioText(best.ratio, need) + " on both. To pass, you can make the dark background darker or the light background lighter";
+      var canLarge = !big && findNearestShade(state.h, hsl.s, hsl.l, bgs, AA_LARGE_TEXT);
+      text += canLarge ? ", or check it as large text, icons or buttons (3 to 1)." : ".";
+      fixitMsg.textContent = text;
+      fixitMsg.hidden = false;
+      if (fixitLarge) { fixitLarge.hidden = !canLarge; }
+    });
+  }
+  if (fixitLarge) {
+    fixitLarge.addEventListener("click", function () {
+      shadeLevelEl.value = "large";
+      syncLevelButtons();
+      updateShades();
+      if (shadeNow.both) { useShade(shadeNow.both); }
+    });
+  }
 
   root.querySelectorAll("[data-shade-use]").forEach(function (btn) {
     btn.addEventListener("click", function () { useShade(shadeNow[btn.getAttribute("data-shade-use")]); });

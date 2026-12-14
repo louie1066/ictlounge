@@ -5336,6 +5336,9 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .cc-primary { min-height: 48px; padding: 10px 20px; color: #ffffff; background: #1d4e89; border-color: #1d4e89; }
 .cc-primary:hover { color: #ffffff; background: #163e6f; }
 .cc-primary[hidden], .cc--finder [data-fix-area][hidden] { display: none; }
+.cc-fixit-msg { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-left: 4px solid var(--title); border-radius: 8px; }
+.cc-fixit-msg[hidden], .cc--finder .cc-shade-actions:has(> [hidden]:only-child) { display: none; }
+.cc-live .cc-shade-actions { margin-top: 10px; }
 .cc-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .cc-preset { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 8px; font: inherit; font-size: 0.9rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
 .cc-preset:hover { background: var(--current-row); }
