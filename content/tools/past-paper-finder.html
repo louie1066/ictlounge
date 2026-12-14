@@ -54,6 +54,22 @@
 <p class="pdf-status nt-message" data-copy-status role="status" aria-live="polite"></p>
 </section>
 
+<div class="ppf-viewer" data-viewer role="dialog" aria-modal="true" aria-labelledby="ppf-viewer-title" hidden>
+<div class="ppf-viewer-bar">
+<p class="ppf-viewer-title" id="ppf-viewer-title" data-viewer-title></p>
+<div class="ppf-viewer-nav">
+<button type="button" class="pdf-small" data-viewer-prev>Previous</button>
+<span class="ppf-viewer-page" data-viewer-page aria-live="polite"></span>
+<button type="button" class="pdf-small" data-viewer-next>Next</button>
+<button type="button" class="pdf-small" data-viewer-close>Close</button>
+</div>
+</div>
+<div class="ppf-viewer-body" data-viewer-body tabindex="0">
+<canvas data-viewer-canvas role="img" aria-label="Page of the past paper"></canvas>
+<p class="ppf-viewer-note" data-viewer-note role="status"></p>
+</div>
+</div>
+
 </div>
 
 <h2>How to use it</h2>
@@ -62,7 +78,7 @@
 <li>Read the list of key words. Remove general words that would match almost any question, and add words of your own.</li>
 <li>Add up to 10 past question papers.</li>
 <li>Press <strong>Find matching questions</strong>. Each paper is listed in year order, oldest first, with the question number, the page number and the key words that matched.</li>
-<li>Press a page number to open the paper at that page, or press <strong>Copy results</strong> to paste the list into a worksheet or lesson plan.</li>
+<li>Press a page number to see that page of the paper without leaving the tool, or press <strong>Copy results</strong> to paste the list into a worksheet or lesson plan.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: add the syllabus pages for storage devices and media, then five years of Paper 1. The results show every question that mentions key words such as magnetic tape, solid state or optical storage, paper by paper.</p></aside>
 

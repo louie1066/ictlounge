@@ -326,8 +326,12 @@
     papDrop: $('[data-drop="papers"]'), papPick: $('[data-pick="papers"]'), papInput: $('[data-input="papers"]'), papList: $("[data-papers]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
-    heading: $("#ppf-h5")
+    heading: $("#ppf-h5"),
+    viewer: $("[data-viewer]"), vTitle: $("[data-viewer-title]"), vPage: $("[data-viewer-page]"), vPrev: $("[data-viewer-prev]"),
+    vNext: $("[data-viewer-next]"), vClose: $("[data-viewer-close]"), vBody: $("[data-viewer-body]"), vCanvas: $("[data-viewer-canvas]"),
+    vNote: $("[data-viewer-note]")
   };
+  var view = { paper: null, doc: null, page: 1, total: 0, token: 0, opener: null };
   var papers = [];     // { id, name, file, url, pages, segs, info, state: "reading" | "ready" | "error", note }
   var queue = Promise.resolve();
   var nextId = 1;
@@ -396,7 +400,7 @@
     list.forEach(function (file) {
       if (!isPdf(file)) { skipped++; return; }
       if (papers.length >= MAX_PAPERS) { skipped++; return; }
-      var paper = { id: nextId++, name: cleanName(file.name), file: file, url: null, segs: [], pages: 0, info: findSession(file.name, ""), state: "reading", note: "Waiting…" };
+      var paper = { id: nextId++, name: cleanName(file.name), file: file, segs: [], pages: 0, info: findSession(file.name, ""), state: "reading", note: "Waiting…" };
       papers.push(paper);
       queue = queue.then(function () {
         if (papers.indexOf(paper) < 0) { return; }   // removed before it was read
@@ -444,7 +448,7 @@
       btn.setAttribute("aria-label", "Remove " + paper.name);
       btn.addEventListener("click", function () {
         papers = papers.filter(function (p) { return p !== paper; });
-        if (paper.url) { URL.revokeObjectURL(paper.url); }
+        if (view.paper === paper) { closeViewer(); }
         drawPapers();
       });
       li.appendChild(name); li.appendChild(meta); li.appendChild(btn);
@@ -464,9 +468,68 @@
   function pageText(pages) {
     return pages.length > 1 ? pages[0] + "–" + pages[pages.length - 1] : String(pages[0]);
   }
-  function pdfUrl(paper) {
-    if (!paper.url) { paper.url = URL.createObjectURL(paper.file); }
-    return paper.url;
+  // The page viewer: shows one page of a past paper inside the tool, drawn by PDF.js. The file is opened again when a paper is
+  // first viewed (the reading step closes it), and kept open until another paper is viewed or the viewer is closed.
+  function closeDoc() {
+    if (view.doc) { try { view.doc.loadingTask.destroy(); } catch (e) { /* already closed */ } }
+    view.doc = null; view.paper = null;
+  }
+  function openViewer(paper, pageNo, opener) {
+    view.opener = opener || view.opener;
+    el.vTitle.textContent = paper.name;
+    el.vNote.textContent = "";
+    el.viewer.hidden = false;
+    document.body.classList.add("ppf-viewing");
+    var show = function () { drawPage(pageNo); };
+    if (view.paper === paper && view.doc) { show(); return; }
+    closeDoc();
+    el.vPage.textContent = "Loading…";
+    var token = ++view.token;
+    Promise.all([loadPdfJs(), paper.file.arrayBuffer()]).then(function (r) {
+      return r[0].getDocument({ data: new Uint8Array(r[1]) }).promise;
+    }).then(function (doc) {
+      if (token !== view.token || el.viewer.hidden) { doc.loadingTask.destroy(); return; }
+      view.doc = doc; view.paper = paper; view.total = doc.numPages;
+      show();
+    }).catch(function () {
+      if (token === view.token) { el.vPage.textContent = ""; el.vNote.textContent = "This paper could not be opened."; }
+    });
+    el.vClose.focus();
+  }
+  function drawPage(n) {
+    if (!view.doc) { return; }
+    n = Math.max(1, Math.min(view.total, n));
+    view.page = n;
+    var token = ++view.token;
+    el.vPage.textContent = "Page " + n + " of " + view.total;
+    el.vPrev.disabled = n <= 1;
+    el.vNext.disabled = n >= view.total;
+    el.vNote.textContent = "";
+    view.doc.getPage(n).then(function (page) {
+      if (token !== view.token) { return; }
+      var base = page.getViewport({ scale: 1 });
+      var width = Math.max(240, Math.min(el.vBody.clientWidth - 24, 900));
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: width / base.width * ratio });
+      var canvas = el.vCanvas;
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      canvas.style.width = width + "px";
+      canvas.style.height = Math.round(base.height * width / base.width) + "px";
+      return page.render({ canvas: canvas, canvasContext: canvas.getContext("2d"), viewport: vp }).promise.then(function () {
+        page.cleanup();
+        el.vBody.scrollTop = 0;
+      });
+    }).catch(function () {
+      if (token === view.token) { el.vNote.textContent = "This page could not be drawn."; }
+    });
+  }
+  function closeViewer() {
+    el.viewer.hidden = true;
+    document.body.classList.remove("ppf-viewing");
+    view.token++;
+    closeDoc();
+    if (view.opener && document.contains(view.opener)) { view.opener.focus(); }
   }
 
   function cell(tr, tag, text) {
@@ -509,11 +572,13 @@
           cell(tr, "td", row.seg.label || "Not numbered");
           var td = cell(tr, "td");
           var a = document.createElement("a");
-          a.href = pdfUrl(r.paper) + "#page=" + row.seg.pages[0];
-          a.target = "_blank";
-          a.rel = "noopener";
+          a.href = "#";
+          a.setAttribute("role", "button");
           a.textContent = pageText(row.seg.pages);
-          a.setAttribute("aria-label", "Open " + r.paper.name + " at page " + row.seg.pages[0]);
+          a.setAttribute("aria-label", "View " + r.paper.name + " at page " + row.seg.pages[0]);
+          a.addEventListener("click", (function (paper, pageNo) {
+            return function (e) { e.preventDefault(); openViewer(paper, pageNo, e.currentTarget); };
+          })(r.paper, row.seg.pages[0]));
           td.appendChild(a);
           cell(tr, "td", row.words.join(", "));
           body.appendChild(tr);
@@ -545,7 +610,7 @@
   }
 
   function clearAll() {
-    papers.forEach(function (p) { if (p.url) { URL.revokeObjectURL(p.url); } });
+    closeViewer();
     papers = [];
     lastResults = null;
     el.terms.value = "";
@@ -574,6 +639,16 @@
   dropBox(el.papDrop, addPapers);
   el.terms.addEventListener("input", update);
   el.run.addEventListener("click", find);
+  el.vPrev.addEventListener("click", function () { drawPage(view.page - 1); });
+  el.vNext.addEventListener("click", function () { drawPage(view.page + 1); });
+  el.vClose.addEventListener("click", closeViewer);
+  el.viewer.addEventListener("click", function (e) { if (e.target === el.viewer) { closeViewer(); } });
+  document.addEventListener("keydown", function (e) {
+    if (el.viewer.hidden) { return; }
+    if (e.key === "Escape") { closeViewer(); }
+    else if (e.key === "ArrowLeft" && !el.vPrev.disabled) { drawPage(view.page - 1); }
+    else if (e.key === "ArrowRight" && !el.vNext.disabled) { drawPage(view.page + 1); }
+  });
   el.clear.addEventListener("click", clearAll);
   el.copy.addEventListener("click", function () {
     var text = copyText();

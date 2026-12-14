@@ -6393,3 +6393,17 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 .ppf-table th:nth-child(2), .ppf-table td:nth-child(2) { width: 4rem; white-space: nowrap; }
 .ppf-table td:nth-child(3) { font-size: 0.9rem; }
 @media print { .ppf-step, .ppf-results .quiz-buttons { display: none; } }
+
+/* Past Paper Question Finder: page viewer. A full-screen panel over the page; the page is drawn on a canvas by PDF.js. */
+.ppf-viewer[hidden] { display: none; }
+.ppf-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(15, 23, 42, 0.8); }
+.ppf-viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px;
+  background: var(--surface); border-bottom: 1px solid var(--border); }
+.ppf-viewer-title { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ppf-viewer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ppf-viewer-page { min-width: 6.5rem; text-align: center; font-weight: 700; }
+.ppf-viewer-body { flex: 1 1 auto; overflow: auto; padding: 12px; text-align: center; -webkit-overflow-scrolling: touch; }
+.ppf-viewer-body canvas { display: inline-block; max-width: none; background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45); }
+.ppf-viewer-note { margin: 12px 0 0; color: #fff; font-weight: 700; }
+body.ppf-viewing { overflow: hidden; }
+@media print { .ppf-viewer { display: none; } }
