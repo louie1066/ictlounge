@@ -2756,6 +2756,8 @@ html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-colo
   .figure-group > .lesson-figure.is-wide,
   .figure-group > .lesson-figure.is-phone-wide,
   .figure-group > .lesson-figure:only-child { grid-column: 1 / -1; }
+  /* Cropped photos (lesson-figure--cropped) are one per row on phones, not side by side. */
+  .figure-group > .lesson-figure.lesson-figure--cropped { grid-column: 1 / -1; }
   .figure-group .lesson-figure figcaption { font-size: 0.8rem; }
 }
 
