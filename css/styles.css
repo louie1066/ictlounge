@@ -6804,8 +6804,8 @@ body.ppf-viewing { overflow: hidden; }
   padding: 14px 16px; font-weight: 700; color: var(--title);
 }
 .home-faq-item summary::-webkit-details-marker { display: none; }
-.home-faq-item summary::after { content: "+"; font-size: 1.4rem; line-height: 1; font-weight: 400; color: var(--home-accent); transition: transform 0.2s ease; }
-.home-faq-item[open] summary::after { transform: rotate(45deg); }
+.home-faq-item summary .unit-toggle { color: var(--home-accent); }
+.home-faq-item[open] .unit-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
 .home-faq-item p { margin: 0; padding: 0 16px 16px; line-height: 1.65; }
 
 /* Closing call to action */
