@@ -1114,14 +1114,16 @@
           for (var y = Math.max(0, Math.floor(r.y * H)); y < Math.min(H, Math.ceil((r.y + r.h) * H)); y++) { cover[y] = 1; }
         });
         return page.getTextContent().then(function (content) {
-          var starts = [];
+          var starts = [], topLines = [];
           pageLines(content).forEach(function (l) {
+            var row = Math.max(0, Math.floor((view[3] - l.y - l.h) / vh * H));
+            if (row < H * 0.1) { topLines.push({ row: row, text: l.text }); }   // the printed page number is in the top rows
             if ((l.x - view[0]) / vw < 0.3 && PART.test(l.text)) {
-              starts.push({ row: Math.max(0, Math.floor((view[3] - l.y - l.h) / vh * H)), stem: /^[1-9]\d?(\s|$)/.test(l.text) });
+              starts.push({ row: row, stem: /^[1-9]\d?(\s|$)/.test(l.text) });
             }
           });
           page.cleanup();
-          return measure({ n: n, view: view, vw: vw, vh: vh, H: H, w: w, count: count, cover: cover, starts: starts, rects: rects || [] });
+          return measure({ n: n, view: view, vw: vw, vh: vh, H: H, w: w, count: count, cover: cover, starts: starts, rects: rects || [], topLines: topLines });
         });
       });
     });
@@ -1133,9 +1135,13 @@
     var first = 0; while (first < H && isBlank(s, first)) { first++; }
     var last = H - 1; while (last >= 0 && isBlank(s, last)) { last--; }
     s.headEnd = 0; s.footTop = H;
-    if (first < H * 0.08) {   // a block of ink right at the top (the page number), ending in a clear gap
-      for (y = first, g = 0; y < H && g < gapRows; y++) { g = isBlank(s, y) ? g + 1 : 0; }
-      if (y - g < H * 0.13) { s.headEnd = y - g; }
+    // The printed page number at the top: a small block of any ink (a single digit has few dark pixels, so it is not
+    // judged by the blank-row test above), followed by a clear gap of at least gapRows rows
+    var y0 = 0; while (y0 < H * 0.08 && !s.count[y0]) { y0++; }
+    if (y0 < H * 0.08) {
+      var yEnd = y0, z = 0;
+      for (y = y0; y < H && z < gapRows; y++) { if (s.count[y]) { yEnd = y + 1; z = 0; } else { z++; } }
+      if (z >= gapRows && yEnd < H * 0.13) { s.headEnd = yEnd; }
     }
     if (last > H * 0.92) {    // the same at the bottom (the copyright line and Turn over)
       for (y = last, g = 0; y >= 0 && g < gapRows; y--) { g = isBlank(s, y) ? g + 1 : 0; }
@@ -1144,6 +1150,10 @@
     var top = s.headEnd; while (top < s.footTop && isBlank(s, top)) { top++; }
     var bot = s.footTop; while (bot > top && isBlank(s, bot - 1)) { bot--; }
     s.cTop = top; s.cBot = bot;
+    // The printed page number, from the top rows (the first number there); the page's own number if none is found
+    var headText = (s.topLines || []).filter(function (t) { return t.row < s.headEnd; }).map(function (t) { return t.text; }).join(" ");
+    var pn = s.headEnd ? /\d+/.exec(headText) : null;
+    s.num = pn ? pn[0] : String(s.n);
     if (top >= bot) { s.pieces = []; return s; }
     var cuts = [], keepRows = Math.round(H * 0.015);
     for (y = top; y < bot; y++) {
@@ -1181,12 +1191,13 @@
   // Lays the pieces of the flowing pages on new pages. Returns the plan: pages of { piece, y } (y in points from the top).
   function planPages(scans) {
     var f = scans[0], W = f.vw, Hp = f.vh;
-    var top = Math.min(f.cTop / f.H * Hp, Hp * 0.12);
+    // Each new page has a label row at the top ("Pages 2, 4") above the questions
+    var top = Hp * 0.07;
     var bottom = f.footTop < f.H ? f.footTop / f.H * Hp - Hp * 0.015 : Hp * 0.95;
     var spacer = Hp * 0.02, plan = [], P, cursor;
     var pts = function (p) { return (p.r1 - p.r0) * p.s.vh / p.s.H; };
-    function newPage() { P = { items: [], foot: null }; plan.push(P); cursor = top; }
-    function add(p, gap) { P.items.push({ piece: p, y: cursor + gap }); cursor += gap + pts(p); if (!P.foot && p.s.footTop < p.s.H) { P.foot = p.s; } }
+    function newPage() { P = { items: [], foot: null, nums: [] }; plan.push(P); cursor = top; }
+    function add(p, gap) { P.items.push({ piece: p, y: cursor + gap }); cursor += gap + pts(p); if (!P.foot && p.s.footTop < p.s.H) { P.foot = p.s; } if (p.s.num && P.nums.indexOf(p.s.num) < 0) { P.nums.push(p.s.num); } }
     function put(p, gap) {
       if (cursor <= top) { gap = 0; }
       if (cursor + gap + pts(p) <= bottom + 0.5) { add(p, gap); return; }
@@ -1224,7 +1235,8 @@
     return { pages: plan, W: W, H: Hp };
   }
   function drawPlan(lib, out, src, plan) {
-    var step = Promise.resolve();
+    var font = null;
+    var step = out.embedFont(lib.StandardFonts.Helvetica).then(function (f) { font = f; });
     plan.pages.forEach(function (P) {
       step = step.then(function () {
         var page = out.addPage([plan.W, plan.H]);
@@ -1240,6 +1252,10 @@
             });
           });
         });
+        if (P.nums.length) {   // the printed page numbers of the original pages this page's questions came from
+          var label = (P.nums.length > 1 ? "Pages " : "Page ") + P.nums.join(", "), size = 9;
+          page.drawText(label, { x: plan.W * 0.95 - font.widthOfTextAtSize(label, size), y: plan.H - plan.H * 0.035, size: size, font: font });
+        }
         if (P.foot) {   // the footer of the page the first piece came from, in its own place at the bottom
           var s = P.foot, k = s.vh / s.H, v = s.view;
           jobs.push(out.embedPage(src.getPage(s.n - 1), { left: v[0], right: v[2], top: v[3] - s.footTop * k, bottom: v[1] }).then(function (emb) {
