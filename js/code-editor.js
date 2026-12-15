@@ -245,6 +245,112 @@
     LANGS.forEach(function (lang) { boxes[lang].area.value = code[lang]; paint(lang); });
   }
 
+  /* ---------- 3b. Pages (several HTML files that share one style.css and one script.js) ---------- */
+
+  var pages = [{ name: "index.html", html: "" }];   // the HTML of the page being edited lives in the HTML box until you switch pages
+  var current = 0;
+  var pageList = $("[data-pagelist]");
+
+  function syncCurrent() { pages[current].html = boxes.html.area.value; }
+
+  // The whole site: every page, which page is open, and the shared CSS and JavaScript.
+  function getAll() {
+    syncCurrent();
+    return {
+      v: 2, current: current, css: boxes.css.area.value, js: boxes.js.area.value,
+      pages: pages.map(function (page) { return { name: page.name, html: page.html }; })
+    };
+  }
+
+  function stateJson() { return JSON.stringify(getAll()); }
+
+  function setAll(state) {
+    pages = state.pages.map(function (page) { return { name: page.name, html: page.html }; });
+    current = Math.min(Math.max(state.current || 0, 0), pages.length - 1);
+    setCode({ html: pages[current].html, css: state.css, js: state.js });
+    drawPages();
+  }
+
+  // A single page of code (a sample, or the blank page) becomes a one-page site.
+  function setSite(code) {
+    setAll({ pages: [{ name: "index.html", html: code.html }], current: 0, css: code.css, js: code.js });
+  }
+
+  function pageIndex(name) {
+    for (var i = 0; i < pages.length; i++) { if (pages[i].name.toLowerCase() === name.toLowerCase()) { return i; } }
+    return -1;
+  }
+
+  function drawPages() {
+    pageList.textContent = "";
+    pages.forEach(function (page, index) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "ce-pagechip";
+      chip.textContent = page.name;
+      chip.setAttribute("aria-pressed", index === current ? "true" : "false");
+      chip.addEventListener("click", function () { openPage(index); });
+      pageList.appendChild(chip);
+    });
+    $("[data-delpage]").disabled = pages.length < 2;
+    boxes.html.area.setAttribute("aria-label", "HTML code for " + pages[current].name);
+  }
+
+  function openPage(index, quiet) {
+    if (index === current || !pages[index]) { return; }
+    syncCurrent();
+    current = index;
+    boxes.html.area.value = pages[current].html;
+    paint("html");
+    showTab("html", false);
+    drawPages();
+    save();
+    render();
+    if (!quiet) { say("Now editing " + pages[current].name + ". The CSS and JavaScript boxes are shared by all your pages."); statusLine.classList.remove("ce-bad"); }
+  }
+
+  // Page names: letters, numbers, dash, underscore and dot. ".html" is added if you leave it off.
+  function cleanPageName(text) {
+    var name = String(text || "").trim().toLowerCase().replace(/\s+/g, "-").replace(/[^A-Za-z0-9._-]/g, "");
+    if (!name) { return ""; }
+    if (!/\.html?$/i.test(name)) { name = name.replace(/\.+$/, "") + ".html"; }
+    return name === ".html" ? "" : name;
+  }
+
+  $("[data-newpage]").addEventListener("click", function () {
+    var typed = window.prompt("Name for the new page, for example about.html", "page" + (pages.length + 1) + ".html");
+    if (typed === null) { return; }
+    var name = cleanPageName(typed);
+    if (!name) { say("That name did not work. Use letters, numbers, dashes and underscores, for example about.html."); statusLine.classList.add("ce-bad"); return; }
+    if (pageIndex(name) !== -1) { say("You already have a page called " + name + ". Pick a different name."); statusLine.classList.add("ce-bad"); return; }
+    syncCurrent();
+    pages.push({ name: name, html: STARTER.html });
+    current = pages.length - 1;
+    boxes.html.area.value = pages[current].html;
+    paint("html");
+    showTab("html", true);
+    drawPages();
+    save();
+    render();
+    say("New page made: " + name + ". Link to it from another page with <a href=\"" + name + "\">.");
+    statusLine.classList.remove("ce-bad");
+  });
+
+  $("[data-delpage]").addEventListener("click", function () {
+    if (pages.length < 2) { return; }
+    var name = pages[current].name;
+    if (!window.confirm("Delete the page " + name + "? Its HTML will be lost. The CSS and JavaScript stay.")) { return; }
+    pages.splice(current, 1);
+    current = Math.max(0, current - 1);
+    boxes.html.area.value = pages[current].html;
+    paint("html");
+    drawPages();
+    save();
+    render();
+    say(name + " deleted. Now editing " + pages[current].name + ".");
+    statusLine.classList.remove("ce-bad");
+  });
+
   /* ---------- 4. Pictures ---------- */
 
   var images = [];   // { name, file, dataUrl }
@@ -417,7 +523,10 @@
     return "<script>(function(){function s(o){o.ce=" + id + ";parent.postMessage(o,\"*\");}" +
       "window.onerror=function(m,u,l){s({type:\"error\",message:String(m),line:l});return false;};" +
       "document.addEventListener(\"error\",function(e){var t=e.target;if(t&&t.tagName===\"IMG\"){" +
-      "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"data:\")===0?\"\":v});}},true);})();<\/script>";
+      "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"data:\")===0?\"\":v});}},true);" +
+      "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a){return;}" +
+      "var h=a.getAttribute(\"href\")||\"\";if(/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(h)||!h){return;}" +
+      "e.preventDefault();s({type:\"nav\",href:h});});})();<\/script>";
   }
 
   // Puts the pieces into one page. headBits go in <head>, bodyBits at the end of <body>.
@@ -463,6 +572,11 @@
       var line = data.line - jsStartLine;
       var where = line >= 1 ? " on line " + line : "";
       errorLine.textContent = "JavaScript error" + where + ": " + data.message;
+    } else if (data.type === "nav") {
+      var target = data.href.replace(/^\.\//, "").replace(/[?#].*$/, "");
+      var found = pageIndex(target);
+      if (found !== -1) { openPage(found, true); say("Opened " + pages[current].name + " from a link in the preview."); statusLine.classList.remove("ce-bad"); }
+      else { errorLine.textContent = "That link goes to “" + target + "”, but you have no page with that name. Use New page to make it."; }
     } else if (data.type === "img") {
       errorLine.textContent = data.src
         ? "A picture could not be loaded: “" + data.src + "”. Check the name or the link."
@@ -533,26 +647,27 @@
   }
 
   function download() {
-    var code = getCode();
+    var site = getAll();
     var encoder = new TextEncoder();
-    var page = assemble(code.html, "<link rel=\"stylesheet\" href=\"style.css\">\n", "<script src=\"script.js\"><\/script>\n");
+    var link = "<link rel=\"stylesheet\" href=\"style.css\">\n", script = "<script src=\"script.js\"><\/script>\n";
     Promise.all(images.map(function (img) { return readBytes(img.file); })).then(function (all) {
-      var entries = [
-        { name: "index.html", bytes: encoder.encode(page) },
-        { name: "style.css", bytes: encoder.encode(code.css + "\n") },
-        { name: "script.js", bytes: encoder.encode(code.js + "\n") }
-      ];
+      var entries = site.pages.map(function (page) {
+        return { name: page.name, bytes: encoder.encode(assemble(page.html, link, script)) };
+      });
+      entries.push({ name: "style.css", bytes: encoder.encode(site.css + "\n") });
+      entries.push({ name: "script.js", bytes: encoder.encode(site.js + "\n") });
       images.forEach(function (img, i) { entries.push({ name: img.name, bytes: all[i] }); });
       var blob = new Blob([makeZip(entries)], { type: "application/zip" });
       var url = URL.createObjectURL(blob);
-      var link = document.createElement("a");
-      link.href = url;
-      link.download = "my-web-page.zip";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "my-web-page.zip";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      say("Your ZIP file is ready: my-web-page.zip. Unzip it, then open index.html.");
+      say("Your ZIP file is ready: my-web-page.zip. It holds all " + site.pages.length + (site.pages.length === 1 ? " page" : " pages") +
+        " and your pictures. Unzip it and open " + (pageIndex("index.html") !== -1 ? "index.html" : site.pages[0].name) + ", or use Open ZIP here to carry on editing later.");
       statusLine.classList.remove("ce-bad");
     }).catch(function () {
       say("Sorry, the ZIP file could not be made.");
@@ -560,16 +675,125 @@
     });
   }
 
+  /* ---------- 6b. Open a ZIP (the file Download ZIP makes, or any simple web page folder in a ZIP) ---------- */
+
+  function inflateRaw(bytes) {
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()
+      .then(function (buf) { return new Uint8Array(buf); });
+  }
+
+  // Reads the list of files from the "central directory" at the end of the ZIP, then unpacks each one.
+  function readZip(bytes) {
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var end = -1, i;
+    for (i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { end = i; break; }
+    }
+    if (end < 0) { return Promise.reject(new Error("notzip")); }
+    var count = view.getUint16(end + 10, true), at = view.getUint32(end + 16, true), list = [];
+    for (i = 0; i < count; i++) {
+      if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) { return Promise.reject(new Error("notzip")); }
+      var flags = view.getUint16(at + 8, true), method = view.getUint16(at + 10, true), csize = view.getUint32(at + 20, true);
+      var nlen = view.getUint16(at + 28, true), xlen = view.getUint16(at + 30, true), clen = view.getUint16(at + 32, true), local = view.getUint32(at + 42, true);
+      var name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nlen));
+      list.push({ name: name, method: method, csize: csize, local: local, encrypted: (flags & 1) === 1 });
+      at += 46 + nlen + xlen + clen;
+    }
+    var files = [];
+    return list.reduce(function (chain, entry) {
+      return chain.then(function () {
+        if (/\/$/.test(entry.name)) { return; }
+        if (entry.encrypted) { throw new Error("encrypted"); }
+        var start = entry.local + 30 + view.getUint16(entry.local + 26, true) + view.getUint16(entry.local + 28, true);
+        var data = bytes.subarray(start, start + entry.csize);
+        if (entry.method === 0) { files.push({ name: entry.name, bytes: data }); return; }
+        if (entry.method !== 8 || typeof DecompressionStream !== "function") { throw new Error("method"); }
+        return inflateRaw(data).then(function (out) { files.push({ name: entry.name, bytes: out }); });
+      });
+    }, Promise.resolve()).then(function () { return files; });
+  }
+
+  var MIME = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", svg: "image/svg+xml", webp: "image/webp", avif: "image/avif", bmp: "image/bmp", ico: "image/x-icon" };
+
+  function openZip(file) {
+    var problems = [];
+    function bad(text) { say(text); statusLine.classList.add("ce-bad"); }
+    readBytes(file).then(readZip).then(function (files) {
+      // Drop folders from other systems (__MACOSX) and hidden files, then drop a single top folder, like "my-site/".
+      files = files.filter(function (f) { return !/(^|\/)(__MACOSX|\.[^/]*)(\/|$)/.test(f.name); });
+      var top = files.length && files.every(function (f) { return f.name.indexOf("/") > 0 && f.name.split("/")[0] === files[0].name.split("/")[0]; }) ? files[0].name.split("/")[0] + "/" : "";
+      files.forEach(function (f) { f.name = f.name.slice(top.length); });
+      var text = function (f) { return new TextDecoder().decode(f.bytes).replace(/\r\n?/g, "\n"); };
+      var htmlFiles = files.filter(function (f) { return /^[^/]+\.html?$/i.test(f.name); });
+      if (!htmlFiles.length) { bad("There are no .html files in that ZIP, so there is nothing to open."); return; }
+      var cssFiles = files.filter(function (f) { return /\.css$/i.test(f.name); });
+      var jsFiles = files.filter(function (f) { return /\.js$/i.test(f.name); });
+      function pick(list, wanted) {
+        for (var k = 0; k < list.length; k++) { if (list[k].name.toLowerCase() === wanted) { return list[k]; } }
+        return list[0] || null;
+      }
+      var cssFile = pick(cssFiles, "style.css"), jsFile = pick(jsFiles, "script.js");
+      cssFiles.concat(jsFiles).forEach(function (f) { if (f !== cssFile && f !== jsFile) { problems.push("“" + f.name + "” was not loaded (the editor has one CSS box and one JavaScript box)."); } });
+      // The editor adds the style.css and script.js links itself, so take the ones Download ZIP wrote back out of the HTML.
+      function unlink(html) {
+        if (cssFile) { html = html.replace(new RegExp("[ \\t]*<link\\b[^>]*href=[\"']?(?:\\./)?" + cssFile.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\"']?[^>]*>[ \\t]*\\n?", "gi"), ""); }
+        if (jsFile) { html = html.replace(new RegExp("[ \\t]*<script\\b[^>]*src=[\"']?(?:\\./)?" + jsFile.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\"']?[^>]*>\\s*<\\/script>[ \\t]*\\n?", "gi"), ""); }
+        return html;
+      }
+      htmlFiles.sort(function (a, b) { return (b.name.toLowerCase() === "index.html") - (a.name.toLowerCase() === "index.html") || (a.name < b.name ? -1 : 1); });
+      var newPages = htmlFiles.map(function (f) { return { name: f.name, html: unlink(text(f)).replace(/^\n+/, "") }; });
+      files.filter(function (f) { return f.name.indexOf("/") > 0 && /\.html?$/i.test(f.name); })
+        .forEach(function (f) { problems.push("“" + f.name + "” is in a folder, so it was not opened as a page."); });
+      // Pictures
+      var newImages = [], pending = [];
+      files.forEach(function (f) {
+        var ext = (f.name.match(/\.([A-Za-z0-9]+)$/) || [])[1];
+        if (!ext || !MIME[ext.toLowerCase()]) { return; }
+        if (f.bytes.length > MAX_IMAGE_BYTES) { problems.push("The picture “" + f.name + "” is bigger than 2 MB, so it was not added."); return; }
+        var blob = new Blob([f.bytes], { type: MIME[ext.toLowerCase()] });
+        pending.push(new Promise(function (resolve) {
+          var reader = new FileReader();
+          reader.onload = function () { newImages.push({ name: f.name, file: blob, dataUrl: String(reader.result) }); resolve(); };
+          reader.onerror = function () { problems.push("The picture “" + f.name + "” could not be read."); resolve(); };
+          reader.readAsDataURL(blob);
+        }));
+      });
+      return Promise.all(pending).then(function () {
+        clearTimeout(timer);
+        disarmReset();
+        images = newImages.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+        setAll({ pages: newPages, current: 0, css: cssFile ? text(cssFile).replace(/\n$/, "") : "", js: jsFile ? text(jsFile).replace(/\n$/, "") : "", v: 2 });
+        showTab("html", false);
+        sampleBox.value = "";
+        loadedCode = stateJson();
+        drawImageList();
+        save();
+        render();
+        say("Opened " + file.name + ": " + newPages.length + (newPages.length === 1 ? " page" : " pages") + " and " + images.length +
+          (images.length === 1 ? " picture" : " pictures") + ". Your earlier code was replaced." + (problems.length ? " " + problems.join(" ") : ""));
+        statusLine.classList.toggle("ce-bad", problems.length > 0);
+      });
+    }).catch(function (e) {
+      var why = e && e.message;
+      bad(why === "encrypted" ? "That ZIP has a password, and the editor cannot open it."
+        : why === "method" ? "That ZIP uses a kind of squashing this browser cannot open. Try a newer browser, or make the ZIP again."
+        : "That file could not be opened as a ZIP file. Use a ZIP made by Download ZIP or a ZIP of a simple web page folder.");
+    });
+  }
+
   /* ---------- 7. Saving, tabs, Reset and start-up ---------- */
 
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(getCode())); } catch (e) { /* storage is off or full: the page still works */ }
+    try { localStorage.setItem(STORE_KEY, stateJson()); } catch (e) { /* storage is off or full: the page still works */ }
   }
 
   function load() {
     try {
       var data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (data && typeof data.html === "string" && typeof data.css === "string" && typeof data.js === "string") { return data; }
+      if (data && typeof data.css === "string" && typeof data.js === "string") {
+        if (data.pages instanceof Array && data.pages.length && data.pages.every(function (p) { return p && typeof p.name === "string" && typeof p.html === "string"; })) { return data; }
+        if (typeof data.html === "string") { return { pages: [{ name: "index.html", html: data.html }], current: 0, css: data.css, js: data.js }; }   // saved by the first version of the editor
+      }
     } catch (e) { /* ignore */ }
     return null;
   }
@@ -618,7 +842,7 @@
     if (cancelButton.hidden) {
       resetButton.textContent = "Yes, clear";
       cancelButton.hidden = false;
-      say("This wipes the HTML, CSS and JavaScript boxes. Click “Yes, clear” to go ahead, or Cancel to keep your code.");
+      say("This wipes all your pages, the CSS and the JavaScript. Your pictures stay. Click “Yes, clear” to go ahead, or Cancel to keep your code.");
       statusLine.classList.remove("ce-bad");
       resetTimer = setTimeout(function () { disarmReset(); say(""); }, 10000);
       return;
@@ -626,11 +850,12 @@
     disarmReset();
     clearTimeout(timer);
     try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
-    setCode(STARTER);
+    setSite(STARTER);
+    showTab("html", false);
     sampleBox.value = "";
-    loadedCode = JSON.stringify(getCode());
+    loadedCode = stateJson();
     render();
-    say("Cleared. All three boxes are empty again.");
+    say("Cleared. You have one empty page again.");
   });
   cancelButton.addEventListener("click", function () { disarmReset(); say("Clear cancelled. Your code is unchanged."); });
 
@@ -655,16 +880,17 @@
   sampleBox.addEventListener("change", function () {
     var chosen = SAMPLES.list.filter(function (sample) { return sample.id === sampleBox.value; })[0];
     if (!chosen) { return; }
-    var now = JSON.stringify(getCode());
-    if (now !== loadedCode && now !== JSON.stringify(STARTER) &&
-        !window.confirm("Replace the code in the HTML, CSS and JavaScript boxes with the sample “" + chosen.name + "”? Your own code will be lost.")) {
+    var now = stateJson();
+    if (now !== loadedCode && now !== blankJson &&
+        !window.confirm("Replace your code (all pages, CSS and JavaScript) with the sample “" + chosen.name + "”? Your own code will be lost.")) {
       sampleBox.value = "";
       return;
     }
     disarmReset();
     clearTimeout(timer);
-    setCode(chosen);
-    loadedCode = JSON.stringify(getCode());
+    setSite(chosen);
+    showTab("html", false);
+    loadedCode = stateJson();
     save();
     render();
     say("Sample loaded: " + chosen.name + ". Press Run to start it again.");
@@ -695,14 +921,26 @@
   });
 
   $("[data-download]").addEventListener("click", download);
+  $("[data-zip]").addEventListener("change", function (event) {
+    var file = event.target.files[0];
+    event.target.value = "";
+    if (!file) { return; }
+    var now = stateJson();
+    if (now !== loadedCode && now !== blankJson && !window.confirm("Opening a ZIP replaces your code in the editor. Continue?")) { return; }
+    openZip(file);
+  });
   $("[data-file]").addEventListener("change", function (event) {
     addFiles(event.target.files);
     event.target.value = "";   // so the same file can be picked again
   });
 
   LANGS.forEach(buildBox);
-  setCode(load() || STARTER);
-  loadedCode = JSON.stringify(getCode());
+  var blankJson = "";
+  setSite(STARTER);
+  blankJson = stateJson();
+  var saved = load();
+  if (saved) { setAll(saved); }
+  loadedCode = stateJson();
   showTab("html", false);
   root.hidden = false;
   LANGS.forEach(function (lang) { syncScroll(lang); });
