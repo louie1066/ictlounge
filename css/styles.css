@@ -5135,7 +5135,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .ce-fn { color: var(--ce-fn); }
 .ce-prop { color: var(--ce-prop); }
 .ce-keynote { margin: 8px 0 0; font-size: 0.9rem; color: var(--text-muted); }
-.ce .ce-label { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.1rem; }
+.ce .ce-label { scroll-margin-top: 4.5rem; margin: 0 0 8px; padding: 0; border: 0; font-size: 1.1rem; }
 .ce-preview { display: block; width: 100%; height: 24rem; border: 2px solid var(--border); border-radius: 6px; background: #ffffff; color-scheme: light; }
 .ce-error { min-height: 1.5em; margin: 8px 0 0; overflow-wrap: anywhere; }
 .ce .ce-images h2 { margin: 24px 0 8px; font-size: 1.1rem; }
