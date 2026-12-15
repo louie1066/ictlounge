@@ -1,17 +1,23 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="ce" data-codeeditor hidden>
 <div class="ce-toolbar">
+<div class="ce-group ce-runrow">
 <button type="button" class="quiz-button ce-run" data-run>&#9654; Run</button>
+</div>
+<div class="ce-group ce-start">
 <label class="ce-samplelabel" for="ce-samples">Sample page</label>
 <select id="ce-samples" class="ce-select" data-samples>
 <option value="" selected>Choose a sample&hellip;</option>
 </select>
-<button type="button" class="quiz-button pdf-secondary" data-download>Download ZIP</button>
 <input type="file" id="ce-zip" class="visually-hidden ce-zipinput" data-zip accept=".zip,application/zip,application/x-zip-compressed">
 <label class="quiz-button pdf-secondary ce-open" for="ce-zip">Open ZIP</label>
+</div>
+<div class="ce-group ce-filebar">
+<button type="button" class="quiz-button pdf-secondary" data-download>Download ZIP</button>
 <button type="button" class="quiz-button pdf-secondary" data-reset>Clear</button>
 <button type="button" class="quiz-button pdf-secondary" data-reset-cancel hidden>Cancel</button>
 <button type="button" class="quiz-button pdf-secondary ce-fullbtn" data-full aria-pressed="false">Full screen</button>
+</div>
 </div>
 <p class="pdf-status ce-status" data-status role="status" aria-live="polite"></p>
 <div class="ce-workspace">
