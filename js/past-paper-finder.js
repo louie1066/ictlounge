@@ -974,6 +974,7 @@
     var a = document.createElement("a");
     a.href = "#";
     a.setAttribute("role", "button");
+    a.className = "ppf-pg-btn";
     a.textContent = pageText(pages);
     a.setAttribute("aria-label", label);
     a.addEventListener("click", function (e) { e.preventDefault(); openViewer(item, pages[0], e.currentTarget); });
