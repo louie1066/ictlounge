@@ -1740,8 +1740,14 @@ html.js .print-btn {
   .print-btn,
   .summary-tools,
   .video,
-  .pager {
+  .pager,
+  .lesson-side {
     display: none !important;
+  }
+
+  /* Print the lesson or summary at full page width, without the "In this unit" column. */
+  .lesson-layout {
+    display: block !important;
   }
 
   html,

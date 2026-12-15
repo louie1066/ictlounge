@@ -2,222 +2,82 @@
   "unit": "storage-devices",
   "sections": [
     {
-      "heading": "Data storage and backing up data",
+      "heading": "Storage devices and media",
       "points": [
-        "<strong>Data storage</strong>: keeping data in a known place so it can be saved (written) and opened (read) later",
-        "<strong>Temporary storage</strong>: RAM is volatile; it holds the data in use, such as open programs and unsaved files, and loses it when the power is off",
-        "<strong>Why RAM matters</strong>: the CPU works from RAM, which is much faster than permanent storage; more RAM lets more programs run at once, and resource-heavy applications such as video editors need more",
-        "<strong>Permanent storage</strong>: backing storage is non-volatile and slower than RAM; examples are hard disk drives, optical discs and flash memory sticks; it stores documents, photos and software (operating systems, utilities and applications), without which a computer could not run software or save work",
-        "<strong>ROM</strong>: stores the instructions the computer uses when it starts up",
-        "<strong>Backing up</strong>: copying files to a different storage medium so a copy exists if the original is damaged; recovering replaces the damaged or lost original with the backup",
-        "<strong>Backup hardware</strong>: a storage device (such as a DVD writer or disc drive) reads and writes the data; a storage medium (such as a memory stick, hard disk or DVD) holds it",
-        "<strong>Why back up</strong>: good practice that prevents losing work; files can be lost through accidental deletion or overwriting, virus infection, deliberate erasure, hackers, damage to the storage device, loss or theft of the device, or fire",
-        "<strong>Where to keep backups</strong>: in a different location from the original, so a fire or flood cannot destroy both; a backup of an already infected file is infected too"
+        "<strong>Storage medium</strong>: holds the data, such as a DVD; the storage device reads and writes it, such as a DVD drive",
+        "<strong>Backing storage</strong>: keeps data without power (non-volatile), unlike RAM",
+        "<strong>Three types</strong>: magnetic (a magnetised surface), optical (lasers read and write) and solid-state (no moving parts)",
+        "<strong>Backing up</strong>: copying files to another medium, kept in a different place, so they can be recovered if lost"
       ]
     },
     {
       "heading": "How data is stored and read",
       "points": [
-        "<strong>Binary</strong>: all computer data is stored as 1s and 0s; a single 1 or 0 is a bit, and strings of bits are binary",
-        "<strong>Data access</strong>: writing (storing) and reading (retrieving) data, using serial access (older) or direct access (newer)",
-        "<strong>Serial data access</strong>: also called sequential access; the computer starts at the beginning and checks each bit in order until it finds the data; very slow, like an old film reel or cassette<ul><li><strong>Uses</strong>: magnetic tape for backing up large amounts of data when speed does not matter; batch processing such as payroll and utility bills, where reading every record in order means no pay or bill is missed; Google and Facebook still use tape to archive data</li></ul>",
-        "<strong>Direct data access</strong>: also called random access; the computer works out exactly where the data is and goes straight to it; much faster, and used on all media except magnetic tape<ul><li><strong>Uses</strong>: shop product data for quick checkouts, online booking and point-of-sale (POS) terminals; hard disks, optical discs and solid-state drives, where fast access to large files matters</li><li><strong>Example</strong>: DVD and Blu-ray let you jump to any scene, whereas a film reel must be wound through in order</li></ul>",
-        "<strong>Summary</strong>: serial access is very slow, but data cannot be accidentally missed; direct access is very fast, but important data can be skipped"
+        "<strong>Serial access</strong>: data is read in order from the start until it is found; slow, used by magnetic tape for backups and batch processing such as payroll",
+        "<strong>Direct access</strong>: the computer goes straight to the data; fast, used by hard disks, optical discs and solid-state media",
+        "<strong>Capacity units</strong>: 8 bits = 1 byte; 1 KB = 1024 bytes; then MB, GB and TB, each 1024 times the one before"
       ]
     },
     {
-      "heading": "Introduction to storage media",
+      "heading": "Magnetic storage",
       "points": [
-        "<strong>Storage medium</strong>: the hardware that holds the data, such as a CD; the storage device reads and writes it, such as a CD drive; media provide secondary storage, which keeps data without power, unlike RAM",
-        "<strong>Internal and external media</strong>: internal media sit inside the computer; external media plug in from outside, such as a USB memory stick",
-        "<strong>Types of media</strong>:<ul><li><strong>Magnetic</strong>: the surface is magnetised to hold the bits</li><li><strong>Optical</strong>: a high-powered laser burns dots onto the surface, and a low-powered laser reads them</li><li><strong>Solid-state</strong>: holds data on devices with no moving parts</li></ul>",
-        "<strong>Storage capacity</strong>: the maximum amount of data a medium can hold, measured in bytes; 8 bits make 1 byte",
-        "<strong>Bytes and characters</strong>: each binary digit is 1 bit, so one keyboard character takes 1 byte; for example, the letter C is 01000011 in binary, which is 8 bits or 1 byte",
-        "<strong>Capacity units</strong>:<ul><li><strong>Smaller units</strong>: bit; byte; kilobyte (KB, 1024 bytes); megabyte (MB, 1024 KB); gigabyte (GB, 1024 MB); terabyte (TB, 1024 GB)</li><li><strong>Larger units</strong>: petabyte (PB, 1024 TB); exabyte (EB, 1024 PB)</li></ul>",
-        "<strong>Approximate capacity examples</strong>: 1 KB about 200 words, 1 MB about 500 pages of text, 1 GB about 500,000 pages of text, 1 TB about 500 million pages of text",
-        "<strong>Media capacities differ</strong>: a 1.44MB floppy disk would not hold one photo taken on a phone; a 2TB hard disk holds about 1,500,000 floppy disks of data; a 25GB Blu-ray disc holds one high-definition video"
+        "<strong>Fixed hard disk drive</strong>: inside the computer; huge capacity and fast direct access; stores the operating system, software and files; can crash and is not portable",
+        "<strong>Portable hard disk drive</strong>: connects by USB; large capacity, used for backups and moving big files; easy to lose or steal",
+        "<strong>Magnetic tape</strong>: serial access, so very slow; huge capacity and cheap per GB; used for large backups and batch processing such as payroll"
       ]
     },
     {
-      "heading": "Magnetic storage media",
+      "heading": "Optical storage",
       "points": [
-        "<strong>Magnetic storage media</strong>: use a magnetised surface to hold bits; three kinds: fixed hard disk drive, portable hard disk drive and magnetic tape",
-        "<strong>Fixed hard disk drive (FHDD)</strong>: fixed inside the system case; data is stored on platters coated in magnetic film, and read/write heads magnetise small areas to store 1s and 0s; typically 500 GB to 28 TB; the main storage in many desktops and laptops because it offers very fast direct access and large capacity<ul><li><strong>Uses</strong>: operating systems, applications, files and documents; real-time systems such as robots and chemical plant control; online systems such as airline ticket booking; file servers and backups on school and business networks</li><li><strong>Advantages</strong>: fast read and write times; huge capacity; files are easy to update, edit and delete</li><li><strong>Disadvantages</strong>: easily damaged (a disk crash) if the computer is not shut down properly; not portable</li></ul>",
-        "<strong>Portable hard disk drive (PHDD)</strong>: works like an FHDD but connects externally by USB; very fast direct access; a tough outer casing and a USB cable are included<ul><li><strong>Uses</strong>: large files such as video and high-resolution images; off-site backups; moving data, files and software between computers</li><li><strong>Advantages</strong>: fast; huge capacity; small and light; connects to almost any computer with USB</li><li><strong>Disadvantages</strong>: small size makes it easy to misplace or steal; more expensive than other storage; the casing only protects against minor bumps</li></ul>",
-        "<strong>Magnetic tape</strong>: a thin strip of magnetic-coated plastic wound onto a reel; read and written with serial access, so finding data means winding through the tape; useless for real-time use, such as an alarm system; LTO-10 cartridges hold 30TB or 40TB natively, and up to 75TB or 100TB compressed<ul><li><strong>Uses</strong>: backing up extremely large amounts of data; batch processing such as clearing bank cheques and producing payslips, often left running overnight; used by schools, businesses and large organisations, and by Google, Microsoft and Amazon</li><li><strong>Advantages</strong>: less expensive than a hard disk of the same capacity; very robust; almost unlimited capacity, as more tape can be added</li><li><strong>Disadvantages</strong>: very slow to read, write and add data; running out of space means attaching more tape to the original, which can be tricky</li><li><strong>Historical note</strong>: one of the oldest forms of computer storage; once used to record and play audio</li></ul>"
+        "<strong>How it works</strong>: a laser burns pits and lands into the disc surface, and a weaker laser reads them",
+        "<strong>CD and DVD</strong>: a CD holds about 700 MB and a DVD about 4.7 GB; ROM discs are read-only (music, films, software); R discs record once; RW discs can be rewritten",
+        "<strong>Blu-ray</strong>: uses a blue laser, so data is packed closer: 25 to 100 GB; used for HD films and games; needs a Blu-ray drive",
+        "<strong>Advantages and disadvantages</strong>: cheap, light and easy to carry, but slower and smaller than hard disks"
       ]
     },
     {
-      "heading": "Optical storage media",
+      "heading": "Solid-state storage",
       "points": [
-        "<strong>Optical storage media</strong>: usually circular discs; light is used to read and write the data",
-        "<strong>Disc drive</strong>: also called a disc burner; has a mount for the disc, two lasers to read and write pits and lands, and a motor to spin the disc past the laser",
-        "<strong>How data is written</strong>: a high-powered laser burns tiny dots as pits (small grooves) and lands (flat areas), which represent 1s and 0s; under a microscope they look like tiny dots",
-        "<strong>How data is read</strong>: a lower-powered laser reflects off the pits and lands differently; a change between pit and land is read as a 1, and no change as a 0",
-        "<strong>Types</strong>: CD-ROM, DVD-ROM, CD-R, DVD-R, CD-RW, DVD-RW and Blu-ray",
-        "<strong>CD-ROM and DVD-ROM</strong>: ROM means read-only memory; discs come pre-loaded with data that cannot be written over or removed; CD-ROMs hold about 700MB and DVD-ROMs about 4.7GB<ul><li><strong>Uses</strong>: CD-ROMs distribute music albums, software and audiobooks; DVD-ROMs distribute movies, modern games and multimedia encyclopaedias</li><li><strong>Advantages</strong>: hold far more than floppy disks; cheaper than hard disks; read-only, so data cannot be accidentally erased; small, light and robust</li><li><strong>Disadvantages</strong>: hold far less than hard disks or memory sticks; slow compared with hard disks; you cannot add your own files</li></ul>",
-        "<strong>CD-R and DVD-R</strong>: R means recordable once; a disc burner's laser burns permanent dots into a metallic dye, and the disc then becomes read-only; CD-R holds 700MB (about 80 minutes of audio) and DVD-R holds 4.7GB (over 2 hours of video); a blank disc starts with all 0s<ul><li><strong>Uses</strong>: personal music playlists, home video from digital cameras, backups, and moving data between computers that have a disc drive</li><li><strong>Advantages</strong>: once burned, data cannot be accidentally deleted; cheaper than solid-state media and hard disks; easy to transport</li><li><strong>Disadvantages</strong>: can only be recorded once, so data cannot be updated; a failed burn wastes the disc; very slow to write (up to 15 minutes); not all CD and DVD players can read them</li></ul>",
-        "<strong>Why a DVD holds more than a CD</strong>: a DVD uses a shorter-wavelength laser, so its data dots can be placed closer together; dual-layer DVDs have two recordable layers and hold about 8.5GB, roughly twice a regular DVD",
-        "<strong>CD-RW and DVD-RW</strong>: RW means re-writable; the disc can be recorded over up to 1000 times and does not become a ROM; it uses phase-changing dye, so flattening the dots erases the data and new data can be added; CD-RW holds 700MB and DVD-RW holds 4.7GB<ul><li><strong>Uses</strong>: editable music playlists, recording TV programmes and CCTV footage, and backups that can be edited later</li><li><strong>Advantages</strong>: reusable many times; data can be updated; less wasteful than -R discs, as a failed burn can be recorded over</li><li><strong>Disadvantages</strong>: more expensive than -R discs; data can be accidentally overwritten; slow to write (up to 15 minutes for a DVD-RW)</li></ul>",
-        "<strong>Blu-ray</strong>: works like a CD or DVD but uses a blue laser, which can read data dots placed closer together; more dots means more capacity; capacities are 25GB, 50GB and 100GB<ul><li><strong>Uses</strong>: high-definition movies (one 25GB disc holds 2 hours of HD video), modern video games, and backing up hard disk drives in PCs</li><li><strong>Games example</strong>: Lemmings (1991) was a few megabytes and fitted on floppy disks, whereas Red Dead Redemption 2 (2018) is 100GB and needs two dual-layer Blu-ray discs</li><li><strong>Advantages</strong>: huge storage capacity; ideal for HD movies; faster than other optical media</li><li><strong>Disadvantages</strong>: very expensive compared with other optical media; only works in Blu-ray drives, which cost more than DVD drives</li></ul>",
-        "<strong>BD-R and BD-RE</strong>: BD-R is recordable once, like CD-R and DVD-R; BD-RE can be recorded, erased and re-recorded, like CD-RW and DVD-RW"
-      ]
-    },
-    {
-      "heading": "Solid-state storage media",
-      "points": [
-        "<strong>Solid-state storage</strong>: has no moving parts; data is stored in electrical circuits, so there are no tape reels, spinning disks or laser beams; also called flash memory; the smallest form of storage",
-        "<strong>How it works</strong>: data is held in millions of transistors; a transistor that conducts current stores a 1, and one that does not stores a 0",
-        "<strong>Advantages over magnetic and optical</strong>: much smaller, uses less power, much faster access and transfer, more robust, lasts longer and runs silently; solid-state is beginning to make magnetic hard disk drives obsolete",
-        "<strong>Examples</strong>: solid-state drives (SSDs), USB memory sticks (pen drives), memory cards and micro memory cards",
-        "<strong>Fixed and portable SSDs</strong>:<ul><li><strong>Fixed SSD</strong>: used inside desktops and laptops in place of magnetic hard disks, with the same uses; up to 8TB; used for operating systems, applications, music, video, school work, photos and games; it lasts longer because it has no moving parts, while magnetic disks eventually wear out and can lose data</li><li><strong>Portable SSD</strong>: designed for use outside the computer; connects by USB with a hard casing; used for backups and fast transfers between computers</li><li><strong>Advantages</strong>: longer life; faster access and transfer; faster boot-up; less power and heat; silent running</li><li><strong>Disadvantages</strong>: smaller capacity and more expensive than magnetic hard disks; less portable than portable hard disks and optical media</li></ul>",
-        "<strong>Memory sticks (pen drives)</strong>: small, portable USB devices used to transfer data between computers; they are replacing CDs and DVDs for transfers; data access and transfer are very fast; capacities are generally up to 1TB; cheap, with 256GB available for under £50<ul><li><strong>Uses</strong>: transporting files between computers and backing up data quickly and easily</li><li><strong>Advantages</strong>: very small and lightweight; robust with no moving parts; works with almost any computer with USB ports; large capacity</li><li><strong>Disadvantages</strong>: most have no write-protect feature, so data can be copied over by accident; easy to lose; more expensive per GB than magnetic hard disks</li></ul>",
-        "<strong>Memory cards</strong>: non-volatile solid-state cards that store data permanently in portable devices such as phones, tablets, digital cameras and MP3 players; they add to built-in memory<ul><li><strong>SD cards</strong>: the most common; small and rectangular; up to 2TB; access up to 300MB/s; micro SD cards are smaller and come with an adapter for SD slots</li><li><strong>Uses of SD cards</strong>: digital cameras, phones and tablets (apps, games, photos and music), MP3 players, 3D printers, drone cameras and video game consoles</li><li><strong>SD and desktop PCs</strong>: SD cards can move data between desktops and laptops, but desktops usually need an SD slot or card reader</li><li><strong>xD Picture Card</strong>: obsolete; used in older digital cameras; holds up to 2GB, is slower (up to 6MB/s) and costs more for the same storage than SD</li><li><strong>CFast card</strong>: used in high-end digital cameras; holds up to 512GB and reads and writes up to 525MB/s, faster than most SD cards</li><li><strong>Advantages</strong>: very small and portable; robust with no moving parts; easy to connect to mobile devices through SD slots</li><li><strong>Disadvantages</strong>: more expensive per GB and lower capacity than magnetic hard disks and SSDs; easy to lose or steal; desktop PCs need a separate card reader</li></ul>"
+        "<strong>How it works</strong>: data is held in transistors with no moving parts, so it is fast, silent, robust and uses little power",
+        "<strong>Solid-state drive (SSD)</strong>: fixed or portable; faster than a hard disk and longer lasting, but costs more per GB",
+        "<strong>Pen drive (flash drive)</strong>: small USB stick for moving and backing up files; easy to lose",
+        "<strong>Memory cards</strong>: SD (and micro SD) cards for phones and cameras; xD cards in old cameras; CFast cards in high-end cameras"
       ]
     },
     {
       "heading": "Comparing storage media",
       "points": [
-        "<strong>Comparison areas</strong>: capacity, speed of data access, portability and cost",
-        "<strong>Capacity</strong>:<ul><li><strong>Low (700MB to 2GB)</strong>: CD-ROM, CD-R, CD-RW and xD picture cards</li><li><strong>Medium (4.7GB to 8TB)</strong>: DVD-ROM, DVD-R, DVD-RW, Blu-ray discs, CFast cards, micro and SD cards, memory sticks and solid-state drives</li><li><strong>High (8TB to 40TB)</strong>: fixed and portable hard disk drives, and magnetic tape</li></ul>",
-        "<strong>Access speed</strong>:<ul><li><strong>Slow</strong>: magnetic tape</li><li><strong>Medium</strong>: CD-ROM, CD-R, CD-RW, DVD-ROM, DVD-R, DVD-RW, Blu-ray, fixed and portable hard disk drives, and xD picture cards</li><li><strong>Fast</strong>: memory sticks (pen drives), solid-state drives, micro and SD cards, and CFast cards</li></ul>",
-        "<strong>Portability</strong>:<ul><li><strong>Not portable</strong>: fixed hard disk drives and fixed solid-state drives</li><li><strong>Quite portable</strong>: external solid-state drives, magnetic tape, portable hard disk drives, CFast cards and xD picture cards</li><li><strong>Very portable</strong>: CD, DVD and Blu-ray discs, micro and SD cards, and memory sticks (pen drives)</li></ul>",
-        "<strong>Cost</strong>: approximate prices, which change over time, so check current prices before buying<ul><li><strong>Very cheap (£4 to £20)</strong>: packs of 25 CD, DVD and -R or -RW discs</li><li><strong>Fairly cheap (£7 to £100)</strong>: Blu-ray discs, memory sticks (pen drives), and micro and SD cards</li><li><strong>Expensive (£100 to £400)</strong>: xD picture cards, CFast cards, fixed and portable hard disk drives, and solid-state drives</li><li><strong>Very expensive (£3,500 or more)</strong>: magnetic tape; the tape drive costs this much, and each cartridge costs about £60 to £100</li></ul>"
+        "<strong>Capacity</strong>: highest: hard disks and magnetic tape; middle: DVD, Blu-ray, SSDs, memory cards and pen drives; lowest: CDs",
+        "<strong>Access speed</strong>: fastest: solid-state; middle: hard disks and optical discs; slowest: magnetic tape",
+        "<strong>Portability</strong>: most portable: discs, memory cards and pen drives; not portable: fixed hard disks and fixed SSDs",
+        "<strong>Cost</strong>: discs are very cheap; drives and fast memory cards cost more; a tape drive is the most expensive"
       ]
     }
   ],
   "keywords": [
     [
-      "Backing storage",
-      "Non-volatile storage that keeps data permanently, such as a hard disk drive."
-    ],
-    [
-      "Backing up (backup)",
-      "Making extra copies of files on a different storage medium in case the original is lost or damaged."
-    ],
-    [
-      "Batch processing",
-      "Processing large amounts of data in one go, often overnight, with no record missed."
-    ],
-    [
-      "BD-R",
-      "Blu-ray disc that can be recorded once."
-    ],
-    [
-      "BD-RE",
-      "Blu-ray disc that can be recorded, erased and re-recorded."
-    ],
-    [
-      "Binary",
-      "The system of 1s and 0s that computers use to store all data."
-    ],
-    [
-      "Bit",
-      "The smallest unit of data, a single 1 or 0."
-    ],
-    [
       "Blu-ray",
       "Optical disc read by a blue laser, holding 25GB, 50GB or 100GB."
-    ],
-    [
-      "Byte",
-      "8 bits; enough to store one character, such as a keyboard letter."
     ],
     [
       "CD",
       "Compact disc; an optical disc that holds about 700MB."
     ],
     [
-      "CD-R",
-      "CD that can be recorded once and cannot be erased afterwards."
-    ],
-    [
-      "CD-ROM",
-      "Read-only CD that is sold with data already on it."
-    ],
-    [
-      "CD-RW",
-      "CD that can be recorded, erased and rewritten up to 1000 times."
-    ],
-    [
       "CFast card",
       "Memory card for high-end digital cameras, holding up to 512GB."
-    ],
-    [
-      "Comparison of storage media",
-      "Comparing media by capacity, access speed, portability and cost."
-    ],
-    [
-      "Cost",
-      "The price of a storage medium or device, which is compared between media."
-    ],
-    [
-      "Data access",
-      "Writing (storing) and reading (retrieving) data on a storage medium."
-    ],
-    [
-      "Data access speed",
-      "How quickly data can be read from or written to a medium."
-    ],
-    [
-      "Data storage",
-      "Keeping data in a known place so it can be saved and opened later."
-    ],
-    [
-      "Direct data access (random access)",
-      "Going straight to the place where data is stored, which is very fast."
-    ],
-    [
-      "Disc burner",
-      "Disc drive that writes data onto a disc with a high-powered laser."
-    ],
-    [
-      "Disc drive (optical drive)",
-      "Device that reads and writes optical discs."
     ],
     [
       "DVD",
       "Digital versatile disc; an optical disc that holds about 4.7GB."
     ],
     [
-      "DVD-R",
-      "DVD that can be recorded once and cannot be erased afterwards."
-    ],
-    [
-      "DVD-ROM",
-      "Read-only DVD that is sold with data already on it."
-    ],
-    [
-      "DVD-RW",
-      "DVD that can be recorded, erased and rewritten up to 1000 times."
-    ],
-    [
-      "Dual-layer",
-      "Disc with two recordable layers, holding about twice as much data."
-    ],
-    [
       "Fixed hard disk drive (fixed hard drive)",
       "Hard disk fixed inside a computer, with very large capacity and fast access."
     ],
     [
-      "Flash memory",
-      "Solid-state storage that holds data in transistors with no moving parts."
-    ],
-    [
-      "Gigabyte (GB)",
-      "1024 MB."
-    ],
-    [
       "Hard disk drive",
       "Magnetic storage that holds data on spinning platters, fixed or portable."
-    ],
-    [
-      "Kilobyte (KB)",
-      "1024 bytes."
-    ],
-    [
-      "Laser",
-      "A beam of light used to burn data onto, and read data from, optical discs."
     ],
     [
       "Magnetic storage media (magnetic media)",
@@ -228,24 +88,12 @@
       "Magnetic-coated plastic tape on a reel, read by a tape drive using serial access."
     ],
     [
-      "Megabyte (MB)",
-      "1024 KB."
-    ],
-    [
       "Memory card",
       "Non-volatile solid-state card that stores data permanently in portable devices."
     ],
     [
       "Memory stick (pen drive, flash drive)",
       "Small, portable solid-state storage that plugs into a USB port."
-    ],
-    [
-      "No moving parts",
-      "Solid-state media have no moving parts, so they are quieter and more robust."
-    ],
-    [
-      "Non-volatile",
-      "Keeps its data when the power is turned off."
     ],
     [
       "Optical disc",
@@ -256,28 +104,12 @@
       "Discs that hold data as pits and lands, written and read with light."
     ],
     [
-      "Permanent storage",
-      "Storage that keeps data until it is deleted manually."
-    ],
-    [
-      "Phase-changing dye",
-      "Dye on RW discs that can be flattened to erase data and then rewritten."
-    ],
-    [
-      "Pits and lands",
-      "Tiny grooves (pits) and flat areas (lands) that represent data on an optical disc."
-    ],
-    [
-      "Platter",
-      "Magnetically coated disc inside a hard disk drive where data is stored."
-    ],
-    [
-      "Portability",
-      "How easily a storage medium can be carried and used with other computers."
-    ],
-    [
       "Portable hard disk drive (portable hard drive)",
       "External hard disk drive in a protective casing, connected by USB."
+    ],
+    [
+      "SD card (micro SD)",
+      "Common memory card; micro SD is a smaller version used with an adapter."
     ],
     [
       "Solid-state drive (SSD, fixed SSD)",
@@ -288,72 +120,12 @@
       "Storage with no moving parts that holds data in electrical circuits."
     ],
     [
-      "Read/write head",
-      "Part of a hard disk drive that magnetises the platter to write data and reads it back."
-    ],
-    [
-      "Real-time",
-      "Processing that needs data to be read and updated very quickly, such as an alarm system."
-    ],
-    [
-      "Reading data (opening)",
-      "Getting stored data back so it can be used."
-    ],
-    [
-      "Recover",
-      "Replacing a damaged or lost original with a backup copy."
-    ],
-    [
-      "RAM",
-      "Volatile memory that holds the data a computer is using, while it has power."
-    ],
-    [
-      "ROM",
-      "Read-only memory; it cannot be written to, and stores start-up instructions."
-    ],
-    [
-      "SD card (micro SD)",
-      "Common memory card; micro SD is a smaller version used with an adapter."
-    ],
-    [
-      "Serial data access (sequential access)",
-      "Reading data in order from the start until the required item is found."
-    ],
-    [
-      "Storage capacity",
-      "The maximum amount of data a medium can hold."
-    ],
-    [
       "Storage device",
       "Hardware that reads and writes data to and from a storage medium."
     ],
     [
       "Storage medium (storage media)",
       "Hardware that holds the data."
-    ],
-    [
-      "Temporary storage",
-      "Storage that loses its data when the power is removed, such as RAM."
-    ],
-    [
-      "Terabyte (TB)",
-      "1024 GB."
-    ],
-    [
-      "Transistor",
-      "Tiny electrical switch in solid-state storage; conducting stores a 1 and not conducting stores a 0."
-    ],
-    [
-      "USB",
-      "Connection used by memory sticks and portable drives, found on most computers."
-    ],
-    [
-      "Volatile",
-      "Loses its data when the power is turned off."
-    ],
-    [
-      "Writing data (saving)",
-      "Storing data on a medium so it can be read back later."
     ],
     [
       "xD Picture Card (xD)",
