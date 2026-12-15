@@ -27,6 +27,8 @@
     names: root.querySelector("[data-names]"),
     count: root.querySelector("[data-count]"),
     noRepeat: root.querySelector("[data-no-repeat]"),
+    speak: root.querySelector("[data-speak]"),
+    speakWrap: root.querySelector("[data-speak-wrap]"),
     stage: root.querySelector("[data-stage]"),
     stageText: root.querySelector("[data-stage-text]"),
     pick: root.querySelector("[data-pick]"),
@@ -533,6 +535,18 @@
     });
   }
 
+  // Reads the picked name out loud with the voice built into the browser (the tick box is only shown where the browser has one)
+  var canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  if (canSpeak) { el.speakWrap.hidden = false; }
+  function sayName(name) {
+    if (!canSpeak || !el.speak.checked) { return; }
+    window.speechSynthesis.cancel();   // never talk over an earlier name
+    var u = new SpeechSynthesisUtterance(name);
+    u.lang = document.documentElement.lang || "en";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
   function pickName() {
     if (busy) { return; }
     var list = currentNames();
@@ -550,10 +564,12 @@
     getAudio();   // browsers only allow sound after a click, so start it here
     setBusy(true);
     keepLast = null;   // the last winner leaves the wheel now, as the new spin starts
+    if (canSpeak) { window.speechSynthesis.cancel(); }
     runAnimation(pool, winner, function () {
       history.push(key(winner));
       keepLast = key(winner);   // it stays on the wheel after the spin ends
       el.result.textContent = "Picked: " + winner;
+      sayName(winner);
       setBusy(false);
       renderPicked();
     });
