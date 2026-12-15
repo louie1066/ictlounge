@@ -479,6 +479,8 @@
     keepSummary: $("[data-keep-summary]"), create: $("[data-create]"), createStatus: $("[data-create-status]"), dlBox: $("[data-downloads]"),
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
     nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"),
+    progWrap: $("[data-progress]"), progBar: $("[data-progress] [data-bar]"), progTrack: $("[data-progress] .pdf-bar"),
+    progText: $("[data-progress-text]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
     heading: $("#ppf-h5"),
@@ -1314,6 +1316,40 @@
     a.download = fileName;
     a.hidden = false;
   }
+  // The animated panel shown while the files are made: the same merge picture as the Merge PDF tool. It stays on screen for at
+  // least MIN_SHOW ms, so a quick job can still be seen.
+  var MIN_SHOW = 1700;
+  function showProgress(label) {
+    el.progWrap.setAttribute("data-kind", "merge");
+    el.progWrap.hidden = false;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (el.progWrap.scrollIntoView) { el.progWrap.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }); }
+    el.progBar.style.transition = "none";
+    el.progBar.style.width = "0%";
+    void el.progBar.offsetWidth;
+    el.progBar.style.transition = "";
+    setProgress(0, label);
+  }
+  function setProgress(fraction, label) {
+    var pct = Math.round(Math.max(0, Math.min(1, fraction)) * 100);
+    el.progBar.style.width = pct + "%";
+    el.progTrack.setAttribute("aria-valuenow", String(pct));
+    if (label) { el.progText.textContent = label; }
+  }
+  // Fills the bar over the time left up to MIN_SHOW, then says Done. Resolves when that time is up.
+  function finishProgress(started) {
+    var remaining = Math.max(0, MIN_SHOW - (Date.now() - started));
+    el.progBar.style.transitionDuration = remaining + "ms";
+    setProgress(1, "Finishing…");
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        el.progBar.style.transitionDuration = "";
+        el.progText.textContent = "Done";
+        resolve();
+      }, remaining);
+    });
+  }
+  function hideProgress() { el.progWrap.hidden = true; }
   function createPdfs() {
     var hasKept = function (item) { return item.state === "ready" && keptList(item).length; };
     var qpItems = papers.slice().sort(byYear).filter(hasKept);
@@ -1323,19 +1359,27 @@
     el.create.disabled = true;
     el.dlBox.hidden = true;
     el.createStatus.textContent = "Creating the PDF files…";
+    var started = Date.now();
+    showProgress("Loading the PDF tools…");
     loadPdfLib().then(function (lib) {
       var pack = el.pack.checked;
+      setProgress(0.25, "Joining the past paper pages…");
       return joinKept(lib, qpItems, pack).then(function (qp) {
+        setProgress(0.6, "Joining the mark scheme pages…");
         return joinKept(lib, msItems, pack).then(function (ms) { return [qp, ms]; });
       });
     }).then(function (r) {
+      setProgress(0.9, "Writing the files…");
       setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
       setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
-      el.dlBox.hidden = false;
-      el.createStatus.textContent = "Done. " +
-        (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
-        (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + "." : "No mark scheme pages were kept.");
+      return finishProgress(started).then(function () {
+        el.dlBox.hidden = false;
+        el.createStatus.textContent = "Done. " +
+          (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
+          (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + "." : "No mark scheme pages were kept.");
+      });
     }).catch(function () {
+      hideProgress();
       el.createStatus.textContent = "The PDF files could not be created. One of the files may be damaged or protected with a password.";
     }).then(function () {
       creating = false;
