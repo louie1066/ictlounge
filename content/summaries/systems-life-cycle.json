@@ -112,55 +112,27 @@
   ],
   "keywords": [
     [
-      "ADDIDE",
-      "The six stages of the systems life cycle in order: analysis, design, development and testing, implementation, documentation and evaluation."
-    ],
-    [
       "Abnormal data",
       "Test data that should not be accepted by the system."
-    ],
-    [
-      "Check box",
-      "A form control that lets the user select more than one option."
-    ],
-    [
-      "Check digit",
-      "An extra digit worked out from the other digits; the computer rejects a number if its digits do not match."
     ],
     [
       "Character check",
       "Checks that only allowed characters have been entered."
     ],
     [
+      "Check digit",
+      "An extra digit worked out from the other digits; the computer rejects a number if its digits do not match."
+    ],
+    [
       "Coding of data",
       "Using a short code instead of a full word, such as M for male."
-    ],
-    [
-      "Combo box [drop-down list]",
-      "A form control that lets the user select one item from a list of options."
-    ],
-    [
-      "Command button",
-      "A form control used to perform a command, such as save."
-    ],
-    [
-      "Consistency check",
-      "Checks that data in one field is consistent with data in another field."
     ],
     [
       "Data capture form",
       "A paper form used to collect data before it is typed into the system."
     ],
     [
-      "Data entry form [data entry screen]",
-      "A screen of the system that allows users to enter data."
-    ],
-    [
-      "Data flow diagram",
-      "A diagram that shows how data is handled, including where it is input and output."
-    ],
-    [
-      "Data type check",
+      "Type check [data type check]",
       "Checks that data is of the correct type, such as a whole number, text or a date."
     ],
     [
@@ -168,16 +140,8 @@
       "Implementation method where the old system stops and the new system starts the next day."
     ],
     [
-      "Double entry",
-      "Entering data twice and comparing the two entries to find differences."
-    ],
-    [
       "Extreme data",
       "Test data on the border of what the system will accept."
-    ],
-    [
-      "Fact finding",
-      "Finding out information about a system using questionnaires, interviews, observation or documentation."
     ],
     [
       "Field length",
@@ -192,24 +156,12 @@
       "Checks that data is entered in a specific format, such as dd/mm/yyyy."
     ],
     [
-      "Integration testing",
-      "Testing the whole system working together, using live data."
-    ],
-    [
       "Interview",
       "A face-to-face fact-finding method that allows more complex, detailed questions."
     ],
     [
-      "Key field",
-      "A field used to link tables together in a relationship."
-    ],
-    [
       "Length check",
       "Checks that the correct number of characters has been entered."
-    ],
-    [
-      "Limit check",
-      "Checks that a number or date is not above or below a specified limit."
     ],
     [
       "Limitations",
@@ -220,10 +172,6 @@
       "Real data that the company actually uses, used to test the system as a whole."
     ],
     [
-      "Minimum requirements",
-      "The bare essential hardware and software needed to guarantee basic system functionality."
-    ],
-    [
       "Module",
       "A part of the system that can be tested on its own."
     ],
@@ -232,16 +180,8 @@
       "Test data that should be accepted by the system."
     ],
     [
-      "OMR (optical mark reader)",
-      "A device that automatically analyses answers to questionnaires."
-    ],
-    [
       "Observation",
       "A fact-finding method where the analyst watches someone using the current system."
-    ],
-    [
-      "Option button",
-      "A form control that lets the user select only one option."
     ],
     [
       "Parallel running",
@@ -268,24 +208,8 @@
       "Checks that a number or date is within a set range."
     ],
     [
-      "Recommended requirements",
-      "The hardware and software needed to run the system smoothly and optimally."
-    ],
-    [
-      "Requirements specification",
-      "The list of what the new system must do, which the finished system is compared against."
-    ],
-    [
       "System specification",
       "The hardware and software chosen for the new system, with a justification for each choice."
-    ],
-    [
-      "Systems analyst",
-      "A person who analyses a current or proposed system and works out how to improve it."
-    ],
-    [
-      "Systems development",
-      "The process of creating the working system using the most appropriate coding language or software."
     ],
     [
       "Technical documentation",
@@ -300,28 +224,56 @@
       "The overall plan for what will be tested and in what order."
     ],
     [
-      "Text box",
-      "A form control used to enter text using a keyboard."
-    ],
-    [
-      "Unit testing",
-      "Testing each module of the system on its own."
-    ],
-    [
       "User documentation",
       "Documentation that explains how to use the system, like a training manual."
     ],
     [
-      "Validation rule [validation]",
+      "Validation routine [validation rule, validation]",
       "A check that rejects data that is invalid or unreasonable."
     ],
     [
-      "Verification",
-      "Checking that data entered into the system exactly matches its source."
+      "Examination of existing documents [existing documentation]",
+      "Reading the current system's documents, such as forms, reports and manuals, to see its inputs, processing and outputs."
     ],
     [
-      "Visual check",
-      "The person entering data compares what they entered with the original document."
+      "Field name",
+      "A short, meaningful name for each item of data, such as Surname."
+    ],
+    [
+      "Data type",
+      "The type of data a field holds, such as text, number or date."
+    ],
+    [
+      "Screen layout",
+      "The design of what the user sees on screen: a clear heading, easy-to-read fonts and buttons that are easy to find."
+    ],
+    [
+      "Report layout",
+      "The design of a printed or on-screen report: a title, clear column headings, data in rows and columns, and totals."
+    ],
+    [
+      "Input format",
+      "The kind of data the system will accept and how it is entered."
+    ],
+    [
+      "Output format",
+      "The kind of data the system produces and what it looks like."
+    ],
+    [
+      "Test data",
+      "Data entered to test the system: normal, extreme, abnormal or live data."
+    ],
+    [
+      "Expected outcome",
+      "What should happen in a test, such as the data being accepted or rejected."
+    ],
+    [
+      "Actual outcome",
+      "What really happened when the test was carried out."
+    ],
+    [
+      "Remedial action",
+      "What needs to be done to fix a problem found by a test."
     ]
   ]
 }
