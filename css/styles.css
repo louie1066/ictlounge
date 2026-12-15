@@ -6387,6 +6387,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 .ppf-terms { max-width: 44rem; }
 .ppf-file:empty, .ppf-step .np-count:empty { display: none; }
 .ppf-file, .ppf-summary { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.ppf-made { margin-top: 10px; }
 .ppf-results { scroll-margin-top: 140px; }
 .ppf-paper { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .ppf-paper + .ppf-paper { margin-top: 12px; }

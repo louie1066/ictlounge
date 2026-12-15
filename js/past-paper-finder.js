@@ -480,7 +480,7 @@
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
     nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"), renumber: $("[data-renumber]"),
     progWrap: $("[data-progress]"), progBar: $("[data-progress] [data-bar]"), progTrack: $("[data-progress] .pdf-bar"),
-    progText: $("[data-progress-text]"), guide: $("[data-guide]"),
+    progText: $("[data-progress-text]"), madeFiles: $("[data-made-files]"), guide: $("[data-guide]"),
     stepSyllabus: $('[data-step="syllabus"]'), stepTerms: $('[data-step="terms"]'), stepSchemes: $('[data-step="schemes"]'),
     stepFind: $('[data-step="find"]'),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
@@ -1562,6 +1562,7 @@
   function showProgress(label) {
     el.progWrap.setAttribute("data-kind", "merge");
     el.progWrap.removeAttribute("data-done");   // a new run starts the animation again
+    el.madeFiles.textContent = "";
     el.progWrap.hidden = false;
     goTo(el.progWrap, "center");   // the panel scrolls into view so the animation can be seen
     el.progBar.style.transition = "none";
@@ -1649,13 +1650,15 @@
       var skipNote = renumberOn && skippedMs.length ? "Not renumbered in the mark scheme (no matching question on the kept pages): " + skippedMs.join(", ") + "." : "";
       setProgress(0.9, "Writing the files…");
       var qpName = fileBase(el.nameQp.value, "past-paper") + ".pdf", msName = fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf";
-      var madeNames = [r[0] ? qpName : "", r[1] ? msName : ""].filter(Boolean).join(" and ");
+      // Printed under the animation in the same way as the syllabus file line: file name, then its pages
+      var madeNames = [r[0] ? qpName + " (" + plural(r[0].pages, "page") + ")" : "", r[1] ? msName + " (" + plural(r[1].pages, "page") + ")" : ""].filter(Boolean);
       setDownload(el.dlPaper, r[0], qpName);
       setDownload(el.dlMs, r[1], msName);
       // The bar fills over about two seconds and says Done. Then the panel goes, the download buttons appear and the page scrolls to them.
       return finishProgress(started).then(function () { return wait(500); }).then(function () {
         el.progWrap.setAttribute("data-done", "");   // the panel stays on screen, frozen on the finished picture
-        el.progText.textContent = madeNames ? "Done: " + madeNames : "Done";   // the final file names, under the animation
+        el.madeFiles.innerHTML = "";   // the final file names, one on each line, under the animation
+        madeNames.forEach(function (t, i) { if (i) { el.madeFiles.appendChild(document.createElement("br")); } el.madeFiles.appendChild(document.createTextNode(t)); });
         el.dlBox.hidden = false;
         el.createStatus.textContent = "Done. " +
           (r[0] ? "The past paper has " + plural(r[0].pages, "page") + (r[0].extra ? " (including " + plural(r[0].extra, "guide page") + ")" : "") + ". " : "No past paper pages were kept. ") +
