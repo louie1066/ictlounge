@@ -6447,3 +6447,5 @@ body.ppf-viewing { overflow: hidden; }
 .ppf-names { display: grid; gap: 6px; max-width: 32rem; }
 .ppf-name-label { font-weight: 700; }
 .ppf-name-input { width: 100%; }
+.ppf-check { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+.ppf-check input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: #16a34a; }

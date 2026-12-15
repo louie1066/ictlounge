@@ -193,7 +193,8 @@
         text += it.s;
         prev = it;
       });
-      return { x: line.items[0].x, text: text.replace(/\s+/g, " ").trim() };
+      var h = Math.max.apply(null, line.items.map(function (it) { return it.h; }));
+      return { x: line.items[0].x, y: line.y, h: h, text: text.replace(/\s+/g, " ").trim() };
     });
   }
 
@@ -477,7 +478,7 @@
     filesStatus: $("[data-files-status]"),
     keepSummary: $("[data-keep-summary]"), create: $("[data-create]"), createStatus: $("[data-create-status]"), dlBox: $("[data-downloads]"),
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
-    nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"),
+    nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
     heading: $("#ppf-h5"),
@@ -1080,17 +1081,222 @@
     }
     return pdfLibPromise;
   }
-  function joinKept(lib, items) {
+  // Close up the gaps left by whiteout. Each kept page from the first whited-out one onwards is drawn by PDF.js (with its white
+  // boxes painted on) and each row of pixels is checked for ink. Blank space that a white box covers is cut out, the page number
+  // at the top is left off, and the rest is cut into pieces that start at each question or part number (1, (a), (ii)). The pieces
+  // are then laid on new pages from the top down: a part that fits on one page is never split, a taller one is cut at a blank row.
+  // pdf-lib copies each piece as a cut-out of the original page, so the text stays sharp and searchable. Positions use rows of
+  // the drawn page (row 0 at the top); one row is vh / H points.
+  var PACK = { width: 900, colL: 0.06, colR: 0.94, dark: 200, minInk: 12 };
+  var PART = /^([1-9]\d?)(\s|\(|$)|^\(([a-z]|[ivx]{1,4})\)(\s|$)/;
+  function scanPage(doc, n, rects) {
+    return doc.getPage(n).then(function (page) {
+      var view = page.view, vw = view[2] - view[0], vh = view[3] - view[1];
+      if (((page.rotate || 0) % 360) !== 0) { page.cleanup(); return { n: n, rotated: true }; }
+      var vp = page.getViewport({ scale: PACK.width / vw });
+      var c = document.createElement("canvas");
+      c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+      var ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      return page.render({ canvas: c, canvasContext: ctx, viewport: vp }).promise.then(function () {
+        var H = c.height, x0 = Math.floor(c.width * PACK.colL), w = Math.ceil(c.width * PACK.colR) - x0;
+        ctx.fillStyle = "#fff";
+        (rects || []).forEach(function (r) { ctx.fillRect(r.x * c.width - 1, r.y * H - 1, r.w * c.width + 2, r.h * H + 2); });
+        var data = ctx.getImageData(x0, 0, w, H).data, count = new Uint16Array(H);
+        for (var y = 0; y < H; y++) {
+          var k = 0, i = y * w * 4;
+          for (var x = 0; x < w; x++, i += 4) { if (data[i] < PACK.dark || data[i + 1] < PACK.dark || data[i + 2] < PACK.dark) { k++; } }
+          count[y] = k;
+        }
+        c.width = 0; c.height = 0;
+        var cover = new Uint8Array(H);   // rows inside a white box
+        (rects || []).forEach(function (r) {
+          for (var y = Math.max(0, Math.floor(r.y * H)); y < Math.min(H, Math.ceil((r.y + r.h) * H)); y++) { cover[y] = 1; }
+        });
+        return page.getTextContent().then(function (content) {
+          var starts = [];
+          pageLines(content).forEach(function (l) {
+            if ((l.x - view[0]) / vw < 0.3 && PART.test(l.text)) {
+              starts.push({ row: Math.max(0, Math.floor((view[3] - l.y - l.h) / vh * H)), stem: /^[1-9]\d?(\s|$)/.test(l.text) });
+            }
+          });
+          page.cleanup();
+          return measure({ n: n, view: view, vw: vw, vh: vh, H: H, w: w, count: count, cover: cover, starts: starts, rects: rects || [] });
+        });
+      });
+    });
+  }
+  function isBlank(s, y) { return y < 0 || y >= s.H || s.count[y] <= PACK.minInk; }
+  // Finds the page number block at the top, the footer at the bottom, the space to cut out and the pieces that are left.
+  function measure(s) {
+    var H = s.H, gapRows = Math.max(2, Math.round(H * 0.01)), y, g;
+    var first = 0; while (first < H && isBlank(s, first)) { first++; }
+    var last = H - 1; while (last >= 0 && isBlank(s, last)) { last--; }
+    s.headEnd = 0; s.footTop = H;
+    if (first < H * 0.08) {   // a block of ink right at the top (the page number), ending in a clear gap
+      for (y = first, g = 0; y < H && g < gapRows; y++) { g = isBlank(s, y) ? g + 1 : 0; }
+      if (y - g < H * 0.13) { s.headEnd = y - g; }
+    }
+    if (last > H * 0.92) {    // the same at the bottom (the copyright line and Turn over)
+      for (y = last, g = 0; y >= 0 && g < gapRows; y--) { g = isBlank(s, y) ? g + 1 : 0; }
+      if (y + g + 1 > H * 0.85) { s.footTop = y + g + 1; }
+    }
+    var top = s.headEnd; while (top < s.footTop && isBlank(s, top)) { top++; }
+    var bot = s.footTop; while (bot > top && isBlank(s, bot - 1)) { bot--; }
+    s.cTop = top; s.cBot = bot;
+    if (top >= bot) { s.pieces = []; return s; }
+    var cuts = [], keepRows = Math.round(H * 0.015);
+    for (y = top; y < bot; y++) {
+      if (!isBlank(s, y)) { continue; }
+      var a = y; while (y < bot && isBlank(s, y)) { y++; }
+      var ov = 0; for (var k = a; k < y; k++) { ov += s.cover[k]; }
+      if (ov >= H * 0.01) {
+        var rule = function (r) { return r >= 0 && r < H && s.count[r] > s.w * 0.5; };   // a ruled line across the page
+        if (rule(a - 1) && rule(y)) {
+          // a whited-out table row: cut the gap and the ruled line under it, so the rows above and below meet on one line
+          var e = y; while (e < bot && rule(e)) { e++; }
+          cuts.push([a, e]);
+          continue;
+        }
+        var keep = Math.max(keepRows, (y - a) - ov), remove = (y - a) - keep;
+        if (remove > 0) { cuts.push([a + Math.floor(keep / 2), a + Math.floor(keep / 2) + remove]); }
+      }
+    }
+    var pieces = [], from = top;
+    cuts.forEach(function (c) { if (c[0] > from) { pieces.push({ s: s, r0: from, r1: c[0] }); } from = c[1]; });
+    if (bot > from) { pieces.push({ s: s, r0: from, r1: bot }); }
+    // Question and part numbers start a new piece, cut at the blank row just above the number
+    s.starts.forEach(function (o) {
+      var st = o.row, br = st; for (var yy = st; yy > st - H * 0.03; yy--) { if (isBlank(s, yy)) { br = yy; break; } }
+      pieces.some(function (p, i) {
+        if (st < p.r0 - H * 0.02 || st >= p.r1) { return false; }
+        if (br <= p.r0 + 2) { p.start = true; p.stem = o.stem; }
+        else if (br < p.r1 - 2) { pieces.splice(i + 1, 0, { s: s, r0: br, r1: p.r1, start: true, stem: o.stem }); p.r1 = br; }
+        return true;
+      });
+    });
+    s.pieces = pieces;
+    return s;
+  }
+  // Lays the pieces of the flowing pages on new pages. Returns the plan: pages of { piece, y } (y in points from the top).
+  function planPages(scans) {
+    var f = scans[0], W = f.vw, Hp = f.vh;
+    var top = Math.min(f.cTop / f.H * Hp, Hp * 0.12);
+    var bottom = f.footTop < f.H ? f.footTop / f.H * Hp - Hp * 0.015 : Hp * 0.95;
+    var spacer = Hp * 0.02, plan = [], P, cursor;
+    var pts = function (p) { return (p.r1 - p.r0) * p.s.vh / p.s.H; };
+    function newPage() { P = { items: [], foot: null }; plan.push(P); cursor = top; }
+    function add(p, gap) { P.items.push({ piece: p, y: cursor + gap }); cursor += gap + pts(p); if (!P.foot && p.s.footTop < p.s.H) { P.foot = p.s; } }
+    function put(p, gap) {
+      if (cursor <= top) { gap = 0; }
+      if (cursor + gap + pts(p) <= bottom + 0.5) { add(p, gap); return; }
+      var perRow = p.s.vh / p.s.H, room = Math.floor((bottom - cursor - gap) / perRow), cut = -1, y;
+      for (y = p.r0 + room; room > p.s.H * 0.02 && y > p.r0 + room * 0.4; y--) { if (isBlank(p.s, y)) { cut = y; break; } }
+      if (cut < 0) {
+        if (cursor > top) { newPage(); put(p, 0); return; }
+        cut = p.r0 + Math.max(1, room);   // nothing blank to cut at, even on an empty page: cut at the bottom of the page
+      }
+      add({ s: p.s, r0: p.r0, r1: cut }, gap);
+      var next = cut; while (next < p.r1 && isBlank(p.s, next)) { next++; }
+      newPage();
+      if (next < p.r1) { put({ s: p.s, r0: next, r1: p.r1 }, 0); }
+    }
+    // Pieces are grouped into units: a unit starts at a question or part number and runs to the next one
+    var units = [], prev = null;
+    scans.forEach(function (s) {
+      s.pieces.forEach(function (p) {
+        p.gap = prev && prev.s !== s ? spacer : 0;
+        var last = units[units.length - 1];
+        // a new unit at each number, but a question's opening line (1, 2...) stays with the part after it
+        if (!units.length || (p.start && !(last.stem && !last.joined))) { last = []; last.stem = !!p.stem; units.push(last); }
+        else if (p.start) { last.joined = true; }
+        last.push(p);
+        prev = p;
+      });
+    });
+    newPage();
+    units.forEach(function (u) {
+      var h = 0; u.forEach(function (p, i) { h += pts(p) + (i ? p.gap : 0); });
+      if (cursor > top && cursor + u[0].gap + h > bottom && h <= bottom - top) { newPage(); }
+      u.forEach(function (p) { put(p, p.gap); });
+    });
+    if (plan.length && !plan[plan.length - 1].items.length) { plan.pop(); }
+    return { pages: plan, W: W, H: Hp };
+  }
+  function drawPlan(lib, out, src, plan) {
+    var step = Promise.resolve();
+    plan.pages.forEach(function (P) {
+      step = step.then(function () {
+        var page = out.addPage([plan.W, plan.H]);
+        var jobs = P.items.map(function (it) {
+          var p = it.piece, s = p.s, k = s.vh / s.H, v = s.view;
+          var l = v[0] + s.vw * PACK.colL, rt = v[0] + s.vw * PACK.colR;   // the margins (and any writing in them) are left off
+          return out.embedPage(src.getPage(s.n - 1), { left: l, right: rt, top: v[3] - p.r0 * k, bottom: v[3] - p.r1 * k }).then(function (emb) {
+            var x = (plan.W - s.vw) / 2, y = plan.H - it.y - (p.r1 - p.r0) * k;
+            page.drawPage(emb, { x: x + s.vw * PACK.colL, y: y });
+            s.rects.forEach(function (r) {   // the white boxes inside this piece
+              var a = Math.max(r.y * s.H, p.r0), b = Math.min((r.y + r.h) * s.H, p.r1);
+              if (b > a) { page.drawRectangle({ x: x + r.x * s.vw, y: plan.H - it.y - (b - p.r0) * k, width: r.w * s.vw, height: (b - a) * k, color: lib.rgb(1, 1, 1) }); }
+            });
+          });
+        });
+        if (P.foot) {   // the footer of the page the first piece came from, in its own place at the bottom
+          var s = P.foot, k = s.vh / s.H, v = s.view;
+          jobs.push(out.embedPage(src.getPage(s.n - 1), { left: v[0], right: v[2], top: v[3] - s.footTop * k, bottom: v[1] }).then(function (emb) {
+            page.drawPage(emb, { x: (plan.W - s.vw) / 2, y: 0 });
+          }));
+        }
+        return Promise.all(jobs);
+      });
+    });
+    return step;
+  }
+  // One file: kept pages before the first whited-out page are copied as they are; from there on the pages flow. A turned page,
+  // or one that cannot be drawn, is copied whole and the flow starts again after it.
+  function packItem(lib, out, src, item) {
+    var nums = keptList(item), wo = item.whiteouts || {};
+    var firstWo = -1;
+    nums.some(function (n, i) { if (wo[n] && wo[n].length) { firstWo = i; return true; } return false; });
+    var copyWhole = function (list) {
+      if (!list.length) { return Promise.resolve(); }
+      return out.copyPages(src, list.map(function (n) { return n - 1; })).then(function (pages) {
+        pages.forEach(function (pg, k) { whiteOut(lib, pg, wo[list[k]]); out.addPage(pg); });
+      });
+    };
+    if (firstWo < 0) { return copyWhole(nums); }
+    return copyWhole(nums.slice(0, firstWo)).then(function () { return item.file.arrayBuffer(); }).then(function (buf) {
+      return loadPdfJs().then(function (pdfjs) { return pdfjs.getDocument({ data: new Uint8Array(buf) }).promise; });
+    }).then(function (doc) {
+      var flow = [], step = Promise.resolve();
+      var flush = function () {
+        var scans = flow; flow = [];
+        if (!scans.length) { return Promise.resolve(); }
+        return drawPlan(lib, out, src, planPages(scans));
+      };
+      nums.slice(firstWo).forEach(function (n) {
+        step = step.then(function () { return scanPage(doc, n, wo[n]).catch(function () { return { n: n, rotated: true }; }); })
+          .then(function (s) {
+            if (!s.rotated) { flow.push(s); return null; }
+            return flush().then(function () { return copyWhole([n]); });
+          });
+      });
+      return step.then(flush).then(function () { doc.loadingTask.destroy(); }, function (err) { doc.loadingTask.destroy(); throw err; });
+    });
+  }
+
+  function joinKept(lib, items, pack) {
     if (!items.length) { return Promise.resolve(null); }
     return lib.PDFDocument.create().then(function (out) {
       var step = Promise.resolve();
       items.forEach(function (item) {
         step = step.then(function () { return item.file.arrayBuffer(); })
           .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
-          .then(function (src) { return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })); })
-          .then(function (pages) {
-            var nums = keptList(item);
-            pages.forEach(function (pg, k) { whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]); out.addPage(pg); });
+          .then(function (src) {
+            if (pack) { return packItem(lib, out, src, item); }
+            return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })).then(function (pages) {
+              var nums = keptList(item);
+              pages.forEach(function (pg, k) { whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]); out.addPage(pg); });
+            });
           });
       });
       return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
@@ -1118,8 +1324,9 @@
     el.dlBox.hidden = true;
     el.createStatus.textContent = "Creating the PDF files…";
     loadPdfLib().then(function (lib) {
-      return joinKept(lib, qpItems).then(function (qp) {
-        return joinKept(lib, msItems).then(function (ms) { return [qp, ms]; });
+      var pack = el.pack.checked;
+      return joinKept(lib, qpItems, pack).then(function (qp) {
+        return joinKept(lib, msItems, pack).then(function (ms) { return [qp, ms]; });
       });
     }).then(function (r) {
       setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
@@ -1193,6 +1400,7 @@ el.vWhiteUndo.addEventListener("click", undoBox);
 el.vWhiteClear.addEventListener("click", clearBoxes);
 el.vStage.addEventListener("pointerdown", startBox);
   el.create.addEventListener("click", createPdfs);
+  el.pack.addEventListener("change", keepChanged);
   el.unkeepAll.addEventListener("click", function () {
     papers.concat(schemes).forEach(function (item) { item.keep = Object.create(null); });
     keepChanged();
