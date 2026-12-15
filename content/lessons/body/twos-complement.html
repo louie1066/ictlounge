@@ -14,7 +14,7 @@
 <aside class="callout callout-blue">
 <p><em>Two's complement is a way of storing both positive and negative whole numbers in binary. In an 8-bit number, the left-most column is worth −128 instead of 128.</em></p>
 </aside>
-<figure class="lesson-figure is-wide"><img alt="Two rows of column headings. Normal binary has 128, 64, 32, 16, 8, 4, 2 and 1. Two's complement has −128, 64, 32, 16, 8, 4, 2 and 1, so only the first column has changed. The number 1101 0011 has 1s in the −128, 64, 16, 2 and 1 columns, which makes −128 + 64 + 16 + 2 + 1 = −45." loading="lazy" src="{{root}}images/lessons/twos-complement-columns.svg"/><figcaption>Only the left-most column changes, from 128 to −128.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Two rows of column headings. Normal binary has 128, 64, 32, 16, 8, 4, 2 and 1. Two's complement has −128, 64, 32, 16, 8, 4, 2 and 1, so only the first column has changed. The number 1101 0011 has 1s in the −128, 64, 16, 2 and 1 columns, which makes −128 + 64 + 16 + 2 + 1 = −45." loading="lazy" src="{{root}}images/lessons/twos-complement-columns.svg"/><figcaption>Only the left-most column changes, from 128 to −128.</figcaption></figure>
 <h2>The Sign Bit and the Range</h2>
 <p>The other seven columns (64, 32, 16, 8, 4, 2 and 1) only add up to 127 at most. That is not enough to cancel out −128. So whenever the −128 column holds a 1, the whole number must be negative.</p>
 <aside class="callout callout-blue"><p>The left-most bit tells you the sign. A 0 means the number is positive (or zero). A 1 means it is negative.</p></aside>
@@ -111,7 +111,7 @@
 <h3 class="section-divider">Method 2: Invert, then add 1</h3>
 <p>This method starts from the positive number. To <strong>invert</strong> a binary number means to flip every bit: each 0 becomes 1 and each 1 becomes 0.</p>
 <aside class="callout callout-blue"><p>Invert, then add 1: write the positive number in 8-bit binary, swap every 0 for a 1 and every 1 for a 0, then add 1.</p></aside>
-<figure class="lesson-figure is-wide"><img alt="Three steps to change +45 into −45. Step 1: +45 is 0010 1101. Step 2: swap the 0s and 1s to get 1101 0010. Step 3: add 1 to get 1101 0011, which is −45. Check: −128 + 64 + 16 + 2 + 1 = −45." loading="lazy" src="{{root}}images/lessons/twos-complement-invert-add-one.svg"/><figcaption>Write +45, swap the 0s and 1s, then add 1.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="Three steps to change +45 into −45. Step 1: +45 is 0010 1101. Step 2: swap the 0s and 1s to get 1101 0010. Step 3: add 1 to get 1101 0011, which is −45. Check: −128 + 64 + 16 + 2 + 1 = −45." loading="lazy" src="{{root}}images/lessons/twos-complement-invert-add-one.svg"/><figcaption>Write +45, swap the 0s and 1s, then add 1.</figcaption></figure>
 <p>Method 2 gives 1101 0011, the same answer as Method 1.</p>
 <aside class="callout callout-blue"><p>Always check by changing your answer back into denary. You should get the number you started with.</p></aside>
 <p>Check: 1101 0011 = −128 + 64 + 16 + 2 + 1 = −45. Correct.</p>
