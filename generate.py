@@ -3202,6 +3202,7 @@ TOOL_ICONS = {
     "merge-pdf": "M3 3h7v7H3zM14 3h7v7h-7zM6.5 10v3H17.5v-3M12 13v3M7 16h10v5H7z",
     "split-pdf": "M5 3h14v6H5zM5 15h14v6H5zM2 12h4M10 12h4M18 12h4",
     "organise-pdf": "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z",
+    "booklet-pdf": "M3 5h18v14H3zM12 5v14M9 9h6M9 15h6",
     "edit-pdf": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     "page-numbers": "M5 3h14v18H5zM10 17h4",
     "header-footer": "M5 3h14v18H5zM5 8h14M5 16h14M8 5.5h5M8 18.5h8",

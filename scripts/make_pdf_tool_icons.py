@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the icons for the PDF tool cards: images/pdf-tools/<tool id>.svg (17 tools).
+"""Draws the icons for the PDF tool cards: images/pdf-tools/<tool id>.svg (one for each PDF tool).
 
 Same style as the unit icons (scripts/make_unit_icons.py): a 16 x 16 pixel grid on the teal tile, flat shaded colours, no outlines,
 shape-rendering="crispEdges". It reuses the Icon class and the palette from make_icons.py. The icons are decorative (alt="").
@@ -488,6 +488,28 @@ def _(i):
         "..WWWWWWWWAAAA..",
         "..............A.",
         "...............A",
+        "................",
+        "................",
+    ])
+
+
+@tool("booklet-pdf")                  # an open booklet: two pages joined by a stapled spine
+def _(i):
+    art(i, [
+        "................",
+        "................",
+        ".WWWWWWDDWWWWWW.",
+        ".WGGGGWDDWGGGGW.",
+        ".WWWWAAAAAAWWWW.",
+        ".WGGGGWDDWGGGGW.",
+        ".WWWWWWDDWWWWWW.",
+        ".WGGGWWDDWGGGGW.",
+        ".WWWWWWDDWWWWWW.",
+        ".WGGGGWDDWGGWWW.",
+        ".WWWWWWDDWWWWWW.",
+        ".WWWWAAAAAAWWWW.",
+        ".WGGGGWDDWGGGGW.",
+        ".WWWWWWDDWWWWWW.",
         "................",
         "................",
     ])

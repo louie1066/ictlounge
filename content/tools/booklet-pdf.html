@@ -1,0 +1,100 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="pdf-tool" data-tool="booklet" hidden>
+<div class="pdf-drop" data-drop>
+<p><strong>Drag a PDF file here</strong> or</p>
+<button type="button" class="quiz-button" data-pick>Choose a PDF file</button>
+<input type="file" accept="application/pdf,.pdf" hidden data-input>
+</div>
+<div class="pdf-progress" data-progress hidden><svg class="pdf-anim pdf-anim--load" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><path class="tray" d="M62 82h76M62 82v-12M138 82v-12"/><g class="pg pg-drop"><rect x="90" y="0" width="20" height="26" rx="2"/><path d="M94 8h12M94 13h12M94 18h8"/></g></svg><svg class="pdf-anim pdf-anim--booklet" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="pg b-in" style="--dy:32px"><rect x="14" y="1" width="16" height="20" rx="2"/><path d="M18 8h8M18 12h8M18 16h5"/></g><g class="pg b-in" style="--dy:10px"><rect x="14" y="23" width="16" height="20" rx="2"/><path d="M18 30h8M18 34h8M18 38h5"/></g><g class="pg b-in" style="--dy:-12px"><rect x="14" y="45" width="16" height="20" rx="2"/><path d="M18 52h8M18 56h8M18 60h5"/></g><g class="pg b-in" style="--dy:-34px"><rect x="14" y="67" width="16" height="20" rx="2"/><path d="M18 74h8M18 78h8M18 82h5"/></g><g class="pg b-sheet"><rect x="80" y="30" width="20" height="26" rx="2"/><path d="M84 38h12M84 43h12M84 48h8"/><g class="b-right"><rect x="100" y="30" width="20" height="26" rx="2"/><path d="M104 38h12M104 43h12M104 48h8"/></g></g><g class="pg b-out"><rect x="150" y="30" width="20" height="26" rx="2"/><path d="M155 38h11M155 43h11M155 48h7"/><path class="staple" d="M147 36h6M147 50h6"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<p class="pdf-summary" data-summary></p>
+<div data-options hidden>
+<fieldset class="pdf-options">
+<legend>1. Choose the type of booklet</legend>
+<div class="bk-types">
+<label class="bk-type"><input type="radio" name="bk-type" value="folded" checked>
+<svg viewBox="0 0 56 40" aria-hidden="true" focusable="false"><rect x="2" y="3" width="52" height="34" rx="2"/><path class="dash" d="M28 3v34"/><text x="15" y="25">8</text><text x="41" y="25">1</text></svg>
+<span class="bk-type-text"><strong>Folded booklet</strong><span>Fold the sheets in half and staple along the fold. The pages come out in the right order.</span></span></label>
+<label class="bk-type"><input type="radio" name="bk-type" value="series">
+<svg viewBox="0 0 56 40" aria-hidden="true" focusable="false"><rect x="2" y="2" width="40" height="26" rx="2"/><rect x="8" y="7" width="40" height="26" rx="2"/><rect x="14" y="12" width="40" height="26" rx="2"/><path class="dash" d="M34 12v26"/></svg>
+<span class="bk-type-text"><strong>Several small booklets</strong><span>For long files. You get a few small folded booklets to stack, sew or glue together.</span></span></label>
+<label class="bk-type"><input type="radio" name="bk-type" value="twoup">
+<svg viewBox="0 0 56 40" aria-hidden="true" focusable="false"><rect x="2" y="3" width="52" height="34" rx="2"/><path d="M28 3v34"/><text x="15" y="25">1</text><text x="41" y="25">2</text></svg>
+<span class="bk-type-text"><strong>Two pages side by side</strong><span>Two pages on each sheet, in normal order. It saves paper and you do not fold it.</span></span></label>
+<label class="bk-type"><input type="radio" name="bk-type" value="mini">
+<svg viewBox="0 0 56 40" aria-hidden="true" focusable="false"><rect x="2" y="3" width="52" height="34" rx="2"/><path d="M15 3v34M28 3v34M41 3v34M2 20h52"/><text x="8.5" y="14" transform="rotate(180 8.5 11)">5</text><text x="21.5" y="14" transform="rotate(180 21.5 11)">4</text><text x="34.5" y="14" transform="rotate(180 34.5 11)">3</text><text x="47.5" y="14" transform="rotate(180 47.5 11)">2</text><text x="8.5" y="32">6</text><text x="21.5" y="32">7</text><text x="34.5" y="32">8</text><text x="47.5" y="32">1</text></svg>
+<span class="bk-type-text"><strong>Mini booklet (one sheet)</strong><span>Eight small pages on one sheet. You print on one side, make one cut and fold. No staples.</span></span></label>
+</div>
+</fieldset>
+<fieldset class="pdf-options">
+<legend>2. Choose the paper and the print settings</legend>
+<div class="pi-options bk-options">
+<div><label for="bk-paper">Paper you will print on</label>
+<select id="bk-paper" class="pdf-text" data-paper><option value="a4" selected>A4 (297 &times; 210 mm)</option><option value="a3">A3 (420 &times; 297 mm)</option><option value="letter">Letter (11 &times; 8.5 in)</option><option value="tabloid">Tabloid (17 &times; 11 in)</option></select></div>
+<div data-row-sheets hidden><label for="bk-sheets">Sheets in each small booklet</label>
+<select id="bk-sheets" class="pdf-text" data-sheets><option value="2">2 sheets (8 pages)</option><option value="3">3 sheets (12 pages)</option><option value="4" selected>4 sheets (16 pages)</option><option value="5">5 sheets (20 pages)</option><option value="6">6 sheets (24 pages)</option><option value="8">8 sheets (32 pages)</option></select></div>
+<div><label for="bk-dir">Reading direction</label>
+<select id="bk-dir" class="pdf-text" data-dir><option value="ltr" selected>Left to right (English)</option><option value="rtl">Right to left (Arabic, Hebrew)</option></select></div>
+<div data-row-flip><label for="bk-flip">Flip on the (two-sided printing)</label>
+<select id="bk-flip" class="pdf-text" data-flip><option value="short" selected>Short edge (recommended)</option><option value="long">Long edge</option></select></div>
+<div><label for="bk-margin">Space around each page</label>
+<select id="bk-margin" class="pdf-text" data-margin><option value="none">None</option><option value="small" selected>Small (5 mm)</option><option value="large">Large (10 mm)</option></select></div>
+</div>
+<p class="pdf-hint" data-flip-hint>Choose the same edge in your printer's &ldquo;two-sided&rdquo; setting. If the back pages come out upside down, make the booklet again with the other choice.</p>
+<label class="pdf-option"><input type="checkbox" data-cover> Keep the last page as the back cover (blank pages are added before it)</label>
+<label class="pdf-option"><input type="checkbox" data-guides> Draw faint fold and cut lines on the sheets</label>
+</fieldset>
+<div class="bk-plan" aria-live="polite">
+<p class="pdf-summary" data-plan-text></p>
+<p class="pdf-hint" data-plan-note></p>
+<div class="bk-preview" data-preview></div>
+</div>
+</div>
+<div class="quiz-buttons">
+<button type="button" class="quiz-button" data-run disabled>Make booklet</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear hidden>Choose a different file</button>
+</div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<p class="pdf-result" data-result hidden><a class="quiz-button" data-download download href="#">Download</a></p>
+<div class="bk-print" data-print hidden>
+<h3>How to print it</h3>
+<ol data-print-list></ol>
+</div>
+</div>
+
+<h2>How to make a booklet from a PDF</h2>
+<ol>
+<li>Choose your PDF file, or drag it onto the box above.</li>
+<li>Pick the type of booklet.</li>
+<li>Choose your paper size and how your printer turns the paper over. The small pictures show where each page will go.</li>
+<li>Press <strong>Make booklet</strong>, then press the download button.</li>
+<li>Print the new PDF with the settings shown under the download button. Then fold it and staple it.</li>
+</ol>
+
+<h2>Which type of booklet should I choose?</h2>
+<table class="lesson-table lesson-table--equal">
+<thead><tr><th>Type</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Folded booklet</td><td>Notes, workbooks and stories of up to about 20 pages. You fold all the sheets together and staple along the fold.</td></tr>
+<tr><td>Several small booklets</td><td>Long files. Each small booklet is folded on its own. Then you stack the booklets and sew or glue them together.</td></tr>
+<tr><td>Two pages side by side</td><td>Saving paper. Two pages go on every sheet, and nothing is folded.</td></tr>
+<tr><td>Mini booklet (one sheet)</td><td>A tiny booklet of eight pages made from one sheet of paper, with one cut and no staples.</td></tr>
+</tbody>
+</table>
+
+<h2>Flip on the short edge or the long edge?</h2>
+<p>When you print on both sides, the printer turns the paper over before it prints the back. It can turn the paper over its short edge or over its long edge. Booklet sheets are wide, and turning them over the short edge works like turning the page of a book. The back then comes out the right way up, so choose <strong>short edge</strong> if you are not sure.</p>
+<p>Some printers only offer the long edge. In that case, choose <strong>long edge</strong> here. The tool turns the back pages upside down in the PDF, so they print the right way up. Always choose the same edge in your printer's own settings. Print one sheet first to check.</p>
+
+<h2>Your file stays on your device</h2>
+<aside class="callout callout-blue"><p>Your PDF is opened and changed inside your own browser. It is never sent to Compute Lounge or to any other server, so it is safe to use with schoolwork and personal documents. Closing or reloading the page clears it.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>A PDF that is protected with a password cannot be used. Remove the password first, then add the file again.</li>
+<li>Every page is made smaller or larger to fit its space, and it keeps its shape. An A4 page on A4 paper becomes an A5 page in the booklet.</li>
+<li>A folded booklet needs a number of pages that can be divided by 4. If your file has fewer, blank pages are added. They go at the end, or before the last page if you keep it as the back cover.</li>
+<li>Many folded sheets push the middle pages outwards, so the edges can look uneven. For more than about 20 pages, use several small booklets.</li>
+<li>When you print, choose &ldquo;Actual size&rdquo; or 100%. Do not choose &ldquo;Fit to page&rdquo;, because that can move the pages.</li>
+<li>Most printers cannot print right to the edge of the paper, so keep a small space around each page.</li>
+<li>Links, bookmarks and fill-in form fields do not carry over to the booklet.</li>
+</ul>
