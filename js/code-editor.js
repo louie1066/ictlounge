@@ -879,7 +879,17 @@
     render();
     say("Ran your code.");
     statusLine.classList.remove("ce-bad");
+    showPreview();
   });
+
+  // After Run, glide down to the preview if it is not fully on screen (on a phone it is below the code).
+  function showPreview() {
+    if (root.classList.contains("ce--full")) { return; }
+    var box = frame.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= window.innerHeight) { return; }
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("#ce-preview-label").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  }
 
   // Samples: fill all three boxes with a ready-made page. If you have changed the code, it asks before replacing it.
   var sampleBox = $("[data-samples]");
