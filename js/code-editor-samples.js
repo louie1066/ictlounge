@@ -454,5 +454,5 @@ window.CodeEditorSamples = (function () {
       "  document.getElementById(\"answer\").textContent = answer;", "});")
   };
 
-  return { blank: BLANK, list: [HELLO, REFLEX, ABOUT, GALLERY, FORM, COUNTER, TODO, CLOCK, DICE, QUIZ, MIXER, CALC] };
+  return { blank: BLANK, list: [REFLEX, HELLO, ABOUT, GALLERY, FORM, COUNTER, TODO, CLOCK, DICE, QUIZ, MIXER, CALC] };
 })();
