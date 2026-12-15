@@ -77,6 +77,8 @@
 <input type="text" id="ppf-name-ms" class="pdf-text ppf-name-input" data-name-ms value="past-paper-mark-scheme" maxlength="80" autocomplete="off">
 <p class="pdf-hint">Type the names you want. ".pdf" is added for you, and the names are used when you press Create Past Paper.</p>
 </div>
+<label class="ppf-check"><input type="checkbox" data-pack checked> Close up the gaps left by whiteout</label>
+<p class="pdf-hint">When this is ticked, the questions after a whited-out area move up to fill the space, so there are no big gaps. Pages before the first whiteout are not changed. Untick it to keep every page exactly as it is.</p>
 <div class="quiz-buttons">
 <button type="button" class="quiz-button" data-create disabled>Create Past Paper</button>
 <button type="button" class="quiz-button pdf-secondary" data-unkeep hidden>Clear kept pages</button>
@@ -135,6 +137,7 @@
 <li>Question numbers such as 3(b)(ii) are read from the layout of Cambridge papers. Papers with a different layout may only show page numbers.</li>
 <li>The mark scheme page is found from the question numbers in the mark scheme's Question column. Check it in the viewer before you keep it. If it says Not found, press View next to the mark scheme in step 4 and keep the right page yourself.</li>
 <li>Your original files are not changed. Create Past Paper copies the kept pages into new files.</li>
+<li><strong>Close up the gaps left by whiteout</strong> only closes space that you whited out across the whole width of the page. A box over part of a line, a picture or a table cell is painted white but leaves its space. Answer lines keep their full height. The page number at the top of each page is left off the closed-up pages, because the numbers would no longer be right. Always check the new file before you print it.</li>
 <li>A scanned paper is a picture of the page with no text in it, so the tool cannot read it.</li>
 <li>The year comes from the file name (for example s23 means May/June 2023) or from the front page of the paper.</li>
 </ul>
