@@ -478,7 +478,7 @@
     filesStatus: $("[data-files-status]"),
     keepSummary: $("[data-keep-summary]"), create: $("[data-create]"), createStatus: $("[data-create-status]"), dlBox: $("[data-downloads]"),
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
-    nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"),
+    nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"), renumber: $("[data-renumber]"),
     progWrap: $("[data-progress]"), progBar: $("[data-progress] [data-bar]"), progTrack: $("[data-progress] .pdf-bar"),
     progText: $("[data-progress-text]"),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
@@ -1084,6 +1084,81 @@
     }
     return pdfLibPromise;
   }
+  // Renumbering. The question numbers printed in the left margin are found with their positions (PDF user space) and
+  // covered by a white box with the new number. A number's new value comes from a map built in the order the questions
+  // appear in the new file (oldest paper first), so 1, 2, 3... run on. The mark scheme uses the map of the paper it goes with.
+  var NUM_QP = /^([1-9]\d?)(?=\s|$)/, NUM_MS = /^([1-9]\d?)(?=\(|\s|$)/;
+  function stemSpots(content, view, vw, ms) {
+    var re = ms ? NUM_MS : NUM_QP, out = [];
+    content.items.forEach(function (it) {
+      var str = (it.str || "").replace(/^\s+/, "");
+      if (!str || Math.abs(it.transform[1]) > 0.01 || Math.abs(it.transform[2]) > 0.01) { return; }
+      if ((it.transform[4] - view[0]) / vw >= 0.3) { return; }   // the left margin only
+      var m = re.exec(str);
+      if (!m) { return; }
+      var size = Math.abs(it.transform[3]) || 10, digits = m[1].length;
+      out.push({ num: m[1], x: it.transform[4], y: it.transform[5], size: size,
+        nw: Math.max((it.width || 0) * digits / str.length, size * 0.6 * digits) });
+    });
+    return out;
+  }
+  // Reads the number positions of the kept pages of one file into item.spots (page number -> spots)
+  function loadSpots(item, ms) {
+    return item.file.arrayBuffer().then(function (buf) {
+      return loadPdfJs().then(function (pdfjs) { return pdfjs.getDocument({ data: new Uint8Array(buf) }).promise; });
+    }).then(function (doc) {
+      item.spots = Object.create(null);
+      var step = Promise.resolve();
+      keptList(item).forEach(function (n) {
+        step = step.then(function () {
+          return doc.getPage(n).then(function (page) {
+            var view = page.view, vw = view[2] - view[0];
+            // A mark scheme's numbers are only read from its question table pages (not the marking principles)
+            if (ms && item.index && !item.index.body[n]) { item.spots[n] = []; page.cleanup(); return; }
+            return page.getTextContent().then(function (content) {
+              item.spots[n] = stemSpots(content, view, vw, ms);
+              page.cleanup();
+            });
+          });
+        });
+      });
+      return step.then(function () { doc.loadingTask.destroy(); }, function (err) { doc.loadingTask.destroy(); throw err; });
+    });
+  }
+  // Builds item.renumber (old number -> new number) for each paper, numbering on across the papers in order
+  function buildRenumber(qpItems) {
+    var next = 1;
+    qpItems.forEach(function (item) {
+      item.renumber = Object.create(null);
+      keptList(item).forEach(function (n) {
+        (item.spots[n] || []).slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }).forEach(function (s) {
+          if (!item.renumber[s.num]) { item.renumber[s.num] = String(next++); }
+        });
+      });
+    });
+  }
+  // The function that gives the new number for a file's items: a paper uses its own map, a mark scheme the map of its paper
+  function rmapFor(item) {
+    if (!item.spots) { return null; }
+    if (item.renumber) { return function (num) { return item.renumber[num] || null; }; }
+    var paper = papers.filter(function (p) { return p.id === item.pairId; })[0];
+    if (paper && paper.renumber) { return function (num) { return paper.renumber[num] || null; }; }
+    return null;
+  }
+  // Covers one printed number with a white box and draws the new number in its place (page coordinates)
+  function coverNumber(lib, pg, font, sp, nu, dx, dy) {
+    var x = sp.x + dx, y = sp.y + dy;
+    pg.drawRectangle({ x: x - 1, y: y - 2, width: sp.nw + 2, height: sp.size + 3, color: lib.rgb(1, 1, 1) });
+    pg.drawText(nu, { x: x, y: y, size: sp.size, font: font });
+  }
+  function overlayWhole(lib, pg, font, spots, rmap) {
+    if (!rmap || !spots || ((pg.getRotation().angle % 360) + 360) % 360 !== 0) { return; }
+    spots.forEach(function (sp) { var nu = rmap(sp.num); if (nu && nu !== sp.num) { coverNumber(lib, pg, font, sp, nu, 0, 0); } });
+  }
+  function changedList(item) {
+    return Object.keys(item.renumber || {}).filter(function (k) { return item.renumber[k] !== k; })
+      .map(function (k) { return k + " → " + item.renumber[k]; });
+  }
   // Close up the gaps left by whiteout. Each kept page from the first whited-out one onwards is drawn by PDF.js (with its white
   // boxes painted on) and each row of pixels is checked for ink. Blank space that a white box covers is cut out, the page number
   // at the top is left off, and the rest is cut into pieces that start at each question or part number (1, (a), (ii)). The pieces
@@ -1237,9 +1312,8 @@
     if (plan.length && !plan[plan.length - 1].items.length) { plan.pop(); }
     return { pages: plan, W: W, H: Hp };
   }
-  function drawPlan(lib, out, src, plan) {
-    var font = null;
-    var step = out.embedFont(lib.StandardFonts.Helvetica).then(function (f) { font = f; });
+  function drawPlan(lib, out, src, plan, ctx) {
+    var font = ctx.font, step = Promise.resolve();
     plan.pages.forEach(function (P) {
       step = step.then(function () {
         var page = out.addPage([plan.W, plan.H]);
@@ -1249,6 +1323,13 @@
           return out.embedPage(src.getPage(s.n - 1), { left: l, right: rt, top: v[3] - p.r0 * k, bottom: v[3] - p.r1 * k }).then(function (emb) {
             var x = (plan.W - s.vw) / 2, y = plan.H - it.y - (p.r1 - p.r0) * k;
             page.drawPage(emb, { x: x + s.vw * PACK.colL, y: y });
+            if (ctx.rmap && s.spots) {   // the question numbers inside this piece, with their new numbers
+              var xShift = x + s.vw * PACK.colL - l, yBottom = v[3] - p.r1 * k, yShift = y - yBottom;
+              s.spots.forEach(function (sp) {
+                var nu = ctx.rmap(sp.num);
+                if (nu && nu !== sp.num && sp.y >= yBottom - 2 && sp.y <= v[3] - p.r0 * k) { coverNumber(lib, page, font, sp, nu, xShift, yShift); }
+              });
+            }
             s.rects.forEach(function (r) {   // the white boxes inside this piece
               var a = Math.max(r.y * s.H, p.r0), b = Math.min((r.y + r.h) * s.H, p.r1);
               if (b > a) { page.drawRectangle({ x: x + r.x * s.vw, y: plan.H - it.y - (b - p.r0) * k, width: r.w * s.vw, height: (b - a) * k, color: lib.rgb(1, 1, 1) }); }
@@ -1272,14 +1353,18 @@
   }
   // One file: kept pages before the first whited-out page are copied as they are; from there on the pages flow. A turned page,
   // or one that cannot be drawn, is copied whole and the flow starts again after it.
-  function packItem(lib, out, src, item) {
+  function packItem(lib, out, src, item, ctx) {
     var nums = keptList(item), wo = item.whiteouts || {};
     var firstWo = -1;
     nums.some(function (n, i) { if (wo[n] && wo[n].length) { firstWo = i; return true; } return false; });
     var copyWhole = function (list) {
       if (!list.length) { return Promise.resolve(); }
       return out.copyPages(src, list.map(function (n) { return n - 1; })).then(function (pages) {
-        pages.forEach(function (pg, k) { whiteOut(lib, pg, wo[list[k]]); out.addPage(pg); });
+        pages.forEach(function (pg, k) {
+          whiteOut(lib, pg, wo[list[k]]);
+          overlayWhole(lib, pg, ctx.font, item.spots && item.spots[list[k]], ctx.rmap);
+          out.addPage(pg);
+        });
       });
     };
     if (firstWo < 0) { return copyWhole(nums); }
@@ -1290,12 +1375,12 @@
       var flush = function () {
         var scans = flow; flow = [];
         if (!scans.length) { return Promise.resolve(); }
-        return drawPlan(lib, out, src, planPages(scans));
+        return drawPlan(lib, out, src, planPages(scans), ctx);
       };
       nums.slice(firstWo).forEach(function (n) {
         step = step.then(function () { return scanPage(doc, n, wo[n]).catch(function () { return { n: n, rotated: true }; }); })
           .then(function (s) {
-            if (!s.rotated) { flow.push(s); return null; }
+            if (!s.rotated) { s.spots = item.spots && item.spots[n]; flow.push(s); return null; }
             return flush().then(function () { return copyWhole([n]); });
           });
       });
@@ -1306,19 +1391,26 @@
   function joinKept(lib, items, pack) {
     if (!items.length) { return Promise.resolve(null); }
     return lib.PDFDocument.create().then(function (out) {
-      var step = Promise.resolve();
-      items.forEach(function (item) {
-        step = step.then(function () { return item.file.arrayBuffer(); })
-          .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
-          .then(function (src) {
-            if (pack) { return packItem(lib, out, src, item); }
-            return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })).then(function (pages) {
-              var nums = keptList(item);
-              pages.forEach(function (pg, k) { whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]); out.addPage(pg); });
+      return out.embedFont(lib.StandardFonts.Helvetica).then(function (font) {
+        var step = Promise.resolve();
+        items.forEach(function (item) {
+          var ctx = { font: font, rmap: rmapFor(item) };
+          step = step.then(function () { return item.file.arrayBuffer(); })
+            .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
+            .then(function (src) {
+              if (pack) { return packItem(lib, out, src, item, ctx); }
+              return out.copyPages(src, keptList(item).map(function (n) { return n - 1; })).then(function (pages) {
+                var nums = keptList(item);
+                pages.forEach(function (pg, k) {
+                  whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]);
+                  overlayWhole(lib, pg, font, item.spots && item.spots[nums[k]], ctx.rmap);
+                  out.addPage(pg);
+                });
+              });
             });
-          });
+        });
+        return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
       });
-      return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
     });
   }
   // The file name the teacher typed, without any .pdf ending and without characters that cannot be in a file name.
@@ -1367,6 +1459,11 @@
     });
   }
   function hideProgress() { el.progWrap.hidden = true; }
+  function spotsAll(items, ms) {
+    var step = Promise.resolve();
+    items.forEach(function (it) { step = step.then(function () { return loadSpots(it, ms); }); });
+    return step;
+  }
   function createPdfs() {
     var hasKept = function (item) { return item.state === "ready" && keptList(item).length; };
     var qpItems = papers.slice().sort(byYear).filter(hasKept);
@@ -1377,15 +1474,35 @@
     el.dlBox.hidden = true;
     el.createStatus.textContent = "Creating the PDF files…";
     var started = Date.now();
+    var renumberOn = el.renumber.checked, skippedMs = [];
     showProgress("Loading the PDF tools…");
     loadPdfLib().then(function (lib) {
       var pack = el.pack.checked;
-      setProgress(0.25, "Joining the past paper pages…");
-      return joinKept(lib, qpItems, pack).then(function (qp) {
-        setProgress(0.6, "Joining the mark scheme pages…");
-        return joinKept(lib, msItems, pack).then(function (ms) { return [qp, ms]; });
+      var prep = renumberOn ? spotsAll(qpItems, false).then(function () { return spotsAll(msItems, true); })
+        .then(function () {
+          buildRenumber(qpItems);
+          msItems.forEach(function (ms) {
+            var paper = papers.filter(function (p) { return p.id === ms.pairId; })[0];
+            keptList(ms).forEach(function (n) {
+              (ms.spots[n] || []).forEach(function (s) {
+                if ((!paper || !paper.renumber || !paper.renumber[s.num]) && skippedMs.indexOf(s.num) < 0) { skippedMs.push(s.num); }
+              });
+            });
+          });
+        }) : Promise.resolve();
+      return prep.then(function () {
+        setProgress(0.25, "Joining the past paper pages…");
+        return joinKept(lib, qpItems, pack).then(function (qp) {
+          setProgress(0.6, "Joining the mark scheme pages…");
+          return joinKept(lib, msItems, pack).then(function (ms) { return [qp, ms]; });
+        });
       });
     }).then(function (r) {
+      var changes = renumberOn ? qpItems.map(changedList).filter(function (c) { return c.length; })
+        .map(function (c) { return c.join(", "); }).join("; ") : "";
+      if (renumberOn && skippedMs.length) {
+        changes += (changes ? ". " : "") + "Not renumbered in the mark scheme (no matching question on the kept pages): " + skippedMs.join(", ");
+      }
       setProgress(0.9, "Writing the files…");
       setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
       setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
@@ -1393,7 +1510,8 @@
         el.dlBox.hidden = false;
         el.createStatus.textContent = "Done. " +
           (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
-          (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + "." : "No mark scheme pages were kept.");
+          (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + ". " : "No mark scheme pages were kept. ") +
+          (changes ? "Questions renumbered: " + changes + "." : "");
       });
     }).catch(function () {
       hideProgress();
@@ -1462,6 +1580,7 @@ el.vWhiteClear.addEventListener("click", clearBoxes);
 el.vStage.addEventListener("pointerdown", startBox);
   el.create.addEventListener("click", createPdfs);
   el.pack.addEventListener("change", keepChanged);
+  el.renumber.addEventListener("change", keepChanged);
   el.unkeepAll.addEventListener("click", function () {
     papers.concat(schemes).forEach(function (item) { item.keep = Object.create(null); });
     keepChanged();
