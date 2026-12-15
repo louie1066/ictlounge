@@ -1,0 +1,86 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="gm" data-groupmaker hidden>
+
+<div class="np-row">
+<div class="np-field"><label for="gm-saved">Saved classes</label>
+<select id="gm-saved" class="pdf-text" data-class-select><option value="">No saved classes yet</option></select></div>
+<div class="nt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-load>Open class</button>
+<button type="button" class="quiz-button pdf-secondary" data-delete>Delete class</button>
+</div>
+</div>
+
+<div class="np-field"><label for="gm-class-name">Class name</label>
+<input type="text" id="gm-class-name" class="pdf-text" data-class-name maxlength="60" placeholder="For example, Form 2A" autocomplete="off"></div>
+
+<div class="np-field"><label for="gm-names">Student names, one on each line</label>
+<textarea id="gm-names" class="pdf-text nt-textarea" data-names rows="8" maxlength="12000" spellcheck="false"></textarea>
+<p class="np-count" data-count aria-live="polite"></p></div>
+
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-save>Save class</button>
+<button type="button" class="quiz-button pdf-secondary" data-upload>Upload a CSV or Excel file</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear>Clear the names</button>
+<input type="file" data-file accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Upload a CSV or Excel file of names">
+</div>
+
+<div class="gm-file-box" data-file-box hidden>
+<div class="np-field" data-sheet-wrap hidden><label for="gm-sheet">Which sheet?</label>
+<select id="gm-sheet" class="pdf-text" data-sheet></select></div>
+<div class="np-field"><label for="gm-column">Which column holds the names?</label>
+<select id="gm-column" class="pdf-text" data-column></select></div>
+<label class="gm-check"><input type="checkbox" data-header> The first row is a heading</label>
+</div>
+
+<div class="gm-controls">
+<div class="np-field"><label for="gm-groups">How many groups?</label>
+<div class="gm-stepper">
+<button type="button" class="quiz-button pdf-secondary gm-step" data-less aria-label="One group fewer">&minus;</button>
+<input type="number" id="gm-groups" class="pdf-text gm-groups" data-groups value="4" min="2" max="50" step="1" inputmode="numeric">
+<button type="button" class="quiz-button pdf-secondary gm-step" data-more aria-label="One group more">+</button>
+</div></div>
+<label class="gm-check"><input type="checkbox" data-drum checked> Play the drum roll</label>
+<button type="button" class="quiz-button gm-make" data-make>Make the groups</button>
+</div>
+
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+
+<div class="gm-box" data-box>
+<div class="gm-stage" data-stage>
+<p class="gm-status" data-status role="status" aria-live="polite">Press Make the groups when you are ready.</p>
+<div class="gm-bar" aria-hidden="true"><span data-bar></span></div>
+<div class="gm-cards" data-cards></div>
+<div class="gm-confetti" data-confetti aria-hidden="true"></div>
+</div>
+<div class="nt-buttons gm-box-buttons">
+<button type="button" class="quiz-button" data-make-again>Make the groups</button>
+<button type="button" class="quiz-button pdf-secondary" data-copy hidden>Copy the groups</button>
+<button type="button" class="quiz-button pdf-secondary" data-full>Full screen</button>
+</div>
+</div>
+
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Type one student name on each line, or press <strong>Upload a CSV or Excel file</strong> to fill the box from a class list.</li>
+<li>To use the same class again, type a class name and press <strong>Save class</strong>. Next time, choose it from <strong>Saved classes</strong> and press <strong>Open class</strong>.</li>
+<li>If the file has more than one column, choose the column that holds the names. Tick <strong>The first row is a heading</strong> if the top row says things like "Name".</li>
+<li>Choose how many groups you want with the <strong>+</strong> and <strong>&minus;</strong> buttons, or type a number.</li>
+<li>Press <strong>Make the groups</strong>. A drum roll plays for 4 seconds while the names spin. Then they settle into the group cards, one card at a time.</li>
+<li>Press <strong>Make new groups</strong> to mix the class again, or <strong>Copy the groups</strong> to paste them into a document.</li>
+<li>To show the class on a projector, press <strong>Full screen</strong>. The group cards get bigger, and the <strong>Make the groups</strong> button under them still works, so you can run the reveal in front of the class. Press <strong>Exit full screen</strong> or the Esc key to come back.</li>
+</ol>
+<aside class="callout callout-blue"><p>Example: 30 students and 6 groups gives 6 groups of 5. With 29 students and 6 groups you get 5 groups of 5 and 1 group of 4, so no group is more than one person bigger than another.</p></aside>
+
+<h2>Good to know</h2>
+<ul>
+<li>The groups are chosen first, using the browser's random number generator, and then the animation shows them. Every student is equally likely to land in any group.</li>
+<li>Names inside each group are put in A to Z order, so they are easy to read from the back of the room.</li>
+<li>A name that appears twice is kept twice, because two students can share a first name. The tool warns you so you can add a last initial.</li>
+<li>CSV, TSV and Excel .xlsx files work. An old .xls file needs to be saved again as .xlsx or .csv first. If a CSV has accents that look wrong, save it as "CSV UTF-8".</li>
+<li>Turn off <strong>Play the drum roll</strong> if you want it quiet. The sound is made in the browser, and your device must not be on silent for you to hear it.</li>
+<li>If your device is set to reduce motion, the groups appear straight away without the animation.</li>
+<li>Saved classes stay only in this browser on this device, and Name Picker uses the same list, so a class saved in one tool can be opened in the other. Clearing the browser's site data, or using a private window, removes them.</li>
+<li>Your names and files are never sent anywhere. Everything happens in your browser.</li>
+</ul>

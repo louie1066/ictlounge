@@ -396,6 +396,28 @@ def _(i):
     ])
 
 
+@tool("group-maker")                  # four group cards, each with a coloured title bar and name lines
+def _(i):
+    art(i, [
+        "................",
+        ".SSSSSS..AAAAAA.",
+        ".WGGGGW..WGGGGW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGWW..WGGGWW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGGW..WGGGGW.",
+        "................",
+        "................",
+        ".NNNNNN..PPPPPP.",
+        ".WGGGGW..WGGGGW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGWW..WGGGWW.",
+        ".WWWWWW..WWWWWW.",
+        ".WGGGGW..WGGGGW.",
+        "................",
+    ])
+
+
 @tool("python-editor")                # a code window with a ">>>" prompt, text lines and a green Run arrow
 def _(i):
     art(i, [

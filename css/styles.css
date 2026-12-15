@@ -6907,3 +6907,84 @@ body.ppf-viewing { overflow: hidden; }
   .home-stats { margin-top: 28px; padding-top: 20px; }
   .home-stat-num { font-size: 1.75rem; }
 }
+
+/* ---------- Group Maker (Tools, Teacher tools). Names, file upload, groups count, 4 second reveal and the group cards ---------- */
+.gm { display: grid; gap: 16px; }
+.gm[hidden] { display: none; }
+.gm .nt-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.gm-file-box { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.gm-file-box[hidden] { display: none; }
+.gm-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.gm-controls .np-field { width: auto; }
+.gm-stepper { display: inline-flex; align-items: center; gap: 8px; }
+.gm-step { width: 44px; height: 44px; padding: 0; font-size: 1.4rem; line-height: 1; }
+.gm-groups { width: 5rem; max-width: 5rem; min-height: 44px; text-align: center; font-size: 1.1rem; font-weight: 700; }
+.gm-check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+.gm-check input { width: 20px; height: 20px; }
+.gm-make { min-height: 48px; min-width: 190px; font-size: 1.1rem; }
+.gm-make:disabled { opacity: 0.6; cursor: wait; }
+
+.gm-box { display: grid; gap: 12px; }
+.gm-box-buttons { margin: 0; }
+.gm-stage:not(.gm-stage--ran) .gm-bar { display: none; }
+.gm-stage:not(.gm-stage--ran) .gm-status { font-weight: 400; color: var(--text-muted); }
+/* Full screen: the box fills the screen, the stage grows, and names and titles get bigger for a classroom screen. */
+.gm-box:fullscreen, .gm-box:-webkit-full-screen {
+  display: flex; flex-direction: column; justify-content: safe center; gap: 16px; box-sizing: border-box;
+  width: 100%; height: 100%; padding: 24px; background: var(--bg); overflow: auto;
+}
+.gm-box:fullscreen .gm-stage { flex: 0 0 auto; }   /* keeps its full height; the box scrolls if the cards are taller than the screen */
+.gm-box:fullscreen .gm-box-buttons { justify-content: center; }
+.gm-box:fullscreen .gm-status { font-size: clamp(1.2rem, 2.4vw, 2rem); }
+.gm-box:fullscreen .gm-cards { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.gm-box:fullscreen .gm-card-title { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
+.gm-box:fullscreen .gm-slot { font-size: clamp(1rem, 1.5vw, 1.4rem); padding-top: 5px; padding-bottom: 5px; }
+.gm-box:fullscreen .gm-spinner { top: 5px; }
+
+/* The stage holds the status line, the 4 second progress bar and the cards. */
+.gm-stage { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }
+.gm-status { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.gm-stage--busy .gm-status { animation: gm-pulse 0.6s ease-in-out infinite alternate; }
+@keyframes gm-pulse { from { opacity: 0.6; } to { opacity: 1; } }
+.gm-bar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.gm-bar span { display: block; height: 100%; width: 100%; background: var(--accent-cyan); transform-origin: left center; transform: scaleX(0); }
+
+/* Cards: each group has its own hue (--gm-h). Colours are soft: pale body with a deeper header in light mode, dark body in dark mode.
+   Every pair was checked for 4.5 to 1 contrast. The group number is always written, so colour is never the only clue. */
+.gm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr)); gap: 12px; align-items: start; }
+.gm-card {
+  --gm-h: 210;
+  overflow: hidden; border-radius: 12px; border: 1px solid hsl(var(--gm-h) 20% 36%);
+  background: hsl(var(--gm-h) 22% 21%); color: #f1f5f9;
+}
+.gm-card-title {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; padding: 8px 12px;
+  background: hsl(var(--gm-h) 30% 33%); color: #ffffff; font-size: 1rem; line-height: 1.3;
+}
+.gm-card-count { min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 0.85rem; text-align: center; }
+.lesson ul.gm-names { list-style: none; margin: 0; padding: 4px 0; }   /* names, not bullets: beats the square bullet rule for lesson lists */
+.gm-slot { position: relative; margin: 0; padding: 6px 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.gm-slot + .gm-slot { border-top: 1px solid hsl(var(--gm-h) 18% 30%); }
+:root[data-theme="light"] .gm-card { border-color: hsl(var(--gm-h) 25% 72%); background: hsl(var(--gm-h) 45% 93%); color: #1b2a3a; }
+:root[data-theme="light"] .gm-card-title { background: hsl(var(--gm-h) 34% 36%); }
+:root[data-theme="light"] .gm-slot + .gm-slot { border-top-color: hsl(var(--gm-h) 30% 82%); }
+
+/* While names spin, the finished name is in the slot but hidden (it keeps the card's size). The spinning name sits on top. */
+.gm-slot--spin .gm-final { visibility: hidden; }
+.gm-spinner { position: absolute; left: 12px; right: 12px; top: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0.8; filter: blur(0.5px); }
+.gm-slot--lock { animation: gm-lock 0.35s ease-out; }
+@keyframes gm-lock { 0% { transform: scale(1.06); background: hsl(var(--gm-h) 35% 40% / 0.5); } 100% { transform: none; background: transparent; } }
+.gm-cards--done .gm-card { animation: gm-card-pop 0.5s ease-out both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes gm-card-pop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: none; } }
+
+/* Confetti: soft paper bits that fall from the top of the stage. */
+.gm-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gm-bit { position: absolute; top: -14px; width: 8px; height: 13px; border-radius: 2px; opacity: 0; animation: gm-fall 1.8s ease-in forwards; }
+@keyframes gm-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), 360px) rotate(var(--rot)); opacity: 0; } }
+
+@media (min-width: 768px) {
+  .gm-cards { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-stage--busy .gm-status, .gm-slot--lock, .gm-cards--done .gm-card, .gm-bit { animation: none; }
+}
