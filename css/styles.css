@@ -5057,7 +5057,32 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .ce-pagebtn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ce-fullbtn { display: none; }   /* full screen is for desktop screens: phones and tablets already use the whole width */
 @media (min-width: 1024px) and (hover: hover) { .ce-fullbtn { display: inline-block; } }
-@media (max-width: 479.98px) { .ce-samplelabel { flex: 1 0 100%; margin-bottom: -6px; } .ce-select { flex: 1 1 100%; } .ce-run { flex: 1 1 100%; } }
+.ce-group { display: contents; }   /* on a computer the groups are invisible: one row, Run first */
+/* Phones and tablets (under 1024px): one column in the order you work in. Start (sample or Open ZIP), pages, code, Run directly
+   under the code, the message, the preview, pictures, and last the file buttons (Download ZIP, Clear).
+   "display: contents" lets each part be placed on its own, so the HTML stays the same for desktop. */
+@media (max-width: 1023.98px) {
+  .ce { display: flex; flex-direction: column; }
+  .ce[hidden] { display: none; }
+  .ce > *, .ce-codecol > *, .ce-previewcol > * { flex-shrink: 0; }
+  .ce .ce-toolbar, .ce .ce-workspace, .ce .ce-codecol, .ce .ce-previewcol { display: contents; }   /* ".ce" first, so the grid rule further down does not win */
+  .ce-start { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; }
+  .ce-start .ce-samplelabel { flex: 1 0 100%; }
+  .ce-start .ce-select { flex: 1 1 12rem; min-width: 0; }
+  .ce-pages { order: 2; }
+  .ce-tabs { order: 3; }
+  .ce-panel { order: 4; }
+  .ce-keynote { order: 5; }
+  .ce-runrow { order: 6; display: flex; margin: 12px 0 0; }
+  .ce-runrow .ce-run { flex: 1 1 auto; }
+  .ce-status { order: 7; }
+  .ce-previewcol > .ce-label { order: 8; }
+  .ce-preview { order: 9; }
+  .ce-error { order: 10; }
+  .ce-images { order: 11; }
+  .ce-filebar { order: 12; display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+}
+@media (max-width: 767.98px) { .ce-keynote { display: none; } }   /* the Tab key hint is for a keyboard */
 /* Full screen (desktop only): the editor covers the window. The boxes are the same elements, so the code is untouched. */
 @media (min-width: 1024px) {
   html.ce-full-open, html.ce-full-open body { overflow: hidden; }
