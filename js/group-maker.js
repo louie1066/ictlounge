@@ -9,10 +9,12 @@
    5. Cards and the 4 second reveal: names spin in every slot, then settle one by one, card by card
    6. Sound: a drum roll that speeds up and gets louder for 4 seconds, then a cymbal crash
    7. Copy the groups as text
-   8. Start-up */
+   8. Saved classes (the same list Name Picker uses; kept in this browser only)
+   9. Start-up */
 (function () {
   "use strict";
 
+  var STORE_KEY = "computelounge-name-picker-classes";   // shared with Name Picker, so a class saved in one opens in the other
   var MAX_NAMES = 200;
   var MAX_GROUPS = 50;
   var MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -27,6 +29,11 @@
   if (!root) { return; }
 
   var el = {
+    select: root.querySelector("[data-class-select]"),
+    className: root.querySelector("[data-class-name]"),
+    load: root.querySelector("[data-load]"),
+    save: root.querySelector("[data-save]"),
+    remove: root.querySelector("[data-delete]"),
     names: root.querySelector("[data-names]"),
     count: root.querySelector("[data-count]"),
     upload: root.querySelector("[data-upload]"),
@@ -808,7 +815,85 @@
     done(ok);
   }
 
-  /* ---------- 8. Start-up ---------- */
+  /* ---------- 8. Saved classes ---------- */
+
+  function readClasses() {
+    try {
+      var data = JSON.parse(window.localStorage.getItem(STORE_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeClasses(list) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fillSelect(selectedName) {
+    var list = readClasses().slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    el.select.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = "";
+    first.textContent = list.length ? "Choose a saved class" : "No saved classes yet";
+    el.select.appendChild(first);
+    list.forEach(function (item) {
+      var option = document.createElement("option");
+      option.value = item.name;
+      option.textContent = item.name + " (" + item.names.length + ")";
+      if (item.name === selectedName) { option.selected = true; }
+      el.select.appendChild(option);
+    });
+  }
+
+  function saveClass() {
+    var name = el.className.value.trim();
+    if (!name) { say("Type a class name first, such as Form 2A."); return; }
+    var names = parseNames(el.names.value).names;
+    if (!names.length) { say("Type at least one name first."); return; }
+    var list = readClasses();
+    var found = false;
+    list.forEach(function (item) {
+      if (item.name.toLowerCase() === name.toLowerCase()) { item.name = name; item.names = names; found = true; }
+    });
+    if (!found) { list.push({ name: name, names: names }); }
+    if (!writeClasses(list)) {
+      say("This browser would not save the class. Check that it allows site data to be stored.");
+      return;
+    }
+    fillSelect(name);
+    say((found ? "Updated " : "Saved ") + name + " with " + plural(names.length, "name", "names") + ".");
+  }
+
+  function openClass() {
+    var name = el.select.value;
+    if (!name) { say("Choose a saved class first."); return; }
+    var item = readClasses().filter(function (c) { return c.name === name; })[0];
+    if (!item) { say("That class is no longer saved."); fillSelect(""); return; }
+    el.className.value = item.name;
+    el.names.value = item.names.join("\n");
+    el.fileBox.hidden = true;
+    file = null;
+    showCount();
+    say("Opened " + item.name + ".");
+  }
+
+  function deleteClass() {
+    var name = el.select.value;
+    if (!name) { say("Choose a saved class to delete."); return; }
+    var list = readClasses().filter(function (c) { return c.name !== name; });
+    if (!writeClasses(list)) { say("This browser would not change the saved classes."); return; }
+    fillSelect("");
+    if (el.className.value.trim().toLowerCase() === name.toLowerCase()) { el.className.value = ""; }
+    say("Deleted " + name + ".");
+  }
+
+  /* ---------- 9. Start-up ---------- */
 
   el.names.addEventListener("input", showCount);
   el.groups.addEventListener("input", showCount);
@@ -824,6 +909,9 @@
   el.more.addEventListener("click", function () { stepGroups(1); });
   el.make.addEventListener("click", makeGroups);
   el.copy.addEventListener("click", copyGroups);
+  el.save.addEventListener("click", saveClass);
+  el.load.addEventListener("click", openClass);
+  el.remove.addEventListener("click", deleteClass);
   el.upload.addEventListener("click", function () { el.file.click(); });
   el.file.addEventListener("change", function () {
     var f = el.file.files && el.file.files[0];
@@ -853,5 +941,6 @@
   });
 
   root.hidden = false;
+  fillSelect("");
   showCount();
 })();

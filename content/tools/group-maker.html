@@ -1,11 +1,24 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="gm" data-groupmaker hidden>
 
+<div class="np-row">
+<div class="np-field"><label for="gm-saved">Saved classes</label>
+<select id="gm-saved" class="pdf-text" data-class-select><option value="">No saved classes yet</option></select></div>
+<div class="nt-buttons">
+<button type="button" class="quiz-button pdf-secondary" data-load>Open class</button>
+<button type="button" class="quiz-button pdf-secondary" data-delete>Delete class</button>
+</div>
+</div>
+
+<div class="np-field"><label for="gm-class-name">Class name</label>
+<input type="text" id="gm-class-name" class="pdf-text" data-class-name maxlength="60" placeholder="For example, Form 2A" autocomplete="off"></div>
+
 <div class="np-field"><label for="gm-names">Student names, one on each line</label>
 <textarea id="gm-names" class="pdf-text nt-textarea" data-names rows="8" maxlength="12000" spellcheck="false"></textarea>
 <p class="np-count" data-count aria-live="polite"></p></div>
 
 <div class="nt-buttons">
+<button type="button" class="quiz-button" data-save>Save class</button>
 <button type="button" class="quiz-button pdf-secondary" data-upload>Upload a CSV or Excel file</button>
 <button type="button" class="quiz-button pdf-secondary" data-clear>Clear the names</button>
 <input type="file" data-file accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Upload a CSV or Excel file of names">
@@ -48,6 +61,7 @@
 <h2>How to use it</h2>
 <ol>
 <li>Type one student name on each line, or press <strong>Upload a CSV or Excel file</strong> to fill the box from a class list.</li>
+<li>To use the same class again, type a class name and press <strong>Save class</strong>. Next time, choose it from <strong>Saved classes</strong> and press <strong>Open class</strong>.</li>
 <li>If the file has more than one column, choose the column that holds the names. Tick <strong>The first row is a heading</strong> if the top row says things like "Name".</li>
 <li>Choose how many groups you want with the <strong>+</strong> and <strong>&minus;</strong> buttons, or type a number.</li>
 <li>Press <strong>Make the groups</strong>. A drum roll plays for 4 seconds while the names spin. Then they settle into the group cards, one card at a time.</li>
@@ -63,5 +77,6 @@
 <li>CSV, TSV and Excel .xlsx files work. An old .xls file needs to be saved again as .xlsx or .csv first. If a CSV has accents that look wrong, save it as "CSV UTF-8".</li>
 <li>Turn off <strong>Play the drum roll</strong> if you want it quiet. The sound is made in the browser, and your device must not be on silent for you to hear it.</li>
 <li>If your device is set to reduce motion, the groups appear straight away without the animation.</li>
+<li>Saved classes stay only in this browser on this device, and Name Picker uses the same list, so a class saved in one tool can be opened in the other. Clearing the browser's site data, or using a private window, removes them.</li>
 <li>Your names and files are never sent anywhere. Everything happens in your browser.</li>
 </ul>
