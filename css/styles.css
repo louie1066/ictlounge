@@ -2792,6 +2792,12 @@ html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-colo
   background: #ffffff;
 }
 
+/* 6.1 photos: cropped to their own shape (no 4:3 box), so only a small gap is left above and below. Only the figures marked lesson-figure--cropped. */
+.figure-group > .lesson-figure.lesson-figure--cropped:not(.is-wide) img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 /* v189: a small picture (class is-small, for simple cartoon pictures such as the section title pictures) that is
    alone in its group keeps a single column width instead of filling the whole row. */
 .figure-group > .lesson-figure.is-small:only-child { grid-column: auto; }
