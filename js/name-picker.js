@@ -357,11 +357,20 @@
 
   /* ---------- Sound ---------- */
 
+  var masterOut = null;
   function getAudio() {
     if (!audioCtx) {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) { return null; }
       audioCtx = new Ctx();
+      // One louder output for every sound: a boost, then a limiter so the loud sounds do not crackle
+      masterOut = audioCtx.createGain();
+      masterOut.gain.value = 2.5;
+      var limiter = audioCtx.createDynamicsCompressor();
+      limiter.threshold.value = -8; limiter.knee.value = 6; limiter.ratio.value = 12;
+      limiter.attack.value = 0.002; limiter.release.value = 0.1;
+      masterOut.connect(limiter);
+      limiter.connect(audioCtx.destination);
     }
     if (audioCtx.state === "suspended") { audioCtx.resume(); }
     return audioCtx;
@@ -424,7 +433,7 @@
     gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(masterOut || ctx.destination);
     osc.start(t);
     osc.stop(t + dur);   // stop only after start
   }
@@ -544,6 +553,7 @@
     var u = new SpeechSynthesisUtterance(name);
     u.lang = document.documentElement.lang || "en";
     u.rate = 0.9;
+    u.volume = 1;   // the most the browser allows
     window.speechSynthesis.speak(u);
   }
 
