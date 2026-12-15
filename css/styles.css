@@ -2792,9 +2792,15 @@ html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-colo
   background: #ffffff;
 }
 
-/* 6.1 photos: cropped to their own shape (no 4:3 box), so only a small gap is left above and below. Only the figures marked lesson-figure--cropped. */
+/* Cropped photos (lesson-figure--cropped): pictures in the same row share one height. The shorter picture gets a
+   small white band above and below (object-fit: contain), so captions line up. Padding gives the 5px space. */
+.figure-group > .lesson-figure.lesson-figure--cropped:not(.is-wide) {
+  display: flex;
+  flex-direction: column;
+}
 .figure-group > .lesson-figure.lesson-figure--cropped:not(.is-wide) img {
   aspect-ratio: auto;
+  flex: 1 0 auto;
   object-fit: contain;
   padding: 5px 0;
   box-sizing: border-box;
