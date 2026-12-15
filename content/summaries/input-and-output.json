@@ -4,26 +4,29 @@
     {
       "heading": "Manual input devices",
       "points": [
-        "<strong>Keyboard and numeric keypad</strong>: type text or numbers (PINs, phone numbers); slower than automatic input",
-        "<strong>Pointing devices</strong>: a mouse, touchpad or trackball moves a pointer to select items",
-        "<strong>Remote control</strong>: controls a device from a distance using infra-red",
-        "<strong>Joystick and driving wheel</strong>: control games, simulators and machinery",
-        "<strong>Touch screen</strong>: input by touching the screen; fast and needs no training, but gets dirty",
-        "<strong>Scanner</strong>: turns paper documents and photos into digital images",
-        "<strong>Camera</strong>: captures photos and video; quality is measured in megapixels",
-        "<strong>Microphone</strong>: inputs sound for calls, narration and voice recognition; background noise can cause errors",
-        "<strong>Light pen</strong>: selects or draws directly on a screen; only works with old CRT screens"
+        "<strong>Keyboard</strong>: types text, numbers and commands<ul><li><strong>Advantages</strong>: fast and easy</li><li><strong>Disadvantages</strong>: large; slower than automatic input</li></ul>",
+        "<strong>Numeric keypad</strong>: types numbers, such as PINs<ul><li><strong>Advantages</strong>: fast for numbers; small</li><li><strong>Disadvantages</strong>: poor for text</li></ul>",
+        "<strong>Pointing devices</strong>: a mouse, touchpad or trackball moves a pointer to select items<ul><li><strong>Advantages</strong>: touchpad needs no flat surface; trackball is comfortable and accurate</li><li><strong>Disadvantages</strong>: mouse needs a flat surface; touchpad harder to control</li></ul>",
+        "<strong>Remote control</strong>: controls a device from a distance using infra-red<ul><li><strong>Advantages</strong>: helps disabled people; keeps people away from dangerous machines</li><li><strong>Disadvantages</strong>: signal can suffer interference</li></ul>",
+        "<strong>Joystick and driving wheel</strong>: control games, simulators and machinery<ul><li><strong>Advantages</strong>: simple; driving wheel is realistic</li><li><strong>Disadvantages</strong>: less accurate than a mouse; wheel is bulky and costly</li></ul>",
+        "<strong>Touch screen</strong>: input by touching the screen<ul><li><strong>Advantages</strong>: fast; needs no training</li><li><strong>Disadvantages</strong>: expensive; limited options; gets dirty</li></ul>",
+        "<strong>Scanner</strong>: turns paper documents and photos into digital images<ul><li><strong>Advantages</strong>: can edit, copy and back up</li><li><strong>Disadvantages</strong>: lower quality; uses a lot of storage</li></ul>",
+        "<strong>Camera</strong>: captures photos and video; quality is measured in megapixels<ul><li><strong>Advantages</strong>: easy to edit, copy and delete</li><li><strong>Disadvantages</strong>: needs skills to transfer and edit</li></ul>",
+        "<strong>Microphone</strong>: inputs sound for calls, narration and voice recognition<ul><li><strong>Advantages</strong>: faster than typing; helps people who cannot type</li><li><strong>Disadvantages</strong>: large files; background noise causes errors</li></ul>",
+        "<strong>Light pen</strong>: selects or draws directly on a screen<ul><li><strong>Advantages</strong>: accurate; small</li><li><strong>Disadvantages</strong>: only works with old CRT screens; tiring to use</li></ul>"
       ]
     },
     {
       "heading": "Direct data entry devices",
       "points": [
         "<strong>Direct data entry</strong>: a device enters the data automatically, so it is fast and accurate",
-        "<strong>Card readers</strong>: a magnetic stripe reader reads a swiped card; a chip and PIN reader reads an inserted card and needs a PIN, which is more secure",
-        "<strong>RFID reader</strong>: reads tags by radio waves without line of sight; used for stock, pets and passports",
-        "<strong>OMR</strong>: reads shaded marks, such as multiple choice answers; very fast",
-        "<strong>OCR</strong>: turns printed text into editable text, such as passports and number plates",
-        "<strong>Barcode reader and QR scanner</strong>: a barcode holds a product ID for looking up the price; a QR code holds much more data, such as a web link"
+        "<strong>Magnetic stripe reader</strong>: reads a swiped card<ul><li><strong>Advantages</strong>: fast; robust</li><li><strong>Disadvantages</strong>: holds little data; can be damaged or cloned</li></ul>",
+        "<strong>Chip and PIN reader</strong>: reads an inserted card and needs a PIN<ul><li><strong>Advantages</strong>: more secure; chip holds more data</li><li><strong>Disadvantages</strong>: PIN can be forgotten or seen</li></ul>",
+        "<strong>RFID reader</strong>: reads tags by radio waves; used for stock, pets and passports<ul><li><strong>Advantages</strong>: no line of sight needed; reads through clothing; longer range</li></ul>",
+        "<strong>OMR</strong>: reads shaded marks, such as multiple choice answers<ul><li><strong>Advantages</strong>: very fast (thousands of sheets an hour); accurate</li></ul>",
+        "<strong>OCR</strong>: turns printed text into editable text, such as passports and number plates<ul><li><strong>Advantages</strong>: no typing needed</li></ul>",
+        "<strong>Barcode reader</strong>: reads a product ID to look up the price<ul><li><strong>Advantages</strong>: fast; price easy to change in the database</li></ul>",
+        "<strong>QR scanner</strong>: a camera reads a 2D code that can hold a web link or ticket<ul><li><strong>Advantages</strong>: holds far more data than a barcode</li></ul>"
       ]
     },
     {
@@ -39,10 +42,10 @@
         "<strong>Monitor</strong>: shows text and images; most are thin, flat TFT screens",
         "<strong>Touch screen (output)</strong>: displays output and accepts touch input on the same screen, such as phones and kiosks",
         "<strong>Multimedia projector</strong>: shows output on a large screen for a group",
-        "<strong>Laser printer</strong>: fast, quiet, high quality and cheap per page; good for large jobs",
-        "<strong>Inkjet printer</strong>: slower, but good for small jobs and photo-quality colour",
-        "<strong>Dot matrix printer</strong>: noisy and poor quality, but robust and prints carbon copies",
-        "<strong>Plotter</strong>: draws large, very accurate drawings such as plans and maps",
+        "<strong>Laser printer</strong>: uses toner<ul><li><strong>Advantages</strong>: fast; quiet; high quality; cheap per page</li></ul>",
+        "<strong>Inkjet printer</strong>: sprays ink from cartridges<ul><li><strong>Advantages</strong>: good for small jobs and photo-quality colour</li><li><strong>Disadvantages</strong>: slower</li></ul>",
+        "<strong>Dot matrix printer</strong>: an impact printer<ul><li><strong>Advantages</strong>: robust; prints carbon copies</li><li><strong>Disadvantages</strong>: slow; noisy; poor quality</li></ul>",
+        "<strong>Plotter</strong>: draws large drawings such as plans and maps<ul><li><strong>Advantages</strong>: large and very accurate</li></ul>",
         "<strong>3D printer</strong>: builds solid objects layer by layer from a CAD design, such as prosthetics and prototypes",
         "<strong>Speaker</strong>: turns signals from the sound card into sound",
         "<strong>Actuator</strong>: makes a physical movement in a control system, such as a motor opening a valve"

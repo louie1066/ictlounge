@@ -4,10 +4,10 @@
     {
       "heading": "Physical safety",
       "points": [
-        "<strong>Electrocution</strong>: from spilt drinks or touching damaged live cables; keep drinks away, check cables and report faulty equipment",
-        "<strong>Fire</strong>: from overloaded sockets or overheating equipment; use enough sockets, keep air vents clear and have a CO2 fire extinguisher",
-        "<strong>Tripping</strong>: over trailing cables; use cable covers, tuck wires away or use Wi-Fi",
-        "<strong>Heavy equipment falling</strong>: place equipment securely on sturdy desks, away from the edges"
+        "<strong>Electrocution</strong>:<ul><li><strong>Causes</strong>: spilt drinks; touching damaged live cables</li><li><strong>Prevention</strong>: no drinks near equipment; check cables; report faults</li></ul>",
+        "<strong>Fire</strong>:<ul><li><strong>Causes</strong>: overloaded sockets; overheating equipment</li><li><strong>Prevention</strong>: enough sockets; clear air vents; CO2 fire extinguisher</li></ul>",
+        "<strong>Tripping</strong>:<ul><li><strong>Causes</strong>: trailing cables</li><li><strong>Prevention</strong>: cable covers; tuck wires away; use Wi-Fi</li></ul>",
+        "<strong>Heavy equipment falling</strong>:<ul><li><strong>Prevention</strong>: sturdy desks; place equipment away from the edges</li></ul>"
       ]
     },
     {
@@ -32,19 +32,19 @@
     {
       "heading": "Threats to data",
       "points": [
-        "<strong>Hacking</strong>: accessing data without permission; prevent with strong passwords, a firewall, antivirus and encryption",
-        "<strong>Phishing</strong>: fake emails that ask for personal details; banks never ask for passwords by email, so do not reply or click links",
-        "<strong>Pharming</strong>: code that sends users to a fake website; check the URL and look for https and the padlock",
-        "<strong>Smishing and vishing</strong>: phishing by text message (smishing) or phone call (vishing); do not reply, click links or give details",
-        "<strong>Viruses and malware</strong>: programs that damage, delete or steal data; use up-to-date antivirus and only download from trusted sources, scanning files first",
-        "<strong>Card fraud</strong>: using stolen card details; caused by shoulder surfing (watching a PIN being typed), card cloning (copying a card with a skimmer) and key logging (recording key presses); cover the keypad and check card readers"
+        "<strong>Hacking</strong>: accessing data without permission<ul><li><strong>Prevention</strong>: strong passwords; firewall; antivirus; encryption</li></ul>",
+        "<strong>Phishing</strong>: fake emails asking for personal details<ul><li><strong>Prevention</strong>: never give details by email; report and delete</li></ul>",
+        "<strong>Pharming</strong>: code that sends users to a fake website<ul><li><strong>Prevention</strong>: check the URL; look for https and the padlock</li></ul>",
+        "<strong>Smishing and vishing</strong>: phishing by text message (smishing) or phone call (vishing)<ul><li><strong>Prevention</strong>: do not reply, click links or give details</li></ul>",
+        "<strong>Viruses and malware</strong>: programs that damage, delete or steal data<ul><li><strong>Prevention</strong>: up-to-date antivirus; trusted downloads only; scan files</li></ul>",
+        "<strong>Card fraud</strong>: using stolen card details<ul><li><strong>Methods</strong>: shoulder surfing; card cloning with a skimmer; key logging</li><li><strong>Prevention</strong>: cover the keypad; check card readers; check statements</li></ul>"
       ]
     },
     {
       "heading": "Protecting data",
       "points": [
-        "<strong>Biometrics</strong>: use fingerprints, face, iris or retina to check identity; cannot be forgotten or easily forged",
-        "<strong>Digital certificate</strong>: proves an email or electronic document is genuine and the sender can be trusted; contains the owner's name, a serial number, expiry date, public key and the issuer's digital signature",
+        "<strong>Biometrics</strong>: fingerprints, face, iris or retina check identity<ul><li><strong>Advantages</strong>: cannot be forgotten; hard to forge; cannot be written down</li></ul>",
+        "<strong>Digital certificate</strong>: proves an email or electronic document is genuine and the sender can be trusted<ul><li><strong>Features</strong>: owner's name; serial number; dates; public key; issuer's digital signature</li></ul>",
         "<strong>Secure socket layer (SSL)</strong>: encrypts the link between the user's computer (client) and the server; shown by https and a padlock",
         "<strong>Encryption</strong>: scrambles data so only someone with the key can read it; protects hard discs, email, cloud data and HTTPS websites",
         "<strong>Firewall</strong>: checks data going in and out of a network and blocks anything unauthorised",

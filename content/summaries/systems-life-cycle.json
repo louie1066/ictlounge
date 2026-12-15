@@ -11,10 +11,10 @@
       "heading": "Analysis",
       "points": [
         "<strong>Purpose</strong>: study the current system: its inputs, processing and outputs, its problems, and what users need from the new system",
-        "<strong>Observation</strong>: watch the system in use; gives a true picture and is cheap, but people may act differently when watched",
-        "<strong>Interviews</strong>: face-to-face questions; detailed and can be explained, but slow, costly and not anonymous",
-        "<strong>Questionnaires</strong>: quick, cheap and anonymous, so answers may be more honest, but many are not returned and questions cannot be explained",
-        "<strong>Examination of existing documents</strong>: shows current inputs, processing and outputs, but takes time to read",
+        "<strong>Observation</strong>: watch the system in use<ul><li><strong>Advantages</strong>: true picture; cheap</li><li><strong>Disadvantages</strong>: people may act differently; slow; rare problems missed</li></ul>",
+        "<strong>Interviews</strong>: face-to-face questions<ul><li><strong>Advantages</strong>: detailed; questions can be explained</li><li><strong>Disadvantages</strong>: slow; costly; not anonymous</li></ul>",
+        "<strong>Questionnaires</strong>: written questions for many people<ul><li><strong>Advantages</strong>: quick; cheap; anonymous, so more honest</li><li><strong>Disadvantages</strong>: often not returned; questions cannot be explained</li></ul>",
+        "<strong>Examination of existing documents</strong>: reading forms, reports and manuals<ul><li><strong>Advantages</strong>: shows current inputs, processing and outputs</li><li><strong>Disadvantages</strong>: slow to read; may not be relevant</li></ul>",
         "<strong>System specification</strong>: lists the hardware and software the new system needs, with a reason for each choice"
       ]
     },
@@ -24,7 +24,7 @@
         "<strong>File structures</strong>: each field has a field name, data type (text, number, date) and field length; coding of data uses short codes such as M and F",
         "<strong>Input formats</strong>: data capture forms and data entry screens: clear title and instructions, boxes for each item, fields in a logical order",
         "<strong>Output formats</strong>: screen layouts and report layouts: clear headings, tidy columns, easy-to-read fonts and totals where needed",
-        "<strong>Validation routines</strong>: check that entered data is sensible:<ul><li><strong>Range check</strong>: between two values, such as an age from 17 to 90</li><li><strong>Character check</strong>: only allowed characters, such as digits in a phone number</li><li><strong>Length check</strong>: the right number of characters</li><li><strong>Type check</strong>: the right data type, such as a number</li><li><strong>Format check</strong>: a set pattern, such as dd/mm/yyyy</li><li><strong>Presence check</strong>: data has not been left out</li><li><strong>Check digit</strong>: an extra digit worked out from the others, such as on a barcode</li><li><strong>Limit check</strong>: not above or below one limit, such as an age of at least 17</li><li><strong>Consistency check</strong>: two fields agree, such as Male and the title Mr</li></ul>",
+        "<strong>Validation routines</strong>: check that entered data is sensible:<ul><li><strong>Range check</strong>: between two values, such as an age from 17 to 90</li><li><strong>Limit check</strong>: not above or below one limit, such as an age of at least 17</li><li><strong>Character check</strong>: only allowed characters, such as digits in a phone number</li><li><strong>Length check</strong>: the right number of characters</li><li><strong>Type check</strong>: the right data type, such as a number</li><li><strong>Format check</strong>: a set pattern, such as dd/mm/yyyy</li><li><strong>Presence check</strong>: data has not been left out</li><li><strong>Consistency check</strong>: two fields agree, such as Male and the title Mr</li><li><strong>Check digit</strong>: an extra digit worked out from the others, such as on a barcode</li></ul>",
         "<strong>Verification</strong>: checks data matches its source: double entry (typed twice and compared) or a visual check against the original"
       ]
     },
@@ -42,10 +42,10 @@
     {
       "heading": "Implementation",
       "points": [
-        "<strong>Direct changeover</strong>: the old system stops and the new one starts at once; fast and cheap, but data can be lost if it fails",
-        "<strong>Parallel running</strong>: both systems run together; safe, as the old one is still there, but expensive; suits banks and hospitals",
-        "<strong>Pilot running</strong>: one department or branch uses the new system first; only one part is affected if it fails, but slower to roll out",
-        "<strong>Phased implementation</strong>: the new system is introduced one part at a time; errors are easier to find, but it takes a long time"
+        "<strong>Direct changeover</strong>: the old system stops and the new one starts at once<ul><li><strong>Advantages</strong>: fastest; cheapest; used straight away</li><li><strong>Disadvantages</strong>: data lost if it fails; training must be done first</li></ul>",
+        "<strong>Parallel running</strong>: both systems run together until the new one is trusted<ul><li><strong>Advantages</strong>: old system as backup; gradual training; compare results</li><li><strong>Disadvantages</strong>: expensive to run two systems</li></ul>",
+        "<strong>Pilot running</strong>: one department or branch uses the new system first<ul><li><strong>Advantages</strong>: only one part affected if it fails; cheaper than parallel</li><li><strong>Disadvantages</strong>: slower to roll out; pilot data at risk</li></ul>",
+        "<strong>Phased implementation</strong>: the new system is introduced one part at a time<ul><li><strong>Advantages</strong>: gradual training; errors easier to find</li><li><strong>Disadvantages</strong>: slow; costly; only for systems that split into parts</li></ul>"
       ]
     },
     {
