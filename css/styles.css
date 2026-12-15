@@ -5407,10 +5407,24 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 .np-sound select { min-height: 44px; width: auto; }
 .np-wheel-stage { position: relative; display: flex; justify-content: center; max-width: 100%; }
 .np-canvas { display: block; max-width: 100%; height: auto; border-radius: 50%; }
+/* The pointer sits at the middle of the right edge and points left into the wheel */
 .np-pointer {
-  position: absolute; top: -4px; left: 50%; transform: translateX(-50%); z-index: 2;
-  width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
-  border-top: 30px solid #1B2A3A; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+  position: absolute; top: 50%; right: -30px; transform: translateY(-50%); z-index: 2;
+  width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent;
+  border-right: 30px solid #1B2A3A; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+/* The selected name sits to the right of the pointer, at the middle of the wheel (on narrow screens it goes under the wheel) */
+.np-wheel-stage .np-stage {
+  position: absolute; left: calc(100% + 40px); top: 50%; transform: translateY(-50%);
+  width: 230px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* On a wide box the wheel moves left, so the wheel and the name beside it sit in the middle together */
+@media (min-width: 700px) {
+  .np-wheel-stage { margin-right: 300px; }
+}
+@media (max-width: 699px) {
+  .np-wheel-stage { margin-bottom: 120px; }   /* room for the name box under the wheel */
+  .np-wheel-stage .np-stage { top: 100%; left: 50%; transform: translateX(-50%); width: 100%; max-width: 300px; margin-top: 12px; }
 }
 .np-wheel-box:fullscreen .np-stage { max-width: 90vw; }
 @media (min-width: 768px) {

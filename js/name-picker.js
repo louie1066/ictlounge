@@ -251,7 +251,9 @@
       kids.forEach(function (k) { if (k !== stage) { used += k.offsetHeight; } });
       fit = el.box.clientHeight - used - 16 * kids.length - 48;
     }
-    var size = Math.max(200, Math.min(el.box.clientWidth, fit));
+    // The space to the right of the wheel is kept for the pointer; on a wide box it is also kept for the selected name
+    var width = el.box.clientWidth >= 700 ? el.box.clientWidth - 320 : el.box.clientWidth - 40;
+    var size = Math.max(200, Math.min(width, fit));
     wheelSize = size;
     el.canvas.style.width = size + "px";
     el.canvas.style.height = size + "px";
