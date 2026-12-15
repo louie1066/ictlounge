@@ -1558,7 +1558,7 @@
   }
   // The animated panel shown while the files are made: the same merge picture as the Merge PDF tool. It stays on screen for at
   // least MIN_SHOW ms, so a quick job can still be seen.
-  var MIN_SHOW = 2200;
+  var MIN_SHOW = 3500;
   function showProgress(label) {
     el.progWrap.setAttribute("data-kind", "merge");
     el.progWrap.removeAttribute("data-done");   // a new run starts the animation again
@@ -1648,11 +1648,14 @@
         .map(function (c) { return c.join(", "); }).join("; ") : "";
       var skipNote = renumberOn && skippedMs.length ? "Not renumbered in the mark scheme (no matching question on the kept pages): " + skippedMs.join(", ") + "." : "";
       setProgress(0.9, "Writing the files…");
-      setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
-      setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
+      var qpName = fileBase(el.nameQp.value, "past-paper") + ".pdf", msName = fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf";
+      var madeNames = [r[0] ? qpName : "", r[1] ? msName : ""].filter(Boolean).join(" and ");
+      setDownload(el.dlPaper, r[0], qpName);
+      setDownload(el.dlMs, r[1], msName);
       // The bar fills over about two seconds and says Done. Then the panel goes, the download buttons appear and the page scrolls to them.
       return finishProgress(started).then(function () { return wait(500); }).then(function () {
         el.progWrap.setAttribute("data-done", "");   // the panel stays on screen, frozen on the finished picture
+        el.progText.textContent = madeNames ? "Done: " + madeNames : "Done";   // the final file names, under the animation
         el.dlBox.hidden = false;
         el.createStatus.textContent = "Done. " +
           (r[0] ? "The past paper has " + plural(r[0].pages, "page") + (r[0].extra ? " (including " + plural(r[0].extra, "guide page") + ")" : "") + ". " : "No past paper pages were kept. ") +
