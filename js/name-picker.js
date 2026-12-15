@@ -47,6 +47,7 @@
   var history = [];   // names picked since the list was opened or Reset picks was pressed, in order
   var busy = false;
   var segs = [];       // the names on the wheel now: the names still in the draw
+  var keepLast = null; // key of the name just picked. It stays on the wheel until the next spin starts.
   var rotation = 0;    // how far the wheel has turned, in radians
   var wheelSize = 300; // width and height of the wheel, in CSS pixels
   var audioCtx = null;
@@ -143,6 +144,7 @@
     el.className.value = name;
     el.names.value = names.join("\n");
     history = [];
+    keepLast = null;
     el.result.textContent = "";
     renderPicked();
     showCount();
@@ -235,7 +237,7 @@
   function eligibleNames() {
     var list = currentNames();
     return el.noRepeat.checked
-      ? list.filter(function (n) { return history.indexOf(key(n)) === -1; })
+      ? list.filter(function (n) { var k = key(n); return history.indexOf(k) === -1 || k === keepLast; })
       : list;
   }
 
@@ -540,8 +542,10 @@
     el.result.textContent = "";
     getAudio();   // browsers only allow sound after a click, so start it here
     setBusy(true);
+    keepLast = null;   // the last winner leaves the wheel now, as the new spin starts
     runAnimation(pool, winner, function () {
       history.push(key(winner));
+      keepLast = key(winner);   // it stays on the wheel after the spin ends
       el.result.textContent = "Picked: " + winner;
       setBusy(false);
       renderPicked();
@@ -551,6 +555,7 @@
   function resetPicks() {
     if (busy) { return; }
     history = [];
+    keepLast = null;
     showStage("Ready");
     el.stage.classList.remove("np-stage--winner");
     el.result.textContent = "Picks have been cleared.";
