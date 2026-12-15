@@ -1181,12 +1181,15 @@
   // Lays the pieces of the flowing pages on new pages. Returns the plan: pages of { piece, y } (y in points from the top).
   function planPages(scans) {
     var f = scans[0], W = f.vw, Hp = f.vh;
-    var top = Math.min(f.cTop / f.H * Hp, Hp * 0.12);
+    // Each new page starts below the page number of the page its first piece came from, which is copied in as it was printed
+    var headH = 0;
+    scans.forEach(function (s) { if (s.headEnd) { headH = Math.max(headH, s.headEnd / s.H * Hp); } });
+    var top = headH ? headH + Hp * 0.02 : Math.min(f.cTop / f.H * Hp, Hp * 0.12);
     var bottom = f.footTop < f.H ? f.footTop / f.H * Hp - Hp * 0.015 : Hp * 0.95;
     var spacer = Hp * 0.02, plan = [], P, cursor;
     var pts = function (p) { return (p.r1 - p.r0) * p.s.vh / p.s.H; };
-    function newPage() { P = { items: [], foot: null }; plan.push(P); cursor = top; }
-    function add(p, gap) { P.items.push({ piece: p, y: cursor + gap }); cursor += gap + pts(p); if (!P.foot && p.s.footTop < p.s.H) { P.foot = p.s; } }
+    function newPage() { P = { items: [], foot: null, head: null }; plan.push(P); cursor = top; }
+    function add(p, gap) { P.items.push({ piece: p, y: cursor + gap }); cursor += gap + pts(p); if (!P.foot && p.s.footTop < p.s.H) { P.foot = p.s; } if (!P.head && p.s.headEnd) { P.head = p.s; } }
     function put(p, gap) {
       if (cursor <= top) { gap = 0; }
       if (cursor + gap + pts(p) <= bottom + 0.5) { add(p, gap); return; }
@@ -1240,6 +1243,12 @@
             });
           });
         });
+        if (P.head) {   // the page number of the page the first piece came from, copied in as printed, at the top
+          var hs = P.head, hk = hs.vh / hs.H, hv = hs.view;
+          jobs.push(out.embedPage(src.getPage(hs.n - 1), { left: hv[0], right: hv[2], top: hv[3], bottom: hv[3] - hs.headEnd * hk }).then(function (emb) {
+            page.drawPage(emb, { x: (plan.W - hs.vw) / 2, y: plan.H - hs.headEnd * hk });
+          }));
+        }
         if (P.foot) {   // the footer of the page the first piece came from, in its own place at the bottom
           var s = P.foot, k = s.vh / s.H, v = s.view;
           jobs.push(out.embedPage(src.getPage(s.n - 1), { left: v[0], right: v[2], top: v[3] - s.footTop * k, bottom: v[1] }).then(function (emb) {
