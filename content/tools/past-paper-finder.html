@@ -1,7 +1,7 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="ppf" data-ppf hidden>
 
-<section class="ppf-step" aria-labelledby="ppf-h1">
+<section class="ppf-step" data-step="syllabus" aria-labelledby="ppf-h1">
 <h2 class="ppf-h" id="ppf-h1">1. Add the syllabus extract</h2>
 <p class="pdf-hint">Choose the pages of the syllabus for the topic you are teaching. Only have the whole syllabus? Use the <a href="split-pdf.html">Split PDF tool</a> to save just the pages you need, then come back and add that file here.</p>
 <div class="pdf-drop" data-drop="syllabus">
@@ -12,7 +12,7 @@
 <p class="ppf-file" data-syllabus-name></p>
 </section>
 
-<section class="ppf-step" aria-labelledby="ppf-h2">
+<section class="ppf-step" data-step="terms" aria-labelledby="ppf-h2">
 <h2 class="ppf-h" id="ppf-h2">2. Check the key words</h2>
 <p class="pdf-hint">The key words from the syllabus appear here, one on each line. Delete any that are too general and add any of your own. You can also type key words here without adding a syllabus.</p>
 <label class="ppf-label" for="ppf-terms">Key words and phrases</label>
@@ -20,7 +20,7 @@
 <p class="np-count" data-term-count aria-live="polite"></p>
 </section>
 
-<section class="ppf-step" aria-labelledby="ppf-h3">
+<section class="ppf-step" data-step="papers" aria-labelledby="ppf-h3">
 <h2 class="ppf-h" id="ppf-h3">3. Add up to 5 past papers</h2>
 <p class="pdf-hint">Add the question papers here and their mark schemes in step 4. Keep the Cambridge file names (for example 0417_s23_qp_12.pdf) so each paper's year and series can be found.</p>
 <div class="pdf-drop" data-drop="papers">
@@ -31,7 +31,7 @@
 <ol class="pdf-files ppf-papers" data-papers aria-label="Past papers"></ol>
 </section>
 
-<section class="ppf-step" aria-labelledby="ppf-hms">
+<section class="ppf-step" data-step="schemes" aria-labelledby="ppf-hms">
 <h2 class="ppf-h" id="ppf-hms">4. Add the mark schemes (optional)</h2>
 <p class="pdf-hint">Add up to 5 mark schemes. Each one goes with its paper when the file names match (0417_s23_ms_12 goes with 0417_s23_qp_12). If a name does not match, choose the paper from the list under the mark scheme.</p>
 <div class="pdf-drop" data-drop="schemes">
@@ -43,7 +43,7 @@
 <p class="pdf-status nt-message" data-files-status role="status" aria-live="polite"></p>
 </section>
 
-<section class="ppf-step" aria-labelledby="ppf-h4">
+<section class="ppf-step" data-step="find" aria-labelledby="ppf-h4">
 <h2 class="ppf-h" id="ppf-h4">5. Find the questions</h2>
 <div class="np-field"><label for="ppf-strict">How close must a match be?</label>
 <select id="ppf-strict" class="pdf-text" data-strict>
@@ -67,7 +67,7 @@
 <p class="pdf-status nt-message" data-copy-status role="status" aria-live="polite"></p>
 </section>
 
-<section class="ppf-step" aria-labelledby="ppf-h6">
+<section class="ppf-step" data-step="create" aria-labelledby="ppf-h6">
 <h2 class="ppf-h" id="ppf-h6">6. Create Past Paper</h2>
 <p class="ppf-file" data-keep-summary role="status" aria-live="polite"></p>
 <div class="ppf-names">
@@ -79,6 +79,8 @@
 </div>
 <label class="ppf-check"><input type="checkbox" data-renumber checked> Renumber the questions 1, 2, 3…</label>
 <p class="pdf-hint">The question numbers on the new files run 1, 2, 3… in the order they appear. The mark scheme numbers change to match. The new numbers are listed in the message after you press Create Past Paper, so check them.</p>
+<label class="ppf-check"><input type="checkbox" data-guide checked> Add a mark scheme guide at the front of the past paper</label>
+<p class="pdf-hint">The first page of the past paper lists each question with the page and question number in the new mark scheme file where its answer is. It is only added when mark scheme pages are kept. Untick it if the paper is for students.</p>
 <label class="ppf-check"><input type="checkbox" data-pack checked> Close up the gaps left by whiteout</label>
 <p class="pdf-hint">When this is ticked, the questions after a whited-out area move up to fill the space, so there are no big gaps. Pages before the first whiteout are not changed. Untick it to keep every page exactly as it is.</p>
 <div class="quiz-buttons">
@@ -141,6 +143,7 @@
 <li>The mark scheme page is found from the question numbers in the mark scheme's Question column. Check it in the viewer before you keep it. If it says Not found, press View next to the mark scheme in step 4 and keep the right page yourself.</li>
 <li>Your original files are not changed. Create Past Paper copies the kept pages into new files.</li>
 <li><strong>Renumber the questions</strong> changes the printed question numbers to 1, 2, 3… in the new files, and the mark scheme numbers to match. The text in a question (for example “see question 4”) is not changed, so check those by hand. The old number is covered by a white box, and it remains in the file’s text layer.</li>
+<li><strong>The mark scheme guide</strong> is an extra first page in the past paper. For each question it gives the page and question number in the new mark scheme file. The pages are worked out from the file the tool makes, so they are right for that file only. If you change the pages you keep, create the files again. The guide cannot know about answers you white out in a mark scheme.</li>
 <li><strong>Close up the gaps left by whiteout</strong> only closes space that you whited out across the whole width of the page. A box over part of a line, a picture or a table cell is painted white but leaves its space. Answer lines keep their full height. At the top of each closed-up page, “Pages” lists the original pages its questions came from. The numbers are not renumbered, so they may not run 1, 2, 3 in order. Always check the new file before you print it.</li>
 <li>A scanned paper is a picture of the page with no text in it, so the tool cannot read it.</li>
 <li>The year comes from the file name (for example s23 means May/June 2023) or from the front page of the paper.</li>
