@@ -1,0 +1,527 @@
+{
+ "unit": "ict-applications",
+ "questions": [
+  {
+   "q": "What is media streaming?",
+   "correct": "Playing audio or video while it arrives, without saving the file",
+   "wrong": [
+    "Downloading the whole file before it can be played",
+    "Sending a video to a friend as an email attachment",
+    "Saving a video on a USB stick so it can be shared"
+   ],
+   "explain": "The file stays on a server and is sent in small data packets, which play as soon as they arrive.",
+   "lesson": "applications-communication"
+  },
+  {
+   "q": "Why does a device use a buffer when it streams a video?",
+   "correct": "To store a few seconds ahead so the video does not freeze",
+   "wrong": [
+    "To compress the video so it uses less storage space",
+    "To save the whole film so it can be watched offline",
+    "To encrypt the video so that it cannot be copied"
+   ],
+   "explain": "If the connection slows down for a moment, the video keeps playing from the buffer.",
+   "lesson": "applications-communication"
+  },
+  {
+   "tf": true,
+   "q": "An SMS text message can be up to 160 characters long and is sent without using the internet.",
+   "explain": "SMS messages travel over the mobile phone network, so no internet connection is needed.",
+   "lesson": "applications-communication"
+  },
+  {
+   "q": "In a computer model, what is a \"what if\" question?",
+   "correct": "Changing an input to see how the outputs change",
+   "wrong": [
+    "Checking the model's formulas for typing errors",
+    "Asking an expert to check the model's results",
+    "Printing the outputs of the model as a graph"
+   ],
+   "explain": "Change an input, run the model again and compare the new outputs.",
+   "lesson": "modelling-applications"
+  },
+  {
+   "q": "Which is a disadvantage of using a computer model rather than testing for real?",
+   "correct": "It is only as good as its data and rules",
+   "wrong": [
+    "It puts people in danger while it is tested",
+    "A real bridge must be built before it can run",
+    "It cannot be run again with any changes"
+   ],
+   "explain": "If the data or the rules are wrong, the model's predictions will be wrong too.",
+   "lesson": "modelling-applications"
+  },
+  {
+   "q": "In a computer controlled system, what does an actuator do?",
+   "correct": "Carries out the action, such as turning a motor",
+   "wrong": [
+    "Measures the temperature or the light level",
+    "Compares sensor readings with preset values",
+    "Stores the readings in a database for later"
+   ],
+   "explain": "Actuators such as motors and valves make something happen. Sensors measure, and the microprocessor compares.",
+   "lesson": "computer-controlled-systems"
+  },
+  {
+   "q": "Which sensor on a self-driving car uses laser light to build a 3D map of its surroundings?",
+   "correct": "Lidar",
+   "wrong": [
+    "Radar",
+    "Ultrasonic sensor",
+    "GPS receiver"
+   ],
+   "explain": "Lidar uses laser light. Radar uses radio waves, and ultrasonic sensors use sound.",
+   "lesson": "computer-controlled-systems"
+  },
+  {
+   "q": "Why does a school management system give each learner a unique ID number?",
+   "correct": "Two learners may share a name, but never an ID",
+   "wrong": [
+    "It lets the parents log in to the parent portal",
+    "It works out the learner's attendance percentage",
+    "It shows which form the learner has been put in"
+   ],
+   "explain": "The unique ID means the system always finds the right learner's record.",
+   "lesson": "school-management-systems"
+  },
+  {
+   "q": "Which is an advantage of computer aided learning (CAL)?",
+   "correct": "Learners get instant feedback on their quizzes",
+   "wrong": [
+    "Learners get more hands-on science experiments",
+    "It can answer any unusual question a learner asks",
+    "It works without any device or internet access"
+   ],
+   "explain": "CAL quizzes are marked straight away and show the right answer.",
+   "lesson": "school-management-systems"
+  },
+  {
+   "q": "How does an online booking system stop two people booking the same seat?",
+   "correct": "The first customer to choose a seat locks it",
+   "wrong": [
+    "Seats can only be sold at the venue's ticket office",
+    "Each customer may book only one seat each year",
+    "All bookings are processed together each night"
+   ],
+   "explain": "The seat is held while the first customer pays, and released if they do not finish in time.",
+   "lesson": "booking-systems"
+  },
+  {
+   "tf": true,
+   "q": "Online booking systems use real-time processing, so the database is updated as soon as a seat is chosen.",
+   "explain": "Real-time processing means everyone always sees which seats are free or taken.",
+   "lesson": "booking-systems"
+  },
+  {
+   "q": "What happens to the two bank accounts in an Electronic Funds Transfer (EFT)?",
+   "correct": "One account is debited and the other is credited",
+   "wrong": [
+    "Cash is carried from one bank to the other",
+    "A paper cheque is posted to the other bank",
+    "Both accounts are frozen until the end of the month"
+   ],
+   "explain": "No real money moves. The bank's computer takes the amount from one account and adds it to the other.",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "Why does an ATM give the card back before it gives out the cash?",
+   "correct": "So customers do not walk away and leave their card",
+   "wrong": [
+    "So the bank can check the PIN a second time",
+    "So the receipt can be printed onto the card",
+    "So the daily cash limit can be reset"
+   ],
+   "explain": "People take the cash and leave, so returning the card first stops it being left in the machine.",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "What is the main difference between a debit card and a credit card?",
+   "correct": "A debit card uses your own money; a credit card borrows it",
+   "wrong": [
+    "A credit card needs a PIN; a debit card never does",
+    "A debit card works only online; a credit card only in shops",
+    "A debit card always has a yearly fee; a credit card does not"
+   ],
+   "explain": "With a credit card the bank lends you the money, which you pay back each month.",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "Why is a pharmacy's database linked to patient records?",
+   "correct": "To warn about allergies and unsafe drug combinations",
+   "wrong": [
+    "To print the patient's X-ray and MRI scans",
+    "To book the patient's next hospital appointment",
+    "To work out which blood group the patient has"
+   ],
+   "explain": "The pharmacy can see the patient's allergies and other medicines before it gives out a prescription.",
+   "lesson": "computers-in-medicine"
+  },
+  {
+   "q": "What is bio-ink used for in medicine?",
+   "correct": "Printing living tissue from cells",
+   "wrong": [
+    "Printing labels for medicine bottles",
+    "Printing plastic hands for prosthetics",
+    "Printing bank details on cheques"
+   ],
+   "explain": "Bio-ink is living cells mixed with a gel. It is used in tissue engineering.",
+   "lesson": "computers-in-medicine"
+  },
+  {
+   "q": "Which part of an expert system holds the facts collected from human experts?",
+   "correct": "Knowledge base",
+   "wrong": [
+    "Inference engine",
+    "Explanation system",
+    "User interface"
+   ],
+   "explain": "The knowledge base is a database of facts, stored as objects and their attributes.",
+   "lesson": "expert-systems"
+  },
+  {
+   "q": "What does the explanation system of an expert system do?",
+   "correct": "Shows how and why a solution was reached",
+   "wrong": [
+    "Searches the knowledge base using the rules",
+    "Decides which question to ask the user next",
+    "Stores the IF ... THEN rules of the system"
+   ],
+   "explain": "It shows which answers and rules were used, and the % probability of each solution.",
+   "lesson": "expert-systems"
+  },
+  {
+   "tf": false,
+   "q": "An expert system has common sense, so it can deal with any situation.",
+   "explain": "Having no common sense is a disadvantage of expert systems. They are only as good as their knowledge and rules.",
+   "lesson": "expert-systems"
+  },
+  {
+   "q": "What happens when the stock level of a product falls to its re-order level?",
+   "correct": "An order is sent to the supplier automatically",
+   "wrong": [
+    "The product is removed from the stock file",
+    "The price of the product is lowered",
+    "A new barcode is printed for the product"
+   ],
+   "explain": "A flag is also set, so the same product is not ordered twice.",
+   "lesson": "computers-in-the-retail-industry"
+  },
+  {
+   "q": "Why is paying with NFC on a smartphone secure?",
+   "correct": "A token is sent instead of the real card number",
+   "wrong": [
+    "The phone has to be plugged into the reader",
+    "The card's PIN is sent to the shop's computer",
+    "The shop keeps a photo of the customer's card"
+   ],
+   "explain": "The bank swaps the card number for a token, so the shop never sees the real number.",
+   "lesson": "computers-in-the-retail-industry"
+  },
+  {
+   "q": "Which recognition system reads the shaded boxes on a multiple-choice exam paper?",
+   "correct": "Optical Mark Recognition (OMR)",
+   "wrong": [
+    "Optical Character Recognition (OCR)",
+    "Radio Frequency Identification (RFID)",
+    "Automated Number Plate Recognition (ANPR)"
+   ],
+   "explain": "OMR detects which box is shaded and where it is, then checks it against the answer template.",
+   "lesson": "recognition-systems"
+  },
+  {
+   "q": "What is a difference between passive and active RFID tags?",
+   "correct": "Active tags have a battery and a longer range",
+   "wrong": [
+    "Passive tags have a battery and a longer range",
+    "Active tags must be in the reader's line of sight",
+    "Passive tags can only be read one at a time"
+   ],
+   "explain": "Passive tags have no battery and are powered by the reader's radio waves, so their range is short.",
+   "lesson": "recognition-systems"
+  },
+  {
+   "q": "Why does a GPS receiver need signals from at least four satellites?",
+   "correct": "Three give the position and a fourth keeps the time right",
+   "wrong": [
+    "Each satellite only covers a quarter of the Earth",
+    "The receiver must send its position back to four satellites",
+    "Four satellites are needed to draw the map"
+   ],
+   "explain": "The time each signal takes shows the distance to that satellite. The fourth signal corrects the time.",
+   "lesson": "satellite-systems"
+  },
+  {
+   "q": "What does a transponder on a communication satellite do?",
+   "correct": "Catches a signal, boosts it and sends it on",
+   "wrong": [
+    "Turns sunlight into electricity",
+    "Keeps the satellite in the right orbit",
+    "Measures the time for GPS signals"
+   ],
+   "explain": "It sends the signal back down on a different frequency, so the uplink and downlink do not mix.",
+   "lesson": "satellite-systems"
+  }
+ ],
+ "questions_b": [
+  {
+   "q": "What does Voice over Internet Protocol (VoIP) do?",
+   "correct": "Sends voice calls over the internet as data packets",
+   "wrong": [
+    "Sends text messages of up to 160 characters",
+    "Connects calls only through mobile phone masts",
+    "Plays a video while the file is downloading"
+   ],
+   "explain": "The voice is split into data packets, which are put back in order and turned into sound at the other end.",
+   "lesson": "applications-communication"
+  },
+  {
+   "q": "Why are videos usually compressed before they are shared or streamed?",
+   "correct": "Because video files are very large",
+   "wrong": [
+    "Because compression adds subtitles",
+    "Because video only plays when online",
+    "Because it removes the sound track"
+   ],
+   "explain": "One minute of HD phone video can take up 60 to 130 MB, so it is made smaller first.",
+   "lesson": "applications-communication"
+  },
+  {
+   "q": "Which is a disadvantage of using a poster?",
+   "correct": "It cannot be changed once it is printed",
+   "wrong": [
+    "It needs a device before it can be read",
+    "It can only be sent by email as a PDF",
+    "It must be stored by a hosting company"
+   ],
+   "explain": "To change the message, a new poster must be printed.",
+   "lesson": "applications-communication"
+  },
+  {
+   "q": "What does an induction loop collect for a traffic model?",
+   "correct": "The number of vehicles passing over it",
+   "wrong": [
+    "The amount of rain falling on the road",
+    "The air pressure and humidity",
+    "The speed limit set for the road"
+   ],
+   "explain": "Induction loops are wire loops under the road surface that count each vehicle.",
+   "lesson": "modelling-applications"
+  },
+  {
+   "tf": true,
+   "q": "A computer model can test things that are dangerous or hard to do for real, such as an earthquake.",
+   "explain": "Models are safer, because nobody is put at risk during the test.",
+   "lesson": "modelling-applications"
+  },
+  {
+   "q": "What is the end effector on a robot arm?",
+   "correct": "The tool on the end, such as a welder or gripper",
+   "wrong": [
+    "The sensor that checks the parts are in place",
+    "The program that tells the arm how to move",
+    "The belt that carries products to the arm"
+   ],
+   "explain": "Changing the end effector lets the same robot do a different job.",
+   "lesson": "computer-controlled-systems"
+  },
+  {
+   "q": "Which is a disadvantage of using computer controlled systems rather than humans?",
+   "correct": "They cannot deal with unexpected situations",
+   "wrong": [
+    "They need a break every few hours",
+    "Their quality changes from day to day",
+    "They must be paid wages each month"
+   ],
+   "explain": "People are still better at jobs that change all the time or need judgement.",
+   "lesson": "computer-controlled-systems"
+  },
+  {
+   "q": "How can a school management system help when a learner is absent with no reason given?",
+   "correct": "It sends an SMS or email to parents automatically",
+   "wrong": [
+    "It prints a new timetable for the learner",
+    "It gives the learner a new ID number",
+    "It deletes that day's attendance record"
+   ],
+   "explain": "The parent replies with the reason, which helps keep learners safe.",
+   "lesson": "school-management-systems"
+  },
+  {
+   "tf": false,
+   "q": "Taking the register with fingerprints is cheaper to set up than using ID cards.",
+   "explain": "Fingerprint scanners cost more than card readers, and recording every learner's fingerprints takes a long time.",
+   "lesson": "school-management-systems"
+  },
+  {
+   "q": "Which is an advantage of online booking for the customer?",
+   "correct": "Seats can be seen and chosen before paying",
+   "wrong": [
+    "Help is always given in person by an agent",
+    "Card details never have to be typed in",
+    "Bookings still work if the system goes down"
+   ],
+   "explain": "A seating plan shows which seats are free, so customers know exactly where they will sit.",
+   "lesson": "booking-systems"
+  },
+  {
+   "q": "How is an e-ticket usually kept and checked?",
+   "correct": "As a QR code on a phone, scanned at the entrance",
+   "wrong": [
+    "As a barcode on a paper ticket, read by OCR",
+    "As a magnetic stripe on a plastic card",
+    "As an RFID tag stuck to the phone case"
+   ],
+   "explain": "The QR code holds all the booking details. Staff scan it at the gate, door or turnstile.",
+   "lesson": "booking-systems"
+  },
+  {
+   "q": "Which of these can be done at an ATM?",
+   "correct": "Printing a mini statement",
+   "wrong": [
+    "Applying for a loan",
+    "Opening a new account",
+    "Setting up a standing order"
+   ],
+   "explain": "A mini statement lists the last few transactions. Loans and standing orders are set up through internet banking.",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "What does MICR read on a cheque?",
+   "correct": "Bank details printed in magnetic ink",
+   "wrong": [
+    "The signature written by the payer",
+    "The payee's name written by hand",
+    "A QR code printed on the back"
+   ],
+   "explain": "MICR stands for magnetic ink character recognition. It reads the sort code and account number.",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "What is two-factor login in internet banking?",
+   "correct": "A password plus a one-time code sent to your phone",
+   "wrong": [
+    "Two passwords typed in one after the other",
+    "A password that changes every two days",
+    "Logging in from two devices at the same time"
+   ],
+   "explain": "You need something you know (your password) and something you have (your phone).",
+   "lesson": "banking-applications"
+  },
+  {
+   "q": "How is a 3D printed prosthetic made to fit one patient exactly?",
+   "correct": "The patient's body is scanned first",
+   "wrong": [
+    "The patient tries on several standard sizes",
+    "It is carved by hand from a plaster mould",
+    "It is printed in one standard adult size"
+   ],
+   "explain": "The scan gives the exact shape, and the part is printed layer by layer to match it.",
+   "lesson": "computers-in-medicine"
+  },
+  {
+   "q": "What is an advantage of customised (3D printed) medicines?",
+   "correct": "Each patient gets exactly the right dose",
+   "wrong": [
+    "Every tablet is the same for all patients",
+    "They are pressed in a factory mould",
+    "Each tablet can hold only one medicine"
+   ],
+   "explain": "Printlets are made for one patient, which lowers the risk of an overdose and side effects.",
+   "lesson": "computers-in-medicine"
+  },
+  {
+   "q": "What does the inference engine of an expert system do?",
+   "correct": "Uses the rules base to search the knowledge base",
+   "wrong": [
+    "Explains to the user why a solution was reached",
+    "Shows the questions and answers on the screen",
+    "Collects the knowledge from human experts"
+   ],
+   "explain": "The inference engine is the 'brain'. It also decides which question to ask next.",
+   "lesson": "expert-systems"
+  },
+  {
+   "q": "Which of these is a use of expert systems?",
+   "correct": "Mineral prospecting",
+   "wrong": [
+    "Streaming live sport",
+    "Printing medicine labels",
+    "Counting traffic at junctions"
+   ],
+   "explain": "Geologists enter rock types and test results, and the system gives the % chance of finding oil, gas or minerals.",
+   "lesson": "expert-systems"
+  },
+  {
+   "q": "How is a new expert system tested?",
+   "correct": "With cases where the right answer is already known",
+   "wrong": [
+    "By asking users to rate the screen design",
+    "By counting how many questions it asks",
+    "By running it with an empty knowledge base"
+   ],
+   "explain": "If the system gives a different answer, the knowledge or rules are corrected.",
+   "lesson": "expert-systems"
+  },
+  {
+   "q": "Why does a barcode number end with a check digit?",
+   "correct": "So the scanner can tell if it was misread",
+   "wrong": [
+    "To show which country the shop is in",
+    "To store the price of the product",
+    "To show how many are left in stock"
+   ],
+   "explain": "The scanner repeats the calculation. If the answer does not match, the item is scanned again.",
+   "lesson": "computers-in-the-retail-industry"
+  },
+  {
+   "tf": true,
+   "q": "With chip and PIN, a stolen card is no use to a thief who does not know the PIN.",
+   "explain": "The PIN typed in must match the PIN stored on the chip before the payment is authorised.",
+   "lesson": "computers-in-the-retail-industry"
+  },
+  {
+   "q": "Which technology does ANPR use to turn a photo of a number plate into text?",
+   "correct": "Optical Character Recognition (OCR)",
+   "wrong": [
+    "Optical Mark Recognition (OMR)",
+    "Near Field Communication (NFC)",
+    "Radio Frequency Identification (RFID)"
+   ],
+   "explain": "OCR reads each character on the plate. The text is saved with the time and place.",
+   "lesson": "recognition-systems"
+  },
+  {
+   "q": "Which biometric method scans the blood vessels at the back of the eye?",
+   "correct": "Retina",
+   "wrong": [
+    "Iris",
+    "Face",
+    "Fingerprint"
+   ],
+   "explain": "Retina scans use infrared light. The iris is the coloured ring at the front of the eye.",
+   "lesson": "recognition-systems"
+  },
+  {
+   "q": "What is geotagging?",
+   "correct": "Saving the GPS position with a photo",
+   "wrong": [
+    "Showing layers of data on one map",
+    "Sending signals up to a satellite",
+    "Planning a new route after a wrong turn"
+   ],
+   "explain": "Geotagged photos can be shown on a map, which can be a privacy risk if shared.",
+   "lesson": "satellite-systems"
+  },
+  {
+   "q": "What is a Geographic Information System (GIS) used for?",
+   "correct": "Showing layers of data about places on one map",
+   "wrong": [
+    "Sending TV channels to dishes on homes",
+    "Giving voice directions to drivers",
+    "Keeping time with atomic clocks"
+   ],
+   "explain": "Layers such as roads, rivers and homes can be turned on and off to answer questions about places.",
+   "lesson": "satellite-systems"
+  }
+ ]
+}
