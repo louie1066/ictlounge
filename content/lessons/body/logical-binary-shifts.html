@@ -18,7 +18,7 @@
 <li>At the other end, some bits have no seat left. They drop out and are gone for good.</li>
 </ul>
 <aside class="callout callout-blue"><p>Empty places made by a shift are always filled with 0. Any bit pushed out of either end of the register is lost.</p></aside>
-<figure class="lesson-figure is-wide"><img alt="00001101, which is 13, is shifted one place to the left. Each bit moves one box to the left. The left-most 0 drops out, and a new 0 fills the right-most box. The result is 00011010, which is 26." loading="lazy" src="{{root}}images/lessons/shift-left-example.svg"/><figcaption>A shift of one place to the left turns 13 into 26.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="00001101, which is 13, is shifted one place to the left. Each bit moves one box to the left. The left-most 0 drops out, and a new 0 fills the right-most box. The result is 00011010, which is 26." loading="lazy" src="{{root}}images/lessons/shift-left-example.svg"/><figcaption>A shift of one place to the left turns 13 into 26.</figcaption></figure>
 <h3 class="section-divider">The MSB and the LSB</h3>
 <p>The two end bits of a register have their own names. You will see them in exam questions.</p>
 <aside class="callout callout-blue">
@@ -52,7 +52,7 @@
 <tr><td>4</td><td><span class="bits-nowrap">0000 1011</span></td><td>11</td><td>184 ÷ 16 = 11.5</td></tr>
 </tbody></table></div>
 <p>The first three shifts are correct. On the fourth shift, a 1 drops out of the right-hand end. The right answer is 11.5, but a register can only hold whole numbers, so it holds 11.</p>
-<figure class="lesson-figure is-wide"><img alt="10111000, which is 184, is shifted four places to the right. Four new 0s fill the left. The bits 1000 are pushed out on the right, and one of them is a 1. The register holds 00001011, which is 11, but 184 divided by 16 is 11.5, so the answer is wrong." loading="lazy" src="{{root}}images/lessons/shift-right-lost-bit.svg"/><figcaption>The fourth right shift pushes out a 1, so the answer is wrong.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="10111000, which is 184, is shifted four places to the right. Four new 0s fill the left. The bits 1000 are pushed out on the right, and one of them is a 1. The register holds 00001011, which is 11, but 184 divided by 16 is 11.5, so the answer is wrong." loading="lazy" src="{{root}}images/lessons/shift-right-lost-bit.svg"/><figcaption>The fourth right shift pushes out a 1, so the answer is wrong.</figcaption></figure>
 <h2>When Shifts Go Wrong</h2>
 <p>Look at both tables again. Each shift was fine until a <strong>1</strong> dropped out of the register. Losing a 0 never matters, because a 0 adds nothing to the value.</p>
 <aside class="callout callout-blue"><p>If a 1 is shifted out of the register, the answer is wrong. Losing a 1 on the left means the answer is too big for 8 bits. Losing a 1 on the right means part of the answer (a fraction) is lost.</p></aside>

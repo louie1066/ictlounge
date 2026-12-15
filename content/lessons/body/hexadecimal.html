@@ -77,7 +77,7 @@
 </ol>
 <p><strong>For example:</strong> 1101 0110 splits into 1101 (D) and 0110 (6), so the answer is D6.</p>
 <p>Here is a longer example, where the bits do not split evenly into fours:</p>
-<figure class="lesson-figure is-wide"><img alt="The 13-bit binary number 1011010011100 has three 0s added on the left and is split into four groups of four bits: 0001, 0110, 1001 and 1100. Each group becomes one hex digit: 1, 6, 9 and C. The answer is 169C." loading="lazy" src="{{root}}images/lessons/binary-to-hex-example.svg"/><figcaption>Add 0s on the left, split into nibbles, then change each nibble into one hex digit.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="The 13-bit binary number 1011010011100 has three 0s added on the left and is split into four groups of four bits: 0001, 0110, 1001 and 1100. Each group becomes one hex digit: 1, 6, 9 and C. The answer is 169C." loading="lazy" src="{{root}}images/lessons/binary-to-hex-example.svg"/><figcaption>Add 0s on the left, split into nibbles, then change each nibble into one hex digit.</figcaption></figure>
 <aside class="callout callout-blue"><p>Always start grouping from the right. If you start from the left, the groups will be wrong and so will the answer.</p></aside>
 <!-- activity:a2 -->
 <section class="activity" data-activity aria-labelledby="a2-title">
@@ -140,7 +140,7 @@
 </ol>
 <p><strong>For example:</strong> the hex number B7 has B (11) in the 16s column and 7 in the units column. (11 × 16) + 7 = 176 + 7 = 183.</p>
 <p>Longer hex numbers use the same method with more columns:</p>
-<figure class="lesson-figure is-wide"><img alt="The hex number 2C4A is written under the column headings 4096, 256, 16 and 1. C is 12 and A is 10. 2 × 4096 = 8192, 12 × 256 = 3072, 4 × 16 = 64 and 10 × 1 = 10. Adding them gives 11338." loading="lazy" src="{{root}}images/lessons/hex-to-denary-example.svg"/><figcaption>Multiply each digit by its place value, then add: 2C4A is 11338 in denary.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="The hex number 2C4A is written under the column headings 4096, 256, 16 and 1. C is 12 and A is 10. 2 × 4096 = 8192, 12 × 256 = 3072, 4 × 16 = 64 and 10 × 1 = 10. Adding them gives 11338." loading="lazy" src="{{root}}images/lessons/hex-to-denary-example.svg"/><figcaption>Multiply each digit by its place value, then add: 2C4A is 11338 in denary.</figcaption></figure>
 <aside class="callout callout-blue"><p>Another way is to change the hex into binary first, then change the binary into denary as you did in the last lesson. For example, 4C = 0100 1100 = 64 + 8 + 4 = 76.</p></aside>
 <!-- activity:a4 -->
 <section class="activity" data-activity aria-labelledby="a4-title">
@@ -175,7 +175,7 @@
 <li>Change any remainder from 10 to 15 into its letter (A to F).</li>
 <li>Read the remainders from the <strong>bottom to the top</strong>. This is the hex number.</li>
 </ol>
-<figure class="lesson-figure is-wide"><img alt="3000 ÷ 16 = 187 remainder 8. 187 ÷ 16 = 11 remainder 11, which is B. 11 ÷ 16 = 0 remainder 11, which is B. Reading the remainders from the bottom to the top gives the hex number BB8." loading="lazy" src="{{root}}images/lessons/denary-to-hex-division.svg"/><figcaption>Dividing 3000 by 16 gives the remainders 8, B and B, so 3000 is BB8 in hex.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="3000 ÷ 16 = 187 remainder 8. 187 ÷ 16 = 11 remainder 11, which is B. 11 ÷ 16 = 0 remainder 11, which is B. Reading the remainders from the bottom to the top gives the hex number BB8." loading="lazy" src="{{root}}images/lessons/denary-to-hex-division.svg"/><figcaption>Dividing 3000 by 16 gives the remainders 8, B and B, so 3000 is BB8 in hex.</figcaption></figure>
 <aside class="callout callout-blue"><p>For a number up to 255, you only need one division. The answer is the first hex digit and the remainder is the second. For example, 93 ÷ 16 = 5 remainder 13 (D), so 93 is 5D.</p></aside>
 <h3 class="section-divider">Method 2: Go through binary</h3>
 <ol>

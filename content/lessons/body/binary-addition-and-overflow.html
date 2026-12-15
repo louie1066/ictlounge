@@ -42,7 +42,7 @@
 <p>Write one number above the other so that the columns line up. Leave a row for the carries and a row for the answer.</p>
 <aside class="callout callout-blue"><p>Always begin with the right-hand column (the 1 column) and move left one column at a time, adding in any carry as you go.</p></aside>
 <p><strong>For example:</strong> add 10011010 and 00101101.</p>
-<figure class="lesson-figure is-wide"><img alt="10011010 is written above 00101101 under the place values 128 to 1. Carries of 1 go into the 64, 32 and 16 columns. The answer row reads 11000111, which is 199 in denary, the same as 154 + 45." loading="lazy" src="{{root}}images/lessons/binary-addition-example.svg"/><figcaption>10011010 + 00101101 = 11000111. The orange 1s are the carries.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="10011010 is written above 00101101 under the place values 128 to 1. Carries of 1 go into the 64, 32 and 16 columns. The answer row reads 11000111, which is 199 in denary, the same as 154 + 45." loading="lazy" src="{{root}}images/lessons/binary-addition-example.svg"/><figcaption>10011010 + 00101101 = 11000111. The orange 1s are the carries.</figcaption></figure>
 <p>Here is the working for each column, starting from the right:</p>
 <div class="table-wrap"><table class="lesson-table lesson-table--equal"><thead><tr><th>Column</th><th>Add</th><th>Write</th><th>Carry</th></tr></thead><tbody>
 <tr><td>1</td><td>0 + 1 = 1</td><td>1</td><td>0</td></tr>
@@ -118,7 +118,7 @@
 <p>Numbers are held in <strong>registers</strong> while the computer works on them. An 8-bit register has room for exactly eight bits, so the biggest value it can hold is 11111111, which is 255.</p>
 <p>So what happens when an addition gives an answer bigger than 255? Go back to the first example, but this time give the first number a 1 in the 64 column instead of a 0.</p>
 <p><strong>For example:</strong> add 11011010 and 00101101.</p>
-<figure class="lesson-figure is-wide"><img alt="11011010 is written above 00101101. Carries of 1 go into the 16, 32, 64 and 128 columns, and the last carry needs a 9th column, 256, which the 8-bit register does not have. The register keeps 00000111, which is 7, although 218 + 45 = 263." loading="lazy" src="{{root}}images/lessons/binary-overflow-example.svg"/><figcaption>The carry out of the 128 column has no column to go into.</figcaption></figure>
+<figure class="lesson-figure lesson-figure--cropped is-wide"><img alt="11011010 is written above 00101101. Carries of 1 go into the 16, 32, 64 and 128 columns, and the last carry needs a 9th column, 256, which the 8-bit register does not have. The register keeps 00000111, which is 7, although 218 + 45 = 263." loading="lazy" src="{{root}}images/lessons/binary-overflow-example.svg"/><figcaption>The carry out of the 128 column has no column to go into.</figcaption></figure>
 <p>The first six columns work out exactly as before. Then:</p>
 <ul>
 <li>64 column: 1 + 0 + 1 (carry) = 10. Write 0 and carry 1.</li>
