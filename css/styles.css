@@ -6913,7 +6913,7 @@ body.ppf-viewing { overflow: hidden; }
 .gm[hidden] { display: none; }
 .gm .nt-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .gm-file-box { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
-.gm-file-box[hidden], .gm-stage[hidden] { display: none; }
+.gm-file-box[hidden] { display: none; }
 .gm-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
 .gm-controls .np-field { width: auto; }
 .gm-stepper { display: inline-flex; align-items: center; gap: 8px; }
@@ -6923,6 +6923,23 @@ body.ppf-viewing { overflow: hidden; }
 .gm-check input { width: 20px; height: 20px; }
 .gm-make { min-height: 48px; min-width: 190px; font-size: 1.1rem; }
 .gm-make:disabled { opacity: 0.6; cursor: wait; }
+
+.gm-box { display: grid; gap: 12px; }
+.gm-box-buttons { margin: 0; }
+.gm-stage:not(.gm-stage--ran) .gm-bar { display: none; }
+.gm-stage:not(.gm-stage--ran) .gm-status { font-weight: 400; color: var(--text-muted); }
+/* Full screen: the box fills the screen, the stage grows, and names and titles get bigger for a classroom screen. */
+.gm-box:fullscreen, .gm-box:-webkit-full-screen {
+  display: flex; flex-direction: column; justify-content: safe center; gap: 16px; box-sizing: border-box;
+  width: 100%; height: 100%; padding: 24px; background: var(--bg); overflow: auto;
+}
+.gm-box:fullscreen .gm-stage { flex: 0 0 auto; }   /* keeps its full height; the box scrolls if the cards are taller than the screen */
+.gm-box:fullscreen .gm-box-buttons { justify-content: center; }
+.gm-box:fullscreen .gm-status { font-size: clamp(1.2rem, 2.4vw, 2rem); }
+.gm-box:fullscreen .gm-cards { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.gm-box:fullscreen .gm-card-title { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
+.gm-box:fullscreen .gm-slot { font-size: clamp(1rem, 1.5vw, 1.4rem); padding-top: 5px; padding-bottom: 5px; }
+.gm-box:fullscreen .gm-spinner { top: 5px; }
 
 /* The stage holds the status line, the 4 second progress bar and the cards. */
 .gm-stage { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }

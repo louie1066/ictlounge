@@ -50,12 +50,14 @@
     drum: root.querySelector("[data-drum]"),
     make: root.querySelector("[data-make]"),
     message: root.querySelector("[data-message]"),
+    box: root.querySelector("[data-box]"),
+    again: root.querySelector("[data-make-again]"),
+    full: root.querySelector("[data-full]"),
     stage: root.querySelector("[data-stage]"),
     status: root.querySelector("[data-status]"),
     bar: root.querySelector("[data-bar]"),
     cards: root.querySelector("[data-cards]"),
     confetti: root.querySelector("[data-confetti]"),
-    after: root.querySelector("[data-after]"),
     copy: root.querySelector("[data-copy]")
   };
 
@@ -582,6 +584,14 @@
 
   function setStatus(text) { el.status.textContent = text; }
 
+  // The two Make buttons (under the controls, and under the cards for full screen) always match.
+  function setMakeButtons(disabled, label) {
+    [el.make, el.again].forEach(function (b) {
+      b.disabled = disabled;
+      if (label) { b.textContent = label; }
+    });
+  }
+
   function frame(now) {
     var t = now - startTime;
     if (t >= ANIMATION_MS) { finish(); return; }
@@ -609,9 +619,8 @@
     setStatus("Your groups are ready: " + plural(n, "name", "names") + " in " + sizeText(n, lastGroups.length) + ".");
     el.stage.classList.remove("gm-stage--busy");
     burstConfetti();
-    el.after.hidden = false;
-    el.make.disabled = false;
-    el.make.textContent = "Make new groups";
+    el.copy.hidden = false;
+    setMakeButtons(false, "Make new groups");
     busy = false;
   }
 
@@ -651,10 +660,9 @@
     lastGroups = dealGroups(names, count);   // the groups are decided here; the reveal only shows them
     pool = names;
     busy = true;
-    el.make.disabled = true;
-    el.after.hidden = true;
-    el.stage.hidden = false;
-    el.stage.classList.add("gm-stage--busy");
+    setMakeButtons(true);
+    el.copy.hidden = true;
+    el.stage.classList.add("gm-stage--ran", "gm-stage--busy");
     el.cards.classList.remove("gm-cards--done");
     el.cards.setAttribute("aria-busy", "true");
 
@@ -671,7 +679,9 @@
       startTime = performance.now();          // the sound is set to start 20 ms after this
       frameId = window.requestAnimationFrame(frame);
     }
-    el.stage.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    if (!document.fullscreenElement) {
+      el.box.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    }
   }
 
   /* ---------- 6. Sound ---------- */
@@ -815,6 +825,22 @@
     done(ok);
   }
 
+  /* ---------- Full screen: the cards, the status line and the buttons under them ---------- */
+
+  function toggleFullScreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+      return;
+    }
+    if (!el.box.requestFullscreen) {
+      say("Full screen is not available in this browser.");
+      return;
+    }
+    el.box.requestFullscreen().catch(function () {
+      say("This browser did not allow full screen.");
+    });
+  }
+
   /* ---------- 8. Saved classes ---------- */
 
   function readClasses() {
@@ -908,6 +934,11 @@
   el.less.addEventListener("click", function () { stepGroups(-1); });
   el.more.addEventListener("click", function () { stepGroups(1); });
   el.make.addEventListener("click", makeGroups);
+  el.again.addEventListener("click", makeGroups);
+  el.full.addEventListener("click", toggleFullScreen);
+  document.addEventListener("fullscreenchange", function () {
+    el.full.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+  });
   el.copy.addEventListener("click", copyGroups);
   el.save.addEventListener("click", saveClass);
   el.load.addEventListener("click", openClass);
