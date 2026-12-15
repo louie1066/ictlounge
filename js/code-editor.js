@@ -26,6 +26,8 @@
   var MAX_IMAGE_BYTES = 2 * 1024 * 1024;
   var IMAGE_EXT = /\.(png|jpe?g|gif|svg|webp|avif|bmp|ico)$/i;
   var DEBOUNCE_MS = 500;
+  var MAX_IMAGES = 50;                       // pictures are kept in memory, so there is a limit in number and in total size
+  var MAX_TOTAL_BYTES = 25 * 1024 * 1024;
 
   function $(selector) { return root.querySelector(selector); }
 
@@ -379,6 +381,12 @@
         var reader = new FileReader();
         reader.onload = function () {
           images = images.filter(function (img) { return img.name !== file.name; });
+          var total = images.reduce(function (sum, img) { return sum + img.file.size; }, 0);
+          if (images.length >= MAX_IMAGES || total + file.size > MAX_TOTAL_BYTES) {
+            problems.push("“" + file.name + "” was not added. You can have up to " + MAX_IMAGES + " pictures and 25 MB of pictures in total. Remove some pictures first.");
+            finish();
+            return;
+          }
           images.push({ name: file.name, file: file, dataUrl: String(reader.result) });
           added++;
           finish();
@@ -745,11 +753,16 @@
       files.filter(function (f) { return f.name.indexOf("/") > 0 && /\.html?$/i.test(f.name); })
         .forEach(function (f) { problems.push("“" + f.name + "” is in a folder, so it was not opened as a page."); });
       // Pictures
-      var newImages = [], pending = [];
+      var newImages = [], pending = [], accepted = 0;
       files.forEach(function (f) {
         var ext = (f.name.match(/\.([A-Za-z0-9]+)$/) || [])[1];
         if (!ext || !MIME[ext.toLowerCase()]) { return; }
         if (f.bytes.length > MAX_IMAGE_BYTES) { problems.push("The picture “" + f.name + "” is bigger than 2 MB, so it was not added."); return; }
+        if (newImages.length + pending.length >= MAX_IMAGES || accepted + f.bytes.length > MAX_TOTAL_BYTES) {
+          problems.push("The picture “" + f.name + "” was not added. You can have up to " + MAX_IMAGES + " pictures and 25 MB of pictures in total.");
+          return;
+        }
+        accepted += f.bytes.length;
         var blob = new Blob([f.bytes], { type: MIME[ext.toLowerCase()] });
         pending.push(new Promise(function (resolve) {
           var reader = new FileReader();
