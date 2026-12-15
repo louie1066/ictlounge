@@ -2796,6 +2796,8 @@ html[data-theme="dark"] .header-tools #themeToggle { color: #ffff00; border-colo
 .figure-group > .lesson-figure.lesson-figure--cropped:not(.is-wide) img {
   aspect-ratio: auto;
   object-fit: contain;
+  padding: 3px 0;
+  box-sizing: border-box;
 }
 
 /* v189: a small picture (class is-small, for simple cartoon pictures such as the section title pictures) that is
