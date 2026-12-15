@@ -15,10 +15,10 @@
       "points": [
         "<strong>Motherboard</strong>: the main circuit board that all the other parts connect to",
         "<strong>CPU (processor)</strong>: carries out instructions, processes data and controls the flow of data",
-        "<strong>RAM</strong>: temporary, read/write and volatile (loses data with no power); holds the programs and data in use",
-        "<strong>ROM</strong>: permanent, read only and non-volatile; holds the start-up instructions",
+        "<strong>RAM</strong>: holds the programs and data in use<ul><li><strong>Features</strong>: temporary; read/write; volatile (loses data with no power); fast</li></ul>",
+        "<strong>ROM</strong>: holds the start-up instructions<ul><li><strong>Features</strong>: permanent; read only; non-volatile</li></ul>",
         "<strong>Cards</strong>: a graphics card sends images to the monitor; a sound card inputs and outputs sound; a network interface card (NIC) connects to a network",
-        "<strong>Backing storage</strong>: keeps files and programs permanently; larger and cheaper per GB than RAM but slower; internal or external",
+        "<strong>Backing storage</strong>: keeps files and programs permanently<ul><li><strong>Features</strong>: non-volatile; internal or external</li><li><strong>Advantages</strong>: larger; cheaper per GB than RAM</li><li><strong>Disadvantages</strong>: slower than RAM</li></ul>",
         "<strong>Input and output devices</strong>: input devices send data into the computer; output devices show or send out the results"
       ]
     },
@@ -34,27 +34,29 @@
       "heading": "Operating systems",
       "points": [
         "<strong>Operating system</strong>: manages inputs, outputs, files, memory and security, and runs software",
-        "<strong>Command line interface (CLI)</strong>: typed commands; needs little computer power but commands must be remembered",
-        "<strong>Graphical user interface (GUI)</strong>: windows, icons, menus and pointers; easy to use but needs more power",
-        "<strong>Gesture based</strong>: touch gestures such as tap and swipe, or body movements read by cameras",
-        "<strong>Dialogue based</strong>: spoken commands; hands-free but can fail in noisy places"
+        "<strong>Command line interface (CLI)</strong>: typed commands<ul><li><strong>Advantages</strong>: needs little computer power</li><li><strong>Disadvantages</strong>: commands must be remembered and typed exactly</li></ul>",
+        "<strong>Graphical user interface (GUI)</strong>: windows, icons, menus and pointers<ul><li><strong>Advantages</strong>: easy to use</li><li><strong>Disadvantages</strong>: needs more computer power</li></ul>",
+        "<strong>Gesture based</strong>: touch gestures such as tap, swipe and pinch, or body movements read by cameras",
+        "<strong>Dialogue based</strong>: spoken commands, such as virtual assistants<ul><li><strong>Advantages</strong>: hands-free</li><li><strong>Disadvantages</strong>: can fail in noisy places</li></ul>"
       ]
     },
     {
       "heading": "Types of computer",
       "points": [
-        "<strong>Desktop</strong>: cheaper, easy to upgrade and comfortable to use, but not portable and needs mains power; used for office work, education, gaming and entertainment",
-        "<strong>Laptop</strong>: portable with a built-in screen, keyboard and battery; limited battery life and easy to steal",
-        "<strong>Tablet, smartphone and phablet</strong>: very portable touch-screen devices; less powerful with smaller screens; a phablet sits between a phone and a tablet",
+        "<strong>Desktop</strong>: used for office work, education, gaming and entertainment<ul><li><strong>Advantages</strong>: cheaper; easy to upgrade; comfortable</li><li><strong>Disadvantages</strong>: large; not portable; needs mains power</li></ul>",
+        "<strong>Laptop</strong>:<ul><li><strong>Features</strong>: built-in screen, keyboard, battery and Wi-Fi</li><li><strong>Advantages</strong>: portable; works on battery</li><li><strong>Disadvantages</strong>: limited battery life; can overheat; easy to steal</li></ul>",
+        "<strong>Tablet</strong>:<ul><li><strong>Features</strong>: touch screen over 7 inches</li><li><strong>Advantages</strong>: very portable; long battery life</li><li><strong>Disadvantages</strong>: less power and storage than a laptop</li></ul>",
+        "<strong>Smartphone</strong>:<ul><li><strong>Features</strong>: touch screen under 6.5 inches</li><li><strong>Advantages</strong>: smallest; best for calls and messages</li><li><strong>Disadvantages</strong>: small screen; easy to lose</li></ul>",
+        "<strong>Phablet</strong>:<ul><li><strong>Features</strong>: screen of about 6.5 to 7 inches</li><li><strong>Advantages</strong>: more powerful than a smartphone</li><li><strong>Disadvantages</strong>: bulky; less practical for calls</li></ul>",
         "<strong>Portability and expandability</strong>: smaller devices are easier to carry but harder to upgrade; desktops are the easiest to expand"
       ]
     },
     {
       "heading": "Emerging technologies",
       "points": [
-        "<strong>Artificial intelligence (AI)</strong>: computers that copy human intelligence; better forecasts, safer transport and medical care, but job losses, unfair results and loss of privacy",
-        "<strong>Virtual reality (VR)</strong>: an artificial world entered through a headset; used for training, design and treating phobias; costly and can cause health problems",
-        "<strong>Augmented reality (AR)</strong>: computer images added to the real world, seen through a camera and screen such as a phone; used for shopping, navigation and games; can distract",
+        "<strong>Artificial intelligence (AI)</strong>: computers that copy human intelligence<ul><li><strong>Advantages</strong>: better forecasts; safer transport; better medical care; easier learning</li><li><strong>Disadvantages</strong>: job losses; unfair results; loss of privacy; over-reliance</li></ul>",
+        "<strong>Virtual reality (VR)</strong>: an artificial world entered through a headset<ul><li><strong>Advantages</strong>: training; design; treating phobias</li><li><strong>Disadvantages</strong>: health problems; high cost; isolation</li></ul>",
+        "<strong>Augmented reality (AR)</strong>: computer images added to the real world, seen through a camera and screen such as a phone<ul><li><strong>Advantages</strong>: shopping; navigation; games</li><li><strong>Disadvantages</strong>: distraction; less privacy</li></ul>",
         "<strong>Extended reality</strong>: VR and AR together"
       ]
     }

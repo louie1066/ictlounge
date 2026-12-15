@@ -5,17 +5,17 @@
       "heading": "Networks",
       "points": [
         "<strong>Network</strong>: two or more computers linked to share files, printers and an internet connection",
-        "<strong>LAN</strong>: a cabled network in one room or building; cheap to share resources and harder to hack, but viruses spread and a failed server or cable stops the network",
-        "<strong>WLAN</strong>: a LAN that uses Wi-Fi; no cables and easy to add devices, but slower, open to interference and easier to hack",
-        "<strong>WAN</strong>: networks joined over a large area, such as the internet; connects people worldwide, but is slower and less secure"
+        "<strong>LAN</strong>: a cabled network in one room or building<ul><li><strong>Advantages</strong>: shared printers and files; harder to hack; easy to monitor</li><li><strong>Disadvantages</strong>: viruses spread; trailing cables; stops if the server fails; high set-up cost</li></ul>",
+        "<strong>WLAN</strong>: a LAN that uses Wi-Fi<ul><li><strong>Advantages</strong>: no cables; cheaper; easy to add devices; use anywhere in range</li><li><strong>Disadvantages</strong>: weak spots; interference; slower; easier to hack</li></ul>",
+        "<strong>WAN</strong>: networks joined over a large area, such as the internet<ul><li><strong>Advantages</strong>: connects people worldwide; shares files far away</li><li><strong>Disadvantages</strong>: security risks; viruses; slower; hard to monitor</li></ul>"
       ]
     },
     {
       "heading": "Network environments",
       "points": [
-        "<strong>Internet</strong>: a public worldwide network owned by no one; huge amounts of information and communication, but misinformation, cyber-crime and unsuitable content",
-        "<strong>Intranet</strong>: a private network inside one organisation, such as a school, needing a login; more secure and only relevant information, but costly to set up",
-        "<strong>Extranet</strong>: an intranet that also lets some outsiders in, such as suppliers and customers; easy sharing and automatic orders, but a higher risk of data breaches"
+        "<strong>Internet</strong>: a public worldwide network owned by no one<ul><li><strong>Advantages</strong>: huge information; worldwide communication; cheap calls by VoIP</li><li><strong>Disadvantages</strong>: misinformation; cyber-crime; malware; unsuitable content</li></ul>",
+        "<strong>Intranet</strong>: a private network inside one organisation, such as a school, needing a login<ul><li><strong>Advantages</strong>: more secure; only relevant information</li><li><strong>Disadvantages</strong>: one hack exposes all data; costly to set up</li></ul>",
+        "<strong>Extranet</strong>: an intranet that also lets some outsiders in, such as suppliers and customers<ul><li><strong>Advantages</strong>: automatic orders; easy sharing; better customer service</li><li><strong>Disadvantages</strong>: expensive; outsiders raise the risk of data breaches</li></ul>"
       ]
     },
     {
@@ -33,9 +33,10 @@
     {
       "heading": "Wi-Fi and Bluetooth",
       "points": [
-        "<strong>Wi-Fi</strong>: connects devices to a network through a router by radio waves; range about 45 m indoors; up to 1300 Mbps; protected by WPA2 or WPA3 encryption",
+        "<strong>Wireless networks</strong>:<ul><li><strong>Advantages</strong>: move devices freely; fewer cables to trip over; cheaper</li><li><strong>Disadvantages</strong>: easier to hack; dead zones; interference from walls and devices</li></ul>",
+        "<strong>Wi-Fi</strong>: connects devices to a network through a router by radio waves<ul><li><strong>Features</strong>: range about 45 m indoors; up to 1300 Mbps; WPA2 or WPA3 encryption</li></ul>",
         "<strong>Wi-Fi frequencies</strong>: 2.4 GHz has a longer range (up to 600 Mbps); 5 GHz is faster (up to 1300 Mbps) but has a shorter range",
-        "<strong>Bluetooth</strong>: connects devices close together (about 10 m) after pairing; up to 3 Mbps; used for keyboards, speakers, headsets and sharing files between phones",
+        "<strong>Bluetooth</strong>: connects devices close together after pairing<ul><li><strong>Features</strong>: range about 10 m; up to 3 Mbps; 128-bit encryption</li><li><strong>Uses</strong>: keyboards, speakers, headsets, sharing files between phones</li></ul>",
         "<strong>Connecting</strong>: Wi-Fi: choose the network name and type its password; Bluetooth: turn it on, scan, then pair the devices",
         "<strong>Similarities and differences</strong>: both are wireless and use radio waves; Wi-Fi has a longer range, is much faster and suits many computers; Bluetooth suits a few simple devices close together"
       ]
@@ -53,17 +54,17 @@
       "points": [
         "<strong>Cloud computing</strong>: storing and using files and software on servers over the internet instead of on your own computer",
         "<strong>How data is managed</strong>: files are uploaded, backed up automatically and kept in sync, so others can share and edit the same up-to-date copy",
-        "<strong>Advantages</strong>: access from any device with internet; easy sharing and working together; the provider backs up the data",
-        "<strong>Disadvantages</strong>: no internet means no access; data is not fully secure; the provider could close; large amounts of storage cost money"
+        "<strong>Cloud storage</strong>:<ul><li><strong>Advantages</strong>: access from any device; easy sharing and working together; provider backs up the data</li><li><strong>Disadvantages</strong>: no internet, no access; not fully secure; provider could close; large storage costs money</li></ul>"
       ]
     },
     {
       "heading": "Network security",
       "points": [
         "<strong>Privacy and confidentiality</strong>: data sent across a network can be intercepted, so personal and sensitive data must be protected, for example by encryption",
-        "<strong>Passwords</strong>: prove a user's right to log in; strong passwords are long and mix upper and lower case, numbers and symbols; weak ones are short, common or personal",
+        "<strong>Passwords</strong>: prove a user's right to log in<ul><li><strong>Strong</strong>: 10+ characters; mixed case, numbers and symbols; random</li><li><strong>Weak</strong>: short; common (123456); personal details</li></ul>",
         "<strong>Stopping password interception</strong>: use up-to-date anti-spyware and change passwords regularly",
-        "<strong>Other authentication</strong>: zero login (confirm on your phone), biometrics (fingerprint, face, iris), magnetic stripe cards, smart cards, and physical or electronic tokens that give one-time codes",
+        "<strong>Other authentication</strong>: zero login (confirm on your phone), magnetic stripe cards, smart cards, and physical or electronic tokens that give one-time codes",
+        "<strong>Biometrics</strong>: fingerprint, face, iris or retina<ul><li><strong>Advantages</strong>: unique; cannot be lost, forgotten or stolen</li></ul>",
         "<strong>Anti-malware and antivirus</strong>: find and remove viruses, or quarantine files they cannot clean; must run all the time and be kept up to date",
         "<strong>Scanning</strong>: scan pen drives, external drives and downloaded files before opening them"
       ]
@@ -71,9 +72,9 @@
     {
       "heading": "Electronic conferencing",
       "points": [
-        "<strong>Video-conferencing</strong>: people see and hear each other over the internet; needs a webcam, microphone, speakers, screen, conference software and a fast connection; saves travel, but needs good internet and equipment",
-        "<strong>Audio-conferencing</strong>: voice only, using VoIP; needs a microphone and speakers; works on slower connections, but faces cannot be seen",
-        "<strong>Web-conferencing (webinar)</strong>: one presenter broadcasts to a large audience; good for training many people, but needs a fast, stable connection"
+        "<strong>Video-conferencing</strong>: people see and hear each other over the internet<ul><li><strong>Features</strong>: webcam, microphone, speakers, screen, conference app, fast internet</li><li><strong>Advantages</strong>: no travel costs; quicker decisions; safer; less pollution</li><li><strong>Disadvantages</strong>: costly equipment; needs good internet; poor video on slow links; cannot pass objects around</li></ul>",
+        "<strong>Audio-conferencing</strong>: voice only, using VoIP<ul><li><strong>Features</strong>: microphone, speakers, app</li><li><strong>Advantages</strong>: works on slower connections; cheaper than phone calls abroad</li><li><strong>Disadvantages</strong>: faces cannot be seen</li></ul>",
+        "<strong>Web-conferencing (webinar)</strong>: one presenter broadcasts to a large audience<ul><li><strong>Advantages</strong>: trains large groups anywhere</li><li><strong>Disadvantages</strong>: needs a fast, stable connection; one-way only</li></ul>"
       ]
     }
   ],
