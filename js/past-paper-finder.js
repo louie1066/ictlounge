@@ -480,7 +480,9 @@
     dlPaper: $("[data-dl-paper]"), dlMs: $("[data-dl-ms]"), unkeepAll: $("[data-unkeep]"),
     nameQp: $("[data-name-qp]"), nameMs: $("[data-name-ms]"), pack: $("[data-pack]"), renumber: $("[data-renumber]"),
     progWrap: $("[data-progress]"), progBar: $("[data-progress] [data-bar]"), progTrack: $("[data-progress] .pdf-bar"),
-    progText: $("[data-progress-text]"),
+    progText: $("[data-progress-text]"), guide: $("[data-guide]"),
+    stepSyllabus: $('[data-step="syllabus"]'), stepTerms: $('[data-step="terms"]'), stepSchemes: $('[data-step="schemes"]'),
+    stepFind: $('[data-step="find"]'),
     strict: $("[data-strict]"), run: $("[data-run]"), clear: $("[data-clear]"), status: $("[data-status]"),
     results: $("[data-results]"), summary: $("[data-summary]"), list: $("[data-list]"), copy: $("[data-copy]"), copyStatus: $("[data-copy-status]"),
     heading: $("#ppf-h5"),
@@ -541,6 +543,7 @@
   function addSyllabus(file) {
     if (!file) { return; }
     if (!isPdf(file)) { say("The syllabus must be a PDF file."); return; }
+    goTo(el.stepTerms);   // on to step 2, where the key words appear
     el.sylName.textContent = "Reading " + file.name + "…";
     queue = queue.then(function () {
       return readPdf(file, function (i, n) { el.sylName.textContent = "Reading " + file.name + ": page " + i + " of " + n; }).then(function (pages) {
@@ -609,6 +612,7 @@
         });
       });
     });
+    if (list.length - notPdf - full > 0) { goTo(want === "qp" ? el.stepSchemes : el.stepFind); }   // on to the next step
     var msg = [];
     if (moved) { msg.push(plural(moved, "file was", "files were") + " put in the other list, because the file name says it is " + (want === "ms" ? "a past paper." : "a mark scheme.")); }
     if (full) { msg.push("Up to " + MAX_PAPERS + " past papers and " + MAX_SCHEMES + " mark schemes can be added. " + plural(full, "file was", "files were") + " left out."); }
@@ -1088,7 +1092,7 @@
   // covered by a white box with the new number. A number's new value comes from a map built in the order the questions
   // appear in the new file (oldest paper first), so 1, 2, 3... run on. The mark scheme uses the map of the paper it goes with.
   var NUM_QP = /^([1-9]\d?)(?=\s|$)/, NUM_MS = /^([1-9]\d?)(?=\(|\s|$)/;
-  function stemSpots(content, view, vw, ms) {
+  function stemSpots(content, view, vw, vh, ms) {
     var re = ms ? NUM_MS : NUM_QP, out = [];
     content.items.forEach(function (it) {
       var str = (it.str || "").replace(/^\s+/, "");
@@ -1097,8 +1101,9 @@
       var m = re.exec(str);
       if (!m) { return; }
       var size = Math.abs(it.transform[3]) || 10, digits = m[1].length;
-      out.push({ num: m[1], x: it.transform[4], y: it.transform[5], size: size,
-        nw: Math.max((it.width || 0) * digits / str.length, size * 0.6 * digits) });
+      var nw = Math.max((it.width || 0) * digits / str.length, size * 0.6 * digits);
+      out.push({ num: m[1], x: it.transform[4], y: it.transform[5], size: size, nw: nw,
+        fx: (it.transform[4] - view[0] + nw / 2) / vw, fy: (view[3] - it.transform[5] - size * 0.35) / vh });   // centre, as fractions of the page
     });
     return out;
   }
@@ -1112,11 +1117,18 @@
       keptList(item).forEach(function (n) {
         step = step.then(function () {
           return doc.getPage(n).then(function (page) {
-            var view = page.view, vw = view[2] - view[0];
+            var view = page.view, vw = view[2] - view[0], vh = view[3] - view[1];
             // A mark scheme's numbers are only read from its question table pages (not the marking principles)
             if (ms && item.index && !item.index.body[n]) { item.spots[n] = []; page.cleanup(); return; }
             return page.getTextContent().then(function (content) {
-              item.spots[n] = stemSpots(content, view, vw, ms);
+              item.spots[n] = stemSpots(content, view, vw, vh, ms);
+              // A number under a white box belongs to a question that has been removed (turned pages are not checked)
+              var boxes = (item.whiteouts && item.whiteouts[n]) || [];
+              if (boxes.length && !(page.rotate % 360)) {
+                item.spots[n].forEach(function (sp) {
+                  sp.hidden = boxes.some(function (r) { return sp.fx >= r.x && sp.fx <= r.x + r.w && sp.fy >= r.y && sp.fy <= r.y + r.h; });
+                });
+              }
               page.cleanup();
             });
           });
@@ -1125,16 +1137,25 @@
       return step.then(function () { doc.loadingTask.destroy(); }, function (err) { doc.loadingTask.destroy(); throw err; });
     });
   }
+  // The question numbers that are in the new paper, in order: numbers on the kept pages that are real question numbers of the
+  // paper and are not under a white box
+  function visibleStems(item) {
+    var valid = Object.create(null), any = false, seen = Object.create(null), out = [];
+    (item.segs || []).forEach(function (sg) { if (sg.q > 0) { valid[String(sg.q)] = true; any = true; } });
+    keptList(item).forEach(function (n) {
+      ((item.spots && item.spots[n]) || []).slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }).forEach(function (sp) {
+        if (sp.hidden || seen[sp.num] || (any && !valid[sp.num])) { return; }
+        seen[sp.num] = true; out.push(sp.num);
+      });
+    });
+    return out;
+  }
   // Builds item.renumber (old number -> new number) for each paper, numbering on across the papers in order
   function buildRenumber(qpItems) {
     var next = 1;
     qpItems.forEach(function (item) {
       item.renumber = Object.create(null);
-      keptList(item).forEach(function (n) {
-        (item.spots[n] || []).slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }).forEach(function (s) {
-          if (!item.renumber[s.num]) { item.renumber[s.num] = String(next++); }
-        });
-      });
+      visibleStems(item).forEach(function (num) { item.renumber[num] = String(next++); });
     });
   }
   // The function that gives the new number for a file's items: a paper uses its own map, a mark scheme the map of its paper
@@ -1153,7 +1174,7 @@
   }
   function overlayWhole(lib, pg, font, spots, rmap) {
     if (!rmap || !spots || ((pg.getRotation().angle % 360) + 360) % 360 !== 0) { return; }
-    spots.forEach(function (sp) { var nu = rmap(sp.num); if (nu && nu !== sp.num) { coverNumber(lib, pg, font, sp, nu, 0, 0); } });
+    spots.forEach(function (sp) { var nu = rmap(sp.num); if (nu && nu !== sp.num && !sp.hidden) { coverNumber(lib, pg, font, sp, nu, 0, 0); } });
   }
   function changedList(item) {
     return Object.keys(item.renumber || {}).filter(function (k) { return item.renumber[k] !== k; })
@@ -1197,7 +1218,7 @@
             var row = Math.max(0, Math.floor((view[3] - l.y - l.h) / vh * H));
             if (row < H * 0.1) { topLines.push({ row: row, text: l.text }); }   // the printed page number is in the top rows
             if ((l.x - view[0]) / vw < 0.3 && PART.test(l.text)) {
-              starts.push({ row: row, stem: /^[1-9]\d?(\s|$)/.test(l.text) });
+              starts.push({ row: row, stem: /^[1-9]\d?(\s|$)/.test(l.text), text: l.text });
             }
           });
           page.cleanup();
@@ -1317,6 +1338,8 @@
     plan.pages.forEach(function (P) {
       step = step.then(function () {
         var page = out.addPage([plan.W, plan.H]);
+        var pageNo = out.getPageCount();   // where each piece lands, for the mark scheme guide
+        P.items.forEach(function (it) { ctx.item.placed.push({ n: it.piece.s.n, r0: it.piece.r0, r1: it.piece.r1, page: pageNo }); });
         var jobs = P.items.map(function (it) {
           var p = it.piece, s = p.s, k = s.vh / s.H, v = s.view;
           var l = v[0] + s.vw * PACK.colL, rt = v[0] + s.vw * PACK.colR;   // the margins (and any writing in them) are left off
@@ -1327,7 +1350,7 @@
               var xShift = x + s.vw * PACK.colL - l, yBottom = v[3] - p.r1 * k, yShift = y - yBottom;
               s.spots.forEach(function (sp) {
                 var nu = ctx.rmap(sp.num);
-                if (nu && nu !== sp.num && sp.y >= yBottom - 2 && sp.y <= v[3] - p.r0 * k) { coverNumber(lib, page, font, sp, nu, xShift, yShift); }
+                if (nu && nu !== sp.num && !sp.hidden && sp.y >= yBottom - 2 && sp.y <= v[3] - p.r0 * k) { coverNumber(lib, page, font, sp, nu, xShift, yShift); }
               });
             }
             s.rects.forEach(function (r) {   // the white boxes inside this piece
@@ -1364,6 +1387,7 @@
           whiteOut(lib, pg, wo[list[k]]);
           overlayWhole(lib, pg, ctx.font, item.spots && item.spots[list[k]], ctx.rmap);
           out.addPage(pg);
+          item.whole[list[k]] = out.getPageCount();
         });
       });
     };
@@ -1380,7 +1404,7 @@
       nums.slice(firstWo).forEach(function (n) {
         step = step.then(function () { return scanPage(doc, n, wo[n]).catch(function () { return { n: n, rotated: true }; }); })
           .then(function (s) {
-            if (!s.rotated) { s.spots = item.spots && item.spots[n]; flow.push(s); return null; }
+            if (!s.rotated) { s.spots = item.spots && item.spots[n]; item.scans[n] = s; flow.push(s); return null; }
             return flush().then(function () { return copyWhole([n]); });
           });
       });
@@ -1388,13 +1412,119 @@
     });
   }
 
-  function joinKept(lib, items, pack) {
+  // The mark scheme guide. For each question that is in the new past paper, the page and question number in the new mark scheme.
+  // Each page of the new mark scheme is noted as it is made: item.whole (original page -> new page, for pages copied whole) and
+  // item.placed (pieces of pages that were laid out again, with the rows they hold), so the guide is worked out from the real file.
+  function outPagesOf(ms, n) {
+    if (ms.whole && ms.whole[n]) { return [ms.whole[n]]; }
+    var list = [];
+    (ms.placed || []).forEach(function (p) { if (p.n === n && list.indexOf(p.page) < 0) { list.push(p.page); } });
+    return list.sort(function (a, b) { return a - b; });
+  }
+  function labelFromText(text) {
+    var m = /^([1-9]\d?)\s*((?:\(\s*[a-z]{1,4}\s*\)\s*)*)(?=[\s,–-]|$)/.exec(text);
+    return m ? m[1] + m[2].replace(/\s+/g, "") : "";
+  }
+  // The new page where the row of a label starts. A page laid out again is searched by the row of the label; a page
+  // copied whole is just its new page.
+  function msPageOfLabel(ms, label, n) {
+    var sc = ms.scans && ms.scans[n];
+    if (sc) {
+      var row = -1;
+      sc.starts.some(function (st) { if (labelFromText(st.text) === label) { row = st.row; return true; } return false; });
+      if (row >= 0) {
+        var found = 0;
+        (ms.placed || []).some(function (p) { if (p.n === n && row >= p.r0 && row < p.r1) { found = p.page; return true; } return false; });
+        if (found) { return found; }
+      }
+    }
+    var all = outPagesOf(ms, n);
+    return all.length ? all[0] : 0;
+  }
+  function guideRow(ms, paper, num) {
+    var stem = String(num);
+    var fam = ms.index.order.filter(function (k) { return k.replace(/\(.*$/, "") === stem; });
+    if (!fam.length) { return { why: "Not found in the mark scheme" }; }
+    var pages = msPagesFor(ms, stem).filter(function (n) { return ms.keep[n]; });
+    if (!pages.length) { return { why: "Its mark scheme page was not kept" }; }
+    var first = pages[0], last = pages[pages.length - 1];
+    var lo = msPageOfLabel(ms, fam[0], first);
+    if (!lo) { return { why: "Not found in the mark scheme" }; }
+    var hi = last === first ? lo : (outPagesOf(ms, last)[0] || lo);
+    if (hi < lo) { hi = lo; }
+    var shown = paper.renumber && paper.renumber[stem] ? paper.renumber[stem] : stem;
+    return { pages: lo === hi ? "Page " + lo : "Pages " + lo + " to " + hi,
+      labels: fam.map(function (k) { return shown + k.slice(stem.length); }).join(", ") };
+  }
+  function buildGuide(qpItems, msItems) {
+    return qpItems.map(function (paper) {
+      var g = { title: paper.name + " (" + sessionText(paper.info) + ")", rows: [], note: "" };
+      var ms = schemeFor(paper), nums = visibleStems(paper);
+      if (!nums.length) { g.note = "Question numbers were not found on the kept pages, so the questions cannot be listed."; return g; }
+      if (!ms) { g.note = "No mark scheme was added for this paper."; return g; }
+      if (msItems.indexOf(ms) < 0) { g.note = "No mark scheme pages were kept for this paper."; return g; }
+      nums.forEach(function (num) {
+        var r = guideRow(ms, paper, num);
+        r.q = paper.renumber && paper.renumber[num] ? paper.renumber[num] : num;
+        g.rows.push(r);
+      });
+      return g;
+    });
+  }
+  // The standard PDF fonts hold Western letters only, so anything else (a file name in another script) becomes a question mark
+  function safe(text) { return String(text == null ? "" : text).replace(/[^\x20-\x7e\xa0-\xff]/g, "?"); }
+  function wrapText(font, text, size, width) {
+    var lines = [], line = "";
+    safe(text).split(/\s+/).forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (line && font.widthOfTextAtSize(t, size) > width) { lines.push(line); line = w; } else { line = t; }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  // Writes the guide pages at the front of the new past paper. Returns how many pages it added.
+  function drawGuide(lib, out, font, bold, groups, msName) {
+    var W = 595.28, H = 841.89, M = 50, added = 0, page, y;
+    var colP = M + 150, colL = M + 290, ink = lib.rgb(0.1, 0.1, 0.1), grey = lib.rgb(0.45, 0.45, 0.45);
+    function text(t, x, size, f) { page.drawText(safe(t), { x: x, y: y, size: size, font: f || font, color: ink }); }
+    function newPage(first) {
+      page = out.addPage([W, H]); added++; y = H - 64;
+      text(first ? "Mark scheme guide" : "Mark scheme guide (continued)", M, 18, bold); y -= 24;
+      if (first) {
+        wrapText(font, "Use this guide to find the answers. For each question in this past paper it gives the page and question number in the mark scheme file " + msName + ". Page numbers count the pages of that file, starting at 1.", 10, W - 2 * M)
+          .forEach(function (ln) { text(ln, M, 10); y -= 14; });
+        y -= 8;
+      }
+    }
+    newPage(true);
+    groups.forEach(function (g) {
+      if (y < 170) { newPage(false); }
+      wrapText(bold, g.title, 11, W - 2 * M).forEach(function (ln) { text(ln, M, 11, bold); y -= 15; });
+      if (g.note) { wrapText(font, g.note, 10, W - 2 * M).forEach(function (ln) { text(ln, M, 10); y -= 14; }); y -= 10; return; }
+      text("Question in this paper", M, 9.5, bold); text("Mark scheme page", colP, 9.5, bold); text("Mark scheme question", colL, 9.5, bold);
+      y -= 5;
+      page.drawLine({ start: { x: M, y: y }, end: { x: W - M, y: y }, thickness: 0.6, color: grey });
+      y -= 14;
+      g.rows.forEach(function (r) {
+        var lines = r.why ? wrapText(font, r.why, 10, W - M - colP) : wrapText(font, r.labels, 10, W - M - colL);
+        if (y - lines.length * 13 < 60) { newPage(false); }
+        text(r.q, M, 10);
+        if (!r.why) { text(r.pages, colP, 10); }
+        lines.forEach(function (ln, i) { if (i) { y -= 13; } text(ln, r.why ? colP : colL, 10); });
+        y -= 16;
+      });
+      y -= 10;
+    });
+    return added;
+  }
+  function joinKept(lib, items, pack, front) {
     if (!items.length) { return Promise.resolve(null); }
     return lib.PDFDocument.create().then(function (out) {
-      return out.embedFont(lib.StandardFonts.Helvetica).then(function (font) {
-        var step = Promise.resolve();
+      return Promise.all([out.embedFont(lib.StandardFonts.Helvetica), out.embedFont(lib.StandardFonts.HelveticaBold)]).then(function (fonts) {
+        var font = fonts[0], extra = front ? front(out, font, fonts[1]) : 0, step = Promise.resolve();
         items.forEach(function (item) {
-          var ctx = { font: font, rmap: rmapFor(item) };
+          item.whole = Object.create(null); item.placed = []; item.scans = Object.create(null);   // where its pages land (for the guide)
+          var ctx = { font: font, rmap: rmapFor(item), item: item };
           step = step.then(function () { return item.file.arrayBuffer(); })
             .then(function (buf) { return lib.PDFDocument.load(buf, { ignoreEncryption: true }); })
             .then(function (src) {
@@ -1405,11 +1535,12 @@
                   whiteOut(lib, pg, item.whiteouts && item.whiteouts[nums[k]]);
                   overlayWhole(lib, pg, font, item.spots && item.spots[nums[k]], ctx.rmap);
                   out.addPage(pg);
+                  item.whole[nums[k]] = out.getPageCount();
                 });
               });
             });
         });
-        return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount() }; });
+        return step.then(function () { return out.save(); }).then(function (bytes) { return { bytes: bytes, pages: out.getPageCount(), extra: extra }; });
       });
     });
   }
@@ -1427,12 +1558,11 @@
   }
   // The animated panel shown while the files are made: the same merge picture as the Merge PDF tool. It stays on screen for at
   // least MIN_SHOW ms, so a quick job can still be seen.
-  var MIN_SHOW = 1700;
+  var MIN_SHOW = 2200;
   function showProgress(label) {
     el.progWrap.setAttribute("data-kind", "merge");
     el.progWrap.hidden = false;
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (el.progWrap.scrollIntoView) { el.progWrap.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" }); }
+    goTo(el.progWrap, "center");   // the panel scrolls into view so the animation can be seen
     el.progBar.style.transition = "none";
     el.progBar.style.width = "0%";
     void el.progBar.offsetWidth;
@@ -1459,6 +1589,13 @@
     });
   }
   function hideProgress() { el.progWrap.hidden = true; }
+  // Smooth scroll to a step (straight there when the visitor asks for reduced motion). The block is where it lands on screen.
+  function goTo(node, block) {
+    if (!node || !node.scrollIntoView) { return; }
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({ behavior: still ? "auto" : "smooth", block: block || "start" });
+  }
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
   function spotsAll(items, ms) {
     var step = Promise.resolve();
     items.forEach(function (it) { step = step.then(function () { return loadSpots(it, ms); }); });
@@ -1475,47 +1612,60 @@
     el.createStatus.textContent = "Creating the PDF files…";
     var started = Date.now();
     var renumberOn = el.renumber.checked, skippedMs = [];
+    var guideOn = el.guide.checked && qpItems.length > 0 && msItems.length > 0;
+    papers.concat(schemes).forEach(function (it) { it.spots = null; it.renumber = null; });   // the numbers are read afresh each time
     showProgress("Loading the PDF tools…");
     loadPdfLib().then(function (lib) {
       var pack = el.pack.checked;
-      var prep = renumberOn ? spotsAll(qpItems, false).then(function () { return spotsAll(msItems, true); })
+      var prep = (renumberOn || guideOn) ? spotsAll(qpItems, false).then(function () { return spotsAll(msItems, true); })
         .then(function () {
+          if (!renumberOn) { return; }
           buildRenumber(qpItems);
           msItems.forEach(function (ms) {
             var paper = papers.filter(function (p) { return p.id === ms.pairId; })[0];
             keptList(ms).forEach(function (n) {
               (ms.spots[n] || []).forEach(function (s) {
+                if (s.hidden) { return; }
                 if ((!paper || !paper.renumber || !paper.renumber[s.num]) && skippedMs.indexOf(s.num) < 0) { skippedMs.push(s.num); }
               });
             });
           });
         }) : Promise.resolve();
       return prep.then(function () {
-        setProgress(0.25, "Joining the past paper pages…");
-        return joinKept(lib, qpItems, pack).then(function (qp) {
-          setProgress(0.6, "Joining the mark scheme pages…");
-          return joinKept(lib, msItems, pack).then(function (ms) { return [qp, ms]; });
+        // The mark scheme is joined first: the guide at the front of the past paper needs to know where its pages ended up
+        setProgress(0.25, "Joining the mark scheme pages…");
+        return joinKept(lib, msItems, pack).then(function (ms) {
+          setProgress(0.6, "Joining the past paper pages…");
+          var front = guideOn ? function (out, font, bold) {
+            return drawGuide(lib, out, font, bold, buildGuide(qpItems, msItems), fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
+          } : null;
+          return joinKept(lib, qpItems, pack, front).then(function (qp) { return [qp, ms]; });
         });
       });
     }).then(function (r) {
       var changes = renumberOn ? qpItems.map(changedList).filter(function (c) { return c.length; })
         .map(function (c) { return c.join(", "); }).join("; ") : "";
-      if (renumberOn && skippedMs.length) {
-        changes += (changes ? ". " : "") + "Not renumbered in the mark scheme (no matching question on the kept pages): " + skippedMs.join(", ");
-      }
+      var skipNote = renumberOn && skippedMs.length ? "Not renumbered in the mark scheme (no matching question on the kept pages): " + skippedMs.join(", ") + "." : "";
       setProgress(0.9, "Writing the files…");
       setDownload(el.dlPaper, r[0], fileBase(el.nameQp.value, "past-paper") + ".pdf");
       setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
-      return finishProgress(started).then(function () {
+      // The bar fills over about two seconds and says Done. Then the panel goes, the download buttons appear and the page scrolls to them.
+      return finishProgress(started).then(function () { return wait(500); }).then(function () {
+        hideProgress();
         el.dlBox.hidden = false;
         el.createStatus.textContent = "Done. " +
-          (r[0] ? "The past paper has " + plural(r[0].pages, "page") + ". " : "No past paper pages were kept. ") +
+          (r[0] ? "The past paper has " + plural(r[0].pages, "page") + (r[0].extra ? " (including " + plural(r[0].extra, "guide page") + ")" : "") + ". " : "No past paper pages were kept. ") +
           (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + ". " : "No mark scheme pages were kept. ") +
-          (changes ? "Questions renumbered: " + changes + "." : "");
+          (el.guide.checked && qpItems.length && !msItems.length ? "No mark scheme guide was added because no mark scheme pages were kept. " : "") +
+          (changes ? "Questions renumbered: " + changes + ". " : "") + skipNote;
+        goTo(el.dlBox, "center");
+        var first = el.dlPaper.hidden ? el.dlMs : el.dlPaper;
+        if (first && !first.hidden && first.focus) { first.focus({ preventScroll: true }); }
       });
     }).catch(function () {
       hideProgress();
       el.createStatus.textContent = "The PDF files could not be created. One of the files may be damaged or protected with a password.";
+      goTo(el.createStatus, "center");
     }).then(function () {
       creating = false;
       refreshKeep();
@@ -1552,6 +1702,7 @@
     el.list.textContent = "";
     say("");
     drawLists();
+    goTo(el.stepSyllabus);   // back to step 1
   }
 
   function dropBox(drop, onFiles) {
@@ -1581,6 +1732,7 @@ el.vStage.addEventListener("pointerdown", startBox);
   el.create.addEventListener("click", createPdfs);
   el.pack.addEventListener("change", keepChanged);
   el.renumber.addEventListener("change", keepChanged);
+  el.guide.addEventListener("change", keepChanged);
   el.unkeepAll.addEventListener("click", function () {
     papers.concat(schemes).forEach(function (item) { item.keep = Object.create(null); });
     keepChanged();
