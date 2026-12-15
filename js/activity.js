@@ -94,7 +94,9 @@
       if (num) num.textContent = "Question " + (i + 1) + " of " + items.length;
       var opts = q.querySelector(".quiz-options");
       if (!opts) return;
-      shuffle(Array.prototype.slice.call(opts.children)).forEach(function (li, pos) {
+      var lis = Array.prototype.slice.call(opts.children);
+      // True / False questions (two options) keep True first and False second.
+      (lis.length === 2 ? lis : shuffle(lis)).forEach(function (li, pos) {
         opts.appendChild(li);
         var letter = li.querySelector(".quiz-letter");
         if (letter) letter.textContent = "ABCD".charAt(pos);

@@ -6,7 +6,8 @@
    3. Result card: score, percentage bar and a message, then "Try the test again" clears everything.
    4. A unit can have two question sets (.quiz-set). The key is then a list of two lists, and "New questions"
       clears the test and shows the other set.
-   5. Order: the questions and the answers inside each question are shuffled on every page load and every reset.
+   5. Order: the questions and the answers inside each question are shuffled on every page load and every reset
+      (True / False questions always keep True first, then False).
       The answer key still matches, because each radio keeps its original number and each question keeps its data-q. */
 (function () {
   "use strict";
@@ -59,7 +60,9 @@
       parent.insertBefore(card, end);
       card.querySelector(".quiz-num").textContent = "Question " + (i + 1) + " of " + cards.length;
       var list = card.querySelector(".quiz-options");
-      shuffle(Array.prototype.slice.call(list.children)).forEach(function (li, pos) {
+      var opts = Array.prototype.slice.call(list.children);
+      // True / False questions (two options) keep True first and False second; only four-option answers are shuffled.
+      (opts.length === 2 ? opts : shuffle(opts)).forEach(function (li, pos) {
         list.appendChild(li);
         li.querySelector(".quiz-letter").textContent = "ABCD".charAt(pos);
       });
