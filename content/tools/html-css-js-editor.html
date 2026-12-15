@@ -1,9 +1,15 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="ce" data-codeeditor hidden>
 <div class="ce-toolbar">
-<button type="button" class="quiz-button" data-download>Download ZIP</button>
-<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+<button type="button" class="quiz-button ce-run" data-run>&#9654; Run</button>
+<label class="ce-samplelabel" for="ce-samples">Sample page</label>
+<select id="ce-samples" class="ce-select" data-samples>
+<option value="" selected>Choose a sample&hellip;</option>
+</select>
+<button type="button" class="quiz-button pdf-secondary" data-download>Download ZIP</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset>Clear</button>
 <button type="button" class="quiz-button pdf-secondary" data-reset-cancel hidden>Cancel</button>
+<button type="button" class="quiz-button pdf-secondary ce-fullbtn" data-full aria-pressed="false">Full screen</button>
 </div>
 <p class="pdf-status ce-status" data-status role="status" aria-live="polite"></p>
 <div class="ce-workspace">
@@ -36,12 +42,14 @@
 
 <h2>How to use the HTML, CSS and JavaScript editor</h2>
 <ol>
-<li>Click the <strong>HTML</strong>, <strong>CSS</strong> or <strong>JavaScript</strong> tab to pick a code box.</li>
-<li>Type your code. The <strong>preview</strong> is a small window that shows your web page. It updates about half a second after you stop typing.</li>
+<li>Click the <strong>HTML</strong>, <strong>CSS</strong> or <strong>JavaScript</strong> tab to pick a code box. The editor starts with an empty page, so you can build your own.</li>
+<li>Type your code. The <strong>preview</strong> is a small window that shows your web page. It updates about half a second after you stop typing. Click <strong>Run</strong> to show your page again straight away and start your JavaScript from the beginning.</li>
+<li>Want to see how a page is made? Pick one from the <strong>Sample page</strong> list. It fills in all three boxes, and you can change anything. If you have already typed your own code, it asks before it replaces it.</li>
 <li>Click <strong>Add images</strong> to pick pictures from your computer. Then use the file name in your code, for example <code>&lt;img src="cat.jpg" alt="A grey cat"&gt;</code>.</li>
 <li>If something is wrong, a red message under the preview tells you the line number. A warning under your pictures tells you if a picture name does not match.</li>
 <li>Click <strong>Download ZIP</strong> to get all your files in one folder. A <strong>ZIP file</strong> is a folder squashed into one file. Open it with your computer&rsquo;s &ldquo;extract&rdquo; or &ldquo;unzip&rdquo; option, then double-click <code>index.html</code> to see your page in a browser.</li>
-<li>Click <strong>Reset</strong> to start again with the example code. It asks you to click a second time, so you cannot lose your work by accident.</li>
+<li>Click <strong>Clear</strong> to wipe the HTML, CSS and JavaScript boxes and start again with an empty page. It asks you to click a second time, so you cannot lose your work by accident.</li>
+<li>On a computer, click <strong>Full screen</strong> to give the code boxes and the preview much more room. Click <strong>Exit full screen</strong> (or press <strong>Esc</strong>) to come back. Your code stays exactly as you left it.</li>
 </ol>
 
 <h2>Words to know</h2>
@@ -64,7 +72,7 @@
 <h2>Good to know</h2>
 <ul>
 <li>Your code is saved in this browser only, so it is still here if you reload the page. Pictures are too big to save, so add them again.</li>
-<li>The HTML box is the part that goes inside the page (the <code>&lt;body&gt;</code>). The download adds the rest and links your <code>style.css</code> and <code>script.js</code> files for you.</li>
+<li>The HTML box holds the whole page, from <code>&lt;html&gt;</code> to <code>&lt;/html&gt;</code>. You can also type just the part that goes inside the page, and the editor adds the rest. Either way, your CSS and JavaScript are added for you, and the download links your <code>style.css</code> and <code>script.js</code> files.</li>
 <li>Your JavaScript runs inside the preview window only. It cannot reach the rest of this website.</li>
 <li>Everything happens in your browser. Your code and pictures are never sent anywhere.</li>
 </ul>

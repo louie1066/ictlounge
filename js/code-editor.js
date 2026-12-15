@@ -17,53 +17,9 @@
 
   /* ---------- 1. Starter code and helpers ---------- */
 
-  var STARTER = {
-    html: [
-      "<h1>Hello, world!</h1>",
-      "<p id=\"message\">I made this web page myself.</p>",
-      "<button id=\"change-button\">Click me</button>",
-      "",
-      "<!-- To add a picture: use Add images below, then write",
-      "     <img src=\"photo.jpg\" alt=\"Describe the picture\"> -->"
-    ].join("\n"),
-    css: [
-      "body {",
-      "  font-family: Arial, sans-serif;",
-      "  background-color: #f0f9ff;",
-      "  color: #1e293b;",
-      "  text-align: center;",
-      "  padding: 20px;",
-      "}",
-      "",
-      "h1 {",
-      "  color: #0f766e;",
-      "}",
-      "",
-      "button {",
-      "  font-size: 18px;",
-      "  padding: 10px 20px;",
-      "  background-color: #0f766e;",
-      "  color: white;",
-      "  border: none;",
-      "  border-radius: 8px;",
-      "  cursor: pointer;",
-      "}",
-      "",
-      "button:hover {",
-      "  background-color: #115e59;",
-      "}"
-    ].join("\n"),
-    js: [
-      "// Find the paragraph and the button on the page",
-      "const message = document.getElementById(\"message\");",
-      "const button = document.getElementById(\"change-button\");",
-      "",
-      "// When the button is clicked, change the words",
-      "button.addEventListener(\"click\", function () {",
-      "  message.textContent = \"You clicked the button. JavaScript works!\";",
-      "});"
-    ].join("\n")
-  };
+  // The editor opens with an empty page (the "Blank page" sample). The other samples are in js/code-editor-samples.js.
+  var SAMPLES = window.CodeEditorSamples || { list: [], blank: { html: "<html>\n<body>\n\n</body>\n</html>", css: "/* CSS goes here */", js: "// JavaScript goes here" } };
+  var STARTER = SAMPLES.blank;
 
   var LANGS = ["html", "css", "js"];
   var STORE_KEY = "computelounge-code-editor-v1";
@@ -647,22 +603,22 @@
     });
   });
 
-  // Reset takes two clicks. The first only asks; the second does it. Cancel (or waiting) puts things back.
+  // Clear takes two clicks. The first only asks; the second wipes the HTML, CSS and JavaScript boxes back to an empty page.
   var resetButton = $("[data-reset]");
   var cancelButton = $("[data-reset-cancel]");
   var resetTimer = null;
 
   function disarmReset() {
     clearTimeout(resetTimer);
-    resetButton.textContent = "Reset";
+    resetButton.textContent = "Clear";
     cancelButton.hidden = true;
   }
 
   resetButton.addEventListener("click", function () {
     if (cancelButton.hidden) {
-      resetButton.textContent = "Yes, reset";
+      resetButton.textContent = "Yes, clear";
       cancelButton.hidden = false;
-      say("This puts back the example code and deletes your own code. Click “Yes, reset” to go ahead, or Cancel to keep your code.");
+      say("This wipes the HTML, CSS and JavaScript boxes. Click “Yes, clear” to go ahead, or Cancel to keep your code.");
       statusLine.classList.remove("ce-bad");
       resetTimer = setTimeout(function () { disarmReset(); say(""); }, 10000);
       return;
@@ -671,10 +627,72 @@
     clearTimeout(timer);
     try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
     setCode(STARTER);
+    sampleBox.value = "";
+    loadedCode = JSON.stringify(getCode());
     render();
-    say("Reset done. The example code is back.");
+    say("Cleared. All three boxes are empty again.");
   });
-  cancelButton.addEventListener("click", function () { disarmReset(); say("Reset cancelled. Your code is unchanged."); });
+  cancelButton.addEventListener("click", function () { disarmReset(); say("Clear cancelled. Your code is unchanged."); });
+
+  // Run: shows the page again right now and starts the JavaScript from the top (the page also updates by itself after you stop typing).
+  $("[data-run]").addEventListener("click", function () {
+    clearTimeout(timer);
+    save();
+    render();
+    say("Ran your code.");
+    statusLine.classList.remove("ce-bad");
+  });
+
+  // Samples: fill all three boxes with a ready-made page. If you have changed the code, it asks before replacing it.
+  var sampleBox = $("[data-samples]");
+  var loadedCode = "";   // the code as it was when a sample, the saved code or the blank page was put in the boxes
+  SAMPLES.list.forEach(function (sample) {
+    var option = document.createElement("option");
+    option.value = sample.id;
+    option.textContent = sample.name;
+    sampleBox.appendChild(option);
+  });
+  sampleBox.addEventListener("change", function () {
+    var chosen = SAMPLES.list.filter(function (sample) { return sample.id === sampleBox.value; })[0];
+    if (!chosen) { return; }
+    var now = JSON.stringify(getCode());
+    if (now !== loadedCode && now !== JSON.stringify(STARTER) &&
+        !window.confirm("Replace the code in the HTML, CSS and JavaScript boxes with the sample “" + chosen.name + "”? Your own code will be lost.")) {
+      sampleBox.value = "";
+      return;
+    }
+    disarmReset();
+    clearTimeout(timer);
+    setCode(chosen);
+    loadedCode = JSON.stringify(getCode());
+    save();
+    render();
+    say("Sample loaded: " + chosen.name + ". Press Run to start it again.");
+    statusLine.classList.remove("ce-bad");
+  });
+
+  // Full screen (desktop): the editor fills the screen. The boxes are not rebuilt, so nothing is lost when you leave full screen.
+  var fullButton = $("[data-full]");
+  function setFull(state) {
+    root.classList.toggle("ce--full", state);
+    document.documentElement.classList.toggle("ce-full-open", state);
+    fullButton.textContent = state ? "Exit full screen" : "Full screen";
+    fullButton.setAttribute("aria-pressed", state ? "true" : "false");
+    LANGS.forEach(function (lang) { syncScroll(lang); });
+  }
+  fullButton.addEventListener("click", function () {
+    var on = !root.classList.contains("ce--full");
+    setFull(on);
+    if (on && root.requestFullscreen) { root.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
+    if (!on && document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+  });
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && root.classList.contains("ce--full")) { setFull(false); }
+  });
+  document.addEventListener("keydown", function (event) {
+    // Escape leaves the browser's own full screen by itself; this covers the page-cover version.
+    if (event.key === "Escape" && root.classList.contains("ce--full") && !document.fullscreenElement) { setFull(false); }
+  });
 
   $("[data-download]").addEventListener("click", download);
   $("[data-file]").addEventListener("change", function (event) {
@@ -684,6 +702,7 @@
 
   LANGS.forEach(buildBox);
   setCode(load() || STARTER);
+  loadedCode = JSON.stringify(getCode());
   showTab("html", false);
   root.hidden = false;
   LANGS.forEach(function (lang) { syncScroll(lang); });

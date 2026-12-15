@@ -5035,6 +5035,27 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .ce[hidden] { display: none; }
 .ce-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 4px; }
 .ce-status.ce-bad, .ce-error { color: var(--ce-err); font-weight: 700; }
+.ce-toolbar { align-items: center; }
+.ce-run { min-width: 7rem; }
+.ce-samplelabel { font-weight: 700; }
+.ce-select {
+  min-height: 44px; max-width: 100%; padding: 6px 10px; font: inherit; color: var(--text); background: var(--surface);
+  border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
+}
+.ce-select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ce-fullbtn { display: none; }   /* full screen is for desktop screens: phones and tablets already use the whole width */
+@media (min-width: 1024px) and (hover: hover) { .ce-fullbtn { display: inline-block; } }
+@media (max-width: 479.98px) { .ce-samplelabel { flex: 1 0 100%; margin-bottom: -6px; } .ce-select { flex: 1 1 100%; } .ce-run { flex: 1 1 100%; } }
+/* Full screen (desktop only): the editor covers the window. The boxes are the same elements, so the code is untouched. */
+@media (min-width: 1024px) {
+  html.ce-full-open, html.ce-full-open body { overflow: hidden; }
+  .ce.ce--full {
+    position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 20px; overflow: auto; background: var(--bg);
+    --ce-h: calc(100vh - 12rem); --ce-h: calc(100dvh - 12rem);
+  }
+  .ce.ce--full .ce-keynote, .ce.ce--full .ce-images { display: none; }
+  .ce.ce--full .ce-preview { height: calc(var(--ce-h) + 2px); }
+}
 .ce-status { margin: 8px 0 12px; overflow-wrap: anywhere; }
 .ce-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .ce-codecol, .ce-previewcol { min-width: 0; }
