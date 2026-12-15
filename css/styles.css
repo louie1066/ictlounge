@@ -5394,7 +5394,8 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
 /* Wheel: the box holds the wheel, the pointer, the result and the buttons. Full screen fills the screen with it. */
 .np-wheel-box { display: grid; gap: 12px; justify-items: center; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }
 .np-wheel-box:fullscreen, .np-wheel-box:-webkit-full-screen {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 16px;
+  box-sizing: border-box; width: 100%; height: 100%;
   padding: 24px; background: var(--bg); overflow: auto; border: 0; border-radius: 0;
 }
 .np-wheel-top { width: 100%; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }

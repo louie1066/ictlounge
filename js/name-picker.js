@@ -244,7 +244,13 @@
   // Sets the wheel's size from the box it sits in. Full screen uses the height of the window too.
   function sizeWheel() {
     var dpr = window.devicePixelRatio || 1;
-    var fit = document.fullscreenElement ? window.innerHeight - 220 : 440;
+    var fit = 440;
+    if (document.fullscreenElement) {
+      // In full screen the wheel gets the height left over after the other parts of the box (sound, spin text, button)
+      var stage = el.canvas.parentNode, used = 0, kids = Array.prototype.slice.call(el.box.children);
+      kids.forEach(function (k) { if (k !== stage) { used += k.offsetHeight; } });
+      fit = el.box.clientHeight - used - 16 * kids.length - 48;
+    }
     var size = Math.max(200, Math.min(el.box.clientWidth, fit));
     wheelSize = size;
     el.canvas.style.width = size + "px";
@@ -311,7 +317,8 @@
       ctx.stroke();
       // Text size follows the width of the segment at the rim. A name on the left half is turned round,
       // so it reads the right way up (it used to read upside down).
-      var fs = Math.max(11, Math.min(22, Math.round(a * r * 0.42)));
+      // Full screen allows bigger names, so the classroom screen can be read from the back
+      var fs = Math.max(11, Math.min(document.fullscreenElement ? 36 : 22, Math.round(a * r * 0.42)));
       var mid = start + a / 2;
       var flip = Math.cos(mid) < 0;
       var label = fitText(ctx, segs[i], r * 0.78 - 10);
