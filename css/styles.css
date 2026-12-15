@@ -4615,6 +4615,9 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-anim .m-in:nth-of-type(3) { animation-delay: 0.3s; }
 .pdf-anim .m-out { animation: pdf-merge-out 3.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .pdf-anim .s-out { transform: translate(110px, var(--dy)); animation: pdf-split-out 3.3s ease-in-out infinite; }
+/* Finished (Past Paper Question Builder sets data-done): the pages stop moving and the merged page stays on screen */
+.pdf-progress[data-done] .pdf-anim--merge .m-in { display: none; }
+.pdf-progress[data-done] .pdf-anim--merge .m-out { animation: none; opacity: 1; transform: none; }
 .pdf-bar { height: 10px; border-radius: 5px; background: var(--border); overflow: hidden; }
 .pdf-bar > span { display: block; width: 0; height: 100%; background: #22c55e; transition: width 0.3s ease; }
 .pdf-progress-text { margin: 8px 0 0; font-size: 0.9rem; color: var(--text-muted); overflow-wrap: anywhere; }
