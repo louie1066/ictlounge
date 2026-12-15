@@ -1561,6 +1561,7 @@
   var MIN_SHOW = 2200;
   function showProgress(label) {
     el.progWrap.setAttribute("data-kind", "merge");
+    el.progWrap.removeAttribute("data-done");   // a new run starts the animation again
     el.progWrap.hidden = false;
     goTo(el.progWrap, "center");   // the panel scrolls into view so the animation can be seen
     el.progBar.style.transition = "none";
@@ -1651,14 +1652,14 @@
       setDownload(el.dlMs, r[1], fileBase(el.nameMs.value, "past-paper-mark-scheme") + ".pdf");
       // The bar fills over about two seconds and says Done. Then the panel goes, the download buttons appear and the page scrolls to them.
       return finishProgress(started).then(function () { return wait(500); }).then(function () {
-        hideProgress();
+        el.progWrap.setAttribute("data-done", "");   // the panel stays on screen, frozen on the finished picture
         el.dlBox.hidden = false;
         el.createStatus.textContent = "Done. " +
           (r[0] ? "The past paper has " + plural(r[0].pages, "page") + (r[0].extra ? " (including " + plural(r[0].extra, "guide page") + ")" : "") + ". " : "No past paper pages were kept. ") +
           (r[1] ? "The mark scheme has " + plural(r[1].pages, "page") + ". " : "No mark scheme pages were kept. ") +
           (el.guide.checked && qpItems.length && !msItems.length ? "No mark scheme guide was added because no mark scheme pages were kept. " : "") +
           (changes ? "Questions renumbered: " + changes + ". " : "") + skipNote;
-        goTo(el.dlBox, "center");
+        goTo(el.progWrap, "start");   // the finished panel at the top of the screen, the download buttons just below it
         var first = el.dlPaper.hidden ? el.dlMs : el.dlPaper;
         if (first && !first.hidden && first.focus) { first.focus({ preventScroll: true }); }
       });
