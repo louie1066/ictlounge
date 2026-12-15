@@ -4620,6 +4620,7 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-progress[data-kind="merge"] .pdf-anim--merge,
 .pdf-progress[data-kind="img"] .pdf-anim--img,
 .pdf-progress[data-kind="toimg"] .pdf-anim--toimg,
+.pdf-progress[data-kind="booklet"] .pdf-anim--booklet,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -4631,6 +4632,14 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-anim .m-in:nth-of-type(3) { animation-delay: 0.3s; }
 .pdf-anim .m-out { animation: pdf-merge-out 3.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .pdf-anim .s-out { transform: translate(110px, var(--dy)); animation: pdf-split-out 3.3s ease-in-out infinite; }
+/* Booklet Maker: four pages slide onto a wide sheet, the sheet folds in half, and a stapled booklet appears (one turn takes 3 s).
+   The still picture (reduced motion) shows the four pages and the finished booklet. */
+.pdf-anim .b-in { animation: pdf-booklet-in 3s ease-in-out infinite; }
+.pdf-anim .b-sheet { opacity: 0; animation: pdf-booklet-sheet 3s ease-in-out infinite; }
+.pdf-anim .b-right { transform-box: view-box; transform-origin: 100px 43px; animation: pdf-booklet-fold 3s ease-in-out infinite; }
+.pdf-anim .b-out { animation: pdf-booklet-out 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pdf-anim .b-out rect { fill: var(--panel-green-bg); stroke: #16a34a; }
+.pdf-anim .b-out .staple { stroke: #16a34a; stroke-width: 2.5; }
 /* Finished (Past Paper Question Builder sets data-done): the pages stop moving and the merged page stays on screen */
 .pdf-progress[data-done] .pdf-anim--merge .m-in { display: none; }
 .pdf-progress[data-done] .pdf-anim--merge .m-out { animation: none; opacity: 1; transform: none; }
@@ -4641,12 +4650,52 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 @keyframes pdf-merge-in { 0% { transform: translate(0, 0); opacity: 1; } 55% { transform: translate(115px, var(--dy)); opacity: 1; } 70%, 100% { transform: translate(115px, var(--dy)); opacity: 0; } }
 @keyframes pdf-merge-out { 0%, 50% { opacity: 0; transform: scale(0.7); } 70% { opacity: 1; transform: scale(1.1); } 80%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
 @keyframes pdf-split-out { 0%, 8% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 60% { transform: translate(110px, var(--dy)); opacity: 1; } 90% { transform: translate(110px, var(--dy)); opacity: 1; } 100% { transform: translate(110px, var(--dy)); opacity: 0; } }
+@keyframes pdf-booklet-in { 0% { transform: translate(0, 0); opacity: 1; } 42% { transform: translate(70px, var(--dy)); opacity: 1; } 50%, 100% { transform: translate(70px, var(--dy)); opacity: 0; } }
+@keyframes pdf-booklet-sheet { 0%, 40% { opacity: 0; } 48%, 76% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes pdf-booklet-fold { 0%, 54% { transform: scaleX(1); } 72%, 100% { transform: scaleX(-1); } }
+@keyframes pdf-booklet-out { 0%, 74% { opacity: 0; transform: scale(0.7); } 84% { opacity: 1; transform: scale(1.1); } 90%, 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .pdf-anim .pg-drop, .pdf-anim .m-in, .pdf-anim .m-out, .pdf-anim .s-out { animation: none; }
+  .pdf-anim .pg-drop, .pdf-anim .m-in, .pdf-anim .m-out, .pdf-anim .s-out, .pdf-anim .b-in, .pdf-anim .b-sheet, .pdf-anim .b-right, .pdf-anim .b-out { animation: none; }
   .pdf-anim .m-in { opacity: 1; }
   .pdf-bar > span { transition: none; }
 }
 .tool-divider { margin: 24px 0; border: 0; border-top: 1px solid var(--border); }   /* between the summary and the tool: 24px above and below, as the other dividing lines */
+
+/* ---------- PDF Booklet Maker (tools/booklet-pdf.html, js/pdf-booklet.js) ---------- */
+/* The four booklet types are picture cards (one radio button each). The chosen card is green, like a pressed Edit PDF tool. */
+.bk-types { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 640px) { .bk-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bk-type { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.bk-type:hover { background: var(--current-row); }
+.bk-type:has(input:checked) { border-color: #16a34a; background: var(--panel-green-bg); }
+.bk-type:has(input:focus-visible) { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.bk-type input { flex: none; margin: 4px 0 0; }
+.bk-type svg { flex: none; width: 56px; height: 40px; fill: none; stroke: var(--title); stroke-width: 1.5; }
+.bk-type svg text { fill: var(--title); stroke: none; font-size: 12px; font-weight: 700; text-anchor: middle; }
+.bk-type svg .dash { stroke-dasharray: 3 2; }
+.bk-type-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-type-text strong { color: var(--title); }
+.bk-type-text span { font-size: 0.92rem; }
+.bk-options { margin-top: 4px; }
+.bk-options [hidden] { display: none; }
+.pdf-options > .pdf-option:first-of-type { margin-top: 12px; }
+/* The plan: one line about the sheets, then small pictures of where the pages go (white paper in both colour modes). */
+.bk-plan { margin: 16px 0 0; }
+.bk-plan .pdf-summary:empty, .bk-plan .pdf-hint:empty { display: none; }
+.bk-preview { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.bk-sheet { width: 170px; margin: 0; }
+.bk-sheet--mini { width: 260px; }
+.bk-sheet-grid { display: grid; aspect-ratio: 297 / 210; border: 1px solid #94a3b8; background: #ffffff; color: #111827; }
+.bk-cell { display: flex; align-items: center; justify-content: center; min-width: 0; border: 1px dashed #cbd5e1; font-size: 1.3rem; font-weight: 700; }
+.bk-sheet-grid--mini .bk-cell { font-size: 1.05rem; }
+.bk-cell.is-blank { font-size: 0.7rem; font-weight: 400; color: #6b7280; }
+.bk-cell.is-turned > span { transform: rotate(180deg); }
+.bk-sheet figcaption { margin-top: 4px; font-size: 0.85rem; text-align: center; color: var(--text-muted); }
+@media (max-width: 479px) { .bk-sheet { width: calc(50% - 6px); } .bk-sheet--mini { width: 100%; } }
+.bk-print { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.bk-print[hidden] { display: none; }
+.bk-print h3 { margin: 0 0 6px; }
+.bk-print ol { margin: 0; }
 
 /* ---------- Edit PDF (tools/edit-pdf.html, js/pdf-edit.js) ---------- */
 /* Toolbar: one button per tool, icon above its name, wrapping onto more rows on narrow screens. */
