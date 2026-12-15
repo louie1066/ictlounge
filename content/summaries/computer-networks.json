@@ -23,6 +23,7 @@
       "points": [
         "<strong>Router</strong>: connects networks and devices to the internet; stores IP addresses (in a routing table) and sends each data packet by the best route",
         "<strong>Data packet</strong>: a small piece of data; its header holds the destination IP address and the payload holds the data",
+        "<strong>IP and MAC addresses</strong>: an IP address identifies a device on the internet (the router has a public IP; each device on the network has a private IP); a MAC address is a unique 12-digit hexadecimal number for each device, used by switches",
         "<strong>Network interface card (NIC)</strong>: connects a device to a network, by cable or Wi-Fi",
         "<strong>Hub</strong>: connects devices but sends every packet to all of them, which slows the network",
         "<strong>Switch</strong>: connects devices like a hub but sends each packet only to the right device, using MAC addresses",
@@ -33,9 +34,18 @@
       "heading": "Wi-Fi and Bluetooth",
       "points": [
         "<strong>Wi-Fi</strong>: connects devices to a network through a router by radio waves; range about 45 m indoors; up to 1300 Mbps; protected by WPA2 or WPA3 encryption",
+        "<strong>Wi-Fi frequencies</strong>: 2.4 GHz has a longer range (up to 600 Mbps); 5 GHz is faster (up to 1300 Mbps) but has a shorter range",
         "<strong>Bluetooth</strong>: connects devices close together (about 10 m) after pairing; up to 3 Mbps; used for keyboards, speakers, headsets and sharing files between phones",
         "<strong>Connecting</strong>: Wi-Fi: choose the network name and type its password; Bluetooth: turn it on, scan, then pair the devices",
         "<strong>Similarities and differences</strong>: both are wireless and use radio waves; Wi-Fi has a longer range, is much faster and suits many computers; Bluetooth suits a few simple devices close together"
+      ]
+    },
+    {
+      "heading": "Setting up a small network",
+      "points": [
+        "<strong>Hardware</strong>: devices, a router/modem, NICs, network cables and an internet line",
+        "<strong>Software</strong>: a firewall and antivirus on each device, a web browser and an email account",
+        "<strong>Steps</strong>: sign up with an ISP; connect the router to the line; connect devices by cable or Wi-Fi; install security software; enter the ISP login details in the router; go online"
       ]
     },
     {

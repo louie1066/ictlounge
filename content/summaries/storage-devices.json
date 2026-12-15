@@ -11,6 +11,14 @@
       ]
     },
     {
+      "heading": "How data is stored and read",
+      "points": [
+        "<strong>Serial access</strong>: data is read in order from the start until it is found; slow, used by magnetic tape for backups and batch processing such as payroll",
+        "<strong>Direct access</strong>: the computer goes straight to the data; fast, used by hard disks, optical discs and solid-state media",
+        "<strong>Capacity units</strong>: 8 bits = 1 byte; 1 KB = 1024 bytes; then MB, GB and TB, each 1024 times the one before"
+      ]
+    },
+    {
       "heading": "Magnetic storage",
       "points": [
         "<strong>Fixed hard disk drive</strong>: inside the computer; huge capacity and fast direct access; stores the operating system, software and files; can crash and is not portable",

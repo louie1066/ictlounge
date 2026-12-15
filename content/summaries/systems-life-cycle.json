@@ -24,12 +24,14 @@
         "<strong>File structures</strong>: each field has a field name, data type (text, number, date) and field length; coding of data uses short codes such as M and F",
         "<strong>Input formats</strong>: data capture forms and data entry screens: clear title and instructions, boxes for each item, fields in a logical order",
         "<strong>Output formats</strong>: screen layouts and report layouts: clear headings, tidy columns, easy-to-read fonts and totals where needed",
-        "<strong>Validation routines</strong>: check that entered data is sensible:<ul><li><strong>Range check</strong>: between two values, such as an age from 17 to 90</li><li><strong>Character check</strong>: only allowed characters, such as digits in a phone number</li><li><strong>Length check</strong>: the right number of characters</li><li><strong>Type check</strong>: the right data type, such as a number</li><li><strong>Format check</strong>: a set pattern, such as dd/mm/yyyy</li><li><strong>Presence check</strong>: data has not been left out</li><li><strong>Check digit</strong>: an extra digit worked out from the others, such as on a barcode</li></ul>"
+        "<strong>Validation routines</strong>: check that entered data is sensible:<ul><li><strong>Range check</strong>: between two values, such as an age from 17 to 90</li><li><strong>Character check</strong>: only allowed characters, such as digits in a phone number</li><li><strong>Length check</strong>: the right number of characters</li><li><strong>Type check</strong>: the right data type, such as a number</li><li><strong>Format check</strong>: a set pattern, such as dd/mm/yyyy</li><li><strong>Presence check</strong>: data has not been left out</li><li><strong>Check digit</strong>: an extra digit worked out from the others, such as on a barcode</li><li><strong>Limit check</strong>: not above or below one limit, such as an age of at least 17</li><li><strong>Consistency check</strong>: two fields agree, such as Male and the title Mr</li></ul>",
+        "<strong>Verification</strong>: checks data matches its source: double entry (typed twice and compared) or a visual check against the original"
       ]
     },
     {
       "heading": "Development and testing",
       "points": [
+        "<strong>Form controls</strong>: text boxes (free typing), option buttons (choose one), check boxes (choose several), drop-down lists (choose from a list) and command buttons (such as Save)",
         "<strong>Why test</strong>: to find and fix errors before the system is used with real data",
         "<strong>Test designs</strong>: test the data and file structures, input formats, output formats and validation routines",
         "<strong>Test strategy</strong>: test each module, then each function, then the whole system",
