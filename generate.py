@@ -1917,26 +1917,255 @@ def home_carousel():
     )
 
 
+# ---------- Home page (v400, 15 Dec 2026): full rebuild with every site section and descriptive text ----------
+# 24 x 24 stroke icons for the section tiles (drawn by .home-ico, same style as the Tools menu icons).
+HOME_ICONS = {
+    "igcse-ict": "M3 4h18v12H3zM8 20h8M12 16v4",
+    "igcse-cs": "M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14",
+    "ks3-ict": "M4 19V9l8-5 8 5v10M9 19v-6h6v6",
+    "python-course": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
+    "python-course-2": "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",
+    "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+    "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
+    "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
+    "gaming": "M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.5-1-3.5-2h-5C8.5 16 7.5 17 6 17a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01",
+    "blog": "M4 5h16M4 10h16M4 15h10M4 20h7",
+    "student": "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
+    "teacher": "M3 4h18v11H3zM8 20l4-5 4 5M7 8h6M7 11h9",
+    "parent": "M8 7a3 3 0 1 0 0-.01M17 9a2.5 2.5 0 1 0 0-.01M3 20c0-3 2.5-5.5 5-5.5s5 2.5 5 5.5M13.5 20c.3-2.5 1.7-4 3.5-4s3.2 1.5 3.5 4",
+    "check": "M5 12l4 4 10-10",
+    "arrow": "M5 12h14M13 6l6 6-6 6",
+}
+
+
+def home_ico(name, cls="home-ico"):
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">'
+            f'<path d="{HOME_ICONS[name]}"/></svg>')
+
+
+def home_tile(href, icon, label, title, text, feature=False):
+    """One section tile: icon, small count label, title, two sentences and an arrow."""
+    return (f'<a class="home-tile{" home-tile--feature" if feature else ""}" href="{href}">'
+            f'<span class="home-tile-icon">{home_ico(icon)}</span>'
+            f'<span class="home-tile-label">{esc(label)}</span>'
+            f'<h3 class="home-tile-title">{esc(title)}</h3>'
+            f'<p class="home-tile-text">{esc(text)}</p>'
+            f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></a>')
+
+
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+# The hero picture, drawn in code: a laptop with Python code on the screen, a turtle drawing and binary digits.
+HOME_HERO_ART = (
+    '<svg class="home-hero-art" viewBox="0 0 420 320" aria-hidden="true" focusable="false">'
+    '<defs><linearGradient id="hh-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2e"/>'
+    '<stop offset="1" stop-color="#11263f"/></linearGradient>'
+    '<linearGradient id="hh-glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/>'
+    '<stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>'
+    '<circle cx="300" cy="80" r="70" fill="url(#hh-glow)" opacity="0.18"/>'
+    '<rect x="40" y="40" width="300" height="190" rx="12" fill="#1e3a52" stroke="#7dd3fc" stroke-opacity="0.35"/>'
+    '<rect x="54" y="54" width="272" height="162" rx="6" fill="url(#hh-screen)"/>'
+    '<circle cx="68" cy="66" r="3.5" fill="#f87171"/><circle cx="80" cy="66" r="3.5" fill="#fbbf24"/><circle cx="92" cy="66" r="3.5" fill="#4ade80"/>'
+    '<g font-family="Consolas, Menlo, monospace" font-size="13">'
+    '<text x="68" y="96" fill="#c084fc">import</text><text x="122" y="96" fill="#e2e8f0">turtle</text>'
+    '<text x="68" y="118" fill="#c084fc">for</text><text x="96" y="118" fill="#e2e8f0">side</text>'
+    '<text x="134" y="118" fill="#c084fc">in</text><text x="155" y="118" fill="#7dd3fc">range</text>'
+    '<text x="196" y="118" fill="#e2e8f0">(5):</text>'
+    '<text x="88" y="140" fill="#e2e8f0">turtle.</text><text x="144" y="140" fill="#5eead4">forward</text><text x="204" y="140" fill="#fbbf24">(60)</text>'
+    '<text x="88" y="162" fill="#e2e8f0">turtle.</text><text x="144" y="162" fill="#5eead4">right</text><text x="186" y="162" fill="#fbbf24">(144)</text>'
+    '<text x="68" y="190" fill="#64748b"># draws a star</text></g>'
+    '<path d="M248 120 L304 140 L258 104 L280 160 L290 100 Z" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>'
+    '<path d="M20 248h340l-24 22H44z" fill="#1e3a52" stroke="#7dd3fc" stroke-opacity="0.35"/>'
+    '<g font-family="Consolas, Menlo, monospace" font-size="15" fill="#5eead4" opacity="0.55">'
+    '<text x="352" y="170">1</text><text x="368" y="196">0</text><text x="350" y="222">1</text>'
+    '<text x="376" y="136">1</text><text x="384" y="248">0</text></g>'
+    '<rect x="300" y="250" width="100" height="56" rx="10" fill="#0f3b3a" stroke="#5eead4" stroke-opacity="0.6"/>'
+    '<g fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"><path d="M314 268h22M314 278h40M314 288h30"/></g>'
+    '<circle cx="380" cy="278" r="9" fill="none" stroke="#fbbf24" stroke-width="2"/>'
+    '<path d="M376 278l3 3 5-6" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>'
+    '</svg>')
+
+# Questions and answers at the foot of the home page (plain text, so they also read well to search engines).
+HOME_FAQ = (
+    ("Is Compute Lounge free to use?",
+     "Yes. Every lesson, unit test, summary page, Python course and tool on the site is free. You do not need an account, "
+     "and you can start any lesson straight away."),
+    ("Which exams do the lessons follow?",
+     "The IGCSE lessons follow the Cambridge IGCSE Information and Communication Technology (0417) and Cambridge IGCSE "
+     "Computer Science (0478) syllabuses. Each unit lists the parts of the syllabus it covers, so you can see exactly what "
+     "you need to learn."),
+    ("Who writes the lessons?",
+     "The lessons are written by a practising ICT and Computer Science teacher who uses them in class. Lessons are written "
+     "in plain English, key words are explained the first time they appear, and facts are checked against current sources."),
+    ("Can teachers use the resources in class?",
+     "Yes. Teachers can show lessons on a projector, set unit tests as homework or revision, and use classroom tools such as "
+     "the Name Picker and the Past Paper Question Builder. Please read the licence page before you copy or share material."),
+    ("Are my files safe when I use the tools?",
+     "The tools run inside your own web browser. When you merge a PDF, convert a number or run a Python program, your files "
+     "and work stay on your own device and are not uploaded to our servers."),
+    ("Do I need to install anything to learn Python?",
+     "No. Both Python courses and the Python Editor run in the browser, so you can write and run programs on a laptop, "
+     "a Chromebook or a tablet without installing any software."),
+)
+
+
 def home_content(lessons=(), news=()):
-    """Home page: the courses. The wording is a placeholder until the site text is written."""
-    cards = []
-    for key, (name, description) in CATEGORIES.items():
-        count = sum(1 for item in lessons if item["course_key"] == key and item["migrated"] and not item.get("is_test") and not item.get("is_summary"))
-        cards.append(
-            f'<a class="card card-link" href="{key}/index.html">'
-            f'<div class="card-head"><div><p class="card-label">{f"{count} lesson{'' if count == 1 else 's'} ready" if count else "Coming soon"}</p>'
-            f'<h3 class="card-title">{esc(name)}</h3></div></div>'
-            f'<p class="card-text">{esc(description)}</p></a>'
-        )
+    """Home page (v400): hero with live numbers, picture carousel, every site section as a tile, who the site is for,
+    how lessons are made, popular tools, the latest news and blog articles, about, questions and a closing call to action.
+    The numbers are counted from the site data on every build, so they stay correct as lessons are added."""
+    built = [i for i in lessons if i.get("migrated") and not i.get("is_test") and not i.get("is_summary")]
+    by_course = {key: sum(1 for i in built if i["course_key"] == key) for key in CATEGORIES}
+    tests = sum(1 for i in lessons if i.get("migrated") and i.get("is_test"))
+    summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
+    py1 = sum(len(s.get("lessons", [])) for s in PYCOURSE.get("sections", []))
+    py2 = sum(len(s.get("lessons", [])) for s in PYCOURSE2.get("sections", []))
+    tool_count = len(TOOLS)
+    course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
+
+    stats = [(len(built) + py1 + py2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"), (5, "courses")]
+    stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
+
+    hero = (
+        '<section class="home-hero" aria-labelledby="home-title">'
+        '<div class="home-hero-text">'
+        '<p class="home-eyebrow">Free computing resources for secondary students and teachers</p>'
+        '<h1 id="home-title">Learn ICT, Computer Science and Python, one clear lesson at a time</h1>'
+        '<p class="home-hero-lead">Compute Lounge is a free teaching website for the Cambridge IGCSE ICT and Computer Science '
+        'courses, with lessons for Key Stage 3 and two Python courses that run in your browser. Every unit comes with '
+        'diagrams, a short summary and a multiple choice test, so you can learn a topic, check what you know and revise '
+        'for your exams in one place.</p>'
+        '<div class="home-cta">'
+        '<a class="home-btn home-btn--primary" href="igcse-ict/index.html">Start IGCSE ICT</a>'
+        '<a class="home-btn" href="igcse-cs/index.html">Start Computer Science</a>'
+        '<a class="home-btn home-btn--ghost" href="python-course/index.html">Learn Python</a></div>'
+        f'<ul class="home-stats" aria-label="What the site holds">{stat_html}</ul>'
+        f'</div>{HOME_HERO_ART}</section>')
+
+    courses = "".join([
+        home_tile("igcse-ict/index.html", "igcse-ict", course_label(by_course["igcse-ict"]), "IGCSE ICT",
+                  "Theory lessons for all ten units of the Cambridge 0417 syllabus, from types of computers to networks, "
+                  "safety and audience, with the practical units being added. Each unit ends with a summary "
+                  "page and two sets of test questions.", feature=True),
+        home_tile("igcse-cs/index.html", "igcse-cs", course_label(by_course["igcse-cs"]), "IGCSE Computer Science",
+                  "Lessons for the Cambridge 0478 syllabus, starting with binary, hexadecimal and how computers store "
+                  "text as numbers. Interactive tables, a built-in calculator and practice questions help you "
+                  "check each idea as you go.", feature=True),
+        home_tile("ks3-ict/index.html", "ks3-ict", course_label(by_course["ks3-ict"]), "Key Stage 3 ICT",
+                  "Projects for Years 7 to 9, such as spreadsheet modelling, web design and databases, that build "
+                  "the skills students need before they start an IGCSE."),
+        home_tile("python-course/index.html", "python-course", plural(py1, "lesson") if py1 else "Coming soon", "Python Course 1",
+                  "A beginner's course for ages 12 and up. Learn to program by drawing with the Python turtle, with "
+                  "quizzes and code tasks that check your work."),
+        home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Course 2",
+                  "Real projects for IGCSE students. Every program is shown next to the Cambridge pseudocode used in "
+                  "exam questions."),
+    ])
+    more = "".join([
+        home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
+                  "Merge and split PDFs, convert binary and hexadecimal, write Python or web pages, build truth tables "
+                  "and logic circuits, and pick names in class. Every tool runs in your browser, so nothing is uploaded.",
+                  feature=True),
+        home_tile("igcse-ict/index.html", "revision", f"{plural(tests, 'test')} · {plural(summaries, 'summary')}".replace("summarys", "summaries"),
+                  "Revision and unit tests",
+                  "Each completed IGCSE ICT unit has a one-page summary with the syllabus key words and two sets of "
+                  "multiple choice questions. Your score shows straight away, with a link back to any question you missed.",
+                  feature=True),
+        home_tile("news/index.html", "news", "New every week", "Tech News",
+                  "The week's main technology stories in plain English, each with a link to the original report."),
+        home_tile("gaming/index.html", "gaming", "New every week", "Gaming News",
+                  "A weekly round-up of hardware, industry and game releases, written for everyone."),
+        home_tile("blog/index.html", "blog", plural(len(BLOG["posts"]), "article"), "Blog",
+                  "Long reads on the history of computing and video games, from early machines to modern consoles."),
+    ])
+
+    audiences = (
+        ("student", "For students",
+         "Work through a topic at your own pace, in short sections with clear headings, diagrams and key words. When you "
+         "finish a lesson, try the unit test to find the gaps in your knowledge before an exam.",
+         ("Lessons follow the syllabus order", "Instant feedback on every test", "Works on phones, tablets and laptops")),
+        ("teacher", "For teachers",
+         "Use the lessons on a projector, set the unit tests for homework and save time with classroom tools. The Past Paper "
+         "Question Builder finds exam questions that match a syllabus topic and puts them into one printable paper.",
+         ("Ready-made lessons and tests", "Name Picker for classroom questions", "Booklet and PDF tools for printing")),
+        ("parent", "For parents and self-learners",
+         "Help a young person learn at home, or learn programming yourself. The Python courses start from zero and "
+         "explain each new idea with a picture and a small task before moving on.",
+         ("No account or sign-up needed", "Plain English, key terms explained", "Python runs in the browser")),
+    )
+    audience_html = "".join(
+        f'<article class="home-aud"><span class="home-aud-icon">{home_ico(icon)}</span>'
+        f'<h3>{esc(title)}</h3><p>{esc(text)}</p><ul class="home-checks">'
+        + "".join(f'<li>{home_ico("check", "home-ico home-ico--check")}{esc(p)}</li>' for p in points)
+        + '</ul></article>' for icon, title, text, points in audiences)
+
+    steps = (
+        ("Matched to the syllabus", "Each lesson is planned from the Cambridge syllabus, so it covers what the exam asks for and leaves out what it does not."),
+        ("Written in plain English", "Sentences are short, everyday words are used where possible, and every key term is explained when it first appears."),
+        ("Explained with diagrams", "Labelled diagrams, drawn for the site, show how hardware, networks and data work, so ideas are easy to picture."),
+        ("Checked and kept up to date", "Facts, figures and dates are checked against current sources, and pages are updated when technology changes."),
+    )
+    step_html = "".join(f'<li class="home-step"><span class="home-step-num">{n}</span><h3>{esc(t)}</h3><p>{esc(d)}</p></li>'
+                        for n, (t, d) in enumerate(steps, 1))
+
+    by_id = {t["id"]: t for t in TOOLS}
+    popular = [by_id[i] for i in ("python-editor", "number-base-converter", "merge-pdf", "logic-gate-simulator",
+                                  "truth-table", "name-picker", "html-css-js-editor", "colour-converter") if i in by_id]
+    tool_html = "".join(
+        f'<a class="home-tool" href="tools/{t["id"]}.html">'
+        + (f'<svg class="home-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="{TOOL_ICONS[t["id"]]}"/></svg>' if t["id"] in TOOL_ICONS else "")
+        + f'<span>{esc(t["title"])}</span></a>' for t in popular)
+
+    faq_html = "".join(f'<details class="home-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in HOME_FAQ)
+
     return (
-        '<div class="course-card">'
-        '<section class="intro"><h1>Compute Lounge</h1>'
-        '<p class="lead">Computing and ICT lessons and notes for secondary students.</p></section>'
+        '<div class="home">'
+        f'{hero}'
         f'{home_carousel()}'
-        '<h2 class="section-title">Courses</h2>'
-        f'<div class="grid">{"".join(cards)}</div>'
-        f'{home_news(news)}'
-        f'{home_blog()}'
+        '<section class="home-section" aria-labelledby="home-courses">'
+        '<div class="home-head"><p class="home-kicker">Courses</p><h2 id="home-courses">Lessons for every stage of secondary school</h2>'
+        '<p>Start with Key Stage 3, move on to an IGCSE, and learn to program along the way. Each course is split into units, '
+        'and each unit into short lessons that you can finish in one sitting.</p></div>'
+        f'<div class="home-tiles">{courses}</div></section>'
+        '<section class="home-section" aria-labelledby="home-more">'
+        '<div class="home-head"><p class="home-kicker">Practise and explore</p><h2 id="home-more">Tools, revision and reading</h2>'
+        '<p>Check what you have learned, use free tools for schoolwork, and keep up with the world of technology and games.</p></div>'
+        f'<div class="home-tiles">{more}</div></section>'
+        '<section class="home-section home-band" aria-labelledby="home-who">'
+        '<div class="home-head"><p class="home-kicker">Who it is for</p><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
+        f'<div class="home-auds">{audience_html}</div></section>'
+        '<section class="home-section" aria-labelledby="home-how">'
+        '<div class="home-head"><p class="home-kicker">Our approach</p><h2 id="home-how">How every lesson is made</h2>'
+        '<p>Good revision notes are accurate, easy to read and focused on the exam. Every page on Compute Lounge goes through the same four steps.</p></div>'
+        f'<ol class="home-steps">{step_html}</ol></section>'
+        '<section class="home-section" aria-labelledby="home-tools">'
+        '<div class="home-head home-head--row"><div><p class="home-kicker">Popular tools</p><h2 id="home-tools">Try a tool in your browser</h2></div>'
+        f'<a class="home-link" href="tools/index.html">See all {tool_count} tools{home_ico("arrow", "home-ico home-ico--sm")}</a></div>'
+        f'<div class="home-toolrow">{tool_html}</div></section>'
+        '<section class="home-section home-latest" aria-labelledby="home-latest">'
+        '<div class="home-head"><p class="home-kicker">Latest</p><h2 id="home-latest">New on Compute Lounge</h2></div>'
+        f'<div class="home-latest-grid"><div>{home_news(news)}</div><div>{home_blog()}</div></div></section>'
+        '<section class="home-section home-about" aria-labelledby="home-about">'
+        '<div class="home-about-text"><p class="home-kicker">About</p><h2 id="home-about">A teaching website, written by a teacher</h2>'
+        '<p>Compute Lounge grew out of ICT Lounge, a teaching website that ICT students and teachers used for many years. '
+        'The new site brings those resources up to date, rewrites them for the current Cambridge syllabuses and adds new '
+        'courses, tests and tools. It is written and maintained by a practising ICT and Computer Science teacher, and the '
+        'lessons are used in real classrooms every week.</p>'
+        '<p>The aim is simple: clear, accurate and free resources that help students understand computing, not just memorise it. '
+        'New lessons, news pages and tools are added regularly. If you spot a mistake or have an idea for a new resource, '
+        'please get in touch.</p>'
+        '<p class="home-about-links"><a href="about.html">About Compute Lounge</a><a href="contact.html">Contact us</a>'
+        '<a href="licence.html">Licence</a><a href="privacy.html">Privacy policy</a></p></div>'
+        '<div class="home-faq"><h2 class="home-faq-title">Common questions</h2>'
+        f'{faq_html}</div></section>'
+        '<section class="home-final" aria-labelledby="home-final">'
+        '<h2 id="home-final">Ready to start learning?</h2>'
+        '<p>Pick a course, open the first lesson and take it one step at a time.</p>'
+        '<div class="home-cta home-cta--center">'
+        '<a class="home-btn home-btn--primary" href="igcse-ict/index.html">IGCSE ICT</a>'
+        '<a class="home-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>'
+        '<a class="home-btn" href="python-course/index.html">Python Course</a></div></section>'
         '</div>'
     )
 
@@ -1953,7 +2182,7 @@ def home_news(news):
             f'<div class="card-head"><div><p class="card-label">Latest: {esc(long_date(latest["date"]))}</p>'
             f'<h3 class="card-title">{NEWS_SECTIONS[key]["label"]}</h3></div></div>'
             f'<p class="card-text">{esc(latest["summary"])}</p></a>')
-    return f'<h2 class="section-title">News</h2><div class="grid">{"".join(cards)}</div>' if cards else ""
+    return f'<h3 class="home-sub">News</h3><div class="grid">{"".join(cards)}</div>' if cards else ""
 
 
 def with_breadcrumbs(title, body):
@@ -2950,7 +3179,7 @@ def home_blog():
             f'<div class="card-head"><div><p class="card-label">{esc(label)}</p>'
             f'<h3 class="card-title">{esc(category["label"])}</h3></div></div>'
             f'<p class="card-text">{esc(text)}</p></a>')
-    return f'<h2 class="section-title">Blog</h2><div class="grid">{"".join(cards)}</div>' if BLOG["posts"] else ""
+    return f'<h3 class="home-sub">Blog</h3><div class="grid">{"".join(cards)}</div>' if BLOG["posts"] else ""
 
 
 def blog_entry(post, href):
@@ -4154,8 +4383,8 @@ def main():
 
     write(OUT_DIR / "CNAME", "computelounge.com\n")  # GitHub Pages custom domain
     write(OUT_DIR / "index.html", render_page(
-        template, root="", title="Compute Lounge | IGCSE ICT and Computer Science Lessons",
-        description="Computing and ICT lessons and notes for secondary students, organised by course and unit and written to follow the IGCSE ICT syllabus.",
+        template, root="", title="Free IGCSE ICT and Computer Science Lessons | Compute Lounge",
+        description="Free lessons, unit tests and revision summaries for Cambridge IGCSE ICT and Computer Science, plus KS3 ICT, two Python courses and free browser tools.",
         nav_active="home", content=home_content(lessons, news), path="", image=share_image(),
         extra_head=site_json_ld(),
     ))
