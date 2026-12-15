@@ -33,3 +33,14 @@ Add an entry to `BLOG_CATEGORIES` in `generate.py` (key, label, description, int
 `content/blog/ideas/computing-history-ideas.csv` and `gaming-history-ideas.csv` hold 52 ideas each (columns: id, status, category, slug, title, summary, era, topics_to_cover, key people, dates, sources, Wikimedia search terms, image slots, notes, published_date).
 - A weekly task picks one row with status `Idea` AT RANDOM (never in CSV order), writes the article, and sets that row's `status` to `Written` and `published_date` to the article date. A row Mark has filled with his own images (image_N columns) is used with those images.
 - Branches for the weekly blog tasks are named `blog-computing-YYYY-MM-DD` and `blog-gaming-YYYY-MM-DD`; `.github/workflows/news-automerge.yml` merges them about 20 hours after the pull request opens unless it is closed or labelled `hold`.
+
+## Computing History Timeline
+`content/blog/computing-history-timeline/` builds `/blog/computing-history-timeline/`: an intro page with a sideways-scrolling
+timeline (js/timeline.js) and one short page per development. `timeline.json` holds the intro text and the eras;
+`plan.csv` lists every planned development in order and batch (batches of 5, Mark's plan); set `status` to `Written` when built.
+- Each entry file starts with `<!--timeline {"title", "date_label", "sort_year", "era", "summary", "image", "image_alt", "published"} -->`,
+  optional `"read_more"` (a full blog article on the same subject, e.g. `blog/computing-history/colossus.html`).
+  Then 2 or 3 short paragraphs (the last starts `<strong>Why it matters:</strong>`), exactly one picture, and at least 2 sources.
+- Keep the text short (about 150 to 200 words) so the description and picture fit on one desktop screen.
+- `sort_year` orders the timeline (BCE years are negative; add .5 to order two events in the same year).
+- The same fact, paraphrase and per-claim checks as articles apply before the PR is opened.

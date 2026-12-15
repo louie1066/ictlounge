@@ -2204,6 +2204,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             titles = "".join(f'<li><a href="blog/{key}/{p["id"]}.html">{esc(p["title"])}</a></li>'
                              for p in BLOG["posts"] if p["category"] == key)
             categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
+        if TIMELINE["entries"]:
+            steps = "".join(f'<li><a href="{timeline_url(e)}">{esc(e["title"])} ({esc(e["date_label"])})</a></li>' for e in TIMELINE["entries"])
+            categories += f'<li><a href="{timeline_url()}">{TIMELINE_TITLE}</a><ul>{steps}</ul></li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
     for course in PYCOURSES:
         if not course:
@@ -2330,6 +2333,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
             records.append(record("Blog", "blog", post["title"], f"blog/{post['category']}/{post['id']}.html", post["summary"],
                                   unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
                                   body=post["body"]))
+    if TIMELINE["entries"]:
+        records.append(record("Blog", "blog", TIMELINE_TITLE, timeline_url(), TIMELINE_SUMMARY, unit=TIMELINE_TITLE))
+        for e in TIMELINE["entries"]:
+            records.append(record("Blog", "blog", f'{e["title"]} ({e["date_label"]})', timeline_url(e), e["summary"],
+                                  unit=TIMELINE_TITLE, body=e["body"]))
     # Python Course: the landing page and each lesson (its steps as the searchable text).
     # Both courses share one "python-course" search area; Course 2 units are named "Course 2, Section N".
     for course in PYCOURSES:
@@ -3068,6 +3076,7 @@ def blog_url(post):
 BLOG_ICONS = {
     "all": "M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13",
     "computing-history": "M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2",
+    "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
@@ -3085,6 +3094,8 @@ def blog_nav_group(root, nav_active):
     panel = [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")]
     panel += [blog_card(f"{root}blog/{key}/index.html", key, category["label"], category["description"])
               for key, category in BLOG_CATEGORIES.items()]
+    if TIMELINE["entries"]:
+        panel.append(blog_card(f"{root}{timeline_url()}", TIMELINE_SLUG, TIMELINE_TITLE, "Major developments in computing, oldest first"))
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
@@ -3097,6 +3108,8 @@ def blog_drawer_group(root, nav_active):
     inner = [drawer_link(f"{root}blog/index.html", "All Blog", False, " drawer-sub")]
     inner += [drawer_link(f"{root}blog/{key}/index.html", category["label"], False, " drawer-sub")
               for key, category in BLOG_CATEGORIES.items()]
+    if TIMELINE["entries"]:
+        inner.append(drawer_link(f"{root}{timeline_url()}", TIMELINE_TITLE, False, " drawer-sub"))
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
 
@@ -3147,6 +3160,10 @@ def blog_index_content():
         f'<p class="news-date">{sum(1 for p in BLOG["posts"] if p["category"] == key) or "No"} article'
         f'{"" if sum(1 for p in BLOG["posts"] if p["category"] == key) == 1 else "s"} so far</p>'
         f'<p>{esc(c["description"])}</p></article>' for key, c in BLOG_CATEGORIES.items())
+    if TIMELINE["entries"]:
+        n = len(TIMELINE["entries"])
+        categories += (f'<article class="news-item"><h2><a href="{TIMELINE_SLUG}/index.html">{TIMELINE_TITLE}</a></h2>'
+                       f'<p class="news-date">{n} development{"" if n == 1 else "s"} so far</p><p>{esc(TIMELINE_SUMMARY)}</p></article>')
     latest = "".join(blog_entry(p, blog_url(p).removeprefix("blog/")) for p in BLOG["posts"])
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
@@ -3350,6 +3367,202 @@ def blog_json_ld(post):
     }
     if post["keywords"]:
         data["keywords"] = post["keywords"]
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
+
+# ---------- Computing History Timeline (content/blog/computing-history-timeline) ----------
+# A blog section of short pages, one per computing development, plus an intro page with a scrollable timeline.
+# Each entry file starts with <!--timeline {"title", "date_label", "sort_year", "era", "summary", "image", "image_alt",
+# "published"} -->, then its description paragraphs, one <figure class="lesson-figure"> and a Sources list.
+# The page puts the description on the left and the picture on the right (desktop); phones show them one under the other.
+# The planned list of every development is in plan.csv in the same folder (Mark's batches of 5).
+TIMELINE_DIR = BLOG_DIR / "computing-history-timeline"
+TIMELINE_META = re.compile(r"\A\s*<!--timeline\s*(\{.*?\})\s*-->", re.S)
+TIMELINE = {"entries": [], "eras": []}
+TIMELINE_SLUG = "computing-history-timeline"
+TIMELINE_TITLE = "Computing History Timeline"
+TIMELINE_SUMMARY = ("From a notched bone to artificial intelligence: the major steps in how people counted, calculated "
+                    "and built computers, with one short page for each.")
+
+
+def load_timeline():
+    """Every timeline entry, oldest first, and the eras from timeline.json. The build stops with a message if a file is wrong."""
+    setup = TIMELINE_DIR / "timeline.json"
+    if not setup.exists():
+        return {"entries": [], "eras": []}
+    eras = json.loads(setup.read_text(encoding="utf-8"))["eras"]
+    era_keys = {e["key"] for e in eras}
+    entries = []
+    for file in sorted(TIMELINE_DIR.glob("*.html")):
+        name = f"content/blog/{TIMELINE_SLUG}/{file.name}"
+        text = file.read_text(encoding="utf-8")
+        found = TIMELINE_META.match(text)
+        if not found or not BLOG_SLUG.match(file.stem):
+            sys.exit(f"Build stopped. {name}: the file must start with a <!--timeline {{...}} --> comment and have a lower-case hyphenated name")
+        try:
+            meta = json.loads(found.group(1))
+            entry = {"id": file.stem, "title": meta["title"].strip(), "date_label": meta["date_label"].strip(),
+                     "sort_year": float(meta["sort_year"]), "era": meta["era"], "summary": meta["summary"].strip(),
+                     "image": meta["image"].strip(), "image_alt": meta["image_alt"].strip(),
+                     "published": date.fromisoformat(meta["published"]),
+                     "updated": date.fromisoformat(meta.get("updated", meta["published"])),
+                     "read_more": meta.get("read_more", "")}
+        except (ValueError, KeyError) as error:
+            sys.exit(f"Build stopped. {name}: the <!--timeline --> comment is not valid ({error})")
+        body = text[found.end():]
+        if entry["era"] not in era_keys:
+            sys.exit(f"Build stopped. {name}: era must be one of {sorted(era_keys)}")
+        if len(entry["title"]) > 70 or not 90 <= len(entry["summary"]) <= 170:
+            sys.exit(f"Build stopped. {name}: the title must be 1 to 70 characters and the summary 90 to 170 characters")
+        if not (ROOT / entry["image"]).exists() or not entry["image"].startswith("images/blog/") or len(entry["image_alt"]) < 25:
+            sys.exit(f"Build stopped. {name}: image must be a photo under images/blog/ with alt text of 25+ characters")
+        figures = BLOG_FIGURE.findall(body)
+        if len(figures) != 1 or "Photo:" not in figures[0] or "https://" not in figures[0]:
+            sys.exit(f"Build stopped. {name}: an entry needs exactly one picture with a Photo: credit and links")
+        if 'id="sources"' not in body or body.count('<li id="src-') < 2:
+            sys.exit(f'Build stopped. {name}: an entry needs a Sources list with at least 2 items (<h2 id="sources">)')
+        for cited in set(re.findall(r'href="#src-(\d+)"', body)):
+            if f'id="src-{cited}"' not in body:
+                sys.exit(f"Build stopped. {name}: the citation [{cited}] has no matching source")
+        entry["body"] = body
+        entries.append(entry)
+    entries.sort(key=lambda e: e["sort_year"])
+    return {"entries": entries, "eras": eras}
+
+
+def timeline_url(entry=None):
+    return f"blog/{TIMELINE_SLUG}/" + (f'{entry["id"]}.html' if entry else "index.html")
+
+
+def timeline_graphic(prefix=""):
+    """The scrollable timeline: one point per entry, oldest on the left, cards alternating above and below the line
+    (one side on phones), with a band per era underneath. js/timeline.js adds the arrow buttons, era jumps and dragging.
+    Without JavaScript it is a plain list of links that scrolls sideways."""
+    eras = {e["key"]: e for e in TIMELINE["eras"]}
+    items, bands = [], []
+    for k, e in enumerate(TIMELINE["entries"]):
+        era = eras[e["era"]]
+        items.append(
+            f'<li class="tl-item" style="--tl-h:{era["hue"]}" data-era="{e["era"]}">'
+            f'<a class="tl-card" href="{prefix}{e["id"]}.html">'
+            f'<img src="{prefix}../../{e["image"]}" alt="" width="1200" height="900"{' loading="lazy"' if k >= 8 else ''} decoding="async">'
+            f'<span class="tl-date">{esc(e["date_label"])}</span><span class="tl-name">{esc(e["title"])}</span></a>'
+            f'<span class="tl-dot" aria-hidden="true"></span></li>')
+    used = []
+    for e in TIMELINE["entries"]:
+        if not used or used[-1][0] != e["era"]:
+            used.append([e["era"], 0])
+        used[-1][1] += 1
+    for key, count in used:
+        era = eras[key]
+        bands.append(f'<li class="tl-band" style="--tl-h:{era["hue"]};--tl-n:{count}">'
+                     f'<span class="tl-band-name">{esc(era["label"])}</span><span class="tl-band-years">{esc(era["years"])}</span></li>')
+    chips = "".join(f'<button type="button" class="tl-era-chip" style="--tl-h:{eras[k]["hue"]}" data-era-jump="{k}">{esc(eras[k]["label"])}</button>'
+                    for k, _ in used)
+    return (
+        '<div class="tl" data-timeline>\n'
+        f'<div class="tl-top"><div class="tl-eras" role="group" aria-label="Jump to an era">{chips}</div>'
+        '<div class="tl-arrows"><button type="button" class="tl-arrow" data-tl-prev aria-label="Scroll the timeline back in time">&#8592;</button>'
+        '<button type="button" class="tl-arrow" data-tl-next aria-label="Scroll the timeline forward in time">&#8594;</button></div></div>\n'
+        '<div class="tl-viewport" data-tl-viewport tabindex="0" aria-label="Timeline of computing developments, oldest on the left. Scroll sideways to see more.">\n'
+        f'<div class="tl-inner" style="--tl-count:{len(items)}"><ol class="tl-track">{"".join(items)}</ol>\n'
+        f'<ol class="tl-bands" aria-hidden="true">{"".join(bands)}</ol></div>\n'
+        '</div>\n<p class="tl-hint">Drag or swipe the timeline, or use the arrows. Select a development to read about it.</p>\n</div>\n')
+
+
+def timeline_side(current=None):
+    rows = "".join(
+        f'<li><span class="unit-current" aria-current="page"><span class="tl-side-date">{esc(e["date_label"])}</span> {esc(e["title"])}</span></li>'
+        if e is current else
+        f'<li><a href="{e["id"]}.html"><span class="tl-side-date">{esc(e["date_label"])}</span> {esc(e["title"])}</a></li>'
+        for e in TIMELINE["entries"])
+    back = '<p class="unit-back"><a href="index.html">See the whole timeline</a></p>\n' if current else ""
+    return ('<aside class="lesson-side" aria-label="Timeline menu">\n'
+            '<div class="unit-box news-box news-box--sticky">\n'
+            f'<h2 class="unit-box-title" id="unit-box-title">{TIMELINE_TITLE}</h2>\n'
+            f'<ol class="unit-list tl-side">{rows}</ol>\n{back}</div>\n</aside>\n')
+
+
+def timeline_index_content(intro):
+    crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
+             f'<span aria-current="page">{TIMELINE_TITLE}</span>')
+    paragraphs = "".join(f'<p>{text}</p>\n' for text in intro)   # our own HTML from timeline.json
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{TIMELINE_TITLE}</h1>\n'
+        f'<p class="lead no-clamp blog-lead">{esc(TIMELINE_SUMMARY)}</p>\n{paragraphs}</section>\n'
+        f'<section class="lesson-card tl-card-wrap"><h2 class="news-list-title">The timeline</h2>\n{timeline_graphic()}</section>\n'
+        '</article>\n'
+        f'{timeline_side()}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def timeline_entry_content(entry):
+    entries = TIMELINE["entries"]
+    pos = entries.index(entry)
+    era = {e["key"]: e for e in TIMELINE["eras"]}[entry["era"]]
+    crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
+             f'<a href="index.html">{TIMELINE_TITLE}</a> / <span aria-current="page">{esc(entry["title"])}</span>')
+    body = entry["body"].replace("{{root}}", "../../")
+    figure = BLOG_FIGURE.search(body).group(0)
+    text, _, rest = body.partition(figure)
+    sources = rest.strip()
+    links = []
+    if pos > 0:
+        e = entries[pos - 1]
+        links.append(f'<a class="guide-nav-link guide-nav-prev" href="{e["id"]}.html" rel="prev">{ARROW_LEFT}'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">Earlier: {esc(e["date_label"])}</span>'
+                     f'<span class="guide-nav-title">{esc(e["title"])}</span></span></a>')
+    if pos < len(entries) - 1:
+        e = entries[pos + 1]
+        links.append(f'<a class="guide-nav-link guide-nav-next" href="{e["id"]}.html" rel="next">'
+                     f'<span class="guide-nav-text"><span class="guide-nav-label">Later: {esc(e["date_label"])}</span>'
+                     f'<span class="guide-nav-title">{esc(e["title"])}</span></span>{ARROW_RIGHT}</a>')
+    pager = f'<nav class="guide-nav" aria-label="Earlier and later developments">{"".join(links)}</nav>' if links else ""
+    more = ""
+    if entry["read_more"]:   # a full blog article on the same subject, such as blog/computing-history/colossus.html
+        more = f'<p class="tl-more"><a href="../../{entry["read_more"]}">Read the full article</a></p>\n'
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        f'<section class="lesson-card blog-article tl-entry" style="--tl-h:{era["hue"]}">\n'
+        '<header class="lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<p class="tl-entry-meta"><span class="tl-entry-date">{esc(entry["date_label"])}</span>'
+        f'<span class="tl-entry-era">{esc(era["label"])}</span><span class="tl-entry-pos">{pos + 1} of {len(entries)}</span></p>\n'
+        f'<h1>{esc(entry["title"])}</h1>\n</header>\n'
+        f'<div class="tl-entry-grid">\n<div class="tl-entry-text">\n{text.strip()}\n{more}</div>\n{figure}\n</div>\n'
+        f'<div class="tl-entry-sources">\n{sources}\n</div>\n'
+        f'<footer class="lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n'
+        '</section>\n</article>\n'
+        f'{timeline_side(entry)}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
+def timeline_json_ld(entry):
+    data = {
+        "@context": "https://schema.org", "@type": "Article", "headline": f'{entry["title"]} ({entry["date_label"]})',
+        "description": meta_description(entry["summary"]), "inLanguage": "en",
+        "image": [f"{SITE_URL}/{entry['image']}"],
+        "datePublished": entry["published"].isoformat(), "dateModified": entry["updated"].isoformat(),
+        "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}/{timeline_url(entry)}"},
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": TIMELINE_TITLE, "url": f"{SITE_URL}/{timeline_url()}"},
+        "author": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/"},
+        "publisher": {"@type": "Organization", "name": "Compute Lounge", "url": f"{SITE_URL}/",
+                      "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/images/brand/computelounge-logo.svg"}},
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
+
+
+def timeline_index_json_ld():
+    data = {"@context": "https://schema.org", "@type": "ItemList", "name": TIMELINE_TITLE,
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [{"@type": "ListItem", "position": k, "name": f'{e["title"]} ({e["date_label"]})',
+                                 "url": f"{SITE_URL}/{timeline_url(e)}"} for k, e in enumerate(TIMELINE["entries"], 1)]}
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>\n  '
 
 
@@ -4295,6 +4508,7 @@ def main():
             LIVE_SECTIONS.add(key)
             news.append((key, items))
     BLOG["posts"] = load_blog()
+    TIMELINE.update(load_timeline())
     TOOLS[:] = load_tools()
     PYCOURSE.update(load_pycourse("python-course"))
     PYCOURSE2.update(load_pycourse("python-course-2"))
@@ -4433,6 +4647,26 @@ def main():
             if iso_date(post.get("updated") or post.get("published")):
                 LASTMOD[page] = iso_date(post.get("updated") or post.get("published"))
             page_images[page] = re.findall(r'images/(blog/[A-Za-z0-9_.-]+\.(?:webp|png|jpg))', post["body"])
+            page_count += 1
+
+    # Computing History Timeline: the intro page with the timeline, then one page per development.
+    if TIMELINE["entries"]:
+        intro = json.loads((TIMELINE_DIR / "timeline.json").read_text(encoding="utf-8"))["intro"]
+        write(OUT_DIR / timeline_url(), render_page(
+            template, root="../../", title=f"{TIMELINE_TITLE}: From the Ishango Bone to Today | Compute Lounge",
+            description=TIMELINE_SUMMARY, nav_active="blog", content=timeline_index_content(intro), path=f"blog/{TIMELINE_SLUG}/",
+            extra_head=timeline_index_json_ld() + '<script src="../../js/timeline.js" defer></script>\n  ', share=True))
+        paths.append(f"blog/{TIMELINE_SLUG}/")
+        page_count += 1
+        for e in TIMELINE["entries"]:
+            page = timeline_url(e)
+            write(OUT_DIR / page, render_page(
+                template, root="../../", title=f'{e["title"]} ({e["date_label"]}) | {TIMELINE_TITLE}', description=e["summary"],
+                nav_active="blog", content=timeline_entry_content(e), path=page, extra_head=timeline_json_ld(e), share=True,
+                image=f"{SITE_URL}/{e['image']}", og_type="article", image_size=("1200", "900")))
+            paths.append(page)
+            LASTMOD[page] = e["updated"].isoformat()
+            page_images[page] = [e["image"].removeprefix("images/")]
             page_count += 1
 
     # Tools: the landing page and one page per tool (content/tools).
