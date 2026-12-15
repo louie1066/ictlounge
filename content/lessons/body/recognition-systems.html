@@ -1,154 +1,170 @@
 <h2>Lesson Objectives</h2>
 <aside class="callout callout-blue"><ul><li>Know the characteristics and uses of OMR, OCR, RFID, NFC and biometric recognition.</li><li>Understand how passports and number plates are read.</li><li>Be able to give advantages and disadvantages of each system.</li></ul></aside>
 <h2>What are recognition systems?</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s03.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Icons for the five recognition systems: OMR, OCR, RFID, NFC and biometrics." loading="lazy" src="{{root}}images/lessons/u610-s03.jpg"/></figure>
 <aside class="callout callout-yellow"><p>A recognition system is a computer system that identifies data, objects or people automatically, without anyone typing anything in.</p></aside>
 <ul><li>Systems that automatically identify data, objects or people</li><li>Data entered quickly with no typing</li><li>Types<ul><li>Optical Mark Recognition (OMR)</li><li>Optical Character Recognition (OCR)</li><li>Radio Frequency Identification Device (RFID)</li><li>Near Field Communication (NFC)</li><li>Biometric recognition</li></ul></li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s03.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Icons for the five recognition systems: OMR, OCR, RFID, NFC and biometrics." loading="lazy" src="{{root}}images/lessons/u610-s03.jpg"/></figure>
 <h2>Optical Mark Recognition (OMR)</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s04.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A form with marks goes into an OMR reader and the data is stored on a computer." loading="lazy" src="{{root}}images/lessons/u610-s04.jpg"/></figure>
 <p>OMR reads marks, such as shaded boxes, from paper forms. It does not read words - it only detects whether a box has been filled in, and where that box is.</p>
 <h3>Characteristics</h3>
 <ul><li>Reads shaded marks in fixed positions</li><li>Light reflects less from dark marks</li><li>Position of the mark gives the data</li><li>Marks must be in the right box</li></ul>
 <h3 class="section-divider">Uses</h3>
 <ul><li>School registers</li><li>Multiple-choice examination papers</li><li>Barcodes</li><li>QR codes</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s04.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A form with marks goes into an OMR reader and the data is stored on a computer." loading="lazy" src="{{root}}images/lessons/u610-s04.jpg"/></figure>
 <h3 class="section-divider">How an OMR reader works</h3>
-<figure class="lesson-figure is-wide"><img alt="An answer sheet with C shaded for question 1 and A for question 2. Light shines on the sheet. Shaded boxes reflect little light and empty boxes reflect a lot, so the reader records Q1 = C and Q2 = A." loading="lazy" src="{{root}}images/lessons/u610-omr-reading.svg"/><figcaption>The reader measures how much light bounces back from each box.</figcaption></figure>
+<figure class="lesson-figure is-wide"><img alt="An OMR multiple-choice answer sheet with four questions. Timing marks run down the left side. Question 3 has two boxes shaded, so it is ignored. The shaded positions are compared with the answer template (Q1 C, Q2 A, Q3 B, Q4 B) and the results go into a spreadsheet: Q1 and Q2 correct, Q3 not counted, Q4 wrong, a score of 2 out of 4." loading="lazy" src="{{root}}images/lessons/u610-omr-mcq.svg"/><figcaption>The reader finds each shaded box and compares it with the answer template.</figcaption></figure>
 <aside class="callout callout-blue"><p>Use a dark pencil and fill each box completely. A faint or half-filled mark may not be read.</p></aside>
 <h3 class="section-divider">OMR: school registers</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s05.jpg"/></figure>
-<ul><li>Teacher shades a box for each learner who is present</li><li>Sheet read by an OMR reader</li><li>Data saved in the school database</li><li>Fast to process lots of registers</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s05.jpg"/></figure>
+<p>Many schools still take the register on paper. An OMR reader scans the sheets, so nobody has to type the marks in.</p>
+<ul><li>Teacher shades a box for each learner who is present</li><li>Sheet read by an OMR reader</li><li>Data saved in the school database</li><li>Fast to process lots of registers</li><li>The database can be searched or sorted to show any learner&#39;s attendance</li></ul>
+<figure class="lesson-figure is-wide"><img alt="A paper register for class 8B with a shaded box for each morning and afternoon a learner was present. An OMR reader scans the sheet and the marks are saved in the school database. Searching for Chen shows he was present for 5 of 6 sessions." loading="lazy" src="{{root}}images/lessons/u610-omr-register.svg"/><figcaption>The marks go into a database that teachers can search.</figcaption></figure>
 <h3 class="section-divider">OMR: multiple-choice examination papers</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s06.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A multiple-choice answer sheet with one oval shaded for each question and timing marks down the left side." loading="lazy" src="{{root}}images/lessons/u610-s06.jpg"/></figure>
 <ul><li>Candidates shade A, B, C or D</li><li>Thousands of papers read quickly</li><li>Marked automatically against the answers</li><li>Results stored in a database</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s06.jpg"/></figure>
+<p>How the marking works:</p>
+<ul><li><strong>Timing marks</strong> down one edge of the sheet show the reader where each question is</li><li>The software holds a template with the position of every answer box</li><li>The position of each shaded box is checked against the correct answers</li><li>Results go straight into a spreadsheet or database, so they are easy to analyse</li></ul>
+<aside class="callout callout-blue"><p>If two boxes are shaded for one question, the answer is not counted.</p></aside>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A multiple-choice answer sheet with one oval shaded for each question and timing marks down the left side." loading="lazy" src="{{root}}images/lessons/u610-s06.jpg"/></figure>
 <h3 class="section-divider">OMR: barcodes</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s07.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A scanner reads a barcode and its number is found in the stock database, which shows the item and its price. Black bars reflect less light than white gaps." loading="lazy" src="{{root}}images/lessons/u610-s07.jpg"/></figure>
 <p>The number under a barcode usually has four parts: a country code, a company code, a product code and a <strong>check digit</strong>. The check digit is worked out from the other digits, so the computer can tell if the barcode was misread.</p>
 <ul><li>Bars represent a number</li><li>Scanner reads reflected light</li><li>Number looked up in the stock database</li><li>Used in shops, libraries and warehouses</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s07.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A scanner reads a barcode and its number is found in the stock database, which shows the item and its price. Black bars reflect less light than white gaps." loading="lazy" src="{{root}}images/lessons/u610-s07.jpg"/></figure>
 <h3 class="section-divider">OMR: QR codes</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s08.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A phone camera points at a QR code and a ticket website opens." loading="lazy" src="{{root}}images/lessons/u610-s08.jpg"/></figure>
 <ul><li>2D pattern of squares</li><li>Holds much more data than a barcode</li><li>Read by a phone camera</li><li>Web links, tickets, menus, payments</li></ul>
 <aside class="callout callout-blue"><p>A barcode is read in one direction only, so it is 1D. A QR code is read across and down, so it is 2D and can hold thousands of characters.</p></aside>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s08.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A phone camera points at a QR code and a ticket website opens." loading="lazy" src="{{root}}images/lessons/u610-s08.jpg"/></figure>
+<h3 class="section-divider">Barcodes and QR codes: advantages and disadvantages</h3>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Very cheap to print on packaging or paper.</td><td>The scanner or camera must be able to see the code.</td></tr><tr><td>Fast and accurate - no typing.</td><td>Torn, dirty or creased codes may not be read.</td></tr><tr><td>QR codes can be read by any phone camera.</td><td>A fake QR code can send people to a harmful website.</td></tr></tbody></table></div>
 <h3 class="section-divider">OMR: advantages and disadvantages</h3>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Very fast to read large numbers of forms.</td><td>Only reads marks, not writing.</td></tr><tr><td>Accurate - no typing errors.</td><td>Forms must be filled in correctly.</td></tr><tr><td rowspan="2">Cheap - data entered automatically.</td><td>Forms can jam or be rejected if damaged.</td></tr><tr><td>Forms must be specially printed.</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Very fast to read large numbers of forms.</td><td>Only reads marks, not writing.</td></tr><tr><td>Accurate - no typing errors.</td><td>Forms filled in wrongly must be checked by hand, which is slow.</td></tr><tr><td>More accurate than OCR.</td><td>Forms can jam or be rejected if damaged.</td></tr><tr><td>Cheap - data entered automatically.</td><td>Forms must be specially printed.</td></tr><tr><td></td><td>Usually needs a dark pencil or black pen.</td></tr><tr><td></td><td>Only gives fixed answers; people cannot add their own comments.</td></tr></tbody></table></div>
 <h2>Optical Character Recognition (OCR)</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s10.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A paper invoice is scanned and OCR turns it into editable text on a computer screen." loading="lazy" src="{{root}}images/lessons/u610-s10.jpg"/></figure>
 <p>OCR reads printed letters and numbers from an image and turns them into text a computer can edit. A scan of a page is just a picture until OCR changes it into words.</p>
 <h3>Characteristics</h3>
 <ul><li>Scanner takes an image of printed text</li><li>Software compares each character with stored shapes</li><li>Converts the image into editable text</li></ul>
 <h3 class="section-divider">Uses</h3>
-<ul><li>Digitising books and documents</li><li>Reading passports</li><li>Automated number plate recognition (ANPR)</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s10.jpg"/></figure>
+<ul><li>Digitising books and documents</li><li>Reading passports</li><li>Reading bank cheques (see 6.6 Banking systems)</li><li>Automated number plate recognition (ANPR)</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A paper invoice is scanned and OCR turns it into editable text on a computer screen." loading="lazy" src="{{root}}images/lessons/u610-s10.jpg"/></figure>
 <h3 class="section-divider">OCR: digitising books and documents</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s11.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Book pages are scanned and OCR turns them into searchable text for a digital library." loading="lazy" src="{{root}}images/lessons/u610-s11.jpg"/></figure>
 <ul><li>Pages scanned one by one</li><li>OCR turns them into editable text</li><li>Old books saved and searchable</li><li>Offices go paperless</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s11.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Book pages are scanned and OCR turns them into searchable text for a digital library." loading="lazy" src="{{root}}images/lessons/u610-s11.jpg"/></figure>
 <h3 class="section-divider">OCR: reading passports</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s12.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A passport scan screen showing the name, passport number and expiry date read automatically." loading="lazy" src="{{root}}images/lessons/u610-s12.jpg"/></figure>
 <ul><li>Passport has a machine-readable zone (letters at the bottom)</li><li>Scanner reads it with OCR</li><li>Name, number and dates entered automatically</li><li>Faster check-in and border control</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s12.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A passport scan screen showing the name, passport number and expiry date read automatically." loading="lazy" src="{{root}}images/lessons/u610-s12.jpg"/></figure>
 <h3 class="section-divider">Automated Number Plate Recognition (ANPR)</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s13.jpg"/></figure>
-<ul><li>Camera takes a picture of the car</li><li>OCR reads the number plate</li><li>Plate, time and place stored in a database</li><li>Uses<ul><li>Road enforcement: speeding and parking fines</li><li>Car parks: barrier opens automatically</li><li>Toll roads: charged without stopping</li></ul></li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s13.jpg"/></figure>
-<p>Here is how ANPR controls a car park:</p>
-<figure class="lesson-figure is-wide"><img alt="ANPR at a car park: 1 a sensor finds the car, 2 a camera takes a photo, 3 OCR reads the number plate, 4 the barrier opens. The plate, date and time are saved in a database." loading="lazy" src="{{root}}images/lessons/u610-anpr.svg"/><figcaption>ANPR lets cars in and out of a car park with no staff.</figcaption></figure>
-<p>The software first finds the plate in the photo, makes it clearer, and splits it into single characters. OCR then reads each character. Infrared cameras are often used so plates can be read at night.</p>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>ANPR advantages</th><th>ANPR disadvantages</th></tr></thead><tbody><tr><td>No staff needed at the barrier.</td><td>Dirty or damaged plates may not be read.</td></tr><tr><td>Faster entry and exit.</td><td>A car with a copied (cloned) plate can fool it.</td></tr><tr><td>Can catch speeding drivers and charge road tolls.</td><td>Privacy worries about recording every car&#39;s journey.</td></tr><tr><td>Helps plan roads by showing where drivers go.</td><td>No guards on site, so crime may go unnoticed.</td></tr></tbody></table></div>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A camera on a pole photographs a car&#39;s number plate, and OCR reads it as MX 1234 with the time and speed." loading="lazy" src="{{root}}images/lessons/u610-s13.jpg"/></figure>
+<ul><li>Camera takes a picture of the car</li><li>OCR reads the number plate</li><li>Plate, time and place stored in a database</li><li>Uses<ul><li>Road enforcement: speeding and parking fines</li><li>Car parks: barrier opens automatically</li><li>Toll roads: charged without stopping</li><li>Congestion charging zones: drivers are charged for entering a busy city centre, but permitted vehicles such as buses and ambulances are not</li></ul></li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A camera on a pole photographs a car&#39;s number plate, and OCR reads it as MX 1234 with the time and speed." loading="lazy" src="{{root}}images/lessons/u610-s13.jpg"/></figure>
+<p>How ANPR reads a number plate:</p>
+<ul><li>A sensor in the road spots the car and tells the camera to take a picture</li><li>The camera is often infrared, so it works at night</li><li>Software finds the plate in the picture, allowing for its size, its angle and any damage</li><li>The brightness and contrast are changed so the characters stand out</li><li>The plate is split into single characters</li><li>OCR reads each character and turns the plate into text</li><li>The text is saved in a database</li></ul>
+<figure class="lesson-figure is-wide"><img alt="How ANPR reads a number plate in five steps: 1 the camera takes a picture of the car, 2 the software finds the plate, allowing for its size and angle, 3 brightness and contrast are fixed, 4 the plate is split into single characters, 5 OCR reads each character and turns it into text. The text AB12 CDE is saved in the database with the date and time." loading="lazy" src="{{root}}images/lessons/u610-anpr-plate.svg"/><figcaption>Five steps turn a photo of a plate into text.</figcaption></figure>
+<p>Here is how ANPR controls a car park. When the car arrives, the barrier opens and the driver gets a ticket showing the date and time in. Before leaving, the driver pays at a machine, and the payment is saved against the number plate. At the exit, the plate is read again and the barrier only opens if the stay has been paid for.</p>
+<figure class="lesson-figure is-wide"><img alt="ANPR at a car park. Entering: a sensor in the road detects the car, an infrared camera reads the plate AB12 CDE, the barrier opens and a ticket shows the time in, 08:42. The plate and time are saved in the database. Leaving: the driver pays £4.50 at a pay machine and the database records the plate as paid. A camera reads the plate again at the exit and, because the stay is paid, the barrier opens." loading="lazy" src="{{root}}images/lessons/u610-anpr-carpark.svg"/><figcaption>The number plate, not the ticket, lets the car out.</figcaption></figure>
+<aside class="callout callout-blue"><p>ANPR reads the plate, not the car, so a car with a copied plate can get through.</p></aside>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>ANPR advantages</th><th>ANPR disadvantages</th></tr></thead><tbody><tr><td>No staff needed at the barrier.</td><td>Dirty or damaged plates may not be read.</td></tr><tr><td>Faster entry and exit.</td><td>A car with a copied (cloned) plate can fool it.</td></tr><tr><td>Checks average speed over a stretch of road.</td><td>Privacy worries about recording every car&#39;s journey.</td></tr><tr><td>Charges drivers on toll roads and in congestion zones automatically.</td><td>No guards on site, so crime may go unnoticed.</td></tr><tr><td>Stops cars parking without permission.</td><td></td></tr><tr><td>Helps plan roads by showing where drivers go.</td><td></td></tr></tbody></table></div>
 <h3 class="section-divider">OCR: advantages and disadvantages</h3>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Much faster than typing.</td><td>Not 100% accurate.</td></tr><tr><td>Fewer typing errors.</td><td>Cannot read messy handwriting well.</td></tr><tr><td>Text can be edited and searched.</td><td>Errors if the image is poor, for example a dirty page or bad light.</td></tr><tr><td>Cheaper than paying typists.</td><td>Text must be checked afterwards.</td></tr></tbody></table></div>
 <h2>Radio Frequency Identification Device (RFID)</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s15.jpg"/></figure>
 <aside class="callout callout-yellow"><p>RFID uses radio waves to read data stored on a small tag, made of a microchip and an antenna.</p></aside>
 <ul><li>Uses a tag (chip + antenna) and a reader</li><li>Data read using radio waves</li><li>Passive tags: no battery, short range</li><li>Active tags: battery, longer range</li><li>No line of sight needed</li><li>Many tags read at once</li></ul>
-<aside class="callout callout-blue"><p>A <strong>passive</strong> tag has no battery. It uses energy from the reader&#39;s radio waves to send its data back. An <strong>active</strong> tag has its own battery, so it can be read from much further away.</p></aside>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s15.jpg"/></figure>
+<aside class="callout callout-blue"><p>A <strong>passive</strong> tag has no battery. It uses energy from the reader&#39;s radio waves to send its data back. An <strong>active</strong> tag has its own battery, so it can be read from much further away. Passive tags are smaller and cheaper, so they are the most common.</p></aside>
+<p>How far away a tag can be read depends on the radio waves used. A contactless card works at a few millimetres, a farm animal&#39;s tag at a few metres, and an active tag at tens of metres.</p>
+<figure class="lesson-figure is-wide"><img alt="An RFID tag is made of a microchip that stores the data and an antenna that sends and receives radio waves. The reader sends radio waves to the tag and needs no line of sight, then passes the data to a computer. A passive tag has no battery and can be read from a few millimetres to a few metres. An active tag has its own battery and can be read from tens of metres. Passive tags are smaller and cheaper, so they are used most." loading="lazy" src="{{root}}images/lessons/u610-rfid-tag.svg"/><figcaption>The reader and the tag talk using radio waves.</figcaption></figure>
 <h3 class="section-divider">RFID: uses</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s16.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Four uses of RFID: tracking stock, passports, automobiles and contactless payment." loading="lazy" src="{{root}}images/lessons/u610-s16.jpg"/></figure>
 <ul><li><strong>Tracking stock:</strong> items tracked through warehouses and shops</li><li><strong>Passports:</strong> chip stores passport data and photo</li><li><strong>Automobiles:</strong> keyless entry, tolls, tracking parts in car factories</li><li><strong>Contactless payment:</strong> card tapped on the reader</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s16.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Four uses of RFID: tracking stock, passports, automobiles and contactless payment." loading="lazy" src="{{root}}images/lessons/u610-s16.jpg"/></figure>
 <h3 class="section-divider">RFID: tracking stock</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s17.jpg"/></figure>
-<p>Farmers also tag animals. The tag stores the animal&#39;s ID, owner and medical history, and shows where it is on the farm.</p>
-<ul><li>Tags on items, boxes or pallets</li><li>Readers at doors read all tags at once</li><li>Shows where stock is in real time</li><li>Fewer lost items; easy stock checks</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s17.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A tag on a box is read by a reader at the door and the stock database is updated." loading="lazy" src="{{root}}images/lessons/u610-s17.jpg"/></figure>
+<p>Farmers also tag animals. The tag stores the animal&#39;s ID, owner and medical history, and shows where it is on the farm. If an animal wanders onto a neighbour&#39;s land, the tag shows who owns it.</p>
+<ul><li>Tags on items, boxes or pallets</li><li>Readers at doors read all tags at once</li><li>Shows where stock is in real time</li><li>Fewer lost items; easy stock checks</li><li>Shops can read every tag in a basket at the checkout at the same time</li><li>In a distribution centre, the tag stores where the item is kept</li><li>Customers can follow a parcel from the warehouse to their door</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A tag on a box is read by a reader at the door and the stock database is updated." loading="lazy" src="{{root}}images/lessons/u610-s17.jpg"/></figure>
 <h3 class="section-divider">RFID in passports</h3>
-<p>Modern passports contain a passive RFID chip that stores the holder&#39;s details and photo. The data is encrypted, so it is very hard to fake. At many airports, an automatic gate uses the chip:</p>
+<p>Modern passports contain a passive RFID chip that stores the holder&#39;s details and photo, and in many countries their fingerprints too. The chip has no battery: the reader&#39;s radio waves give it the energy to send its data. The data is encrypted, so it is very hard to fake. At many airports, an automatic gate uses the chip:</p>
 <figure class="lesson-figure is-wide"><img alt="An e-passport gate: 1 scan the passport, 2 read the RFID chip, 3 a camera sees the traveller's face, 4 face recognition compares both faces, 5 the gate opens. The photo on the chip is compared with the live camera image." loading="lazy" src="{{root}}images/lessons/u610-epassport-gate.svg"/><figcaption>The photo on the chip must match the traveller&#39;s face.</figcaption></figure>
 <h3 class="section-divider">RFID: automobiles</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s19.jpg"/></figure>
-<ul><li>Keyless entry: car opens when the key is near</li><li>Toll tags: pay without stopping</li><li>Factories track car parts on the line</li><li>Tags help find stolen cars</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s19.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A car surrounded by uses of RFID: a car key, a toll payment and a car factory." loading="lazy" src="{{root}}images/lessons/u610-s19.jpg"/></figure>
+<ul><li>Keyless entry: car opens when the key is near</li><li>Toll tags: a tag on the windscreen is read as the car reaches the barrier, so the driver pays without stopping</li><li>Entry to private car parks</li><li>Lorries checked at weigh stations for carrying too much</li><li>Factories track car parts on the line</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A car surrounded by uses of RFID: a car key, a toll payment and a car factory." loading="lazy" src="{{root}}images/lessons/u610-s19.jpg"/></figure>
 <h3 class="section-divider">RFID: contactless payment</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s20.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A contactless card held near a reader that shows a payment of $12.50." loading="lazy" src="{{root}}images/lessons/u610-s20.jpg"/></figure>
 <ul><li>Card has an RFID chip and antenna</li><li>Tapped on the reader</li><li>No PIN for small amounts</li><li>Faster than chip and PIN</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s20.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A contactless card held near a reader that shows a payment of $12.50." loading="lazy" src="{{root}}images/lessons/u610-s20.jpg"/></figure>
 <h3 class="section-divider">RFID: advantages and disadvantages</h3>
-<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>No line of sight needed.</td><td>More expensive than barcodes.</td></tr><tr><td>Very fast - many tags read at once.</td><td>Other radio signals can stop tags being read.</td></tr><tr><td>Holds more data than a barcode.</td><td>Data can be read by criminals (skimming).</td></tr><tr><td>Tags can be rewritten.</td><td>Tags can be damaged or removed.</td></tr><tr><td>Works through dirt and packaging.</td><td>Signals from two tags can clash (tag collision).</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>No line of sight needed.</td><td>More expensive than barcodes.</td></tr><tr><td>Very fast - many tags read at once, each in under a tenth of a second.</td><td>Other radio signals can stop tags being read, and signals can be jammed on purpose.</td></tr><tr><td>Holds more data than a barcode.</td><td>Data can be read by criminals (skimming).</td></tr><tr><td>Tags can be rewritten.</td><td>Tags can be damaged or removed.</td></tr><tr><td>Works through dirt and packaging.</td><td>Signals from two tags can clash (tag collision).</td></tr><tr><td>Harder to forge than a barcode.</td><td></td></tr><tr><td>Fewer staff needed, as items are tracked automatically.</td><td></td></tr></tbody></table></div>
 <h2>Near Field Communication (NFC)</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s22.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Two phones less than 5 cm apart sending and receiving a photo, showing that NFC works both ways." loading="lazy" src="{{root}}images/lessons/u610-s22.jpg"/></figure>
 <p>NFC is a type of RFID that only works over a few centimetres. Because the devices must almost touch, it is hard for anyone else to pick up the signal. Unlike Bluetooth, NFC devices do not need pairing first.</p>
+<p>NFC works up to about 4 cm away and sends data at about 424 kilobits per second. This is much slower than Wi-Fi or Bluetooth, but the connection is made at once.</p>
+<aside class="callout callout-blue"><p>NFC devices do not need to be paired, so a tap is enough to connect.</p></aside>
 <h3>Characteristics</h3>
 <ul><li>A type of RFID with a very short range (a few cm)</li><li>Two-way communication between devices</li><li>Built into smartphones and smartwatches</li></ul>
 <h3 class="section-divider">Uses</h3>
 <ul><li>Payment using a smartphone</li><li>Sharing data between phones</li><li>Door entry and travel cards</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s22.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Two phones less than 5 cm apart sending and receiving a photo, showing that NFC works both ways." loading="lazy" src="{{root}}images/lessons/u610-s22.jpg"/></figure>
+<h3 class="section-divider">How NFC works: three modes</h3>
+<ul><li><strong>Peer-to-peer:</strong> two phones swap data such as contacts, links or photos. Each phone takes turns to send and receive.</li><li><strong>Read/write:</strong> data goes one way only, for example a phone reading an NFC tag on a poster.</li><li><strong>Card emulation:</strong> the phone acts like a contactless card, to pay in a shop or get through a metro gate.</li></ul>
+<figure class="lesson-figure is-wide"><img alt="The three NFC modes. 1 Peer-to-peer: two phones swap contacts, links or photos in both directions. 2 Read/write: a phone reads a tag on a poster, one way only. 3 Card emulation: the phone acts as a bank card or travel card at a metro reader. NFC works up to about 4 cm and needs no pairing." loading="lazy" src="{{root}}images/lessons/u610-nfc-modes.svg"/><figcaption>The same NFC chip can work in three different ways.</figcaption></figure>
 <h3 class="section-divider">NFC: payment using a smartphone</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s23.jpg"/></figure>
-<ul><li>Card stored in a phone wallet app</li><li>Unlock with fingerprint or face</li><li>Hold phone near the reader</li><li>Token sent - real card number kept secret</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s23.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A phone wallet app, unlocked with a fingerprint, held less than 5 cm from a reader that approves a payment of $8.90." loading="lazy" src="{{root}}images/lessons/u610-s23.jpg"/></figure>
+<ul><li>A token for the card is stored in a wallet app</li><li>Unlock with fingerprint or face</li><li>Hold phone near the reader</li><li>Token sent - real card number kept secret</li><li>The phone and reader swap encrypted data, which is different for every payment</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A phone wallet app, unlocked with a fingerprint, held less than 5 cm from a reader that approves a payment of $8.90." loading="lazy" src="{{root}}images/lessons/u610-s23.jpg"/></figure>
 <h3 class="section-divider">NFC: sharing data between phones</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s24.jpg"/></figure>
-<ul><li>Hold two phones back to back</li><li>Share contacts, photos or links</li><li>Pair headphones or speakers</li><li>No typing needed</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s24.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A phone tapped to share photos, contacts and links, or to connect headphones." loading="lazy" src="{{root}}images/lessons/u610-s24.jpg"/></figure>
+<ul><li>Hold two phones back to back</li><li>Share contacts, photos or links</li><li>Tap a phone on a speaker to connect it</li><li>No typing needed</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A phone tapped to share photos, contacts and links, or to connect headphones." loading="lazy" src="{{root}}images/lessons/u610-s24.jpg"/></figure>
 <h3 class="section-divider">NFC: door entry and travel cards</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s25.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A door opened by tapping a card or phone, as used for hotel rooms, offices, buses and trains." loading="lazy" src="{{root}}images/lessons/u610-s25.jpg"/></figure>
 <ul><li>Tap a card or phone on the door reader</li><li>Hotel room keys and office doors</li><li>Travel cards for buses and metro</li><li>Fare taken automatically</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s25.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A door opened by tapping a card or phone, as used for hotel rooms, offices, buses and trains." loading="lazy" src="{{root}}images/lessons/u610-s25.jpg"/></figure>
 <h3 class="section-divider">NFC: advantages and disadvantages</h3>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Fast payments.</td><td>Only works on NFC-enabled devices.</td></tr><tr><td>No need to carry cards.</td><td>Lost phone could be misused if not locked.</td></tr><tr><td>Phone unlocked by fingerprint or face - secure.</td><td>Battery must be charged.</td></tr><tr><td>Short range - hard to intercept.</td><td>Not accepted everywhere.</td></tr></tbody></table></div>
 <h2>Biometric recognition</h2>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s27.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Icons for the biometric types: face, iris, retina, fingerprint, thumb, hand and voice." loading="lazy" src="{{root}}images/lessons/u610-s27.jpg"/></figure>
 <aside class="callout callout-yellow"><p>Biometric recognition identifies a person from a unique part of their body, such as a fingerprint, face or voice.</p></aside>
 <ul><li>Uses a unique part of the body</li><li>Body part is scanned and stored as a template</li><li>New scan compared with stored data</li><li>Types<ul><li>Face, iris, retina</li><li>Finger, thumb, hand</li><li>Voice</li></ul></li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s27.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Icons for the biometric types: face, iris, retina, fingerprint, thumb, hand and voice." loading="lazy" src="{{root}}images/lessons/u610-s27.jpg"/></figure>
 <h3 class="section-divider">Biometric recognition: how it works</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s28.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A fingerprint scan is turned into a template and compared with stored data. A match unlocks a phone, opens a door or opens a border gate." loading="lazy" src="{{root}}images/lessons/u610-s28.jpg"/></figure>
 <p>A <strong>template</strong> is not a photo. It is a set of numbers measured from the body part, such as the distances between points on a fingerprint.</p>
 <ul><li>Body part scanned and turned into a template</li><li>Template compared with stored templates</li><li>If they match, access is allowed</li><li>Face, iris, retina: camera or infrared scan</li><li>Finger, thumb, hand: scanner reads the pattern</li><li>Voice: microphone records how you speak</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s28.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A fingerprint scan is turned into a template and compared with stored data. A match unlocks a phone, opens a door or opens a border gate." loading="lazy" src="{{root}}images/lessons/u610-s28.jpg"/></figure>
 <h3 class="section-divider">Biometrics: face</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s29.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Face recognition measures the eyes, nose and mouth. It is used to unlock phones and at passport gates." loading="lazy" src="{{root}}images/lessons/u610-s29.jpg"/></figure>
 <ul><li>Camera measures features: eyes, nose, mouth</li><li>Distances compared with stored data</li><li>Unlocks phones; passport gates</li><li>Can be affected by masks or lighting</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s29.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Face recognition measures the eyes, nose and mouth. It is used to unlock phones and at passport gates." loading="lazy" src="{{root}}images/lessons/u610-s29.jpg"/></figure>
 <h3 class="section-divider">Biometrics: iris</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s30.jpg"/></figure>
-<ul><li>Camera scans the coloured ring of the eye</li><li>Pattern is unique and does not change</li><li>Very accurate</li><li>Used at some airports and secure buildings</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s30.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="An eye for an iris scan. The iris pattern is unique and very accurate." loading="lazy" src="{{root}}images/lessons/u610-s30.jpg"/></figure>
+<ul><li>Camera scans the coloured ring of the eye</li><li>The camera uses visible and near-infrared light</li><li>It maps the pupil, the edge of the iris and the eyelids</li><li>Pattern is unique and does not change</li><li>Very accurate</li><li>Works with glasses and contact lenses</li><li>Quick: a check takes a few seconds</li><li>Used at immigration control, some airports, secure buildings and some banks</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="An eye for an iris scan. The iris pattern is unique and very accurate." loading="lazy" src="{{root}}images/lessons/u610-s30.jpg"/></figure>
 <h3 class="section-divider">Biometrics: retina</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s31.jpg"/></figure>
-<ul><li>Infrared light scans blood vessels at the back of the eye</li><li>Very accurate and hard to fake</li><li>Eye must be very close to the scanner</li><li>Used in high-security areas</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s31.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Two eyes for a retina scan, which uses infrared light and is used in high-security buildings." loading="lazy" src="{{root}}images/lessons/u610-s31.jpg"/></figure>
+<ul><li>Infrared light scans blood vessels at the back of the eye</li><li>Very accurate and hard to fake</li><li>Eye must be very close to the scanner</li><li>The person must keep very still and look into a light</li><li>Slower to scan and more expensive than other methods</li><li>Used in high-security areas</li></ul>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Two eyes for a retina scan, which uses infrared light and is used in high-security buildings." loading="lazy" src="{{root}}images/lessons/u610-s31.jpg"/></figure>
+<h3 class="section-divider">Iris and retina: what is the difference?</h3>
+<figure class="lesson-figure is-wide"><img alt="A side view of an eye. The iris is the coloured ring at the front that you can see. The retina is at the back of the eye and has a pattern of blood vessels that is hidden. An iris scan uses a camera with near-infrared light, works with glasses and contact lenses and takes a few seconds. A retina scan shines infrared light into the eye; the person must keep still and look into a light, and it is slower and more expensive." loading="lazy" src="{{root}}images/lessons/u610-iris-retina.svg"/><figcaption>The iris is at the front of the eye; the retina is at the back.</figcaption></figure>
+<aside class="callout callout-blue"><p>The iris is the coloured ring you can see. The retina is at the back of the eye and needs special equipment to see.</p></aside>
 <h3 class="section-divider">Biometrics: fingerprint</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s32.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A fingerprint showing its ridges, used to unlock phones and laptops." loading="lazy" src="{{root}}images/lessons/u610-s32.jpg"/></figure>
 <ul><li>Scanner reads ridges and patterns</li><li>Compared with the stored template</li><li>Phones, laptops, school canteens, time clocks</li><li>Cheap and quick</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s32.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A fingerprint showing its ridges, used to unlock phones and laptops." loading="lazy" src="{{root}}images/lessons/u610-s32.jpg"/></figure>
 <h3 class="section-divider">Biometrics: thumb</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s33.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A thumbs-up hand for a thumb scan, used for ID cards and at ATMs." loading="lazy" src="{{root}}images/lessons/u610-s33.jpg"/></figure>
 <ul><li>Thumbprint scanned like a fingerprint</li><li>Used for ID cards and some phones and laptops</li><li>Some banks use it at ATMs</li><li>Unique to each person</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s33.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A thumbs-up hand for a thumb scan, used for ID cards and at ATMs." loading="lazy" src="{{root}}images/lessons/u610-s33.jpg"/></figure>
 <h3 class="section-divider">Biometrics: hand</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s34.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="A hand scan that measures hand shape and palm veins, used for entry to buildings." loading="lazy" src="{{root}}images/lessons/u610-s34.jpg"/></figure>
 <ul><li>Scanner measures hand shape or palm veins</li><li>Size and length of fingers</li><li>Used for entry to buildings and gyms</li><li>Works with clean hands only</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s34.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="A hand scan that measures hand shape and palm veins, used for entry to buildings." loading="lazy" src="{{root}}images/lessons/u610-s34.jpg"/></figure>
 <h3 class="section-divider">Biometrics: voice</h3>
-<figure class="lesson-figure lesson-figure--desktop"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s35.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--desktop"><img alt="Voice ID measures the pitch and tone of a voice. It is used for phone banking." loading="lazy" src="{{root}}images/lessons/u610-s35.jpg"/></figure>
 <ul><li>Microphone records how you speak</li><li>Pitch, tone and speed</li><li>Phone banking and smart speakers</li><li>Affected by colds and background noise</li></ul>
-<figure class="lesson-figure lesson-figure--phone"><img alt="Lesson picture" loading="lazy" src="{{root}}images/lessons/u610-s35.jpg"/></figure>
+<figure class="lesson-figure lesson-figure--phone"><img alt="Voice ID measures the pitch and tone of a voice. It is used for phone banking." loading="lazy" src="{{root}}images/lessons/u610-s35.jpg"/></figure>
 <h3 class="section-divider">Biometric recognition: advantages and disadvantages</h3>
 <div class="table-wrap"><table class="lesson-table"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Cannot be forgotten, lost or shared.</td><td>Expensive to set up.</td></tr><tr><td>Very hard to copy.</td><td>Injury or illness can change the feature.</td></tr><tr><td>Fast to use.</td><td>Privacy worries about stored data.</td></tr><tr><td>No passwords or cards needed.</td><td>Some methods can be tricked (e.g. photo of a face).</td></tr></tbody></table></div>
