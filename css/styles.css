@@ -7121,6 +7121,15 @@ body.ppf-viewing { overflow: hidden; }
 .unit-box ol.tl-side a, .unit-box ol.tl-side .unit-current { display: block; }   /* date above the title (beats the flex row of .unit-box links) */
 .tl-side-date { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
 .lesson ol.tl-side { list-style: none; padding: 0; }
+.tl-back { margin: 16px 0 0; font-weight: 700; }   /* text link to the main timeline after the "Why it matters" paragraph */
+/* The Timeline menu card shows 8 links and scrolls for the rest (js/timeline-side.js measures the first 8 and sets --tl-8).
+   The card keeps its own sticky position; the Blog categories card above it scrolls away. */
+.unit-box ol.tl-side { position: relative; }
+.unit-box ol.tl-side.tl-side--scroll { max-height: var(--tl-8); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+@media (min-width: 1024px) {
+  .tl-side-box { max-height: none; overflow: visible; }   /* only the list scrolls, not the whole card */
+  .unit-box ol.tl-side.tl-side--scroll { max-height: min(var(--tl-8), calc(100vh - var(--brand-h) - var(--nav-h) - 10rem)); }   /* short screens: fewer than 8 links, never a card off the screen */
+}
 @media (min-width: 1024px) {
   .tl-entry-grid { grid-template-columns: minmax(0, 1fr) 42%; gap: 28px; align-items: start; }
 }
