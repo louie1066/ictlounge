@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A whole circle is 360 degrees. Going round clockwise from up: 90 degrees is right, 180 is down, 270 is left, 360 is back at the start</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A whole circle is 360 degrees</text>
+  <circle cx="320" cy="262" r="128" fill="#f8fafc" stroke="#475569" stroke-width="5"/>
+  <line x1="320" y1="148" x2="320" y2="120" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <text x="320" y="100" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0 or 360</text>
+  <line x1="434" y1="262" x2="462" y2="262" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <text x="482" y="270" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">90</text>
+  <line x1="320" y1="376" x2="320" y2="404" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <text x="320" y="436" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">180</text>
+  <line x1="206" y1="262" x2="178" y2="262" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+  <text x="158" y="270" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">270</text>
+  <g transform="translate(320 262) rotate(0) scale(2.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <path d="M336.6 183.7A80 80 0 0 1 398.3 245.4" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <path d="M398.3 278.6A80 80 0 0 1 336.6 340.3" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <path d="M303.4 340.3A80 80 0 0 1 241.7 278.6" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <path d="M241.7 245.4A80 80 0 0 1 303.4 183.7" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <text x="320" y="470" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Turn right: the number gets bigger as you go round.</text>
+</svg>
