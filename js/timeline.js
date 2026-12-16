@@ -24,7 +24,7 @@
   // 5. Snake layout. Reads the column count the grid has right now and places each card in its row and column.
   function layoutSnake() {
     items.forEach(function (item) {
-      item.style.gridRow = ""; item.style.gridColumn = ""; item.classList.remove("tl-item--rtl");
+      item.style.gridRow = ""; item.style.gridColumn = ""; item.classList.remove("tl-item--rtl", "tl-item--below");
       var old = item.querySelector(".tl-turn");
       if (old) { old.remove(); }
     });
@@ -36,7 +36,9 @@
       var pos = i % cols;
       var leftToRight = row % 2 === 0;
       item.style.gridRow = String(row + 1);
-      item.style.gridColumn = String(leftToRight ? pos + 1 : cols - pos);
+      var column = leftToRight ? pos + 1 : cols - pos;
+      item.style.gridColumn = String(column);
+      if (column % 2 === 0) { item.classList.add("tl-item--below"); }   // odd columns above the line, even below: rows interlock
       if (!leftToRight) { item.classList.add("tl-item--rtl"); }   // labels sit at the side the line comes in from
       if (pos === cols - 1 && i < items.length - 1) {   // last card in the row: the line turns down to the next row
         var turn = document.createElement("span");
@@ -46,23 +48,26 @@
       }
     });
   }
-  // 6. Decade labels on the line: a bold label on the first card of 800s, 1200s, 1400s, 1600s, 1700s, 1800s and each decade from 1900s
-  //    (cards carry their year in data-year; a label is only added where a card falls in that period)
-  var marks = [800, 1200, 1400, 1600, 1700, 1800];
+  // 6. Key years on the line. Each mark gets a bold label on the line. If a card falls in that period (data-year), the label sits
+  //    just before the first of them; if none does, it sits just after the last card before that period, so the line still shows
+  //    where, say, the 1920s start. A card has room for one label on each side of its dot; a mark with no room is left out.
+  var marks = [800, 1000, 1200, 1400, 1500, 1600, 1700, 1800];
   for (var y = 1900; y <= 2020; y += 10) { marks.push(y); }
+  function yearOf(item) { return parseFloat(item.getAttribute("data-year")); }
+  function addLabel(item, text, side) {
+    if (item.querySelector(".tl-year--" + side)) { return; }
+    var tag = document.createElement("span");
+    tag.className = "tl-year tl-year--" + side; tag.setAttribute("aria-hidden", "true"); tag.textContent = text;
+    item.appendChild(tag);
+  }
   marks.forEach(function (m) {
-    var span = m < 1900 ? 100 : 10;
+    var span = m < 1900 ? 100 : 10, first = -1, before = -1;
     for (var i = 0; i < items.length; i++) {
-      var yr = parseFloat(items[i].getAttribute("data-year"));
-      if (yr >= m && yr < m + span) {
-        if (!items[i].querySelector(".tl-year")) {
-          var tag = document.createElement("span");
-          tag.className = "tl-year"; tag.setAttribute("aria-hidden", "true"); tag.textContent = m + "s";
-          items[i].appendChild(tag);
-        }
-        break;
-      }
+      var yr = yearOf(items[i]);
+      if (yr < m) { before = i; } else if (first < 0) { first = i; }
     }
+    if (first >= 0 && yearOf(items[first]) < m + span) { addLabel(items[first], m + "s", "entry"); }
+    else if (before >= 0) { addLabel(items[before], m + "s", "exit"); }
   });
   var lastWidth = 0;
   function onResize() {

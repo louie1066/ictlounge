@@ -7055,7 +7055,9 @@ body.ppf-viewing { overflow: hidden; }
   position: absolute; z-index: 2; left: 3px; top: 50%; transform: translateY(-50%); padding: 1px 5px; border-radius: 999px; pointer-events: none;
   background: var(--surface); border: 2px solid hsl(var(--tl-h) 50% 42%); color: var(--text); font-size: 0.9rem; font-weight: 800; line-height: 1.2;
 }
-.tl-item--rtl .tl-year { left: auto; right: 6px; }
+.tl-year--exit { left: auto; right: 3px; }   /* a period with no card yet: the label sits after the last card before it */
+.tl-item--rtl .tl-year--entry { left: auto; right: 3px; }
+.tl-item--rtl .tl-year--exit { left: 3px; right: auto; }
 @media (max-width: 767px) {
   .tl { --tl-w: 150px; }
   .lesson-card ol.tl-track { height: auto; }
@@ -7077,15 +7079,16 @@ body.ppf-viewing { overflow: hidden; }
   .tl-inner { width: auto; min-width: 0; }
   .lesson-card ol.tl-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); height: auto; --tl-ch: 10.5rem; }
   .tl-track::before { display: none; }
-  /* Every row is the same height: a card above the line, the line in the middle, a card below. Odd cards sit above, even below,
-     so neighbouring years are on opposite sides of the line. */
-  .tl-item, .tl-item:nth-child(even) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--tl-ch) 24px var(--tl-ch); padding: 8px 6px; }
+  /* Every row is the same height: a card above the line, the line in the middle, a card below. Cards in odd columns sit above the
+     line and cards in even columns below it (js/timeline.js sets tl-item--below), so neighbouring years are on opposite sides and a
+     card never sits directly on top of the card in the row below. The middle gap is wide enough for the year labels. */
+  .tl-item, .tl-item:nth-child(even) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--tl-ch) 40px var(--tl-ch); padding: 8px 6px; }
   .tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--border); }
   .tl-dot { z-index: 1; }
-  .tl-item::after { top: calc(50% - 12px); bottom: auto; height: 12px; }
-  .tl-item:nth-child(even)::after { top: 50%; bottom: auto; height: 12px; }
+  .tl-item::after, .tl-item:nth-child(even)::after { top: calc(50% - 20px); bottom: auto; height: 20px; }
+  .tl-item.tl-item--below::after { top: 50%; }
   .tl-card { grid-row: 1; height: var(--tl-ch); }
-  .tl-item:nth-child(even) .tl-card { grid-row: 3; }
+  .tl-item--below .tl-card { grid-row: 3; }
   .tl-turn { position: absolute; top: calc(50% - 2px); height: 100%; width: 4px; background: var(--border); }
   .tl-turn--right { right: 0; border-radius: 0 0 2px 0; }
   .tl-turn--left { left: 0; border-radius: 0 0 0 2px; }
