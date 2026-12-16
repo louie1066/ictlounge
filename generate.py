@@ -3020,6 +3020,7 @@ BLOG_CATEGORIES = {
             "Each article is written for a general audience, with no background needed. Technical terms are explained as they appear, and every article lists its sources, so you can check the facts and read further.",
             "New articles are added every week, so this collection will keep growing.",
         ],
+        "timeline": "gaming-history-timeline",   # linked at the top of the category page once it has entries
         "image": "images/blog/gaming-history-arcade-cabinets.webp",
         "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
@@ -3085,6 +3086,7 @@ BLOG_ICONS = {
     "all": "M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13",
     "computing-history": "M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2",
     "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
+    "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
@@ -3194,6 +3196,9 @@ def blog_category_content(key):
     listing = ("".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
                or '<p class="lead">The first article in this category is coming soon.</p>')
     picture = ""
+    timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
+    link = (f'<p class="tl-more blog-timeline-link"><a href="../{timeline["slug"]}/index.html">See the {timeline["title"]}</a>: '
+            f'{esc(timeline["menu_blurb"].lower())}.</p>\n') if timeline else ""
     if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
         picture = (f'<figure class="lesson-figure"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
                    f'width="1200" height="900"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
@@ -3201,7 +3206,7 @@ def blog_category_content(key):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(category["label"])}</h1>\n'
-        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{picture}'   # after the intro, so phones show the intro first; desktop floats it beside the body text
+        f'<p class="lead no-clamp blog-lead">{esc(category["intro"])}</p>\n{link}{picture}'   # after the intro, so phones show the intro first; desktop floats it beside the body text
         + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in category.get("body", []))
         + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
@@ -3396,6 +3401,12 @@ TIMELINES = [
      "menu_blurb": "Major developments in computing, oldest first",
      "page_title": "From the Ishango Bone to Today",          # added after the title in the intro page's <title>
      "aria_label": "Timeline of computing developments"},     # read out for the scrollable timeline
+    {"slug": "gaming-history-timeline", "title": "Gaming History Timeline",
+     "summary": ("From a 1947 patent for a screen-based shooting game to today's consoles and phones: the major moments "
+                 "in video games, with one short page for each."),
+     "menu_blurb": "Major moments in video games, oldest first",
+     "page_title": "From the First Screen Games to Today",
+     "aria_label": "Timeline of video game history"},
 ]
 for _tl in TIMELINES:   # filled by main() through load_timeline()
     _tl.update(entries=[], eras=[], intro=[], dir=BLOG_DIR / _tl["slug"])
