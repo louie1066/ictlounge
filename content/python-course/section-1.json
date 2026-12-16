@@ -41,6 +41,7 @@
 
         {"type": "learn", "title": "Comments",
          "html": "<!--term--><p>Good programmers use comments to explain what each part of a program does. This makes the program easier to understand and to fix later.</p>",
+         "remember": ["A <strong>program</strong> is a list of instructions. The computer follows them in order.", "<code>print()</code> shows a message. Text goes inside quote marks.", "A comment starts with <code>#</code>. Python ignores it."],
          "terms": [
            {"word": "Comment", "say": "A line that starts with <code>#</code>. Python ignores it. Comments are notes for the people who read the code.", "eg": "# Draw a square", "mark": "#"}
          ],
@@ -90,6 +91,7 @@
 
         {"type": "learn", "title": "Where does the turtle start?",
          "html": "<p>The drawing area is 400 pixels wide and 400 pixels tall. The turtle starts in the middle, facing right.</p>",
+         "remember": ["<code>import turtle</code> loads the drawing tool. <code>turtle.Turtle()</code> makes a turtle.", "<code>forward()</code> and <code>backward()</code> move the turtle by a number of pixels.", "The turtle draws a line as it moves."],
          "image": {"src": "python-course/drawing-area.svg", "alt": "A square drawing area 400 pixels wide and 400 pixels tall. The turtle starts in the middle and faces right.", "width": 640, "height": 480},
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(150)", "t.backward(50)"],
          "after": "<p><code>t.backward(50)</code> moves the turtle 50 pixels back, without turning round. The turtle still faces right.</p>",
@@ -152,6 +154,7 @@
 
         {"type": "learn", "title": "Drawing a triangle",
          "html": "<p>A triangle with 3 sides of the same length is called an <strong>equilateral triangle</strong>. Each corner inside it is 60 degrees.</p><p>But the turtle must turn <strong>120 degrees</strong> at each corner. This is because it turns from the way it was going, not from the inside of the shape. For any shape that ends where it started, the turns add up to 360 degrees: 3 &times; 120 = 360.</p>",
+         "remember": ["<code>left()</code> and <code>right()</code> turn the turtle by a number of degrees.", "A square turns 90 degrees at each corner.", "For a shape with equal sides, the turn is 360 divided by the number of sides."],
          "image": {"src": "python-course/triangle-turn.svg", "alt": "A triangle. The angle inside each corner is 60 degrees, but the turtle turns 120 degrees from the way it was going.", "width": 640, "height": 480},
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)"],
          "cheat": [{"code": "t.left(120)", "say": "The turn at each corner of an equal-sided triangle (360 ÷ 3)."}]},
@@ -205,6 +208,7 @@
 
         {"type": "learn", "title": "Speed and shape",
          "html": "<p><code>t.speed(1)</code> makes the turtle move slowly, and <code>t.speed(10)</code> makes it move fast. <code>t.speed(0)</code> is the fastest of all.</p><p><code>t.shape(\"turtle\")</code> changes the arrow into a turtle. <code>t.hideturtle()</code> hides the turtle at the end, so you can see your drawing clearly.</p>",
+         "remember": ["<code>color()</code> changes the line colour and <code>pensize()</code> changes how thick it is.", "<code>penup()</code> moves without drawing. <code>pendown()</code> draws again.", "Put the shape between <code>begin_fill()</code> and <code>end_fill()</code> to colour it in."],
          "code": ["import turtle", "t = turtle.Turtle()", "t.shape(\"turtle\")", "t.speed(1)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.hideturtle()"],
          "cheat": [{"code": "t.speed(1)", "say": "Slow turtle. 10 is fast, and 0 is the fastest of all."}, {"code": "t.shape(\"turtle\")", "say": "Changes the arrow into a turtle."}, {"code": "t.hideturtle()", "say": "Hides the turtle, so you can see the drawing."}]},
 

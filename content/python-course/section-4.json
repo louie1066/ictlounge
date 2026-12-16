@@ -17,6 +17,7 @@
 
         {"type": "learn", "title": "The comparison operators",
          "html": "<ul><li><code>==</code> equal to</li><li><code>!=</code> not equal to</li><li><code>&gt;</code> greater than</li><li><code>&lt;</code> less than</li><li><code>&gt;=</code> greater than or equal to</li><li><code>&lt;=</code> less than or equal to</li></ul><p>Be careful: one <code>=</code> stores a value in a variable. Two, <code>==</code>, ask whether two values are equal.</p>",
+         "remember": ["A <strong>condition</strong> is a question that is either True or False.", "<code>=</code> stores a value. <code>==</code> compares two values.", "The comparison operators are <code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>."],
          "code": ["colour = \"blue\"", "print(colour == \"blue\")", "print(colour != \"red\")"],
          "cheat": [{"code": "==  !=", "say": "Equal to, not equal to. One = stores a value. Two == compare."}, {"code": ">  <", "say": "Greater than, less than."}, {"code": ">=  <=", "say": "Greater than or equal to, less than or equal to."}],
          "image": {"src": "python-course/comparison-operators.svg", "alt": "The comparison operators with examples: 3 == 3 is True, 3 != 3 is False, 5 > 3 is True, 5 < 3 is False, 5 >= 5 is True and 4 <= 2 is False.", "width": 640, "height": 480}},
@@ -64,6 +65,7 @@
 
         {"type": "learn", "title": "Indentation",
          "html": "<!--term--><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
+         "remember": ["<code>if</code> runs its indented lines only when the condition is True.", "The <code>if</code> line ends with a colon.", "Indented lines (4 spaces) belong to the <code>if</code>."],
          "terms": [
            {"word": "Indentation", "say": "Starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it."}
          ],
@@ -119,6 +121,7 @@
 
         {"type": "learn", "title": "Choosing how to draw",
          "html": "<p>The turtle can decide too. Here, a big square is drawn in red and a small one in green.</p>",
+         "remember": ["<code>else</code> runs when the <code>if</code> condition is False.", "Exactly one of the two paths runs.", "<code>n % 2 == 0</code> checks for an even number."],
          "code": ["import turtle", "t = turtle.Turtle()", "size = int(input(\"Size: \"))", "if size > 100:", "    t.color(\"red\")", "else:", "    t.color(\"green\")", "t.forward(size)", "t.left(90)", "t.forward(size)", "t.left(90)", "t.forward(size)", "t.left(90)", "t.forward(size)"],
          "after": "<p>Only the colour is inside the <code>if</code> and <code>else</code>. The square is drawn after the decision, whatever the size.</p>"},
 
@@ -146,6 +149,7 @@
       "steps": [
         {"type": "learn", "title": "More than two paths",
          "html": "<p><code>elif</code> means \"else if\". It adds another condition to check. Python checks the conditions from the top down, and runs only the <strong>first</strong> one that is True.</p>",
+         "remember": ["<code>elif</code> means else if. It gives another condition to check.", "Python checks from the top and runs only the <strong>first</strong> True one.", "Order matters: a score of 85 gets Gold, because that condition comes first."],
          "code": ["score = int(input(\"Score: \"))", "if score >= 80:", "    print(\"Gold medal\")", "elif score >= 60:", "    print(\"Silver medal\")", "elif score >= 40:", "    print(\"Bronze medal\")", "else:", "    print(\"Keep practising\")"],
          "after": "<p>A score of 85 is more than 60 and more than 40 too, but it only gets <strong>Gold medal</strong>, because that condition comes first.</p>",
          "cheat": [{"code": "elif score >= 60:", "say": "Else if: another condition. Only the first True one runs."}],
@@ -222,6 +226,7 @@
 
         {"type": "learn", "title": "Range checks",
          "html": "<!--term--><p>Use <code>and</code> to join the two limits.</p>",
+         "remember": ["<code>and</code> needs both conditions True. <code>or</code> needs at least one. <code>not</code> flips True and False.", "Each side of <code>and</code> and <code>or</code> needs a full comparison.", "A range check uses <code>and</code>: <code>mark &gt;= 0 and mark &lt;= 100</code>."],
          "terms": [
            {"word": "Range check", "say": "Makes sure a value is between a lowest and a highest value.", "eg": "mark >= 0 and mark <= 100"}
          ],

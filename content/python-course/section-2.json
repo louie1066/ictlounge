@@ -42,6 +42,7 @@
 
         {"type": "learn", "title": "Printing words and values together",
          "html": "<p>Put a comma between items inside <code>print()</code> to show them on one line. Python puts a space between the items.</p>",
+         "remember": ["A <strong>variable</strong> is a named place that holds a value. The value can change.", "<code>=</code> stores a value. The name goes on the left and the value goes on the right.", "Use quote marks for text. Do not use them when you print a variable."],
          "code": ["name = \"Mia\"", "age = 12", "print(\"My name is\", name)", "print(\"I am\", age, \"years old\")"],
          "after": "<p>The words in quote marks are shown as they are. The variables are replaced by their values.</p>",
          "cheat": [{"code": "print(\"I am\", age)", "say": "Commas show words and values on one line, with spaces between."}]},
@@ -86,6 +87,7 @@
 
         {"type": "learn", "title": "Working out a value",
          "html": "<p>A variable can hold the answer to a sum. <code>*</code> means multiply.</p>",
+         "remember": ["A variable can hold a number for the turtle, such as <code>side = 100</code>.", "Use the variable name with no quote marks: <code>t.forward(side)</code>.", "Change the variable once and every line that uses it changes too."],
          "code": ["side = 60", "big_side = side * 2", "print(big_side)"],
          "after": "<p><code>big_side</code> holds 120. You will learn more about maths in Python in Section 3.</p>",
          "cheat": [{"code": "big_side = side * 2", "say": "* means multiply. The answer is stored in big_side."}]},
@@ -153,6 +155,7 @@
 
         {"type": "learn", "title": "Finding the data type",
          "html": "<p><code>type()</code> tells you the data type of a value.</p>",
+         "remember": ["The four main data types are <code>int</code>, <code>float</code>, <code>str</code> and <code>bool</code>.", "<strong>Integer</strong> = whole number. <strong>Real</strong> = has a decimal point. <strong>String</strong> = text. <strong>Boolean</strong> = True or False.", "<code>type()</code> tells you the data type of a value."],
          "code": ["print(type(28))", "print(type(1.52))", "print(type(\"Leo\"))", "print(type(False))"],
          "after": "<p>Python shows <code>int</code> for integer, <code>float</code> for real, <code>str</code> for string and <code>bool</code> for Boolean.</p>",
          "cheat": [{"code": "type(28)", "say": "Tells you the data type: int, float, str or bool."}]},
@@ -214,6 +217,7 @@
 
         {"type": "learn", "title": "Constants",
          "html": "<!--term--><p>Python does not stop you changing a constant. Instead, programmers write constant names in CAPITAL LETTERS to show that the value must not be changed.</p>",
+         "remember": ["A name can use letters, digits and <code>_</code>. It cannot have spaces or start with a digit.", "Choose a name that says what the variable holds, such as <code>high_score</code>.", "A <strong>constant</strong> does not change. Write its name in CAPITALS."],
          "terms": [
            {"word": "Constant", "say": "A named value that does not change while the program runs.", "eg": "AGE_LIMIT = 18", "mark": "AGE_LIMIT"}
          ],

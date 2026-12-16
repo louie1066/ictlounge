@@ -17,6 +17,7 @@
 
         {"type": "learn", "title": "Prompts",
          "html": "<!--term--><p>Put the prompt inside the brackets of <code>input()</code>. End it with a space, so the user's answer does not touch the question.</p>",
+         "remember": ["<code>input()</code> waits for the user to type, then stores what they typed.", "The <strong>prompt</strong> tells the user what to type. End it with a space."],
          "terms": [
            {"word": "Prompt", "say": "A message that tells the user what to type.", "eg": "input(\"What is your name? \")", "mark": "\"What is your name? \""}
          ],
@@ -83,6 +84,7 @@
 
         {"type": "learn", "title": "When the conversion fails",
          "html": "<p><code>int()</code> only works on text that looks like a whole number.</p>",
+         "remember": ["<code>input()</code> always gives a <strong>string</strong>, even if the user types digits.", "<code>int()</code> and <code>float()</code> turn text into numbers. <code>str()</code> turns a number into text.", "<code>int(\"ten\")</code> gives a ValueError, because the text is not a number."],
          "code": ["number = int(input(\"Type a number: \"))", "print(\"Double your number is\", number * 2)"],
          "after": "<p>Run it and type the word <code>ten</code>. Python stops with a <strong>ValueError</strong>, because ten is not made of digits. In Section 6 you will learn how to check what the user types.</p>",
          "cheat": [{"code": "int(\"ten\")", "say": "ValueError: int() only works on text that looks like a whole number."}]},
@@ -149,6 +151,7 @@
 
         {"type": "learn", "title": "Calculating with input",
          "html": "<p>Change the user's answers into numbers, and you can calculate with them.</p>",
+         "remember": ["<code>+</code> <code>-</code> <code>*</code> <code>/</code> add, subtract, multiply and divide. <code>/</code> always gives a real number.", "<code>**</code> means to the power of.", "Python does brackets first, then <code>**</code>, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>."],
          "code": ["length = int(input(\"Length: \"))", "width = int(input(\"Width: \"))", "area = length * width", "print(\"Area:\", area)"]},
 
         {"type": "fill", "ask": "Complete the program. It works out the perimeter of a rectangle: add the length and width, then multiply by 2.",
@@ -228,6 +231,7 @@
 
         {"type": "learn", "title": "Rounding",
          "html": "<p><code>round()</code> rounds a number. Put the number first, then how many decimal places to keep. With no decimal places, it rounds to a whole number.</p>",
+         "remember": ["<code>//</code> (DIV) gives the whole number part. <code>%</code> (MOD) gives the remainder.", "<code>n % 2</code> is 0 for an even number and 1 for an odd number.", "<code>round(x, 2)</code> keeps 2 decimal places."],
          "code": ["print(round(7.6))", "print(round(7.4))", "print(round(3.14159, 2))", "share = 10 / 3", "print(round(share, 2))"],
          "after": "<p><code>round(3.14159, 2)</code> keeps 2 decimal places and gives 3.14. Rounding is useful for money and measurements.</p>",
          "cheat": [{"code": "round(7.6)", "say": "Rounds to a whole number. Gives 8."}, {"code": "round(3.14159, 2)", "say": "Keeps 2 decimal places. Gives 3.14."}]},
@@ -266,6 +270,7 @@
 
         {"type": "learn", "title": "Let the user choose the colour",
          "html": "<p>A colour name is text, so it does not need <code>int()</code>.</p>",
+         "remember": ["<code>t.forward()</code> needs a number, so change the typed answer with <code>int()</code>.", "A number must be converted with <code>int()</code> first. A colour name is text, so it needs no <code>int()</code>."],
          "code": ["import turtle", "t = turtle.Turtle()", "colour = input(\"Colour: \")", "t.color(colour)", "t.pensize(5)", "t.forward(150)"],
          "after": "<p>Use simple colour names, such as red, blue, green or orange.</p>"},
 
