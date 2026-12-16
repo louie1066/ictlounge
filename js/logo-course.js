@@ -1296,7 +1296,9 @@
     picBtn.type = "button";
     tools.appendChild(picBtn);
     drawBox.appendChild(tools);
-    if (task.trace) { drawBox.appendChild(el("p", "hc-preview-note", "The dotted lines show the drawing to make. Draw over them.")); }
+    var outlineNote = null;   // says what the dotted lines are, or how to see them when the outline starts hidden (Section 5 on)
+    function outlineNoteText() { return stage.showOutline ? "The dotted lines show the drawing to make. Draw over them." : "Press Show outline to see the drawing to make as dotted lines."; }
+    if (task.trace) { outlineNote = el("p", "hc-preview-note", outlineNoteText()); drawBox.appendChild(outlineNote); }
     outWrap.appendChild(drawBox);
     root.appendChild(outWrap);
 
@@ -1321,6 +1323,7 @@
         stage.showOutline = !stage.showOutline;
         outlineBtn.textContent = stage.showOutline ? "Hide outline" : "Show outline";
         outlineBtn.setAttribute("aria-pressed", stage.showOutline ? "true" : "false");
+        outlineNote.textContent = outlineNoteText();
         stage.frame();
       });
     }

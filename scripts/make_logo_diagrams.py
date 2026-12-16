@@ -720,6 +720,221 @@ def section_4():
     write("logo-polygon-family.svg", svg("Six shapes drawn from the same starting place: 3, 4, 5, 6, 7 and 8 sides, each in a different colour. Each new shape is bigger and rounder than the last", parts))
 
 
+C_TO, C_NAME, C_BODY, C_END = "#7dd3fc", "#fcd34d", "#86efac", "#fca5a5"
+
+
+def tick(x, y, col=GREEN[1]):
+    return f'<path d="M{x - 9} {y} L{x - 3} {y + 7} L{x + 9} {y - 8}" fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def cross(x, y, col=RED[1]):
+    return f'<path d="M{x - 8} {y - 8} L{x + 8} {y + 8} M{x + 8} {y - 8} L{x - 8} {y + 8}" fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round"/>'
+
+
+def house_pts(size, x0, y0, scale=1.0):
+    """The corner points of the course house: a square, then FD, RT 30 and a triangle roof (the same drawing as HOUSE in Section 5)."""
+    cmds = [("FD", size), ("RT", 90)] * 4 + [("FD", size), ("RT", 30)] + [("FD", size), ("RT", 120)] * 3
+    return turtle_path(cmds, x0, y0, scale)
+
+
+def label_box(x, y, w, h, col, head, sub, head_mono=False):
+    return [box(x, y, w, h, col), text(x + w / 2, y + 27, head, size=22, bold=True, fill=col[1], mono=head_mono), text(x + w / 2, y + 52, sub, size=20)]
+
+
+def section_5():
+    SQ = [("REPEAT ", C_BODY), ("4 ", C_NUM), ("[FD ", C_BODY), ("50 ", C_NUM), ("RT ", C_BODY), ("90", C_NUM), ("]", C_BODY)]
+
+    # 1. The parts of a procedure
+    parts = [text(320, 38, "The parts of a procedure", size=28, bold=True),
+             *code_panel(20, 56, 600, 160, [[("TO ", C_TO), ("SQUARE", C_NAME)], [("  ", C_TEXT)] + SQ, [("END", C_END)]], size=30, pad=16),
+             *label_box(20, 236, 290, 64, BLUE, "TO", "Starts the new word."),
+             *label_box(330, 236, 290, 64, AMBER, "SQUARE", "The name of the new word."),
+             *label_box(20, 312, 290, 64, GREEN, "The commands", "What the new word does."),
+             *label_box(330, 312, 290, 64, RED, "END", "Finishes the procedure."),
+             text(320, 428, "TO, a name, the commands, then END.", size=24, bold=True),
+             text(320, 462, "Write TO first. Write END last.", size=21, fill=LINE)]
+    write("logo-procedure-parts.svg", svg("A procedure written in four parts. TO starts the new word, SQUARE is its name, REPEAT 4 [FD 50 RT 90] is the commands, and END finishes it", parts))
+
+    # 2. Teach the word, then use the word
+    sqp = centred(polygon_pts(4, 90, 0, 0, 1.0), 476, 322)
+    parts = [text(164, 66, "1. Teach the word", size=24, bold=True, fill=BLUE[1]), text(476, 66, "2. Use the word", size=24, bold=True, fill=GREEN[1]),
+             *code_panel(14, 82, 300, 112, [[("TO ", C_TO), ("SQUARE", C_NAME)], [(" ", C_TEXT)] + SQ, [("END", C_END)]], size=19, pad=12),
+             *code_panel(326, 82, 300, 112, [[("SQUARE", C_NAME)]], size=30, pad=14),
+             paper(14, 210, 300, 180), paper(326, 210, 300, 180),
+             text(164, 246, "Nothing is drawn yet.", size=20, fill=LINE), turtle(164, 326, 0, s=1.3),
+             poly(sqp, color=BLUE[1], width=7, close=True), turtle(sqp[0][0], sqp[0][1], 0, s=1.3),
+             text(164, 420, "The turtle learns the word.", size=21), text(476, 420, "The turtle uses the word.", size=21),
+             text(320, 464, "Teach first. Then use.", size=26, bold=True)]
+    write("logo-procedure-learn-use.svg", svg("Step 1: TO SQUARE ... END teaches the turtle the word SQUARE, and nothing is drawn yet. Step 2: writing SQUARE makes the turtle draw a square", parts))
+
+    # 3. Names for procedures
+    parts = [text(320, 38, "Choose a name", size=28, bold=True), box(16, 58, 296, 340, GREEN), box(328, 58, 296, 340, RED),
+             text(164, 98, "These work", size=26, bold=True, fill=GREEN[1]), text(476, 98, "These do not work", size=26, bold=True, fill=RED[1])]
+    for k, (nm, why) in enumerate([("SQUARE", "letters only"), ("BIGBOX", "one word"), ("HOUSE2", "numbers go last")]):
+        y = 150 + k * 80
+        parts += [tick(52, y - 6), text(86, y, nm, size=26, bold=True, mono=True, anchor="start"), text(86, y + 30, why, size=20, anchor="start", fill=LINE)]
+    for k, (nm, why) in enumerate([("FD", "Logo knows it already"), ("MY HOUSE", "no spaces"), ("HOUSE!", "no signs")]):
+        y = 150 + k * 80
+        parts += [cross(364, y - 6), text(398, y, nm, size=26, bold=True, mono=True, anchor="start"), text(398, y + 30, why, size=20, anchor="start", fill=LINE)]
+    parts += [text(320, 440, "A good name says what the procedure draws.", size=22, bold=True)]
+    write("logo-procedure-names.svg", svg("Good procedure names such as SQUARE, BIGBOX and HOUSE2 use letters, one word, and numbers only at the end. FD is already a Logo word, MY HOUSE has a space and HOUSE! has a sign, so they do not work", parts))
+
+    # 4. Squares in a row, with HOP between them
+    parts = [text(320, 38, "Words can do anything", size=28, bold=True),
+             *code_panel(16, 60, 150, 236, [[("SQUARE", C_NAME)], [("HOP", C_END)], [("SQUARE", C_NAME)], [("HOP", C_END)], [("SQUARE", C_NAME)]], size=26, pad=14),
+             paper(186, 60, 438, 236)]
+    for k in range(3):
+        x0 = 226 + k * 140
+        parts.append(poly(polygon_pts(4, 76, x0, 216, 1.0), color=BLUE[1], width=7, close=True))
+    for k in range(2):
+        x0 = 226 + k * 140
+        parts += [arrow(f"M{x0} 224C{x0 + 20} 262 {x0 + 120} 262 {x0 + 140} 226", color=RED[1], width=4, marker="r", dash=True), text(x0 + 70, 284, "HOP", size=22, bold=True, fill=RED[1])]
+    parts += [turtle(226, 216, 0, s=1.2),
+              box(16, 314, 608, 70, RED), text(320, 346, "HOP is another procedure.", size=24, bold=True, fill=RED[1]), text(320, 372, "It lifts the pen, jumps to the right and puts the pen down.", size=20),
+              text(320, 428, "Your own words work like Logo's words.", size=24, bold=True), text(320, 460, "You can use them again and again.", size=21, fill=LINE)]
+    write("logo-squares-in-row.svg", svg("The code SQUARE, HOP, SQUARE, HOP, SQUARE draws three squares in a row. HOP is a procedure that lifts the pen, jumps to the right and puts the pen down, so the turtle does not draw between the squares", parts))
+
+    # 5. A procedure inside a REPEAT
+    O = (320, 366)
+    parts = [text(320, 36, "Same drawing, easier to read", size=28, bold=True),
+             *code_panel(12, 52, 304, 140, [[("REPEAT ", PURPLE[0]), ("8 ", C_NUM), ("[", PURPLE[0])], [("  REPEAT ", C_BODY), ("4 ", C_NUM), ("[FD ", C_BODY), ("50 ", C_NUM), ("RT ", C_BODY), ("90", C_NUM), ("]", C_BODY)],
+                                           [("  RT ", PURPLE[0]), ("45", C_NUM)], [("]", PURPLE[0])]], size=19, pad=12),
+             *code_panel(324, 52, 304, 140, [[("REPEAT ", PURPLE[0]), ("8 ", C_NUM), ("[", PURPLE[0])], [("  SQUARE", C_NAME)], [("  RT ", PURPLE[0]), ("45", C_NUM)], [("]", PURPLE[0])]], size=19, pad=12),
+             text(164, 222, "Hard to read", size=22, bold=True, fill=RED[1]), text(476, 222, "Easy to read", size=22, bold=True, fill=GREEN[1]),
+             paper(190, 236, 260, 234), text(320, 268, "The same ring!", size=22, bold=True)]
+    for k in range(8):
+        parts.append(poly(polygon_pts(4, 50, O[0], O[1], 1.0, h0=45 * k), color=GREEN[1] if k == 0 else "#a78bfa", width=5 if k == 0 else 4, close=True))
+    parts.append(turtle(O[0], O[1], 0, s=1.0))
+    write("logo-procedure-in-repeat.svg", svg("Two ways to draw a ring of 8 squares. On the left, a REPEAT 4 inside a REPEAT 8 is hard to read. On the right, REPEAT 8 [SQUARE RT 45] is easy to read. Both draw the same ring", parts))
+
+    # 6. Change it once
+    parts = [text(320, 38, "Change it in one place", size=28, bold=True)]
+    for row, (n, col, lab, y) in enumerate([(50, BLUE[1], "Before", 58), (30, GREEN[1], "After", 262)]):
+        parts += [*code_panel(14, y, 232, 168, [[("TO ", C_TO), ("SQUARE", C_NAME)], [(" REPEAT ", C_BODY), ("4 ", C_NUM), ("[", C_BODY)], [("  FD ", C_BODY), (str(n), "#fca5a5" if row else C_NUM), (" RT ", C_BODY), ("90", C_NUM)], [(" ]", C_BODY)], [("END", C_END)]], size=19, pad=12),
+                  paper(262, y, 362, 168), text(280, y + 28, lab, size=21, bold=True, anchor="start", fill=col)]
+        for k in range(3):
+            px = 296 + k * 108
+            parts.append(poly(polygon_pts(4, n, px, y + 130, 1.2), color=col, width=6, close=True))
+    parts += [arrow("M130 232L130 258", color=RED[1], width=5, marker="r"), text(144, 252, "change 50 to 30", size=20, anchor="start", bold=True, fill=RED[1]),
+              text(320, 466, "One change. Every SQUARE changes.", size=24, bold=True)]
+    write("logo-change-once.svg", svg("Changing FD 50 to FD 30 once inside TO SQUARE makes all three squares smaller, because every SQUARE uses the same procedure", parts))
+
+    # 7. HOUSE uses two helpers
+    hp = centred(house_pts(60, 0, 0, 1.0), 133, 396)
+    parts = [text(320, 38, "HOUSE uses two helpers", size=28, bold=True),
+             *code_panel(16, 56, 234, 216, [[("TO ", C_TO), ("HOUSE", C_NAME)], [("  SQUARE", C_BODY)], [("  FD ", C_BODY), ("60", C_NUM)], [("  RT ", C_BODY), ("30", C_NUM)], [("  TRIANGLE", C_BODY)], [("END", C_END)]], size=22, pad=12),
+             paper(16, 286, 234, 184), poly(hp, color=BLUE[1], width=6),
+             box(290, 56, 334, 190, GREEN), text(457, 92, "TO SQUARE", size=24, bold=True, mono=True, fill=GREEN[1]), text(457, 118, "draws the walls", size=20),
+             poly(centred(polygon_pts(4, 70, 0, 0, 1.0), 457, 184), color=GREEN[1], width=6, close=True),
+             box(290, 270, 334, 200, BLUE), text(457, 306, "TO TRIANGLE", size=24, bold=True, mono=True, fill=BLUE[1]), text(457, 332, "draws the roof", size=20),
+             poly(centred(polygon_pts(3, 80, 0, 0, 1.0), 457, 404), color=BLUE[1], width=6, close=True),
+             arrow("M250 108C268 108 270 126 288 126", color=GREEN[1], width=4, marker="g"),
+             arrow("M250 224C268 224 270 330 288 350", color=BLUE[1], width=4, marker="b")]
+    write("logo-house-parts.svg", svg("The procedure HOUSE uses two helper procedures. SQUARE draws the walls and TRIANGLE draws the roof, with FD 60 and RT 30 in between. Together they draw a house", parts))
+
+    # 8. HOUSE, line by line
+    steps = [("SQUARE", "the walls", 0, 0, 0), ("FD 60", "up to the top", 1, 0, 0), ("RT 30", "tilt", 2, 0, 30), ("TRIANGLE", "the roof", 3, 0, 30)]
+    parts = [text(320, 36, "HOUSE, one line at a time", size=28, bold=True)]
+    for k, (cmd, why, upto, _, hd) in enumerate(steps):
+        px = 8 + k * 156
+        bx, by = px + 36, 292
+        parts.append(paper(px, 54, 148, 262))
+        full = house_pts(60, bx, by, 1.0)
+        n_pts = {0: 5, 1: 6, 2: 6, 3: 9}[k]
+        wall = full[:n_pts] if k < 3 else full
+        parts.append(poly(wall, color=BLUE[1] if k < 3 else GREEN[1], width=5))
+        if k == 3:
+            parts.append(poly(full[:5], color=BLUE[1], width=5))
+        ty = by if k == 0 else by - 60
+        parts.append(turtle(bx, ty, hd, s=1.0))
+        parts += [text(px + 74, 350, cmd, size=22, bold=True, mono=True, fill=RED[1]), text(px + 74, 380, why, size=20), badge(px + 22, 78, str(k + 1), col=AMBER, r=17, size=19)]
+    parts += [text(320, 432, "Each line of HOUSE does one job.", size=24, bold=True), text(320, 462, "SQUARE and TRIANGLE do the hard work.", size=21, fill=LINE)]
+    write("logo-house-steps.svg", svg("The four lines of HOUSE. 1: SQUARE draws the walls. 2: FD 60 moves the turtle up to the top of the left wall. 3: RT 30 tilts the turtle. 4: TRIANGLE draws the roof", parts))
+
+    # 9. Tidy up: put the turtle back
+    sc = 1.15
+    parts = [text(320, 36, "Tidy up: put the turtle back", size=28, bold=True), paper(16, 56, 296, 290), paper(328, 56, 296, 290)]
+    for k, (px, ok) in enumerate([(16, False), (328, True)]):
+        bx, by = px + 98, 316
+        hp = house_pts(60, bx, by, sc)
+        parts.append(poly(hp[:5], color=BLUE[1], width=6))
+        parts.append(poly(hp[4:], color=BLUE[1], width=6))
+        top = by - 60 * sc
+        if ok:
+            parts += [arrow(f"M{bx - 16} {top + 4}L{bx - 16} {by - 6}", color=RED[1], width=4, marker="r", dash=True), turtle(bx, by, 0, s=1.2),
+                      text(px + 150, 100, "LT 30, then BK 60", size=21, bold=True, fill=GREEN[1]), text(px + 150, 128, "back to the start", size=21, fill=GREEN[1])]
+        else:
+            parts += [turtle(bx, top, 30, s=1.2), text(px + 150, 100, "The turtle is left", size=21, bold=True, fill=RED[1]), text(px + 150, 128, "on the roof", size=21, fill=RED[1])]
+    parts += [text(164, 380, "Without tidy up", size=24, bold=True, fill=RED[1]), text(476, 380, "With tidy up", size=24, bold=True, fill=GREEN[1]),
+              text(164, 408, "The next house", size=20), text(164, 432, "starts in the wrong place.", size=20),
+              text(476, 408, "The next house", size=20), text(476, 432, "starts in the right place.", size=20),
+              text(320, 466, "End a procedure where it began.", size=26, bold=True)]
+    write("logo-tidy-up.svg", svg("Without tidy up, the turtle is left on the roof, facing a tilted way. With tidy up, LT 30 and BK 60 at the end of HOUSE put the turtle back at the start of the house, facing up, ready for the next one", parts))
+
+    # 10. An input is a slot
+    parts = [text(320, 36, "An input changes the size", size=28, bold=True),
+             box(150, 52, 340, 66, AMBER), text(246, 96, "TO SQUARE", size=28, bold=True, mono=True, fill=AMBER[1]),
+             '<rect x="388" y="66" width="90" height="38" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="3" stroke-dasharray="6 4"/>', text(433, 94, ":size", size=24, bold=True, mono=True, fill=RED[1])]
+    for k, n in enumerate([30, 60, 90]):
+        px = 14 + k * 208
+        cx = px + 97
+        parts += [arrow(f"M433 118C433 150 {cx} 140 {cx} 178", color=AMBER[1], width=4, marker="a"),
+                  *code_panel(px + 16, 182, 162, 46, [[("SQUARE ", C_NAME), (str(n), C_NUM)]], size=24, pad=10),
+                  paper(px, 244, 194, 186), poly(polygon_pts(4, n, px + 30, 396, 1.45), color=[BLUE[1], GREEN[1], PURPLE[1]][k], width=6, close=True),
+                  turtle(px + 30, 396, 0, s=1.1)]
+    parts.append(text(320, 462, "Same procedure. A different size each time.", size=24, bold=True))
+    write("logo-input-slot.svg", svg("TO SQUARE :size has a slot for a number. SQUARE 30 draws a small square, SQUARE 60 a medium one and SQUARE 90 a big one, all with the same procedure", parts))
+
+    # 11. The parts of an input
+    parts = [text(320, 36, "Using an input", size=28, bold=True),
+             *code_panel(20, 52, 600, 196, [[("TO ", C_TO), ("SQUARE ", C_NAME), (":size", "#fca5a5")], [("  REPEAT ", C_BODY), ("4 ", C_NUM), ("[FD ", C_BODY), (":size", "#fca5a5"), (" RT ", C_BODY), ("90", C_NUM), ("]", C_BODY)],
+                                            [("END", C_END)], [("SQUARE ", C_NAME), ("70", "#93c5fd")]], size=26, pad=14),
+             *label_box(20, 262, 600, 62, AMBER, ":size is the name of the input", "It starts with a colon. Write it on the TO line."),
+             *label_box(20, 332, 600, 62, GREEN, ":size is used inside the procedure", "Logo swaps it for your number."),
+             *label_box(20, 402, 600, 62, BLUE, "70 is the number you give", "Write it after the name when you use the word.")]
+    write("logo-input-parts.svg", svg("A procedure with an input. TO SQUARE :size gives the input a name that starts with a colon. FD :size uses the input inside the procedure. SQUARE 70 gives the number when the word is used", parts))
+
+    # 12. Two inputs, in order
+    pent = centred(polygon_pts(5, 50, 0, 0, 1.2), 133, 392)
+    parts = [text(320, 36, "Two inputs, in order", size=28, bold=True),
+             *code_panel(40, 52, 560, 62, [[("TO ", C_TO), ("POLYGON ", C_NAME), (":sides", "#fcd34d"), (" ", C_TEXT), (":size", C_BODY)]], size=30, pad=12),
+             *code_panel(40, 176, 560, 62, [[("POLYGON ", C_NAME), ("5", "#fcd34d"), (" ", C_TEXT), ("50", C_BODY)]], size=30, pad=12),
+             arrow("M205 172C205 146 304 148 304 120", color=AMBER[1], width=4, marker="a"), arrow("M250 172C250 146 421 148 421 120", color=GREEN[1], width=4, marker="g"),
+             paper(16, 268, 234, 202), poly(pent, color=BLUE[1], width=6, close=True),
+             *label_box(270, 276, 354, 62, AMBER, ":sides gets the 1st number", "5 sides"),
+             *label_box(270, 352, 354, 62, GREEN, ":size gets the 2nd number", "Each side is 50 steps"),
+             text(447, 450, "Inputs are filled in order.", size=22, bold=True)]
+    write("logo-two-inputs.svg", svg("TO POLYGON :sides :size has two inputs. In POLYGON 5 50, the first number, 5, goes to :sides and the second number, 50, goes to :size. Inputs are filled in the order they are written. The result is a pentagon", parts))
+
+    # 13. The order matters
+    hexa = centred(polygon_pts(6, 50, 0, 0, 1.0), 164, 300)
+    circ = centred(polygon_pts(50, 6, 0, 0, 1.0), 476, 300)
+    parts = [text(320, 36, "The order matters!", size=28, bold=True),
+             *code_panel(16, 56, 296, 54, [[("POLYGON ", C_NAME), ("6 50", C_NUM)]], size=28, pad=12), *code_panel(328, 56, 296, 54, [[("POLYGON ", C_NAME), ("50 6", C_NUM)]], size=28, pad=12),
+             paper(16, 124, 296, 230), paper(328, 124, 296, 230), poly(hexa, color=GREEN[1], width=6, close=True), poly(circ, color=RED[1], width=5, close=True),
+             tick(40, 392), text(66, 400, "6 sides of 50", size=22, bold=True, anchor="start", fill=GREEN[1]), cross(352, 392), text(378, 400, "50 sides of 6", size=22, bold=True, anchor="start", fill=RED[1]),
+             text(164, 432, "A hexagon.", size=21), text(476, 432, "A tiny circle. Oops!", size=21),
+             text(320, 468, "Check the order of your numbers.", size=24, bold=True)]
+    write("logo-input-order.svg", svg("The order of inputs matters. POLYGON 6 50 draws a hexagon with 6 sides of 50. POLYGON 50 6 draws a tiny circle with 50 sides of 6", parts))
+
+    # 14. My street (project)
+    sc, gy = 1.45, 318
+    parts = [text(320, 36, "My street", size=28, bold=True), paper(14, 52, 612, 360), f'<line x1="14" y1="{gy}" x2="626" y2="{gy}" stroke="#94a3b8" stroke-width="3"/>']
+    x = 146
+    for k, (n, col) in enumerate([(40, RED[1]), (60, GREEN[1]), (80, BLUE[1])]):
+        apex = gy - (n + n * 0.866) * sc
+        parts += [poly(house_pts(n, x, gy, sc), color=col, width=6), text(x + n * sc / 2, apex - 12, f"HOUSE {n}", size=21, bold=True, mono=True, fill=col)]
+        if k < 2:
+            hop = [70, 90][k]
+            x1 = x + hop * sc
+            parts += [arrow(f"M{x} {gy + 12}C{x + 26} {gy + 48} {x1 - 26} {gy + 48} {x1} {gy + 12}", color="#475569", width=3, marker="a", dash=True),
+                      text((x + x1) / 2, gy + 74, f"HOP {hop}", size=20, bold=True, fill=LINE)]
+            x = x1
+    parts += [turtle(146, gy, 0, s=1.0), text(320, 444, "One word, HOUSE, draws a house of any size.", size=23, bold=True),
+              text(320, 470, "HOP jumps the turtle to the next place.", size=21, fill=LINE)]
+    write("logo-street.svg", svg("A street of three houses made with the procedure HOUSE. HOUSE 40 is a small red house, HOUSE 60 a medium green one and HOUSE 80 a big blue one. HOP 70 and HOP 90 move the turtle between the houses without drawing", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -727,6 +942,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2, section_3, section_4):
+    for fn in (section_1, section_2, section_3, section_4, section_5):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

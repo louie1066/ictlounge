@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The procedure HOUSE uses two helper procedures. SQUARE draws the walls and TRIANGLE draws the roof, with FD 60 and RT 30 in between. Together they draw a house</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">HOUSE uses two helpers</text>
+  <rect x="16" y="56" width="234" height="216" rx="8" fill="#0b1220"/>
+  <text x="28" y="90.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#fcd34d">HOUSE</tspan></text>
+  <text x="28" y="123.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  SQUARE</tspan></text>
+  <text x="28" y="156.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  FD </tspan><tspan fill="#fbbf24">60</tspan></text>
+  <text x="28" y="189.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  RT </tspan><tspan fill="#fbbf24">30</tspan></text>
+  <text x="28" y="222.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  TRIANGLE</tspan></text>
+  <text x="28" y="255.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">END</tspan></text>
+  <rect x="16" y="286" width="234" height="184" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M103.0 452.0L103.0 392.0L163.0 392.0L163.0 452.0L103.0 452.0L103.0 392.0L133.0 340.0L163.0 392.0L103.0 392.0" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="56" width="334" height="190" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="457" y="92" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TO SQUARE</text>
+  <text x="457" y="118" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">draws the walls</text>
+  <path d="M422.0 219.0L422.0 149.0L492.0 149.0L492.0 219.0L422.0 219.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="290" y="270" width="334" height="200" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="457" y="306" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TO TRIANGLE</text>
+  <text x="457" y="332" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">draws the roof</text>
+  <path d="M422.4 444.0L422.4 364.0L491.7 404.0L422.4 444.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 108C268 108 270 126 288 126" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <path d="M250 224C268 224 270 330 288 350" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+</svg>

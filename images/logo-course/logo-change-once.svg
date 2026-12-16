@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Changing FD 50 to FD 30 once inside TO SQUARE makes all three squares smaller, because every SQUARE uses the same procedure</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change it in one place</text>
+  <rect x="14" y="58" width="232" height="168" rx="8" fill="#0b1220"/>
+  <text x="26" y="89.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#fcd34d">SQUARE</tspan></text>
+  <text x="26" y="117.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac"> REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[</tspan></text>
+  <text x="26" y="146.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  FD </tspan><tspan fill="#fbbf24">50</tspan><tspan fill="#86efac"> RT </tspan><tspan fill="#fbbf24">90</tspan></text>
+  <text x="26" y="174.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac"> ]</tspan></text>
+  <text x="26" y="203.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">END</tspan></text>
+  <rect x="262" y="58" width="362" height="168" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="280" y="86" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Before</text>
+  <path d="M296 188L296.0 128.0L356.0 128.0L356.0 188.0L296.0 188.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M404 188L404.0 128.0L464.0 128.0L464.0 188.0L404.0 188.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M512 188L512.0 128.0L572.0 128.0L572.0 188.0L512.0 188.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="262" width="232" height="168" rx="8" fill="#0b1220"/>
+  <text x="26" y="293.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#fcd34d">SQUARE</tspan></text>
+  <text x="26" y="321.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac"> REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[</tspan></text>
+  <text x="26" y="350.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  FD </tspan><tspan fill="#fca5a5">30</tspan><tspan fill="#86efac"> RT </tspan><tspan fill="#fbbf24">90</tspan></text>
+  <text x="26" y="378.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac"> ]</tspan></text>
+  <text x="26" y="407.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">END</tspan></text>
+  <rect x="262" y="262" width="362" height="168" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="280" y="290" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">After</text>
+  <path d="M296 392L296.0 356.0L332.0 356.0L332.0 392.0L296.0 392.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M404 392L404.0 356.0L440.0 356.0L440.0 392.0L404.0 392.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M512 392L512.0 356.0L548.0 356.0L548.0 392.0L512.0 392.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 232L130 258" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#r)"/>
+  <text x="144" y="252" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">change 50 to 30</text>
+  <text x="320" y="466" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One change. Every SQUARE changes.</text>
+</svg>

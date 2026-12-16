@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A street of three houses made with the procedure HOUSE. HOUSE 40 is a small red house, HOUSE 60 a medium green one and HOUSE 80 a big blue one. HOP 70 and HOP 90 move the turtle between the houses without drawing</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">My street</text>
+  <rect x="14" y="52" width="612" height="360" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="14" y1="318" x2="626" y2="318" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M146 318L146.0 260.0L204.0 260.0L204.0 318.0L146.0 318.0L146.0 260.0L175.0 209.8L204.0 260.0L146.0 260.0" fill="none" stroke="#b91c1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="175.0" y="197.772" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOUSE 40</text>
+  <path d="M146 330C172 366 221.5 366 247.5 330" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#a)"/>
+  <text x="196.75" y="392" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">HOP 70</text>
+  <path d="M247.5 318L247.5 231.0L334.5 231.0L334.5 318.0L247.5 318.0L247.5 231.0L291.0 155.7L334.5 231.0L247.5 231.0" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="291.0" y="143.658" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOUSE 60</text>
+  <path d="M247.5 330C273.5 366 352.0 366 378.0 330" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#a)"/>
+  <text x="312.75" y="392" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">HOP 90</text>
+  <path d="M378.0 318L378.0 202.0L494.0 202.0L494.0 318.0L378.0 318.0L378.0 202.0L436.0 101.5L494.0 202.0L378.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="436.0" y="89.54400000000001" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOUSE 80</text>
+  <g transform="translate(146 318) rotate(0) scale(1.0)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="320" y="444" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One word, HOUSE, draws a house of any size.</text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">HOP jumps the turtle to the next place.</text>
+</svg>
