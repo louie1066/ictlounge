@@ -185,6 +185,53 @@ def section_1():
     ]))
 
 
+def notes_1():
+    # Notes: an HTML page as a family tree of elements
+    def node(x, y, w, tag, col):
+        return [box(x - w // 2, y, w, 46, col, rx=10), text(x, y + 31, f"<{tag}>", size=22, mono=True, bold=True, fill=col[1])]
+
+    def link(x1, y1, x2, y2):
+        mid = (y1 + y2) // 2
+        return f'<path d="M{x1} {y1}V{mid}H{x2}V{y2}" fill="none" stroke="{LINE}" stroke-width="3"/>'
+    write("html-element-tree.svg", svg("A web page as a family tree: html holds head and body. The head holds title. The body holds h1 and p, and the p holds b", [
+        text(320, 40, "A page is a family tree of elements", size=26, bold=True),
+        *node(320, 66, 120, "html", PURPLE),
+        link(320, 112, 160, 160), link(320, 112, 450, 160),
+        *node(160, 160, 120, "head", AMBER), *node(450, 160, 120, "body", BLUE),
+        link(160, 206, 160, 260), link(450, 206, 340, 260), link(450, 206, 540, 260),
+        *node(160, 260, 120, "title", AMBER), *node(340, 260, 100, "h1", BLUE), *node(540, 260, 100, "p", BLUE),
+        link(540, 306, 540, 350),
+        *node(540, 350, 100, "b", GREEN),
+        box(30, 330, 400, 100, GREY, rx=10),
+        text(230, 366, "An element inside another", size=21),
+        text(230, 394, "is its child. The outer one", size=21),
+        text(230, 422, "is its parent.", size=21),
+        text(320, 462, "Every tag you open is closed inside its parent.", size=19, bold=True, fill=PURPLE[1]),
+    ]))
+
+    # Notes: write, save as .html, open in the browser
+    b, top = browser(448, 120, 172, 150, tab="Hi", url="index.html")
+    write("html-make-a-file.svg", svg("Three steps to make a page: write the code in a text editor, save it as index.html, then double-click the file to open it in a browser", [
+        text(320, 40, "Make a page on your computer", size=26, bold=True),
+        box(14, 76, 190, 250, BLUE, rx=12), text(109, 110, "1. Write", size=24, bold=True, fill=BLUE[1]),
+        *code_panel(26, 126, 166, 70, [[("<h1>", C_TAG), ("Hi", C_TEXT), ("</h1>", C_TAG)]], size=20),
+        text(109, 236, "in a plain text", size=19), text(109, 262, "editor, such as", size=19), text(109, 288, "Notepad", size=19),
+        arrow("M206 200H226"),
+        box(228, 76, 190, 250, AMBER, rx=12), text(323, 110, "2. Save", size=24, bold=True, fill=AMBER[1]),
+        f'<path d="M290 130h44l24 24v64a6 6 0 0 1-6 6h-62a6 6 0 0 1-6-6v-82a6 6 0 0 1 6-6z" fill="#ffffff" stroke="{AMBER[1]}" stroke-width="3"/>',
+        text(323, 250, "index.html", size=20, mono=True, bold=True),
+        text(323, 282, "end the name", size=19), text(323, 308, "with .html", size=19, bold=True),
+        arrow("M420 200H440"),
+        box(442, 76, 184, 250, GREEN, rx=12), text(534, 110, "3. Open", size=24, bold=True, fill=GREEN[1]),
+        *browser(452, 124, 164, 140, tab="Hi", url="index.html")[0],
+        text(468, 252, "Hi", size=26, anchor="start", bold=True),
+        text(534, 290, "double-click the", size=19), text(534, 314, "file", size=19),
+        box(40, 356, 560, 92, WHITE, rx=12),
+        text(320, 392, "Change the code, save the file,", size=22),
+        text(320, 424, "then refresh the browser.", size=22, bold=True, fill=PURPLE[1]),
+    ]))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -192,3 +239,4 @@ def write(name, content):
 
 if __name__ == "__main__":
     section_1()
+    notes_1()

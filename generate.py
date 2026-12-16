@@ -4444,7 +4444,21 @@ def pc_notes_concept(section, concept, number):
             f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--good">Right</span><code>{esc(m["right"])}</code></p></li>'
             for m in concept["mistakes"])
         out.append(f'<h3 class="section-divider">Common mistakes</h3><ul class="pc-mistakes">{rows}</ul>')
-    if concept.get("practice"):
+    if concept.get("practice") and section["course"]["lang"] == "html":
+        # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
+        tasks = []
+        for task in concept["practice"]:
+            level = task["level"]
+            tasks.append(
+                f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
+                f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
+                f'<p class="pc-tiles-label">Starter code:</p>{pc_code(task["starter"], tryit=True)}'
+                f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
+                f'{pc_code(task["solution"], tryit=True)}{task.get("explain", "")}</details></div>')
+        out.append('<h3 class="section-divider">Practice tasks</h3>'
+                   '<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor with a live preview. '
+                   'Try it yourself before you look at the solution.</p>' + "".join(tasks))
+    elif concept.get("practice"):
         tasks = []
         for k, task in enumerate(concept["practice"], 1):
             level = task["level"]
@@ -4483,8 +4497,10 @@ def pycourse_notes_content(section):
         f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
         f'<h1>{esc(notes["title"])}</h1>\n<p class="lead">{esc(notes["summary"])}</p>\n'
         '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
-        'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
-        '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.</p>\n'
+        + ('Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
+           'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "html" else
+           'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
+           '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
         + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ol>{toc}</ol></nav>\n'
