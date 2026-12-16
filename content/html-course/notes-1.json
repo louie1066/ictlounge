@@ -1,0 +1,656 @@
+{
+ "title": "Section 1 Notes: Meet HTML",
+ "summary": "Detailed notes for Section 1 of the HTML Course: what HTML is and how to make a page file, tags and elements, nesting, the structure of a web page, and comments, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-is-html",
+   "lesson": "what-is-html",
+   "title": "What is HTML?",
+   "intro": "<p>Every web page you open is really a file of text. The text is written in a code called <strong>HTML</strong>. Your browser reads the file and draws the page for you. Change the code, and the page changes.</p>",
+   "terms": [
+    {
+     "term": "A web page",
+     "say": "is a document that a web browser shows on the screen."
+    },
+    {
+     "term": "HTML",
+     "say": "stands for <strong>HyperText Markup Language</strong>. It is the code that says what is on a web page, such as headings, paragraphs, pictures and links."
+    },
+    {
+     "term": "A web browser",
+     "say": "is the program that reads HTML and shows it as a page. Chrome, Edge, Safari and Firefox are web browsers."
+    },
+    {
+     "term": "A tag",
+     "say": "is a word inside angle brackets, like <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code>. Tags tell the browser what each part of the page is."
+    }
+   ],
+   "steps": [
+    "Open a plain text editor, such as Notepad on Windows or TextEdit on a Mac. Do not use a word processor like Word, because it adds extra formatting that browsers cannot read.",
+    "Type <code>&lt;h1&gt;Hello&lt;/h1&gt;</code>.",
+    "Save the file with the name <code>index.html</code>. The ending <code>.html</code> tells the computer that the file is a web page. In Notepad, set <strong>Save as type</strong> to <strong>All files</strong>, or it adds <code>.txt</code> to the name.",
+    "Find the file and double-click it. It opens in your browser and shows a big heading.",
+    "To make a change, edit the code, save the file, then <strong>refresh</strong> the browser page."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-code-to-page.svg",
+     "alt": "HTML code with a heading and a paragraph on the left, an arrow, and the web page the browser makes from it on the right. You write the code and the browser draws the page.",
+     "caption": "You write the code. The browser draws the page."
+    },
+    {
+     "src": "html-course/html-make-a-file.svg",
+     "alt": "Three steps: 1 write the code in a plain text editor, 2 save the file with a name that ends in .html, such as index.html, and 3 double-click the file to open it in a browser. To make a change, edit, save and refresh.",
+     "caption": "Windows may hide file endings. If so, open the View menu in File Explorer and turn on File name extensions, so you can check that your file ends in .html."
+    }
+   ],
+   "example": {
+    "title": "a first page",
+    "intro": "<p>This page has a heading and a paragraph. Click <strong>Try it</strong> and then change the words.</p>",
+    "code": [
+     "<h1>Hello, world!</h1>",
+     "<p>This is my first web page.</p>"
+    ],
+    "explain": [
+     "<code>&lt;h1&gt;</code> makes a big heading.",
+     "<code>&lt;p&gt;</code> makes a paragraph of normal text.",
+     "You will learn many more tags. Each one tells the browser what a part of the page is."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "index.html.txt",
+     "why": "Notepad added <code>.txt</code>. The computer thinks this is a text file, so the browser shows your code as plain text instead of a page. Choose <strong>All files</strong> when you save.",
+     "right": "index.html"
+    },
+    {
+     "wrong": "(h1)Hello(/h1)",
+     "why": "Tags use <strong>angle brackets</strong>, which look like <code>&lt;</code> and <code>&gt;</code>. Round brackets do not work.",
+     "right": "<h1>Hello</h1>"
+    },
+    {
+     "wrong": "<h1>Hello</h1",
+     "why": "The last tag has no <code>&gt;</code> at the end. Every tag must start with <code>&lt;</code> and end with <code>&gt;</code>.",
+     "right": "<h1>Hello</h1>"
+    },
+    {
+     "wrong": "<hl>Hello</hl>",
+     "why": "The tag name uses the letter <code>l</code>, not the number <code>1</code>. The browser does not know the tag <code>hl</code>.",
+     "right": "<h1>Hello</h1>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say hello",
+     "task": "<p>Make a page with a main heading that says <strong>Hello</strong> and your first name, and a paragraph that says one thing you like.</p>",
+     "starter": [
+      "<h1></h1>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>Hello, Sam</h1>",
+      "<p>I like football.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your name and your favourite thing will be different. That is fine.</li><li>Each piece of text goes between an opening tag and a closing tag.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "My favourite animal",
+     "task": "<p>Write a page about your favourite animal. It needs a heading with the animal's name and <strong>two</strong> paragraphs: one about what it looks like and one about where it lives.</p>",
+     "starter": [
+      "<h1></h1>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>Red Panda</h1>",
+      "<p>A red panda has reddish fur and a long, stripy tail.</p>",
+      "<p>Red pandas live in the mountain forests of Asia.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add a second <code>&lt;p&gt;</code> line for the second paragraph.</li><li>Each paragraph has its own opening and closing tag.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A message to a friend",
+     "task": "<p>Write a short page that is a message to a friend. It needs a heading, at least <strong>three</strong> paragraphs, and a last paragraph with your name. Then save it as <code>message.html</code> and open it from your computer.</p>",
+     "starter": [
+      "<!-- Write your message here -->",
+      ""
+     ],
+     "solution": [
+      "<h1>Hi Mia!</h1>",
+      "<p>I am writing my own web page.</p>",
+      "<p>It is made of code, not a word processor.</p>",
+      "<p>Come and see it at school on Monday.</p>",
+      "<p>From Sam</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use the <strong>Save .html</strong> button in the editor, or copy your code into a text editor and save it as <code>message.html</code>.</li><li>Double-click the saved file to see it in your browser.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tags-and-elements",
+   "lesson": "tags-and-elements",
+   "title": "Tags and Elements",
+   "intro": "<p>Most tags come in pairs. One tag starts a part of the page and the other tag ends it. Together with the words between them, they make an <strong>element</strong>.</p>",
+   "terms": [
+    {
+     "term": "An opening tag",
+     "say": "starts a part of the page, like <code>&lt;p&gt;</code>."
+    },
+    {
+     "term": "A closing tag",
+     "say": "ends that part. It is the same as the opening tag but has a forward slash <code>/</code> before the name, like <code>&lt;/p&gt;</code>."
+    },
+    {
+     "term": "An element",
+     "say": "is the opening tag, the content and the closing tag together."
+    }
+   ],
+   "steps": [
+    "Choose the tag you need. For a main heading, the tag is <code>h1</code>.",
+    "Type the opening tag: a <code>&lt;</code>, the tag name, then a <code>&gt;</code>. For example <code>&lt;h1&gt;</code>.",
+    "Type the content. This is the text that will show on the page.",
+    "Type the closing tag straight away: <code>&lt;</code>, a forward slash <code>/</code>, the tag name, then <code>&gt;</code>. For example <code>&lt;/h1&gt;</code>.",
+    "Check the slash. It goes <strong>before</strong> the name in the closing tag, and never in the opening tag."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-element-parts.svg",
+     "alt": "The code <p>I like cats</p> with labels: <p> is the opening tag, I like cats is the content and </p> is the closing tag. A line under all three says they make one element.",
+     "caption": "The closing tag is the only one with a slash."
+    }
+   ],
+   "example": {
+    "title": "a notice board",
+    "intro": "<p>Every line below is one element. Try it, then add a third paragraph of your own.</p>",
+    "code": [
+     "<h1>Lost and Found</h1>",
+     "<p>A blue umbrella was found in Room 4.</p>",
+     "<p>Ask at the school office.</p>"
+    ],
+    "explain": [
+     "Each line has an opening tag, some content and a closing tag.",
+     "The <code>&lt;h1&gt;</code> element is big and bold. The <code>&lt;p&gt;</code> elements are normal text.",
+     "The browser leaves a small gap between the two paragraphs. You do not need to add it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<h1>Bake Sale<h1>",
+     "why": "The second tag has no slash, so it is another <strong>opening</strong> tag. The first heading is never closed.",
+     "right": "<h1>Bake Sale</h1>"
+    },
+    {
+     "wrong": "<h1>Bake Sale",
+     "why": "There is no closing tag at all. The browser does not know where the heading ends, so everything after it becomes part of the heading.",
+     "right": "<h1>Bake Sale</h1>"
+    },
+    {
+     "wrong": "<p>Hello<p/>",
+     "why": "The slash is in the wrong place. In a closing tag it goes straight after the <code>&lt;</code>.",
+     "right": "<p>Hello</p>"
+    },
+    {
+     "wrong": "<p>Hello</p",
+     "why": "The closing tag is missing its <code>&gt;</code>. Every tag must end with <code>&gt;</code>.",
+     "right": "<p>Hello</p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two elements",
+     "task": "<p>Make a page for a club you like. It needs a heading with the club's name and a paragraph that says what the club does.</p>",
+     "starter": [
+      "<h1></h1>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>Chess Club</h1>",
+      "<p>We play chess and learn new tricks.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each element has an opening tag, content and a closing tag.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Close the tags",
+     "task": "<p>This page has no closing tags. Add every closing tag so that it shows a heading and two paragraphs.</p>",
+     "starter": [
+      "<h1>My Day",
+      "<p>I woke up at seven.",
+      "<p>I ate toast for breakfast."
+     ],
+     "solution": [
+      "<h1>My Day</h1>",
+      "<p>I woke up at seven.</p>",
+      "<p>I ate toast for breakfast.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put the closing tag at the end of each line.</li><li>Remember the slash: <code>&lt;/h1&gt;</code> and <code>&lt;/p&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A school timetable",
+     "task": "<p>Write a page with the heading <strong>Monday</strong> and one paragraph for each of three lessons, such as <em>9:00 Maths</em>. Do not copy the example: use your own lessons.</p>",
+     "starter": [
+      "<h1></h1>",
+      ""
+     ],
+     "solution": [
+      "<h1>Monday</h1>",
+      "<p>9:00 Maths</p>",
+      "<p>10:00 Science</p>",
+      "<p>11:30 Art</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Four elements: one heading and three paragraphs.</li><li>Check each one for a closing tag with a slash.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "nesting",
+   "lesson": "tags-and-elements",
+   "title": "Putting Tags Inside Tags",
+   "intro": "<p>You can put one element inside another. For example, you can make one word <strong>bold</strong> inside a paragraph with the <code>&lt;b&gt;</code> tag. The bold word is inside the paragraph, so the paragraph is the <strong>outer</strong> element and the bold word is the <strong>inner</strong> element.</p>",
+   "terms": [
+    {
+     "term": "Nesting",
+     "say": "means putting one element inside another. The tag you opened last must be closed first."
+    }
+   ],
+   "steps": [
+    "Open the outer element: <code>&lt;p&gt;</code>.",
+    "Write some words, then open the inner element where you want it: <code>&lt;b&gt;</code>.",
+    "Type the words that go inside the inner element.",
+    "Close the <strong>inner</strong> element first: <code>&lt;/b&gt;</code>.",
+    "Finish the sentence if you need to, then close the <strong>outer</strong> element: <code>&lt;/p&gt;</code>."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-nesting.svg",
+     "alt": "Right: <p>Hi <b>there</b></p>, where </b> comes before </p> because b is inside p. Wrong: <p>Hi <b>there</p></b>, where the tags cross over. Last opened, first closed.",
+     "caption": "Last opened, first closed. Think of a stack of plates: you take the top plate off first."
+    }
+   ],
+   "example": {
+    "title": "a packing list",
+    "intro": "<p>The paragraph has two bold items inside it.</p>",
+    "code": [
+     "<h1>School Trip</h1>",
+     "<p>Bring a <b>packed lunch</b> and a <b>water bottle</b>.</p>"
+    ],
+    "explain": [
+     "Each <code>&lt;b&gt;</code> element is inside the <code>&lt;p&gt;</code> element.",
+     "Each bold word is closed with <code>&lt;/b&gt;</code> before the paragraph ends.",
+     "Section 3 shows more ways to change how text looks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p>Hi <b>Sam</p></b>",
+     "why": "The tags cross over. The <code>b</code> was opened last, so it must be closed first.",
+     "right": "<p>Hi <b>Sam</b></p>"
+    },
+    {
+     "wrong": "<p>Hi <b>Sam</p>",
+     "why": "The bold element is never closed, so the browser keeps going with bold text.",
+     "right": "<p>Hi <b>Sam</b></p>"
+    },
+    {
+     "wrong": "<p>Hi <b>Sam</b>",
+     "why": "The paragraph is never closed. Close the outer element as well as the inner one.",
+     "right": "<p>Hi <b>Sam</b></p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One bold word",
+     "task": "<p>Write a paragraph about the day your class has PE. Make the <strong>day</strong> bold.</p>",
+     "starter": [
+      "<p>We have PE on ...</p>"
+     ],
+     "solution": [
+      "<p>We have PE on <b>Thursday</b>.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>b</code> element goes around the day only.</li><li>It is closed before the paragraph is closed.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two bold words",
+     "task": "<p>Write a heading and a paragraph about your favourite meal. Make <strong>two</strong> words in the paragraph bold.</p>",
+     "starter": [
+      "<h1></h1>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>Pizza Night</h1>",
+      "<p>I like <b>cheese</b> and <b>mushrooms</b> on my pizza.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each bold word has its own <code>&lt;b&gt;</code> and <code>&lt;/b&gt;</code>.</li><li>Both are inside one paragraph.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A sale notice",
+     "task": "<p>Make a notice for a school sale with a heading and two paragraphs. The first paragraph says <strong>what</strong> is for sale and the second says <strong>when</strong>. Make the item and the time bold.</p>",
+     "starter": [
+      "<h1></h1>",
+      ""
+     ],
+     "solution": [
+      "<h1>Cake Sale</h1>",
+      "<p>We are selling <b>cupcakes</b> and brownies.</p>",
+      "<p>Come to the hall at <b>1:00 pm</b>.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Check that every <code>&lt;b&gt;</code> is closed before its paragraph is closed.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "page-structure",
+   "lesson": "page-structure",
+   "title": "The Structure of a Web Page",
+   "intro": "<p>So far you have written small pieces of HTML. A full web page wraps those pieces in a frame. Every page uses the same frame, so once you know it, you can start any page the same way.</p>",
+   "terms": [
+    {
+     "term": "&lt;!DOCTYPE html&gt;",
+     "say": "is the first line of a web page. It tells the browser that the page uses modern HTML. It is not a tag, so it has no closing tag."
+    },
+    {
+     "term": "The &lt;html&gt; element",
+     "say": "holds the whole page. Everything else goes between <code>&lt;html&gt;</code> and <code>&lt;/html&gt;</code>."
+    },
+    {
+     "term": "The &lt;head&gt;",
+     "say": "holds information about the page, such as its title. Nothing in the head shows in the page area."
+    },
+    {
+     "term": "The &lt;title&gt;",
+     "say": "goes inside the head. Its text shows on the browser tab and in search results."
+    },
+    {
+     "term": "The &lt;body&gt;",
+     "say": "holds everything you see on the page, such as headings, paragraphs and pictures."
+    },
+    {
+     "term": "Indenting",
+     "say": "means adding spaces at the start of a line to show that it is inside the element above it."
+    }
+   ],
+   "steps": [
+    "Type <code>&lt;!DOCTYPE html&gt;</code> on the first line.",
+    "Open the page with <code>&lt;html&gt;</code> on the next line.",
+    "Open the head with <code>&lt;head&gt;</code>. Inside it, write the title: <code>&lt;title&gt;My Page&lt;/title&gt;</code>. Then close the head with <code>&lt;/head&gt;</code>.",
+    "Open the body with <code>&lt;body&gt;</code>. Write your headings and paragraphs inside it.",
+    "Close the body with <code>&lt;/body&gt;</code>, then close the page with <code>&lt;/html&gt;</code>.",
+    "Indent each line that is inside another element, by two spaces. The page looks the same, but your code is much easier to read."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-page-structure.svg",
+     "alt": "A web page: html holds the head and the body. The title goes in the head, the content in the body.",
+     "caption": "The head is the information about the page. The body is the page you see."
+    },
+    {
+     "src": "html-course/html-element-tree.svg",
+     "alt": "A family tree of elements. The html element has two children, head and body. The head holds title. The body holds h1 and p, and the p holds b. An element inside another is its child and the outer one is its parent.",
+     "caption": "Each element sits inside its parent, like boxes inside boxes."
+    },
+    {
+     "src": "html-course/html-head-and-body.svg",
+     "alt": "A browser window. The text in the title element appears on the browser tab. The body element fills the page area. Nothing in the head shows on the page itself.",
+     "caption": "Only the title from the head shows, and it shows on the tab."
+    }
+   ],
+   "example": {
+    "title": "a club page",
+    "intro": "<p>This is a whole web page. Look at the browser tab as well as the page area.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Space Club</title>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Space Club</h1>",
+     "    <p>We meet on Fridays.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "The title is in the head, so it shows on the tab and not on the page.",
+     "The heading and the paragraph are in the body, so they show on the page.",
+     "The indenting does not change the page. It only helps you read the code."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<body><title>Pets</title></body>",
+     "why": "The title is in the body. It must go in the head, or it may not show on the tab.",
+     "right": "<head><title>Pets</title></head>"
+    },
+    {
+     "wrong": "<html><head>...",
+     "why": "The page starts without <code>&lt;!DOCTYPE html&gt;</code>. Browsers can then use old rules, and the page may look different.",
+     "right": "<!DOCTYPE html><html><head>..."
+    },
+    {
+     "wrong": "<head><h1>My Pets</h1></head>",
+     "why": "A heading is in the head. The head is only for information about the page. Put everything people read in the body.",
+     "right": "<body><h1>My Pets</h1></body>"
+    },
+    {
+     "wrong": "<body>...</html>",
+     "why": "The body is never closed. Close the body before you close the html element.",
+     "right": "<body>...</body></html>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill the frame",
+     "task": "<p>Add a title that says <strong>My Hobby</strong>, then a heading and a paragraph about a hobby you enjoy.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    ",
+      "  </head>",
+      "  <body>",
+      "    ",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My Hobby</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Cycling</h1>",
+      "    <p>I ride my bike with my friends every weekend.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The title goes on the empty line in the head.</li><li>The heading and paragraph go on the empty line in the body.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Tidy it up",
+     "task": "<p>This page works, but it is hard to read. Rewrite it so that every line inside another element is indented by two spaces. Look at the preview: it must stay the same.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "<head>",
+      "<title>Recycling</title>",
+      "</head>",
+      "<body>",
+      "<h1>Recycling</h1>",
+      "<p>Paper goes in the blue bin.</p>",
+      "</body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Recycling</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Recycling</h1>",
+      "    <p>Paper goes in the blue bin.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The head and body are inside html, so they get two spaces.</li><li>The title is inside the head, so it gets four spaces.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A page from memory",
+     "task": "<p>Write a whole web page about your school from memory. Do not look at the example. It needs the DOCTYPE line, html, head, title and body, a main heading and two paragraphs.</p>",
+     "starter": [
+      "<!-- Write your whole page here -->",
+      ""
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My School</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>My School</h1>",
+      "    <p>My school has 600 students.</p>",
+      "    <p>My favourite place is the library.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Check the order: DOCTYPE, html, head, title, body.</li><li>Close every element in the opposite order to the one you opened them.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "comments",
+   "lesson": "comments",
+   "title": "Comments",
+   "intro": "<p>Sometimes you want to leave a note in your code, for yourself or for someone else who reads it later. A <strong>comment</strong> is a note that the browser skips, so it never shows on the page.</p>",
+   "terms": [
+    {
+     "term": "A comment",
+     "say": "is a note in the code that the browser does not show. It starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>."
+    }
+   ],
+   "steps": [
+    "Type <code>&lt;!--</code> to start the comment. That is a less-than sign, an exclamation mark and two dashes.",
+    "Type your note, such as <code>Made by Sam</code>.",
+    "Type <code>--&gt;</code> to end the comment. That is two dashes and a greater-than sign.",
+    "To hide some code without deleting it, put <code>&lt;!--</code> before it and <code>--&gt;</code> after it. This is called <strong>commenting out</strong>. Remove the two marks to bring the code back."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-comment.svg",
+     "alt": "HTML code with two comments, a heading and a paragraph on the left, and the page on the right. The page shows only the heading My Pets and the paragraph I have a dog. The comments are not shown.",
+     "caption": "Comments are notes for people, not for the browser."
+    }
+   ],
+   "example": {
+    "title": "a pet shop page",
+    "intro": "<p>This page has a note at the top and a paragraph that is hidden for now.</p>",
+    "code": [
+     "<!-- Page made by Sam in December -->",
+     "<h1>Pet Shop</h1>",
+     "<!-- <p>Sale starts on Monday.</p> -->",
+     "<p>We are open every day.</p>"
+    ],
+    "explain": [
+     "The first comment is a note about who made the page. It does not show.",
+     "The sale paragraph is inside a comment, so it is hidden. Remove the comment marks to show it again.",
+     "A comment can be on one line or on several lines."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<-- check spelling -->",
+     "why": "The comment is missing the exclamation mark at the start, so the browser shows it as text.",
+     "right": "<!-- check spelling -->"
+    },
+    {
+     "wrong": "<!-- check spelling",
+     "why": "The comment never ends, so the browser hides <strong>everything</strong> after it. If part of your page has vanished, look for this.",
+     "right": "<!-- check spelling -->"
+    },
+    {
+     "wrong": "<! -- check spelling -->",
+     "why": "There is a space between <code>!</code> and <code>--</code>. The start of a comment must have no spaces inside it.",
+     "right": "<!-- check spelling -->"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Label your page",
+     "task": "<p>Add a comment above the heading that says who made the page. It must not show in the preview.</p>",
+     "starter": [
+      "<h1>Football Fans</h1>",
+      "<p>Our team plays on Saturdays.</p>"
+     ],
+     "solution": [
+      "<!-- Made by Sam -->",
+      "<h1>Football Fans</h1>",
+      "<p>Our team plays on Saturdays.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The comment starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.</li><li>The preview does not change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hide a paragraph",
+     "task": "<p>The match is cancelled. Hide the <strong>second</strong> paragraph with a comment, without deleting it.</p>",
+     "starter": [
+      "<h1>Match Day</h1>",
+      "<p>The match starts at two o'clock.</p>",
+      "<p>Bring your football boots.</p>"
+     ],
+     "solution": [
+      "<h1>Match Day</h1>",
+      "<p>The match starts at two o'clock.</p>",
+      "<!-- <p>Bring your football boots.</p> -->"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The comment goes around the whole paragraph element.</li><li>The paragraph is still in the code, so you can show it again later.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Comment every part",
+     "task": "<p>Add a comment above <strong>each</strong> part of this page that says what the part is, such as <em>title</em>, <em>heading</em> and <em>first paragraph</em>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Our Garden</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Our Garden</h1>",
+      "    <p>We grow carrots and beans.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <!-- The title shows on the tab -->",
+      "    <title>Our Garden</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- The main heading -->",
+      "    <h1>Our Garden</h1>",
+      "    <!-- The first paragraph -->",
+      "    <p>We grow carrots and beans.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Comments can go anywhere in the page, inside the head or the body.</li><li>The preview looks exactly the same as before.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
