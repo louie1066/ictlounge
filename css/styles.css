@@ -5095,7 +5095,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .ce-tabs { order: 3; }
   .ce-panel { order: 4; }
   .ce-keynote { order: 5; }
-  .ce-runrow { order: 6; display: flex; margin: 12px 0 0; }
+  .ce-runrow { order: 6; display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
   .ce-runrow .ce-run { flex: 1 1 auto; }
   .ce-status { order: 7; }
   .ce-previewcol > .ce-label { order: 8; }
