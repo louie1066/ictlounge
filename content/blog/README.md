@@ -34,13 +34,23 @@ Add an entry to `BLOG_CATEGORIES` in `generate.py` (key, label, description, int
 - A weekly task picks one row with status `Idea` AT RANDOM (never in CSV order), writes the article, and sets that row's `status` to `Written` and `published_date` to the article date. A row Mark has filled with his own images (image_N columns) is used with those images.
 - Branches for the weekly blog tasks are named `blog-computing-YYYY-MM-DD` and `blog-gaming-YYYY-MM-DD`; `.github/workflows/news-automerge.yml` merges them about 20 hours after the pull request opens unless it is closed or labelled `hold`.
 
-## Computing History Timeline
-`content/blog/computing-history-timeline/` builds `/blog/computing-history-timeline/`: an intro page with a sideways-scrolling
-timeline (js/timeline.js) and one short page per development. `timeline.json` holds the intro text and the eras;
-`plan.csv` lists every planned development in order and batch (batches of 5, Mark's plan); set `status` to `Written` when built.
+## Timelines
+Each timeline is a folder `content/blog/<slug>/` that builds `/blog/<slug>/`: an intro page with a sideways-scrolling timeline
+(js/timeline.js; snake layout from 1024px) and one short page per development. Current timelines:
+`computing-history-timeline` (Computing History Timeline). They are listed in `TIMELINES` in `generate.py` (slug, title,
+summary, menu_blurb, page_title, aria_label), and the menu panel, phone drawer, Blog index, site map and search follow that order.
+A timeline with no entry files is not built or linked.
+
+To add a timeline: add its dict to `TIMELINES`, an icon to `BLOG_ICONS` under the same slug, and the folder with
+`timeline.json` (`intro`: list of HTML paragraphs; `eras`: key, label, years, hue, in year order so the era bands do not split),
+`plan.csv` (every planned development in order and batch; set `status` to `Written` when built) and the entry files.
+
+Rules shared by every timeline:
 - Each entry file starts with `<!--timeline {"title", "date_label", "sort_year", "era", "summary", "image", "image_alt", "published"} -->`,
   optional `"read_more"` (a full blog article on the same subject, e.g. `blog/computing-history/colossus.html`).
   Then 2 or 3 short paragraphs (the last starts `<strong>Why it matters:</strong>`), exactly one picture, and at least 2 sources.
 - Keep the text short (about 150 to 200 words) so the description and picture fit on one desktop screen.
 - `sort_year` orders the timeline (BCE years are negative; add .5 to order two events in the same year).
 - The same fact, paraphrase and per-claim checks as articles apply before the PR is opened.
+- Layout checks: entry pages at 1280, 768 and 390px; the index at 1440, 1280, 1024, 768 and 390px (no clipped text, no
+  label or card clashes, no stacked cards).
