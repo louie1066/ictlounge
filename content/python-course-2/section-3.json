@@ -8,7 +8,10 @@
     {
      "type": "learn",
      "title": "Programs believe what they are told",
-     "html": "<p>People make mistakes when they type. They slip on a key, forget a digit or type something silly on purpose. A program that believes everything gives silly answers.</p><p>Look at the program below. It works out next year's age. Run it with an age of <code>-5</code> and see what happens.</p><aside class=\"callout callout-blue\"><p><strong>Validation</strong> is an automatic check that the data a user enters is possible and sensible. It does not prove that the data is correct.</p></aside><p>A validation check sits between the user and the program. Data that fails the check is sent back, with a message.</p>",
+     "html": "<p>People make mistakes when they type. They slip on a key, forget a digit or type something silly on purpose. A program that believes everything gives silly answers.</p><p>Look at the program below. It works out next year's age. Run it with an age of <code>-5</code> and see what happens.</p><!--term--><p>A validation check sits between the user and the program. Data that fails the check is sent back, with a message.</p>",
+     "terms": [
+       {"word": "Validation", "say": "An automatic check that the data a user enters is possible and sensible. It does not prove that the data is correct."}
+     ],
      "code": [
       "age = -5",
       "print(\"Next year:\", age + 1)"
@@ -64,7 +67,10 @@
     {
      "type": "learn",
      "title": "Valid is not the same as correct",
-     "html": "<p>Imagine a user means to type 15 but types 12. Both are in the range 11 to 15. The validation check says yes. The data is valid, but it is wrong.</p><p>To catch that kind of mistake, programs use a second idea.</p><aside class=\"callout callout-blue\"><p><strong>Verification</strong> is a check that the data entered is what the user meant to enter, for example by typing it twice.</p></aside><p>Validation asks, <em>is this possible?</em> Verification asks, <em>is this what you meant?</em> You will meet two ways to verify in lesson 4.</p>",
+     "html": "<p>Imagine a user means to type 15 but types 12. Both are in the range 11 to 15. The validation check says yes. The data is valid, but it is wrong.</p><p>To catch that kind of mistake, programs use a second idea.</p><!--term--><p>Validation asks, <em>is this possible?</em> Verification asks, <em>is this what you meant?</em> You will meet two ways to verify in lesson 4.</p>",
+     "terms": [
+       {"word": "Verification", "say": "A check that the data entered is what the user meant to enter, for example by typing it twice."}
+     ],
      "image": {
       "src": "python-course-2/valid-not-correct.svg",
       "alt": "Two panels. The user meant 15 but typed 12. Validation asks if 12 is possible in the range 11 to 15, so the data is accepted even though it is wrong. Verification asks the user to type it again as 15, the two entries differ, and the mistake is caught",
@@ -333,7 +339,10 @@
     {
      "type": "learn",
      "title": "Range check: how big, how small?",
-     "html": "<p>You met the range check in the last lesson. It works on numbers. It needs two limits, the lowest and the highest value that is allowed.</p><aside class=\"callout callout-blue\"><p>A <strong>range check</strong> tests that a number is between the lowest and the highest value allowed.</p></aside><p>A test mark must be from 0 to 100. A mark of 150 or -3 cannot be right.</p>",
+     "html": "<p>You met the range check in the last lesson. It works on numbers. It needs two limits, the lowest and the highest value that is allowed.</p><!--term--><p>A test mark must be from 0 to 100. A mark of 150 or -3 cannot be right.</p>",
+     "terms": [
+       {"word": "Range check", "say": "Tests that a number is between the lowest and the highest value allowed.", "eg": "mark >= 0 and mark <= 100"}
+     ],
      "code": [
       "mark = 72",
       "if mark >= 0 and mark <= 100:",
@@ -367,7 +376,10 @@
     {
      "type": "learn",
      "title": "Length check: how many characters?",
-     "html": "<p>A length check works on text. It counts the characters. A password needs at least 8. A phone code may need exactly 6.</p><aside class=\"callout callout-blue\"><p>A <strong>length check</strong> tests that data has the right number of characters.</p></aside><p>Python counts characters with <code>len()</code>. Pseudocode uses <code>LENGTH()</code>. You used both in Section 2.</p>",
+     "html": "<p>A length check works on text. It counts the characters. A password needs at least 8. A phone code may need exactly 6.</p><!--term--><p>Python counts characters with <code>len()</code>. Pseudocode uses <code>LENGTH()</code>. You used both in Section 2.</p>",
+     "terms": [
+       {"word": "Length check", "say": "Tests that data has the right number of characters.", "eg": "len(code) == 6", "mark": "len"}
+     ],
      "code": [
       "password = \"robot\"",
       "if len(password) >= 8:",
@@ -413,7 +425,10 @@
     {
      "type": "learn",
      "title": "Type check: is it the right kind of data?",
-     "html": "<p>A program may need a whole number but get the word <code>fourteen</code>. A type check stops that.</p><aside class=\"callout callout-blue\"><p>A <strong>type check</strong> tests that data is the right type, such as a whole number and not text.</p></aside><p>What you type with <code>input()</code> is always a string. So the program tests each character. In a whole number, every character is a digit from <code>\"0\"</code> to <code>\"9\"</code>.</p><p>The IGCSE pseudocode has no ready-made command for this, so pseudocode tests one character at a time with <code>SUBSTRING</code>, just like Python.</p>",
+     "html": "<p>A program may need a whole number but get the word <code>fourteen</code>. A type check stops that.</p><!--term--><p>What you type with <code>input()</code> is always a string. So the program tests each character. In a whole number, every character is a digit from <code>\"0\"</code> to <code>\"9\"</code>.</p><p>The IGCSE pseudocode has no ready-made command for this, so pseudocode tests one character at a time with <code>SUBSTRING</code>, just like Python.</p>",
+     "terms": [
+       {"word": "Type check", "say": "Tests that data is the right type, such as a whole number and not text.", "eg": "text.isdigit()", "mark": "isdigit"}
+     ],
      "code": [
       "text = \"14\"",
       "ok = True",
@@ -694,7 +709,10 @@
     {
      "type": "learn",
      "title": "Presence check: did they type anything?",
-     "html": "<p>If a user just presses Enter, <code>input()</code> gives an empty string. A form may not allow that for a name.</p><aside class=\"callout callout-blue\"><p>A <strong>presence check</strong> tests that something was entered and the field was not left empty.</p></aside><p>An empty string has a length of 0. You can test with <code>!=</code>, which means <em>is not equal to</em>. Pseudocode writes it as <code>&lt;&gt;</code>.</p>",
+     "html": "<p>If a user just presses Enter, <code>input()</code> gives an empty string. A form may not allow that for a name.</p><!--term--><p>An empty string has a length of 0. You can test with <code>!=</code>, which means <em>is not equal to</em>. Pseudocode writes it as <code>&lt;&gt;</code>.</p>",
+     "terms": [
+       {"word": "Presence check", "say": "Tests that something was entered and the field was not left empty.", "eg": "name != \"\""}
+     ],
      "code": [
       "name = \"\"",
       "if name != \"\":",
@@ -728,7 +746,10 @@
     {
      "type": "learn",
      "title": "Format check: does it fit the pattern?",
-     "html": "<p>Some data follows a pattern. A robot part code might be two letters, a dash and three digits, like <code>RB-204</code>.</p><aside class=\"callout callout-blue\"><p>A <strong>format check</strong> tests that data follows a set pattern, such as two letters, a dash, then three digits.</p></aside><p>The program checks one part at a time: the length, then each group of characters. Slices from Section 2 pick out each group.</p>",
+     "html": "<p>Some data follows a pattern. A robot part code might be two letters, a dash and three digits, like <code>RB-204</code>.</p><!--term--><p>The program checks one part at a time: the length, then each group of characters. Slices from Section 2 pick out each group.</p>",
+     "terms": [
+       {"word": "Format check", "say": "Tests that data follows a set pattern, such as two letters, a dash, then three digits.", "eg": "AB-123"}
+     ],
      "code": [
       "code = \"RB-204\"",
       "ok = len(code) == 6",
@@ -776,7 +797,10 @@
     {
      "type": "learn",
      "title": "Check digits: a clever last digit",
-     "html": "<p>Barcodes and book numbers end with a special digit. It is worked out from all the other digits.</p><aside class=\"callout callout-blue\"><p>A <strong>check digit</strong> is an extra digit added to the end of a number. It is worked out from the other digits, so a program can spot most typing mistakes.</p></aside><p>Here is one method, the one used by book numbers called ISBN-13. Other systems use other sums.</p><ol><li>Multiply the digits by 1, 3, 1, 3 and so on.</li><li>Add up the answers.</li><li>Find the total <code>MOD 10</code>.</li><li>Take that away from 10. If you get 10, use 0.</li></ol><p>The code works this out for the digits <code>472916</code>. The pseudocode needs a digit <code>D</code>, which is the Ith digit of the code.</p>",
+     "html": "<p>Barcodes and book numbers end with a special digit. It is worked out from all the other digits.</p><!--term--><p>Here is one method, the one used by book numbers called ISBN-13. Other systems use other sums.</p><ol><li>Multiply the digits by 1, 3, 1, 3 and so on.</li><li>Add up the answers.</li><li>Find the total <code>MOD 10</code>.</li><li>Take that away from 10. If you get 10, use 0.</li></ol><p>The code works this out for the digits <code>472916</code>. The pseudocode needs a digit <code>D</code>, which is the Ith digit of the code.</p>",
+     "terms": [
+       {"word": "Check digit", "say": "An extra digit added to the end of a number. It is worked out from the other digits, so a program can spot most typing mistakes."}
+     ],
      "code": [
       "digits = \"472916\"",
       "total = 0",
@@ -1072,7 +1096,10 @@
     {
      "type": "learn",
      "title": "Typing it twice: double entry",
-     "html": "<p>Passwords and email addresses are easy to mistype. One way to catch a slip is to ask for the data two times.</p><aside class=\"callout callout-blue\"><p><strong>Double entry</strong> means typing the data twice and comparing the two entries. If they are different, the data is rejected.</p></aside><p>The program compares the two strings with <code>==</code>. Pseudocode uses a single <code>=</code> to compare.</p>",
+     "html": "<p>Passwords and email addresses are easy to mistype. One way to catch a slip is to ask for the data two times.</p><!--term--><p>The program compares the two strings with <code>==</code>. Pseudocode uses a single <code>=</code> to compare.</p>",
+     "terms": [
+       {"word": "Double entry", "say": "Typing the data twice and comparing the two entries. If they are different, the data is rejected."}
+     ],
      "code": [
       "first = \"robot99\"",
       "second = \"robot9\"",
@@ -1151,7 +1178,10 @@
     {
      "type": "learn",
      "title": "Reading it back: the visual check",
-     "html": "<p>The second way to verify is to show the data back to the user.</p><aside class=\"callout callout-blue\"><p>A <strong>visual check</strong> means the user reads the data on the screen and confirms it is what they meant to type.</p></aside><p>The program cannot tell if <em>Zoe</em> is the right name. Only the person knows. So the program shows the data and asks.</p>",
+     "html": "<p>The second way to verify is to show the data back to the user.</p><!--term--><p>The program cannot tell if <em>Zoe</em> is the right name. Only the person knows. So the program shows the data and asks.</p>",
+     "terms": [
+       {"word": "Visual check", "say": "The user reads the data on the screen and confirms it is what they meant to type."}
+     ],
      "code": [
       "name = \"Zoe\"",
       "print(\"You typed:\", name)",
@@ -1376,7 +1406,10 @@
     {
      "type": "learn",
      "title": "Choosing data to test a program",
-     "html": "<p>How do you know a validation check works? You try it with data you chose on purpose.</p><aside class=\"callout callout-blue\"><p><strong>Test data</strong> is the set of values chosen to try a program, with the result each one should give.</p></aside><p>Good testers write a <strong>test plan</strong> first. It lists each input and the result that is expected. Only then do they run the program and fill in what actually happened.</p><p>Writing the expected result first stops you from believing whatever the program shows.</p>",
+     "html": "<p>How do you know a validation check works? You try it with data you chose on purpose.</p><!--term--><p>Good testers write a <strong>test plan</strong> first. It lists each input and the result that is expected. Only then do they run the program and fill in what actually happened.</p><p>Writing the expected result first stops you from believing whatever the program shows.</p>",
+     "terms": [
+       {"word": "Test data", "say": "The set of values chosen to try a program, with the result each one should give."}
+     ],
      "image": {
       "src": "python-course-2/test-plan-table.svg",
       "alt": "A test plan table with four rows. Normal 13 should be accepted. Extreme 15 should be accepted. Boundary 16 should be rejected. Abnormal abc should be rejected. The Actual column is left empty until the program is run. The expected result is written before running",
@@ -1387,7 +1420,11 @@
     {
      "type": "learn",
      "title": "Normal and abnormal data",
-     "html": "<p>The program below is the Robo Club check for ages 11 to 15. It checks the type first, then the range. It is the program you will test in this lesson.</p><aside class=\"callout callout-blue\"><p><strong>Normal data</strong> is valid data that the program should accept.</p></aside><aside class=\"callout callout-blue\"><p><strong>Abnormal data</strong> is data that the program should reject, such as the wrong data type or a value far outside the range.</p></aside><p>For this program, <code>13</code> is normal data. The word <code>abc</code> is abnormal, and so is <code>40</code>.</p>",
+     "html": "<p>The program below is the Robo Club check for ages 11 to 15. It checks the type first, then the range. It is the program you will test in this lesson.</p><!--term--><!--term--><p>For this program, <code>13</code> is normal data. The word <code>abc</code> is abnormal, and so is <code>40</code>.</p>",
+     "terms": [
+       {"word": "Normal data", "say": "Valid data that the program should accept."},
+       {"word": "Abnormal data", "say": "Data that the program should reject, such as the wrong data type or a value far outside the range."}
+     ],
      "code": [
       "text = input(\"Age: \")",
       "if not text.isdigit():",
@@ -1408,7 +1445,11 @@
     {
      "type": "learn",
      "title": "Extreme and boundary data",
-     "html": "<p>Mistakes love to hide at the edges of a range. So testers pick the edge values on purpose.</p><aside class=\"callout callout-blue\"><p><strong>Extreme data</strong> is the largest and the smallest value that the program should accept.</p></aside><aside class=\"callout callout-blue\"><p><strong>Boundary data</strong> is a value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them.</p></aside><p>For ages 11 to 15, the extreme values are <code>11</code> and <code>15</code>. The boundary values are <code>10</code>, <code>11</code>, <code>15</code> and <code>16</code>.</p><p>Exam mark schemes often accept either word for the largest and smallest accepted values. The values just outside the range, such as 10 and 16, are the ones that should be rejected.</p>",
+     "html": "<p>Mistakes love to hide at the edges of a range. So testers pick the edge values on purpose.</p><!--term--><!--term--><p>For ages 11 to 15, the extreme values are <code>11</code> and <code>15</code>. The boundary values are <code>10</code>, <code>11</code>, <code>15</code> and <code>16</code>.</p><p>Exam mark schemes often accept either word for the largest and smallest accepted values. The values just outside the range, such as 10 and 16, are the ones that should be rejected.</p>",
+     "terms": [
+       {"word": "Extreme data", "say": "The largest and the smallest value that the program should accept."},
+       {"word": "Boundary data", "say": "A value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them."}
+     ],
      "image": {
       "src": "python-course-2/test-data-kinds.svg",
       "alt": "A number line from 9 to 17 with 11 to 15 shaded green as accepted and the rest red as rejected. Normal data is 13, inside the range. Extreme data is 11 and 15. Boundary data is 10, 11, 15 and 16, the values on the edges. Abnormal data is 3, 40 or abc, which should be rejected",
@@ -1792,7 +1833,11 @@
     {
      "type": "learn",
      "title": "When a program crashes",
-     "html": "<p>Run the program below. Turning the text <code>\"abc\"</code> into a number is impossible, so Python stops with an error.</p><aside class=\"callout callout-blue\"><p>An <strong>exception</strong> is an error that happens while a program is running. A <strong>try ... except</strong> block catches it, so the program carries on instead of crashing.</p></aside><p>This lesson is an extra. The IGCSE syllabus does not ask for it, but real programs use it all the time. It is a second way to do a type check.</p>",
+     "html": "<p>Run the program below. Turning the text <code>\"abc\"</code> into a number is impossible, so Python stops with an error.</p><!--term--><!--term--><p>This lesson is an extra. The IGCSE syllabus does not ask for it, but real programs use it all the time. It is a second way to do a type check.</p>",
+     "terms": [
+       {"word": "Exception", "say": "An error that happens while a program is running."},
+       {"word": "try ... except", "say": "Catches an exception, so the program carries on instead of crashing.", "eg": "except ValueError:", "mark": "except"}
+     ],
      "code": [
       "text = \"abc\"",
       "age = int(text)",

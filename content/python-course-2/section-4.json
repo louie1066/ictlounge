@@ -8,7 +8,10 @@
     {
      "type": "learn",
      "title": "A named block of code",
-     "html": "<p>Long programs are hard to read if everything is in one big pile. A <strong>procedure</strong> lets you give a block of code a name. Then you can run it with just that name.</p><aside class=\"callout callout-blue\"><p>A <strong>procedure</strong> is a named block of code that does a job. It runs when you call it, and it does not send a value back.</p></aside><p>You make a procedure with <code>def</code>. This is called <em>defining</em> it. The code inside does not run yet. It runs when you <em>call</em> the procedure by writing its name and brackets.</p>",
+     "html": "<p>Long programs are hard to read if everything is in one big pile. A <strong>procedure</strong> lets you give a block of code a name. Then you can run it with just that name.</p><!--term--><p>You make a procedure with <code>def</code>. This is called <em>defining</em> it. The code inside does not run yet. It runs when you <em>call</em> the procedure by writing its name and brackets.</p>",
+     "terms": [
+       {"word": "Procedure", "say": "A named block of code that does a job. It runs when you call it, and it does not send a value back.", "eg": "def show_menu():", "mark": "def"}
+     ],
      "code": [
       "def greet(name):",
       "    print(\"Hi\", name)",
@@ -47,7 +50,11 @@
     {
      "type": "learn",
      "title": "Parameter and argument",
-     "html": "<p>The word in the brackets of <code>def greet(name):</code> is a box that waits for a value. The value is sent in when you call the procedure.</p><aside class=\"callout callout-blue\"><p>A <strong>parameter</strong> is a variable in the brackets of a procedure or function. It receives the value that is sent in.</p></aside><aside class=\"callout callout-blue\"><p>An <strong>argument</strong> is the actual value you send in when you call a procedure or function.</p></aside><p>Each call can send a different argument. So one procedure can do the same job for many values.</p>",
+     "html": "<p>The word in the brackets of <code>def greet(name):</code> is a box that waits for a value. The value is sent in when you call the procedure.</p><!--term--><!--term--><p>Each call can send a different argument. So one procedure can do the same job for many values.</p>",
+     "terms": [
+       {"word": "Parameter", "say": "A variable in the brackets of a procedure or function. It receives the value that is sent in.", "eg": "def area(width, height):", "mark": "width, height"},
+       {"word": "Argument", "say": "The actual value you send in when you call a procedure or function.", "eg": "area(5, 3)", "mark": "5, 3"}
+     ],
      "code": [
       "def greet(name):",
       "    print(\"Hi\", name)",
@@ -274,7 +281,10 @@
     {
      "type": "learn",
      "title": "A function sends a value back",
-     "html": "<p>A procedure does a job. A <strong>function</strong> does a job and gives you an answer to use later.</p><aside class=\"callout callout-blue\"><p>A <strong>function</strong> is a named block of code that does a job and sends a value back with <code>return</code>.</p></aside><p>You use the answer by storing it in a variable or using it in a calculation.</p>",
+     "html": "<p>A procedure does a job. A <strong>function</strong> does a job and gives you an answer to use later.</p><!--term--><p>You use the answer by storing it in a variable or using it in a calculation.</p>",
+     "terms": [
+       {"word": "Function", "say": "A named block of code that does a job and sends a value back with <code>return</code>.", "eg": "return total", "mark": "return"}
+     ],
      "code": [
       "def double(n):",
       "    return n * 2",
@@ -308,7 +318,10 @@
     {
      "type": "learn",
      "title": "How the value gets back",
-     "html": "<p>When Python reaches <code>return</code>, the function stops. The value after <code>return</code> goes back to the place where the function was called.</p><aside class=\"callout callout-blue\"><p>A <strong>return value</strong> is the value that a function sends back to the code that called it.</p></aside><p>The call <code>area(3, 4)</code> is replaced by the answer, <code>12</code>.</p>",
+     "html": "<p>When Python reaches <code>return</code>, the function stops. The value after <code>return</code> goes back to the place where the function was called.</p><!--term--><p>The call <code>area(3, 4)</code> is replaced by the answer, <code>12</code>.</p>",
+     "terms": [
+       {"word": "Return value", "say": "The value that a function sends back to the code that called it.", "eg": "return total", "mark": "total"}
+     ],
      "code": [
       "def area(w, h):",
       "    return w * h",
@@ -596,7 +609,10 @@
     {
      "type": "learn",
      "title": "Local variables",
-     "html": "<p>A variable made inside a function lives only while the function runs. Nothing outside can see it.</p><aside class=\"callout callout-blue\"><p>A <strong>local variable</strong> is a variable made inside a procedure or function. It can only be used there.</p></aside><p>Run the program below. The last line causes an error on purpose. Read the message: <code>bonus</code> is not defined outside the function.</p>",
+     "html": "<p>A variable made inside a function lives only while the function runs. Nothing outside can see it.</p><!--term--><p>Run the program below. The last line causes an error on purpose. Read the message: <code>bonus</code> is not defined outside the function.</p>",
+     "terms": [
+       {"word": "Local variable", "say": "A variable made inside a procedure or function. It can only be used there."}
+     ],
      "code": [
       "def show():",
       "    bonus = 5",
@@ -631,7 +647,10 @@
     {
      "type": "learn",
      "title": "Global variables",
-     "html": "<p>A variable made outside every function can be used all over the program. Functions can read it.</p><aside class=\"callout callout-blue\"><p>A <strong>global variable</strong> is a variable made outside every procedure and function. All of the program can use it.</p></aside><p>Global variables are fine for values that never change, such as a tax rate. Writing them in CAPITAL LETTERS is a good habit.</p>",
+     "html": "<p>A variable made outside every function can be used all over the program. Functions can read it.</p><!--term--><p>Global variables are fine for values that never change, such as a tax rate. Writing them in CAPITAL LETTERS is a good habit.</p>",
+     "terms": [
+       {"word": "Global variable", "say": "A variable made outside every procedure and function. All of the program can use it."}
+     ],
      "code": [
       "TAX = 0.2",
       "",
@@ -847,7 +866,10 @@
     {
      "type": "learn",
      "title": "Ready-made routines",
-     "html": "<p>You do not have to write everything yourself. Python comes with a <strong>library</strong> of routines that other people already wrote and tested.</p><aside class=\"callout callout-blue\"><p>A <strong>library routine</strong> is a ready-made procedure or function that is saved in a library, so you can use it without writing it.</p></aside><p>Some routines need an <code>import</code> line at the top. It tells Python which part of the library to open. <code>random</code> is one of them.</p>",
+     "html": "<p>You do not have to write everything yourself. Python comes with a <strong>library</strong> of routines that other people already wrote and tested.</p><!--term--><p>Some routines need an <code>import</code> line at the top. It tells Python which part of the library to open. <code>random</code> is one of them.</p>",
+     "terms": [
+       {"word": "Library routine", "say": "A ready-made procedure or function that is saved in a library, so you can use it without writing it.", "eg": "random.randint(1, 6)", "mark": "randint"}
+     ],
      "code": [
       "import random",
       "",
@@ -1076,7 +1098,10 @@
     {
      "type": "learn",
      "title": "A menu",
-     "html": "<p>Programs with many jobs show a list of choices. The user picks one, and the program runs the matching code.</p><aside class=\"callout callout-blue\"><p>A <strong>menu</strong> is a list of choices shown to the user. The program runs the part of the code that matches the choice.</p></aside><p>Put the printing of the menu in a procedure. Then you can show it again with one line.</p>",
+     "html": "<p>Programs with many jobs show a list of choices. The user picks one, and the program runs the matching code.</p><!--term--><p>Put the printing of the menu in a procedure. Then you can show it again with one line.</p>",
+     "terms": [
+       {"word": "Menu", "say": "A list of choices shown to the user. The program runs the part of the code that matches the choice."}
+     ],
      "code": [
       "def show_menu():",
       "    print(\"1 Add item\")",
@@ -1190,7 +1215,10 @@
     {
      "type": "learn",
      "title": "Programs that are easy to change",
-     "html": "<p>Programs are changed many times. A good program is easy for another person to read, and easy to fix or add to.</p><aside class=\"callout callout-blue\"><p>A <strong>maintainable program</strong> is a program that is easy to read, test and change later, for example by using procedures, meaningful names and comments.</p></aside><ul><li>Use <strong>meaningful names</strong>, such as <code>total_price</code> and not <code>x</code>.</li><li>Add <strong>comments</strong> that explain why.</li><li>Put a fixed value in a <strong>constant</strong>, such as <code>TAX</code>.</li><li>Put a repeated job in a <strong>procedure or function</strong>.</li></ul>",
+     "html": "<p>Programs are changed many times. A good program is easy for another person to read, and easy to fix or add to.</p><!--term--><ul><li>Use <strong>meaningful names</strong>, such as <code>total_price</code> and not <code>x</code>.</li><li>Add <strong>comments</strong> that explain why.</li><li>Put a fixed value in a <strong>constant</strong>, such as <code>TAX</code>.</li><li>Put a repeated job in a <strong>procedure or function</strong>.</li></ul>",
+     "terms": [
+       {"word": "Maintainable program", "say": "A program that is easy to read, test and change later, for example by using procedures, meaningful names and comments."}
+     ],
      "code": [
       "# Tax on a price",
       "TAX = 0.15",
@@ -1482,7 +1510,11 @@
     {
      "type": "learn",
      "title": "Gates and truth tables",
-     "html": "<p>Inside every computer are tiny parts that work with on and off, written as 1 and 0.</p><aside class=\"callout callout-blue\"><p>A <strong>logic gate</strong> is a tiny part that takes one or two inputs, each 1 or 0, and gives one output.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>truth table</strong> is a table that lists every possible set of inputs and the output each one gives.</p></aside><p>With 1 input there are 2 rows. With 2 inputs there are 4 rows. Each extra input doubles the rows. This lesson is an extra that helps with the logic part of the course.</p>",
+     "html": "<p>Inside every computer are tiny parts that work with on and off, written as 1 and 0.</p><!--term--><!--term--><p>With 1 input there are 2 rows. With 2 inputs there are 4 rows. Each extra input doubles the rows. This lesson is an extra that helps with the logic part of the course.</p>",
+     "terms": [
+       {"word": "Logic gate", "say": "A tiny part that takes one or two inputs, each 1 or 0, and gives one output."},
+       {"word": "Truth table", "say": "A table that lists every possible set of inputs and the output each one gives."}
+     ],
      "image": {
       "src": "python-course-2/truth-table-rows.svg",
       "alt": "Three panels showing every combination of inputs. One input has 2 rows. Two inputs have 4 rows. Three inputs have 8 rows. Each extra input doubles the number of rows",
@@ -1493,7 +1525,12 @@
     {
      "type": "learn",
      "title": "AND, OR and NOT",
-     "html": "<p>There are three basic gates.</p><aside class=\"callout callout-blue\"><p>An <strong>AND gate</strong> gives 1 only when both inputs are 1.</p></aside><aside class=\"callout callout-blue\"><p>An <strong>OR gate</strong> gives 1 when at least one input is 1.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>NOT gate</strong> gives the opposite of its input.</p></aside><p>A function is a good way to write a gate. The inputs are the parameters, and the output is the return value.</p>",
+     "html": "<p>There are three basic gates.</p><!--term--><!--term--><!--term--><p>A function is a good way to write a gate. The inputs are the parameters, and the output is the return value.</p>",
+     "terms": [
+       {"word": "AND gate", "say": "Gives 1 only when both inputs are 1."},
+       {"word": "OR gate", "say": "Gives 1 when at least one input is 1."},
+       {"word": "NOT gate", "say": "Gives the opposite of its input."}
+     ],
      "code": [
       "def and_gate(a, b):",
       "    if a == 1 and b == 1:",

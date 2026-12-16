@@ -6,7 +6,11 @@
       "summary": "Compare values with comparison operators. Every comparison gives a Boolean answer: True or False.",
       "steps": [
         {"type": "learn", "title": "Asking a question",
-         "html": "<p>Programs often need to ask a question, such as \"Is the score more than 100?\" The answer is always <code>True</code> or <code>False</code>.</p><aside class=\"callout callout-blue\"><p>A <strong>condition</strong> is a question in a program that is either True or False.</p></aside><aside class=\"callout callout-blue\"><p>A <strong>comparison operator</strong> compares two values, such as <code>&gt;</code> (greater than) or <code>==</code> (equal to).</p></aside>",
+         "html": "<p>Programs often need to ask a question, such as \"Is the score more than 100?\" The answer is always <code>True</code> or <code>False</code>.</p><!--term--><!--term-->",
+         "terms": [
+           {"word": "Condition", "say": "A question in a program that is either True or False.", "eg": "age >= 13"},
+           {"word": "Comparison operator", "say": "Compares two values, such as <code>&gt;</code> (greater than) or <code>==</code> (equal to).", "eg": "score == 10", "mark": "=="}
+         ],
          "code": ["print(5 > 3)", "print(10 == 7)", "age = 12", "print(age >= 13)"],
          "after": "<p>The first line shows <code>True</code>. The other two show <code>False</code>.</p>",
          "cheat": [{"code": "5 > 3", "say": "A condition: a question that is either True or False."}]},
@@ -50,13 +54,19 @@
       "summary": "Use if to run some code only when a condition is True. Learn why the colon and the indented lines matter.",
       "steps": [
         {"type": "learn", "title": "Selection",
-         "html": "<aside class=\"callout callout-blue\"><p><strong>Selection</strong> means choosing which code to run, depending on whether a condition is True or False.</p></aside><p>In Python, selection starts with <code>if</code>, then a condition, then a colon <code>:</code>.</p>",
+         "html": "<!--term--><p>In Python, selection starts with <code>if</code>, then a condition, then a colon <code>:</code>.</p>",
+         "terms": [
+           {"word": "Selection", "say": "Choosing which code to run, depending on whether a condition is True or False.", "eg": "if age >= 13:", "mark": "if"}
+         ],
          "code": ["points = int(input(\"Points: \"))", "if points >= 50:", "    print(\"You win a club badge!\")", "print(\"Thanks for playing\")"],
          "after": "<p>Run it twice: type 70, then type 20. The badge message only shows when the condition is True. The last line always runs.</p>",
          "cheat": [{"code": "if points >= 50:", "say": "Runs the indented lines only when the condition is True. Needs a colon."}]},
 
         {"type": "learn", "title": "Indentation",
-         "html": "<aside class=\"callout callout-blue\"><p><strong>Indentation</strong> means starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it.</p></aside><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
+         "html": "<!--term--><p>Use 4 spaces for each level. Lines that are not indented are not part of the <code>if</code>, so they always run.</p>",
+         "terms": [
+           {"word": "Indentation", "say": "Starting a line further to the right, with spaces. In Python, the indented lines under <code>if</code> are the lines that belong to it."}
+         ],
          "code": ["import turtle", "t = turtle.Turtle()", "answer = input(\"Draw a star? (yes or no) \")", "if answer == \"yes\":", "    t.color(\"gold\")", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "    t.right(144)", "    t.forward(150)", "print(\"Finished\")"],
          "after": "<p>Type <code>yes</code> and the turtle draws a star. Type anything else and it draws nothing.</p>",
          "cheat": [{"code": "if answer == \"yes\":\n    print(\"OK\")", "say": "Lines indented by 4 spaces belong to the if."}],
@@ -185,7 +195,10 @@
       "summary": "Join conditions with and, or and not, and use them to check whether a value is inside a range.",
       "steps": [
         {"type": "learn", "title": "and, or, not",
-         "html": "<aside class=\"callout callout-blue\"><p>A <strong>Boolean operator</strong> joins or changes conditions. Python has three: <code>and</code>, <code>or</code> and <code>not</code>.</p></aside><ul><li><code>and</code>: True only if <strong>both</strong> conditions are True</li><li><code>or</code>: True if <strong>at least one</strong> condition is True</li><li><code>not</code>: turns True into False, and False into True</li></ul>",
+         "html": "<!--term--><ul><li><code>and</code>: True only if <strong>both</strong> conditions are True</li><li><code>or</code>: True if <strong>at least one</strong> condition is True</li><li><code>not</code>: turns True into False, and False into True</li></ul>",
+         "terms": [
+           {"word": "Boolean operator", "say": "Joins or changes conditions. Python has three: <code>and</code>, <code>or</code> and <code>not</code>.", "eg": "age >= 13 and age <= 19", "mark": "and"}
+         ],
          "code": ["age = 12", "height = 140", "if age >= 10 and height >= 130:", "    print(\"You can ride the roller coaster\")"],
          "cheat": [{"code": "a and b", "say": "True only if both conditions are True."}, {"code": "a or b", "say": "True if at least one condition is True."}, {"code": "not a", "say": "Turns True into False, and False into True."}],
          "image": {"src": "python-course/and-or-table.svg", "alt": "A table for and and or. a and b is True only when a and b are both True. a or b is True when at least one of them is True, so it is only False when both are False.", "width": 640, "height": 480}},
@@ -208,7 +221,10 @@
          "explain": "4 > 9 is False, but 2 == 2 is True. or only needs one side to be True."},
 
         {"type": "learn", "title": "Range checks",
-         "html": "<aside class=\"callout callout-blue\"><p>A <strong>range check</strong> makes sure a value is between a lowest and a highest value.</p></aside><p>Use <code>and</code> to join the two limits.</p>",
+         "html": "<!--term--><p>Use <code>and</code> to join the two limits.</p>",
+         "terms": [
+           {"word": "Range check", "say": "Makes sure a value is between a lowest and a highest value.", "eg": "mark >= 0 and mark <= 100"}
+         ],
          "code": ["mark = int(input(\"Test mark (0 to 100): \"))", "if mark >= 0 and mark <= 100:", "    print(\"Mark saved\")", "else:", "    print(\"That mark is not possible\")"],
          "cheat": [{"code": "if mark >= 0 and mark <= 100:", "say": "A range check: is the value between a lowest and a highest value?"}]},
 
