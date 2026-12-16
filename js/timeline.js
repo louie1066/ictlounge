@@ -4,6 +4,7 @@
    2. Era buttons that jump to the first development of that era
    3. Drag to scroll with a mouse (touch screens already swipe), without opening a link at the end of a drag
    4. Left and right arrow keys while the timeline has focus
+   6. Bold decade labels (1600s, 1900s, 1950s...) sit on the line.
    5. From 1024px wide the cards snake instead of scrolling: row 1 runs left to right, row 2 right to left, and so on, with a
       connector at each turn. The page order (and Tab order) stays oldest first; only each card's grid row and column are set.
    Without JavaScript the timeline still scrolls (or wraps) and every link works. */
@@ -23,7 +24,7 @@
   // 5. Snake layout. Reads the column count the grid has right now and places each card in its row and column.
   function layoutSnake() {
     items.forEach(function (item) {
-      item.style.gridRow = ""; item.style.gridColumn = "";
+      item.style.gridRow = ""; item.style.gridColumn = ""; item.classList.remove("tl-item--rtl");
       var old = item.querySelector(".tl-turn");
       if (old) { old.remove(); }
     });
@@ -36,6 +37,7 @@
       var leftToRight = row % 2 === 0;
       item.style.gridRow = String(row + 1);
       item.style.gridColumn = String(leftToRight ? pos + 1 : cols - pos);
+      if (!leftToRight) { item.classList.add("tl-item--rtl"); }   // labels sit at the side the line comes in from
       if (pos === cols - 1 && i < items.length - 1) {   // last card in the row: the line turns down to the next row
         var turn = document.createElement("span");
         turn.className = "tl-turn " + (leftToRight ? "tl-turn--right" : "tl-turn--left");
@@ -44,6 +46,24 @@
       }
     });
   }
+  // 6. Decade labels on the line: a bold label on the first card of 800s, 1200s, 1400s, 1600s, 1700s, 1800s and each decade from 1900s
+  //    (cards carry their year in data-year; a label is only added where a card falls in that period)
+  var marks = [800, 1200, 1400, 1600, 1700, 1800];
+  for (var y = 1900; y <= 2020; y += 10) { marks.push(y); }
+  marks.forEach(function (m) {
+    var span = m < 1900 ? 100 : 10;
+    for (var i = 0; i < items.length; i++) {
+      var yr = parseFloat(items[i].getAttribute("data-year"));
+      if (yr >= m && yr < m + span) {
+        if (!items[i].querySelector(".tl-year")) {
+          var tag = document.createElement("span");
+          tag.className = "tl-year"; tag.setAttribute("aria-hidden", "true"); tag.textContent = m + "s";
+          items[i].appendChild(tag);
+        }
+        break;
+      }
+    }
+  });
   var lastWidth = 0;
   function onResize() {
     var w = track.clientWidth;
