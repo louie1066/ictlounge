@@ -307,7 +307,7 @@
     showTab("html", false);
     drawPages();
     save();
-    render();
+    stale(false);
     if (!quiet) { say("Now editing " + pages[current].name + ". The CSS and JavaScript boxes are shared by all your pages."); statusLine.classList.remove("ce-bad"); }
   }
 
@@ -333,7 +333,7 @@
     showTab("html", true);
     drawPages();
     save();
-    render();
+    stale(false);
     say("New page made: " + name + ". Link to it from another page with <a href=\"" + name + "\">.");
     statusLine.classList.remove("ce-bad");
   });
@@ -348,7 +348,7 @@
     paint("html");
     drawPages();
     save();
-    render();
+    stale(false);
     say(name + " deleted. Now editing " + pages[current].name + ".");
     statusLine.classList.remove("ce-bad");
   });
@@ -402,7 +402,7 @@
       pending--;
       if (pending > 0) { return; }
       drawImageList();
-      render();
+      stale(false);
       var message = [];
       if (added) { message.push(added === 1 ? "1 picture added." : added + " pictures added."); }
       say(message.concat(problems).join(" "));
@@ -432,7 +432,7 @@
       remove.addEventListener("click", function () {
         images = images.filter(function (other) { return other !== img; });
         drawImageList();
-        render();
+        stale(false);
         say("“" + img.name + "” removed.");
         statusLine.classList.remove("ce-bad");
       });
@@ -565,8 +565,19 @@
     return page;
   }
 
-  function render() {
+  // The preview is drawn only by Run (runNow). Any other change just marks Run as the next button (stale).
+  var hasRun = false, runTimer = null, runButton = $("[data-run]"), cover = $("[data-cover]");
+  function stale(message) {
+    if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.classList.remove("is-loading"); cover.hidden = false; }
+    runButton.setAttribute("data-runfirst", "");
+    if (message !== false) { say(message || "Changed. Press ▶ Run to see your page."); statusLine.classList.remove("ce-bad"); }
+    if (window.HtmlCourse || true) { /* orange Run: CSS in styles.css */ }
+  }
+  function draw() {
     var code = getCode();
+    hasRun = true;
+    cover.hidden = true;
+    runButton.removeAttribute("data-runfirst");
     renderId++;
     errorLine.textContent = "";
     frame.srcdoc = previewPage(code, renderId);
@@ -781,7 +792,7 @@
         loadedCode = stateJson();
         drawImageList();
         save();
-        render();
+        stale(false);
         say("Opened " + file.name + ": " + newPages.length + (newPages.length === 1 ? " page" : " pages") + " and " + images.length +
           (images.length === 1 ? " picture" : " pictures") + ". Your earlier code was replaced." + (problems.length ? " " + problems.join(" ") : ""));
         statusLine.classList.toggle("ce-bad", problems.length > 0);
@@ -813,7 +824,7 @@
 
   function changed() {
     clearTimeout(timer);
-    timer = setTimeout(function () { save(); render(); }, DEBOUNCE_MS);
+    timer = setTimeout(function () { save(); stale(); }, DEBOUNCE_MS);
   }
 
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-tab]"));
@@ -867,19 +878,33 @@
     showTab("html", false);
     sampleBox.value = "";
     loadedCode = stateJson();
-    render();
+    stale("Cleared. You have one empty page again. Press ▶ Run to see it.");
     say("Cleared. You have one empty page again.");
   });
   cancelButton.addEventListener("click", function () { disarmReset(); say("Clear cancelled. Your code is unchanged."); });
 
   // Run: shows the page again right now and starts the JavaScript from the top (the page also updates by itself after you stop typing).
-  $("[data-run]").addEventListener("click", function () {
+  // Run: "Loading..." on the preview for a moment, then the page is drawn and the screen glides down to it.
+  var RUN_WAIT = 700;
+  runButton.addEventListener("click", function () {
     clearTimeout(timer);
     save();
-    render();
-    say("Ran your code.");
+    clearTimeout(runTimer);
+    cover.textContent = "";
+    var dots = document.createElement("span");
+    dots.className = "hc-dots";
+    dots.textContent = "Loading";
+    cover.appendChild(dots);
+    cover.classList.add("is-loading");
+    cover.hidden = false;
+    say("Loading");
     statusLine.classList.remove("ce-bad");
-    showPreview();
+    runTimer = setTimeout(function () {
+      cover.classList.remove("is-loading");
+      draw();
+      say("Ran your code.");
+      showPreview();
+    }, RUN_WAIT);
   });
 
   // After Run, glide down to the preview if it is not fully on screen (on a phone it is below the code).
@@ -915,8 +940,8 @@
     showTab("html", false);
     loadedCode = stateJson();
     save();
-    render();
-    say("Sample loaded: " + chosen.name + ". Press Run to start it again.");
+    stale(false);
+    say("Sample loaded: " + chosen.name + ". Press ▶ Run to see it.");
     statusLine.classList.remove("ce-bad");
   });
 
@@ -967,5 +992,5 @@
   showTab("html", false);
   root.hidden = false;
   LANGS.forEach(function (lang) { syncScroll(lang); });
-  render();
+  stale(false);
 })();

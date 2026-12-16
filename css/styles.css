@@ -6229,7 +6229,6 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-toolbar .quiz-button[hidden] { display: none; }
 /* Phones, keyboard open: the button bar floats just above the keyboard (js/py-course.js sets its top) */
 .pc-toolbar.pc-toolbar--float, .py.pc-editor > .pc-toolbar.pc-toolbar--float { position: fixed; left: 0; right: 0; z-index: 90; margin: 0; padding: 8px 12px; background: var(--bg, #fff); border-top: 2px solid var(--border); box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18); }
-.pc-submit { background: #dcfce7; }
 .pc-status { min-height: 1.5em; margin: 6px 0 8px; overflow-wrap: anywhere; }
 .pc-status.ce-bad { color: var(--ce-err); font-weight: 700; }
 .pc-editor .ce-panel { border-radius: 6px; }
@@ -6365,16 +6364,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 @media (max-width: 480px) { .pc-cheat-panel { width: auto; } }
 @media print { .pc-cheat-panel, .pc-cheat-fab { display: none !important; } }
 
-/* Python Course: the next button the learner should press is golden yellow (js/py-course.js update(): Continue, Check,
-   Submit or Try it; generate.py: Next lesson and Start the course). Dark brown text keeps the contrast high in both themes. */
-.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled) { background: #fca5a5; border-color: #dc2626; color: #450a0a; }
-.quiz-button.pc-gold:hover, .quiz-button.pc-gold:focus-visible,
-.quiz-button.is-next-action:not(:disabled):hover, .quiz-button.is-next-action:not(:disabled):focus-visible { background: #f87171; border-color: #b91c1c; color: #450a0a; }
-.quiz-button.pc-gold:focus-visible, .quiz-button.is-next-action:focus-visible { outline-color: #b91c1c; }
-:root[data-theme="dark"] .quiz-button.pc-gold, :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled) { border-color: #f87171; }
-:root[data-theme="dark"] .quiz-button.pc-gold:hover, :root[data-theme="dark"] .quiz-button.pc-gold:focus-visible,
-:root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):hover, :root[data-theme="dark"] .quiz-button.is-next-action:not(:disabled):focus-visible { background: #fecaca; border-color: #fecaca; }
-:root[data-theme="dark"] .quiz-button.pc-gold:focus-visible, :root[data-theme="dark"] .quiz-button.is-next-action:focus-visible { outline-color: #fecaca; }
+/* The next-button colour (orange) is in the "Course buttons" block at the end of this file. */
 
 /* 2026-12-14: lesson pages always show their description. Under 1024px it is cut to 3 lines with a + button (js/main.js);
    at 1024px and up the full description shows, because js/main.js does not clamp it there. */
@@ -7171,9 +7161,11 @@ body.ppf-viewing { overflow: hidden; }
   .pc-editor--html > * { grid-column: 1 / -1; }
   .pc-editor--html > .hc-codehead { grid-column: 1; grid-row: 3; }
   .pc-editor--html > .ce-panel { grid-column: 1; grid-row: 4; }
-  .pc-editor--html > .pc-keynote { grid-column: 1; grid-row: 5; }
-  .pc-editor--html > .pc-reset-row { grid-column: 1; grid-row: 6; }
-  .pc-editor--html > .pc-outputs { grid-column: 2; grid-row: 3 / span 4; margin-top: 0; }
+  .pc-editor--html > .pc-toolbar { grid-column: 1; grid-row: 5; margin: 10px 0 0; }   /* buttons under the code box */
+  .pc-editor--html > .pc-status { grid-column: 1; grid-row: 6; }
+  .pc-editor--html > .pc-keynote { grid-column: 1; grid-row: 7; }
+  .pc-editor--html > .pc-reset-row { grid-column: 1; grid-row: 8; }
+  .pc-editor--html > .pc-outputs { grid-column: 2; grid-row: 3 / span 6; margin-top: 0; }
   .pc-editor--html .hc-colhead { min-height: 2.6rem; }
   .pc-editor--html .hc-preview { height: var(--ce-h); }
   .pc-editor--html .hc-help { order: 2; }
@@ -7220,3 +7212,69 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .remember-title svg { width: 20px; height: 20px; flex: none; }
 .remember ul { margin: 0; padding-left: 1.3em; }
 .remember li + li { margin-top: 0.35em; }
+
+/* ---------- Course buttons (HTML and Python courses, their notes and home pages, and the HTML, CSS and JavaScript Editor) ----------
+   Three kinds, so a pupil can see at a glance what to press:
+   - main (Run, Submit, Try it, Check, Continue): solid blue
+   - extra (.pdf-secondary: Save, Upload, Full screen, Back, progress buttons): white with a grey outline
+   - next (the one button to press now: .is-next-action set by js/py-course.js, .pc-gold from generate.py,
+     [data-runfirst] in the notes pages and the editor tool): solid orange with a soft glow
+   Blue and orange are the easiest pair to tell apart with colour blindness. All text passes WCAG AA in both themes. */
+:root {
+  --btn-main-bg: #1d5fa6; --btn-main-hover: #174a82; --btn-main-text: #ffffff;
+  --btn-next-bg: #c2410c; --btn-next-hover: #9a3412; --btn-next-text: #ffffff; --btn-next-glow: rgba(234, 88, 12, 0.45);
+  --btn-extra-border: #64748b; --btn-focus: #0f172a;
+}
+:root[data-theme="dark"] {
+  --btn-main-bg: #60a5fa; --btn-main-hover: #93c5fd; --btn-main-text: #0b1220;
+  --btn-next-bg: #fb923c; --btn-next-hover: #fdba74; --btn-next-text: #1c0a00; --btn-next-glow: rgba(251, 146, 60, 0.5);
+  --btn-extra-border: #94a3b8; --btn-focus: #f1f5f9;
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) .quiz-button {
+  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) .quiz-button:hover:not(:disabled) {
+  background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text);
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button) {
+  background: var(--surface); border-color: var(--btn-extra-border); color: var(--text); box-shadow: none;
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) :is(.quiz-button.pdf-secondary, .pc-progress-tools .quiz-button):hover:not(:disabled) {
+  background: var(--current-row); border-color: var(--text); color: var(--text);
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst]) {
+  background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text);
+  box-shadow: 0 0 0 4px var(--btn-next-glow);
+}
+:is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst]):hover {
+  background: var(--btn-next-hover); border-color: var(--btn-next-hover); color: var(--btn-next-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) :is(.quiz-button.pc-gold, .quiz-button.is-next-action:not(:disabled), .pc-notes .quiz-button[data-runfirst], .quiz-button.ce-run[data-runfirst]) {
+    animation: btn-next-glow 1.8s ease-in-out infinite;
+  }
+}
+@keyframes btn-next-glow { 0%, 100% { box-shadow: 0 0 0 2px var(--btn-next-glow); } 50% { box-shadow: 0 0 0 7px var(--btn-next-glow); } }
+
+/* Editor buttons sit under the code box: Run and Submit on the left, the smaller extra buttons on the right. */
+.pc-editor .pc-toolbar { margin: 10px 0 0; }
+.pc-editor .pc-toolbar .pdf-secondary { font-size: 0.85rem; padding: 6px 12px; }
+@media (min-width: 768px) {
+  .pc-editor .pc-toolbar .pc-submit + .pdf-secondary, .pc-editor .pc-toolbar .py-run + .hc-fullbtn { margin-left: auto; }
+}
+
+/* Run in the HTML editors: "Loading..." with moving dots, in the preview and beside the buttons, before the page is shown. */
+.hc-framewrap { position: relative; }
+.hc-cover { position: absolute; inset: 2px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 12px;
+  border-radius: 4px; background: #ffffff; color: #334155; font-weight: 700; text-align: center; }
+.hc-cover[hidden] { display: none; }
+.hc-cover.is-loading, .pc-status.is-loading { color: #1d5fa6; }
+:root[data-theme="dark"] .pc-status.is-loading { color: var(--btn-main-bg); }
+.is-loading .hc-dots::after, .pc-status.is-loading::after, .ce-status.is-loading::after { content: "..."; display: inline-block; width: 1.4em; text-align: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-loading .hc-dots::after, .pc-status.is-loading::after, .ce-status.is-loading::after { animation: hc-dots 0.9s steps(4, end) infinite; }
+}
+@keyframes hc-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
+.ce-previewcol .hc-cover { inset: 2px; }

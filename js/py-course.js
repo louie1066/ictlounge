@@ -544,7 +544,8 @@
     if (HTML_COURSE) {   // the HTML course's editor (js/html-course.js); it uses these helpers from this file
       return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, revealFinish: revealFinish,
         closeKeyboard: closeKeyboard, waitForSettle: waitForSettle, scrollFor: scrollFor, keyboardOpen: keyboardOpen,
-        download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE });
+        download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE,
+        refreshNext: function () { if (refreshNext) { refreshNext(); } } });
     }
     var self = this, n = ++editorCount, isTask = !!opts.task;
     var root = el("div", "ce py pc-editor" + (isTask ? " pc-editor--task" : ""));
@@ -1181,7 +1182,9 @@
       // Gold marks the next button to press: Continue once the step is passed (or Try it after a "Predict, then run"),
       // otherwise the step's own Check or Submit button (the CSS shows the gold only while that button can be pressed).
       var step = steps[current];
-      var target = passed[current] ? (step.querySelector("[data-pc-suggest]") || nextBtn) : step.querySelector("[data-pc-action]");
+      // An HTML editor's Run comes first while its code has not been run since the last change ([data-runfirst], js/html-course.js).
+      var target = step.querySelector("[data-runfirst]") ||
+        (passed[current] ? (step.querySelector("[data-pc-suggest]") || nextBtn) : step.querySelector("[data-pc-action]"));
       lesson.querySelectorAll(".is-next-action").forEach(function (b) { b.classList.remove("is-next-action"); });
       if (target) { target.classList.add("is-next-action"); }
     }
