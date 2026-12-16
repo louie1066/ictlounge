@@ -232,6 +232,115 @@ def notes_1():
     ]))
 
 
+def section_2():
+    # 1. Six heading sizes: h1 biggest, h6 smallest
+    rows = [("h1", 46), ("h2", 38), ("h3", 31), ("h4", 26), ("h5", 22), ("h6", 18)]
+    parts = [text(320, 44, "Six sizes of heading", size=28, bold=True)]
+    y = 92
+    for tag, size in rows:
+        parts += [box(24, y - 4, 108, 50, BLUE, rx=8),
+                  text(78, y + 30, f"<{tag}>", size=22, mono=True, fill=BLUE[1], bold=True),
+                  arrow(f"M136 {y + 21}H170"),
+                  text(182, y + 21 + size * 0.35, f"Heading {tag[1]}", size=size, anchor="start", bold=True)]
+        y += 58
+    parts += [text(600, 120, "biggest", size=20, anchor="end", fill=GREEN[1], bold=True),
+              text(600, 146, "most important", size=18, anchor="end", fill=GREEN[1]),
+              text(600, 410, "smallest", size=20, anchor="end", fill=RED[1], bold=True),
+              arrow("M560 160V380", color=PURPLE[1]),
+              text(320, 462, "There is no <h7>. Headings stop at <h6>.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-heading-sizes.svg", svg("The six heading tags from h1, the biggest and most important, down to h6, the smallest", parts))
+
+    # 2. Headings show the plan of the page, like a contents page
+    def row(x, y, w, tag, label, col):
+        return [box(x, y, w, 52, col, rx=10),
+                text(x + 16, y + 34, f"<{tag}>", size=20, anchor="start", mono=True, fill=col[1], bold=True),
+                text(x + 96, y + 34, label, size=22, anchor="start")]
+    write("html-heading-outline.svg", svg("Headings make a plan of the page: one h1 for the page, h2 for each main part, h3 for smaller parts inside an h2", [
+        text(320, 44, "Headings make a plan of the page", size=26, bold=True),
+        *row(30, 76, 580, "h1", "Looking After Pets", PURPLE),
+        f'<path d="M58 128V358M58 160H74M58 290H74" fill="none" stroke="{LINE}" stroke-width="3"/>',
+        *row(74, 134, 536, "h2", "Dogs", BLUE),
+        f'<path d="M102 186V228M102 228H118" fill="none" stroke="{LINE}" stroke-width="3"/>',
+        *row(118, 200, 492, "h3", "Walking a dog", GREEN),
+        *row(74, 264, 536, "h2", "Cats", BLUE),
+        f'<path d="M102 316V358M102 358H118" fill="none" stroke="{LINE}" stroke-width="3"/>',
+        *row(118, 330, 492, "h3", "Feeding a cat", GREEN),
+        box(40, 404, 560, 60, AMBER, rx=10),
+        text(320, 442, "Like the contents page of a book", size=22),
+    ]))
+
+    # 3. Paragraphs are blocks with a gap between them
+    b, top = browser(330, 96, 296, 340, tab="Sports Day")
+    write("html-paragraphs.svg", svg("Each p element is shown as its own block of text, with a gap above and below it", [
+        text(320, 44, "Each paragraph is its own block", size=26, bold=True),
+        *code_panel(10, 150, 290, 130, [
+            [("<h1>", C_TAG), ("Sports Day", C_TEXT), ("</h1>", C_TAG)],
+            [("<p>", C_TAG), ("It is on May 9.", C_TEXT), ("</p>", C_TAG)],
+            [("<p>", C_TAG), ("Bring water.", C_TEXT), ("</p>", C_TAG)],
+            [("<p>", C_TAG), ("Wear trainers.", C_TEXT), ("</p>", C_TAG)],
+        ], size=18),
+        arrow("M304 214H324"),
+        *b,
+        text(350, top + 44, "Sports Day", size=28, anchor="start", bold=True),
+        box(346, top + 66, 200, 36, BLUE, rx=6, sw=2), text(358, top + 91, "It is on May 9.", size=19, anchor="start"),
+        box(346, top + 130, 200, 36, BLUE, rx=6, sw=2), text(358, top + 155, "Bring water.", size=19, anchor="start"),
+        box(346, top + 194, 200, 36, BLUE, rx=6, sw=2), text(358, top + 219, "Wear trainers.", size=19, anchor="start"),
+        f'<path d="M560 {top + 104}V{top + 128}M560 {top + 168}V{top + 192}" stroke="{AMBER[1]}" stroke-width="4"/>',
+        text(570, top + 122, "gap", size=17, anchor="start", fill=AMBER[1], bold=True),
+        text(570, top + 186, "gap", size=17, anchor="start", fill=AMBER[1], bold=True),
+        text(320, 466, "The browser adds the gaps for you.", size=22, bold=True),
+    ]))
+
+    # 4. White space: many spaces and new lines become one space
+    dot = "#64748b"
+    b, top = browser(40, 264, 560, 150, tab="Hello", url="hello.html")
+    write("html-white-space.svg", svg("Extra spaces and new lines in the code are shown as one space on the page", [
+        text(320, 44, "Extra spaces are squashed", size=28, bold=True),
+        *code_panel(40, 70, 560, 150, [
+            [("<p>", C_TAG), ("Hello", C_TEXT), ("······", dot), ("world", C_TEXT), ("↵", dot)],
+            [("↵", dot)],
+            [("···", dot), ("from", C_TEXT), ("····", dot), ("Sam", C_TEXT), ("</p>", C_TAG)],
+        ], size=22),
+        text(320, 246, "· is a space   ↵ is a new line (Enter)", size=19, fill=GREY[1], italic=True),
+        *b,
+        text(64, top + 44, "Hello world from Sam", size=26, anchor="start"),
+        box(60, 426, 520, 48, AMBER, rx=10),
+        text(320, 458, "Any white space shows as one space.", size=22, bold=True),
+    ]))
+
+    # 5. br compared with p
+    write("html-line-break.svg", svg("br starts a new line with no gap; a new p element starts a new block with a gap", [
+        text(320, 44, "<br> or a new <p>?", size=28, bold=True),
+        box(14, 74, 300, 392, GREEN, rx=12),
+        text(164, 108, "<br>: a new line", size=22, bold=True, fill=GREEN[1]),
+        *code_panel(28, 124, 272, 116, [
+            [("<p>", C_TAG), ("Sam Lee", C_TEXT), ("<br>", "#fcd34d")],
+            [("12 Oak Road", C_TEXT), ("<br>", "#fcd34d")],
+            [("Leeds", C_TEXT), ("</p>", C_TAG)],
+        ], size=19),
+        box(28, 256, 272, 124, WHITE, rx=8),
+        text(44, 290, "Sam Lee", size=21, anchor="start"),
+        text(44, 320, "12 Oak Road", size=21, anchor="start"),
+        text(44, 350, "Leeds", size=21, anchor="start"),
+        text(164, 420, "Lines stay together:", size=19),
+        text(164, 446, "no gap", size=19, bold=True),
+        box(326, 74, 300, 392, BLUE, rx=12),
+        text(476, 108, "<p>: a new block", size=22, bold=True, fill=BLUE[1]),
+        *code_panel(340, 124, 272, 116, [
+            [("<p>", C_TAG), ("I like maths.", C_TEXT), ("</p>", C_TAG)],
+            [("<p>", C_TAG), ("Art is fun", C_TEXT)],
+            [("too.", C_TEXT), ("</p>", C_TAG)],
+        ], size=19),
+        box(340, 256, 272, 124, WHITE, rx=8),
+        text(356, 294, "I like maths.", size=21, anchor="start"),
+        f'<path d="M596 304V330" stroke="{AMBER[1]}" stroke-width="4"/>',
+        text(588, 322, "gap", size=16, anchor="end", fill=AMBER[1], bold=True),
+        text(356, 360, "Art is fun too.", size=21, anchor="start"),
+        text(476, 420, "A new idea:", size=19),
+        text(476, 446, "a gap before it", size=19, bold=True),
+    ]))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -240,3 +349,4 @@ def write(name, content):
 if __name__ == "__main__":
     section_1()
     notes_1()
+    section_2()

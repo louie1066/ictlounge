@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>br starts a new line with no gap; a new p element starts a new block with a gap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">&lt;br&gt; or a new &lt;p&gt;?</text>
+  <rect x="14" y="74" width="300" height="392" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="108" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">&lt;br&gt;: a new line</text>
+  <rect x="28" y="124" width="272" height="116" rx="8" fill="#0b1220"/>
+  <text x="42" y="157.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Sam Lee</tspan><tspan fill="#fcd34d">&lt;br&gt;</tspan></text>
+  <text x="42" y="184.55" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">12 Oak Road</tspan><tspan fill="#fcd34d">&lt;br&gt;</tspan></text>
+  <text x="42" y="212.1" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">Leeds</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <rect x="28" y="256" width="272" height="124" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="290" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sam Lee</text>
+  <text x="44" y="320" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">12 Oak Road</text>
+  <text x="44" y="350" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Leeds</text>
+  <text x="164" y="420" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Lines stay together:</text>
+  <text x="164" y="446" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no gap</text>
+  <rect x="326" y="74" width="300" height="392" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="476" y="108" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">&lt;p&gt;: a new block</text>
+  <rect x="340" y="124" width="272" height="116" rx="8" fill="#0b1220"/>
+  <text x="354" y="157.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">I like maths.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="354" y="184.55" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Art is fun</tspan></text>
+  <text x="354" y="212.1" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">too.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <rect x="340" y="256" width="272" height="124" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="356" y="294" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">I like maths.</text>
+  <path d="M596 304V330" stroke="#b45309" stroke-width="4"/>
+  <text x="588" y="322" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">gap</text>
+  <text x="356" y="360" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Art is fun too.</text>
+  <text x="476" y="420" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">A new idea:</text>
+  <text x="476" y="446" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a gap before it</text>
+</svg>

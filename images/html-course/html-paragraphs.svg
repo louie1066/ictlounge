@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Each p element is shown as its own block of text, with a gap above and below it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each paragraph is its own block</text>
+  <rect x="10" y="150" width="290" height="130" rx="8" fill="#0b1220"/>
+  <text x="24" y="182.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">Sports Day</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="24" y="208.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">It is on May 9.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="24" y="234.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Bring water.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="24" y="260.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Wear trainers.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <path d="M304 214H324" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="330" y="96" width="296" height="340" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M344 138V112a6 6 0 0 1 6-6h216a6 6 0 0 1 6 6V138" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="356" y="130" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sports Day</text>
+  <rect x="342" y="146" width="272" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="358" y="166" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">my-page.html</text>
+  <rect x="338" y="182" width="280" height="246" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="350" y="226" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Sports Day</text>
+  <rect x="346" y="248" width="200" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="358" y="273" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">It is on May 9.</text>
+  <rect x="346" y="312" width="200" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="358" y="337" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Bring water.</text>
+  <rect x="346" y="376" width="200" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="358" y="401" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Wear trainers.</text>
+  <path d="M560 286V310M560 350V374" stroke="#b45309" stroke-width="4"/>
+  <text x="570" y="304" font-size="17" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">gap</text>
+  <text x="570" y="368" font-size="17" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">gap</text>
+  <text x="320" y="466" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The browser adds the gaps for you.</text>
+</svg>

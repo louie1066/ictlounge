@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The six heading tags from h1, the biggest and most important, down to h6, the smallest</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Six sizes of heading</text>
+  <rect x="24" y="88" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="122" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h1&gt;</text>
+  <path d="M136 113H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="129.1" font-size="46" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 1</text>
+  <rect x="24" y="146" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="180" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h2&gt;</text>
+  <path d="M136 171H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="184.3" font-size="38" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 2</text>
+  <rect x="24" y="204" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="238" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h3&gt;</text>
+  <path d="M136 229H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="239.85" font-size="31" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 3</text>
+  <rect x="24" y="262" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="296" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h4&gt;</text>
+  <path d="M136 287H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="296.1" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 4</text>
+  <rect x="24" y="320" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="354" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h5&gt;</text>
+  <path d="M136 345H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="352.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 5</text>
+  <rect x="24" y="378" width="108" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="78" y="412" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h6&gt;</text>
+  <path d="M136 403H170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="182" y="409.3" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading 6</text>
+  <text x="600" y="120" font-size="20" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">biggest</text>
+  <text x="600" y="146" font-size="18" text-anchor="end" fill="#15803d" xml:space="preserve">most important</text>
+  <text x="600" y="410" font-size="20" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">smallest</text>
+  <path d="M560 160V380" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">There is no &lt;h7&gt;. Headings stop at &lt;h6&gt;.</text>
+</svg>
