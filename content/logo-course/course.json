@@ -1,0 +1,57 @@
+{
+ "title": "Draw with Logo",
+ "page_title": "Learn Logo: Free Turtle Drawing Course for Kids and Beginners",
+ "intro": "Learn to code by drawing. In Logo you type simple commands, and a turtle walks across the screen and draws lines as it goes. Each lesson teaches one new idea in short steps, with quick quizzes and small drawing tasks. Start with straight lines, and finish with stars, spirals and patterns of your own.",
+ "description": "A free Logo turtle course for beginners of all ages, from young children to adults. Learn FD, BK, RT, LT, pen colours, REPEAT and procedures, then draw stars, spirals and patterns. Includes a drawing editor, quizzes and tasks.",
+ "level": "Beginner",
+ "teaches": "Logo turtle graphics: moving and turning the turtle, the pen, colours, REPEAT, procedures, coordinates, variables and patterns",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open an example and watch the turtle draw it.",
+  "<strong>Check:</strong> answer quick quiz questions, guess what a drawing will look like before you run it, and fill in the gaps in code.",
+  "<strong>Draw:</strong> write your own code in the editor and press <strong>▶ Run</strong> to watch the turtle draw. In early tasks, dotted lines show the drawing to make. <strong>Submit</strong> checks your drawing, and the yellow <strong>Fix this</strong> box explains any mistake and its line.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your code as a text file, <strong>Upload</strong> opens it again, and <strong>Save picture</strong> keeps your drawing as an image."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet the Turtle",
+   "file": "section-1.json",
+   "summary": "Meet the turtle and the drawing area. Move the turtle forward and back with FD and BK, start again with CS, go home with HOME, and run commands one after another."
+  },
+  {
+   "number": 2,
+   "title": "Turning",
+   "summary": "Turn the turtle with RT and LT. Learn about degrees and full, half and quarter turns, then draw squares, rectangles, triangles and a house."
+  },
+  {
+   "number": 3,
+   "title": "The Pen",
+   "summary": "Lift the pen to move without drawing, choose pen colours and sizes, hide the turtle, and fill shapes with colour."
+  },
+  {
+   "number": 4,
+   "title": "REPEAT",
+   "summary": "Save typing with REPEAT. Draw any shape with the same sides, make circles, and put one REPEAT inside another to make patterns."
+  },
+  {
+   "number": 5,
+   "title": "Procedures",
+   "summary": "Teach the turtle new words with TO and END. Use your own commands again and again, and give them inputs to change their size."
+  },
+  {
+   "number": 6,
+   "title": "Moving Around the Screen",
+   "summary": "Use x and y to jump to any place on the screen, point the turtle any way you like, write words, and colour the background."
+  },
+  {
+   "number": 7,
+   "title": "Numbers, Variables and Random",
+   "summary": "Do maths in your commands, keep numbers in variables, count with REPCOUNT, and let RANDOM choose colours and places for you."
+  },
+  {
+   "number": 8,
+   "title": "Fancy Shapes Studio",
+   "summary": "Use everything you have learned to draw stars, flowers, spirals, spirograph patterns, snowflakes and a fractal tree, then make your own art."
+  }
+ ]
+}
