@@ -1,0 +1,771 @@
+{
+ "title": "Section 3 Notes: Font Colour, Size and Style",
+ "summary": "Detailed notes for Section 3 of the HTML Course: attributes and the style attribute, text colour and colour names, font-size, using two properties, font-family with back-up fonts, bold and italic, and how to update the old font tag, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "style-attribute",
+   "lesson": "text-colour",
+   "title": "Attributes and the style attribute",
+   "intro": "<p>So far every opening tag has been just a name, such as <code>&lt;p&gt;</code>. An opening tag can also hold extra information. This is called an <strong>attribute</strong>. The <strong>style</strong> attribute is the one you use to change how text looks.</p>",
+   "terms": [
+    {
+     "term": "Attribute",
+     "say": "Extra information inside an opening tag: a name, an equals sign and a value in quote marks."
+    },
+    {
+     "term": "style attribute",
+     "say": "Changes how an element looks, such as its colour, size or font."
+    },
+    {
+     "term": "Property",
+     "say": "The thing you want to change, such as the colour. A colon goes after it."
+    },
+    {
+     "term": "Value",
+     "say": "What you change the property to."
+    }
+   ],
+   "steps": [
+    "Find the opening tag of the element you want to change, such as <code>&lt;p&gt;</code>.",
+    "Click just before the <code>&gt;</code> at the end of the opening tag, and type a space.",
+    "Type <code>style=\"\"</code>. Everything about the style goes between the two quote marks.",
+    "Inside the quote marks, type the property, a colon, then the value: <code>color: red</code>.",
+    "Leave the closing tag as it is. <code>&lt;/p&gt;</code> never has an attribute."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-attribute-parts.svg",
+     "alt": "The opening tag <h1 style=\"color: red\"> with its parts labelled: the tag name h1, the attribute name style, the equals sign and the value \"color: red\" in quote marks. The closing tag </h1> has no attribute."
+    },
+    {
+     "src": "html-course/html-style-parts.svg",
+     "alt": "Inside style=\"color: red\": color is the property, then a colon, then red is the value. A note says to spell it color, the American way: colour does not work in code. A browser shows the heading Mars in red."
+    }
+   ],
+   "example": {
+    "title": "one red line",
+    "intro": "<p>Only one paragraph on this page has a style. Click <strong>Try it</strong> and give the other paragraph a colour too.</p>",
+    "code": [
+     "<h1>School Trip</h1>",
+     "<p style=\"color: red\">Bring a packed lunch.</p>",
+     "<p>We leave at 9 o'clock.</p>"
+    ],
+    "explain": [
+     "The style is inside the opening tag of the first paragraph, so only that paragraph is red.",
+     "The heading and the second paragraph have no style, so they keep their normal colour.",
+     "The closing tag <code>&lt;/p&gt;</code> has no style in it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<pstyle=\"color: red\">",
+     "why": "There is no space between the tag name and the attribute, so the browser reads <strong>pstyle</strong> as the tag name.",
+     "right": "<p style=\"color: red\">"
+    },
+    {
+     "wrong": "<p style=color: red>",
+     "why": "The value needs quote marks round it.",
+     "right": "<p style=\"color: red\">"
+    },
+    {
+     "wrong": "</p style=\"color: red\">",
+     "why": "The style is in the closing tag. An attribute always goes in the opening tag.",
+     "right": "<p style=\"color: red\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Colour one paragraph",
+     "task": "<p>Make the paragraph green.</p>",
+     "starter": [
+      "<p>Pizza is my favourite food.</p>"
+     ],
+     "solution": [
+      "<p style=\"color: green\">Pizza is my favourite food.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The style goes inside the opening tag, after a space.</li><li>The property is <code>color</code> and the value is <code>green</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the styles",
+     "task": "<p>Each line has one mistake in its style. Find the three mistakes and fix them.</p>",
+     "starter": [
+      "<h1style=\"color: blue\">My Garden</h1>",
+      "<p style=color: green>Tomatoes grow fast.</p>",
+      "<p>Carrots take longer.</p style=\"color: orange\">"
+     ],
+     "solution": [
+      "<h1 style=\"color: blue\">My Garden</h1>",
+      "<p style=\"color: green\">Tomatoes grow fast.</p>",
+      "<p style=\"color: orange\">Carrots take longer.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A space goes between the tag name and the attribute.</li><li>The value needs quote marks round it.</li><li>The style goes in the opening tag, not the closing tag.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three colours",
+     "task": "<p>Give the heading and both paragraphs a different colour each.</p>",
+     "starter": [
+      "<h1>My Week</h1>",
+      "<p>Monday was sunny.</p>",
+      "<p>Tuesday was rainy.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: purple\">My Week</h1>",
+      "<p style=\"color: orange\">Monday was sunny.</p>",
+      "<p style=\"color: gray\">Tuesday was rainy.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your colours can be different. That is fine.</li><li>Each element has its own style attribute, so each one can have its own colour.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-colour",
+   "lesson": "text-colour",
+   "title": "Text colour",
+   "intro": "<p>The <code>color</code> property changes the colour of the text in an element. The easiest way to choose a colour is by its name, such as <code>red</code> or <code>purple</code>. Browsers know more than 140 colour names.</p>",
+   "terms": [
+    {
+     "term": "color",
+     "say": "Sets the colour of the text. Spell it the American way, with no u."
+    },
+    {
+     "term": "Colour name",
+     "say": "A word the browser knows as a colour, such as red, navy or gold. A name with two words is written as one word, like darkgreen."
+    }
+   ],
+   "steps": [
+    "Choose the element you want to colour.",
+    "Add <code>style=\"\"</code> to its opening tag.",
+    "Inside the quote marks, type <code>color</code>, a colon and a space.",
+    "Type the colour name, such as <code>navy</code>. A colour with two words is written as one word: <code>darkgreen</code>.",
+    "Run the code and look at the preview. If the text stays black, check the spelling of the property and the colour."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-colour-names.svg",
+     "alt": "Twelve colour names that browsers know, each next to a square of that colour: red, orange, gold, green, teal, blue, navy, purple, pink, brown, gray and black. A note says a two-word colour is written as one word, such as darkgreen and lightblue.",
+     "caption": "A few of the colour names that every browser knows."
+    }
+   ],
+   "example": {
+    "title": "a fruit list",
+    "intro": "<p>Each line has its own colour. Click <strong>Try it</strong> and add a line for another fruit.</p>",
+    "code": [
+     "<h1 style=\"color: navy\">Fruit</h1>",
+     "<p style=\"color: red\">Strawberry</p>",
+     "<p style=\"color: orange\">Orange</p>",
+     "<p style=\"color: darkgreen\">Lime</p>"
+    ],
+    "explain": [
+     "<code>navy</code> is a dark blue.",
+     "Each element has its own style, so each line can have a different colour.",
+     "Dark green is two words, so it is written as one: <code>darkgreen</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "style=\"colour: red\"",
+     "why": "Code uses the American spelling <code>color</code>, with no u. The browser ignores <code>colour</code>.",
+     "right": "style=\"color: red\""
+    },
+    {
+     "wrong": "style=\"color: dark green\"",
+     "why": "Colour names have no spaces in them.",
+     "right": "style=\"color: darkgreen\""
+    },
+    {
+     "wrong": "style=\"color: rad\"",
+     "why": "The browser does not know a colour called <code>rad</code>, so the text stays black. Check the spelling.",
+     "right": "style=\"color: red\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A blue title",
+     "task": "<p>Make the heading blue. Leave the paragraph as it is.</p>",
+     "starter": [
+      "<h1>Space</h1>",
+      "<p>The Sun is a star.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: blue\">Space</h1>",
+      "<p>The Sun is a star.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the heading has a style, so only the heading is blue.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the colours",
+     "task": "<p>Neither line shows its colour. Find the two mistakes and fix them.</p>",
+     "starter": [
+      "<h1 style=\"colour: purple\">Pets</h1>",
+      "<p style=\"color: light blue\">Cats sleep a lot.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: purple\">Pets</h1>",
+      "<p style=\"color: lightblue\">Cats sleep a lot.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>colour</code> must be spelled <code>color</code>.</li><li>Light blue is written as one word: <code>lightblue</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Traffic lights",
+     "task": "<p>Make a page with the heading <strong>Traffic Lights</strong> and three paragraphs: <strong>Stop</strong> in red, <strong>Get ready</strong> in orange and <strong>Go</strong> in green.</p>",
+     "starter": [
+      ""
+     ],
+     "solution": [
+      "<h1>Traffic Lights</h1>",
+      "<p style=\"color: red\">Stop</p>",
+      "<p style=\"color: orange\">Get ready</p>",
+      "<p style=\"color: green\">Go</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each paragraph needs its own style attribute.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-size",
+   "lesson": "text-size",
+   "title": "Text size",
+   "intro": "<p>The <code>font-size</code> property makes text bigger or smaller. The size is a number followed by <strong>px</strong>. Normal text is 16px, so a number bigger than 16 makes bigger text and a smaller number makes smaller text.</p>",
+   "terms": [
+    {
+     "term": "font-size",
+     "say": "Sets how big the text is, usually in <strong>px</strong> (pixels), the tiny dots that make up a screen."
+    }
+   ],
+   "steps": [
+    "Add <code>style=\"\"</code> to the opening tag.",
+    "Type <code>font-size</code>, a colon and a space. Notice the dash between <strong>font</strong> and <strong>size</strong>.",
+    "Type the number, then <code>px</code> straight after it with no space: <code>24px</code>.",
+    "Run the code. Compare the size with the normal text on the page."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-font-sizes.svg",
+     "alt": "The same kind of text at four sizes: 12px is small print, 16px is normal text, 24px is bigger and 40px is huge. A note says px means pixels, the tiny dots on a screen."
+    }
+   ],
+   "example": {
+    "title": "a sale poster",
+    "intro": "<p>Three sizes of text on one page. Click <strong>Try it</strong> and make SALE even bigger.</p>",
+    "code": [
+     "<p style=\"font-size: 40px\">SALE</p>",
+     "<p>Everything must go!</p>",
+     "<p style=\"font-size: 12px\">Ends Friday.</p>"
+    ],
+    "explain": [
+     "40px is much bigger than normal text.",
+     "The middle paragraph has no style, so it is the normal 16px.",
+     "12px is smaller than normal. It works for small print."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "style=\"font-size: 30\"",
+     "why": "There is no unit. Without <code>px</code> the browser ignores the size.",
+     "right": "style=\"font-size: 30px\""
+    },
+    {
+     "wrong": "style=\"font-size: 30 px\"",
+     "why": "There is a space between the number and <code>px</code>. Write them together.",
+     "right": "style=\"font-size: 30px\""
+    },
+    {
+     "wrong": "style=\"fontsize: 30px\"",
+     "why": "The property needs a dash: <code>font-size</code>.",
+     "right": "style=\"font-size: 30px\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big news",
+     "task": "<p>Make the paragraph 32px.</p>",
+     "starter": [
+      "<p>We won the cup!</p>"
+     ],
+     "solution": [
+      "<p style=\"font-size: 32px\">We won the cup!</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>32px is twice the size of normal text.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the sizes",
+     "task": "<p>Neither size works. Find the two mistakes and fix them.</p>",
+     "starter": [
+      "<p style=\"font-size: 50\">Goal!</p>",
+      "<p style=\"font size: 20px\">Final score 2-1</p>"
+     ],
+     "solution": [
+      "<p style=\"font-size: 50px\">Goal!</p>",
+      "<p style=\"font-size: 20px\">Final score 2-1</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The number needs <code>px</code> after it.</li><li><code>font-size</code> has a dash, not a space.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Small, medium, large",
+     "task": "<p>Make three paragraphs that say <strong>Small</strong>, <strong>Medium</strong> and <strong>Large</strong>. Give each one a size that matches its word.</p>",
+     "starter": [
+      ""
+     ],
+     "solution": [
+      "<p style=\"font-size: 12px\">Small</p>",
+      "<p style=\"font-size: 20px\">Medium</p>",
+      "<p style=\"font-size: 36px\">Large</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your sizes can be different, as long as each one is bigger than the one before.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "two-properties",
+   "lesson": "text-size",
+   "title": "Two or more properties",
+   "intro": "<p>One style attribute can change more than one thing. It can make text red <strong>and</strong> big at the same time. Each property and its value is kept apart from the next one by a semicolon.</p>",
+   "terms": [
+    {
+     "term": "Semicolon ;",
+     "say": "Goes between two properties in one style."
+    }
+   ],
+   "steps": [
+    "Write the first property and its value: <code>color: red</code>.",
+    "Type a semicolon <code>;</code> straight after the value.",
+    "Type a space, then the second property and its value: <code>font-size: 30px</code>.",
+    "Keep everything inside the one pair of quote marks. One element has only one style attribute.",
+    "You can also put a semicolon after the last value. It does no harm."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-two-properties.svg",
+     "alt": "The code <p style=\"color: red; font-size: 30px\"> with the semicolon circled: it goes between the two properties. The browser shows Half price today! in big red text. A note says that with no semicolon, both properties are ignored."
+    },
+    {
+     "src": "html-course/html-style-punctuation.svg",
+     "alt": "The code style=\"color: red; font-size: 30px\" with its three kinds of mark labelled. The equals sign goes after the word style. A colon goes between a property and its value. A semicolon goes between two properties.",
+     "caption": "Each mark has its own job."
+    }
+   ],
+   "example": {
+    "title": "a big blue title",
+    "intro": "<p>Each element changes two things. Click <strong>Try it</strong> and change the sizes.</p>",
+    "code": [
+     "<h1 style=\"color: blue; font-size: 50px\">Ocean</h1>",
+     "<p style=\"color: teal; font-size: 20px\">Whales are mammals.</p>"
+    ],
+    "explain": [
+     "The heading is blue and 50px.",
+     "The paragraph is teal and 20px.",
+     "In each style, a semicolon keeps the colour and the size apart."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "color: red font-size: 30px",
+     "why": "There is no semicolon, so the browser cannot tell where the colour ends. It ignores both.",
+     "right": "color: red; font-size: 30px"
+    },
+    {
+     "wrong": "color= red",
+     "why": "Use a colon between a property and its value, not an equals sign.",
+     "right": "color: red"
+    },
+    {
+     "wrong": "color: red: font-size: 30px",
+     "why": "A colon has been used between the two properties. Two properties are kept apart by a semicolon.",
+     "right": "color: red; font-size: 30px"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Red and big",
+     "task": "<p>Make the paragraph red and 30px.</p>",
+     "starter": [
+      "<p>Danger: wet paint!</p>"
+     ],
+     "solution": [
+      "<p style=\"color: red; font-size: 30px\">Danger: wet paint!</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A semicolon goes between the two properties.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the marks",
+     "task": "<p>The marks in these styles are wrong. Fix them so both lines show their colour and size.</p>",
+     "starter": [
+      "<h1 style=\"color: green font-size: 40px\">Frogs</h1>",
+      "<p style=\"color= brown; font-size= 20px\">They jump.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: green; font-size: 40px\">Frogs</h1>",
+      "<p style=\"color: brown; font-size: 20px\">They jump.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The heading needs a semicolon between the two properties.</li><li>The paragraph needs colons, not equals signs.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Style a whole page",
+     "task": "<p>Make the heading purple and 44px. Make both paragraphs gray and 18px.</p>",
+     "starter": [
+      "<h1>Music Club</h1>",
+      "<p>We meet on Tuesdays.</p>",
+      "<p>Bring your own instrument.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: purple; font-size: 44px\">Music Club</h1>",
+      "<p style=\"color: gray; font-size: 18px\">We meet on Tuesdays.</p>",
+      "<p style=\"color: gray; font-size: 18px\">Bring your own instrument.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each element needs its own style, even when two of them look the same.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "fonts",
+   "lesson": "fonts",
+   "title": "Fonts and back-up fonts",
+   "intro": "<p>The <code>font-family</code> property changes the font, which is the shape of the letters. Not every device has every font, so you give the browser a list. It uses the first font in the list that the device has.</p>",
+   "terms": [
+    {
+     "term": "font-family",
+     "say": "Sets the font, which is the style of the letters, such as Arial or Georgia."
+    },
+    {
+     "term": "Back-up font",
+     "say": "A font the browser tries if the device does not have the one before it. Put commas between the fonts."
+    },
+    {
+     "term": "serif, sans-serif, monospace",
+     "say": "The three kinds of font. End every font list with one of them, because every device has a font of each kind."
+    }
+   ],
+   "steps": [
+    "Type <code>font-family</code>, a colon and a space.",
+    "Type the font you want most, such as <code>Verdana</code>.",
+    "Type a comma, then a back-up font: <code>Verdana, Arial</code>.",
+    "End the list with one of the three kinds of font: <code>Verdana, Arial, sans-serif</code>.",
+    "If a font name has a space in it, put single quote marks round it: <code>'Courier New'</code>."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-font-families.svg",
+     "alt": "Hello 123 written in three kinds of font. Sans-serif has plain letters and is easy on screens. Serif has small feet on the letters, like a book. Monospace gives every letter the same width."
+    },
+    {
+     "src": "html-course/html-font-fallback.svg",
+     "alt": "The list font-family: Verdana, Arial, sans-serif. The browser checks if the device has Verdana; if not, it tries Arial; if not, it uses a sans-serif font, which every device has. A note says to put commas between the fonts, and single quotes around a font name with spaces, like 'Times New Roman'."
+    },
+    {
+     "src": "html-course/html-font-quotes.svg",
+     "alt": "Wrong: style=\"font-family: \"Courier New\"\". The double quote mark before Courier ends the style too early. Right: style=\"font-family: 'Courier New'\", with single quote marks round the font name and double quote marks round the whole style.",
+     "caption": "Single quote marks inside, double quote marks outside."
+    }
+   ],
+   "example": {
+    "title": "three kinds of font",
+    "intro": "<p>Each line uses a different kind of font. Click <strong>Try it</strong> and swap the fonts round.</p>",
+    "code": [
+     "<h1 style=\"font-family: Georgia, serif\">Poems</h1>",
+     "<p style=\"font-family: Verdana, sans-serif\">Plain letters</p>",
+     "<p style=\"font-family: 'Courier New', monospace\">Typed</p>"
+    ],
+    "explain": [
+     "Georgia is a serif font. If the device does not have it, the browser uses another serif font.",
+     "Verdana is a sans-serif font, with plain letters.",
+     "Courier New has a space in its name, so it has single quote marks round it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "font-family: \"Courier New\"",
+     "why": "Inside a style, double quote marks end the style. Use single quote marks round the font name.",
+     "right": "font-family: 'Courier New'"
+    },
+    {
+     "wrong": "font-family: Verdana Arial",
+     "why": "Put a comma between the fonts in a list.",
+     "right": "font-family: Verdana, Arial"
+    },
+    {
+     "wrong": "font-family: sans serif",
+     "why": "The kind of font needs a dash: <code>sans-serif</code>.",
+     "right": "font-family: sans-serif"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the font",
+     "task": "<p>Make the paragraph use Georgia, with serif as the back-up.</p>",
+     "starter": [
+      "<p>Once upon a time...</p>"
+     ],
+     "solution": [
+      "<p style=\"font-family: Georgia, serif\">Once upon a time...</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A comma goes between the two fonts.</li><li>The list ends with the kind of font.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the fonts",
+     "task": "<p>Both fonts are wrong. Find the mistakes and fix them.</p>",
+     "starter": [
+      "<h1 style=\"font-family: \"Courier New\"\">Code Club</h1>",
+      "<p style=\"font-family: Verdana Arial sans-serif\">Every Friday.</p>"
+     ],
+     "solution": [
+      "<h1 style=\"font-family: 'Courier New'\">Code Club</h1>",
+      "<p style=\"font-family: Verdana, Arial, sans-serif\">Every Friday.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Courier New needs single quote marks, because the style already uses double ones.</li><li>The fonts in a list need commas between them.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Font sampler",
+     "task": "<p>Make three paragraphs that say <strong>serif</strong>, <strong>sans-serif</strong> and <strong>monospace</strong>. Give each one a font of that kind, with a back-up.</p>",
+     "starter": [
+      ""
+     ],
+     "solution": [
+      "<p style=\"font-family: Georgia, serif\">serif</p>",
+      "<p style=\"font-family: Arial, sans-serif\">sans-serif</p>",
+      "<p style=\"font-family: 'Courier New', monospace\">monospace</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your fonts can be different, as long as each list ends with the right kind.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "bold-and-italic",
+   "lesson": "bold-and-italic",
+   "title": "Bold and italic",
+   "intro": "<p>To make a few words stand out, put a tag round them. <code>&lt;b&gt;</code> and <code>&lt;strong&gt;</code> make text bold. <code>&lt;i&gt;</code> and <code>&lt;em&gt;</code> make text italic, which means sloping. These tags go inside a paragraph, round just the words you want to change.</p>",
+   "terms": [
+    {
+     "term": "<b>",
+     "say": "Makes text bold."
+    },
+    {
+     "term": "<strong>",
+     "say": "Makes text bold, and also says the text is important."
+    },
+    {
+     "term": "<i>",
+     "say": "Makes text italic (sloping)."
+    },
+    {
+     "term": "<em>",
+     "say": "Makes text italic, and also says the word is stressed, as when you say it louder."
+    }
+   ],
+   "steps": [
+    "Find the words you want to change inside a paragraph.",
+    "Choose the tag. Important words get <code>&lt;strong&gt;</code>. A word you would say louder gets <code>&lt;em&gt;</code>. If you only want the look, use <code>&lt;b&gt;</code> or <code>&lt;i&gt;</code>.",
+    "Type the opening tag just before the words, and the closing tag just after them.",
+    "For bold and italic together, put one tag inside the other. Close the tag you opened last first: <code>&lt;b&gt;&lt;i&gt;Wow&lt;/i&gt;&lt;/b&gt;</code>."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-bold-strong.svg",
+     "alt": "<b>Mars</b> and <strong>Stop!</strong> both show bold text in the browser. b only looks bold; strong looks bold and means important. A note says a screen reader can say strong words more firmly, so use strong for warnings and key facts."
+    },
+    {
+     "src": "html-course/html-italic-em.svg",
+     "alt": "<i>Titanic</i> and <em>really</em> both show sloping text. i only looks sloping; em looks sloping and means stressed. A note says to use i for the names of ships and words from other languages, and em for a word you would say louder: I really did!"
+    },
+    {
+     "src": "html-course/html-bold-italic-nesting.svg",
+     "alt": "Right: <b><i>Wow</i></b>. The i tag was opened last, so it is closed first, and the pairs of tags sit one inside the other. Wrong: <b><i>Wow</b></i>. The pairs cross over.",
+     "caption": "Close the tag you opened last first."
+    }
+   ],
+   "example": {
+    "title": "pool rules",
+    "intro": "<p>Three tags with three different jobs. Click <strong>Try it</strong> and add a rule of your own.</p>",
+    "code": [
+     "<h1>Pool Rules</h1>",
+     "<p><strong>Do not run</strong> near the pool.</p>",
+     "<p>The water is <em>very</em> cold.</p>",
+     "<p>Read <i>Swim Safe</i> at the desk.</p>"
+    ],
+    "explain": [
+     "<strong>Do not run</strong> is an important rule, so it uses <code>&lt;strong&gt;</code>.",
+     "You would say <em>very</em> louder, so it uses <code>&lt;em&gt;</code>.",
+     "<i>Swim Safe</i> is the name of a book. Names of books use <code>&lt;i&gt;</code> for the look."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<b><i>Wow</b></i>",
+     "why": "The tags are closed in the wrong order. <code>&lt;i&gt;</code> was opened last, so close it first.",
+     "right": "<b><i>Wow</i></b>"
+    },
+    {
+     "wrong": "<strong>Stop<strong>",
+     "why": "The closing tag needs a slash.",
+     "right": "<strong>Stop</strong>"
+    },
+    {
+     "wrong": "<p><b>Hello</p></b>",
+     "why": "<code>&lt;b&gt;</code> was opened inside the paragraph, so it must close inside it too.",
+     "right": "<p><b>Hello</b></p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One important word",
+     "task": "<p>Make the word <strong>never</strong> important with <code>&lt;strong&gt;</code>.</p>",
+     "starter": [
+      "<p>I never forget my keys.</p>"
+     ],
+     "solution": [
+      "<p>I <strong>never</strong> forget my keys.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The tags go round the one word only.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the tags",
+     "task": "<p>Each line has one mistake. Find them and fix them.</p>",
+     "starter": [
+      "<p>I <em>love<em> pizza.</p>",
+      "<p><b><i>Hot!</b></i></p>"
+     ],
+     "solution": [
+      "<p>I <em>love</em> pizza.</p>",
+      "<p><b><i>Hot!</i></b></p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The closing tag needs a slash.</li><li><code>&lt;i&gt;</code> was opened last, so it is closed first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A film review",
+     "task": "<p>Write a short review of a film. Put the film's name in <code>&lt;i&gt;</code>, one important word in <code>&lt;strong&gt;</code> and one stressed word in <code>&lt;em&gt;</code>.</p>",
+     "starter": [
+      "<h1>My Review</h1>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>My Review</h1>",
+      "<p><i>Star Quest</i> is a <strong>great</strong> film.</p>",
+      "<p>I <em>loved</em> the ending.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your film and words will be different. That is fine.</li><li>Each tag goes round only the words it changes.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "font-tag",
+   "lesson": "the-font-tag",
+   "title": "The old font tag",
+   "intro": "<p>Before the style attribute, web pages used a <code>&lt;font&gt;</code> tag to change text. It is no longer part of HTML, but browsers still show it, so you may find it in old pages. When you find it, change it to a style.</p>",
+   "terms": [
+    {
+     "term": "<font>",
+     "say": "Old HTML for changing the colour, size and font of text. It is no longer part of HTML, so use the style attribute instead."
+    }
+   ],
+   "steps": [
+    "Find the <code>&lt;font&gt;</code> tag and read its attributes: <code>color</code>, <code>size</code> and <code>face</code>.",
+    "Make a style attribute on the element round the text, such as the <code>&lt;p&gt;</code>.",
+    "<code>color</code> stays <code>color</code>. <code>face</code> becomes <code>font-family</code>. <code>size</code> becomes <code>font-size</code> in px.",
+    "Delete the <code>&lt;font&gt;</code> and <code>&lt;/font&gt;</code> tags.",
+    "Run the code. The page should look the same as before."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-font-tag.svg",
+     "alt": "Old code: <p><font color=\"red\" face=\"Arial\">Hi</font></p>, marked do not use. New code: <p style=\"color: red; font-family: Arial\">Hi</p>. A table shows each old attribute and the new property: color becomes color, face becomes font-family, size becomes font-size."
+    },
+    {
+     "src": "html-course/html-font-sizes-old.svg",
+     "alt": "The old font sizes 1 to 7 and the px size each one makes: 1 is 10px, 2 is 13px, 3 is 16px, 4 is 18px, 5 is 24px, 6 is 32px and 7 is 48px. Size 3, 16px, is normal text.",
+     "caption": "Use this table to turn an old size into px."
+    }
+   ],
+   "example": {
+    "title": "updating old code",
+    "intro": "<p>An old page had this line: <code>&lt;p&gt;&lt;font color=\"green\" size=\"5\" face=\"Arial\"&gt;Welcome!&lt;/font&gt;&lt;/p&gt;</code>. Here it is in new code. Click <strong>Try it</strong> to see that it looks the same.</p>",
+    "code": [
+     "<p style=\"color: green;",
+     "  font-size: 24px;",
+     "  font-family: Arial\">Welcome!</p>"
+    ],
+    "explain": [
+     "<code>color</code> stays the same.",
+     "Size 5 is 24px, so it becomes <code>font-size: 24px</code>.",
+     "<code>face</code> becomes <code>font-family</code>.",
+     "A long style can go over more than one line. It is still one style attribute."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<font color=\"red\">",
+     "why": "This is old code. It still works, but use the style attribute instead.",
+     "right": "<p style=\"color: red\">"
+    },
+    {
+     "wrong": "style=\"face: Arial\"",
+     "why": "<code>face</code> only worked in the old font tag. In a style, use <code>font-family</code>.",
+     "right": "style=\"font-family: Arial\""
+    },
+    {
+     "wrong": "style=\"size: 5\"",
+     "why": "In a style, use <code>font-size</code> with a px size. Size 5 is 24px.",
+     "right": "style=\"font-size: 24px\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Swap one tag",
+     "task": "<p>Change this old code to use the style attribute.</p>",
+     "starter": [
+      "<p><font color=\"blue\">Hello!</font></p>"
+     ],
+     "solution": [
+      "<p style=\"color: blue\">Hello!</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>color</code> moves into the style on the <code>&lt;p&gt;</code>.</li><li>The font tags are deleted.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Update a heading",
+     "task": "<p>Change this old heading to new code. Use the table above to find the px size.</p>",
+     "starter": [
+      "<h1><font face=\"Georgia\" size=\"6\">News</font></h1>"
+     ],
+     "solution": [
+      "<h1 style=\"font-family: Georgia; font-size: 32px\">News</h1>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>face</code> becomes <code>font-family</code>.</li><li>Size 6 is 32px.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Update a whole page",
+     "task": "<p>This page uses the old font tag three times. Change it all to new code.</p>",
+     "starter": [
+      "<h1><font color=\"navy\">Book Club</font></h1>",
+      "<p><font size=\"2\">Meets on Mondays.</font></p>",
+      "<p><font face=\"Verdana\" color=\"gray\">All welcome.</font></p>"
+     ],
+     "solution": [
+      "<h1 style=\"color: navy\">Book Club</h1>",
+      "<p style=\"font-size: 13px\">Meets on Mondays.</p>",
+      "<p style=\"font-family: Verdana; color: gray\">All welcome.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Size 2 is 13px.</li><li>Two attributes become two properties, with a semicolon between them.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
