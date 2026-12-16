@@ -6993,7 +6993,7 @@ body.ppf-viewing { overflow: hidden; }
    oldest on the left, cards alternating above and below the line (one side on phones), era bands underneath.
    Entry pages: description on the left and picture on the right from 1024px; phones stack them. ---------- */
 .tl { --tl-w: 168px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.tl-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.tl-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 24px; }   /* space between the era buttons and the timeline cards */
 .tl-eras { display: flex; flex-wrap: wrap; gap: 8px; }
 .tl-era-chip {
   min-height: 36px; padding: 4px 12px; border-radius: 999px; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
