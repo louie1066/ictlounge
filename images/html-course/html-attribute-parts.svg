@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An attribute goes inside the opening tag: a name, an equals sign and a value in quote marks</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An attribute goes inside the opening tag</text>
+  <rect x="20" y="160" width="600" height="76" rx="10" fill="#0b1220"/>
+  <text x="44" y="208" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1 </tspan><tspan fill="#fcd34d">style</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"color: red"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Hi</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <path d="M78 152V96" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="78" y="86" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">tag name</text>
+  <path d="M154 152V128" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="184" y="118" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">attribute name</text>
+  <path d="M204 244V262" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="204" y="284" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">equals sign</text>
+  <path d="M314 244V302" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="334" y="324" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">value in quote marks</text>
+  <rect x="40" y="350" width="560" height="106" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="388" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">A space goes between the tag name and</text>
+  <text x="320" y="416" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the attribute. The closing tag never</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">has an attribute.</text>
+</svg>

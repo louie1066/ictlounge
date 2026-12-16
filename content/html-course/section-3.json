@@ -1,0 +1,1084 @@
+{
+ "lessons": [
+  {
+   "id": "text-colour",
+   "title": "Text Colour",
+   "summary": "Add your first attribute, the style attribute, and use the color property to change the colour of headings and paragraphs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Attributes",
+     "html": "<p>So far, your tags have only had a name, like <code>&lt;h1&gt;</code>. A tag can also carry extra information.</p><aside class=\"callout callout-blue\"><p><strong>An attribute</strong> is extra information inside an opening tag. It has a name, an equals sign and a value in quote marks, like <code>style=\"color: red\"</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>The style attribute</strong> changes how an element looks, such as its colour, size or font.</p></aside><p>The attribute goes after the tag name, with a space between them. The closing tag stays the same.</p>",
+     "image": {
+      "src": "html-course/html-attribute-parts.svg",
+      "alt": "The opening tag <h1 style=\"color: red\"> with its parts labelled: the tag name h1, the attribute name style, the equals sign and the value \"color: red\" in quote marks. The closing tag </h1> has no attribute.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"color: red\">Red Planet</h1>",
+      "<p>Mars looks red in the night sky.</p>"
+     ],
+     "after": "<ul><li>Try it. The heading is red, but the paragraph is not.</li><li>The style only changes the element it is in.</li></ul>",
+     "cheat": [
+      {
+       "code": "<h1 style=\"color: red\">",
+       "say": "An attribute goes inside the opening tag: name, =, then the value in quote marks."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In <p style=\"color: blue\">, which part is the attribute?",
+     "options": [
+      "style=\"color: blue\"",
+      "<p>",
+      "blue",
+      "</p>"
+     ],
+     "answer": 0,
+     "explain": "The attribute is the name style, the equals sign and the value in quote marks. p is the tag name."
+    },
+    {
+     "type": "learn",
+     "title": "Property and value",
+     "html": "<p>Inside the quote marks of a style, you say what to change and what to change it to.</p><aside class=\"callout callout-blue\"><p><strong>A property</strong> is the thing you want to change, such as <code>color</code>. <strong>A value</strong> is what you change it to, such as <code>red</code>. A colon goes between them.</p></aside><aside class=\"callout callout-blue\"><p><code>color</code> sets the colour of the text. Code uses the American spelling, <code>color</code>, with no u.</p></aside><p>Browsers know over 100 colour names, such as <code>red</code>, <code>green</code>, <code>navy</code>, <code>orange</code> and <code>purple</code>. In Section 4 you will learn colour codes, which give you millions more.</p>",
+     "image": {
+      "src": "html-course/html-style-parts.svg",
+      "alt": "Inside style=\"color: red\": color is the property, then a colon, then red is the value. A note says to spell it color, the American way: colour does not work in code. A browser shows the heading Mars in red.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"color: navy\">Sports Day</h1>",
+      "<p style=\"color: green\">Races start at 10 am.</p>",
+      "<p style=\"color: orange\">Bring a hat.</p>"
+     ],
+     "after": "<ul><li>Try it, then change navy to another colour name.</li><li>Each element can have its own colour.</li></ul>",
+     "cheat": [
+      {
+       "code": "<p style=\"color: green\">",
+       "say": "color sets the colour of the text. Spell it color, with no u."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"color: green\">Go</p>",
+      "<p>Stop</p>"
+     ],
+     "options": [
+      "Go in green, then Stop in black",
+      "Go and Stop both in green",
+      "Go and Stop both in black",
+      "Go in black, then Stop in green"
+     ],
+     "answer": 0,
+     "explain": "The style is only in the first <p>, so only Go is green. Stop has no style, so it stays black."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does style=\"colour: red\" not make the text red?",
+     "options": [
+      "Code must use the American spelling: color",
+      "Red is not a colour name",
+      "The colon should be an equals sign",
+      "Styles only work on headings"
+     ],
+     "answer": 0,
+     "explain": "The browser only knows the property color. It skips colour without any message, so the text stays black."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the heading purple.",
+     "code": [
+      "<h1 [[style]]=\"[[color]]: purple\">Art Club</h1>"
+     ],
+     "extra": [
+      "colour",
+      "font",
+      "class"
+     ],
+     "explain": "The attribute is style, and the property inside it is color, spelt with no u."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a missing letter, or an extra one?",
+     "html": "<p>The heading should be blue, but it is still black. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<h1 style=\"colour: blue\">Ocean Facts</h1>",
+      "<p>The ocean covers most of the Earth.</p>"
+     ],
+     "hint": "Check the spelling of the property. In code it is color, with no u.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "blue",
+       "label": "The heading is blue",
+       "fail": "The heading is not blue yet. Spell the property color, with no u."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: blue\">Ocean Facts</h1>",
+      "<p>The ocean covers most of the Earth.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my favourite colours",
+     "html": "<p>Make a page about colours you like. Your page needs:</p><ul><li>a main heading in a colour of your choice</li><li>at least <strong>three</strong> paragraphs, each in its own colour, that say what the colour reminds you of</li></ul>",
+     "starter": [
+      "<h1>My Favourite Colours</h1>",
+      "<p>Green reminds me of ...</p>"
+     ],
+     "hint": "Add style=\"color: ...\" inside each opening tag, like <p style=\"color: green\">. Then add two more paragraphs.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "changed": true,
+       "label": "The main heading has a colour",
+       "fail": "Add a style to the <h1>, like <h1 style=\"color: purple\">."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "color",
+       "changed": true,
+       "count": 3,
+       "label": "At least three paragraphs have a colour",
+       "fail": "Write at least three paragraphs, and give each one a style with a color."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: purple\">My Favourite Colours</h1>",
+      "<p style=\"color: green\">Green reminds me of the park.</p>",
+      "<p style=\"color: blue\">Blue reminds me of the sea.</p>",
+      "<p style=\"color: orange\">Orange reminds me of autumn.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text-size",
+   "title": "Text Size",
+   "summary": "Make text bigger or smaller with font-size, measure it in pixels, and change colour and size together with a semicolon.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Font size",
+     "html": "<p>Headings already have their own sizes. With a style, you can choose the size of any text.</p><aside class=\"callout callout-blue\"><p><code>font-size</code> sets how big the text is. Sizes are usually in <strong>px</strong> (pixels), the tiny dots that make up a screen.</p></aside><p>Normal text is <strong>16px</strong>. A bigger number makes bigger text. Always write px straight after the number, with no space.</p>",
+     "image": {
+      "src": "html-course/html-font-sizes.svg",
+      "alt": "The same kind of text at four sizes: 12px is small print, 16px is normal text, 24px is bigger and 40px is huge. A note says px means pixels, the tiny dots on a screen.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"font-size: 12px\">Small print</p>",
+      "<p>Normal text</p>",
+      "<p style=\"font-size: 40px\">Big news!</p>"
+     ],
+     "after": "<ul><li>Try it. The middle paragraph has no style, so it is 16px.</li><li>Change 40px to 60px and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "<p style=\"font-size: 24px\">",
+       "say": "font-size sets how big the text is. Normal text is 16px."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How big is normal text in a browser, if you do not change it?",
+     "options": [
+      "16px",
+      "1px",
+      "100px",
+      "6px"
+     ],
+     "answer": 0,
+     "explain": "Normal text is 16px. Use a bigger number for bigger text and a smaller number for smaller text."
+    },
+    {
+     "type": "learn",
+     "title": "Two properties at once",
+     "html": "<p>One style attribute can change more than one thing.</p><aside class=\"callout callout-blue\"><p>To use more than one property, put a semicolon <code>;</code> between them.</p></aside><p>If you forget the semicolon, the browser cannot tell where one property ends, so it skips both of them.</p>",
+     "image": {
+      "src": "html-course/html-two-properties.svg",
+      "alt": "The code <p style=\"color: red; font-size: 30px\"> with the semicolon circled: it goes between the two properties. The browser shows Half price today! in big red text. A note says that with no semicolon, both properties are ignored.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"color: red; font-size: 50px\">SALE</h1>",
+      "<p style=\"color: gray; font-size: 20px\">Everything must go.</p>"
+     ],
+     "after": "<ul><li>Try it, then delete the semicolon in the heading and run it again.</li><li>With no semicolon, the heading is black and normal size again.</li></ul>",
+     "cheat": [
+      {
+       "code": "style=\"color: red; font-size: 30px\"",
+       "say": "Put a semicolon between two properties."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "This code has no px after the number. Predict what the page shows, then run it to check.",
+     "code": [
+      "<p style=\"font-size: 40\">Hello</p>"
+     ],
+     "options": [
+      "Hello in normal size text",
+      "Hello at 40px, very big",
+      "Hello very small",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "40 on its own is not a size the browser understands, so it skips the style. Write 40px."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the paragraph navy and 24 pixels tall.",
+     "code": [
+      "<p style=\"color: navy[[;]] font-size: 24[[px]]\">Welcome!</p>"
+     ],
+     "extra": [
+      ":",
+      ",",
+      "size"
+     ],
+     "explain": "A semicolon goes between the two properties, and px goes straight after the number."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two properties, no style",
+     "html": "<p>The heading should be green and 32px, but it is black and normal size. Find the missing character on line 1.</p>",
+     "starter": [
+      "<h1 style=\"color: green font-size: 32px\">Garden Club</h1>",
+      "<p>We grow beans and tomatoes.</p>"
+     ],
+     "hint": "Two properties need a semicolon between them: color: green; font-size: 32px",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "green",
+       "label": "The heading is green",
+       "fail": "The heading is not green. Put a semicolon between the two properties."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "font-size",
+       "is": "32px",
+       "label": "The heading is 32px",
+       "fail": "The heading is not 32px. Put a semicolon after green."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: green; font-size: 32px\">Garden Club</h1>",
+      "<p>We grow beans and tomatoes.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a poster title",
+     "html": "<p>Make the top of a poster for a school event. Your page needs:</p><ul><li>a main heading that is <strong>at least 40px</strong> and in a colour</li><li>a paragraph that is <strong>bigger than normal</strong> (more than 16px), with the date of the event</li></ul>",
+     "starter": [
+      "<h1>Talent Show</h1>",
+      "<p>Friday at 6 pm</p>"
+     ],
+     "hint": "Give the h1 a style with two properties, like style=\"color: red; font-size: 48px\". Give the p a font-size such as 22px.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "font-size",
+       "min": 40,
+       "label": "The main heading is at least 40px",
+       "fail": "Make the <h1> at least 40px, like font-size: 48px."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "changed": true,
+       "label": "The main heading has a colour",
+       "fail": "Give the <h1> a colour too. Remember the semicolon between the two properties."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "font-size",
+       "min": 17,
+       "label": "The paragraph is bigger than normal",
+       "fail": "Give the <p> a font-size bigger than 16px, like font-size: 22px."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: red; font-size: 48px\">Talent Show</h1>",
+      "<p style=\"font-size: 22px\">Friday at 6 pm</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fonts",
+   "title": "Fonts",
+   "summary": "Choose the font of your text with font-family, learn the three main kinds of font, and add back-up fonts for computers that do not have yours.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Font family",
+     "html": "<p>A font is the style of the letters. The same words can look plain, old-fashioned or like a typewriter.</p><aside class=\"callout callout-blue\"><p><code>font-family</code> sets the font, which is the style of the letters, such as Arial or Georgia.</p></aside><p>Most fonts belong to one of three kinds:</p><ul><li><strong>sans-serif</strong> fonts, such as Arial, have plain letters. They are easy to read on screens.</li><li><strong>serif</strong> fonts, such as Georgia, have small feet on the ends of the letters, like the text in many books.</li><li><strong>monospace</strong> fonts, such as Courier New, give every letter the same width. Code is often shown in them.</li></ul>",
+     "image": {
+      "src": "html-course/html-font-families.svg",
+      "alt": "Hello 123 written in three kinds of font. Sans-serif has plain letters and is easy on screens. Serif has small feet on the letters, like a book. Monospace gives every letter the same width.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"font-family: Arial\">Arial</h1>",
+      "<h1 style=\"font-family: Georgia\">Georgia</h1>",
+      "<h1 style=\"font-family: monospace\">monospace</h1>"
+     ],
+     "after": "<ul><li>Try it. Each heading shows its name in its own font.</li><li>If a font looks the same as the one above it, this device may not have that font. The next step shows how to fix that.</li></ul>",
+     "cheat": [
+      {
+       "code": "<p style=\"font-family: Arial\">",
+       "say": "font-family sets the font: the style of the letters."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does font-family change?",
+     "options": [
+      "The style of the letters",
+      "The size of the letters",
+      "The colour of the letters",
+      "The gap between paragraphs"
+     ],
+     "answer": 0,
+     "explain": "font-family sets the font. Use font-size for the size and color for the colour."
+    },
+    {
+     "type": "learn",
+     "title": "Back-up fonts",
+     "html": "<p>Not every computer, tablet or phone has the same fonts. If you choose a font the device does not have, the browser uses its own font instead.</p><aside class=\"callout callout-blue\"><p>You can list more than one font, with commas between them. If the device does not have the first font, the browser tries the next one.</p></aside><aside class=\"callout callout-blue\"><p>End the list with one of the three kinds: <code>serif</code>, <code>sans-serif</code> or <code>monospace</code>. Every device has a font of each kind.</p></aside><p>A font name with spaces goes in <strong>single</strong> quote marks, like <code>'Times New Roman'</code>. The style already uses double quote marks, so a double quote mark here would end the style too early.</p>",
+     "image": {
+      "src": "html-course/html-font-fallback.svg",
+      "alt": "The list font-family: Verdana, Arial, sans-serif. The browser checks if the device has Verdana; if not, it tries Arial; if not, it uses a sans-serif font, which every device has. A note says to put commas between the fonts, and single quotes around a font name with spaces, like 'Times New Roman'.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"font-family: Verdana, Arial, sans-serif\">Science Fair</h1>",
+      "<p style=\"font-family: 'Times New Roman', Georgia, serif\">Show your best experiment.</p>"
+     ],
+     "after": "<ul><li>Try it. Your device uses the first font in each list that it has.</li><li>Look at the single quote marks around Times New Roman.</li></ul>",
+     "cheat": [
+      {
+       "code": "font-family: 'Courier New', monospace",
+       "say": "Back-up fonts: commas between them, single quotes round names with spaces, a kind at the end."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Both lines use a monospace font. Predict what the page shows, then run it to check.",
+     "code": [
+      "<p style=\"font-family: monospace; font-size: 30px\">iiiii</p>",
+      "<p style=\"font-family: monospace; font-size: 30px\">WWWWW</p>"
+     ],
+     "options": [
+      "Both lines are the same width",
+      "The WWWWW line is much wider",
+      "The iiiii line is much wider",
+      "The two lines join into one"
+     ],
+     "answer": 0,
+     "explain": "In a monospace font every letter takes the same space, so a thin i is as wide as a W."
+    },
+    {
+     "type": "fill",
+     "ask": "Use Courier New, with monospace as the back-up.",
+     "code": [
+      "<p style=\"[[font-family]]: [['Courier New']], monospace\">Top secret</p>"
+     ],
+     "extra": [
+      "font-size",
+      "\"Courier New\"",
+      "font"
+     ],
+     "explain": "The property is font-family. Courier New has spaces, so it goes in single quote marks inside the double quote marks of the style."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: quote marks inside quote marks",
+     "html": "<p>The heading should be in Courier New, but it is not. Look at the quote marks on line 1.</p>",
+     "starter": [
+      "<h1 style=\"font-family: \"Courier New\", monospace\">Spy School</h1>",
+      "<p>Lesson 1: invisible ink.</p>"
+     ],
+     "hint": "The double quote mark before Courier ends the style too early. Put single quote marks around 'Courier New' instead.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "font-family",
+       "contains": "courier",
+       "label": "The heading uses Courier New",
+       "fail": "The heading is not using Courier New. Put single quote marks around 'Courier New'."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"font-family: 'Courier New', monospace\">Spy School</h1>",
+      "<p>Lesson 1: invisible ink.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a café menu",
+     "html": "<p>Make the top of a menu for a café. Your page needs:</p><ul><li>a main heading with the café's name in a font of your choice</li><li>at least <strong>two</strong> paragraphs with dishes, in a different font from the heading</li><li>at least one font list with a <strong>back-up</strong> font, such as <code>Georgia, serif</code></li></ul>",
+     "starter": [
+      "<h1>The Corner Café</h1>",
+      "<p>Pancakes</p>",
+      "<p>Tomato soup</p>"
+     ],
+     "hint": "Add style=\"font-family: ...\" to the h1 and to each p. Put a comma and a back-up font after the first font.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "font-family",
+       "changed": true,
+       "label": "The main heading has its own font",
+       "fail": "Give the <h1> a font, like style=\"font-family: Georgia, serif\"."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "font-family",
+       "changed": true,
+       "count": 2,
+       "label": "At least two paragraphs have their own font",
+       "fail": "Give at least two <p> elements a font-family."
+      },
+      {
+       "type": "code_has",
+       "pattern": "font-family\\s*:[^;\"]*,",
+       "label": "Uses a back-up font",
+       "fail": "Add a back-up font after a comma, like font-family: Georgia, serif."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"font-family: Georgia, serif\">The Corner Café</h1>",
+      "<p style=\"font-family: Arial, sans-serif\">Pancakes</p>",
+      "<p style=\"font-family: Arial, sans-serif\">Tomato soup</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bold-and-italic",
+   "title": "Bold and Italic",
+   "summary": "Make words bold with b and strong, and sloping with i and em, and learn which tag to choose.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Bold: b and strong",
+     "html": "<p>Two tags make text bold. They look the same, but they mean different things.</p><aside class=\"callout callout-blue\"><p><code>&lt;b&gt;</code> makes text bold. <code>&lt;strong&gt;</code> makes text bold too, and also says the text is important.</p></aside><p>A screen reader, a program that reads a page out loud, can say strong words more firmly. Use <code>&lt;strong&gt;</code> for warnings and key facts, and <code>&lt;b&gt;</code> for words you just want to stand out, such as names.</p><p>These tags go <strong>inside</strong> a paragraph or heading, around the words you want to change.</p>",
+     "image": {
+      "src": "html-course/html-bold-strong.svg",
+      "alt": "<b>Mars</b> and <strong>Stop!</strong> both show bold text in the browser. b only looks bold; strong looks bold and means important. A note says a screen reader can say strong words more firmly, so use strong for warnings and key facts.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p>My dog is called <b>Biscuit</b>.</p>",
+      "<p><strong>Warning:</strong> the pond is deep.</p>"
+     ],
+     "after": "<ul><li>Try it. Biscuit and Warning both look bold.</li><li>Only the warning is marked as important.</li></ul>",
+     "cheat": [
+      {
+       "code": "<b>Biscuit</b>",
+       "say": "b: bold text."
+      },
+      {
+       "code": "<strong>Warning</strong>",
+       "say": "strong: bold text that is important."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tag is best for the word Danger in a safety sign?",
+     "options": [
+      "<strong>",
+      "<b>",
+      "<h7>",
+      "<big>"
+     ],
+     "answer": 0,
+     "explain": "Danger is an important warning, so use <strong>. It looks bold and tells screen readers the word is important."
+    },
+    {
+     "type": "learn",
+     "title": "Italic: i and em",
+     "html": "<p>Italic text slopes to the right, <em>like this</em>. Two tags make text italic.</p><aside class=\"callout callout-blue\"><p><code>&lt;i&gt;</code> makes text italic (sloping). <code>&lt;em&gt;</code> makes text italic too, and also says the word is stressed, as when you say it louder.</p></aside><p>Use <code>&lt;i&gt;</code> for the names of ships and for words from other languages. Use <code>&lt;em&gt;</code> when the meaning changes if you stress the word: <em>I</em> took it is not the same as I took <em>it</em>.</p><p>You can put one tag inside another. Close them in the opposite order: <code>&lt;strong&gt;&lt;em&gt;Now!&lt;/em&gt;&lt;/strong&gt;</code>.</p>",
+     "image": {
+      "src": "html-course/html-italic-em.svg",
+      "alt": "<i>Titanic</i> and <em>really</em> both show sloping text. i only looks sloping; em looks sloping and means stressed. A note says to use i for the names of ships and words from other languages, and em for a word you would say louder: I really did!",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p>We sailed on the <i>Mayflower</i>.</p>",
+      "<p>I <em>really</em> want a cat.</p>",
+      "<p><strong><em>Run!</em></strong></p>"
+     ],
+     "after": "<ul><li>Try it. Run! is bold and italic, because it is inside both tags.</li><li>The em is closed before the strong, because it was opened last.</li></ul>",
+     "cheat": [
+      {
+       "code": "<i>Mayflower</i>",
+       "say": "i: italic (sloping) text."
+      },
+      {
+       "code": "<em>really</em>",
+       "say": "em: italic text that is stressed."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p>I <em>love</em> <b>cake</b>.</p>"
+     ],
+     "options": [
+      "love is sloping and cake is bold",
+      "love is bold and cake is sloping",
+      "Both words are bold",
+      "love and cake are on new lines"
+     ],
+     "answer": 0,
+     "explain": "<em> makes text italic and <b> makes it bold. Both stay inside the same line of the paragraph."
+    },
+    {
+     "type": "fill",
+     "ask": "Make Warning important and stress the word not.",
+     "code": [
+      "<p><[[strong]]>Warning:</[[strong]]> do <[[em]]>not</[[em]]> run.</p>"
+     ],
+     "extra": [
+      "bold",
+      "italic",
+      "big"
+     ],
+     "explain": "strong marks an important word and em marks a stressed word. The closing tags have the same names."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: tags closed in the wrong order",
+     "html": "<p>The page looks fine, but Check your code finds a problem. Look at the order of the closing tags on line 1.</p>",
+     "starter": [
+      "<p>This is <strong><em>very</strong></em> important.</p>"
+     ],
+     "hint": "The em was opened last, so close it first: <strong><em>very</em></strong>",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<strong>\\s*<em>\\s*very\\s*</em>\\s*</strong>",
+       "label": "The tags around very close in the right order",
+       "fail": "Close em before strong: <strong><em>very</em></strong>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p>This is <strong><em>very</em></strong> important.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: science lab rules",
+     "html": "<p>Write the rules for a science lab. Your page needs:</p><ul><li>a main heading</li><li>at least <strong>three</strong> rules, each in its own paragraph</li><li>at least <strong>two</strong> important words in <code>&lt;strong&gt;</code></li><li>at least <strong>one</strong> stressed word in <code>&lt;em&gt;</code></li></ul>",
+     "starter": [
+      "<h1>Lab Rules</h1>",
+      "<p>Wear goggles at all times.</p>",
+      "<p>Never eat in the lab.</p>"
+     ],
+     "hint": "Put <strong> and </strong> round words such as Never and Always. Put <em> and </em> round a word you would say louder.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a main heading with <h1> and </h1>."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "min": 3,
+       "label": "Has at least three rules",
+       "fail": "Write at least three rules, each in its own <p>."
+      },
+      {
+       "type": "has",
+       "selector": "strong",
+       "min": 2,
+       "label": "Has at least two important words in strong",
+       "fail": "Put <strong> and </strong> round at least two important words."
+      },
+      {
+       "type": "has",
+       "selector": "em",
+       "label": "Has a stressed word in em",
+       "fail": "Put <em> and </em> round a word you would stress."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Lab Rules</h1>",
+      "<p><strong>Always</strong> wear goggles.</p>",
+      "<p><strong>Never</strong> eat in the lab.</p>",
+      "<p>Tell a teacher <em>straight away</em> if something breaks.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-font-tag",
+   "title": "Old Code: the Font Tag",
+   "summary": "Meet the old font tag you may still see in older web pages, read its color, size and face attributes, and change it into the style attribute.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Old code you may still see",
+     "html": "<p>Before the style attribute was used everywhere, people changed text with a tag called <code>&lt;font&gt;</code>. It came in HTML 3.2 in 1997.</p><aside class=\"callout callout-blue\"><p>The <code>&lt;font&gt;</code> tag is old HTML for changing the colour, size and font of text. It is no longer part of HTML, so use the style attribute instead.</p></aside><p>Browsers still show the font tag, so very old pages still work. You may see it when you look at the code of an old page, or in old books.</p><p>Why was it replaced? A big site could have thousands of font tags. To change the look, someone had to change every one. Styles are easier to change, and in Course 2 you will learn to set them all in one place.</p>",
+     "image": {
+      "src": "html-course/html-font-tag.svg",
+      "alt": "Old code: <p><font color=\"red\" face=\"Arial\">Hi</font></p>, marked do not use. New code: <p style=\"color: red; font-family: Arial\">Hi</p>. A table shows each old attribute and the new property: color becomes color, face becomes font-family, size becomes font-size.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p><font color=\"red\">Old way</font></p>",
+      "<p style=\"color: red\">New way</p>"
+     ],
+     "after": "<ul><li>Try it. Both lines look the same.</li><li>Only the second one uses code that belongs in HTML today.</li></ul>",
+     "cheat": [
+      {
+       "code": "<font color=\"red\">",
+       "say": "Old code you may still see. Use style=\"color: red\" instead."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you use the style attribute instead of the font tag?",
+     "options": [
+      "The font tag is no longer part of HTML",
+      "The font tag does not work in any browser",
+      "The style attribute only works on phones",
+      "The font tag can only make text red"
+     ],
+     "answer": 0,
+     "explain": "Browsers still show the font tag so old pages work, but it is no longer part of HTML. New pages should use style."
+    },
+    {
+     "type": "learn",
+     "title": "Reading old code",
+     "html": "<p>The font tag has three attributes. Each one matches a property you already know:</p><ul><li><code>color</code> is the colour, the same as the <code>color</code> property.</li><li><code>face</code> is the font, like <code>font-family</code>.</li><li><code>size</code> is a number from 1 to 7. 3 is normal size, 1 is the smallest and 7 the biggest. In a style you use <code>font-size</code> in px instead.</li></ul><p>To change old code into new code, move each setting into a style on the element around it, then delete the font tags.</p>",
+     "code": [
+      "<p><font color=\"green\" size=\"5\" face=\"Georgia\">Old Town Museum</font></p>",
+      "<p style=\"color: green; font-size: 24px; font-family: Georgia\">Old Town Museum</p>"
+     ],
+     "after": "<ul><li>Try it. The two lines look almost the same. Size 5 is about 24px.</li><li>The new line has no font tag: the style is in the &lt;p&gt; tag.</li></ul>",
+     "cheat": [
+      {
+       "code": "face=\"Arial\" size=\"5\"",
+       "say": "Old font tag attributes: face is the font, size is 1 to 7 (3 is normal)."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this old code shows. Choose your answer, then run it to check.",
+     "code": [
+      "<font size=\"7\">Big</font> <font size=\"1\">small</font>"
+     ],
+     "options": [
+      "A very big word, then a tiny word, on the same line",
+      "Two words the same size",
+      "A tiny word, then a very big word",
+      "Big and small on separate lines"
+     ],
+     "answer": 0,
+     "explain": "Size 7 is the biggest and size 1 the smallest. Font tags do not start new lines, so both words are on one line."
+    },
+    {
+     "type": "fill",
+     "ask": "Change this old code into a style.",
+     "code": [
+      "<!-- Old: <h2><font color=\"green\" face=\"Arial\">Shop</font></h2> -->",
+      "<h2 style=\"[[color]]: green; [[font-family]]: Arial\">Shop</h2>"
+     ],
+     "extra": [
+      "face",
+      "size",
+      "font"
+     ],
+     "explain": "The old color attribute becomes the color property, and face becomes font-family."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: an equals sign in a style",
+     "html": "<p>This heading should be red, but it is black. The style is written like an attribute. Find the mistake on line 1.</p>",
+     "starter": [
+      "<h1 style=\"color=red\">Fire Drill</h1>",
+      "<p>Walk, do not run.</p>"
+     ],
+     "hint": "Inside a style, a colon goes between the property and the value: color: red",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "red",
+       "label": "The heading is red",
+       "fail": "The heading is not red. Inside a style, use a colon: color: red."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: red\">Fire Drill</h1>",
+      "<p>Walk, do not run.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: update an old page",
+     "html": "<p>This page was made long ago with font tags. Update it so it looks the same but uses only styles. Your page needs:</p><ul><li><strong>no</strong> font tags</li><li>a maroon heading in Georgia</li><li>a gray paragraph</li></ul>",
+     "starter": [
+      "<h1><font color=\"maroon\" face=\"Georgia\">Old Town Museum</font></h1>",
+      "<p><font color=\"gray\">Open every day.</font></p>"
+     ],
+     "hint": "Move each setting into a style on the h1 or p, like <h1 style=\"color: maroon; font-family: Georgia\">. Then delete <font ...> and </font>.",
+     "checks": [
+      {
+       "type": "code_lacks",
+       "pattern": "<\\/?\\s*font\\b",
+       "label": "Has no font tags",
+       "fail": "Delete every <font ...> and </font> tag."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "maroon",
+       "label": "The heading is maroon",
+       "fail": "Give the <h1> a style with color: maroon."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "font-family",
+       "contains": "georgia",
+       "label": "The heading is in Georgia",
+       "fail": "Add font-family: Georgia to the style of the <h1>."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "color",
+       "is": "gray",
+       "label": "The paragraph is gray",
+       "fail": "Give the <p> a style with color: gray."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: maroon; font-family: Georgia\">Old Town Museum</h1>",
+      "<p style=\"color: gray\">Open every day.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "review": true,
+   "summary": "Check what you have learned in Section 3 with a quiz and code to complete, then design a poster for an event for the section project.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>Time to check what you have learned in Section 3.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a poster for an event.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does an attribute go?",
+     "options": [
+      "Inside the opening tag",
+      "Inside the closing tag",
+      "Between the tags, with the text",
+      "On a line of its own"
+     ],
+     "answer": 0,
+     "explain": "An attribute goes inside the opening tag, after the tag name. The closing tag never has one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which style makes text blue?",
+     "options": [
+      "style=\"color: blue\"",
+      "style=\"colour: blue\"",
+      "style=\"color=blue\"",
+      "color=\"blue\""
+     ],
+     "answer": 0,
+     "explain": "Use the property color, spelt the American way, then a colon, then the value."
+    },
+    {
+     "type": "quiz",
+     "ask": "What goes between two properties in one style?",
+     "options": [
+      "A semicolon ;",
+      "A comma ,",
+      "A full stop .",
+      "Nothing, just a space"
+     ],
+     "answer": 0,
+     "explain": "A semicolon separates properties. Commas separate the fonts in a font list."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"font-size: 30px; color: red\">Hot</p>",
+      "<p>Cold</p>"
+     ],
+     "options": [
+      "Hot big and red, then Cold in normal black text",
+      "Hot and Cold both big and red",
+      "Hot in normal black text, then Cold big and red",
+      "Only Hot shows"
+     ],
+     "answer": 0,
+     "explain": "The style is only in the first <p>. Cold has no style, so it is 16px and black."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tag makes a warning bold and marks it as important?",
+     "options": [
+      "<strong>",
+      "<b>",
+      "<em>",
+      "<i>"
+     ],
+     "answer": 0,
+     "explain": "<strong> looks bold and means important. <b> only looks bold."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why end a font list with serif, sans-serif or monospace?",
+     "options": [
+      "Every device has a font of that kind",
+      "It makes the text bigger",
+      "It stops the font list working",
+      "It is the font the browser tries first"
+     ],
+     "answer": 0,
+     "explain": "If the device has none of the fonts you named, the browser still uses a font of the right kind."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the title big and orange.",
+     "code": [
+      "<h1 style=\"[[color]]: orange[[;]] [[font-size]]: 60px\">Bake Sale</h1>"
+     ],
+     "extra": [
+      "colour",
+      ",",
+      "size"
+     ],
+     "explain": "color sets the colour, a semicolon separates the two properties, and font-size sets the size."
+    },
+    {
+     "type": "fill",
+     "ask": "Make Free bold and important, and use Arial with a back-up font.",
+     "code": [
+      "<p style=\"font-family: Arial[[,]] sans-serif\"><[[strong]]>Free</[[strong]]> entry!</p>"
+     ],
+     "extra": [
+      ";",
+      "b/",
+      "bold"
+     ],
+     "explain": "Fonts in a list are separated by commas. strong makes Free bold and important."
+    },
+    {
+     "type": "code",
+     "title": "Project: an event poster",
+     "project": true,
+     "html": "<p>Use everything from Sections 1 to 3 to design a poster for an event, such as a concert, a match or a fair. Your page must have:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line and the html, head and body elements</li><li>a <strong>title</strong> with the name of the event</li><li>a main heading (<code>&lt;h1&gt;</code>) that is <strong>at least 40px</strong> and in a colour</li><li>at least <strong>one</strong> font list with a back-up font</li><li>at least <strong>two</strong> paragraphs, each with its own colour, with the date, time and place</li><li>at least one word in <code>&lt;strong&gt;</code> and one in <code>&lt;em&gt;</code></li><li><strong>no</strong> font tags</li></ul><p><strong>Extra challenge:</strong> use <code>&lt;br&gt;</code> to put the date, time and place on separate lines in one paragraph.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    ",
+      "  </head>",
+      "  <body>",
+      "    ",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Put the title in the head. In the body, give the <h1> a style with color, font-size and font-family. Give each <p> its own color, and put <strong> and <em> round single words.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Keep <!DOCTYPE html> as the first line."
+      },
+      {
+       "type": "has",
+       "selector": "head title",
+       "label": "Has a title in the head",
+       "fail": "Add <title>...</title> between <head> and </head>."
+      },
+      {
+       "type": "style",
+       "selector": "body h1",
+       "prop": "font-size",
+       "min": 40,
+       "label": "The main heading is at least 40px",
+       "fail": "Give the <h1> a style with a font-size of at least 40px."
+      },
+      {
+       "type": "style",
+       "selector": "body h1",
+       "prop": "color",
+       "changed": true,
+       "label": "The main heading has a colour",
+       "fail": "Add a color to the style of the <h1>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "font-family\\s*:[^;\"]*,",
+       "label": "Has a font list with a back-up font",
+       "fail": "Add a font-family with a back-up font after a comma, like font-family: Verdana, sans-serif."
+      },
+      {
+       "type": "style",
+       "selector": "body p",
+       "prop": "color",
+       "changed": true,
+       "count": 2,
+       "label": "At least two paragraphs have their own colour",
+       "fail": "Give at least two <p> elements their own style with a color."
+      },
+      {
+       "type": "has",
+       "selector": "body strong",
+       "label": "Has a word in strong",
+       "fail": "Put <strong> and </strong> round an important word."
+      },
+      {
+       "type": "has",
+       "selector": "body em",
+       "label": "Has a word in em",
+       "fail": "Put <em> and </em> round a word you would stress."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "<\\/?\\s*font\\b",
+       "label": "Has no font tags",
+       "fail": "Use styles instead of <font> tags."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Summer Concert</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Made by Sam -->",
+      "    <h1 style=\"color: purple; font-size: 56px; font-family: Verdana, sans-serif\">Summer Concert</h1>",
+      "    <p style=\"color: navy; font-size: 22px\">Friday 4 July<br>",
+      "    6 pm to 8 pm<br>",
+      "    School hall</p>",
+      "    <p style=\"color: green\">Tickets are <strong>free</strong>, but you <em>must</em> book a seat.</p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  }
+ ]
+}

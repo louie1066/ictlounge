@@ -432,6 +432,178 @@ def notes_2():
     ]))
 
 
+def section_3():
+    Y = "#fcd34d"   # attribute colour in the editor
+    S = "#fca5a5"   # value colour (strings)
+    CW = 0.602      # width of one monospace character, as a share of the text size
+
+    def mono(x, y, pieces, size):
+        """One line of code in one <text>, so the letters sit exactly where col() says."""
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def col(x, size, start, length=1):   # the middle of characters start .. start+length-1
+        return round(x + (start + length / 2) * CW * size)
+
+    # 1. The parts of an attribute
+    code = [("<h1 ", C_TAG), ("style", Y), ("=", C_TEXT), ('"color: red"', S), (">", C_TAG), ("Hi", C_TEXT), ("</h1>", C_TAG)]
+    X, SZ = 44, 28
+    write("html-attribute-parts.svg", svg("An attribute goes inside the opening tag: a name, an equals sign and a value in quote marks", [
+        text(320, 44, "An attribute goes inside the opening tag", size=25, bold=True),
+        f'<rect x="20" y="160" width="600" height="76" rx="10" fill="{CODE_BG}"/>',
+        mono(X, 208, code, SZ),
+        arrow(f"M{col(X, SZ, 1, 2)} 152V96", head=False), text(col(X, SZ, 1, 2), 86, "tag name", size=21, bold=True, fill=BLUE[1]),
+        arrow(f"M{col(X, SZ, 4, 5)} 152V128", head=False), text(col(X, SZ, 4, 5) + 30, 118, "attribute name", size=21, bold=True, fill=AMBER[1]),
+        arrow(f"M{col(X, SZ, 9)} 244V262", head=False), text(col(X, SZ, 9), 284, "equals sign", size=21, bold=True, fill=INK),
+        arrow(f"M{col(X, SZ, 10, 12)} 244V302", head=False), text(col(X, SZ, 10, 12) + 20, 324, "value in quote marks", size=21, bold=True, fill=RED[1]),
+        box(40, 350, 560, 106, GREY, rx=10),
+        text(320, 388, "A space goes between the tag name and", size=21),
+        text(320, 416, "the attribute. The closing tag never", size=21),
+        text(320, 444, "has an attribute.", size=21),
+    ]))
+
+    # 2. Property and value inside the style
+    code = [('style="', Y), ("color", C_TEXT), (": ", C_TEXT), ("red", S), ('"', Y)]
+    X, SZ = 120, 32
+    b, top = browser(330, 270, 296, 196, tab="Planets")
+    write("html-style-parts.svg", svg("Inside the style: the property, a colon, then the value", [
+        text(320, 44, "Inside the style attribute", size=26, bold=True),
+        f'<rect x="20" y="124" width="600" height="72" rx="10" fill="{CODE_BG}"/>',
+        mono(X, 172, code, SZ),
+        arrow(f"M{col(X, SZ, 7, 5)} 116V96", head=False), text(col(X, SZ, 7, 5), 86, "property", size=21, bold=True, fill=BLUE[1]),
+        arrow(f"M{col(X, SZ, 12)} 206V226", head=False), text(col(X, SZ, 12), 250, "colon", size=21, bold=True, fill=INK),
+        arrow(f"M{col(X, SZ, 14, 3)} 116V96", head=False), text(col(X, SZ, 14, 3) + 10, 86, "value", size=21, bold=True, fill=RED[1]),
+        box(14, 270, 300, 196, AMBER, rx=12),
+        text(164, 310, "Spell it color", size=24, bold=True, fill=AMBER[1]),
+        text(164, 344, "the American way,", size=20),
+        text(164, 372, "with no u.", size=20),
+        text(164, 414, "colour does not", size=20, bold=True, fill=RED[1]),
+        text(164, 442, "work in code", size=20, bold=True, fill=RED[1]),
+        *b,
+        text(350, top + 46, "Mars", size=32, anchor="start", bold=True, fill="#dc2626"),
+        text(350, top + 88, "A red planet.", size=20, anchor="start"),
+    ]))
+
+    # 3. Font sizes compared
+    rows = [(12, "12px: small print"), (16, "16px: normal text"), (24, "24px: bigger"), (40, "40px: huge")]
+    parts = [text(320, 44, "font-size in px", size=28, bold=True), box(20, 70, 600, 300, WHITE, rx=12)]
+    y = 84
+    for size, label in rows:
+        y += size + 34
+        parts.append(text(44, y, label, size=size, anchor="start", bold=size == 16, fill=INK))
+    parts += [box(20, 390, 600, 76, BLUE, rx=10),
+              text(320, 422, "px means pixels: the tiny dots on a screen.", size=21),
+              text(320, 450, "Normal text is 16px. A bigger number is bigger text.", size=19)]
+    write("html-font-sizes.svg", svg("Text at 12px, 16px, 24px and 40px. Normal text is 16px; a bigger number makes bigger text", parts))
+
+    # 4. Two properties with a semicolon
+    code = [('<p style="', C_TAG), ("color: red", C_TEXT), (";", Y), (" font-size: 30px", C_TEXT), ('">', C_TAG)]
+    X, SZ = 34, 22
+    b, top = browser(130, 256, 380, 160, tab="Sale")
+    write("html-two-properties.svg", svg("Two properties in one style attribute, with a semicolon between them", [
+        text(320, 44, "Two properties? Add a semicolon", size=26, bold=True),
+        f'<rect x="14" y="80" width="612" height="72" rx="10" fill="{CODE_BG}"/>',
+        mono(X, 124, code, SZ),
+        f'<circle cx="{col(X, SZ, 20) + 3}" cy="117" r="17" fill="none" stroke="{AMBER[1]}" stroke-width="4"/>',
+        arrow(f"M{col(X, SZ, 20) + 3} 162V194", color=AMBER[1]),
+        text(320, 226, "the semicolon goes between them", size=21, bold=True, fill=AMBER[1]),
+        *b,
+        text(320, top + 50, "Half price today!", size=30, fill="#dc2626"),
+        box(40, 428, 560, 44, RED, rx=10),
+        text(320, 458, "With no semicolon, both properties are ignored.", size=19, bold=True, fill=RED[1]),
+    ]))
+
+    # 5. Font families
+    rows = [("sans-serif", "Arial, Helvetica, sans-serif", "Plain letters, easy on screens"),
+            ("serif", "Georgia, 'Times New Roman', serif", "Small feet on the letters, like a book"),
+            ("monospace", "'Courier New', Courier, monospace", "Every letter the same width")]
+    parts = [text(320, 40, "Three kinds of font", size=28, bold=True)]
+    for k, (name, fam, say) in enumerate(rows):
+        y = 64 + k * 136
+        parts += [box(20, y, 600, 122, [BLUE, PURPLE, GREEN][k], rx=12),
+                  text(40, y + 34, name, size=22, anchor="start", bold=True, fill=[BLUE, PURPLE, GREEN][k][1]),
+                  f'<text x="40" y="{y + 84}" font-size="40" fill="{INK}" font-family="{escape(fam)}">Hello 123</text>',
+                  text(600, y + 108, say, size=18, anchor="end")]
+    write("html-font-families.svg", svg("Three kinds of font: sans-serif with plain letters, serif with small feet on the letters, and monospace where every letter is the same width", parts))
+
+    # 6. Back-up fonts
+    write("html-font-fallback.svg", svg("A font list with back-up fonts: the browser uses the first font the computer has", [
+        text(320, 40, "Back-up fonts", size=28, bold=True),
+        f'<rect x="20" y="62" width="600" height="60" rx="10" fill="{CODE_BG}"/>',
+        text(36, 101, "font-family: ", size=21, fill=C_TEXT, mono=True, anchor="start"),
+        text(204, 101, "Verdana, Arial, sans-serif", size=21, fill=S, mono=True, anchor="start"),
+        box(20, 146, 184, 120, BLUE, rx=12), text(112, 182, "1. Verdana", size=22, bold=True, fill=BLUE[1]),
+        text(112, 214, "Does this", size=19), text(112, 240, "computer have it?", size=19),
+        box(228, 146, 184, 120, BLUE, rx=12), text(320, 182, "2. Arial", size=22, bold=True, fill=BLUE[1]),
+        text(320, 214, "If not, does it", size=19), text(320, 240, "have this one?", size=19),
+        box(436, 146, 184, 120, GREEN, rx=12), text(528, 182, "3. sans-serif", size=22, bold=True, fill=GREEN[1]),
+        text(528, 214, "Every computer", size=19), text(528, 240, "has one of these", size=19),
+        arrow("M206 206H224"), arrow("M414 206H432"),
+        box(20, 290, 600, 76, AMBER, rx=10),
+        text(320, 322, "The browser uses the first font in the list", size=21),
+        text(320, 350, "that the computer has.", size=21),
+        box(20, 384, 600, 82, GREY, rx=10),
+        text(320, 416, "Put commas between the fonts. A font name with", size=19),
+        text(320, 446, "spaces goes in single quotes: 'Times New Roman'", size=19),
+    ]))
+
+    # 7. b and strong
+    b1, t1 = browser(20, 194, 290, 150, tab="b")
+    b2, t2 = browser(330, 194, 290, 150, tab="strong")
+    write("html-bold-strong.svg", svg("b and strong both show bold text; strong also tells screen readers and search engines the text is important", [
+        text(320, 40, "<b> and <strong>", size=28, bold=True),
+        *code_panel(20, 70, 290, 54, [[("<b>", Y), ("Mars", C_TEXT), ("</b>", Y)]], size=24),
+        *code_panel(330, 70, 290, 54, [[("<strong>", Y), ("Stop!", C_TEXT), ("</strong>", Y)]], size=20),
+        text(165, 160, "Looks bold", size=20, bold=True, fill=BLUE[1]),
+        text(475, 160, "Looks bold AND", size=20, bold=True, fill=RED[1]),
+        text(475, 184, "means important", size=20, bold=True, fill=RED[1]),
+        *b1, text(165, t1 + 46, "Mars", size=30, bold=True),
+        *b2, text(475, t2 + 46, "Stop!", size=30, bold=True),
+        box(20, 362, 600, 104, GREY, rx=10),
+        text(320, 396, "Both look the same on the page. A screen reader", size=19),
+        text(320, 424, "can say strong words more firmly, so use", size=19),
+        text(320, 452, "<strong> for warnings and key facts.", size=19, bold=True),
+    ]))
+
+    # 8. i and em
+    b1, t1 = browser(20, 194, 290, 150, tab="i")
+    b2, t2 = browser(330, 194, 290, 150, tab="em")
+    write("html-italic-em.svg", svg("i and em both show sloping text; em also means the word is stressed", [
+        text(320, 40, "<i> and <em>", size=28, bold=True),
+        *code_panel(20, 70, 290, 54, [[("<i>", Y), ("Titanic", C_TEXT), ("</i>", Y)]], size=24),
+        *code_panel(330, 70, 290, 54, [[("<em>", Y), ("really", C_TEXT), ("</em>", Y)]], size=24),
+        text(165, 160, "Looks sloping", size=20, bold=True, fill=BLUE[1]),
+        text(475, 160, "Looks sloping AND", size=20, bold=True, fill=PURPLE[1]),
+        text(475, 184, "means stressed", size=20, bold=True, fill=PURPLE[1]),
+        *b1, text(165, t1 + 46, "Titanic", size=30, italic=True),
+        *b2, f'<text x="475" y="{t2 + 46}" font-size="26" text-anchor="middle" fill="{INK}">I <tspan font-style="italic">really</tspan> did!</text>',
+        box(20, 362, 600, 104, GREY, rx=10),
+        text(320, 396, "Use <i> for the names of ships, and for words", size=19),
+        text(320, 424, "from other languages. Use <em> for a word", size=19),
+        text(320, 452, "you would say louder: I really did!", size=19, bold=True),
+    ]))
+
+    # 9. Old font tag and the new way
+    write("html-font-tag.svg", svg("Old code uses the font tag with color, size and face. New code uses the style attribute with color, font-size and font-family", [
+        text(320, 40, "Old code and new code", size=28, bold=True),
+        box(14, 62, 612, 140, RED, rx=12),
+        text(34, 96, "Old: the font tag (do not use)", size=21, anchor="start", bold=True, fill=RED[1]),
+        *code_panel(28, 108, 584, 80, [
+            [("<p><font ", C_TAG), ('color="red" ', Y), ('face="Arial"', Y), (">", C_TAG)],
+            [("Hi", C_TEXT), ("</font></p>", C_TAG)],
+        ], size=20),
+        box(14, 218, 612, 140, GREEN, rx=12),
+        text(34, 252, "New: the style attribute", size=21, anchor="start", bold=True, fill=GREEN[1]),
+        *code_panel(28, 264, 584, 80, [
+            [("<p ", C_TAG), ('style="color: red;', Y)],
+            [('  font-family: Arial"', Y), (">", C_TAG), ("Hi", C_TEXT), ("</p>", C_TAG)],
+        ], size=20),
+        box(14, 374, 612, 92, GREY, rx=10),
+        *[mono(190, 404 + 26 * k, [(a, AMBER[1]), (" → ", LINE), (bb, INK)], 20) for k, (a, bb) in
+          enumerate([("color", "color"), ("face ", "font-family"), ("size ", "font-size")])],
+    ]))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -442,3 +614,4 @@ if __name__ == "__main__":
     notes_1()
     section_2()
     notes_2()
+    section_3()
