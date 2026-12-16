@@ -579,11 +579,9 @@
       bar.appendChild(fileInput);
       bar.appendChild(upLabel);
     }
-    root.appendChild(bar);
     var status = el("p", "pc-status");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    root.appendChild(status);
 
     // Code box: a transparent textarea over a coloured <pre>, with line numbers (same idea as the Python Editor tool)
     var panel = el("div", "ce-panel py-panel pc-panel");
@@ -601,6 +599,8 @@
     panel.appendChild(gutter);
     panel.appendChild(wrap);
     root.appendChild(panel);
+    root.appendChild(bar);      // the buttons sit under the code box, as in the HTML editor (js/html-course.js)
+    root.appendChild(status);
     var keynote = el("p", "ce-keynote pc-keynote", "Tab adds four spaces. To move to the next button instead, press Esc, then Tab.");
     if (!COARSE) { root.appendChild(keynote); }
     // Task editors: "Reset code" under the code box puts the starter code back; "Undo" brings the learner's code back.
