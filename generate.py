@@ -4651,6 +4651,35 @@ def pc_scripts(course):
 
 
 
+def fill_site_stats(out_dir):
+    """After the build: count the pages, words, characters and images on the site, and fill the
+    Site Information section of the About us page. Only the main content of each page is counted;
+    menus, side panels, scripts and the Site Information section itself are left out."""
+    pages = sorted(out_dir.rglob("*.html"))
+    words = chars = 0
+    images = set()
+    for page in pages:
+        match = re.search(r"<main\b.*?</main>", page.read_text(encoding="utf-8"), re.S)
+        if not match:
+            continue
+        body = re.sub(r'<section id="site-information".*?</section>', " ", match.group(0), flags=re.S)
+        body = re.sub(r"<(script|style|noscript|nav|aside)\b.*?</\1>", " ", body, flags=re.S)
+        for src in re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', body):
+            src = src.split("?")[0]
+            images.add(src if src.startswith(("http:", "https:", "data:")) else str((page.parent / src).resolve()))
+        text = re.sub(r"</?(?:a|strong|em|b|i|span|code|abbr|sup|sub|small|mark|kbd)\b[^>]*>", "", body)
+        text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+        text = re.sub(r"\s+", " ", text).strip()
+        words += len(text.split())
+        chars += len(text)
+    about = out_dir / "about.html"
+    if about.exists():
+        about_text = about.read_text(encoding="utf-8")
+        for name, value in (("pages", len(pages)), ("words", words), ("chars", chars), ("images", len(images))):
+            about_text = about_text.replace("{{stat_" + name + "}}", f"{value:,}")
+        about.write_text(about_text, encoding="utf-8")
+
+
 def main():
     # "python3 generate.py --preview" builds drafts too, into build-preview/ (never published as the live site).
     global OUT_DIR
@@ -4909,6 +4938,8 @@ def main():
     write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs after everything is written
 
     for page_file in OUT_DIR.rglob("*.html"):
         finish_page_images(page_file)
