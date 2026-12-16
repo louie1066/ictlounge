@@ -7,6 +7,7 @@
    5. From 1024px wide the cards snake instead of scrolling: row 1 runs left to right, row 2 right to left, and so on, with a
       connector at each turn. The page order (and Tab order) stays oldest first; only each card's grid row and column are set.
    6. Bold decade labels (1600s, 1900s, 1950s...) sit on the line.
+   7. Ancient cards get a year flag (18,000 BCE start, 2500 BCE, 150 BCE, 100 BCE) on the empty side of the line.
    Without JavaScript the timeline still scrolls (or wraps) and every link works. */
 (function () {
   "use strict";
@@ -51,7 +52,7 @@
   // 6. Key years on the line. Each mark gets a bold label on the line. If a card falls in that period (data-year), the label sits
   //    just before the first of them; if none does, it sits just after the last card before that period, so the line still shows
   //    where, say, the 1920s start. A card has room for one label on each side of its dot; a mark with no room is left out.
-  var marks = [800, 1000, 1200, 1400, 1500, 1600, 1700, 1800];
+  var marks = [1, 800, 1000, 1200, 1400, 1500, 1600, 1700, 1800];
   for (var y = 1900; y <= 2020; y += 10) { marks.push(y); }
   function yearOf(item) { return parseFloat(item.getAttribute("data-year")); }
   function addLabel(item, text, side) {
@@ -66,8 +67,19 @@
       var yr = yearOf(items[i]);
       if (yr < m) { before = i; } else if (first < 0) { first = i; }
     }
-    if (first >= 0 && yearOf(items[first]) < m + span) { addLabel(items[first], m + "s", "entry"); }
-    else if (before >= 0) { addLabel(items[before], m + "s", "exit"); }
+    if (first >= 0 && yearOf(items[first]) < m + span) { addLabel(items[first], m === 1 ? "1 CE" : m + "s", "entry"); }
+    else if (before >= 0) { addLabel(items[before], m === 1 ? "1 CE" : m + "s", "exit"); }
+  });
+  // 7. Ancient years: each card of the ancient era also gets a year flag on the empty side of the line (desktop snake only, the CSS
+  //    hides it elsewhere), and the first one is marked as the start of the timeline. A year before -10000 is "years ago" in the
+  //    data, so 20,000 years ago is shown as 18,000 BCE (2,000 years have passed since year 1).
+  items.forEach(function (item, i) {
+    if (item.getAttribute("data-era") !== "ancient") { return; }
+    var yr = yearOf(item), n = yr <= -10000 ? Math.abs(yr) - 2000 : Math.abs(yr);
+    var flag = document.createElement("span");
+    flag.className = "tl-flag"; flag.setAttribute("aria-hidden", "true");
+    flag.innerHTML = (i === 0 ? '<span class="tl-flag-start">Start</span>' : "") + (n >= 10000 ? n.toLocaleString("en") : String(n)) + " BCE";
+    item.appendChild(flag);
   });
   var lastWidth = 0;
   function onResize() {
