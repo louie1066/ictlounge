@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Shapes with equal sides: a triangle has 3 sides and turns of 120, a square 4 and 90, a pentagon 5 and 72, a hexagon 6 and 60, and an octagon 8 and 45</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shapes with equal sides</text>
+  <text x="14" y="300" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">sides</text>
+  <text x="14" y="346" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">turn</text>
+  <path d="M73.9 194.0L73.9 106.0L150.1 150.0L73.9 194.0z" fill="none" stroke="#b91c1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="250" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">triangle</text>
+  <text x="112" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="112" y="346" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 120</text>
+  <path d="M193.0 187.0L193.0 113.0L267.0 113.0L267.0 187.0L193.0 187.0z" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="230" y="250" font-size="19" text-anchor="middle" fill="#c2410c" font-weight="700" xml:space="preserve">square</text>
+  <text x="230" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="230" y="346" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 90</text>
+  <path d="M301.9 180.0L301.9 120.0L359.0 101.5L394.2 150.0L359.0 198.5L301.9 180.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="348" y="250" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">pentagon</text>
+  <text x="348" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="348" y="346" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 72</text>
+  <path d="M422.7 175.0L422.7 125.0L466.0 100.0L509.3 125.0L509.3 175.0L466.0 200.0L422.7 175.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="466" y="250" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">hexagon</text>
+  <text x="466" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="466" y="346" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 60</text>
+  <path d="M543.0 167.0L543.0 133.0L567.0 109.0L601.0 109.0L625.1 133.0L625.1 167.0L601.0 191.0L567.0 191.0L543.0 167.0z" fill="none" stroke="#6d28d9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="584" y="250" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">octagon</text>
+  <text x="584" y="300" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <text x="584" y="346" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 45</text>
+  <line x1="14" y1="270" x2="626" y2="270" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="14" y1="316" x2="626" y2="316" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="320" y="412" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REPEAT 5 [FD 80 RT 72]</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The REPEAT number is the number of sides.</text>
+</svg>

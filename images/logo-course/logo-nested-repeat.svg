@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>REPEAT 8 [REPEAT 4 [FD 50 RT 90] RT 45]. The inner REPEAT 4 draws one square. The outer REPEAT 8 draws 8 squares, turning 45 after each one, to make a ring of squares</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A REPEAT inside a REPEAT</text>
+  <rect x="16" y="70" width="330" height="170" rx="8" fill="#0b1220"/>
+  <text x="30" y="105.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">REPEAT </tspan><tspan fill="#fbbf24">8 </tspan><tspan fill="#ede9fe">[</tspan></text>
+  <text x="30" y="136.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[FD </tspan><tspan fill="#fbbf24">50 </tspan><tspan fill="#86efac">RT </tspan><tspan fill="#fbbf24">90</tspan><tspan fill="#86efac">]</tspan></text>
+  <text x="30" y="168.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">  RT </tspan><tspan fill="#fbbf24">45</tspan></text>
+  <text x="30" y="199.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">]</tspan></text>
+  <rect x="16" y="262" width="330" height="82" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="181" y="296" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Inside: REPEAT 4</text>
+  <text x="181" y="326" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">draws one square.</text>
+  <rect x="16" y="360" width="330" height="104" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="181" y="394" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Outside: REPEAT 8</text>
+  <text x="181" y="424" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">draws 8 squares,</text>
+  <text x="181" y="450" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">with RT 45 after each one.</text>
+  <rect x="362" y="70" width="262" height="394" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M490 270L490.0 195.0L565.0 195.0L565.0 270.0L490.0 270.0z" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L543.0 217.0L596.1 270.0L543.0 323.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L565.0 270.0L565.0 345.0L490.0 345.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L543.0 323.0L490.0 376.1L437.0 323.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L490.0 345.0L415.0 345.0L415.0 270.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L437.0 323.0L383.9 270.0L437.0 217.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L415.0 270.0L415.0 195.0L490.0 195.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270L437.0 217.0L490.0 163.9L543.0 217.0L490.0 270.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(490 270) rotate(0) scale(1.1)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+</svg>

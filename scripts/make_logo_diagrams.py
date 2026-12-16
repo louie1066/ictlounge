@@ -550,6 +550,176 @@ def section_3():
     write("logo-fill-leak.svg", svg("A closed shape keeps the fill colour inside. A shape with a gap lets the colour spread over the whole drawing area", parts))
 
 
+def turtle_path(cmds, x0, y0, scale=1.0, h0=0):
+    """Walks a list of ("FD", n) / ("RT", n) moves from (x0, y0) and returns the corner points (SVG y goes down)."""
+    x, y, h, pts = x0, y0, h0, [(x0, y0)]
+    for c, n in cmds:
+        if c == "FD":
+            x, y = pt(x, y, n * scale, h)
+            pts.append((round(x, 1), round(y, 1)))
+        else:
+            h += n
+    return pts
+
+
+def polygon_pts(sides, size, x0, y0, scale=1.0, h0=0):
+    return turtle_path([("FD", size), ("RT", 360 / sides)] * sides, x0, y0, scale, h0)
+
+
+def centred(pts, cx, cy):
+    """Moves a list of points so the middle of their bounding box is at (cx, cy)."""
+    xs, ys = [a for a, b in pts], [b for a, b in pts]
+    dx, dy = cx - (min(xs) + max(xs)) / 2, cy - (min(ys) + max(ys)) / 2
+    return [(round(a + dx, 1), round(b + dy, 1)) for a, b in pts]
+
+
+def section_4():
+    # 1. The long way and the short way
+    long_code = ["FD 100", "RT 90"] * 4
+    sq = polygon_pts(4, 100, 350, 390, 1.6)
+    write("logo-repeat-long-short.svg", svg("Eight lines of code, FD 100 and RT 90 four times, draw the same square as one line: REPEAT 4 [FD 100 RT 90]", [
+        text(320, 40, "The long way and the short way", size=28, bold=True),
+        text(105, 78, "The long way", size=22, bold=True, fill=RED[1]),
+        *code_panel(20, 90, 170, 300, long_code, size=20, pad=12),
+        text(105, 424, "8 lines", size=24, bold=True, fill=RED[1]),
+        text(430, 78, "The short way", size=22, bold=True, fill=GREEN[1]),
+        *code_panel(230, 90, 400, 50, [[("REPEAT ", C_KW), ("4 ", C_NUM), ("[", C_TEXT), ("FD ", C_KW), ("100 ", C_NUM), ("RT ", C_KW), ("90", C_NUM), ("]", C_TEXT)]], size=22, pad=11),
+        text(430, 172, "1 line", size=24, bold=True, fill=GREEN[1]),
+        paper(300, 190, 260, 240),
+        poly(sq, color=BLUE[1], width=7, close=True),
+        turtle(350, 390, 0, s=1.4),
+        text(430, 466, "Both draw the same square!", size=22, bold=True),
+    ]))
+
+    # 2. The parts of REPEAT, and what happens each time round
+    parts = [text(320, 40, "How REPEAT works", size=28, bold=True),
+             box(30, 66, 150, 60, BLUE), text(105, 106, "REPEAT", size=28, bold=True, mono=True, fill=BLUE[1]),
+             box(196, 66, 64, 60, AMBER), text(228, 106, "4", size=30, bold=True, mono=True, fill=AMBER[1]),
+             box(276, 66, 334, 60, GREEN), text(443, 106, "[FD 100 RT 90]", size=28, bold=True, mono=True, fill=GREEN[1]),
+             text(105, 156, "do again", size=20, fill=BLUE[1], bold=True),
+             text(228, 156, "4 times", size=20, fill=AMBER[1], bold=True),
+             text(443, 156, "the part to do again", size=20, fill=GREEN[1], bold=True)]
+    for k in range(4):
+        px = 20 + k * 155
+        parts += [paper(px, 186, 140, 200), text(px + 70, 418, ["1st", "2nd", "3rd", "4th"][k] + " time", size=21, bold=True)]
+        x0, y0 = px + 30, 350
+        sqk = polygon_pts(4, 80, x0, y0)
+        parts.append(f'<path d="M{sqk[0][0]} {sqk[0][1]}' + "".join(f"L{a} {b}" for a, b in sqk[1:]) + '" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4 6"/>')
+        parts.append(poly(sqk[:k + 2], color=GREEN[1], width=6))
+        tx, ty = sqk[k + 1]
+        parts.append(turtle(tx, ty, (k + 1) * 90 % 360, s=1.1))
+    parts.append(text(320, 462, "Each time round: FD 100, then RT 90.", size=22, bold=True))
+    write("logo-repeat-parts.svg", svg("REPEAT 4 [FD 100 RT 90]. REPEAT means do again, 4 is how many times, and the commands in the square brackets are the part to do again. Each time round draws one more side of the square", parts))
+
+    # 3. Inside or outside the brackets
+    sq2 = polygon_pts(4, 50, 120, 330, 2.0)
+    parts = [text(320, 40, "Inside or outside the [ ]?", size=28, bold=True),
+             *code_panel(20, 66, 290, 46, [[("REPEAT ", C_KW), ("4 ", C_NUM), ("[FD ", C_TEXT), ("50 ", C_NUM), ("RT ", C_KW), ("90", C_NUM), ("]", C_TEXT)]], size=19, pad=11),
+             *code_panel(330, 66, 290, 46, [[("REPEAT ", C_KW), ("4 ", C_NUM), ("[FD ", C_TEXT), ("50", C_NUM), ("] ", C_TEXT), ("RT ", C_KW), ("90", C_NUM)]], size=19, pad=11),
+             paper(20, 126, 290, 270), paper(330, 126, 290, 270),
+             poly(sq2, color=GREEN[1], width=7, close=True), turtle(120, 330, 0, s=1.3),
+             poly([(475, 380), (475, 140)], color=RED[1], width=7), turtle(475, 160, 90, s=1.3),
+             text(165, 428, "RT 90 inside: a square", size=21, bold=True, fill=GREEN[1]),
+             text(475, 428, "RT 90 outside: one long line", size=21, bold=True, fill=RED[1]),
+             text(320, 466, "Only the commands inside the [ ] are repeated.", size=21)]
+    write("logo-repeat-inside-outside.svg", svg("REPEAT 4 [FD 50 RT 90] has the turn inside the brackets and draws a square. REPEAT 4 [FD 50] RT 90 has the turn outside, so the turtle walks 4 times in a straight line and turns only once at the end", parts))
+
+    # 4. The turn rule: all the turns add up to 360
+    hx = centred(polygon_pts(6, 60, 0, 0, 1.75), 185, 256)
+    parts = [text(320, 40, "The turn rule", size=28, bold=True), paper(20, 66, 330, 380),
+             poly(hx, color=BLUE[1], width=7, close=True)]
+    head = 0
+    for k in range(6):
+        cx, cy = hx[k + 1]
+        ex, ey = pt(cx, cy, 44, head)
+        parts.append(f'<line x1="{cx}" y1="{cy}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>')
+        parts.append(arc_arrow(cx, cy, 34, head + 6, head + 60, color=RED[1], marker="r", width=4))
+        head += 60
+    parts += [turtle(hx[0][0], hx[0][1], 0, s=1.2),
+              box(370, 80, 250, 150, AMBER), text(495, 118, "6 corners", size=24, bold=True, fill=AMBER[1]),
+              text(495, 158, "6 turns of 60", size=24, bold=True), text(495, 200, "6 × 60 = 360", size=26, bold=True, mono=True, fill=RED[1]),
+              box(370, 250, 250, 170, GREEN), text(495, 288, "One trip round =", size=22, bold=True, fill=GREEN[1]),
+              text(495, 318, "one full turn, 360.", size=22, bold=True, fill=GREEN[1]),
+              text(495, 362, "turn = 360 ÷ sides", size=20, bold=True, mono=True), text(495, 398, "360 ÷ 6 = 60", size=22, mono=True, fill=LINE),
+              text(320, 470, "The turns are the turtle's outside turns.", size=20, fill=LINE)]
+    write("logo-turn-rule.svg", svg("A hexagon has 6 corners. The turtle turns 60 at each one, and 6 times 60 is 360, one full turn. So the turn for any shape with equal sides is 360 divided by the number of sides", parts))
+
+    # 5. Table of polygons
+    rows = [("triangle", 3, 120, RED[1]), ("square", 4, 90, "#c2410c"), ("pentagon", 5, 72, GREEN[1]), ("hexagon", 6, 60, BLUE[1]), ("octagon", 8, 45, PURPLE[1])]
+    parts = [text(320, 40, "Shapes with equal sides", size=28, bold=True),
+             text(14, 300, "sides", size=21, anchor="start", bold=True, fill=LINE), text(14, 346, "turn", size=21, anchor="start", bold=True, fill=LINE)]
+    for k, (nm, n, t, col) in enumerate(rows):
+        cx = 112 + k * 118
+        size = {3: 88, 4: 74, 5: 60, 6: 50, 8: 34}[n]
+        pts = centred(polygon_pts(n, size, 0, 0, 1.0), cx, 150)
+        parts += [poly(pts, color=col, width=6, close=True),
+                  text(cx, 250, nm, size=19, bold=True, fill=col), text(cx, 300, str(n), size=26, bold=True),
+                  text(cx, 346, f"RT {t}", size=22, bold=True, mono=True, fill=RED[1])]
+    parts += [f'<line x1="14" y1="270" x2="626" y2="270" stroke="#cbd5e1" stroke-width="2"/>', f'<line x1="14" y1="316" x2="626" y2="316" stroke="#cbd5e1" stroke-width="2"/>',
+              text(320, 412, "REPEAT 5 [FD 80 RT 72]", size=24, bold=True, mono=True, fill=GREEN[1]),
+              text(320, 452, "The REPEAT number is the number of sides.", size=21)]
+    write("logo-polygon-table.svg", svg("Shapes with equal sides: a triangle has 3 sides and turns of 120, a square 4 and 90, a pentagon 5 and 72, a hexagon 6 and 60, and an octagon 8 and 45", parts))
+
+    # 6. A circle is many tiny steps
+    parts = [text(320, 40, "More, smaller steps = rounder", size=28, bold=True)]
+    for k, (n, lab) in enumerate([(6, "REPEAT 6"), (12, "REPEAT 12"), (36, "REPEAT 36")]):
+        px = 20 + k * 205
+        r = 70
+        side = 2 * r * math.sin(math.pi / n)
+        pts = centred(polygon_pts(n, side, 0, 0, 1.0), px + 95, 215)
+        parts += [paper(px, 70, 190, 290), poly(pts, color=BLUE[1], width=5, close=True),
+                  text(px + 95, 392, lab, size=21, bold=True, mono=True, fill=BLUE[1]), text(px + 95, 420, f"{n} sides, RT {360 // n}", size=19, fill=LINE)]
+    parts.append(text(320, 464, "REPEAT 36 [FD 10 RT 10] looks like a circle.", size=22, bold=True))
+    write("logo-circle-steps.svg", svg("A shape with 6 sides looks like a hexagon, 12 sides looks rounder, and 36 tiny sides with turns of 10 looks like a circle", parts))
+
+    # 7. ARC
+    parts = [text(320, 40, "ARC angle radius", size=28, bold=True)]
+    for k, ang in enumerate([90, 180, 360]):
+        px = 20 + k * 205
+        cx, cy, r = px + 95, 210, 70
+        if ang == 360:
+            parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{BLUE[1]}" stroke-width="6"/>')
+        else:
+            x1, y1 = pt(cx, cy, r, ang)
+            parts.append(f'<path d="M{cx} {cy - r}A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{BLUE[1]}" stroke-width="6" stroke-linecap="round"/>')
+        parts.insert(1, paper(px, 70, 190, 280))   # paper goes under the arcs
+        parts += [turtle(cx, cy, 0, s=1.2), text(px + 95, 384, f"ARC {ang} 70", size=24, bold=True, mono=True, fill=BLUE[1])]
+        if ang == 360:
+            parts += [f'<line x1="{cx}" y1="{cy}" x2="{cx + r}" y2="{cy}" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="6 5"/>',
+                      text(cx + 35, cy + 30, "70", size=20, bold=True, fill=RED[1])]
+    parts += [text(320, 426, "The first number is how far round. The second is the radius.", size=20),
+              text(320, 460, "The turtle stays in the middle.", size=22, bold=True)]
+    write("logo-arc.svg", svg("ARC 90 70 draws a quarter of a circle, ARC 180 70 draws half a circle and ARC 360 70 draws a whole circle, all round the turtle, which stays in the middle. 70 is the radius", parts))
+
+    # 8. A REPEAT inside a REPEAT
+    O = (490, 270)
+    parts = [text(320, 40, "A REPEAT inside a REPEAT", size=28, bold=True),
+             *code_panel(16, 70, 330, 170, [[("REPEAT ", PURPLE[0]), ("8 ", C_NUM), ("[", PURPLE[0])],
+                                            [("  REPEAT ", "#86efac"), ("4 ", C_NUM), ("[FD ", "#86efac"), ("50 ", C_NUM), ("RT ", "#86efac"), ("90", C_NUM), ("]", "#86efac")],
+                                            [("  RT ", PURPLE[0]), ("45", C_NUM)], [("]", PURPLE[0])]], size=21),
+             box(16, 262, 330, 82, GREEN), text(181, 296, "Inside: REPEAT 4", size=22, bold=True, fill=GREEN[1]), text(181, 326, "draws one square.", size=21),
+             box(16, 360, 330, 104, PURPLE), text(181, 394, "Outside: REPEAT 8", size=22, bold=True, fill=PURPLE[1]),
+             text(181, 424, "draws 8 squares,", size=21), text(181, 450, "with RT 45 after each one.", size=21),
+             paper(362, 70, 262, 394)]
+    for k in range(8):
+        pts = polygon_pts(4, 50, O[0], O[1], 1.5, h0=45 * k)
+        parts.append(poly(pts, color=GREEN[1] if k == 0 else "#a78bfa", width=6 if k == 0 else 4, close=True))
+    parts.append(turtle(O[0], O[1], 0, s=1.1))
+    write("logo-nested-repeat.svg", svg("REPEAT 8 [REPEAT 4 [FD 50 RT 90] RT 45]. The inner REPEAT 4 draws one square. The outer REPEAT 8 draws 8 squares, turning 45 after each one, to make a ring of squares", parts))
+
+    # 9. The polygon family (project)
+    fam = [(3, "#dc2626", "red"), (4, "#ea580c", "orange"), (5, "#15803d", "green"), (6, "#1d4ed8", "blue"), (7, "#7e22ce", "purple"), (8, "#92400e", "brown")]
+    parts = [text(320, 40, "The polygon family", size=28, bold=True), paper(20, 66, 360, 400)]
+    for k, (n, col, nm) in enumerate(fam):
+        parts.append(poly(polygon_pts(n, 50, 104, 300, 2.3), color=col, width=5, close=True))
+        y = 100 + k * 52
+        parts += [f'<rect x="400" y="{y}" width="30" height="30" rx="6" fill="{col}"/>',
+                  text(442, y + 23, f"{n} sides", size=21, anchor="start", bold=True),
+                  text(540, y + 23, nm, size=20, anchor="start", fill=LINE)]
+    parts += [turtle(104, 300, 0, s=1.1), text(510, 430, "All start at the", size=20, fill=LINE), text(510, 456, "same place.", size=20, fill=LINE)]
+    write("logo-polygon-family.svg", svg("Six shapes drawn from the same starting place: 3, 4, 5, 6, 7 and 8 sides, each in a different colour. Each new shape is bigger and rounder than the last", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -557,6 +727,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2, section_3):
+    for fn in (section_1, section_2, section_3, section_4):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()
