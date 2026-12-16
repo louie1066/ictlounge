@@ -1516,9 +1516,15 @@
      and shows a "Nothing yet" line when no entry is visible. */
   var cheat = document.getElementById("pc-cheat");
   var cheatFab = document.querySelector(".pc-cheat-fab");
+  var cheatShade = document.createElement("div");   // dark background behind the open panel (css: .pc-cheat-shade); a click on it closes the panel
+  cheatShade.className = "pc-cheat-shade";
+  cheatShade.hidden = true;
+  cheatShade.setAttribute("aria-hidden", "true");
+  if (cheat) { document.body.appendChild(cheatShade); cheatShade.addEventListener("click", function () { cheatOpen(false, true); }); }
   function cheatOpen(open, focus) {
     if (!cheat) { return; }
     cheat.hidden = !open;
+    cheatShade.hidden = !open;   // the page behind darkens, as behind an enlarged picture
     cheatFab.setAttribute("aria-expanded", open ? "true" : "false");
     cheatFab.classList.toggle("is-open", open);
     if (focus) { (open ? cheat.querySelector(".calc-close") : cheatFab).focus({ preventScroll: true }); }

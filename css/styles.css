@@ -6361,6 +6361,12 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
     box-sizing: border-box; width: min(9.5rem, calc(50% - 4px)); padding-left: 8px; padding-right: 8px;
     white-space: nowrap; justify-content: center; text-align: center; }
 }
+/* Dark background behind the open Cheat sheet: the same black and the same 0.22s fade as the enlarged-picture viewer.
+   It sits above the header (50) and the page, below the Cheat sheet button and panel (60). */
+.pc-cheat-shade { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, 0.88); animation: viewer-fade 0.22s ease-out; }
+.pc-cheat-shade[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .pc-cheat-shade { animation: none; } }
+@media print { .pc-cheat-shade { display: none !important; } }
 @media (max-width: 480px) { .pc-cheat-panel { width: auto; } }
 @media print { .pc-cheat-panel, .pc-cheat-fab { display: none !important; } }
 
