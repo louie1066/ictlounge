@@ -3450,7 +3450,7 @@ def timeline_graphic(prefix=""):
             f'<a class="tl-card" href="{prefix}{e["id"]}.html">'
             f'<img src="{prefix}../../{e["image"]}" alt="" width="1200" height="900"{' loading="lazy"' if k >= 8 else ''} decoding="async">'
             f'<span class="tl-date">{esc(e["date_label"])}</span><span class="tl-name">{esc(e["title"])}</span></a>'
-            f'<span class="tl-dot" aria-hidden="true"></span><span class="tl-dir" aria-hidden="true"></span></li>')
+            f'<span class="tl-dot" aria-hidden="true"></span></li>')
     used = []
     for e in TIMELINE["entries"]:
         if not used or used[-1][0] != e["era"]:
