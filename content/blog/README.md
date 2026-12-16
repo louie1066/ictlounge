@@ -37,7 +37,8 @@ Add an entry to `BLOG_CATEGORIES` in `generate.py` (key, label, description, int
 ## Timelines
 Each timeline is a folder `content/blog/<slug>/` that builds `/blog/<slug>/`: an intro page with a sideways-scrolling timeline
 (js/timeline.js; snake layout from 1024px) and one short page per development. Current timelines:
-`computing-history-timeline` (Computing History Timeline). They are listed in `TIMELINES` in `generate.py` (slug, title,
+`computing-history-timeline` (Computing History Timeline) and `gaming-history-timeline` (Gaming History Timeline;
+batch 1 has 5 rows, later batches 7). They are listed in `TIMELINES` in `generate.py` (slug, title,
 summary, menu_blurb, page_title, aria_label), and the menu panel, phone drawer, Blog index, site map and search follow that order.
 A timeline with no entry files is not built or linked.
 
