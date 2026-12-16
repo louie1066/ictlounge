@@ -4474,7 +4474,7 @@ def pc_notes_concept(section, concept, number):
     cid = concept["id"]
     out = [f'<section class="lesson-card pc-notes-card" id="{cid}" aria-labelledby="{cid}-title">',
            f'<h2 id="{cid}-title">{number}. {esc(concept["title"])}</h2>', concept["intro"]]
-    out += [f'<aside class="callout callout-blue"><p><strong>{esc(t["term"])}</strong> {t["say"]}</p></aside>' for t in concept.get("terms", [])]
+    out += [pc_key_term({"word": html.unescape(t["term"]), "say": t["say"]}) for t in concept.get("terms", [])]   # key word cards, as in the lessons
     if concept.get("steps"):
         out.append('<h3 class="section-divider">Step by step</h3><ol class="pc-notes-steps">'
                    + "".join(f"<li>{s}</li>" for s in concept["steps"]) + "</ol>")
