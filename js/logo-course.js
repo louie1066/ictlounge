@@ -749,7 +749,10 @@
           break;
         }
         case "pen_size": ok = segs.some(function (s) { return s.w >= (c.min || 2); }); break;
-        case "fills": ok = res.events.filter(function (ev) { return ev.k === "fill"; }).length >= (c.min || 1); break;
+        case "fills": ok = res.events.filter(function (ev) {
+          // c.inside = [x1, y1, x2, y2]: the fill must start inside this box, so a fill that floods the whole screen does not count
+          return ev.k === "fill" && (!c.inside || (ev.x >= c.inside[0] && ev.x <= c.inside[2] && ev.y >= c.inside[1] && ev.y <= c.inside[3]));
+        }).length >= (c.min || 1); break;
         case "label": ok = res.events.some(function (ev) { return ev.k === "label" && (!c.text || ev.text.toLowerCase().indexOf(c.text.toLowerCase()) !== -1); }); break;
         case "bg": ok = res.usedBg; break;
         case "proc": {

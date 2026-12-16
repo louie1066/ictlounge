@@ -3965,7 +3965,7 @@ PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "cod
 HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid", "style"}
 # Logo tasks (js/logo-course.js): lines (straight lines drawn: min, max, len), shape (same drawing as "code" or as the task's
 # "trace", with "move" to allow it anywhere and "extra" to allow more lines), ends_at (x, y, heading), closed (back at the start
-# of the first line), colours (min different pen colours, or one "colour"), pen_size (min), fills (min), label (text), bg,
+# of the first line), colours (min different pen colours, or one "colour"), pen_size (min), fills (min, and "inside" [x1 y1 x2 y2]: where the fill must start), label (text), bg,
 # proc (name, inputs, used), code_has / code_lacks and valid (runs with no mistake).
 LOGO_CHECK_TYPES = {"code_has", "code_lacks", "valid", "lines", "shape", "ends_at", "closed", "colours", "pen_size", "fills",
                     "label", "bg", "proc"}

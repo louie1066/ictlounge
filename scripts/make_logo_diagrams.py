@@ -431,6 +431,125 @@ def section_2():
     write("logo-house-plan.svg", svg("A house is a square for the walls and a triangle for the roof. After the square, walk up the left wall, turn right 30 degrees, then draw the triangle with turns of 120", parts))
 
 
+def swatch(x, y, w, h, col, label=None, lc=INK, size=22):
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{col}" stroke="#475569" stroke-width="2.5"/>']
+    if label:
+        out.append(text(x + w / 2, y + h + 28, label, size=size, bold=True, fill=lc))
+    return out
+
+
+def section_3():
+    # 1. Pen down and pen up
+    write("logo-pen-up-down.svg", svg("With the pen down the turtle draws a line as it walks. With the pen up it walks without drawing", [
+        text(320, 44, "The pen: down or up", size=28, bold=True),
+        text(160, 92, "PD  pen down", size=24, bold=True, mono=True, fill=GREEN[1]),
+        text(480, 92, "PU  pen up", size=24, bold=True, mono=True, fill=AMBER[1]),
+        paper(30, 110, 260, 290), paper(350, 110, 260, 290),
+        line(160, 360, 160, 230, color=INK, width=7),
+        turtle(160, 220, 0, s=2, pen=INK, pen_down=True),
+        f'<path d="M480 360V230" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>',
+        turtle(480, 220, 0, s=2, pen_down=False),
+        text(160, 436, "The turtle draws a line.", size=21), text(160, 462, "The dot in its shell is filled.", size=19, fill=LINE),
+        text(480, 436, "The turtle moves. No line!", size=21), text(480, 462, "The dot in its shell is empty.", size=19, fill=LINE)]))
+
+    # 2. A dashed line
+    parts = [text(320, 44, "Draw, gap, draw", size=28, bold=True),
+             *code_panel(24, 84, 190, 250, ["FD 30", "PU", "FD 20", "PD", "FD 30"], size=24),
+             paper(300, 70, 320, 396),
+             line(460, 420, 460, 340, color=BLUE[1], width=9),
+             '<path d="M460 340V280" stroke="#94a3b8" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>',
+             line(460, 280, 460, 200, color=BLUE[1], width=9),
+             turtle(460, 190, 0, s=1.7),
+             text(440, 386, "draw", size=22, anchor="end", bold=True, fill=BLUE[1]),
+             text(440, 316, "gap", size=22, anchor="end", bold=True, fill=LINE),
+             text(440, 246, "draw", size=22, anchor="end", bold=True, fill=BLUE[1]),
+             text(120, 372, "PU makes the gap.", size=21, bold=True), text(120, 402, "PD starts drawing", size=21), text(120, 430, "again.", size=21)]
+    write("logo-dashed-line.svg", svg("FD 30, PU, FD 20, PD, FD 30 draws a line, then a gap, then a line", parts))
+
+    # 3. Colour names
+    names = [("red", "#ff0000"), ("orange", "#ffa500"), ("yellow", "#ffff00"), ("green", "#008000"),
+             ("blue", "#0000ff"), ("purple", "#800080"), ("pink", "#ffc0cb"), ("brown", "#a52a2a")]
+    parts = [text(320, 44, "Colour names", size=28, bold=True), text(320, 80, "SETPC red    SETPC blue    SETPC pink", size=22, mono=True, fill=BLUE[1], bold=True)]
+    for k, (nm, hx) in enumerate(names):
+        cx, cy = 28 + (k % 4) * 152, 120 + (k // 4) * 160
+        parts += swatch(cx, cy, 130, 90, hx, nm)
+    parts.append(text(320, 462, "Write the name in small letters or capitals.", size=20, fill=LINE))
+    write("logo-colour-names.svg", svg("Colour names you can use after SETPC: red, orange, yellow, green, blue, purple, pink and brown", parts))
+
+    # 4. Colour numbers 0 to 15
+    pal = ["#000000", "#0000ff", "#00ff00", "#00ffff", "#ff0000", "#ff00ff", "#ffff00", "#ffffff",
+           "#9b603b", "#c58812", "#64a240", "#78bbbb", "#ff9577", "#9071d0", "#ffa300", "#b7b7b7"]
+    parts = [text(320, 44, "Colour numbers: 0 to 15", size=28, bold=True)]
+    for k, hx in enumerate(pal):
+        cx, cy = 28 + (k % 4) * 152, 66 + (k // 4) * 90
+        r, g, b = int(hx[1:3], 16), int(hx[3:5], 16), int(hx[5:7], 16)
+        tc = "#ffffff" if (r * 0.3 + g * 0.59 + b * 0.11) < 110 else INK
+        parts += [f'<rect x="{cx}" y="{cy}" width="130" height="76" rx="10" fill="{hx}" stroke="#475569" stroke-width="2.5"/>',
+                  text(cx + 65, cy + 50, str(k), size=34, bold=True, fill=tc)]
+    parts.append(text(320, 446, "SETPC 4 gives a red pen.  SETPC 1 gives a blue pen.", size=21, bold=True))
+    parts.append(text(320, 472, "Only 0 to 15 work. SETPC 16 gives a mistake.", size=20, fill=RED[1], bold=True))
+    write("logo-colour-numbers.svg", svg("The colour numbers 0 to 15: 0 black, 1 blue, 2 green, 3 cyan, 4 red, 5 magenta, 6 yellow, 7 white and more", parts))
+
+    # 5. Mix your own colour: [r g b]
+    parts = [text(320, 44, "Mix your own colour", size=28, bold=True),
+             text(320, 90, "SETPC [255 128 0]", size=30, bold=True, mono=True, fill=BLUE[1])]
+    for k, (nm, num, col, bar) in enumerate([("red", 255, RED, 1.0), ("green", 128, GREEN, 0.5), ("blue", 0, BLUE, 0.0)]):
+        bx = 40 + k * 190
+        parts += [box(bx, 120, 170, 160, col), text(bx + 85, 158, nm, size=24, bold=True, fill=col[1]),
+                  text(bx + 85, 214, str(num), size=44, bold=True, fill=INK),
+                  f'<rect x="{bx + 20}" y="238" width="130" height="16" rx="8" fill="#ffffff" stroke="{col[1]}" stroke-width="2"/>',
+                  f'<rect x="{bx + 20}" y="238" width="{130 * bar:.0f}" height="16" rx="8" fill="{col[1]}"/>']
+    parts += [arrow("M320 292V338"), *swatch(220, 346, 200, 66, "#ff8000", "orange"),
+              text(320, 468, "Each number is from 0 (none) to 255 (the most).", size=20, fill=LINE)]
+    write("logo-colour-rgb.svg", svg("A list of three numbers in square brackets mixes red, green and blue. Red 255, green 128 and blue 0 make orange", parts))
+
+    # 6. Pen sizes
+    parts = [text(320, 44, "Pen size", size=28, bold=True)]
+    for k, (sz, wd) in enumerate([(1, 2), (3, 5), (6, 9), (10, 15), (20, 24)]):
+        y = 104 + k * 70
+        parts += [text(30, y + 8, f"SETPENSIZE {sz}", size=22, anchor="start", mono=True, bold=True, fill=BLUE[1]),
+                  line(330, y, 600, y, color=INK, width=wd)]
+    parts.append(text(320, 462, "A bigger number makes a thicker line. The pen starts at size 1.", size=20, fill=LINE))
+    write("logo-pen-size.svg", svg("SETPENSIZE changes how thick the lines are: sizes 1, 3, 6, 10 and 20", parts))
+
+    # 7. Hide and show the turtle
+    ell = [(150, 360), (150, 220), (230, 220)]
+    parts = [text(320, 44, "Hide and show the turtle", size=28, bold=True),
+             paper(30, 80, 280, 330), paper(330, 80, 280, 330),
+             text(170, 112, "Turtle shown", size=22, bold=True, fill=GREEN[1]), text(470, 112, "HT  Turtle hidden", size=22, bold=True, mono=True, fill=AMBER[1]),
+             poly(ell, color=INK, width=7), turtle(230, 220, 90, s=1.8),
+             poly([(x + 300, y) for x, y in ell], color=INK, width=7),
+             text(470, 440, "The lines are still drawn!", size=22, bold=True),
+             text(170, 440, "ST brings the turtle back.", size=22, bold=True, fill=GREEN[1])]
+    write("logo-hide-show.svg", svg("With the turtle shown you can see it. After HT the turtle is hidden but the lines are still drawn. ST shows it again", parts))
+
+    # 8. Fill steps
+    def sq(x0, y0, size=100, col=INK, fill=None, w=7):
+        f = f'fill="{fill}"' if fill else 'fill="none"'
+        return f'<rect x="{x0}" y="{y0}" width="{size}" height="{size}" {f} stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>'
+    parts = [text(320, 44, "How to fill a shape", size=28, bold=True)]
+    for k, (head, sub) in enumerate([("1  Close it", "Draw every side"), ("2  Step inside", "PU RT 45 FD 50"), ("3  FILL", "SETFC yellow")]):
+        px = 15 + k * 210
+        parts += [paper(px, 70, 190, 270), text(px + 95, 372, head, size=24, bold=True, fill=BLUE[1]), text(px + 95, 404, sub, size=19, mono=(k > 0), fill=LINE)]
+    parts += [sq(60, 160), turtle(60, 260, 0, s=1.5),
+              text(105, 128, "turtle on the line", size=17, fill=RED[1], bold=True),
+              sq(270, 160), turtle(320, 210, 45, s=1.5, pen_down=False),
+              sq(480, 160, fill="#ffff00"), turtle(530, 210, 45, s=1.5, pen_down=False)]
+    parts.append(text(320, 452, "FILL colours the space round the turtle, up to the lines.", size=21, bold=True))
+    write("logo-fill-steps.svg", svg("To fill a shape, draw all its sides, step inside it with the pen up, then use FILL", parts))
+
+    # 9. A gap lets the colour leak
+    parts = [text(320, 44, "Close the shape!", size=28, bold=True),
+             paper(30, 80, 280, 330), paper(330, 80, 280, 330),
+             sq(90, 150, 160, fill="#ffff00", w=7),
+             f'<rect x="331" y="81" width="278" height="328" rx="5" fill="#ffd9a0"/>',
+             f'<path d="M390 150H550V310M390 150V310" stroke="{INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+             f'<rect x="395" y="154" width="150" height="150" fill="#ffd9a0"/>',
+             text(170, 120, "Closed", size=24, bold=True, fill=GREEN[1]), text(470, 120, "A gap!", size=24, bold=True, fill=RED[1]),
+             text(170, 440, "The colour stays inside.", size=21), text(470, 440, "The colour leaks out", size=21), text(470, 466, "over the whole screen.", size=21)]
+    write("logo-fill-leak.svg", svg("A closed shape keeps the fill colour inside. A shape with a gap lets the colour spread over the whole drawing area", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -438,6 +557,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2):
+    for fn in (section_1, section_2, section_3):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()
