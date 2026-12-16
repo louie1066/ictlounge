@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A normal element such as p has an opening tag, content and a closing tag. An empty element such as br is one tag with no content and nothing to close</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal and empty elements</text>
+  <rect x="24" y="64" width="592" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="100" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Normal element</text>
+  <rect x="44" y="116" width="280" height="64" rx="8" fill="#0b1220"/>
+  <text x="58" y="158.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Hi</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="350" y="138" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">opening tag,</text>
+  <text x="350" y="164" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">content and</text>
+  <text x="350" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">closing tag</text>
+  <rect x="24" y="232" width="592" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="44" y="268" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Empty element</text>
+  <rect x="44" y="284" width="140" height="64" rx="8" fill="#0b1220"/>
+  <text x="58" y="326.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;br&gt;</tspan></text>
+  <text x="212" y="306" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">one tag only: no content,</text>
+  <text x="212" y="332" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">so there is nothing to close</text>
+  <rect x="24" y="400" width="592" height="60" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="438" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Do not write &lt;/br&gt;. There is nothing to close.</text>
+</svg>

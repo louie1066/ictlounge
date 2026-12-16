@@ -341,6 +341,97 @@ def section_2():
     ]))
 
 
+def notes_2():
+    # Notes: who uses your headings
+    cols = [(14, BLUE, "Readers"), (222, PURPLE, "Screen readers"), (430, GREEN, "Search engines")]
+    parts = [text(320, 40, "Who uses your headings?", size=26, bold=True)]
+    for x, col, name in cols:
+        parts += [box(x, 64, 196, 340, col, rx=12), text(x + 98, 100, name, size=22, bold=True, fill=col[1])]
+    x = 14   # readers: a page with heading bars and lines of text
+    parts += [box(x + 20, 120, 156, 150, WHITE, rx=6),
+              f'<rect x="{x + 34}" y="136" width="110" height="16" rx="3" fill="{INK}"/>',
+              f'<rect x="{x + 34}" y="164" width="128" height="9" rx="3" fill="#cbd5e1"/>',
+              f'<rect x="{x + 34}" y="182" width="112" height="9" rx="3" fill="#cbd5e1"/>',
+              f'<rect x="{x + 34}" y="206" width="86" height="16" rx="3" fill="{INK}"/>',
+              f'<rect x="{x + 34}" y="234" width="128" height="9" rx="3" fill="#cbd5e1"/>',
+              f'<rect x="{x + 34}" y="252" width="100" height="9" rx="3" fill="#cbd5e1"/>']
+    parts += [text(x + 98, 304 + 26 * k, s, size=19) for k, s in enumerate(["skim the", "headings to find", "the part they", "want"])]
+    x = 222   # screen readers: a list of the page's headings
+    parts += [box(x + 18, 120, 160, 150, WHITE, rx=6)]
+    parts += [text(x + 34, 152 + 32 * k, s, size=19, anchor="start", mono=True) for k, s in enumerate(["h1 Pets", " h2 Dogs", " h2 Cats", "  h3 Food"])]
+    parts += [text(x + 98, 304 + 26 * k, s, size=19) for k, s in enumerate(["read pages out", "loud and jump", "from heading", "to heading"])]
+    x = 430   # search engines: a search box and a result
+    parts += [f'<rect x="{x + 16}" y="120" width="164" height="38" rx="19" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>',
+              text(x + 32, 146, "dog walking", size=18, anchor="start"),
+              box(x + 16, 172, 164, 98, WHITE, rx=6),
+              text(x + 28, 202, "Looking After", size=18, anchor="start", fill=BLUE[1], bold=True),
+              text(x + 28, 226, "Pets", size=18, anchor="start", fill=BLUE[1], bold=True),
+              f'<rect x="{x + 28}" y="242" width="136" height="9" rx="3" fill="#cbd5e1"/>']
+    parts += [text(x + 98, 304 + 26 * k, s, size=19) for k, s in enumerate(["read headings", "to find out what", "the page is", "about"])]
+    parts += [text(320, 450, "Clear headings, in order, help everyone.", size=22, bold=True, fill=PURPLE[1])]
+    write("html-heading-helpers.svg", svg("Headings help three groups: readers skim them, screen readers jump between them, and search engines read them to find out what a page is about", parts))
+
+    # Notes: the same paragraph wraps differently on a phone and a laptop
+    write("html-wrapping.svg", svg("One paragraph of code. On a narrow phone the text wraps onto five lines; on a wide laptop it fits on two lines", [
+        text(320, 40, "Text wraps to fit the screen", size=26, bold=True),
+        *code_panel(20, 58, 600, 82, [[("<p>", C_TAG), ("Red pandas live in", C_TEXT)],
+                                      [("tall trees in the mountains of Asia.", C_TEXT), ("</p>", C_TAG)]], size=20),
+        arrow("M133 144V166"), arrow("M436 144V176"),
+        box(48, 170, 170, 236, ("#f1f5f9", "#475569"), rx=22),
+        f'<rect x="62" y="194" width="142" height="188" rx="4" fill="#ffffff" stroke="#cbd5e1"/>',
+        *[text(74, 224 + 30 * k, s, size=20, anchor="start") for k, s in enumerate(["Red pandas", "live in tall", "trees in the", "mountains of", "Asia."])],
+        text(133, 446, "Phone: 5 lines", size=20, bold=True, fill=BLUE[1]),
+        box(266, 182, 340, 150, ("#f1f5f9", "#475569"), rx=10),
+        f'<rect x="280" y="196" width="312" height="122" rx="4" fill="#ffffff" stroke="#cbd5e1"/>',
+        f'<path d="M244 348H628l-20 20H264z" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>',
+        text(294, 230, "Red pandas live in tall trees", size=19, anchor="start"),
+        text(294, 258, "in the mountains of Asia.", size=19, anchor="start"),
+        text(436, 446, "Laptop: 2 lines", size=20, bold=True, fill=GREEN[1]),
+        text(436, 404, "The browser does this by itself.", size=18, fill=LINE),
+    ]))
+
+    # Notes: messy and tidy code make the same page
+    b, top = browser(380, 150, 246, 210, tab="My Pets")
+    write("html-tidy-code.svg", svg("Messy code squashed onto three lines and tidy code with one element on each line both make the same page: the heading My Pets and two paragraphs", [
+        text(320, 40, "Messy or tidy: the same page", size=26, bold=True),
+        text(20, 82, "Messy", size=22, anchor="start", bold=True, fill=RED[1]),
+        *code_panel(20, 94, 336, 106, [
+            [("<h1>", C_TAG), ("My Pets", C_TEXT), ("</h1><p>", C_TAG), ("I", C_TEXT)],
+            [("have a dog.", C_TEXT), ("</p>   <p>", C_TAG)],
+            [("He is Max.", C_TEXT), ("</p>", C_TAG)],
+        ], size=18),
+        text(20, 234, "Tidy", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        *code_panel(20, 246, 336, 132, [
+            [("<h1>", C_TAG), ("My Pets", C_TEXT), ("</h1>", C_TAG)],
+            "",
+            [("<p>", C_TAG), ("I have a dog.", C_TEXT), ("</p>", C_TAG)],
+            [("<p>", C_TAG), ("He is Max.", C_TEXT), ("</p>", C_TAG)],
+        ], size=18),
+        arrow("M358 148L376 196"), arrow("M358 312L376 300"),
+        *b,
+        text(396, top + 40, "My Pets", size=28, anchor="start", bold=True),
+        text(396, top + 76, "I have a dog.", size=18, anchor="start"),
+        text(396, top + 104, "He is Max.", size=18, anchor="start"),
+        text(320, 422, "The browser shows both the same way.", size=21),
+        text(320, 454, "Tidy code is easier for people to read.", size=21, bold=True, fill=PURPLE[1]),
+    ]))
+
+    # Notes: a normal element has two tags, an empty element has one
+    write("html-empty-element.svg", svg("A normal element such as p has an opening tag, content and a closing tag. An empty element such as br is one tag with no content and nothing to close", [
+        text(320, 42, "Normal and empty elements", size=26, bold=True),
+        box(24, 64, 592, 150, BLUE, rx=12),
+        text(44, 100, "Normal element", size=22, anchor="start", bold=True, fill=BLUE[1]),
+        *code_panel(44, 116, 280, 64, [[("<p>", C_TAG), ("Hi", C_TEXT), ("</p>", C_TAG)]], size=28),
+        *[text(350, 138 + 26 * k, s, size=20, anchor="start") for k, s in enumerate(["opening tag,", "content and", "closing tag"])],
+        box(24, 232, 592, 150, GREEN, rx=12),
+        text(44, 268, "Empty element", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        *code_panel(44, 284, 140, 64, [[("<br>", C_TAG)]], size=28),
+        *[text(212, 306 + 26 * k, s, size=20, anchor="start") for k, s in enumerate(["one tag only: no content,", "so there is nothing to close"])],
+        box(24, 400, 592, 60, RED, rx=10),
+        text(320, 438, "Do not write </br>. There is nothing to close.", size=21, bold=True, fill=RED[1]),
+    ]))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -350,3 +441,4 @@ if __name__ == "__main__":
     section_1()
     notes_1()
     section_2()
+    notes_2()

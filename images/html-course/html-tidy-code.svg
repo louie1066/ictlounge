@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Messy code squashed onto three lines and tidy code with one element on each line both make the same page: the heading My Pets and two paragraphs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Messy or tidy: the same page</text>
+  <text x="20" y="82" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Messy</text>
+  <rect x="20" y="94" width="336" height="106" rx="8" fill="#0b1220"/>
+  <text x="34" y="126.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">My Pets</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;&lt;p&gt;</tspan><tspan fill="#f8fafc">I</tspan></text>
+  <text x="34" y="152.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">have a dog.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;   &lt;p&gt;</tspan></text>
+  <text x="34" y="178.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">He is Max.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="20" y="234" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Tidy</text>
+  <rect x="20" y="246" width="336" height="132" rx="8" fill="#0b1220"/>
+  <text x="34" y="278.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">My Pets</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="34" y="304.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"></tspan></text>
+  <text x="34" y="330.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">I have a dog.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="34" y="356.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">He is Max.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <path d="M358 148L376 196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M358 312L376 300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="380" y="150" width="246" height="210" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M394 192V166a6 6 0 0 1 6-6h166a6 6 0 0 1 6 6V192" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="406" y="184" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">My Pets</text>
+  <rect x="392" y="200" width="222" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="408" y="220" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">my-page.html</text>
+  <rect x="388" y="236" width="230" height="116" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="396" y="276" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">My Pets</text>
+  <text x="396" y="312" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">I have a dog.</text>
+  <text x="396" y="340" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">He is Max.</text>
+  <text x="320" y="422" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The browser shows both the same way.</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Tidy code is easier for people to read.</text>
+</svg>
