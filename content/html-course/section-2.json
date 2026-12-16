@@ -8,7 +8,19 @@
     {
      "type": "learn",
      "title": "Six sizes of heading",
-     "html": "<p>Most pages are split into parts, and each part has a heading. HTML has six heading tags.</p><aside class=\"callout callout-blue\"><p><strong>A heading</strong> is a title for one part of a page. It tells the reader what that part is about.</p></aside><aside class=\"callout callout-blue\"><p><strong>The heading tags</strong> go from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> is the biggest and most important. <code>&lt;h6&gt;</code> is the smallest.</p></aside><p>The number tells the browser how important the heading is. A bigger number means a smaller, less important heading.</p>",
+     "html": "<p>Most pages are split into parts, and each part has a heading. HTML has six heading tags.</p><!--term--><!--term--><p>The number tells the browser how important the heading is. A bigger number means a smaller, less important heading.</p>",
+     "terms": [
+      {
+       "word": "Heading",
+       "say": "A title for one part of a page. It tells the reader what that part is about."
+      },
+      {
+       "word": "Heading tags",
+       "say": "<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> is the biggest and most important. <code>&lt;h6&gt;</code> is the smallest.",
+       "eg": "<h2>Food</h2>",
+       "mark": "<h2>"
+      }
+     ],
      "image": {
       "src": "html-course/html-heading-sizes.svg",
       "alt": "The six heading tags in order. <h1> makes the biggest heading and <h6> the smallest. There is no <h7>: headings stop at <h6>.",
@@ -70,6 +82,11 @@
        "code": "<h1> then <h2> then <h3>",
        "say": "Use headings in order, like a contents page. Do not skip a level."
       }
+     ],
+     "remember": [
+      "There are six headings, from <code>&lt;h1&gt;</code> (biggest) to <code>&lt;h6&gt;</code>.",
+      "Use one <code>&lt;h1&gt;</code> for the name of the page.",
+      "Put headings in order, like a contents page."
      ]
     },
     {
@@ -225,7 +242,14 @@
     {
      "type": "learn",
      "title": "Paragraphs",
-     "html": "<p>Most of the text on a web page is in paragraphs.</p><aside class=\"callout callout-blue\"><p><strong>A paragraph</strong> is a block of text about one idea. It goes between <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>, and the browser leaves a gap above and below it.</p></aside><p>Start a new paragraph each time you move on to a new idea, just like you do in a story.</p>",
+     "html": "<p>Most of the text on a web page is in paragraphs.</p><!--term--><p>Start a new paragraph each time you move on to a new idea, just like you do in a story.</p>",
+     "terms": [
+      {
+       "word": "Paragraph",
+       "say": "A block of text about one idea. The browser leaves a gap above and below it.",
+       "eg": "<p>I like cats.</p>"
+      }
+     ],
      "image": {
       "src": "html-course/html-paragraphs.svg",
       "alt": "Code with a heading and three p elements, and the page it makes. Each paragraph is its own block of text, with a gap between one paragraph and the next. The browser adds the gaps.",
@@ -269,7 +293,12 @@
       "<h2>Why does it shine?</h2>",
       "<p>The Moon does not make its own light. It reflects light from the Sun.</p>"
      ],
-     "after": "<ul><li>Try it. The long paragraph wraps onto more lines when it reaches the edge of the preview.</li><li>The paragraph is one line in the code, but it can be several lines on the page.</li></ul>"
+     "after": "<ul><li>Try it. The long paragraph wraps onto more lines when it reaches the edge of the preview.</li><li>The paragraph is one line in the code, but it can be several lines on the page.</li></ul>",
+     "remember": [
+      "Each paragraph goes between <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>.",
+      "The browser adds a gap between paragraphs.",
+      "Long lines wrap onto the next line by themselves."
+     ]
     },
     {
      "type": "quiz",
@@ -385,7 +414,13 @@
     {
      "type": "learn",
      "title": "The browser squashes spaces",
-     "html": "<p>What if you press the space bar lots of times to push two words apart? Try it and see.</p><aside class=\"callout callout-blue\"><p><strong>White space</strong> means the spaces, tabs and new lines in your code. The browser shows any amount of white space as one single space.</p></aside>",
+     "html": "<p>What if you press the space bar lots of times to push two words apart? Try it and see.</p><!--term-->",
+     "terms": [
+      {
+       "word": "White space",
+       "say": "The spaces, tabs and new lines in your code. The browser shows any amount of white space as one single space."
+      }
+     ],
      "image": {
       "src": "html-course/html-white-space.svg",
       "alt": "Code with lots of spaces between Hello and world, an empty line, and more spaces before from Sam. The page shows Hello world from Sam on one line, with one space between each word.",
@@ -471,7 +506,12 @@
       "  </body>",
       "</html>"
      ],
-     "after": "<ul><li>Try it. The paragraph is split over two lines in the code, but it shows as one line on the page.</li></ul>"
+     "after": "<ul><li>Try it. The paragraph is split over two lines in the code, but it shows as one line on the page.</li></ul>",
+     "remember": [
+      "Any number of spaces and new lines shows as one space.",
+      "Pressing Enter in your code does not start a new line on the page.",
+      "Use spaces to keep your code tidy."
+     ]
     },
     {
      "type": "fill",
@@ -577,7 +617,20 @@
     {
      "type": "learn",
      "title": "Start a new line with <br>",
-     "html": "<p>Sometimes you need a new line, but not a new paragraph. An address is a good example: each part goes on its own line, but the lines belong together.</p><aside class=\"callout callout-blue\"><p><strong>A line break</strong> starts a new line without starting a new paragraph. You make one with <code>&lt;br&gt;</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>An empty element</strong> has no content, so it has no closing tag. <code>&lt;br&gt;</code> is an empty element.</p></aside><p>Do not write <code>&lt;/br&gt;</code>. There is nothing to close.</p>",
+     "html": "<p>Sometimes you need a new line, but not a new paragraph. An address is a good example: each part goes on its own line, but the lines belong together.</p><!--term--><!--term--><p>Do not write <code>&lt;/br&gt;</code>. There is nothing to close.</p>",
+     "terms": [
+      {
+       "word": "Line break",
+       "say": "Starts a new line without starting a new paragraph.",
+       "eg": "12 Oak Road<br>Leeds",
+       "mark": "<br>"
+      },
+      {
+       "word": "Empty element",
+       "say": "An element with no content, so it has no closing tag. <code>&lt;br&gt;</code> is an empty element.",
+       "eg": "<br>"
+      }
+     ],
      "image": {
       "src": "html-course/html-line-break.svg",
       "alt": "Left: a paragraph with <br> after Sam Lee and after 12 Oak Road shows three lines close together with no gap. Right: two p elements show two blocks with a gap between them, for a new idea.",
@@ -627,6 +680,11 @@
        "code": "<br> or <p>",
        "say": "<br>: next line, same idea. <p>: a new idea, with a gap."
       }
+     ],
+     "remember": [
+      "<code>&lt;br&gt;</code> starts a new line with no gap.",
+      "<code>&lt;br&gt;</code> has no closing tag.",
+      "Use a new <code>&lt;p&gt;</code> for a new idea, and <code>&lt;br&gt;</code> for lines that belong together."
      ]
     },
     {

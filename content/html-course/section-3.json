@@ -8,7 +8,7 @@
     {
      "type": "learn",
      "title": "Attributes",
-     "html": "<p>So far, your tags have only had a name, like <code>&lt;h1&gt;</code>. A tag can also carry extra information.</p><aside class=\"callout callout-blue\"><p><strong>An attribute</strong> is extra information inside an opening tag. It has a name, an equals sign and a value in quote marks, like <code>style=\"color: red\"</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>The style attribute</strong> changes how an element looks, such as its colour, size or font.</p></aside><p>The attribute goes after the tag name, with a space between them. The closing tag stays the same.</p>",
+     "html": "<p>So far, your tags have only had a name, like <code>&lt;h1&gt;</code>. A tag can also carry extra information.</p><!--term--><!--term--><p>The attribute goes after the tag name, with a space between them. The closing tag stays the same.</p>",
      "image": {
       "src": "html-course/html-attribute-parts.svg",
       "alt": "The opening tag <h1 style=\"color: red\"> with its parts labelled: the tag name h1, the attribute name style, the equals sign and the value \"color: red\" in quote marks. The closing tag </h1> has no attribute.",
@@ -24,6 +24,20 @@
       {
        "code": "<h1 style=\"color: red\">",
        "say": "An attribute goes inside the opening tag: name, =, then the value in quote marks."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Attribute",
+       "say": "Extra information inside an opening tag: a name, an equals sign and a value in quote marks.",
+       "eg": "<h1 style=\"color: red\">",
+       "mark": "style=\"color: red\""
+      },
+      {
+       "word": "style attribute",
+       "say": "Changes how an element looks, such as its colour, size or font.",
+       "eg": "<p style=\"color: blue\">",
+       "mark": "style"
       }
      ]
     },
@@ -42,7 +56,7 @@
     {
      "type": "learn",
      "title": "Property and value",
-     "html": "<p>Inside the quote marks of a style, you say what to change and what to change it to.</p><aside class=\"callout callout-blue\"><p><strong>A property</strong> is the thing you want to change, such as <code>color</code>. <strong>A value</strong> is what you change it to, such as <code>red</code>. A colon goes between them.</p></aside><aside class=\"callout callout-blue\"><p><code>color</code> sets the colour of the text. Code uses the American spelling, <code>color</code>, with no u.</p></aside><p>Browsers know over 100 colour names, such as <code>red</code>, <code>green</code>, <code>navy</code>, <code>orange</code> and <code>purple</code>. In Section 4 you will learn colour codes, which give you millions more.</p>",
+     "html": "<p>Inside the quote marks of a style, you say what to change and what to change it to.</p><!--term--><!--term--><!--term--><p>Browsers know over 100 colour names, such as <code>red</code>, <code>green</code>, <code>navy</code>, <code>orange</code> and <code>purple</code>. In Section 4 you will learn colour codes, which give you millions more.</p>",
      "image": {
       "src": "html-course/html-style-parts.svg",
       "alt": "Inside style=\"color: red\": color is the property, then a colon, then red is the value. A note says to spell it color, the American way: colour does not work in code. A browser shows the heading Mars in red.",
@@ -60,6 +74,31 @@
        "code": "<p style=\"color: green\">",
        "say": "color sets the colour of the text. Spell it color, with no u."
       }
+     ],
+     "terms": [
+      {
+       "word": "Property",
+       "say": "The thing you want to change, such as the colour. A colon goes after it.",
+       "eg": "style=\"color: red\"",
+       "mark": "color"
+      },
+      {
+       "word": "Value",
+       "say": "What you change the property to.",
+       "eg": "style=\"color: red\"",
+       "mark": "red"
+      },
+      {
+       "word": "color",
+       "say": "Sets the colour of the text. Spell it the American way, with no u.",
+       "eg": "<p style=\"color: green\">",
+       "mark": "color: green"
+      }
+     ],
+     "remember": [
+      "A style goes inside the opening tag: <code>style=\"color: red\"</code>.",
+      "Write <code>color</code>, with no u.",
+      "Put a colon between the property and the value."
      ]
     },
     {
@@ -183,7 +222,7 @@
     {
      "type": "learn",
      "title": "Font size",
-     "html": "<p>Headings already have their own sizes. With a style, you can choose the size of any text.</p><aside class=\"callout callout-blue\"><p><code>font-size</code> sets how big the text is. Sizes are usually in <strong>px</strong> (pixels), the tiny dots that make up a screen.</p></aside><p>Normal text is <strong>16px</strong>. A bigger number makes bigger text. Always write px straight after the number, with no space.</p>",
+     "html": "<p>Headings already have their own sizes. With a style, you can choose the size of any text.</p><!--term--><p>Normal text is <strong>16px</strong>. A bigger number makes bigger text. Always write px straight after the number, with no space.</p>",
      "image": {
       "src": "html-course/html-font-sizes.svg",
       "alt": "The same kind of text at four sizes: 12px is small print, 16px is normal text, 24px is bigger and 40px is huge. A note says px means pixels, the tiny dots on a screen.",
@@ -200,6 +239,14 @@
       {
        "code": "<p style=\"font-size: 24px\">",
        "say": "font-size sets how big the text is. Normal text is 16px."
+      }
+     ],
+     "terms": [
+      {
+       "word": "font-size",
+       "say": "Sets how big the text is, usually in <strong>px</strong> (pixels), the tiny dots that make up a screen.",
+       "eg": "<p style=\"font-size: 24px\">",
+       "mark": "font-size: 24px"
       }
      ]
     },
@@ -218,7 +265,7 @@
     {
      "type": "learn",
      "title": "Two properties at once",
-     "html": "<p>One style attribute can change more than one thing.</p><aside class=\"callout callout-blue\"><p>To use more than one property, put a semicolon <code>;</code> between them.</p></aside><p>If you forget the semicolon, the browser cannot tell where one property ends, so it skips both of them.</p>",
+     "html": "<p>One style attribute can change more than one thing.</p><!--term--><p>If you forget the semicolon, the browser cannot tell where one property ends, so it skips both of them.</p>",
      "image": {
       "src": "html-course/html-two-properties.svg",
       "alt": "The code <p style=\"color: red; font-size: 30px\"> with the semicolon circled: it goes between the two properties. The browser shows Half price today! in big red text. A note says that with no semicolon, both properties are ignored.",
@@ -235,6 +282,19 @@
        "code": "style=\"color: red; font-size: 30px\"",
        "say": "Put a semicolon between two properties."
       }
+     ],
+     "terms": [
+      {
+       "word": "Semicolon ;",
+       "say": "Goes between two properties in one style.",
+       "eg": "style=\"color: red; font-size: 30px\"",
+       "mark": ";"
+      }
+     ],
+     "remember": [
+      "<code>font-size</code> sets the size in px. Normal text is 16px.",
+      "Always write px straight after the number.",
+      "Put a semicolon between two properties."
      ]
     },
     {
@@ -358,7 +418,7 @@
     {
      "type": "learn",
      "title": "Font family",
-     "html": "<p>A font is the style of the letters. The same words can look plain, old-fashioned or like a typewriter.</p><aside class=\"callout callout-blue\"><p><code>font-family</code> sets the font, which is the style of the letters, such as Arial or Georgia.</p></aside><p>Most fonts belong to one of three kinds:</p><ul><li><strong>sans-serif</strong> fonts, such as Arial, have plain letters. They are easy to read on screens.</li><li><strong>serif</strong> fonts, such as Georgia, have small feet on the ends of the letters, like the text in many books.</li><li><strong>monospace</strong> fonts, such as Courier New, give every letter the same width. Code is often shown in them.</li></ul>",
+     "html": "<p>A font is the style of the letters. The same words can look plain, old-fashioned or like a typewriter.</p><!--term--><p>Most fonts belong to one of three kinds:</p><ul><li><strong>sans-serif</strong> fonts, such as Arial, have plain letters. They are easy to read on screens.</li><li><strong>serif</strong> fonts, such as Georgia, have small feet on the ends of the letters, like the text in many books.</li><li><strong>monospace</strong> fonts, such as Courier New, give every letter the same width. Code is often shown in them.</li></ul>",
      "image": {
       "src": "html-course/html-font-families.svg",
       "alt": "Hello 123 written in three kinds of font. Sans-serif has plain letters and is easy on screens. Serif has small feet on the letters, like a book. Monospace gives every letter the same width.",
@@ -375,6 +435,14 @@
       {
        "code": "<p style=\"font-family: Arial\">",
        "say": "font-family sets the font: the style of the letters."
+      }
+     ],
+     "terms": [
+      {
+       "word": "font-family",
+       "say": "Sets the font, which is the style of the letters, such as Arial or Georgia.",
+       "eg": "<p style=\"font-family: Georgia\">",
+       "mark": "font-family: Georgia"
       }
      ]
     },
@@ -393,7 +461,7 @@
     {
      "type": "learn",
      "title": "Back-up fonts",
-     "html": "<p>Not every computer, tablet or phone has the same fonts. If you choose a font the device does not have, the browser uses its own font instead.</p><aside class=\"callout callout-blue\"><p>You can list more than one font, with commas between them. If the device does not have the first font, the browser tries the next one.</p></aside><aside class=\"callout callout-blue\"><p>End the list with one of the three kinds: <code>serif</code>, <code>sans-serif</code> or <code>monospace</code>. Every device has a font of each kind.</p></aside><p>A font name with spaces goes in <strong>single</strong> quote marks, like <code>'Times New Roman'</code>. The style already uses double quote marks, so a double quote mark here would end the style too early.</p>",
+     "html": "<p>Not every computer, tablet or phone has the same fonts. If you choose a font the device does not have, the browser uses its own font instead.</p><!--term--><!--term--><p>A font name with spaces goes in <strong>single</strong> quote marks, like <code>'Times New Roman'</code>. The style already uses double quote marks, so a double quote mark here would end the style too early.</p>",
      "image": {
       "src": "html-course/html-font-fallback.svg",
       "alt": "The list font-family: Verdana, Arial, sans-serif. The browser checks if the device has Verdana; if not, it tries Arial; if not, it uses a sans-serif font, which every device has. A note says to put commas between the fonts, and single quotes around a font name with spaces, like 'Times New Roman'.",
@@ -410,6 +478,25 @@
        "code": "font-family: 'Courier New', monospace",
        "say": "Back-up fonts: commas between them, single quotes round names with spaces, a kind at the end."
       }
+     ],
+     "terms": [
+      {
+       "word": "Back-up font",
+       "say": "A font the browser tries if the device does not have the one before it. Put commas between the fonts.",
+       "eg": "font-family: Verdana, Arial, sans-serif",
+       "mark": "Arial"
+      },
+      {
+       "word": "serif, sans-serif, monospace",
+       "say": "The three kinds of font. End every font list with one of them, because every device has a font of each kind.",
+       "eg": "font-family: Verdana, Arial, sans-serif",
+       "mark": "sans-serif"
+      }
+     ],
+     "remember": [
+      "<code>font-family</code> sets the font.",
+      "List back-up fonts with commas, and end with serif, sans-serif or monospace.",
+      "Put single quote marks round font names with spaces."
      ]
     },
     {
@@ -527,7 +614,7 @@
     {
      "type": "learn",
      "title": "Bold: b and strong",
-     "html": "<p>Two tags make text bold. They look the same, but they mean different things.</p><aside class=\"callout callout-blue\"><p><code>&lt;b&gt;</code> makes text bold. <code>&lt;strong&gt;</code> makes text bold too, and also says the text is important.</p></aside><p>A screen reader, a program that reads a page out loud, can say strong words more firmly. Use <code>&lt;strong&gt;</code> for warnings and key facts, and <code>&lt;b&gt;</code> for words you just want to stand out, such as names.</p><p>These tags go <strong>inside</strong> a paragraph or heading, around the words you want to change.</p>",
+     "html": "<p>Two tags make text bold. They look the same, but they mean different things.</p><!--term--><p>A screen reader, a program that reads a page out loud, can say strong words more firmly. Use <code>&lt;strong&gt;</code> for warnings and key facts, and <code>&lt;b&gt;</code> for words you just want to stand out, such as names.</p><p>These tags go <strong>inside</strong> a paragraph or heading, around the words you want to change.</p>",
      "image": {
       "src": "html-course/html-bold-strong.svg",
       "alt": "<b>Mars</b> and <strong>Stop!</strong> both show bold text in the browser. b only looks bold; strong looks bold and means important. A note says a screen reader can say strong words more firmly, so use strong for warnings and key facts.",
@@ -548,6 +635,18 @@
        "code": "<strong>Warning</strong>",
        "say": "strong: bold text that is important."
       }
+     ],
+     "terms": [
+      {
+       "word": "<b>",
+       "say": "Makes text bold.",
+       "eg": "<b>Biscuit</b>"
+      },
+      {
+       "word": "<strong>",
+       "say": "Makes text bold, and also says the text is important.",
+       "eg": "<strong>Warning:</strong>"
+      }
      ]
     },
     {
@@ -565,7 +664,7 @@
     {
      "type": "learn",
      "title": "Italic: i and em",
-     "html": "<p>Italic text slopes to the right, <em>like this</em>. Two tags make text italic.</p><aside class=\"callout callout-blue\"><p><code>&lt;i&gt;</code> makes text italic (sloping). <code>&lt;em&gt;</code> makes text italic too, and also says the word is stressed, as when you say it louder.</p></aside><p>Use <code>&lt;i&gt;</code> for the names of ships and for words from other languages. Use <code>&lt;em&gt;</code> when the meaning changes if you stress the word: <em>I</em> took it is not the same as I took <em>it</em>.</p><p>You can put one tag inside another. Close them in the opposite order: <code>&lt;strong&gt;&lt;em&gt;Now!&lt;/em&gt;&lt;/strong&gt;</code>.</p>",
+     "html": "<p>Italic text slopes to the right, <em>like this</em>. Two tags make text italic.</p><!--term--><p>Use <code>&lt;i&gt;</code> for the names of ships and for words from other languages. Use <code>&lt;em&gt;</code> when the meaning changes if you stress the word: <em>I</em> took it is not the same as I took <em>it</em>.</p><p>You can put one tag inside another. Close them in the opposite order: <code>&lt;strong&gt;&lt;em&gt;Now!&lt;/em&gt;&lt;/strong&gt;</code>.</p>",
      "image": {
       "src": "html-course/html-italic-em.svg",
       "alt": "<i>Titanic</i> and <em>really</em> both show sloping text. i only looks sloping; em looks sloping and means stressed. A note says to use i for the names of ships and words from other languages, and em for a word you would say louder: I really did!",
@@ -587,6 +686,23 @@
        "code": "<em>really</em>",
        "say": "em: italic text that is stressed."
       }
+     ],
+     "terms": [
+      {
+       "word": "<i>",
+       "say": "Makes text italic (sloping).",
+       "eg": "<i>Mayflower</i>"
+      },
+      {
+       "word": "<em>",
+       "say": "Makes text italic, and also says the word is stressed, as when you say it louder.",
+       "eg": "I <em>really</em> want a cat."
+      }
+     ],
+     "remember": [
+      "<code>&lt;b&gt;</code> and <code>&lt;strong&gt;</code> make text bold. <code>&lt;strong&gt;</code> also means important.",
+      "<code>&lt;i&gt;</code> and <code>&lt;em&gt;</code> make text italic. <code>&lt;em&gt;</code> also means stressed.",
+      "Close the tag you opened last first."
      ]
     },
     {
@@ -703,7 +819,7 @@
     {
      "type": "learn",
      "title": "Old code you may still see",
-     "html": "<p>Before the style attribute was used everywhere, people changed text with a tag called <code>&lt;font&gt;</code>. It came in HTML 3.2 in 1997.</p><aside class=\"callout callout-blue\"><p>The <code>&lt;font&gt;</code> tag is old HTML for changing the colour, size and font of text. It is no longer part of HTML, so use the style attribute instead.</p></aside><p>Browsers still show the font tag, so very old pages still work. You may see it when you look at the code of an old page, or in old books.</p><p>Why was it replaced? A big site could have thousands of font tags. To change the look, someone had to change every one. Styles are easier to change, and in Course 2 you will learn to set them all in one place.</p>",
+     "html": "<p>Before the style attribute was used everywhere, people changed text with a tag called <code>&lt;font&gt;</code>. It came in HTML 3.2 in 1997.</p><!--term--><p>Browsers still show the font tag, so very old pages still work. You may see it when you look at the code of an old page, or in old books.</p><p>Why was it replaced? A big site could have thousands of font tags. To change the look, someone had to change every one. Styles are easier to change, and in Course 2 you will learn to set them all in one place.</p>",
      "image": {
       "src": "html-course/html-font-tag.svg",
       "alt": "Old code: <p><font color=\"red\" face=\"Arial\">Hi</font></p>, marked do not use. New code: <p style=\"color: red; font-family: Arial\">Hi</p>. A table shows each old attribute and the new property: color becomes color, face becomes font-family, size becomes font-size.",
@@ -719,6 +835,13 @@
       {
        "code": "<font color=\"red\">",
        "say": "Old code you may still see. Use style=\"color: red\" instead."
+      }
+     ],
+     "terms": [
+      {
+       "word": "<font>",
+       "say": "Old HTML for changing the colour, size and font of text. It is no longer part of HTML, so use the style attribute instead.",
+       "eg": "<font color=\"red\">Hi</font>"
       }
      ]
     },
@@ -748,6 +871,10 @@
        "code": "face=\"Arial\" size=\"5\"",
        "say": "Old font tag attributes: face is the font, size is 1 to 7 (3 is normal)."
       }
+     ],
+     "remember": [
+      "The font tag is old code. Use the style attribute instead.",
+      "Old <code>color</code> stays <code>color</code>, <code>face</code> becomes <code>font-family</code> and <code>size</code> becomes <code>font-size</code>."
      ]
     },
     {

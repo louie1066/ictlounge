@@ -3991,6 +3991,10 @@ def load_pycourse(slug):
                 for key in ("pseudo",):   # Cambridge pseudocode shown with the step: a list of lines
                     if key in step and not (isinstance(step[key], list) and step[key] and all(isinstance(l, str) for l in step[key])):
                         sys.exit(f"{where}: \"{key}\" must be a list of lines (strings)")
+                if any(not (t.get("word") and t.get("say")) or (t.get("mark") and t["mark"] not in t.get("eg", "")) for t in step.get("terms", [])):
+                    sys.exit(f"{where}: every key word needs \"word\" and \"say\", and \"mark\" must be part of \"eg\"")
+                if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
+                    sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
                 if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
                     sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
         # Section notes (optional): one long page of explanations, diagrams and practice tasks for the whole section
@@ -4142,6 +4146,47 @@ def pc_tests_table(tests):
             f'<tbody>{rows}</tbody></table></div>')
 
 
+def pc_key_term(t):
+    """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, optional)}."""
+    eg = ""
+    if t.get("eg"):
+        code = esc(t["eg"])
+        if t.get("mark"):   # split before escaping, so a mark such as ; is never found inside &quot;
+            before, _, after = t["eg"].partition(t["mark"])
+            code = f'{esc(before)}<mark>{esc(t["mark"])}</mark>{esc(after)}'
+        eg = f'<p class="keyterm-eg"><span class="keyterm-eg-label">Example</span><code>{code}</code></p>'
+    return (f'<aside class="keyterm"><p class="keyterm-head"><dfn class="keyterm-word">{esc(t["word"])}</dfn>'
+            f'<span class="keyterm-chip"><span class="visually-hidden">: </span>Key word</span></p><p class="keyterm-say">{t["say"]}</p>{eg}</aside>')
+
+
+def pc_with_terms(html, terms):
+    """A learn step's text with its key word cards. Each <!--term--> marker takes the next card, in order; with no markers
+    the cards go after the first paragraph."""
+    if not terms:
+        return html
+    cards = [pc_key_term(t) for t in terms]
+    if "<!--term-->" in html:
+        parts = html.split("<!--term-->")
+        out = parts[0]
+        for k, rest in enumerate(parts[1:]):
+            out += (cards[k] if k < len(cards) else "") + ("".join(cards[len(parts) - 1:]) if k == len(parts) - 2 else "") + rest
+        return out
+    cut = html.find("</p>")
+    return html[:cut + 4] + "".join(cards) + html[cut + 4:] if cut != -1 else "".join(cards) + html
+
+
+REMEMBER_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                 'stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>')
+
+
+def pc_remember(points):
+    """The "Remember" box: two or three short key points (HTML strings)."""
+    if not points:
+        return ""
+    items = "".join(f"<li>{p}</li>" for p in points)
+    return f'<aside class="remember"><p class="remember-title">{REMEMBER_ICON}Remember</p><ul>{items}</ul></aside>'
+
+
 def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
@@ -4152,10 +4197,11 @@ def pc_step_html(lesson, number, step):
     title = step.get("title") or titles.get(kind, "")
     body = ""
     if kind == "learn":
-        body += step.get("html", "")
+        body += pc_with_terms(step.get("html", ""), step.get("terms", []))
         body += pc_figure(step)
         body += pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")))
         body += pc_bullets(step.get("after", ""))
+        body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)

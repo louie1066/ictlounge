@@ -8,7 +8,22 @@
     {
      "type": "learn",
      "title": "Web pages are made of code",
-     "html": "<p>Every web page you visit, from a game site to your school's website, is made from code.</p><aside class=\"callout callout-blue\"><p><strong>A web page</strong> is a document that a web browser shows on the screen.</p></aside><aside class=\"callout callout-blue\"><p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It is the code that says what is on a web page, such as headings, paragraphs, pictures and links.</p></aside><aside class=\"callout callout-blue\"><p><strong>A web browser</strong> is the program that reads HTML and shows it as a page. Chrome, Edge, Safari and Firefox are web browsers.</p></aside><p>In this course you write HTML and see the page it makes straight away.</p>"
+     "html": "<p>Every web page you visit, from a game site to your school's website, is made from code.</p><!--term--><!--term--><!--term--><p>In this course you write HTML and see the page it makes straight away.</p>",
+     "terms": [
+      {
+       "word": "Web page",
+       "say": "A document that a web browser shows on the screen."
+      },
+      {
+       "word": "HTML",
+       "say": "Short for <strong>HyperText Markup Language</strong>. It is the code that says what is on a web page, such as headings, paragraphs, pictures and links.",
+       "eg": "<h1>My Pets</h1>"
+      },
+      {
+       "word": "Web browser",
+       "say": "The program that reads HTML and shows it as a page. Chrome, Edge, Safari and Firefox are web browsers."
+      }
+     ]
     },
     {
      "type": "learn",
@@ -51,13 +66,26 @@
     {
      "type": "learn",
      "title": "Tags say what each part is",
-     "html": "<aside class=\"callout callout-blue\"><p><strong>A tag</strong> is a word inside angle brackets, like <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code>. Tags tell the browser what each part of the page is.</p></aside><ul><li><code>&lt;h1&gt;</code> means a main heading.</li><li><code>&lt;p&gt;</code> means a paragraph. The p is short for paragraph.</li></ul><p>The angle brackets are the <code>&lt;</code> and <code>&gt;</code> keys, found next to the M key on most keyboards. You may need to hold Shift to type them.</p>",
+     "html": "<!--term--><ul><li><code>&lt;h1&gt;</code> means a main heading.</li><li><code>&lt;p&gt;</code> means a paragraph. The p is short for paragraph.</li></ul><p>The angle brackets are the <code>&lt;</code> and <code>&gt;</code> keys, found next to the M key on most keyboards. You may need to hold Shift to type them.</p>",
+     "terms": [
+      {
+       "word": "Tag",
+       "say": "A word inside angle brackets. Tags tell the browser what each part of the page is.",
+       "eg": "<h1>My Pets</h1>",
+       "mark": "<h1>"
+      }
+     ],
      "code": [
       "<h1>Pizza Night</h1>",
       "<p>Every Friday we make pizza at home.</p>",
       "<p>My favourite topping is mushroom.</p>"
      ],
-     "after": "<p>Each paragraph starts on a new line, with a small gap above it.</p>"
+     "after": "<p>Each paragraph starts on a new line, with a small gap above it.</p>",
+     "remember": [
+      "HTML is the code behind every web page.",
+      "A browser reads the HTML and shows the page.",
+      "Tags such as <code>&lt;h1&gt;</code> and <code>&lt;p&gt;</code> say what each part is."
+     ]
     },
     {
      "type": "quiz",
@@ -162,7 +190,27 @@
     {
      "type": "learn",
      "title": "Opening and closing tags",
-     "html": "<p>Most tags come in pairs. One starts a part of the page and the other ends it.</p><aside class=\"callout callout-blue\"><p><strong>An opening tag</strong> starts a part of the page, like <code>&lt;p&gt;</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>A closing tag</strong> ends that part. It is the same as the opening tag but has a forward slash <code>/</code> before the name, like <code>&lt;/p&gt;</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>An element</strong> is the opening tag, the content and the closing tag together.</p></aside><p>The <strong>content</strong> is everything between the two tags.</p>",
+     "html": "<p>Most tags come in pairs. One starts a part of the page and the other ends it.</p><!--term--><!--term--><!--term--><p>The <strong>content</strong> is everything between the two tags.</p>",
+     "terms": [
+      {
+       "word": "Opening tag",
+       "say": "Starts a part of the page.",
+       "eg": "<p>Hi</p>",
+       "mark": "<p>"
+      },
+      {
+       "word": "Closing tag",
+       "say": "Ends that part. It is the same as the opening tag, with a forward slash <code>/</code> before the name.",
+       "eg": "<p>Hi</p>",
+       "mark": "</p>"
+      },
+      {
+       "word": "Element",
+       "say": "The opening tag, the content and the closing tag together.",
+       "eg": "<p>Hi</p>",
+       "mark": "<p>Hi</p>"
+      }
+     ],
      "image": {
       "src": "html-course/html-element-parts.svg",
       "alt": "The code <p>I like cats</p> with labels: <p> is the opening tag, I like cats is the content and </p> is the closing tag. A line under all three says they make one element.",
@@ -221,7 +269,15 @@
     {
      "type": "learn",
      "title": "Tags inside tags",
-     "html": "<p>You can put an element inside another element. The <code>&lt;b&gt;</code> tag makes text <strong>bold</strong>, so you can use it for one word inside a paragraph.</p><aside class=\"callout callout-blue\"><p><strong>Nesting</strong> means putting one element inside another. The tag you opened last must be closed first.</p></aside><p>You will learn more ways to style text in Section 3.</p>",
+     "html": "<p>You can put an element inside another element. The <code>&lt;b&gt;</code> tag makes text <strong>bold</strong>, so you can use it for one word inside a paragraph.</p><!--term--><p>You will learn more ways to style text in Section 3.</p>",
+     "terms": [
+      {
+       "word": "Nesting",
+       "say": "Putting one element inside another. The tag you opened last must be closed first.",
+       "eg": "<p>Hi <b>there</b></p>",
+       "mark": "<b>there</b>"
+      }
+     ],
      "code": [
       "<p>Bring a <b>packed lunch</b> on Friday.</p>"
      ],
@@ -240,6 +296,11 @@
        "code": "<p>a <b>word</b></p>",
        "say": "Nesting: the tag opened last is closed first."
       }
+     ],
+     "remember": [
+      "Most elements have an opening tag and a closing tag.",
+      "The closing tag has a <code>/</code> before the name.",
+      "Close the tag you opened last first."
      ]
     },
     {
@@ -346,7 +407,17 @@
     {
      "type": "learn",
      "title": "Every page has the same frame",
-     "html": "<p>So far you have written small pieces of HTML. A full web page wraps them in a frame that is the same on every page.</p><aside class=\"callout callout-blue\"><p><strong>&lt;!DOCTYPE html&gt;</strong> is the first line of a web page. It tells the browser that the page uses modern HTML. It is not a tag, so it has no closing tag.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;html&gt; element</strong> holds the whole page. Everything else goes between <code>&lt;html&gt;</code> and <code>&lt;/html&gt;</code>.</p></aside><p>Inside the html element there are two parts: the <strong>head</strong> and the <strong>body</strong>.</p>",
+     "html": "<p>So far you have written small pieces of HTML. A full web page wraps them in a frame that is the same on every page.</p><!--term--><!--term--><p>Inside the html element there are two parts: the <strong>head</strong> and the <strong>body</strong>.</p>",
+     "terms": [
+      {
+       "word": "<!DOCTYPE html>",
+       "say": "The first line of a web page. It tells the browser that the page uses modern HTML. It is not a tag, so it has no closing tag."
+      },
+      {
+       "word": "<html>",
+       "say": "Holds the whole page. Everything else goes between <code>&lt;html&gt;</code> and <code>&lt;/html&gt;</code>."
+      }
+     ],
      "image": {
       "src": "html-course/html-page-structure.svg",
       "alt": "The structure of a web page. <!DOCTYPE html> comes first. The html box holds the whole page. Inside it, the head box holds the title Space Club, and the body box holds the heading and the paragraph that you see on the page.",
@@ -367,7 +438,22 @@
     {
      "type": "learn",
      "title": "The head and the body",
-     "html": "<aside class=\"callout callout-blue\"><p><strong>The &lt;head&gt;</strong> holds information about the page, such as its title. Nothing in the head shows in the page area.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;title&gt;</strong> goes inside the head. Its text shows on the browser tab and in search results.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;body&gt;</strong> holds everything you see on the page, such as headings, paragraphs and pictures.</p></aside>",
+     "html": "<!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "<head>",
+       "say": "Holds information about the page, such as its title. Nothing in the head shows in the page area."
+      },
+      {
+       "word": "<title>",
+       "say": "Goes inside the head. Its text shows on the browser tab and in search results.",
+       "eg": "<title>My Pets</title>"
+      },
+      {
+       "word": "<body>",
+       "say": "Holds everything you see on the page, such as headings, paragraphs and pictures."
+      }
+     ],
      "code": [
       "<!DOCTYPE html>",
       "<html>",
@@ -429,7 +515,18 @@
     {
      "type": "learn",
      "title": "Indent to show what is inside what",
-     "html": "<p>Look at the code in the last example again. Each line inside another element starts two spaces further in.</p><aside class=\"callout callout-blue\"><p><strong>Indenting</strong> means adding spaces at the start of a line to show that it is inside the element above it.</p></aside><ul><li>The browser ignores these spaces, so the page looks the same.</li><li>They make it easy to see which tags are inside which, and to spot a missing closing tag.</li><li>In the editor, press <strong>Tab</strong> to add two spaces. Press <strong>Enter</strong> after an opening tag and the next line is indented for you.</li></ul>"
+     "html": "<p>Look at the code in the last example again. Each line inside another element starts two spaces further in.</p><!--term--><ul><li>The browser ignores these spaces, so the page looks the same.</li><li>They make it easy to see which tags are inside which, and to spot a missing closing tag.</li><li>In the editor, press <strong>Tab</strong> to add two spaces. Press <strong>Enter</strong> after an opening tag and the next line is indented for you.</li></ul>",
+     "terms": [
+      {
+       "word": "Indenting",
+       "say": "Adding spaces at the start of a line to show that it is inside the element above it."
+      }
+     ],
+     "remember": [
+      "Every page starts with <code>&lt;!DOCTYPE html&gt;</code>.",
+      "The head holds the title. The body holds what you see.",
+      "Indent the code inside each element."
+     ]
     },
     {
      "type": "quiz",
@@ -603,7 +700,14 @@
     {
      "type": "learn",
      "title": "Notes in your code",
-     "html": "<aside class=\"callout callout-blue\"><p><strong>A comment</strong> is a note in the code that the browser does not show. It starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.</p></aside><p>Use comments to say who made a page, what each part is for, or what you still need to do. They help you, and anyone else who reads your code.</p>",
+     "html": "<!--term--><p>Use comments to say who made a page, what each part is for, or what you still need to do. They help you, and anyone else who reads your code.</p>",
+     "terms": [
+      {
+       "word": "Comment",
+       "say": "A note in the code that the browser does not show. It starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.",
+       "eg": "<!-- Made by Sam -->"
+      }
+     ],
      "code": [
       "<!-- Made by Alex, March -->",
       "<h1>My Pets</h1>",
@@ -673,7 +777,12 @@
       "<!-- remember to add the date",
       "<p>We are reading a mystery story.</p>"
      ],
-     "after": "<ul><li>Try it. Only the heading shows.</li><li>Add <code>--&gt;</code> to the end of line 2 and the paragraph comes back.</li></ul>"
+     "after": "<ul><li>Try it. Only the heading shows.</li><li>Add <code>--&gt;</code> to the end of line 2 and the paragraph comes back.</li></ul>",
+     "remember": [
+      "A comment starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.",
+      "The browser does not show comments.",
+      "Always close a comment, or the rest of the page is hidden."
+     ]
     },
     {
      "type": "quiz",
