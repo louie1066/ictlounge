@@ -604,6 +604,105 @@ def section_3():
     ]))
 
 
+def notes_3():
+    Y, S, CW = "#fcd34d", "#fca5a5", 0.602   # attribute and value colours, and the monospace character width (as in section_3)
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def col(x, size, start, length=1):   # the middle of characters start .. start+length-1
+        return round(x + (start + length / 2) * CW * size)
+
+    # Notes: a few of the colour names every browser knows
+    names = [("red", "#ff0000"), ("orange", "#ffa500"), ("gold", "#ffd700"), ("green", "#008000"),
+             ("teal", "#008080"), ("blue", "#0000ff"), ("navy", "#000080"), ("purple", "#800080"),
+             ("pink", "#ffc0cb"), ("brown", "#a52a2a"), ("gray", "#808080"), ("black", "#000000")]
+    parts = [text(320, 42, "Colour names the browser knows", size=26, bold=True)]
+    for k, (name, hexv) in enumerate(names):
+        x, y = 22 + (k % 4) * 152, 70 + (k // 4) * 92
+        parts += [f'<rect x="{x}" y="{y}" width="56" height="56" rx="8" fill="{hexv}" stroke="#475569" stroke-width="2"/>',
+                  text(x + 66, y + 36, name, size=21, anchor="start", mono=True)]
+    parts += [box(22, 352, 596, 108, GREY, rx=10),
+              text(320, 388, "Two words? Write them as one word:", size=21),
+              mono(160, 426, [("darkgreen", INK), ("   ", INK), ("lightblue", INK)], 24),
+              f'<rect x="160" y="436" width="130" height="4" fill="#006400"/>', f'<rect x="346" y="436" width="130" height="4" fill="#add8e6"/>']
+    write("html-colour-names.svg", svg("Twelve colour names that browsers know, each beside a square of its colour: red, orange, gold, green, teal, blue, navy, purple, pink, brown, gray and black. Two-word colours are written as one word, such as darkgreen and lightblue", parts))
+
+    # Notes: the three marks in a style attribute
+    BL, GR, RD = "#93c5fd", "#86efac", "#fca5a5"   # light versions of the label colours, readable on the dark code box
+    code = [('style', Y), ("=", BL), ('"', C_TEXT), ("color", C_TEXT), (":", GR), (" ", C_TEXT), ("red", C_TEXT), (";", RD), (" font-size", C_TEXT),
+            (":", GR), (" ", C_TEXT), ("30px", C_TEXT), ('"', C_TEXT)]
+    X, SZ = 38, 26
+    parts = [text(320, 42, "Three marks in every style", size=26, bold=True),
+             f'<rect x="20" y="132" width="600" height="64" rx="10" fill="{CODE_BG}"/>', mono(X, 174, code, SZ)]
+    for c, label, colr, up in [(5, "=", BLUE, True), (12, ":", GREEN, False), (17, ";", RED, True), (28, ":", GREEN, False)]:
+        cx = col(X, SZ, c)
+        parts += [arrow(f"M{cx} {124 if up else 206}V{96 if up else 230}", head=False, color=colr[1], width=3)]
+    parts += [text(col(X, SZ, 5), 88, "=", size=36, bold=True, fill=BLUE[1], mono=True), text(col(X, SZ, 17), 88, ";", size=36, bold=True, fill=RED[1], mono=True),
+              text(col(X, SZ, 12), 262, ":", size=36, bold=True, fill=GREEN[1], mono=True), text(col(X, SZ, 28), 262, ":", size=36, bold=True, fill=GREEN[1], mono=True)]
+    for k, (mark, colr, words) in enumerate([("=", BLUE, "after the word style"), (":", GREEN, "between a property and its value"), (";", RED, "between two properties")]):
+        y = 284 + k * 62
+        parts += [box(40, y, 560, 50, colr, rx=10), text(78, y + 35, mark, size=30, bold=True, fill=colr[1], mono=True),
+                  text(116, y + 33, words, size=21, anchor="start")]
+    write("html-style-punctuation.svg", svg("The code style=\"color: red; font-size: 30px\" with its marks circled. An equals sign goes after the word style. A colon goes between a property and its value. A semicolon goes between two properties", parts))
+
+    # Notes: quote marks around a font name with a space
+    wrong = [("<p ", C_TAG), ('style="font-family: ', Y), ('"', "#f87171"), ("Courier New", C_TEXT), ('""', Y), (">", C_TAG)]
+    right = [("<p ", C_TAG), ('style="font-family: ', Y), ("'Courier New'", S), ('"', Y), (">", C_TAG)]
+    X, SZ = 32, 21
+    qx = col(X, SZ, 23)
+    write("html-font-quotes.svg", svg("Wrong: style=\"font-family: \"Courier New\"\" uses double quote marks inside double quote marks, so the style ends too early. Right: put single quote marks round the font name: style=\"font-family: 'Courier New'\"", [
+        text(320, 42, "A font name with a space", size=26, bold=True),
+        box(16, 62, 608, 176, RED, rx=12), text(36, 96, "Wrong", size=22, anchor="start", bold=True, fill=RED[1]),
+        f'<rect x="20" y="110" width="600" height="52" rx="8" fill="{CODE_BG}"/>', mono(X, 144, wrong, SZ),
+        arrow(f"M{qx} 190V170", color=RED[1], width=3),
+        text(qx, 210, "This quote mark ends the style here.", size=20, fill=RED[1]),
+        box(16, 258, 608, 176, GREEN, rx=12), text(36, 292, "Right", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        f'<rect x="20" y="306" width="600" height="52" rx="8" fill="{CODE_BG}"/>', mono(X, 340, right, SZ),
+        text(320, 392, "Single quote marks round the font name,", size=20),
+        text(320, 418, "double quote marks round the whole style.", size=20),
+    ]))
+
+    # Notes: bold and italic together: close the tag you opened last first
+    def pairs(y, pieces, arcs, colr):
+        out = [f'<rect x="150" y="{y}" width="340" height="62" rx="10" fill="{CODE_BG}"/>', mono(178, y + 42, pieces, 30)]
+        for a, b, h, c in arcs:
+            xa, xb = col(178, 30, a), col(178, 30, b)
+            out.append(f'<path d="M{xa} {y - 4}C{xa} {y - h} {xb} {y - h} {xb} {y - 4}" fill="none" stroke="{c}" stroke-width="4"/>')
+        return out
+    good = [("<b>", C_TAG), ("<i>", Y), ("Wow", C_TEXT), ("</i>", Y), ("</b>", C_TAG)]
+    bad = [("<b>", C_TAG), ("<i>", Y), ("Wow", C_TEXT), ("</b>", C_TAG), ("</i>", Y)]
+    write("html-bold-italic-nesting.svg", svg("Right: <b><i>Wow</i></b>. The i tag opened last is closed first, so the pairs sit one inside the other. Wrong: <b><i>Wow</b></i>. The pairs cross over", [
+        text(320, 42, "Bold and italic together", size=26, bold=True),
+        box(16, 62, 608, 180, GREEN, rx=12), text(36, 96, "Right", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        *pairs(140, good, [(1, 13, 66, "#1d4ed8"), (4, 10, 36, "#b45309")], GREEN),
+        text(320, 230, "The pairs sit one inside the other.", size=20),
+        box(16, 256, 608, 180, RED, rx=12), text(36, 290, "Wrong", size=22, anchor="start", bold=True, fill=RED[1]),
+        *pairs(334, bad, [(1, 10, 66, "#1d4ed8"), (4, 13, 36, "#b45309")], RED),
+        text(320, 424, "The pairs cross over.", size=20),
+        text(320, 466, "Close the tag you opened last first.", size=22, bold=True, fill=PURPLE[1]),
+    ]))
+
+    # Notes: old font sizes 1 to 7 and the px size each one makes
+    rows = [(1, 10), (2, 13), (3, 16), (4, 18), (5, 24), (6, 32), (7, 48)]
+    parts = [text(320, 40, "Old font sizes in px", size=26, bold=True),
+             box(40, 58, 560, 40, GREY, rx=6),
+             text(110, 86, "size=", size=20, bold=True, mono=True), text(270, 86, "font-size", size=20, bold=True, mono=True),
+             text(480, 86, "looks like", size=20, bold=True)]
+    y = 98
+    for n, px in rows:
+        h = px + 18
+        fill = AMBER if n == 3 else WHITE
+        parts += [f'<rect x="40" y="{y}" width="560" height="{h}" fill="{fill[0]}" stroke="#cbd5e1" stroke-width="1"/>',
+                  text(110, y + h / 2 + 7, str(n), size=20, mono=True),
+                  text(270, y + h / 2 + 7, f"{px}px", size=20, mono=True),
+                  text(400, y + h / 2 + px * 0.36, "Hello", size=px, anchor="start")]
+        y += h
+    parts += [text(320, y + 30, "Size 3 (16px) is normal text.", size=20, bold=True, fill=AMBER[1])]
+    write("html-font-sizes-old.svg", svg("The old font tag sizes 1 to 7 and the font-size each one makes: 1 is 10px, 2 is 13px, 3 is 16px (normal text), 4 is 18px, 5 is 24px, 6 is 32px and 7 is 48px", parts, h=y + 46))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -615,3 +714,4 @@ if __name__ == "__main__":
     section_2()
     notes_2()
     section_3()
+    notes_3()
