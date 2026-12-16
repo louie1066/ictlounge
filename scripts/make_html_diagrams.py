@@ -1,0 +1,194 @@
+"""Draws the SVG diagrams for HTML Course 1 into images/html-course/.
+
+Run:  python3 scripts/make_html_diagrams.py
+Same look as the Python Course diagrams: white background, Arial text, thick lines, 640 wide, text 20px or larger.
+Every diagram gets a <title> for screen readers; the lesson JSON carries the longer alt text.
+Add the diagrams for each new section as a new function, and call it at the bottom.
+"""
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+OUT = Path(__file__).resolve().parent.parent / "images" / "html-course"
+OUT.mkdir(parents=True, exist_ok=True)
+
+INK = "#1e293b"
+LINE = "#475569"
+GREY = ("#e2e8f0", "#475569")
+BLUE = ("#dbeafe", "#1d4ed8")
+PURPLE = ("#ede9fe", "#6d28d9")
+GREEN = ("#dcfce7", "#15803d")
+AMBER = ("#fef3c7", "#b45309")
+RED = ("#fee2e2", "#b91c1c")
+WHITE = ("#ffffff", "#475569")
+CODE_BG = "#0b1220"
+MONO = "Consolas, 'DejaVu Sans Mono', monospace"
+# Code colours (the same idea as the editor: tags blue, attributes yellow, text white, comments grey)
+C_TAG, C_TEXT, C_COM = "#7dd3fc", "#f8fafc", "#94a3b8"
+
+
+def svg(title, body, h=480, w=640):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Arial, Helvetica, sans-serif">\n'
+            f'  <title>{escape(title)}</title>\n'
+            '  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+            f'<path d="M0 0L10 5L0 10z" fill="{LINE}"/></marker></defs>\n'
+            f'  <rect width="{w}" height="{h}" fill="#ffffff"/>\n' + "\n".join("  " + b for b in body) + "\n</svg>\n")
+
+
+def text(x, y, s, size=26, anchor="middle", fill=INK, bold=False, mono=False, italic=False):
+    fam = f' font-family="{MONO}"' if mono else ""
+    wt = ' font-weight="700"' if bold else ""
+    it = ' font-style="italic"' if italic else ""
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}"{wt}{it}{fam} xml:space="preserve">{escape(s)}</text>'
+
+
+def box(x, y, w, h, col, rx=12, sw=3):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{col[0]}" stroke="{col[1]}" stroke-width="{sw}"/>'
+
+
+def arrow(d, color=LINE, head=True, width=4):
+    m = ' marker-end="url(#a)"' if head else ""
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}"{m}/>'
+
+
+def code_panel(x, y, w, h, lines, size=21, pad=14):
+    """A dark code box. Each line is a list of (text, colour) pieces, or a plain string (shown as tag colour)."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{CODE_BG}"/>']
+    lh = size * 1.45
+    for n, line in enumerate(lines):
+        ty = y + pad + size + n * lh
+        pieces = [(line, C_TAG)] if isinstance(line, str) else line
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        out.append(f'<text x="{x + pad}" y="{ty}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>')
+    return out
+
+
+def browser(x, y, w, h, tab="My page", url="my-page.html"):
+    """A simple browser window: a tab with the page title, an address bar and a white page area. Returns (parts, top of page area)."""
+    out = [box(x, y, w, h, ("#f1f5f9", "#475569"), rx=10),
+           f'<path d="M{x + 14} {y + 42}V{y + 16}a6 6 0 0 1 6-6h{min(220, w - 80)}a6 6 0 0 1 6 6V{y + 42}" fill="#ffffff" stroke="#475569" stroke-width="2"/>',
+           text(x + 26, y + 34, tab, size=18, anchor="start"),
+           f'<rect x="{x + 12}" y="{y + 50}" width="{w - 24}" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>',
+           text(x + 28, y + 70, url, size=16, anchor="start", fill="#475569"),
+           f'<rect x="{x + 8}" y="{y + 86}" width="{w - 16}" height="{h - 94}" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>']
+    return out, y + 86
+
+
+def section_1():
+    # 1. From code to page: the browser reads the HTML and shows the page
+    b, top = browser(352, 120, 272, 220, tab="Space Club")
+    write("html-code-to-page.svg", svg("The browser reads HTML code and shows it as a web page", [
+        text(320, 44, "The browser turns HTML into a page", size=26, bold=True),
+        text(160, 100, "HTML code", size=22, bold=True, fill=BLUE[1]),
+        *code_panel(16, 140, 288, 180, [
+            [("<h1>", C_TAG), ("Space Club", C_TEXT), ("</h1>", C_TAG)],
+            [("<p>", C_TAG), ("We meet on", C_TEXT)],
+            [("Fridays.", C_TEXT), ("</p>", C_TAG)],
+        ], size=20),
+        arrow("M306 230H346"),
+        text(488, 100, "Web page", size=22, bold=True, fill=GREEN[1]),
+        *b,
+        text(372, top + 44, "Space Club", size=30, anchor="start", bold=True),
+        text(372, top + 86, "We meet on Fridays.", size=18, anchor="start"),
+        box(40, 384, 560, 60, AMBER, rx=10),
+        text(320, 422, "You write the code. The browser draws the page.", size=22),
+    ]))
+
+    # 2. The parts of an element
+    write("html-element-parts.svg", svg("An element is an opening tag, the content and a closing tag", [
+        text(320, 50, "The parts of an element", size=28, bold=True),
+        f'<rect x="40" y="150" width="560" height="96" rx="10" fill="{CODE_BG}"/>',
+        text(100, 212, "<p>", size=40, fill=C_TAG, mono=True, anchor="start"),
+        text(186, 212, "I like cats", size=40, fill=C_TEXT, mono=True, anchor="start"),
+        text(458, 212, "</p>", size=40, fill=C_TAG, mono=True, anchor="start"),
+        arrow("M128 140V108", head=False), text(128, 98, "opening tag", size=22, fill=BLUE[1], bold=True),
+        arrow("M320 140V108", head=False), text(320, 98, "content", size=22, fill=GREEN[1], bold=True),
+        arrow("M510 140V108", head=False), text(510, 98, "closing tag", size=22, fill=RED[1], bold=True),
+        text(510, 290, "The closing tag has a /", size=20, fill=RED[1]),
+        f'<path d="M60 316H580" stroke="{PURPLE[1]}" stroke-width="4"/>',
+        f'<path d="M60 304V328M580 304V328" stroke="{PURPLE[1]}" stroke-width="4"/>',
+        text(320, 360, "All three together are one element", size=24, bold=True, fill=PURPLE[1]),
+        box(70, 392, 500, 60, GREY, rx=10),
+        text(320, 430, "The p is short for paragraph.", size=22),
+    ]))
+
+    # 3. Nesting: tags close in the opposite order
+    write("html-nesting.svg", svg("Nested tags: the tag opened last is closed first", [
+        text(320, 44, "Tags inside tags", size=28, bold=True),
+        box(30, 80, 580, 150, GREEN, rx=12),
+        text(56, 116, "Right", size=24, anchor="start", bold=True, fill=GREEN[1]),
+        *code_panel(56, 132, 528, 54, [[("<p>", C_TAG), ("Hi ", C_TEXT), ("<b>", "#fcd34d"), ("there", C_TEXT), ("</b>", "#fcd34d"), ("</p>", C_TAG)]], size=26),
+        text(320, 214, "<b> is inside <p>, so </b> comes first", size=21),
+        box(30, 256, 580, 150, RED, rx=12),
+        text(56, 292, "Wrong", size=24, anchor="start", bold=True, fill=RED[1]),
+        *code_panel(56, 308, 528, 54, [[("<p>", C_TAG), ("Hi ", C_TEXT), ("<b>", "#fcd34d"), ("there", C_TEXT), ("</p>", C_TAG), ("</b>", "#fcd34d")]], size=26),
+        text(320, 390, "The tags cross over each other", size=21),
+        text(320, 452, "Last opened, first closed.", size=24, bold=True, fill=PURPLE[1]),
+    ]))
+
+    # 4. The structure of a page: html holds head and body
+    write("html-page-structure.svg", svg("A web page: html holds the head and the body. The title goes in the head, the content in the body", [
+        text(320, 40, "The structure of a web page", size=26, bold=True),
+        text(40, 86, "<!DOCTYPE html>", size=21, anchor="start", mono=True, fill=GREY[1]),
+        text(600, 86, "says: this is HTML", size=18, anchor="end", fill=GREY[1], italic=True),
+        box(30, 102, 580, 360, PURPLE, rx=14),
+        text(50, 134, "<html>", size=22, anchor="start", mono=True, fill=PURPLE[1], bold=True),
+        text(590, 134, "the whole page", size=18, anchor="end", fill=PURPLE[1], italic=True),
+        box(56, 150, 528, 110, AMBER, rx=12),
+        text(76, 180, "<head>", size=21, anchor="start", mono=True, fill=AMBER[1], bold=True),
+        text(566, 180, "information about the page", size=17, anchor="end", fill=AMBER[1], italic=True),
+        box(80, 194, 480, 50, WHITE, rx=8),
+        f'<text x="98" y="226" font-size="20" font-family="{MONO}" xml:space="preserve"><tspan fill="{AMBER[1]}">&lt;title&gt;</tspan><tspan fill="{INK}">Space Club</tspan><tspan fill="{AMBER[1]}">&lt;/title&gt;</tspan></text>',
+        box(56, 278, 528, 168, BLUE, rx=12),
+        text(76, 308, "<body>", size=21, anchor="start", mono=True, fill=BLUE[1], bold=True),
+        text(566, 308, "what you see on the page", size=17, anchor="end", fill=BLUE[1], italic=True),
+        box(80, 322, 480, 50, WHITE, rx=8),
+        text(98, 354, "<h1>Space Club</h1>", size=20, anchor="start", mono=True),
+        box(80, 382, 480, 50, WHITE, rx=8),
+        text(98, 414, "<p>We meet on Fridays.</p>", size=20, anchor="start", mono=True),
+    ]))
+
+    # 5. Where the head and body show up in the browser
+    b, top = browser(250, 70, 370, 340, tab="Space Club", url="space-club.html")
+    write("html-head-and-body.svg", svg("The title from the head shows on the browser tab; the body fills the page", [
+        *b,
+        text(272, top + 54, "Space Club", size=32, anchor="start", bold=True),
+        text(272, top + 100, "We meet on Fridays.", size=20, anchor="start"),
+        box(16, 40, 200, 84, AMBER, rx=10),
+        text(116, 74, "<title>", size=22, mono=True, fill=AMBER[1], bold=True),
+        text(116, 104, "goes on the tab", size=18),
+        arrow("M216 82H262"),
+        box(16, 230, 200, 110, BLUE, rx=10),
+        text(116, 264, "<body>", size=22, mono=True, fill=BLUE[1], bold=True),
+        text(116, 294, "fills the", size=18),
+        text(116, 318, "page area", size=18),
+        arrow("M216 285H262"),
+        text(320, 450, "Nothing in the head shows on the page itself.", size=21, bold=True),
+    ]))
+
+    # 6. Comments are skipped
+    b, top = browser(352, 110, 272, 230, tab="Pets")
+    write("html-comment.svg", svg("A comment is in the code but the browser does not show it on the page", [
+        text(320, 44, "Comments are not shown", size=28, bold=True),
+        *code_panel(16, 140, 296, 150, [
+            [("<!-- My pet page -->", C_COM)],
+            [("<h1>", C_TAG), ("My Pets", C_TEXT), ("</h1>", C_TAG)],
+            [("<!-- add photos -->", C_COM)],
+            [("<p>", C_TAG), ("I have a dog.", C_TEXT), ("</p>", C_TAG)],
+        ], size=19),
+        arrow("M314 225H346"),
+        *b,
+        text(372, top + 44, "My Pets", size=30, anchor="start", bold=True),
+        text(372, top + 84, "I have a dog.", size=19, anchor="start"),
+        box(60, 380, 520, 70, GREY, rx=10),
+        text(320, 410, "<!-- starts a comment and --> ends it.", size=21, mono=False),
+        text(320, 438, "Comments are notes for people, not the browser.", size=19),
+    ]))
+
+
+def write(name, content):
+    (OUT / name).write_text(content, encoding="utf-8")
+    print("wrote", name)
+
+
+if __name__ == "__main__":
+    section_1()

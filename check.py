@@ -50,7 +50,7 @@ def main():
         text = post.read_text(encoding="utf-8")
         if re.search(r'<dl[^>]*class="[^"]*blog-facts', text):
             errors.append(f"{post.relative_to(ROOT)}: 'at a glance' facts must be a bulleted list (<ul class=\"blog-facts\">), not a definition list")
-    for folder in ("python-course", "python-course-2"):   # Python Courses 1 and 2: every step and check must be one the course script understands
+    for folder in ("python-course", "python-course-2", "html-course"):   # Python Courses 1 and 2 and HTML Course 1: every step and check must be one the course script understands
         try:
             G.load_pycourse(folder)
         except SystemExit as e:

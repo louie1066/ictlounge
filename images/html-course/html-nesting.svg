@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Nested tags: the tag opened last is closed first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tags inside tags</text>
+  <rect x="30" y="80" width="580" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="56" y="116" font-size="24" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="56" y="132" width="528" height="54" rx="8" fill="#0b1220"/>
+  <text x="70" y="172.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Hi </tspan><tspan fill="#fcd34d">&lt;b&gt;</tspan><tspan fill="#f8fafc">there</tspan><tspan fill="#fcd34d">&lt;/b&gt;</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="320" y="214" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">&lt;b&gt; is inside &lt;p&gt;, so &lt;/b&gt; comes first</text>
+  <rect x="30" y="256" width="580" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="56" y="292" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="56" y="308" width="528" height="54" rx="8" fill="#0b1220"/>
+  <text x="70" y="348.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">Hi </tspan><tspan fill="#fcd34d">&lt;b&gt;</tspan><tspan fill="#f8fafc">there</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan><tspan fill="#fcd34d">&lt;/b&gt;</tspan></text>
+  <text x="320" y="390" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The tags cross over each other</text>
+  <text x="320" y="452" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Last opened, first closed.</text>
+</svg>

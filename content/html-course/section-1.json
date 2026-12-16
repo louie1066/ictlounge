@@ -1,0 +1,1011 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-html",
+   "title": "What is HTML?",
+   "summary": "Find out what a web page is made of. Write your first HTML, see a browser turn it into a page, and meet your first two tags.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Web pages are made of code",
+     "html": "<p>Every web page you visit, from a game site to your school's website, is made from code.</p><aside class=\"callout callout-blue\"><p><strong>A web page</strong> is a document that a web browser shows on the screen.</p></aside><aside class=\"callout callout-blue\"><p><strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It is the code that says what is on a web page, such as headings, paragraphs, pictures and links.</p></aside><aside class=\"callout callout-blue\"><p><strong>A web browser</strong> is the program that reads HTML and shows it as a page. Chrome, Edge, Safari and Firefox are web browsers.</p></aside><p>In this course you write HTML and see the page it makes straight away.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Your first HTML",
+     "html": "<p>Here are two lines of HTML. The first makes a big heading. The second makes a line of normal text.</p>",
+     "code": [
+      "<h1>Hello, web!</h1>",
+      "<p>I am making my first web page.</p>"
+     ],
+     "image": {
+      "src": "html-course/html-code-to-page.svg",
+      "alt": "On the left, HTML code with a heading and a paragraph. An arrow points to a browser window on the right that shows the big heading Space Club and the sentence We meet on Fridays.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Click <strong>Try it</strong>. The code opens in an editor, and the <strong>preview</strong> under it shows the page. Change the words between the tags and watch the preview change.</p>",
+     "cheat": [
+      {
+       "code": "<h1>Big heading</h1>",
+       "say": "A main heading: big, bold text."
+      },
+      {
+       "code": "<p>Some text</p>",
+       "say": "A paragraph: a block of normal text."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a web browser do with HTML code?",
+     "options": [
+      "It reads the code and shows it as a web page",
+      "It prints the code on paper",
+      "It turns the code into a photo",
+      "It deletes any mistakes in the code"
+     ],
+     "answer": 0,
+     "explain": "A browser reads the HTML and draws the page it describes. You never see the code itself unless you look for it."
+    },
+    {
+     "type": "learn",
+     "title": "Tags say what each part is",
+     "html": "<aside class=\"callout callout-blue\"><p><strong>A tag</strong> is a word inside angle brackets, like <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code>. Tags tell the browser what each part of the page is.</p></aside><ul><li><code>&lt;h1&gt;</code> means a main heading.</li><li><code>&lt;p&gt;</code> means a paragraph. The p is short for paragraph.</li></ul><p>The angle brackets are the <code>&lt;</code> and <code>&gt;</code> keys, found next to the M key on most keyboards. You may need to hold Shift to type them.</p>",
+     "code": [
+      "<h1>Pizza Night</h1>",
+      "<p>Every Friday we make pizza at home.</p>",
+      "<p>My favourite topping is mushroom.</p>"
+     ],
+     "after": "<p>Each paragraph starts on a new line, with a small gap above it.</p>"
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Football Club</h1>",
+      "<p>Training is on Monday.</p>"
+     ],
+     "options": [
+      "Football Club as a big bold heading, then Training is on Monday. in normal text",
+      "Both lines in the same big bold text",
+      "The code exactly as it is written, tags and all",
+      "Nothing, because the page has no title"
+     ],
+     "answer": 0,
+     "explain": "The h1 tags make Football Club a big heading. The p tags make the second line a normal paragraph. The tags themselves are never shown."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code so the first line is a main heading and the second line is a paragraph.",
+     "code": [
+      "<[[h1]]>Rock Pool Animals</h1>",
+      "<[[p]]>Crabs hide under stones.</p>"
+     ],
+     "extra": [
+      "head",
+      "para",
+      "title"
+     ],
+     "explain": "h1 makes a main heading and p makes a paragraph. The opening tag must use the same word as the closing tag."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a missing bracket",
+     "html": "<p>This page should show a heading and a paragraph, but the paragraph has gone. One tag is missing its <code>&gt;</code>. Find it and fix it.</p>",
+     "starter": [
+      "<h1>Rainy Day Ideas</h1>",
+      "<p Build a blanket fort.</p>"
+     ],
+     "hint": "Every tag starts with < and ends with >. Look closely at the <p tag on line 2.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "blanket fort",
+       "label": "Shows the paragraph Build a blanket fort.",
+       "fail": "The paragraph does not show yet. Add > straight after <p on line 2."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Rainy Day Ideas</h1>",
+      "<p>Build a blanket fort.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say hello",
+     "html": "<p>Make a page with:</p><ul><li>a main heading that says <strong>Hello</strong> and your first name</li><li>a paragraph about something you like</li></ul>",
+     "starter": [
+      "<h1>Hello, I am ...</h1>",
+      ""
+     ],
+     "hint": "Change the ... to your name. Then add a line that starts with <p> and ends with </p>.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "hello",
+       "label": "Has a main heading (h1) with the word Hello",
+       "fail": "Add a main heading: <h1>Hello, I am Sam</h1> (with your own name)."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "label": "Has a paragraph (p)",
+       "fail": "Add a paragraph under the heading: <p>I like ...</p>"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Hello, I am Sam</h1>",
+      "<p>I like playing football.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tags-and-elements",
+   "title": "Tags and Elements",
+   "summary": "Learn how opening and closing tags work together to make an element, what happens when a tag is not closed, and how to put tags inside other tags.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Opening and closing tags",
+     "html": "<p>Most tags come in pairs. One starts a part of the page and the other ends it.</p><aside class=\"callout callout-blue\"><p><strong>An opening tag</strong> starts a part of the page, like <code>&lt;p&gt;</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>A closing tag</strong> ends that part. It is the same as the opening tag but has a forward slash <code>/</code> before the name, like <code>&lt;/p&gt;</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>An element</strong> is the opening tag, the content and the closing tag together.</p></aside><p>The <strong>content</strong> is everything between the two tags.</p>",
+     "image": {
+      "src": "html-course/html-element-parts.svg",
+      "alt": "The code <p>I like cats</p> with labels: <p> is the opening tag, I like cats is the content and </p> is the closing tag. A line under all three says they make one element.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p>I like cats.</p>"
+     ],
+     "cheat": [
+      {
+       "code": "<p>content</p>",
+       "say": "An element: opening tag, content, closing tag. The closing tag has a /."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a closing tag?",
+     "options": [
+      "</h1>",
+      "<h1>",
+      "<h1/",
+      "(h1)"
+     ],
+     "answer": 0,
+     "explain": "A closing tag has a forward slash / straight after the < and before the tag name."
+    },
+    {
+     "type": "learn",
+     "title": "Forgetting a closing tag",
+     "html": "<p>If you forget a closing tag, the browser does not know where that part ends. Here the heading is never closed.</p>",
+     "code": [
+      "<h1>Lost and Found",
+      "<p>A blue umbrella was found in Room 4.</p>"
+     ],
+     "after": "<ul><li>Try it. The paragraph is big and bold too, because the browser thinks it is still part of the heading.</li><li>Add <code>&lt;/h1&gt;</code> at the end of line 1 and watch the paragraph go back to normal.</li><li>Browsers do not show error messages. They guess what you meant, so check your page carefully.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Lost and Found",
+      "<p>A red scarf was found.</p>"
+     ],
+     "options": [
+      "Both lines are big and bold, because the heading is never closed",
+      "A big heading, then a normal paragraph",
+      "Only the paragraph shows",
+      "An error message instead of the page"
+     ],
+     "answer": 0,
+     "explain": "There is no </h1>, so the heading carries on to the end of the page. Both lines are shown as one big heading."
+    },
+    {
+     "type": "learn",
+     "title": "Tags inside tags",
+     "html": "<p>You can put an element inside another element. The <code>&lt;b&gt;</code> tag makes text <strong>bold</strong>, so you can use it for one word inside a paragraph.</p><aside class=\"callout callout-blue\"><p><strong>Nesting</strong> means putting one element inside another. The tag you opened last must be closed first.</p></aside><p>You will learn more ways to style text in Section 3.</p>",
+     "code": [
+      "<p>Bring a <b>packed lunch</b> on Friday.</p>"
+     ],
+     "image": {
+      "src": "html-course/html-nesting.svg",
+      "alt": "Right: <p>Hi <b>there</b></p>, where </b> comes before </p> because b is inside p. Wrong: <p>Hi <b>there</p></b>, where the tags cross over. Last opened, first closed.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "<b>bold</b>",
+       "say": "Makes text bold."
+      },
+      {
+       "code": "<p>a <b>word</b></p>",
+       "say": "Nesting: the tag opened last is closed first."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line is nested correctly?",
+     "options": [
+      "<p>Hi <b>Sam</b></p>",
+      "<p>Hi <b>Sam</p></b>",
+      "<p>Hi <b>Sam</p>",
+      "</p>Hi <b>Sam</b><p>"
+     ],
+     "answer": 0,
+     "explain": "<b> was opened last, so </b> must come first. Then </p> closes the paragraph."
+    },
+    {
+     "type": "fill",
+     "ask": "Close each element. Remember: last opened, first closed.",
+     "code": [
+      "<h1>Bake Sale[[</h1>]]",
+      "<p>Cakes cost <b>50p</b> each.[[</p>]]"
+     ],
+     "extra": [
+      "<h1>",
+      "<p>",
+      "</b>"
+     ],
+     "explain": "Each closing tag matches its opening tag and has a /. The </b> is already there, so the paragraph only needs </p>."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a closing tag with no slash",
+     "html": "<p>The paragraph should be normal text, but it shows up big and bold. The heading's closing tag is wrong. Fix it.</p>",
+     "starter": [
+      "<h1>Bake Sale<h1>",
+      "<p>Every cake costs 50p.</p>"
+     ],
+     "hint": "A closing tag needs a forward slash: </h1>.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "max": 1,
+       "label": "Has just one heading",
+       "fail": "There are two headings, because <h1> at the end of line 1 opens a new one. Change it to </h1>."
+      },
+      {
+       "type": "has",
+       "selector": "body > p",
+       "text": "50p",
+       "label": "The paragraph is normal text, not inside the heading",
+       "fail": "The paragraph is still inside a heading. Close the heading with </h1>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Bake Sale</h1>",
+      "<p>Every cake costs 50p.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a club notice",
+     "html": "<p>Make a notice for a club or team. It needs:</p><ul><li>a main heading with the club's name</li><li>a paragraph that says when it meets, with the <strong>day</strong> in bold using <code>&lt;b&gt;</code></li></ul>",
+     "starter": [
+      "<h1>Chess Club</h1>",
+      "<p>We meet every ...</p>"
+     ],
+     "hint": "Put <b> before the day and </b> after it, all inside the paragraph: <p>We meet every <b>Tuesday</b>.</p>",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading (h1)",
+       "fail": "Add a main heading with <h1> and </h1>."
+      },
+      {
+       "type": "has",
+       "selector": "p b",
+       "label": "Has a bold word inside the paragraph",
+       "fail": "Put the day inside <b> and </b>, inside the paragraph."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Chess Club</h1>",
+      "<p>We meet every <b>Tuesday</b>.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "page-structure",
+   "title": "The Structure of a Web Page",
+   "summary": "Build the frame that every web page uses: the DOCTYPE line and the html, head, title and body tags. Learn what goes in the head and what goes in the body.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every page has the same frame",
+     "html": "<p>So far you have written small pieces of HTML. A full web page wraps them in a frame that is the same on every page.</p><aside class=\"callout callout-blue\"><p><strong>&lt;!DOCTYPE html&gt;</strong> is the first line of a web page. It tells the browser that the page uses modern HTML. It is not a tag, so it has no closing tag.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;html&gt; element</strong> holds the whole page. Everything else goes between <code>&lt;html&gt;</code> and <code>&lt;/html&gt;</code>.</p></aside><p>Inside the html element there are two parts: the <strong>head</strong> and the <strong>body</strong>.</p>",
+     "image": {
+      "src": "html-course/html-page-structure.svg",
+      "alt": "The structure of a web page. <!DOCTYPE html> comes first. The html box holds the whole page. Inside it, the head box holds the title Space Club, and the body box holds the heading and the paragraph that you see on the page.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "<!DOCTYPE html>",
+       "say": "The first line of every page. It says the page uses modern HTML."
+      },
+      {
+       "code": "<html> ... </html>",
+       "say": "Holds the whole page."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The head and the body",
+     "html": "<aside class=\"callout callout-blue\"><p><strong>The &lt;head&gt;</strong> holds information about the page, such as its title. Nothing in the head shows in the page area.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;title&gt;</strong> goes inside the head. Its text shows on the browser tab and in search results.</p></aside><aside class=\"callout callout-blue\"><p><strong>The &lt;body&gt;</strong> holds everything you see on the page, such as headings, paragraphs and pictures.</p></aside>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <p>We meet on Fridays.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "image": {
+      "src": "html-course/html-head-and-body.svg",
+      "alt": "A browser window. The title Space Club from the head shows on the tab at the top. The body fills the page area with the heading Space Club and the text We meet on Fridays.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Try it. The preview has no real tab, so the editor shows your title in a small tab above the preview.</p>",
+     "cheat": [
+      {
+       "code": "<head> ... </head>",
+       "say": "Information about the page. Not shown in the page area."
+      },
+      {
+       "code": "<title>Tab text</title>",
+       "say": "Goes in the head. Its text shows on the browser tab."
+      },
+      {
+       "code": "<body> ... </body>",
+       "say": "Everything you see on the page goes here."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the <title> element go?",
+     "options": [
+      "Inside the <head>",
+      "Inside the <body>",
+      "After </html>",
+      "Before <!DOCTYPE html>"
+     ],
+     "answer": 0,
+     "explain": "The title is information about the page, so it goes in the head. Its text shows on the browser tab."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part holds everything you can see on the page, such as headings and paragraphs?",
+     "options": [
+      "The <body>",
+      "The <head>",
+      "The <title>",
+      "The <!DOCTYPE html> line"
+     ],
+     "answer": 0,
+     "explain": "The body holds all the visible content. The head holds information about the page."
+    },
+    {
+     "type": "learn",
+     "title": "Indent to show what is inside what",
+     "html": "<p>Look at the code in the last example again. Each line inside another element starts two spaces further in.</p><aside class=\"callout callout-blue\"><p><strong>Indenting</strong> means adding spaces at the start of a line to show that it is inside the element above it.</p></aside><ul><li>The browser ignores these spaces, so the page looks the same.</li><li>They make it easy to see which tags are inside which, and to spot a missing closing tag.</li><li>In the editor, press <strong>Tab</strong> to add two spaces. Press <strong>Enter</strong> after an opening tag and the next line is indented for you.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows in the page area (not on the tab). Choose your answer, then run it to check.",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Weather Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Today: Sunny</h1>",
+      "    <p>Wear a hat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "options": [
+      "Today: Sunny as a heading, then Wear a hat.",
+      "Weather Club as a heading, then Today: Sunny",
+      "Weather Club, then Today: Sunny, then Wear a hat.",
+      "Nothing, because the head hides the page"
+     ],
+     "answer": 0,
+     "explain": "Weather Club is in the title, so it shows only on the tab. The page area shows what is in the body: the heading and the paragraph."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the frame of this web page.",
+     "code": [
+      "<!DOCTYPE [[html]]>",
+      "<html>",
+      "  <[[head]]>",
+      "    <title>Bike Club</[[title]]>",
+      "  </head>",
+      "  <[[body]]>",
+      "    <h1>Bike Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "extra": [
+      "header",
+      "page",
+      "top"
+     ],
+     "explain": "The page starts with <!DOCTYPE html>. The head holds the title, and the body holds what you see."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the title is in the wrong place",
+     "html": "<p>This page's title should show on the browser tab, but it is in the wrong part of the page. Move it to where it belongs.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "  </head>",
+      "  <body>",
+      "    <title>Robot Club</title>",
+      "    <h1>Robot Club</h1>",
+      "    <p>Build a robot that can draw.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "The title goes between <head> and </head>. Cut line 6 and paste it under line 3.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "head title",
+       "text": "robot club",
+       "label": "The title Robot Club is inside the head",
+       "fail": "Move <title>Robot Club</title> so it sits between <head> and </head>."
+      },
+      {
+       "type": "has",
+       "selector": "body title",
+       "max": 0,
+       "label": "No title is left in the body",
+       "fail": "There is still a title in the body. A page has one title, in the head."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <p>Build a robot that can draw.</p>",
+      "  </body>",
+      "</html>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page from scratch",
+     "html": "<p>Write a whole web page about a hobby you enjoy. It needs:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line</li><li>the html, head and body elements</li><li>a title with the name of your hobby</li><li>a main heading and a paragraph in the body</li></ul>",
+     "starter": [
+      "<!-- Write your page under this line -->",
+      ""
+     ],
+     "hint": "Copy the frame from the lesson: <!DOCTYPE html>, then <html>, <head> with a <title>, </head>, <body> with your heading and paragraph, </body> and </html>. Indent the lines inside.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Make <!DOCTYPE html> the first line of the page."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<html[^>]*>[\\s\\S]*</html>",
+       "label": "Has <html> and </html> around the page",
+       "fail": "Wrap the whole page in <html> and </html>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<head[^>]*>[\\s\\S]*<title[^>]*>[\\s\\S]*</title>[\\s\\S]*</head>",
+       "label": "Has a head with a title inside it",
+       "fail": "Add <head> and </head>, with <title>My hobby</title> between them."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<body[^>]*>[\\s\\S]*</body>",
+       "label": "Has <body> and </body>",
+       "fail": "Add <body> after </head>, and </body> before </html>."
+      },
+      {
+       "type": "has",
+       "selector": "body h1",
+       "label": "Has a main heading in the body",
+       "fail": "Add an <h1> heading inside the body."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "label": "Has a paragraph in the body",
+       "fail": "Add a <p> paragraph inside the body."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Skateboarding</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Skateboarding</h1>",
+      "    <p>I practise at the park every weekend.</p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comments",
+   "title": "Comments",
+   "summary": "Leave notes in your code with comments, hide part of a page without deleting it, and learn what goes wrong when a comment is not closed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Notes in your code",
+     "html": "<aside class=\"callout callout-blue\"><p><strong>A comment</strong> is a note in the code that the browser does not show. It starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>.</p></aside><p>Use comments to say who made a page, what each part is for, or what you still need to do. They help you, and anyone else who reads your code.</p>",
+     "code": [
+      "<!-- Made by Alex, March -->",
+      "<h1>My Pets</h1>",
+      "<!-- Add photos here later -->",
+      "<p>I have a dog called Biscuit.</p>"
+     ],
+     "image": {
+      "src": "html-course/html-comment.svg",
+      "alt": "HTML code with two comments in grey and a heading and paragraph. The browser window shows only the heading My Pets and the paragraph I have a dog. The comments do not show.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "<!-- a note -->",
+       "say": "A comment. The browser does not show it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the browser do with a comment?",
+     "options": [
+      "It does not show it on the page",
+      "It shows it in grey text",
+      "It shows it at the top of the page",
+      "It shows it on the browser tab"
+     ],
+     "answer": 0,
+     "explain": "Comments are only for people reading the code. The browser skips them."
+    },
+    {
+     "type": "learn",
+     "title": "Hide part of a page",
+     "html": "<p>You can put a comment around HTML to hide it for now, without deleting it. This is called <strong>commenting out</strong>.</p>",
+     "code": [
+      "<h1>Sports Day</h1>",
+      "<p>Races start at 10 o'clock.</p>",
+      "<!-- <p>Bring a raincoat.</p> -->"
+     ],
+     "after": "<ul><li>Try it. The raincoat line does not show.</li><li>Delete <code>&lt;!--</code> and <code>--&gt;</code> from line 3 and it comes back.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Sports Day</h1>",
+      "<!-- <p>Races are cancelled.</p> -->",
+      "<p>Races start at 10.</p>"
+     ],
+     "options": [
+      "Sports Day, then Races start at 10.",
+      "Sports Day, then Races are cancelled. and Races start at 10.",
+      "Only Sports Day",
+      "Sports Day, then Races are cancelled."
+     ],
+     "answer": 0,
+     "explain": "Line 2 is inside a comment, so it is hidden. The heading and the last paragraph show."
+    },
+    {
+     "type": "learn",
+     "title": "Close every comment",
+     "html": "<p>A comment carries on until the browser finds <code>--&gt;</code>. If you forget it, everything after the start of the comment is hidden.</p>",
+     "code": [
+      "<h1>Book Club</h1>",
+      "<!-- remember to add the date",
+      "<p>We are reading a mystery story.</p>"
+     ],
+     "after": "<ul><li>Try it. Only the heading shows.</li><li>Add <code>--&gt;</code> to the end of line 2 and the paragraph comes back.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a complete HTML comment?",
+     "options": [
+      "<!-- check the spelling -->",
+      "<-- check the spelling -->",
+      "<!-- check the spelling",
+      "// check the spelling"
+     ],
+     "answer": 0,
+     "explain": "A comment starts with <!-- (with the exclamation mark) and ends with -->."
+    },
+    {
+     "type": "fill",
+     "ask": "Turn the first line into a comment.",
+     "code": [
+      "[[<!--]] Top of the page [[-->]]",
+      "<h1>Film Night</h1>"
+     ],
+     "extra": [
+      "<--",
+      "//",
+      "#"
+     ],
+     "explain": "A comment starts with <!-- and ends with -->. // and # make comments in other languages, not in HTML."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the page has gone",
+     "html": "<p>This page should show a heading and a paragraph, but nothing shows at all. Fix the comment so the page comes back.</p>",
+     "starter": [
+      "<!-- The heading",
+      "<h1>Film Night</h1>",
+      "<p>Films start at 7.</p>"
+     ],
+     "hint": "The comment on line 1 never ends. Add --> to the end of line 1.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "film night",
+       "label": "The heading Film Night shows",
+       "fail": "The heading is still hidden inside the comment. End the comment with --> on line 1."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "films start",
+       "label": "The paragraph shows",
+       "fail": "The paragraph is still hidden. End the comment with --> on line 1."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!-- The heading -->",
+      "<h1>Film Night</h1>",
+      "<p>Films start at 7.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: label your page",
+     "html": "<p>Change this page so that:</p><ul><li>a comment above the heading says who made the page</li><li>the second paragraph is hidden with a comment, but still in the code</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Our Garden</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Our Garden</h1>",
+      "    <p>We grow tomatoes.</p>",
+      "    <p>The roses need water.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Add a line like <!-- Made by Sam --> above the h1. Then put <!-- before <p>The roses and --> after </p> on that line.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<!--[\\s\\S]*?-->",
+       "min": 2,
+       "comments": true,
+       "label": "Has at least two comments",
+       "fail": "Add two comments: one saying who made the page, and one around the second paragraph."
+      },
+      {
+       "type": "code_has",
+       "pattern": "roses",
+       "comments": true,
+       "label": "Keeps the roses paragraph in the code",
+       "fail": "Do not delete the roses paragraph. Hide it with a comment instead."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "max": 1,
+       "label": "Only one paragraph shows on the page",
+       "fail": "Both paragraphs still show. Put <!-- before the second paragraph and --> after it."
+      },
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "The heading still shows",
+       "fail": "The heading has gone. Check that your first comment ends with -->."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Our Garden</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Made by Sam -->",
+      "    <h1>Our Garden</h1>",
+      "    <p>We grow tomatoes.</p>",
+      "    <!-- <p>The roses need water.</p> -->",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "review": true,
+   "summary": "Check what you have learned in Section 1 with a quiz and code to complete, then build a web page about your favourite place for the section project.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 review",
+     "html": "<p>Time to check what you have learned in Section 1.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a web page about your favourite place.</li></ol><p>If you get stuck, go back to the lesson and read it again. That is what good web designers do!</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does HTML stand for?",
+     "options": [
+      "HyperText Markup Language",
+      "High Tech Modern Language",
+      "Home Tool Markup Language",
+      "HyperText Machine Link"
+     ],
+     "answer": 0,
+     "explain": "HTML stands for HyperText Markup Language: the code that says what is on a web page."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line comes first in a web page?",
+     "options": [
+      "<!DOCTYPE html>",
+      "<head>",
+      "<body>",
+      "<title>"
+     ],
+     "answer": 0,
+     "explain": "<!DOCTYPE html> is always the first line. It tells the browser the page uses modern HTML."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The text in the <title> element shows in the page area of the browser.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The title shows on the browser tab. Only what is in the body shows in the page area."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is nested correctly?",
+     "options": [
+      "<body><h1>Hi</h1></body>",
+      "<body><h1>Hi</body></h1>",
+      "<h1><body>Hi</h1></body>",
+      "<body><h1>Hi<h1></body>"
+     ],
+     "answer": 0,
+     "explain": "The h1 is inside the body, so </h1> comes before </body>. Last opened, first closed."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Quiz Night</h1>",
+      "<p>Teams of <b>four</b>.</p>",
+      "<!-- <p>Prizes!</p> -->"
+     ],
+     "options": [
+      "Quiz Night as a heading, then Teams of four. with four in bold",
+      "Quiz Night, Teams of four. and Prizes!",
+      "Only Quiz Night",
+      "Teams of four. as a big heading"
+     ],
+     "answer": 0,
+     "explain": "The heading and the paragraph show, with four in bold. Prizes! is inside a comment, so it is hidden."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A browser shows an error message when your HTML has a mistake.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Browsers guess what you meant and show the page anyway. That is why you must check your page carefully."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete this web page.",
+     "code": [
+      "<!DOCTYPE html>",
+      "<[[html]]>",
+      "  <head>",
+      "    <[[title]]>Ocean Facts</title>",
+      "  </[[head]]>",
+      "  <body>",
+      "    <h1>Ocean Facts</h1>",
+      "  </[[body]]>",
+      "</html>"
+     ],
+     "extra": [
+      "page",
+      "top",
+      "main"
+     ],
+     "explain": "The html element holds everything. The title goes in the head, and the heading goes in the body."
+    },
+    {
+     "type": "fill",
+     "ask": "Add a comment, then close the paragraph and the bold text in the right order.",
+     "code": [
+      "[[<!--]] Made by Jo -->",
+      "<p>Sharks have <b>no bones[[</b>]][[</p>]]"
+     ],
+     "extra": [
+      "<--",
+      "<b>",
+      "<p>"
+     ],
+     "explain": "A comment starts with <!--. The b was opened last, so </b> comes before </p>."
+    },
+    {
+     "type": "code",
+     "title": "Project: my favourite place",
+     "project": true,
+     "html": "<p>Use everything from Section 1 to build a web page about your favourite place. It could be a town, a beach, a park or a room. Your page must have:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line and the html, head and body elements</li><li>a <strong>title</strong> with the name of the place</li><li>a <strong>comment</strong> that says who made the page</li><li>a main heading</li><li>at least <strong>two paragraphs</strong></li><li>at least one <strong>bold</strong> word</li></ul><p><strong>Extra challenge:</strong> add a comment above each part of the page that says what the part is for.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    ",
+      "  </head>",
+      "  <body>",
+      "    ",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Put the title on the empty line in the head, and your heading and paragraphs on the empty line in the body. A comment can go anywhere, for example just under <body>.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Keep <!DOCTYPE html> as the first line."
+      },
+      {
+       "type": "has",
+       "selector": "head title",
+       "label": "Has a title in the head",
+       "fail": "Add <title>...</title> between <head> and </head>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<!--[\\s\\S]*?-->",
+       "comments": true,
+       "label": "Has a comment",
+       "fail": "Add a comment such as <!-- Made by Sam -->."
+      },
+      {
+       "type": "has",
+       "selector": "body h1",
+       "label": "Has a main heading",
+       "fail": "Add an <h1> heading inside the body."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "min": 2,
+       "label": "Has at least two paragraphs",
+       "fail": "Add at least two <p> paragraphs inside the body."
+      },
+      {
+       "type": "has",
+       "selector": "body b",
+       "label": "Has at least one bold word",
+       "fail": "Put one word inside <b> and </b>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Brighton Beach</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Made by Sam -->",
+      "    <h1>Brighton Beach</h1>",
+      "    <p>The beach is covered in <b>pebbles</b>, not sand.</p>",
+      "    <p>We buy chips and watch the waves.</p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  }
+ ]
+}

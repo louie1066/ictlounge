@@ -13,7 +13,10 @@
 (function () {
   "use strict";
 
-  var H = window.PyHelp;
+  // The HTML course (data-course="html-course") uses this same lesson player. js/html-course.js (window.HtmlCourse) gives it the
+  // colours for HTML code and its own editor: a live preview of the web page, page checks for Submit and "Check your code" help.
+  var HTML_COURSE = document.currentScript && document.currentScript.getAttribute("data-course") === "html-course";
+  var H = HTML_COURSE ? window.HtmlCourse : window.PyHelp;
   if (!H) { return; }
 
   var SCRIPT_BASE = (function () {
@@ -27,7 +30,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -538,6 +541,11 @@
 
   /* opts: { code, taskId, task: { checks, inputs, starter }, fileName, onPass } — without task it is a Try it editor (Run only). */
   function Editor(mount, opts) {
+    if (HTML_COURSE) {   // the HTML course's editor (js/html-course.js); it uses these helpers from this file
+      return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, revealFinish: revealFinish,
+        closeKeyboard: closeKeyboard, waitForSettle: waitForSettle, scrollFor: scrollFor, keyboardOpen: keyboardOpen,
+        download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE });
+    }
     var self = this, n = ++editorCount, isTask = !!opts.task;
     var root = el("div", "ce py pc-editor" + (isTask ? " pc-editor--task" : ""));
 
@@ -1385,7 +1393,7 @@
     var task = JSON.parse(box.getAttribute("data-task"));
     var saved = progress.code[taskId];
     var title = step.querySelector(".pc-step-title").textContent.replace(/^(Your turn|Project):\s*/i, "");
-    var fileName = (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + ".py";
+    var fileName = (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (HTML_COURSE ? ".html" : ".py");
     new Editor(box.querySelector("[data-pc-editor]"), {
       code: typeof saved === "string" ? saved : task.starter, task: task, taskId: taskId, fileName: fileName, onPass: onPass
     });
@@ -1396,8 +1404,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = COURSE2 ? "Python Course 2" : "Python Course";
+  var PROGRESS_APP = HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1412,7 +1420,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1432,7 +1440,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : "."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : "."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
