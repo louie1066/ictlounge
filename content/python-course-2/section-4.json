@@ -104,6 +104,7 @@
      "type": "learn",
      "title": "More than one parameter",
      "html": "<p>A procedure can have more than one parameter. Separate them with commas. The arguments go in the same order.</p><p>Exam pseudocode writes the whole first line in one go. Here it is split so it fits on a phone.</p>",
+     "remember": ["A <strong>procedure</strong> is a named block of code. It does a job and does not send a value back.", "A <strong>parameter</strong> is in the <code>def</code> line. An <strong>argument</strong> is the value you send when you call it.", "Send the arguments in the same order as the parameters."],
      "code": [
       "def show_area(w, h):",
       "    print(\"Area:\", w * h)",
@@ -425,6 +426,7 @@
      "type": "learn",
      "title": "A function that answers yes or no",
      "html": "<p>A function can return <code>True</code> or <code>False</code>. Then you can use the call straight inside an <code>if</code>. This makes the program easy to read.</p><p>The test <code>n % 2 == 0</code> is True when n is even. Python writes MOD as <code>%</code>.</p>",
+     "remember": ["A <strong>function</strong> sends a value back with <code>return</code>.", "A function with no <code>return</code> gives back <code>None</code>.", "A function can return <code>True</code> or <code>False</code>, so you can use it in an <code>if</code>."],
      "code": [
       "def is_even(n):",
       "    return n % 2 == 0",
@@ -696,6 +698,7 @@
      "type": "learn",
      "title": "A better way: values in, values out",
      "html": "<p>Instead of changing a variable from inside a function, send the value in as an argument and send the new value back with <code>return</code>. Then it is clear what the function does.</p>",
+     "remember": ["A <strong>local</strong> variable is made inside a procedure or function and only works there.", "A <strong>global</strong> variable is made outside them and the whole program can use it.", "Send values in as parameters and keep the answer that comes back."],
      "code": [
       "def add_point(score):",
       "    return score + 1",
@@ -926,6 +929,7 @@
      "type": "learn",
      "title": "The math library",
      "html": "<p>The <code>math</code> library has routines for number work. Import it first. Then write the library name, a dot and the routine.</p>",
+     "remember": ["A <strong>library routine</strong> is ready-made code. You use it without writing it.", "<code>import random</code> opens the library. Then call <code>random.randint(1, 6)</code>.", "<code>round()</code>, <code>max()</code> and <code>math.sqrt()</code> are routines you can use too."],
      "code": [
       "import math",
       "",
@@ -1216,6 +1220,7 @@
      "type": "learn",
      "title": "Programs that are easy to change",
      "html": "<p>Programs are changed many times. A good program is easy for another person to read, and easy to fix or add to.</p><!--term--><ul><li>Use <strong>meaningful names</strong>, such as <code>total_price</code> and not <code>x</code>.</li><li>Add <strong>comments</strong> that explain why.</li><li>Put a fixed value in a <strong>constant</strong>, such as <code>TAX</code>.</li><li>Put a repeated job in a <strong>procedure or function</strong>.</li></ul>",
+     "remember": ["A <strong>menu</strong> shows choices. A loop repeats it until the user chooses to quit.", "A <strong>maintainable</strong> program is easy to read, test and change.", "Use procedures, meaningful names, comments and constants to make a program maintainable."],
      "terms": [
        {"word": "Maintainable program", "say": "A program that is easy to read, test and change later, for example by using procedures, meaningful names and comments."}
      ],
@@ -1562,6 +1567,7 @@
      "type": "learn",
      "title": "Print a whole truth table",
      "html": "<p>Two loops, one inside the other, go through every row. The loop for <code>a</code> is the outside loop. The loop for <code>b</code> is the inside loop.</p>",
+     "remember": ["A <strong>logic gate</strong> takes inputs of 1 or 0 and gives one output.", "AND gives 1 only if both inputs are 1. OR gives 1 if at least one is 1. NOT gives the opposite.", "A <strong>truth table</strong> lists every possible input and its output."],
      "code": [
       "def and_gate(a, b):",
       "    if a == 1 and b == 1:",

@@ -68,6 +68,7 @@
      "type": "learn",
      "title": "Valid is not the same as correct",
      "html": "<p>Imagine a user means to type 15 but types 12. Both are in the range 11 to 15. The validation check says yes. The data is valid, but it is wrong.</p><p>To catch that kind of mistake, programs use a second idea.</p><!--term--><p>Validation asks, <em>is this possible?</em> Verification asks, <em>is this what you meant?</em> You will meet two ways to verify in lesson 4.</p>",
+     "remember": ["<strong>Validation</strong> asks: is this possible and sensible? It does not prove the data is correct.", "<strong>Verification</strong> asks: is this what you meant to enter?"],
      "terms": [
        {"word": "Verification", "say": "A check that the data entered is what the user meant to enter, for example by typing it twice."}
      ],
@@ -426,6 +427,7 @@
      "type": "learn",
      "title": "Type check: is it the right kind of data?",
      "html": "<p>A program may need a whole number but get the word <code>fourteen</code>. A type check stops that.</p><!--term--><p>What you type with <code>input()</code> is always a string. So the program tests each character. In a whole number, every character is a digit from <code>\"0\"</code> to <code>\"9\"</code>.</p><p>The IGCSE pseudocode has no ready-made command for this, so pseudocode tests one character at a time with <code>SUBSTRING</code>, just like Python.</p>",
+     "remember": ["A <strong>range check</strong> tests the value is between a lowest and a highest value.", "A <strong>length check</strong> tests the number of characters. <code>len()</code> counts them.", "A <strong>type check</strong> tests the data is the right type. <code>isdigit()</code> checks for a whole number."],
      "terms": [
        {"word": "Type check", "say": "Tests that data is the right type, such as a whole number and not text.", "eg": "text.isdigit()", "mark": "isdigit"}
      ],
@@ -844,6 +846,7 @@
      "type": "learn",
      "title": "Checking a typed code",
      "html": "<p>When a user types the whole code, the program works out the check digit again from the first six digits. Then it compares the answer with the last digit that was typed.</p><p>This time the working is inside a <strong>function</strong> called <code>check_digit</code>. It takes the digits and returns the check digit.</p>",
+     "remember": ["A <strong>presence check</strong> tests that something was typed.", "A <strong>format check</strong> tests that data follows a set pattern.", "A <strong>check digit</strong> is worked out from the other digits, so a program can spot most typing mistakes."],
      "code": [
       "def check_digit(digits):",
       "    total = 0",
@@ -1179,6 +1182,7 @@
      "type": "learn",
      "title": "Reading it back: the visual check",
      "html": "<p>The second way to verify is to show the data back to the user.</p><!--term--><p>The program cannot tell if <em>Zoe</em> is the right name. Only the person knows. So the program shows the data and asks.</p>",
+     "remember": ["<strong>Double entry</strong>: type the data twice. If the two entries are different, reject them.", "A <strong>visual check</strong>: the user reads the data on the screen and confirms it.", "Both are <strong>verification</strong>. They check what the user meant, not whether the data is possible."],
      "terms": [
        {"word": "Visual check", "say": "The user reads the data on the screen and confirms it is what they meant to type."}
      ],
@@ -1446,6 +1450,7 @@
      "type": "learn",
      "title": "Extreme and boundary data",
      "html": "<p>Mistakes love to hide at the edges of a range. So testers pick the edge values on purpose.</p><!--term--><!--term--><p>For ages 11 to 15, the extreme values are <code>11</code> and <code>15</code>. The boundary values are <code>10</code>, <code>11</code>, <code>15</code> and <code>16</code>.</p><p>Exam mark schemes often accept either word for the largest and smallest accepted values. The values just outside the range, such as 10 and 16, are the ones that should be rejected.</p>",
+     "remember": ["<strong>Normal</strong> data is accepted. <strong>Abnormal</strong> data is rejected.", "<strong>Extreme</strong> data is the largest and smallest accepted values.", "<strong>Boundary</strong> data is on the edge: the extreme values and the values just outside them."],
      "terms": [
        {"word": "Extreme data", "say": "The largest and the smallest value that the program should accept."},
        {"word": "Boundary data", "say": "A value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them."}
@@ -1888,6 +1893,7 @@
      "type": "learn",
      "title": "Ask again until it works",
      "html": "<p>Put try and except inside a loop. The loop asks again until <code>int()</code> works. When it works, <code>break</code> leaves the loop.</p>",
+     "remember": ["An <strong>exception</strong> is an error that happens while the program runs.", "<code>try</code> runs risky code. If it fails, <code>except</code> runs plan B and the program does not crash.", "Put <code>try</code> inside <code>while True</code> and use <code>break</code> to keep asking until the input works."],
      "code": [
       "while True:",
       "    text = input(\"Age: \")",
