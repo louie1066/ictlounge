@@ -6992,7 +6992,7 @@ body.ppf-viewing { overflow: hidden; }
 /* ---------- Computing History Timeline (blog/computing-history-timeline). Intro page: a sideways-scrolling timeline,
    oldest on the left, cards alternating above and below the line (one side on phones), era bands underneath.
    Entry pages: description on the left and picture on the right from 1024px; phones stack them. ---------- */
-.tl { --tl-w: 168px; display: grid; gap: 10px; }
+.tl { --tl-w: 168px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .tl-top { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
 .tl-eras { display: flex; flex-wrap: wrap; gap: 8px; }
 .tl-era-chip {
@@ -7013,7 +7013,7 @@ body.ppf-viewing { overflow: hidden; }
 .tl-viewport:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; border-radius: 8px; }
 .tl-inner { width: calc(var(--tl-count) * var(--tl-w)); min-width: 100%; }
 .lesson ol.tl-track, .lesson ol.tl-bands { list-style: none; margin: 0; padding: 0; }
-.lesson-card ol.tl-track { position: relative; display: flex; height: 380px; }   /* beats the desktop flow-root rule for lists in cards */
+.lesson-card ol.tl-track { position: relative; display: flex; height: 410px; }   /* beats the desktop flow-root rule for lists in cards */
 .tl-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--border); }
 .tl-item { position: relative; flex: 0 0 var(--tl-w); display: flex; flex-direction: column; justify-content: flex-start; padding: 0 8px; box-sizing: border-box; }
 .tl-item:nth-child(even) { justify-content: flex-end; }
@@ -7022,18 +7022,18 @@ body.ppf-viewing { overflow: hidden; }
   background: var(--surface); border: 4px solid hsl(var(--tl-h) 50% 42%);
 }
 .tl-item::after {   /* the short stem from the card to the line */
-  content: ""; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: hsl(var(--tl-h) 30% 70%); top: 160px; height: 22px;
+  content: ""; position: absolute; left: 50%; width: 2px; margin-left: -1px; background: hsl(var(--tl-h) 30% 70%); top: 176px; height: 22px;
 }
-.tl-item:nth-child(even)::after { top: auto; bottom: 160px; }
+.tl-item:nth-child(even)::after { top: auto; bottom: 176px; }
 .tl-card {
-  display: grid; gap: 4px; height: 160px; box-sizing: border-box; overflow: hidden; text-decoration: none; color: var(--text);
+  display: grid; gap: 4px; height: 176px; box-sizing: border-box; overflow: hidden; text-decoration: none; color: var(--text);
   border: 1px solid var(--border); border-top: 4px solid hsl(var(--tl-h) 50% 42%); border-radius: 8px; background: var(--surface);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12); transition: transform 0.15s ease, box-shadow 0.15s ease;
-  grid-template-rows: 84px auto 1fr;
+  grid-template-rows: 70px auto 1fr;
 }
-.tl-card img { width: 100%; height: 84px; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
-.tl-date { padding: 0 8px; font-size: 0.8rem; font-weight: 700; color: hsl(var(--tl-h) 50% 30%); }
-.tl-name { padding: 0 8px 6px; font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
+.tl-card img { width: 100%; height: 70px; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.tl-date { padding: 0 8px; font-size: 0.72rem; line-height: 1.25; font-weight: 700; color: hsl(var(--tl-h) 50% 30%); }
+.tl-name { padding: 0 8px 6px; font-size: 0.78rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .tl-card:hover, .tl-card:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
 .tl-item:nth-child(even) .tl-card:hover, .tl-item:nth-child(even) .tl-card:focus-visible { transform: translateY(3px); }
 .tl-card:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
@@ -7046,6 +7046,7 @@ body.ppf-viewing { overflow: hidden; }
 .tl-band-name { display: block; font-weight: 700; font-size: 0.88rem; }
 .tl-band-years { display: block; font-size: 0.8rem; }
 .tl-hint { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+.tl-hint-snake { display: none; }
 :root:not([data-theme="light"]) .tl-era-chip, :root:not([data-theme="light"]) .tl-band { background: hsl(var(--tl-h) 25% 22%); color: hsl(var(--tl-h) 40% 88%); }
 :root:not([data-theme="light"]) .tl-date { color: hsl(var(--tl-h) 55% 75%); }
 @media (max-width: 767px) {
@@ -7055,8 +7056,31 @@ body.ppf-viewing { overflow: hidden; }
   .tl-dot { top: 14px; }
   .tl-item, .tl-item:nth-child(even) { justify-content: flex-start; padding-top: 44px; }
   .tl-item::after, .tl-item:nth-child(even)::after { top: 24px; bottom: auto; height: 20px; }
-  .tl-card { height: auto; min-height: 168px; grid-template-rows: 84px auto auto; }
+  .tl-card { height: auto; min-height: 168px; grid-template-rows: 70px auto auto; }
   .tl-item:nth-child(even) .tl-card:hover, .tl-item:nth-child(even) .tl-card:focus-visible { transform: translateY(-3px); }
+}
+/* From 1024px the timeline snakes: a grid of cards read left to right, then right to left on the next row, joined by one
+   line. js/timeline.js sets each card's row and column (it needs the column count) and adds the .tl-turn connectors.
+   Without JavaScript the cards still wrap in order. Phones and tablets keep the sideways-scrolling version above. */
+@media (min-width: 1024px) {
+  .tl-viewport { overflow: visible; padding: 0; cursor: default; }
+  .tl-viewport:focus-visible { outline: 0; }
+  .tl-arrows, .lesson-card ol.tl-bands { display: none; }
+  .tl-top { justify-content: flex-start; }
+  .tl-inner { width: auto; min-width: 0; }
+  .lesson-card ol.tl-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); height: auto; }
+  .tl-track::before { display: none; }
+  .tl-item, .tl-item:nth-child(even) { display: flex; flex-direction: column; justify-content: flex-start; padding: 30px 6px 18px; }
+  .tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: var(--border); }
+  .tl-dot { top: 11px; z-index: 1; }
+  .tl-item::after, .tl-item:nth-child(even)::after { top: 20px; bottom: auto; height: 10px; }
+  .tl-card, .tl-item:nth-child(even) .tl-card { height: auto; flex: 1 1 auto; grid-template-rows: 70px auto 1fr; }
+  .tl-item:nth-child(even) .tl-card:hover, .tl-item:nth-child(even) .tl-card:focus-visible { transform: translateY(-3px); }
+  .tl-turn { position: absolute; top: 9px; height: 100%; width: 4px; background: var(--border); }
+  .tl-turn--right { right: 0; border-radius: 0 0 2px 0; }
+  .tl-turn--left { left: 0; border-radius: 0 0 0 2px; }
+  .tl-hint-scroll { display: none; }
+  .tl-hint-snake { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tl-card { transition: none; }

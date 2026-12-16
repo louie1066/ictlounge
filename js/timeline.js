@@ -4,7 +4,9 @@
    2. Era buttons that jump to the first development of that era
    3. Drag to scroll with a mouse (touch screens already swipe), without opening a link at the end of a drag
    4. Left and right arrow keys while the timeline has focus
-   Without JavaScript the timeline still scrolls and every link works. */
+   5. From 1024px wide the cards snake instead of scrolling: row 1 runs left to right, row 2 right to left, and so on, with a
+      connector at each turn. The page order (and Tab order) stays oldest first; only each card's grid row and column are set.
+   Without JavaScript the timeline still scrolls (or wraps) and every link works. */
 (function () {
   "use strict";
 
@@ -14,6 +16,42 @@
   var prev = root.querySelector("[data-tl-prev]");
   var next = root.querySelector("[data-tl-next]");
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var wide = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : { matches: false };
+  var track = root.querySelector(".tl-track");
+  var items = Array.prototype.slice.call(root.querySelectorAll(".tl-item"));
+
+  // 5. Snake layout. Reads the column count the grid has right now and places each card in its row and column.
+  function layoutSnake() {
+    items.forEach(function (item) {
+      item.style.gridRow = ""; item.style.gridColumn = "";
+      var old = item.querySelector(".tl-turn");
+      if (old) { old.remove(); }
+    });
+    if (!wide.matches) { view.setAttribute("tabindex", "0"); return; }
+    view.removeAttribute("tabindex");   // nothing scrolls on a wide screen, so the box is not a stop for the keyboard
+    var cols = getComputedStyle(track).gridTemplateColumns.split(" ").length;
+    items.forEach(function (item, i) {
+      var row = Math.floor(i / cols);
+      var pos = i % cols;
+      var leftToRight = row % 2 === 0;
+      item.style.gridRow = String(row + 1);
+      item.style.gridColumn = String(leftToRight ? pos + 1 : cols - pos);
+      if (pos === cols - 1 && i < items.length - 1) {   // last card in the row: the line turns down to the next row
+        var turn = document.createElement("span");
+        turn.className = "tl-turn " + (leftToRight ? "tl-turn--right" : "tl-turn--left");
+        turn.setAttribute("aria-hidden", "true");
+        item.appendChild(turn);
+      }
+    });
+  }
+  var lastWidth = 0;
+  function onResize() {
+    var w = track.clientWidth;
+    if (w !== lastWidth) { lastWidth = w; layoutSnake(); }
+  }
+  layoutSnake();
+  lastWidth = track.clientWidth;
+  window.addEventListener("resize", onResize);
 
   function scrollByScreens(direction) {
     view.scrollBy({ left: direction * view.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" });
@@ -36,7 +74,11 @@
     button.addEventListener("click", function () {
       var item = root.querySelector('.tl-item[data-era="' + button.getAttribute("data-era-jump") + '"]');
       if (!item) { return; }
-      view.scrollTo({ left: item.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+      if (wide.matches) {   // snake layout: the page scrolls, not the timeline
+        item.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      } else {
+        view.scrollTo({ left: item.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+      }
       var link = item.querySelector("a");
       if (link) { link.focus({ preventScroll: true }); }
     });
