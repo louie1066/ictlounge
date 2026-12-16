@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A house is a square for the walls and a triangle for the roof. After the square, walk up the left wall, turn right 30 degrees, then draw the triangle with turns of 120</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The house plan</text>
+  <rect x="30" y="70" width="330" height="390" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M150 400L150 260L290 260L290 400L150 400" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 260L220 139L290 260" fill="none" stroke="#b91c1c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="150" y1="260" x2="150" y2="196" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"/>
+  <path d="M150.0 214.0A46 46 0 0 1 173.0 220.2" fill="none" stroke="#b91c1c" stroke-width="5" marker-end="url(#r)"/>
+  <text x="136" y="214" font-size="22" text-anchor="end" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 30</text>
+  <g transform="translate(150 400) rotate(0) scale(1.5)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <rect x="385" y="100" width="235" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="502" y="138" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1  The walls</text>
+  <text x="502" y="174" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A square.</text>
+  <text x="502" y="200" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">4 sides of 100,</text>
+  <text x="502" y="226" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">4 turns of 90.</text>
+  <rect x="385" y="275" width="235" height="170" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="502" y="313" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">2  The roof</text>
+  <text x="502" y="349" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Walk up the wall,</text>
+  <text x="502" y="375" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">turn RT 30, then</text>
+  <text x="502" y="401" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">draw a triangle</text>
+  <text x="502" y="427" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">with turns of 120.</text>
+</svg>

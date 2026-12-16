@@ -6,6 +6,7 @@ The turtle is drawn the same way as in the course editor (js/logo-course.js): a 
 Every diagram gets a <title> for screen readers; the lesson JSON carries the longer alt text.
 Add the diagrams for each new section as a new function, and call it at the bottom.
 """
+import math
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -26,6 +27,10 @@ C_KW, C_NUM, C_TEXT, C_COM = "#7dd3fc", "#fbbf24", "#f8fafc", "#94a3b8"
 
 
 def svg(title, body, h=480, w=640):
+    extra = "".join(
+        f'<marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+        f'<path d="M0 0L10 5L0 10z" fill="{col}"/></marker>'
+        for mid, col in (("b", BLUE[1]), ("p", PURPLE[1])) if f'url(#{mid})' in "".join(body))   # blue and purple heads: Section 2 on
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Arial, Helvetica, sans-serif">\n'
             f'  <title>{escape(title)}</title>\n'
             '  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
@@ -33,7 +38,7 @@ def svg(title, body, h=480, w=640):
             '<marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
             f'<path d="M0 0L10 5L0 10z" fill="{RED[1]}"/></marker>'
             '<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
-            f'<path d="M0 0L10 5L0 10z" fill="{GREEN[1]}"/></marker></defs>\n'
+            f'<path d="M0 0L10 5L0 10z" fill="{GREEN[1]}"/></marker>' + extra + '</defs>\n'
             f'  <rect width="{w}" height="{h}" fill="#ffffff"/>\n' + "\n".join("  " + b for b in body) + "\n</svg>\n")
 
 
@@ -214,10 +219,225 @@ def section_1():
     write("logo-names.svg", svg("FORWARD is FD, BACK is BK and CLEARSCREEN is CS. HOME has no short name", parts))
 
 
+def pt(cx, cy, r, bearing):
+    """The point r away from (cx, cy) in the direction bearing (0 = up, 90 = right), as the turtle's heading works."""
+    a = math.radians(bearing)
+    return cx + r * math.sin(a), cy - r * math.cos(a)
+
+
+def arc_arrow(cx, cy, r, b0, b1, color=BLUE[1], marker="b", width=5):
+    """A curved arrow round (cx, cy) from heading b0 to heading b1. A bigger b1 turns right (clockwise)."""
+    x0, y0 = pt(cx, cy, r, b0)
+    x1, y1 = pt(cx, cy, r, b1)
+    large = 1 if abs(b1 - b0) > 180 else 0
+    sweep = 1 if b1 > b0 else 0
+    return arrow(f"M{x0:.1f} {y0:.1f}A{r} {r} 0 {large} {sweep} {x1:.1f} {y1:.1f}", color=color, width=width, marker=marker)
+
+
+def arc_line(cx, cy, r, b0, b1, color=GREY[1], width=4):
+    """A curved line (no arrow head) between two headings, to mark an angle."""
+    x0, y0 = pt(cx, cy, r, b0)
+    x1, y1 = pt(cx, cy, r, b1)
+    return (f'<path d="M{x0:.1f} {y0:.1f}A{r} {r} 0 {1 if abs(b1 - b0) > 180 else 0} {1 if b1 > b0 else 0} {x1:.1f} {y1:.1f}" '
+            f'fill="none" stroke="{color}" stroke-width="{width}"/>')
+
+
+def ghost(x, y, heading=0, s=2.2):
+    """A faded turtle: where the turtle was facing before it turned."""
+    return f'<g opacity="0.3">{turtle(x, y, heading, s)}</g>'
+
+
+def poly(points, color=INK, width=7, close=False):
+    d = "M" + "L".join(f"{x} {y}" for x, y in points) + ("z" if close else "")
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def badge(x, y, label, col=RED, r=24, size=20):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>'
+            + text(x, y + size * 0.35, label, size=size, bold=True, fill=col[1]))
+
+
+def section_2():
+    # 1. RT and LT turn the turtle on the spot
+    write("logo-turn-arrows.svg", svg("RT 90 turns the turtle right, a quarter of the way round. LT 90 turns it left", [
+        text(320, 44, "Turning on the spot", size=28, bold=True),
+        text(160, 92, "RT 90", size=30, bold=True, mono=True, fill=BLUE[1]),
+        paper(60, 110, 200, 300),
+        ghost(160, 270, 0), turtle(160, 270, 90), arc_arrow(160, 270, 72, 0, 90),
+        text(160, 445, "turns right, like a clock", size=21),
+        text(480, 92, "LT 90", size=30, bold=True, mono=True, fill=PURPLE[1]),
+        paper(380, 110, 200, 300),
+        ghost(480, 270, 0), turtle(480, 270, 270), arc_arrow(480, 270, 72, 0, -90, color=PURPLE[1], marker="p"),
+        text(480, 445, "turns left, the other way", size=21),
+    ]))
+
+    # 2. Turn first, then walk
+    write("logo-turn-then-walk.svg", svg("The turtle walks up with FD 80, turns right with RT 90 on the spot, then walks to the right with FD 80", [
+        text(320, 44, "Turn first, then walk", size=28, bold=True),
+        *code_panel(20, 90, 190, 146, ["FD 80", "RT 90", "FD 80"], size=26),
+        text(30, 290, "1  walk up", size=22, anchor="start", fill=BLUE[1], bold=True),
+        text(30, 330, "2  turn right", size=22, anchor="start", fill=RED[1], bold=True),
+        text(30, 370, "3  walk right", size=22, anchor="start", fill=GREEN[1], bold=True),
+        paper(250, 70, 370, 370),
+        line(330, 380, 330, 228, color=BLUE[1], width=7),
+        line(330, 228, 482, 228, color=GREEN[1], width=7),
+        arc_arrow(330, 228, 38, 0, 90, color=RED[1], marker="r"),
+        turtle(482, 228, 90, s=2),
+        badge(298, 306, "1", BLUE, r=18), badge(290, 200, "2", RED, r=18), badge(406, 256, "3", GREEN, r=18),
+    ]))
+
+    # 3. Degrees: a whole circle is 360
+    cx, cy, r = 320, 262, 128
+    ticks = []
+    for b, lab, lx, ly, anc in ((0, "0 or 360", 320, 100, "middle"), (90, "90", 482, 270, "start"), (180, "180", 320, 436, "middle"), (270, "270", 158, 270, "end")):
+        x0, y0 = pt(cx, cy, r - 14, b)
+        x1, y1 = pt(cx, cy, r + 14, b)
+        ticks += [line(round(x0), round(y0), round(x1), round(y1), color=INK, width=6), text(lx, ly, lab, size=26, anchor=anc, bold=True, fill=INK)]
+    write("logo-degree-circle.svg", svg("A whole circle is 360 degrees. Going round clockwise from up: 90 degrees is right, 180 is down, 270 is left, 360 is back at the start", [
+        text(320, 44, "A whole circle is 360 degrees", size=28, bold=True),
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#f8fafc" stroke="{LINE}" stroke-width="5"/>',
+        *ticks,
+        turtle(cx, cy, 0, s=2.2),
+        arc_arrow(cx, cy, 80, 12, 78),
+        arc_arrow(cx, cy, 80, 102, 168),
+        arc_arrow(cx, cy, 80, 192, 258),
+        arc_arrow(cx, cy, 80, 282, 348),
+        text(320, 470, "Turn right: the number gets bigger as you go round.", size=20, fill=LINE),
+    ]))
+
+    # 4. Quarter, half and full turns
+    parts = [text(320, 44, "Three turns you will use a lot", size=28, bold=True)]
+    for x, title, cmd, new_heading, cap1, cap2, big in ((20, "Quarter turn", "RT 90", 90, "a corner,", "like a book", False),
+                                                       (225, "Half turn", "RT 180", 180, "face the", "opposite way", False),
+                                                       (430, "Full turn", "RT 360", 0, "all the way round,", "back to the start", True)):
+        mid = x + 95
+        parts += [box(x, 76, 190, 380, GREY, rx=12, sw=2), text(mid, 114, title, size=24, bold=True),
+                  text(mid, 154, cmd, size=28, bold=True, mono=True, fill=BLUE[1]),
+                  ghost(mid, 275, 0, s=2), turtle(mid, 275, new_heading, s=2),
+                  arc_arrow(mid, 275, 66, 0, 355 if big else new_heading),
+                  text(mid, 396, cap1, size=20, fill=LINE), text(mid, 422, cap2, size=20, fill=LINE)]
+    write("logo-quarter-half-full.svg", svg("A quarter turn is RT 90, a half turn is RT 180 and a full turn is RT 360", parts))
+
+    # 5. Small turns
+    ox, oy = 210, 410
+    rays = [(0, "start", GREY[1]), (30, "RT 30", GREEN[1]), (45, "RT 45", AMBER[1]), (90, "RT 90", BLUE[1])]
+    parts = [text(320, 44, "A small number is a small turn", size=28, bold=True)]
+    for b, lab, col in rays:
+        ex, ey = pt(ox, oy, 250, b)
+        dash = ' stroke-dasharray="10 8"' if b == 0 else ""
+        parts.append(f'<line x1="{ox}" y1="{oy}" x2="{ex:.0f}" y2="{ey:.0f}" stroke="{col}" stroke-width="6" stroke-linecap="round"{dash}/>')
+        parts.append(text(round(ex) + 14, round(ey) + 8 if b else round(ey) + 4, lab if b else "facing up", size=24, anchor="start", bold=True, fill=col, mono=bool(b)))
+    parts += [turtle(ox, oy, 0, s=1.8), arc_line(ox, oy, 70, 0, 90, color=LINE),
+              text(320, 470, "You can turn any number of degrees.", size=22, bold=True)]
+    write("logo-small-turns.svg", svg("RT 30, RT 45 and RT 90 turn the turtle from facing up by a small, a medium and a quarter turn", parts))
+
+    # 6. A square: four sides, four turns of 90
+    s0 = (300, 390)
+    pts = [s0, (300, 190), (500, 190), (500, 390), s0]
+    cols = [BLUE[1], GREEN[1], AMBER[1], PURPLE[1]]
+    parts = [text(320, 44, "A square: 4 sides and 4 turns of 90", size=28, bold=True),
+             *code_panel(20, 80, 160, 300, ["FD 100", "RT 90", "FD 100", "RT 90", "FD 100", "RT 90", "FD 100", "RT 90"], size=22),
+             paper(200, 76, 420, 396)]
+    for k in range(4):
+        parts.append(line(*pts[k], *pts[k + 1], color=cols[k], width=8))
+    parts += [turtle(300, 390, 0, s=1.7),
+              text(278, 296, "1", size=26, anchor="end", bold=True, fill=cols[0]), text(400, 170, "2", size=26, bold=True, fill=cols[1]),
+              text(522, 296, "3", size=26, anchor="start", bold=True, fill=cols[2]), text(400, 424, "4", size=26, bold=True, fill=cols[3]),
+              badge(268, 168, "90"), badge(532, 168, "90"), badge(532, 414, "90"), badge(268, 440, "90"),
+              text(400, 288, "turn 90", size=20, fill=LINE), text(400, 314, "at every corner", size=20, fill=LINE)]
+    write("logo-square-steps.svg", svg("A square is four sides of FD 100, each followed by RT 90. The four turns are all 90 degrees", parts))
+
+    # 7. A square and a rectangle side by side
+    parts = [text(320, 44, "Square and rectangle", size=28, bold=True),
+             paper(20, 70, 280, 330), paper(340, 70, 280, 330),
+             text(160, 102, "Square", size=24, bold=True), text(480, 102, "Rectangle", size=24, bold=True),
+             poly([(100, 190), (220, 190), (220, 310), (100, 310)], color=BLUE[1], close=True),
+             text(160, 176, "100", size=22, bold=True, fill=BLUE[1]), text(160, 342, "100", size=22, bold=True, fill=BLUE[1]),
+             text(88, 258, "100", size=22, anchor="end", bold=True, fill=BLUE[1]), text(232, 258, "100", size=22, anchor="start", bold=True, fill=BLUE[1]),
+             poly([(424, 140), (536, 140), (536, 350), (424, 350)], color=GREEN[1], close=True),
+             text(480, 128, "80", size=22, bold=True, fill=GREEN[1]), text(480, 380, "80", size=22, bold=True, fill=GREEN[1]),
+             text(412, 252, "150", size=22, anchor="end", bold=True, fill=GREEN[1]), text(548, 252, "150", size=22, anchor="start", bold=True, fill=GREEN[1]),
+             text(160, 430, "4 sides the same", size=20, fill=LINE), text(480, 430, "2 long sides, 2 short sides", size=20, fill=LINE),
+             text(320, 464, "Every corner is a turn of 90.", size=22, bold=True)]
+    write("logo-rectangle.svg", svg("A square has four sides of 100. A rectangle has two long sides of 150 and two short sides of 80. Every corner is a turn of 90", parts))
+
+    # 8. The triangle trick: turn 120, not 60
+    A, B, C = (170, 390), (170, 220), (317, 305)
+    parts = [text(320, 44, "The triangle trick", size=28, bold=True),
+             paper(30, 70, 380, 390),
+             f'<line x1="{B[0]}" y1="{B[1]}" x2="{B[0]}" y2="130" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"/>',
+             text(B[0] + 12, 140, "straight on", size=20, anchor="start", fill=LINE),
+             poly([A, B, C, A], color=INK, width=7),
+             arc_arrow(B[0], B[1], 52, 0, 120),
+             text(246, 178, "turn 120", size=24, anchor="start", bold=True, fill=BLUE[1]),
+             arc_line(B[0], B[1], 36, 120, 180, color=RED[1]),
+             text(200, 286, "60", size=22, anchor="start", bold=True, fill=RED[1]),
+             turtle(B[0], B[1], 0, s=1.4),
+             box(425, 100, 195, 150, RED), text(522, 138, "Not 60", size=26, bold=True, fill=RED[1]),
+             text(522, 176, "60 is the angle", size=20), text(522, 202, "inside the corner.", size=20), text(522, 228, "Do not turn it.", size=20),
+             box(425, 280, 195, 150, GREEN), text(522, 318, "Turn 120", size=26, bold=True, fill=GREEN[1]),
+             text(522, 356, "Use RT 120 at", size=20), text(522, 382, "every corner of", size=20), text(522, 408, "an equal triangle.", size=20)]
+    write("logo-triangle-trick.svg", svg("A triangle with three equal sides. The inside of each corner is 60 degrees, but the turtle turns 120 degrees to face along the next side", parts))
+
+    # 9. The turns add up to 360
+    parts = [text(320, 44, "The turns add up", size=28, bold=True),
+             poly([(70, 200), (70, 110), (148, 155), (70, 200)], color=BLUE[1], width=7),
+             text(220, 168, "120 + 120 + 120 = 360", size=28, anchor="start", bold=True, mono=True, fill=BLUE[1]),
+             poly([(70, 390), (70, 300), (160, 300), (160, 390), (70, 390)], color=GREEN[1], width=7),
+             text(220, 358, "90 + 90 + 90 + 90 = 360", size=28, anchor="start", bold=True, mono=True, fill=GREEN[1]),
+             f'<line x1="30" y1="244" x2="610" y2="244" stroke="#cbd5e1" stroke-width="3"/>',
+             text(320, 436, "All the turns make one full turn:", size=24, bold=True),
+             text(320, 468, "360 degrees.", size=24, bold=True, fill=RED[1])]
+    write("logo-turns-add-up.svg", svg("A triangle has three turns of 120, a square has four turns of 90. Each set of turns adds up to 360", parts))
+
+    # 10. Heading
+    parts = [text(320, 34, "Heading: which way the turtle faces", size=26, bold=True),
+             turtle(320, 262, 0, s=2.2),
+             arrow("M320 196V130", color=GREEN[1], marker="g"), text(320, 90, "0  up", size=26, bold=True, fill=GREEN[1]), text(320, 118, "the start", size=20, fill=LINE),
+             arrow("M386 262H452", color=BLUE[1], marker="b"), text(466, 258, "90  right", size=26, anchor="start", bold=True, fill=BLUE[1]), text(466, 288, "RT 90", size=20, anchor="start", fill=LINE, mono=True),
+             arrow("M320 328V394", color=AMBER[1]), text(320, 430, "180  down", size=26, bold=True, fill=AMBER[1]), text(320, 458, "RT 180", size=20, fill=LINE, mono=True),
+             arrow("M254 262H188", color=PURPLE[1], marker="p"), text(174, 258, "270  left", size=26, anchor="end", bold=True, fill=PURPLE[1]), text(174, 288, "LT 90", size=20, anchor="end", fill=LINE, mono=True)]
+    write("logo-heading-compass.svg", svg("Heading 0 is up, 90 is right, 180 is down and 270 is left. The turtle starts with heading 0", parts))
+
+    # 11. RT adds to the heading, LT takes away
+    parts = [text(320, 44, "Turns change the heading", size=28, bold=True)]
+    steps = [(0, None), (90, "RT 90"), (180, "RT 90"), (90, "LT 90")]
+    for k, (h, cmd) in enumerate(steps):
+        x = 15 + k * 170
+        parts += [box(x, 110, 90, 170, GREY, rx=12, sw=2), turtle(x + 45, 195, h, s=1.7),
+                  text(x + 45, 318, f"heading {h}", size=21, bold=True)]
+        if cmd:
+            col, mk = (BLUE[1], "b") if cmd.startswith("RT") else (PURPLE[1], "p")
+            parts += [arrow(f"M{x - 74} 200H{x - 6}", color=col, marker=mk), text(x - 40, 176, cmd, size=20, bold=True, mono=True, fill=col)]
+    parts += [text(320, 380, "RT adds to the heading. LT takes away.", size=24, bold=True),
+              text(320, 416, "Past 360, the count starts again at 0.", size=22, fill=LINE)]
+    write("logo-heading-adds.svg", svg("The heading starts at 0. RT 90 makes it 90, another RT 90 makes it 180, then LT 90 takes it back to 90", parts))
+
+    # 12. The house plan
+    S = 140
+    bl, tl, tr, br = (150, 400), (150, 260), (290, 260), (290, 400)
+    apex = (220, round(260 - S * 0.866))
+    parts = [text(320, 44, "The house plan", size=28, bold=True), paper(30, 70, 330, 390),
+             poly([bl, tl, tr, br, bl], color=BLUE[1], width=8),
+             poly([tl, apex, tr], color=RED[1], width=8),
+             f'<line x1="{tl[0]}" y1="{tl[1]}" x2="{tl[0]}" y2="196" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"/>',
+             arc_arrow(tl[0], tl[1], 46, 0, 30, color=RED[1], marker="r"),
+             text(tl[0] - 14, 214, "RT 30", size=22, anchor="end", bold=True, mono=True, fill=RED[1]),
+             turtle(bl[0], bl[1], 0, s=1.5),
+             box(385, 100, 235, 150, BLUE), text(502, 138, "1  The walls", size=24, bold=True, fill=BLUE[1]),
+             text(502, 174, "A square.", size=20), text(502, 200, "4 sides of 100,", size=20), text(502, 226, "4 turns of 90.", size=20),
+             box(385, 275, 235, 170, RED), text(502, 313, "2  The roof", size=24, bold=True, fill=RED[1]),
+             text(502, 349, "Walk up the wall,", size=20), text(502, 375, "turn RT 30, then", size=20), text(502, 401, "draw a triangle", size=20), text(502, 427, "with turns of 120.", size=20)]
+    write("logo-house-plan.svg", svg("A house is a square for the walls and a triangle for the roof. After the square, walk up the left wall, turn right 30 degrees, then draw the triangle with turns of 120", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
 
 
 if __name__ == "__main__":
-    section_1()
+    import sys
+    for fn in (section_1, section_2):
+        if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
+            fn()

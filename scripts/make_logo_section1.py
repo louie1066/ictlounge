@@ -43,7 +43,7 @@ course = {
     "sections": [
         {"number": 1, "title": "Meet the Turtle", "file": "section-1.json",
          "summary": "Meet the turtle and the drawing area. Move the turtle forward and back with FD and BK, start again with CS, go home with HOME, and run commands one after another."},
-        {"number": 2, "title": "Turning",
+        {"number": 2, "title": "Turning", "file": "section-2.json",
          "summary": "Turn the turtle with RT and LT. Learn about degrees and full, half and quarter turns, then draw squares, rectangles, triangles and a house."},
         {"number": 3, "title": "The Pen",
          "summary": "Lift the pen to move without drawing, choose pen colours and sizes, hide the turtle, and fill shapes with colour."},

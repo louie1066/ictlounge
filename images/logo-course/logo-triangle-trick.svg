@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A triangle with three equal sides. The inside of each corner is 60 degrees, but the turtle turns 120 degrees to face along the next side</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The triangle trick</text>
+  <rect x="30" y="70" width="380" height="390" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="170" y1="220" x2="170" y2="130" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"/>
+  <text x="182" y="140" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">straight on</text>
+  <path d="M170 390L170 220L317 305L170 390" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170.0 168.0A52 52 0 0 1 215.0 246.0" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <text x="246" y="178" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">turn 120</text>
+  <path d="M201.2 238.0A36 36 0 0 1 170.0 256.0" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <text x="200" y="286" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">60</text>
+  <g transform="translate(170 220) rotate(0) scale(1.4)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <rect x="425" y="100" width="195" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="522" y="138" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Not 60</text>
+  <text x="522" y="176" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">60 is the angle</text>
+  <text x="522" y="202" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">inside the corner.</text>
+  <text x="522" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Do not turn it.</text>
+  <rect x="425" y="280" width="195" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="522" y="318" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Turn 120</text>
+  <text x="522" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Use RT 120 at</text>
+  <text x="522" y="382" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">every corner of</text>
+  <text x="522" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">an equal triangle.</text>
+</svg>
