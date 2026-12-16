@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to draw a ring of 8 squares. On the left, a REPEAT 4 inside a REPEAT 8 is hard to read. On the right, REPEAT 8 [SQUARE RT 45] is easy to read. Both draw the same ring</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same drawing, easier to read</text>
+  <rect x="12" y="52" width="304" height="140" rx="8" fill="#0b1220"/>
+  <text x="24" y="83.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">REPEAT </tspan><tspan fill="#fbbf24">8 </tspan><tspan fill="#ede9fe">[</tspan></text>
+  <text x="24" y="111.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[FD </tspan><tspan fill="#fbbf24">50 </tspan><tspan fill="#86efac">RT </tspan><tspan fill="#fbbf24">90</tspan><tspan fill="#86efac">]</tspan></text>
+  <text x="24" y="140.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">  RT </tspan><tspan fill="#fbbf24">45</tspan></text>
+  <text x="24" y="168.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">]</tspan></text>
+  <rect x="324" y="52" width="304" height="140" rx="8" fill="#0b1220"/>
+  <text x="336" y="83.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">REPEAT </tspan><tspan fill="#fbbf24">8 </tspan><tspan fill="#ede9fe">[</tspan></text>
+  <text x="336" y="111.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  SQUARE</tspan></text>
+  <text x="336" y="140.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">  RT </tspan><tspan fill="#fbbf24">45</tspan></text>
+  <text x="336" y="168.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#ede9fe">]</tspan></text>
+  <text x="164" y="222" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Hard to read</text>
+  <text x="476" y="222" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Easy to read</text>
+  <rect x="190" y="236" width="260" height="234" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="320" y="268" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same ring!</text>
+  <path d="M320 366L320.0 316.0L370.0 316.0L370.0 366.0L320.0 366.0z" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L355.4 330.6L390.7 366.0L355.4 401.4L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L370.0 366.0L370.0 416.0L320.0 416.0L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L355.4 401.4L320.0 436.7L284.6 401.4L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L320.0 416.0L270.0 416.0L270.0 366.0L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L284.6 401.4L249.3 366.0L284.6 330.6L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L270.0 366.0L270.0 316.0L320.0 316.0L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 366L284.6 330.6L320.0 295.3L355.4 330.6L320.0 366.0z" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(320 366) rotate(0) scale(1.0)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>TO POLYGON :sides :size has two inputs. In POLYGON 5 50, the first number, 5, goes to :sides and the second number, 50, goes to :size. Inputs are filled in the order they are written. The result is a pentagon</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two inputs, in order</text>
+  <rect x="40" y="52" width="560" height="62" rx="8" fill="#0b1220"/>
+  <text x="52" y="94.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#fcd34d">POLYGON </tspan><tspan fill="#fcd34d">:sides</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">:size</tspan></text>
+  <rect x="40" y="176" width="560" height="62" rx="8" fill="#0b1220"/>
+  <text x="52" y="218.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">POLYGON </tspan><tspan fill="#fcd34d">5</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">50</tspan></text>
+  <path d="M205 172C205 146 304 148 304 120" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M250 172C250 146 421 148 421 120" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <rect x="16" y="268" width="234" height="202" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M86.8 422.0L86.8 362.0L143.9 343.5L179.1 392.0L143.9 440.5L86.8 422.0z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="270" y="276" width="354" height="62" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="447.0" y="303" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">:sides gets the 1st number</text>
+  <text x="447.0" y="328" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">5 sides</text>
+  <rect x="270" y="352" width="354" height="62" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="447.0" y="379" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">:size gets the 2nd number</text>
+  <text x="447.0" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Each side is 50 steps</text>
+  <text x="447" y="450" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs are filled in order.</text>
+</svg>

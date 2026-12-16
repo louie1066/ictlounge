@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A procedure written in four parts. TO starts the new word, SQUARE is its name, REPEAT 4 [FD 50 RT 90] is the commands, and END finishes it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a procedure</text>
+  <rect x="20" y="56" width="600" height="160" rx="8" fill="#0b1220"/>
+  <text x="36" y="102.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#fcd34d">SQUARE</tspan></text>
+  <text x="36" y="147.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  </tspan><tspan fill="#86efac">REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[FD </tspan><tspan fill="#fbbf24">50 </tspan><tspan fill="#86efac">RT </tspan><tspan fill="#fbbf24">90</tspan><tspan fill="#86efac">]</tspan></text>
+  <text x="36" y="192.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">END</tspan></text>
+  <rect x="20" y="236" width="290" height="64" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165.0" y="263" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">TO</text>
+  <text x="165.0" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Starts the new word.</text>
+  <rect x="330" y="236" width="290" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475.0" y="263" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">SQUARE</text>
+  <text x="475.0" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The name of the new word.</text>
+  <rect x="20" y="312" width="290" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165.0" y="339" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The commands</text>
+  <text x="165.0" y="364" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">What the new word does.</text>
+  <rect x="330" y="312" width="290" height="64" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475.0" y="339" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">END</text>
+  <text x="475.0" y="364" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Finishes the procedure.</text>
+  <text x="320" y="428" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">TO, a name, the commands, then END.</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Write TO first. Write END last.</text>
+</svg>
