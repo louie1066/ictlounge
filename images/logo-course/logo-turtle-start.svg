@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle starts in the middle of the drawing area, facing up</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where the turtle starts</text>
+  <rect x="170" y="80" width="300" height="300" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M320 90V370M180 230H460" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <g transform="translate(320 230) rotate(0) scale(2.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <path d="M320 196V128" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="352" y="124" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">facing up</text>
+  <text x="338" y="268" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">the middle</text>
+  <text x="320" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">This place is called HOME.</text>
+  <text x="320" y="455" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">The pen is down, so the turtle draws as it moves.</text>
+</svg>

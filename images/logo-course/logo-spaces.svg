@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FD 50 has a space between the command and the number. FD50 has no space, so Logo does not understand it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put a space before the number</text>
+  <rect x="60" y="90" width="240" height="250" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="180" y="140" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="100" y="170" width="160" height="60" rx="8" fill="#0b1220"/>
+  <text x="114" y="212.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">50</tspan></text>
+  <text x="180" y="290" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">command, space,</text>
+  <text x="180" y="318" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">number</text>
+  <rect x="340" y="90" width="240" height="250" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="460" y="140" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="380" y="170" width="160" height="60" rx="8" fill="#0b1220"/>
+  <text x="394" y="212.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">FD50</tspan></text>
+  <text x="460" y="290" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Logo reads FD50</text>
+  <text x="460" y="318" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">as one word</text>
+  <text x="320" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Logo needs a space to see where</text>
+  <text x="320" y="432" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">the command ends and the number starts.</text>
+</svg>

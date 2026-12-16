@@ -7285,3 +7285,28 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
   .pc-mistake-tag { min-width: 0; }
   .pc-notes .pc-mistake-row code { white-space: pre-wrap; overflow-x: visible; overflow-wrap: anywhere; max-width: 100%; }
 }
+
+/* Logo Course (js/logo-course.js): the turtle's drawing beside the code. The editor reuses the HTML course layout (.pc-editor--html):
+   code on the left and the drawing on the right on laptops, stacked on phones and tablets. The drawing is white paper in both themes,
+   like the HTML preview, so the pen colours always look the same. */
+.lc-stage { position: relative; }
+.lc-canvas { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 1 / 1; background: #ffffff; border: 2px solid var(--border); border-radius: 6px; }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .pc-editor--logo .lc-stage { max-width: 30rem; }
+}
+@media (min-width: 1024px) {
+  .pc-editor--logo { --ce-h: max(calc(var(--pc-lines, 8) * var(--py-fs) * 1.5 + 44px), 21rem); }   /* the code box and the drawing share one height */
+  .pc-editor--logo .lc-canvas { aspect-ratio: auto; height: var(--ce-h); }
+}
+.hc-full .pc-editor--logo .lc-stage, .pc-editor--logo.hc-full .lc-stage { max-width: none; }
+.hc-full .pc-editor--logo .lc-canvas, .pc-editor--logo.hc-full .lc-canvas { aspect-ratio: auto; height: var(--ce-h); }
+.lc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 8px 0 0; font-size: 0.9rem; }
+.lc-speed { display: inline-flex; align-items: center; gap: 6px; }
+.lc-select { font: inherit; padding: 4px 8px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.lc-toggle[aria-pressed="true"] { font-weight: 700; }
+.lc-help-text { margin: 0 0 8px; }
+.hc-full .lc-tools { margin-top: 4px; }
+/* Logo Course "Grown-up corner": a short note for parents and teachers inside a lesson, set apart so children can skip it */
+.lc-grownup { margin: 16px 0; padding: 10px 16px; border: 2px dashed var(--border); border-radius: 10px; background: var(--surface); font-size: 0.95rem; }
+.lc-grownup-title { margin: 0 0 4px; font-weight: 700; }
+.lc-grownup p:last-child { margin-bottom: 0; }

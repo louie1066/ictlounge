@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FORWARD is FD, BACK is BK and CLEARSCREEN is CS. HOME has no short name</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Long names and short names</text>
+  <text x="190" y="96" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Long name</text>
+  <text x="470" y="96" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Short name</text>
+  <rect x="60" y="106" width="260" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="190" y="140" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FORWARD</text>
+  <text x="380" y="140" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="400" y="106" width="140" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="140" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD</text>
+  <rect x="60" y="172" width="260" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="190" y="206" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">BACK</text>
+  <text x="380" y="206" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="400" y="172" width="140" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="206" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">BK</text>
+  <rect x="60" y="238" width="260" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="190" y="272" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CLEARSCREEN</text>
+  <text x="380" y="272" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="400" y="238" width="140" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="272" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CS</text>
+  <rect x="60" y="304" width="260" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="190" y="338" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOME</text>
+  <text x="380" y="338" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="400" y="304" width="140" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="338" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOME</text>
+  <text x="320" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both names do the same thing.</text>
+  <text x="320" y="452" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Small or capital letters both work: fd 50 = FD 50</text>
+</svg>
