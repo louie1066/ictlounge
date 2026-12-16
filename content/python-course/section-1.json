@@ -6,12 +6,19 @@
       "summary": "Write your first Python program. Learn how print() shows a message, how lines run in order, and how comments leave notes in your code.",
       "steps": [
         {"type": "learn", "title": "What is a program?",
-         "html": "<aside class=\"callout callout-blue\"><p>A <strong>program</strong> is a list of instructions that a computer follows.</p></aside><p>The computer carries out the instructions one at a time, from the top line to the bottom line.</p><aside class=\"callout callout-blue\"><p><strong>Sequence</strong> means running instructions in order, one after another.</p></aside><p>In this course you will write programs in <strong>Python</strong>. Python is a programming language: a way of writing instructions that a computer can understand. Beginners use it, and so do big organisations such as Google and NASA.</p>"},
+         "html": "<!--term--><p>The computer carries out the instructions one at a time, from the top line to the bottom line.</p><!--term--><p>In this course you will write programs in <strong>Python</strong>. Python is a programming language: a way of writing instructions that a computer can understand. Beginners use it, and so do big organisations such as Google and NASA.</p>",
+         "terms": [
+           {"word": "Program", "say": "A list of instructions that a computer follows."},
+           {"word": "Sequence", "say": "Running instructions in order, one after another."}
+         ]},
 
         {"type": "learn", "title": "Showing a message with print()",
          "html": "<p>The <code>print()</code> command shows a message on the screen. Put the message inside the brackets, between quote marks.</p>",
          "code": ["print(\"Hello, world!\")"],
-         "after": "<aside class=\"callout callout-blue\"><p>A <strong>string</strong> is text inside quote marks.</p></aside><p>Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>",
+         "after": "<!--term--><p>Click <strong>Try it</strong>, then <strong>Run</strong>, to see what happens.</p>",
+         "terms": [
+           {"word": "String", "say": "Text inside quote marks.", "eg": "\"Hello, world!\""}
+         ],
          "cheat": [{"code": "print(\"Hello\")", "say": "Shows a message on the screen."}, {"code": "\"Hello\"", "say": "A string: text inside quote marks."}],
          "image": {"src": "python-course/print-output.svg", "alt": "print() shows the text between the quote marks on the screen, without the quote marks.", "width": 640, "height": 480}},
 
@@ -33,7 +40,10 @@
          "explain": "Python runs the lines in order, from top to bottom. The first line prints Apple, so Apple comes first."},
 
         {"type": "learn", "title": "Comments",
-         "html": "<aside class=\"callout callout-blue\"><p>A <strong>comment</strong> is a line that starts with <code>#</code>. Python ignores it. Comments are notes for the people who read the code.</p></aside><p>Good programmers use comments to explain what each part of a program does. This makes the program easier to understand and to fix later.</p>",
+         "html": "<!--term--><p>Good programmers use comments to explain what each part of a program does. This makes the program easier to understand and to fix later.</p>",
+         "terms": [
+           {"word": "Comment", "say": "A line that starts with <code>#</code>. Python ignores it. Comments are notes for the people who read the code.", "eg": "# Draw a square", "mark": "#"}
+         ],
          "code": ["# This program says hello", "print(\"Hello!\")  # a comment can go at the end of a line too"],
          "cheat": [{"code": "# my note", "say": "A comment. Python ignores it. It is a note for people reading the code."}]},
 
@@ -70,7 +80,10 @@
          "cheat": [{"code": "import turtle", "say": "Loads the turtle drawing tool."}, {"code": "t = turtle.Turtle()", "say": "Makes a turtle called t."}]},
 
         {"type": "learn", "title": "Moving forward",
-         "html": "<p><code>t.forward(100)</code> moves the turtle 100 steps forward. Each step is one pixel.</p><aside class=\"callout callout-blue\"><p>A <strong>pixel</strong> is one tiny dot on the screen.</p></aside>",
+         "html": "<p><code>t.forward(100)</code> moves the turtle 100 steps forward. Each step is one pixel.</p><!--term-->",
+         "terms": [
+           {"word": "Pixel", "say": "One tiny dot on the screen."}
+         ],
          "code": ["import turtle", "t = turtle.Turtle()", "t.forward(100)"],
          "after": "<p>The dot between <code>t</code> and <code>forward</code> means \"turtle t, do this\". The number in the brackets says how far to go.</p>",
          "cheat": [{"code": "t.forward(100)", "say": "Moves the turtle 100 pixels forward and draws a line."}]},

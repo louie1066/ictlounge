@@ -4197,10 +4197,12 @@ def pc_step_html(lesson, number, step):
     title = step.get("title") or titles.get(kind, "")
     body = ""
     if kind == "learn":
-        body += pc_with_terms(step.get("html", ""), step.get("terms", []))
+        # Key word cards go in "html", unless only "after" has <!--term--> markers (a card that belongs under the code)
+        in_after = "<!--term-->" in step.get("after", "") and "<!--term-->" not in step.get("html", "")
+        body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
         body += pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")))
-        body += pc_bullets(step.get("after", ""))
+        body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'

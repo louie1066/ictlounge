@@ -6,14 +6,20 @@
       "summary": "Make programs that talk to the user. Ask a question with input(), store the answer in a variable, and use it in a message.",
       "steps": [
         {"type": "learn", "title": "Getting input from the user",
-         "html": "<aside class=\"callout callout-blue\"><p><strong>Input</strong> is data that goes into a program, for example text that the user types on the keyboard.</p></aside><p><code>input()</code> waits for the user to type something and press Enter. The answer is stored in a variable, so the program can use it later.</p>",
+         "html": "<!--term--><p><code>input()</code> waits for the user to type something and press Enter. The answer is stored in a variable, so the program can use it later.</p>",
+         "terms": [
+           {"word": "Input", "say": "Data that goes into a program, for example text that the user types on the keyboard."}
+         ],
          "code": ["name = input(\"What is your name? \")", "print(\"Hello\", name)"],
          "after": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. Type your name in the output box and press <strong>Enter</strong>.</p>",
          "cheat": [{"code": "name = input(\"Name? \")", "say": "Waits for the user to type and press Enter, then stores the answer."}],
          "image": {"src": "python-course/input-flow.svg", "alt": "How input() works: the prompt What is your name? is shown, the user types Mia and presses Enter, input() gives back the text \"Mia\", and it is stored in the variable name.", "width": 640, "height": 480}},
 
         {"type": "learn", "title": "Prompts",
-         "html": "<aside class=\"callout callout-blue\"><p>A <strong>prompt</strong> is a message that tells the user what to type.</p></aside><p>Put the prompt inside the brackets of <code>input()</code>. End it with a space, so the user's answer does not touch the question.</p>",
+         "html": "<!--term--><p>Put the prompt inside the brackets of <code>input()</code>. End it with a space, so the user's answer does not touch the question.</p>",
+         "terms": [
+           {"word": "Prompt", "say": "A message that tells the user what to type.", "eg": "input(\"What is your name? \")", "mark": "\"What is your name? \""}
+         ],
          "code": ["town = input(\"Where do you live? \")", "food = input(\"What is your favourite food? \")", "print(\"You live in\", town, \"and you like\", food)"],
          "cheat": [{"code": "input(\"Where do you live? \")", "say": "The prompt tells the user what to type. End it with a space."}]},
 
@@ -47,11 +53,17 @@
         {"type": "learn", "title": "input() always gives a string",
          "html": "<p>Whatever the user types, <code>input()</code> gives back a <strong>string</strong>, even if they type only digits.</p>",
          "code": ["a = input(\"First number: \")", "b = input(\"Second number: \")", "print(a + b)"],
-         "after": "<p>Run it and type 5 and 3. The answer is <strong>53</strong>, not 8! The two answers are strings, and <code>+</code> joins strings together.</p><aside class=\"callout callout-blue\"><p><strong>Concatenation</strong> means joining strings together, end to end, with <code>+</code>.</p></aside>",
+         "after": "<p>Run it and type 5 and 3. The answer is <strong>53</strong>, not 8! The two answers are strings, and <code>+</code> joins strings together.</p><!--term-->",
+         "terms": [
+           {"word": "Concatenation", "say": "Joining strings together, end to end, with <code>+</code>.", "eg": "\"5\" + \"3\"", "mark": "+"}
+         ],
          "cheat": [{"code": "\"5\" + \"3\"", "say": "+ joins strings together (concatenation). This gives \"53\"."}]},
 
         {"type": "learn", "title": "Changing a string into a number",
-         "html": "<aside class=\"callout callout-blue\"><p><strong>Type conversion</strong> (also called <strong>casting</strong>) means changing a value from one data type to another.</p></aside><ul><li><code>int()</code> changes a value into an integer</li><li><code>float()</code> changes a value into a real number</li><li><code>str()</code> changes a value into a string</li></ul>",
+         "html": "<!--term--><ul><li><code>int()</code> changes a value into an integer</li><li><code>float()</code> changes a value into a real number</li><li><code>str()</code> changes a value into a string</li></ul>",
+         "terms": [
+           {"word": "Type conversion", "say": "Changing a value from one data type to another. It is also called <strong>casting</strong>.", "eg": "int(\"5\")", "mark": "int"}
+         ],
          "image": {"src": "python-course/input-convert.svg", "alt": "The user types 5 and presses Enter. input() gives the string \"5\", then int() changes it into the integer 5.", "width": 640, "height": 480},
          "code": ["a = int(input(\"First number: \"))", "b = int(input(\"Second number: \"))", "print(a + b)"],
          "after": "<p><code>int(input(...))</code> does two jobs: <code>input()</code> gets the text, then <code>int()</code> changes it into an integer. Now 5 and 3 give 8.</p>",
@@ -107,7 +119,10 @@
       "summary": "Do calculations with the arithmetic operators, follow the order of operations, and work out answers from numbers the user types.",
       "steps": [
         {"type": "learn", "title": "Arithmetic operators",
-         "html": "<aside class=\"callout callout-blue\"><p>An <strong>arithmetic operator</strong> is a symbol that does a calculation, such as <code>+</code> or <code>*</code>.</p></aside><ul><li><code>+</code> add</li><li><code>-</code> subtract</li><li><code>*</code> multiply</li><li><code>/</code> divide</li><li><code>**</code> to the power of, so <code>2 ** 3</code> is 2 &times; 2 &times; 2</li></ul>",
+         "html": "<!--term--><ul><li><code>+</code> add</li><li><code>-</code> subtract</li><li><code>*</code> multiply</li><li><code>/</code> divide</li><li><code>**</code> to the power of, so <code>2 ** 3</code> is 2 &times; 2 &times; 2</li></ul>",
+         "terms": [
+           {"word": "Arithmetic operator", "say": "A symbol that does a calculation, such as <code>+</code> or <code>*</code>.", "eg": "total = 4 * 5", "mark": "*"}
+         ],
          "code": ["print(7 + 3)", "print(7 - 3)", "print(7 * 3)", "print(7 / 2)", "print(2 ** 3)"],
          "after": "<p><code>/</code> always gives a real number: <code>7 / 2</code> is 3.5, and even <code>10 / 2</code> gives 5.0.</p>",
          "cheat": [{"code": "+  -  *  /", "say": "Add, subtract, multiply, divide. / always gives a real number."}, {"code": "2 ** 3", "say": "To the power of: 2 × 2 × 2 = 8."}],
@@ -159,7 +174,11 @@
       "summary": "Share things out with DIV and MOD, find out whether a number is odd or even, and round answers to a number of decimal places.",
       "steps": [
         {"type": "learn", "title": "Sharing sweets",
-         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><p>Normal division with <code>/</code> does not help here. It gives 3.4, but you cannot hand out 0.4 of a sweet. Python has two special operators for sharing out whole things.</p><aside class=\"callout callout-blue\"><p><strong>DIV</strong> (integer division) gives the whole number part of a division. In Python, DIV is <code>//</code>.</p></aside><aside class=\"callout callout-blue\"><p><strong>MOD</strong> (modulus) gives the remainder after a division. In Python, MOD is <code>%</code>.</p></aside>",
+         "html": "<p>17 sweets are shared fairly between 5 friends. Each friend gets 3 sweets, and 2 sweets are left over.</p><p>Normal division with <code>/</code> does not help here. It gives 3.4, but you cannot hand out 0.4 of a sweet. Python has two special operators for sharing out whole things.</p><!--term--><!--term-->",
+         "terms": [
+           {"word": "DIV", "say": "Integer division. It gives the whole number part of a division. In Python, DIV is <code>//</code>.", "eg": "17 // 5", "mark": "//"},
+           {"word": "MOD", "say": "Modulus. It gives the remainder after a division. In Python, MOD is <code>%</code>.", "eg": "17 % 5", "mark": "%"}
+         ],
          "image": {"src": "python-course/div-mod.svg", "alt": "17 sweets shared by 5 friends. Normal division, 17 / 5, gives 3.4, which does not make sense for sweets. Each friend gets 3 sweets, which is 17 // 5. Two sweets are left over, which is 17 % 5.", "width": 640, "height": 480},
          "code": ["print(17 / 5)", "print(17 // 5)", "print(17 % 5)"],
          "after": "<p>The first line shows 3.4, which is no use for whole sweets. The second shows 3 (DIV) and the third shows 2 (MOD).</p>",
