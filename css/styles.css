@@ -7278,3 +7278,10 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 @keyframes hc-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
 .ce-previewcol .hc-cover { inset: 2px; }
+
+/* Phones: Common mistakes rows. The Wrong / Right label sits above the code, so the code has the full card width and does not scroll sideways */
+@media (max-width: 480px) {
+  .pc-mistake-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pc-mistake-tag { min-width: 0; }
+  .pc-notes .pc-mistake-row code { white-space: pre-wrap; overflow-x: visible; overflow-wrap: anywhere; max-width: 100%; }
+}
