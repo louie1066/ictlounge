@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>SETPENSIZE changes how thick the lines are: sizes 1, 3, 6, 10 and 20</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pen size</text>
+  <text x="30" y="112" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPENSIZE 1</text>
+  <line x1="330" y1="104" x2="600" y2="104" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+  <text x="30" y="182" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPENSIZE 3</text>
+  <line x1="330" y1="174" x2="600" y2="174" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+  <text x="30" y="252" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPENSIZE 6</text>
+  <line x1="330" y1="244" x2="600" y2="244" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+  <text x="30" y="322" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPENSIZE 10</text>
+  <line x1="330" y1="314" x2="600" y2="314" stroke="#1e293b" stroke-width="15" stroke-linecap="round"/>
+  <text x="30" y="392" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPENSIZE 20</text>
+  <line x1="330" y1="384" x2="600" y2="384" stroke="#1e293b" stroke-width="24" stroke-linecap="round"/>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">A bigger number makes a thicker line. The pen starts at size 1.</text>
+</svg>

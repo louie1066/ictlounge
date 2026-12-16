@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A shape with 6 sides looks like a hexagon, 12 sides looks rounder, and 36 tiny sides with turns of 10 looks like a circle</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">More, smaller steps = rounder</text>
+  <rect x="20" y="70" width="190" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M54.4 250.0L54.4 180.0L115.0 145.0L175.6 180.0L175.6 250.0L115.0 285.0L54.4 250.0z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="115" y="392" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REPEAT 6</text>
+  <text x="115" y="420" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">6 sides, RT 60</text>
+  <rect x="225" y="70" width="190" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M252.4 233.1L252.4 196.9L270.5 165.5L301.9 147.4L338.1 147.4L369.5 165.5L387.6 196.9L387.6 233.1L369.5 264.5L338.1 282.6L301.9 282.6L270.5 264.5L252.4 233.1z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="392" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REPEAT 12</text>
+  <text x="320" y="420" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">12 sides, RT 30</text>
+  <rect x="430" y="70" width="190" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M455.2 221.1L455.2 208.9L457.4 196.9L461.6 185.4L467.6 174.8L475.4 165.5L484.9 157.7L495.4 151.6L506.9 147.4L518.9 145.3L531.0 145.3L543.1 147.4L554.5 151.6L565.1 157.7L574.5 165.5L582.4 174.8L588.5 185.4L592.5 196.9L594.8 208.9L594.8 221.1L592.5 233.1L588.5 244.6L582.4 255.1L574.5 264.5L565.1 272.3L554.5 278.4L543.1 282.6L531.0 284.7L518.9 284.7L506.9 282.6L495.4 278.4L484.9 272.3L475.4 264.5L467.6 255.1L461.6 244.6L457.4 233.1L455.2 221.1z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="525" y="392" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REPEAT 36</text>
+  <text x="525" y="420" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">36 sides, RT 10</text>
+  <text x="320" y="464" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">REPEAT 36 [FD 10 RT 10] looks like a circle.</text>
+</svg>

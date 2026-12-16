@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of three numbers in square brackets mixes red, green and blue. Red 255, green 128 and blue 0 make orange</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mix your own colour</text>
+  <text x="320" y="90" font-size="30" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC [255 128 0]</text>
+  <rect x="40" y="120" width="170" height="160" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="125" y="158" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">red</text>
+  <text x="125" y="214" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">255</text>
+  <rect x="60" y="238" width="130" height="16" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="60" y="238" width="130" height="16" rx="8" fill="#b91c1c"/>
+  <rect x="230" y="120" width="170" height="160" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="315" y="158" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">green</text>
+  <text x="315" y="214" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">128</text>
+  <rect x="250" y="238" width="130" height="16" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <rect x="250" y="238" width="65" height="16" rx="8" fill="#15803d"/>
+  <rect x="420" y="120" width="170" height="160" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="505" y="158" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">blue</text>
+  <text x="505" y="214" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="440" y="238" width="130" height="16" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="440" y="238" width="0" height="16" rx="8" fill="#1d4ed8"/>
+  <path d="M320 292V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="220" y="346" width="200" height="66" rx="10" fill="#ff8000" stroke="#475569" stroke-width="2.5"/>
+  <text x="320.0" y="440" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">orange</text>
+  <text x="320" y="468" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Each number is from 0 (none) to 255 (the most).</text>
+</svg>

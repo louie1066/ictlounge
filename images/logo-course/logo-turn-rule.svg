@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A hexagon has 6 corners. The turtle turns 60 at each one, and 6 times 60 is 360, one full turn. So the turn for any shape with equal sides is 360 divided by the number of sides</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The turn rule</text>
+  <rect x="20" y="66" width="330" height="380" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M94.0 308.5L94.0 203.5L184.9 151.0L275.9 203.5L275.9 308.5L184.9 361.0L94.0 308.5z" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94.0" y1="203.5" x2="94.0" y2="159.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M97.6 169.7A34 34 0 0 1 123.4 186.5" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <line x1="184.9" y1="151.0" x2="223.0" y2="129.0" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M216.0 137.2A34 34 0 0 1 214.3 168.0" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <line x1="275.9" y1="203.5" x2="314.0" y2="225.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M303.4 223.5A34 34 0 0 1 275.9 237.5" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <line x1="275.9" y1="308.5" x2="275.9" y2="352.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M272.3 342.3A34 34 0 0 1 246.5 325.5" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <line x1="184.9" y1="361.0" x2="146.8" y2="383.0" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M153.8 374.8A34 34 0 0 1 155.5 344.0" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <line x1="94.0" y1="308.5" x2="55.9" y2="286.5" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M66.5 288.5A34 34 0 0 1 94.0 274.5" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <g transform="translate(94.0 308.5) rotate(0) scale(1.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <rect x="370" y="80" width="250" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="495" y="118" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">6 corners</text>
+  <text x="495" y="158" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6 turns of 60</text>
+  <text x="495" y="200" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6 × 60 = 360</text>
+  <rect x="370" y="250" width="250" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="495" y="288" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">One trip round =</text>
+  <text x="495" y="318" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">one full turn, 360.</text>
+  <text x="495" y="362" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">turn = 360 ÷ sides</text>
+  <text x="495" y="398" font-size="22" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 ÷ 6 = 60</text>
+  <text x="320" y="470" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">The turns are the turtle's outside turns.</text>
+</svg>

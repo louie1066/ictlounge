@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The colour numbers 0 to 15: 0 black, 1 blue, 2 green, 3 cyan, 4 red, 5 magenta, 6 yellow, 7 white and more</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Colour numbers: 0 to 15</text>
+  <rect x="28" y="66" width="130" height="76" rx="10" fill="#000000" stroke="#475569" stroke-width="2.5"/>
+  <text x="93" y="116" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <rect x="180" y="66" width="130" height="76" rx="10" fill="#0000ff" stroke="#475569" stroke-width="2.5"/>
+  <text x="245" y="116" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="332" y="66" width="130" height="76" rx="10" fill="#00ff00" stroke="#475569" stroke-width="2.5"/>
+  <text x="397" y="116" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="484" y="66" width="130" height="76" rx="10" fill="#00ffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="549" y="116" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="28" y="156" width="130" height="76" rx="10" fill="#ff0000" stroke="#475569" stroke-width="2.5"/>
+  <text x="93" y="206" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <rect x="180" y="156" width="130" height="76" rx="10" fill="#ff00ff" stroke="#475569" stroke-width="2.5"/>
+  <text x="245" y="206" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">5</text>
+  <rect x="332" y="156" width="130" height="76" rx="10" fill="#ffff00" stroke="#475569" stroke-width="2.5"/>
+  <text x="397" y="206" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="484" y="156" width="130" height="76" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="549" y="206" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="28" y="246" width="130" height="76" rx="10" fill="#9b603b" stroke="#475569" stroke-width="2.5"/>
+  <text x="93" y="296" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">8</text>
+  <rect x="180" y="246" width="130" height="76" rx="10" fill="#c58812" stroke="#475569" stroke-width="2.5"/>
+  <text x="245" y="296" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="332" y="246" width="130" height="76" rx="10" fill="#64a240" stroke="#475569" stroke-width="2.5"/>
+  <text x="397" y="296" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="484" y="246" width="130" height="76" rx="10" fill="#78bbbb" stroke="#475569" stroke-width="2.5"/>
+  <text x="549" y="296" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <rect x="28" y="336" width="130" height="76" rx="10" fill="#ff9577" stroke="#475569" stroke-width="2.5"/>
+  <text x="93" y="386" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="180" y="336" width="130" height="76" rx="10" fill="#9071d0" stroke="#475569" stroke-width="2.5"/>
+  <text x="245" y="386" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13</text>
+  <rect x="332" y="336" width="130" height="76" rx="10" fill="#ffa300" stroke="#475569" stroke-width="2.5"/>
+  <text x="397" y="386" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <rect x="484" y="336" width="130" height="76" rx="10" fill="#b7b7b7" stroke="#475569" stroke-width="2.5"/>
+  <text x="549" y="386" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SETPC 4 gives a red pen.  SETPC 1 gives a blue pen.</text>
+  <text x="320" y="472" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Only 0 to 15 work. SETPC 16 gives a mistake.</text>
+</svg>
