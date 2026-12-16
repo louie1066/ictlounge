@@ -7221,13 +7221,13 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
      [data-runfirst] in the notes pages and the editor tool): solid orange with a soft glow
    Blue and orange are the easiest pair to tell apart with colour blindness. All text passes WCAG AA in both themes. */
 :root {
-  --btn-main-bg: #1d5fa6; --btn-main-hover: #174a82; --btn-main-text: #ffffff;
-  --btn-next-bg: #c2410c; --btn-next-hover: #9a3412; --btn-next-text: #ffffff; --btn-next-glow: rgba(234, 88, 12, 0.45);
+  --btn-main-bg: #2f78c8; --btn-main-hover: #245fa3; --btn-main-text: #ffffff;
+  --btn-next-bg: #f97316; --btn-next-hover: #ea6a0a; --btn-next-text: #1c0a00; --btn-next-glow: rgba(249, 115, 22, 0.45);
   --btn-extra-border: #64748b; --btn-focus: #0f172a;
 }
 :root[data-theme="dark"] {
-  --btn-main-bg: #60a5fa; --btn-main-hover: #93c5fd; --btn-main-text: #0b1220;
-  --btn-next-bg: #fb923c; --btn-next-hover: #fdba74; --btn-next-text: #1c0a00; --btn-next-glow: rgba(251, 146, 60, 0.5);
+  --btn-main-bg: #7ab8fb; --btn-main-hover: #a5cffd; --btn-main-text: #0b1220;
+  --btn-next-bg: #fda35a; --btn-next-hover: #fdba74; --btn-next-text: #1c0a00; --btn-next-glow: rgba(253, 163, 90, 0.5);
   --btn-extra-border: #94a3b8; --btn-focus: #f1f5f9;
 }
 :is(.pc-notes, .lesson:has(.pc-lesson, .pc-home), [data-codeeditor]) .quiz-button {
