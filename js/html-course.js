@@ -370,11 +370,22 @@
       bar.appendChild(fileInput);
       bar.appendChild(upLabel);
     }
+    // Full screen (tablets and larger): the editor, the preview and (in a task) the list of checks fill the window
+    var fullBtn = el("button", "quiz-button pdf-secondary hc-fullbtn", "⛶ Full screen");
+    fullBtn.type = "button";
+    fullBtn.setAttribute("aria-pressed", "false");
+    fullBtn.title = "Make the code box and the preview bigger";
+    bar.appendChild(fullBtn);
     root.appendChild(bar);
     var status = el("p", "pc-status");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     root.appendChild(status);
+
+    // A heading above the code box, the same height as the Preview heading, so the two boxes start on the same line
+    var codeHead = el("div", "hc-colhead hc-codehead");
+    codeHead.appendChild(el("h3", "pc-label", "Your code"));
+    root.appendChild(codeHead);
 
     // Code box: a transparent textarea over a coloured <pre>, with line numbers
     var panel = el("div", "ce-panel py-panel pc-panel");
@@ -475,14 +486,16 @@
     var frame = el("iframe", "hc-preview");
     frame.title = "Preview of your web page";
     frame.setAttribute("sandbox", "");   // the page cannot run scripts, open windows or reach this site
-    previewBox.appendChild(pLabel);
-    // The preview has no browser tab, so the page's <title> is shown above it, drawn like a tab
+    // The preview has no browser tab, so the page's <title> is shown beside the heading, drawn like a tab on top of the preview
+    var previewHead = el("div", "hc-colhead");
+    previewHead.appendChild(pLabel);
+    previewBox.appendChild(previewHead);
     var tab = el("p", "hc-tab");
     tab.hidden = true;
     tab.appendChild(el("span", "visually-hidden", "Browser tab title: "));
     var tabText = el("span", "hc-tab-text");
     tab.appendChild(tabText);
-    previewBox.appendChild(tab);
+    previewHead.appendChild(tab);
     previewBox.appendChild(frame);
     previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. It changes as you type."));
     outWrap.appendChild(previewBox);
@@ -698,6 +711,30 @@
         reader.readAsText(file);
       });
     }
+
+    // Full screen. A task covers the window with its whole box (checks, hint, editor); an example covers it with the editor.
+    // Nothing is rebuilt, so the code, the preview and the check marks stay as they are.
+    var fullBox = mount.closest("[data-pc-task]") || root;
+    function setFull(on) {
+      fullBox.classList.toggle("hc-full", on);
+      document.documentElement.classList.toggle("hc-full-open", on);
+      fullBtn.textContent = on ? "✕ Exit full screen" : "⛶ Full screen";
+      fullBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      paint();
+      if (on) { area.focus({ preventScroll: true }); } else { fullBtn.scrollIntoView({ block: "nearest" }); }
+    }
+    fullBtn.addEventListener("click", function () {
+      var on = !fullBox.classList.contains("hc-full");
+      setFull(on);
+      if (on && fullBox.requestFullscreen) { fullBox.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
+      if (!on && document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+    });
+    document.addEventListener("fullscreenchange", function () {   // Esc leaves the browser's full screen: leave ours too
+      if (!document.fullscreenElement && fullBox.classList.contains("hc-full")) { setFull(false); }
+    });
+    document.addEventListener("keydown", function (e) {   // browsers without full screen: Esc outside the code box
+      if (e.key === "Escape" && fullBox.classList.contains("hc-full") && !document.fullscreenElement && document.activeElement !== area) { setFull(false); }
+    });
 
     setCode(opts.code);
     if (isTask && opts.task.starter !== opts.code) { say("Your saved code is back from last time."); }

@@ -7155,13 +7155,44 @@ body.ppf-viewing { overflow: hidden; }
 .hc-help { margin: 0; }
 .hc-help-list { margin: 0 0 8px; padding-left: 1.2em; }
 .hc-help-list li + li { margin-top: 6px; }
+.hc-colhead { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
+.hc-preview { box-sizing: border-box; }
 .hc-tab { display: inline-block; max-width: 70%; margin: 0 0 -2px 10px; padding: 4px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; color: #1e293b; background: #ffffff; border: 2px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; position: relative; }
 .hc-tab[hidden] { display: none; }
-/* Laptops and larger: the code on the left and the preview on the right, like the HTML, CSS and JavaScript Editor tool */
+/* Laptops and larger: the code on the left and the preview on the right, like the HTML, CSS and JavaScript Editor tool.
+   Both boxes have a heading row of the same height ("Your code" and "Preview" with the page's tab), so they start and end on the same line.
+   The yellow Check your code box goes under the preview, so it never pushes the preview down. */
 @media (min-width: 1024px) {
   .py.pc-editor.pc-editor--html { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
   .pc-editor--html > * { grid-column: 1 / -1; }
-  .pc-editor--html > .ce-panel, .pc-editor--html > .pc-keynote, .pc-editor--html > .pc-reset-row { grid-column: 1; }
-  .pc-editor--html > .pc-outputs { grid-column: 2; grid-row: 3 / span 3; margin-top: 0; }
-  .pc-editor--html .hc-preview { height: max(240px, calc(var(--ce-h) - 36px)); }
+  .pc-editor--html > .hc-codehead { grid-column: 1; grid-row: 3; }
+  .pc-editor--html > .ce-panel { grid-column: 1; grid-row: 4; }
+  .pc-editor--html > .pc-keynote { grid-column: 1; grid-row: 5; }
+  .pc-editor--html > .pc-reset-row { grid-column: 1; grid-row: 6; }
+  .pc-editor--html > .pc-outputs { grid-column: 2; grid-row: 3 / span 4; margin-top: 0; }
+  .pc-editor--html .hc-colhead { min-height: 2.6rem; }
+  .pc-editor--html .hc-preview { height: var(--ce-h); }
+  .pc-editor--html .hc-help { order: 2; }
+}
+
+/* HTML Course full screen (js/html-course.js): the Full screen button is for tablets and larger. In full screen a task covers the
+   window with its checks, hint and editor, and an example covers it with the editor. On laptops the code and preview sit side by side
+   and fill the height; on tablets they are stacked. */
+.hc-fullbtn { margin-left: auto; }
+@media (max-width: 767.98px) { .hc-fullbtn { display: none; } }
+html.hc-full-open, html.hc-full-open body { overflow: hidden; }
+html.hc-full-open { scrollbar-gutter: auto; }   /* the page behind is hidden, so no space is kept for its scroll bar */
+html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
+.hc-full { position: fixed; inset: 0; z-index: 2000; box-sizing: border-box; margin: 0; padding: 10px 20px; overflow: auto; background: var(--bg); --hc-chrome: 18.2rem; }
+.pc-editor.hc-full { --hc-chrome: 11.7rem; }
+.hc-full .pc-editor { margin-top: 6px; }
+.hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc((100vh - var(--hc-chrome)) / 2); --ce-h: calc((100dvh - var(--hc-chrome)) / 2); }
+.hc-full .pc-keynote, .hc-full .pc-test { display: none; }
+.hc-full .pc-status { min-height: 0; margin: 2px 0 6px; }
+.hc-full .pc-checks-title { margin: 4px 0; }
+.hc-full .pc-checks, .hc-full .lesson .lesson-card ul.pc-checks { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0 0 6px; }
+.hc-full .pc-checks li { margin: 0; }
+.hc-full .pc-hint { margin: 0 0 6px; }
+@media (min-width: 1024px) {
+  .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc(100vh - var(--hc-chrome)); --ce-h: calc(100dvh - var(--hc-chrome)); }
 }
