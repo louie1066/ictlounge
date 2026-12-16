@@ -4658,12 +4658,22 @@ def fill_site_stats(out_dir):
     pages = sorted(out_dir.rglob("*.html"))
     words = chars = 0
     images = set()
+    uses = described = 0            # picture uses, and how many have real alt text
+    sections = {}                   # pages per top-level folder, index pages left out
     for page in pages:
+        rel = page.relative_to(out_dir).parts
+        if len(rel) > 1 and rel[-1] != "index.html":
+            sections[rel[0]] = sections.get(rel[0], 0) + 1
         match = re.search(r"<main\b.*?</main>", page.read_text(encoding="utf-8"), re.S)
         if not match:
             continue
         body = re.sub(r'<section id="site-information".*?</section>', " ", match.group(0), flags=re.S)
         body = re.sub(r"<(script|style|noscript|nav|aside)\b.*?</\1>", " ", body, flags=re.S)
+        for tag in re.findall(r"<img\b[^>]*>", body):
+            alt = re.search(r'\balt="([^"]*)"', tag)
+            uses += 1
+            if alt and alt.group(1).strip() and alt.group(1).strip().lower() != "lesson picture":
+                described += 1
         for src in re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', body):
             src = src.split("?")[0]
             images.add(src if src.startswith(("http:", "https:", "data:")) else str((page.parent / src).resolve()))
@@ -4672,11 +4682,35 @@ def fill_site_stats(out_dir):
         text = re.sub(r"\s+", " ", text).strip()
         words += len(text.split())
         chars += len(text)
+    # Counts from the source files, so they follow the content as it grows.
+    lesson_list = [x for x in json.loads(LESSONS_FILE.read_text(encoding="utf-8")) if x.get("status") == "published"]
+    by_course = {}
+    for x in lesson_list:
+        by_course[x["course"]] = by_course.get(x["course"], 0) + 1
+    questions = 0
+    for f in (ROOT / "content" / "tests").glob("*.json"):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        questions += len(data.get("questions", [])) + len(data.get("questions_b", []))
+    key_words = 0
+    for f in (ROOT / "content" / "summaries").glob("*.json"):
+        key_words += len(json.loads(f.read_text(encoding="utf-8")).get("keywords", []))
+    minutes = round(words / 200)
+    stats = {
+        "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
+        "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('logo-course', 0):,}",
+        "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
+        "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
+        "questions": f"{questions:,}", "keywords": f"{key_words:,}",
+        "alt": f"{round(100 * described / uses) if uses else 0}% ({described:,} of {uses:,})",
+        "reading": f"{minutes // 60:,} hours {minutes % 60} minutes",
+        "updated": date.today().strftime("%d %B %Y").lstrip("0"),
+    }
     about = out_dir / "about.html"
     if about.exists():
         about_text = about.read_text(encoding="utf-8")
-        for name, value in (("pages", len(pages)), ("words", words), ("chars", chars), ("images", len(images))):
-            about_text = about_text.replace("{{stat_" + name + "}}", f"{value:,}")
+        for name, value in stats.items():
+            about_text = about_text.replace("{{stat_" + name + "}}", value)
         about.write_text(about_text, encoding="utf-8")
 
 
@@ -4939,10 +4973,10 @@ def main():
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
-    fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs after everything is written
-
     for page_file in OUT_DIR.rglob("*.html"):
         finish_page_images(page_file)
+
+    fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs last (after alt text is finalised)
 
     print(f"Built {len(guides)} guide(s) and {page_count} page(s) plus search index and sitemap in {OUT_DIR.name}/" + (" (PREVIEW: includes drafts, do not upload)" if preview else ""))
 
