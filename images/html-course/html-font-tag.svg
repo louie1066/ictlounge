@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Old code uses the font tag with color, size and face. New code uses the style attribute with color, font-size and font-family</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Old code and new code</text>
+  <rect x="14" y="62" width="612" height="140" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="34" y="96" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Old: the font tag (do not use)</text>
+  <rect x="28" y="108" width="584" height="80" rx="8" fill="#0b1220"/>
+  <text x="42" y="142.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;&lt;font </tspan><tspan fill="#fcd34d">color="red" </tspan><tspan fill="#fcd34d">face="Arial"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="42" y="171.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">Hi</tspan><tspan fill="#7dd3fc">&lt;/font&gt;&lt;/p&gt;</tspan></text>
+  <rect x="14" y="218" width="612" height="140" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="252" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">New: the style attribute</text>
+  <rect x="28" y="264" width="584" height="80" rx="8" fill="#0b1220"/>
+  <text x="42" y="298.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p </tspan><tspan fill="#fcd34d">style="color: red;</tspan></text>
+  <text x="42" y="327.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  font-family: Arial"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Hi</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <rect x="14" y="374" width="612" height="92" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="190" y="404" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#b45309">color</tspan><tspan fill="#475569"> → </tspan><tspan fill="#1e293b">color</tspan></text>
+  <text x="190" y="430" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#b45309">face </tspan><tspan fill="#475569"> → </tspan><tspan fill="#1e293b">font-family</tspan></text>
+  <text x="190" y="456" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#b45309">size </tspan><tspan fill="#475569"> → </tspan><tspan fill="#1e293b">font-size</tspan></text>
+</svg>

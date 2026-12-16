@@ -3924,8 +3924,9 @@ PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
 PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "call", "file_has",
                   "length", "shape", "colours", "used", "segments"}
 # HTML tasks (js/html-course.js): code_has / code_lacks look at the code as typed; "has" counts the elements that match a CSS
-# selector in the finished page (min, max, and text the element must contain); "valid" passes when "Check your code" finds no problem.
-HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid"}
+# selector in the finished page (min, max, and text the element must contain); "valid" passes when "Check your code" finds no problem;
+# "style" reads the style the browser gives an element (selector, prop, then is / changed / contains / min and max).
+HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid", "style"}
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -3963,6 +3964,10 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: each check needs a label and a fail message")
                     if check["type"] == "has" and not check.get("selector"):
                         sys.exit(f"{where}: a \"has\" check needs a CSS selector")
+                    if check["type"] == "style":   # one test only: is, changed, contains, or min/max (numbers in px)
+                        tests = [k for k in ("is", "changed", "contains") if k in check] + (["min/max"] if "min" in check or "max" in check else [])
+                        if not (check.get("selector") and check.get("prop")) or len(tests) != 1:
+                            sys.exit(f"{where}: a \"style\" check needs a selector, a prop, and one of is, changed, contains or min/max")
                     if step.get("tests") and check["type"] not in PC_CODE_ONLY_CHECKS:
                         sys.exit(f"{where}: with \"tests\", the step's own checks may only look at the code; put output and call checks inside a test")
                 if step.get("tests"):   # several runs on Submit: [{name, kind, inputs, checks}], shown as a table of tests

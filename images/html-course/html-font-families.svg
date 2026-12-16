@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three kinds of font: sans-serif with plain letters, serif with small feet on the letters, and monospace where every letter is the same width</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of font</text>
+  <rect x="20" y="64" width="600" height="122" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="98" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">sans-serif</text>
+  <text x="40" y="148" font-size="40" fill="#1e293b" font-family="Arial, Helvetica, sans-serif">Hello 123</text>
+  <text x="600" y="172" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">Plain letters, easy on screens</text>
+  <rect x="20" y="200" width="600" height="122" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="40" y="234" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">serif</text>
+  <text x="40" y="284" font-size="40" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif">Hello 123</text>
+  <text x="600" y="308" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">Small feet on the letters, like a book</text>
+  <rect x="20" y="336" width="600" height="122" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="370" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">monospace</text>
+  <text x="40" y="420" font-size="40" fill="#1e293b" font-family="'Courier New', Courier, monospace">Hello 123</text>
+  <text x="600" y="444" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">Every letter the same width</text>
+</svg>

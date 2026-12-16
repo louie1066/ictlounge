@@ -5,8 +5,9 @@
    Parts of this file:
    1. Colours for HTML code (the same small colourers as the HTML, CSS and JavaScript Editor tool, js/code-editor.js)
    2. "Check your code": finds common beginner mistakes (a tag with no >, a missing quote mark, a misspelt tag,
-      a tag that is never closed or closed in the wrong order) and explains each one with its line number
-   3. Page checks for Submit: code_has / code_lacks (the code as typed), has (elements in the finished page), valid
+      a tag that is never closed or closed in the wrong order, a mistake inside style="...") and explains each one with its line number
+   3. Page checks for Submit: code_has / code_lacks (the code as typed), has (elements in the finished page), valid,
+      style (the colour, size or font the browser really gives an element, read from a hidden copy of the page)
    4. The editor: code box with colours, line numbers and auto-indent, a live preview of the page, the help box;
       Try it editors have Run only, task editors have Run, Submit, Save and Upload */
 (function () {
@@ -192,6 +193,36 @@
     return rest.replace(/'[^']*'/g, "").indexOf("'") !== -1 ? "'" : "";
   }
 
+  // Mistakes inside a style="..." attribute. Browsers skip a style they cannot read, without any message, so these are worth explaining.
+  function styleProblems(tagText) {
+    var m = /\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tagText);
+    if (!m) { return []; }
+    var out = [];
+    (m[1] != null ? m[1] : m[2]).split(";").forEach(function (part) {
+      part = part.trim();
+      if (!part) { return; }
+      var colon = part.indexOf(":");
+      if (colon === -1) {
+        out.push(part.indexOf("=") !== -1
+          ? "In a style, use a colon, not an equals sign: <code>" + escapeHtml(part.replace("=", ": ")) + "</code>."
+          : "<code>" + escapeHtml(part) + "</code> needs a colon between the name and the value, like <code>color: red</code>.");
+        return;
+      }
+      var name = part.slice(0, colon).trim().toLowerCase(), val = part.slice(colon + 1).trim();
+      if (val.indexOf(":") !== -1) {
+        out.push("Two styles need a semicolon <code>;</code> between them, like <code>color: blue; font-size: 30px</code>.");
+      } else if (name === "colour" || name === "background-colour") {
+        out.push("Write <code>" + name.replace("colour", "color") + "</code>, the American spelling. <code>" + name + "</code> does not work in code.");
+      } else if (!val) {
+        out.push("<code>" + escapeHtml(name) + ":</code> has no value after the colon." +
+          (name === "font-family" ? " For a font name with spaces, use single quotes inside the double quotes, like <code>'Times New Roman'</code>." : ""));
+      } else if (name === "font-size" && /^\d+(\.\d+)?$/.test(val)) {
+        out.push("A size needs a unit after the number: <code>font-size: " + val + "px</code>, not <code>" + val + "</code>.");
+      }
+    });
+    return out;
+  }
+
   /* Returns a list of problems, in line order: { line, html }. The page usually still shows, because browsers guess what was
      meant, but each of these can break a page in ways that are hard to spot. */
   function checkCode(code) {
@@ -251,6 +282,7 @@
         name = guess;   // carry on as if it was spelt right, so its closing tag still matches
       }
       if (!closing) {
+        if (stop !== -1) { styleProblems(tagText).forEach(function (h) { add(lt, h); }); }
         if (name === "svg") { inSvg++; }
         if (/^(html|head|body|title)$/.test(name)) {
           if (seen[name]) { add(lt, "This page has more than one " + tagc(name) + " tag. A page has only one."); }
@@ -306,11 +338,75 @@
   function stripComments(code) { return code.replace(/<!--[\s\S]*?(-->|$)/g, function (c) { return c.replace(/[^\n]/g, " "); }); }
   function squash(text) { return String(text).replace(/\s+/g, " ").trim().toLowerCase(); }
 
-  // checks: [{ type, label, fail, ... }]. Returns [{ ok, message }] in the same order.
+  /* "style" checks need the styles the browser really uses, so the page is drawn in a hidden iframe. sandbox="allow-same-origin"
+     without allow-scripts: this script can read the page, but the page's own scripts never run. Calls back with its document,
+     or null if it did not load within 3 seconds. */
+  function drawHidden(code, callback) {
+    var frame = document.createElement("iframe"), done = false;
+    frame.setAttribute("sandbox", "allow-same-origin");
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    frame.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;height:600px;border:0;visibility:hidden";
+    function finish(doc) {
+      if (done) { return; }
+      done = true;
+      try { callback(doc); } finally { frame.remove(); }
+    }
+    frame.addEventListener("load", function () {
+      var doc = null;
+      try { doc = frame.contentDocument; } catch (e) { doc = null; }
+      finish(doc && doc.body ? doc : null);
+    });
+    setTimeout(function () { finish(null); }, 3000);
+    frame.srcdoc = code;
+    document.body.appendChild(frame);
+  }
+
+  /* One "style" check on a drawn page. c: { selector, prop (a CSS property such as color, font-size, font-family, font-weight,
+     font-style), count (how many matching elements must pass, default 1), and one test:
+       is: a value such as "red", "#ff0000" or "24px". The browser turns it into its own form first, so red, #f00 and
+           rgb(255, 0, 0) all match.
+       changed: true passes when the value is not what the same tag has with no style (any colour the learner chose).
+       contains: words the value must include, such as "arial" (capitals do not matter).
+       min / max: numbers in px, for font-size. } */
+  function styleOk(doc, c) {
+    var win = doc.defaultView, list = [];
+    try { list = Array.prototype.slice.call(doc.querySelectorAll(c.selector)); } catch (e) { return false; }
+    function value(node) { return win.getComputedStyle(node).getPropertyValue(c.prop).trim(); }
+    function probe(parent, tag, styleText) {   // a plain element in the same place, to see what a value turns into
+      var p = doc.createElement(tag);
+      if (styleText) { p.style.setProperty(c.prop, styleText); }
+      parent.appendChild(p);
+      var v = value(p);
+      p.remove();
+      return v;
+    }
+    var want = c.is != null ? probe(doc.body, "span", c.is) : null;
+    var passing = list.filter(function (node) {
+      var v = value(node);
+      if (want !== null) { return v === want; }
+      if (c.changed) { return v !== probe(node.parentNode || doc.body, node.tagName.toLowerCase(), ""); }
+      if (c.contains != null) { return v.toLowerCase().indexOf(String(c.contains).toLowerCase()) !== -1; }
+      var num = parseFloat(v);
+      return !isNaN(num) && (c.min == null || num >= c.min) && (c.max == null || num <= c.max);
+    });
+    return passing.length >= (c.count || 1);
+  }
+
+  // checks: [{ type, label, fail, ... }]. Calls back with [{ ok, message }] in the same order.
   //   code_has / code_lacks: { pattern, flags (default "i"), min (default 1), comments (true: look inside comments too) }
   //   has: { selector, min (default 1, or 0 with max 0), max, text (the element must contain it; capitals and spaces do not matter) }
   //   valid: no problems found by Check your code
-  function runChecks(checks, code) {
+  //   style: the style the browser really gives an element (see styleOk); the page is drawn first, so the answer comes later
+  function runChecks(checks, code, callback) {
+    if (checks.some(function (c) { return c.type === "style"; })) {
+      drawHidden(code, function (drawn) { callback(markAll(checks, code, drawn)); });
+    } else {
+      callback(markAll(checks, code, null));
+    }
+  }
+
+  function markAll(checks, code, drawn) {
     var doc = new DOMParser().parseFromString(code, "text/html");
     var problems = null;
     return checks.map(function (c) {
@@ -328,6 +424,8 @@
       } else if (c.type === "valid") {
         problems = problems || checkCode(code);
         ok = problems.length === 0;
+      } else if (c.type === "style") {
+        ok = !!drawn && styleOk(drawn, c);
       }
       return { ok: ok, message: ok ? "" : c.fail };
     });
@@ -652,7 +750,9 @@
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
         render();
         var count = showHelp();
-        var marks = runChecks(opts.task.checks || [], area.value);
+        submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
+        runChecks(opts.task.checks || [], area.value, function (marks) {
+        submitBtn.disabled = false;
         var passed = marks.every(function (m) { return m.ok; });
         marks.forEach(function (m, k) {
           var li = checkItems[k];
@@ -669,6 +769,7 @@
         if (passed && opts.onPass) { opts.onPass(); }
         if (passed && kit.PHONE.matches) { kit.revealFinish(previewBox); }
         else { kit.reveal(result, typing); }
+        });
       });
       resetBtn.addEventListener("click", function () {
         beforeReset = area.value;
