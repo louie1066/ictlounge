@@ -7045,6 +7045,10 @@ body.ppf-viewing { overflow: hidden; }
 }
 .tl-band-name { display: block; font-weight: 700; font-size: 0.88rem; }
 .tl-band-years { display: block; font-size: 0.8rem; }
+.tl-dir {   /* direction arrow on the line (js/timeline.js does not need it); desktop places it on the row, see below */
+  position: absolute; z-index: 1; left: 75%; top: 14px; width: 0; height: 0; margin: -6px 0 0 -4px; pointer-events: none;
+  border-left: 9px solid hsl(var(--tl-h) 60% 35%); border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
 .tl-hint { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
 .tl-hint-snake { display: none; }
 :root:not([data-theme="light"]) .tl-era-chip, :root:not([data-theme="light"]) .tl-band { background: hsl(var(--tl-h) 25% 22%); color: hsl(var(--tl-h) 40% 88%); }
@@ -7086,6 +7090,8 @@ body.ppf-viewing { overflow: hidden; }
   .tl-item, .tl-item:nth-child(even) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--tl-ch) 40px var(--tl-ch); padding: 8px 6px; }
   .tl-item::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--border); }
   .tl-dot { z-index: 1; }
+  .tl-dir { top: 50%; margin-top: -6px; }
+  .tl-item--rtl .tl-dir { left: 25%; transform: rotate(180deg); }   /* right-to-left row: the arrow points back to the left */
   .tl-item::after, .tl-item:nth-child(even)::after { top: calc(50% - 20px); bottom: auto; height: 20px; }
   .tl-item.tl-item--below::after { top: 50%; }
   /* Year flag of an ancient card, on the side of the line with no card (above the line when the card is below) */
