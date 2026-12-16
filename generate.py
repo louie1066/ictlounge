@@ -3467,7 +3467,7 @@ def timeline_graphic(prefix=""):
         '<div class="tl-viewport" data-tl-viewport tabindex="0" aria-label="Timeline of computing developments, oldest on the left. Scroll sideways to see more.">\n'
         f'<div class="tl-inner" style="--tl-count:{len(items)}"><ol class="tl-track">{"".join(items)}</ol>\n'
         f'<ol class="tl-bands" aria-hidden="true">{"".join(bands)}</ol></div>\n'
-        '</div>\n<p class="tl-hint">Drag or swipe the timeline, or use the arrows. Select a development to read about it.</p>\n</div>\n')
+        '</div>\n<p class="tl-hint"><span class="tl-hint-scroll">Drag or swipe the timeline, or use the arrows. Select a development to read about it.</span><span class="tl-hint-snake">Follow the line from left to right, then back from right to left on the next row. Select a development to read about it.</span></p>\n</div>\n')
 
 
 def timeline_side(current=None):
