@@ -1540,6 +1540,35 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cheat.hidden) { cheatOpen(false, true); } });
   }
 
+  /* Phones: the round Cheat sheet button sits at the bottom right and could cover Continue or Load progress when that row
+     scrolls to the bottom of the screen. While a lesson button is under it, the Cheat sheet button moves up to 12px above
+     that row. Tablets keep the row clear with padding instead (styles.css). */
+  if (cheatFab) {
+    var fabQueued = false;
+    var fabLift = function () {
+      fabQueued = false;
+      cheatFab.style.transform = "";
+      if (!PHONE.matches || !cheatFab.getClientRects().length) { return; }   // hidden (e.g. while the editor button bar floats)
+      var f = cheatFab.getBoundingClientRect(), shift = 0, moved = true;
+      var btns = document.querySelectorAll(".pc-nav .quiz-button, .pc-progress-tools--lesson .quiz-button");
+      for (var tries = 0; moved && tries < 4; tries++) {   // after a move, check again: the new place may be on the row above
+        moved = false;
+        btns.forEach(function (b) {
+          var r = b.getBoundingClientRect();
+          if (r.width && r.right > f.left && r.left < f.right && r.bottom > f.top + shift - 12 && r.top < f.bottom + shift + 12) {
+            shift = r.top - 12 - f.bottom;
+            moved = true;
+          }
+        });
+      }
+      if (shift) { cheatFab.style.transform = "translateY(" + Math.round(shift) + "px)"; }
+    };
+    var fabQueue = function () { if (!fabQueued) { fabQueued = true; requestAnimationFrame(fabLift); } };
+    window.addEventListener("scroll", fabQueue, { passive: true });
+    window.addEventListener("resize", fabQueue);
+    document.addEventListener("click", function () { setTimeout(fabQueue, 50); });   // a new step changes where the rows are
+  }
+
   document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
     if (!c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py
   });
