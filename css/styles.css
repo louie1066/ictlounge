@@ -44,6 +44,8 @@
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
   --panel-purple-bg: #251a36; --panel-purple-border: #c084fc;
+  --mark-bg: #4a3f10; --mark-text: #fde68a;   /* highlighted part of a key word example */
+  --remember-bg: #10302c; --remember-border: #2dd4bf; --remember-title: #5eead4;   /* "Remember" box at the end of a lesson */
   --current-row: #2b3a4f; /* v292: current lesson and current unit rows, and row hover: the card header bar colour (dark mode) */
   --test-row: #173d2a; --test-row-hover: #20543a; /* multiple choice test rows in menus (dark mode) */
 }
@@ -81,6 +83,8 @@
   --panel-red-border: #f44336;
   --panel-purple-bg: #f5edff;    /* "Think of it like this" cards (CS lessons) */
   --panel-purple-border: #9333ea;
+  --mark-bg: #fff3b0; --mark-text: #3a3a3a;
+  --remember-bg: #eefbf8; --remember-border: #0d9488; --remember-title: #0f766e;
   --panel-blue-bg: #edfafe;      /* old w3-panel-blue: notes and examples */
   --panel-blue-border: #2196f3;
   --test-row: #f0fdf4; --test-row-hover: #dcfce7; /* multiple choice test rows in menus: lighter green */
@@ -7196,3 +7200,23 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 @media (min-width: 1024px) {
   .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc(100vh - var(--hc-chrome)); --ce-h: calc(100dvh - var(--hc-chrome)); }
 }
+
+/* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
+   the important part highlighted. They replace the blue cards for new words. */
+.keyterm { background: var(--surface); border: 2px solid var(--panel-blue-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+.keyterm + .keyterm { margin-top: 10px; }
+.keyterm-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
+.keyterm-word { font-style: normal; font-weight: 700; font-size: 1.15rem; color: var(--title); }
+.keyterm-chip { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--link); background: var(--panel-blue-bg);
+  border-radius: 999px; padding: 2px 10px; }
+.keyterm-say { margin: 0; }
+.keyterm-eg { margin: 8px 0 0; }
+.keyterm-eg-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin: 0 0 2px; }
+.pc-step .keyterm-eg code { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: normal; }   /* breaks at spaces only */
+.keyterm mark { background: var(--mark-bg); color: var(--mark-text); border-radius: 3px; padding: 0 2px; }
+/* "Remember" box: two or three key points at the end of the last learn step of a lesson ("remember" in the lesson JSON) */
+.remember { background: var(--remember-bg); border: 2px solid var(--remember-border); border-radius: 10px; padding: 12px 16px; margin: 18px 0 0; }
+.remember-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 700; color: var(--remember-title); }
+.remember-title svg { width: 20px; height: 20px; flex: none; }
+.remember ul { margin: 0; padding-left: 1.3em; }
+.remember li + li { margin-top: 0.35em; }
