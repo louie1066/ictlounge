@@ -1,0 +1,1290 @@
+{
+ "lessons": [
+  {
+   "id": "background-colour",
+   "title": "Background Colour",
+   "summary": "Colour the background of the whole page, or of just one paragraph or heading, with the background-color property.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Colour the page",
+     "html": "<p>In Section 3 you changed the colour of the text. You can also change the colour <strong>behind</strong> the text. This is the <strong>background</strong>.</p><!--term--><p>To colour the whole page, put the style in the <code>&lt;body&gt;</code> tag. The body holds everything that shows on the page, so its background is the background of the page.</p>",
+     "image": {
+      "src": "html-course/html-background-colour.svg",
+      "alt": "A code line, body style=\"background-color: lightyellow\", above two browser windows. In the first window the whole page is pale yellow, because the style is on the body. In the second window only one paragraph has a light blue background, because the style is on that paragraph. A note says the property is background-color, with no u.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<body style=\"background-color: lightyellow\">",
+      "  <h1>Sports Day</h1>",
+      "  <p>Races start at 10 am.</p>",
+      "</body>"
+     ],
+     "after": "<ul><li>Try it. The whole page is pale yellow.</li><li>Change <code>lightyellow</code> to another colour name, such as <code>lightblue</code> or <code>pink</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "<body style=\"background-color: lightyellow\">",
+       "say": "Colours the whole page. Spell it background-color, with no u."
+      }
+     ],
+     "terms": [
+      {
+       "word": "background-color",
+       "say": "Sets the colour behind the text. Spell it the American way, with no u.",
+       "eg": "<body style=\"background-color: lightyellow\">",
+       "mark": "background-color: lightyellow"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tag do you put the style in to colour the whole page?",
+     "options": [
+      "<body>",
+      "<head>",
+      "<title>",
+      "<h1>"
+     ],
+     "answer": 0,
+     "explain": "The body holds everything that shows on the page, so a background on the body colours the whole page. Things in the head do not show on the page."
+    },
+    {
+     "type": "learn",
+     "title": "Colour one part",
+     "html": "<p>You can put <code>background-color</code> in any tag. Then only that element gets the colour.</p>",
+     "code": [
+      "<h1>Sports Day</h1>",
+      "<p style=\"background-color: lightblue\">Races start at 10 am.</p>",
+      "<p>Bring a hat.</p>"
+     ],
+     "after": "<ul><li>Try it. Only the first paragraph has a coloured background.</li><li>The colour fills the whole width of the paragraph, not only the space behind the words.</li></ul>",
+     "cheat": [
+      {
+       "code": "<p style=\"background-color: pink\">",
+       "say": "Colours only the background of this paragraph."
+      }
+     ],
+     "remember": [
+      "Put the style in <code>&lt;body&gt;</code> to colour the whole page.",
+      "Put it in <code>&lt;p&gt;</code> or <code>&lt;h1&gt;</code> to colour only that part.",
+      "Write <code>background-color</code>, with no u."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"background-color: pink\">Hello</p>",
+      "<p>Goodbye</p>"
+     ],
+     "options": [
+      "Hello has a pink background, Goodbye has none",
+      "Hello and Goodbye both have pink backgrounds",
+      "The whole page is pink",
+      "The words Hello and Goodbye are pink"
+     ],
+     "answer": 0,
+     "explain": "The style is only in the first <p>, so only Hello gets the pink background. Goodbye has no style, so its background stays white."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does style=\"background-colour: pink\" not colour the background?",
+     "options": [
+      "Code must use the American spelling: background-color",
+      "Pink is not a colour name",
+      "The colon should be an equals sign",
+      "Styles cannot go in a p tag"
+     ],
+     "answer": 0,
+     "explain": "The browser only knows background-color. It skips background-colour without any message, so the background stays white."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the whole page light green.",
+     "code": [
+      "<[[body]] style=\"[[background-color]]: lightgreen\">",
+      "  <h1>Garden Club</h1>",
+      "</body>"
+     ],
+     "extra": [
+      "head",
+      "color",
+      "background"
+     ],
+     "explain": "The style goes in the body tag, and the property is background-color, spelt with no u."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the text changed, not the background",
+     "html": "<p>The page should have a light blue background, but it does not. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<body style=\"color: lightblue\">",
+      "  <h1>Ocean Facts</h1>",
+      "  <p>The ocean covers most of the Earth.</p>",
+      "</body>"
+     ],
+     "hint": "color changes the text. The property for the background is background-color.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "is": "lightblue",
+       "label": "The page background is light blue",
+       "fail": "The page background is not light blue yet. color changes the text. Use background-color for the background."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<body style=\"background-color: lightblue\">",
+      "  <h1>Ocean Facts</h1>",
+      "  <p>The ocean covers most of the Earth.</p>",
+      "</body>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my favourite season",
+     "html": "<p>Make a page about your favourite season. Your page needs:</p><ul><li>a background colour for the <strong>whole page</strong></li><li>a main heading</li><li>at least <strong>two</strong> paragraphs, and at least one with its <strong>own</strong> background colour</li></ul><p>Use pale colours, so the black text is easy to read.</p>",
+     "starter": [
+      "<body>",
+      "  <h1>My Favourite Season</h1>",
+      "  <p>My favourite season is ...</p>",
+      "  <p>I like it because ...</p>",
+      "</body>"
+     ],
+     "hint": "Add style=\"background-color: ...\" to the body tag. Then add another style to one of the <p> tags.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The whole page has a background colour",
+       "fail": "Add a style with a background-color to the <body> tag, like <body style=\"background-color: lightyellow\">."
+      },
+      {
+       "type": "has",
+       "selector": "body h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "min": 2,
+       "label": "Has at least two paragraphs",
+       "fail": "Write at least two paragraphs with <p>...</p>."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "changed": true,
+       "label": "A paragraph has its own background colour",
+       "fail": "Give one <p> a style with a background-color."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<body style=\"background-color: lightyellow\">",
+      "  <h1>My Favourite Season</h1>",
+      "  <p style=\"background-color: lightgreen\">My favourite season is spring.</p>",
+      "  <p>I like it because the flowers come out.</p>",
+      "</body>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hex-colour-codes",
+   "title": "Hexadecimal Colour Codes",
+   "summary": "Choose from over 16 million colours with a hexadecimal colour code, such as #ffa500, and learn how to read one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why colour codes?",
+     "html": "<p>Browsers know about 140 colour names. That sounds like a lot, but a <strong>colour code</strong> lets you choose from over 16 million colours.</p><!--term--><!--term--><p>A hex code uses the 16 digits in the picture. Every digit is a number from 0 to 9 or a letter from A to F.</p>",
+     "image": {
+      "src": "html-course/html-hex-digits.svg",
+      "alt": "Sixteen boxes in two rows show the hex digits 0 to 9 in blue and A to F in amber. Under each box is the number it stands for: 0 to 9, then A is 10, B is 11, C is 12, D is 13, E is 14 and F is 15. A note says two digits make one amount, where 00 is none and ff is the most, which is 255.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 style=\"color: #ff0000\">Hot</h1>",
+      "<h1 style=\"color: #0000ff\">Cold</h1>"
+     ],
+     "after": "<ul><li>Try it. <code>#ff0000</code> is red and <code>#0000ff</code> is blue.</li><li>You can use a code anywhere you can use a colour name.</li></ul>",
+     "cheat": [
+      {
+       "code": "color: #ff0000",
+       "say": "A hex code works like a colour name. It starts with #."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Hexadecimal",
+       "say": "A way of counting with 16 digits: 0 to 9, then A to F. People often say hex."
+      },
+      {
+       "word": "Hex colour code",
+       "say": "A # and six hex digits that stand for one exact colour.",
+       "eg": "#ffa500",
+       "mark": "#ffa500"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which digits can a hex code use?",
+     "options": [
+      "0 to 9 and A to F",
+      "0 and 1 only",
+      "0 to 9 only",
+      "A to Z"
+     ],
+     "answer": 0,
+     "explain": "Hex has 16 digits: the numbers 0 to 9 and the letters A to F. Letters after F, such as G, are not hex digits."
+    },
+    {
+     "type": "learn",
+     "title": "Reading a hex code",
+     "html": "<p>After the <code>#</code> come three pairs of digits. The pairs say how much <strong>red</strong>, <strong>green</strong> and <strong>blue</strong> light to use.</p><!--term-->",
+     "image": {
+      "src": "html-course/html-hex-parts.svg",
+      "alt": "The hex code #ffa500 in colours on a dark panel. Arrows point from its three pairs of digits to three boxes. ff is red and means 255, the full amount. a5 is green and means 165, some. 00 is blue and means 0, none. A swatch shows that the colour is orange. A note says to start with a hash sign, then red, green and blue.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: #ff0000\">ff0000 is full red</p>",
+      "<p style=\"background-color: #00ff00\">00ff00 is full green</p>",
+      "<p style=\"background-color: #0000ff; color: white\">0000ff is full blue</p>",
+      "<p style=\"background-color: #ffff00\">ffff00 is red and green: yellow</p>"
+     ],
+     "after": "<ul><li>Each pair goes from <code>00</code> (none) to <code>ff</code> (the most).</li><li>Capitals and small letters are the same: <code>#FF0000</code> is <code>#ff0000</code>.</li><li><code>#000000</code> is black, because it has no light at all. <code>#ffffff</code> is white.</li></ul>",
+     "cheat": [
+      {
+       "code": "#ff0000",
+       "say": "Red: full red, no green, no blue."
+      },
+      {
+       "code": "#000000",
+       "say": "Black: no light at all."
+      },
+      {
+       "code": "#ffffff",
+       "say": "White: full red, green and blue."
+      }
+     ],
+     "terms": [
+      {
+       "word": "RGB",
+       "say": "Short for red, green and blue. Screens mix these three colours of light to make every other colour."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"background-color: #0000ff; color: white\">Hello</p>"
+     ],
+     "options": [
+      "White text on a blue background",
+      "Blue text on a white background",
+      "White text on a red background",
+      "Black text on a blue background"
+     ],
+     "answer": 0,
+     "explain": "#0000ff has no red, no green and full blue, so the background is blue. The text colour is white."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which hex code is black?",
+     "options": [
+      "#000000",
+      "#ffffff",
+      "#ff0000",
+      "#00ff00"
+     ],
+     "answer": 0,
+     "explain": "Black is no light at all, so every pair is 00. #ffffff is white, because every colour is at full."
+    },
+    {
+     "type": "learn",
+     "title": "Short codes and the # sign",
+     "html": "<p>If both digits in each pair match, you can write the code shorter. The browser doubles each digit for you.</p><!--term--><p>Do not forget the <code>#</code>. Without it, the browser skips the style.</p>",
+     "image": {
+      "src": "html-course/html-hex-short.svg",
+      "alt": "The short hex code #f60 above the long code #ff6600. Arrows show that each digit is doubled: f becomes ff, 6 becomes 66 and 0 becomes 00. A swatch shows that both codes make the same orange.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: #f00\">Red with a short code</p>",
+      "<p style=\"background-color: #ff0000\">Red with the long code</p>",
+      "<p style=\"background-color: #0af\">A sky blue with a short code</p>"
+     ],
+     "after": "<ul><li>Try it. The first two paragraphs are the same red.</li><li><code>#0af</code> is the short way to write <code>#00aaff</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "#f00",
+       "say": "Short for #ff0000. Each digit is doubled."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Short hex code",
+       "say": "A hex code with only three digits. The browser doubles each one, so #f00 means #ff0000.",
+       "eg": "#f00",
+       "mark": "#f00"
+      }
+     ],
+     "remember": [
+      "A hex code is a <code>#</code> and six digits: red, green and blue.",
+      "<code>00</code> is none and <code>ff</code> is the most. <code>#ff0000</code> is red.",
+      "A short code such as <code>#f00</code> is <code>#ff0000</code> with each digit doubled."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Make the heading red with a hex code.",
+     "code": [
+      "<h1 style=\"color: [[#]][[ff0000]]\">Stop</h1>"
+     ],
+     "extra": [
+      "00ff00",
+      "$"
+     ],
+     "explain": "A hex code starts with # and has six digits. ff0000 is full red, no green and no blue."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a missing hash sign",
+     "html": "<p>The heading should be red, but it is still black. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<h1 style=\"color: ff0000\">Fire Safety</h1>",
+      "<p>Walk to the nearest exit.</p>"
+     ],
+     "hint": "A hex code needs a # in front of the digits.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "red",
+       "label": "The heading is red",
+       "fail": "The heading is not red yet. A hex code must start with #."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: #ff0000\">Fire Safety</h1>",
+      "<p>Walk to the nearest exit.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a colour chart",
+     "html": "<p>Make a colour chart with hex codes. Your page needs:</p><ul><li>a main heading</li><li><strong>three</strong> paragraphs, each with a different background colour made with a hex code</li></ul><p>Use pale colours, so the black text is easy to read.</p>",
+     "starter": [
+      "<h1>My Colour Chart</h1>",
+      "<p>Pale pink</p>",
+      "<p>Pale green</p>"
+     ],
+     "hint": "Add style=\"background-color: #...\" to each paragraph, and add a third paragraph. Try #ffc0cb, #98fb98 and #add8e6.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "changed": true,
+       "count": 3,
+       "label": "Three paragraphs have a background colour",
+       "fail": "Give three paragraphs their own style with a background-color."
+      },
+      {
+       "type": "code_has",
+       "pattern": "background-color\\s*:\\s*#[0-9a-f]{3,6}\\b",
+       "min": 3,
+       "label": "The colours are hex codes",
+       "fail": "Use hex codes that start with #, like #ffc0cb."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>My Colour Chart</h1>",
+      "<p style=\"background-color: #ffc0cb\">Pale pink</p>",
+      "<p style=\"background-color: #98fb98\">Pale green</p>",
+      "<p style=\"background-color: #add8e6\">Pale blue</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rgb-colour-codes",
+   "title": "RGB Colour Codes",
+   "summary": "Write colours with three numbers, one each for red, green and blue, and see that names, hex codes and rgb codes can make the same colour.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three numbers",
+     "html": "<p>A hex code is not the only kind of colour code. An <strong>rgb code</strong> uses three ordinary numbers.</p><!--term--><p>The numbers go in brackets, with a comma after the first two.</p>",
+     "image": {
+      "src": "html-course/html-rgb-parts.svg",
+      "alt": "The rgb code rgb(255, 165, 0) in colours on a dark panel. Arrows point from its three numbers to three boxes. 255 is red, the full amount. 165 is green, some. 0 is blue, none. A swatch shows that the colour is orange. A note says each number is from 0 to 255.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: rgb(255, 0, 0)\">rgb(255, 0, 0) is red</p>",
+      "<p style=\"background-color: rgb(0, 255, 0)\">rgb(0, 255, 0) is bright green</p>",
+      "<p style=\"background-color: rgb(255, 255, 0)\">rgb(255, 255, 0) is yellow</p>"
+     ],
+     "after": "<ul><li>Try it. The three numbers are red, then green, then blue.</li><li>Each number is from 0 (none) to 255 (the most).</li></ul>",
+     "cheat": [
+      {
+       "code": "rgb(255, 0, 0)",
+       "say": "Red, green, blue: three numbers from 0 to 255. This is red."
+      }
+     ],
+     "terms": [
+      {
+       "word": "rgb()",
+       "say": "A colour code with three numbers from 0 to 255: red, green and blue. The numbers go in brackets, with commas between them.",
+       "eg": "rgb(255, 165, 0)",
+       "mark": "255, 165, 0"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What colour is rgb(0, 0, 255)?",
+     "options": [
+      "Blue",
+      "Red",
+      "Black",
+      "White"
+     ],
+     "answer": 0,
+     "explain": "The numbers are red, green and blue, in that order. This code has no red, no green and the most blue, so it is blue."
+    },
+    {
+     "type": "learn",
+     "title": "One colour, three ways",
+     "html": "<p>You now know three ways to write a colour. They can all give the same colour.</p>",
+     "image": {
+      "src": "html-course/html-same-colour.svg",
+      "alt": "A swatch of orange above three rows. The Name row shows orange. The Hex row shows #ffa500. The RGB row shows rgb(255, 165, 0). A note says all three give the same orange.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: orange\">orange</p>",
+      "<p style=\"background-color: #ffa500\">#ffa500</p>",
+      "<p style=\"background-color: rgb(255, 165, 0)\">rgb(255, 165, 0)</p>"
+     ],
+     "after": "<ul><li>Try it. The three paragraphs look the same.</li><li>Names are easy to remember. Hex and rgb codes give you many more colours.</li><li>The <a href=\"/tools/colour-converter.html\">Colour Converter</a> tool turns any colour into its hex and rgb codes.</li></ul>",
+     "cheat": [
+      {
+       "code": "rgb(255, 165, 0)",
+       "say": "Orange. The same colour as #ffa500."
+      }
+     ],
+     "remember": [
+      "<code>rgb()</code> has three numbers: red, green and blue.",
+      "Each number is from 0 to 255.",
+      "A name, a hex code and an rgb code can all make the same colour."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"background-color: rgb(0, 128, 0)\">Hello</p>"
+     ],
+     "options": [
+      "A green background",
+      "A red background",
+      "A blue background",
+      "A black background"
+     ],
+     "answer": 0,
+     "explain": "The numbers are red 0, green 128 and blue 0. Only green has any light, so the background is green."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rgb code has the most red and no green or blue?",
+     "options": [
+      "rgb(255, 0, 0)",
+      "rgb(0, 255, 0)",
+      "rgb(0, 0, 255)",
+      "rgb(255, 255, 255)"
+     ],
+     "answer": 0,
+     "explain": "Red is the first number. rgb(255, 0, 0) has the most red, and 0 for green and blue."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the paragraph orange.",
+     "code": [
+      "<p style=\"background-color: [[rgb]]([[255]], [[165]], [[0]])\">Warning</p>"
+     ],
+     "extra": [
+      "256",
+      "hex"
+     ],
+     "explain": "rgb() takes three numbers: 255 red, 165 green and 0 blue make orange."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a number is missing",
+     "html": "<p>The paragraph should have a teal background, but it does not. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<p style=\"background-color: rgb(0, 128)\">Welcome to Art Club</p>"
+     ],
+     "hint": "rgb() needs three numbers. Teal is rgb(0, 128, 128).",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "is": "rgb(0, 128, 128)",
+       "label": "The paragraph background is teal",
+       "fail": "The background is not teal yet. rgb() needs three numbers: red, green and blue."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p style=\"background-color: rgb(0, 128, 128)\">Welcome to Art Club</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a traffic light",
+     "html": "<p>Make a traffic light with three paragraphs. Colour each background with an <strong>rgb code</strong>:</p><ul><li>Stop: red</li><li>Get ready: orange</li><li>Go: green</li></ul><p>Use the codes from this lesson: <code>rgb(255, 0, 0)</code>, <code>rgb(255, 165, 0)</code> and <code>rgb(0, 128, 0)</code>.</p>",
+     "starter": [
+      "<h1>Traffic Light</h1>",
+      "<p>Stop</p>",
+      "<p>Get ready</p>",
+      "<p>Go</p>"
+     ],
+     "hint": "Add style=\"background-color: rgb(...)\" to each paragraph.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "p:nth-of-type(1)",
+       "prop": "background-color",
+       "is": "red",
+       "label": "The first paragraph is red",
+       "fail": "Colour the first paragraph red with rgb(255, 0, 0)."
+      },
+      {
+       "type": "style",
+       "selector": "p:nth-of-type(2)",
+       "prop": "background-color",
+       "is": "orange",
+       "label": "The second paragraph is orange",
+       "fail": "Colour the second paragraph orange with rgb(255, 165, 0)."
+      },
+      {
+       "type": "style",
+       "selector": "p:nth-of-type(3)",
+       "prop": "background-color",
+       "is": "green",
+       "label": "The third paragraph is green",
+       "fail": "Colour the third paragraph green with rgb(0, 128, 0)."
+      },
+      {
+       "type": "code_has",
+       "pattern": "background-color\\s*:\\s*rgb\\(",
+       "min": 3,
+       "label": "The colours use rgb codes",
+       "fail": "Write each colour as an rgb code, like rgb(255, 0, 0)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Traffic Light</h1>",
+      "<p style=\"background-color: rgb(255, 0, 0)\">Stop</p>",
+      "<p style=\"background-color: rgb(255, 165, 0)\">Get ready</p>",
+      "<p style=\"background-color: rgb(0, 128, 0)\">Go</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixing-colours",
+   "title": "Mixing Colours",
+   "summary": "See how a screen mixes red, green and blue light, make greys, and make a colour lighter or darker by changing its numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Screens mix light",
+     "html": "<p>A screen makes every colour by mixing red, green and blue light. This is not like mixing paint.</p><!--term-->",
+     "image": {
+      "src": "html-course/html-colour-mixing.svg",
+      "alt": "Three overlapping circles of light on a black background: red, green and blue. Where red and green overlap, the colour is yellow. Green and blue make cyan. Red and blue make magenta. Where all three overlap, the colour is white. A key under the picture lists the same four mixes.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: rgb(255, 255, 0)\">Red + green = yellow</p>",
+      "<p style=\"background-color: rgb(0, 255, 255)\">Green + blue = cyan</p>",
+      "<p style=\"background-color: rgb(255, 0, 255)\">Red + blue = magenta</p>"
+     ],
+     "after": "<ul><li>Try it. Look at which two numbers are 255 in each code.</li><li>With paint, mixing more colours makes a darker colour. With light, mixing more colours makes a lighter one.</li></ul>",
+     "cheat": [
+      {
+       "code": "rgb(255, 255, 0)",
+       "say": "Red and green light make yellow."
+      },
+      {
+       "code": "rgb(255, 255, 255)",
+       "say": "All three at full make white."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Mixing light",
+       "say": "A screen adds red, green and blue light together. All three at full make white.",
+       "eg": "rgb(255, 255, 255)",
+       "mark": "255, 255, 255"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rgb code is yellow?",
+     "options": [
+      "rgb(255, 255, 0)",
+      "rgb(0, 255, 255)",
+      "rgb(255, 0, 255)",
+      "rgb(0, 0, 255)"
+     ],
+     "answer": 0,
+     "explain": "Yellow is red and green light together, with no blue. So the first two numbers are 255 and the last is 0."
+    },
+    {
+     "type": "learn",
+     "title": "Greys and lighter colours",
+     "html": "<!--term--><p>To make a colour <strong>lighter</strong>, raise its low numbers. To make it <strong>darker</strong>, lower its high numbers.</p>",
+     "image": {
+      "src": "html-course/html-rgb-greys.svg",
+      "alt": "Two rows of colour swatches. The top row shows greys made with the same number three times: 0,0,0 is black, 85,85,85 is dark grey, 170,170,170 is light grey and 255,255,255 is white. The bottom row shows red getting lighter as green and blue rise: 255,0,0 then 255,85,85, then 255,170,170, then 255,255,255. A note says a bigger number means more of that colour.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: rgb(0, 0, 0); color: white\">0, 0, 0</p>",
+      "<p style=\"background-color: rgb(128, 128, 128)\">128, 128, 128</p>",
+      "<p style=\"background-color: rgb(255, 128, 128)\">255, 128, 128</p>",
+      "<p style=\"background-color: rgb(255, 0, 0)\">255, 0, 0</p>"
+     ],
+     "after": "<ul><li>Try it. The same number three times gives a grey.</li><li>The last two lines show a pink and a red. Raising green and blue made the red lighter.</li><li>In hex, <code>#808080</code> is the same grey as <code>rgb(128, 128, 128)</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "rgb(128, 128, 128)",
+       "say": "Grey: the same number three times."
+      },
+      {
+       "code": "rgb(255, 128, 128)",
+       "say": "A lighter red: raise green and blue."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Grey",
+       "say": "A colour with the same number for red, green and blue. 0, 0, 0 is black and 255, 255, 255 is white.",
+       "eg": "rgb(128, 128, 128)",
+       "mark": "128, 128, 128"
+      }
+     ],
+     "remember": [
+      "A screen mixes red, green and blue light.",
+      "The same number three times makes a grey.",
+      "Raise the low numbers to make a colour lighter. Lower the high numbers to make it darker."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"background-color: rgb(200, 200, 200)\">Hello</p>"
+     ],
+     "options": [
+      "A light grey background",
+      "A dark grey background",
+      "A red background",
+      "A white background"
+     ],
+     "answer": 0,
+     "explain": "The same number three times makes a grey. 200 is close to 255, so it is a light grey."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code makes the lightest colour?",
+     "options": [
+      "rgb(250, 250, 250)",
+      "rgb(100, 100, 100)",
+      "rgb(0, 0, 0)",
+      "rgb(255, 0, 0)"
+     ],
+     "answer": 0,
+     "explain": "Bigger numbers mean more light. 250 is close to the most, so rgb(250, 250, 250) is almost white."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the paragraph magenta (red and blue light).",
+     "code": [
+      "<p style=\"background-color: rgb([[255]], [[0]], [[255]])\">Party</p>"
+     ],
+     "extra": [
+      "128",
+      "100"
+     ],
+     "explain": "Magenta is red and blue light together. Red and blue are 255, and green is 0."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong mix",
+     "html": "<p>The warning should have a yellow background, but it is a different colour. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<p style=\"background-color: rgb(0, 255, 255)\">Warning: wet floor</p>"
+     ],
+     "hint": "Yellow is red and green light, with no blue.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "is": "yellow",
+       "label": "The background is yellow",
+       "fail": "The background is not yellow yet. Yellow is red and green light together, with no blue."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p style=\"background-color: rgb(255, 255, 0)\">Warning: wet floor</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a grey chart",
+     "html": "<p>Make a chart of four greys, from light to dark. Each paragraph needs its own background grey: the <strong>same number three times</strong> in an rgb code.</p><p>Use numbers from 150 to 250, so the black text is easy to read.</p>",
+     "starter": [
+      "<h1>My Grey Chart</h1>",
+      "<p>Grey 1</p>",
+      "<p>Grey 2</p>",
+      "<p>Grey 3</p>",
+      "<p>Grey 4</p>"
+     ],
+     "hint": "Add style=\"background-color: rgb(250, 250, 250)\" to the first paragraph, then use a smaller number for each one after it.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "changed": true,
+       "count": 4,
+       "label": "Four paragraphs have a background colour",
+       "fail": "Give all four paragraphs a style with a background-color."
+      },
+      {
+       "type": "code_has",
+       "pattern": "rgb\\(\\s*(\\d+)\\s*,\\s*\\1\\s*,\\s*\\1\\s*\\)",
+       "min": 4,
+       "label": "The greys use the same number three times",
+       "fail": "A grey has the same number for red, green and blue, like rgb(200, 200, 200)."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>My Grey Chart</h1>",
+      "<p style=\"background-color: rgb(250, 250, 250)\">Grey 1</p>",
+      "<p style=\"background-color: rgb(225, 225, 225)\">Grey 2</p>",
+      "<p style=\"background-color: rgb(200, 200, 200)\">Grey 3</p>",
+      "<p style=\"background-color: rgb(175, 175, 175)\">Grey 4</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "easy-to-read-colours",
+   "title": "Colours that are Easy to Read",
+   "summary": "Choose a text colour and a background colour that work together, so everyone can read your page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Contrast",
+     "html": "<p>A colourful page is no use if nobody can read it. The text must stand out from the background.</p><!--term--><!--term--><p>Use the two properties together, with a semicolon between them.</p>",
+     "image": {
+      "src": "html-course/html-contrast.svg",
+      "alt": "Four cards that all say Sports Day. Under the heading Easy to read: navy text on white, 16 to 1, and white text on teal, 4.8 to 1. Under the heading Hard to read: yellow text on white, 1.1 to 1, and grey text on white, 3.9 to 1. A note says normal text needs at least 4.5 to 1 to pass the AA check.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: white; color: navy\">Navy on white: easy</p>",
+      "<p style=\"background-color: navy; color: white\">White on navy: easy</p>",
+      "<p style=\"background-color: white; color: yellow\">Yellow on white: hard</p>",
+      "<p style=\"background-color: white; color: grey\">Grey on white: too pale</p>"
+     ],
+     "after": "<ul><li>Try it. The first two lines are easy to read. The last two are not.</li><li>Dark text on a light background works. So does light text on a dark background.</li><li>The <a href=\"/tools/accessible-colour-finder.html\">Accessible Colour Finder</a> tool checks the contrast of your colours.</li></ul>",
+     "cheat": [
+      {
+       "code": "background-color: white; color: navy",
+       "say": "Two properties, with a semicolon between them. Dark text on a light background."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Contrast",
+       "say": "How different the text colour and the background colour are. More contrast is easier to read."
+      },
+      {
+       "word": "Contrast ratio",
+       "say": "A score from 1 to 21 for contrast. Normal text needs at least 4.5 to 1 to pass the AA check. AA is a level in the rules that make web pages easier for everyone to use."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text has the best contrast?",
+     "options": [
+      "Navy text on a white background",
+      "Yellow text on a white background",
+      "Light grey text on a white background",
+      "Orange text on a white background"
+     ],
+     "answer": 0,
+     "explain": "Navy on white scores 16 to 1. Yellow, light grey and orange on white all score far below the 4.5 to 1 you need for normal text."
+    },
+    {
+     "type": "learn",
+     "title": "Colours that clash",
+     "html": "<p>Some colours are bad together even when each one is fine alone. Red on green is a famous example. The two colours are about equally light, so the text does not stand out. Some people cannot tell red and green apart at all.</p>",
+     "image": {
+      "src": "html-course/html-colour-clash.svg",
+      "alt": "On the left, the word SALE in red on a green card, in colour. An arrow points to the same card without colour, where SALE almost disappears in grey on grey. A note says red and green are about the same light or dark, and some people cannot tell them apart. The fix is to make one colour dark and one light, such as dark green text on pale yellow.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"background-color: green; color: red\">SALE: hard to read</p>",
+      "<p style=\"background-color: lightyellow; color: darkgreen\">SALE: easy to read</p>"
+     ],
+     "after": "<ul><li>Try it. The second line is much easier to read.</li><li>Use one dark colour and one light colour, and the text will always stand out.</li></ul>",
+     "cheat": [
+      {
+       "code": "background-color: lightyellow; color: darkgreen",
+       "say": "Dark text on a pale background: easy to read."
+      }
+     ],
+     "remember": [
+      "Make the text colour and the background colour very different: one dark and one light.",
+      "Normal text needs a contrast ratio of at least 4.5 to 1.",
+      "Do not use red on green, or yellow on white."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<p style=\"background-color: black; color: yellow\">Hello</p>"
+     ],
+     "options": [
+      "Yellow text on a black background",
+      "Black text on a yellow background",
+      "Yellow text on a yellow background",
+      "Black text on a black background"
+     ],
+     "answer": 0,
+     "explain": "background-color is the colour behind the text, so the background is black. color is the text, so the text is yellow."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is red text on a green background a bad choice?",
+     "options": [
+      "The two colours are about equally light, so the text does not stand out",
+      "Red and green are not colour names",
+      "You cannot use two colours at once",
+      "Green is too dark for any text"
+     ],
+     "answer": 0,
+     "explain": "Contrast comes from one colour being light and one being dark. Red and green are about the same lightness, so the text is hard to see."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the text easy to read: white text on a navy background.",
+     "code": [
+      "<p style=\"background-color: [[navy]]; color: [[white]]\">Lunch is at noon.</p>"
+     ],
+     "extra": [
+      "yellow",
+      "lightblue"
+     ],
+     "explain": "Navy is dark and white is light, so the contrast is very high: 16 to 1."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: hard to read",
+     "html": "<p>The notice is hard to read. Change the text colour on line 1 to <strong>navy</strong>.</p>",
+     "starter": [
+      "<p style=\"background-color: white; color: yellow\">The fire exit is on the left.</p>"
+     ],
+     "hint": "Change yellow to navy. Navy is dark, and the background is white.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The text is easy to read (a contrast of at least 4.5 to 1)",
+       "fail": "The text is still hard to read. Change the colour of the text to navy."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "color",
+       "is": "navy",
+       "label": "The text is navy",
+       "fail": "Change the colour of the text to navy."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p style=\"background-color: white; color: navy\">The fire exit is on the left.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a school notice",
+     "html": "<p>Make a notice for the school notice board. Colour the background and the text of each part. Your page needs:</p><ul><li>a main heading with its own background colour and text colour</li><li><strong>two</strong> paragraphs, each with its own background colour and text colour</li><li>colours that are <strong>easy to read</strong>: a contrast of at least 4.5 to 1</li></ul>",
+     "starter": [
+      "<h1>Lost Property</h1>",
+      "<p>Please check the box by the front door.</p>",
+      "<p>Anything not collected will be given away on Friday.</p>"
+     ],
+     "hint": "Give each tag a style with both properties, like style=\"background-color: navy; color: white\". Try dark text on a light background, and light text on a dark one.",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The heading has its own background colour",
+       "fail": "Give the <h1> a style with a background-color."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The heading is easy to read",
+       "fail": "The heading text is hard to read on its background. Make one colour dark and one light."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "background-color",
+       "changed": true,
+       "count": 2,
+       "label": "Two paragraphs have their own background colour",
+       "fail": "Give both paragraphs a style with a background-color."
+      },
+      {
+       "type": "style",
+       "selector": "p",
+       "prop": "color",
+       "contrast": 4.5,
+       "count": 2,
+       "label": "Both paragraphs are easy to read",
+       "fail": "A paragraph is hard to read. Make the text and background colours very different."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"background-color: navy; color: white\">Lost Property</h1>",
+      "<p style=\"background-color: lightyellow; color: black\">Please check the box by the front door.</p>",
+      "<p style=\"background-color: lightblue; color: darkblue\">Anything not collected will be given away on Friday.</p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you have learned about background colours and colour codes, then build a colour palette page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a colour palette page.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which property colours the background?",
+     "options": [
+      "background-color",
+      "color",
+      "bg-color",
+      "background-colour"
+     ],
+     "answer": 0,
+     "explain": "background-color sets the colour behind the text. color sets the text. Code uses the American spelling, with no u."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code is full blue?",
+     "options": [
+      "#0000ff",
+      "#ff0000",
+      "#00ff00",
+      "#ffffff"
+     ],
+     "answer": 0,
+     "explain": "The three pairs are red, green and blue. #0000ff has no red, no green and the most blue."
+    },
+    {
+     "type": "quiz",
+     "ask": "How many numbers are inside rgb( )?",
+     "options": [
+      "Three: red, green and blue",
+      "Two",
+      "Four",
+      "One"
+     ],
+     "answer": 0,
+     "explain": "An rgb code has three numbers, for red, green and blue, each from 0 to 255."
+    },
+    {
+     "type": "quiz",
+     "ask": "What must a hex colour code start with?",
+     "options": [
+      "#",
+      "$",
+      "@",
+      "%"
+     ],
+     "answer": 0,
+     "explain": "A hex code starts with a hash sign: #ffa500. Without it, the browser skips the style."
+    },
+    {
+     "type": "quiz",
+     "ask": "What colour is rgb(100, 100, 100)?",
+     "options": [
+      "A grey",
+      "A yellow",
+      "A brown",
+      "White"
+     ],
+     "answer": 0,
+     "explain": "The same number for red, green and blue makes a grey."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the lowest contrast ratio that passes the AA check for normal text?",
+     "options": [
+      "4.5 to 1",
+      "1 to 1",
+      "2 to 1",
+      "100 to 1"
+     ],
+     "answer": 0,
+     "explain": "Normal text needs a contrast ratio of at least 4.5 to 1. A higher ratio is easier to read."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the page pink with a hex code.",
+     "code": [
+      "<body style=\"[[background-color]]: [[#]]ffc0cb\">",
+      "</body>"
+     ],
+     "extra": [
+      "color",
+      "$"
+     ],
+     "explain": "The property is background-color, and a hex code starts with #."
+    },
+    {
+     "type": "fill",
+     "ask": "Make white text on a navy background.",
+     "code": [
+      "<p style=\"background-color: [[navy]]; [[color]]: [[white]]\">Welcome</p>"
+     ],
+     "extra": [
+      "background",
+      "black"
+     ],
+     "explain": "background-color is the colour behind the text, and color is the text. Navy and white have a high contrast."
+    },
+    {
+     "type": "code",
+     "title": "Project: a colour palette page",
+     "project": true,
+     "html": "<p>Use everything from Sections 1 to 4 to make a page that shows a palette of colours. Your page must have:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line and the html, head and body elements</li><li>a <strong>title</strong> in the head</li><li>a background colour for the <strong>whole page</strong></li><li>a main heading (<code>&lt;h1&gt;</code>) with its own background colour and text colour</li><li><strong>three</strong> paragraphs with their own background colours: one with a colour <strong>name</strong>, one with a <strong>hex code</strong> and one with an <strong>rgb code</strong></li><li>colours that are easy to read: a contrast of at least 4.5 to 1</li></ul><p><strong>Extra challenge:</strong> use a short hex code, such as <code>#f60</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    ",
+      "  </head>",
+      "  <body>",
+      "    ",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Put the title in the head. Give the body a background-color. Give each paragraph both a background-color and a color, and make one colour dark and one light.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Keep <!DOCTYPE html> as the first line."
+      },
+      {
+       "type": "has",
+       "selector": "head title",
+       "label": "Has a title in the head",
+       "fail": "Add <title>...</title> between <head> and </head>."
+      },
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The whole page has a background colour",
+       "fail": "Add a style with a background-color to the <body> tag."
+      },
+      {
+       "type": "style",
+       "selector": "body h1",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The main heading has its own background colour",
+       "fail": "Give the <h1> a style with a background-color."
+      },
+      {
+       "type": "style",
+       "selector": "body h1",
+       "prop": "color",
+       "contrast": 4.5,
+       "label": "The main heading is easy to read",
+       "fail": "The heading text is hard to read on its background. Make one colour dark and one light."
+      },
+      {
+       "type": "style",
+       "selector": "body p",
+       "prop": "background-color",
+       "changed": true,
+       "count": 3,
+       "label": "Three paragraphs have their own background colour",
+       "fail": "Give three <p> elements their own style with a background-color."
+      },
+      {
+       "type": "code_has",
+       "pattern": "background-color\\s*:\\s*[a-z]+\\s*[;\"']",
+       "label": "One background uses a colour name",
+       "fail": "Give one paragraph a background with a colour name, like background-color: lightblue."
+      },
+      {
+       "type": "code_has",
+       "pattern": "background-color\\s*:\\s*#[0-9a-f]{3,8}\\b",
+       "label": "One background uses a hex code",
+       "fail": "Give one paragraph a background with a hex code, like background-color: #98fb98."
+      },
+      {
+       "type": "code_has",
+       "pattern": "background-color\\s*:\\s*rgb\\(",
+       "label": "One background uses an rgb code",
+       "fail": "Give one paragraph a background with an rgb code, like background-color: rgb(255, 165, 0)."
+      },
+      {
+       "type": "style",
+       "selector": "body p",
+       "prop": "color",
+       "contrast": 4.5,
+       "count": 3,
+       "label": "The paragraphs are easy to read",
+       "fail": "A paragraph is hard to read. Make the text and background colours very different."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My Colour Palette</title>",
+      "  </head>",
+      "  <body style=\"background-color: #f5f5f5\">",
+      "    <h1 style=\"background-color: navy; color: white\">My Colour Palette</h1>",
+      "    <p style=\"background-color: lightblue; color: black\">A colour name: lightblue</p>",
+      "    <p style=\"background-color: #98fb98; color: black\">A hex code: #98fb98</p>",
+      "    <p style=\"background-color: rgb(255, 165, 0); color: black\">An rgb code: rgb(255, 165, 0)</p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Red text on a green background has very low contrast, and looks almost the same grey in black and white; dark text on a pale background is clear</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Red on green is hard to read</text>
+  <rect x="20" y="96" width="270" height="130" rx="10" fill="#008000" stroke="#475569" stroke-width="3"/>
+  <text x="155" y="174" font-size="46" text-anchor="middle" fill="#ff0000" font-weight="700" xml:space="preserve">SALE</text>
+  <text x="155" y="252" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In colour</text>
+  <path d="M298 160H342" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="96" width="270" height="130" rx="10" fill="#6e6e6e" stroke="#475569" stroke-width="3"/>
+  <text x="485" y="174" font-size="46" text-anchor="middle" fill="#808080" font-weight="700" xml:space="preserve">SALE</text>
+  <text x="485" y="252" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Without colour</text>
+  <text x="320" y="296" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Red and green are about the same light or dark,</text>
+  <text x="320" y="324" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and some people cannot tell them apart.</text>
+  <rect x="40" y="350" width="560" height="112" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="384" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Fix: make one colour dark and one light.</text>
+  <rect x="150" y="402" width="340" height="44" rx="8" fill="#ffffe0" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="434" font-size="24" text-anchor="middle" fill="#006400" font-weight="700" xml:space="preserve">Dark green on pale yellow</text>
+</svg>

@@ -3965,9 +3965,9 @@ def load_pycourse(slug):
                     if check["type"] == "has" and not check.get("selector"):
                         sys.exit(f"{where}: a \"has\" check needs a CSS selector")
                     if check["type"] == "style":   # one test only: is, changed, contains, or min/max (numbers in px)
-                        tests = [k for k in ("is", "changed", "contains") if k in check] + (["min/max"] if "min" in check or "max" in check else [])
+                        tests = [k for k in ("is", "changed", "contains", "contrast") if k in check] + (["min/max"] if "min" in check or "max" in check else [])
                         if not (check.get("selector") and check.get("prop")) or len(tests) != 1:
-                            sys.exit(f"{where}: a \"style\" check needs a selector, a prop, and one of is, changed, contains or min/max")
+                            sys.exit(f"{where}: a \"style\" check needs a selector, a prop, and one of is, changed, contains, contrast or min/max")
                     if step.get("tests") and check["type"] not in PC_CODE_ONLY_CHECKS:
                         sys.exit(f"{where}: with \"tests\", the step's own checks may only look at the code; put output and call checks inside a test")
                 if step.get("tests"):   # several runs on Submit: [{name, kind, inputs, checks}], shown as a table of tests
