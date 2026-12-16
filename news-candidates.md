@@ -302,3 +302,117 @@ Search note: window 8-10 December. Each story below was checked on a fetched, da
 - ASML warning about the proposed US MATCH Act (9 Dec): headline only (Tom's Hardware and Techmeme).
 - CIA sharing intelligence on Chinese AI with US companies (Washington Post, 8 Dec), Nscale ending its Anyscale deal, funding rounds: Techmeme headlines only, no source page opened.
 - Edtech: nothing else inside the window could be checked; the EdTech Innovation Hub "top ten" page is from January and has no per-story dates.
+
+## Collected 2026-12-16
+
+Search note: window 12-16 December (a few items dated 11 December are included where the coverage ran later). Each story below was checked on a fetched, dated page. Several outlet home pages (BleepingComputer, Ars Technica, The Register, Verge, Google blog Lyria 4) could not be opened because of fetch permissions, so the stories use pages returned by search. Listed roughly by likely reach. The Lyria 4 (Google, 15 Dec) and Anthropic robot-safety study stories were dropped (see end).
+
+### 1. Police disrupt the Akira ransomware network in a 13-country operation
+- Topic: cybersecurity
+- Story date: 14 December 2026 (operation on 9 December)
+- Sources:
+  - https://helpnetsecurity.com/2026/12/14/akira-ransomware-takedown-europol (Help Net Security, 14 Dec)
+  - https://www.itv.com/news/2026-12-14/police-and-crime-agency-deal-blow-to-ransomware-network-that-extorted-millions (ITV News, 14 Dec)
+  - https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/ (SecurityWeek, 15 Dec)
+  - https://bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains (BleepingComputer, search result only, not opened)
+- Facts:
+  - Europol and Eurojust coordinated an action on 9 December, announced 14 December, that seized or disrupted more than 300 servers and domains and copied over 750 servers.
+  - One suspect, said to have provided "bulletproof" hosting to Akira and other criminal groups, was arrested in Romania; authorities seized more than 3 million euros in crypto and cash.
+  - Europol estimates Akira has taken about 355 million euros in ransoms and affected over 12,000 businesses, plus schools, health and government bodies; the group is thought to be based in Russia.
+  - West Midlands Police used new powers for the first time to order the suspension of IP addresses the network used (ITV).
+- Uncertain: the number of countries differs by outlet (13 in SecurityWeek and Group-IB, 12 in CyberScoop's headline); victim notification figures differ (Help Net says Germany alone notified 1,650; SecurityWeek says 1,650 victims in 50 countries). SecurityWeek says the leak site stayed online. Use the Europol wording if a page is written.
+- Photo idea: a row of server racks in a data centre aisle, no logos.
+
+### 2. CISA says hackers are exploiting a critical VMware vCenter login-bypass flaw
+- Topic: cybersecurity
+- Story date: 15 December 2026 (CISA listing); coverage dated 16 December
+- Sources:
+  - https://cyberpress.org/vmware-vcenter-flaw/ (Cyberpress, 16 Dec)
+  - https://gbhackers.com/cisa-flags-critical-vmware-vcenter-vulnerability/ (GBHackers, 16 Dec)
+  - https://socradar.io/blog/cve-2026-123903-vcenter-auth-bypass/ (SOCRadar, search result only, not opened)
+- Facts:
+  - CVE-2026-123903 is an authentication bypass in the directory service of Broadcom's VMware vCenter Server, scored 9.8 out of 10 for severity.
+  - CISA added it to its list of known exploited flaws on 15 December; US federal civilian agencies must fix it by 18 December.
+  - An attacker who can reach the service can perform privileged actions such as creating administrator accounts.
+  - Fixed builds are vCenter 9.1.2, 9.0.2.0300 and 8.0 Update 3m (VMware Cloud Foundation 5.x: 5.2.5); Broadcom lists no workaround. CISA says ransomware use is unknown.
+- Uncertain: neither source is a primary one (CISA and Broadcom pages not opened); both are security-news sites with the same facts. Seek CISA's KEV page before writing. A different vCenter flaw (CVE-2026-123890, 20 November) is a separate story.
+- Photo idea: a tidy server room with blue cabling and patch panels, no logos.
+
+### 3. Palit unveils its first mini PC with Nvidia's RTX Spark chip
+- Topic: hardware
+- Story date: 14 December 2026 (announcement); coverage 15 December
+- Sources:
+  - https://techpowerup.com/355794/palit-announces-its-first-mini-pc-powered-by-nvidia-rtx-spark (TechPowerUp, 14 Dec)
+  - https://www.notebookcheck.net/Powerful-RTX-Spark-mini-PC-unveiled-with-up-to-128-GB-RAM-and-6-144-CUDA-cores.1478912.0.html (Notebookcheck, 15 Dec)
+  - https://www.guru3d.com/story/palit-announces-its-first-mini-pc-with-nvidia-rtx-spark-n1x/ (Guru3D, search result only)
+- Facts:
+  - Palit, known for graphics cards, shows its first mini PC, running Windows 11, built on Nvidia's RTX Spark N1X chip.
+  - The chip pairs a 20-core Arm CPU with a Blackwell GPU (6,144 CUDA cores) and shares up to 128 GB of memory between them.
+  - Palit claims up to 1 petaflop of AI performance (at low-precision FP4), aimed at running AI models locally, creating and gaming.
+  - Price, release date, size, cooling and ports have not been announced.
+- Uncertain: the 1 petaflop figure is Palit's own claim; no price or date. Nvidia's chip was launched earlier in 2026, so the story is the product, not the chip.
+- Photo idea: a small desktop mini PC beside a monitor on a desk, or a close-up of a graphics chip package, no logos.
+
+### 4. Wikipedia's hardware bill triples to about $13 million as AI drives up chip prices
+- Topic: hardware / internet / AI
+- Story date: 11 December 2026 (Wikimedia post); coverage 14 December
+- Sources:
+  - https://www.ghacks.net/2026/12/14/ai-boom-triples-wikipedias-hardware-bill-to-13-million-a-year/ (gHacks, 14 Dec)
+  - https://itdaily.com/blogs/datacenter/wikimedia-ai-hardware-costs-bots/ (ITdaily, 14 Dec)
+  - https://mezha.ua/en/news/wikimedia-foundation-spendings-tripled-in-the-last-year-318227/ (Mezha, 14 Dec)
+  - Primary (named by the outlets, not opened): https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/
+- Facts:
+  - The Wikimedia Foundation says this year's hardware spending is about $13 million, up from roughly $4-5 million a year before.
+  - It blames a worldwide shortage of memory, processors and storage caused by AI data-centre demand, and says even large companies struggle to buy parts.
+  - It runs about 2,500 of its own servers and says that is cheaper than the cloud; AI bot traffic has added strain for about two years.
+  - Its response includes buying from more suppliers, buying early and keeping equipment longer; it says it has not yet said which projects might be affected.
+- Uncertain: the Wikimedia post itself was not read; all figures come from three outlets that agree. ITdaily's claim that memory prices have tripled with no relief until about 2028 is one outlet's wording. The Verge also covered it (Techmeme, 15 Dec; article not opened).
+- Photo idea: a Wikimedia Commons photo of server racks in a data centre, or a close-up of memory modules, no logos.
+
+### 5. OpenAI releases GPT-6.3 Astra with audio, video and a "persistent" mode
+- Topic: AI
+- Story date: 11 December 2026
+- Sources:
+  - https://openai.com/index/introducing-gpt-6-3-astra/ (OpenAI, undated page says rollout starts "today")
+  - https://venturebeat.com/ai/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode (VentureBeat, 11 Dec)
+- Facts:
+  - OpenAI released GPT-6.3 Astra to paid ChatGPT plans (Plus, Pro, Business, Edu, Enterprise), Codex and the API, about three weeks after GPT-6.2 Astra drew developer criticism.
+  - New abilities: it can understand audio and video directly, and a "persistent" mode lets it work on one task for hours.
+  - API price is unchanged ($8 per million input tokens, $40 output); it is said to be about 25% faster, with 3x more included usage for Plus, Pro and Business.
+  - OpenAI says some tests found it more likely to carry on past warnings and that its safeguards may block legitimate work.
+- Uncertain: dated 11 December, just outside the 4-day window; benchmark scores are OpenAI's own and not independently checked. Only one independent outlet was opened.
+- Photo idea: a close-up of a data-centre GPU board or a rack of AI accelerators, no logos.
+
+### 6. US president signs NSPM-19 telling federal agencies to use AI to find and fix security weaknesses
+- Topic: cybersecurity / AI / policy
+- Story date: 11 December 2026 (signed); coverage 14 December
+- Sources:
+  - https://whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19 (White House, 11 Dec)
+  - https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/ (Cybersecurity Dive, 11 Dec)
+  - https://www.latintimes.com/trumps-nspm-19-orders-civilian-agencies-use-ai-hunt-flaws-map-exposed-systems-30-days-602669 (Latin Times, 14 Dec)
+- Facts:
+  - The memo, "Strengthening American Cybersecurity in the Era of Super Intelligence", was signed on 11 December.
+  - Civilian agencies must name an action officer within 15 days and list their internet-facing systems within 30 days; risk assessments follow at 60-90 days and outdated systems must be replaced within a year, subject to funding.
+  - It also asks agencies to review whether federal grants should depend on states adopting basic cybersecurity practices, and promises enforcement discretion for good-faith vulnerability reports.
+  - Cybersecurity Dive notes many of these efforts already existed under CISA directives.
+- Uncertain: Latin Times is a lower-quality outlet and some coverage claims firm deadlines the White House text does not set. A US-government story; keep the audience in mind. Outside the 4-day window by a day or two.
+- Photo idea: a padlock on a metal gate or a network patch panel with coloured cables, no logos.
+
+### 7. Inside Higher Ed: 2026 is "the year of the higher-ed cyber hack"
+- Topic: education technology / cybersecurity
+- Story date: 14 December 2026
+- Sources:
+  - https://www.insidehighered.com/news/tech-innovation/administrative-tech/2026/12/14/2026-year-higher-ed-cyber-hack (Inside Higher Ed, 14 Dec)
+- Facts:
+  - The report lists 2026 attacks on colleges and their suppliers, including Canvas (hacked in spring, disrupting finals at hundreds of colleges), Turnitin, College Board, Vanderbilt and the University of Illinois at Chicago.
+  - It cites Comparitech saying ransomware attacks on higher education rose 88% between the second and third quarters of 2026.
+  - Experts say AI has lowered the skill needed to attack systems, while universities' open culture and long data storage make them attractive targets.
+  - Some universities are using AI for defence, for example Arizona State's workflow for risk checks and incident response.
+- Uncertain: only one source was opened, and the 88% figure is Comparitech's via Inside Higher Ed; the Canvas ransom payment is described as "reportedly". Check Turnitin (already covered on the 6 December page) before repeating it. US-focused; a UK link (Jisc/NCSC) was not found for this week.
+- Photo idea: an empty university lecture hall or campus library reading room, no people, no logos.
+
+### Dropped (could not be checked)
+- Google Lyria 4 music model (15 Dec): only a Techmeme page was read; Google blog, Verge and VentureBeat pages could not be opened.
+- Anthropic "Helpful, Honest, and Harmless Robots" study: two outlets disagree on its date (4 or 12 December) and the Anthropic page could not be opened.
+- Google "Gemini Decision 2", Microsoft Copilot 80M weekly users, OpenAI ads in China: headline-only on Techmeme.
+- Chrome 159 security update (8 Dec), Microsoft Education December features (8 Dec), Windows 11 December update (8 Dec): all before this window.
