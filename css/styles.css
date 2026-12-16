@@ -7117,6 +7117,9 @@ body.ppf-viewing { overflow: hidden; }
 .tl-entry-text p { margin: 0 0 12px; }
 .tl-entry-grid .lesson-figure { margin: 0; }
 .tl-more { font-weight: 700; }
+.tl-index-foot .lesson-foot { border-top: 0; margin-top: 0; padding-top: 0; }   /* the bottom card of the timeline index: buttons and breadcrumbs only */
+.tl-index-foot .guide-nav { margin-top: 0; }
+@media (max-width: 767px) { .tl-index-foot .guide-nav { margin-top: 20px; } }   /* phones: the cards have no boxes, so keep a gap under the hint line */
 .tl-entry-sources { margin-top: 4px; font-size: 0.9rem; }   /* the Sources h2 brings its own dividing line */
 .tl-entry-sources h2 { margin-bottom: 8px; font-size: 1.05rem; color: var(--text-muted); }
 .tl-entry-sources ol { margin: 0; padding-left: 1.6em; }

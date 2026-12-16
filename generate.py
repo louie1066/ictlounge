@@ -3487,6 +3487,20 @@ def timeline_side(current=None):
             f'<ol class="unit-list tl-side">{rows}</ol>\n{back}</div>\n</aside>\n')
 
 
+def timeline_index_foot(crumb):
+    """The bottom card of the timeline index: button links (back to the Blog, start at the first development) and the breadcrumbs,
+    in the same style as the Earlier and Later boxes on each development page."""
+    first = TIMELINE["entries"][0]
+    pager = ('<nav class="guide-nav" aria-label="Blog and first development">'
+             f'<a class="guide-nav-link guide-nav-prev" href="../index.html">{ARROW_LEFT}'
+             '<span class="guide-nav-text"><span class="guide-nav-label">Back to</span><span class="guide-nav-title">The Blog</span></span></a>'
+             f'<a class="guide-nav-link guide-nav-next" href="{first["id"]}.html">'
+             f'<span class="guide-nav-text"><span class="guide-nav-label">Start here: {esc(first["date_label"])}</span>'
+             f'<span class="guide-nav-title">{esc(first["title"])}</span></span>{ARROW_RIGHT}</a></nav>')
+    return ('<section class="lesson-card blog-article tl-index-foot">\n<footer class="lesson-foot">\n'
+            f'{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n</section>\n')
+
+
 def timeline_index_content(intro):
     crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
              f'<span aria-current="page">{TIMELINE_TITLE}</span>')
@@ -3497,6 +3511,7 @@ def timeline_index_content(intro):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{TIMELINE_TITLE}</h1>\n'
         f'<p class="lead no-clamp blog-lead">{esc(TIMELINE_SUMMARY)}</p>\n{paragraphs}</section>\n'
         f'<section class="lesson-card tl-card-wrap"><h2 class="news-list-title">The timeline</h2>\n{timeline_graphic()}</section>\n'
+        f'{timeline_index_foot(crumb)}'
         '</article>\n'
         f'{timeline_side()}'
         '</div>\n'
