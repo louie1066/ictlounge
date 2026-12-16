@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Contrast: navy on white is 16 to 1 and white on teal 4.8 to 1, which are easy to read; yellow on white is 1.1 to 1 and grey on white 3.9 to 1, which are not</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Contrast: how well text stands out</text>
+  <text x="30" y="70" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Easy to read</text>
+  <rect x="20" y="84" width="290" height="90" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="142" font-size="34" text-anchor="middle" fill="#000080" font-weight="700" xml:space="preserve">Sports Day</text>
+  <text x="165" y="206" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">16 to 1</text>
+  <rect x="330" y="84" width="290" height="90" rx="10" fill="#008080" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="142" font-size="34" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sports Day</text>
+  <text x="475" y="206" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4.8 to 1</text>
+  <text x="30" y="250" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Hard to read</text>
+  <rect x="20" y="264" width="290" height="90" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="322" font-size="34" text-anchor="middle" fill="#ffff00" font-weight="700" xml:space="preserve">Sports Day</text>
+  <text x="165" y="386" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">1.1 to 1</text>
+  <rect x="330" y="264" width="290" height="90" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="322" font-size="34" text-anchor="middle" fill="#808080" font-weight="700" xml:space="preserve">Sports Day</text>
+  <text x="475" y="386" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">3.9 to 1</text>
+  <rect x="40" y="400" width="560" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="432" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal text needs at least 4.5 to 1</text>
+  <text x="320" y="458" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">to pass the AA check.</text>
+</svg>

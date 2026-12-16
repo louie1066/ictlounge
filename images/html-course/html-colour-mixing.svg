@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Screens mix red, green and blue light: red and green make yellow, green and blue make cyan, red and blue make magenta, all three make white</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <defs><clipPath id="cr"><circle cx="250" cy="160" r="88"/></clipPath><clipPath id="cg"><circle cx="390" cy="160" r="88"/></clipPath><clipPath id="cb"><circle cx="320" cy="280" r="88"/></clipPath></defs>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Screens mix light</text>
+  <rect x="20" y="56" width="600" height="324" rx="12" fill="#000000"/>
+  <circle cx="250" cy="160" r="88" fill="#ff0000"/>
+  <circle cx="390" cy="160" r="88" fill="#00ff00"/>
+  <circle cx="320" cy="280" r="88" fill="#0000ff"/>
+  <g clip-path="url(#cr)"><circle cx="390" cy="160" r="88" fill="#ffff00"/><circle cx="320" cy="280" r="88" fill="#ff00ff"/></g>
+  <g clip-path="url(#cg)"><circle cx="320" cy="280" r="88" fill="#00ffff"/></g>
+  <g clip-path="url(#cr)"><g clip-path="url(#cg)"><circle cx="320" cy="280" r="88" fill="#ffffff"/></g></g>
+  <text x="205" y="130" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">red</text>
+  <text x="428" y="130" font-size="24" text-anchor="middle" fill="#000000" font-weight="700" xml:space="preserve">green</text>
+  <text x="320" y="340" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">blue</text>
+  <rect x="40" y="398" width="26" height="26" rx="4" fill="#ffff00" stroke="#475569" stroke-width="3"/>
+  <text x="76" y="419" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">red + green = yellow</text>
+  <rect x="330" y="398" width="26" height="26" rx="4" fill="#00ffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="419" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">green + blue = cyan</text>
+  <rect x="40" y="434" width="26" height="26" rx="4" fill="#ff00ff" stroke="#475569" stroke-width="3"/>
+  <text x="76" y="455" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">red + blue = magenta</text>
+  <rect x="330" y="434" width="26" height="26" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="366" y="455" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">all three = white</text>
+</svg>

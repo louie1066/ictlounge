@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>background-color on the body colours the whole page; on a paragraph it colours only that paragraph</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Background colour</text>
+  <rect x="20" y="60" width="600" height="64" rx="8" fill="#0b1220"/>
+  <text x="36" y="102" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;body </tspan><tspan fill="#fcd34d">style</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"background-color: lightyellow"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <rect x="20" y="150" width="290" height="230" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 192V166a6 6 0 0 1 6-6h210a6 6 0 0 1 6 6V192" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="184" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Whole page</text>
+  <rect x="32" y="200" width="266" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="220" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">my-page.html</text>
+  <rect x="28" y="236" width="274" height="136" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="28" y="236" width="274" height="136" rx="4" fill="#ffffe0"/>
+  <text x="44" y="276" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Sports Day</text>
+  <text x="44" y="310" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Races start at 10 am.</text>
+  <rect x="330" y="150" width="290" height="230" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M344 192V166a6 6 0 0 1 6-6h210a6 6 0 0 1 6 6V192" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="356" y="184" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">One paragraph</text>
+  <rect x="342" y="200" width="266" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="358" y="220" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">my-page.html</text>
+  <rect x="338" y="236" width="274" height="136" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="346" y="276" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Sports Day</text>
+  <rect x="342" y="290" width="262" height="30" fill="#add8e6"/>
+  <text x="348" y="312" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Races start at 10 am.</text>
+  <text x="165" y="410" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">style on the body</text>
+  <text x="165" y="434" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">colours the whole page</text>
+  <text x="475" y="410" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">style on a paragraph</text>
+  <text x="475" y="434" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">colours only that paragraph</text>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">The property is background-color, with no u.</text>
+</svg>

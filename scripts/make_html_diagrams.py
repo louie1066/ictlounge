@@ -703,6 +703,180 @@ def notes_3():
     write("html-font-sizes-old.svg", svg("The old font tag sizes 1 to 7 and the font-size each one makes: 1 is 10px, 2 is 13px, 3 is 16px (normal text), 4 is 18px, 5 is 24px, 6 is 32px and 7 is 48px", parts, h=y + 46))
 
 
+def section_4():
+    Y = "#fcd34d"                      # attribute colour in the editor
+    S = "#fca5a5"                      # value colour (strings)
+    CR, CG, CB = "#fca5a5", "#86efac", "#93c5fd"   # red, green and blue on the dark code background
+    CW = 0.602
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def col(x, size, start, length=1):
+        return round(x + (start + length / 2) * CW * size)
+
+    def swatch(x, y, w, h, fill, rx=8):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="#475569" stroke-width="3"/>'
+
+    # 1. Background colour on the body and on one element
+    b1, top1 = browser(20, 150, 290, 230, tab="Whole page")
+    b2, top2 = browser(330, 150, 290, 230, tab="One paragraph")
+    write("html-background-colour.svg", svg("background-color on the body colours the whole page; on a paragraph it colours only that paragraph", [
+        text(320, 40, "Background colour", size=26, bold=True),
+        f'<rect x="20" y="60" width="600" height="64" rx="8" fill="{CODE_BG}"/>',
+        mono(36, 102, [("<body ", C_TAG), ("style", Y), ("=", C_TEXT), ('"background-color: lightyellow"', S), (">", C_TAG)], 20),
+        *b1, f'<rect x="28" y="{top1}" width="274" height="136" rx="4" fill="#ffffe0"/>',
+        text(44, top1 + 40, "Sports Day", size=26, anchor="start", bold=True),
+        text(44, top1 + 74, "Races start at 10 am.", size=18, anchor="start"),
+        *b2, text(346, top2 + 40, "Sports Day", size=26, anchor="start", bold=True),
+        f'<rect x="342" y="{top2 + 54}" width="262" height="30" fill="#add8e6"/>',
+        text(348, top2 + 76, "Races start at 10 am.", size=18, anchor="start"),
+        text(165, 410, "style on the body", size=21, bold=True, fill=BLUE[1]),
+        text(165, 434, "colours the whole page", size=21),
+        text(475, 410, "style on a paragraph", size=21, bold=True, fill=BLUE[1]),
+        text(475, 434, "colours only that paragraph", size=21),
+        text(320, 466, "The property is background-color, with no u.", size=20, fill=AMBER[1], bold=True),
+    ]))
+
+    # 2. The parts of a hex colour code
+    X, SZ = 227, 44
+    write("html-hex-parts.svg", svg("The hex colour code #ffa500: a hash sign, then two digits each for red, green and blue", [
+        text(320, 40, "A hexadecimal colour code", size=26, bold=True),
+        f'<rect x="20" y="60" width="600" height="84" rx="10" fill="{CODE_BG}"/>',
+        mono(X, 120, [("#", C_TEXT), ("ff", CR), ("a5", CG), ("00", CB)], SZ),
+        arrow(f"M{col(X, SZ, 1, 2)} 154L110 188"), arrow(f"M{col(X, SZ, 3, 2)} 154L320 188"), arrow(f"M{col(X, SZ, 5, 2)} 154L530 188"),
+        box(30, 192, 160, 132, RED, rx=10), text(110, 224, "red", size=24, bold=True, fill=RED[1]),
+        text(110, 262, "ff = 255", size=24, mono=True), text(110, 296, "full amount", size=21),
+        box(240, 192, 160, 132, GREEN, rx=10), text(320, 224, "green", size=24, bold=True, fill=GREEN[1]),
+        text(320, 262, "a5 = 165", size=24, mono=True), text(320, 296, "some", size=21),
+        box(450, 192, 160, 132, BLUE, rx=10), text(530, 224, "blue", size=24, bold=True, fill=BLUE[1]),
+        text(530, 262, "00 = 0", size=24, mono=True), text(530, 296, "none", size=21),
+        swatch(120, 348, 110, 64, "#ffa500"), text(250, 392, "= orange", size=28, anchor="start", bold=True),
+        box(40, 428, 560, 38, GREY, rx=10), text(320, 455, "Start with #, then red, green and blue.", size=21),
+    ]))
+
+    # 3. The 16 hex digits
+    parts = ["Hex counts with 16 digits.", ]
+    cells = []
+    for row, (digits, y0) in enumerate((("01234567", 96), ("89ABCDEF", 226))):
+        for k, d in enumerate(digits):
+            x = 35 + k * 72
+            letter = d.isalpha()
+            cells.append(box(x, y0, 66, 62, AMBER if letter else BLUE, rx=8))
+            cells.append(text(x + 33, y0 + 43, d, size=34, bold=True, mono=True, fill=AMBER[1] if letter else BLUE[1]))
+            cells.append(text(x + 33, y0 + 92, str(int(d, 16)), size=22, fill=LINE))
+    write("html-hex-digits.svg", svg("The 16 hexadecimal digits: 0 to 9, then A to F, which stand for 10 to 15", [
+        text(320, 40, "The 16 hex digits", size=26, bold=True),
+        text(320, 74, "The numbers 0 to 9, then the letters A to F", size=21),
+        *cells,
+        box(40, 344, 560, 112, GREY, rx=10),
+        text(320, 376, "A is 10, B is 11 ... F is 15.", size=22),
+        text(320, 408, "Two digits make one amount:", size=22),
+        text(320, 440, "00 is none and ff is the most (255).", size=22, bold=True),
+    ]))
+
+    # 4. The parts of an rgb code
+    X, SZ = 137, 38
+    write("html-rgb-parts.svg", svg("The rgb colour code rgb(255, 165, 0): three numbers for red, green and blue, each from 0 to 255", [
+        text(320, 40, "An rgb colour code", size=26, bold=True),
+        f'<rect x="20" y="60" width="600" height="84" rx="10" fill="{CODE_BG}"/>',
+        mono(X, 116, [("rgb(", C_TEXT), ("255", CR), (", ", C_TEXT), ("165", CG), (", ", C_TEXT), ("0", CB), (")", C_TEXT)], SZ),
+        arrow(f"M{col(X, SZ, 4, 3)} 154L110 188"), arrow(f"M{col(X, SZ, 9, 3)} 154L320 188"), arrow(f"M{col(X, SZ, 14)} 154L530 188"),
+        box(30, 192, 160, 132, RED, rx=10), text(110, 224, "red", size=24, bold=True, fill=RED[1]),
+        text(110, 262, "255", size=28, mono=True), text(110, 296, "full amount", size=21),
+        box(240, 192, 160, 132, GREEN, rx=10), text(320, 224, "green", size=24, bold=True, fill=GREEN[1]),
+        text(320, 262, "165", size=28, mono=True), text(320, 296, "some", size=21),
+        box(450, 192, 160, 132, BLUE, rx=10), text(530, 224, "blue", size=24, bold=True, fill=BLUE[1]),
+        text(530, 262, "0", size=28, mono=True), text(530, 296, "none", size=21),
+        swatch(120, 348, 110, 64, "#ffa500"), text(250, 392, "= orange", size=28, anchor="start", bold=True),
+        box(40, 428, 560, 38, GREY, rx=10), text(320, 455, "Each number is from 0 to 255.", size=21),
+    ]))
+
+    # 5. One colour, three ways
+    rows = [("Name", "orange", 190), ("Hex", "#ffa500", 270), ("RGB", "rgb(255, 165, 0)", 350)]
+    parts = [text(320, 40, "One colour, three ways", size=26, bold=True), swatch(220, 60, 200, 100, "#ffa500", rx=12)]
+    for label, value, y in rows:
+        parts += [box(30, y, 110, 62, BLUE, rx=10), text(85, y + 41, label, size=26, bold=True, fill=BLUE[1]),
+                  f'<rect x="150" y="{y}" width="460" height="62" rx="10" fill="{CODE_BG}"/>',
+                  text(176, y + 42, value, size=30, anchor="start", mono=True, fill=C_TEXT)]
+    parts += [text(320, 454, "All three give the same orange.", size=24, bold=True, fill=PURPLE[1])]
+    write("html-same-colour.svg", svg("The colour orange written three ways: the name orange, the hex code #ffa500 and rgb(255, 165, 0)", parts))
+
+    # 6. Mixing light: red, green and blue
+    write("html-colour-mixing.svg", svg("Screens mix red, green and blue light: red and green make yellow, green and blue make cyan, red and blue make magenta, all three make white", [
+        '<defs><clipPath id="cr"><circle cx="250" cy="160" r="88"/></clipPath><clipPath id="cg"><circle cx="390" cy="160" r="88"/></clipPath>'
+        '<clipPath id="cb"><circle cx="320" cy="280" r="88"/></clipPath></defs>',
+        text(320, 40, "Screens mix light", size=26, bold=True),
+        '<rect x="20" y="56" width="600" height="324" rx="12" fill="#000000"/>',
+        '<circle cx="250" cy="160" r="88" fill="#ff0000"/>', '<circle cx="390" cy="160" r="88" fill="#00ff00"/>', '<circle cx="320" cy="280" r="88" fill="#0000ff"/>',
+        '<g clip-path="url(#cr)"><circle cx="390" cy="160" r="88" fill="#ffff00"/><circle cx="320" cy="280" r="88" fill="#ff00ff"/></g>',
+        '<g clip-path="url(#cg)"><circle cx="320" cy="280" r="88" fill="#00ffff"/></g>',
+        '<g clip-path="url(#cr)"><g clip-path="url(#cg)"><circle cx="320" cy="280" r="88" fill="#ffffff"/></g></g>',
+        text(205, 130, "red", size=24, bold=True, fill="#ffffff"), text(428, 130, "green", size=24, bold=True, fill="#000000"),
+        text(320, 340, "blue", size=24, bold=True, fill="#ffffff"),
+        swatch(40, 398, 26, 26, "#ffff00", rx=4), text(76, 419, "red + green = yellow", size=21, anchor="start"),
+        swatch(330, 398, 26, 26, "#00ffff", rx=4), text(366, 419, "green + blue = cyan", size=21, anchor="start"),
+        swatch(40, 434, 26, 26, "#ff00ff", rx=4), text(76, 455, "red + blue = magenta", size=21, anchor="start"),
+        swatch(330, 434, 26, 26, "#ffffff", rx=4), text(366, 455, "all three = white", size=21, anchor="start"),
+    ]))
+
+    # 7. Greys and lighter colours
+    parts = [text(320, 36, "The same number three times makes a grey", size=22, bold=True)]
+    for k, (v, name) in enumerate([(0, "black"), (85, "dark grey"), (170, "light grey"), (255, "white")]):
+        x = 20 + k * 150
+        parts += [swatch(x, 52, 130, 90, f"rgb({v},{v},{v})"), text(x + 65, 172, f"{v},{v},{v}", size=20, mono=True),
+                  text(x + 65, 198, name, size=20, fill=LINE)]
+    parts += [text(320, 252, "Raise green and blue to make red lighter", size=22, bold=True)]
+    for k, v in enumerate([0, 85, 170, 255]):
+        x = 20 + k * 150
+        parts += [swatch(x, 268, 130, 90, f"rgb(255,{v},{v})"), text(x + 65, 388, f"255,{v},{v}", size=20, mono=True)]
+    parts += [box(40, 410, 560, 54, GREY, rx=10), text(320, 444, "A bigger number means more of that colour.", size=22)]
+    write("html-rgb-greys.svg", svg("Grey: the same number for red, green and blue, from 0, 0, 0 (black) to 255, 255, 255 (white). Lighter red: raise green and blue", parts))
+
+    # 8. Contrast
+    def card(x, y, bg, fg, label, ratio, ok):
+        return [f'<rect x="{x}" y="{y}" width="290" height="90" rx="10" fill="{bg}" stroke="#475569" stroke-width="3"/>',
+                text(x + 145, y + 58, label, size=34, bold=True, fill=fg),
+                text(x + 145, y + 122, ratio, size=21, bold=True, fill=GREEN[1] if ok else RED[1])]
+    write("html-contrast.svg", svg("Contrast: navy on white is 16 to 1 and white on teal 4.8 to 1, which are easy to read; yellow on white is 1.1 to 1 and grey on white 3.9 to 1, which are not", [
+        text(320, 36, "Contrast: how well text stands out", size=24, bold=True),
+        text(30, 70, "Easy to read", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        *card(20, 84, "#ffffff", "#000080", "Sports Day", "16 to 1", True), *card(330, 84, "#008080", "#ffffff", "Sports Day", "4.8 to 1", True),
+        text(30, 250, "Hard to read", size=22, anchor="start", bold=True, fill=RED[1]),
+        *card(20, 264, "#ffffff", "#ffff00", "Sports Day", "1.1 to 1", False), *card(330, 264, "#ffffff", "#808080", "Sports Day", "3.9 to 1", False),
+        box(40, 400, 560, 70, AMBER, rx=10), text(320, 432, "Normal text needs at least 4.5 to 1", size=22, bold=True), text(320, 458, "to pass the AA check.", size=21),
+    ]))
+
+    # 9. Red on green
+    def pane(x, bg, fg, label):
+        return [f'<rect x="{x}" y="96" width="270" height="130" rx="10" fill="{bg}" stroke="#475569" stroke-width="3"/>',
+                text(x + 135, 174, "SALE", size=46, bold=True, fill=fg), text(x + 135, 252, label, size=21, bold=True)]
+    write("html-colour-clash.svg", svg("Red text on a green background has very low contrast, and looks almost the same grey in black and white; dark text on a pale background is clear", [
+        text(320, 40, "Red on green is hard to read", size=26, bold=True),
+        *pane(20, "#008000", "#ff0000", "In colour"), arrow("M298 160H342"), *pane(350, "#6e6e6e", "#808080", "Without colour"),
+        text(320, 296, "Red and green are about the same light or dark,", size=21), text(320, 324, "and some people cannot tell them apart.", size=21),
+        box(40, 350, 560, 112, GREEN, rx=10), text(320, 384, "Fix: make one colour dark and one light.", size=22, bold=True, fill=GREEN[1]),
+        f'<rect x="150" y="402" width="340" height="44" rx="8" fill="#ffffe0" stroke="#475569" stroke-width="2"/>', text(320, 434, "Dark green on pale yellow", size=24, bold=True, fill="#006400"),
+    ]))
+
+    # 10. A short hex code
+    SZ = 44; cw = CW * SZ; X1, X2 = 320 - 2 * cw, 320 - 3.5 * cw
+    arrows = [arrow(f"M{round(X1 + (i + 0.5) * cw)} 168L{round(X2 + 2 * i * cw)} 204") for i in (1, 2, 3)]
+    write("html-hex-short.svg", svg("The short hex code #f60 is the same as #ff6600: the browser doubles each digit", [
+        text(320, 38, "A short hex code", size=26, bold=True),
+        text(320, 80, "Short code", size=21, fill=LINE),
+        '<rect x="20" y="90" width="600" height="76" rx="10" fill="#0b1220"/>',
+        mono(round(X1), 146, [("#", C_TEXT), ("f", CR), ("6", CG), ("0", CB)], SZ),
+        *arrows,
+        '<rect x="20" y="208" width="600" height="76" rx="10" fill="#0b1220"/>',
+        mono(round(X2), 264, [("#", C_TEXT), ("ff", CR), ("66", CG), ("00", CB)], SZ),
+        text(320, 316, "Long code", size=21, fill=LINE),
+        swatch(150, 336, 100, 56, "#ff6600"), text(274, 374, "= the same orange", size=26, anchor="start", bold=True),
+        box(40, 408, 560, 60, GREY, rx=10), text(320, 434, "The browser doubles each digit.", size=22), text(320, 458, "f is ff, 6 is 66 and 0 is 00.", size=21),
+    ]))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -715,3 +889,4 @@ if __name__ == "__main__":
     notes_2()
     section_3()
     notes_3()
+    section_4()

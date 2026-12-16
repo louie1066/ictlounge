@@ -193,6 +193,31 @@
     return rest.replace(/'[^']*'/g, "").indexOf("'") !== -1 ? "'" : "";
   }
 
+  // A hex code or rgb() code that a browser cannot read, explained for a colour property. Returns "" when the value looks fine.
+  function colourProblem(name, val) {
+    var v = val.trim(), m;
+    if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) {
+      return "A hex colour code starts with <code>#</code>. Write <code>" + name + ": #" + escapeHtml(v) + "</code>.";
+    }
+    if (v.charAt(0) === "#") {
+      var hex = v.slice(1);
+      if (!/^[0-9a-f]*$/i.test(hex)) {
+        return "A hex code can only use the digits 0 to 9 and the letters A to F, but <code>" + escapeHtml(v) + "</code> has other characters.";
+      }
+      if ([3, 4, 6, 8].indexOf(hex.length) === -1) {
+        return "A hex code has six digits after the <code>#</code>, such as <code>#ff0000</code>. <code>" + escapeHtml(v) + "</code> has " + hex.length + ".";
+      }
+    }
+    if (/^rgba?\(/i.test(v)) {
+      if (v.indexOf(")") === -1) { return "Close the <code>rgb(</code> with a bracket: <code>rgb(255, 0, 0)</code>."; }
+      m = /\(([^)]*)\)/.exec(v);
+      if (m && m[1].split(/[\s,\/]+/).filter(Boolean).length < 3) {
+        return "<code>rgb()</code> needs three numbers, for red, green and blue, like <code>rgb(255, 165, 0)</code>.";
+      }
+    }
+    return "";
+  }
+
   // Mistakes inside a style="..." attribute. Browsers skip a style they cannot read, without any message, so these are worth explaining.
   function styleProblems(tagText) {
     var m = /\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tagText);
@@ -209,10 +234,13 @@
         return;
       }
       var name = part.slice(0, colon).trim().toLowerCase(), val = part.slice(colon + 1).trim();
+      var colourMistake = name === "color" || name === "background-color" ? colourProblem(name, val) : "";
       if (val.indexOf(":") !== -1) {
         out.push("Two styles need a semicolon <code>;</code> between them, like <code>color: blue; font-size: 30px</code>.");
       } else if (name === "colour" || name === "background-colour") {
         out.push("Write <code>" + name.replace("colour", "color") + "</code>, the American spelling. <code>" + name + "</code> does not work in code.");
+      } else if (colourMistake) {
+        out.push(colourMistake);
       } else if (!val) {
         out.push("<code>" + escapeHtml(name) + ":</code> has no value after the colon." +
           (name === "font-family" ? " For a font name with spaces, use single quotes inside the double quotes, like <code>'Times New Roman'</code>." : ""));
@@ -368,11 +396,34 @@
            rgb(255, 0, 0) all match.
        changed: true passes when the value is not what the same tag has with no style (any colour the learner chose).
        contains: words the value must include, such as "arial" (capitals do not matter).
-       min / max: numbers in px, for font-size. } */
+       min / max: numbers in px, for font-size.
+       contrast: a number such as 4.5. Passes when the text colour and the background behind it (the nearest background
+           colour on the element or the elements around it, or white) have at least that contrast ratio. Use prop "color". } */
   function styleOk(doc, c) {
     var win = doc.defaultView, list = [];
     try { list = Array.prototype.slice.call(doc.querySelectorAll(c.selector)); } catch (e) { return false; }
     function value(node) { return win.getComputedStyle(node).getPropertyValue(c.prop).trim(); }
+    function rgbOf(text) {
+      var m = /rgba?\(([^)]+)\)/.exec(text || "");
+      if (!m) { return null; }
+      var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+      return p.length < 3 || p.slice(0, 3).some(isNaN) ? null : { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    function light(k) {   // how bright a colour is, from 0 (black) to 1 (white)
+      function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      return 0.2126 * f(k.r) + 0.7152 * f(k.g) + 0.0722 * f(k.b);
+    }
+    function contrastOf(node) {
+      var fg = rgbOf(win.getComputedStyle(node).getPropertyValue("color")), bg = { r: 255, g: 255, b: 255, a: 1 }, n = node;
+      while (n && n.nodeType === 1) {
+        var k = rgbOf(win.getComputedStyle(n).getPropertyValue("background-color"));
+        if (k && k.a > 0.99) { bg = k; break; }
+        n = n.parentNode;
+      }
+      if (!fg) { return 0; }
+      var a = light(fg), b = light(bg);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    }
     function probe(parent, tag, styleText) {   // a plain element in the same place, to see what a value turns into
       var p = doc.createElement(tag);
       if (styleText) { p.style.setProperty(c.prop, styleText); }
@@ -383,6 +434,7 @@
     }
     var want = c.is != null ? probe(doc.body, "span", c.is) : null;
     var passing = list.filter(function (node) {
+      if (c.contrast != null) { return contrastOf(node) >= c.contrast; }
       var v = value(node);
       if (want !== null) { return v === want; }
       if (c.changed) { return v !== probe(node.parentNode || doc.body, node.tagName.toLowerCase(), ""); }
