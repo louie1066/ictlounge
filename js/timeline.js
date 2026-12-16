@@ -4,9 +4,9 @@
    2. Era buttons that jump to the first development of that era
    3. Drag to scroll with a mouse (touch screens already swipe), without opening a link at the end of a drag
    4. Left and right arrow keys while the timeline has focus
-   6. Bold decade labels (1600s, 1900s, 1950s...) sit on the line.
    5. From 1024px wide the cards snake instead of scrolling: row 1 runs left to right, row 2 right to left, and so on, with a
       connector at each turn. The page order (and Tab order) stays oldest first; only each card's grid row and column are set.
+   6. Bold decade labels (1600s, 1900s, 1950s...) sit on the line.
    Without JavaScript the timeline still scrolls (or wraps) and every link works. */
 (function () {
   "use strict";

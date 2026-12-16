@@ -3136,7 +3136,7 @@ def blog_entry(post, href):
             f'<p>{esc(post["summary"])}</p></article>')
 
 
-def blog_categories_card(current=None, prefix=""):
+def blog_categories_card(current=None, prefix="", box_only=False):
     """The sticky right-hand card on the Blog pages that list articles: every category, with its article count."""
     rows = []
     for key, category in BLOG_CATEGORIES.items():
@@ -3147,6 +3147,9 @@ def blog_categories_card(current=None, prefix=""):
         else:
             rows.append(f'<li><a href="{prefix}{key}/index.html">{label}</a></li>')
     back = "" if prefix == "" else f'<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n'
+    if box_only:   # the timeline pages put this card above their own sticky card: it scrolls away, so it is not sticky
+        return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
+                f'<ul class="unit-list">{"".join(rows)}</ul>\n{back}</div>\n')
     return ('<aside class="lesson-side" aria-label="Blog menu">\n'
             '<div class="unit-box news-box news-box--sticky">\n'
             '<h2 class="unit-box-title" id="unit-box-title">Blog categories</h2>\n'
@@ -3477,8 +3480,9 @@ def timeline_side(current=None):
         f'<li><a href="{e["id"]}.html"><span class="tl-side-date">{esc(e["date_label"])}</span> {esc(e["title"])}</a></li>'
         for e in TIMELINE["entries"])
     back = '<p class="unit-back"><a href="index.html">See the whole timeline</a></p>\n' if current else ""
-    return ('<aside class="lesson-side" aria-label="Timeline menu">\n'
-            '<div class="unit-box news-box news-box--sticky">\n'
+    return ('<aside class="lesson-side" aria-label="Blog and timeline menu">\n'
+            f'{blog_categories_card(prefix="../", box_only=True)}'
+            '<div class="unit-box news-box news-box--sticky tl-side-box">\n'
             f'<h2 class="unit-box-title" id="unit-box-title">{TIMELINE_TITLE}</h2>\n'
             f'<ol class="unit-list tl-side">{rows}</ol>\n{back}</div>\n</aside>\n')
 
@@ -3521,6 +3525,10 @@ def timeline_entry_content(entry):
         links.append(f'<a class="guide-nav-link guide-nav-next" href="{e["id"]}.html" rel="next">'
                      f'<span class="guide-nav-text"><span class="guide-nav-label">Later: {esc(e["date_label"])}</span>'
                      f'<span class="guide-nav-title">{esc(e["title"])}</span></span>{ARROW_RIGHT}</a>')
+    if pos == 0:   # the first development has no "Earlier" box, so that place holds a button back to the main timeline
+        links.insert(0, f'<a class="guide-nav-link guide-nav-prev tl-back-btn" href="index.html">{ARROW_LEFT}'
+                        f'<span class="guide-nav-text"><span class="guide-nav-label">Back to</span>'
+                        f'<span class="guide-nav-title">The main timeline</span></span></a>')
     pager = f'<nav class="guide-nav" aria-label="Earlier and later developments">{"".join(links)}</nav>' if links else ""
     more = ""
     if entry["read_more"]:   # a full blog article on the same subject, such as blog/computing-history/colossus.html
@@ -3533,7 +3541,7 @@ def timeline_entry_content(entry):
         f'<p class="tl-entry-meta"><span class="tl-entry-date">{esc(entry["date_label"])}</span>'
         f'<span class="tl-entry-era">{esc(era["label"])}</span><span class="tl-entry-pos">{pos + 1} of {len(entries)}</span></p>\n'
         f'<h1>{esc(entry["title"])}</h1>\n</header>\n'
-        f'<div class="tl-entry-grid">\n<div class="tl-entry-text">\n{text.strip()}\n{more}</div>\n{figure}\n</div>\n'
+        f'<div class="tl-entry-grid">\n<div class="tl-entry-text">\n{text.strip()}\n{more}<p class="tl-back"><a href="index.html">Back to the {TIMELINE_TITLE}</a></p>\n</div>\n{figure}\n</div>\n'
         f'<div class="tl-entry-sources">\n{sources}\n</div>\n'
         f'<footer class="lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n'
         '</section>\n</article>\n'
@@ -4655,14 +4663,14 @@ def main():
         write(OUT_DIR / timeline_url(), render_page(
             template, root="../../", title=f"{TIMELINE_TITLE}: From the Ishango Bone to Today | Compute Lounge",
             description=TIMELINE_SUMMARY, nav_active="blog", content=timeline_index_content(intro), path=f"blog/{TIMELINE_SLUG}/",
-            extra_head=timeline_index_json_ld() + '<script src="../../js/timeline.js" defer></script>\n  ', share=True))
+            extra_head=timeline_index_json_ld() + '<script src="../../js/timeline.js" defer></script>\n  <script src="../../js/timeline-side.js" defer></script>\n  ', share=True))
         paths.append(f"blog/{TIMELINE_SLUG}/")
         page_count += 1
         for e in TIMELINE["entries"]:
             page = timeline_url(e)
             write(OUT_DIR / page, render_page(
                 template, root="../../", title=f'{e["title"]} ({e["date_label"]}) | {TIMELINE_TITLE}', description=e["summary"],
-                nav_active="blog", content=timeline_entry_content(e), path=page, extra_head=timeline_json_ld(e), share=True,
+                nav_active="blog", content=timeline_entry_content(e), path=page, extra_head=timeline_json_ld(e) + '<script src="../../js/timeline-side.js" defer></script>\n  ', share=True,
                 image=f"{SITE_URL}/{e['image']}", og_type="article", image_size=("1200", "900")))
             paths.append(page)
             LASTMOD[page] = e["updated"].isoformat()
