@@ -446,7 +446,7 @@
     var bar = el("div", "pc-toolbar");
     var runBtn = el("button", "quiz-button py-run", "▶ Run");
     runBtn.type = "button";
-    runBtn.title = "Show your page again in the preview";
+    runBtn.title = "Show your page in the preview";
     bar.appendChild(runBtn);
     var submitBtn, saveBtn, fileInput;
     if (isTask) {
@@ -474,11 +474,9 @@
     fullBtn.setAttribute("aria-pressed", "false");
     fullBtn.title = "Make the code box and the preview bigger";
     bar.appendChild(fullBtn);
-    root.appendChild(bar);
     var status = el("p", "pc-status");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    root.appendChild(status);
 
     // A heading above the code box, the same height as the Preview heading, so the two boxes start on the same line
     var codeHead = el("div", "hc-colhead hc-codehead");
@@ -501,6 +499,8 @@
     panel.appendChild(gutter);
     panel.appendChild(wrap);
     root.appendChild(panel);
+    root.appendChild(bar);      // the buttons sit under the code box, where the eyes are after typing
+    root.appendChild(status);
     if (!kit.COARSE) { root.appendChild(el("p", "ce-keynote pc-keynote", "Tab adds two spaces. To move to the next button instead, press Esc, then Tab.")); }
     var resetRow = null, resetBtn = null, undoBtn = null, beforeReset = null;
     if (isTask) {
@@ -594,8 +594,12 @@
     var tabText = el("span", "hc-tab-text");
     tab.appendChild(tabText);
     previewHead.appendChild(tab);
-    previewBox.appendChild(frame);
-    previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. It changes as you type."));
+    var frameWrap = el("div", "hc-framewrap");
+    frameWrap.appendChild(frame);
+    var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
+    frameWrap.appendChild(cover);
+    previewBox.appendChild(frameWrap);
+    previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. Press ▶ Run to see your latest code."));
     outWrap.appendChild(previewBox);
     root.appendChild(outWrap);
 
@@ -666,10 +670,14 @@
     area.addEventListener("blur", function () { escapeArmed = false; });
     area.addEventListener("scroll", sync);
 
-    // The preview
-    var liveTimer = null;
+    // The preview. The page is only drawn when Run (or Submit) is pressed, never while typing.
+    var hasRun = false, runTimer = null;
     function render() {
-      clearTimeout(liveTimer);
+      clearTimeout(runTimer);
+      hasRun = true;
+      cover.hidden = true;
+      status.classList.remove("is-loading");
+      runNext(false);
       frame.srcdoc = area.value;
       var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(area.value));
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
@@ -679,17 +687,23 @@
     area.addEventListener("input", function () {
       if (errorLines.length) { errorLines = []; }
       paint();
-      clearTimeout(liveTimer);
-      liveTimer = setTimeout(render, LIVE_MS);
+      runNext(true);
       if (isTask) { kit.progress.code[opts.taskId] = area.value; kit.saveProgress(true); }
     });
 
+    // Orange marks Run as the next button to press while the code has changed since the last run (js/py-course.js update()).
+    function runNext(on) {
+      if (on === runBtn.hasAttribute("data-runfirst")) { return; }
+      if (on) { runBtn.setAttribute("data-runfirst", ""); } else { runBtn.removeAttribute("data-runfirst"); }
+      if (kit.refreshNext) { kit.refreshNext(); }
+    }
     function setCode(code) {
       area.value = code;
       errorLines = [];
       area.scrollTop = 0;
       paint();
-      render();
+      if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.hidden = false; }
+      runNext(true);
       if (isTask) { kit.progress.code[opts.taskId] = code; kit.saveProgress(); }
     }
 
@@ -731,14 +745,25 @@
       return problems.length;
     }
 
+    var RUN_WAIT = 700;   // ms of "Loading..." before the page shows and the screen glides to it
     function run() {
       var typing = kit.keyboardOpen();
       typing = kit.closeKeyboard() || typing;
-      render();
-      var count = showHelp();
-      say(count ? "Your page is showing, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix in your code. Read the yellow box."
-        : "Your page is showing in the preview.", !!count);
-      kit.reveal(count ? help : previewBox, typing);
+      clearTimeout(runTimer);
+      cover.textContent = "";
+      cover.appendChild(el("span", "hc-dots", "Loading"));
+      cover.classList.add("is-loading");
+      cover.hidden = false;
+      say("Loading");
+      status.classList.add("is-loading");
+      runTimer = setTimeout(function () {
+        cover.classList.remove("is-loading");
+        render();
+        var count = showHelp();
+        say(count ? "Your page is showing, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix in your code. Read the yellow box."
+          : "Your page is showing in the preview.", !!count);
+        kit.reveal(count ? help : previewBox, typing);
+      }, RUN_WAIT);
     }
     runBtn.addEventListener("click", run);
 
