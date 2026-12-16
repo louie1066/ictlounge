@@ -3443,7 +3443,7 @@ def timeline_graphic(prefix=""):
     for k, e in enumerate(TIMELINE["entries"]):
         era = eras[e["era"]]
         items.append(
-            f'<li class="tl-item" style="--tl-h:{era["hue"]}" data-era="{e["era"]}">'
+            f'<li class="tl-item" style="--tl-h:{era["hue"]}" data-era="{e["era"]}" data-year="{e["sort_year"]}">'
             f'<a class="tl-card" href="{prefix}{e["id"]}.html">'
             f'<img src="{prefix}../../{e["image"]}" alt="" width="1200" height="900"{' loading="lazy"' if k >= 8 else ''} decoding="async">'
             f'<span class="tl-date">{esc(e["date_label"])}</span><span class="tl-name">{esc(e["title"])}</span></a>'
