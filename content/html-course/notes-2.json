@@ -1,0 +1,617 @@
+{
+ "title": "Section 2 Notes: Headings and Text",
+ "summary": "Detailed notes for Section 2 of the HTML Course: headings h1 to h6 and how to put them in order, paragraphs and wrapping, how the browser treats spaces and new lines, and line breaks, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "headings",
+   "lesson": "headings",
+   "title": "Headings",
+   "intro": "<p>Most web pages are split into parts, and each part has a title at the top. In HTML these titles are called <strong>headings</strong>. There are six heading tags, one for each size.</p>",
+   "terms": [
+    {
+     "term": "A heading",
+     "say": "is a title for one part of a page. It tells the reader what that part is about."
+    },
+    {
+     "term": "The heading tags",
+     "say": "go from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> is the biggest and most important. <code>&lt;h6&gt;</code> is the smallest."
+    }
+   ],
+   "steps": [
+    "Decide what the heading should say, such as <strong>My Hobbies</strong>.",
+    "Choose the tag. Use <code>&lt;h1&gt;</code> for the name of the whole page, and smaller headings for the parts inside it.",
+    "Type the opening tag, the words, then the closing tag: <code>&lt;h1&gt;My Hobbies&lt;/h1&gt;</code>.",
+    "Check that the number in the closing tag matches the opening tag. <code>&lt;h2&gt;</code> must close with <code>&lt;/h2&gt;</code>.",
+    "Look at the preview. Every heading is bold and starts on a new line by itself."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-heading-sizes.svg",
+     "alt": "The six heading tags in order. <h1> makes the biggest heading and <h6> the smallest. There is no <h7>: headings stop at <h6>.",
+     "caption": "The bigger the number, the smaller the heading."
+    }
+   ],
+   "example": {
+    "title": "a page about football",
+    "intro": "<p>This page uses three sizes of heading. Click <strong>Try it</strong> and change the words.</p>",
+    "code": [
+     "<h1>Football</h1>",
+     "<h2>The rules</h2>",
+     "<p>Two teams try to kick the ball into a goal.</p>",
+     "<h2>Famous teams</h2>",
+     "<h3>In England</h3>",
+     "<p>There are many big clubs.</p>"
+    ],
+    "explain": [
+     "<code>&lt;h1&gt;</code> is the name of the whole page, so it is the biggest.",
+     "Each main part has an <code>&lt;h2&gt;</code>: <strong>The rules</strong> and <strong>Famous teams</strong>.",
+     "<strong>In England</strong> is a smaller part inside <strong>Famous teams</strong>, so it is an <code>&lt;h3&gt;</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<h7>Snacks</h7>",
+     "why": "There is no <code>&lt;h7&gt;</code>. Headings stop at <code>&lt;h6&gt;</code>, so the browser shows this as plain text.",
+     "right": "<h3>Snacks</h3>"
+    },
+    {
+     "wrong": "<h2>Snacks</h3>",
+     "why": "The opening and closing tags have different numbers. They must match.",
+     "right": "<h2>Snacks</h2>"
+    },
+    {
+     "wrong": "<h 1>Snacks</h 1>",
+     "why": "There is a space inside the tag name. Write h and the number with no space between them.",
+     "right": "<h1>Snacks</h1>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three headings",
+     "task": "<p>Make a page about your town with an <code>&lt;h1&gt;</code> for its name and two <code>&lt;h2&gt;</code> headings: <strong>Places to visit</strong> and <strong>Food</strong>.</p>",
+     "starter": [
+      "<h1></h1>",
+      "",
+      ""
+     ],
+     "solution": [
+      "<h1>Riverside</h1>",
+      "<h2>Places to visit</h2>",
+      "<h2>Food</h2>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your town name will be different. That is fine.</li><li>The two parts have the same level, so both use <code>&lt;h2&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the headings",
+     "task": "<p>This page has three mistakes in its headings. Find them and fix them.</p>",
+     "starter": [
+      "<h1>Music</h2>",
+      "<h2>Instruments</h2>",
+      "<h7>Guitar</h7>",
+      "<h 2>Singers</h 2>"
+     ],
+     "solution": [
+      "<h1>Music</h1>",
+      "<h2>Instruments</h2>",
+      "<h3>Guitar</h3>",
+      "<h2>Singers</h2>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>&lt;h1&gt;</code> must close with <code>&lt;/h1&gt;</code>.</li><li>There is no <code>&lt;h7&gt;</code>. Guitar is a part inside Instruments, so it is an <code>&lt;h3&gt;</code>.</li><li>Tag names have no spaces inside them.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "All six sizes",
+     "task": "<p>Make a page that shows all six heading sizes, from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. Each heading should say which tag it uses, such as <strong>This is h1</strong>.</p>",
+     "starter": [
+      ""
+     ],
+     "solution": [
+      "<h1>This is h1</h1>",
+      "<h2>This is h2</h2>",
+      "<h3>This is h3</h3>",
+      "<h4>This is h4</h4>",
+      "<h5>This is h5</h5>",
+      "<h6>This is h6</h6>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each line goes up by one number.</li><li><code>&lt;h6&gt;</code> looks even smaller than normal text. That is why it is rarely used.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "lesson": "headings",
+   "title": "Headings in order",
+   "intro": "<p>Choose a heading by how <strong>important</strong> it is, not by how big it looks. When the headings go in order, they make a plan of your page, like the contents page of a book.</p>",
+   "terms": [
+    {
+     "term": "A screen reader",
+     "say": "is a program that reads a web page out loud. It helps people who cannot see the screen well. It can jump from one heading to the next."
+    },
+    {
+     "term": "A search engine",
+     "say": "is a website that finds pages for you, such as Google. It reads your headings to find out what your page is about."
+    }
+   ],
+   "steps": [
+    "Give the whole page <strong>one</strong> <code>&lt;h1&gt;</code>. It is the name of the page.",
+    "Give each main part of the page an <code>&lt;h2&gt;</code>.",
+    "If an <code>&lt;h2&gt;</code> part has smaller parts inside it, give each one an <code>&lt;h3&gt;</code>.",
+    "Do not skip a level. After an <code>&lt;h1&gt;</code> comes an <code>&lt;h2&gt;</code>, not an <code>&lt;h4&gt;</code>.",
+    "Read only your headings, from top to bottom. They should make sense as a list of what is on the page."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-heading-outline.svg",
+     "alt": "A plan of a page about pets. The h1 is Looking After Pets. Under it are two h2 parts, Dogs and Cats. Inside Dogs is the h3 Walking a dog, and inside Cats is the h3 Feeding a cat. It is like the contents page of a book.",
+     "caption": "Read just the headings and you get the plan of the page."
+    },
+    {
+     "src": "html-course/html-heading-helpers.svg",
+     "alt": "Three groups use headings. Readers skim the headings to find the part they want. Screen readers read pages out loud and jump from heading to heading. Search engines read headings to find out what the page is about.",
+     "caption": "Clear headings, in order, help readers, screen readers and search engines."
+    }
+   ],
+   "example": {
+    "title": "a school trip page",
+    "intro": "<p>Read only the headings in this code. They tell you everything that is on the page.</p>",
+    "code": [
+     "<h1>Trip to the Zoo</h1>",
+     "<h2>Getting there</h2>",
+     "<p>We go by coach at 9 am.</p>",
+     "<h2>What to bring</h2>",
+     "<h3>Food</h3>",
+     "<p>A packed lunch and a drink.</p>",
+     "<h3>Clothes</h3>",
+     "<p>A coat in case it rains.</p>"
+    ],
+    "explain": [
+     "There is only one <code>&lt;h1&gt;</code>: the name of the page.",
+     "<strong>Getting there</strong> and <strong>What to bring</strong> are the main parts, so they are <code>&lt;h2&gt;</code> headings.",
+     "<strong>Food</strong> and <strong>Clothes</strong> are inside <strong>What to bring</strong>, so they are <code>&lt;h3&gt;</code> headings."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<h1>Zoo Trip</h1>\n...\n<h1>Lunch</h1>",
+     "why": "A page has <strong>one</strong> <code>&lt;h1&gt;</code>. Lunch is a part of the page, so it needs an <code>&lt;h2&gt;</code>.",
+     "right": "<h1>Zoo Trip</h1>\n...\n<h2>Lunch</h2>"
+    },
+    {
+     "wrong": "<h1>Zoo Trip</h1>\n<h4>Lunch</h4>",
+     "why": "This skips from <code>&lt;h1&gt;</code> to <code>&lt;h4&gt;</code>. Do not skip levels, even if you like the smaller size.",
+     "right": "<h1>Zoo Trip</h1>\n<h2>Lunch</h2>"
+    },
+    {
+     "wrong": "<h3>Bring a coat.</h3>",
+     "why": "This is a sentence, not a title. Do not use a heading just to make text bold. Use a paragraph.",
+     "right": "<p>Bring a coat.</p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One main heading",
+     "task": "<p>This page has two <code>&lt;h1&gt;</code> headings. Keep the first one and change the second one to an <code>&lt;h2&gt;</code>.</p>",
+     "starter": [
+      "<h1>My Bike</h1>",
+      "<p>My bike is red.</p>",
+      "<h1>Riding to school</h1>",
+      "<p>It takes ten minutes.</p>"
+     ],
+     "solution": [
+      "<h1>My Bike</h1>",
+      "<p>My bike is red.</p>",
+      "<h2>Riding to school</h2>",
+      "<p>It takes ten minutes.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page name stays as the only <code>&lt;h1&gt;</code>.</li><li>Riding to school is a part of the page, so it is an <code>&lt;h2&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Do not skip",
+     "task": "<p>The headings on this page skip levels. Change them so they go <code>&lt;h1&gt;</code>, then <code>&lt;h2&gt;</code>, then <code>&lt;h3&gt;</code>.</p>",
+     "starter": [
+      "<h1>Space</h1>",
+      "<h3>Planets</h3>",
+      "<h5>Mars</h5>",
+      "<p>Mars is red and dusty.</p>"
+     ],
+     "solution": [
+      "<h1>Space</h1>",
+      "<h2>Planets</h2>",
+      "<h3>Mars</h3>",
+      "<p>Mars is red and dusty.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Planets is a main part, so it is an <code>&lt;h2&gt;</code>.</li><li>Mars is inside Planets, so it is an <code>&lt;h3&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Plan a games page",
+     "task": "<p>Make a page called <strong>My Favourite Games</strong>. Add two main parts, <strong>Board games</strong> and <strong>Video games</strong>. Inside each part, add an <code>&lt;h3&gt;</code> with the name of one game and a short paragraph about it.</p>",
+     "starter": [
+      "<h1>My Favourite Games</h1>",
+      ""
+     ],
+     "solution": [
+      "<h1>My Favourite Games</h1>",
+      "<h2>Board games</h2>",
+      "<h3>Chess</h3>",
+      "<p>You need to think ahead.</p>",
+      "<h2>Video games</h2>",
+      "<h3>Racing games</h3>",
+      "<p>I like the fast cars.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Read only the headings. They should make a clear plan of the page.</li><li>Your game names will be different. That is fine.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "paragraphs",
+   "lesson": "paragraphs",
+   "title": "Paragraphs",
+   "intro": "<p>Most of the text on a web page is in paragraphs. You put each paragraph between <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>, and the browser shows it as its own block of text.</p>",
+   "terms": [
+    {
+     "term": "A paragraph",
+     "say": "is a block of text about one idea. It goes between <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>, and the browser leaves a gap above and below it."
+    },
+    {
+     "term": "Wrapping",
+     "say": "is when the browser moves text onto the next line by itself, because the line has reached the edge of the screen."
+    }
+   ],
+   "steps": [
+    "Type <code>&lt;p&gt;</code> to start the paragraph.",
+    "Type your sentences. You can write as much as you like. Do not press Enter to start new lines.",
+    "Type <code>&lt;/p&gt;</code> to end the paragraph.",
+    "When you move on to a new idea, start a new paragraph on the next line of your code.",
+    "Look at the preview. The browser puts a gap between paragraphs and wraps long lines to fit the screen."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-paragraphs.svg",
+     "alt": "Code with a heading and three p elements, and the page it makes. Each paragraph is its own block of text, with a gap between one paragraph and the next. The browser adds the gaps.",
+     "caption": "One idea, one paragraph. The browser adds the gaps."
+    },
+    {
+     "src": "html-course/html-wrapping.svg",
+     "alt": "One paragraph of code about red pandas. On a narrow phone screen the text wraps onto five lines. On a wide laptop screen the same text fits on two lines. The browser does this by itself.",
+     "caption": "You do not choose where lines end. The browser wraps them to fit each screen."
+    }
+   ],
+   "example": {
+    "title": "a short story",
+    "intro": "<p>This story has three paragraphs, one for each part of the story. Make the preview narrower or wider and watch the lines wrap.</p>",
+    "code": [
+     "<h1>The Lost Cat</h1>",
+     "<p>One morning, our cat Tiger was not in his bed.</p>",
+     "<p>We looked in the garden, in the shed and under every car on the street.</p>",
+     "<p>At last we found him asleep on top of the fridge.</p>"
+    ],
+    "explain": [
+     "Each paragraph tells one part of the story: the problem, the search and the ending.",
+     "The middle paragraph is long, so on a narrow screen it wraps onto more lines.",
+     "You do not need to add the gaps yourself. The browser does it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p>Hello.<p/>",
+     "why": "The slash is in the wrong place. A closing tag has the slash at the start: <code>&lt;/p&gt;</code>.",
+     "right": "<p>Hello.</p>"
+    },
+    {
+     "wrong": "<p>I like cats.",
+     "why": "The paragraph has no closing tag. The browser may guess where it ends, but Check your code will point it out. Always close it.",
+     "right": "<p>I like cats.</p>"
+    },
+    {
+     "wrong": "<p>I have a dog. I like maths.</p>",
+     "why": "These two sentences are about different ideas. Split them into paragraphs, one for each idea.",
+     "right": "<p>I have a dog.</p>\n<p>I like maths.</p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two paragraphs",
+     "task": "<p>Write two paragraphs about your weekend. The first says what you did on Saturday and the second says what you did on Sunday.</p>",
+     "starter": [
+      "<h1>My Weekend</h1>",
+      "<p></p>",
+      "<p></p>"
+     ],
+     "solution": [
+      "<h1>My Weekend</h1>",
+      "<p>On Saturday I played football in the park.</p>",
+      "<p>On Sunday I visited my grandma.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each day is a new idea, so each one has its own paragraph.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Split the paragraph",
+     "task": "<p>This paragraph is about two different things. Split it into two paragraphs: one about breakfast and one about lunch.</p>",
+     "starter": [
+      "<h1>My Meals</h1>",
+      "<p>For breakfast I have toast and juice. For lunch I have a sandwich and an apple.</p>"
+     ],
+     "solution": [
+      "<h1>My Meals</h1>",
+      "<p>For breakfast I have toast and juice.</p>",
+      "<p>For lunch I have a sandwich and an apple.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Close the first paragraph after the breakfast sentence, then open a new one.</li><li>The preview now shows a gap between the two ideas.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A news report",
+     "task": "<p>Make a short school news report. It needs an <code>&lt;h1&gt;</code> headline, then two <code>&lt;h2&gt;</code> parts, <strong>What happened</strong> and <strong>What next</strong>, each with at least one paragraph. Make one paragraph long enough to wrap.</p>",
+     "starter": [
+      "<h1></h1>",
+      ""
+     ],
+     "solution": [
+      "<h1>New Garden Opens</h1>",
+      "<h2>What happened</h2>",
+      "<p>On Monday, the school opened a new garden behind the library. Students planted beans, carrots and sunflowers.</p>",
+      "<h2>What next</h2>",
+      "<p>The garden club meets every Friday.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each part has a heading and a paragraph under it.</li><li>The long paragraph wraps on a narrow screen. You did not have to add any new lines.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "white-space",
+   "lesson": "spaces-and-new-lines",
+   "title": "Spaces and new lines",
+   "intro": "<p>You might expect extra spaces or new lines in your code to show on the page. They do not. The browser squashes them. This can surprise you at first, but it also lets you lay out your code so it is easy to read.</p>",
+   "terms": [
+    {
+     "term": "White space",
+     "say": "means the spaces, tabs and new lines in your code. The browser shows any amount of white space as one single space."
+    },
+    {
+     "term": "Indenting",
+     "say": "means adding spaces at the start of a line of code. It shows which elements are inside other elements. It does not change the page."
+    }
+   ],
+   "steps": [
+    "Type two words with lots of spaces between them, inside a paragraph.",
+    "Look at the preview. There is only one space between the words.",
+    "Press Enter in the middle of the paragraph and look again. The text is still on one line.",
+    "To start a new paragraph, close the paragraph with <code>&lt;/p&gt;</code> and open a new one with <code>&lt;p&gt;</code>.",
+    "Use white space to make your code tidy: one element on each line, indents for elements inside others, and blank lines between the parts of the page."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-white-space.svg",
+     "alt": "Code with lots of spaces between Hello and world, an empty line, and more spaces before from Sam. The page shows Hello world from Sam on one line, with one space between each word.",
+     "caption": "Any amount of white space shows as one space."
+    },
+    {
+     "src": "html-course/html-tidy-code.svg",
+     "alt": "Messy code squashed onto three lines and tidy code with one element on each line and a blank line. Both make the same page: the heading My Pets and the paragraphs I have a dog and He is Max.",
+     "caption": "The browser does not mind which one you write. People do."
+    }
+   ],
+   "example": {
+    "title": "tidy code",
+    "intro": "<p>This code uses white space to make it easy to read. Click <strong>Try it</strong>, then delete all the indents and blank lines. The page does not change.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Our Class</title>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Our Class</h1>",
+     "",
+     "    <h2>Teacher</h2>",
+     "    <p>Our teacher is Mr Green.</p>",
+     "",
+     "    <h2>Pets</h2>",
+     "    <p>We have a fish called Bubbles.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "Each element is on its own line.",
+     "Lines inside <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> are indented, so you can see what is inside what.",
+     "The blank lines split the page into parts. None of this shows on the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p>Line one\nLine two</p>",
+     "why": "Pressing Enter does not start a new line on the page. Both lines show as one line of text.",
+     "right": "<p>Line one</p>\n<p>Line two</p>"
+    },
+    {
+     "wrong": "<p>Score:      10</p>",
+     "why": "The extra spaces do not push the number across the page. The browser shows only one space.",
+     "right": "<p>Score: 10</p>"
+    },
+    {
+     "wrong": "<p>Hi.</p><p>Bye.</p>",
+     "why": "This works, but it is hard to read and easy to break. Put each element on its own line.",
+     "right": "<p>Hi.</p>\n<p>Bye.</p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Squashed spaces",
+     "task": "<p>Put at least five spaces between <strong>Ready</strong> and <strong>steady</strong> in the paragraph. Look at the preview. How many spaces do you see?</p>",
+     "starter": [
+      "<p>Ready steady go!</p>"
+     ],
+     "solution": [
+      "<p>Ready      steady go!</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The preview still shows just one space.</li><li>The browser squashes any amount of white space into one space.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Make it two paragraphs",
+     "task": "<p>The writer pressed Enter to start a new paragraph, but it shows as one line. Fix it so the page shows two paragraphs.</p>",
+     "starter": [
+      "<h1>Rainy Day</h1>",
+      "<p>It rained all morning.",
+      "",
+      "In the afternoon the sun came out.</p>"
+     ],
+     "solution": [
+      "<h1>Rainy Day</h1>",
+      "<p>It rained all morning.</p>",
+      "<p>In the afternoon the sun came out.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Close the first paragraph and open a new one.</li><li>Now there is a gap between the two paragraphs.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Tidy it up",
+     "task": "<p>This code works, but it is all on one line. Make it tidy: put each element on its own line, indent the lines inside the body, and leave a blank line between the two parts. The page must look the same.</p>",
+     "starter": [
+      "<body><h1>Holidays</h1><h2>Summer</h2><p>We go to the beach.</p><h2>Winter</h2><p>We go sledging.</p></body>"
+     ],
+     "solution": [
+      "<body>",
+      "  <h1>Holidays</h1>",
+      "",
+      "  <h2>Summer</h2>",
+      "  <p>We go to the beach.</p>",
+      "",
+      "  <h2>Winter</h2>",
+      "  <p>We go sledging.</p>",
+      "</body>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Compare the preview before and after. It has not changed.</li><li>The tidy code is much easier to read and to fix.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "line-breaks",
+   "lesson": "line-breaks",
+   "title": "Line breaks",
+   "intro": "<p>Sometimes you need a new line, but not a new paragraph. An address and a poem are good examples. The lines belong together, so they should not have gaps between them. For this you use <code>&lt;br&gt;</code>.</p>",
+   "terms": [
+    {
+     "term": "A line break",
+     "say": "starts a new line without starting a new paragraph. You make one with <code>&lt;br&gt;</code>."
+    },
+    {
+     "term": "An empty element",
+     "say": "has no content, so it has no closing tag. <code>&lt;br&gt;</code> is an empty element."
+    }
+   ],
+   "steps": [
+    "Write the lines that belong together inside one paragraph.",
+    "Type <code>&lt;br&gt;</code> at the end of each line where you want the next line to start.",
+    "Do not put a <code>&lt;br&gt;</code> after the last line. The paragraph ends there anyway.",
+    "Do not write <code>&lt;/br&gt;</code>. There is nothing to close.",
+    "If the next lines are about a new idea, start a new <code>&lt;p&gt;</code> instead of using <code>&lt;br&gt;</code>."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-line-break.svg",
+     "alt": "Left: a paragraph with <br> after Sam Lee and after 12 Oak Road shows three lines close together with no gap. Right: two p elements show two blocks with a gap between them, for a new idea.",
+     "caption": "Use br when the lines belong together. Use a new p for a new idea."
+    },
+    {
+     "src": "html-course/html-empty-element.svg",
+     "alt": "A normal element such as <p>Hi</p> has an opening tag, content and a closing tag. An empty element such as <br> is one tag with no content, so there is nothing to close. Do not write </br>.",
+     "caption": "Most elements have two tags. An empty element has one."
+    }
+   ],
+   "example": {
+    "title": "a birthday card",
+    "intro": "<p>The message uses line breaks so the lines sit close together, like a real card.</p>",
+    "code": [
+     "<h1>Happy Birthday!</h1>",
+     "<p>Dear Grandad,<br>",
+     "Have a wonderful day.<br>",
+     "Lots of love,<br>",
+     "Mia</p>",
+     "<p>PS: Save me some cake!</p>"
+    ],
+    "explain": [
+     "The four lines of the message are in one paragraph, with a <code>&lt;br&gt;</code> at the end of each line except the last.",
+     "The PS is a new idea, so it is a new paragraph with a gap above it.",
+     "The new lines in the code do not matter. Only the <code>&lt;br&gt;</code> tags start new lines on the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Roses are red</br>",
+     "why": "There is no closing tag for a line break. Write <code>&lt;br&gt;</code> with no slash at the start.",
+     "right": "Roses are red<br>"
+    },
+    {
+     "wrong": "<br>text</br>",
+     "why": "<code>&lt;br&gt;</code> does not go around text. It is one tag that marks where a new line starts.",
+     "right": "line one<br>line two"
+    },
+    {
+     "wrong": "<p>Hello</p>\n<br><br><br>\n<p>Bye</p>",
+     "why": "Do not use lots of line breaks just to add space on the page. You will learn better ways in HTML Course 2.",
+     "right": "<p>Hello</p>\n<p>Bye</p>"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A short poem",
+     "task": "<p>Put this poem on three lines inside one paragraph, using <code>&lt;br&gt;</code>.</p>",
+     "starter": [
+      "<p>The cat sat on the mat. It had a little nap. Then it ate a snack.</p>"
+     ],
+     "solution": [
+      "<p>The cat sat on the mat.<br>",
+      "It had a little nap.<br>",
+      "Then it ate a snack.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two <code>&lt;br&gt;</code> tags make three lines.</li><li>The lines sit close together because they are in one paragraph.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the address",
+     "task": "<p>This made-up address has two mistakes with its line breaks. Fix them so each part is on its own line.</p>",
+     "starter": [
+      "<h2>Send letters to</h2>",
+      "<p>Sports Club</br>",
+      "5 Park Lane",
+      "Greentown<br></p>"
+     ],
+     "solution": [
+      "<h2>Send letters to</h2>",
+      "<p>Sports Club<br>",
+      "5 Park Lane<br>",
+      "Greentown</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>&lt;/br&gt;</code> is not a real tag. Change it to <code>&lt;br&gt;</code>.</li><li>5 Park Lane needs a <code>&lt;br&gt;</code> after it.</li><li>The last line does not need a <code>&lt;br&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A club poster",
+     "task": "<p>Make a poster for a club. It needs an <code>&lt;h1&gt;</code> with the club name, a paragraph that says what the club does, and a second paragraph with the day, time and place on three lines.</p>",
+     "starter": [
+      "<h1></h1>",
+      ""
+     ],
+     "solution": [
+      "<h1>Chess Club</h1>",
+      "<p>Come and learn to play chess with friends.</p>",
+      "<p>Every Tuesday<br>",
+      "3:30 pm<br>",
+      "Room 12</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The day, time and place belong together, so they share one paragraph with line breaks.</li><li>What the club does is a different idea, so it has its own paragraph.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
