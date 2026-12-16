@@ -806,8 +806,7 @@
       cover.appendChild(el("span", "hc-dots", "Loading"));
       cover.classList.add("is-loading");
       cover.hidden = false;
-      say("Loading");
-      status.classList.add("is-loading");
+      say("");   // "Loading..." shows in the preview only
       runTimer = setTimeout(function () {
         cover.classList.remove("is-loading");
         render();

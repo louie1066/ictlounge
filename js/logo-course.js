@@ -1474,8 +1474,7 @@
       cover.appendChild(el("span", "hc-dots", "Loading"));
       cover.classList.add("is-loading");
       cover.hidden = false;
-      say("Loading");
-      status.classList.add("is-loading");
+      say("");   // "Loading..." shows in the preview only, not in the line under the buttons
       var res = run(area.value);
       runTimer = setTimeout(function () {
         cover.classList.remove("is-loading");
@@ -1503,29 +1502,29 @@
         typing = kit.closeKeyboard() || typing;
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
         showHelp(null);
-        say("Checking");
-        status.classList.add("is-loading");
+        say("");
         runChecks(task.checks || [], area.value, function (marks, res) {
-          Promise.resolve(kit.reveal(drawBox, typing)).then(function () {
-            draw(res, speedSel.value === "instant" ? "instant" : "fast", function () {
-              var passed = marks.every(function (m) { return m.ok; });
-              marks.forEach(function (m, k) {
-                var li = checkItems[k];
-                if (!li) { return; }
-                li.classList.add(m.ok ? "is-pass" : "is-fail");
-                if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); }
-              });
-              if (res.error) { showHelp(res.error); }
-              result.hidden = false;
-              result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
-              result.innerHTML = passed
-                ? "<p><strong>Great work!</strong> Your drawing passed every check.</p>"
-                : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (res.error ? " and the yellow box" : "") + ", change your code, then click Submit again.</p>";
-              say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
-              if (passed && opts.onPass) { opts.onPass(); }
-              if (passed && kit.PHONE.matches) { kit.revealFinish(drawBox); }
-              else { kit.reveal(result, false); }
+          // Submit only checks: the finished drawing appears at once (no replay of the turtle) and the screen then makes one smooth scroll.
+          draw(res, "instant", function () {
+            var passed = marks.every(function (m) { return m.ok; });
+            marks.forEach(function (m, k) {
+              var li = checkItems[k];
+              if (!li) { return; }
+              li.classList.add(m.ok ? "is-pass" : "is-fail");
+              if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); }
             });
+            if (res.error) { showHelp(res.error); }
+            result.hidden = false;
+            result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
+            result.innerHTML = passed
+              ? "<p><strong>Great work!</strong> Your drawing passed every check.</p>"
+              : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (res.error ? " and the yellow box" : "") + ", change your code, then click Submit again.</p>";
+            say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
+            if (passed && opts.onPass) { opts.onPass(); }
+            var scroll = function () {   // passed: glide to the Continue button (keeping the drawing in view if it fits); not passed: glide to the result
+              if (passed) { kit.revealFinish(drawBox); } else { kit.reveal(result, false); }
+            };
+            if (typing) { kit.waitForSettle(scroll); } else { scroll(); }   // wait until the keyboard has finished closing, so the page does not jump
           });
         }, task);
       });
