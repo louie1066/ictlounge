@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turning angle of a regular shape is 360 divided by its number of sides: a triangle turns 120, a square 90, a pentagon 72 and a hexagon 60</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Turn at each corner = 360 / sides</text>
+  <polygon points="80.0,130.0 132.0,220.0 28.0,220.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round"/>
+  <text x="80" y="300" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">3 sides</text>
+  <text x="80" y="338" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 3</text>
+  <text x="80" y="380" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">turn 120</text>
+  <polygon points="240.0,130.0 300.0,190.0 240.0,250.0 180.0,190.0" fill="#dcfce7" stroke="#15803d" stroke-width="5" stroke-linejoin="round"/>
+  <text x="240" y="300" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4 sides</text>
+  <text x="240" y="338" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 4</text>
+  <text x="240" y="380" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">turn 90</text>
+  <polygon points="400.0,130.0 457.1,171.5 435.3,238.5 364.7,238.5 342.9,171.5" fill="#fef3c7" stroke="#b45309" stroke-width="5" stroke-linejoin="round"/>
+  <text x="400" y="300" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">5 sides</text>
+  <text x="400" y="338" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 5</text>
+  <text x="400" y="380" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">turn 72</text>
+  <polygon points="560.0,130.0 612.0,160.0 612.0,220.0 560.0,250.0 508.0,220.0 508.0,160.0" fill="#ede9fe" stroke="#6d28d9" stroke-width="5" stroke-linejoin="round"/>
+  <text x="560" y="300" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">6 sides</text>
+  <text x="560" y="338" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 6</text>
+  <text x="560" y="380" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">turn 60</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ANGLE.FOR :sides  gives back  360 / :sides</text>
+</svg>

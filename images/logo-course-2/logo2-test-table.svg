@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A test table for PERIMETER with three test cases. Each has an expected answer worked out by hand, the answer the function gave, and a tick when they match</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A test table</text>
+  <rect x="16" y="60" width="608" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="94" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Test case</text>
+  <text x="350" y="94" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Expected</text>
+  <text x="462" y="94" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Got</text>
+  <text x="548" y="94" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Pass?</text>
+  <rect x="16" y="112" width="608" height="62" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="152" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PERIMETER 3 4</text>
+  <text x="350" y="152" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <text x="462" y="152" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">14</text>
+  <circle cx="548" cy="143" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M540 143 L546 150 L557 135" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="174" width="608" height="62" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="214" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PERIMETER 10 5</text>
+  <text x="350" y="214" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30</text>
+  <text x="462" y="214" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">30</text>
+  <circle cx="548" cy="205" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M540 205 L546 212 L557 197" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="236" width="608" height="62" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="40" y="276" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PERIMETER 1 1</text>
+  <text x="350" y="276" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="462" y="276" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4</text>
+  <circle cx="548" cy="267" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M540 267 L546 274 L557 259" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="340" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1. Work out the Expected answers by hand first.</text>
+  <text x="30" y="380" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2. Run the function and fill in the Got column.</text>
+  <text x="30" y="420" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">3. If Got is different from Expected, you have found a bug.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>SE joins a label and a value into one line, and a sum in brackets is worked out before it is joined</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SE joins a label and a value</text>
+  <rect x="20" y="60" width="600" height="48" rx="8" fill="#0b1220"/>
+  <text x="34" y="96.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">SE </tspan><tspan fill="#7dd3fc">[Side:] </tspan><tspan fill="#7dd3fc">:side</tspan></text>
+  <rect x="20" y="130" width="140" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="90" y="170" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Side:</text>
+  <text x="178" y="172" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="196" y="130" width="180" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="286" y="158" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:side</text>
+  <text x="286" y="184" font-size="20" text-anchor="middle" fill="#b45309" xml:space="preserve">is 40</text>
+  <path d="M380 162H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="408" y="130" width="212" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="514" y="170" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Side: 40</text>
+  <rect x="20" y="250" width="600" height="48" rx="8" fill="#0b1220"/>
+  <text x="34" y="286.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">SE </tspan><tspan fill="#7dd3fc">[Perimeter:] </tspan><tspan fill="#7dd3fc">(:side </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#7dd3fc">4)</tspan></text>
+  <rect x="20" y="320" width="140" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="90" y="360" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Perimeter:</text>
+  <text x="178" y="362" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="196" y="320" width="180" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="286" y="348" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(:side * 4)</text>
+  <text x="286" y="374" font-size="20" text-anchor="middle" fill="#b45309" xml:space="preserve">worked out: 160</text>
+  <path d="M380 352H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="408" y="320" width="212" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="514" y="360" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Perimeter: 160</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Brackets make Logo work out the sum first.</text>
+</svg>

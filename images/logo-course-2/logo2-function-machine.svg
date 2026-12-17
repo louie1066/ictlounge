@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A function is a machine: the input 4 goes in, the function doubles it, and the answer 8 comes out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A function is a machine</text>
+  <text x="70" y="150" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">input</text>
+  <rect x="30" y="170" width="80" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="70" y="214" font-size="34" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">4</text>
+  <path d="M114 202H196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="200" y="100" width="240" height="204" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="134" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">function</text>
+  <rect x="214" y="150" width="212" height="136" rx="8" fill="#0b1220"/>
+  <text x="224" y="180.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#7dd3fc">DOUBLE </tspan><tspan fill="#7dd3fc">:n</tspan></text>
+  <text x="224" y="210.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">OUTPUT</tspan></text>
+  <text x="224" y="240.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">:n </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">2</tspan></text>
+  <text x="224" y="270.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">END</tspan></text>
+  <path d="M444 202H526" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="570" y="150" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">answer</text>
+  <rect x="530" y="170" width="80" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="570" y="214" font-size="34" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">8</text>
+  <text x="320" y="350" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PRINT DOUBLE 4  shows  8</text>
+  <text x="320" y="400" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">A different input gives a different answer:</text>
+  <text x="320" y="434" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PRINT DOUBLE 25  shows  50</text>
+</svg>

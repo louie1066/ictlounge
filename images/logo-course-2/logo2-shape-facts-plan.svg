@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Shape facts plan: the functions PERIMETER and AREA give back answers, and the command SHAPE.FACTS draws the rectangle and prints four lines</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="16" y="14" width="300" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="166" y="50" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PERIMETER :w :h</text>
+  <text x="166" y="84" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a function: gives back</text>
+  <text x="166" y="116" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2 * (:w + :h)</text>
+  <rect x="324" y="14" width="300" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="50" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AREA :w :h</text>
+  <text x="474" y="84" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a function: gives back</text>
+  <text x="474" y="116" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:w * :h</text>
+  <path d="M166 138V182" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M474 138V182" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="100" y="188" width="440" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="226" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SHAPE.FACTS :w :h</text>
+  <text x="320" y="262" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">a command: draws, then prints</text>
+  <path d="M320 282V316" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="140" y="322" width="360" height="150" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="152" y="346" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Output for SHAPE.FACTS 120 70</text>
+  <text x="154" y="377.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Width: 120</text>
+  <text x="154" y="404.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Height: 70</text>
+  <text x="154" y="431.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Perimeter: 380</text>
+  <text x="154" y="458.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Area: 8400</text>
+</svg>
