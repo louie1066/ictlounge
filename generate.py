@@ -4486,6 +4486,8 @@ def pc_step_html(lesson, number, step):
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
         if step.get("keys"):
             task["keys"] = step["keys"]
+        if step.get("pictures"):   # HTML course: the editor shows its Add picture button even when the starter has no img tag
+            task["pictures"] = True
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
             task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):

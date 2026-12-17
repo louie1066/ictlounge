@@ -7245,7 +7245,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .keyterm-say { margin: 0; }
 .keyterm-eg { margin: 8px 0 0; }
 .keyterm-eg-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin: 0 0 2px; }
-.pc-step .keyterm-eg code { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: normal; }   /* breaks at spaces only */
+.pc-step .keyterm-eg code { display: inline-block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }   /* breaks at spaces first; a long web address with no spaces may break anywhere */
 .keyterm mark { background: var(--mark-bg); color: var(--mark-text); border-radius: 3px; padding: 0 2px; }
 /* "Remember" box: two or three key points at the end of the last learn step of a lesson ("remember" in the lesson JSON) */
 .remember { background: var(--remember-bg); border: 2px solid var(--remember-border); border-radius: 10px; padding: 12px 16px; margin: 18px 0 0; }
@@ -7485,3 +7485,8 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 html.gv-lock, html.gv-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .gv-screen { scroll-behavior: auto; } }
 @media print { .gv, .gv-bar, .gv-form, .gv-quick, .gv-set { display: none !important; } }
+
+/* HTML course: the Add picture button (js/html-course.js) looks like Upload, and stays out of sight until the code uses an img tag */
+.hc-addpic { display: inline-flex; align-items: center; cursor: pointer; }
+.hc-addpic[hidden] { display: none; }
+.py-fileinput:focus-visible + .hc-addpic { outline: 3px solid var(--focus); outline-offset: 2px; }
