@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Finding the highest value in a list. :best starts at 0. For each item, if the item is more than :best, :best is changed to the item. For the list 14 18 21 17 25, :best becomes 14, 18, 21, stays 21, then becomes 25</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Finding the highest value</text>
+  <rect x="20" y="52" width="600" height="82" rx="8" fill="#0b1220"/>
+  <text x="32" y="83.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"best </tspan><tspan fill="#fbbf24">0</tspan></text>
+  <text x="32" y="111.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FOREACH </tspan><tspan fill="#7dd3fc">:temps </tspan><tspan fill="#7dd3fc">[IF </tspan><tspan fill="#7dd3fc">? </tspan><tspan fill="#7dd3fc">&gt; </tspan><tspan fill="#7dd3fc">:best </tspan><tspan fill="#7dd3fc">[MAKE </tspan><tspan fill="#7dd3fc">"best </tspan><tspan fill="#7dd3fc">?]]</tspan></text>
+  <rect x="20" y="152" width="600" height="42" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="80" y="181" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Pass</text>
+  <text x="190" y="181" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">?</text>
+  <text x="330" y="181" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">:best before</text>
+  <text x="500" y="181" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">:best after</text>
+  <rect x="20" y="194" width="600" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="190" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14</text>
+  <text x="330" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="500" y="226" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14</text>
+  <rect x="20" y="240" width="600" height="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="272" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="190" y="272" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">18</text>
+  <text x="330" y="272" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14</text>
+  <text x="500" y="272" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">18</text>
+  <rect x="20" y="286" width="600" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="318" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="190" y="318" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <text x="330" y="318" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">18</text>
+  <text x="500" y="318" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <rect x="20" y="332" width="600" height="46" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="364" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="190" y="364" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">17</text>
+  <text x="330" y="364" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <text x="500" y="364" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <rect x="20" y="378" width="600" height="46" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="410" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="190" y="410" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25</text>
+  <text x="330" y="410" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <text x="500" y="410" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25</text>
+  <text x="320" y="458" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Pass 4: 17 is not more than 21, so :best stays 21.</text>
+</svg>

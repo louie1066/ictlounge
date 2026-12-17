@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FIRST gives the first item of a list and LAST gives the last item. For the list :colours holding red, orange, yellow and green, FIRST gives red and LAST gives green</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">FIRST and LAST</text>
+  <text x="70" y="92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:colours</text>
+  <rect x="70" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="130.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <rect x="190" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="250.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orange</text>
+  <rect x="310" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="370.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yellow</text>
+  <rect x="430" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">green</text>
+  <path d="M130 236V186" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <path d="M430 236V186" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="130" y="266" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">FIRST</text>
+  <text x="430" y="266" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">LAST</text>
+  <rect x="40" y="304" width="270" height="50" rx="8" fill="#0b1220"/>
+  <text x="50" y="332.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">FIRST </tspan><tspan fill="#7dd3fc">:colours</tspan></text>
+  <rect x="330" y="304" width="270" height="50" rx="8" fill="#0b1220"/>
+  <text x="340" y="332.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">LAST </tspan><tspan fill="#7dd3fc">:colours</tspan></text>
+  <rect x="40" y="372" width="270" height="62" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="52" y="396" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Output</text>
+  <text x="54" y="429.7" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <rect x="330" y="372" width="270" height="62" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="342" y="396" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Output</text>
+  <text x="344" y="429.7" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">green</text>
+</svg>

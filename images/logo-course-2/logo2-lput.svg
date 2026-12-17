@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>LPUT 65 :scores makes a new list with 65 added at the end: 40 90 65. LPUT does not change the old list, so use MAKE to keep the new one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LPUT adds to the end</text>
+  <text x="30" y="92" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:scores</text>
+  <rect x="30" y="104" width="90" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="75.0" y="140.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <circle cx="75.0" cy="186" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="75.0" y="193" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <rect x="120" y="104" width="90" height="56" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165.0" y="140.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <circle cx="165.0" cy="186" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="165.0" y="193" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <rect x="250" y="104" width="90" height="56" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="295" y="140" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <text x="230" y="140" font-size="30" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">+</text>
+  <path d="M400 176V248" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#g)"/>
+  <text x="418" y="220" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">LPUT</text>
+  <text x="30" y="260" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">a NEW list</text>
+  <rect x="30" y="272" width="90" height="56" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="75.0" y="308.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <circle cx="75.0" cy="354" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="75.0" y="361" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <rect x="120" y="272" width="90" height="56" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165.0" y="308.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <circle cx="165.0" cy="354" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="165.0" y="361" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <rect x="210" y="272" width="90" height="56" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="255.0" y="308.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <circle cx="255.0" cy="354" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="255.0" y="361" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <rect x="20" y="392" width="600" height="54" rx="8" fill="#0b1220"/>
+  <text x="32" y="425.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"scores </tspan><tspan fill="#7dd3fc">LPUT </tspan><tspan fill="#fbbf24">65 </tspan><tspan fill="#7dd3fc">:scores</tspan></text>
+  <text x="320" y="470" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">LPUT makes a new list. MAKE keeps it.</text>
+</svg>

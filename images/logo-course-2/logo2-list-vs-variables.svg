@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Five separate variables for five scores, compared with one list called :scores that keeps all five scores together under a single name</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Why use a list?</text>
+  <rect x="16" y="56" width="290" height="372" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="334" y="56" width="290" height="372" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="161" y="92" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">5 variables</text>
+  <text x="479" y="92" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1 list</text>
+  <text x="52" y="140" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">s1</text>
+  <rect x="112" y="108" width="150" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="187" y="138" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <text x="52" y="192" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">s2</text>
+  <rect x="112" y="160" width="150" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="187" y="190" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <text x="52" y="244" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">s3</text>
+  <rect x="112" y="212" width="150" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="187" y="242" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <text x="52" y="296" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">s4</text>
+  <rect x="112" y="264" width="150" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="187" y="294" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">30</text>
+  <text x="52" y="348" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">s5</text>
+  <rect x="112" y="316" width="150" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="187" y="346" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+  <text x="479" y="138" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:scores</text>
+  <rect x="350" y="156" width="52" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="376.0" y="192.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <circle cx="376.0" cy="240" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="376.0" y="247" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <rect x="402" y="156" width="52" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="428.0" y="192.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <circle cx="428.0" cy="240" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="428.0" y="247" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <rect x="454" y="156" width="52" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="480.0" y="192.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <circle cx="480.0" cy="240" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="480.0" y="247" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <rect x="506" y="156" width="52" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="532.0" y="192.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">30</text>
+  <circle cx="532.0" cy="240" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="532.0" y="247" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">4</text>
+  <rect x="558" y="156" width="52" height="58" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="584.0" y="192.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+  <circle cx="584.0" cy="240" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="584.0" y="247" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">5</text>
+  <rect x="346" y="280" width="266" height="70" rx="8" fill="#0b1220"/>
+  <text x="356" y="307.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"scores</tspan></text>
+  <text x="356" y="332.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">[40 </tspan><tspan fill="#fbbf24">90 </tspan><tspan fill="#fbbf24">65 </tspan><tspan fill="#fbbf24">30 </tspan><tspan fill="#7dd3fc">80]</tspan></text>
+  <text x="479" y="388" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">One name keeps</text>
+  <text x="479" y="416" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the values together.</text>
+  <text x="161" y="400" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Five names to remember.</text>
+</svg>

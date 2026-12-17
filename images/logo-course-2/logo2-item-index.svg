@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>ITEM 3 :colours gives the third item of the list, yellow. The items are numbered 1, 2, 3 and 4. Item numbers start at 1, not at 0</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ITEM: pick by number</text>
+  <text x="70" y="92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:colours</text>
+  <rect x="70" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="130.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <circle cx="130.0" cy="200" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="130.0" y="207" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <rect x="190" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="250.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orange</text>
+  <circle cx="250.0" cy="200" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="250.0" y="207" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <rect x="310" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="370.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yellow</text>
+  <circle cx="370.0" cy="200" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="370.0" y="207" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <rect x="430" y="112" width="120" height="62" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490.0" y="151.28" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">green</text>
+  <circle cx="490.0" cy="200" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="490.0" y="207" font-size="23" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">4</text>
+  <path d="M310 330V236" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <rect x="160" y="340" width="300" height="50" rx="8" fill="#0b1220"/>
+  <text x="172" y="373.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">ITEM </tspan><tspan fill="#fbbf24">3 </tspan><tspan fill="#7dd3fc">:colours</tspan></text>
+  <text x="296" y="296" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">item number 3</text>
+  <text x="328" y="296" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">gives yellow</text>
+  <rect x="40" y="410" width="560" height="52" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Items are numbered from 1, not from 0.</text>
+</svg>
