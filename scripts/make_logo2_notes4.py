@@ -93,7 +93,7 @@ notes = {
             "id": "until-loops", "lesson": "until-loops", "title": "UNTIL and REPEAT ... UNTIL",
             "intro": "<p><code>UNTIL</code> keeps going <strong>until</strong> its question is true. It does the same job as <code>WHILE</code> with the question flipped. In Logo, <code>UNTIL</code> asks first. Cambridge pseudocode <code>REPEAT</code> ... <code>UNTIL</code> asks at the end, so its commands always run at least once: it is a <strong>post-condition loop</strong>.</p>",
             "terms": [{"term": "UNTIL", "say": "runs its commands again and again until its question is true."},
-                      {"term": "A post-condition loop", "say": "asks its question after the commands, so it always runs at least once."}],
+                      {"term": "A post-condition loop", "say": "asks its question after the commands, so it always runs at least once. Cambridge REPEAT ... UNTIL works this way, but Logo's UNTIL asks first."}],
             "steps": ["Decide when the loop should <em>stop</em>, and write that as the question: <code>XCOR &gt;= 0</code>.",
                       "Write <code>UNTIL</code>, the question in square brackets, then the commands: <code>UNTIL [XCOR &gt;= 0] [FD 25]</code>.",
                       "Use <code>&gt;=</code> or <code>&lt;=</code> rather than <code>=</code> when the value moves in jumps, so it cannot jump over the end.",
