@@ -55,6 +55,7 @@
         {"type": "code", "title": "Your turn: my favourites",
          "html": "<p>Make <strong>three variables</strong>: your favourite food, your favourite number and your favourite colour.</p><p>Then print each one with a message, for example <code>print(\"My favourite food is\", food)</code>.</p>",
          "starter": ["# My favourites", "food = \"...\"", ""],
+         "solution": ["# My favourites", "food = \"pizza\"", "number = 7", "colour = \"green\"", "print(\"Favourite food:\", food)", "print(\"Favourite number:\", number)", "print(\"Favourite colour:\", colour)"],
          "hint": "Make each variable with =, for example number = 7. Then use print() with a comma between the message and the variable.",
          "checks": [
            {"type": "code_has", "pattern": "^\\s*[A-Za-z_]\\w*\\s*=[^=]", "min": 3, "label": "Makes 3 variables", "fail": "Make three variables, one on each line, for example colour = \"blue\"."},
@@ -106,6 +107,7 @@
         {"type": "code", "title": "Your turn: a square you can resize",
          "html": "<p>Draw a <strong>square</strong>. Store the side length in a variable called <code>side</code>, and the line colour in a variable called <code>colour</code>.</p><p>Use <code>side</code> in every <code>t.forward()</code>, so that changing one number resizes the whole square.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", "side = 100", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "side = 100", "colour = \"red\"", "t.color(colour)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)"],
          "hint": "Make colour = \"red\" and use t.color(colour). Then repeat t.forward(side) and t.left(90) four times.",
          "checks": [
            {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 1, "label": "Draws a square", "fail": "Draw a square: 4 sides of the same length, with a 90 degree turn at each corner."},
@@ -183,6 +185,7 @@
         {"type": "code", "title": "Your turn: one of each",
          "html": "<p>Make <strong>four variables</strong>, one of each data type: an integer, a real number, a string and a Boolean.</p><p>Print the data type of each variable with <code>type()</code>, for example <code>print(type(age))</code>.</p>",
          "starter": ["# One variable of each data type", "age = 12", "print(type(age))", ""],
+         "solution": ["# One variable of each data type", "age = 12", "height = 1.5", "name = \"Sam\"", "is_happy = True", "print(type(age))", "print(type(height))", "print(type(name))", "print(type(is_happy))"],
          "hint": "A real number needs a decimal point, such as 1.5. A string needs quote marks. A Boolean is True or False with no quote marks.",
          "checks": [
            {"type": "output_has", "text": "int", "label": "Shows int (integer)", "fail": "Make an integer variable, such as age = 12, and print its type."},
@@ -244,6 +247,7 @@
         {"type": "code", "title": "Your turn: a triangle with a constant",
          "html": "<p>Draw an <strong>equilateral triangle</strong>. Store the side length in a <strong>constant</strong> with a name in capital letters, and use it in every <code>t.forward()</code>.</p><p>Store the line colour in a variable with a meaningful name.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "SIDE = 120", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)", "t.forward(SIDE)", "t.left(120)"],
          "hint": "Start with a line such as SIDE = 120. Then repeat t.forward(SIDE) and t.left(120) three times.",
          "checks": [
            {"type": "shape", "sides": 3, "equal": true, "min": 1, "label": "Draws an equilateral triangle", "fail": "Draw a triangle with 3 sides of the same length and a 120 degree turn at each corner."},
@@ -305,6 +309,7 @@
         {"type": "code", "title": "Project: a pet card", "project": true,
          "html": "<p>Make a program that shows facts about a pet (real or made up) and draws a frame for its card. Your program must have:</p><ul><li>a <strong>string</strong> variable for the pet's name</li><li>an <strong>integer</strong> variable for its age</li><li>a <strong>real</strong> variable for its weight in kilograms</li><li>a <strong>Boolean</strong> variable that says if it is friendly</li><li>at least <strong>4 lines</strong> printed, each with a message and a variable</li><li>a <strong>constant</strong> called <code>SIZE</code>, used to draw a <strong>square</strong> frame</li></ul><p><strong>Extra challenge:</strong> fill the frame with a colour stored in a variable, and print the data type of each variable with <code>type()</code>.</p>",
          "starter": ["# Section 2 project: a pet card", "import turtle", "t = turtle.Turtle()", "", "pet_name = \"...\"", ""],
+         "solution": ["# Section 2 project: a pet card", "import turtle", "t = turtle.Turtle()", "", "pet_name = \"Milo\"", "pet_age = 3", "pet_weight = 4.5", "is_friendly = True", "print(\"Name:\", pet_name)", "print(\"Age:\", pet_age)", "print(\"Weight:\", pet_weight)", "print(\"Friendly:\", is_friendly)", "SIZE = 150", "t.forward(SIZE)", "t.left(90)", "t.forward(SIZE)", "t.left(90)", "t.forward(SIZE)", "t.left(90)", "t.forward(SIZE)", "t.left(90)"],
          "hint": "Make the four variables first, then print each one, for example print(\"Age:\", pet_age). Then set SIZE = 150 and draw a square with t.forward(SIZE) and t.left(90).",
          "checks": [
            {"type": "code_has", "pattern": "^\\s*[a-z_]\\w*\\s*=\\s*[\"']", "min": 1, "label": "Has a string variable", "fail": "Make a string variable for the name, for example pet_name = \"Biscuit\"."},
