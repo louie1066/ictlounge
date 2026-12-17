@@ -4486,6 +4486,8 @@ def pc_step_html(lesson, number, step):
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
         if step.get("keys"):
             task["keys"] = step["keys"]
+        if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
+            task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
             task["showOutput"] = True   # Logo Course 2: the Output panel shows from the start, as the task is about printed text
         if step.get("trace"):   # Logo: the dotted target drawing, shown unless "outline" is "off"
@@ -4632,6 +4634,7 @@ def pycourse_lesson_content(section, lesson):
         '<div class="pc-done" data-pc-done hidden tabindex="-1">\n'
         '<h2 class="pc-done-title">Lesson complete!</h2>\n'
         f'<p>Well done. You finished <strong>{esc(lesson["title"])}</strong>. Your progress is saved in this browser.</p>\n'
+        '<p class="pc-ladder-summary" data-pc-ladder-summary hidden></p>\n'
         '<p class="pc-progress-note">Clearing your browser\'s cache or history deletes your progress, so use '
         '<a href="index.html#your-progress">Save progress</a> on the course page now and then.</p>\n'
         + (pc_certificate(section, lesson) if lesson.get("certificate") else "") +
