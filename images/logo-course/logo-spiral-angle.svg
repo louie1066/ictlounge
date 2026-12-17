@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same code with different turns. RT 90 draws a square spiral. RT 120 draws a triangle spiral. RT 72 draws a pentagon spiral. The turn decides how many corners go round the spiral</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The turn decides the shape</text>
+  <rect x="7" y="60" width="200" height="340" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M107.0 236.2L107.0 228.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M107.0 228.6L122.2 228.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122.2 228.6L122.2 251.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122.2 251.4L91.8 251.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91.8 251.4L91.8 213.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M91.8 213.4L137.4 213.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.4 213.4L137.4 266.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137.4 266.6L76.6 266.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76.6 266.6L76.6 198.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76.6 198.2L152.6 198.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152.6 198.2L152.6 281.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M152.6 281.8L61.4 281.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61.4 281.8L61.4 183.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61.4 183.0L167.8 183.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167.8 183.0L167.8 297.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M167.8 297.0L46.2 297.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.2 297.0L46.2 167.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46.2 167.8L183.0 167.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183.0 167.8L183.0 312.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183.0 312.2L31.0 312.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="107" y="100" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 90</text>
+  <text x="107" y="380" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">square spiral</text>
+  <rect x="220" y="60" width="200" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M296.6 238.8L296.6 231.2" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M296.6 231.2L308.9 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M308.9 238.3L290.8 248.8" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290.8 248.8L290.8 221.2" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290.8 221.2L320.4 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320.4 238.3L285.0 258.8" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M285.0 258.8L285.0 211.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M285.0 211.3L331.9 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M331.9 238.3L279.3 268.7" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M279.3 268.7L279.3 201.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M279.3 201.3L343.4 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M343.4 238.3L273.5 278.7" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M273.5 278.7L273.5 191.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M273.5 191.3L355.0 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M355.0 238.3L267.8 288.7" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M267.8 288.7L267.8 181.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M267.8 181.3L366.5 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M366.5 238.3L262.0 298.7" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262.0 298.7L262.0 171.4" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262.0 171.4L378.0 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M378.0 238.3L256.2 308.6" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256.2 308.6L256.2 161.4" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256.2 161.4L389.5 238.3" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M389.5 238.3L250.5 318.6" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="100" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 120</text>
+  <text x="320" y="380" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">triangle spiral</text>
+  <rect x="433" y="60" width="200" height="340" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <path d="M516.1 234.6L516.1 229.2" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.1 229.2L525.8 226.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M525.8 226.1L534.5 238.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M534.5 238.1L523.0 253.9" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M523.0 253.9L499.9 246.4" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499.9 246.4L499.9 217.4" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499.9 217.4L532.0 207.0" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M532.0 207.0L554.6 238.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M554.6 238.1L529.2 273.0" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M529.2 273.0L483.6 258.2" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M483.6 258.2L483.6 205.6" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M483.6 205.6L538.2 187.8" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M538.2 187.8L574.7 238.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M574.7 238.1L535.4 292.2" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M535.4 292.2L467.4 270.0" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467.4 270.0L467.4 193.8" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467.4 193.8L544.4 168.7" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M544.4 168.7L594.8 238.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M594.8 238.1L541.6 311.3" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M541.6 311.3L451.1 281.9" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M451.1 281.9L451.1 182.0" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M451.1 182.0L550.6 149.6" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M550.6 149.6L614.9 238.1" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M614.9 238.1L547.8 330.4" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="533" y="100" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 72</text>
+  <text x="533" y="380" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">pentagon spiral</text>
+  <text x="320" y="436" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same code. Only the turn changes.</text>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">A bigger turn means fewer corners.</text>
+</svg>

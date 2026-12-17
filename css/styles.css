@@ -6247,6 +6247,18 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-done:focus { outline: none; }
 .lesson .pc-done .pc-done-title { margin: 0 0 8px; padding: 0; border: 0; }
 .pc-done p { margin: 0 0 8px; }
+.lc-cert { margin: 12px 0; padding: 20px 16px; text-align: center; border: 6px double var(--panel-amber-border, #b45309); border-radius: 8px; background: var(--panel-amber-bg, #fef3c7); color: var(--text, inherit); }
+.lc-cert p { margin: 0 0 8px; }
+.lc-cert-top { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.lc-cert-name { font-size: 1.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.lc-cert-star { font-size: 1.6rem; color: var(--panel-amber-border, #b45309); }
+.lc-cert-form label { font-weight: 700; }
+.lc-cert-form input { max-width: 100%; padding: 8px 10px; font: inherit; border: 2px solid var(--panel-green-border); border-radius: 6px; }
+@media print {
+  body.lc-print-cert * { visibility: hidden; }
+  body.lc-print-cert [data-lc-cert], body.lc-print-cert [data-lc-cert] * { visibility: visible; }
+  body.lc-print-cert [data-lc-cert] { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; background: #fff; color: #000; border-color: #000; }
+}
 
 /* Course page: one card per section (desktop and tablet); on phones the sections sit on the page with dividing lines. */
 .pc-how { margin: 0 0 4px; padding-left: 1.25em; }

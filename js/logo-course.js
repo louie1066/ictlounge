@@ -1609,6 +1609,28 @@
     return { focus: function () { area.focus(); } };
   }
 
+  // The certificate on the last lesson of a section: type a name, then print only the certificate.
+  function initCertificate() {
+    var box = document.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]");
+    var name = box.querySelector("[data-lc-cert-name]");
+    var print = box.querySelector("[data-lc-cert-print]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    print.addEventListener("click", function () {
+      document.body.classList.add("lc-print-cert");
+      window.print();
+    });
+    window.addEventListener("afterprint", function () { document.body.classList.remove("lc-print-cert"); });
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
+  }
+
   var api = { colour: colourLogo, editor: makeEditor, run: run, runChecks: runChecks, parse: parse, segments: segments,
     straightLines: straightLines, markAll: markAll };
   if (typeof window !== "undefined") { window.LogoCourse = api; }

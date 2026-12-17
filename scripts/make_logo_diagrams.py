@@ -1413,6 +1413,404 @@ def section_7():
     write("logo-confetti.svg", svg("The Confetti project: many short coloured strips scattered over a black screen, each in a random place, a random colour and pointing a random way. About one in five strips is white", parts))
 
 
+class Tt:
+    """A tiny turtle for drawing the pictures in the diagrams. (x, y) are SVG coordinates, heading 0 is up, 90 is right."""
+    def __init__(self, x=0, y=0, h=0, scale=1.0, col="#1e293b", w=4):
+        self.x, self.y, self.h, self.k, self.col, self.w, self.down, self.out = x, y, h, scale, col, w, True, []
+    def fd(self, n):
+        nx, ny = pt(self.x, self.y, n * self.k, self.h)
+        if self.down:
+            self.out.append((((self.x, self.y), (nx, ny)), self.col, self.w))
+        self.x, self.y = nx, ny
+        return self
+    def bk(self, n):
+        return self.fd(-n)
+    def rt(self, a):
+        self.h += a
+        return self
+    def lt(self, a):
+        self.h -= a
+        return self
+    def pu(self):
+        self.down = False
+        return self
+    def pd(self):
+        self.down = True
+        return self
+    def to(self, x, y, h=None):
+        self.x, self.y = x, y
+        if h is not None:
+            self.h = h
+        return self
+    def arc(self, a, r):
+        n = max(8, int(abs(a) / 4))
+        pts = [pt(self.x, self.y, r * self.k, self.h + a * i / n) for i in range(n + 1)]
+        if self.down:
+            self.out.append((tuple(pts), self.col, self.w))
+        return self
+    def svg(self):
+        res = []
+        for pts, col, w in self.out:
+            d = "M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in pts)
+            res.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+        return res
+
+
+def centred_turtle(build, cx, cy, **kw):
+    """Draws with build(t) on a scratch turtle, then again so that the middle of the drawing is at (cx, cy). Returns the turtle."""
+    t0 = Tt(0, 0, 0, **kw)
+    build(t0)
+    xs = [a for seg, c, w in t0.out for a, b in seg]
+    ys = [b for seg, c, w in t0.out for a, b in seg]
+    t1 = Tt(cx - (min(xs) + max(xs)) / 2, cy - (min(ys) + max(ys)) / 2, 0, **kw)
+    build(t1)
+    return t1
+
+
+def star_t(x, y, points, rounds, size, scale, col=BLUE[1], w=4):
+    t = Tt(x, y, 0, scale, col, w)
+    t.to(x, y, 0)
+    # centre the star roughly: start at the lower part
+    for _ in range(points):
+        t.fd(size).rt(360 * rounds / points)
+    return t
+
+
+def petal_t(t, size):
+    for _ in range(2):
+        for _ in range(45):
+            t.fd(size).rt(2)
+        t.rt(90)
+
+
+def section_8():
+    PAL = {"red": "#dc2626", "orange": "#ea580c", "yellow": "#eab308", "green": "#16a34a", "blue": "#2563eb", "purple": "#7c3aed", "brown": "#7c4a1e", "gold": "#ca8a04", "cyan": "#0891b2", "magenta": "#c026d3"}
+
+    # 1. Why a star has sharp points
+    t = star_t(190, 350, 5, 2, 100, 1.5)
+    parts = [text(320, 36, "A star is a big turn", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("5 ", C_NUM), ("[FD ", C_KW), ("100 ", C_NUM), ("RT ", C_KW), ("144", C_NUM), ("]", C_KW)]], size=26, pad=13),
+             paper(20, 124, 330, 340), *t.svg(), turtle(190, 350, 0, s=1.3),
+             *label_box(370, 140, 250, 76, RED, "RT 144", "a big turn"),
+             *label_box(370, 232, 250, 76, GREEN, "5 corners", "5 sharp points"),
+             text(495, 352, "The turtle turns more", size=22), text(495, 382, "than half way round,", size=22), text(495, 412, "so the corner is sharp.", size=22),
+             text(495, 450, "RT 72 would make a pentagon.", size=20, fill=LINE)]
+    write("logo-star-turn.svg", svg("The code REPEAT 5 [FD 100 RT 144] draws a five-point star. At each of the five corners the turtle turns 144 degrees, which is a big turn, so every corner is a sharp point", parts))
+
+    # 2. Star rule
+    parts = [text(320, 36, "The star rule: RT 360 * rounds / points", size=26, bold=True)]
+    specs = [(5, 2, 62, "5 points, 2 rounds", "360 * 2 / 5 = 144"), (7, 2, 58, "7 points, 2 rounds", "360 * 2 / 7 = 103"), (7, 3, 58, "7 points, 3 rounds", "360 * 3 / 7 = 154")]
+    for k, (pn, rd, size, head, sub) in enumerate(specs):
+        x = 107 + k * 213
+        parts += [box(x - 100, 60, 200, 330, BLUE if k == 0 else GREEN if k == 1 else AMBER)]
+        st = Tt(x, 240, 0, 1.0, BLUE[1], 4)
+        # find a start so that the star is roughly centred: walk and centre
+        tt = Tt(0, 0, 0, 1.0)
+        for _ in range(pn):
+            tt.fd(size).rt(360 * rd / pn)
+        xs = [a for seg, c, w in tt.out for a, b in seg]
+        ys = [b for seg, c, w in tt.out for a, b in seg]
+        st = centred_turtle(lambda q, pn=pn, rd=rd, size=size: [q.fd(size * 1.5).rt(360 * rd / pn) for _ in range(pn)], x, 225, scale=1.0, col=INK, w=4)
+        parts += st.svg() + [text(x, 100, head.split(",")[0], size=22, bold=True), text(x, 128, head.split(", ")[1], size=22, bold=True)]
+        parts += [text(x, 350, sub.split(" = ")[0], size=20, mono=True), text(x, 378, "= " + sub.split(" = ")[1], size=22, bold=True, mono=True)]
+    parts += [text(320, 430, "More rounds make a sharper star.", size=24, bold=True), text(320, 460, "A star only closes with whole numbers.", size=20, fill=LINE)]
+    write("logo-star-rounds.svg", svg("Three stars. 5 points and 2 rounds: 360 * 2 / 5 is a turn of 144. 7 points and 2 rounds: 360 * 2 / 7 is a turn of about 103, which makes a wide star. 7 points and 3 rounds: 360 * 3 / 7 is a turn of about 154, which makes a sharp star", parts))
+
+    # 3. STAR procedure
+    parts = [text(320, 36, "A STAR procedure with three inputs", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("TO STAR ", C_KW), (":points :rounds :size", C_NUM)]], size=26, pad=13)]
+    for k, (nm, col) in enumerate([("points", BLUE), ("rounds", GREEN), ("size", AMBER)]):
+        parts += [box(30 + k * 200, 124, 180, 56, col), text(120 + k * 200, 160, ":" + nm, size=26, bold=True, mono=True, fill=col[1])]
+    for k, (pn, rd, size, args) in enumerate([(5, 2, 52, "STAR 5 2 80"), (7, 3, 46, "STAR 7 3 70"), (8, 3, 44, "STAR 8 3 60")]):
+        x = 107 + k * 213
+        tt = Tt(0, 0, 0, 1.0)
+        for _ in range(pn):
+            tt.fd(size).rt(360 * rd / pn)
+        xs = [a for seg, c, w in tt.out for a, b in seg]
+        ys = [b for seg, c, w in tt.out for a, b in seg]
+        st = centred_turtle(lambda q, pn=pn, rd=rd, size=size: [q.fd(size * 1.6).rt(360 * rd / pn) for _ in range(pn)], x, 293, scale=1.0, col=[BLUE, GREEN, AMBER][k][1], w=4)
+        parts += [paper(x - 100, 198, 200, 190)] + st.svg() + [text(x, 424, args, size=22, bold=True, mono=True)]
+    parts += [text(320, 466, "One procedure draws every star.", size=22, bold=True)]
+    write("logo-star-procedure.svg", svg("The STAR procedure has three input slots: points, rounds and size. STAR 5 2 80 draws a five-point star, STAR 7 3 70 draws a sharp seven-point star and STAR 8 3 60 draws an eight-point star", parts))
+
+    # 4. Petal
+    t = Tt(230, 430, 0, 1.0, PAL["red"], 6)
+    petal_t(t, 4.0)
+    parts = [text(320, 36, "A petal is two quarter circles", size=28, bold=True),
+             *code_panel(20, 52, 360, 56, [[("REPEAT ", C_KW), ("45 ", C_NUM), ("[FD ", C_KW), ("2 ", C_NUM), ("RT ", C_KW), ("2", C_NUM), ("]", C_KW)]], size=26, pad=13),
+             text(500, 88, "= one quarter circle", size=22, bold=True, fill=BLUE[1]),
+             paper(20, 124, 600, 340), *t.svg(), turtle(230, 430, 0, s=1.4),
+             text(420, 300, "1. quarter circle", size=22, bold=True, fill=BLUE[1], anchor="start"), text(420, 330, "2. RT 90", size=22, bold=True, fill=AMBER[1], anchor="start"),
+             text(420, 360, "3. quarter circle", size=22, bold=True, fill=BLUE[1], anchor="start"), text(420, 390, "4. RT 90", size=22, bold=True, fill=AMBER[1], anchor="start"),
+             text(110, 300, "Ends where", size=22, bold=True, fill=GREEN[1]), text(110, 330, "it began,", size=22, bold=True, fill=GREEN[1]), text(110, 360, "facing up.", size=22, bold=True, fill=GREEN[1])]
+    write("logo-petal.svg", svg("A petal is two quarter circles. The turtle draws a quarter circle with REPEAT 45 [FD 2 RT 2], turns right 90, draws a second quarter circle, and turns right 90 again. It finishes where it started, facing the same way", parts))
+
+    # 5. Petal ring
+    parts = [text(320, 36, "Turn the petal round the middle", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("8 ", C_NUM), ("[PETAL ", C_KW), ("RT ", C_KW), ("360 ", C_NUM), ("/ ", C_KW), ("8", C_NUM), ("]", C_KW)]], size=26, pad=13),
+             paper(20, 124, 360, 340)]
+    t = Tt(200, 294, 0, 1.0, PAL["magenta"], 4)
+    for _ in range(8):
+        petal_t(t, 2.4)
+        t.rt(45)
+    parts += t.svg() + [turtle(200, 294, 0, s=1.2),
+              *label_box(400, 140, 220, 76, AMBER, "8 petals", "45 degrees each"),
+              text(510, 262, "8 turns of 45", size=22, bold=True), text(510, 292, "= 360", size=26, bold=True, fill=GREEN[1]),
+              text(510, 340, "a full turn", size=22), text(510, 410, "Same rule as before:", size=20, fill=LINE), text(510, 436, "360 / copies", size=22, bold=True, mono=True)]
+    write("logo-petal-ring.svg", svg("REPEAT 8 [PETAL RT 360 / 8] draws a flower. Eight petals are turned round the middle, 45 degrees each, and 8 turns of 45 make a full turn of 360", parts))
+
+    # 6. Circle flower
+    t = Tt(200, 294, 0, 1.0, PAL["blue"], 4)
+    for _ in range(8):
+        t.pu().fd(45 * 0.95).pd().arc(360, 35 * 0.95).pu().bk(45 * 0.95).rt(45)
+    parts = [text(320, 36, "A flower made of circles", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT 8 [PU FD 45 PD ARC 360 35 ...", C_KW)]], size=22, pad=13),
+             paper(20, 124, 360, 340), *t.svg(), turtle(200, 294, 0, s=1.2),
+             text(500, 160, "Each time round:", size=22, bold=True),
+             text(400, 200, "1. move out 45", size=22, anchor="start"), text(400, 236, "2. draw a circle", size=22, anchor="start"), text(400, 266, "    of radius 35", size=22, anchor="start"),
+             text(400, 302, "3. go back to the", size=22, anchor="start"), text(400, 332, "    middle", size=22, anchor="start"), text(400, 368, "4. turn 45", size=22, anchor="start"),
+             text(510, 430, "The pen is up to move,", size=20, fill=LINE), text(510, 454, "and down to draw.", size=20, fill=LINE)]
+    write("logo-circle-flower.svg", svg("REPEAT 8 [PU FD 45 PD ARC 360 35 PU BK 45 RT 360 / 8] makes a flower of eight circles. Each time round the turtle moves out 45, draws a circle of radius 35, goes back to the middle and turns 45", parts))
+
+    # 7. Square spiral
+    def sq_spiral(q):
+        n = 5
+        for _ in range(24):
+            q.fd(n * 1.15).rt(90)
+            n += 6
+    t = centred_turtle(sq_spiral, 210, 261, scale=1.0, col=BLUE[1], w=4)
+    parts = [text(320, 36, "A square spiral grows", size=28, bold=True),
+             paper(20, 56, 380, 410), *t.svg(),
+             *code_panel(414, 56, 210, 110, [[("MAKE ", C_KW), ("\"len ", C_TEXT), ("5", C_NUM)], [("FD ", C_KW), (":len", C_TEXT)], [("MAKE ", C_KW), ("\"len ", C_TEXT), (":len + ", C_KW), ("6", C_NUM)]], size=20, pad=10),
+             text(520, 206, "The lines grow:", size=22, bold=True), text(520, 242, "5", size=26, bold=True, fill=BLUE[1]), text(520, 278, "11", size=26, bold=True, fill=BLUE[1]), text(520, 314, "17", size=26, bold=True, fill=BLUE[1]),
+             text(520, 350, "23", size=26, bold=True, fill=BLUE[1]), text(520, 386, "...", size=26, bold=True), text(520, 430, "+ 6 each time", size=22, bold=True, fill=GREEN[1])]
+    write("logo-spiral-square.svg", svg("A square spiral. MAKE \"len 5 starts the lines at 5. Each time round, FD :len draws a line, RT 90 turns, and MAKE \"len :len + 6 makes the next line 6 longer: 5, 11, 17, 23 and so on", parts))
+
+    # 8. Spiral angles
+    parts = [text(320, 36, "The turn decides the shape", size=28, bold=True)]
+    for k, (ang, steps, grow, nm, col) in enumerate([(90, 20, 4, "RT 90", BLUE), (120, 24, 3.5, "RT 120", GREEN), (72, 24, 3.5, "RT 72", AMBER)]):
+        x = 107 + k * 213
+        def spi(q, ang=ang, steps=steps, grow=grow):
+            n = 4
+            for _ in range(steps):
+                q.fd(n * (1.9 if ang != 72 else 1.35)).rt(ang)
+                n += grow
+        st = centred_turtle(spi, x, 240, scale=1.0, col=col[1], w=4)
+        parts += [box(x - 100, 60, 200, 340, col)] + st.svg() + [text(x, 100, nm, size=28, bold=True, mono=True, fill=col[1]), text(x, 380, ["square", "triangle", "pentagon"][k] + " spiral", size=22, bold=True)]
+    parts += [text(320, 436, "Same code. Only the turn changes.", size=24, bold=True), text(320, 466, "A bigger turn means fewer corners.", size=20, fill=LINE)]
+    write("logo-spiral-angle.svg", svg("The same code with different turns. RT 90 draws a square spiral. RT 120 draws a triangle spiral. RT 72 draws a pentagon spiral. The turn decides how many corners go round the spiral", parts))
+
+    # 9. Round spiral
+    t = Tt(300, 250, 0, 1.0, PURPLE[1], 3)
+    size = 1.0
+    for i in range(140):
+        t.fd(size * 1.9).rt(10)
+        size += 0.12
+    parts = [text(320, 36, "Small turns make it round", size=28, bold=True),
+             paper(20, 56, 400, 410), *t.svg(), turtle(300, 250, 0, s=1.2),
+             *label_box(436, 70, 190, 76, BLUE, "RT 10", "a small turn"),
+             *label_box(436, 160, 190, 76, GREEN, "start: 1", "grows 0.12"),
+             text(530, 286, "1", size=24, bold=True, fill=BLUE[1]), text(530, 318, "1.12", size=24, bold=True, fill=BLUE[1]), text(530, 350, "1.24", size=24, bold=True, fill=BLUE[1]), text(530, 382, "...", size=24, bold=True),
+             text(530, 430, "Tiny steps, tiny", size=20, fill=LINE), text(530, 454, "turns: no corners.", size=20, fill=LINE)]
+    write("logo-spiral-round.svg", svg("A round spiral. The turn is a small 10 degrees, and the lines start at 1 and grow by 0.12 each time: 1, 1.12, 1.24 and so on. Small turns and small steps make the spiral look round", parts))
+
+    # 10. Ring of squares
+    t = Tt(200, 294, 0, 1.0, BLUE[1], 3)
+    for _ in range(15):
+        for _ in range(4):
+            t.fd(80 * 1.15).rt(90)
+        t.rt(24)
+    parts = [text(320, 36, "A ring of squares", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("15 ", C_NUM), ("[REPEAT ", C_KW), ("4 ", C_NUM), ("[FD ", C_KW), ("80 ", C_NUM), ("RT ", C_KW), ("90", C_NUM), ("] RT ", C_KW), ("24", C_NUM), ("]", C_KW)]], size=22, pad=13),
+             paper(20, 124, 360, 340), *t.svg(), turtle(200, 294, 0, s=1.2),
+             *label_box(396, 140, 224, 76, BLUE, "Inside loop", "draws 1 square"),
+             *label_box(396, 232, 224, 76, GREEN, "Outside loop", "turns 24, repeats"),
+             text(508, 352, "15 turns of 24", size=22, bold=True), text(508, 384, "= 360", size=26, bold=True, fill=GREEN[1]), text(508, 426, "a full turn", size=22)]
+    write("logo-ring-squares.svg", svg("REPEAT 15 [REPEAT 4 [FD 80 RT 90] RT 24] draws a ring of fifteen squares. The inside REPEAT draws one square. The outside REPEAT turns 24 degrees and draws the next square, and fifteen turns of 24 make a full turn", parts))
+
+    # 11. Ring rule
+    parts = [text(320, 36, "The ring rule: turn = 360 / copies", size=28, bold=True)]
+    for k, (n_, a) in enumerate([(10, 36), (12, 30), (15, 24), (20, 18)]):
+        y = 66 + k * 86
+        col = [BLUE, GREEN, AMBER, PURPLE][k]
+        parts += [box(30, y, 580, 72, col), text(70, y + 46, f"{n_} copies", size=26, bold=True, fill=col[1], anchor="start"),
+                  text(270, y + 46, f"360 / {n_}", size=24, mono=True), text(400, y + 46, f"= {a}", size=28, bold=True, mono=True, fill=col[1]),
+                  text(520, y + 46, f"{n_} x {a}", size=20, fill=LINE)]
+    parts += [text(320, 440, "Copies times turn always make 360.", size=24, bold=True), text(320, 468, "Then the ring closes.", size=20, fill=LINE)]
+    write("logo-ring-rule.svg", svg("The turn between copies is 360 divided by the number of copies. 10 copies turn 36. 12 copies turn 30. 15 copies turn 24. 20 copies turn 18. In each case the copies times the turn make 360", parts))
+
+    # 12. Nested colours
+    rc = ["#0000ff", "#00ff00", "#00ffff", "#ff0000", "#ff00ff", "#ffff00", "#9b603b", "#c58812", "#64a240", "#78bbbb", "#ff9577", "#9071d0", "#ffa300", "#b7b7b7", "#e11d48"]
+    parts = [text(320, 36, "Where does SETPC REPCOUNT go?", size=28, bold=True),
+             box(20, 56, 300, 366, GREEN), box(330, 56, 290, 366, RED),
+             text(170, 92, "Outside loop", size=24, bold=True, fill=GREEN[1]), text(475, 92, "Inside loop", size=24, bold=True, fill=RED[1]),
+             text(170, 122, "REPCOUNT: 1 to 15", size=20), text(475, 122, "REPCOUNT: 1 to 4", size=20)]
+    for k in range(15):
+        parts.append(f'<rect x="{38 + (k % 5) * 56}" y="{146 + (k // 5) * 62}" width="48" height="48" rx="6" fill="{rc[k]}" stroke="{INK}" stroke-width="2"/>')
+    for k in range(15):
+        parts.append(f'<rect x="{352 + (k % 5) * 52}" y="{146 + (k // 5) * 62}" width="44" height="48" rx="6" fill="{rc[k % 4]}" stroke="{INK}" stroke-width="2"/>')
+    parts += [text(170, 360, "15 different colours", size=22, bold=True, fill=GREEN[1]), text(475, 360, "Only 4 colours,", size=22, bold=True, fill=RED[1]), text(475, 390, "again and again", size=22, bold=True, fill=RED[1]),
+              text(170, 394, "one for each square", size=20), text(320, 458, "The loop that SETPC is in decides how many colours.", size=21, bold=True)]
+    write("logo-ring-nested-colours.svg", svg("SETPC REPCOUNT in the outer loop gives each of the 15 squares its own colour, because REPCOUNT counts 1 to 15. SETPC REPCOUNT inside the inner loop only counts 1 to 4, so only four colours are used, again and again", parts))
+
+    # 13. Symmetry
+    t = Tt(320, 270, 0, 1.0, BLUE[1], 6)
+    for _ in range(6):
+        t.fd(130).bk(130).rt(60)
+    parts = [text(320, 36, "Six arms that look the same", size=28, bold=True), paper(130, 56, 380, 380), *t.svg(), turtle(320, 270, 0, s=1.2)]
+    for k in range(6):
+        x, y = pt(320, 270, 150, k * 60 + 30)
+        parts.append(text(x, y + 7, "60", size=20, bold=True, fill=RED[1]))
+    parts += [arc_arrow(320, 270, 58, 4, 56, color=RED[1], marker="r", width=4),
+              text(320, 464, "6 arms x 60 = 360. Turn one arm round the middle.", size=22, bold=True)]
+    write("logo-symmetry.svg", svg("A snowflake has six arms that look the same. Turning the arm 60 degrees six times fills the whole snowflake, because 6 times 60 is 360. Every arm goes out from the middle and comes back to the middle", parts))
+
+    # 14. Snowflake arm
+    parts = [text(320, 36, "One arm with twigs", size=28, bold=True), paper(20, 56, 250, 410)]
+    t = Tt(145, 440, 0, 3.4, BLUE[1], 4)
+    def twig(tt, n):
+        tt.lt(45).fd(n).bk(n).rt(90).fd(n).bk(n).lt(45)
+    t.fd(35); twig(t, 25); t.fd(35); twig(t, 20); t.fd(25)
+    parts += t.svg() + [turtle(145, 440, 0, s=1.1)]
+    steps = [("FD 35", "go out"), ("TWIG 25", "two twigs"), ("FD 35", "go out"), ("TWIG 20", "two smaller twigs"), ("FD 25", "go out"), ("BK 95", "come back!")]
+    for k, (c_, d_) in enumerate(steps):
+        y = 76 + k * 58
+        col = RED if k == 5 else BLUE if "TWIG" in c_ else GREY
+        parts += [box(290, y, 330, 48, col), text(306, y + 33, c_, size=24, bold=True, mono=True, fill=col[1], anchor="start"), text(604, y + 33, d_, size=20, anchor="end")]
+    parts += [text(455, 448, "35 + 35 + 25 = 95, so BK 95", size=20, fill=LINE), text(455, 472, "comes back to the start.", size=20, fill=LINE)]
+    write("logo-snowflake-arm.svg", svg("The ARM procedure goes forward 35, draws a pair of twigs of 25, goes forward 35, draws a pair of twigs of 20, goes forward 25, and goes back 95 to the middle. TWIG turns left 45, goes out and back, turns right 90, goes out and back, and turns left 45 so that it faces the same way", parts))
+
+    # 15. Rosette
+    def hexring(tt, size, n_, turn):
+        for _ in range(n_):
+            for _ in range(6):
+                tt.fd(size).rt(60)
+            tt.rt(turn)
+    t1 = Tt(200, 294, 0, 1.0, "#2563eb", 3); hexring(t1, 60 * 1.15, 12, 30)
+    t2 = Tt(200, 294, 0, 1.0, "#dc2626", 3); hexring(t2, 35 * 1.15, 12, 30)
+    parts = [text(320, 36, "A rosette: a ring of the same shape", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("ROSETTE ", C_KW), ("blue ", C_TEXT), ("60", C_NUM), ("   ROSETTE ", C_KW), ("red ", C_TEXT), ("35", C_NUM)]], size=26, pad=13),
+             paper(20, 124, 360, 340), *t1.svg(), *t2.svg(), turtle(200, 294, 0, s=1.2),
+             *label_box(396, 140, 224, 76, BLUE, "blue, 60", "12 big hexagons"), *label_box(396, 232, 224, 76, RED, "red, 35", "12 small hexagons"),
+             text(508, 352, "12 turns of 30", size=22, bold=True), text(508, 384, "= 360", size=26, bold=True, fill=GREEN[1]), text(508, 426, "Colour is an input", size=20, fill=LINE)]
+    write("logo-rosette.svg", svg("ROSETTE has two inputs, a colour and a size. ROSETTE blue 60 draws a ring of 12 big blue hexagons. ROSETTE red 35 draws a ring of 12 smaller red hexagons inside it. The two rings together make one pattern", parts))
+
+    # 16. Rainbow bands
+    cols = ["red", "orange", "yellow", "green", "blue", "purple"]
+    t = Tt(0, 0, 0)
+    parts = [text(320, 36, "A rainbow is half circles", size=28, bold=True), paper(20, 56, 600, 300)]
+    for k, c_ in enumerate(cols):
+        r = (150 - 12 * k) * 1.5
+        ar = Tt(320, 330, 270, 1.0, PAL[c_], 14)
+        ar.x, ar.y = 320 - r, 330
+        ar.h = 0
+        ar.x, ar.y = 320, 330
+        pts = [pt(320, 330, r, -90 + 180 * i / 40) for i in range(41)]
+        pts = [(320 + r * math.cos(math.pi - math.pi * i / 40), 330 - r * math.sin(math.pi * i / 40)) for i in range(41)]
+        parts.append(f'<path d="M' + "L".join(f"{a:.1f} {b:.1f}" for a, b in pts) + f'" fill="none" stroke="{PAL[c_]}" stroke-width="16" stroke-linecap="butt"/>')
+    parts += [turtle(320 - 225, 330, 270, s=1.3), text(140, 350, "SETH 270: point left", size=20, bold=True, anchor="start", fill=RED[1]),
+              text(320, 270, "ARC 180 150", size=22, bold=True, mono=True, fill=RED[1]),
+              *code_panel(20, 372, 600, 100, [[("BAND ", C_KW), ("red ", C_TEXT), ("150", C_NUM), ("   BAND ", C_KW), ("orange ", C_TEXT), ("138", C_NUM)], [("BAND ", C_KW), ("yellow ", C_TEXT), ("126", C_NUM), ("  ...  ", C_COM), ("BAND ", C_KW), ("purple ", C_TEXT), ("90", C_NUM)]], size=22, pad=14)]
+    write("logo-rainbow-bands.svg", svg("A rainbow. The turtle points left with SETH 270. ARC 180 150 draws a red half circle, then ARC 180 138 draws an orange one inside it, and so on down to purple at 90. The pen is 12 thick and the radius gets 12 smaller each time, so the bands touch", parts))
+
+    # 17. Sun
+    parts = [text(320, 36, "A sun: a circle and 12 rays", size=28, bold=True), paper(20, 56, 330, 410)]
+    cx, cy = 185, 260
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="50" fill="#fde047" stroke="{PAL["gold"]}" stroke-width="5"/>')
+    for k in range(12):
+        x0, y0 = pt(cx, cy, 64, k * 30)
+        x1, y1 = pt(cx, cy, 98, k * 30)
+        parts.append(line(round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1), color=PAL["gold"], width=5))
+    parts += [turtle(cx, cy, 0, s=1.2),
+              *label_box(366, 70, 254, 76, AMBER, "ARC 360 30", "a whole circle"), *label_box(366, 160, 254, 76, BLUE, "FILL", "colours the inside"),
+              text(493, 276, "Each ray:", size=22, bold=True), text(380, 312, "PU FD 38  move out", size=20, anchor="start", mono=True), text(380, 342, "PD FD 18  draw", size=20, anchor="start", mono=True),
+              text(380, 372, "PU BK 56  come back", size=20, anchor="start", mono=True), text(380, 402, "RT 30     turn", size=20, anchor="start", mono=True), text(493, 446, "12 rays x 30 = 360", size=22, bold=True, fill=GREEN[1])]
+    write("logo-sun.svg", svg("A sun. ARC 360 30 draws the circle round the turtle, and FILL colours it yellow. Then twelve rays are drawn with PU FD 38 PD FD 18 PU BK 56 RT 30, which moves out 38, draws a ray of 18, comes back to the middle and turns 30", parts))
+
+    # 18. Scene layers
+    parts = [text(320, 36, "Draw the back first", size=28, bold=True)]
+    layers = [("1. Sky", "SETBG skyblue", BLUE, "back"), ("2. Grass", "FILL a green rectangle", GREEN, ""), ("3. Rainbow", "BAND red 150 ...", AMBER, ""), ("4. Sun", "SUN", RED, "front")]
+    for k, (nm, cd, col, tag) in enumerate(layers):
+        y = 62 + k * 92
+        parts += [box(30 + k * 18, y, 560 - k * 18, 78, col), text(52 + k * 18, y + 48, nm, size=28, bold=True, fill=col[1], anchor="start"), text(572, y + 48, cd, size=22, mono=True, anchor="end")]
+    parts += [text(320, 454, "Later layers are drawn on top of earlier ones.", size=24, bold=True)]
+    write("logo-scene-layers.svg", svg("The scene is drawn in four layers, from the back to the front. First the sky colour with SETBG, then the grass, then the rainbow, and last the sun. Each layer is drawn on top of the one before", parts))
+
+    # 19. Recursion spiral
+    parts = [text(320, 36, "A procedure that uses itself", size=28, bold=True)]
+    for k, (nm, size_) in enumerate([("SPIRAL 5", 5), ("SPIRAL 10", 10), ("SPIRAL 15", 15)]):
+        x = 20 + k * 150
+        parts += [box(x, 70, 130, 120, BLUE), text(x + 65, 104, nm, size=22, bold=True, mono=True, fill=BLUE[1]), text(x + 65, 138, f"FD {size_}", size=22, mono=True), text(x + 65, 168, "RT 90", size=22, mono=True)]
+        parts.append(arrow(f"M{x + 132} 130H{x + 148}", color=BLUE[1], marker="b"))
+    parts += [text(572, 138, "...", size=40, bold=True), box(430, 210, 190, 90, RED), text(525, 246, "SPIRAL 105", size=22, bold=True, mono=True, fill=RED[1]), text(525, 280, "STOP!", size=26, bold=True, fill=RED[1]),
+              *code_panel(20, 216, 390, 138, [[("TO SPIRAL ", C_KW), (":size", C_TEXT)], [("  IF ", C_KW), (":size > ", C_TEXT), ("100 ", C_NUM), ("[STOP]", C_KW)], [("  FD ", C_KW), (":size RT ", C_TEXT), ("90", C_NUM)], [("  SPIRAL ", C_KW), (":size + ", C_TEXT), ("5", C_NUM)]], size=20, pad=10),
+              text(320, 392, "1. Draw a line and turn.", size=22, anchor="middle"), text(320, 424, "2. Run SPIRAL again with a bigger number.", size=22), text(320, 456, "3. When the size is over 100, STOP.", size=22, bold=True, fill=RED[1])]
+    write("logo-recursion-spiral.svg", svg("SPIRAL 5 draws a line of 5, turns, and then runs SPIRAL 10. That draws a line of 10, turns, and runs SPIRAL 15, and so on. When the size is bigger than 100, the IF line runs STOP and the chain of procedures ends", parts))
+
+    # 20. Tree branch
+    parts = [text(320, 36, "A tree is a branch with two trees", size=28, bold=True), paper(20, 56, 300, 410)]
+    def tree(tt, size, minsize, ang, f, colf=None):
+        if size < minsize:
+            return
+        if colf:
+            tt.col, tt.w = colf(size)
+        tt.fd(size).lt(ang)
+        tree(tt, size * f, minsize, ang, f, colf)
+        tt.rt(2 * ang)
+        tree(tt, size * f, minsize, ang, f, colf)
+        tt.lt(ang)
+        tt.pu().bk(size).pd() if colf else tt.bk(size)
+    t = Tt(170, 448, 0, 1.0, INK, 3)
+    tree(t, 60 * 1.6, 10 * 1.6, 25, 0.7)
+    parts += t.svg() + [text(470, 100, "TO TREE :size", size=22, bold=True, mono=True, fill=BLUE[1])]
+    for k, (c_, d_, col) in enumerate([("FD :size", "go up", GREY), ("LT 25", "lean left", BLUE), ("TREE :size * 0.7", "small tree", GREEN), ("RT 50", "lean right", BLUE), ("TREE :size * 0.7", "small tree", GREEN), ("LT 25  BK :size", "face up, go down", GREY)]):
+        y = 118 + k * 56
+        parts += [box(336, y, 288, 46, col), text(348, y + 32, c_, size=20, bold=True, mono=True, fill=col[1], anchor="start")]
+    parts += [text(480, 470, "Smaller trees use TREE too.", size=20, fill=LINE)]
+    write("logo-tree-branch.svg", svg("One branch of TREE. The turtle goes forward by the size, turns left 25 and draws a smaller tree, turns right 50 and draws another smaller tree, turns left 25 to face the way it started, and goes back by the size. Each smaller tree is 0.7 times as long, and is drawn the same way", parts))
+
+    # 21. Tree colours
+    parts = [text(320, 36, "Brown trunk, green leaves", size=28, bold=True), paper(20, 56, 330, 410)]
+    t = Tt(185, 452, 0, 1.0, INK, 3)
+    def colf(sz):
+        return (PAL["green"] if sz < 20 else PAL["brown"]), max(1, sz / 8 + 1)
+    tree(t, 50 * 1.5, 8 * 1.5, 25, 0.75, lambda sz: ((PAL["green"] if sz < 20 * 1.5 else PAL["brown"]), max(1.5, sz / 1.5 / 8 + 1)))
+    parts += t.svg()
+    parts += [*label_box(366, 70, 254, 80, BROWN_BOX if False else AMBER, "size 20 or more", "brown and thick"), *label_box(366, 164, 254, 80, GREEN, "smaller than 20", "green and thin"),
+              text(493, 290, "IFELSE :size < 20", size=20, mono=True, bold=True), text(493, 316, "[SETPC green]", size=20, mono=True), text(493, 342, "[SETPC brown]", size=20, mono=True),
+              text(493, 392, "PU BK :size PD", size=20, mono=True, bold=True, fill=RED[1]), text(493, 420, "walks back down", size=20), text(493, 446, "without painting", size=20)]
+    write("logo-tree-colours.svg", svg("The coloured tree. Branches of size 20 or more are brown and thick. Smaller branches are green and thin. IFELSE picks the colour, SETPENSIZE :size / 8 + 1 picks the thickness, and PU BK :size PD walks back down without painting over the branch", parts))
+
+    # 22. Gallery
+    parts = [text(320, 36, "The Art Gallery", size=28, bold=True), '<rect x="20" y="56" width="600" height="360" rx="8" fill="#e2e8f0"/>']
+    frames = [(40, 76, "Star wheel"), (240, 76, "Flower"), (440, 76, "Spiral"), (40, 76 + 0, "")]
+    spots = [(50, 76), (240, 76), (430, 76)]
+    names = ["Star wheel", "Flower", "Spiral"]
+    for k, (x, y) in enumerate(spots):
+        parts += [f'<rect x="{x}" y="{y}" width="170" height="200" rx="4" fill="#ffffff" stroke="#92400e" stroke-width="8"/>', text(x + 85, y + 232, names[k], size=22, bold=True)]
+    t = Tt(135, 176, 0, 0.8, "#ca8a04", 2)
+    for _ in range(12):
+        for _ in range(5):
+            t.fd(60).rt(144)
+        t.rt(30)
+    parts.append('<rect x="54" y="80" width="162" height="192" fill="#0f172a"/>')
+    parts += t.svg()
+    t = Tt(325, 176, 0, 1.0, PAL["red"], 2)
+    for _ in range(8):
+        petal_t(t, 0.8)
+        t.rt(45)
+    parts += t.svg()
+    t = Tt(515, 176, 0, 1.0, PAL["purple"], 2)
+    sz = 1.0
+    for _ in range(120):
+        t.fd(sz * 0.9).rt(10)
+        sz += 0.1
+    parts += t.svg()
+    parts += [box(150, 330, 340, 70, AMBER), text(320, 360, "Your picture goes here!", size=24, bold=True, fill=AMBER[1]), text(320, 388, "REPEAT, an input, 2+ colours", size=20),
+              text(320, 450, "Press Save picture to keep it.", size=22, bold=True)]
+    write("logo-gallery.svg", svg("The Art Gallery project: three framed pictures on a wall, a star wheel, a flower and a spiral, and a space for your picture. Your picture goes in the gallery too. It needs REPEAT, a procedure with an input, and at least two colours", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1420,6 +1818,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7, section_8):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()
