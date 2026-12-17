@@ -31,6 +31,9 @@
   var restartBtn = root.querySelector("[data-restart]");
   var note = root.querySelector("[data-note]");
   var statusEl = root.querySelector("[data-status]");   // optional status line: place, score and moves (Zork)
+  var art = root.querySelector("[data-art]");             // optional picture: an SVG with one <g data-scene> per scene
+  var scenes = art ? art.querySelectorAll("[data-scene]") : [];
+  var game = null;                                        // the running game (Colossal Cave offers game.state().loc)
   var chips = root.querySelectorAll("[data-cmd]");
 
   var generation = 0;            // goes up on every new game, so a game that was left behind can no longer print
@@ -190,6 +193,7 @@
       readline: function () {
         return new Promise(function (resolve) {
           if (mine !== generation) { return; }               // a game that was left behind just stops
+          showScene(game && game.state ? String(game.state().loc) : lastPlace);
           waiting = resolve;
           setInputEnabled(true);
           if (!isTouch() || document.activeElement === input) { input.focus({ preventScroll: true }); }
@@ -198,6 +202,7 @@
       saveState: saveState,
       loadState: loadState,
       status: function (place, score, moves) {
+        lastPlace = place;
         if (mine !== generation || !statusEl) { return; }
         statusEl.children[0].textContent = place;
         statusEl.children[1].textContent = "Score " + score + " \u00b7 Moves " + moves;
@@ -205,7 +210,8 @@
     };
 
     if (statusEl) { statusEl.children[0].textContent = ""; statusEl.children[1].textContent = ""; }
-    var game = engine.createGame(io, {});
+    lastPlace = "";
+    game = engine.createGame(io, {});
     game.run().then(function (reason) {
       if (mine !== generation) { return; }
       waiting = null;
@@ -228,6 +234,99 @@
     if (waiting && history.length > 2 && !window.confirm("Start a new game? Your current game will be lost unless you saved it.")) { return; }
     start();
   });
+
+  // ---------- Picture ----------
+  // Each scene lists the places it shows: data-locs (Colossal Cave location numbers, space separated) or
+  // data-places (room names, separated by |). The scene marked data-default is shown everywhere else.
+  // The SVG's label is set from the scene's data-alt, so screen readers hear what the picture shows.
+
+  var lastPlace = "";
+  var currentScene = null;
+
+  function showScene(where) {
+    if (!art) { return; }
+    var pick = null, fallback = null;
+    for (var i = 0; i < scenes.length; i++) {
+      var sc = scenes[i];
+      if (sc.hasAttribute("data-default")) { fallback = sc; }
+      var locs = (sc.getAttribute("data-locs") || "").split(" ");
+      var places = (sc.getAttribute("data-places") || "").split("|");
+      if (where && (locs.indexOf(where) > -1 || places.indexOf(where) > -1)) { pick = sc; }
+    }
+    pick = pick || fallback || scenes[0];
+    if (!pick || pick === currentScene) { return; }
+    for (var j = 0; j < scenes.length; j++) { scenes[j].style.display = scenes[j] === pick ? "" : "none"; }
+    art.setAttribute("aria-label", pick.getAttribute("data-alt") || "");
+    currentScene = pick;
+  }
+
+  // ---------- Screen colours and the picture setting (shared by every game, kept in this browser) ----------
+  // Every preset passes the WCAG AA contrast ratio (4.5 to 1) for the text and for the typed commands.
+
+  var PREF_KEY = "computelounge-game-colours";
+  var PRESETS = {
+    pc:    { bg: "#000000", text: "#ffffff", cmd: "#ffff55" },
+    cream: { bg: "#141414", text: "#efe3c2", cmd: "#f2b950" },
+    green: { bg: "#001a00", text: "#33ff66", cmd: "#ccffcc" },
+    amber: { bg: "#1a0e00", text: "#ffb000", cmd: "#ffe0a0" },
+    blue:  { bg: "#0000aa", text: "#ffffff", cmd: "#ffff55" },
+    paper: { bg: "#f5efdc", text: "#1f1a14", cmd: "#7a3e00" }
+  };
+  var colourSel = root.querySelector("[data-colours]");
+  var ownBox = root.querySelector("[data-own]");
+  var ownText = root.querySelector("[data-own-text]");
+  var ownBg = root.querySelector("[data-own-bg]");
+  var picBox = root.querySelector("[data-show-pic]");
+  var warn = root.querySelector("[data-warn]");
+
+  function readPrefs() {
+    try { return JSON.parse(window.localStorage.getItem(PREF_KEY)) || {}; } catch (err) { return {}; }
+  }
+  function writePrefs(prefs) {
+    try { window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (err) { /* this browser keeps nothing */ }
+  }
+
+  function luminance(hex) {
+    var n = parseInt(hex.slice(1), 16), rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    var l = rgb.map(function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+  }
+  function contrast(a, b) {
+    var x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  function applyColours() {
+    var choice = colourSel.value, set = PRESETS[choice];
+    if (choice === "own") { set = { bg: ownBg.value, text: ownText.value, cmd: ownText.value }; }
+    ownBox.hidden = choice !== "own";
+    ["bg", "text", "cmd"].forEach(function (k) {
+      if (set) { root.style.setProperty("--gv-" + k, set[k]); } else { root.style.removeProperty("--gv-" + k); }
+    });
+    var ratio = set ? contrast(set.text, set.bg) : 21;
+    warn.textContent = ratio < 4.5
+      ? "These colours are hard to read (contrast " + ratio.toFixed(1) + " to 1). Try a lighter text or a darker background: 4.5 to 1 or more is best."
+      : "";
+  }
+
+  function savePrefs() {
+    writePrefs({ colours: colourSel.value, text: ownText.value, bg: ownBg.value, picture: picBox.checked });
+  }
+
+  function initSettings() {
+    if (!colourSel) { return; }
+    var prefs = readPrefs();
+    if (prefs.colours && colourSel.querySelector('option[value="' + prefs.colours + '"]')) { colourSel.value = prefs.colours; }
+    if (/^#[0-9a-f]{6}$/i.test(prefs.text || "")) { ownText.value = prefs.text; }
+    if (/^#[0-9a-f]{6}$/i.test(prefs.bg || "")) { ownBg.value = prefs.bg; }
+    if (prefs.picture === false) { picBox.checked = false; }
+    applyColours();
+    root.classList.toggle("gv--nopic", !picBox.checked);
+    colourSel.addEventListener("change", function () { applyColours(); savePrefs(); });
+    ownText.addEventListener("input", function () { applyColours(); savePrefs(); });
+    ownBg.addEventListener("input", function () { applyColours(); savePrefs(); });
+    picBox.addEventListener("change", function () { root.classList.toggle("gv--nopic", !picBox.checked); savePrefs(); });
+  }
 
   // ---------- Full screen ----------
   // The player fills the screen. The browser's own full screen is used where it works; otherwise the page is covered by the player
@@ -253,6 +352,8 @@
     if (event.key === "Escape" && root.classList.contains("gv--full") && !document.fullscreenElement) { setFull(false); }
   });
 
+  initSettings();
+  showScene("");
   root.hidden = false;
   start();
 })();
