@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four pen and background pairs. White on black and yellow on navy are easy to see. Black on black cannot be seen at all, and yellow on white is hard to see</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pick a pen that shows</text>
+  <rect x="16" y="54" width="296" height="104" rx="8" fill="#000000" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="56" y1="106" x2="272" y2="106" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <text x="164" y="188" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETBG black</text>
+  <text x="164" y="214" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC white</text>
+  <path d="M269 192 L275 199 L287 184" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="54" width="296" height="104" rx="8" fill="#000080" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="368" y1="106" x2="584" y2="106" stroke="#ffff00" stroke-width="12" stroke-linecap="round"/>
+  <text x="476" y="188" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETBG navy</text>
+  <text x="476" y="214" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC yellow</text>
+  <path d="M581 192 L587 199 L599 184" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="250" width="296" height="104" rx="8" fill="#000000" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="56" y1="302" x2="272" y2="302" stroke="#000000" stroke-width="12" stroke-linecap="round"/>
+  <text x="164" y="340" font-size="20" text-anchor="middle" fill="#ffffff" xml:space="preserve">Where is the line?</text>
+  <text x="164" y="384" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETBG black</text>
+  <text x="164" y="410" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC black</text>
+  <path d="M270 380 L286 396 M286 380 L270 396" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="328" y="250" width="296" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="368" y1="302" x2="584" y2="302" stroke="#ffff00" stroke-width="12" stroke-linecap="round"/>
+  <text x="476" y="384" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETBG white</text>
+  <text x="476" y="410" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC yellow</text>
+  <path d="M582 380 L598 396 M598 380 L582 396" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choose a pen colour that is very different</text>
+  <text x="320" y="470" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">from the background.</text>
+</svg>

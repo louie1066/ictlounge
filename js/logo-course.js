@@ -124,7 +124,11 @@
       if ((m = sticky(RE_QUOTE, text, i))) { toks.push({ t: "quote", v: m[0].slice(1).replace(/[“”"]+$/, ""), line: line }); i += m[0].length; continue; }
       if ((m = sticky(RE_VAR, text, i))) { toks.push({ t: "var", v: m[1], line: line }); i += m[0].length; continue; }
       if (c === ":") { throw new LogoError("Put the name of the variable straight after the colon, with no space, like " + code(":size") + ".", line); }
-      if ((m = sticky(RE_OP, text, i))) { toks.push({ t: "op", v: m[0], line: line }); i += m[0].length; continue; }
+      if ((m = sticky(RE_OP, text, i))) {
+        // A minus with a space before it and none after it is a negative number (SETXY 60 -60), not a take-away sum (60 - 60 or 60-60)
+        var neg = m[0] === "-" && (i === 0 || /[\s\[(]/.test(text[i - 1])) && i + 1 < n && !/\s/.test(text[i + 1]);
+        toks.push({ t: "op", v: m[0], line: line, neg: neg }); i += m[0].length; continue;
+      }
       if (c === ",") { throw new LogoError("Logo does not use commas. Put a space between the numbers instead, like " + code("SETXY 50 100") + ".", line); }
       if (c === "{" || c === "}") { throw new LogoError("Logo uses square brackets " + code("[ ]") + ", not curly ones " + code(c) + ".", line); }
       throw new LogoError("Logo does not know the " + code(c) + " sign. Take it out, or check what you meant to type.", line);
@@ -318,6 +322,7 @@
     for (;;) {
       var t = this.peek();
       if (!(t && t.t === "op" && (t.v === "+" || t.v === "-"))) { return a; }
+      if (t.neg) { return a; }   // "60 -60" is two numbers, so the next number starts here
       this.next();
       a = { t: "bin", op: t.v, a: a, b: this.product(), line: t.line };
     }

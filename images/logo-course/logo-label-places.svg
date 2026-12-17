@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Labels start where the turtle is. After PU and SETXY -80 60, LABEL [Top left] is written at the upper left. After SETXY 20 -60, LABEL [Bottom right] is written lower down and to the right</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Words start at the turtle</text>
+  <rect x="16" y="52" width="262" height="190" rx="8" fill="#0b1220"/>
+  <text x="28" y="83.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">PU</tspan></text>
+  <text x="28" y="111.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">-80 60</tspan></text>
+  <text x="28" y="140.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">LABEL </tspan><tspan fill="#fcd34d">[Top left]</tspan></text>
+  <text x="28" y="168.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">20 -60</tspan></text>
+  <text x="28" y="197.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">LABEL </tspan><tspan fill="#fcd34d">[Bottom right]</tspan></text>
+  <rect x="290" y="52" width="334" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="350.0" cy="136.0" r="7" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+  <text x="360" y="130" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Top left</text>
+  <circle cx="450.0" cy="256.0" r="7" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+  <text x="460" y="250" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bottom right</text>
+  <rect x="16" y="262" width="262" height="74" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="147.0" y="289" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The blue dot</text>
+  <text x="147.0" y="314" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">is the turtle's place</text>
+  <text x="320" y="380" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The words start at the turtle's place.</text>
+  <text x="320" y="412" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">They write to the right.</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">So move the turtle first.</text>
+</svg>

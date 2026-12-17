@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A drawing screen shown as a map with a grid. The middle is 0 0. The x number says how far across and the y number says how far up or down. The place 100 50 is 100 across and 50 up</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The screen is a map</text>
+  <rect x="16" y="64" width="360" height="360" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="61.0" y1="67" x2="61.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="379.0" x2="373" y2="379.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="106.0" y1="67" x2="106.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="334.0" x2="373" y2="334.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="151.0" y1="67" x2="151.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="289.0" x2="373" y2="289.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="196.0" y1="67" x2="196.0" y2="421" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="19" y1="244.0" x2="373" y2="244.0" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="241.0" y1="67" x2="241.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="199.0" x2="373" y2="199.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="286.0" y1="67" x2="286.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="154.0" x2="373" y2="154.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="331.0" y1="67" x2="331.0" y2="421" stroke="#e2e8f0" stroke-width="1.5"/>
+  <line x1="19" y1="109.0" x2="373" y2="109.0" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="106.0" y="266" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">-100</text>
+  <text x="188" y="341.0" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">-100</text>
+  <text x="286.0" y="266" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">100</text>
+  <text x="188" y="161.0" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">100</text>
+  <line x1="286.0" y1="244" x2="286.0" y2="199.0" stroke="#15803d" stroke-width="4" stroke-dasharray="7 6"/>
+  <line x1="196" y1="199.0" x2="286.0" y2="199.0" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="7 6"/>
+  <line x1="196" y1="244" x2="286.0" y2="244" stroke="#1d4ed8" stroke-width="5"/>
+  <circle cx="286.0" cy="199.0" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/>
+  <text x="298.0" y="187.0" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">100 50</text>
+  <g transform="translate(196 244) rotate(0) scale(0.9)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="182" y="284" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">0 0</text>
+  <text x="366" y="234" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">x</text>
+  <text x="218" y="92" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">y</text>
+  <rect x="392" y="80" width="232" height="74" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="508.0" y="107" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">x</text>
+  <text x="508.0" y="132" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">how far across</text>
+  <rect x="392" y="168" width="232" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="508.0" y="195" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">y</text>
+  <text x="508.0" y="220" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">how far up or down</text>
+  <rect x="392" y="256" width="232" height="74" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="508.0" y="283" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">100 50</text>
+  <text x="508.0" y="308" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">x first, then y</text>
+  <text x="508" y="372" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Two numbers name</text>
+  <text x="508" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">one place.</text>
+</svg>

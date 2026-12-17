@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>After SETXY 70 40, LABEL XCOR writes 70, because XCOR is the turtle's x. After SETXY 70 10, LABEL YCOR writes 10, because YCOR is the turtle's y</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The turtle can tell you where it is</text>
+  <rect x="16" y="52" width="250" height="160" rx="8" fill="#0b1220"/>
+  <text x="28" y="86.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">70 40</tspan></text>
+  <text x="28" y="119.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">LABEL </tspan><tspan fill="#fcd34d">XCOR</tspan></text>
+  <text x="28" y="152.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">70 10</tspan></text>
+  <text x="28" y="185.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">LABEL </tspan><tspan fill="#fcd34d">YCOR</tspan></text>
+  <rect x="16" y="230" width="250" height="74" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="141.0" y="257" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">XCOR</text>
+  <text x="141.0" y="282" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the turtle's x</text>
+  <rect x="16" y="318" width="250" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="141.0" y="345" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">YCOR</text>
+  <text x="141.0" y="370" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the turtle's y</text>
+  <rect x="286" y="52" width="338" height="400" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="292" y1="360" x2="618" y2="360" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="360" y1="58" x2="360" y2="446" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="352" y="384" font-size="20" text-anchor="end" fill="#475569" xml:space="preserve">0 0</text>
+  <line x1="486.0" y1="288.0" x2="486.0" y2="360" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 5"/>
+  <g transform="translate(486.0 288.0) rotate(0) scale(1.0)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="510.0" y="297.0" font-size="28" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">70</text>
+  
+  <g transform="translate(486.0 342.0) rotate(0) scale(1.0)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="510.0" y="351.0" font-size="28" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">10</text>
+  <text x="150" y="430" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use them with LABEL.</text>
+  <text x="150" y="458" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Later, use them in sums.</text>
+</svg>

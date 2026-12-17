@@ -935,6 +935,249 @@ def section_5():
     write("logo-street.svg", svg("A street of three houses made with the procedure HOUSE. HOUSE 40 is a small red house, HOUSE 60 a medium green one and HOUSE 80 a big blue one. HOP 70 and HOP 90 move the turtle between the houses without drawing", parts))
 
 
+def gpanel(x0, y0, size, ox, oy, sc, half, step=50, nums=True, fill="#ffffff", grid="#e2e8f0", axis="#94a3b8", numcol=LINE):
+    """A square drawing screen with a grid. (ox, oy) is where 0 0 sits on the page, sc is page pixels per turtle unit, half is how far the grid goes."""
+    out = [f'<rect x="{x0}" y="{y0}" width="{size}" height="{size}" rx="6" fill="{fill}" stroke="#94a3b8" stroke-width="3"/>']
+    v = -half
+    while v <= half:
+        col = axis if v == 0 else grid
+        w = 3 if v == 0 else 1.5
+        if x0 + 3 < ox + v * sc < x0 + size - 3:
+            out.append(f'<line x1="{ox + v * sc:.1f}" y1="{y0 + 3}" x2="{ox + v * sc:.1f}" y2="{y0 + size - 3}" stroke="{col}" stroke-width="{w}"/>')
+        if y0 + 3 < oy - v * sc < y0 + size - 3:
+            out.append(f'<line x1="{x0 + 3}" y1="{oy - v * sc:.1f}" x2="{x0 + size - 3}" y2="{oy - v * sc:.1f}" stroke="{col}" stroke-width="{w}"/>')
+        v += step
+    if nums:
+        for v in (-100, 100):
+            if abs(v) <= half:
+                out.append(text(ox + v * sc, oy + 22, str(v), size=20, fill=numcol))
+                out.append(text(ox - 8, oy - v * sc + 7, str(v), size=20, fill=numcol, anchor="end"))
+    return out
+
+
+def dot(x, y, col=RED[1], r=7):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}" stroke="#ffffff" stroke-width="2"/>'
+
+
+def section_6():
+    # 1. Coordinates: the screen is a map
+    ox, oy, sc = 196, 244, 0.9
+    px, py = ox + 100 * sc, oy - 50 * sc
+    parts = [text(320, 36, "The screen is a map", size=28, bold=True),
+             *gpanel(16, 64, 360, ox, oy, sc, 200),
+             f'<line x1="{px}" y1="{oy}" x2="{px}" y2="{py}" stroke="{GREEN[1]}" stroke-width="4" stroke-dasharray="7 6"/>',
+             f'<line x1="{ox}" y1="{py}" x2="{px}" y2="{py}" stroke="{BLUE[1]}" stroke-width="4" stroke-dasharray="7 6"/>',
+             f'<line x1="{ox}" y1="{oy}" x2="{px}" y2="{oy}" stroke="{BLUE[1]}" stroke-width="5"/>',
+             dot(px, py), text(px + 12, py - 12, "100 50", size=22, anchor="start", bold=True, fill=RED[1]),
+             turtle(ox, oy, 0, s=0.9), text(ox - 14, oy + 40, "0 0", size=22, anchor="end", bold=True),
+             text(ox + 170, oy - 10, "x", size=26, bold=True, fill=BLUE[1]), text(ox + 22, 92, "y", size=26, bold=True, fill=GREEN[1]),
+             *label_box(392, 80, 232, 74, BLUE, "x", "how far across"),
+             *label_box(392, 168, 232, 74, GREEN, "y", "how far up or down"),
+             *label_box(392, 256, 232, 74, AMBER, "100 50", "x first, then y", head_mono=True),
+             text(508, 372, "Two numbers name", size=22), text(508, 400, "one place.", size=22)]
+    write("logo-coordinate-grid.svg", svg("A drawing screen shown as a map with a grid. The middle is 0 0. The x number says how far across and the y number says how far up or down. The place 100 50 is 100 across and 50 up", parts))
+
+    # 2. Plus and minus
+    ox, oy, sc = 166, 220, 1.0
+    spots = [(75, 75, "75 75"), (-75, 75, "-75 75"), (-75, -75, "-75 -75"), (75, -75, "75 -75")]
+    parts = [text(320, 36, "Plus and minus", size=28, bold=True), *gpanel(16, 70, 300, ox, oy, sc, 150, nums=False)]
+    for x, y, lab in spots:
+        parts += [dot(ox + x * sc, oy - y * sc), text(ox + x * sc, oy - y * sc + (-14 if y > 0 else 30), lab, size=20, bold=True, fill=RED[1])]
+    parts += [turtle(ox, oy, 0, s=0.8),
+              *label_box(336, 70, 288, 62, GREEN, "Right: x is plus", "75 75 is right and up"),
+              *label_box(336, 146, 288, 62, PURPLE, "Left: x is minus", "-75 75 is left and up"),
+              *label_box(336, 222, 288, 62, AMBER, "Up: y is plus", "75 75 is right and up"),
+              *label_box(336, 298, 288, 62, RED, "Down: y is minus", "75 -75 is right and down"),
+              text(320, 420, "A minus sign means the other way.", size=24, bold=True),
+              text(320, 454, "The middle is 0 0.", size=22, fill=LINE)]
+    write("logo-plus-minus.svg", svg("The four quarters of the screen. Right of the middle x is plus and left is minus. Above the middle y is plus and below is minus. The places 75 75, -75 75, -75 -75 and 75 -75 are shown", parts))
+
+    # 3. FD and turns compared with SETXY
+    def mini(x0, y0, w, h, ox_, oy_):
+        return [paper(x0, y0, w, h), f'<line x1="{x0 + 6}" y1="{oy_}" x2="{x0 + w - 6}" y2="{oy_}" stroke="#cbd5e1" stroke-width="2"/>',
+                f'<line x1="{ox_}" y1="{y0 + 6}" x2="{ox_}" y2="{y0 + h - 6}" stroke="#cbd5e1" stroke-width="2"/>']
+    parts = [text(320, 34, "Two ways to reach 100 50", size=28, bold=True),
+             *code_panel(16, 52, 296, 166, [[("RT ", C_BODY), ("90", C_NUM)], [("FD ", C_BODY), ("100", C_NUM)], [("LT ", C_BODY), ("90", C_NUM)], [("FD ", C_BODY), ("50", C_NUM)]], size=22, pad=12),
+             *code_panel(328, 52, 296, 166, [[("SETXY ", C_BODY), ("100 50", C_NUM)]], size=30, pad=18),
+             *mini(16, 230, 296, 170, 66, 366), *mini(328, 230, 296, 170, 378, 366),
+             poly([(66, 366), (166, 366), (166, 316)], color=BLUE[1], width=7), turtle(166, 316, 0, s=1.1),
+             arrow("M378 366L466 322", color=GREEN[1], width=7, marker="g"), turtle(478, 316, 0, s=1.1),
+             text(164, 428, "4 commands", size=24, bold=True, fill=BLUE[1]), text(476, 428, "1 command", size=24, bold=True, fill=GREEN[1]),
+             text(164, 458, "follow the turtle's way", size=20, fill=LINE), text(476, 458, "go straight to the place", size=20, fill=LINE)]
+    write("logo-setxy-jump.svg", svg("Reaching the place 100 50 with FD and turns takes four commands: RT 90, FD 100, LT 90 and FD 50. SETXY 100 50 takes one command and goes straight to the place", parts))
+
+    # 4. Join the dots
+    ox, oy, sc = 300, 360, 2.2
+    pts = [(100, 0), (50, 100), (0, 0)]
+    P = [(ox + x * sc, oy - y * sc) for x, y in pts]
+    parts = [text(320, 34, "Join the dots", size=28, bold=True),
+             *code_panel(16, 52, 220, 118, [[("SETXY ", C_BODY), ("100 0", C_NUM)], [("SETXY ", C_BODY), ("50 100", C_NUM)], [("SETXY ", C_BODY), ("0 0", C_NUM)]], size=22, pad=12),
+             *label_box(16, 190, 220, 74, BLUE, "Dot 1", "100 0", head_mono=False),
+             *label_box(16, 278, 220, 74, GREEN, "Dot 2", "50 100"),
+             *label_box(16, 366, 220, 74, AMBER, "Dot 3", "0 0 (home)"),
+             paper(256, 52, 368, 400), f'<line x1="262" y1="{oy}" x2="618" y2="{oy}" stroke="#cbd5e1" stroke-width="2"/><line x1="{ox}" y1="58" x2="{ox}" y2="446" stroke="#cbd5e1" stroke-width="2"/>',
+             poly([(ox, oy), P[0], P[1], P[2]], color=BLUE[1], width=7, close=True)]
+    for k, ((x, y), (a, b)) in enumerate(zip(pts, P)):
+        parts += [badge(a + (26 if k == 0 else (30 if k == 1 else 0)), b + (-4 if k == 1 else 38), str(k + 1), col=RED, r=20, size=22), dot(a, b)]
+    parts += [turtle(ox, oy, 0, s=0.9)]
+    write("logo-setxy-dots.svg", svg("Three SETXY commands join three dots: SETXY 100 0, SETXY 50 100 and SETXY 0 0. The turtle draws a line from each dot to the next and makes a triangle", parts))
+
+    # 5. Pen up to jump
+    ox, oy, sc = 457, 191, 1.2
+    parts = [text(320, 34, "Pen up to jump, pen down to draw", size=26, bold=True),
+             *code_panel(16, 52, 250, 290, [[("PU", C_END)], [("SETXY ", C_BODY), ("-80 60", C_NUM)], [("PD", C_TO)], [("SETXY ", C_BODY), ("-80 -60", C_NUM)], [("PU", C_END)], [("SETXY ", C_BODY), ("80 60", C_NUM)], [("PD", C_TO)], [("SETXY ", C_BODY), ("80 -60", C_NUM)]], size=22, pad=12),
+             paper(286, 52, 338, 290),
+             poly([(ox - 80 * sc, oy - 60 * sc), (ox - 80 * sc, oy + 60 * sc)], color=BLUE[1], width=8),
+             poly([(ox + 80 * sc, oy - 60 * sc), (ox + 80 * sc, oy + 60 * sc)], color=BLUE[1], width=8),
+             arrow(f"M{ox - 80 * sc + 14:.1f} {oy + 60 * sc - 6:.1f}L{ox + 80 * sc - 14:.1f} {oy - 60 * sc + 6:.1f}", color=RED[1], width=4, marker="r", dash=True),
+             f'<rect x="{ox - 62}" y="{oy - 18}" width="124" height="34" rx="6" fill="#ffffff"/>', text(ox, oy + 7, "PU: no line", size=22, bold=True, fill=RED[1]),
+             *label_box(16, 360, 300, 74, GREEN, "PD", "pen down: the turtle draws"),
+             *label_box(324, 360, 300, 74, RED, "PU", "pen up: the turtle only jumps"),
+             text(320, 466, "Two separate lines.", size=22, bold=True)]
+    write("logo-setxy-pen-up.svg", svg("Code that uses PU before each SETXY jump and PD before each line. Two separate vertical lines are drawn, and the jump between them is a dashed line that shows no line is drawn", parts))
+
+    # 6. SETX and SETY
+    ox, oy, sc = 196, 296, 1.3
+    parts = [text(320, 36, "SETX and SETY", size=28, bold=True), *gpanel(16, 56, 360, ox, oy, sc, 100, nums=False),
+             arrow(f"M{ox + 8} {oy}H{ox + 100 * sc - 8}", color=BLUE[1], width=7, marker="b"), arrow(f"M{ox + 100 * sc} {oy - 8}V{oy - 60 * sc + 8}", color=GREEN[1], width=7, marker="g"),
+             turtle(ox, oy, 0, s=0.9), dot(ox + 100 * sc, oy - 60 * sc),
+             text(ox + 65 * sc, oy + 30, "SETX 100", size=22, bold=True, fill=BLUE[1], mono=True), text(ox + 100 * sc - 30, oy - 30 * sc, "SETY 60", size=22, bold=True, fill=GREEN[1], mono=True, anchor="end"),
+             *label_box(392, 80, 232, 80, BLUE, "SETX", "only x changes"), *label_box(392, 176, 232, 80, GREEN, "SETY", "only y changes"),
+             text(508, 320, "The other number", size=22), text(508, 348, "stays the same.", size=22), text(508, 392, "Start: 0 0", size=22, fill=LINE, bold=True), text(508, 420, "End: 100 60", size=22, fill=LINE, bold=True)]
+    write("logo-setx-sety.svg", svg("SETX 100 moves the turtle across to x 100 and y stays 0. Then SETY 60 moves it up to y 60 and x stays 100", parts))
+
+    # 7. SETXY does not turn the turtle
+    ox, oy, sc = 130, 330, 1.2
+    parts = [text(320, 36, "SETXY does not turn the turtle", size=26, bold=True), *gpanel(16, 56, 360, ox, oy, sc, 150, nums=False),
+             ghost(ox, oy, 0, 1.0), arrow(f"M{ox + 22} {oy}H{ox + 100 * sc - 22}", color=BLUE[1], width=6, marker="b"),
+             arrow(f"M{ox + 100 * sc} {oy - 30}V{oy - 50 * sc}", color=GREEN[1], width=6, marker="g"),
+             turtle(ox + 100 * sc, oy, 0, s=1.0), dot(ox + 100 * sc, oy - 50 * sc),
+             text(ox + 30, oy + 40, "SETXY 100 0", size=20, bold=True, fill=BLUE[1], mono=True, anchor="start"), text(ox + 100 * sc + 30, oy - 25 * sc, "FD 50", size=20, bold=True, fill=GREEN[1], mono=True, anchor="start"),
+             *label_box(392, 80, 232, 74, BLUE, "SETXY", "moves the turtle"), *label_box(392, 168, 232, 74, RED, "It does not turn", "the turtle"),
+             *label_box(392, 256, 232, 74, GREEN, "FD 50", "goes the way it faces"),
+             text(508, 376, "Still facing up!", size=22, bold=True)]
+    write("logo-setxy-no-turn.svg", svg("After SETXY 100 0 the turtle is at x 100 but it still faces up, so FD 50 goes up to 100 50", parts))
+
+    # 8. SETHEADING compass
+    cx, cy = 320, 252
+    parts = [text(320, 34, "SETH points the turtle", size=28, bold=True),
+             f'<circle cx="{cx}" cy="{cy}" r="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>', turtle(cx, cy, 0, s=1.8)]
+    for hd, col, mk, lab, xo, yo in ((0, GREEN, "g", "0", 0, -142), (90, BLUE, "b", "90", 150, 8), (180, AMBER, "a", "180", 0, 150), (270, PURPLE, "p", "270", -150, 8)):
+        ax, ay = pt(cx, cy, 52, hd)
+        bx, by = pt(cx, cy, 108, hd)
+        parts += [arrow(f"M{ax:.1f} {ay:.1f}L{bx:.1f} {by:.1f}", color=col[1], width=6, marker=mk),
+                  text(cx + xo, cy + yo, lab, size=30, bold=True, fill=col[1])]
+    parts += [text(cx, 132, "SETH 0", size=22, mono=True, fill=GREEN[1], bold=True), text(cx + 152, cy + 44, "SETH 90", size=22, mono=True, fill=BLUE[1], bold=True),
+              text(cx, cy + 188, "SETH 180", size=22, mono=True, fill=AMBER[1], bold=True), text(cx - 152, cy + 44, "SETH 270", size=22, mono=True, fill=PURPLE[1], bold=True),
+              text(cx, 470, "Up is 0. Right is 90. Down is 180. Left is 270.", size=21, fill=LINE)]
+    write("logo-setheading-compass.svg", svg("SETH points the turtle a new way. SETH 0 points up, SETH 90 points right, SETH 180 points down and SETH 270 points left", parts))
+
+    # 9. RT adds, SETH sets
+    parts = [text(320, 34, "RT adds. SETH sets.", size=28, bold=True), box(16, 56, 296, 340, BLUE), box(328, 56, 296, 340, GREEN),
+             text(164, 94, "RT 90", size=28, bold=True, fill=BLUE[1], mono=True), text(476, 94, "SETH 90", size=28, bold=True, fill=GREEN[1], mono=True),
+             turtle(86, 190, 90, s=1.5), text(86, 250, "faces 90", size=20), arrow("M126 190H202", color=BLUE[1], width=5, marker="b"), turtle(242, 190, 180, s=1.5), text(242, 250, "faces 180", size=20),
+             text(164, 306, "90 + 90 = 180", size=24, bold=True, fill=BLUE[1]), text(164, 340, "turns 90 more", size=22),
+             turtle(398, 190, 180, s=1.5), text(398, 250, "faces 180", size=20), arrow("M438 190H514", color=GREEN[1], width=5, marker="g"), turtle(554, 190, 90, s=1.5), text(554, 250, "faces 90", size=20),
+             text(476, 306, "faces 90, always", size=24, bold=True, fill=GREEN[1]), text(476, 340, "whatever it did before", size=21),
+             text(320, 440, "RT turns from where the turtle is.", size=22), text(320, 468, "SETH points to a number.", size=22, bold=True)]
+    write("logo-rt-vs-seth.svg", svg("RT 90 turns the turtle 90 degrees more, so a turtle facing 90 now faces 180. SETH 90 points the turtle to 90 whatever way it faced before, so a turtle facing 180 now faces 90", parts))
+
+    # 10. Eight directions
+    cx, cy = 320, 258
+    parts = [text(320, 34, "Eight directions", size=28, bold=True), turtle(cx, cy, 0, s=1.2)]
+    cols = [GREEN, RED, BLUE, RED, AMBER, RED, PURPLE, RED]
+    for k in range(8):
+        hd = k * 45
+        ax, ay = pt(cx, cy, 30, hd)
+        bx, by = pt(cx, cy, 128, hd)
+        tx, ty = pt(cx, cy, 168, hd)
+        parts += [line(f"{ax:.1f}", f"{ay:.1f}", f"{bx:.1f}", f"{by:.1f}", color=cols[k][1], width=6), text(f"{tx:.1f}", f"{ty + 9:.1f}", str(hd), size=28, bold=True, fill=cols[k][1])]
+    parts += [text(320, 466, "A new spoke every 45 degrees.", size=22, fill=LINE)]
+    write("logo-eight-directions.svg", svg("Eight directions the turtle can face, one every 45 degrees: 0, 45, 90, 135, 180, 225, 270 and 315", parts))
+
+    # 11. The parts of LABEL
+    parts = [text(320, 38, "Write words with LABEL", size=28, bold=True),
+             *code_panel(20, 56, 600, 84, [[("LABEL ", C_TO), ("[", C_NUM), ("Hello", C_NAME), ("]", C_NUM)]], size=34, pad=16),
+             *label_box(20, 160, 190, 80, BLUE, "LABEL", "writes words"), *label_box(225, 160, 190, 80, AMBER, "[ ]", "hold the words"), *label_box(430, 160, 190, 80, GREEN, "Hello", "the words"),
+             paper(180, 262, 280, 130), text(260, 340, "Hello", size=32, bold=True, anchor="start"), turtle(240, 336, 0, s=0.9),
+             text(320, 428, "Write the words inside square brackets.", size=24, bold=True), text(320, 460, "No brackets, no label.", size=21, fill=LINE)]
+    write("logo-label-parts.svg", svg("LABEL [Hello] has three parts. LABEL writes words, the square brackets hold the words, and Hello is the words. The word Hello appears on the screen where the turtle is", parts))
+
+    # 12. Where the words go
+    ox, oy, sc = 430, 196, 1.0
+    parts = [text(320, 34, "Words start at the turtle", size=28, bold=True),
+             *code_panel(16, 52, 262, 190, [[("PU", C_END)], [("SETXY ", C_BODY), ("-80 60", C_NUM)], [("LABEL ", C_TO), ("[Top left]", C_NAME)], [("SETXY ", C_BODY), ("20 -60", C_NUM)], [("LABEL ", C_TO), ("[Bottom right]", C_NAME)]], size=19, pad=12),
+             paper(290, 52, 334, 290),
+             dot(ox - 80, oy - 60, col=BLUE[1]), text(ox - 70, oy - 66, "Top left", size=24, bold=True, anchor="start"),
+             dot(ox + 20, oy + 60, col=BLUE[1]), text(ox + 30, oy + 54, "Bottom right", size=24, bold=True, anchor="start"),
+             *label_box(16, 262, 262, 74, BLUE, "The blue dot", "is the turtle's place"),
+             text(320, 380, "The words start at the turtle's place.", size=24, bold=True), text(320, 412, "They write to the right.", size=22),
+             text(320, 450, "So move the turtle first.", size=22, bold=True, fill=RED[1])]
+    write("logo-label-places.svg", svg("Labels start where the turtle is. After PU and SETXY -80 60, LABEL [Top left] is written at the upper left. After SETXY 20 -60, LABEL [Bottom right] is written lower down and to the right", parts))
+
+    # 13. XCOR and YCOR
+    ox, oy, sc = 360, 360, 1.8
+    parts = [text(320, 34, "The turtle can tell you where it is", size=26, bold=True),
+             *code_panel(16, 52, 250, 160, [[("SETXY ", C_BODY), ("70 40", C_NUM)], [("LABEL ", C_TO), ("XCOR", C_NAME)], [("SETXY ", C_BODY), ("70 10", C_NUM)], [("LABEL ", C_TO), ("YCOR", C_NAME)]], size=22, pad=12),
+             *label_box(16, 230, 250, 74, BLUE, "XCOR", "the turtle's x"), *label_box(16, 318, 250, 74, GREEN, "YCOR", "the turtle's y"),
+             paper(286, 52, 338, 400), f'<line x1="292" y1="{oy}" x2="618" y2="{oy}" stroke="#cbd5e1" stroke-width="2"/>',
+             f'<line x1="{ox}" y1="58" x2="{ox}" y2="446" stroke="#cbd5e1" stroke-width="2"/>',
+             text(ox - 8, oy + 24, "0 0", size=20, anchor="end", fill=LINE)]
+    for (x, y, shown, col) in ((70, 40, "70", BLUE[1]), (70, 10, "10", GREEN[1])):
+        tx, ty = ox + x * sc, oy - y * sc
+        parts += [f'<line x1="{tx}" y1="{ty}" x2="{tx}" y2="{oy}" stroke="{col}" stroke-width="3" stroke-dasharray="6 5"/>' if y == 40 else "",
+                  turtle(tx, ty, 0, s=1.0), text(tx + 24, ty + 9, shown, size=28, bold=True, anchor="start", fill=col)]
+    parts += [text(150, 430, "Use them with LABEL.", size=22, bold=True), text(150, 458, "Later, use them in sums.", size=20, fill=LINE)]
+    write("logo-xcor-ycor.svg", svg("After SETXY 70 40, LABEL XCOR writes 70, because XCOR is the turtle's x. After SETXY 70 10, LABEL YCOR writes 10, because YCOR is the turtle's y", parts))
+
+    # 14. SETBG
+    def screen(x0, y0, w, h, bg):
+        return f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="6" fill="{bg}" stroke="#94a3b8" stroke-width="3"/>'
+    sqp = centred(polygon_pts(4, 80, 0, 0, 1.0), 164, 200)
+    sqq = centred(polygon_pts(4, 80, 0, 0, 1.0), 476, 200)
+    parts = [text(320, 34, "SETBG colours the screen", size=28, bold=True), text(164, 78, "Before", size=24, bold=True), text(476, 78, "After SETBG yellow", size=24, bold=True),
+             screen(16, 94, 296, 220, "#ffffff"), screen(328, 94, 296, 220, "#ffff00"), poly(sqp, color=BLUE[1], width=7, close=True), poly(sqq, color=BLUE[1], width=7, close=True),
+             *code_panel(16, 332, 296, 62, [[("REPEAT ", C_BODY), ("4 ", C_NUM), ("[FD ", C_BODY), ("80 ", C_NUM), ("RT ", C_BODY), ("90", C_NUM), ("]", C_BODY)]], size=20, pad=10),
+             *code_panel(328, 332, 296, 62, [[("SETBG ", C_TO), ("yellow", C_NAME)]], size=26, pad=10),
+             text(320, 436, "The whole screen changes colour.", size=24, bold=True), text(320, 466, "The lines stay where they are.", size=21, fill=LINE)]
+    write("logo-background-colour.svg", svg("Before SETBG the screen is white with a blue square on it. After SETBG yellow the whole screen is yellow and the blue square is still there", parts))
+
+    # 15. Contrast
+    tiles = [("black", "white", True, "Easy to see"), ("navy", "yellow", True, "Easy to see"), ("black", "black", False, "You cannot see it!"), ("white", "yellow", False, "Hard to see")]
+    hexes = {"black": "#000000", "white": "#ffffff", "navy": "#000080", "yellow": "#ffff00"}
+    parts = [text(320, 34, "Pick a pen that shows", size=28, bold=True)]
+    for k, (bg, pen, good, why) in enumerate(tiles):
+        x0 = 16 + (k % 2) * 312
+        y0 = 54 + (k // 2) * 196
+        parts += [f'<rect x="{x0}" y="{y0}" width="296" height="104" rx="8" fill="{hexes[bg]}" stroke="#94a3b8" stroke-width="3"/>',
+                  line(x0 + 40, y0 + 52, x0 + 256, y0 + 52, color=hexes[pen], width=12)]
+        if bg == pen:
+            parts.append(text(x0 + 148, y0 + 90, "Where is the line?", size=20, fill="#ffffff"))
+        parts += [text(x0 + 148, y0 + 134, f"SETBG {bg}", size=20, mono=True, bold=True), text(x0 + 148, y0 + 160, f"SETPC {pen}", size=20, mono=True, bold=True),
+                  tick(x0 + 262, y0 + 138) if good else cross(x0 + 262, y0 + 138)]
+    parts += [text(320, 444, "Choose a pen colour that is very different", size=22, bold=True), text(320, 470, "from the background.", size=22, bold=True)]
+    write("logo-contrast.svg", svg("Four pen and background pairs. White on black and yellow on navy are easy to see. Black on black cannot be seen at all, and yellow on white is hard to see", parts))
+
+    # 16. Night sky project
+    ox, oy, sc = 320, 240, 0.9
+    def star(x, y, size, col="#fde047"):
+        out = []
+        for k in range(8):
+            ax, ay = pt(ox + x * sc, oy - y * sc, 0, k * 45)
+            bx, by = pt(ox + x * sc, oy - y * sc, size * sc, k * 45)
+            out.append(line(f"{ax:.1f}", f"{ay:.1f}", f"{bx:.1f}", f"{by:.1f}", color=col, width=4))
+        return out
+    parts = [text(320, 34, "Project: Night sky", size=28, bold=True), f'<rect x="140" y="60" width="360" height="360" rx="8" fill="#000080" stroke="#94a3b8" stroke-width="3"/>',
+             *star(-120, 120, 15), *star(0, 70, 25), *star(110, 130, 20),
+             line(ox - 180 * sc, oy + 130 * sc, ox + 180 * sc, oy + 130 * sc, color="#00ff00", width=5),
+             line(ox + 120 * sc, oy - 70 * sc, ox + 70.5 * sc, oy - 20.5 * sc, color="#ffffff", width=5),
+             text(ox - 50 * sc, oy + 165 * sc, "Night sky", size=24, anchor="start", fill="#ffffff", bold=True),
+             text(ox - 120 * sc, oy - 120 * sc + 40, "-120 120", size=20, fill="#fcd34d", bold=True), text(ox, oy - 70 * sc + 44, "0 70", size=20, fill="#fcd34d", bold=True),
+             text(ox + 110 * sc, oy - 130 * sc + 40, "110 130", size=20, fill="#fcd34d", bold=True),
+             text(320, 452, "Stars placed with SETXY on a dark sky.", size=22, bold=True)]
+    write("logo-night-sky.svg", svg("The Night sky project: a navy sky with three yellow stars placed with SETXY at -120 120, 0 70 and 110 130, a green ground line, a white shooting star and the words Night sky", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -942,6 +1185,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2, section_3, section_4, section_5):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

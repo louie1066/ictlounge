@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Eight directions the turtle can face, one every 45 degrees: 0, 45, 90, 135, 180, 225, 270 and 315</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eight directions</text>
+  <g transform="translate(320 258) rotate(0) scale(1.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <line x1="320.0" y1="228.0" x2="320.0" y2="130.0" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+  <text x="320.0" y="99.0" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0</text>
+  <line x1="341.2" y1="236.8" x2="410.5" y2="167.5" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+  <text x="438.8" y="148.2" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">45</text>
+  <line x1="350.0" y1="258.0" x2="448.0" y2="258.0" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
+  <text x="488.0" y="267.0" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">90</text>
+  <line x1="341.2" y1="279.2" x2="410.5" y2="348.5" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+  <text x="438.8" y="385.8" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">135</text>
+  <line x1="320.0" y1="288.0" x2="320.0" y2="386.0" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+  <text x="320.0" y="435.0" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">180</text>
+  <line x1="298.8" y1="279.2" x2="229.5" y2="348.5" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+  <text x="201.2" y="385.8" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">225</text>
+  <line x1="290.0" y1="258.0" x2="192.0" y2="258.0" stroke="#6d28d9" stroke-width="6" stroke-linecap="round"/>
+  <text x="152.0" y="267.0" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">270</text>
+  <line x1="298.8" y1="236.8" x2="229.5" y2="167.5" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+  <text x="201.2" y="148.2" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">315</text>
+  <text x="320" y="466" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">A new spoke every 45 degrees.</text>
+</svg>
