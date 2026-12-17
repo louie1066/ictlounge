@@ -5113,8 +5113,8 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 @media (min-width: 1024px) {
   html.ce-full-open, html.ce-full-open body { overflow: hidden; }
   .ce.ce--full {
-    position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 20px; overflow: auto; background: var(--bg);
-    --ce-h: calc(100vh - 15.5rem); --ce-h: calc(100dvh - 15.5rem);
+    position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 10vw; overflow: auto; background: var(--bg);   /* 10vw each side: the boxes take 80% of the width */
+    --ce-h: min(calc(100vh - 15.5rem), calc(80vh - 56px)); --ce-h: min(calc(100dvh - 15.5rem), calc(80dvh - 56px));   /* the preview (ce-h + 56px) takes at most 80% of the height */
   }
   .ce.ce--full .ce-keynote, .ce.ce--full .ce-images { display: none; }
   .ce.ce--full .ce-preview { height: calc(var(--ce-h) + 56px); }
@@ -5261,8 +5261,9 @@ html.py-full-open, html.py-full-open body { overflow: hidden; }
   --ce-h: calc(100vh - 230px); --ce-h: calc(100dvh - 230px);
 }
 .py.py--full .ce-keynote { display: none; }
+@media (min-width: 768px) { .py.py--full { padding-left: 10vw; padding-right: 10vw; } }   /* the boxes take 80% of the width */
 @media (min-width: 1024px) {
-  .py.py--full { --ce-h: calc(100vh - 210px); --ce-h: calc(100dvh - 210px); }
+  .py.py--full { --ce-h: min(calc(100vh - 210px), 80vh); --ce-h: min(calc(100dvh - 210px), 80dvh); }   /* and at most 80% of the height */
   .py.py--full.py--turtle .py-console { height: 28vh; }
   .py.py--full.py--turtle .py-turtle { max-width: min(400px, calc(100vh - 28vh - 240px)); }
 }
@@ -6376,7 +6377,8 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 }
 /* Dark background behind the open Cheat sheet: the same black and the same 0.22s fade as the enlarged-picture viewer.
    It sits above the header (50) and the page, below the Cheat sheet button and panel (60). */
-.pc-cheat-shade { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, 0.88); animation: viewer-fade 0.22s ease-out; }
+.pc-cheat-shade { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, 0.7); animation: viewer-fade 0.22s ease-out; }
+@media (min-width: 1024px) { .pc-cheat-shade { background: rgba(0, 0, 0, 0.3); } }   /* laptops and desktops: a light shade only */
 .pc-cheat-shade[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .pc-cheat-shade { animation: none; } }
 @media print { .pc-cheat-shade { display: none !important; } }
@@ -7201,7 +7203,8 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-full { position: fixed; inset: 0; z-index: 2000; box-sizing: border-box; margin: 0; padding: 10px 20px; overflow: auto; background: var(--bg); --hc-chrome: 18.2rem; }
 .pc-editor.hc-full { --hc-chrome: 11.7rem; }
 .hc-full .pc-editor { margin-top: 6px; }
-.hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc((100vh - var(--hc-chrome)) / 2); --ce-h: calc((100dvh - var(--hc-chrome)) / 2); }
+.hc-full .pc-editor, .pc-editor.hc-full { --ce-h: min(calc((100vh - var(--hc-chrome)) / 2), 40vh); --ce-h: min(calc((100dvh - var(--hc-chrome)) / 2), 40dvh); }   /* stacked: both boxes together take at most 80% of the height */
+@media (min-width: 768px) { .hc-full { padding-left: 10vw; padding-right: 10vw; } }   /* the boxes take 80% of the width */
 .hc-full .pc-keynote, .hc-full .pc-test { display: none; }
 .hc-full .pc-status { min-height: 0; margin: 2px 0 6px; }
 .hc-full .pc-checks-title { margin: 4px 0; }
@@ -7209,7 +7212,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-full .pc-checks li { margin: 0; }
 .hc-full .pc-hint { margin: 0 0 6px; }
 @media (min-width: 1024px) {
-  .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc(100vh - var(--hc-chrome)); --ce-h: calc(100dvh - var(--hc-chrome)); }
+  .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: min(calc(100vh - var(--hc-chrome)), 80vh); --ce-h: min(calc(100dvh - var(--hc-chrome)), 80dvh); }   /* side by side: each box at most 80% of the height */
 }
 
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with

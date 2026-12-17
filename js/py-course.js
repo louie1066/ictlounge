@@ -1106,7 +1106,7 @@
       });
     }
 
-    this.focus = function () { area.focus(); };
+    this.focus = function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); };
     setCode(opts.code);
     if (isTask && opts.task.starter !== opts.code) { say("Your saved code is back from last time."); }
   }
@@ -1252,7 +1252,10 @@
       box.querySelector("pre").hidden = true;
       var pair = box.closest(".pc-pair");   // Python beside pseudocode: the editor needs the full width, so the pair stacks
       if (pair) { pair.classList.add("has-editor"); }
-      new Editor(box, { code: code }).focus();
+      var editor = new Editor(box, { code: code });
+      // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
+      var runBtn = box.querySelector(".py-run");
+      Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
     });
   }
 
