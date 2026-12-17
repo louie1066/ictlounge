@@ -40,6 +40,7 @@
   --chrome-text: #f1f5f9;
   --footer-text: #e2e8f0;
   --panel-green-bg: #14291f; --panel-green-border: #4ade80;
+  --keyterm-border: #4ade80;   /* key word cards: dark-mode border */
   --panel-yellow-bg: #2b2a14; --panel-yellow-border: #fbbf24;
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
@@ -77,6 +78,7 @@
   --warn-text: #3a3a3a;
   --panel-green-bg: #eeffee;     /* old w3-panel-green: key words */
   --panel-green-border: #4caf50;
+  --keyterm-border: #2e7d32;   /* key word cards: darker so the border meets 3:1 against white */
   --panel-yellow-bg: #fefee4;    /* old w3-panel-yellow: definitions */
   --panel-yellow-border: #ffc107;
   --panel-red-bg: #ffecec;       /* old w3-panel-red: warnings */
@@ -7237,11 +7239,11 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
    the important part highlighted. They replace the blue cards for new words. */
-.keyterm { background: var(--surface); border: 2px solid var(--panel-blue-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+.keyterm { background: var(--panel-green-bg); border: 2px solid var(--keyterm-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
 .keyterm + .keyterm { margin-top: 10px; }
 .keyterm-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
 .keyterm-word { font-style: normal; font-weight: 700; font-size: 1.15rem; color: var(--title); }
-.keyterm-chip { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--link); background: var(--panel-blue-bg);
+.keyterm-chip { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--title); background: var(--surface);
   border-radius: 999px; padding: 2px 10px; }
 .keyterm-say { margin: 0; }
 .keyterm-eg { margin: 8px 0 0; }
