@@ -2605,6 +2605,21 @@ def example_boxes(html):
     return ''.join(out)
 
 
+CALLOUT_CARD = re.compile(r'(<h2[^>]*>\s*Lesson Objectives\s*</h2>\s*)?<aside class="callout callout-(yellow|blue)">(\s*<p>(?:<strong>)?For example)?', re.I)
+
+
+def callout_chips(html):
+    """Lesson cards in the key word card style (Mark, 18 Dec 2026): yellow cards get a "Definition" label, blue cards
+    a "Note" label, or "Example" when they start "For example". The Lesson Objectives card is left as it is."""
+    def card(m):
+        if m.group(1):
+            return m.group(0)
+        label = "Definition" if m.group(2) == "yellow" else ("Example" if m.group(3) else "Note")
+        return (f'<aside class="callout callout-{m.group(2)} callout-card"><span class="callout-chip">{label}'
+                f'<span class="visually-hidden">: </span></span>' + (m.group(3) or ""))
+    return CALLOUT_CARD.sub(card, html)
+
+
 def lesson_activity_script(lesson):
     """A lesson body with in-page activities (data-activity) loads js/activity.js, which marks them."""
     if lesson.get("is_test") or lesson.get("is_summary"):
@@ -2676,7 +2691,7 @@ def lesson_content(lesson, lessons, preview=False):
     else:
         body = (LESSON_DIR / "body" / f"{lesson['id']}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
     # The "Lesson Objectives" section goes in the header card (after a dividing line), not in its own card.
-    parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(example_boxes(body)))) if p.strip()]
+    parts = [p for p in re.split(r'(?=<h2[\s>])', lift_leads(group_figures(callout_chips(example_boxes(body))))) if p.strip()]
     objectives = ""
     if parts and re.match(r'<h2[^>]*>\s*Lesson Objectives\s*</h2>', parts[0], re.I):
         first = parts.pop(0)

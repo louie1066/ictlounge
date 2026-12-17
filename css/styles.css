@@ -47,6 +47,8 @@
   --panel-yellow-bg: #2b2a14; --panel-yellow-border: #fbbf24;
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
+  --def-border: #fbbf24; --def-chip-bg: #fbbf24; --def-chip-text: #1a1a1a;    /* Definition and Note cards on lessons */
+  --note-border: #60a5fa; --note-chip-bg: #60a5fa; --note-chip-text: #0f172a;
   --panel-purple-bg: #251a36; --panel-purple-border: #c084fc;
   --mark-bg: #4a3f10; --mark-text: #fde68a;   /* highlighted part of a key word example */
   --remember-bg: #10302c; --remember-border: #2dd4bf; --remember-title: #5eead4;   /* "Remember" box at the end of a lesson */
@@ -95,6 +97,8 @@
   --remember-bg: #eefbf8; --remember-border: #0d9488; --remember-title: #0f766e;
   --panel-blue-bg: #edfafe;      /* old w3-panel-blue: notes and examples */
   --panel-blue-border: #2196f3;
+  --def-border: #b07d00; --def-chip-bg: #7a5300; --def-chip-text: #ffffff;   /* Definition cards: border 3.5:1, label 6.9:1 */
+  --note-border: #1976d2; --note-chip-bg: #1565c0; --note-chip-text: #ffffff; /* Note and Example cards: border 4.6:1, label 5.8:1 */
   --test-row: #f0fdf4; --test-row-hover: #dcfce7; /* multiple choice test rows in menus: lighter green */
   --current-row: #dfe7ef;        /* v292: current lesson and current unit rows, and row hover: the card header bar blue-grey (grey #CCCCCC clashed with the blue links) */
   --pixel-bg: #eef2f6;
@@ -2521,8 +2525,8 @@ h3 { font-size: 1.375em; }
 .callout > :last-child { margin-bottom: 0; }
 
 /* Yellow definition boxes: one straight " at the start and one at the end (restored in v188). */
-.callout-yellow p:first-child::before { content: "\""; }
-.callout-yellow p:last-child::after { content: "\""; }
+.callout-yellow p:first-of-type::before { content: "\""; }
+.callout-yellow p:last-of-type::after { content: "\""; }
 
 /* All text in yellow definition boxes is italic (Mark, 2026-12-02). */
 .callout-yellow, .callout-yellow p, .callout-yellow li { font-style: italic; }
@@ -7273,6 +7277,14 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 /* "Remember" box: two or three key points at the end of the last learn step of a lesson ("remember" in the lesson JSON) */
 .remember { background: var(--remember-bg); border: 2px solid var(--remember-border); border-radius: 10px; padding: 12px 16px; margin: 18px 0 0; }
 .remember-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 700; color: var(--remember-title); }
+/* Definition, Note and Example cards on lesson pages (Mark, 18 Dec 2026): the key word card shape (full 2px border,
+   rounded corners) in the old yellow and blue, with a label in the top right corner. The label floats, so text wraps under it. */
+.callout.callout-card { border: 2px solid var(--note-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+.callout.callout-yellow.callout-card { border-color: var(--def-border); }
+.callout-chip { float: right; margin: 0 0 6px 12px; font-size: 0.8rem; font-weight: 700; font-style: normal; line-height: 1.2;
+  padding: 3px 10px; border-radius: 999px; background: var(--note-chip-bg); color: var(--note-chip-text); }
+.callout-yellow .callout-chip { background: var(--def-chip-bg); color: var(--def-chip-text); }
+.callout-card > .callout-chip + * { margin-top: 0; }
 .remember-title svg { width: 20px; height: 20px; flex: none; }
 .remember ul { margin: 0; padding-left: 1.3em; }
 .remember li + li { margin-top: 0.35em; }
