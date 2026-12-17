@@ -41,6 +41,9 @@
   --footer-text: #e2e8f0;
   --panel-green-bg: #14291f; --panel-green-border: #4ade80;
   --keyterm-border: #4ade80;   /* key word cards: dark-mode border */
+  --keyterm-bg: #14291f;
+  --keyterm-chip-bg: #2e7d32; --keyterm-chip-text: #ffffff;
+  --notes-toc-border: #60a5fa;
   --panel-yellow-bg: #2b2a14; --panel-yellow-border: #fbbf24;
   --panel-red-bg: #34202a; --panel-red-border: #f87171;
   --panel-blue-bg: #13233a; --panel-blue-border: #60a5fa;
@@ -79,6 +82,9 @@
   --panel-green-bg: #eeffee;     /* old w3-panel-green: key words */
   --panel-green-border: #4caf50;
   --keyterm-border: #2e7d32;   /* key word cards: darker so the border meets 3:1 against white */
+  --keyterm-bg: #f3fbf3;       /* key word cards: a little lighter than the green panels (8.4:1 with the word) */
+  --keyterm-chip-bg: #1b5e20; --keyterm-chip-text: #ffffff;   /* the Key word label: dark green with white text (7.9:1) */
+  --notes-toc-border: #1565c0; /* "In these notes" card: blue border, 4.6:1 against the card, 3:1 needed for a border */
   --panel-yellow-bg: #fefee4;    /* old w3-panel-yellow: definitions */
   --panel-yellow-border: #ffc107;
   --panel-red-bg: #ffecec;       /* old w3-panel-red: warnings */
@@ -6263,11 +6269,12 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 }
 
 /* Lesson complete */
-.pc-done { margin-top: 24px; padding: 16px 20px; border: 2px solid var(--panel-green-border); background: var(--panel-green-bg); border-radius: 8px; }
+.pc-done { margin-top: 24px; padding: 16px 20px; border: 2px solid var(--keyterm-border); background: var(--panel-green-bg); border-radius: 8px; }
 .pc-done[hidden] { display: none; }
 .pc-done:focus { outline: none; }
 .lesson .pc-done .pc-done-title { margin: 0 0 8px; padding: 0; border: 0; }
-.pc-done p { margin: 0 0 8px; }
+.pc-done p { margin: 0 0 14px; }
+.pc-done .quiz-button { margin-top: 12px; }
 .lc-cert { margin: 12px 0; padding: 20px 16px; text-align: center; border: 6px double #b45309; border-radius: 8px; background: #fef3c7; color: #1e293b; }   /* paper colours in light and dark mode, so the contrast is the same */
 .lc-cert p { margin: 0 0 8px; }
 .lc-cert-top { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
@@ -6484,7 +6491,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 }
 .pc-notes-how { margin: 12px 0 0; }
 .pc-notes-buttons { margin-top: 14px; }
-.pc-notes-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--current-row); }
+.pc-notes-toc { margin: 18px 0 0; padding: 14px 18px; border: 2px solid var(--notes-toc-border); border-radius: 8px; background: var(--current-row); }
 .lesson .pc-notes-toc-title { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; }
 .pc-notes-toc ul { margin: 0; padding-left: 1.4em; list-style: disc; }
 .pc-notes-toc li + li { margin-top: 4px; }
@@ -7239,11 +7246,11 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
    the important part highlighted. They replace the blue cards for new words. */
-.keyterm { background: var(--panel-green-bg); border: 2px solid var(--keyterm-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+.keyterm { background: var(--keyterm-bg); border: 2px solid var(--keyterm-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
 .keyterm + .keyterm { margin-top: 10px; }
 .keyterm-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; }
 .keyterm-word { font-style: normal; font-weight: 700; font-size: 1.15rem; color: var(--title); }
-.keyterm-chip { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--title); background: var(--surface);
+.keyterm-chip { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--keyterm-chip-text); background: var(--keyterm-chip-bg);
   border-radius: 999px; padding: 2px 10px; }
 .keyterm-say { margin: 0; }
 .keyterm-eg { margin: 8px 0 0; }
