@@ -4405,6 +4405,20 @@ def pc_cheat_sheet(section, lesson):
         f'{"".join(groups)}\n</div>\n</div>\n')
 
 
+def pc_certificate(section, lesson):
+    """A printable "Well done" certificate on the last lesson of a section that sets "certificate": true.
+    The learner types a name (js/logo-course.js) and prints it with the Print certificate button."""
+    return (
+        f'<div class="lc-cert-box" data-lc-cert-box>\n'
+        f'<div class="lc-cert" data-lc-cert>\n<p class="lc-cert-top">Certificate of achievement</p>\n'
+        f'<p class="lc-cert-name" data-lc-cert-name>Your name</p>\n'
+        f'<p>finished <strong>Section {section["number"]}: {esc(section["title"])}</strong> of <strong>Draw with Logo</strong> '
+        f'and made a picture for the Art Gallery.</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n</div>\n'
+        '<p class="lc-cert-form"><label for="lc-cert-input">Type your name for the certificate:</label> '
+        '<input type="text" id="lc-cert-input" maxlength="40" autocomplete="off" data-lc-cert-input> '
+        '<button type="button" class="quiz-button pdf-secondary" data-lc-cert-print>Print certificate</button></p>\n</div>\n')
+
+
 def pycourse_lesson_content(section, lesson):
     """One lesson page: breadcrumb, title and summary, then the steps, then the "lesson complete" panel."""
     course = section["course"]
@@ -4431,6 +4445,7 @@ def pycourse_lesson_content(section, lesson):
         f'<p>Well done. You finished <strong>{esc(lesson["title"])}</strong>. Your progress is saved in this browser.</p>\n'
         '<p class="pc-progress-note">Clearing your browser\'s cache or history deletes your progress, so use '
         '<a href="index.html#your-progress">Save progress</a> on the course page now and then.</p>\n'
+        + (pc_certificate(section, lesson) if lesson.get("certificate") else "") +
         f'<p class="quiz-buttons">{next_link}<button type="button" class="quiz-button pdf-secondary" data-pc-restart>Go through the lesson again</button></p>\n'
         '</div>\n'
         # Save progress / Load progress on every lesson screen (js/py-course.js; the page reloads after a file is loaded)

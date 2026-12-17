@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>SETH points the turtle a new way. SETH 0 points up, SETH 90 points right, SETH 180 points down and SETH 270 points left</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d28d9"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SETH points the turtle</text>
+  <circle cx="320" cy="252" r="120" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+  <g transform="translate(320 252) rotate(0) scale(1.8)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <path d="M320.0 200.0L320.0 144.0" fill="none" stroke="#15803d" stroke-width="6" marker-end="url(#g)"/>
+  <text x="320" y="110" font-size="30" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0</text>
+  <path d="M372.0 252.0L428.0 252.0" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#b)"/>
+  <text x="470" y="260" font-size="30" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">90</text>
+  <path d="M320.0 304.0L320.0 360.0" fill="none" stroke="#b45309" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="402" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">180</text>
+  <path d="M268.0 252.0L212.0 252.0" fill="none" stroke="#6d28d9" stroke-width="6" marker-end="url(#p)"/>
+  <text x="170" y="260" font-size="30" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">270</text>
+  <text x="320" y="132" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 0</text>
+  <text x="472" y="296" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 90</text>
+  <text x="320" y="440" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 180</text>
+  <text x="168" y="296" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 270</text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Up is 0. Right is 90. Down is 180. Left is 270.</text>
+</svg>

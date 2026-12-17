@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A square spiral. MAKE "len 5 starts the lines at 5. Each time round, FD :len draws a line, RT 90 turns, and MAKE "len :len + 6 makes the next line 6 longer: 5, 11, 17, 23 and so on</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A square spiral grows</text>
+  <rect x="20" y="56" width="380" height="410" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M210.6 257.0L210.6 251.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M210.6 251.2L223.2 251.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223.2 251.2L223.2 270.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223.2 270.8L196.8 270.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196.8 270.8L196.8 237.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196.8 237.4L237.0 237.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M237.0 237.4L237.0 284.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M237.0 284.6L183.0 284.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183.0 284.6L183.0 223.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183.0 223.6L250.8 223.6" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250.8 223.6L250.8 298.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250.8 298.4L169.2 298.4" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M169.2 298.4L169.2 209.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M169.2 209.8L264.6 209.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M264.6 209.8L264.6 312.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M264.6 312.2L155.4 312.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M155.4 312.2L155.4 196.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M155.4 196.0L278.4 196.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M278.4 196.0L278.4 326.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M278.4 326.0L141.6 326.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M141.6 326.0L141.6 182.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M141.6 182.2L292.2 182.2" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292.2 182.2L292.2 339.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292.2 339.8L127.8 339.8" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="414" y="56" width="210" height="110" rx="8" fill="#0b1220"/>
+  <text x="424" y="86.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#f8fafc">"len </tspan><tspan fill="#fbbf24">5</tspan></text>
+  <text x="424" y="116.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#f8fafc">:len</tspan></text>
+  <text x="424" y="146.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#f8fafc">"len </tspan><tspan fill="#7dd3fc">:len + </tspan><tspan fill="#fbbf24">6</tspan></text>
+  <text x="520" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The lines grow:</text>
+  <text x="520" y="242" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">5</text>
+  <text x="520" y="278" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">11</text>
+  <text x="520" y="314" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">17</text>
+  <text x="520" y="350" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">23</text>
+  <text x="520" y="386" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <text x="520" y="430" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">+ 6 each time</text>
+</svg>

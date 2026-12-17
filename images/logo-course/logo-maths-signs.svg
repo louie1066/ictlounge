@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The four maths signs in Logo. Plus: FD 40 + 10 goes 50 steps. Minus: FD 40 - 10 goes 30 steps. Times is a star: FD 40 * 2 goes 80 steps. Divide is a slash: FD 40 / 2 goes 20 steps</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Logo can do sums</text>
+  <rect x="20" y="62" width="294" height="160" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="72" y="154" font-size="64" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">+</text>
+  <text x="72" y="196" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">plus</text>
+  <rect x="120" y="94" width="178" height="52" rx="8" fill="#0b1220"/>
+  <text x="134" y="130.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">10</tspan></text>
+  <text x="209" y="188" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">goes 50 steps</text>
+  <rect x="326" y="62" width="294" height="160" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="378" y="154" font-size="64" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">−</text>
+  <text x="378" y="196" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">minus</text>
+  <rect x="426" y="94" width="178" height="52" rx="8" fill="#0b1220"/>
+  <text x="440" y="130.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">- </tspan><tspan fill="#fbbf24">10</tspan></text>
+  <text x="515" y="188" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">goes 30 steps</text>
+  <rect x="20" y="238" width="294" height="160" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="72" y="330" font-size="64" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">*</text>
+  <text x="72" y="372" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">times</text>
+  <rect x="120" y="270" width="178" height="52" rx="8" fill="#0b1220"/>
+  <text x="134" y="306.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">2</tspan></text>
+  <text x="209" y="364" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">goes 80 steps</text>
+  <rect x="326" y="238" width="294" height="160" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="378" y="330" font-size="64" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">/</text>
+  <text x="378" y="372" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">divide</text>
+  <rect x="426" y="270" width="178" height="52" rx="8" fill="#0b1220"/>
+  <text x="440" y="306.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">/ </tspan><tspan fill="#fbbf24">2</tspan></text>
+  <text x="515" y="364" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">goes 20 steps</text>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put a space on each side of the sign.</text>
+  <text x="320" y="472" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">FD 40 - 10 works. FD 40 -10 does not.</text>
+</svg>

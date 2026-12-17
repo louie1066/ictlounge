@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>MAKE "size :size + 10 takes the number 50 out of the box called size, adds 10 and puts 60 back in the box</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change what is in the box</text>
+  <rect x="20" y="52" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="33" y="93.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#f8fafc">"size </tspan><tspan fill="#86efac">:size </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">10</tspan></text>
+  <rect x="50" y="146" width="150" height="112" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="125" y="224" font-size="56" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">50</text>
+  <text x="125" y="288" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">size now</text>
+  <rect x="440" y="146" width="150" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="515" y="224" font-size="56" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">60</text>
+  <text x="515" y="288" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">size after</text>
+  <path d="M208 202H432" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="320" y="186" font-size="30" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">+ 10</text>
+  <text x="60" y="344" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1. Take the number out of the box: 50</text>
+  <text x="60" y="378" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2. Add 10 to it: 60</text>
+  <text x="60" y="412" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">3. Put the new number back in the box.</text>
+  <text x="320" y="460" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The old number is gone. The box holds 60.</text>
+</svg>

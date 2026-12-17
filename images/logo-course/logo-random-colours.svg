@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The sixteen pen colours numbered 0 to 15. SETPC RANDOM 16 picks one of them. Colour 7 is white, so it cannot be seen on a white screen</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">RANDOM 16 picks a colour</text>
+  <rect x="20" y="52" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="33" y="95.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SETPC </tspan><tspan fill="#86efac">RANDOM </tspan><tspan fill="#fbbf24">16</tspan></text>
+  <rect x="36" y="134" width="64" height="64" rx="10" fill="#000000" stroke="#475569" stroke-width="2.5"/>
+  <text x="68" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="108" y="134" width="64" height="64" rx="10" fill="#0000ff" stroke="#475569" stroke-width="2.5"/>
+  <text x="140" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="180" y="134" width="64" height="64" rx="10" fill="#00ff00" stroke="#475569" stroke-width="2.5"/>
+  <text x="212" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="252" y="134" width="64" height="64" rx="10" fill="#00ffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="284" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="324" y="134" width="64" height="64" rx="10" fill="#ff0000" stroke="#475569" stroke-width="2.5"/>
+  <text x="356" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="396" y="134" width="64" height="64" rx="10" fill="#ff00ff" stroke="#475569" stroke-width="2.5"/>
+  <text x="428" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <rect x="468" y="134" width="64" height="64" rx="10" fill="#ffff00" stroke="#475569" stroke-width="2.5"/>
+  <text x="500" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="540" y="134" width="64" height="64" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="572" y="226" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="36" y="242" width="64" height="64" rx="10" fill="#9b603b" stroke="#475569" stroke-width="2.5"/>
+  <text x="68" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="108" y="242" width="64" height="64" rx="10" fill="#c58812" stroke="#475569" stroke-width="2.5"/>
+  <text x="140" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="180" y="242" width="64" height="64" rx="10" fill="#64a240" stroke="#475569" stroke-width="2.5"/>
+  <text x="212" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="252" y="242" width="64" height="64" rx="10" fill="#78bbbb" stroke="#475569" stroke-width="2.5"/>
+  <text x="284" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <rect x="324" y="242" width="64" height="64" rx="10" fill="#ff9577" stroke="#475569" stroke-width="2.5"/>
+  <text x="356" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="396" y="242" width="64" height="64" rx="10" fill="#9071d0" stroke="#475569" stroke-width="2.5"/>
+  <text x="428" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13</text>
+  <rect x="468" y="242" width="64" height="64" rx="10" fill="#ffa300" stroke="#475569" stroke-width="2.5"/>
+  <text x="500" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <rect x="540" y="242" width="64" height="64" rx="10" fill="#b7b7b7" stroke="#475569" stroke-width="2.5"/>
+  <text x="572" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <text x="320" y="372" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Colour 7 is white. On a white screen,</text>
+  <text x="320" y="402" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">a white line cannot be seen!</text>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Colour 0 is black. It is hard to see on a dark screen.</text>
+</svg>

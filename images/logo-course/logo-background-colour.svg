@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before SETBG the screen is white with a blue square on it. After SETBG yellow the whole screen is yellow and the blue square is still there</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SETBG colours the screen</text>
+  <text x="164" y="78" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="476" y="78" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After SETBG yellow</text>
+  <rect x="16" y="94" width="296" height="220" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="328" y="94" width="296" height="220" rx="6" fill="#ffff00" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M124.0 240.0L124.0 160.0L204.0 160.0L204.0 240.0L124.0 240.0z" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436.0 240.0L436.0 160.0L516.0 160.0L516.0 240.0L436.0 240.0z" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="332" width="296" height="62" rx="8" fill="#0b1220"/>
+  <text x="26" y="362.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#86efac">[FD </tspan><tspan fill="#fbbf24">80 </tspan><tspan fill="#86efac">RT </tspan><tspan fill="#fbbf24">90</tspan><tspan fill="#86efac">]</tspan></text>
+  <rect x="328" y="332" width="296" height="62" rx="8" fill="#0b1220"/>
+  <text x="338" y="368.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SETBG </tspan><tspan fill="#fcd34d">yellow</tspan></text>
+  <text x="320" y="436" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The whole screen changes colour.</text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">The lines stay where they are.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turn between copies is 360 divided by the number of copies. 10 copies turn 36. 12 copies turn 30. 15 copies turn 24. 20 copies turn 18. In each case the copies times the turn make 360</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The ring rule: turn = 360 / copies</text>
+  <rect x="30" y="66" width="580" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="70" y="112" font-size="26" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">10 copies</text>
+  <text x="270" y="112" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 10</text>
+  <text x="400" y="112" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 36</text>
+  <text x="520" y="112" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">10 x 36</text>
+  <rect x="30" y="152" width="580" height="72" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="70" y="198" font-size="26" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">12 copies</text>
+  <text x="270" y="198" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 12</text>
+  <text x="400" y="198" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 30</text>
+  <text x="520" y="198" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">12 x 30</text>
+  <rect x="30" y="238" width="580" height="72" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="70" y="284" font-size="26" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">15 copies</text>
+  <text x="270" y="284" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 15</text>
+  <text x="400" y="284" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 24</text>
+  <text x="520" y="284" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">15 x 24</text>
+  <rect x="30" y="324" width="580" height="72" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="70" y="370" font-size="26" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">20 copies</text>
+  <text x="270" y="370" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">360 / 20</text>
+  <text x="400" y="370" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 18</text>
+  <text x="520" y="370" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">20 x 18</text>
+  <text x="320" y="440" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copies times turn always make 360.</text>
+  <text x="320" y="468" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Then the ring closes.</text>
+</svg>

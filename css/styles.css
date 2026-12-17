@@ -6247,6 +6247,19 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-done:focus { outline: none; }
 .lesson .pc-done .pc-done-title { margin: 0 0 8px; padding: 0; border: 0; }
 .pc-done p { margin: 0 0 8px; }
+.lc-cert { margin: 12px 0; padding: 20px 16px; text-align: center; border: 6px double #b45309; border-radius: 8px; background: #fef3c7; color: #1e293b; }   /* paper colours in light and dark mode, so the contrast is the same */
+.lc-cert p { margin: 0 0 8px; }
+.lc-cert-top { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.lc-cert-name { font-size: 1.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.lc-cert-star { font-size: 1.6rem; color: #b45309; }
+.lc-cert-form label { font-weight: 700; }
+.lc-cert-form input { max-width: 100%; padding: 8px 10px; font: inherit; border: 2px solid var(--panel-green-border); border-radius: 6px; }
+@media print {
+  body.lc-print-cert > *:not(.lc-print-copy) { display: none !important; }
+  body.lc-print-cert .lc-print-copy { display: block; padding: 24px; }
+  body.lc-print-cert .lc-print-copy .lc-cert { background: #fff; border-color: #000; color: #000; font-size: 1.3rem; }
+}
+
 
 /* Course page: one card per section (desktop and tablet); on phones the sections sit on the page with dividing lines. */
 .pc-how { margin: 0 0 4px; padding-left: 1.25em; }

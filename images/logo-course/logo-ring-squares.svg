@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>REPEAT 15 [REPEAT 4 [FD 80 RT 90] RT 24] draws a ring of fifteen squares. The inside REPEAT draws one square. The outside REPEAT turns 24 degrees and draws the next square, and fifteen turns of 24 make a full turn</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A ring of squares</text>
+  <rect x="20" y="52" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="33" y="87.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">REPEAT </tspan><tspan fill="#fbbf24">15 </tspan><tspan fill="#7dd3fc">[REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#7dd3fc">[FD </tspan><tspan fill="#fbbf24">80 </tspan><tspan fill="#7dd3fc">RT </tspan><tspan fill="#fbbf24">90</tspan><tspan fill="#7dd3fc">] RT </tspan><tspan fill="#fbbf24">24</tspan><tspan fill="#7dd3fc">]</tspan></text>
+  <rect x="20" y="124" width="360" height="340" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M200.0 294.0L200.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 202.0L292.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292.0 202.0L292.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292.0 294.0L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L237.4 210.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M237.4 210.0L321.5 247.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M321.5 247.4L284.0 331.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M284.0 331.4L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L268.4 232.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268.4 232.4L329.9 300.8" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M329.9 300.8L261.6 362.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261.6 362.4L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L287.5 265.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M287.5 265.6L315.9 353.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M315.9 353.1L228.4 381.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228.4 381.5L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L291.5 303.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M291.5 303.6L281.9 395.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M281.9 395.1L190.4 385.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190.4 385.5L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L279.7 340.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M279.7 340.0L233.7 419.7" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M233.7 419.7L154.0 373.7" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154.0 373.7L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L254.1 368.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254.1 368.4L179.6 422.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M179.6 422.5L125.6 348.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M125.6 348.1L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L219.1 384.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M219.1 384.0L129.1 403.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M129.1 403.1L110.0 313.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110.0 313.1L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L180.9 384.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180.9 384.0L90.9 364.9" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90.9 364.9L110.0 274.9" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110.0 274.9L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L145.9 368.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.9 368.4L71.5 314.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71.5 314.4L125.6 239.9" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M125.6 239.9L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L120.3 340.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M120.3 340.0L74.3 260.3" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74.3 260.3L154.0 214.3" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154.0 214.3L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L108.5 303.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108.5 303.6L98.9 212.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98.9 212.1L190.4 202.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190.4 202.5L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L112.5 265.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112.5 265.6L140.9 178.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140.9 178.1L228.4 206.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M228.4 206.5L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L131.6 232.4" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M131.6 232.4L193.2 164.1" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M193.2 164.1L261.6 225.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261.6 225.6L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200.0 294.0L162.6 210.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162.6 210.0L246.6 172.5" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246.6 172.5L284.0 256.6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M284.0 256.6L200.0 294.0" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(200 294) rotate(0) scale(1.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <rect x="396" y="140" width="224" height="76" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="508.0" y="167" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Inside loop</text>
+  <text x="508.0" y="192" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">draws 1 square</text>
+  <rect x="396" y="232" width="224" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="508.0" y="259" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Outside loop</text>
+  <text x="508.0" y="284" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">turns 24, repeats</text>
+  <text x="508" y="352" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15 turns of 24</text>
+  <text x="508" y="384" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">= 360</text>
+  <text x="508" y="426" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">a full turn</text>
+</svg>

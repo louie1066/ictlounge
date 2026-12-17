@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two separate RANDOM numbers go out and back different distances, so the turtle does not get home. One RANDOM kept in a variable called len and used twice takes the turtle out and back home</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep a random number</text>
+  <text x="165" y="78" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Two RANDOMs</text>
+  <text x="475" y="78" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">One RANDOM, kept</text>
+  <rect x="20" y="92" width="290" height="96" rx="8" fill="#0b1220"/>
+  <text x="34" y="130.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#86efac">RANDOM </tspan><tspan fill="#fbbf24">100</tspan></text>
+  <text x="34" y="166.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">BK </tspan><tspan fill="#86efac">RANDOM </tspan><tspan fill="#fbbf24">100</tspan></text>
+  <rect x="330" y="92" width="290" height="126" rx="8" fill="#0b1220"/>
+  <text x="344" y="128.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#f8fafc">"len </tspan><tspan fill="#86efac">RANDOM </tspan><tspan fill="#fbbf24">100</tspan></text>
+  <text x="344" y="161.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#86efac">:len</tspan></text>
+  <text x="344" y="194.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">BK </tspan><tspan fill="#86efac">:len</tspan></text>
+  <rect x="20" y="228" width="290" height="180" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <rect x="330" y="228" width="290" height="180" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="150" y1="388" x2="150" y2="262" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="180" y1="262" x2="180" y2="322" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M172 328 L188 344 M188 328 L172 344" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150.0" cy="388.0" r="9" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+  <text x="202" y="342" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">stops here</text>
+  <text x="176" y="392" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">start</text>
+  <line x1="462" y1="388" x2="462" y2="262" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="488" y1="262" x2="488" y2="388" stroke="#15803d" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="475.0" cy="388.0" r="9" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+  <path d="M543 330 L549 337 L561 322" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="546" y="360" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">home</text>
+  <text x="165" y="438" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Not home: the numbers differ</text>
+  <text x="475" y="438" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Back home: the same number</text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Each RANDOM you write picks a new number.</text>
+</svg>

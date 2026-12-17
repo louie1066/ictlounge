@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The ARM procedure goes forward 35, draws a pair of twigs of 25, goes forward 35, draws a pair of twigs of 20, goes forward 25, and goes back 95 to the middle. TWIG turns left 45, goes out and back, turns right 90, goes out and back, and turns left 45 so that it faces the same way</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One arm with twigs</text>
+  <rect x="20" y="56" width="250" height="410" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M145.0 440.0L145.0 321.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 321.0L84.9 260.9" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84.9 260.9L145.0 321.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 321.0L205.1 260.9" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205.1 260.9L145.0 321.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 321.0L145.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 202.0L96.9 153.9" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96.9 153.9L145.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 202.0L193.1 153.9" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M193.1 153.9L145.0 202.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145.0 202.0L145.0 117.0" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(145 440) rotate(0) scale(1.1)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <rect x="290" y="76" width="330" height="48" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="306" y="109" font-size="24" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 35</text>
+  <text x="604" y="109" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">go out</text>
+  <rect x="290" y="134" width="330" height="48" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="306" y="167" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TWIG 25</text>
+  <text x="604" y="167" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">two twigs</text>
+  <rect x="290" y="192" width="330" height="48" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="306" y="225" font-size="24" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 35</text>
+  <text x="604" y="225" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">go out</text>
+  <rect x="290" y="250" width="330" height="48" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="306" y="283" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TWIG 20</text>
+  <text x="604" y="283" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">two smaller twigs</text>
+  <rect x="290" y="308" width="330" height="48" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="306" y="341" font-size="24" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 25</text>
+  <text x="604" y="341" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">go out</text>
+  <rect x="290" y="366" width="330" height="48" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="306" y="399" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">BK 95</text>
+  <text x="604" y="399" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">come back!</text>
+  <text x="455" y="448" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">35 + 35 + 25 = 95, so BK 95</text>
+  <text x="455" y="472" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">comes back to the start.</text>
+</svg>

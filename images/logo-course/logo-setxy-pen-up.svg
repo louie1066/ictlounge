@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Code that uses PU before each SETXY jump and PD before each line. Two separate vertical lines are drawn, and the jump between them is a dashed line that shows no line is drawn</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pen up to jump, pen down to draw</text>
+  <rect x="16" y="52" width="250" height="290" rx="8" fill="#0b1220"/>
+  <text x="28" y="86.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">PU</tspan></text>
+  <text x="28" y="119.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">-80 60</tspan></text>
+  <text x="28" y="152.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PD</tspan></text>
+  <text x="28" y="185.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">-80 -60</tspan></text>
+  <text x="28" y="218.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fca5a5">PU</tspan></text>
+  <text x="28" y="251.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">80 60</tspan></text>
+  <text x="28" y="284.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PD</tspan></text>
+  <text x="28" y="317.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">SETXY </tspan><tspan fill="#fbbf24">80 -60</tspan></text>
+  <rect x="286" y="52" width="338" height="290" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M361.0 119.0L361.0 263.0" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M553.0 119.0L553.0 263.0" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M375.0 257.0L539.0 125.0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#r)"/>
+  <rect x="395" y="173" width="124" height="34" rx="6" fill="#ffffff"/>
+  <text x="457" y="198" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">PU: no line</text>
+  <rect x="16" y="360" width="300" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="166.0" y="387" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">PD</text>
+  <text x="166.0" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">pen down: the turtle draws</text>
+  <rect x="324" y="360" width="300" height="74" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="474.0" y="387" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">PU</text>
+  <text x="474.0" y="412" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">pen up: the turtle only jumps</text>
+  <text x="320" y="466" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two separate lines.</text>
+</svg>
