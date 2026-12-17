@@ -10,5 +10,11 @@ in `generate.py` (`GAME_VAULT_NAME`, `GAME_VAULT_DIR`, `GAME_VAULT_INTRO`), so r
 - `python3 scripts/build_colossal_cave.py` turns the YAML and `engine.src.js` into `js/colossal-cave.js`. Run it after
   changing either, and commit the result. `js/game-vault.js` is the player that runs any game that offers `createGame(io)`.
 
+- `zork-1-source/` holds Zork I: `zork1.z3` (the original Infocom story file) and `LICENSE` (MIT, Microsoft 2025) from
+  historicalsource/zork1, `jszm.js` (JSZM by zzo38, public domain, github.com/DLehenbauer/jszm, unchanged) and
+  `adapter.src.js`, which connects JSZM to the player. `python3 scripts/build_zork_1.py` builds `js/zork-1.js` from them.
+- The player block's `data-gv` names the engine (default `ColossalCave`), `data-save` sets the saved-game key and
+  `data-join="off"` is for games that do not wrap their own text. A `data-status` line (two spans) shows place, score and moves.
+
 To add a game: add an entry to `games.json`, write `<id>.html`, and add its engine script to `js/`.
 The games pages are built by `generate.py` into `games/`.

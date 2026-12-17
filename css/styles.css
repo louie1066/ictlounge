@@ -7382,6 +7382,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .gv-screen:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.gv-status { margin: 0; padding: 4px 12px; min-height: 1.9em; background: var(--gv-bar); border: 2px solid var(--border); border-top: 0; border-bottom: 0; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
 .gv-line { margin: 0; }
 .gv-blank { height: 0.7em; }
 .gv-cmd { color: var(--gv-cmd); font-weight: 700; }
@@ -7417,7 +7418,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 .gv--full:fullscreen, .gv--full:-webkit-full-screen { background: var(--bg); }
 .gv--full .gv-screen { flex: 1 1 auto; height: auto; min-height: 8rem; font-size: clamp(1rem, 1.25vw, 1.25rem); }
-.gv--full .gv-bar, .gv--full .gv-form, .gv--full .gv-quick, .gv--full .gv-note { flex: none; }
+.gv--full .gv-bar, .gv--full .gv-status, .gv--full .gv-form, .gv--full .gv-quick, .gv--full .gv-note { flex: none; }
 html.gv-lock, html.gv-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .gv-screen { scroll-behavior: auto; } }
 @media print { .gv, .gv-bar, .gv-form, .gv-quick { display: none !important; } }

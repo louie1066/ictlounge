@@ -1,4 +1,6 @@
-/* Game Vault player: runs a text adventure (js/colossal-cave.js) inside the page.
+/* Game Vault player: runs a text adventure (js/colossal-cave.js or js/zork-1.js) inside the page.
+   data-gv on the player names the game's engine (default ColossalCave), data-save the localStorage key for its saved game,
+   and data-join="off" stops the joining of wrapped lines (for games that do not wrap their own text, such as Zork).
    The game engine asks this file for two things: somewhere to print text (print) and the next line the player types
    (readline). It also asks for a place to keep a saved game (saveState and loadState: this browser's localStorage).
    Everything runs in the browser; nothing is sent anywhere. */
@@ -7,7 +9,8 @@
 
   var root = document.querySelector("[data-gv]");
   if (!root) { return; }
-  if (!window.ColossalCave) {
+  var engine = window[root.getAttribute("data-gv") || "ColossalCave"];
+  if (!engine) {
     var warn = document.createElement("p");
     warn.className = "tool-noscript";
     warn.textContent = "The game could not be loaded. Reload the page, or try another browser.";
@@ -15,7 +18,8 @@
     return;
   }
 
-  var SAVE_KEY = "computelounge-colossal-cave-save";
+  var SAVE_KEY = root.getAttribute("data-save") || "computelounge-colossal-cave-save";
+  var JOIN = root.getAttribute("data-join") !== "off";
   var MAX_LINES = 1500;          // the oldest lines are dropped after this many, so a long game stays fast
   var MIN_WRAPPED = 52;          // a line at least this long that is followed by more text was wrapped by the game
 
@@ -26,6 +30,7 @@
   var fullBtn = root.querySelector("[data-full]");
   var restartBtn = root.querySelector("[data-restart]");
   var note = root.querySelector("[data-note]");
+  var statusEl = root.querySelector("[data-status]");   // optional status line: place, score and moves (Zork)
   var chips = root.querySelectorAll("[data-cmd]");
 
   var generation = 0;            // goes up on every new game, so a game that was left behind can no longer print
@@ -69,7 +74,7 @@
       newLine(text, "gv-cmd");
       return;
     }
-    var continues = lastEl && lastText.length >= MIN_WRAPPED && !/[:]$/.test(lastText) && !/^\s/.test(text);
+    var continues = JOIN && lastEl && lastText.length >= MIN_WRAPPED && !/[:]$/.test(lastText) && !/^\s/.test(text);
     if (continues) {
       lastText += " " + text;
       lastEl.textContent = lastText;
@@ -191,10 +196,16 @@
         });
       },
       saveState: saveState,
-      loadState: loadState
+      loadState: loadState,
+      status: function (place, score, moves) {
+        if (mine !== generation || !statusEl) { return; }
+        statusEl.children[0].textContent = place;
+        statusEl.children[1].textContent = "Score " + score + " \u00b7 Moves " + moves;
+      }
     };
 
-    var game = window.ColossalCave.createGame(io, {});
+    if (statusEl) { statusEl.children[0].textContent = ""; statusEl.children[1].textContent = ""; }
+    var game = engine.createGame(io, {});
     game.run().then(function (reason) {
       if (mine !== generation) { return; }
       waiting = null;
