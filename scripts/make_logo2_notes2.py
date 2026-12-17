@@ -94,7 +94,7 @@ notes = {
             "id": "functions-in-commands", "lesson": "functions-in-commands", "title": "Using functions inside commands",
             "intro": "<p>A function gives back a value, so you can use it anywhere you could type a number: after <code>FD</code>, <code>RT</code>, <code>REPEAT</code> and more. Logo works from the inside out. A function takes only the next value, so use brackets when its input is a sum. You can also use one function inside another.</p>",
             "terms": [{"term": "To call a function", "say": "means to use it by writing its name and its inputs."},
-                      {"term": "Brackets", "say": "make Logo work out what is inside them first."},
+                      {"term": "Round brackets", "say": "( ) make Logo work out what is inside them first."},
                       {"term": "Nesting", "say": "is putting one call inside another. Logo works out the inside one first."}],
             "steps": ["Write the command first, such as <code>FD</code>.",
                       "Where the number goes, write the function and its inputs: <code>FD DOUBLE 40</code>.",
