@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Bouncing mirrors the heading. At a side wall, heading 60 becomes 300, which is 360 minus 60. At the top wall, heading 30 becomes 150, which is 180 minus 30</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="30" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A bounce mirrors the heading</text>
+  <rect x="16" y="52" width="296" height="300" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <rect x="328" y="52" width="296" height="300" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <line x1="272" y1="70" x2="272" y2="336" stroke="#b91c1c" stroke-width="8" stroke-linecap="round"/>
+  <text x="256" y="80" font-size="20" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">side wall</text>
+  <path d="M60 320L268 200" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <path d="M268 200L146 130" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#g)"/>
+  <text x="110" y="340" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">heading 60</text>
+  <text x="26" y="160" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">heading 300</text>
+  <line x1="346" y1="92" x2="606" y2="92" stroke="#b91c1c" stroke-width="8" stroke-linecap="round"/>
+  <text x="606" y="78" font-size="20" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">top wall</text>
+  <path d="M380 316L520 96" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#b)"/>
+  <path d="M520 96L586 208" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#g)"/>
+  <text x="392" y="342" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">heading 30</text>
+  <text x="606" y="252" font-size="21" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">heading 150</text>
+  <text x="164" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 360 - HEADING</text>
+  <text x="164" y="424" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">60 becomes 300</text>
+  <text x="476" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETH 180 - HEADING</text>
+  <text x="476" y="424" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">30 becomes 150</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A condition is a question that is true or false. PRINT 5 &gt; 3 shows true, PRINT 2 &gt; 8 shows false and PRINT 4 = 4 shows true</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A condition is a yes or no question</text>
+  <rect x="20" y="64" width="270" height="52" rx="8" fill="#0b1220"/>
+  <text x="34" y="100.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#fbbf24">5 </tspan><tspan fill="#7dd3fc">&gt; </tspan><tspan fill="#fbbf24">3</tspan></text>
+  <text x="30" y="144" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">Is 5 more than 3?</text>
+  <path d="M296 90H352" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="64" width="260" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="99" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <rect x="20" y="170" width="270" height="52" rx="8" fill="#0b1220"/>
+  <text x="34" y="206.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#fbbf24">2 </tspan><tspan fill="#7dd3fc">&gt; </tspan><tspan fill="#fbbf24">8</tspan></text>
+  <text x="30" y="250" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">Is 2 more than 8?</text>
+  <path d="M296 196H352" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="170" width="260" height="52" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="490" y="205" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <rect x="20" y="276" width="270" height="52" rx="8" fill="#0b1220"/>
+  <text x="34" y="312.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#7dd3fc">= </tspan><tspan fill="#fbbf24">4</tspan></text>
+  <text x="30" y="356" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">Is 4 equal to 4?</text>
+  <path d="M296 302H352" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="360" y="276" width="260" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="311" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <text x="320" y="414" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The answer is always true or false.</text>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">A value that is only true or false is a Boolean.</text>
+</svg>

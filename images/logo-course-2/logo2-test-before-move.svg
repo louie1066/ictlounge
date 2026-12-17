@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Testing before moving can overshoot. The turtle starts at 0 and moves 40 each time while XCOR &lt; 100. At 80 the test is true, so it moves 40 and lands on 120, past the wall at 100</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test before you move: it can overshoot</text>
+  <line x1="40" y1="210" x2="600" y2="210" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="450.0" y1="104" x2="450.0" y2="250" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="450.0" y="92" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">wall: x = 100</text>
+  <text x="60.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="216.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <text x="372.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80</text>
+  <text x="528.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">120</text>
+  <circle cx="60.0" cy="210" r="9" fill="#1d4ed8"/>
+  <circle cx="216.0" cy="210" r="9" fill="#1d4ed8"/>
+  <circle cx="372.0" cy="210" r="9" fill="#1d4ed8"/>
+  <circle cx="528.0" cy="210" r="11" fill="#b91c1c"/>
+  <path d="M72.0 186H204.0" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M228.0 186H360.0" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M384.0 186H514.0" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="320" y="312" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">At 80, the test XCOR &lt; 100 is true.</text>
+  <text x="320" y="348" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">So the turtle moves 40 and lands on 120.</text>
+  <text x="320" y="396" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">It has gone past the wall!</text>
+  <rect x="100" y="414" width="440" height="50" rx="8" fill="#0b1220"/>
+  <text x="114" y="450.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">XCOR </tspan><tspan fill="#7dd3fc">&lt; </tspan><tspan fill="#fbbf24">100 </tspan><tspan fill="#7dd3fc">[FD </tspan><tspan fill="#7dd3fc">40]</tspan></text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>OR needs at least one condition true. For :x &lt; -100 OR :x &gt; 100, the two outer parts of the number line are true. :x = 130 gives true and :x = 0 gives false</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR: at least one is true</text>
+  <rect x="40" y="56" width="100.0" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="130" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:x &lt; -100</text>
+  <rect x="500.0" y="56" width="100.0" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="600" y="130" font-size="21" text-anchor="end" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:x &gt; 100</text>
+  <rect x="40" y="172" width="100.0" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <rect x="500.0" y="172" width="100.0" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="90.0" y="207" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">either</text>
+  <text x="550.0" y="207" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">either</text>
+  <text x="320" y="207" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">neither</text>
+  <line x1="140.0" y1="146" x2="140.0" y2="262" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="500.0" y1="146" x2="500.0" y2="262" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="270" x2="600" y2="270" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="50.0" y1="262" x2="50.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="50.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-150</text>
+  <line x1="140.0" y1="262" x2="140.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="140.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-100</text>
+  <line x1="320.0" y1="262" x2="320.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="320.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <line x1="500.0" y1="262" x2="500.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="500.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100</text>
+  <line x1="590.0" y1="262" x2="590.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="590.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">150</text>
+  <circle cx="554.0" cy="350" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M546.0 350 L552.0 357 L563.0 342" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="554.0" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:x = 130</text>
+  <text x="554.0" y="420" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <circle cx="320.0" cy="350" r="17" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><path d="M313.0 343 L327.0 357 M327.0 343 L313.0 357" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <text x="320.0" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:x = 0</text>
+  <text x="320.0" y="420" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:x &lt; -100 OR :x &gt; 100</text>
+</svg>

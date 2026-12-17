@@ -581,7 +581,264 @@ def section_2():
     ]))
 
 
+def cross(cx, cy, col=RED[1]):
+    return (f'<circle cx="{cx}" cy="{cy}" r="17" fill="{RED[0]}" stroke="{col}" stroke-width="3"/>'
+            f'<path d="M{cx - 7} {cy - 7} L{cx + 7} {cy + 7} M{cx + 7} {cy - 7} L{cx - 7} {cy + 7}" fill="none" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
+
+
+def tf(x, y, v, size=22, anchor="middle"):
+    """true in green, false in red."""
+    return text(x, y, v, size=size, bold=True, anchor=anchor, fill=GREEN[1] if v == "true" else RED[1], mono=True)
+
+
+def section_3():
+    # ---- Lesson 1: Comparing
+    def qrow(y, code, question, ans):
+        col = GREEN if ans == "true" else RED
+        return [*code_panel(20, y, 270, 52, [code], size=22), text(30, y + 80, question, size=21, anchor="start", fill=LINE),
+                arrow(f"M296 {y + 26}H352"), box(360, y, 260, 52, col, rx=10), text(490, y + 35, ans, size=24, mono=True, bold=True, fill=col[1])]
+    write("logo2-true-false.svg", svg("A condition is a question that is true or false. PRINT 5 > 3 shows true, PRINT 2 > 8 shows false and PRINT 4 = 4 shows true", [
+        text(320, 38, "A condition is a yes or no question", size=26, bold=True),
+        *qrow(64, "PRINT 5 > 3", "Is 5 more than 3?", "true"),
+        *qrow(170, "PRINT 2 > 8", "Is 2 more than 8?", "false"),
+        *qrow(276, "PRINT 4 = 4", "Is 4 equal to 4?", "true"),
+        text(320, 414, "The answer is always true or false.", size=23, bold=True),
+        text(320, 448, "A value that is only true or false is a Boolean.", size=21, fill=LINE),
+    ]))
+
+    rows = [("=", "is equal to", "4 = 4", "true"), ("<>", "is not equal to", "4 <> 5", "true"), ("<", "is less than", "3 < 2", "false"),
+            (">", "is more than", "3 > 2", "true"), ("<=", "is less than or equal to", "5 <= 5", "true"), (">=", "is more than or equal to", "4 >= 6", "false")]
+    body = [f'<rect x="16" y="52" width="608" height="40" fill="{GREY[0]}" stroke="#cbd5e1" stroke-width="2"/>',
+            text(64, 80, "Sign", size=21, bold=True, fill=LINE), text(130, 80, "Means", size=21, bold=True, anchor="start", fill=LINE), text(410, 80, "Example", size=21, bold=True, anchor="start", fill=LINE)]
+    for i, (s, m, e, r) in enumerate(rows):
+        y = 92 + i * 62
+        body += [f'<rect x="16" y="{y}" width="608" height="62" fill="{"#ffffff" if i % 2 else "#f8fafc"}" stroke="#cbd5e1" stroke-width="2"/>',
+                 text(64, y + 41, s, size=30, mono=True, bold=True, fill=BLUE[1]), text(130, y + 40, m, size=22, anchor="start"),
+                 text(410, y + 40, e, size=22, mono=True, bold=True, anchor="start"), tf(606, y + 40, r, size=21, anchor="end")]
+    write("logo2-comparison-signs.svg", svg("The six comparison signs: = is equal to, <> is not equal to, < is less than, > is more than, <= is less than or equal to and >= is more than or equal to", [
+        text(320, 34, "The six comparison signs", size=26, bold=True), *body]))
+
+    write("logo2-if-question.svg", svg("IF asks a question. If the answer is yes, the list inside the square brackets runs. If the answer is no, Logo skips the list and carries on", [
+        text(320, 34, "IF runs a list only when the answer is yes", size=25, bold=True),
+        *diamond(320, 128, 300, 110, ":size > 50 ?", col=AMBER, size=22),
+        arrow("M320 183V252", marker="g", color=GREEN[1]), text(336, 224, "yes", size=22, anchor="start", bold=True, fill=GREEN[1]),
+        box(220, 254, 200, 56, GREEN, rx=8), text(320, 290, "SETPC red", size=22, mono=True, bold=True, fill=GREEN[1]),
+        arrow("M320 310V344"),
+        box(220, 346, 200, 56, BLUE, rx=8), text(320, 382, "FD :size", size=22, mono=True, bold=True, fill=BLUE[1]),
+        arrow("M470 128H560V374H426", marker="r", color=RED[1]), text(520, 114, "no: skip it", size=21, anchor="middle", bold=True, fill=RED[1]),
+        *code_panel(90, 420, 460, 48, ["IF :size > 50 [SETPC red]"], size=22),
+    ]))
+
+    # ---- Lesson 2: AND, OR, NOT
+    def mark_axis(vals, y, xf):
+        o = [line(40, y, 600, y, color=LINE, width=4)]
+        for v in vals:
+            o += [line(xf(v), y - 8, xf(v), y + 8, color=LINE, width=3), text(xf(v), y + 32, str(v), size=21, bold=True)]
+        return o
+    xa = lambda v: 60 + (v - 80) * 5.2
+    write("logo2-and-numberline.svg", svg("AND needs both conditions true. For :h > 100 AND :h < 150, only the middle part of the number line, from 100 to 150, is true for both. :h = 120 gives true and :h = 170 gives false", [
+        text(320, 34, "AND: both must be true", size=26, bold=True),
+        line(xa(100), 56, xa(100), 262, color=LINE, width=3), line(xa(150), 56, xa(150), 262, color=LINE, width=3),
+        box(xa(100), 56, 580 - xa(100), 46, BLUE, rx=6), text((xa(100) + 580) / 2, 88, ":h > 100", size=22, mono=True, bold=True, fill=BLUE[1]),
+        box(60, 114, xa(150) - 60, 46, GREEN, rx=6), text((60 + xa(150)) / 2, 146, ":h < 150", size=22, mono=True, bold=True, fill=GREEN[1]),
+        box(xa(100), 172, xa(150) - xa(100), 56, AMBER, rx=6, sw=4), text((xa(100) + xa(150)) / 2, 207, "both", size=24, bold=True, fill=AMBER[1]),
+        *mark_axis([80, 100, 150, 180], 270, xa),
+        tick(xa(120), 350), text(xa(120), 392, ":h = 120", size=21, mono=True, bold=True), tf(xa(120), 420, "true", size=21),
+        cross(xa(170), 350), text(xa(170), 392, ":h = 170", size=21, mono=True, bold=True), tf(xa(170), 420, "false", size=21),
+        text(320, 462, ":h > 100 AND :h < 150", size=22, mono=True, bold=True, fill=AMBER[1]),
+    ]))
+    xo = lambda v: 320 + v * 1.8
+    write("logo2-or-numberline.svg", svg("OR needs at least one condition true. For :x < -100 OR :x > 100, the two outer parts of the number line are true. :x = 130 gives true and :x = 0 gives false", [
+        text(320, 34, "OR: at least one is true", size=26, bold=True),
+        box(40, 56, xo(-100) - 40, 46, BLUE, rx=6),
+        text(40, 130, ":x < -100", size=21, mono=True, bold=True, anchor="start", fill=BLUE[1]),
+        box(xo(100), 56, 600 - xo(100), 46, GREEN, rx=6), text(600, 130, ":x > 100", size=21, mono=True, bold=True, anchor="end", fill=GREEN[1]),
+        box(40, 172, xo(-100) - 40, 56, AMBER, rx=6, sw=4), box(xo(100), 172, 600 - xo(100), 56, AMBER, rx=6, sw=4),
+        text(40 + (xo(-100) - 40) / 2, 207, "either", size=20, bold=True, fill=AMBER[1]), text(xo(100) + (600 - xo(100)) / 2, 207, "either", size=20, bold=True, fill=AMBER[1]),
+        text(320, 207, "neither", size=22, bold=True, fill=RED[1]),
+        line(xo(-100), 146, xo(-100), 262, color=LINE, width=3), line(xo(100), 146, xo(100), 262, color=LINE, width=3),
+        *mark_axis([-150, -100, 0, 100, 150], 270, xo),
+        tick(xo(130), 350), text(xo(130), 392, ":x = 130", size=21, mono=True, bold=True), tf(xo(130), 420, "true", size=21),
+        cross(xo(0), 350), text(xo(0), 392, ":x = 0", size=21, mono=True, bold=True), tf(xo(0), 420, "false", size=21),
+        text(320, 462, ":x < -100 OR :x > 100", size=22, mono=True, bold=True, fill=AMBER[1]),
+    ]))
+
+    def notrow(y, code, before, after):
+        cb, ca = (GREEN if before == "true" else RED), (GREEN if after == "true" else RED)
+        return [*code_panel(16, y, 190, 52, [code], size=22), arrow(f"M212 {y + 26}H234"),
+                box(238, y, 110, 52, cb, rx=10), text(293, y + 35, before, size=22, mono=True, bold=True, fill=cb[1]),
+                arrow(f"M354 {y + 26}H376"), box(380, y, 100, 52, AMBER, rx=10), text(430, y + 35, "NOT", size=24, bold=True, fill=AMBER[1]),
+                arrow(f"M486 {y + 26}H508"), box(512, y, 112, 52, ca, rx=10), text(568, y + 35, after, size=22, mono=True, bold=True, fill=ca[1])]
+    write("logo2-not-flip.svg", svg("NOT flips an answer. 3 = 4 is false, so NOT 3 = 4 is true. 3 < 4 is true, so NOT 3 < 4 is false", [
+        text(320, 38, "NOT flips the answer", size=26, bold=True),
+        *notrow(70, "3 = 4", "false", "true"), *notrow(160, "3 < 4", "true", "false"),
+        box(40, 270, 560, 170, BLUE, rx=14),
+        text(320, 312, "NOT covers the whole question after it", size=22, bold=True, fill=BLUE[1]),
+        text(320, 356, "NOT :x = 3", size=26, mono=True, bold=True),
+        text(320, 390, "means the same as", size=21, fill=LINE),
+        text(320, 426, ":x <> 3", size=26, mono=True, bold=True),
+    ]))
+
+    def table(x, y, head, rows3, wcol=96):
+        cols = len(head)
+        o = []
+        for c, h in enumerate(head):
+            o += [f'<rect x="{x + c * wcol}" y="{y}" width="{wcol}" height="42" fill="{BLUE[0]}" stroke="#94a3b8" stroke-width="2"/>', text(x + c * wcol + wcol / 2, y + 29, h, size=20, bold=True, fill=BLUE[1])]
+        for r, row in enumerate(rows3):
+            for c, v in enumerate(row):
+                o += [f'<rect x="{x + c * wcol}" y="{y + 42 + r * 40}" width="{wcol}" height="40" fill="{"#ffffff" if r % 2 else "#f8fafc"}" stroke="#cbd5e1" stroke-width="2"/>',
+                      tf(x + c * wcol + wcol / 2, y + 42 + r * 40 + 27, v, size=20)]
+        return o
+    write("logo2-truth-tables.svg", svg("Truth tables for AND, OR and NOT. A AND B is true only when both are true. A OR B is false only when both are false. NOT A is the opposite of A", [
+        text(320, 34, "Truth tables", size=26, bold=True),
+        *table(16, 56, ["A", "B", "A AND B"], [["true", "true", "true"], ["true", "false", "false"], ["false", "true", "false"], ["false", "false", "false"]]),
+        *table(336, 56, ["A", "B", "A OR B"], [["true", "true", "true"], ["true", "false", "true"], ["false", "true", "true"], ["false", "false", "false"]]),
+        *table(170, 290, ["A", "NOT A"], [["true", "false"], ["false", "true"]], wcol=150),
+        text(320, 450, "NOT turns true into false, and false into true.", size=21, fill=LINE),
+    ]))
+
+    # ---- Lesson 3: IFELSE and functions that decide
+    write("logo2-ifelse-paths.svg", svg("IFELSE chooses one of two lists. If :size > 50 is true, SETPC red runs. If it is false, SETPC blue runs. Then the program carries on with REPEAT 4", [
+        text(320, 34, "IFELSE chooses one of two lists", size=26, bold=True),
+        *diamond(320, 122, 320, 110, ":size > 50 ?", col=AMBER, size=22),
+        arrow("M160 122H150V246", marker="r", color=RED[1]), text(100, 108, "false", size=22, bold=True, fill=RED[1]),
+        arrow("M480 122H490V246", marker="g", color=GREEN[1]), text(545, 108, "true", size=22, bold=True, fill=GREEN[1]),
+        box(40, 250, 220, 66, BLUE, rx=10), text(150, 292, "SETPC blue", size=22, mono=True, bold=True, fill=BLUE[1]),
+        box(380, 250, 220, 66, RED, rx=10), text(490, 292, "SETPC red", size=22, mono=True, bold=True, fill=RED[1]),
+        arrow("M150 316V384"), arrow("M490 316V384"),
+        box(130, 388, 380, 62, GREEN, rx=10), text(320, 428, "REPEAT 4 [FD :size RT 90]", size=21, mono=True, bold=True, fill=GREEN[1]),
+        text(320, 470, "Only one of the two lists runs.", size=20, fill=LINE),
+    ]))
+    write("logo2-max-function.svg", svg("The function MAX gives back the bigger of two numbers. MAX 3 9 asks if :a > :b, which is false, so the second list runs and OUTPUT :b gives back 9", [
+        text(320, 34, "A function that makes a decision", size=26, bold=True),
+        box(14, 136, 120, 56, BLUE, rx=10), text(74, 172, ":a = 3", size=22, mono=True, bold=True, fill=BLUE[1]),
+        box(14, 226, 120, 56, BLUE, rx=10), text(74, 262, ":b = 9", size=22, mono=True, bold=True, fill=BLUE[1]),
+        arrow("M140 164H164"), arrow("M140 254H164"),
+        box(168, 76, 330, 262, AMBER, rx=14), text(333, 112, "MAX 3 9", size=26, mono=True, bold=True, fill=AMBER[1]),
+        *code_panel(184, 130, 298, 118, ["IFELSE :a > :b", "  [OUTPUT :a]", "  [OUTPUT :b]"], size=21),
+        text(333, 288, "3 > 9 is false,", size=21, bold=True, fill=AMBER[1]), text(333, 318, "so the second list runs", size=21, bold=True, fill=AMBER[1]),
+        arrow("M504 207H534"), box(538, 178, 86, 58, GREEN, rx=10), text(581, 220, "9", size=38, bold=True, fill=GREEN[1]),
+        text(320, 396, "OUTPUT :b gives back 9,", size=23, bold=True), text(320, 430, "so PRINT MAX 3 9 shows 9.", size=23, bold=True),
+    ]))
+    def brow(y, call, word, note):
+        return [text(24, y + 33, call, size=21, mono=True, bold=True, anchor="start"), arrow(f"M176 {y + 26}H206"),
+                box(210, y, 118, 52, GREEN, rx=10), text(269, y + 35, word, size=22, mono=True, bold=True, fill=GREEN[1]), text(344, y + 33, note, size=20, anchor="start", fill=LINE)]
+    write("logo2-early-output.svg", svg("The function BIGGER with three outcomes. OUTPUT ends the function at once. BIGGER 9 3 gives first on line 2, BIGGER 3 9 gives second on line 3 and BIGGER 4 4 reaches the last line and gives same", [
+        text(320, 34, "OUTPUT ends the function at once", size=25, bold=True),
+        *code_panel(16, 56, 396, 182, ["TO BIGGER :a :b", "  IF :a > :b [OUTPUT \"first]", "  IF :a < :b [OUTPUT \"second]", "  OUTPUT \"same", "END"], size=20),
+        box(426, 56, 198, 182, AMBER, rx=12), *lines_of(525, 108, ["The first OUTPUT", "that runs ends", "the function.", "Nothing after", "it is read."], size=20, gap=30, anchor="middle", bold=True, fill=AMBER[1]),
+        *brow(262, "BIGGER 9 3", "first", "stops at line 2"), *brow(332, "BIGGER 3 9", "second", "stops at line 3"), *brow(402, "BIGGER 4 4", "same", "reaches the last line"),
+    ]))
+
+    # ---- Lesson 4: Nested decisions
+    write("logo2-nested-tree.svg", svg("A nested decision. The first question is :t < 30. If yes, the answer is green. If no, a second question is asked, :t < 40. If yes, the answer is yellow, and if no, the answer is red", [
+        text(320, 30, "A decision inside a decision", size=25, bold=True),
+        *diamond(170, 112, 240, 100, ":t < 30 ?", col=AMBER, size=22),
+        arrow("M290 112H396", marker="g", color=GREEN[1]), text(342, 100, "yes", size=21, bold=True, fill=GREEN[1]),
+        box(400, 86, 170, 54, GREEN, rx=10), text(485, 121, "green", size=24, mono=True, bold=True, fill=GREEN[1]),
+        arrow("M170 162V240", marker="r", color=RED[1]), text(186, 208, "no", size=21, anchor="start", bold=True, fill=RED[1]),
+        *diamond(170, 290, 240, 100, ":t < 40 ?", col=AMBER, size=22),
+        arrow("M290 290H396", marker="g", color=GREEN[1]), text(342, 278, "yes", size=21, bold=True, fill=GREEN[1]),
+        box(400, 264, 170, 54, AMBER, rx=10), text(485, 299, "yellow", size=24, mono=True, bold=True, fill=AMBER[1]),
+        arrow("M170 340V398", marker="r", color=RED[1]), text(186, 376, "no", size=21, anchor="start", bold=True, fill=RED[1]),
+        box(90, 400, 160, 54, RED, rx=10), text(170, 435, "red", size=24, mono=True, bold=True, fill=RED[1]),
+        box(330, 372, 290, 94, BLUE, rx=12), *lines_of(475, 404, ["The second question is", "asked only when the", "first answer is no."], size=20, gap=28, anchor="middle", fill=BLUE[1], bold=True),
+    ]))
+    xr = lambda v: 40 + v * 9.33
+    write("logo2-ranges-line.svg", svg("Ranges on a number line from 0 to 60. Under 30 is green, 30 to 39 is yellow and 40 or more is red. Every value falls in exactly one range", [
+        text(320, 34, "Ranges on a number line", size=26, bold=True),
+        text(xr(15), 106, "under 30", size=21, bold=True), text(xr(35), 106, "30 to 39", size=20, bold=True), text(xr(50), 106, "40 or more", size=20, bold=True),
+        box(xr(0), 120, xr(30) - xr(0), 62, GREEN, rx=4, sw=4), text(xr(15), 160, "green", size=24, bold=True, fill=GREEN[1]),
+        box(xr(30), 120, xr(40) - xr(30), 62, AMBER, rx=4, sw=4), text(xr(35), 160, "yellow", size=21, bold=True, fill=AMBER[1]),
+        box(xr(40), 120, xr(60) - xr(40), 62, RED, rx=4, sw=4), text(xr(50), 160, "red", size=24, bold=True, fill=RED[1]),
+        *mark_axis([0, 30, 40, 60], 206, xr),
+        text(320, 292, "Test the ranges in order. The first match wins.", size=22, bold=True),
+        *code_panel(60, 322, 520, 120, ["IF :t < 30 [OUTPUT \"green]", "IF :t < 40 [OUTPUT \"yellow]", "OUTPUT \"red"], size=21),
+    ]))
+    bt = [("29", "green", AMBER[0]), ("30", "yellow", AMBER[0]), ("39", "yellow", PURPLE[0]), ("40", "red", PURPLE[0])]
+    body = [f'<rect x="16" y="52" width="608" height="44" fill="{GREY[0]}" stroke="#94a3b8" stroke-width="2"/>',
+            text(110, 82, "Input", size=21, bold=True, fill=LINE), text(300, 82, "Expected", size=21, bold=True, fill=LINE), text(450, 82, "Got", size=21, bold=True, fill=LINE)]
+    for i, (t, e, f) in enumerate(bt):
+        y = 96 + i * 56
+        body += [f'<rect x="16" y="{y}" width="608" height="56" fill="{f}" stroke="#cbd5e1" stroke-width="2"/>',
+                 text(110, y + 37, "LIGHT " + t, size=22, mono=True, bold=True), text(300, y + 37, e, size=22, mono=True, bold=True), text(450, y + 37, e, size=22, mono=True, bold=True, fill=GREEN[1]), tick(560, y + 28)]
+    write("logo2-boundary-values.svg", svg("Test the edges of each range. LIGHT 29 and LIGHT 30 sit either side of the first edge, and LIGHT 39 and LIGHT 40 sit either side of the second edge", [
+        text(320, 34, "Test the edges of each range", size=26, bold=True), *body,
+        text(320, 350, "29 and 30 are either side of the first edge.", size=22, bold=True, fill=AMBER[1]),
+        text(320, 388, "39 and 40 are either side of the second edge.", size=22, bold=True, fill=PURPLE[1]),
+        text(320, 436, "A value on an edge is a boundary value.", size=22, bold=True),
+    ]))
+
+    # ---- Lesson 5: Staying on the screen
+    s5 = 320 / 300
+    cx5, cy5 = 320, 236
+    write("logo2-screen-limits.svg", svg("The walls of the screen at x = 150, x = -150, y = 150 and y = -150, with the middle at 0 0. The turtle at XCOR 30 and YCOR 70 is inside the walls", [
+        text(320, 30, "Where is the turtle?", size=26, bold=True),
+        paper(cx5 - 160, cy5 - 160, 320, 320),
+        line(cx5 - 160, cy5, cx5 + 160, cy5, color="#cbd5e1", width=2), line(cx5, cy5 - 160, cx5, cy5 + 160, color="#cbd5e1", width=2),
+        rect_path(cx5 - 150 * s5, cy5 - 150 * s5, 300 * s5, 300 * s5, color=RED[1], width=4),
+        text(cx5, 64, "y = 150", size=20, bold=True, fill=RED[1]), text(cx5, 420, "y = -150", size=20, bold=True, fill=RED[1]),
+        text(cx5 - 150 * s5 - 8, cy5 + 6, "x = -150", size=20, bold=True, fill=RED[1], anchor="end"), text(cx5 + 150 * s5 + 8, cy5 + 6, "x = 150", size=20, bold=True, fill=RED[1], anchor="start"),
+        text(cx5 + 8, cy5 + 22, "0 0", size=20, bold=True, fill=LINE, anchor="start"),
+        f'<line x1="{cx5 + 30 * s5}" y1="{cy5 - 70 * s5}" x2="{cx5 + 30 * s5}" y2="{cy5}" stroke="{BLUE[1]}" stroke-width="3" stroke-dasharray="6 6"/>',
+        f'<line x1="{cx5}" y1="{cy5 - 70 * s5}" x2="{cx5 + 30 * s5}" y2="{cy5 - 70 * s5}" stroke="{BLUE[1]}" stroke-width="3" stroke-dasharray="6 6"/>',
+        turtle(cx5 + 30 * s5, cy5 - 70 * s5, 0, s=1.6),
+        text(cx5 + 30 * s5 + 22, cy5 - 70 * s5 - 4, "XCOR 30", size=20, anchor="start", bold=True, fill=BLUE[1]), text(cx5 + 30 * s5 + 22, cy5 - 70 * s5 + 22, "YCOR 70", size=20, anchor="start", bold=True, fill=BLUE[1]),
+        text(320, 462, "XCOR and YCOR tell you where the turtle is.", size=21, bold=True),
+    ]))
+
+    xw = lambda v: 60 + v * 3.9
+    def wall_axis(extra=()):
+        return [line(40, 210, 600, 210, color=LINE, width=4), line(xw(100), 104, xw(100), 250, color=RED[1], width=5),
+                text(xw(100), 92, "wall: x = 100", size=21, bold=True, fill=RED[1]),
+                *[text(xw(v), 246, str(v), size=21, bold=True) for v in (0, 40, 80, 120)], *extra]
+    write("logo2-test-before-move.svg", svg("Testing before moving can overshoot. The turtle starts at 0 and moves 40 each time while XCOR < 100. At 80 the test is true, so it moves 40 and lands on 120, past the wall at 100", [
+        text(320, 34, "Test before you move: it can overshoot", size=24, bold=True),
+        *wall_axis(),
+        *[f'<circle cx="{xw(v)}" cy="210" r="9" fill="{BLUE[1]}"/>' for v in (0, 40, 80)], f'<circle cx="{xw(120)}" cy="210" r="11" fill="{RED[1]}"/>',
+        arrow(f"M{xw(0) + 12} 186H{xw(40) - 12}", marker="b", color=BLUE[1]), arrow(f"M{xw(40) + 12} 186H{xw(80) - 12}", marker="b", color=BLUE[1]), arrow(f"M{xw(80) + 12} 186H{xw(120) - 14}", marker="r", color=RED[1]),
+        text(320, 312, "At 80, the test XCOR < 100 is true.", size=22, bold=True), text(320, 348, "So the turtle moves 40 and lands on 120.", size=22, bold=True),
+        text(320, 396, "It has gone past the wall!", size=26, bold=True, fill=RED[1]),
+        *code_panel(100, 414, 440, 50, ["IF XCOR < 100 [FD 40]"], size=22),
+    ]))
+    write("logo2-look-ahead.svg", svg("Looking ahead keeps the turtle inside the wall. At 80 the test XCOR + 40 <= 100 asks about 120, which is false, so the turtle stays at 80", [
+        text(320, 34, "Look ahead before you move", size=25, bold=True),
+        *wall_axis(),
+        *[f'<circle cx="{xw(v)}" cy="210" r="9" fill="{GREEN[1]}"/>' for v in (0, 40, 80)],
+        f'<circle cx="{xw(120)}" cy="210" r="11" fill="#ffffff" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="5 4"/>',
+        arrow(f"M{xw(0) + 12} 186H{xw(40) - 12}", marker="g", color=GREEN[1]), arrow(f"M{xw(40) + 12} 186H{xw(80) - 12}", marker="g", color=GREEN[1]),
+        arrow(f"M{xw(80) + 12} 186H{xw(120) - 16}", marker="r", color=RED[1], dash=True),
+        text(548, 168, "not allowed", size=20, bold=True, fill=RED[1]),
+        text(320, 304, "At 80, XCOR + 40 is 120, which is more than 100.", size=21, bold=True), text(320, 338, "So the test is false and the turtle stays at 80.", size=21, bold=True),
+        *code_panel(80, 370, 480, 50, ["IF XCOR + 40 <= 100 [FD 40]"], size=22),
+        text(320, 456, "Work out where it will land, then test that.", size=22, bold=True, fill=GREEN[1]),
+    ]))
+
+    # ---- Lesson 6: Wall bouncer
+    write("logo2-bounce-mirror.svg", svg("Bouncing mirrors the heading. At a side wall, heading 60 becomes 300, which is 360 minus 60. At the top wall, heading 30 becomes 150, which is 180 minus 30", [
+        text(320, 30, "A bounce mirrors the heading", size=26, bold=True),
+        box(16, 52, 296, 300, GREY, rx=10), box(328, 52, 296, 300, GREY, rx=10),
+        line(272, 70, 272, 336, color=RED[1], width=8), text(256, 80, "side wall", size=20, anchor="end", bold=True, fill=RED[1]),
+        arrow("M60 320L268 200", marker="b", color=BLUE[1], width=5), arrow("M268 200L146 130", marker="g", color=GREEN[1], width=5),
+        text(110, 340, "heading 60", size=21, anchor="start", bold=True, fill=BLUE[1]), text(26, 160, "heading 300", size=21, anchor="start", bold=True, fill=GREEN[1]),
+        line(346, 92, 606, 92, color=RED[1], width=8), text(606, 78, "top wall", size=20, anchor="end", bold=True, fill=RED[1]),
+        arrow("M380 316L520 96", marker="b", color=BLUE[1], width=5), arrow("M520 96L586 208", marker="g", color=GREEN[1], width=5),
+        text(392, 342, "heading 30", size=21, anchor="start", bold=True, fill=BLUE[1]), text(606, 252, "heading 150", size=21, anchor="end", bold=True, fill=GREEN[1]),
+        text(164, 392, "SETH 360 - HEADING", size=21, mono=True, bold=True), text(164, 424, "60 becomes 300", size=21, fill=LINE),
+        text(476, 392, "SETH 180 - HEADING", size=21, mono=True, bold=True), text(476, 424, "30 becomes 150", size=21, fill=LINE),
+    ]))
+    write("logo2-bounce-plan.svg", svg("The Wall bouncer plan: WALLS draws the box. Then a REPEAT 100 loop moves the turtle 10 steps, mirrors the heading at a side wall or at the top or bottom, and adds 1 to the bounce counter. At the end, PRINT shows the bounces", [
+        text(320, 30, "Wall bouncer plan", size=26, bold=True),
+        box(160, 46, 320, 56, GREEN, rx=10), text(320, 82, "1. WALLS: draw the box", size=22, bold=True, fill=GREEN[1]),
+        arrow("M320 102V136"),
+        box(50, 138, 540, 210, BLUE, rx=14), text(320, 172, "2. REPEAT 100 [ ... ]", size=23, mono=True, bold=True, fill=BLUE[1]),
+        *lines_of(80, 208, ["FD 10", "side wall?  SETH 360 - HEADING", "top or bottom?  SETH 180 - HEADING", "bounced?  add 1 to :bounces"], size=21, gap=34, anchor="start", mono=True),
+        arrow("M320 348V386"),
+        box(110, 388, 420, 58, AMBER, rx=10), text(320, 424, "3. PRINT SE [Bounces:] :bounces", size=21, mono=True, bold=True, fill=AMBER[1]),
+    ]))
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2):
+    for fn in (section_1, section_2, section_3):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()
