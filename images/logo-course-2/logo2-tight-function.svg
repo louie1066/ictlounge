@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>DOUBLE 40 + 10 gives 90, because DOUBLE takes only the 40. DOUBLE (40 + 10) gives 100, because the brackets are worked out first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Brackets change the answer</text>
+  <rect x="12" y="60" width="300" height="410" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="328" y="60" width="300" height="410" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="32" y="84" width="260" height="56" rx="8" fill="#0b1220"/>
+  <text x="46" y="120.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">DOUBLE </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">10</tspan></text>
+  <text x="162" y="188" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">DOUBLE takes only 40</text>
+  <text x="162" y="226" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">DOUBLE 40 gives 80</text>
+  <text x="162" y="270" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">then add 10</text>
+  <text x="162" y="308" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">80 + 10</text>
+  <rect x="52" y="346" width="220" height="84" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="162" y="402" font-size="48" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">90</text>
+  <rect x="348" y="84" width="260" height="56" rx="8" fill="#0b1220"/>
+  <text x="362" y="120.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">DOUBLE </tspan><tspan fill="#7dd3fc">(40 </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#7dd3fc">10)</tspan></text>
+  <text x="478" y="188" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">brackets come first</text>
+  <text x="478" y="226" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">(40 + 10) is 50</text>
+  <text x="478" y="270" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">then DOUBLE it</text>
+  <text x="478" y="308" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">DOUBLE 50</text>
+  <rect x="368" y="346" width="220" height="84" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="478" y="402" font-size="48" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">100</text>
+</svg>
