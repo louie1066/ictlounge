@@ -99,12 +99,12 @@
      "starter": [
       "<p><a href=\"https://www.nasa.gov\">Visit NASA</p>",
       "<p><a \"https://computelounge.com\">Visit ComputeLounge</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia<a></p>"
+      "<p><a href=\"https://info.cern.ch\">Visit the first website<a></p>"
      ],
      "solution": [
       "<p><a href=\"https://www.nasa.gov\">Visit NASA</a></p>",
       "<p><a href=\"https://computelounge.com\">Visit ComputeLounge</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a></p>"
+      "<p><a href=\"https://info.cern.ch\">Visit the first website</a></p>"
      ],
      "explain": "<ul class=\"pc-points\"><li>The first link was not closed. Add <code>&lt;/a&gt;</code>.</li><li>The second link had no <code>href=</code> before its address.</li><li>The third link ended with <code>&lt;a&gt;</code>. The closing tag needs a slash.</li></ul>"
     },
@@ -237,7 +237,7 @@
      "solution": [
       "<h1>My Favourite Websites</h1>",
       "<p><a href=\"https://www.nasa.gov\">Visit NASA</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Read Wikipedia</a></p>",
+      "<p><a href=\"https://info.cern.ch\">Read about the first website</a></p>",
       "<p><a href=\"about.html\">About me</a></p>"
      ],
      "explain": "<ul class=\"pc-points\"><li>Your websites can be different. Both need full addresses that start with <code>https://</code>.</li><li>Use just the file name for <code>about.html</code>.</li><li>Do not write click here as link text.</li></ul>"
@@ -287,7 +287,7 @@
     "code": [
      "<h1>Two Links</h1>",
      "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA (opens in a new tab)</a></p>",
-     "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a></p>"
+     "<p><a href=\"https://info.cern.ch\">Visit the first website</a></p>"
     ],
     "explain": [
      "The first link has <code>target=\"_blank\"</code>, so it opens in a new tab.",
@@ -333,12 +333,12 @@
      "task": "<p>Each link should open in a new tab, but each one has a mistake. Find the three mistakes and fix them.</p>",
      "starter": [
       "<p><a href=\"https://www.nasa.gov\" target=\"blank\">Visit NASA</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\" _blank>Visit Wikipedia</a></p>",
+      "<p><a href=\"https://info.cern.ch\" _blank>Visit the first website</a></p>",
       "<p><a href=\"https://computelounge.com\" targt=\"_blank\">Visit ComputeLounge</a></p>"
      ],
      "solution": [
       "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\" target=\"_blank\">Visit Wikipedia</a></p>",
+      "<p><a href=\"https://info.cern.ch\" target=\"_blank\">Visit the first website</a></p>",
       "<p><a href=\"https://computelounge.com\" target=\"_blank\">Visit ComputeLounge</a></p>"
      ],
      "explain": "<ul class=\"pc-points\"><li>The first link had no underscore in <code>_blank</code>.</li><li>The second link had no <code>target=</code> before <code>_blank</code>.</li><li>The third link spelt <code>target</code> wrongly.</li></ul>"
@@ -560,7 +560,7 @@
     "code": [
      "<h1>Picture Menu</h1>",
      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>",
-     "<a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\"><img src=\"star.svg\" alt=\"Read Wikipedia\"></a>"
+     "<a href=\"https://info.cern.ch\"><img src=\"star.svg\" alt=\"Read about the first website\"></a>"
     ],
     "explain": [
      "Each img tag sits between an opening and a closing a tag.",
