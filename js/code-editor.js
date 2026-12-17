@@ -897,7 +897,7 @@
     cover.appendChild(dots);
     cover.classList.add("is-loading");
     cover.hidden = false;
-    say("Loading");
+    say("");   // "Loading" shows in the preview only (it showed twice, in two fonts, when the status line said it as well)
     statusLine.classList.remove("ce-bad");
     runTimer = setTimeout(function () {
       cover.classList.remove("is-loading");

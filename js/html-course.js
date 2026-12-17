@@ -915,7 +915,7 @@
 
     setCode(opts.code);
     if (isTask && opts.task.starter !== opts.code) { say("Your saved code is back from last time."); }
-    return { focus: function () { area.focus(); } };
+    return { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); } };
   }
 
   window.HtmlCourse = { colour: colourHtml, editor: makeEditor, checkCode: checkCode, runChecks: runChecks };

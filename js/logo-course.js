@@ -2283,7 +2283,7 @@
 
     setCode(opts.code);
     if (isTask && task.starter !== opts.code) { say("Your saved code is back from last time."); }
-    return { focus: function () { area.focus(); } };
+    return { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); } };
   }
 
   // The certificate on the last lesson of a section: type a name, then print only the certificate.
