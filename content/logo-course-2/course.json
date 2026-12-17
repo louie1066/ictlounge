@@ -1,0 +1,59 @@
+{
+ "title": "Think Like a Programmer with Logo",
+ "page_title": "Think Like a Programmer with Logo: Free Logo Course 2 for Ages 10 to 14",
+ "intro": "This is the next step after Draw with Logo. You still give the turtle commands, but now you plan your programs first, test them and fix them like a real programmer. You will learn the big ideas used in Python and in IGCSE Computer Science: algorithms, flowcharts, decisions, loops that stop when you say, functions that give answers, lists, searching and sorting. Along the way you will make charts, clocks, fractals and small games.",
+ "description": "A free Logo turtle course for ages 10 to 14 and adults who know the basics of Logo. Learn algorithms, decomposition, flowcharts, tracing, debugging, decisions, WHILE and FOR loops, functions, lists, searching and sorting, with Cambridge pseudocode beside the Logo.",
+ "level": "Intermediate",
+ "teaches": "Programming ideas with Logo turtle graphics: algorithms, decomposition, flowcharts, trace tables, debugging, selection, condition-controlled loops, functions, lists, recursion, searching and sorting",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, often with Cambridge pseudocode beside the Logo. Click <strong>Try it</strong> to open an example and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a program does before you run it, spot the bug in broken code, and fill in the gaps.",
+  "<strong>Code:</strong> write your own programs in the editor and press <strong>▶ Run</strong>. Text your program prints appears in the <strong>Output</strong> panel under the drawing. <strong>Submit</strong> checks your work, and the yellow <strong>Fix this</strong> box explains any mistake and its line.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your code as a text file, <strong>Upload</strong> opens it again, and <strong>Save picture</strong> keeps your drawing as an image."
+ ],
+ "before": "Before you start, you should know the Logo from <a href=\"../logo-course/index.html\">Draw with Logo</a>: FD, BK, RT and LT, the pen, REPEAT, procedures with inputs, SETXY, MAKE and IF.",
+ "sections": [
+  {
+   "number": 1,
+   "title": "Plan Before You Draw",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "summary": "Think like a programmer before you code. Write algorithms, break a picture into parts, draw flowcharts, trace a program with a trace table, and find and fix the two kinds of error."
+  },
+  {
+   "number": 2,
+   "title": "Functions That Give Answers",
+   "summary": "Print text in the Output panel, write procedures that give back a value with OUTPUT, use them inside other commands, and keep variables local."
+  },
+  {
+   "number": 3,
+   "title": "Decisions and Logic",
+   "summary": "Compare values, join questions with AND, OR and NOT, choose with IFELSE, and keep the turtle on the screen."
+  },
+  {
+   "number": 4,
+   "title": "Loops That Stop When You Say",
+   "summary": "Use WHILE and UNTIL loops that stop when a question changes, count with FOR, ask questions with READWORD, and make a Guess my number game."
+  },
+  {
+   "number": 5,
+   "title": "Lists and Data",
+   "summary": "Keep many values in a list, pick items out of it, go through every item with FOREACH, and turn a list of numbers into a bar chart."
+  },
+  {
+   "number": 6,
+   "title": "Turtle Geometry and Maths",
+   "summary": "Find places and distances, use SIN and COS to place points round a circle, plot graphs on axes, and make patterns with MOD."
+  },
+  {
+   "number": 7,
+   "title": "Recursion and Fractals",
+   "summary": "Write procedures that use themselves, give back answers with recursion, and draw Koch snowflakes, Sierpinski triangles and fractal trees."
+  },
+  {
+   "number": 8,
+   "title": "Algorithms You Can See",
+   "summary": "Watch linear search, binary search and bubble sort work on bars, animate them, steer the turtle with the arrow keys, and finish with a project of your own."
+  }
+ ]
+}

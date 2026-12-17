@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Each part of the house becomes a procedure: WALLS draws a square, ROOF draws a triangle, and HOUSE runs WALLS then ROOF</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each part becomes a procedure</text>
+  <text x="110" y="84" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WALLS</text>
+  <rect x="30" y="100" width="160" height="140" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M70.0 220.0 L70.0 140.0 L150.0 140.0 L150.0 220.0 Z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="110" y="290" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="110" y="336" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ROOF</text>
+  <rect x="30" y="352" width="160" height="110" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M70.0 440.0 L110.0 371.0 L150.0 440.0 Z" fill="none" stroke="#6d28d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 290H236" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="430" y="84" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HOUSE</text>
+  <rect x="250" y="100" width="360" height="170" rx="8" fill="#0b1220"/>
+  <text x="264" y="136.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#f8fafc">HOUSE</tspan></text>
+  <text x="264" y="169.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  WALLS</tspan></text>
+  <text x="264" y="202.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  ROOF</tspan></text>
+  <text x="264" y="235.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">END</tspan></text>
+  <rect x="340" y="290" width="180" height="172" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M390.0 450.0 L390.0 370.0 L470.0 370.0 L470.0 450.0 Z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M390.0 370.0 L430.0 301.0 L470.0 370.0" fill="none" stroke="#6d28d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="542" y="330" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">the</text>
+  <text x="542" y="356" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">main</text>
+  <text x="542" y="382" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">part</text>
+</svg>

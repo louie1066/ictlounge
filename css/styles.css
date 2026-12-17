@@ -7329,3 +7329,31 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .lc-grownup { margin: 16px 0; padding: 10px 16px; border: 2px dashed var(--border); border-radius: 10px; background: var(--surface); font-size: 0.95rem; }
 .lc-grownup-title { margin: 0 0 4px; font-weight: 700; }
 .lc-grownup p:last-child { margin-bottom: 0; }
+/* Logo Course 2: the Output panel under the drawing (PRINT, SHOW, TYPE), the box for typed answers (READWORD) and the arrow
+   buttons for games (KEYP, READCHAR). The text box looks like the Python course console, in both themes. */
+.lc-output { min-width: 0; }
+.lc-output[hidden], .lc-ask[hidden], .lc-keys[hidden] { display: none; }
+.lc-output-text {
+  box-sizing: border-box; min-height: 4.5em; max-height: 14rem; margin: 0; padding: 10px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: var(--py-fs, 1rem); line-height: 1.5;
+  color: var(--ce-text); background: var(--ce-bg); border: 2px solid var(--border); border-radius: 6px;
+}
+.lc-output-text:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lc-typed { color: var(--accent-cyan); font-weight: 700; }   /* answers the learner typed, as in a console */
+.lc-ask { margin: 10px 0 0; padding: 10px 12px; background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.lc-ask-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.lc-ask-row { display: flex; gap: 8px; }
+.lc-ask-input {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 6px 10px; font: inherit; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 6px;
+}
+.lc-ask-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lc-ask-btn { flex: none; margin: 0; }
+.lc-keys { margin: 10px 0 0; }
+.lc-keys-note { margin: 0 0 6px; font-size: 0.9rem; }
+.lc-keys-pad { display: grid; grid-template-columns: repeat(3, 3.2rem); grid-template-rows: repeat(2, 3.2rem); gap: 6px; justify-content: center; }
+.lc-key { margin: 0; min-width: 0; min-height: 0; padding: 0; font-size: 1.3rem; line-height: 1; touch-action: manipulation; }
+.lc-key--up { grid-column: 2; grid-row: 1; }
+.lc-key--left { grid-column: 1; grid-row: 2; }
+.lc-key--down { grid-column: 2; grid-row: 2; }
+.lc-key--right { grid-column: 3; grid-row: 2; }
