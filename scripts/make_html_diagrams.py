@@ -1106,6 +1106,109 @@ def notes_4():
     write("html-contrast-scale.svg", svg("A scale of contrast ratios from 1 to 21 with the 4.5 pass mark: yellow on white at 1.1 and grey on white at 3.9 fail, white on teal at 4.8 and navy on white at 16 pass", parts))
 
 
+def notes_5():
+    """The five diagrams that are new in the Section 5 notes. The lesson diagrams are reused in the notes with their lesson alt text."""
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    OLD, NEW = "#94a3b8", "#fcd34d"      # code already written, and the piece just added
+    GOOD = "#86efac"
+    CW = 0.602
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    # 1. Build an img tag one piece at a time
+    steps = [([("<img", NEW)], "1. Start with the tag name", BLUE),
+             ([("<img", OLD), (' src="robot.png"', NEW)], "2. Add src: which picture to show", AMBER),
+             ([("<img", OLD), (' src="robot.png"', OLD), (' alt="A smiling robot"', NEW)], "3. Add alt: what the picture shows", AMBER),
+             ([("<img", OLD), (' src="robot.png"', OLD), (' alt="A smiling robot"', OLD), (">", NEW)], "4. Finish with > and nothing else", GREEN)]
+    parts = [text(320, 36, "Build an img tag, one piece at a time", size=24, bold=True)]
+    for k, (pieces, label, colr) in enumerate(steps):
+        y = 58 + k * 96
+        parts += [f'<rect x="20" y="{y}" width="600" height="44" rx="8" fill="{CODE_BG}"/>', mono(34, y + 31, pieces, 20), text(320, y + 74, label, size=21, bold=True, fill=colr[1])]
+    parts += [text(320, 458, "There is no closing tag: img is an empty tag.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-img-build.svg", svg("An img tag built in four steps: first the tag name img, then src=robot.png to say which picture to show, then alt=A smiling robot to say what it shows, and finally the greater than sign. There is no closing tag because img is an empty tag", parts))
+
+    # 2. Copy a picture's address
+    def row_label(y, n, a, b):
+        return [f'<circle cx="46" cy="{y}" r="22" fill="{BLUE[1]}"/>', text(46, y + 9, str(n), size=26, bold=True, fill="#ffffff"),
+                text(84, y - 4, a, size=22, anchor="start", bold=True), text(84, y + 24, b, size=22, anchor="start", bold=True)]
+    parts = [text(320, 36, "Copy a picture's web address", size=24, bold=True)]
+    # row 1: right-click the picture
+    parts += [box(14, 56, 612, 112, GREY, rx=12), *row_label(112, 1, "Right-click", "the picture"),
+              '<rect x="330" y="68" width="150" height="88" rx="6" fill="#bae6fd" stroke="#475569" stroke-width="3"/>',
+              '<circle cx="440" cy="94" r="14" fill="#fcd34d"/>', '<path d="M330 156V132L372 104L408 128L436 112L480 140V156z" fill="#86efac"/>',
+              '<rect x="330" y="68" width="150" height="88" rx="6" fill="none" stroke="#475569" stroke-width="3"/>',
+              '<path d="M440 120l0 34l9-8l7 16l8-4l-7-16l12 0z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>']
+    # row 2: choose Copy image address
+    parts += [box(14, 182, 612, 126, GREY, rx=12), *row_label(245, 2, "Choose Copy", "image address")]
+    for k, (item, hot) in enumerate([("Open image in new tab", False), ("Copy image address", True), ("Save image as", False)]):
+        y = 192 + k * 36
+        parts += [f'<rect x="300" y="{y}" width="300" height="34" rx="4" fill="{"#fde68a" if hot else "#ffffff"}" stroke="{AMBER[1] if hot else "#94a3b8"}" stroke-width="{3 if hot else 2}"/>',
+                  text(314, y + 24, item, size=19, anchor="start", bold=hot)]
+    # row 3: paste into src
+    parts += [box(14, 322, 612, 112, GREY, rx=12), *row_label(378, 3, "Paste it", "into src"),
+              f'<rect x="250" y="346" width="364" height="64" rx="8" fill="{CODE_BG}"/>',
+              mono(262, 372, [("<img ", C_TAG), ("src", Y), ("=", C_TEXT), ('"', S)], 17),
+              mono(262, 398, [("https://example.com/tree.png", GOOD), ('"', S)], 17),
+              text(320, 466, "First ask: who owns this picture?", size=21, bold=True, fill=PURPLE[1])]
+    write("html-copy-address.svg", svg("Three steps to use a picture from another website. Step one: right-click the picture. Step two: choose Copy image address from the menu. Step three: paste the address into src, between the quote marks. A reminder says to ask who owns the picture first", parts))
+
+    # 3. Use a picture from your own device
+    def card(x, y, n, title):
+        return [box(x, y, 296, 186, GREY, rx=12), f'<circle cx="{x + 30}" cy="{y + 30}" r="18" fill="{BLUE[1]}"/>', text(x + 30, y + 38, str(n), size=22, bold=True, fill="#ffffff"),
+                text(x + 58, y + 38, title, size=22, anchor="start", bold=True)]
+    parts = [text(320, 34, "Use a picture from your device", size=24, bold=True)]
+    # 1 rename
+    parts += [*card(14, 52, 1, "Name it well"),
+              f'<rect x="34" y="106" width="256" height="34" rx="6" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="2"/>', text(48, 130, "My Cat.JPG", size=19, anchor="start", mono=True), text(272, 130, "✗", size=24, bold=True, anchor="end", fill=RED[1]),
+              f'<rect x="34" y="150" width="256" height="34" rx="6" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="2"/>', text(48, 174, "my-cat.jpg", size=19, anchor="start", mono=True), text(272, 174, "✓", size=24, bold=True, anchor="end", fill=GREEN[1])]
+    # 2 add picture
+    parts += [*card(330, 52, 2, "Press Add picture"),
+              f'<rect x="372" y="118" width="212" height="52" rx="26" fill="{BLUE[1]}"/>', text(478, 152, "Add picture", size=24, bold=True, fill="#ffffff"),
+              text(478, 196, "", size=10), text(478, 204, "", size=10)]
+    # 3 write name
+    parts += [*card(14, 254, 3, "Use its name in src"),
+              f'<rect x="34" y="308" width="256" height="66" rx="8" fill="{CODE_BG}"/>', mono(46, 334, [("<img ", C_TAG), ("src", Y), ("=", C_TEXT), ('"my-cat.jpg"', S)], 17), mono(46, 360, [("alt", Y), ("=", C_TEXT), ('"My cat"', S), (">", C_TAG)], 17)]
+    # 4 check the preview
+    parts += [*card(330, 254, 4, "Check the preview"),
+              '<rect x="372" y="312" width="86" height="64" rx="6" fill="#bae6fd" stroke="#475569" stroke-width="3"/>', '<circle cx="440" cy="332" r="9" fill="#fcd34d"/>', '<path d="M372 376V358L400 336L420 352L436 344L458 362V376z" fill="#86efac"/>',
+              '<rect x="372" y="312" width="86" height="64" rx="6" fill="none" stroke="#475569" stroke-width="3"/>',
+              text(474, 340, "✓", size=34, bold=True, anchor="start", fill=GREEN[1]), text(474, 366, "It shows", size=19, anchor="start", bold=True)]
+    parts += [text(320, 466, "The name in src must be the name of the file.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-add-picture.svg", svg("Four steps to use your own picture: rename it with small letters and a hyphen, like my-cat.jpg instead of My Cat.JPG; press the Add picture button in the editor; write its name in src; check that the picture shows in the preview. The name in src must be the name of the file", parts))
+
+    # 4. Which alt text?
+    parts = [text(320, 34, "Which alt text should I write?", size=24, bold=True),
+             box(110, 50, 420, 76, BLUE, rx=12), text(320, 83, "Does the picture tell the reader", size=21, bold=True), text(320, 111, "something new?", size=21, bold=True),
+             arrow("M240 126L170 176"), arrow("M400 126L470 176"),
+             text(160, 156, "Yes", size=22, bold=True, anchor="end", fill=GREEN[1]), text(480, 156, "No", size=22, bold=True, anchor="start", fill=AMBER[1]),
+             box(20, 182, 292, 150, GREEN, rx=12), text(166, 214, "Describe it", size=24, bold=True, fill=GREEN[1]),
+             f'<rect x="34" y="228" width="264" height="52" rx="8" fill="{CODE_BG}"/>', mono(44, 250, [("alt", Y), ("=", C_TEXT), ('"A red and', S)], 16), mono(44, 270, [("white rocket", S), ('"', S)], 16),
+             text(166, 312, "A few clear words", size=19),
+             box(328, 182, 292, 150, AMBER, rx=12), text(474, 214, "Leave it empty", size=24, bold=True, fill=AMBER[1]),
+             f'<rect x="342" y="228" width="264" height="52" rx="8" fill="{CODE_BG}"/>', mono(354, 261, [("alt", Y), ("=", C_TEXT), ('""', S)], 20),
+             text(474, 304, "It is only for looks.", size=18), text(474, 324, "Screen readers skip it.", size=18),
+             box(20, 350, 600, 112, GREY, rx=12), text(320, 384, "Say what the picture shows, in a few words.", size=21, bold=True),
+             text(320, 414, "Do not use a file name, like rocket.png.", size=20), text(320, 442, "Do not start with \u201cpicture of\u201d.", size=20)]
+    write("html-alt-decision.svg", svg("A guide to choosing alt text. If the picture tells the reader something new, describe it in a few clear words, like A red and white rocket. If the picture is only for looks, leave the alt empty with alt equals two quote marks, and screen readers will skip it. Do not use a file name and do not start with picture of", parts))
+
+    # 5. Why set only the width
+    def pic(x, y, w, h, base=(160, 120)):
+        sx, sy = w / base[0], h / base[1]
+        return (f'<g transform="translate({x} {y}) scale({sx:.4f} {sy:.4f})">'
+                '<rect width="160" height="120" fill="#bae6fd"/><circle cx="118" cy="34" r="16" fill="#fcd34d" stroke="#b45309" stroke-width="3" vector-effect="non-scaling-stroke"/>'
+                '<path d="M0 120V84L44 48L82 78L110 62L160 98V120z" fill="#86efac" stroke="#15803d" stroke-width="3" vector-effect="non-scaling-stroke"/>'
+                '<rect width="160" height="120" fill="none" stroke="#475569" stroke-width="3" vector-effect="non-scaling-stroke"/></g>')
+    parts = [text(320, 34, "Why set only the width?", size=24, bold=True),
+             box(14, 50, 200, 262, GREY, rx=12), text(114, 82, "The real picture", size=20, bold=True), pic(34, 104, 160, 120), text(114, 258, "400 wide", size=19), text(114, 284, "300 high", size=19),
+             box(220, 50, 200, 262, GREEN, rx=12), text(320, 82, 'width="200"', size=20, bold=True, mono=True), pic(240, 104, 80, 60), text(320, 198, "200 wide", size=19), text(320, 224, "150 high: worked out", size=19), text(320, 250, "by the browser", size=19), text(320, 284, "✓ Same shape", size=21, bold=True, fill=GREEN[1]),
+             box(426, 50, 200, 262, RED, rx=12), text(526, 82, 'width="200"', size=20, bold=True, mono=True), text(526, 106, 'height="100"', size=20, bold=True, mono=True), pic(446, 122, 80, 40), text(526, 198, "200 wide", size=19), text(526, 224, "100 high: too short", size=19), text(526, 284, "✗ Stretched", size=21, bold=True, fill=RED[1]),
+             box(14, 332, 612, 130, PURPLE, rx=12), text(320, 368, "Set only the width.", size=24, bold=True, fill=PURPLE[1]),
+             text(320, 402, "The browser works out the height,", size=21), text(320, 430, "so the picture keeps its shape.", size=21)]
+    write("html-keep-shape.svg", svg("A picture that is really 400 pixels wide and 300 high. With width=200 only, the browser works out the height as 150 and the picture keeps its shape. With width=200 and height=100, the picture is squashed flat and stretched out of shape. Set only the width", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1121,3 +1224,4 @@ if __name__ == "__main__":
     section_4()
     notes_4()
     section_5()
+    notes_5()
