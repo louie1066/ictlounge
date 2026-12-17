@@ -877,6 +877,137 @@ def section_4():
     ]))
 
 
+def section_5():
+    CR, CG, CB = "#fca5a5", "#86efac", "#93c5fd"
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    CW = 0.602
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def col(x, size, start, length=1):
+        return round(x + (start + length / 2) * CW * size)
+
+    def mini_robot(x, y, k=1.0):
+        """A small robot picture (head and body) with its top left corner at x, y; about 80 x 90 at k = 1."""
+        def r(a, b, w, h, fill, rx=6):
+            return f'<rect x="{x + a * k:.1f}" y="{y + b * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" rx="{rx * k:.1f}" fill="{fill}" stroke="#1e3a8a" stroke-width="{max(1.5, 2 * k):.1f}"/>'
+        def c(a, b, rad, fill):
+            return f'<circle cx="{x + a * k:.1f}" cy="{y + b * k:.1f}" r="{rad * k:.1f}" fill="{fill}" stroke="#1e3a8a" stroke-width="{max(1, 1.5 * k):.1f}"/>'
+        return [f'<line x1="{x + 40 * k:.1f}" y1="{y:.1f}" x2="{x + 40 * k:.1f}" y2="{y + 12 * k:.1f}" stroke="#475569" stroke-width="{2 * k:.1f}"/>',
+                c(40, 0, 4, "#ef4444"), r(10, 12, 60, 42, "#93c5fd", 9), c(28, 30, 8, "#ffffff"), c(52, 30, 8, "#ffffff"), c(28, 30, 3, "#1e293b"), c(52, 30, 3, "#1e293b"),
+                r(20, 58, 40, 30, "#fde68a", 6)]
+
+    # 1. The img tag and its two attributes
+    code = [("<img", C_TAG), (" src", Y), ("=", C_TEXT), ('"robot.png"', S), (" alt", Y), ("=", C_TEXT), ('"A smiling robot"', S), (">", C_TAG)]
+    X0, SZ = 22, 22
+    parts = [text(320, 40, "The img tag", size=26, bold=True),
+             f'<rect x="12" y="150" width="616" height="64" rx="10" fill="{CODE_BG}"/>', mono(X0, 192, code, SZ)]
+    for c0, ln, label, colr, up in [(0, 4, "tag", BLUE, True), (5, 3, "src", AMBER, False), (16, 3, "alt", AMBER, True)]:
+        cx = col(X0, SZ, c0, ln)
+        parts += [arrow(f"M{cx} {142 if up else 222}V{102 if up else 262}", head=False, color=colr[1], width=3), text(cx, 90 if up else 290, label, size=24, bold=True, fill=colr[1], mono=True)]
+    parts += [box(30, 322, 580, 62, AMBER, rx=10), text(320, 350, "src: the picture's file name or web address", size=21, bold=True), text(320, 374, "alt: a few words that describe the picture", size=21, bold=True),
+              box(30, 396, 580, 64, GREEN, rx=10), text(320, 424, "img is an empty tag: it has no closing tag", size=21, bold=True), text(320, 448, "and it is not written as </img>.", size=21)]
+    write("html-img-parts.svg", svg("The img tag <img src=\"robot.png\" alt=\"A smiling robot\">: img is the tag, src is the file name or web address of the picture, alt is words describing the picture. The tag is empty, so it has no closing tag", parts))
+
+    # 2. The picture sits in the same folder as the page
+    parts = [text(320, 38, "The page and the picture share a folder", size=24, bold=True),
+             f'<path d="M30 70h120l16 20h284a10 10 0 0 1 10 10v200a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>',
+             text(60, 112, "my-website", size=22, anchor="start", bold=True, fill=AMBER[1], mono=True),
+             box(60, 140, 190, 120, WHITE, rx=8), text(155, 176, "my-page.html", size=20, mono=True, bold=True), text(155, 204, "the web page", size=19, fill=LINE),
+             *code_panel(66, 214, 178, 38, [[("<img src=", C_TAG), ('"robot.png"', S)]], size=13, pad=10),
+             box(290, 140, 160, 120, WHITE, rx=8), *mini_robot(330, 150, 0.62), text(370, 238, "robot.png", size=20, mono=True, bold=True), text(370, 256, "", size=10),
+             arrow("M240 232C262 232 262 210 288 210"),
+             text(320, 342, "robot.png is in the same folder, so the page finds it by its name.", size=20),
+             box(30, 366, 580, 100, BLUE, rx=10), text(320, 398, "A picture in a different folder needs the folder name too:", size=21),
+             f'<rect x="130" y="412" width="380" height="42" rx="8" fill="{CODE_BG}"/>', text(320, 441, 'src="pictures/robot.png"', size=22, mono=True, fill=C_TEXT)]
+    write("html-same-folder.svg", svg("A folder called my-website holds the web page my-page.html and the picture robot.png. The page uses src=\"robot.png\" and the browser finds it because the picture is in the same folder. A picture in another folder needs the folder name too, like pictures/robot.png", parts))
+
+    # 3. The parts of a web address
+    SZ3 = 14
+    pieces = [("https://", CR), ("computelounge.com", CG), ("/images/html-course/samples/", CB), ("robot.png", Y)]
+    url = "".join(t for t, _ in pieces)
+    X3 = 320 - len(url) * CW * SZ3 / 2
+    parts = [text(320, 38, "A picture's web address", size=26, bold=True), f'<rect x="10" y="64" width="620" height="60" rx="10" fill="{CODE_BG}"/>', mono(round(X3), 100, pieces, SZ3)]
+    labels = [("how to fetch it", RED, CR), ("the website", GREEN, CG), ("the folder on that website", BLUE, CB), ("the file name", AMBER, Y)]
+    shown = ["https://", "computelounge.com", "/images/.../samples/", "robot.png"]
+    for (t, cc), (lab, colr, light), sh, y in zip(pieces, labels, shown, (156, 226, 296, 366)):
+        parts += [box(40, y - 26, 560, 56, colr, rx=10), f'<rect x="40" y="{y - 26}" width="16" height="56" rx="6" fill="{light}"/>',
+                  text(76, y + 8, sh, size=19, anchor="start", mono=True, bold=True, fill=colr[1]), text(590, y + 8, lab, size=20, anchor="end", bold=True)]
+    parts += [text(320, 436, "Copy the whole address, from https:// to the end.", size=21, bold=True, fill=PURPLE[1]), text(320, 462, "One missing letter and the picture will not load.", size=20, fill=LINE)]
+    write("html-web-address.svg", svg("A web address for a picture split into four parts: https:// says how to fetch it, computelounge.com is the website, /images/html-course/samples/ is the folder on that website, and robot.png is the file name", parts))
+
+    # 4. File types
+    parts = [text(320, 36, "Four picture file types", size=26, bold=True)]
+    for k, (ext, use, note, colr) in enumerate([(".jpg", "Photos", "Many colours. Small files.", BLUE), (".png", "Graphics and logos", "Can have see-through parts.", GREEN),
+                                                (".gif", "Simple pictures", "Few colours. Can move.", AMBER), (".svg", "Drawings", "Stay sharp at any size.", PURPLE)]):
+        x, y = 24 + (k % 2) * 300, 64 + (k // 2) * 190
+        parts += [box(x, y, 292, 176, colr, rx=12), text(x + 146, y + 62, ext, size=48, bold=True, mono=True, fill=colr[1]), text(x + 146, y + 102, use, size=24, bold=True),
+                  text(x + 146, y + 136, note, size=19, fill=INK)]
+    parts += [text(320, 464, "The file name must end with the file type.", size=21, bold=True)]
+    write("html-file-types.svg", svg("Four picture file types: jpg for photos, png for graphics and logos that can have see-through parts, gif for simple pictures that can move, and svg for drawings that stay sharp at any size", parts))
+
+    # 5. Who owns a picture
+    parts = [text(320, 36, "Who owns a picture you find online?", size=24, bold=True)]
+    rows = [(("You made it",), ("Use it freely.",), GREEN), (("The website says it is", "free to use"), ("Use it.", "Give credit if it asks."), GREEN), (("It says nothing",), ("Do not use it.", "Ask the owner, or find another."), RED)]
+    for k, (q, a, colr) in enumerate(rows):
+        y = 66 + k * 124
+        parts += [box(30, y, 270, 96, GREY, rx=10), arrow(f"M300 {y + 48}H340"), box(340, y, 270, 96, colr, rx=10)]
+        for i, line in enumerate(q):
+            parts += [text(165, y + (56 if len(q) == 1 else 42 + i * 28), line, size=21, bold=True)]
+        for i, line in enumerate(a):
+            parts += [text(475, y + (56 if len(a) == 1 else 40 + i * 28), line, size=21 if i == 0 else 18, bold=(i == 0), fill=colr[1] if i == 0 else INK)]
+    parts += [text(320, 450, "Most pictures belong to someone.", size=20, bold=True, fill=PURPLE[1]), text(320, 474, "Being easy to copy does not make a picture free.", size=19, fill=LINE)]
+    write("html-picture-rights.svg", svg("Who owns a picture you find online: if you made it, use it freely; if the site says it is free to use, use it and give credit if it asks; if it says nothing, do not use it, ask the owner or find another picture", parts))
+
+    # 6. The file name must match exactly
+    parts = [text(320, 38, "The file name must match exactly", size=24, bold=True), box(30, 56, 580, 70, GREY, rx=10), text(60, 83, "The file on the computer:", size=19, anchor="start", fill=LINE), text(60, 112, "robot.png", size=30, anchor="start", mono=True, bold=True)]
+    for k, (src, ok, why) in enumerate([('src="robot.png"', True, "Exactly the same"), ('src="Robot.png"', False, "Capital R: not the same"), ('src="robot.jpg"', False, "Wrong file type"), ('src="my robot.png"', False, "A space: not the same")]):
+        y = 150 + k * 78
+        colr = GREEN if ok else RED
+        parts += [box(30, y, 580, 64, colr, rx=10), f'<rect x="44" y="{y + 11}" width="290" height="42" rx="8" fill="{CODE_BG}"/>', text(60, y + 41, src, size=21, anchor="start", mono=True, fill=C_TEXT),
+                  text(350, y + 40, ("✓ " if ok else "✗ ") + why, size=20, anchor="start", bold=True, fill=colr[1])]
+    parts += [text(320, 470, "Tip: use small letters and no spaces in picture names.", size=20, bold=True, fill=PURPLE[1])]
+    write("html-exact-name.svg", svg("The picture file is robot.png. src=\"robot.png\" matches exactly, but Robot.png with a capital R, robot.jpg with the wrong file type and my robot.png with a different name all fail. Tip: use small letters and no spaces in picture names", parts))
+
+    # 7. What alt text is for
+    def page(x, label, robot):
+        out = [box(x, 70, 280, 200, WHITE, rx=10)]
+        if robot:
+            out += mini_robot(x + 100, 100, 1.0)
+        else:
+            out += [f'<rect x="{x + 70}" y="104" width="140" height="100" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>',
+                    text(x + 140, 160, "A smiling robot", size=19, italic=True), text(x + 140, 186, "(the alt text)", size=15, fill=LINE)]
+        return out + [text(x + 140, 296, label, size=20, bold=True)]
+    parts = [text(320, 36, "What alt text is for", size=26, bold=True), *page(30, "The picture loads", True), *page(330, "The picture is missing", False),
+             box(30, 322, 580, 140, PURPLE, rx=12), text(320, 356, "Alt text is also read aloud to people who cannot see the picture,", size=20), text(320, 382, "and it helps search engines understand your page.", size=20),
+             f'<rect x="150" y="404" width="340" height="44" rx="22" fill="#ffffff" stroke="{PURPLE[1]}" stroke-width="3"/>', text(320, 433, "\u201cA smiling robot\u201d", size=22, bold=True, fill=PURPLE[1], italic=True)]
+    write("html-alt-text.svg", svg("Alt text is shown in place of a picture that is missing, read aloud by a screen reader for people who cannot see the picture, and used by search engines. A robot picture is shown on the left, and on the right the words A smiling robot appear where the picture should be", parts))
+
+    # 8. Good and weak alt text
+    parts = [text(320, 36, "Write alt text that describes the picture", size=24, bold=True)]
+    for k, (alt, ok, why) in enumerate([("image", False, "Says nothing about this picture"), ("IMG_2043.jpg", False, "A file name means nothing to a listener"), ("robot", False, "Too short: what is it doing?"), ("A smiling blue robot waving", True, "Short, clear and specific")]):
+        y = 62 + k * 94
+        colr = GREEN if ok else RED
+        parts += [box(24, y, 592, 80, colr, rx=10), f'<rect x="38" y="{y + 10}" width="400" height="34" rx="6" fill="{CODE_BG}"/>', text(52, y + 34, f'alt="{alt}"', size=19, anchor="start", mono=True, fill=C_TEXT),
+                  text(560, y + 34, "✓" if ok else "✗", size=34, bold=True, fill=colr[1]), text(38, y + 66, why, size=19, anchor="start", fill=INK)]
+    parts += [text(320, 458, "No picture of use to the page? Use alt=\"\" so screen readers skip it.", size=17, fill=LINE)]
+    write("html-alt-good-bad.svg", svg("Weak alt text and good alt text: alt=image, alt=IMG_2043.jpg and alt=robot say too little, while alt=A smiling blue robot waving is short, clear and specific", parts))
+
+    # 9. Width and height
+    parts = [text(320, 36, "Width and height", size=26, bold=True)]
+    for k, (w, label) in enumerate([(60, 'width="100"'), (95, 'width="160"'), (150, 'width="250"')]):
+        cx = [110, 320, 530][k]
+        parts += [*mini_robot(cx - w / 2, 250 - w * 1.125, w / 80), text(cx, 278, label, size=17, mono=True, bold=True)]
+    parts += [text(320, 318, "Set only the width, and the height follows.", size=21, bold=True),
+              box(30, 346, 280, 120, GREEN, rx=10), *mini_robot(40, 360, 0.62), text(180, 396, 'width="200"', size=18, anchor="start", mono=True), text(180, 424, "Looks right", size=21, bold=True, anchor="start", fill=GREEN[1]),
+              box(330, 346, 280, 120, RED, rx=10),
+              f'<g transform="translate(350 380) scale(1.35 0.45)">' + "".join(mini_robot(0, 0, 0.8)) + '</g>',
+              text(470, 396, 'width="200"', size=18, anchor="start", mono=True), text(470, 420, 'height="50"', size=18, anchor="start", mono=True), text(470, 448, "Stretched", size=21, bold=True, anchor="start", fill=RED[1])]
+    write("html-img-size.svg", svg("The same robot picture shown at widths 100, 160 and 250 pixels, growing but keeping its shape. Setting only the width keeps the shape. Setting both width and height to different proportions stretches the picture", parts))
+
+
 def notes_4():
     CR, CG, CB = "#fca5a5", "#86efac", "#93c5fd"   # red, green and blue on the dark code background
     CW = 0.602
@@ -989,3 +1120,4 @@ if __name__ == "__main__":
     notes_3()
     section_4()
     notes_4()
+    section_5()

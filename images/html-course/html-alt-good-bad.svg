@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Weak alt text and good alt text: alt=image, alt=IMG_2043.jpg and alt=robot say too little, while alt=A smiling blue robot waving is short, clear and specific</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write alt text that describes the picture</text>
+  <rect x="24" y="62" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="72" width="400" height="34" rx="6" fill="#0b1220"/>
+  <text x="52" y="96" font-size="19" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alt="image"</text>
+  <text x="560" y="96" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="128" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Says nothing about this picture</text>
+  <rect x="24" y="156" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="166" width="400" height="34" rx="6" fill="#0b1220"/>
+  <text x="52" y="190" font-size="19" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alt="IMG_2043.jpg"</text>
+  <text x="560" y="190" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="222" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">A file name means nothing to a listener</text>
+  <rect x="24" y="250" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="260" width="400" height="34" rx="6" fill="#0b1220"/>
+  <text x="52" y="284" font-size="19" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alt="robot"</text>
+  <text x="560" y="284" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="316" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Too short: what is it doing?</text>
+  <rect x="24" y="344" width="592" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="38" y="354" width="400" height="34" rx="6" fill="#0b1220"/>
+  <text x="52" y="378" font-size="19" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alt="A smiling blue robot waving"</text>
+  <text x="560" y="378" font-size="34" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓</text>
+  <text x="38" y="410" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Short, clear and specific</text>
+  <text x="320" y="458" font-size="17" text-anchor="middle" fill="#475569" xml:space="preserve">No picture of use to the page? Use alt="" so screen readers skip it.</text>
+</svg>

@@ -319,6 +319,9 @@
         if (name === "title" && !stack.some(function (t) { return t.name === "head"; }) && seen.head) {
           add(lt, "The " + tagc("title") + " must go inside the " + tagc("head") + ", between " + tagc("head") + " and " + tagc("head", true) + ".");
         }
+        if (name === "img" && stop !== -1 && !/\ssrc\s*=/i.test(tagText)) {
+          add(lt, "This " + tagc("img") + " has no <code>src</code>, so the browser does not know which picture to show. Add the file name, like <code>src=\"robot.png\"</code>.");
+        }
         if (name === "img" && stop !== -1 && !/\salt\s*=/i.test(tagText)) {
           add(lt, "This " + tagc("img") + " has no <code>alt</code> text. Add a few words that describe the picture, like <code>alt=\"A red bus\"</code>.");
         }
@@ -366,6 +369,27 @@
   function stripComments(code) { return code.replace(/<!--[\s\S]*?(-->|$)/g, function (c) { return c.replace(/[^\n]/g, " "); }); }
   function squash(text) { return String(text).replace(/\s+/g, " ").trim().toLowerCase(); }
 
+  /* Pictures in the preview. The preview page has no folder of its own, so a picture's file name is looked up here:
+       - the sample pictures of the course (robot.png, sunset.jpg, tree.png, rocket.png, fish.gif, star.svg) load from this site,
+         by their short name or by their full web address on computelounge.com (which also works on a test site);
+       - a picture the learner added with the Add picture button loads under its own file name.
+     Only the src of an img tag is changed. File names must match exactly, capitals included, as on a real web server.
+     added: { "my-photo.jpg": "data:image/jpeg;base64,..." } */
+  var SAMPLE_PICTURES = ["robot.png", "sunset.jpg", "tree.png", "rocket.png", "fish.gif", "star.svg"];
+  var SAMPLE_DIR = "/images/html-course/samples/";
+  var SITE_ADDRESS = "https://computelounge.com";
+  function withPictures(code, added) {
+    return code.replace(/<img\b[^>]*>/gi, function (tag) {
+      return tag.replace(/(\ssrc\s*=\s*)(["'])(.*?)\2/i, function (all, before, quote, value) {
+        var v = value.trim();
+        if (added && Object.prototype.hasOwnProperty.call(added, v)) { return before + quote + added[v] + quote; }
+        if (SAMPLE_PICTURES.indexOf(v) !== -1) { return before + quote + location.origin + SAMPLE_DIR + v + quote; }
+        if (v.indexOf(SITE_ADDRESS + SAMPLE_DIR) === 0) { return before + quote + location.origin + v.slice(SITE_ADDRESS.length) + quote; }
+        return all;
+      });
+    });
+  }
+
   /* "style" checks need the styles the browser really uses, so the page is drawn in a hidden iframe. sandbox="allow-same-origin"
      without allow-scripts: this script can read the page, but the page's own scripts never run. Calls back with its document,
      or null if it did not load within 3 seconds. */
@@ -386,7 +410,8 @@
       finish(doc && doc.body ? doc : null);
     });
     setTimeout(function () { finish(null); }, 3000);
-    frame.srcdoc = code;
+    // Style checks never need the pictures themselves, and the page's load must not wait for a slow picture
+    frame.srcdoc = code.replace(/<img\b[^>]*>/gi, function (tag) { return tag.replace(/\ssrc\s*=\s*(["']).*?\1/i, ""); });
     document.body.appendChild(frame);
   }
 
@@ -500,6 +525,20 @@
     runBtn.type = "button";
     runBtn.title = "Show your page in the preview";
     bar.appendChild(runBtn);
+    // Add picture: shown when the code uses an img tag (or the task is about pictures). The picture is kept in memory under its file name.
+    var pictures = {};
+    var picInput = el("input", "visually-hidden py-fileinput");
+    picInput.type = "file";
+    picInput.id = "hc-pic-" + n;
+    picInput.accept = "image/*";
+    picInput.multiple = true;
+    var picLabel = el("label", "quiz-button pdf-secondary hc-addpic", "Add picture");
+    picLabel.htmlFor = picInput.id;
+    picLabel.title = "Choose a picture from this device to use in your page";
+    var wantsPictures = !!(opts.task && opts.task.pictures) || /<img\b/i.test(opts.code || "");
+    picLabel.hidden = !wantsPictures;
+    bar.appendChild(picInput);
+    bar.appendChild(picLabel);
     var submitBtn, saveBtn, fileInput;
     if (isTask) {
       submitBtn = el("button", "quiz-button pc-submit", "✓ Submit");
@@ -730,13 +769,14 @@
       cover.hidden = true;
       status.classList.remove("is-loading");
       runNext(false);
-      frame.srcdoc = area.value;
+      frame.srcdoc = withPictures(area.value, pictures);
       var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(area.value));
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
       tabText.textContent = name;
       tab.hidden = !name;
     }
     area.addEventListener("input", function () {
+      if (picLabel.hidden && /<img\b/i.test(area.value)) { picLabel.hidden = false; }
       if (errorLines.length) { errorLines = []; }
       paint();
       runNext(true);
@@ -776,6 +816,41 @@
       status.textContent = text;
       status.classList.toggle("ce-bad", !!bad);
     }
+
+    // Add picture: read each chosen file, shrink big photos, and keep it under its own file name for Run
+    function readPicture(file, done) {
+      var small = file.size < 1200000 || /svg|gif/.test(file.type);
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (small) { done(reader.result); return; }
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 1000 / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * k));
+          c.height = Math.max(1, Math.round(img.height * k));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          done(c.toDataURL(file.type === "image/png" ? "image/png" : "image/jpeg", 0.85));
+        };
+        img.onerror = function () { done(null); };
+        img.src = reader.result;
+      };
+      reader.onerror = function () { done(null); };
+      reader.readAsDataURL(file);
+    }
+    picInput.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(picInput.files || []);
+      picInput.value = "";
+      files.forEach(function (file) {
+        if (!/^image\//.test(file.type)) { say("\"" + file.name + "\" is not a picture. Choose a .jpg, .png, .gif or .svg file.", true); return; }
+        readPicture(file, function (data) {
+          if (!data) { say("Sorry, \"" + file.name + "\" could not be read. Try another picture.", true); return; }
+          pictures[file.name] = data;
+          var tip = /[A-Z ]/.test(file.name) ? " Tip: file names with capital letters or spaces are easy to get wrong. Rename the file with small letters and no spaces." : "";
+          say("Added \"" + file.name + "\". In your code write src=\"" + file.name + "\", then press Run. Added pictures stay only while this page is open." + tip);
+        });
+      });
+    });
 
     // Shows the Check your code box (at most 4 problems, the first gets "Show me line N"). Returns the number of problems.
     function showHelp() {
@@ -918,5 +993,5 @@
     return { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); } };
   }
 
-  window.HtmlCourse = { colour: colourHtml, editor: makeEditor, checkCode: checkCode, runChecks: runChecks };
+  window.HtmlCourse = { colour: colourHtml, editor: makeEditor, checkCode: checkCode, runChecks: runChecks, withPictures: withPictures };
 }());
