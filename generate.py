@@ -1019,13 +1019,13 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
-    nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
-    drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
@@ -3104,6 +3104,9 @@ BLOG_ICONS = {
     "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
     "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
+    # The News menu cards: a chip for Tech News, the same game controller as Gaming History for Gaming News.
+    "news": "M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z",
+    "gaming": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
 
@@ -3135,6 +3138,33 @@ def blog_drawer_group(root, nav_active):
               for key, category in BLOG_CATEGORIES.items()]
     inner += [drawer_link(f"{root}{timeline_url(tl)}", tl["title"], False, " drawer-sub") for tl in live_timelines()]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
+            f'{"".join(inner)}</details>')
+
+
+# One line under each News menu name (the Tech News and Gaming News cards in the header panel).
+NEWS_MENU_BLURBS = {
+    "news": "Weekly technology stories in plain English",
+    "gaming": "Weekly gaming stories in plain English",
+}
+
+
+def news_nav_group(root, nav_active):
+    """The News entry in the tablet and larger header: a button that opens a panel with a card for each news section
+    (Tech News, Gaming News), in the same style as the Blog panel."""
+    current = " is-current" if nav_active in NEWS_SECTIONS else ""
+    panel = [blog_card(f"{root}{key}/index.html", key, NEWS_SECTIONS[key]["label"], NEWS_MENU_BLURBS[key])
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-news"><span>News</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-news">{"".join(panel)}</div></div>')
+
+
+def news_drawer_group(root, nav_active):
+    """The News entry in the phone menu: a closed group with a link for each news section."""
+    inner = [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key, " drawer-sub")
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">News</summary>'
             f'{"".join(inner)}</details>')
 
 
