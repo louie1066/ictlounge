@@ -1,0 +1,517 @@
+{
+ "title": "Section 1 Notes: Meet the Turtle",
+ "summary": "Detailed notes for Section 1 of the Logo Course: what Logo is, how to move the turtle with FD and BK, long and short names, spaces, CS and HOME, and programs, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-is-logo",
+   "lesson": "meet-the-turtle",
+   "title": "What is Logo?",
+   "intro": "<p>Logo is a way to talk to a computer. You type short words, called commands, and a turtle on the screen does what they say. As the turtle walks, it draws a line behind it, like a pen on paper.</p>",
+   "terms": [
+    {
+     "term": "Logo",
+     "say": "is a coding language where you give a turtle commands, and it draws."
+    },
+    {
+     "term": "A command",
+     "say": "is one word that tells the turtle what to do. Most commands need a number too."
+    },
+    {
+     "term": "HOME",
+     "say": "is the middle of the drawing area. The turtle starts there, facing up."
+    }
+   ],
+   "steps": [
+    "Type your commands in the <strong>code box</strong>, for example <code>FD 100</code>.",
+    "Press <strong>▶ Run</strong>. Your code does nothing until you do.",
+    "Watch the turtle on the <strong>drawing area</strong>. It starts in the middle, facing up, and draws as it moves.",
+    "Press <strong>▶ Run</strong> again to draw again. Each run starts on clean paper, with the turtle back at home."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-screen-parts.svg",
+     "alt": "How Logo works in three steps. 1: type commands in the code box, such as FD 100 and BK 50. 2: press the Run button. 3: the turtle draws on the drawing area, which is like a sheet of paper."
+    },
+    {
+     "src": "logo-course/logo-turtle-start.svg",
+     "alt": "The turtle in the middle of the drawing area, facing up. This place is called HOME. The pen is down, so the turtle draws as it moves."
+    }
+   ],
+   "example": {
+    "title": "the first line",
+    "intro": "<p>Click <strong>Try it</strong>, press <strong>▶ Run</strong>, and watch the turtle draw its first line.</p>",
+    "code": [
+     "FD 100"
+    ],
+    "explain": [
+     "<code>FD</code> is the command. It tells the turtle to move forward.",
+     "<code>100</code> is how far to go.",
+     "The turtle faces up, so the line goes up the screen."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "fd",
+     "why": "<code>FD</code> needs a number to say how far to go. Without it, Logo shows a message and the turtle does not move.",
+     "right": "FD 100"
+    },
+    {
+     "wrong": "FD 100 (no Run)",
+     "why": "Typing the code is not enough. The turtle only moves after you press <strong>▶ Run</strong>.",
+     "right": "FD 100, then press Run"
+    },
+    {
+     "wrong": "FORWRD 100",
+     "why": "The turtle only knows words that are spelled exactly right. A spelling mistake makes Logo say that it does not know the word.",
+     "right": "FORWARD 100"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A first line",
+     "task": "<p>Make the turtle draw a line that is <strong>150</strong> steps long.</p>",
+     "starter": [
+      "FD"
+     ],
+     "solution": [
+      "FD 150"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>FD</code> needs a number after it.</li><li>A bigger number makes a longer line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A short line and a long line",
+     "task": "<p>Draw a short line of <strong>50</strong>. Then run the program again with <code>FD 180</code> instead, and see how the line changes.</p>",
+     "starter": [
+      "FD 50"
+     ],
+     "solution": [
+      "FD 180"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the number.</li><li>The turtle always starts in the middle, so the bigger line goes closer to the top of the drawing area.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two lines in a row",
+     "task": "<p>Draw one line of <strong>100</strong> steps and then another line of <strong>50</strong> steps, in the same direction. How long is the line you see?</p>",
+     "starter": [
+      "FD 100"
+     ],
+     "solution": [
+      "FD 100",
+      "FD 50"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle keeps facing the same way, so the two lines join up.</li><li>You see one line of 150 steps.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "forward",
+   "lesson": "forward-and-back",
+   "title": "FORWARD: move the turtle",
+   "intro": "<p><code>FORWARD</code> moves the turtle forward, the way its head points. The number after it says how far to go. A bigger number makes a longer line.</p>",
+   "terms": [
+    {
+     "term": "FORWARD (FD)",
+     "say": "moves the turtle forward the way it faces. <code>FD</code> is the short name."
+    },
+    {
+     "term": "A step",
+     "say": "is how the turtle measures. FD 10 is a short walk, and FD 200 is a long one."
+    }
+   ],
+   "steps": [
+    "Write <code>FD</code> or <code>FORWARD</code>.",
+    "Put a <strong>space</strong>.",
+    "Write the number of steps, such as <code>100</code>.",
+    "Press <strong>▶ Run</strong>. The turtle draws the line."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-steps.svg",
+     "alt": "FD 25, FD 50, FD 100 and FD 200 draw longer and longer lines. Bigger number, longer line."
+    },
+    {
+     "src": "logo-course/logo-spaces.svg",
+     "alt": "Right: FD 50, with a space between the command and the number. Wrong: FD50, which Logo reads as one word."
+    }
+   ],
+   "example": {
+    "title": "longer and longer",
+    "intro": "<p>Four commands, each longer than the one before. Run it, then change the numbers.</p>",
+    "code": [
+     "FD 10",
+     "FD 20",
+     "FD 40",
+     "FD 60"
+    ],
+    "explain": [
+     "The turtle never turns, so every line joins the one before.",
+     "The total is 10 + 20 + 40 + 60 = 130 steps, so the turtle ends 130 steps above the middle.",
+     "Change a number and run it again to see how the line changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FD50",
+     "why": "There is no space, so Logo reads <code>FD50</code> as one long word that it does not know.",
+     "right": "FD 50"
+    },
+    {
+     "wrong": "FD fifty",
+     "why": "Logo needs a number made of digits, not a word.",
+     "right": "FD 50"
+    },
+    {
+     "wrong": "FD 50 FD",
+     "why": "The last <code>FD</code> has no number after it.",
+     "right": "FD 50 FD 20"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A tall line",
+     "task": "<p>Draw a line that goes up <strong>150</strong> steps.</p>",
+     "starter": [
+      "FD"
+     ],
+     "solution": [
+      "FD 150"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Write the command, a space and the number.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the spelling",
+     "task": "<p>The code has a spelling mistake. Fix it so that the turtle draws a line of 120.</p>",
+     "starter": [
+      "FORWRD 120"
+     ],
+     "solution": [
+      "FORWARD 120"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Check each letter of the command.</li><li><code>FD 120</code> works too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A line in three parts",
+     "task": "<p>Draw one long line of <strong>150</strong> steps using <strong>three</strong> commands that are each 50 steps long.</p>",
+     "starter": [
+      "FD 50"
+     ],
+     "solution": [
+      "FD 50",
+      "FD 50",
+      "FD 50"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle keeps facing the same way, so the lines join up.</li><li>3 x 50 = 150.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "lesson": "forward-and-back",
+   "title": "BACK, long names and spaces",
+   "intro": "<p><code>BACK</code> moves the turtle backwards, like walking back without turning round. The turtle still faces the same way, and it draws as it goes back too.</p>",
+   "terms": [
+    {
+     "term": "BACK (BK)",
+     "say": "moves the turtle backwards. It does not turn round. <code>BK</code> is the short name."
+    },
+    {
+     "term": "A long name and a short name",
+     "say": "Most commands have both. <code>FORWARD</code> and <code>FD</code> do the same thing, and so do <code>BACK</code> and <code>BK</code>."
+    }
+   ],
+   "steps": [
+    "Write <code>BK</code> or <code>BACK</code>, a space and a number.",
+    "Run it. The turtle moves backwards and draws a line.",
+    "Small letters and capital letters both work, so <code>bk 30</code> is the same as <code>BK 30</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-forward-back.svg",
+     "alt": "Left: FD 100 moves the turtle 100 steps forward and draws a line. Right: BK 50 moves the turtle 50 steps back, still facing up."
+    },
+    {
+     "src": "logo-course/logo-names.svg",
+     "alt": "Long and short names: FORWARD is FD, BACK is BK, CLEARSCREEN is CS. HOME has no short name. Small or capital letters both work."
+    }
+   ],
+   "example": {
+    "title": "up and back",
+    "intro": "<p>The turtle goes up, then back down part of the way.</p>",
+    "code": [
+     "FD 100",
+     "BK 40"
+    ],
+    "explain": [
+     "The turtle ends 60 steps above the middle.",
+     "<code>BK 40</code> goes back over the same line, so you see one line, not two.",
+     "The turtle still faces up at the end."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "BK50",
+     "why": "No space again. Always put a space between the command and its number.",
+     "right": "BK 50"
+    },
+    {
+     "wrong": "BACK -50",
+     "why": "There is no need for a minus sign. <code>BACK</code> already means go backwards.",
+     "right": "BACK 50"
+    },
+    {
+     "wrong": "FD 100 BK",
+     "why": "<code>BK</code> needs a number.",
+     "right": "FD 100 BK 40"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Go back",
+     "task": "<p>Draw a line up of <strong>120</strong> and then go back <strong>60</strong>.</p>",
+     "starter": [
+      "FD 120"
+     ],
+     "solution": [
+      "FD 120",
+      "BK 60"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>BK 60</code> goes over the same line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the space",
+     "task": "<p>Fix the missing space so that the turtle goes up 120 and back 60.</p>",
+     "starter": [
+      "FD 120",
+      "BK60"
+     ],
+     "solution": [
+      "FD 120",
+      "BK 60"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put a space between <code>BK</code> and <code>60</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Down below",
+     "task": "<p>The turtle starts in the middle. Draw a line that goes <strong>below</strong> the middle, using only <code>BK</code>.</p>",
+     "starter": [
+      "BK"
+     ],
+     "solution": [
+      "BK 120"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle faces up, so going back moves it down.</li><li>Any number up to 180 keeps the line on the screen.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "clear-and-home",
+   "lesson": "clear-and-home",
+   "title": "CS and HOME",
+   "intro": "<p>Two commands help you start again. <code>CS</code> wipes the drawing. <code>HOME</code> sends the turtle back to the middle without wiping anything. Neither one needs a number.</p>",
+   "terms": [
+    {
+     "term": "CLEARSCREEN (CS)",
+     "say": "wipes the drawing and sends the turtle home, facing up."
+    },
+    {
+     "term": "HOME",
+     "say": "sends the turtle back to the middle, facing up. The drawing stays."
+    }
+   ],
+   "steps": [
+    "Use <code>CS</code> when you want clean paper, for example after a mistake.",
+    "Use <code>HOME</code> when you want the turtle back in the middle but want to keep what you drew.",
+    "Remember that the pen is still down, so the turtle draws a line on its way home."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-clear-home.svg",
+     "alt": "Left: CS wipes the drawing and sends the turtle home. Right: HOME sends the turtle home and keeps the drawing."
+    }
+   ],
+   "example": {
+    "title": "draw, clear, draw",
+    "intro": "<p>The first line is wiped, so only the second line stays.</p>",
+    "code": [
+     "FD 100",
+     "CS",
+     "FD 50"
+    ],
+    "explain": [
+     "<code>CS</code> wipes the first line.",
+     "The turtle is back in the middle, so <code>FD 50</code> starts from there.",
+     "You only see a short line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "HOME 50",
+     "why": "<code>HOME</code> does not need a number. Logo does not know what to do with the 50.",
+     "right": "HOME"
+    },
+    {
+     "wrong": "CS 1",
+     "why": "<code>CS</code> needs no number either.",
+     "right": "CS"
+    },
+    {
+     "wrong": "FD 100 CS (and expecting the line to stay)",
+     "why": "<code>CS</code> wipes everything drawn before it. To keep the line, use <code>HOME</code> instead.",
+     "right": "FD 100 HOME"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Go home",
+     "task": "<p>Go up 150 and then send the turtle home.</p>",
+     "starter": [
+      "FD 150"
+     ],
+     "solution": [
+      "FD 150",
+      "HOME"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle draws a line on its way home.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fresh start",
+     "task": "<p>Draw a line of 60, wipe the screen, then draw a line of 180.</p>",
+     "starter": [
+      "FD 60"
+     ],
+     "solution": [
+      "FD 60",
+      "CS",
+      "FD 180"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the second line stays on the screen.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Through the middle",
+     "task": "<p>Go up 100, go home, then go <strong>back</strong> 100. You have drawn one long line through the middle. How long is it?</p>",
+     "starter": [
+      "FD 100"
+     ],
+     "solution": [
+      "FD 100",
+      "HOME",
+      "BK 100"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line is 200 steps long, from 100 above the middle to 100 below it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "programs",
+   "lesson": "commands-in-a-row",
+   "title": "Programs: commands in a row",
+   "intro": "<p>A program is a list of commands. Logo runs them one at a time, from the top line to the bottom line. You can also put several commands on one line, with a space between them.</p>",
+   "terms": [
+    {
+     "term": "A program",
+     "say": "is a list of commands that the computer follows in order."
+    }
+   ],
+   "steps": [
+    "Write one command on each line. This is easy to read.",
+    "Check the order: the top line runs first.",
+    "Press <strong>▶ Run</strong> and watch the turtle follow the lines in order."
+   ],
+   "images": [
+    {
+     "src": "logo-course/logo-in-order.svg",
+     "alt": "Logo runs FD 100, then BK 40, then FD 80, one at a time from the top line. The turtle goes up, back a little, then up again."
+    }
+   ],
+   "example": {
+    "title": "three commands",
+    "intro": "<p>Run it, then change one number and run it again.</p>",
+    "code": [
+     "FD 100",
+     "BK 40",
+     "FD 80"
+    ],
+    "explain": [
+     "Logo runs FD 100 first, then BK 40, then FD 80.",
+     "The turtle ends 140 steps above the middle: 100 - 40 + 80.",
+     "<code>FD 100 BK 40 FD 80</code> on one line does exactly the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FD 50 FD",
+     "why": "The last <code>FD</code> has no number, so Logo cannot do it.",
+     "right": "FD 50 FD 50"
+    },
+    {
+     "wrong": "FD 50FD 50",
+     "why": "There is no space between the commands, so Logo reads <code>50FD</code> as one word.",
+     "right": "FD 50 FD 50"
+    },
+    {
+     "wrong": "HOME FD 50 (and expecting the line to start up high)",
+     "why": "The order matters. The turtle goes home first, and then draws the line from the middle.",
+     "right": "FD 50 HOME"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three lines",
+     "task": "<p>Write a program of three commands: go up 60, go up 60 again, then go back 30.</p>",
+     "starter": [
+      "FD 60"
+     ],
+     "solution": [
+      "FD 60",
+      "FD 60",
+      "BK 30"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each command goes on its own line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A tower",
+     "task": "<p>Build a tower from four lines of 50 steps, one on each line.</p>",
+     "starter": [
+      "FD 50"
+     ],
+     "solution": [
+      "FD 50",
+      "FD 50",
+      "FD 50",
+      "FD 50"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle never turns, so the lines join into one line of 200 steps.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rocket launch",
+     "task": "<p>Draw a rocket launch: up 180, back 60, up 40, then home.</p>",
+     "starter": [
+      "FD 180"
+     ],
+     "solution": [
+      "FD 180",
+      "BK 60",
+      "FD 40",
+      "HOME"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Work out where the turtle is after each line.</li><li>The last line sends it home.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

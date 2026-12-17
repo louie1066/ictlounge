@@ -4575,7 +4575,7 @@ def pc_notes_concept(section, concept, number):
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_code(task["solution"], tryit=True)}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
-                   '<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor with a live preview. '
+                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     elif concept.get("practice"):
         tasks = []
@@ -4616,8 +4616,10 @@ def pycourse_notes_content(section):
         f'<p class="pc-kicker">Section {section["number"]} &middot; Notes</p>\n'
         f'<h1>{esc(notes["title"])}</h1>\n<p class="lead">{esc(notes["summary"])}</p>\n'
         '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
-        + ('Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
-           'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("html", "logo") else
+        + (('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
+            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logo" else
+            'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
+            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo") else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
