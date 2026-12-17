@@ -1417,6 +1417,104 @@ def section_6():
     write("html-link-alt.svg", svg("Alt text on a picture link. With alt=\"A red rocket\" a screen reader says link, A red rocket, which describes the picture but not where the link goes. With alt=\"Visit the NASA website\" a screen reader says link, Visit the NASA website, which says where the link goes", parts))
 
 
+def notes_6():
+    """The five diagrams that are new in the Section 6 notes. The lesson diagrams are reused in the notes with their lesson alt text."""
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    OLD, NEW = "#94a3b8", "#fcd34d"      # code already written, and the piece just added
+    LINK = "#1d4ed8"                      # how a browser draws a link
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def link_text(x, y, s, size=22, anchor="start", fill=LINK):
+        return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" text-decoration="underline" xml:space="preserve">{escape(s)}</text>'
+
+    def num(x, y, n):
+        return [f'<circle cx="{x}" cy="{y}" r="18" fill="{BLUE[1]}"/>', text(x, y + 8, str(n), size=22, bold=True, fill="#ffffff")]
+
+    # 1. Build a link one piece at a time
+    URL = ' href="https://www.nasa.gov"'
+    steps = [([("<a", NEW)], "1. Start with the a tag", BLUE),
+             ([("<a", OLD), (URL, NEW)], "2. Add href: where the link goes", AMBER),
+             ([("<a", OLD), (URL, OLD), (">Visit NASA", NEW)], "3. Add > and the link text", AMBER),
+             ([("<a", OLD), (URL, OLD), (">Visit NASA", OLD), ("</a>", NEW)], "4. Close the link with </a>", GREEN)]
+    parts = [text(320, 36, "Build a link, one piece at a time", size=24, bold=True)]
+    for k, (pieces, label, colr) in enumerate(steps):
+        y = 58 + k * 96
+        parts += [f'<rect x="20" y="{y}" width="600" height="44" rx="8" fill="{CODE_BG}"/>', mono(34, y + 31, pieces, 19), text(320, y + 74, label, size=21, bold=True, fill=colr[1])]
+    parts += [text(320, 458, "The link text goes between the two tags.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-link-build.svg", svg("A link built in four steps: first the a tag, then href with the web address to say where the link goes, then the greater than sign and the link text Visit NASA, and finally the closing a tag. The link text goes between the two tags", parts))
+
+    # 2. Which address do I write?
+    parts = [text(320, 34, "Which address do I write?", size=24, bold=True),
+             box(110, 50, 420, 76, BLUE, rx=12), text(320, 83, "Where is the page you", size=21, bold=True), text(320, 111, "want to link to?", size=21, bold=True),
+             arrow("M240 126L170 176"), arrow("M400 126L470 176"),
+             text(160, 156, "Another website", size=20, bold=True, anchor="end", fill=GREEN[1]), text(480, 156, "My own folder", size=20, bold=True, anchor="start", fill=AMBER[1]),
+             box(20, 182, 292, 150, GREEN, rx=12), text(166, 214, "Full web address", size=24, bold=True, fill=GREEN[1]),
+             f'<rect x="34" y="228" width="264" height="52" rx="8" fill="{CODE_BG}"/>', mono(44, 250, [("href", Y), ("=", C_TEXT), ('"https://', S)], 17), mono(44, 271, [('www.nasa.gov"', S)], 17),
+             text(166, 312, "It starts with https://", size=19),
+             box(328, 182, 292, 150, AMBER, rx=12), text(474, 214, "Just the file name", size=24, bold=True, fill=AMBER[1]),
+             f'<rect x="342" y="228" width="264" height="52" rx="8" fill="{CODE_BG}"/>', mono(354, 261, [("href", Y), ("=", C_TEXT), ('"about.html"', S)], 18),
+             text(474, 300, "The page is in the", size=19), text(474, 326, "same folder as mine.", size=19),
+             box(20, 350, 600, 112, GREY, rx=12), text(320, 384, "Before you save, check the address:", size=21, bold=True),
+             text(320, 414, "It starts with https:// for another website.", size=20), text(320, 442, "It is copied in full and spelt right.", size=20)]
+    write("html-address-choice.svg", svg("A guide to choosing the address in href. If the page is on another website, write the full web address, starting with https://, like href=https://www.nasa.gov. If the page is in your own folder, write just its file name, like href=about.html. Before you save, check the address starts with https:// for another website, and that it is copied in full and spelt right", parts))
+
+    # 3. Add target to open a new tab
+    tag = [("<a", OLD), (' href="https://www.nasa.gov"', OLD), (" ", OLD), ('target="_blank"', NEW), (">", OLD)]
+    parts = [text(320, 34, "Open a link in a new tab", size=24, bold=True),
+             f'<rect x="20" y="52" width="600" height="56" rx="8" fill="{CODE_BG}"/>', mono(34, 88, tag, 18),
+             arrow("M451 140V116", color=AMBER[1], width=4), text(451, 164, "add target inside the opening tag", size=20, bold=True, fill=AMBER[1]),
+             box(20, 180, 292, 170, GREEN, rx=12), text(166, 214, "Right", size=24, bold=True, fill=GREEN[1]),
+             f'<rect x="34" y="228" width="264" height="48" rx="8" fill="{CODE_BG}"/>', mono(48, 260, [("target", Y), ("=", C_TEXT), ('"_blank"', S)], 20),
+             text(166, 306, "The underscore is part", size=19), text(166, 330, "of the word. New tab.", size=19),
+             box(328, 180, 292, 170, RED, rx=12), text(474, 214, "Wrong", size=24, bold=True, fill=RED[1]),
+             f'<rect x="342" y="228" width="264" height="48" rx="8" fill="{CODE_BG}"/>', mono(356, 260, [("target", Y), ("=", C_TEXT), ('"blank"', S)], 20),
+             text(474, 306, "No underscore. It is not", size=19), text(474, 330, "the special word.", size=19),
+             box(20, 368, 600, 94, PURPLE, rx=12), text(320, 400, "Tell visitors that it opens a new tab:", size=21, bold=True),
+             link_text(320, 440, "Visit NASA (opens in a new tab)", size=24, anchor="middle")]
+    write("html-target-build.svg", svg("How to open a link in a new tab. Add target=_blank inside the opening a tag, after the href. The underscore is part of the word. Writing target=blank with no underscore is wrong, because it is not the special word. Tell visitors in the link text that it opens a new tab, for example Visit NASA (opens in a new tab)", parts))
+
+    # 4. Make a jump link in three steps
+    parts = [text(320, 34, "Make a jump link in three steps", size=24, bold=True)]
+    rows = [(48, 110, "Give the place a name", [[("<h2", C_TAG), (" id", Y), ("=", C_TEXT), ('"facts"', S), (">", C_TAG), ("Fun facts", C_TEXT), ("</h2>", C_TAG)]]),
+            (166, 110, "Link to that name", [[("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"#facts"', S), (">", C_TAG), ("Jump to the fun facts", C_TEXT), ("</a>", C_TAG)]]),
+            (284, 136, "Add a way back to the top", [[("<h1", C_TAG), (" id", Y), ("=", C_TEXT), ('"top"', S), (">", C_TAG), ("Space", C_TEXT), ("</h1>", C_TAG)],
+                                                    [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"#top"', S), (">", C_TAG), ("Back to the top", C_TEXT), ("</a>", C_TAG)]])]
+    for y0, h, title, code_lines in rows:
+        n = rows.index((y0, h, title, code_lines)) + 1
+        parts += [box(20, y0, 600, h, GREY, rx=12), *num(48, y0 + 30, n), text(76, y0 + 38, title, size=22, bold=True, anchor="start")]
+        ph = 16 + 26 * len(code_lines)
+        parts.append(f'<rect x="34" y="{y0 + 56}" width="572" height="{ph}" rx="8" fill="{CODE_BG}"/>')
+        for j, line in enumerate(code_lines):
+            parts.append(mono(48, y0 + 56 + 28 + j * 26, line, 18))
+    parts += [text(320, 450, "The name after the # must match the id exactly.", size=21, bold=True, fill=PURPLE[1]),
+              text(320, 474, "Use small letters and no spaces.", size=20, fill=LINE)]
+    write("html-jump-steps.svg", svg("Three steps to make a jump link. Step one: give the place a name with an id, like h2 id=facts. Step two: link to that name with href=#facts. Step three: add a way back, an id=top on the heading and a link with href=#top that says Back to the top. The name after the hash must match the id exactly", parts))
+
+    # 5. Make a picture into a link
+    def rocket(x, y, k):
+        def P(d, fill):
+            return f'<path d="{d}" transform="translate({x} {y}) scale({k})" fill="{fill}" stroke="#7f1d1d" stroke-width="{2 / k:.2f}" stroke-linejoin="round"/>'
+        return [P("M30 0C46 18 50 40 46 70H14C10 40 14 18 30 0Z", "#ef4444"), f'<circle cx="{x + 30 * k:.1f}" cy="{y + 34 * k:.1f}" r="{7 * k:.1f}" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="{2 * k:.1f}"/>',
+                P("M14 52L2 76H14Z", "#b91c1c"), P("M46 52L58 76H46Z", "#b91c1c"), P("M20 70H40L30 92Z", "#fbbf24")]
+    IMG = '<img src="rocket.png" alt="Visit the NASA website">'
+    parts = [text(320, 34, "Make a picture into a link", size=24, bold=True),
+             *num(40, 72, 1), text(68, 80, "Start with a picture", size=22, bold=True, anchor="start"),
+             f'<rect x="20" y="92" width="600" height="46" rx="8" fill="{CODE_BG}"/>', mono(34, 122, [(IMG, NEW)], 17),
+             *num(40, 170, 2), text(68, 178, "Wrap it in an a tag", size=22, bold=True, anchor="start"),
+             f'<rect x="20" y="190" width="600" height="104" rx="8" fill="{CODE_BG}"/>',
+             mono(34, 218, [('<a href="https://www.nasa.gov">', NEW)], 17), mono(34, 246, [(IMG, OLD)], 17), mono(34, 274, [("</a>", NEW)], 17),
+             *num(40, 330, 3), text(68, 338, "Click the picture to follow the link", size=22, bold=True, anchor="start"),
+             box(20, 354, 600, 78, GREY, rx=12),
+             f'<rect x="40" y="362" width="62" height="62" rx="6" fill="#ffffff" stroke="{LINK}" stroke-width="4"/>', *rocket(58, 366, 0.5),
+             arrow("M114 393H214", width=5), text(164, 382, "click", size=19, bold=True, fill=PURPLE[1]),
+             box(224, 366, 250, 54, ("#ffffff", "#475569"), rx=10), text(349, 401, "nasa.gov opens", size=22, bold=True, fill="#1e3a8a"),
+             text(320, 462, "The picture needs alt. The link needs href.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-picture-link-build.svg", svg("A picture link made in three steps. First an img tag with src=rocket.png and alt=Visit the NASA website. Then the img tag is wrapped in an a tag, between the opening a tag with href=https://www.nasa.gov and the closing a tag. Then the visitor clicks the picture and the NASA website opens. The picture needs alt and the link needs href", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1434,3 +1532,4 @@ if __name__ == "__main__":
     section_5()
     notes_5()
     section_6()
+    notes_6()

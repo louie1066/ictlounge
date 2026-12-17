@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps to make a jump link. Step one: give the place a name with an id, like h2 id=facts. Step two: link to that name with href=#facts. Step three: add a way back, an id=top on the heading and a link with href=#top that says Back to the top. The name after the hash must match the id exactly</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make a jump link in three steps</text>
+  <rect x="20" y="48" width="600" height="110" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="48" cy="78" r="18" fill="#1d4ed8"/>
+  <text x="48" y="86" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="76" y="86" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Give the place a name</text>
+  <rect x="34" y="104" width="572" height="42" rx="8" fill="#0b1220"/>
+  <text x="48" y="132" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h2</tspan><tspan fill="#fcd34d"> id</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"facts"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Fun facts</tspan><tspan fill="#7dd3fc">&lt;/h2&gt;</tspan></text>
+  <rect x="20" y="166" width="600" height="110" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="48" cy="196" r="18" fill="#1d4ed8"/>
+  <text x="48" y="204" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="76" y="204" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Link to that name</text>
+  <rect x="34" y="222" width="572" height="42" rx="8" fill="#0b1220"/>
+  <text x="48" y="250" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"#facts"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Jump to the fun facts</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+  <rect x="20" y="284" width="600" height="136" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="48" cy="314" r="18" fill="#1d4ed8"/>
+  <text x="48" y="322" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="76" y="322" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Add a way back to the top</text>
+  <rect x="34" y="340" width="572" height="68" rx="8" fill="#0b1220"/>
+  <text x="48" y="368" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1</tspan><tspan fill="#fcd34d"> id</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"top"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Space</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="48" y="394" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"#top"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Back to the top</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The name after the # must match the id exactly.</text>
+  <text x="320" y="474" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">Use small letters and no spaces.</text>
+</svg>
