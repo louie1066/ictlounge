@@ -79,7 +79,7 @@ PREDICT = "Predict what happens. Choose your answer, then run the code to check.
 
 SWATCH = ["TO SWATCH", "  REPEAT 4 [FD 30 RT 90]", "  PU RT 45 FD 15 LT 45 PD", "  FILL", "  PU RT 45 BK 15 LT 45 PD", "END"]
 BAR = ["TO BAR :h", "  SETPENSIZE 20", "  FD :h", "  BK :h", "  SETPENSIZE 1", "END"]
-CAPTION = ["TO CAPTION :word", "  PU BK 16 LT 90 FD 14 RT 90", "  LABEL :word", "  LT 90 BK 14 RT 90 FD 16 PD", "END"]
+CAPTION = ["TO CAPTION :word", "  PU BK 26 LT 90 FD 14 RT 90", "  LABEL :word", "  LT 90 BK 14 RT 90 FD 26 PD", "END"]
 NEXT50 = "PU RT 90 FD 50 LT 90 PD"
 
 # ---------------------------------------------------------------- Lesson 1: What is a list?
