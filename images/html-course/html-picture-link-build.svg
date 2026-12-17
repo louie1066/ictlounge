@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A picture link made in three steps. First an img tag with src=rocket.png and alt=Visit the NASA website. Then the img tag is wrapped in an a tag, between the opening a tag with href=https://www.nasa.gov and the closing a tag. Then the visitor clicks the picture and the NASA website opens. The picture needs alt and the link needs href</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make a picture into a link</text>
+  <circle cx="40" cy="72" r="18" fill="#1d4ed8"/>
+  <text x="40" y="80" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="68" y="80" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Start with a picture</text>
+  <rect x="20" y="92" width="600" height="46" rx="8" fill="#0b1220"/>
+  <text x="34" y="122" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">&lt;img src="rocket.png" alt="Visit the NASA website"&gt;</tspan></text>
+  <circle cx="40" cy="170" r="18" fill="#1d4ed8"/>
+  <text x="40" y="178" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="68" y="178" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Wrap it in an a tag</text>
+  <rect x="20" y="190" width="600" height="104" rx="8" fill="#0b1220"/>
+  <text x="34" y="218" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">&lt;a href="https://www.nasa.gov"&gt;</tspan></text>
+  <text x="34" y="246" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;img src="rocket.png" alt="Visit the NASA website"&gt;</tspan></text>
+  <text x="34" y="274" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">&lt;/a&gt;</tspan></text>
+  <circle cx="40" cy="330" r="18" fill="#1d4ed8"/>
+  <text x="40" y="338" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="68" y="338" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click the picture to follow the link</text>
+  <rect x="20" y="354" width="600" height="78" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="40" y="362" width="62" height="62" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M30 0C46 18 50 40 46 70H14C10 40 14 18 30 0Z" transform="translate(58 366) scale(0.5)" fill="#ef4444" stroke="#7f1d1d" stroke-width="4.00" stroke-linejoin="round"/>
+  <circle cx="73.0" cy="383.0" r="3.5" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.0"/>
+  <path d="M14 52L2 76H14Z" transform="translate(58 366) scale(0.5)" fill="#b91c1c" stroke="#7f1d1d" stroke-width="4.00" stroke-linejoin="round"/>
+  <path d="M46 52L58 76H46Z" transform="translate(58 366) scale(0.5)" fill="#b91c1c" stroke="#7f1d1d" stroke-width="4.00" stroke-linejoin="round"/>
+  <path d="M20 70H40L30 92Z" transform="translate(58 366) scale(0.5)" fill="#fbbf24" stroke="#7f1d1d" stroke-width="4.00" stroke-linejoin="round"/>
+  <path d="M114 393H214" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="164" y="382" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">click</text>
+  <rect x="224" y="366" width="250" height="54" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="349" y="401" font-size="22" text-anchor="middle" fill="#1e3a8a" font-weight="700" xml:space="preserve">nasa.gov opens</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The picture needs alt. The link needs href.</text>
+</svg>
