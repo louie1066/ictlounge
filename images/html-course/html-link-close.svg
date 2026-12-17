@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A link that is closed and a link that is not. With the closing a tag after NASA, only the word NASA is a link and is fun is plain text. Without the closing a tag, NASA is fun and everything after it becomes part of the link</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Always close the link</text>
+  <rect x="24" y="54" width="592" height="172" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="40" y="66" width="560" height="50" rx="8" fill="#0b1220"/>
+  <text x="52" y="98" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"https://www.nasa.gov"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">NASA</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan><tspan fill="#f8fafc"> is fun.</tspan></text>
+  <rect x="40" y="126" width="560" height="46" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="56" y="158" font-size="24" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">NASA</text>
+  <text x="126" y="158" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">is fun.</text>
+  <text x="320" y="204" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓ Only the word NASA is a link</text>
+  <rect x="24" y="240" width="592" height="172" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="40" y="252" width="560" height="50" rx="8" fill="#0b1220"/>
+  <text x="52" y="284" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"https://www.nasa.gov"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">NASA is fun.</tspan></text>
+  <rect x="40" y="312" width="560" height="46" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="56" y="344" font-size="24" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">NASA is fun. …and everything after it</text>
+  <text x="320" y="390" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ Everything after it is a link too</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Put &lt;/a&gt; straight after the link text.</text>
+</svg>

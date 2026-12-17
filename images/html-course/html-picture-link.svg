@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A picture link. The img tag with the rocket picture sits inside an a tag with href="https://www.nasa.gov", between the opening a tag and the closing a tag. When the visitor clicks the picture, the browser goes to the NASA website</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A picture inside a link</text>
+  <rect x="24" y="56" width="372" height="304" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210" y="92" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;a href="https://www.nasa.gov"&gt;</text>
+  <rect x="54" y="108" width="312" height="188" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="210" y="138" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;img ...&gt;</text>
+  <path d="M30 0C46 18 50 40 46 70H14C10 40 14 18 30 0Z" transform="translate(180 156) scale(1.1)" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.82" stroke-linejoin="round"/>
+  <circle cx="213.0" cy="193.4" r="7.7" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.2"/>
+  <path d="M14 52L2 76H14Z" transform="translate(180 156) scale(1.1)" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.82" stroke-linejoin="round"/>
+  <path d="M46 52L58 76H46Z" transform="translate(180 156) scale(1.1)" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.82" stroke-linejoin="round"/>
+  <path d="M20 70H40L30 92Z" transform="translate(180 156) scale(1.1)" fill="#fbbf24" stroke="#7f1d1d" stroke-width="1.82" stroke-linejoin="round"/>
+  <text x="210" y="342" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;/a&gt;</text>
+  <path d="M404 208H430" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="432" y="120" width="192" height="176" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M444 158V134a6 6 0 0 1 6-6h96a6 6 0 0 1 6 6V158" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="498" y="150" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NASA</text>
+  <rect x="440" y="158" width="176" height="130" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="480" cy="212" r="22" fill="#1e3a8a"/>
+  <text x="512" y="222" font-size="22" text-anchor="start" fill="#1e3a8a" font-weight="700" xml:space="preserve">NASA</text>
+  <text x="528" y="112" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">click the picture</text>
+  <rect x="40" y="374" width="560" height="96" rx="10" fill="#0b1220"/>
+  <text x="54" y="402" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"https://www.nasa.gov"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="54" y="430" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"rocket.png"</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"Visit NASA"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="54" y="458" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+</svg>

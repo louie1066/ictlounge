@@ -1,0 +1,1322 @@
+{
+ "lessons": [
+  {
+   "id": "adding-links",
+   "title": "Your First Link",
+   "summary": "Make a link with the a tag. Use href to say where the link goes, and link text for the words the visitor clicks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The a tag",
+     "html": "<p>A <strong>hyperlink</strong> is words or a picture that you click to go somewhere else. Most people just say <strong>link</strong>.</p><!--term--><p>You make a link with the <strong>a</strong> tag. The letter a stands for <strong>anchor</strong>.</p><!--term--><p>The a tag needs an attribute called <code>href</code>. It says <strong>where</strong> the link goes.</p><!--term--><p>The words between the opening and closing tags are the <strong>link text</strong>. The visitor clicks them.</p><!--term-->",
+     "image": {
+      "src": "html-course/html-link-parts.svg",
+      "alt": "The link <a href=\"https://www.nasa.gov\">Visit NASA</a> with its parts labelled. The a tag starts the link, href says where the link goes, the address is https://www.nasa.gov, the link text Visit NASA is the words the visitor clicks, and the closing tag ends the link.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Space Links</h1>",
+      "<p><a href=\"https://www.nasa.gov\">Visit NASA</a></p>"
+     ],
+     "after": "<ul><li>Try it. The words <strong>Visit NASA</strong> are blue and underlined. That is how a browser shows a link.</li><li>Click the link in the preview. This editor keeps you on your page, so a message tells you where the link would go.</li><li>On a real page, the browser would take you to the NASA website.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"https://www.nasa.gov\">Visit NASA</a>",
+       "say": "A link. href is where it goes. The words between the tags are the link text."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Hyperlink",
+       "say": "Words or a picture that you click to go to another page. Most people just say link.",
+       "eg": "<a href=\"https://www.nasa.gov\">Visit NASA</a>",
+       "mark": "<a href=\"https://www.nasa.gov\">Visit NASA</a>"
+      },
+      {
+       "word": "a",
+       "say": "The tag that makes a link. The letter stands for anchor. It needs a closing tag.",
+       "eg": "<a href=\"https://www.nasa.gov\">Visit NASA</a>",
+       "mark": "<a"
+      },
+      {
+       "word": "href",
+       "say": "The attribute that says where a link goes. It holds the address.",
+       "eg": "<a href=\"https://www.nasa.gov\">Visit NASA</a>",
+       "mark": "href=\"https://www.nasa.gov\""
+      },
+      {
+       "word": "Link text",
+       "say": "The words between the opening and closing a tags. The visitor clicks them.",
+       "eg": "<a href=\"https://www.nasa.gov\">Visit NASA</a>",
+       "mark": "Visit NASA"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tag makes a link?",
+     "options": [
+      "<a>",
+      "<link>",
+      "<href>",
+      "<url>"
+     ],
+     "answer": 0,
+     "explain": "The a tag makes a link. There is a tag called link, but it does a different job in the head. Href is an attribute, not a tag, and url is not an HTML tag."
+    },
+    {
+     "type": "learn",
+     "title": "What you see and where you go",
+     "html": "<p>A link has two parts that do different jobs.</p><p>The <strong>link text</strong> is what the visitor sees. The <strong>href</strong> is where they go when they click. The visitor does not see the href.</p><p>You choose the link text. It can be any words.</p>",
+     "image": {
+      "src": "html-course/html-link-two-views.svg",
+      "alt": "A browser page shows only the link text Visit NASA in blue and underlined. When the visitor clicks, the browser goes to the address in href and shows the NASA website. The link text is what you see, and the href is where you go.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Look up</h1>",
+      "<p><a href=\"https://www.nasa.gov\">Rockets and planets</a></p>",
+      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">An encyclopedia</a></p>"
+     ],
+     "after": "<ul><li>Try it. You can see only the link text.</li><li>Click each link in the preview. The message shows the address from href.</li><li>The two links use different words, but each goes to the address in its own href.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">An encyclopedia</a>",
+       "say": "The link text can be any words you choose."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Close the link",
+     "html": "<p>A link does not start a new line. It sits inside your text, like any other words.</p><p>Always finish it with <code>&lt;/a&gt;</code>. If you forget, the rest of the page becomes part of the link.</p>",
+     "image": {
+      "src": "html-course/html-link-close.svg",
+      "alt": "A link that is closed and a link that is not. With the closing a tag after NASA, only the word NASA is a link and is fun is plain text. Without the closing a tag, NASA is fun and everything after it becomes part of the link.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p>My favourite site is <a href=\"https://www.nasa.gov\">NASA</a> because I love space.</p>"
+     ],
+     "after": "<ul><li>Try it. Only the word <strong>NASA</strong> is a link. The rest of the sentence is plain text.</li><li>Now delete <code>&lt;/a&gt;</code> and press Run. The words after NASA turn into link text too. The yellow box under your code says the a tag is never closed.</li></ul>",
+     "cheat": [
+      {
+       "code": "</a>",
+       "say": "Closes the link. Put it straight after the link text."
+      }
+     ],
+     "remember": [
+      "Make a link with <code>&lt;a href=\"...\"&gt;link text&lt;/a&gt;</code>.",
+      "<code>href</code> says where the link goes. The words between the tags are what the visitor clicks.",
+      "Always close the link with <code>&lt;/a&gt;</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict which words are a link. Choose your answer, then run it to check.",
+     "code": [
+      "<p>Read about <a href=\"https://www.nasa.gov\">space</a> today.</p>"
+     ],
+     "options": [
+      "Only the word space",
+      "The whole sentence",
+      "Only the word Read",
+      "The words https://www.nasa.gov"
+     ],
+     "answer": 0,
+     "explain": "Only the words between the opening and closing a tags are the link text. The address in href is used by the browser, but it is not shown."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does href tell the browser?",
+     "options": [
+      "Where the link goes",
+      "What the visitor clicks",
+      "How big the link is",
+      "What colour the link is"
+     ],
+     "answer": 0,
+     "explain": "href holds the address the link goes to. The words the visitor clicks are the link text."
+    },
+    {
+     "type": "fill",
+     "ask": "Make a link to NASA.",
+     "code": [
+      "<a [[href]]=\"[[https://www.nasa.gov]]\">[[Visit NASA]]</a>"
+     ],
+     "extra": [
+      "src",
+      "www.nasa.gov"
+     ],
+     "explain": "href holds the address, and the words between the tags are the link text."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the link goes too far",
+     "html": "<p>The link should be only the word NASA, but the words after it are blue too. Find the mistake and fix it.</p>",
+     "starter": [
+      "<p>Visit <a href=\"https://www.nasa.gov\">NASA to see rockets and planets.</p>"
+     ],
+     "hint": "The link text should be only the word NASA. Close the link straight after it.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href=\"https://www.nasa.gov\"]",
+       "label": "The link goes to NASA",
+       "fail": "Make a link with href=\"https://www.nasa.gov\"."
+      },
+      {
+       "type": "code_has",
+       "pattern": ">\\s*NASA\\s*</a>",
+       "label": "The link text is only the word NASA",
+       "fail": "Close the link with </a> straight after the word NASA."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p>Visit <a href=\"https://www.nasa.gov\">NASA</a> to see rockets and planets.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my two links",
+     "html": "<p>Make a page with two links to two different websites. Your page needs:</p><ul><li>a main heading</li><li><strong>two</strong> links, each with link text and an address that starts with <code>https://</code></li></ul>",
+     "starter": [
+      "<h1>My Links</h1>",
+      "<!-- First link -->",
+      "<!-- Second link -->"
+     ],
+     "hint": "Write <a href=\"https://www.nasa.gov\">NASA</a> and change the address and the words. You can use https://www.nasa.gov, https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web or https://computelounge.com.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]",
+       "label": "Has two links with a web address",
+       "fail": "Add two links with <a href=\"https://...\">link text</a>.",
+       "min": 2
+      },
+      {
+       "type": "code_has",
+       "pattern": "<a\\s[^>]*href\\s*=\\s*\"https://[^\"\\s]+\"[^>]*>\\s*[^<\\s][^<]*</a>",
+       "label": "Each link has link text",
+       "fail": "Put some words between <a ...> and </a>.",
+       "min": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>My Links</h1>",
+      "<p><a href=\"https://www.nasa.gov\">NASA</a></p>",
+      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Wikipedia</a></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links-to-other-pages",
+   "title": "Links to Other Pages",
+   "summary": "Link to a page on another website with its full web address, or to a page in your own folder with its file name. Write link text that helps, and fix a broken link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Use the full web address",
+     "html": "<p>To link to a page on another website, put its <strong>web address</strong> in <code>href</code>. Copy it from the <strong>address bar</strong> at the top of your browser.</p><!--term--><p>Copy all of it. The address must start with <code>https://</code>.</p>",
+     "image": {
+      "src": "html-course/html-copy-link-address.svg",
+      "alt": "A browser with the address https://www.nasa.gov in its address bar. The address is copied and pasted into the href of a link. The address must start with https:// and be copied in full.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Space Websites</h1>",
+      "<p><a href=\"https://www.nasa.gov\">NASA</a></p>",
+      "<p><a href=\"https://computelounge.com\">ComputeLounge</a></p>"
+     ],
+     "after": "<ul><li>Try it. Click each link. The message under the preview shows the address the link would go to.</li><li>To get the address for your own link, open the page in your browser and copy it from the address bar.</li></ul>",
+     "cheat": [
+      {
+       "code": "href=\"https://www.nasa.gov\"",
+       "say": "A full web address goes in href. It starts with https://."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Address bar",
+       "say": "The box at the top of a browser that shows the web address of the page.",
+       "eg": "https://www.nasa.gov",
+       "mark": "https://"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What must a full web address in href start with?",
+     "options": [
+      "https://",
+      "www.",
+      "href=",
+      "#"
+     ],
+     "answer": 0,
+     "explain": "A full web address starts with https://. Without it, the browser thinks you mean a file in your own folder."
+    },
+    {
+     "type": "learn",
+     "title": "A page in your own folder",
+     "html": "<p>A link can also go to another page in your own folder. Then you only need its <strong>file name</strong>.</p><p>If <code>about.html</code> is in the same folder as your page, <code>href=\"about.html\"</code> finds it. This works like the picture file names you used in Section 5.</p>",
+     "image": {
+      "src": "html-course/html-link-addresses.svg",
+      "alt": "Two places a link can go. A page on another website uses the full web address starting with https://, like href=\"https://www.nasa.gov\". A page in your own folder uses just its file name, like href=\"about.html\". Both go inside href.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>My Website</h1>",
+      "<p><a href=\"about.html\">About me</a></p>",
+      "<p><a href=\"https://computelounge.com\">ComputeLounge</a></p>"
+     ],
+     "after": "<ul><li>Try it. Click <strong>About me</strong>. The editor has only one page, so the message says the link would open about.html.</li><li>On a real website, about.html would be a second file next to this one.</li></ul>",
+     "cheat": [
+      {
+       "code": "href=\"about.html\"",
+       "say": "A page in the same folder: use just its file name."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Link text that helps",
+     "html": "<p>Link text should tell the visitor where the link goes. Then they can decide before they click.</p><p>Do not write <strong>click here</strong>. It says nothing. A screen reader can read out a list of all the links on a page, so every link needs words that make sense on its own. Search engines also read link text.</p>",
+     "image": {
+      "src": "html-course/html-link-text.svg",
+      "alt": "Weak and good link text. Click here, here and a long web address say too little or are hard to read aloud, while Visit the NASA website is clear and short. Screen readers and search engines read link text too.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p>Weak: <a href=\"https://www.nasa.gov\">click here</a></p>",
+      "<p>Better: <a href=\"https://www.nasa.gov\">Visit the NASA website</a></p>"
+     ],
+     "after": "<ul><li>Try it. Both links go to the same place.</li><li>Only the second one tells the visitor what to expect.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"...\">Visit the NASA website</a>",
+       "say": "Link text says where the link goes. Do not write click here."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When a link breaks",
+     "html": "<p>A link that does not work is a <strong>broken link</strong>. Most broken links have a mistake in the address.</p><!--term--><p>The most common mistake is leaving off <code>https://</code>. The browser then thinks <code>www.nasa.gov</code> is a file in your own folder, and it cannot find it.</p><p>Check the address letter by letter. Check the quote marks too.</p>",
+     "image": {
+      "src": "html-course/html-broken-links.svg",
+      "alt": "The real address is https://www.nasa.gov. The link href=\"https://www.nasa.gov\" works. Three broken links: href=\"www.nasa.gov\" has no https:// at the start, href=\"https//www.nasa.gov\" has no colon, and href=\"https://www.nasa.go\" is missing a letter.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p><a href=\"www.nasa.gov\">Broken: no https://</a></p>",
+      "<p><a href=\"https://www.nasa.gov\">Working</a></p>"
+     ],
+     "after": "<ul><li>Try it. The yellow box under your code points out the missing <code>https://</code> on line 1.</li><li>In this preview, both links show a message. On a real page, the first one would not find the page.</li></ul>",
+     "cheat": [
+      {
+       "code": "href=\"www.nasa.gov\"",
+       "say": "Broken. The address needs https:// at the start."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Broken link",
+       "say": "A link that does not work, because the address is wrong or the page has gone.",
+       "eg": "<a href=\"www.nasa.gov\">NASA</a>",
+       "mark": "href=\"www.nasa.gov\""
+      }
+     ],
+     "remember": [
+      "Use the full web address in <code>href</code>, starting with <code>https://</code>.",
+      "For a page in your own folder, use just its file name, like <code>about.html</code>.",
+      "Write link text that says where the link goes. Do not write click here."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which link text is best?",
+     "options": [
+      "Visit the NASA website",
+      "Click here",
+      "Link",
+      "Go"
+     ],
+     "answer": 0,
+     "explain": "Good link text says where the link goes. Click here, link and go say nothing, so a visitor cannot tell where the link leads."
+    },
+    {
+     "type": "quiz",
+     "ask": "This link is broken: <a href=\"www.nasa.gov\">NASA</a>. What is missing?",
+     "options": [
+      "https:// at the start of the address",
+      "A closing quote mark",
+      "The word target",
+      "A capital letter"
+     ],
+     "answer": 0,
+     "explain": "The address needs https:// at the start. Without it, the browser looks for a file called www.nasa.gov in your own folder."
+    },
+    {
+     "type": "fill",
+     "ask": "Link to ComputeLounge.",
+     "code": [
+      "<a [[href]]=\"[[https://computelounge.com]]\">[[Visit ComputeLounge]]</a>"
+     ],
+     "extra": [
+      "src",
+      "computelounge.com"
+     ],
+     "explain": "The attribute is href, the address starts with https://, and the link text tells the visitor where it goes."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the link is broken",
+     "html": "<p>This link does not work. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<p>Read about space at <a href=\"www.nasa.gov\">NASA</a>.</p>"
+     ],
+     "hint": "Look at the start of the address. A full web address starts with https://.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]",
+       "label": "The link has a full web address",
+       "fail": "Start the address with https://."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "href\\s*=\\s*\"www\\.",
+       "label": "The address does not start with www.",
+       "fail": "Put https:// in front of www.nasa.gov."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<p>Read about space at <a href=\"https://www.nasa.gov\">NASA</a>.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my favourite websites",
+     "html": "<p>Make a page of links. Your page needs:</p><ul><li>a main heading</li><li><strong>two</strong> links to other websites, with addresses that start with <code>https://</code></li><li><strong>one</strong> link to the page <code>about.html</code></li><li>link text that says where each link goes</li></ul>",
+     "starter": [
+      "<h1>My Favourite Websites</h1>",
+      "<!-- Two links to other websites -->",
+      "<!-- A link to about.html -->"
+     ],
+     "hint": "Use href=\"https://www.nasa.gov\" for a website and href=\"about.html\" for the file. Write words like Visit NASA, not click here.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]",
+       "label": "Has two links to other websites",
+       "fail": "Add two links whose href starts with https://.",
+       "min": 2
+      },
+      {
+       "type": "has",
+       "selector": "a[href=\"about.html\"]",
+       "label": "Has a link to about.html",
+       "fail": "Add a link with href=\"about.html\"."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": ">\\s*(click here|here|link)\\s*</a>",
+       "label": "Each link text says where the link goes",
+       "fail": "Change the link text so it says where the link goes, not just click here."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>My Favourite Websites</h1>",
+      "<p><a href=\"https://www.nasa.gov\">Visit NASA</a></p>",
+      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Read Wikipedia</a></p>",
+      "<p><a href=\"about.html\">About me</a></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-in-new-tab",
+   "title": "Open a Link in a New Tab",
+   "summary": "Use target=\"_blank\" to open a link in a new tab, so the visitor keeps your page open. Learn when to use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same tab or new tab?",
+     "html": "<p>A browser shows each page in a <strong>tab</strong>. Click a link and, by default, the new page opens in the <strong>same</strong> tab. Your page is replaced.</p><!--term--><p>To keep your page open, add the <code>target</code> attribute. The value <code>_blank</code> opens the link in a <strong>new tab</strong>.</p><!--term-->",
+     "image": {
+      "src": "html-course/html-new-tab.svg",
+      "alt": "Two links to NASA. A link with no target opens NASA in the same tab, so the visitor's page is replaced and they must go Back. A link with target=\"_blank\" opens NASA in a new tab, so the visitor's page stays open in its own tab.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a> (new tab)</p>",
+      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a> (same tab)</p>"
+     ],
+     "after": "<ul><li>Try it. Click each link. The message under the preview says whether the link would open in a new tab or in the same tab.</li><li>The underscore in <code>_blank</code> is part of the name.</li><li>You may see <code>rel=\"noopener\"</code> on links in other pages. It is a safety setting that modern browsers now switch on for you, so you can leave it out for now.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a>",
+       "say": "target=\"_blank\" opens the link in a new tab."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Tab",
+       "say": "One page in a browser window. Each tab can show a different page.",
+       "eg": "<a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a>",
+       "mark": "Visit NASA"
+      },
+      {
+       "word": "target",
+       "say": "The attribute that says where a link opens. target=\"_blank\" opens it in a new tab.",
+       "eg": "<a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a>",
+       "mark": "target=\"_blank\""
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which attribute opens a link in a new tab?",
+     "options": [
+      "target=\"_blank\"",
+      "new=\"tab\"",
+      "open=\"blank\"",
+      "href=\"_blank\""
+     ],
+     "answer": 0,
+     "explain": "The target attribute says where a link opens, and the value _blank means a new tab. The other choices are not HTML."
+    },
+    {
+     "type": "learn",
+     "title": "When to open a new tab",
+     "html": "<p>Use a new tab for a link to <strong>another website</strong>. Your page stays open, so the visitor can come back to it.</p><p>Do not use it for links between your own pages. Too many tabs can annoy visitors.</p><p>Tell the visitor in the link text. Then people who use a screen reader know too.</p>",
+     "image": {
+      "src": "html-course/html-new-tab-when.svg",
+      "alt": "When to open a link in a new tab. It is a good idea for a link to another website, so visitors keep your page open. It is not needed for a link to another page of your own, because too many tabs can annoy visitors. Tell the visitor in the link text, for example Visit NASA (opens in a new tab).",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA (opens in a new tab)</a></p>",
+      "<p><a href=\"about.html\">About me</a></p>"
+     ],
+     "after": "<ul><li>Try it. The NASA link says in its words that it opens in a new tab.</li><li>The link to your own page does not need target.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"...\" target=\"_blank\">Visit NASA (opens in a new tab)</a>",
+       "say": "Say in the link text that it opens in a new tab."
+      }
+     ],
+     "remember": [
+      "<code>target=\"_blank\"</code> opens a link in a new tab.",
+      "Type the underscore: <code>_blank</code>, not <code>blank</code>.",
+      "Use a new tab for links to other websites, not for links to your own pages."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what a browser does when a visitor clicks this link. Choose your answer, then click the link in the preview to check.",
+     "code": [
+      "<a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a>"
+     ],
+     "options": [
+      "NASA opens in a new tab and your page stays open",
+      "NASA opens in the same tab and your page is replaced",
+      "Nothing happens",
+      "The browser shows an error"
+     ],
+     "answer": 0,
+     "explain": "target=\"_blank\" tells the browser to open the link in a new tab. Your page stays open in its own tab."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which link is best opened in a new tab?",
+     "options": [
+      "A link to another website",
+      "A link back to your home page",
+      "A link to a heading on the same page",
+      "A link to the next page of your own site"
+     ],
+     "answer": 0,
+     "explain": "A new tab suits a link that leaves your website, because your page stays open. Links to your own pages and to places on the same page work best in the same tab."
+    },
+    {
+     "type": "fill",
+     "ask": "Open the link in a new tab.",
+     "code": [
+      "<a href=\"https://www.nasa.gov\" [[target]]=\"[[_blank]]\">Visit NASA</a>"
+     ],
+     "extra": [
+      "blank",
+      "new"
+     ],
+     "explain": "The attribute is target and its value is _blank, with an underscore."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the new tab will not open",
+     "html": "<p>The link should open NASA in a new tab. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<a href=\"https://www.nasa.gov\" target=\"blank\">Visit NASA</a>"
+     ],
+     "hint": "Look at the value of target. It needs an underscore at the start.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[target=\"_blank\"]",
+       "label": "The link opens in a new tab",
+       "fail": "Use target=\"_blank\", with an underscore."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two links, two tabs",
+     "html": "<p>Make a page with two links to other websites. Your page needs:</p><ul><li>a main heading</li><li><strong>one</strong> link that opens in a <strong>new tab</strong></li><li><strong>one</strong> link that opens in the <strong>same tab</strong></li></ul>",
+     "starter": [
+      "<h1>Two Links</h1>",
+      "<!-- A link that opens in a new tab -->",
+      "<!-- A link that opens in the same tab -->"
+     ],
+     "hint": "Add target=\"_blank\" to the first link. Leave target out of the second link.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"][target=\"_blank\"]",
+       "label": "One link opens in a new tab",
+       "fail": "Add target=\"_blank\" to a link."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]:not([target])",
+       "label": "One link opens in the same tab",
+       "fail": "Add a link with no target."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": ">\\s*(click here|here|link)\\s*</a>",
+       "label": "Each link text says where the link goes",
+       "fail": "Change the link text so it says where the link goes, not just click here."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Two Links</h1>",
+      "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA (opens in a new tab)</a></p>",
+      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jump-links",
+   "title": "Jump to a Part of the Same Page",
+   "summary": "Give a heading a name with id, then make a link that jumps to it with href=\"#name\". Add a Back to top link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give a place a name",
+     "html": "<p>A long page can be hard to move around. You can make a link that <strong>jumps</strong> to a place on the same page.</p><p>First, give the place a name. Add an <code>id</code> to the heading you want to jump to.</p><!--term--><p>An id is a name for <strong>one</strong> place. No two places on a page can have the same id.</p>",
+     "image": {
+      "src": "html-course/html-id-name.svg",
+      "alt": "A page with three headings. The heading Fun facts has the id facts and the heading Planets has the id planets, so each place on the page has its own name. The code <h2 id=\"facts\">Fun facts</h2> gives the heading its id. An id belongs to one place only.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h2 id=\"facts\">Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>"
+     ],
+     "after": "<ul><li>Try it. Nothing looks different. An id is a hidden name.</li><li>It becomes useful when a link points to it, as you will see next.</li></ul>",
+     "cheat": [
+      {
+       "code": "<h2 id=\"facts\">Fun facts</h2>",
+       "say": "id gives a place a name. Each id can be used once."
+      }
+     ],
+     "terms": [
+      {
+       "word": "id",
+       "say": "An attribute that gives one place on the page a name. No two places can share an id.",
+       "eg": "<h2 id=\"facts\">Fun facts</h2>",
+       "mark": "id=\"facts\""
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A link that jumps",
+     "html": "<p>To jump to a place, write its id in <code>href</code> with a <code>#</code> in front.</p><!--term--><p>The <code>#</code> tells the browser to look on <strong>this page</strong>, not on another website.</p>",
+     "image": {
+      "src": "html-course/html-jump-link.svg",
+      "alt": "A link with href=\"#facts\" at the top of a long page jumps down to the heading Fun facts, which has id=\"facts\". The # means look on this page. The name after the # is the id of the place to jump to.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Space</h1>",
+      "<p><a href=\"#facts\">Jump to the fun facts</a></p>",
+      "<p>The Sun is a star.</p>",
+      "<p>Mercury is the closest planet to the Sun.</p>",
+      "<p>Venus is the hottest planet.</p>",
+      "<p>Earth is the only planet known to have life.</p>",
+      "<p>Mars is called the red planet.</p>",
+      "<p>Jupiter is the biggest planet.</p>",
+      "<p>Saturn has bright rings.</p>",
+      "<p>Uranus spins on its side.</p>",
+      "<p>Neptune is the farthest planet from the Sun.</p>",
+      "<h2 id=\"facts\">Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>"
+     ],
+     "after": "<ul><li>Try it. Click <strong>Jump to the fun facts</strong>. The preview scrolls down to the heading.</li><li>The name after the # is the id: <code>#facts</code> goes to <code>id=\"facts\"</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"#facts\">Jump to the fun facts</a>",
+       "say": "Jumps to the place with id=\"facts\". The # means this page."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Jump link",
+       "say": "A link that takes the visitor to another part of the same page. Its href starts with #.",
+       "eg": "<a href=\"#facts\">Jump to the fun facts</a>",
+       "mark": "href=\"#facts\""
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The names must match",
+     "html": "<p>The name after the # must match the id <strong>exactly</strong>. Capital letters count, and so do missing letters.</p><p>Use small letters and no spaces in ids, and give each id to one place only.</p><p>A <strong>Back to the top</strong> link helps on a long page. Give the main heading an id, like <code>id=\"top\"</code>, and link to <code>#top</code>.</p>",
+     "image": {
+      "src": "html-course/html-id-match.svg",
+      "alt": "The heading is <h2 id=\"facts\">. href=\"#facts\" matches exactly, but href=\"#Facts\" with a capital F, href=\"#fact\" with a letter missing and href=\"facts\" with no hash all fail. Tip: use small letters and no spaces in ids.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1 id=\"top\">Space</h1>",
+      "<p><a href=\"#facts\">Jump to the fun facts</a></p>",
+      "<p>The Sun is a star.</p>",
+      "<p>Mercury is the closest planet to the Sun.</p>",
+      "<p>Venus is the hottest planet.</p>",
+      "<p>Earth is the only planet known to have life.</p>",
+      "<p>Mars is called the red planet.</p>",
+      "<p>Jupiter is the biggest planet.</p>",
+      "<h2 id=\"facts\">Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>",
+      "<p><a href=\"#top\">Back to the top</a></p>"
+     ],
+     "after": "<ul><li>Try it. Jump down to the facts, then click <strong>Back to the top</strong>.</li><li>Delete one letter from an id and press Run. The yellow box tells you that the link has no place to jump to.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"#top\">Back to the top</a>",
+       "say": "Jumps to the heading with id=\"top\"."
+      }
+     ],
+     "remember": [
+      "Give a place a name with <code>id=\"facts\"</code>.",
+      "Jump to it with <code>href=\"#facts\"</code>. The name after the # must match the id exactly.",
+      "Use small letters and no spaces. Give each id to one place only."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which link jumps to <h2 id=\"prices\">?",
+     "options": [
+      "<a href=\"#prices\">",
+      "<a href=\"prices\">",
+      "<a href=\"id=prices\">",
+      "<a href=\"@prices\">"
+     ],
+     "answer": 0,
+     "explain": "A jump link starts with # and then the id. Without the #, the browser looks for a file called prices."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what happens when the visitor clicks the link. Choose your answer, then click it in the preview to check.",
+     "code": [
+      "<p><a href=\"#end\">Go to the end</a></p>",
+      "<p>The Sun is a star.</p>",
+      "<p>Mercury is the closest planet to the Sun.</p>",
+      "<p>Venus is the hottest planet.</p>",
+      "<p>Earth is the only planet known to have life.</p>",
+      "<p>Mars is called the red planet.</p>",
+      "<p>Jupiter is the biggest planet.</p>",
+      "<h2 id=\"end\">The end</h2>"
+     ],
+     "options": [
+      "The page scrolls down to the heading The end",
+      "A new page opens",
+      "The link text changes",
+      "Nothing happens"
+     ],
+     "answer": 0,
+     "explain": "The href starts with #, so the browser stays on this page. It scrolls to the place whose id is end."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the link jump to the heading.",
+     "code": [
+      "<a [[href]]=\"[[#facts]]\">Jump to fun facts</a>",
+      "<h2 [[id]]=\"[[facts]]\">Fun facts</h2>"
+     ],
+     "extra": [
+      "name",
+      "facts#"
+     ],
+     "explain": "The link uses href with a # and the name. The heading gets that name with id, but without the #."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the link does not jump",
+     "html": "<p>Click the link in the preview. It should jump to the heading, but nothing happens. Find the mistake on line 2 and fix it.</p>",
+     "starter": [
+      "<h1 id=\"top\">Space</h1>",
+      "<p><a href=\"#Facts\">Jump to the fun facts</a></p>",
+      "<p>The Sun is a star.</p>",
+      "<p>Mercury is the closest planet to the Sun.</p>",
+      "<p>Venus is the hottest planet.</p>",
+      "<p>Earth is the only planet known to have life.</p>",
+      "<h2 id=\"facts\">Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>"
+     ],
+     "hint": "Compare the name after the # with the id on the heading. Look at the capital letter.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href=\"#facts\"]",
+       "label": "The link jumps to #facts",
+       "fail": "Change the link to href=\"#facts\". The name must match the id exactly."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 id=\"top\">Space</h1>",
+      "<p><a href=\"#facts\">Jump to the fun facts</a></p>",
+      "<p>The Sun is a star.</p>",
+      "<p>Mercury is the closest planet to the Sun.</p>",
+      "<p>Venus is the hottest planet.</p>",
+      "<p>Earth is the only planet known to have life.</p>",
+      "<h2 id=\"facts\">Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page that jumps",
+     "html": "<p>Finish this page so it jumps around. Your page needs:</p><ul><li>an <code>id</code> on both <code>&lt;h2&gt;</code> headings</li><li><strong>two</strong> links at the top that jump to those headings</li><li>a <strong>Back to the top</strong> link at the bottom that goes to <code>#top</code></li></ul>",
+     "starter": [
+      "<h1 id=\"top\">My Space Page</h1>",
+      "<!-- Two jump links here -->",
+      "<h2>Planets</h2>",
+      "<p>Write a fact about planets.</p>",
+      "<h2>Moons</h2>",
+      "<p>Write a fact about moons.</p>",
+      "<!-- Back to the top link here -->"
+     ],
+     "hint": "Add id=\"planets\" to the first h2 and id=\"moons\" to the second. Then write <a href=\"#planets\">Planets</a> and <a href=\"#moons\">Moons</a> near the top.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h2[id]",
+       "label": "Both headings have an id",
+       "fail": "Add an id to each h2, like <h2 id=\"planets\">.",
+       "min": 2
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"#\"]:not([href=\"#top\"])",
+       "label": "Two links jump to the headings",
+       "fail": "Add two links that start with #, like href=\"#planets\".",
+       "min": 2
+      },
+      {
+       "type": "has",
+       "selector": "a[href=\"#top\"]",
+       "label": "A Back to the top link goes to #top",
+       "fail": "Add <a href=\"#top\">Back to the top</a> at the bottom."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 id=\"top\">My Space Page</h1>",
+      "<p><a href=\"#planets\">Planets</a> | <a href=\"#moons\">Moons</a></p>",
+      "<h2 id=\"planets\">Planets</h2>",
+      "<p>Jupiter is the biggest planet.</p>",
+      "<h2 id=\"moons\">Moons</h2>",
+      "<p>Earth has one moon.</p>",
+      "<p><a href=\"#top\">Back to the top</a></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "picture-links",
+   "title": "Pictures as Links",
+   "summary": "Turn a picture into a link by putting the img tag inside an a tag, and write alt text that says where the link goes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture inside a link",
+     "html": "<p>A link does not have to be words. You can click a picture too.</p><p>Put the <code>img</code> tag <strong>between</strong> the opening and closing a tags. The picture becomes the link text.</p><!--term-->",
+     "image": {
+      "src": "html-course/html-picture-link.svg",
+      "alt": "A picture link. The img tag with the rocket picture sits inside an a tag with href=\"https://www.nasa.gov\", between the opening a tag and the closing a tag. When the visitor clicks the picture, the browser goes to the NASA website.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Go to NASA</h1>",
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>"
+     ],
+     "after": "<ul><li>Try it. Click the rocket in the preview. A message tells you where the link would go.</li><li>A picture link needs everything a picture needs, which is <code>src</code> and <code>alt</code>, and everything a link needs, which is <code>href</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>",
+       "say": "A picture link. The img goes between <a> and </a>."
+      }
+     ],
+     "terms": [
+      {
+       "word": "Picture link",
+       "say": "A picture that is also a link. The img tag sits between the opening and closing a tags.",
+       "eg": "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>",
+       "mark": "<img src=\"rocket.png\" alt=\"Visit the NASA website\">"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Alt text for a picture link",
+     "html": "<p>A screen reader reads out the alt text of a picture link. It is the only name the link has for people who cannot see the picture.</p><p>So for a picture link, alt text should say <strong>where the link goes</strong>, not only what the picture shows.</p>",
+     "image": {
+      "src": "html-course/html-link-alt.svg",
+      "alt": "Alt text on a picture link. With alt=\"A red rocket\" a screen reader says link, A red rocket, which describes the picture but not where the link goes. With alt=\"Visit the NASA website\" a screen reader says link, Visit the NASA website, which says where the link goes.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>"
+     ],
+     "after": "<ul><li>Try it. The alt text is <strong>Visit the NASA website</strong>.</li><li>Change it to <code>A red rocket</code>. The page looks the same, but a screen reader user no longer knows where the link goes.</li></ul>",
+     "cheat": [
+      {
+       "code": "alt=\"Visit the NASA website\"",
+       "say": "On a picture link, alt says where the link goes."
+      }
+     ],
+     "remember": [
+      "Put the <code>img</code> tag between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> to make a picture link.",
+      "The picture needs <code>src</code> and <code>alt</code>. The link needs <code>href</code>.",
+      "On a picture link, alt text should say where the link goes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what the visitor can click. Choose your answer, then click in the preview to check.",
+     "code": [
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>"
+     ],
+     "options": [
+      "The rocket picture",
+      "Only the alt text",
+      "Nothing, because pictures cannot be links",
+      "A word under the picture"
+     ],
+     "answer": 0,
+     "explain": "The img tag is inside the a tag, so the whole picture is the link text. Clicking it follows the href."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code makes a picture link?",
+     "options": [
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit NASA\"></a>",
+      "<img src=\"rocket.png\" alt=\"Visit NASA\" href=\"https://www.nasa.gov\">",
+      "<img href=\"https://www.nasa.gov\"><a src=\"rocket.png\"></a>",
+      "<a src=\"rocket.png\">href=\"https://www.nasa.gov\"</a>"
+     ],
+     "answer": 0,
+     "explain": "The href belongs to the a tag, and the img goes inside it. An img tag cannot have its own href."
+    },
+    {
+     "type": "fill",
+     "ask": "Turn the rocket into a link.",
+     "code": [
+      "<a [[href]]=\"https://www.nasa.gov\">",
+      "  <[[img]] src=\"rocket.png\" alt=\"Visit NASA\">",
+      "</[[a]]>"
+     ],
+     "extra": [
+      "src",
+      "link"
+     ],
+     "explain": "The a tag holds the href. The picture is an img tag inside it, and the a tag closes after the picture."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the picture does not link",
+     "pictures": true,
+     "html": "<p>The rocket should be a link to NASA, but clicking it does nothing. Find the mistake and fix it.</p>",
+     "starter": [
+      "<img src=\"rocket.png\" alt=\"Visit NASA\" href=\"https://www.nasa.gov\">"
+     ],
+     "hint": "An img tag cannot be a link on its own. Wrap it in an a tag and move the href there.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href=\"https://www.nasa.gov\"] img",
+       "label": "The picture is inside a link to NASA",
+       "fail": "Wrap the img tag in <a href=\"...\"> and </a>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit NASA\"></a>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a picture menu",
+     "pictures": true,
+     "html": "<p>Make a page with two picture links. Your page needs:</p><ul><li>a main heading</li><li><strong>two</strong> pictures that are links to two different websites</li><li>alt text on each picture that says where its link goes</li></ul>",
+     "starter": [
+      "<h1>Picture Menu</h1>",
+      "<!-- First picture link -->",
+      "<!-- Second picture link -->"
+     ],
+     "hint": "Write <a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a> and then change the picture, the address and the alt text. The sample pictures are robot.png, sunset.jpg, tree.png, rocket.png, fish.gif and star.svg.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "label": "Has a main heading",
+       "fail": "Add a heading with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"] img",
+       "label": "Has two picture links",
+       "fail": "Put an img tag inside two links that start with https://.",
+       "min": 2
+      },
+      {
+       "type": "has",
+       "selector": "a[href] img[alt]:not([alt=\"\"])",
+       "label": "Both picture links have alt text",
+       "fail": "Give each picture alt text that says where its link goes.",
+       "min": 2
+      },
+      {
+       "type": "code_has",
+       "pattern": "<img[^>]+src\\s*=\\s*\"[^\"\\s]+\\.(png|jpe?g|gif|svg|webp)\"",
+       "label": "Each picture has a file name that ends with its file type",
+       "fail": "Each src needs a file name with its file type at the end, like rocket.png.",
+       "min": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Picture Menu</h1>",
+      "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>",
+      "<a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\"><img src=\"star.svg\" alt=\"Read Wikipedia\"></a>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you have learned about links, then build a page with a link to another website, a jump link and a picture link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 review",
+     "html": "<p>Time to check what you have learned in Section 6.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a page with three kinds of link.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which attribute says where a link goes?",
+     "options": [
+      "href",
+      "src",
+      "alt",
+      "target"
+     ],
+     "answer": 0,
+     "explain": "href holds the address the link goes to. src is for pictures, alt describes a picture, and target says where the link opens."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the visitor click in a link?",
+     "options": [
+      "The link text",
+      "The href",
+      "The closing tag",
+      "The address bar"
+     ],
+     "answer": 0,
+     "explain": "The words between the opening and closing a tags are the link text. The visitor clicks them. The href stays hidden."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which attribute opens a link in a new tab?",
+     "options": [
+      "target=\"_blank\"",
+      "href=\"_blank\"",
+      "new=\"tab\"",
+      "alt=\"_blank\""
+     ],
+     "answer": 0,
+     "explain": "target says where a link opens, and _blank means a new tab."
+    },
+    {
+     "type": "quiz",
+     "ask": "How does the href of a link that jumps to a place on the same page begin?",
+     "options": [
+      "With a # sign",
+      "With https://",
+      "With www.",
+      "With a file name"
+     ],
+     "answer": 0,
+     "explain": "The # tells the browser to look on this page. The id of the place comes after it."
+    },
+    {
+     "type": "quiz",
+     "ask": "A heading is <h2 id=\"prices\">. Which link jumps to it?",
+     "options": [
+      "<a href=\"#prices\">",
+      "<a href=\"#Prices\">",
+      "<a href=\"prices\">",
+      "<a href=\"#price\">"
+     ],
+     "answer": 0,
+     "explain": "The link needs a # and the id, spelt exactly the same. A capital letter, a missing letter or a missing # makes the link fail."
+    },
+    {
+     "type": "quiz",
+     "ask": "What should the alt text of a picture link say?",
+     "options": [
+      "Where the link goes",
+      "The name of the picture file",
+      "Nothing: leave alt out",
+      "How big the picture is"
+     ],
+     "answer": 0,
+     "explain": "A screen reader reads the alt text as the name of the link, so it should say where the link goes."
+    },
+    {
+     "type": "fill",
+     "ask": "Open the link in a new tab.",
+     "code": [
+      "<a [[href]]=\"https://www.nasa.gov\" [[target]]=\"[[_blank]]\">NASA</a>"
+     ],
+     "extra": [
+      "src",
+      "blank"
+     ],
+     "explain": "href holds the address. target=\"_blank\" opens the link in a new tab."
+    },
+    {
+     "type": "fill",
+     "ask": "Make a link that jumps to the heading.",
+     "code": [
+      "<a href=\"[[#facts]]\">Fun facts</a>",
+      "<h2 [[id]]=\"[[facts]]\">Fun facts</h2>"
+     ],
+     "extra": [
+      "name",
+      "facts#"
+     ],
+     "explain": "The link uses a # and the name. The heading gets the name with id, without the #."
+    },
+    {
+     "type": "code",
+     "title": "Project: a page with three kinds of link",
+     "pictures": true,
+     "project": true,
+     "html": "<p>Use everything from Sections 1 to 6 to make a page about space. Your page must have:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line and the html, head and body elements</li><li>a <strong>title</strong> in the head</li><li>a main heading (<code>&lt;h1&gt;</code>) with <code>id=\"top\"</code></li><li>a background colour for the <strong>whole page</strong></li><li>a link to another website that opens in a <strong>new tab</strong></li><li>a <strong>jump link</strong> to a heading lower down, with a <strong>Back to the top</strong> link</li><li>a <strong>picture link</strong> with alt text that says where it goes</li></ul><p><strong>Extra challenge:</strong> add <code>(opens in a new tab)</code> to the words of your new tab link.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    ",
+      "  </head>",
+      "  <body>",
+      "    ",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Give the h1 id=\"top\". Use target=\"_blank\" on the link to another website. The jump link and its heading must use the same name. Put the img tag inside an a tag.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Keep <!DOCTYPE html> as the first line."
+      },
+      {
+       "type": "has",
+       "selector": "head title",
+       "label": "Has a title in the head",
+       "fail": "Add <title>...</title> between <head> and </head>."
+      },
+      {
+       "type": "has",
+       "selector": "body h1[id=\"top\"]",
+       "label": "The main heading has id=\"top\"",
+       "fail": "Add id=\"top\" to the h1."
+      },
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The whole page has a background colour",
+       "fail": "Add a style with a background-color to the <body> tag."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"][target=\"_blank\"]",
+       "label": "A link to another website opens in a new tab",
+       "fail": "Add a link with a web address and target=\"_blank\"."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"#\"]:not([href=\"#top\"])",
+       "label": "A jump link goes to a heading lower down",
+       "fail": "Add a link that starts with #, like href=\"#facts\", and give a heading that id."
+      },
+      {
+       "type": "has",
+       "selector": "[id]:not(h1)",
+       "label": "A place lower down has an id",
+       "fail": "Give a heading lower down an id, like id=\"facts\"."
+      },
+      {
+       "type": "has",
+       "selector": "a[href=\"#top\"]",
+       "label": "Has a Back to the top link",
+       "fail": "Add <a href=\"#top\">Back to the top</a>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href] img[alt]:not([alt=\"\"])",
+       "label": "Has a picture link with alt text",
+       "fail": "Put an img tag with alt text inside an a tag."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": ">\\s*(click here|here|link)\\s*</a>",
+       "label": "Each link text says where the link goes",
+       "fail": "Change the link text so it says where the link goes, not just click here."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Facts</title>",
+      "  </head>",
+      "  <body style=\"background-color: lavender\">",
+      "    <h1 id=\"top\">Space Facts</h1>",
+      "    <p><a href=\"#facts\">Jump to the fun facts</a></p>",
+      "    <p>Space is huge. Learn more at <a href=\"https://www.nasa.gov\" target=\"_blank\">the NASA website (opens in a new tab)</a>.</p>",
+      "    <a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\"><img src=\"rocket.png\" alt=\"Read about rockets on Wikipedia\"></a>",
+      "    <h2 id=\"facts\">Fun facts</h2>",
+      "    <p>A day on Venus is longer than its year.</p>",
+      "    <p><a href=\"#top\">Back to the top</a></p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  }
+ ]
+}
