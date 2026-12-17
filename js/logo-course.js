@@ -1622,10 +1622,21 @@
       try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
     });
     print.addEventListener("click", function () {
+      var copy = document.createElement("div");
+      copy.className = "lc-print-copy";
+      copy.appendChild(box.querySelector("[data-lc-cert]").cloneNode(true));
+      copy.querySelector("[data-lc-cert]").removeAttribute("data-lc-cert");
+      document.body.appendChild(copy);
       document.body.classList.add("lc-print-cert");
       window.print();
+      setTimeout(cleanUp, 0);
     });
-    window.addEventListener("afterprint", function () { document.body.classList.remove("lc-print-cert"); });
+    function cleanUp() {
+      document.body.classList.remove("lc-print-cert");
+      var old = document.querySelector(".lc-print-copy");
+      if (old) { old.parentNode.removeChild(old); }
+    }
+    window.addEventListener("afterprint", cleanUp);
   }
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
