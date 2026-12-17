@@ -357,6 +357,7 @@
 
   area.addEventListener("input", function () {
     if (errorLine) { errorLine = 0; }
+    markRunNext(true);
     paint();
     saveSoon();
   });
@@ -368,6 +369,7 @@
     if (tracing && running) { stop(); }
     area.value = code;
     errorLine = 0;
+    markRunNext(true);
     area.scrollTop = 0;
     paint();
     saveSoon();
@@ -536,8 +538,15 @@
     turtleTarget.textContent = "";
   }
 
+  // Run is orange (the next button to press) until the code has been run, and again after every change, as in js/code-editor.js.
+  function markRunNext(on) {
+    if (on) { runBtn.setAttribute("data-runfirst", ""); } else { runBtn.removeAttribute("data-runfirst"); }
+  }
+  markRunNext(true);
+
   function run(traceMode) {
     if (running) { return; }
+    markRunNext(false);
     var code = area.value;
     tracing = traceMode === true;
     showTracePanel(tracing);
