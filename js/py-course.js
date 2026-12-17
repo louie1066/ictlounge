@@ -44,6 +44,7 @@
     p.reached = p.reached || {}; // lesson id -> number of steps completed
     p.code = p.code || {};       // task id -> the code in its editor
     p.last = typeof p.last === "string" ? p.last : "";   // id of the lesson opened most recently
+    p.help = p.help && typeof p.help === "object" ? p.help : {};   // task id -> { open, lines, skipped, lesson }: the help ladder (section 5a)
     return p;
   }());
   var saveTimer = null;
@@ -1219,6 +1220,15 @@
       barFill.style.width = "100%";
       nav.hidden = true;
       top.hidden = true;
+      var helpNote = donePanel.querySelector("[data-pc-ladder-summary]");
+      if (helpNote) {
+        var used = lessonHelp(id), bits = [];
+        if (used.solution) { bits.push("used the solution on " + used.solution + (used.solution === 1 ? " task" : " tasks")); }
+        if (used.skipped) { bits.push("skipped " + used.skipped + (used.skipped === 1 ? " task" : " tasks")); }
+        helpNote.hidden = !bits.length;
+        var many = used.solution + used.skipped > 1;
+        helpNote.textContent = bits.length ? "You " + bits.join(" and ") + ". " + (many ? "They still count" : "It still counts") + ", and the lesson tick shows it. Go through the lesson again to try " + (many ? "them" : "it") + " on your own." : "";
+      }
       donePanel.hidden = false;
       donePanel.focus({ preventScroll: true });
       var head = document.querySelector(".site-header");   // the header slides back in when the page jumps up, so always leave room for it
@@ -1398,6 +1408,162 @@
     label();
   }
 
+  /* ---------- 5a. The help ladder ----------
+     Under every task: "I'm stuck". More help opens after a Submit that does not pass (or 30 seconds after "I'm stuck"):
+     Show the next line, Show the full solution (when the task has one) and Skip this task. The hint above the editor is always there.
+     Using the solution or skipping is saved in progress.help (and in Save progress), so the Well done screen and the lesson ticks can say so.
+     The ladder watches the task's own result box (.pc-result), so it works with all three editors (Python, Logo, HTML).
+     Teachers: add ?solutions=off to any course link and this browser hides the solutions (?solutions=on turns them back on). */
+  var SOLUTIONS_KEY = "computelounge-solutions";
+  var SOLUTIONS_OFF = (function () {
+    var q = /[?&]solutions=(on|off)(?:&|$)/.exec(location.search), off = !!q && q[1] === "off";
+    try {
+      if (q) { if (off) { localStorage.setItem(SOLUTIONS_KEY, "off"); } else { localStorage.removeItem(SOLUTIONS_KEY); } }
+      off = localStorage.getItem(SOLUTIONS_KEY) === "off";
+    } catch (e) { /* private browsing: the link still works for this page */ }
+    return off;
+  }());
+  var WAIT_SECONDS = 30;
+
+  function helpUsed(h) { return !!h && (h.lines > 0 || h.skipped); }
+
+  function initHelp(box, task, taskId, lessonId, onPass) {
+    var solution = typeof task.solution === "string" ? task.solution.replace(/\s+$/, "") : "";
+    var lines = solution ? solution.split("\n") : [];
+    var canShow = lines.length > 0 && !SOLUTIONS_OFF;
+    var h = progress.help[taskId] || { open: false, lines: 0, skipped: false, lesson: lessonId };
+    var folded = false, askSkip = false, waitLeft = 0, timer = null, undoText = null, message = "";
+    var panel = el("section", "pc-ladder");
+    panel.setAttribute("aria-label", "Help for this task");
+    box.appendChild(panel);
+
+    function save() { progress.help[taskId] = h; saveProgress(); }
+    function area() { return box.querySelector("textarea.ce-area"); }
+    function button(text, key, fn, extra) {
+      var b = el("button", "quiz-button pdf-secondary" + (extra ? " " + extra : ""), text);
+      b.type = "button";
+      b.setAttribute("data-help", key);
+      b.addEventListener("click", fn);
+      return b;
+    }
+    function open() { clearInterval(timer); timer = null; waitLeft = 0; h.open = true; save(); render("next"); }
+    function startWait() {
+      if (timer) { return; }
+      waitLeft = WAIT_SECONDS;
+      render("stuck");
+      timer = setInterval(function () {
+        waitLeft -= 1;
+        var n = panel.querySelector("[data-help-count]");
+        if (waitLeft <= 0) { open(); } else if (n) { n.textContent = String(waitLeft); }
+      }, 1000);
+    }
+
+    function render(focusKey) {
+      panel.textContent = "";
+      if (!h.open) {   // locked
+        var stuck = button("I\u2019m stuck. Show me more help", "stuck", startWait);
+        stuck.disabled = waitLeft > 0;
+        var row = el("p", "pc-ladder-row");
+        row.appendChild(stuck);
+        panel.appendChild(row);
+        var note = el("p", "pc-ladder-note");
+        if (waitLeft > 0) {
+          note.appendChild(document.createTextNode("Keep trying. More help opens in "));
+          var count = el("span", null, String(waitLeft));
+          count.setAttribute("data-help-count", "");
+          note.appendChild(count);
+          note.appendChild(document.createTextNode(" seconds."));
+        } else {
+          note.textContent = "More help opens after a Submit that does not pass. Or press the button and wait " + WAIT_SECONDS + " seconds.";
+        }
+        panel.appendChild(note);
+      } else {
+        panel.appendChild(el("h3", "pc-ladder-title", "Need more help?"));
+        panel.appendChild(el("p", null, canShow
+          ? "Reading the solution or skipping is fine. It is marked on your progress, so you can come back to this task later."
+          : SOLUTIONS_OFF ? "Solutions are turned off here. Read the hint above, then try again. You can also skip this task and come back to it later."
+          : "Read the hint above, then try again. You can also skip this task and come back to it later."));
+        var all = h.lines >= lines.length;
+        if (canShow && h.lines > 0 && !folded) {
+          panel.appendChild(el("p", "pc-ladder-cap", all ? "The full solution:" : "The solution so far (line " + h.lines + " of " + lines.length + "):"));
+          var pre = el("pre", "pc-code pc-ladder-code");
+          pre.tabIndex = 0;
+          pre.setAttribute("aria-label", "Solution");
+          pre.appendChild(el("code", null, lines.slice(0, h.lines).join("\n")));
+          panel.appendChild(pre);
+        }
+        var bar = el("div", "pc-ladder-buttons");
+        if (askSkip) {
+          bar.appendChild(el("p", "pc-ladder-ask", "Skip this task? You can come back to it any time."));
+          bar.appendChild(button("Yes, skip it", "skip-yes", doSkip));
+          bar.appendChild(button("No, keep trying", "skip-no", function () { askSkip = false; render("skip"); }));
+        } else {
+          if (canShow && !all) {
+            bar.appendChild(button("Show the next line", "next", function () { folded = false; h.lines += 1; message = "Line " + h.lines + " of " + lines.length + " is shown."; save(); render("next"); }));
+            bar.appendChild(button("Show the full solution", "full", function () { folded = false; h.lines = lines.length; message = "The full solution is shown."; save(); render("copy"); }));
+          }
+          if (canShow && all) {
+            bar.appendChild(button("Copy it into my editor", "copy", copyIn));
+            bar.appendChild(button(folded ? "Show the solution again" : "Try it yourself first", "fold", function () { folded = !folded; message = folded ? "The solution is hidden." : ""; render("fold"); }));
+          }
+          if (undoText !== null) { bar.appendChild(button("Undo copy", "undo", undoCopy)); }
+          if (!h.skipped) { bar.appendChild(button("Skip this task", "skip", function () { askSkip = true; message = ""; render("skip-yes"); })); }
+        }
+        panel.appendChild(bar);
+        if (h.skipped) { panel.appendChild(el("p", "pc-ladder-note", "Skipped. Press Continue when you are ready. You can come back to this task by going through the lesson again.")); }
+      }
+      var live = el("p", "pc-ladder-msg", message);
+      live.setAttribute("role", "status");
+      panel.appendChild(live);
+      var target = focusKey && (panel.querySelector('[data-help="' + focusKey + '"]') || panel.querySelector('[data-help="copy"]') || panel.querySelector('[data-help="skip"]'));
+      if (target) { target.focus({ preventScroll: true }); }
+    }
+
+    function copyIn() {
+      var a = area();
+      if (!a) { return; }
+      undoText = a.value;
+      a.value = solution + "\n";
+      a.dispatchEvent(new Event("input", { bubbles: true }));
+      message = "The solution is in your editor. Press Run to see it work, then Submit. Undo copy brings your own code back.";
+      render("undo");
+    }
+    function undoCopy() {
+      var a = area();
+      if (!a || undoText === null) { return; }
+      a.value = undoText;
+      undoText = null;
+      a.dispatchEvent(new Event("input", { bubbles: true }));
+      message = "Your own code is back.";
+      render("copy");
+    }
+    function doSkip() {
+      askSkip = false;
+      h.open = true;
+      h.skipped = true;
+      message = "Skipped.";
+      save();
+      render("skip");
+      if (onPass) { onPass(); }
+      var go = document.querySelector(".pc-continue");   // the skipped button is gone, so keyboard focus goes to Continue
+      if (go && !go.disabled) { go.focus({ preventScroll: true }); }
+      if (PHONE.matches) { revealFinish(panel); }
+    }
+
+    // Opens on a failed Submit; folds away once the task passes
+    function watch(muts) {
+      if (muts && !muts.some(function (m) { return !panel.contains(m.target); })) { return; }   // our own redraws
+      var r = box.querySelector(".pc-result");
+      var shown = !!r && !r.hidden;
+      if (shown && r.classList.contains("is-fail") && !h.open) { open(); }
+      var passing = shown && r.classList.contains("is-pass");
+      if (panel.hidden !== passing) { panel.hidden = passing; }
+    }
+    new MutationObserver(watch).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    render();
+    watch();
+  }
+
   function initTask(step, lessonId, onPass) {
     var box = step.querySelector("[data-pc-task]");
     var taskId = box.getAttribute("data-pc-task");
@@ -1408,6 +1574,7 @@
     new Editor(box.querySelector("[data-pc-editor]"), {
       code: typeof saved === "string" ? saved : task.starter, task: task, taskId: taskId, fileName: fileName, onPass: onPass
     });
+    initHelp(box, task, taskId, lessonId, onPass);
   }
 
   /* ---------- 5b. Save progress / Load progress (course page) ----------
@@ -1423,6 +1590,15 @@
     var fileIn = box.querySelector("[data-pc-load-progress]");
     var status = box.querySelector("[data-pc-progress-status]");
     function say(text, bad) { status.textContent = text; status.classList.toggle("ce-bad", !!bad); }
+    if (SOLUTIONS_OFF) {   // a teacher link (?solutions=off) is active in this browser
+      var offNote = el("p", "pc-solutions-note");
+      offNote.appendChild(document.createTextNode("Solutions are turned off in this browser. "));
+      var onLink = el("a", null, "Turn them on");
+      onLink.href = "?solutions=on";
+      offNote.appendChild(onLink);
+      offNote.appendChild(document.createTextNode("."));
+      box.appendChild(offNote);
+    }
     function finishedCount() { return Object.keys(progress.done).filter(function (k) { return progress.done[k]; }).length; }
 
     saveBtn.addEventListener("click", function () {
@@ -1460,6 +1636,11 @@
           if (isFinite(v) && v > (progress.reached[k] || 0)) { progress.reached[k] = v; }
         });
         Object.keys(p.code || {}).forEach(function (k) { if (typeof p.code[k] === "string") { progress.code[k] = p.code[k]; } });
+        Object.keys(p.help || {}).forEach(function (k) {   // help used in either place stays used
+          var n = p.help[k], o = progress.help[k] || { open: false, lines: 0, skipped: false, lesson: "" };
+          if (!n || typeof n !== "object" || !/^[a-z0-9-]+$/.test(String(n.lesson || ""))) { return; }
+          progress.help[k] = { open: !!(o.open || n.open), lines: Math.max(Number(o.lines) || 0, Number(n.lines) || 0), skipped: !!(o.skipped || n.skipped), lesson: String(n.lesson) };
+        });
         // Which lesson to open: the one saved as the last one. Older files have none, so use the last lesson that was started but not finished, or the last one finished.
         var lastId = typeof p.last === "string" ? p.last : "";
         if (!lastId) {
@@ -1484,6 +1665,17 @@
 
   /* ---------- 6. Course page and side menu ---------- */
 
+  function lessonHelp(id) {   // how many tasks of a lesson used the solution (not skipped) and how many were skipped
+    var out = { used: 0, solution: 0, skipped: 0 };
+    Object.keys(progress.help).forEach(function (k) {
+      var h = progress.help[k];
+      if (!h || h.lesson !== id || !helpUsed(h)) { return; }
+      out.used += 1;
+      if (h.skipped) { out.skipped += 1; } else { out.solution += 1; }
+    });
+    return out;
+  }
+
   function markLinks() {
     document.querySelectorAll("[data-pc-link]").forEach(function (a) {
       var done = !!progress.done[a.getAttribute("data-pc-link")];
@@ -1491,8 +1683,13 @@
       var tick = a.querySelector(".pc-tick");
       if (done && !tick) {
         tick = el("span", "pc-tick");
-        tick.innerHTML = "<span aria-hidden=\"true\">✓</span><span class=\"visually-hidden\"> (finished)</span>";
         a.appendChild(tick);
+      }
+      if (tick) {   // a different colour when help was used or a task was skipped in this lesson
+        var helped = done && lessonHelp(a.getAttribute("data-pc-link")).used > 0;
+        tick.classList.toggle("is-helped", helped);
+        tick.innerHTML = "<span aria-hidden=\"true\">✓</span><span class=\"visually-hidden\">" + (helped ? " (finished, with help or skipped tasks)" : " (finished)") + "</span>";
+        tick.title = helped ? "Finished, with help or skipped tasks" : "";
       }
     });
     document.querySelectorAll("[data-pc-section]").forEach(function (sec) {
