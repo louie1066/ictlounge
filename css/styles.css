@@ -7309,6 +7309,20 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 @keyframes btn-next-glow { 0%, 100% { box-shadow: 0 0 0 2px var(--btn-next-glow); } 50% { box-shadow: 0 0 0 7px var(--btn-next-glow); } }
 
+/* IGCSE ICT multiple choice tests (.quiz-page) use the same three course buttons, so they follow light and dark mode:
+   main (Try the test again, the chosen Question set): solid blue; extra (the other Question set): white with a grey outline;
+   next (Submit answers): solid orange, with no pulsing glow because pupils spend a long time answering. The chosen set also shows a tick. */
+.quiz-page .quiz-button {
+  background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.quiz-page .quiz-button:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); color: var(--btn-main-text); }
+.quiz-page .quiz-button:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.quiz-page .quiz-pick[aria-pressed="false"] { background: var(--surface); border-color: var(--btn-extra-border); color: var(--text); box-shadow: none; }
+.quiz-page .quiz-pick[aria-pressed="false"]:hover:not(:disabled) { background: var(--current-row); border-color: var(--text); color: var(--text); }
+.quiz-page .quiz-pick[aria-pressed="true"]::before { content: "\2713\00a0"; }
+.quiz-page .quiz-submit { background: var(--btn-next-bg); border-color: var(--btn-next-bg); color: var(--btn-next-text); }
+.quiz-page .quiz-submit:hover:not(:disabled) { background: var(--btn-next-hover); border-color: var(--btn-next-hover); color: var(--btn-next-text); }
+
 /* Editor buttons sit under the code box: Run and Submit on the left, the smaller extra buttons on the right. */
 .pc-editor .pc-toolbar { margin: 10px 0 0; }
 .pc-editor .pc-toolbar .pdf-secondary { font-size: 0.85rem; padding: 6px 12px; }
