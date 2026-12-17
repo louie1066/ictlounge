@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four places a bug hides. One: a tag that is not closed, like a strong tag with no closing tag. Two: a web address with no https:// at the start. Three: an attribute value with no quote marks, like style=color: red. Four: a name that is spelt wrong, like the picture file robt.png. Check these four places first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four places a bug hides</text>
+  <rect x="20" y="50" width="600" height="88" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="46" cy="94" r="18" fill="#1d4ed8"/>
+  <text x="46" y="102" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="72" y="62" width="330" height="64" rx="8" fill="#0b1220"/>
+  <text x="84" y="102" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">&lt;p&gt;Meet </tspan><tspan fill="#f87171">&lt;strong&gt;</tspan><tspan fill="#f8fafc">Mondays.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="418" y="88" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Tag not closed</text>
+  <text x="418" y="116" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Add the closing tag.</text>
+  <rect x="20" y="150" width="600" height="88" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="46" cy="194" r="18" fill="#1d4ed8"/>
+  <text x="46" y="202" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="72" y="162" width="330" height="64" rx="8" fill="#0b1220"/>
+  <text x="84" y="202" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;a</tspan><tspan fill="#fcd34d"> href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"</tspan><tspan fill="#f87171">www.nasa.gov</tspan><tspan fill="#fca5a5">"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="418" y="188" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No https://</text>
+  <text x="418" y="216" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Add it at the start.</text>
+  <rect x="20" y="250" width="600" height="88" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="46" cy="294" r="18" fill="#1d4ed8"/>
+  <text x="46" y="302" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="72" y="262" width="330" height="64" rx="8" fill="#0b1220"/>
+  <text x="84" y="302" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p</tspan><tspan fill="#fcd34d"> style</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#f87171">color: red</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="418" y="288" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No quote marks</text>
+  <text x="418" y="316" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Put quotes round it.</text>
+  <rect x="20" y="350" width="600" height="88" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="46" cy="394" r="18" fill="#1d4ed8"/>
+  <text x="46" y="402" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <rect x="72" y="362" width="330" height="64" rx="8" fill="#0b1220"/>
+  <text x="84" y="402" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"</tspan><tspan fill="#f87171">robt.png</tspan><tspan fill="#fca5a5">"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="418" y="388" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Spelt wrong</text>
+  <text x="418" y="416" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Match the file name.</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Check these four places first.</text>
+</svg>
