@@ -45,7 +45,15 @@
     if (err && err.args && err.args.v && err.args.v.length) { message = String(err.args.v[0].v !== undefined ? err.args.v[0].v : err.args.v[0]); }
     else { message = String(err && err.toString ? err.toString() : err).replace(/^\w+:\s*/, ""); }
     var line = 0;
-    if (err && err.traceback && err.traceback.length) { line = err.traceback[0].lineno || 0; }
+    // The traceback starts with the innermost frame, which can be inside the course's hidden turtle helper
+    // (_course_check.py). Use the learner's own program (<stdin>.py) so the line is one they can see.
+    if (err && err.traceback && err.traceback.length) {
+      var frame = err.traceback[0];
+      for (var i = 0; i < err.traceback.length; i++) {
+        if (/^<stdin>/.test(err.traceback[i].filename || "")) { frame = err.traceback[i]; break; }
+      }
+      line = frame.lineno || 0;
+    }
     message = message.replace(/ on line \d+$/, "");
     return { type: type, message: message, line: line };
   }
@@ -208,6 +216,12 @@
       if (/not callable/.test(m)) {
         return { html: p("Line " + n + " puts brackets " + c("( )") + " after something that is not a function.") +
           p("Check for a missing " + c("*") + " in a sum, for example " + c("2(x + 1)") + " should be " + c("2 * (x + 1)") + ", or a variable that has the same name as a function.") };
+      }
+      var called = /^(\w+)\(\)\s+takes\s+(\d+)\s+positional\s+arguments?\s+but\s+(\d+)\s+(?:was|were)\s+given/.exec(m);
+      if (called && TURTLE_COMMANDS.indexOf(called[1]) !== -1) {   // a turtle command: Python also counts the turtle itself, so take 1 off both numbers
+        var needs = Number(called[2]) - 1, given = Number(called[3]) - 1;
+        return { html: p("Line " + n + " gives " + c(called[1] + "()") + " " + given + (given === 1 ? " value" : " values") + ", but it needs " + (needs === 0 ? "nothing" : needs === 1 ? "1 value" : needs + " values") + " in its brackets.") +
+          p(needs === 0 ? "Leave the brackets empty: " + c("t." + called[1] + "()") + "." + (called[1] === "begin_fill" ? " To choose a fill colour, use " + c("t.fillcolor(\"orange\")") + " on the line before." : "") : "Check the cheat sheet for how " + c(called[1] + "()") + " is used.") };
       }
       if (/argument/.test(m)) {
         return { html: p("Line " + n + " gives a function the wrong number of values.") +
