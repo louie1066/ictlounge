@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The function MAX gives back the bigger of two numbers. MAX 3 9 asks if :a &gt; :b, which is false, so the second list runs and OUTPUT :b gives back 9</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A function that makes a decision</text>
+  <rect x="14" y="136" width="120" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="74" y="172" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:a = 3</text>
+  <rect x="14" y="226" width="120" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="74" y="262" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:b = 9</text>
+  <path d="M140 164H164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M140 254H164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="168" y="76" width="330" height="262" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="333" y="112" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MAX 3 9</text>
+  <rect x="184" y="130" width="298" height="118" rx="8" fill="#0b1220"/>
+  <text x="198" y="165.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IFELSE </tspan><tspan fill="#7dd3fc">:a </tspan><tspan fill="#7dd3fc">&gt; </tspan><tspan fill="#7dd3fc">:b</tspan></text>
+  <text x="198" y="196.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">[OUTPUT </tspan><tspan fill="#7dd3fc">:a]</tspan></text>
+  <text x="198" y="228.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">[OUTPUT </tspan><tspan fill="#7dd3fc">:b]</tspan></text>
+  <text x="333" y="288" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3 &gt; 9 is false,</text>
+  <text x="333" y="318" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">so the second list runs</text>
+  <path d="M504 207H534" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="538" y="178" width="86" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="581" y="220" font-size="38" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">9</text>
+  <text x="320" y="396" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OUTPUT :b gives back 9,</text>
+  <text x="320" y="430" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">so PRINT MAX 3 9 shows 9.</text>
+</svg>

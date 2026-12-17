@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Looking ahead keeps the turtle inside the wall. At 80 the test XCOR + 40 &lt;= 100 asks about 120, which is false, so the turtle stays at 80</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Look ahead before you move</text>
+  <line x1="40" y1="210" x2="600" y2="210" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="450.0" y1="104" x2="450.0" y2="250" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="450.0" y="92" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">wall: x = 100</text>
+  <text x="60.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="216.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <text x="372.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80</text>
+  <text x="528.0" y="246" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">120</text>
+  <circle cx="60.0" cy="210" r="9" fill="#15803d"/>
+  <circle cx="216.0" cy="210" r="9" fill="#15803d"/>
+  <circle cx="372.0" cy="210" r="9" fill="#15803d"/>
+  <circle cx="528.0" cy="210" r="11" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="5 4"/>
+  <path d="M72.0 186H204.0" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <path d="M228.0 186H360.0" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <path d="M384.0 186H512.0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#r)"/>
+  <text x="548" y="168" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">not allowed</text>
+  <text x="320" y="304" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">At 80, XCOR + 40 is 120, which is more than 100.</text>
+  <text x="320" y="338" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">So the test is false and the turtle stays at 80.</text>
+  <rect x="80" y="370" width="480" height="50" rx="8" fill="#0b1220"/>
+  <text x="94" y="406.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">XCOR </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">&lt;= </tspan><tspan fill="#fbbf24">100 </tspan><tspan fill="#7dd3fc">[FD </tspan><tspan fill="#7dd3fc">40]</tspan></text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Work out where it will land, then test that.</text>
+</svg>

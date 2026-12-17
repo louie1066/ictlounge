@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Ranges on a number line from 0 to 60. Under 30 is green, 30 to 39 is yellow and 40 or more is red. Every value falls in exactly one range</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ranges on a number line</text>
+  <text x="179.95" y="106" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">under 30</text>
+  <text x="366.55" y="106" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30 to 39</text>
+  <text x="506.5" y="106" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40 or more</text>
+  <rect x="40.0" y="120" width="279.9" height="62" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+  <text x="179.95" y="160" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">green</text>
+  <rect x="319.9" y="120" width="93.30000000000001" height="62" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="366.55" y="160" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">yellow</text>
+  <rect x="413.2" y="120" width="186.59999999999997" height="62" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="4"/>
+  <text x="506.5" y="160" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">red</text>
+  <line x1="40" y1="206" x2="600" y2="206" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="40.0" y1="198" x2="40.0" y2="214" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="40.0" y="238" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <line x1="319.9" y1="198" x2="319.9" y2="214" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="319.9" y="238" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30</text>
+  <line x1="413.2" y1="198" x2="413.2" y2="214" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="413.2" y="238" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <line x1="599.8" y1="198" x2="599.8" y2="214" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="599.8" y="238" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <text x="320" y="292" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test the ranges in order. The first match wins.</text>
+  <rect x="60" y="322" width="520" height="120" rx="8" fill="#0b1220"/>
+  <text x="74" y="357.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">:t </tspan><tspan fill="#7dd3fc">&lt; </tspan><tspan fill="#fbbf24">30 </tspan><tspan fill="#7dd3fc">[OUTPUT </tspan><tspan fill="#7dd3fc">"green]</tspan></text>
+  <text x="74" y="388.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">:t </tspan><tspan fill="#7dd3fc">&lt; </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">[OUTPUT </tspan><tspan fill="#7dd3fc">"yellow]</tspan></text>
+  <text x="74" y="420.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">OUTPUT </tspan><tspan fill="#7dd3fc">"red</tspan></text>
+</svg>

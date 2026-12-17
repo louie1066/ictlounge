@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A nested decision. The first question is :t &lt; 30. If yes, the answer is green. If no, a second question is asked, :t &lt; 40. If yes, the answer is yellow, and if no, the answer is red</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="30" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A decision inside a decision</text>
+  <polygon points="170,62.0 290.0,112 170,162.0 50.0,112" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="170" y="119.92" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">:t &lt; 30 ?</text>
+  <path d="M290 112H396" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="342" y="100" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="400" y="86" width="170" height="54" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="485" y="121" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">green</text>
+  <path d="M170 162V240" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="186" y="208" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <polygon points="170,240.0 290.0,290 170,340.0 50.0,290" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="170" y="297.92" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">:t &lt; 40 ?</text>
+  <path d="M290 290H396" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="342" y="278" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="400" y="264" width="170" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="485" y="299" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yellow</text>
+  <path d="M170 340V398" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="186" y="376" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="90" y="400" width="160" height="54" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="170" y="435" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <rect x="330" y="372" width="290" height="94" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="404" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The second question is</text>
+  <text x="475" y="432" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">asked only when the</text>
+  <text x="475" y="460" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">first answer is no.</text>
+</svg>
