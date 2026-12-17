@@ -6269,7 +6269,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 }
 
 /* Lesson complete */
-.pc-done { margin-top: 24px; padding: 16px 20px; border: 2px solid var(--panel-green-border); background: var(--panel-green-bg); border-radius: 8px; }
+.pc-done { margin-top: 24px; padding: 16px 20px; border: 2px solid var(--keyterm-border); background: var(--panel-green-bg); border-radius: 8px; }
 .pc-done[hidden] { display: none; }
 .pc-done:focus { outline: none; }
 .lesson .pc-done .pc-done-title { margin: 0 0 8px; padding: 0; border: 0; }
