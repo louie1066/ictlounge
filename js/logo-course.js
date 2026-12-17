@@ -600,7 +600,7 @@
     var random = opts.random || Math.random;
     var io = opts.io || new TestIO(opts);
     var live = !!io.live;
-    var events = [], steps = 0, depth = 0, repcounts = [], calls = {};
+    var events = [], steps = 0, depth = 0, repcounts = [], calls = {}, inLoopIf = 0;
     var T = { x: 0, y: 0, h: 0, pd: true, pc: "#000000", pw: 1, fc: null, vis: true, bg: "#ffffff" };
     var globals = {};
     var used = { bg: false, loops: {}, list: false, print: false };
@@ -611,7 +611,8 @@
     function pose() { return { x: T.x, y: T.y, h: T.h, vis: T.vis, pd: T.pd, pc: T.pc }; }
     function push(ev) {
       if (events.length >= LIMIT_EVENTS) {
-        throw new LogoError("Your program made the turtle do more than " + LIMIT_EVENTS.toLocaleString("en") + " things, so it was stopped. Is a REPEAT number too big?", ev.line);
+        throw new LogoError("Your program made the turtle do more than " + LIMIT_EVENTS.toLocaleString("en") + " things, so it was stopped. " +
+          (inLoopIf ? "Does something inside your " + code("WHILE") + " or " + code("UNTIL") + " loop change the answer to its question?" : "Is a REPEAT number too big?"), ev.line);
       }
       events.push(ev);
     }
@@ -834,12 +835,15 @@
         }
         case "loopif": {   // WHILE [question] [ ... ] and UNTIL [question] [ ... ]
           used.loops[s.until ? "UNTIL" : "WHILE"] = true;
+          inLoopIf++;   // a runaway WHILE or UNTIL gets its own hint in the "too many things" message
+          try {
           for (;;) {
             var ok = truthy(yield* evalExpr(s.cond, env, s.said, s.line), s.until ? "UNTIL" : "WHILE", s.line);
             if (ok === s.until) { return; }
             yield* exec(s.body, env);
             if (++steps > LIMIT_STEPS) { throw new LogoError("Your " + code(s.said) + " loop was still going after " + LIMIT_STEPS.toLocaleString("en") + " steps, so it was stopped. Does something inside the loop change the answer to its question?", s.line); }
           }
+          } finally { inLoopIf--; }
         }
         case "for": {
           used.loops.FOR = true;

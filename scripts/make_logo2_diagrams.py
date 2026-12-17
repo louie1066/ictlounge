@@ -838,7 +838,301 @@ def section_3():
     ]))
 
 
+def flow_loop(cx, top, q, body, after, qw=300, col=AMBER, body_col=GREEN, size=21):
+    """A pre-condition loop flowchart: the question diamond, yes down to the body box, an arrow back up to the question, no to the right."""
+    o = [*diamond(cx, top + 55, qw, 110, q, col=col, size=size),
+         arrow(f"M{cx} {top + 110}V{top + 160}", marker="g", color=GREEN[1]), text(cx + 14, top + 144, "yes", size=21, anchor="start", bold=True, fill=GREEN[1]),
+         box(cx - 130, top + 162, 260, 58, body_col, rx=8), text(cx, top + 199, body, size=size, mono=True, bold=True, fill=body_col[1]),
+         arrow(f"M{cx - 130} {top + 191}H{cx - qw / 2 - 40}V{top + 55}H{cx - qw / 2 - 6}"),
+         arrow(f"M{cx + qw / 2} {top + 55}H{cx + qw / 2 + 50}V{top + 262}", marker="r", color=RED[1]), text(cx + qw / 2 + 58, top + 44, "no", size=21, anchor="start", bold=True, fill=RED[1]),
+         box(cx + qw / 2 - 70, top + 264, 240, 54, BLUE, rx=8), text(cx + qw / 2 + 50, top + 299, after, size=size, mono=True, bold=True, fill=BLUE[1])]
+    return o
+
+
+def spiral_pts(start, grow, turn, x0, y0, scale, stop):
+    """Corner points of a spiral drawn by WHILE [stop(len, x)] [FD :len RT turn MAKE "len :len + grow], from (x0, y0) facing up."""
+    import math
+    x, y, h, ln, pts, lx = 0.0, 0.0, 0.0, start, [(x0, y0)], 0.0
+    while stop(ln, x):
+        x += ln * math.sin(math.radians(h))
+        y += ln * math.cos(math.radians(h))
+        pts.append((round(x0 + x * scale, 1), round(y0 - y * scale, 1)))
+        h += turn
+        ln += grow
+    return pts
+
+
+def section_4():
+    # ---- Lesson 1: REPEAT vs WHILE
+    write("logo2-two-loops.svg", svg("Two kinds of loop. A count-controlled loop, REPEAT 4, runs exactly 4 times. A condition-controlled loop asks a question each time, such as YCOR < 100, goes round while the answer is yes and stops when it is no", [
+        text(320, 34, "Two kinds of loop", size=27, bold=True),
+        box(16, 56, 296, 340, BLUE, rx=14), box(328, 56, 296, 340, AMBER, rx=14),
+        text(164, 92, "Count-controlled", size=23, bold=True, fill=BLUE[1]),
+        *code_panel(40, 110, 248, 50, ["REPEAT 4 [ ... ]"], size=21),
+        *[f'<circle cx="{58 + i * 64}" cy="214" r="24" fill="#ffffff" stroke="{BLUE[1]}" stroke-width="3"/>' for i in range(4)],
+        *[text(58 + i * 64, 222, str(i + 1), size=24, bold=True, fill=BLUE[1]) for i in range(4)],
+        *lines_of(164, 304, ["Runs exactly 4 times.", "You know the number", "before it starts."], size=20, gap=30, anchor="middle"),
+        text(476, 92, "Condition-controlled", size=23, bold=True, fill=AMBER[1]),
+        *diamond(476, 160, 236, 88, "YCOR < 100 ?", col=AMBER, size=21),
+        f'<path d="M358 160C340 236 404 246 414 194" fill="none" stroke="{GREEN[1]}" stroke-width="4" marker-end="url(#g)"/>',
+        text(346, 262, "yes: again", size=19, anchor="start", bold=True, fill=GREEN[1]),
+        arrow("M476 204V236", marker="r", color=RED[1]), text(492, 230, "no: stop", size=19, anchor="start", bold=True, fill=RED[1]),
+        *lines_of(476, 304, ["Asks a question", "each time round.", "Stops when it changes."], size=20, gap=30, anchor="middle"),
+        text(320, 440, "REPEAT counts. WHILE asks.", size=24, bold=True),
+    ]))
+    write("logo2-while-flow.svg", svg("A flowchart for WHILE [YCOR < 100] [FD 30]. The question asks if YCOR is less than 100. If yes, FD 30 runs and the arrow goes back to the question. If no, the loop ends and PRINT YCOR runs", [
+        text(320, 30, "How WHILE works", size=26, bold=True),
+        *flow_loop(290, 50, "YCOR < 100 ?", "FD 30", "PRINT YCOR", qw=270),
+        *code_panel(30, 384, 330, 50, ["WHILE [YCOR < 100] [FD 30]"], size=19, pad=12),
+    ]))
+    sq = [(120, 330), (120, 240), (210, 240), (210, 330)]
+    write("logo2-repeat-as-while.svg", svg("The same square written two ways. REPEAT 4 counts for you. The WHILE version uses a counter that starts at 0 and goes up by 1 each time. When it reaches 4, the question :n < 4 is false and the loop stops", [
+        text(320, 34, "The same square, two ways", size=26, bold=True),
+        *code_panel(16, 60, 290, 50, ["REPEAT 4 [FD 60 RT 90]"], size=19, pad=12),
+        *code_panel(16, 124, 608, 84, ["MAKE \"n 0", "WHILE [:n < 4] [FD 60 RT 90 MAKE \"n :n + 1]"], size=19, pad=12),
+        path(sq, color=BLUE[1], width=6, close=True), turtle(120, 330, 0, s=1.3),
+        text(330, 82, "counts for you", size=20, anchor="start", bold=True, fill=BLUE[1]),
+        text(330, 248, ":n each time round", size=21, anchor="start", bold=True),
+        *[box(330 + i * 56, 262, 46, 46, GREEN if i < 4 else RED, rx=8) for i in range(5)],
+        *[text(353 + i * 56, 294, str(i), size=23, bold=True, fill=(GREEN if i < 4 else RED)[1]) for i in range(5)],
+        text(330, 344, "0 to 3: draw a side, add 1", size=20, anchor="start", fill=GREEN[1], bold=True),
+        text(330, 374, "4: 4 < 4 is false, stop", size=20, anchor="start", fill=RED[1], bold=True),
+        text(320, 446, "Forget to add 1, and the loop never stops.", size=22, bold=True, fill=RED[1]),
+    ]))
+
+    # ---- Lesson 2: WHILE
+    sp = spiral_pts(5, 5, 90, 300, 215, 1.95, lambda ln, x: ln < 150)
+    write("logo2-while-spiral.svg", svg("A square spiral. The first line is 5 long, then 10, then 15, and each line is 5 longer than the one before. The loop asks :len < 150 before each line, and stops when :len reaches 150", [
+        text(320, 30, "A spiral that grows", size=26, bold=True),
+        paper(130, 50, 340, 330), path(sp, color=PURPLE[1], width=3.5), turtle(sp[-1][0], sp[-1][1], 0, s=1.2),
+        text(486, 96, "Each line is", size=20, anchor="start", bold=True), text(486, 124, "5 longer:", size=20, anchor="start", bold=True),
+        text(486, 156, "5, 10, 15", size=20, anchor="start", mono=True, bold=True, fill=PURPLE[1]),
+        text(16, 96, "Before each", size=20, anchor="start", bold=True), text(16, 124, "line, ask:", size=20, anchor="start", bold=True),
+        text(16, 156, ":len < 150 ?", size=20, anchor="start", mono=True, bold=True, fill=AMBER[1]),
+        *code_panel(16, 396, 608, 66, ["WHILE [:len < 150] [FD :len RT 90 MAKE \"len :len + 5]"], size=18, pad=12),
+    ]))
+    k = 1.0
+    se = spiral_pts(10, 10, 90, 300, 244, k, lambda ln, x: x < 140)
+    write("logo2-spiral-edge.svg", svg("A square spiral with a red line at x = 140. The loop WHILE [XCOR < 140] keeps drawing while the turtle is left of the line. The last line takes the turtle to x = 140, the question becomes false and the spiral stops", [
+        text(320, 30, "Stop at the edge", size=26, bold=True),
+        paper(144, 52, 330, 356), path(se, color=PURPLE[1], width=3.5),
+        line(300 + 140 * k, 56, 300 + 140 * k, 404, color=RED[1], width=5), text(300 + 140 * k + 12, 390, "x = 140", size=21, anchor="start", bold=True, fill=RED[1]),
+        turtle(se[-1][0], se[-1][1], 180, s=1.2),
+        f'<circle cx="300" cy="244" r="7" fill="{GREEN[1]}"/>',
+        *code_panel(40, 418, 560, 48, ["WHILE [XCOR < 140] [ ... ]"], size=20, pad=11),
+    ]))
+    write("logo2-infinite-loop.svg", svg("An infinite loop. WHILE [:len < 150] [FD :len RT 90] has no line that changes :len. :len stays 5, so :len < 150 is always true and the loop goes round forever. The fix is to add MAKE \"len :len + 5 inside the loop", [
+        text(320, 32, "A loop that never stops", size=26, bold=True),
+        *code_panel(16, 54, 608, 50, ["WHILE [:len < 150] [FD :len RT 90]"], size=20, pad=12),
+        rect_path(250, 150, 60, 60, color=RED[1], width=6),
+        f'<path d="M210 180A70 70 0 1 1 280 250" fill="none" stroke="{RED[1]}" stroke-width="4" marker-end="url(#r)"/>',
+        text(390, 160, ":len stays 5", size=22, anchor="start", bold=True),
+        text(390, 196, ":len < 150 is", size=22, anchor="start", bold=True), text(390, 230, "always true", size=22, anchor="start", bold=True, fill=RED[1]),
+        text(320, 300, "round and round, forever", size=22, bold=True, fill=RED[1]),
+        box(40, 330, 560, 120, GREEN, rx=14), text(320, 366, "The fix: change :len inside the loop", size=22, bold=True, fill=GREEN[1]),
+        *code_panel(70, 382, 500, 50, ["MAKE \"len :len + 5"], size=21, pad=12),
+    ]))
+
+    # ---- Lesson 3: UNTIL
+    xu = lambda v: 560 + v * 3.2
+    write("logo2-until-home.svg", svg("The turtle walks home with UNTIL [XCOR >= 0] [FD 25]. It starts at x = -150 and moves right 25 at a time until XCOR >= 0 is true at x = 0. It took 6 moves", [
+        text(320, 34, "Walk until you get home", size=26, bold=True),
+        line(xu(-150) - 20, 210, xu(0) + 30, 210, color=LINE, width=4),
+        *[f'<circle cx="{xu(v)}" cy="210" r="8" fill="{BLUE[1]}"/>' for v in range(-150, 0, 25)],
+        *[arrow(f"M{xu(v) + 10} 184H{xu(v + 25) - 10}", marker="b", color=BLUE[1]) for v in range(-150, 0, 25)],
+        *[text(xu(v), 248, str(v), size=19, bold=True) for v in range(-150, 1, 25)],
+        f'<rect x="{xu(0) - 26}" y="120" width="52" height="40" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>',
+        f'<path d="M{xu(0) - 34} 122L{xu(0)} 92L{xu(0) + 34} 122Z" fill="{GREEN[1]}"/>', text(xu(0), 282, "home", size=20, bold=True, fill=GREEN[1]),
+        turtle(xu(0), 210, 90, s=1.5),
+        text(320, 336, "Before each move, ask: XCOR >= 0 ?", size=22, bold=True),
+        text(320, 370, "false, false ... true at 0: stop.", size=22, bold=True, fill=GREEN[1]),
+        *code_panel(110, 398, 420, 50, ["UNTIL [XCOR >= 0] [FD 25]"], size=22),
+    ]))
+    pairs = [("<", ">="), (">", "<="), ("=", "<>")]
+    write("logo2-while-until-pair.svg", svg("WHILE and UNTIL do the same job with opposite questions. UNTIL [XCOR >= 0] [FD 25] is the same as WHILE [XCOR < 0] [FD 25]. Opposite pairs of signs are < and >=, > and <=, and = and <>", [
+        text(320, 34, "WHILE and UNTIL: flip the question", size=25, bold=True),
+        *code_panel(40, 60, 560, 50, ["UNTIL [XCOR >= 0] [FD 25]"], size=22),
+        text(320, 146, "does the same job as", size=22, bold=True, fill=LINE),
+        *code_panel(40, 166, 560, 50, ["WHILE [XCOR < 0] [FD 25]"], size=22),
+        text(320, 262, "Opposite signs", size=23, bold=True),
+        *[box(70 + i * 176, 284, 148, 64, PURPLE, rx=10) for i in range(3)],
+        *[text(144 + i * 176, 326, f"{a}   {b}", size=26, mono=True, bold=True, fill=PURPLE[1]) for i, (a, b) in enumerate(pairs)],
+        text(320, 404, "UNTIL stops when its question is true.", size=21, bold=True),
+        text(320, 438, "WHILE stops when its question is false.", size=21, bold=True),
+    ]))
+    def pre_post(x, title, first_q, col):
+        o = [box(x, 52, 296, 400, col, rx=14), text(x + 148, 84, title, size=22, bold=True, fill=col[1])]
+        q = [*diamond(x + 148, 0, 200, 76, "question?", col=AMBER, size=20)]
+        cmd = [box(x + 58, 0, 180, 50, GREEN, rx=8), text(x + 148, 0, "commands", size=20, bold=True, fill=GREEN[1])]
+        if first_q:
+            o += [*diamond(x + 148, 150, 200, 76, "question?", col=AMBER, size=20), arrow(f"M{x + 148} 188V236"),
+                  box(x + 58, 238, 180, 50, GREEN, rx=8), text(x + 148, 270, "commands", size=20, bold=True, fill=GREEN[1]),
+                  arrow(f"M{x + 58} 263H{x + 28}V150H{x + 42}"), arrow(f"M{x + 248} 150H{x + 272}V320", marker="r", color=RED[1]),
+                  text(x + 148, 360, "asks first:", size=20, bold=True), text(x + 148, 390, "can run zero times", size=20, bold=True, fill=RED[1])]
+        else:
+            o += [box(x + 58, 112, 180, 50, GREEN, rx=8), text(x + 148, 144, "commands", size=20, bold=True, fill=GREEN[1]), arrow(f"M{x + 148} 162V198"),
+                  *diamond(x + 148, 238, 200, 76, "question?", col=AMBER, size=20),
+                  arrow(f"M{x + 48} 238H{x + 28}V137H{x + 54}"), arrow(f"M{x + 148} 276V318", marker="r", color=RED[1]),
+                  text(x + 148, 360, "asks at the end:", size=20, bold=True), text(x + 148, 390, "always runs once", size=20, bold=True, fill=GREEN[1])]
+        return o
+    write("logo2-pre-post.svg", svg("Two flowcharts. A pre-condition loop, like WHILE and Logo's UNTIL, asks its question before the commands, so it can run zero times. A post-condition loop, like pseudocode REPEAT ... UNTIL, runs the commands first and asks at the end, so it always runs at least once", [
+        text(320, 32, "Pre-condition and post-condition loops", size=24, bold=True),
+        *pre_post(16, "Pre-condition", True, BLUE), *pre_post(328, "Post-condition", False, PURPLE),
+        text(164, 432, "WHILE, Logo UNTIL", size=19, mono=True, bold=True), text(476, 432, "REPEAT ... UNTIL", size=19, mono=True, bold=True),
+    ]))
+
+    # ---- Lesson 4: FOR
+    write("logo2-for-counter.svg", svg("FOR [i 1 5] [PRINT :i]. The first list holds the name i, the start 1 and the end 5. The loop variable :i is 1, 2, 3, 4 and 5, one for each pass", [
+        text(320, 34, "FOR counts for you", size=26, bold=True),
+        *code_panel(150, 64, 340, 54, ["FOR [i 1 5] [PRINT :i]"], size=24),
+        arrow("M232 186V128"), text(224, 200, "name", size=20, bold=True, anchor="end", fill=BLUE[1]),
+        arrow("M259 236V128"), text(259, 262, "start", size=20, bold=True, fill=GREEN[1]),
+        arrow("M286 186V128"), text(294, 200, "end", size=20, bold=True, anchor="start", fill=RED[1]),
+        text(320, 316, "The loop variable :i, pass by pass:", size=21, bold=True),
+        *[box(110 + i * 88, 336, 72, 64, BLUE, rx=10) for i in range(5)],
+        *[text(146 + i * 88, 378, str(i + 1), size=28, bold=True, fill=BLUE[1]) for i in range(5)],
+        text(320, 444, "Each pass prints :i, so the Output shows 1 to 5.", size=21, fill=LINE),
+    ]))
+    sizes = [20, 40, 60, 80, 100]
+    k4 = 2.6
+    write("logo2-for-step.svg", svg("FOR [size 20 100 20] draws five squares from the same corner with sides of 20, 40, 60, 80 and 100. The start is 20, the end is 100 and the step is 20", [
+        text(320, 32, "Counting in steps of 20", size=26, bold=True),
+        *code_panel(16, 52, 608, 50, ["FOR [size 20 100 20] [REPEAT 4 [FD :size RT 90]]"], size=19, pad=12),
+        text(96, 136, "start 20", size=20, bold=True, fill=GREEN[1]), text(228, 136, "end 100", size=20, bold=True, fill=RED[1]), text(360, 136, "step 20", size=20, bold=True, fill=PURPLE[1]),
+        *[rect_path(120, 440 - s * k4, s * k4, s * k4, color=[BLUE[1], GREEN[1], AMBER[1], PURPLE[1], RED[1]][i], width=4) for i, s in enumerate(sizes)],
+        *[text(120 + s * k4 + 8, 440 - s * k4 + 22, str(s), size=20, anchor="start", bold=True, fill=[BLUE[1], GREEN[1], AMBER[1], PURPLE[1], RED[1]][i]) for i, s in enumerate(sizes)],
+        turtle(120, 440, 0, s=1.2),
+        text(530, 300, ":size is", size=21, bold=True), text(530, 332, "20, 40, 60,", size=21, bold=True), text(530, 364, "80, 100", size=21, bold=True),
+    ]))
+    write("logo2-for-countdown.svg", svg("A countdown with FOR [i 5 1 -1]. The loop variable goes 5, 4, 3, 2, 1, down by 1 each time because the step is -1. Then Lift off! is printed", [
+        text(320, 34, "Counting down with a step of -1", size=26, bold=True),
+        *code_panel(110, 60, 420, 50, ["FOR [i 5 1 -1] [PRINT :i]"], size=22),
+        *[box(40 + i * 118, 160, 84, 84, AMBER, rx=42) for i in range(5)],
+        *[text(82 + i * 118, 216, str(5 - i), size=40, bold=True, fill=AMBER[1]) for i in range(5)],
+        *[text(141 + i * 118, 150, "-1", size=19, bold=True, fill=PURPLE[1]) for i in range(4)],
+        *[arrow(f"M{126 + i * 118} 202H{156 + i * 118}") for i in range(4)],
+        arrow("M320 262V310"),
+        box(180, 314, 280, 70, GREEN, rx=14), text(320, 360, "Lift off!", size=32, bold=True, fill=GREEN[1]),
+        text(320, 440, "Start big, end small, and use a negative step.", size=21, bold=True),
+    ]))
+
+    # ---- Lesson 5: random walks
+    write("logo2-random-dice.svg", svg("RANDOM 6 gives 0, 1, 2, 3, 4 or 5, picked by chance. 1 + RANDOM 6 adds 1, so it gives 1 to 6, like a dice", [
+        text(320, 34, "RANDOM picks a number by chance", size=26, bold=True),
+        *code_panel(30, 62, 240, 50, ["RANDOM 6"], size=24),
+        *[box(300 + i * 54, 62, 46, 50, BLUE, rx=8) for i in range(6)], *[text(323 + i * 54, 97, str(i), size=24, bold=True, fill=BLUE[1]) for i in range(6)],
+        text(320, 152, "6 possible numbers, from 0 up to 5. Never 6!", size=21, bold=True, fill=LINE),
+        arrow("M320 170V206"), text(336, 196, "add 1", size=20, anchor="start", bold=True, fill=PURPLE[1]),
+        *code_panel(30, 214, 240, 50, ["1 + RANDOM 6"], size=24),
+        *[box(300 + i * 54, 214, 46, 50, GREEN, rx=8) for i in range(6)], *[text(323 + i * 54, 249, str(i + 1), size=24, bold=True, fill=GREEN[1]) for i in range(6)],
+        text(320, 304, "Now it is 1 to 6, like a dice.", size=21, bold=True, fill=LINE),
+        box(230, 330, 120, 120, GREY, rx=18),
+        *[f'<circle cx="{x}" cy="{y}" r="10" fill="{INK}"/>' for x, y in ((260, 360), (320, 360), (260, 390), (320, 390), (260, 420), (320, 420))],
+        text(370, 400, "a dice roll", size=21, anchor="start", bold=True),
+    ]))
+    import random as _r
+    rng = _r.Random(7)
+    while True:   # a fixed walk that leaves the box after a good wander
+        x = y = h = 0
+        pts = [(0, 0)]
+        while abs(x) <= 100 and abs(y) <= 100 and len(pts) < 400:
+            dx, dy = {0: (0, 10), 90: (10, 0), 180: (0, -10), 270: (-10, 0)}[h]
+            x, y = x + dx, y + dy
+            pts.append((x, y))
+            h = (h + 90 * rng.randrange(4)) % 360
+        if 60 <= len(pts) <= 140 and abs(x) <= 110 and abs(y) <= 110:
+            break
+    k5 = 1.6
+    wp = [(320 + a * k5, 236 - b * k5) for a, b in pts]
+    write("logo2-random-walk.svg", svg("A random walk inside a box from -100 to 100. The turtle starts in the middle and moves 10 at a time, turning 0, 90, 180 or 270 degrees by chance. The loop stops when the turtle crosses the edge of the box", [
+        text(320, 30, "A random walk", size=26, bold=True),
+        paper(320 - 120 * k5, 236 - 120 * k5, 240 * k5, 240 * k5),
+        rect_path(320 - 100 * k5, 236 - 100 * k5, 200 * k5, 200 * k5, color=RED[1], width=4),
+        path(wp, color=PURPLE[1], width=3), f'<circle cx="320" cy="236" r="7" fill="{GREEN[1]}"/>', turtle(wp[-1][0], wp[-1][1], 0, s=1.1),
+        text(16, 330, "red box:", size=19, anchor="start", bold=True, fill=RED[1]),
+        text(16, 354, "-100 to 100", size=19, anchor="start", bold=True, fill=RED[1]),
+        text(16, 236, "start", size=20, anchor="start", bold=True, fill=GREEN[1]), arrow("M76 230H308", color=GREEN[1], marker="g"),
+        *code_panel(40, 432, 560, 40, ["UNTIL [OUTSIDE] [FD 10 RT 90 * RANDOM 4]"], size=18, pad=8),
+    ]))
+    write("logo2-two-rules.svg", svg("A loop with two stopping rules. The question is :steps < 200 AND NOT OUTSIDE. The walk goes on while it has taken fewer than 200 steps and is still inside the box. Leaving the box prints Escaped!. Reaching 200 steps prints Tired out", [
+        text(320, 32, "Two stopping rules", size=26, bold=True),
+        box(40, 54, 560, 100, AMBER, rx=14), text(320, 92, "Keep walking while", size=22, bold=True, fill=AMBER[1]),
+        text(320, 128, ":steps < 200 AND NOT OUTSIDE", size=22, mono=True, bold=True),
+        arrow("M180 154V206", marker="r", color=RED[1]), arrow("M460 154V206", marker="r", color=RED[1]),
+        box(30, 210, 290, 130, GREEN, rx=14), box(330, 210, 280, 130, PURPLE, rx=14),
+        text(175, 246, "Rule 1", size=22, bold=True, fill=GREEN[1]), text(175, 280, "the turtle is outside", size=20, bold=True),
+        text(175, 318, "Escaped!", size=24, mono=True, bold=True, fill=GREEN[1]),
+        text(470, 246, "Rule 2", size=22, bold=True, fill=PURPLE[1]), text(470, 280, "200 steps taken", size=20, bold=True),
+        text(470, 318, "Tired out", size=24, mono=True, bold=True, fill=PURPLE[1]),
+        text(320, 396, "Either rule ends the loop.", size=23, bold=True),
+        text(320, 432, "Rule 2 makes sure the loop always ends.", size=21, fill=LINE),
+    ]))
+
+    # ---- Lesson 6: READWORD
+    def stage(y, n, label, col, inner):
+        return [f'<circle cx="40" cy="{y + 30}" r="20" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(40, y + 38, str(n), size=22, bold=True, fill=col[1]),
+                text(76, y + 38, label, size=20, anchor="start", bold=True), *inner]
+    write("logo2-readword-flow.svg", svg("How READWORD works. 1: PRINT asks the question. 2: READWORD waits while the user types Sam and presses Enter. 3: MAKE stores Sam in :name. 4: PRINT SE [Hello] :name shows Hello Sam", [
+        text(320, 32, "How READWORD works", size=26, bold=True),
+        *stage(54, 1, "Ask", BLUE, [box(250, 54, 370, 60, GREY, rx=8), text(270, 92, "What is your name?", size=21, anchor="start", mono=True)]),
+        *stage(150, 2, "Wait for typing", AMBER, [box(250, 150, 370, 60, AMBER, rx=8), text(270, 188, "Sam", size=24, anchor="start", mono=True, bold=True),
+                                                  box(510, 160, 96, 40, GREY, rx=6), text(558, 187, "Enter", size=18, bold=True)]),
+        *stage(246, 3, "Store it", PURPLE, [box(250, 246, 160, 60, PURPLE, rx=8), text(330, 284, ":name", size=22, mono=True, bold=True, fill=PURPLE[1]),
+                                           arrow("M416 276H450"), box(456, 246, 164, 60, GREY, rx=8), text(538, 284, "Sam", size=24, mono=True, bold=True)]),
+        *stage(342, 4, "Use it", GREEN, [box(250, 342, 370, 60, GREY, rx=8), text(270, 380, "Hello Sam", size=22, anchor="start", mono=True, bold=True, fill=GREEN[1])]),
+        text(320, 452, "MAKE \"name READWORD  does steps 2 and 3.", size=20, bold=True, fill=LINE),
+    ]))
+    write("logo2-input-size.svg", svg("One program, different inputs. The program asks How big? and draws a square with sides of :size. When the user types 40 it draws a small square. When the user types 120 it draws a big square", [
+        text(320, 32, "Same code, different input", size=26, bold=True),
+        *code_panel(90, 52, 460, 50, ["REPEAT 4 [FD :size RT 90]"], size=21),
+        box(16, 120, 296, 340, GREY, rx=12), box(328, 120, 296, 340, GREY, rx=12),
+        text(164, 156, "User types 40", size=22, bold=True, fill=BLUE[1]), text(476, 156, "User types 120", size=22, bold=True, fill=GREEN[1]),
+        rect_path(124, 380 - 40 * 1.7, 40 * 1.7, 40 * 1.7, color=BLUE[1], width=5), turtle(124, 380, 0, s=1.1),
+        rect_path(374, 432 - 120 * 1.7, 120 * 1.7, 120 * 1.7, color=GREEN[1], width=5), turtle(374, 432, 0, s=1.1),
+    ]))
+    write("logo2-validation-loop.svg", svg("A validation loop. The program reads a size. A WHILE loop asks if :size < 10 OR :size > 150. If yes, it prints Please type 10 to 150 and reads the size again. If no, the size is in range and the square is drawn", [
+        text(320, 28, "A validation loop", size=26, bold=True),
+        box(180, 42, 220, 46, BLUE, rx=8), text(290, 73, "read :size", size=21, bold=True, fill=BLUE[1]), arrow("M290 88V104"),
+        *diamond(290, 160, 380, 108, ":size < 10 OR :size > 150 ?", size=18),
+        arrow("M290 214V250", marker="g", color=GREEN[1]), text(304, 240, "yes: not in range", size=19, anchor="start", bold=True, fill=GREEN[1]),
+        box(140, 252, 300, 46, AMBER, rx=8), text(290, 282, "Please type 10 to 150", size=19, mono=True, bold=True, fill=AMBER[1]),
+        arrow("M290 298V318"), box(180, 320, 220, 46, AMBER, rx=8), text(290, 351, "read :size again", size=20, bold=True, fill=AMBER[1]),
+        arrow("M180 343H70V160H96"), text(14, 250, "ask", size=18, anchor="start", bold=True, fill=LINE), text(14, 274, "again", size=18, anchor="start", bold=True, fill=LINE),
+        arrow("M480 160H560V400", marker="r", color=RED[1]), text(570, 150, "no", size=20, anchor="start", bold=True, fill=RED[1]),
+        box(440, 404, 190, 56, GREEN, rx=8), text(535, 430, "in range:", size=18, bold=True, fill=GREEN[1]), text(535, 452, "draw the square", size=18, bold=True, fill=GREEN[1]),
+    ]))
+
+    # ---- Lesson 7: Guess my number
+    write("logo2-guess-plan.svg", svg("A flowchart for Guess my number. Choose the secret and set :guess to 0. A WHILE loop asks if :guess is not equal to :secret. If yes, read a guess and print Too high or Too low, then ask again. If no, print You got it!", [
+        text(320, 28, "Guess my number: the plan", size=26, bold=True),
+        box(170, 42, 240, 44, BLUE, rx=8), text(290, 71, "choose :secret", size=20, bold=True, fill=BLUE[1]), arrow("M290 86V98"),
+        box(170, 100, 240, 44, BLUE, rx=8), text(290, 129, "MAKE \"guess 0", size=20, mono=True, bold=True, fill=BLUE[1]), arrow("M290 144V156"),
+        *diamond(290, 204, 300, 92, ":guess <> :secret ?", size=19),
+        arrow("M290 250V272", marker="g", color=GREEN[1]), text(304, 266, "yes", size=19, anchor="start", bold=True, fill=GREEN[1]),
+        box(170, 274, 240, 44, AMBER, rx=8), text(290, 303, "read :guess", size=20, bold=True, fill=AMBER[1]), arrow("M290 318V332"),
+        box(130, 334, 320, 44, AMBER, rx=8), text(290, 363, "Too high or Too low", size=20, bold=True, fill=AMBER[1]),
+        arrow("M130 356H60V204H136"),
+        arrow("M440 204H560V400", marker="r", color=RED[1]), text(572, 194, "no", size=20, anchor="start", bold=True, fill=RED[1]),
+        box(460, 404, 170, 50, GREEN, rx=8), text(545, 436, "You got it!", size=20, bold=True, fill=GREEN[1]),
+    ]))
+    tests = [("50", "Too high", "1 to 49 left", RED), ("25", "Too low", "26 to 49 left", BLUE), ("37", "You got it!", "found it", GREEN)]
+    body = [f'<rect x="16" y="88" width="608" height="44" fill="{GREY[0]}" stroke="#94a3b8" stroke-width="2"/>',
+            text(80, 118, "Guess", size=21, bold=True, fill=LINE), text(260, 118, "Expected", size=21, bold=True, fill=LINE), text(500, 118, "What is left", size=21, bold=True, fill=LINE)]
+    for i, (g, e, left, col) in enumerate(tests):
+        y = 132 + i * 60
+        body += [f'<rect x="16" y="{y}" width="608" height="60" fill="{"#ffffff" if i % 2 else "#f8fafc"}" stroke="#cbd5e1" stroke-width="2"/>',
+                 text(80, y + 39, g, size=24, mono=True, bold=True), text(260, y + 39, e, size=22, mono=True, bold=True, fill=col[1]), text(500, y + 39, left, size=20, fill=LINE)]
+    write("logo2-guess-test.svg", svg("A test plan with the fixed test value 37. Guess 50 should give Too high. Guess 25 should give Too low. Guess 37 should give You got it!. Each guess about halves the numbers that are left", [
+        text(320, 32, "A test plan for secret = 37", size=26, bold=True),
+        text(320, 66, "a fixed test value, so you know the answers", size=20, fill=LINE),
+        *body,
+        text(320, 368, "Guess in the middle each time.", size=22, bold=True),
+        text(320, 402, "Each guess cuts what is left about in half,", size=21),
+        text(320, 434, "so 7 guesses are always enough for 1 to 100.", size=21),
+    ]))
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2, section_3):
+    for fn in (section_1, section_2, section_3, section_4):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

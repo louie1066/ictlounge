@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FOR [i 1 5] [PRINT :i]. The first list holds the name i, the start 1 and the end 5. The loop variable :i is 1, 2, 3, 4 and 5, one for each pass</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">FOR counts for you</text>
+  <rect x="150" y="64" width="340" height="54" rx="8" fill="#0b1220"/>
+  <text x="164" y="102.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FOR </tspan><tspan fill="#7dd3fc">[i </tspan><tspan fill="#fbbf24">1 </tspan><tspan fill="#7dd3fc">5] </tspan><tspan fill="#7dd3fc">[PRINT </tspan><tspan fill="#7dd3fc">:i]</tspan></text>
+  <path d="M232 186V128" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="224" y="200" font-size="20" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">name</text>
+  <path d="M259 236V128" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="259" y="262" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">start</text>
+  <path d="M286 186V128" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="294" y="200" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">end</text>
+  <text x="320" y="316" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The loop variable :i, pass by pass:</text>
+  <rect x="110" y="336" width="72" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="198" y="336" width="72" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="286" y="336" width="72" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="374" y="336" width="72" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="462" y="336" width="72" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="146" y="378" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1</text>
+  <text x="234" y="378" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2</text>
+  <text x="322" y="378" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">3</text>
+  <text x="410" y="378" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">4</text>
+  <text x="498" y="378" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">5</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Each pass prints :i, so the Output shows 1 to 5.</text>
+</svg>
