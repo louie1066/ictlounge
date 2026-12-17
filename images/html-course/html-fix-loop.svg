@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop of four steps: 1 Read the message in the yellow box. 2 Find the line it names. 3 Fix one thing only. 4 Run and test that part again. If there is still a bug, go round again. Change one thing at a time, so you know what fixed it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fix one bug at a time</text>
+  <rect x="205" y="60" width="200" height="112" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="305" y="96" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. Read</text>
+  <text x="305" y="126" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the message in</text>
+  <text x="305" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the yellow box</text>
+  <rect x="420" y="196" width="200" height="112" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="520" y="232" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">2. Find</text>
+  <text x="520" y="262" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the line it</text>
+  <text x="520" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">names</text>
+  <rect x="205" y="332" width="200" height="112" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="305" y="368" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3. Fix</text>
+  <text x="305" y="398" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">one thing</text>
+  <text x="305" y="424" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">only</text>
+  <rect x="20" y="196" width="200" height="112" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="120" y="232" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4. Run</text>
+  <text x="120" y="262" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">and test that</text>
+  <text x="120" y="288" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">part again</text>
+  <path d="M410 116C470 116 515 140 518 188" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M518 316C515 360 470 388 412 388" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M198 388C140 388 122 360 120 316" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M120 188C122 140 150 116 198 116" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="248" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Still a bug?</text>
+  <text x="320" y="274" font-size="20" text-anchor="middle" fill="#b91c1c" xml:space="preserve">Go round again.</text>
+  <text x="320" y="470" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Change one thing, so you know what fixed it.</text>
+</svg>

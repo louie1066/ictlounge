@@ -1515,6 +1515,149 @@ def notes_6():
     write("html-picture-link-build.svg", svg("A picture link made in three steps. First an img tag with src=rocket.png and alt=Visit the NASA website. Then the img tag is wrapped in an a tag, between the opening a tag with href=https://www.nasa.gov and the closing a tag. Then the visitor clicks the picture and the NASA website opens. The picture needs alt and the link needs href", parts))
 
 
+def section_7():
+    """The eight diagrams for Section 7, Final Project: plan, sketch, placeholders, tidy code, quotes, testing, fixing bugs and building in stages."""
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    LINK = "#1d4ed8"
+    PENCIL = "#57534e"
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def tick(x, y, colr=GREEN[1], k=1.0):
+        return f'<path d="M{x} {y}l{8 * k:.0f} {8 * k:.0f}l{14 * k:.0f} -{16 * k:.0f}" fill="none" stroke="{colr}" stroke-width="{5 * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+    # 1. Four steps to a great page
+    parts = [text(320, 40, "Four steps to a great page", size=26, bold=True)]
+    cells = [(40, 70, "1. Plan", "Choose a topic and", "who it is for.", BLUE),
+             (350, 70, "2. Sketch", "Draw the page on", "paper first.", PURPLE),
+             (350, 270, "3. Build", "Write the HTML one", "part at a time.", AMBER),
+             (40, 270, "4. Test", "Check every part", "works and looks right.", GREEN)]
+    for x, y, head, l1, l2, colr in cells:
+        parts += [box(x, y, 250, 130, colr, rx=14), text(x + 125, y + 42, head, size=26, bold=True, fill=colr[1]),
+                  text(x + 125, y + 80, l1, size=20), text(x + 125, y + 106, l2, size=20)]
+    parts += [arrow("M296 135H344", width=5), arrow("M475 206V264", width=5), arrow("M344 320H296", width=5),
+              arrow("M165 406C165 456 475 456 475 412", color=RED[1], width=4),
+              text(320, 466, "Found a bug? Fix it, then test again.", size=20, bold=True, fill=RED[1])]
+    write("html-plan-steps.svg", svg("Four steps in a cycle: 1 Plan, choose a topic and who it is for. 2 Sketch, draw the page on paper first. 3 Build, write the HTML one part at a time. 4 Test, check every part works and looks right. A red arrow goes from Test back to Build: found a bug, fix it, then test again", parts))
+
+    # 2. From sketch to tags
+    parts = [text(320, 36, "Each part of the sketch becomes a tag", size=24, bold=True),
+             f'<rect x="24" y="56" width="300" height="356" rx="6" fill="#fffbeb" stroke="#d6d3d1" stroke-width="2" transform="rotate(-1.5 174 234)"/>']
+    rows = [(70, 44, "Chess Club", "<h1>", True), (124, 70, "picture of a board", "<img>", False), (204, 44, "when we meet", "<p>", False),
+            (258, 40, "How to join", "<h2>", True), (308, 44, "ask Mr Lee", "<p>", False), (362, 40, "chess website", "<a>", False)]
+    for y, h, label, tag, bold in rows:
+        parts += [f'<rect x="44" y="{y}" width="262" height="{h}" rx="4" fill="none" stroke="{PENCIL}" stroke-width="2.5" stroke-dasharray="7 4"/>',
+                  text(175, y + h / 2 + 7, label, size=20, bold=bold, fill=PENCIL, italic=not bold),
+                  arrow(f"M312 {y + h / 2}H436", color=LINE, width=3),
+                  f'<rect x="444" y="{y + h / 2 - 22}" width="112" height="44" rx="8" fill="{CODE_BG}"/>',
+                  text(500, y + h / 2 + 8, tag, size=22, mono=True, fill=C_TAG)]
+    parts += [box(24, 420, 592, 50, BLUE, rx=10), text(320, 453, "Plan the boxes, then write the tags.", size=22, bold=True)]
+    write("html-page-sketch.svg", svg("On the left, a pencil sketch of a Chess Club page drawn as boxes: the heading Chess Club, a picture of a board, when we meet, the smaller heading How to join, ask Mr Lee, and a link to a chess website. Arrows match each box to its tag: h1, img, p, h2, p and a", parts))
+
+    # 3. Placeholders first
+    COM = C_COM
+    before = [[("<body>", C_TAG)], [("  <!-- Heading goes here -->", COM)], [("  <!-- Picture goes here -->", COM)],
+              [("  <!-- Words go here -->", COM)], [("</body>", C_TAG)]]
+    after = [[("<body>", C_TAG)], [("  <h1>", C_TAG), ("Chess Club", C_TEXT), ("</h1>", C_TAG)], [("  <!-- Picture goes here -->", COM)],
+             [("  <!-- Words go here -->", COM)], [("</body>", C_TAG)]]
+    parts = [text(320, 36, "Placeholders first, then fill them in", size=24, bold=True),
+             text(40, 74, "Start: a comment for each part", size=20, anchor="start", bold=True, fill=PURPLE[1]),
+             *code_panel(40, 84, 400, 150, before, size=19),
+             arrow("M240 240V270", width=5),
+             text(270, 262, "replace one comment", size=20, anchor="start", bold=True, fill=AMBER[1]),
+             *code_panel(40, 280, 400, 150, after, size=19),
+             f'<rect x="44" y="{280 + 14 + 19 + 19 * 1.45 - 22:.0f}" width="392" height="30" rx="4" fill="none" stroke="{Y}" stroke-width="3"/>']
+    pg, top = browser(456, 280, 168, 150, tab="Chess")
+    parts += pg + [text(540, top + 40, "Chess Club", size=20, bold=True),
+                   text(540, 466, "One part done", size=20, bold=True, fill=GREEN[1])]
+    parts += [box(456, 84, 168, 150, GREY, rx=10), text(540, 122, "The browser", size=20, bold=True),
+              text(540, 150, "does not show", size=20), text(540, 176, "comments, so", size=20), text(540, 202, "the page works.", size=20)]
+    write("html-placeholders.svg", svg("Two code boxes. The first is a body with three placeholder comments: heading goes here, picture goes here, words go here. The browser does not show comments, so the page still works. In the second box the first comment has been replaced with the heading Chess Club, and the preview shows that heading: one part done", parts))
+
+    # 4. Messy code and tidy code
+    messy = ["<html><head><title>Robots", "</title></head><body><h1>", "Robots</h1><p>Join us!</p", "></body></html>"]
+    tidy = ["<html>", "  <head>", "    <title>Robots</title>", "  </head>", "  <body>", "    <h1>Robots</h1>", "    <p>Join us!</p>", "  </body>", "</html>"]
+    parts = [text(320, 36, "The same page, written two ways", size=24, bold=True),
+             box(16, 56, 296, 330, RED, rx=12), text(164, 88, "✗ Messy", size=24, bold=True, fill=RED[1]),
+             *code_panel(28, 100, 272, 136, [[(s, C_TAG)] for s in messy], size=17, pad=10),
+             text(164, 280, "Hard to see what", size=20), text(164, 306, "is inside what.", size=20),
+             text(164, 344, "A missing tag", size=20), text(164, 370, "is hard to find.", size=20),
+             box(328, 56, 296, 330, GREEN, rx=12), text(476, 88, "✓ Tidy", size=24, bold=True, fill=GREEN[1]),
+             *code_panel(340, 100, 272, 274, [[(s, C_TAG)] for s in tidy], size=17, pad=10),
+             box(16, 404, 608, 66, BLUE, rx=10), text(320, 432, "Both make the same page in the browser.", size=21, bold=True),
+             text(320, 458, "Tidy code is easier for people to read and fix.", size=20)]
+    write("html-messy-tidy.svg", svg("The same page written two ways. Messy code is squashed onto a few long lines, so it is hard to see what is inside what or find a missing tag. Tidy code has one element per line, indented two spaces inside head and body. Both make the same page, but tidy code is easier for people to read and fix", parts))
+
+    # 5. Quotes around values
+    parts = [text(320, 36, "Put quotes around every value", size=26, bold=True)]
+    for y, colr, ok, code_line, reads, shown, fill in [
+            (56, GREEN, True, [("<p", C_TAG), (" style", Y), ("=", C_TEXT), ('"color: red"', S), (">", C_TAG), ("Hi!", C_TEXT), ("</p>", C_TAG)], "color: red", "Hi!", "#dc2626"),
+            (250, RED, False, [("<p", C_TAG), (" style", Y), ("=", C_TEXT), ("color: red", S), (">", C_TAG), ("Hi!", C_TEXT), ("</p>", C_TAG)], "color:", "Hi!", INK)]:
+        parts += [box(24, y, 592, 176, colr, rx=12), f'<rect x="40" y="{y + 14}" width="400" height="48" rx="8" fill="{CODE_BG}"/>', mono(54, y + 46, code_line, 20),
+                  box(456, y + 14, 144, 48, WHITE, rx=8), text(528, y + 47, shown, size=26, bold=True, fill=fill),
+                  text(40, y + 100, "The browser reads the style as:", size=20, anchor="start"),
+                  f'<rect x="40" y="{y + 114}" width="{40 + 12.04 * len(reads):.0f}" height="38" rx="6" fill="{CODE_BG}"/>',
+                  text(60, y + 141, reads, size=20, anchor="start", mono=True, fill=S),
+                  text(600, y + 141, "✓ red" if ok else "✗ stops at the space", size=21, anchor="end", bold=True, fill=colr[1])]
+    parts += [text(320, 460, "Without quotes, a value ends at the first space.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-quotes.svg", svg("Two versions of a paragraph. With quotes, style=\"color: red\", the browser reads the whole value color: red and the text is red. Without quotes, style=color: red, the browser stops at the first space, reads only color:, and the text stays black", parts))
+
+    # 6. A testing checklist
+    items = ["The page matches your sketch", "Every link goes to the right place", "Every picture shows and has alt text",
+             "The text is easy to read", "Check your code finds no problems"]
+    parts = [text(320, 36, "Test with a checklist", size=26, bold=True),
+             f'<rect x="70" y="58" width="500" height="404" rx="14" fill="#fef3c7" stroke="#92400e" stroke-width="4"/>',
+             f'<rect x="250" y="46" width="140" height="30" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="3"/>']
+    for k, item in enumerate(items):
+        y = 104 + k * 70
+        parts += [f'<rect x="96" y="{y}" width="448" height="56" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="2"/>',
+                  f'<rect x="110" y="{y + 12}" width="32" height="32" rx="6" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="3"/>',
+                  tick(116, y + 28), text(158, y + 36, item, size=20, anchor="start")]
+    write("html-test-checklist.svg", svg("A testing checklist on a clipboard with five ticked boxes: the page matches your sketch, every link goes to the right place, every picture shows and has alt text, the text is easy to read, and Check your code finds no problems", parts))
+
+    # 7. Fix one bug at a time
+    parts = [text(320, 36, "Fix one bug at a time", size=26, bold=True)]
+    cells = [(205, 60, "1. Read", "the message in", "the yellow box", BLUE),
+             (420, 196, "2. Find", "the line it", "names", PURPLE),
+             (205, 332, "3. Fix", "one thing", "only", AMBER),
+             (20, 196, "4. Run", "and test that", "part again", GREEN)]
+    for x, y, head, l1, l2, colr in cells:
+        parts += [box(x, y, 200, 112, colr, rx=14), text(x + 100, y + 36, head, size=24, bold=True, fill=colr[1]),
+                  text(x + 100, y + 66, l1, size=20), text(x + 100, y + 92, l2, size=20)]
+    parts += [arrow("M410 116C470 116 515 140 518 188", width=4), arrow("M518 316C515 360 470 388 412 388", width=4),
+              arrow("M198 388C140 388 122 360 120 316", width=4), arrow("M120 188C122 140 150 116 198 116", width=4),
+              text(320, 248, "Still a bug?", size=20, bold=True, fill=RED[1]), text(320, 274, "Go round again.", size=20, fill=RED[1]),
+              text(320, 470, "Change one thing, so you know what fixed it.", size=20, bold=True, fill=PURPLE[1])]
+    write("html-fix-loop.svg", svg("A loop of four steps: 1 Read the message in the yellow box. 2 Find the line it names. 3 Fix one thing only. 4 Run and test that part again. If there is still a bug, go round again. Change one thing at a time, so you know what fixed it", parts))
+
+    # 8. Build a page in stages
+    parts = [text(320, 36, "Build a page in stages", size=26, bold=True)]
+    for k, (head, sub, bg, hc) in enumerate([("Stage 1", "words", "#ffffff", INK), ("Stage 2", "colours", "#e0f2fe", "#1e3a8a"),
+                                             ("Stage 3", "pictures, links", "#e0f2fe", "#1e3a8a")]):
+        x = 16 + k * 212
+        parts += [box(x, 60, 186, 270, ("#f1f5f9", LINE), rx=10),
+                  f'<rect x="{x + 8}" y="72" width="170" height="250" rx="4" fill="{bg}" stroke="#cbd5e1" stroke-width="1"/>',
+                  text(x + 93, 106, "Robot Club", size=22, bold=True, fill=hc)]
+        for j in range(3):
+            parts.append(f'<rect x="{x + 22}" y="{124 + j * 16}" width="{142 - j * 24}" height="7" rx="3" fill="#64748b"/>')
+        parts.append(text(x + 93, 196, "When we meet", size=18, bold=True, fill=hc))
+        for j in range(2):
+            parts.append(f'<rect x="{x + 22}" y="{210 + j * 16}" width="{140 - j * 30}" height="7" rx="3" fill="#64748b"/>')
+        if k == 2:
+            parts += [f'<rect x="{x + 22}" y="246" width="52" height="56" rx="10" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>',
+                      f'<circle cx="{x + 38}" cy="268" r="6" fill="#1e293b"/>', f'<circle cx="{x + 58}" cy="268" r="6" fill="#1e293b"/>',
+                      f'<path d="M{x + 36} 286q12 10 24 0" fill="none" stroke="#1e3a8a" stroke-width="3"/>',
+                      f'<text x="{x + 86}" y="270" font-size="17" fill="{LINK}" text-decoration="underline">Join us</text>',
+                      f'<text x="{x + 86}" y="296" font-size="17" fill="{LINK}" text-decoration="underline">Top</text>']
+        parts += [text(x + 93, 362, head, size=22, bold=True), text(x + 93, 390, sub, size=20),
+                  f'<circle cx="{x + 93}" cy="428" r="20" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>', tick(x + 82, 428, k=0.9)]
+    parts += [arrow("M204 195H224", width=4), arrow("M416 195H436", width=4),
+              text(320, 472, "Test after every stage before you go on.", size=20, bold=True, fill=GREEN[1])]
+    write("html-build-stages.svg", svg("Three small pages side by side. Stage 1, words: black headings and paragraphs on white. Stage 2, colours: a pale blue background and dark blue headings. Stage 3, pictures and links: a robot picture and two blue links. A green tick under each stage shows it was tested before the next stage began", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1533,3 +1676,4 @@ if __name__ == "__main__":
     notes_5()
     section_6()
     notes_6()
+    section_7()
