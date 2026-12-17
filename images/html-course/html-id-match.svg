@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The heading is &lt;h2 id="facts"&gt;. href="#facts" matches exactly, but href="#Facts" with a capital F, href="#fact" with a letter missing and href="facts" with no hash all fail. Tip: use small letters and no spaces in ids</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The name after # must match the id</text>
+  <rect x="30" y="56" width="580" height="70" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="60" y="83" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">The heading on the page:</text>
+  <text x="60" y="113" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;h2 id="facts"&gt;</text>
+  <rect x="30" y="150" width="580" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="44" y="161" width="250" height="42" rx="8" fill="#0b1220"/>
+  <text x="56" y="191" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">href="#facts"</text>
+  <text x="310" y="190" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">✓ Exactly the same</text>
+  <rect x="30" y="228" width="580" height="64" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="44" y="239" width="250" height="42" rx="8" fill="#0b1220"/>
+  <text x="56" y="269" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">href="#Facts"</text>
+  <text x="310" y="268" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ Capital F: not the same</text>
+  <rect x="30" y="306" width="580" height="64" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="44" y="317" width="250" height="42" rx="8" fill="#0b1220"/>
+  <text x="56" y="347" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">href="#fact"</text>
+  <text x="310" y="346" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ A letter is missing</text>
+  <rect x="30" y="384" width="580" height="64" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="44" y="395" width="250" height="42" rx="8" fill="#0b1220"/>
+  <text x="56" y="425" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">href="facts"</text>
+  <text x="310" y="424" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ No #: it looks for a file</text>
+  <text x="320" y="470" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Tip: use small letters and no spaces in ids.</text>
+</svg>

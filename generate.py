@@ -4382,6 +4382,7 @@ def pc_key_term(t):
         if t.get("mark"):   # split before escaping, so a mark such as ; is never found inside &quot;
             before, _, after = t["eg"].partition(t["mark"])
             code = f'{esc(before)}<mark>{esc(t["mark"])}</mark>{esc(after)}'
+        code = code.replace("&gt;", "&gt;<wbr>")   # a line may break after a tag's >, so link text such as Visit is not split in the middle on phones
         eg = f'<p class="keyterm-eg"><span class="keyterm-eg-label">Example</span><code>{code}</code></p>'
     return (f'<aside class="keyterm"><p class="keyterm-head"><dfn class="keyterm-word">{esc(t["word"])}</dfn>'
             f'<span class="keyterm-chip"><span class="visually-hidden">: </span>Key word</span></p><p class="keyterm-say">{t["say"]}</p>{eg}</aside>')

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Weak and good link text. Click here, here and a long web address say too little or are hard to read aloud, while Visit the NASA website is clear and short. Screen readers and search engines read link text too</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write link text that says where it goes</text>
+  <rect x="24" y="62" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="72" width="410" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="96" font-size="21" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">click here</text>
+  <text x="560" y="98" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="129" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Says nothing about the page</text>
+  <rect x="24" y="156" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="166" width="410" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="190" font-size="21" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">here</text>
+  <text x="560" y="192" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="223" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Too short to mean anything</text>
+  <rect x="24" y="250" width="592" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="38" y="260" width="410" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="284" font-size="21" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">https://www.nasa.gov</text>
+  <text x="560" y="286" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗</text>
+  <text x="38" y="317" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Long and hard to read aloud</text>
+  <rect x="24" y="344" width="592" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="38" y="354" width="410" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="378" font-size="21" text-anchor="start" fill="#1d4ed8" text-decoration="underline" xml:space="preserve">Visit the NASA website</text>
+  <text x="560" y="380" font-size="34" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓</text>
+  <text x="38" y="411" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Clear and short</text>
+  <text x="320" y="458" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">Screen readers and search engines read link text too.</text>
+</svg>

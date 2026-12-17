@@ -255,6 +255,7 @@
      meant, but each of these can break a page in ways that are hard to spot. */
   function checkCode(code) {
     var problems = [], stack = [], i = 0, inSvg = 0, seen = {};
+    var ids = {}, hashLinks = [];   // every id on the page, and every link that jumps to one (href="#name")
     var unknown = {}, forced = [];   // misspelt names already reported; tags closed early because of a closing tag out of order
     function add(index, html) { problems.push({ line: lineAt(code, index), html: html }); }
     while (i < code.length) {
@@ -322,8 +323,29 @@
         if (name === "img" && stop !== -1 && !/\ssrc\s*=/i.test(tagText)) {
           add(lt, "This " + tagc("img") + " has no <code>src</code>, so the browser does not know which picture to show. Add the file name, like <code>src=\"robot.png\"</code>.");
         }
+        if (name === "img" && stop !== -1 && /\shref\s*=/i.test(tagText)) {
+          add(lt, "An " + tagc("img") + " tag cannot be a link on its own. Put it between " + tagc("a") + " and " + tagc("a", true) + ", and move the <code>href</code> to the " + tagc("a") + " tag.");
+        }
         if (name === "img" && stop !== -1 && !/\salt\s*=/i.test(tagText)) {
           add(lt, "This " + tagc("img") + " has no <code>alt</code> text. Add a few words that describe the picture, like <code>alt=\"A red bus\"</code>.");
+        }
+        if (name === "a" && stop !== -1) {
+          var hrefM = /\shref\s*=\s*(["'])(.*?)\1/i.exec(tagText), where = hrefM ? hrefM[2].trim() : "";
+          if (!hrefM && !/\s(id|name)\s*=/i.test(tagText)) {
+            add(lt, "This " + tagc("a") + " has no <code>href</code>, so it is not a link. Add where the link goes, like <code>href=\"https://www.nasa.gov\"</code>.");
+          } else if (/^(www\.|[a-z0-9-]+\.(com|org|net|edu|gov|uk|io|info)(\/|$))/i.test(where)) {
+            add(lt, "The address <code>" + escapeHtml(where) + "</code> needs <code>https://</code> at the start. Without it, the browser looks for a file with that name in your own folder, so the link is broken.");
+          } else if (where.length > 1 && where.charAt(0) === "#") {
+            hashLinks.push({ at: lt, id: where.slice(1) });
+          }
+          if (/\starget\s*=\s*(["']?)blank\1(\s|>|$)/i.test(tagText)) {
+            add(lt, "The value <code>blank</code> should be <code>_blank</code>. The underscore is part of the name.");
+          }
+        }
+        var idM = /\sid\s*=\s*(["'])(.*?)\1/i.exec(tagText);
+        if (idM && stop !== -1) {
+          if (ids[idM[2]]) { add(lt, "Two elements have <code>id=\"" + escapeHtml(idM[2]) + "\"</code>. Every id must be different, because it names just one place."); }
+          ids[idM[2]] = true;
         }
         if (VOID.indexOf(name) !== -1 || /\/>$/.test(tagText)) { continue; }
         if (name === "script" || name === "style") {   // their insides are not HTML: skip to the closing tag
@@ -357,6 +379,12 @@
       }
       stack.length = k;
     }
+    hashLinks.forEach(function (h) {
+      if (!ids[h.id] && h.id.toLowerCase() !== "top") {
+        add(h.at, "This link jumps to <code>#" + escapeHtml(h.id) + "</code>, but nothing on the page has <code>id=\"" + escapeHtml(h.id) +
+          "\"</code>. The name after the # must match an id exactly, capital letters included.");
+      }
+    });
     stack.forEach(function (t) {
       add(t.at, "The " + tagc(t.name) + " on this line is never closed. Add " + tagc(t.name, true) + " where it should end.");
     });
@@ -388,6 +416,41 @@
         return all;
       });
     });
+  }
+
+  /* Links in the preview. The preview is a page inside the course page, so two things need help:
+       - a link that jumps to a place on the same page (href="#facts") would load this whole website inside the preview.
+         <base href="about:srcdoc"> makes it jump inside the preview instead;
+       - a link to another website or file must not leave the editor. Its href is swapped for a jump to a short note that
+         says where the link would go and whether it would open in a new tab. The note is shown with CSS only (:target),
+         because the preview cannot run scripts. Jump links (href="#...") are left alone. */
+  function withBase(code) {
+    var base = "<base href=\"about:srcdoc\">";
+    if (/<head\b[^>]*>/i.test(code)) { return code.replace(/<head\b[^>]*>/i, function (m) { return m + base; }); }
+    if (/<html\b[^>]*>/i.test(code)) { return code.replace(/<html\b[^>]*>/i, function (m) { return m + "<head>" + base + "</head>"; }); }
+    var doctype = /^\s*<!doctype[^>]*>/i.exec(code);   // the base tag must not come before the doctype, or the page is drawn in an older mode
+    return doctype ? doctype[0] + base + code.slice(doctype[0].length) : base + code;
+  }
+  var NOTE_STYLE = "<style>hc-note{display:none}hc-note:target{display:block;position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;" +
+    "box-sizing:border-box;padding:10px 12px;border-radius:8px;background:#1e3a8a;color:#fff;font:16px/1.4 Arial,Helvetica,sans-serif;" +
+    "text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.4)}hc-note b{word-break:break-all}</style>";
+  function withLinks(code) {
+    var notes = [];
+    var out = code.replace(/<a\b[^>]*>/gi, function (tag) {
+      var newTab = /\starget\s*=\s*["']?_blank/i.test(tag);
+      // The preview may not open windows, so a target would make the click do nothing: it is left out of the preview only
+      tag = tag.replace(/\starget\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      return tag.replace(/(\shref\s*=\s*)(["'])(.*?)\2/i, function (all, before, quote, value) {
+        var v = value.trim();
+        if (v.charAt(0) === "#") { return all; }
+        var id = "hc-link-" + (notes.length + 1);
+        notes.push("<hc-note id=\"" + id + "\"><b>" + (v ? v.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "(no address)") + "</b><br>" +
+          "In this editor, links do not leave your page. On a real page, this link would open in " + (newTab ? "a <b>new tab</b>" : "the <b>same tab</b>") +
+          ". <a href=\"#hc-close\" style=\"color:#fde68a;white-space:nowrap\">Close</a></hc-note>");
+        return before + quote + "#" + id + quote;
+      });
+    });
+    return notes.length ? out + NOTE_STYLE + notes.join("") : out;
   }
 
   /* "style" checks need the styles the browser really uses, so the page is drawn in a hidden iframe. sandbox="allow-same-origin"
@@ -769,7 +832,7 @@
       cover.hidden = true;
       status.classList.remove("is-loading");
       runNext(false);
-      frame.srcdoc = withPictures(area.value, pictures);
+      frame.srcdoc = withBase(withPictures(withLinks(area.value), pictures));
       var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(area.value));
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
       tabText.textContent = name;

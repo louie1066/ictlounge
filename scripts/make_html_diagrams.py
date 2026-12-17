@@ -1209,6 +1209,214 @@ def notes_5():
     write("html-keep-shape.svg", svg("A picture that is really 400 pixels wide and 300 high. With width=200 only, the browser works out the height as 150 and the picture keeps its shape. With width=200 and height=100, the picture is squashed flat and stretched out of shape. Set only the width", parts))
 
 
+def section_6():
+    CR, CG, CB = "#fca5a5", "#86efac", "#93c5fd"
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    LINK = "#1d4ed8"                      # how a browser draws a link
+    CW = 0.602
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def col(x, size, start, length=1):
+        return round(x + (start + length / 2) * CW * size)
+
+    def link_text(x, y, s, size=22, anchor="start", fill=LINK):
+        """Text drawn the way a browser draws a link: blue and underlined."""
+        return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" text-decoration="underline" xml:space="preserve">{escape(s)}</text>'
+
+    def win(x, y, w, h, tabs, active, lines):
+        """A small browser window: a strip of tabs and a white page. tabs: names; active: index; lines: ready-made parts drawn in the page."""
+        out = [box(x, y, w, h, ("#f1f5f9", "#475569"), rx=10)]
+        tx = x + 12
+        for k, name in enumerate(tabs):
+            on = k == active
+            out += [f'<path d="M{tx} {y + 38}V{y + 14}a6 6 0 0 1 6-6h96a6 6 0 0 1 6 6V{y + 38}" fill="{"#ffffff" if on else "#cbd5e1"}" stroke="#475569" stroke-width="2"/>',
+                    text(tx + 54, y + 30, name, size=18, bold=on)]
+            tx += 118
+        out += [f'<rect x="{x + 8}" y="{y + 38}" width="{w - 16}" height="{h - 46}" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>']
+        return out + lines
+
+    def mini_rocket(x, y, k=1.0):
+        """A small red rocket with its top left corner at x, y; about 60 x 100 at k = 1."""
+        def P(d, fill):
+            return f'<path d="{d}" transform="translate({x} {y}) scale({k})" fill="{fill}" stroke="#7f1d1d" stroke-width="{2 / k:.2f}" stroke-linejoin="round"/>'
+        return [P("M30 0C46 18 50 40 46 70H14C10 40 14 18 30 0Z", "#ef4444"),
+                f'<circle cx="{x + 30 * k:.1f}" cy="{y + 34 * k:.1f}" r="{7 * k:.1f}" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="{2 * k:.1f}"/>',
+                P("M14 52L2 76H14Z", "#b91c1c"), P("M46 52L58 76H46Z", "#b91c1c"), P("M20 70H40L30 92Z", "#fbbf24")]
+
+    # 1. The parts of a link
+    code = [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG), ("Visit NASA", C_TEXT), ("</a>", C_TAG)]
+    X0, SZ = 50, 20
+    parts = [text(320, 38, "The parts of a link", size=26, bold=True),
+             f'<rect x="40" y="186" width="560" height="64" rx="10" fill="{CODE_BG}"/>', mono(X0, 226, code, SZ)]
+    for c0, ln, label, colr, y0 in [(0, 2, "a tag", BLUE, 96), (3, 4, "href", AMBER, 138), (8, 22, "the address", RED, 96)]:
+        cx = col(X0, SZ, c0, ln)
+        parts += [arrow(f"M{cx} {y0 + 10}V180", head=False, color=colr[1], width=3), text(cx, y0, label, size=22, bold=True, fill=colr[1], mono=label in ("href",))]
+    for c0, ln, label, colr, y0 in [(31, 10, "link text", GREEN, 306), (41, 4, "closing tag", BLUE, 350)]:
+        cx = col(X0, SZ, c0, ln)
+        parts += [arrow(f"M{cx} 256V{y0 - 24}", head=False, color=colr[1], width=3), text(cx, y0, label, size=22, bold=True, fill=colr[1])]
+    parts += [box(24, 384, 592, 84, AMBER, rx=10), text(320, 416, "href says where the link goes.", size=22, bold=True),
+              text(320, 448, "The link text is the words the visitor clicks.", size=22, bold=True)]
+    write("html-link-parts.svg", svg("The link <a href=\"https://www.nasa.gov\">Visit NASA</a> with its parts labelled. The a tag starts the link, href says where the link goes, the address is https://www.nasa.gov, the link text Visit NASA is the words the visitor clicks, and the closing tag ends the link", parts))
+
+    # 2. What the visitor sees and where they go
+    code2 = [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG), ("Visit NASA", C_TEXT), ("</a>", C_TAG)]
+    parts = [text(320, 36, "What you see and where you go", size=24, bold=True),
+             *win(20, 56, 270, 168, ["My page"], 0, [link_text(40, 130, "Visit NASA", size=26), text(40, 168, "The visitor sees", size=19, anchor="start", fill=LINE), text(40, 192, "only the link text.", size=19, anchor="start", fill=LINE)]),
+             *win(350, 56, 270, 168, ["NASA"], 0, [f'<circle cx="400" cy="140" r="28" fill="#1e3a8a"/>', f'<circle cx="412" cy="134" r="8" fill="#fbbf24"/>', text(450, 150, "NASA", size=30, anchor="start", bold=True, fill="#1e3a8a"), text(370, 196, "nasa.gov", size=19, anchor="start", fill=LINE)]),
+             arrow("M296 140H344", width=5), text(320, 124, "click", size=21, bold=True, fill=PURPLE[1]),
+             box(20, 242, 270, 78, BLUE, rx=10), text(155, 274, "The link text", size=22, bold=True), text(155, 304, "is what you see.", size=21),
+             box(350, 242, 270, 78, RED, rx=10), text(485, 274, "The href", size=22, bold=True), text(485, 304, "is where you go.", size=21),
+             f'<rect x="40" y="346" width="560" height="64" rx="10" fill="{CODE_BG}"/>', mono(X0, 386, code2, SZ),
+             text(320, 450, "You choose the link text. It can be any words.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-link-two-views.svg", svg("A browser page shows only the link text Visit NASA in blue and underlined. When the visitor clicks, the browser goes to the address in href and shows the NASA website. The link text is what you see, and the href is where you go", parts))
+
+    # 3. Close the link
+    parts = [text(320, 36, "Always close the link", size=26, bold=True)]
+    for y, colr, ok, code_line, shown, note in [
+            (54, GREEN, True, [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG), ("NASA", C_TEXT), ("</a>", C_TAG), (" is fun.", C_TEXT)], "NASA", "✓ Only the word NASA is a link"),
+            (240, RED, False, [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG), ("NASA is fun.", C_TEXT)], "NASA is fun. …and everything after it", "✗ Everything after it is a link too")]:
+        parts += [box(24, y, 592, 172, colr, rx=12), f'<rect x="40" y="{y + 12}" width="560" height="50" rx="8" fill="{CODE_BG}"/>', mono(52, y + 44, code_line, 18),
+                  box(40, y + 72, 560, 46, WHITE, rx=8)]
+        if ok:
+            parts += [link_text(56, y + 104, "NASA", size=24), text(56 + 70, y + 104, "is fun.", size=24, anchor="start")]
+        else:
+            parts += [link_text(56, y + 104, shown, size=24)]
+        parts += [text(320, y + 150, note, size=22, bold=True, fill=colr[1])]
+    parts += [text(320, 450, "Put </a> straight after the link text.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-link-close.svg", svg("A link that is closed and a link that is not. With the closing a tag after NASA, only the word NASA is a link and is fun is plain text. Without the closing a tag, NASA is fun and everything after it becomes part of the link", parts))
+
+    # 4. Copy the web address
+    parts = [text(320, 36, "Use the full web address", size=26, bold=True)]
+    wp, top = browser(30, 56, 580, 150, tab="NASA", url="https://www.nasa.gov")
+    parts += wp + [f'<rect x="42" y="106" width="556" height="28" rx="14" fill="none" stroke="{AMBER[1]}" stroke-width="4"/>',
+                   text(320, 176, "The address bar shows the page's web address.", size=20, fill=LINE),
+                   arrow("M320 214V262", color=AMBER[1], width=5), text(344, 246, "copy it, then paste it", size=21, anchor="start", bold=True, fill=AMBER[1]),
+                   f'<rect x="40" y="270" width="560" height="64" rx="10" fill="{CODE_BG}"/>',
+                   mono(76, 310, [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG), ("NASA", C_TEXT), ("</a>", C_TAG)], 18),
+                   box(24, 358, 592, 108, BLUE, rx=12), text(320, 394, "The address must start with https://", size=23, bold=True),
+                   text(320, 426, "Copy all of it, from the first letter to the last.", size=21), text(320, 452, "One missing letter and the link will not work.", size=21)]
+    write("html-copy-link-address.svg", svg("A browser with the address https://www.nasa.gov in its address bar. The address is copied and pasted into the href of a link. The address must start with https:// and be copied in full", parts))
+
+    # 5. Two kinds of address
+    parts = [text(320, 34, "Two places a link can go", size=26, bold=True),
+             box(24, 52, 592, 184, BLUE, rx=12), f'<circle cx="74" cy="112" r="26" fill="#ffffff" stroke="{BLUE[1]}" stroke-width="3"/>',
+             f'<ellipse cx="74" cy="112" rx="11" ry="26" fill="none" stroke="{BLUE[1]}" stroke-width="2.5"/>', f'<path d="M48 112H100M54 96H94M54 128H94" stroke="{BLUE[1]}" stroke-width="2.5" fill="none"/>',
+             text(130, 98, "A page on another website", size=23, anchor="start", bold=True), f'<rect x="130" y="112" width="410" height="44" rx="8" fill="{CODE_BG}"/>',
+             mono(144, 142, [("href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S)], 20), text(130, 190, "Use the full web address.", size=21, anchor="start"), text(130, 218, "It starts with https://", size=21, anchor="start", bold=True, fill=BLUE[1]),
+             box(24, 252, 592, 184, GREEN, rx=12), f'<path d="M48 288h30l8 10h32a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>',
+             text(130, 290, "A page in your own folder", size=23, anchor="start", bold=True), f'<rect x="130" y="304" width="410" height="44" rx="8" fill="{CODE_BG}"/>',
+             mono(144, 334, [("href", Y), ("=", C_TEXT), ('"about.html"', S)], 20), text(130, 382, "Use just the file name.", size=21, anchor="start"), text(130, 410, "The page sits next to this one.", size=21, anchor="start", bold=True, fill=GREEN[1]),
+             text(320, 464, "Both kinds of address go inside href.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-link-addresses.svg", svg("Two places a link can go. A page on another website uses the full web address starting with https://, like href=\"https://www.nasa.gov\". A page in your own folder uses just its file name, like href=\"about.html\". Both go inside href", parts))
+
+    # 6. Good and weak link text
+    parts = [text(320, 36, "Write link text that says where it goes", size=24, bold=True)]
+    for k, (words, ok, why) in enumerate([("click here", False, "Says nothing about the page"), ("here", False, "Too short to mean anything"), ("https://www.nasa.gov", False, "Long and hard to read aloud"), ("Visit the NASA website", True, "Clear and short")]):
+        y = 62 + k * 94
+        colr = GREEN if ok else RED
+        parts += [box(24, y, 592, 80, colr, rx=10), f'<rect x="38" y="{y + 10}" width="410" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>', link_text(52, y + 34, words, size=21),
+                  text(560, y + 36, "✓" if ok else "✗", size=34, bold=True, fill=colr[1]), text(38, y + 67, why, size=19, anchor="start", fill=INK)]
+    parts += [text(320, 458, "Screen readers and search engines read link text too.", size=19, fill=LINE)]
+    write("html-link-text.svg", svg("Weak and good link text. Click here, here and a long web address say too little or are hard to read aloud, while Visit the NASA website is clear and short. Screen readers and search engines read link text too", parts))
+
+    # 7. Why a link breaks
+    parts = [text(320, 38, "Check the address when a link breaks", size=24, bold=True), box(30, 56, 580, 56, GREY, rx=10), text(320, 94, "The real address is https://www.nasa.gov", size=22, bold=True)]
+    for k, (src, ok, why) in enumerate([('href="https://www.nasa.gov"', True, "It works"), ('href="www.nasa.gov"', False, "No https:// at the start"), ('href="https//www.nasa.gov"', False, "The colon is missing"), ('href="https://www.nasa.go"', False, "A letter is missing")]):
+        y = 132 + k * 78
+        colr = GREEN if ok else RED
+        parts += [box(30, y, 580, 64, colr, rx=10), f'<rect x="44" y="{y + 11}" width="300" height="42" rx="8" fill="{CODE_BG}"/>', text(56, y + 41, src, size=17, anchor="start", mono=True, fill=C_TEXT),
+                  text(358, y + 40, ("✓ " if ok else "✗ ") + why, size=19, anchor="start", bold=True, fill=colr[1])]
+    parts += [text(320, 466, "A link that does not work is called a broken link.", size=21, bold=True, fill=PURPLE[1])]
+    write("html-broken-links.svg", svg("The real address is https://www.nasa.gov. The link href=\"https://www.nasa.gov\" works. Three broken links: href=\"www.nasa.gov\" has no https:// at the start, href=\"https//www.nasa.gov\" has no colon, and href=\"https://www.nasa.go\" is missing a letter", parts))
+
+    # 8. Same tab or new tab
+    def heading_box(x, colr, a, b):
+        return [box(x, 14, 296, 62, colr, rx=10), text(x + 148, 42, a, size=21, bold=True, mono=a.startswith("target")), text(x + 148, 66, b, size=19)]
+    page_my = [text(32, 134, "My page", size=21, anchor="start", bold=True), link_text(32, 166, "Visit NASA", size=21)]
+    page_nasa = [text(344, 160, "NASA", size=26, anchor="start", bold=True, fill="#1e3a8a")]
+    parts = [*heading_box(14, BLUE, "No target", "opens in the same tab"), *heading_box(330, GREEN, 'target="_blank"', "opens in a new tab"),
+             *win(14, 90, 296, 120, ["My page"], 0, [text(32, 160, "My page", size=21, anchor="start", bold=True), link_text(32, 190, "Visit NASA", size=21)]),
+             *win(330, 90, 296, 120, ["My page"], 0, [text(348, 160, "My page", size=21, anchor="start", bold=True), link_text(348, 190, "Visit NASA", size=21)]),
+             arrow("M162 214V254", width=5), text(210, 242, "click", size=20, bold=True, fill=PURPLE[1], anchor="start"), arrow("M478 214V254", width=5), text(526, 242, "click", size=20, bold=True, fill=PURPLE[1], anchor="start"),
+             *win(14, 260, 296, 120, ["NASA"], 0, [text(32, 336, "NASA", size=26, anchor="start", bold=True, fill="#1e3a8a"), text(32, 364, "nasa.gov", size=18, anchor="start", fill=LINE)]),
+             *win(330, 260, 296, 120, ["My page", "NASA"], 1, [text(348, 336, "NASA", size=26, anchor="start", bold=True, fill="#1e3a8a"), text(348, 364, "nasa.gov", size=18, anchor="start", fill=LINE)]),
+             box(14, 394, 296, 72, RED, rx=10), text(162, 426, "Your page is replaced.", size=21, bold=True), text(162, 452, "The visitor must go Back.", size=19),
+             box(330, 394, 296, 72, GREEN, rx=10), text(478, 426, "Your page stays open", size=21, bold=True), text(478, 452, "in its own tab.", size=19)]
+    write("html-new-tab.svg", svg("Two links to NASA. A link with no target opens NASA in the same tab, so the visitor's page is replaced and they must go Back. A link with target=\"_blank\" opens NASA in a new tab, so the visitor's page stays open in its own tab", parts))
+
+    # 9. When to use a new tab
+    parts = [text(320, 36, "When to open a new tab", size=26, bold=True),
+             box(24, 56, 292, 226, GREEN, rx=12), text(170, 90, "Good idea ✓", size=24, bold=True, fill=GREEN[1]),
+             text(170, 130, "A link to another", size=21), text(170, 156, "website", size=21), text(170, 200, "Visitors keep", size=21), text(170, 226, "your page open.", size=21),
+             box(324, 56, 292, 226, RED, rx=12), text(470, 90, "Not needed ✗", size=24, bold=True, fill=RED[1]),
+             text(470, 130, "A link to another", size=21), text(470, 156, "page of your own", size=21), text(470, 200, "Too many tabs", size=21), text(470, 226, "can annoy visitors.", size=21),
+             box(24, 298, 592, 170, PURPLE, rx=12), text(320, 330, "Tell the visitor in the link text", size=22, bold=True, fill=PURPLE[1]),
+             *code_panel(60, 344, 520, 46, [[("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (" target", Y), ("=", C_TEXT), ('"_blank"', S), (">", C_TAG)]], size=17, pad=10),
+             link_text(320, 424, "Visit NASA (opens in a new tab)", size=22, anchor="middle"), text(320, 454, "Screen reader users hear it too.", size=19, fill=INK)]
+    write("html-new-tab-when.svg", svg("When to open a link in a new tab. It is a good idea for a link to another website, so visitors keep your page open. It is not needed for a link to another page of your own, because too many tabs can annoy visitors. Tell the visitor in the link text, for example Visit NASA (opens in a new tab)", parts))
+
+    # 10. An id gives a place a name
+    parts = [text(320, 36, "An id gives a place a name", size=26, bold=True), box(24, 56, 360, 270, WHITE, rx=10)]
+    for k, (head, tag) in enumerate([("My space page", None), ("Fun facts", 'id="facts"'), ("Planets", 'id="planets"')]):
+        y = 96 + k * 88
+        parts += [text(44, y, head, size=24, anchor="start", bold=True), f'<rect x="44" y="{y + 12}" width="260" height="8" rx="4" fill="#cbd5e1"/>', f'<rect x="44" y="{y + 28}" width="200" height="8" rx="4" fill="#cbd5e1"/>']
+        if tag:
+            parts += [arrow(f"M{44 + len(head) * 13 + 20} {y - 8}H402", head=False, color=AMBER[1], width=3), box(402, y - 30, 214, 40, AMBER, rx=8), text(509, y - 2, tag, size=20, bold=True, mono=True, fill=AMBER[1])]
+    parts += [f'<rect x="40" y="346" width="560" height="56" rx="10" fill="{CODE_BG}"/>', mono(76, 382, [("<h2", C_TAG), (" id", Y), ("=", C_TEXT), ('"facts"', S), (">", C_TAG), ("Fun facts", C_TEXT), ("</h2>", C_TAG)], 18),
+              box(24, 412, 592, 62, GREEN, rx=10), text(320, 440, "An id belongs to one place only.", size=21, bold=True), text(320, 463, "No two places can share an id.", size=19)]
+    write("html-id-name.svg", svg("A page with three headings. The heading Fun facts has the id facts and the heading Planets has the id planets, so each place on the page has its own name. The code <h2 id=\"facts\">Fun facts</h2> gives the heading its id. An id belongs to one place only", parts))
+
+    # 11. A link that jumps to an id
+    parts = [text(320, 36, "A link that jumps to an id", size=26, bold=True), box(24, 56, 330, 408, WHITE, rx=10),
+             link_text(44, 100, "Jump to the fun facts", size=21)]
+    for k in range(7):
+        parts += [f'<rect x="44" y="{124 + k * 28}" width="{250 if k % 2 else 280}" height="8" rx="4" fill="#cbd5e1"/>']
+    parts += [text(44, 372, "Fun facts", size=24, anchor="start", bold=True), f'<rect x="44" y="388" width="260" height="8" rx="4" fill="#cbd5e1"/>', f'<rect x="44" y="410" width="200" height="8" rx="4" fill="#cbd5e1"/>',
+              *code_panel(372, 70, 248, 52, [[("href", Y), ("=", C_TEXT), ('"#facts"', S)]], size=22, pad=12),
+              *code_panel(372, 340, 248, 52, [[("id", Y), ("=", C_TEXT), ('"facts"', S)]], size=22, pad=12),
+              arrow("M360 96H372", head=False, color=BLUE[1], width=3), arrow("M360 366H372", head=False, color=GREEN[1], width=3),
+              arrow("M496 128V334", color=PURPLE[1], width=5), text(506, 236, "jump", size=22, anchor="start", bold=True, fill=PURPLE[1]),
+              box(372, 410, 248, 54, BLUE, rx=10), text(496, 434, "# means: look on", size=19), text(496, 456, "this page", size=19)]
+    write("html-jump-link.svg", svg("A link with href=\"#facts\" at the top of a long page jumps down to the heading Fun facts, which has id=\"facts\". The # means look on this page. The name after the # is the id of the place to jump to", parts))
+
+    # 12. The names must match
+    parts = [text(320, 38, "The name after # must match the id", size=24, bold=True), box(30, 56, 580, 70, GREY, rx=10), text(60, 83, "The heading on the page:", size=19, anchor="start", fill=LINE), text(60, 113, '<h2 id="facts">', size=26, anchor="start", mono=True, bold=True)]
+    for k, (src, ok, why) in enumerate([('href="#facts"', True, "Exactly the same"), ('href="#Facts"', False, "Capital F: not the same"), ('href="#fact"', False, "A letter is missing"), ('href="facts"', False, "No #: it looks for a file")]):
+        y = 150 + k * 78
+        colr = GREEN if ok else RED
+        parts += [box(30, y, 580, 64, colr, rx=10), f'<rect x="44" y="{y + 11}" width="250" height="42" rx="8" fill="{CODE_BG}"/>', text(56, y + 41, src, size=21, anchor="start", mono=True, fill=C_TEXT),
+                  text(310, y + 40, ("✓ " if ok else "✗ ") + why, size=20, anchor="start", bold=True, fill=colr[1])]
+    parts += [text(320, 470, "Tip: use small letters and no spaces in ids.", size=20, bold=True, fill=PURPLE[1])]
+    write("html-id-match.svg", svg("The heading is <h2 id=\"facts\">. href=\"#facts\" matches exactly, but href=\"#Facts\" with a capital F, href=\"#fact\" with a letter missing and href=\"facts\" with no hash all fail. Tip: use small letters and no spaces in ids", parts))
+
+    # 13. A picture inside a link
+    parts = [text(320, 36, "A picture inside a link", size=26, bold=True),
+             box(24, 56, 372, 304, BLUE, rx=12), text(210, 92, '<a href="https://www.nasa.gov">', size=17, mono=True, bold=True, fill=BLUE[1]),
+             box(54, 108, 312, 188, GREEN, rx=10), text(210, 138, '<img ...>', size=19, mono=True, bold=True, fill=GREEN[1]), *mini_rocket(180, 156, 1.1),
+             text(210, 342, "</a>", size=17, mono=True, bold=True, fill=BLUE[1]),
+             arrow("M404 208H430", width=5), *win(432, 120, 192, 176, ["NASA"], 0, [f'<circle cx="480" cy="212" r="22" fill="#1e3a8a"/>', text(512, 222, "NASA", size=22, anchor="start", bold=True, fill="#1e3a8a")]),
+             text(528, 112, "click the picture", size=19, bold=True, fill=PURPLE[1]),
+             f'<rect x="40" y="374" width="560" height="96" rx="10" fill="{CODE_BG}"/>',
+             mono(54, 402, [("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"https://www.nasa.gov"', S), (">", C_TAG)], 17),
+             mono(54, 430, [("  <img", C_TAG), (" src", Y), ("=", C_TEXT), ('"rocket.png"', S), (" alt", Y), ("=", C_TEXT), ('"Visit NASA"', S), (">", C_TAG)], 17),
+             mono(54, 458, [("</a>", C_TAG)], 17)]
+    write("html-picture-link.svg", svg("A picture link. The img tag with the rocket picture sits inside an a tag with href=\"https://www.nasa.gov\", between the opening a tag and the closing a tag. When the visitor clicks the picture, the browser goes to the NASA website", parts))
+
+    # 14. Alt text on a picture link
+    parts = [text(320, 36, "Alt text on a picture link", size=26, bold=True)]
+    for y, colr, ok, alt, said, note in [(58, RED, False, "A red rocket", "link, A red rocket", "✗ It describes the picture, not where the link goes"),
+                                         (262, GREEN, True, "Visit the NASA website", "link, Visit the NASA website", "✓ It says where the link goes")]:
+        parts += [box(24, y, 592, 192, colr, rx=12), f'<rect x="40" y="{y + 14}" width="560" height="44" rx="8" fill="{CODE_BG}"/>',
+                  mono(54, y + 43, [("<img", C_TAG), (" src", Y), ("=", C_TEXT), ('"rocket.png"', S), (" alt", Y), ("=", C_TEXT), (f'"{alt}"', S), (">", C_TAG)], 17),
+                  text(54, y + 92, "A screen reader says:", size=19, anchor="start", fill=LINE), f'<rect x="54" y="{y + 102}" width="500" height="40" rx="20" fill="#ffffff" stroke="{colr[1]}" stroke-width="3"/>',
+                  text(304, y + 130, "\u201c" + said + "\u201d", size=22, bold=True, italic=True, fill=colr[1]), text(320, y + 172, note, size=20, bold=True, fill=colr[1])]
+    parts += [text(320, 470, "For a picture link, alt tells the visitor where it goes.", size=19, bold=True, fill=PURPLE[1])]
+    write("html-link-alt.svg", svg("Alt text on a picture link. With alt=\"A red rocket\" a screen reader says link, A red rocket, which describes the picture but not where the link goes. With alt=\"Visit the NASA website\" a screen reader says link, Visit the NASA website, which says where the link goes", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1225,3 +1433,4 @@ if __name__ == "__main__":
     notes_4()
     section_5()
     notes_5()
+    section_6()
