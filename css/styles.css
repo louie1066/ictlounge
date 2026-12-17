@@ -6483,7 +6483,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 .pc-notes-buttons { margin-top: 14px; }
 .pc-notes-toc { margin: 18px 0 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--current-row); }
 .lesson .pc-notes-toc-title { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.1rem; }
-.pc-notes-toc ol { margin: 0; padding-left: 1.4em; }
+.pc-notes-toc ul { margin: 0; padding-left: 1.4em; list-style: disc; }
 .pc-notes-toc li + li { margin-top: 4px; }
 .pc-notes-card { scroll-margin-top: 90px; }
 .pc-notes-card .callout { margin: 14px 0 0; }
