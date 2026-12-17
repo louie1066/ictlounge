@@ -38,6 +38,7 @@
         {"type": "code", "title": "Your turn: a quick chat",
          "html": "<p>Write a program that asks the user <strong>two questions</strong>: their name and their favourite animal.</p><p>Then print <strong>one sentence</strong> that uses both answers and the word <strong>likes</strong>, for example <code>Sam likes cats</code>.</p>",
          "starter": ["name = input(\"What is your name? \")", ""],
+         "solution": ["name = input(\"What is your name? \")", "hobby = input(\"What do you like? \")", "print(name, \"likes\", hobby)"],
          "hint": "Use input() twice and store each answer in its own variable. Then print both variables, with a comma between each item.",
          "inputs": ["Sam", "cats"],
          "checks": [
@@ -107,6 +108,7 @@
         {"type": "code", "title": "Your turn: in five years",
          "html": "<p>Ask the user how old they are. Then print how old they will be in <strong>5 years</strong>.</p>",
          "starter": ["age = input(\"How old are you? \")", ""],
+         "solution": ["age = int(input(\"How old are you? \"))", "print(age + 5)"],
          "hint": "The starter stores a string. Change the first line to age = int(input(\"How old are you? \")), then print age + 5.",
          "inputs": ["12"],
          "checks": [
@@ -162,6 +164,7 @@
         {"type": "code", "title": "Your turn: rectangle calculator",
          "html": "<p>Ask the user for the <strong>length</strong> and the <strong>width</strong> of a rectangle. Print its <strong>area</strong> and its <strong>perimeter</strong>.</p>",
          "starter": ["length = int(input(\"Length: \"))", ""],
+         "solution": ["length = int(input(\"Length: \"))", "width = int(input(\"Width: \"))", "area = length * width", "perimeter = (length + width) * 2", "print(\"Area:\", area)", "print(\"Perimeter:\", perimeter)"],
          "hint": "area = length * width. perimeter = (length + width) * 2. Print each one with a message.",
          "inputs": ["6", "4"],
          "checks": [
@@ -249,6 +252,7 @@
         {"type": "code", "title": "Your turn: minutes into hours",
          "html": "<p>Ask the user for a number of <strong>minutes</strong>. Show it in hours and minutes, like this: <code>2 hours 15 minutes</code>.</p><p>Use <code>//</code> and <code>%</code>.</p>",
          "starter": ["minutes = int(input(\"How many minutes? \"))", ""],
+         "solution": ["minutes = int(input(\"How many minutes? \"))", "hours = minutes // 60", "left = minutes % 60", "print(hours, \"hours\", left, \"minutes\")"],
          "hint": "hours = minutes // 60 and left = minutes % 60. Then print(hours, \"hours\", left, \"minutes\").",
          "inputs": ["135"],
          "checks": [
@@ -288,6 +292,7 @@
         {"type": "code", "title": "Your turn: a triangle you choose",
          "html": "<p>Ask the user for a <strong>side length</strong> and a <strong>colour</strong>. Draw an <strong>equilateral triangle</strong> with that side length, in that colour.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "side = int(input(\"Side length: \"))", "colour = input(\"Colour: \")", "t.color(colour)", "t.forward(side)", "t.left(120)", "t.forward(side)", "t.left(120)", "t.forward(side)", "t.left(120)"],
          "hint": "side = int(input(\"Side length: \")) and colour = input(\"Colour: \"). Use t.color(colour), then t.forward(side) and t.left(120) three times.",
          "inputs": ["120", "blue"],
          "checks": [
@@ -352,6 +357,7 @@
         {"type": "code", "title": "Project: a square calculator", "project": true,
          "html": "<p>Build a program that asks the user for a square's <strong>side length</strong> and a <strong>colour</strong>. Your program must:</p><ul><li>draw the square, <strong>filled</strong> with the user's colour</li><li>print the square's <strong>area</strong> (side &times; side)</li><li>print the square's <strong>perimeter</strong> (side &times; 4)</li></ul><p><strong>Extra challenge:</strong> ask for a tile size too, then use <code>//</code> and <code>%</code> to print how many whole tiles fit along one side, and how many pixels are left over.</p>",
          "starter": ["# Section 3 project: a square calculator", "import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["# Section 3 project: a square calculator", "import turtle", "t = turtle.Turtle()", "side = int(input(\"Side length: \"))", "colour = input(\"Colour: \")", "t.fillcolor(colour)", "t.begin_fill()", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.forward(side)", "t.left(90)", "t.end_fill()", "print(side * side)", "print(side * 4)"],
          "hint": "side = int(input(\"Side length: \")) and colour = input(\"Colour: \"). Set t.fillcolor(colour), call t.begin_fill(), draw the square, then t.end_fill(). Print side * side and side * 4.",
          "inputs": ["90", "orange"],
          "checks": [

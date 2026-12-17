@@ -61,6 +61,7 @@
         {"type": "code", "title": "Your turn: about me",
          "html": "<p>Write a program that prints <strong>three lines</strong>: your first name, your favourite food and your favourite animal.</p><p>Add a comment on the first line that says what the program does.</p>",
          "starter": ["# This program ...", "print(\"My name is ...\")"],
+         "solution": ["# This program tells you about me", "print(\"My name is Sam\")", "print(\"I am 12 years old\")", "print(\"I like drawing\")"],
          "hint": "Use print() three times, one for each line. Every message needs a quote mark at the start and at the end.",
          "checks": [
            {"type": "output_lines", "min": 3, "label": "Prints at least 3 lines", "fail": "Your program should print at least 3 lines. Use one print() for each line."},
@@ -115,6 +116,7 @@
         {"type": "code", "title": "Your turn: a long line",
          "html": "<p>Draw a straight line that is <strong>200 pixels</strong> long.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "t.forward(200)"],
          "hint": "Add one line under the starter code: t.forward( ) with the right number inside the brackets.",
          "checks": [
            {"type": "length", "value": 200, "tol": 2, "label": "Draws 200 pixels of line", "fail": "Your turtle should draw 200 pixels of line. It drew {got}."}
@@ -172,6 +174,7 @@
         {"type": "code", "title": "Your turn: a rectangle",
          "html": "<p>Draw a rectangle that is <strong>200 pixels wide</strong> and <strong>100 pixels tall</strong>.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "t.forward(200)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(200)", "t.left(90)", "t.forward(100)", "t.left(90)"],
          "hint": "Start with the square program. Use 200 for two of the sides and 100 for the other two. Every corner is still a 90 degree turn.",
          "checks": [
            {"type": "shape", "sides": 4, "lengths": [200, 100, 200, 100], "right": true, "label": "Draws a closed rectangle, 200 by 100", "fail": "Draw 4 sides (200, 100, 200, 100) with a 90 degree turn at each corner. The last side must end where the first one started."}
@@ -225,6 +228,7 @@
         {"type": "code", "title": "Your turn: two squares",
          "html": "<p>Draw <strong>two squares</strong> that do not touch. Make each square a <strong>different colour</strong>.</p><p>Use <code>penup()</code> and <code>pendown()</code> to move to the second square without drawing a line between them.</p>",
          "starter": ["import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["import turtle", "t = turtle.Turtle()", "t.color(\"red\")", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.penup()", "t.forward(150)", "t.pendown()", "t.color(\"blue\")", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)"],
          "hint": "Draw the first square. Then lift the pen, move forward 150, put the pen down, change the colour and draw the second square.",
          "checks": [
            {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 2, "label": "Draws 2 squares", "fail": "Draw two squares. Each square needs 4 sides of the same length, with a 90 degree turn at each corner."},
@@ -287,6 +291,7 @@
         {"type": "code", "title": "Project: draw a house", "project": true,
          "html": "<p>Use everything from Section 1 to draw a house. Your house must have:</p><ul><li>a <strong>square</strong> for the walls</li><li>a <strong>triangle</strong> for the roof, on top of the walls</li><li>at least <strong>2 colours</strong></li></ul><p><strong>Extra challenge:</strong> fill the walls and the roof with colour, and add a door or a window.</p>",
          "starter": ["# Section 1 project: a house", "import turtle", "t = turtle.Turtle()", ""],
+         "solution": ["# Section 1 project: a house", "import turtle", "t = turtle.Turtle()", "t.color(\"red\")", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.forward(100)", "t.left(90)", "t.left(90)", "t.forward(100)", "t.right(90)", "t.color(\"blue\")", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)", "t.forward(100)", "t.left(120)"],
          "hint": "Draw the square first. When it is finished, the turtle is back at the start. Turn left 90, move forward to the top-left corner of the square, turn right 90, then draw the triangle with 120 degree turns.",
          "checks": [
            {"type": "shape", "sides": 4, "equal": true, "right": true, "min": 1, "label": "Draws a square for the walls", "fail": "Draw a square: 4 sides of the same length, with a 90 degree turn at each corner."},
