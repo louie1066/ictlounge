@@ -877,6 +877,104 @@ def section_4():
     ]))
 
 
+def notes_4():
+    CR, CG, CB = "#fca5a5", "#86efac", "#93c5fd"   # red, green and blue on the dark code background
+    CW = 0.602
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def swatch(x, y, w, h, fill, rx=8):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="#475569" stroke-width="3"/>'
+
+    # 1. color is the text, background-color is behind the text
+    def row(y, code, bg, fg, label):
+        lines = code.split("|")
+        if len(lines) == 1:
+            code_text = [text(36, y + 40, lines[0], size=21, anchor="start", mono=True, fill=C_TEXT)]
+        else:
+            code_text = [text(36, y + 27, lines[0], size=19, anchor="start", mono=True, fill=C_TEXT), text(36, y + 52, lines[1], size=19, anchor="start", mono=True, fill=C_TEXT)]
+        return [f'<rect x="20" y="{y}" width="330" height="62" rx="8" fill="{CODE_BG}"/>', *code_text,
+                arrow(f"M356 {y + 31}H388"),
+                f'<rect x="394" y="{y}" width="226" height="62" rx="8" fill="{bg}" stroke="#475569" stroke-width="3"/>',
+                text(507, y + 42, "Hello", size=32, bold=True, fill=fg),
+                text(320, y + 90, label, size=20, fill=LINE)]
+    write("html-bg-vs-text.svg", svg("Three code lines and what they show: color red makes red text on white, background-color yellow makes black text on a yellow background, and both together make red text on a yellow background", [
+        text(320, 38, "Text colour or background colour?", size=26, bold=True),
+        *row(64, "color: red", "#ffffff", "#ff0000", "color changes the text"),
+        *row(184, "background-color: yellow", "#ffff00", "#000000", "background-color changes the space behind the text"),
+        *row(304, "color: red;|background-color: yellow", "#ffff00", "#ff0000", "Use both together, with a semicolon between them"),
+        text(320, 450, "Write color and background-color the American way.", size=20, bold=True, fill=PURPLE[1]),
+    ]))
+
+    # 2. How a hex pair becomes a number from 0 to 255
+    def pair(y, a, b, an, bn, total, colr):
+        return [box(24, y, 592, 108, colr, rx=12),
+                text(40, y + 68, a + b, size=54, bold=True, anchor="start", mono=True, fill=colr[1]),
+                text(236, y + 36, f"{a} is {an}, so {an} x 16 = {an * 16}", size=20, anchor="start"),
+                text(236, y + 64, f"{b} is {bn}, so {bn} x 1 = {bn}", size=20, anchor="start"),
+                text(236, y + 94, f"{an * 16} + {bn} = {total}", size=22, anchor="start", bold=True, fill=colr[1])]
+    write("html-hex-pair-maths.svg", svg("How a pair of hex digits becomes a number from 0 to 255: ff is 15 times 16 plus 15, which is 255; a5 is 10 times 16 plus 5, which is 165; 00 is 0", [
+        text(320, 38, "A pair of hex digits is a number", size=26, bold=True),
+        *pair(54, "f", "f", 15, 15, 255, RED), *pair(172, "a", "5", 10, 5, 165, GREEN),
+        box(24, 290, 592, 80, BLUE, rx=12), text(40, 346, "00", size=54, bold=True, anchor="start", mono=True, fill=BLUE[1]),
+        text(236, 340, "0 x 16 + 0 = 0: none at all", size=22, anchor="start", bold=True, fill=BLUE[1]),
+        box(40, 388, 560, 74, GREY, rx=10), text(320, 420, "The first digit counts 16 times.", size=22), text(320, 450, "The second digit counts once.", size=22),
+    ]))
+
+    # 3. Bars for rgb(255, 165, 0)
+    parts = [text(320, 38, "rgb(255, 165, 0) as three bars", size=26, bold=True)]
+    for k, (name, v, colr) in enumerate([("red", 255, "#ff0000"), ("green", 165, "#00a000"), ("blue", 0, "#0000ff")]):
+        y = 76 + k * 92
+        w = round(v / 255 * 400)
+        parts += [text(24, y + 42, name, size=24, anchor="start", bold=True),
+                  f'<rect x="130" y="{y}" width="400" height="56" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>',
+                  f'<rect x="130" y="{y}" width="{max(w, 0)}" height="56" rx="8" fill="{colr}"/>' if v else "",
+                  text(556, y + 40, str(v), size=28, bold=True, mono=True, anchor="start")]
+    parts += [text(130, 362, "0", size=20, anchor="middle"), text(530, 362, "255", size=20, anchor="middle"), text(330, 362, "none  to  the most", size=20, fill=LINE),
+              swatch(30, 388, 90, 64, "rgb(255,165,0)"), text(140, 428, "= orange: full red, some green, no blue", size=22, anchor="start", bold=True)]
+    write("html-rgb-bars.svg", svg("Three bars for rgb(255, 165, 0): the red bar is full at 255, the green bar is about two thirds full at 165 and the blue bar is empty at 0, which together make orange", parts))
+
+    # 4. Darker and lighter
+    parts = [text(320, 36, "Make a colour darker or lighter", size=26, bold=True),
+             text(320, 74, "Darker: lower the high numbers", size=22, bold=True, fill=BLUE[1])]
+    for k, (r, g, b) in enumerate([(0, 128, 255), (0, 85, 170), (0, 43, 85), (0, 0, 0)]):
+        x = 20 + k * 150
+        parts += [swatch(x, 90, 130, 90, f"rgb({r},{g},{b})"), text(x + 65, 208, f"{r},{g},{b}", size=19, mono=True)]
+    parts += [text(320, 272, "Lighter: raise the low numbers", size=22, bold=True, fill=BLUE[1])]
+    for k, (r, g, b) in enumerate([(0, 128, 255), (85, 170, 255), (170, 213, 255), (255, 255, 255)]):
+        x = 20 + k * 150
+        parts += [swatch(x, 288, 130, 90, f"rgb({r},{g},{b})"), text(x + 65, 406, f"{r},{g},{b}", size=19, mono=True)]
+    parts += [box(40, 424, 560, 44, GREY, rx=10), text(320, 453, "All zeros is black. All 255s is white.", size=22)]
+    write("html-darker-lighter.svg", svg("One blue made darker by lowering its numbers until it reaches black, and lighter by raising its low numbers until it reaches white", parts))
+
+    # 5. The contrast scale
+    X = lambda r: round(40 + (r - 1) / 20 * 560)
+
+    def dot(cx, cy, n, colr):
+        return [f'<circle cx="{cx}" cy="{cy}" r="10" fill="{colr}"/>', text(cx, cy + 5, str(n), size=14, bold=True, fill="#ffffff")]
+    items = [(1.1, "Yellow on white", False), (3.9, "Grey on white", False), (4.8, "White on teal", True), (16, "Navy on white", True)]
+    parts = [text(320, 36, "The contrast scale", size=26, bold=True),
+             f'<rect x="40" y="150" width="{X(4.5) - 40}" height="44" fill="#fecaca" stroke="#475569" stroke-width="2"/>',
+             f'<rect x="{X(4.5)}" y="150" width="{600 - X(4.5)}" height="44" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>',
+             text(86, 178, "fail", size=22, bold=True, fill=RED[1]), text(370, 178, "pass", size=22, bold=True, fill=GREEN[1]),
+             f'<path d="M{X(4.5)} 100V204" stroke="#1e293b" stroke-width="4"/>', text(X(4.5) + 10, 86, "4.5 to 1: the pass mark", size=21, bold=True, anchor="start"),
+             text(40, 226, "1", size=20), text(600, 226, "21", size=20)]
+    for n, (r, label, ok) in enumerate(items, 1):
+        colr = GREEN[1] if ok else RED[1]
+        cy = 232 if ok else 130
+        parts += [f'<path d="M{X(r)} {cy + (-10 if ok else 10)}V{194 if ok else 150}" stroke="{colr}" stroke-width="3"/>' if False else "",
+                  f'<path d="M{X(r)} {150 if not ok else 194}V{cy}" stroke="{colr}" stroke-width="3"/>', *dot(X(r), cy, n, colr)]
+    for n, (r, label, ok) in enumerate(items, 1):
+        colr = GREEN[1] if ok else RED[1]
+        y = 286 + (n - 1) * 44
+        parts += [*dot(60, y, n, colr), text(84, y + 7, f"{label}: {r} to 1", size=22, anchor="start", bold=True, fill=colr),
+                  text(430, y + 7, "passes" if ok else "fails", size=22, anchor="start", fill=colr)]
+    parts += [text(320, 472, "The higher the ratio, the easier it is to read.", size=20, fill=LINE)]
+    write("html-contrast-scale.svg", svg("A scale of contrast ratios from 1 to 21 with the 4.5 pass mark: yellow on white at 1.1 and grey on white at 3.9 fail, white on teal at 4.8 and navy on white at 16 pass", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -890,3 +988,4 @@ if __name__ == "__main__":
     section_3()
     notes_3()
     section_4()
+    notes_4()

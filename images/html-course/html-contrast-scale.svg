@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A scale of contrast ratios from 1 to 21 with the 4.5 pass mark: yellow on white at 1.1 and grey on white at 3.9 fail, white on teal at 4.8 and navy on white at 16 pass</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The contrast scale</text>
+  <rect x="40" y="150" width="98" height="44" fill="#fecaca" stroke="#475569" stroke-width="2"/>
+  <rect x="138" y="150" width="462" height="44" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>
+  <text x="86" y="178" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">fail</text>
+  <text x="370" y="178" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">pass</text>
+  <path d="M138 100V204" stroke="#1e293b" stroke-width="4"/>
+  <text x="148" y="86" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">4.5 to 1: the pass mark</text>
+  <text x="40" y="226" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="600" y="226" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">21</text>
+  
+  <path d="M43 150V130" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="43" cy="130" r="10" fill="#b91c1c"/>
+  <text x="43" y="135" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  
+  <path d="M121 150V130" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="121" cy="130" r="10" fill="#b91c1c"/>
+  <text x="121" y="135" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  
+  <path d="M146 194V232" stroke="#15803d" stroke-width="3"/>
+  <circle cx="146" cy="232" r="10" fill="#15803d"/>
+  <text x="146" y="237" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  
+  <path d="M460 194V232" stroke="#15803d" stroke-width="3"/>
+  <circle cx="460" cy="232" r="10" fill="#15803d"/>
+  <text x="460" y="237" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <circle cx="60" cy="286" r="10" fill="#b91c1c"/>
+  <text x="60" y="291" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="84" y="293" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Yellow on white: 1.1 to 1</text>
+  <text x="430" y="293" font-size="22" text-anchor="start" fill="#b91c1c" xml:space="preserve">fails</text>
+  <circle cx="60" cy="330" r="10" fill="#b91c1c"/>
+  <text x="60" y="335" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="84" y="337" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Grey on white: 3.9 to 1</text>
+  <text x="430" y="337" font-size="22" text-anchor="start" fill="#b91c1c" xml:space="preserve">fails</text>
+  <circle cx="60" cy="374" r="10" fill="#15803d"/>
+  <text x="60" y="379" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="84" y="381" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">White on teal: 4.8 to 1</text>
+  <text x="430" y="381" font-size="22" text-anchor="start" fill="#15803d" xml:space="preserve">passes</text>
+  <circle cx="60" cy="418" r="10" fill="#15803d"/>
+  <text x="60" y="423" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="84" y="425" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Navy on white: 16 to 1</text>
+  <text x="430" y="425" font-size="22" text-anchor="start" fill="#15803d" xml:space="preserve">passes</text>
+  <text x="320" y="472" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">The higher the ratio, the easier it is to read.</text>
+</svg>
