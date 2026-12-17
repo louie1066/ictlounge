@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop with two stopping rules. The question is :steps &lt; 200 AND NOT OUTSIDE. The walk goes on while it has taken fewer than 200 steps and is still inside the box. Leaving the box prints Escaped!. Reaching 200 steps prints Tired out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two stopping rules</text>
+  <rect x="40" y="54" width="560" height="100" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="92" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Keep walking while</text>
+  <text x="320" y="128" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:steps &lt; 200 AND NOT OUTSIDE</text>
+  <path d="M180 154V206" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <path d="M460 154V206" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <rect x="30" y="210" width="290" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="330" y="210" width="280" height="130" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="175" y="246" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Rule 1</text>
+  <text x="175" y="280" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the turtle is outside</text>
+  <text x="175" y="318" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Escaped!</text>
+  <text x="470" y="246" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Rule 2</text>
+  <text x="470" y="280" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">200 steps taken</text>
+  <text x="470" y="318" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Tired out</text>
+  <text x="320" y="396" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Either rule ends the loop.</text>
+  <text x="320" y="432" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Rule 2 makes sure the loop always ends.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two flowcharts. A pre-condition loop, like WHILE and Logo's UNTIL, asks its question before the commands, so it can run zero times. A post-condition loop, like pseudocode REPEAT ... UNTIL, runs the commands first and asks at the end, so it always runs at least once</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pre-condition and post-condition loops</text>
+  <rect x="16" y="52" width="296" height="400" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="164" y="84" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Pre-condition</text>
+  <polygon points="164,112.0 264.0,150 164,188.0 64.0,150" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="164" y="157.2" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">question?</text>
+  <path d="M164 188V236" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="74" y="238" width="180" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="270" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">commands</text>
+  <path d="M74 263H44V150H58" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M264 150H288V320" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="164" y="360" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">asks first:</text>
+  <text x="164" y="390" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">can run zero times</text>
+  <rect x="328" y="52" width="296" height="400" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="476" y="84" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Post-condition</text>
+  <rect x="386" y="112" width="180" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="144" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">commands</text>
+  <path d="M476 162V198" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="476,200.0 576.0,238 476,276.0 376.0,238" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="476" y="245.2" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">question?</text>
+  <path d="M376 238H356V137H382" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M476 276V318" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="476" y="360" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">asks at the end:</text>
+  <text x="476" y="390" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">always runs once</text>
+  <text x="164" y="432" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHILE, Logo UNTIL</text>
+  <text x="476" y="432" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REPEAT ... UNTIL</text>
+</svg>
