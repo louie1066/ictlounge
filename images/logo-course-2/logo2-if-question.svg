@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>IF asks a question. If the answer is yes, the list inside the square brackets runs. If the answer is no, Logo skips the list and carries on</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">IF runs a list only when the answer is yes</text>
+  <polygon points="320,73.0 470.0,128 320,183.0 170.0,128" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="135.92" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">:size &gt; 50 ?</text>
+  <path d="M320 183V252" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="336" y="224" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="220" y="254" width="200" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="290" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SETPC red</text>
+  <path d="M320 310V344" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="220" y="346" width="200" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="382" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD :size</text>
+  <path d="M470 128H560V374H426" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="520" y="114" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no: skip it</text>
+  <rect x="90" y="420" width="460" height="48" rx="8" fill="#0b1220"/>
+  <text x="104" y="456.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">:size </tspan><tspan fill="#7dd3fc">&gt; </tspan><tspan fill="#fbbf24">50 </tspan><tspan fill="#7dd3fc">[SETPC </tspan><tspan fill="#7dd3fc">red]</tspan></text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>TYPE stays on the same line, PRINT starts a new line, and SHOW keeps the square brackets of a list</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">TYPE, PRINT and SHOW</text>
+  <rect x="34" y="66" width="300" height="148" rx="8" fill="#0b1220"/>
+  <text x="48" y="101.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TYPE </tspan><tspan fill="#7dd3fc">[Side: </tspan><tspan fill="#7dd3fc">]</tspan></text>
+  <text x="48" y="132.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#fbbf24">40</tspan></text>
+  <text x="48" y="164.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">[red </tspan><tspan fill="#7dd3fc">green]</tspan></text>
+  <text x="48" y="195.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SHOW </tspan><tspan fill="#7dd3fc">[red </tspan><tspan fill="#7dd3fc">green]</tspan></text>
+  <circle cx="18" cy="98.0" r="7" fill="#1d4ed8"/>
+  <circle cx="18" cy="129.5" r="7" fill="#1d4ed8"/>
+  <circle cx="18" cy="161.0" r="7" fill="#15803d"/>
+  <circle cx="18" cy="192.5" r="7" fill="#b45309"/>
+  <path d="M342 140H376" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="382" y="66" width="238" height="148" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="394" y="90" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Output</text>
+  <text x="416" y="123.7" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Side: 40</text>
+  <text x="416" y="153.4" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red green</text>
+  <text x="416" y="183.10000000000002" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[red green]</text>
+  <circle cx="398" cy="120.5" r="7" fill="#1d4ed8"/>
+  <circle cx="398" cy="150.2" r="7" fill="#15803d"/>
+  <circle cx="398" cy="179.9" r="7" fill="#b45309"/>
+  <rect x="20" y="250" width="600" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="288" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">TYPE stays on the line, so PRINT 40 joins it.</text>
+  <rect x="20" y="322" width="600" height="62" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="360" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">PRINT hides the brackets of a list.</text>
+  <rect x="20" y="394" width="600" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="432" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">SHOW keeps the brackets of a list.</text>
+</svg>

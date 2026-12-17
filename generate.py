@@ -708,6 +708,8 @@ def courses_nav_group(root, nav_active):
 PYTHON_CARDS = [
     ("logo-course", "Draw with Logo", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
+    ("logo-course-2", "Logo 2: Think Like a Programmer", "Algorithms, logic, lists and games",
+     "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11"),
     ("html-course", "HTML Course 1", "Build your first web pages",
      "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"),
     ("python-course", "Python Course 1", "Learn Python by drawing with the turtle",
@@ -718,13 +720,14 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "logo-course": LOGOCOURSE}
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "logo-course": LOGOCOURSE,
+             "logo-course-2": LOGOCOURSE2}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
 def python_nav_group(root, nav_active):
     """The Coding Courses entry in the tablet and larger header: a button that opens a panel with a card for each course."""
-    current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "logo-course") else ""
+    current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "logo-course", "logo-course-2") else ""
     cur = lambda key: ' aria-current="page"' if nav_active == key else ""
     panel = "".join(
         f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
@@ -1016,15 +1019,17 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
-    nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
+    nav += [games_nav_group(root, nav_active)] if GAMES else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
-    drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
+    drawer += [games_drawer_group(root, nav_active)] if GAMES else []
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     if share and path is not None:
         # The Share button sits beside the page's first heading (the page title), in the same row.
@@ -1932,6 +1937,7 @@ HOME_ICONS = {
     "python-course-2": "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",
     "html-course": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
     "logo-course": "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5",
+    "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
     "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
@@ -2023,11 +2029,12 @@ def home_content(lessons=(), news=()):
     py2 = sum(len(s.get("lessons", [])) for s in PYCOURSE2.get("sections", []))
     web1 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
+    logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + logo1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(LOGOCOURSE), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2048,7 +2055,9 @@ def home_content(lessons=(), news=()):
                   "For students working towards IGCSE Computer Science. Each program sits next to the Cambridge pseudocode, so you can see how the two match up."),
     ] + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Draw with Logo",
                     "A first coding course for all ages, from young children to adults. Type simple commands, watch the turtle draw, and build up to stars, spirals and patterns.")]
-         if LOGOCOURSE else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Course 1",
+         if LOGOCOURSE else []) + ([home_tile("logo-course-2/index.html", "logo-course-2", plural(logo2, "lesson"), "Logo 2: Think Like a Programmer",
+                    "The next step after Draw with Logo, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
+         if LOGOCOURSE2 else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Course 1",
                     "Build your own web pages from the first tag. You type HTML in the editor and see your page change as you go, with quick quizzes and small tasks in every lesson.")]
          if HTMLCOURSE else []))
     more = "".join([
@@ -2065,7 +2074,9 @@ def home_content(lessons=(), news=()):
                   "A weekly look at new games, consoles and the business behind them, written so anyone can follow it."),
         home_tile("blog/index.html", "blog", plural(len(BLOG["posts"]), "article"), "Blog",
                   "Longer stories about how computers and video games got to where they are, from early machines to modern consoles."),
-    ])
+    ] + ([home_tile(f"{GAME_VAULT_DIR}/index.html", "gaming", plural(len(GAMES), "game"), GAME_VAULT_NAME,
+                    "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.")]
+         if GAMES else []))
 
     audiences = (
         ("student", "For students",
@@ -2140,12 +2151,22 @@ def with_breadcrumbs(title, body):
             f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
+# The Game Vault section (see the Game Vault block further down). The name, address and introduction are set here, so renaming the section means changing this one place.
+GAME_VAULT_NAME = "Game Vault"
+GAME_VAULT_DIR = "games"          # folder of the section on the site: games/index.html, games/<id>.html
+GAME_VAULT_INTRO = ("A home for classic open source games, kept playable in your browser. Each game page explains the story, "
+                    "how to win, who made it and when, and then the game itself runs right underneath.")
+GAMES_DIR = ROOT / "content" / "games"
+GAMES = []   # filled by main() from content/games/games.json: [{"id", "title", "blurb", "summary", "description", "body", ...}]
+
+
 # Links in the "Explore" box beside the footer pages (paths from the site root).
 FOOTER_EXPLORE = [
     ("KS3 ICT", "ks3-ict/index.html"),
     ("IGCSE ICT", "igcse-ict/index.html"),
     ("IGCSE Computer Science", "igcse-cs/index.html"),
     ("Logo Course", "logo-course/index.html"),
+    ("Logo Course 2", "logo-course-2/index.html"),
     ("HTML Course", "html-course/index.html"),
     ("Python Course", "python-course/index.html"),
     ("Python Course 2", "python-course-2/index.html"),
@@ -2153,6 +2174,7 @@ FOOTER_EXPLORE = [
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
     ("Tools", "tools/index.html"),
+    (GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html"),
 ]
 
 
@@ -2235,6 +2257,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     if TOOLS:
         items = "".join(f'<li><a href="tools/{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
         sections.append(f'<li><a href="tools/index.html">Tools</a><ul>{items}</ul></li>')
+    if GAMES:
+        items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
+        sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
     # Same as the About us and licence pages: one white lesson card holding the whole page.
     return with_breadcrumbs("Site map", (
         '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
@@ -2359,7 +2384,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course-2": "Course 2, ", "html-course": "HTML Course, ", "logo-course": "Logo Course, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course-2": "Course 2, ", "html-course": "HTML Course, ", "logo-course": "Logo Course, ", "logo-course-2": "Logo Course 2, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -2375,6 +2400,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
         records.append(record("Tool", "tools", "Tools", "tools/index.html", TOOLS_INTRO))
         for tool in TOOLS:
             records.append(record("Tool", "tools", tool["title"], f"tools/{tool['id']}.html", tool["summary"], body=tool["body"]))
+    # Game Vault: the landing page and each game.
+    if GAMES:
+        records.append(record("Game", GAME_VAULT_DIR, GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html", GAME_VAULT_INTRO))
+        for game in GAMES:
+            records.append(record("Game", GAME_VAULT_DIR, game["title"], f"{GAME_VAULT_DIR}/{game['id']}.html", game["summary"], body=game["body"]))
     for g in guides:
         r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
                    keywords=", ".join(split_list(g["tools"])))
@@ -3096,6 +3126,9 @@ BLOG_ICONS = {
     "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
     "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
+    # The News menu cards: a chip for Tech News, the same game controller as Gaming History for Gaming News.
+    "news": "M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z",
+    "gaming": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
 
@@ -3128,6 +3161,130 @@ def blog_drawer_group(root, nav_active):
     inner += [drawer_link(f"{root}{timeline_url(tl)}", tl["title"], False, " drawer-sub") for tl in live_timelines()]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
+
+
+# One line under each News menu name (the Tech News and Gaming News cards in the header panel).
+NEWS_MENU_BLURBS = {
+    "news": "Weekly technology stories in plain English",
+    "gaming": "Weekly gaming stories in plain English",
+}
+
+
+def news_nav_group(root, nav_active):
+    """The News entry in the tablet and larger header: a button that opens a panel with a card for each news section
+    (Tech News, Gaming News), in the same style as the Blog panel."""
+    current = " is-current" if nav_active in NEWS_SECTIONS else ""
+    panel = [blog_card(f"{root}{key}/index.html", key, NEWS_SECTIONS[key]["label"], NEWS_MENU_BLURBS[key])
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-news"><span>News</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-news">{"".join(panel)}</div></div>')
+
+
+def news_drawer_group(root, nav_active):
+    """The News entry in the phone menu: a closed group with a link for each news section."""
+    inner = [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key, " drawer-sub")
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">News</summary>'
+            f'{"".join(inner)}</details>')
+
+
+# ---------- Game Vault: a section that keeps old open source games playable in the browser ----------
+# The section name, the header label and the address are set here, so renaming the section later means changing this one place.
+
+# Menu icon for each game (a 24 x 24 stroke path, same style as the other menus). "all" is the game controller.
+GAME_ICONS = {
+    "all": BLOG_ICONS["gaming"],
+    "colossal-cave-adventure": "M9 3h6M10 3v2M14 3v2M8 7h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8zM7 10h10M10 13h4M10 16h4",
+    "zork-1": "M4 10a4 4 0 0 1 8 0v5H4zM8 6h9a4 4 0 0 1 4 4v5h-9M12 15v6M15 10V6h3",   # a mailbox with its flag up
+}
+BLOG_ICONS.update(GAME_ICONS)   # blog_card() looks icons up in BLOG_ICONS, so the Game Vault cards can share it
+
+
+def load_games():
+    """Games listed in content/games/games.json, each with its page body from content/games/<id>.html."""
+    listing = GAMES_DIR / "games.json"
+    if not listing.exists():
+        return []
+    games = json.loads(listing.read_text(encoding="utf-8"))
+    for game in games:
+        game["body"] = (GAMES_DIR / f"{game['id']}.html").read_text(encoding="utf-8")
+    return games
+
+
+def games_nav_group(root, nav_active):
+    """The Game Vault entry in the tablet and larger header: a button that opens a panel with a card for each game
+    (same panel style as the Blog and News menus)."""
+    current = " is-current" if nav_active == "games" else ""
+    panel = [blog_card(f"{root}{GAME_VAULT_DIR}/index.html", "all", f"All of the {GAME_VAULT_NAME}", "Every game in the collection")]
+    panel += [blog_card(f"{root}{GAME_VAULT_DIR}/{g['id']}.html", g["id"], g["title"], g["blurb"]) for g in GAMES]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-games"><span>{esc(GAME_VAULT_NAME)}</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-games">{"".join(panel)}</div></div>')
+
+
+def games_drawer_group(root, nav_active):
+    """The Game Vault entry in the phone menu: a closed group with a link to the section and to each game."""
+    inner = [drawer_link(f"{root}{GAME_VAULT_DIR}/index.html", f"All of the {GAME_VAULT_NAME}", False, " drawer-sub")]
+    inner += [drawer_link(f"{root}{GAME_VAULT_DIR}/{g['id']}.html", g["title"], False, " drawer-sub") for g in GAMES]
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">{esc(GAME_VAULT_NAME)}</summary>'
+            f'{"".join(inner)}</details>')
+
+
+def games_index_content():
+    """The Game Vault landing page: one card for the title and introduction, then a card for each game."""
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(GAME_VAULT_NAME)}</span>'
+    cards = "".join(
+        f'<a class="card card-link" href="{g["id"]}.html"><div class="card-head"><div>'
+        f'<p class="card-label">{esc(g["tag"])} &middot; {esc(g["year"])}</p>'
+        f'<h3 class="card-title">{esc(g["title"])}</h3></div></div>'
+        f'<p class="card-text">{esc(g["card_text"])}</p></a>' for g in GAMES)
+    return (
+        '<div class="course-card course-card--split tools-intro">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>{esc(GAME_VAULT_NAME)}</h1><p class="lead">{esc(GAME_VAULT_INTRO)}</p></section></div>'
+        '<div class="course-card course-card--split tools-cat"><h2 class="section-title">Games you can play now</h2>'
+        f'<div class="grid">{cards}</div></div>'
+        '<div class="course-card course-card--split tools-cat"><h2 class="section-title">About the collection</h2>'
+        '<p>The Game Vault is for games that people shared freely and that deserve to stay playable. Every game here is open source, '
+        'which means its authors allow it to be copied and played. Each page gives credit to the people who made the game and shows its licence.</p>'
+        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p></div>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def game_page_content(game):
+    """One game page: a card with the breadcrumb, title and summary, then the information and the game (content/games/<id>.html)."""
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(GAME_VAULT_NAME)}</a> / '
+             f'<span aria-current="page">{esc(game["title"])}</span>')
+    return (
+        '<div class="gv-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head tool-card gv-card">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(game["title"])}</h1>\n'
+        f'<p class="lead no-clamp">{esc(game["summary"])}</p>\n'
+        f'<hr class="tool-divider">\n{game["body"]}\n</section>\n'
+        '</article>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
+
+
+def game_json_ld(game):
+    """schema.org VideoGame markup for a game page."""
+    data = {"@context": "https://schema.org", "@type": "VideoGame", "name": game["title"],
+            "url": f"{SITE_URL}/{GAME_VAULT_DIR}/{game['id']}.html", "description": game["description"],
+            "genre": game["tag"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+            "applicationCategory": "Game", "operatingSystem": "Any (runs in a web browser)",
+            "inLanguage": "en-GB", "datePublished": game["year"],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "publisher": {"@type": "Organization", "name": "Compute Lounge"}}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+def game_scripts(game):
+    """The scripts of a game page, in order (the game engine first, then the page's player)."""
+    return "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in game.get("scripts", []))
+
 
 
 def home_blog():
@@ -3945,7 +4102,10 @@ HTMLCOURSE = {}
 # The Logo Course "Draw with Logo" (/logo-course/) also uses the same lesson player. Its "lang" is "logo": example code and task
 # editors draw with a turtle on a canvas (js/logo-course.js), and its code tasks use the LOGO_CHECK_TYPES below.
 LOGOCOURSE = {}
-PYCOURSES = [LOGOCOURSE, HTMLCOURSE, PYCOURSE, PYCOURSE2]
+# Logo Course 2 "Think Like a Programmer with Logo" (/logo-course-2/): the same editor and checks, plus text output, typed answers,
+# key presses and the Logo Course 2 check types below. Cambridge pseudocode can sit beside the Logo ("pseudo"), as in Python Course 2.
+LOGOCOURSE2 = {}
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, PYCOURSE, PYCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Course", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -3955,6 +4115,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-html-course", "script_course": "html-course", "lang": "html"},
     "logo-course": {"nav": "logo-course", "crumb": "Logo Course", "store": "computelounge-logocourse-v1",
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
+    "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Course 2", "store": "computelounge-logocourse2-v1",
+                      "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
 PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "call", "file_has",
@@ -3967,10 +4129,16 @@ HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid", "style"}
 # "trace", with "move" to allow it anywhere and "extra" to allow more lines), ends_at (x, y, heading), closed (back at the start
 # of the first line), colours (min different pen colours, or one "colour"), pen_size (min), fills (min, and "inside" [x1 y1 x2 y2]: where the fill must start), label (text), bg,
 # proc (name, inputs, used), code_has / code_lacks and valid (runs with no mistake).
+# Logo Course 2 adds: output (the printed text: "lines" in order, or "has" / "lacks"; capitals, spaces and most punctuation do not
+# matter), reports (procedure "name" gives back the right answer for each of "cases": [[inputs], answer]), uses_loop (a WHILE,
+# UNTIL, FOR, FOREACH or FOREVER loop ran; "kind" picks one or a list), list_used (the program works with a list) and with_input
+# (runs the code again typing "inputs" and pressing "keys", then needs every check in "checks" to pass on that run).
 LOGO_CHECK_TYPES = {"code_has", "code_lacks", "valid", "lines", "shape", "ends_at", "closed", "colours", "pen_size", "fills",
-                    "label", "bg", "proc"}
+                    "label", "bg", "proc", "output", "reports", "uses_loop", "list_used", "with_input"}
+LOGO_LOOPS = {"WHILE", "UNTIL", "FOR", "FOREACH", "FOREVER"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES}
-PC_TASK_NOUN = {"html": "page", "logo": "drawing"}   # "Submit checks that your page / drawing / program:"
+PC_TASK_NOUN = {"html": "page", "logo": "drawing"}
+PC_LANG_LABEL = {"html": "HTML", "logo": "Logo"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -4006,6 +4174,18 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
                     if course["lang"] in ("html", "logo") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
+                    if check["type"] == "output" and sum(k in check for k in ("lines", "has", "lacks")) > 1:
+                        sys.exit(f"{where}: an \"output\" check takes one of lines, has or lacks")
+                    if check["type"] == "reports" and not (check.get("name") and check.get("cases") and
+                                                           all(isinstance(c, list) and len(c) == 2 and isinstance(c[0], list) for c in check["cases"])):
+                        sys.exit(f"{where}: a \"reports\" check needs a name and cases like [[[5], 10], [[0], 0]]")
+                    if check["type"] == "uses_loop" and any(str(k).upper() not in LOGO_LOOPS for k in ([check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", []))):
+                        sys.exit(f"{where}: uses_loop \"kind\" must be one or more of {', '.join(sorted(LOGO_LOOPS))}")
+                    if check["type"] == "with_input":
+                        if not check.get("checks") or not (check.get("inputs") or check.get("keys")):
+                            sys.exit(f"{where}: a with_input check needs inputs or keys, and checks to run")
+                        if any(c.get("type") not in LOGO_CHECK_TYPES - {"with_input"} for c in check["checks"]):
+                            sys.exit(f"{where}: a with_input check holds checks of the usual types (not another with_input)")
                     if check["type"] == "has" and not check.get("selector"):
                         sys.exit(f"{where}: a \"has\" check needs a CSS selector")
                     if check["type"] == "style":   # one test only: is, changed, contains, or min/max (numbers in px)
@@ -4118,11 +4298,11 @@ def pc_pseudo(lines, label="Cambridge pseudocode"):
             f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
 
 
-def pc_pair(code_lines, pseudo_lines, tryit=False, later=False):
-    """Python and its pseudocode side by side (stacked on narrow screens). With only one of the two, that one is shown alone.
-    Try it opens the editor across the full width (the pair gets .has-editor)."""
+def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python"):
+    """The code (Python, or Logo in Logo Course 2) and its pseudocode side by side (stacked on narrow screens). With only one of the
+    two, that one is shown alone. Try it opens the editor across the full width (the pair gets .has-editor)."""
     if code_lines and pseudo_lines:
-        return ('<div class="pc-pair"><div class="pc-pair-col"><p class="pc-pair-label">Python</p>'
+        return (f'<div class="pc-pair"><div class="pc-pair-col"><p class="pc-pair-label">{esc(lang)}</p>'
                 + pc_code(code_lines, tryit=tryit, later=later) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
     if pseudo_lines:
         return pc_pseudo(pseudo_lines)
@@ -4249,13 +4429,13 @@ def pc_step_html(lesson, number, step):
         in_after = "<!--term-->" in step.get("after", "") and "<!--term-->" not in step.get("html", "")
         body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
-        body += pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")))
+        body += pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
-        body += pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")))
+        body += pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"))
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
@@ -4294,14 +4474,20 @@ def pc_step_html(lesson, number, step):
             typed = "It types " + ", then ".join(f'<code>{esc(a)}</code>' for a in given) + ", answering your program's questions in order."
         else:
             typed = ""
+        if step.get("keys"):   # Logo Course 2 games: the key presses Submit makes, in order
+            typed += (" " if typed else "") + "It presses " + ", then ".join(f'<code>{esc(str(k))}</code>' for k in step["keys"]) + "."
         test_box = (f'<p class="pc-test"><strong>Submit tests your program for you.</strong> {typed} '
                     'You do not type these yourself. Use Run to try your own answers.</p>') if typed else ""
         if tests:
             test_box = ('<p class="pc-test"><strong>Submit tests your program for you.</strong> It runs your program once for each test in the table '
                         'and types the test data itself. You do not type these yourself. Use Run to try your own answers.</p>')
         loose = ('<p class="pc-loose">Capital letters, commas and extra spaces do not matter.</p>'
-                 if any(c["type"] == "output_has" for c in step_checks + [c for t in (tests or []) for c in t["checks"]]) else "")
+                 if any(c["type"] in ("output_has", "output") for c in step_checks + [c for t in (tests or []) for c in t["checks"]]) else "")
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
+        if step.get("keys"):
+            task["keys"] = step["keys"]
+        if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
+            task["showOutput"] = True   # Logo Course 2: the Output panel shows from the start, as the task is about printed text
         if step.get("trace"):   # Logo: the dotted target drawing, shown unless "outline" is "off"
             task["trace"] = "\n".join(step["trace"])
             task["outline"] = step.get("outline", "on")
@@ -4412,7 +4598,7 @@ def pc_certificate(section, lesson):
         f'<div class="lc-cert-box" data-lc-cert-box>\n'
         f'<div class="lc-cert" data-lc-cert>\n<p class="lc-cert-top">Certificate of achievement</p>\n'
         f'<p class="lc-cert-name" data-lc-cert-name>Your name</p>\n'
-        f'<p>finished <strong>Section {section["number"]}: {esc(section["title"])}</strong> of <strong>Draw with Logo</strong> '
+        f'<p>finished <strong>Section {section["number"]}: {esc(section["title"])}</strong> of <strong>{esc(section["course"]["title"])}</strong> '
         f'and made a picture for the Art Gallery.</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n</div>\n'
         '<p class="lc-cert-form"><label for="lc-cert-input">Type your name for the certificate:</label> '
         '<input type="text" id="lc-cert-input" maxlength="40" autocomplete="off" data-lc-cert-input> '
@@ -4429,7 +4615,10 @@ def pycourse_lesson_content(section, lesson):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course["crumb"])}</a> / '
              f'<span aria-current="page">{esc(lesson["title"])}</span>')
     steps = "".join(pc_step_html(lesson, n, step) for n, step in enumerate(lesson["steps"], 1))
+    after = course.get("next_course")   # the last lesson of a course can point to the next course ({"href", "label"})
     next_link = (f'<a class="quiz-button pc-next pc-gold" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
+                 else f'<a class="quiz-button pc-next pc-gold" href="{esc(after["href"])}">{esc(after["label"])}</a>'
+                      '<a class="quiz-button pdf-secondary" href="index.html">Back to all sections</a>' if after and (ROOT / "content" / after["href"].split("/")[1]).exists()
                  else '<a class="quiz-button pc-next pc-gold" href="index.html">Back to all sections</a>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
@@ -4501,6 +4690,7 @@ def pycourse_index_content(course):
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
+        + (f'<p class="pc-before">{course["before"]}</p>' if course.get("before") else "") +   # what to know first (Logo Course 2)
         f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         '<h2 class="section-title">How the course works</h2>'
         '<ul class="pc-how">'
@@ -4715,7 +4905,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('logo-course', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -4759,10 +4949,12 @@ def main():
     for tl in TIMELINES:
         tl.update(load_timeline(tl))
     TOOLS[:] = load_tools()
+    GAMES[:] = load_games()
     PYCOURSE.update(load_pycourse("python-course"))
     PYCOURSE2.update(load_pycourse("python-course-2"))
     HTMLCOURSE.update(load_pycourse("html-course"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
+    LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
     UNIT_LESSON_COUNT.clear()
@@ -4933,6 +5125,21 @@ def main():
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
                 share=not tool.get("share"),   # tools with their own Share button (colour converter) keep it
                 extra_head=tool_json_ld(tool) + tool_scripts(tool)))
+            paths.append(page)
+            page_count += 1
+
+    # Game Vault: the landing page and one page per game (content/games).
+    if GAMES:
+        write(OUT_DIR / GAME_VAULT_DIR / "index.html", render_page(
+            template, root="../", title=f"{GAME_VAULT_NAME}: Classic Open Source Games You Can Play Online | Compute Lounge",
+            description=GAME_VAULT_INTRO, nav_active="games", content=games_index_content(), path=f"{GAME_VAULT_DIR}/"))
+        paths.append(f"{GAME_VAULT_DIR}/")
+        page_count += 1
+        for game in GAMES:
+            page = f"{GAME_VAULT_DIR}/{game['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=game["page_title"], description=game["description"], nav_active="games",
+                content=game_page_content(game), path=page, share=True, extra_head=game_json_ld(game) + game_scripts(game)))
             paths.append(page)
             page_count += 1
 

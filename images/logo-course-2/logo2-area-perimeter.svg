@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A rectangle 80 wide and 50 tall. The perimeter is the distance round the outside, 2 times 80 plus 50, which is 260. The area is the space inside, 80 times 50, which is 4000</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="180" y="56" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Perimeter</text>
+  <text x="500" y="56" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Area</text>
+  <text x="180" y="86" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">the way round</text>
+  <text x="500" y="86" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">the space inside</text>
+  <text x="180" y="116" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">80</text>
+  <text x="48" y="213" font-size="24" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">50</text>
+  <text x="500" y="116" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">80</text>
+  <text x="368" y="213" font-size="24" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">50</text>
+  <rect x="60" y="130" width="240" height="150" fill="#ffffff" stroke="#b91c1c" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="380" y="130" width="240" height="150" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+  <path d="M410 130V280" stroke="#86efac" stroke-width="2"/><path d="M440 130V280" stroke="#86efac" stroke-width="2"/><path d="M470 130V280" stroke="#86efac" stroke-width="2"/><path d="M500 130V280" stroke="#86efac" stroke-width="2"/><path d="M530 130V280" stroke="#86efac" stroke-width="2"/><path d="M560 130V280" stroke="#86efac" stroke-width="2"/><path d="M590 130V280" stroke="#86efac" stroke-width="2"/><path d="M380 160H620" stroke="#86efac" stroke-width="2"/><path d="M380 190H620" stroke="#86efac" stroke-width="2"/><path d="M380 220H620" stroke="#86efac" stroke-width="2"/><path d="M380 250H620" stroke="#86efac" stroke-width="2"/>
+  <text x="180" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2 * (80 + 50)</text>
+  <text x="180" y="380" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">= 260</text>
+  <text x="500" y="340" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80 * 50</text>
+  <text x="500" y="380" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">= 4000</text>
+  <rect x="80" y="410" width="480" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="445" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Triangle area: base * height / 2</text>
+</svg>

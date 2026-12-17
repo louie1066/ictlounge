@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart for WHILE [YCOR &lt; 100] [FD 30]. The question asks if YCOR is less than 100. If yes, FD 30 runs and the arrow goes back to the question. If no, the loop ends and PRINT YCOR runs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="30" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How WHILE works</text>
+  <polygon points="290,50.0 425.0,105 290,160.0 155.0,105" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="290" y="112.56" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">YCOR &lt; 100 ?</text>
+  <path d="M290 160V210" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="304" y="194" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="160" y="212" width="260" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="290" y="249" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 30</text>
+  <path d="M160 241H115.0V105H149.0" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M425.0 105H475.0V312" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="483.0" y="94" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="355.0" y="314" width="240" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475.0" y="349" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PRINT YCOR</text>
+  <rect x="30" y="384" width="330" height="50" rx="8" fill="#0b1220"/>
+  <text x="42" y="415.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">WHILE </tspan><tspan fill="#7dd3fc">[YCOR </tspan><tspan fill="#7dd3fc">&lt; </tspan><tspan fill="#7dd3fc">100] </tspan><tspan fill="#7dd3fc">[FD </tspan><tspan fill="#7dd3fc">30]</tspan></text>
+</svg>

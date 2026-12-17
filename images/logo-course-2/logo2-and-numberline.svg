@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>AND needs both conditions true. For :h &gt; 100 AND :h &lt; 150, only the middle part of the number line, from 100 to 150, is true for both. :h = 120 gives true and :h = 170 gives false</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND: both must be true</text>
+  <line x1="164.0" y1="56" x2="164.0" y2="262" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <line x1="424.0" y1="56" x2="424.0" y2="262" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <rect x="164.0" y="56" width="416.0" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="372.0" y="88" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:h &gt; 100</text>
+  <rect x="60" y="114" width="364.0" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="242.0" y="146" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:h &lt; 150</text>
+  <rect x="164.0" y="172" width="260.0" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="294.0" y="207" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">both</text>
+  <line x1="40" y1="270" x2="600" y2="270" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <line x1="60.0" y1="262" x2="60.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="60.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80</text>
+  <line x1="164.0" y1="262" x2="164.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="164.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100</text>
+  <line x1="424.0" y1="262" x2="424.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="424.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">150</text>
+  <line x1="580.0" y1="262" x2="580.0" y2="278" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="580.0" y="302" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">180</text>
+  <circle cx="268.0" cy="350" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M260.0 350 L266.0 357 L277.0 342" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="268.0" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:h = 120</text>
+  <text x="268.0" y="420" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">true</text>
+  <circle cx="528.0" cy="350" r="17" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><path d="M521.0 343 L535.0 357 M535.0 343 L521.0 357" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <text x="528.0" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:h = 170</text>
+  <text x="528.0" y="420" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">false</text>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:h &gt; 100 AND :h &lt; 150</text>
+</svg>

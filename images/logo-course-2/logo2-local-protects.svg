@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without LOCAL the procedure TEST changes the global :x from 5 to 9. With LOCAL the global :x stays 5, because MAKE changes only a new local :x</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="12" y="56" width="300" height="410" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="162" y="92" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Without LOCAL</text>
+  <rect x="32" y="112" width="260" height="70" rx="8" fill="#0b1220"/>
+  <text x="44" y="145.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"x </tspan><tspan fill="#fbbf24">9</tspan></text>
+  <text x="162" y="290" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">global :x before</text>
+  <rect x="72" y="300" width="180" height="50" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  <text x="162" y="335" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">5</text>
+  <path d="M162 354V378" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="162" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">global :x after</text>
+  <rect x="72" y="414" width="180" height="44" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="162" y="446" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">9</text>
+  <rect x="328" y="56" width="300" height="410" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="478" y="92" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With LOCAL</text>
+  <rect x="348" y="112" width="260" height="102" rx="8" fill="#0b1220"/>
+  <text x="360" y="145.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">LOCAL </tspan><tspan fill="#7dd3fc">"x</tspan></text>
+  <text x="360" y="176.5" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"x </tspan><tspan fill="#fbbf24">9</tspan></text>
+  <text x="478" y="290" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">global :x before</text>
+  <rect x="388" y="300" width="180" height="50" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  <text x="478" y="335" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">5</text>
+  <path d="M478 354V378" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="478" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">global :x after</text>
+  <rect x="388" y="414" width="180" height="44" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="478" y="446" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">5</text>
+</svg>

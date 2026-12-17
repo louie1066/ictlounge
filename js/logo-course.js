@@ -17,7 +17,9 @@
 
   /* ---------- 1. Words ---------- */
 
-  // kinds of input: n = a number, c = a colour, a = anything (a number, a word or a list), b = commands in [ ]
+  // kinds of input: n = a number, c = a colour, a = anything (a number, a word or a list), b = commands in [ ],
+  // w = a question in [ ] (WHILE, UNTIL), f = a FOR counter list [i 1 10 1], l = a name or a list of names (LOCAL)
+  // The 4th item (optional) says what the command needs, for the "needs ... after it" help.
   var SPECS = [
     [["FORWARD", "FD"], "n", "FD 50"],
     [["BACK", "BK"], "n", "BK 50"],
@@ -37,6 +39,7 @@
     [["SETXY"], "nn", "SETXY 50 100"],
     [["SETX"], "n", "SETX 50"],
     [["SETY"], "n", "SETY 50"],
+    [["SETPOS"], "a", "SETPOS [50 100]", "a list of two numbers"],
     [["SETHEADING", "SETH"], "n", "SETH 90"],
     [["SETBACKGROUND", "SETBG", "SETSCREENCOLOR", "SETSC"], "c", "SETBG black"],
     [["LABEL"], "a", "LABEL [Hello]"],
@@ -46,20 +49,55 @@
     [["IF"], "nb", "IF :size > 5 [FD :size]"],
     [["IFELSE"], "nbb", "IFELSE :n > 5 [FD 50] [BK 50]"],
     [["MAKE"], "qa", "MAKE \"size 50"],
-    [["STOP"], "", ""]
+    [["STOP"], "", ""],
+    // Logo Course 2: text output, functions, loops that stop when you say, lists, input and games
+    [["PRINT", "PR"], "a", "PRINT [Hello]", "something to print"],
+    [["SHOW"], "a", "SHOW [1 2 3]", "something to show"],
+    [["TYPE"], "a", "TYPE [Score: ]", "something to type"],
+    [["CLEARTEXT", "CT"], "", ""],
+    [["OUTPUT", "OP"], "a", "OUTPUT :n * 2", "the value to give back"],
+    [["LOCAL"], "l", "LOCAL \"total", "a name with a quote mark"],
+    [["WHILE"], "wb", "WHILE [:size < 100] [FD :size MAKE \"size :size + 10]"],
+    [["UNTIL"], "wb", "UNTIL [XCOR > 150] [FD 10]"],
+    [["FOR"], "fb", "FOR [i 1 10 1] [FD :i * 5 RT 90]"],
+    [["FOREACH"], "ab", "FOREACH [red green blue] [SETPC ? FD 50 RT 120]", "a list"],
+    [["FOREVER"], "b", "FOREVER [FD 2 RT 2 WAIT 1]"],
+    [["SETITEM"], "naa", "SETITEM 2 :scores 50", "a number, a list and a value"]
   ];
-  // Reporters give a number back, so they go where a number goes: FD RANDOM 100
-  var REPORTERS = {
-    RANDOM: { args: 1, eg: "FD RANDOM 100" }, REPCOUNT: { args: 0, eg: "FD REPCOUNT * 10" }, SQRT: { args: 1, eg: "FD SQRT 100" },
-    XCOR: { args: 0, eg: "LABEL XCOR" }, YCOR: { args: 0, eg: "LABEL YCOR" }, HEADING: { args: 0, eg: "LABEL HEADING" },
-    SIN: { args: 1, eg: "FD 100 * SIN 30" }, COS: { args: 1, eg: "FD 100 * COS 60" }, ROUND: { args: 1, eg: "FD ROUND 12.6" },
-    INT: { args: 1, eg: "FD INT 12.6" }
-  };
+  // Reporters give an answer back, so they go where a value goes: FD RANDOM 100, PRINT FIRST :list.
+  // Kinds of input as above, plus q = a question (AND, OR, NOT read a whole comparison, like :x > 5).
+  var REPORTER_SPECS = [
+    [["RANDOM"], "n", "FD RANDOM 100"], [["REPCOUNT"], "", "FD REPCOUNT * 10"], [["SQRT"], "n", "FD SQRT 100"],
+    [["XCOR"], "", "PRINT XCOR"], [["YCOR"], "", "PRINT YCOR"], [["HEADING"], "", "PRINT HEADING"],
+    [["SIN"], "n", "FD 100 * SIN 30"], [["COS"], "n", "FD 100 * COS 60"], [["ROUND"], "n", "FD ROUND 12.6"], [["INT"], "n", "FD INT 12.6"],
+    [["ABS"], "n", "FD ABS -50"], [["ARCTAN"], "n", "PRINT ARCTAN 1"], [["POWER"], "nn", "PRINT POWER 2 3"],
+    [["REMAINDER"], "nn", "PRINT REMAINDER 17 5"], [["MOD"], "nn", "PRINT MOD 17 5"],
+    [["POS"], "", "SHOW POS"], [["TOWARDS"], "a", "SETH TOWARDS [100 100]"], [["DISTANCE"], "a", "PRINT DISTANCE [100 100]"],
+    [["FIRST"], "a", "PRINT FIRST [red green blue]"], [["LAST"], "a", "PRINT LAST [red green blue]"],
+    [["BUTFIRST", "BF"], "a", "SHOW BUTFIRST [red green blue]"], [["BUTLAST", "BL"], "a", "SHOW BUTLAST [red green blue]"],
+    [["ITEM"], "na", "PRINT ITEM 2 [red green blue]"], [["COUNT"], "a", "PRINT COUNT [red green blue]"],
+    [["FPUT"], "aa", "SHOW FPUT \"red [green blue]"], [["LPUT"], "aa", "SHOW LPUT \"blue [red green]"],
+    [["LIST"], "aa", "SHOW LIST 10 20"], [["EMPTYP", "EMPTY?"], "a", "PRINT EMPTYP []"],
+    [["MEMBERP", "MEMBER?"], "aa", "PRINT MEMBERP \"red [red green]"],
+    [["WORD"], "aa", "PRINT WORD \"turtle \"s"], [["SENTENCE", "SE"], "aa", "PRINT SE [The answer is] 42"],
+    [["AND"], "qq", "IF AND :x > 0 :x < 100 [FD 50]"], [["OR"], "qq", "IF OR :x < 0 :x > 100 [RT 180]"], [["NOT"], "q", "IF NOT :x = 0 [FD 50]"],
+    [["TRUE"], "", "MAKE \"found TRUE"], [["FALSE"], "", "MAKE \"found FALSE"],
+    [["READWORD", "RW"], "", "MAKE \"guess READWORD"], [["READLIST", "RL"], "", "MAKE \"answer READLIST"],
+    [["KEYP", "KEY?"], "", "IF KEYP [MAKE \"key READCHAR]"], [["READCHAR", "RC"], "", "MAKE \"key READCHAR"]
+  ];
   var CMD = {};   // any name (long or short) -> { name: the long name, args, eg }
   SPECS.forEach(function (s) {
-    s[0].forEach(function (n) { CMD[n] = { name: s[0][0], short: s[0][1] || "", args: s[1], eg: s[2] }; });
+    s[0].forEach(function (n) { CMD[n] = { name: s[0][0], short: s[0][1] || "", args: s[1], eg: s[2], what: s[3] || "" }; });
+  });
+  var REPORTERS = {};   // any name -> { name: the long name, args: how many, kinds, eg }
+  REPORTER_SPECS.forEach(function (s) {
+    s[0].forEach(function (n) { REPORTERS[n] = { name: s[0][0], args: s[1].length, kinds: s[1], eg: s[2] }; });
   });
   var ALL_NAMES = Object.keys(CMD).concat(Object.keys(REPORTERS), ["TO", "END"]);
+  // Words that make a program wait for the person using it (typed answers, key presses) or run as a game loop.
+  // A program that uses them runs "live" in the editor, a little at a time, instead of all at once.
+  var LIVE_RE = /(^|[^A-Za-z0-9_.?:"])(READWORD|RW|READLIST|RL|READCHAR|RC|KEYP|KEY\?|FOREVER)(?![A-Za-z0-9_.?])/i;
+  var FRAME_RE = /(^|[^A-Za-z0-9_.?:"])(WAIT|READCHAR|RC|KEYP|KEY\?|FOREVER)(?![A-Za-z0-9_.?])/i;
 
   // The 16 standard Logo colour numbers (as in UCBLogo), then colour names
   var PALETTE = ["#000000", "#0000ff", "#00ff00", "#00ffff", "#ff0000", "#ff00ff", "#ffff00", "#ffffff",
@@ -111,36 +149,51 @@
 
   function sticky(re, text, i) { re.lastIndex = i; return re.exec(text); }
 
+  // The message for a sign Logo does not use. Inside [ ] these signs are allowed, because a list can hold any text
+  // (PRINT [Too high!]), so there they become "sym" tokens and only cause this message if they are run as code.
+  function symMessage(c) {
+    if (c === ",") { return "Logo does not use commas. Put a space between the numbers instead, like " + code("SETXY 50 100") + "."; }
+    if (c === "{" || c === "}") { return "Logo uses square brackets " + code("[ ]") + ", not curly ones " + code(c) + "."; }
+    if (c === ":") { return "Put the name of the variable straight after the colon, with no space, like " + code(":size") + "."; }
+    return "Logo does not know the " + code(c) + " sign. Take it out, or check what you meant to type.";
+  }
+
   function tokenize(text) {
-    var toks = [], i = 0, line = 1, n = text.length, m;
+    var toks = [], i = 0, line = 1, n = text.length, m, depth = 0, gap = true;
+    function add(tok, len) { tok.line = line; tok.glued = !gap; toks.push(tok); i += len; gap = false; }
     while (i < n) {
       var c = text[i];
-      if (c === "\n") { line++; i++; continue; }
-      if (/\s/.test(c)) { i++; continue; }
-      if (c === ";") { while (i < n && text[i] !== "\n") { i++; } continue; }
-      if (c === "[" || c === "]" || c === "(" || c === ")") { toks.push({ t: c, v: c, line: line }); i++; continue; }
-      if ((m = sticky(RE_NUM, text, i))) { toks.push({ t: "num", v: parseFloat(m[0]), raw: m[0], line: line }); i += m[0].length; continue; }
-      if ((m = sticky(RE_WORD, text, i))) { toks.push({ t: "word", v: m[0], u: m[0].toUpperCase(), line: line }); i += m[0].length; continue; }
-      if ((m = sticky(RE_QUOTE, text, i))) { toks.push({ t: "quote", v: m[0].slice(1).replace(/[“”"]+$/, ""), line: line }); i += m[0].length; continue; }
-      if ((m = sticky(RE_VAR, text, i))) { toks.push({ t: "var", v: m[1], line: line }); i += m[0].length; continue; }
-      if (c === ":") { throw new LogoError("Put the name of the variable straight after the colon, with no space, like " + code(":size") + ".", line); }
+      if (c === "\n") { line++; i++; gap = true; continue; }
+      if (/\s/.test(c)) { i++; gap = true; continue; }
+      if (c === ";") { while (i < n && text[i] !== "\n") { i++; } gap = true; continue; }
+      if (c === "[") { depth++; }
+      if (c === "]") { depth = Math.max(0, depth - 1); }
+      if (c === "[" || c === "]" || c === "(" || c === ")") { add({ t: c, v: c }, 1); continue; }
+      if ((m = sticky(RE_NUM, text, i))) { add({ t: "num", v: parseFloat(m[0]), raw: m[0] }, m[0].length); continue; }
+      if ((m = sticky(RE_WORD, text, i))) { add({ t: "word", v: m[0], u: m[0].toUpperCase() }, m[0].length); continue; }
+      if ((m = sticky(RE_QUOTE, text, i))) { add({ t: "quote", v: m[0].slice(1).replace(/[“”"]+$/, "") }, m[0].length); continue; }
+      if ((m = sticky(RE_VAR, text, i))) { add({ t: "var", v: m[1] }, m[0].length); continue; }
+      if (c === "?" || c === "#") { add({ t: "var", v: c }, 1); continue; }   // FOREACH: ? is the item, # is its number
       if ((m = sticky(RE_OP, text, i))) {
         // A minus with a space before it and none after it is a negative number (SETXY 60 -60), not a take-away sum (60 - 60 or 60-60)
         var neg = m[0] === "-" && (i === 0 || /[\s\[(]/.test(text[i - 1])) && i + 1 < n && !/\s/.test(text[i + 1]);
-        toks.push({ t: "op", v: m[0], line: line, neg: neg }); i += m[0].length; continue;
+        add({ t: "op", v: m[0], neg: neg }, m[0].length); continue;
       }
-      if (c === ",") { throw new LogoError("Logo does not use commas. Put a space between the numbers instead, like " + code("SETXY 50 100") + ".", line); }
-      if (c === "{" || c === "}") { throw new LogoError("Logo uses square brackets " + code("[ ]") + ", not curly ones " + code(c) + ".", line); }
-      throw new LogoError("Logo does not know the " + code(c) + " sign. Take it out, or check what you meant to type.", line);
+      if (depth > 0) { add({ t: "sym", v: c }, 1); continue; }
+      throw new LogoError(symMessage(c), line);
     }
     return toks;
   }
 
   // Finds every TO ... END first, so a procedure can be used above the place where it is written.
+  // TO and END only count outside [ ], so PRINT [The end] is just text.
   function splitProcedures(toks) {
-    var main = [], procs = {}, i = 0;
+    var main = [], procs = {}, i = 0, depth = 0;
     while (i < toks.length) {
       var t = toks[i];
+      if (t.t === "[") { depth++; }
+      if (t.t === "]") { depth = Math.max(0, depth - 1); }
+      if (depth > 0) { main.push(t); i++; continue; }
       if (t.t === "word" && t.u === "END") { throw new LogoError("This " + code("END") + " has no " + code("TO") + " before it. Each procedure starts with TO and finishes with END.", t.line); }
       if (!(t.t === "word" && t.u === "TO")) { main.push(t); i++; continue; }
       var nameTok = toks[i + 1];
@@ -157,16 +210,21 @@
       if (j < toks.length && toks[j].line === t.line) {
         throw new LogoError("On the TO line, only the name and inputs go after " + code("TO") + ", like " + code("TO SQUARE :size") + ". Put the commands on the next lines.", t.line);
       }
-      var body = [];
-      while (j < toks.length && !(toks[j].t === "word" && toks[j].u === "END")) {
-        if (toks[j].t === "word" && toks[j].u === "TO") {
+      var body = [], reports = false, d = 0, opens = [];
+      while (j < toks.length && !(d === 0 && toks[j].t === "word" && toks[j].u === "END")) {
+        if (toks[j].t === "[") { d++; opens.push(toks[j].line); }
+        if (toks[j].t === "]") { d = Math.max(0, d - 1); opens.pop(); }
+        if (d === 0 && toks[j].t === "word" && toks[j].u === "TO") {
           throw new LogoError("The procedure " + code(name) + " has no " + code("END") + ". Put END on its own line before the next TO.", t.line);
         }
+        if (toks[j].t === "word" && (toks[j].u === "OUTPUT" || toks[j].u === "OP")) { reports = true; }
         body.push(toks[j]);
         j++;
       }
+      if (j >= toks.length && opens.length) { throw new LogoError("This " + code("[") + " has no " + code("]") + " to close it. Add ] at the end of the commands.", opens[opens.length - 1]); }
       if (j >= toks.length) { throw new LogoError("The procedure " + code(name) + " has no " + code("END") + ". Put END on its own line at the end of it.", t.line); }
-      procs[name] = { name: name, params: params, tokens: body, line: t.line };
+      // reports: the procedure gives back a value with OUTPUT, so it can go where a value goes (FD DOUBLE 40)
+      procs[name] = { name: name, params: params, tokens: body, line: t.line, reports: reports };
       i = j + 1;
     }
     return { main: main, procs: procs };
@@ -180,8 +238,9 @@
   Parser.prototype.peek = function () { return this.toks[this.p]; };
   Parser.prototype.next = function () { return this.toks[this.p++]; };
   Parser.prototype.lastLine = function () { var t = this.toks[this.p - 1] || this.toks[0]; return t ? t.line : 1; };
+  // A word that starts a new command: a command, or a procedure that does not give back a value
   Parser.prototype.isStatementWord = function (t) {
-    return t && t.t === "word" && (!!CMD[t.u] || !!this.procs[t.u] || t.u === "TO" || t.u === "END");
+    return t && t.t === "word" && (!!CMD[t.u] || (!!this.procs[t.u] && !this.procs[t.u].reports) || t.u === "TO" || t.u === "END");
   };
 
   Parser.prototype.statements = function (inBrackets) {
@@ -214,7 +273,9 @@
   Parser.prototype.missing = function (name, line, more) {
     var spec = CMD[name] || {}, rep = REPORTERS[name];
     var eg = spec.eg || (rep && rep.eg) || "";
-    var what = spec.args === "nn" ? "two numbers" : (spec.args && spec.args[0] === "c") ? "a colour" : spec.args === "a" ? "something to write" :
+    var kinds = spec.args || (rep && rep.kinds) || "";
+    var what = spec.what ? spec.what : kinds === "nn" ? "two numbers" : kinds[0] === "c" ? "a colour" : kinds === "a" ? "something to write" :
+      kinds === "aa" ? "two inputs" : kinds === "na" ? "a number and a list" : (kinds === "q" || kinds === "qq") ? "a question to test" :
       this.procs[name] ? (this.procs[name].params.length === 1 ? "an input" : this.procs[name].params.length + " inputs") : "a number";
     if (more) { what = "another number"; }
     var tail = eg ? ", like " + code(eg) : "";
@@ -227,16 +288,22 @@
     if (t.t === "num") {
       return this.fail("I found the number " + code(t.raw) + ", but no command to use it. Each number needs a command just before it, like " + code("FD " + t.raw) + ".", t.line);
     }
+    if (t.t === "sym") { return this.fail(symMessage(t.v), t.line); }
     if (t.t === "]") { return this.fail("This " + code("]") + " has no " + code("[") + " before it. Take it out, or add the missing [.", t.line); }
     if (t.t === "[") { return this.fail("This " + code("[") + " starts a list, but there is no command before it. Did you forget " + code("REPEAT 4") + " in front of it?", t.line); }
     if (t.t === "(" || t.t === ")") { return this.fail("Round brackets " + code("( )") + " can only go round a sum, like " + code("FD (20 + 30)") + ".", t.line); }
     if (t.t === "op") { return this.fail("The " + code(t.v) + " sign needs a number on each side, like " + code("FD 20 " + t.v + " 5") + ".", t.line); }
-    if (t.t === "quote") { return this.fail(code("\"" + t.v) + " is a word, but there is no command to use it, like " + code("MAKE \"" + t.v + " 50") + ".", t.line); }
-    if (t.t === "var") { return this.fail(code(":" + t.v) + " is a variable, but there is no command to use it. Did you mean " + code("FD :" + t.v) + "?", t.line); }
+    if (t.t === "quote") { return this.fail(code("\"" + t.v) + " is a word, but there is no command to use it, like " + code("MAKE \"" + t.v + " 50") + " or " + code("PRINT \"" + t.v) + ".", t.line); }
+    if (t.t === "var") {
+      if (t.v === "?" || t.v === "#") { return this.fail(code(t.v) + " is the item FOREACH is on, but there is no command to use it. Did you mean " + code("PRINT " + t.v) + "?", t.line); }
+      return this.fail(code(":" + t.v) + " is a variable, but there is no command to use it. Did you mean " + code("FD :" + t.v) + " or " + code("PRINT :" + t.v) + "?", t.line);
+    }
     var u = t.u;
     if (u === "TO") { return this.fail("A procedure cannot start inside another one or inside [ ]. Finish the one above with " + code("END") + " first.", t.line); }
     if (u === "END") { return this.fail("This " + code("END") + " has no " + code("TO") + " before it.", t.line); }
-    if (REPORTERS[u]) { return this.fail(code(u) + " gives a number, but there is no command to use it. Try " + code(REPORTERS[u].eg) + ".", t.line); }
+    if (REPORTERS[u]) {
+      return this.fail(code(u) + " gives an answer, but there is no command to use it. Try " + code(/^(FD|PRINT|SHOW|SETH|MAKE|IF) /.test(REPORTERS[u].eg) ? REPORTERS[u].eg : "PRINT " + u) + ".", t.line);
+    }
     if (this.procs[u]) {
       var proc = this.procs[u], args = [];
       for (var k = 0; k < proc.params.length; k++) { args.push(this.arg(u, "a", t.line, k > 0)); }
@@ -251,21 +318,73 @@
       if (q && q.t === "var") { return this.fail(code("MAKE") + " needs the name with a quote mark, not a colon: " + code("MAKE \"" + q.v + " 50") + ".", t.line); }
       if (!q || q.t !== "quote" || !q.v) { return this.fail(code("MAKE") + " needs a name with a quote mark, then a value, like " + code("MAKE \"size 50") + ".", t.line); }
       this.next();
-      return { t: "make", name: q.v.toLowerCase(), value: this.arg("MAKE", "a", t.line, true), line: t.line };
+      return { t: "make", name: q.v.toLowerCase(), said: q.v, value: this.arg("MAKE", "a", t.line, true), line: t.line };
     }
     if (name === "REPEAT") { return { t: "repeat", count: this.arg(u, "n", t.line), body: this.block(u, t.line), line: t.line }; }
     if (name === "IF") { return { t: "if", cond: this.arg(u, "n", t.line), then: this.block(u, t.line), line: t.line }; }
     if (name === "IFELSE") {
       return { t: "if", cond: this.arg(u, "n", t.line), then: this.block(u, t.line), otherwise: this.block(u, t.line, true), line: t.line };
     }
+    if (name === "OUTPUT") {
+      if (!this.inProc) { return this.fail(code(u) + " can only be used inside a procedure, between " + code("TO") + " and " + code("END") + ". It gives a value back to the line that used the procedure.", t.line); }
+      return { t: "output", value: this.arg(u, "a", t.line), line: t.line };
+    }
+    if (name === "LOCAL") {
+      if (!this.inProc) { return this.fail(code("LOCAL") + " can only be used inside a procedure. Outside procedures, use " + code("MAKE") + " to make a variable.", t.line); }
+      var nt = this.peek(), names = [];
+      if (nt && nt.t === "quote" && nt.v) { this.next(); names.push(nt.v); }
+      else if (nt && nt.t === "[") { this.dataList().v.forEach(function (w) { names.push(String(w)); }); }
+      else if (nt && nt.t === "var") { return this.fail(code("LOCAL") + " needs the name with a quote mark, not a colon: " + code("LOCAL \"" + nt.v) + ".", t.line); }
+      else { throw this.missing(u, t.line); }
+      return { t: "local", names: names.map(function (s) { return s.toLowerCase(); }), line: t.line };
+    }
+    if (name === "WHILE" || name === "UNTIL") {
+      return { t: "loopif", until: name === "UNTIL", said: u, cond: this.question(u, t.line), body: this.block(u, t.line, true), line: t.line };
+    }
+    if (name === "FOR") { var ctl = this.forList(t.line); return { t: "for", ctl: ctl, body: this.block(u, t.line, true), line: t.line }; }
+    if (name === "FOREACH") { return { t: "foreach", list: this.arg(u, "a", t.line), body: this.block(u, t.line, true), line: t.line }; }
+    if (name === "FOREVER") { return { t: "forever", body: this.block(u, t.line), line: t.line }; }
     var argsOut = [];
     for (var i = 0; i < spec.args.length; i++) { argsOut.push(this.arg(u, spec.args[i], t.line, i > 0)); }
     return { t: "cmd", name: name, said: u, args: argsOut, line: t.line };
   };
   Parser.prototype.fail = function (html, line) { throw new LogoError(html, line); };
 
+  // WHILE [question] / UNTIL [question]: the question goes in [ ], so Logo can ask it again each time round
+  Parser.prototype.question = function (name, line) {
+    var t = this.peek(), eg = code(CMD[name].eg);
+    if (!t || t.t !== "[") { throw new LogoError(code(name) + " needs a question inside square brackets first, then the commands, like " + eg + ".", t ? t.line : line); }
+    this.next();
+    if (this.peek() && this.peek().t === "]") { throw new LogoError("The [ ] after " + code(name) + " is empty. Put a question in it, like " + code("[:n < 10]") + ".", t.line); }
+    var e = this.expr();
+    var close = this.next();
+    if (!close || close.t !== "]") { throw new LogoError("The question after " + code(name) + " needs a " + code("]") + " straight after it, like " + eg + ".", t.line); }
+    return e;
+  };
+  // FOR [i 1 10 1]: the counter's name, the first number, the last number and (if wanted) the step
+  Parser.prototype.forList = function (line) {
+    var t = this.peek(), eg = code(CMD.FOR.eg);
+    if (!t || t.t !== "[") { throw new LogoError(code("FOR") + " needs a list like " + code("[i 1 10 1]") + " first: the counter's name, where it starts, where it stops and the step. For example " + eg + ".", t ? t.line : line); }
+    this.next();
+    var nt = this.next();
+    if (!nt || !(nt.t === "word" || nt.t === "quote")) { throw new LogoError("The list after " + code("FOR") + " starts with the counter's name, with no colon: " + code("[i 1 10 1]") + ".", t.line); }
+    var parts = [];
+    while (this.peek() && this.peek().t !== "]") {
+      if (parts.length === 3) { throw new LogoError("The list after " + code("FOR") + " has too many numbers. It needs the name, the start, the end and the step: " + code("[i 1 10 1]") + ".", t.line); }
+      parts.push(this.sum());
+    }
+    if (!this.peek()) { throw new LogoError("This " + code("[") + " has no " + code("]") + " to close it.", t.line); }
+    this.next();
+    if (parts.length < 2) { throw new LogoError("The list after " + code("FOR") + " needs a start and an end number after the name, like " + code("[" + nt.v + " 1 10]") + ".", t.line); }
+    return { name: nt.v.toLowerCase(), said: nt.v, from: parts[0], to: parts[1], step: parts[2] || null };
+  };
+
   Parser.prototype.arg = function (name, kind, line, more) {
     var t = this.peek();
+    if (t && t.t === "word" && this.procs[t.u] && !this.procs[t.u].reports && /a|n/.test(kind) && CMD[name] && CMD[name].args.length) {
+      throw new LogoError(code(t.v) + " is a procedure that draws but does not give back a value, so it cannot go after " + code(name) +
+        ". A procedure gives back a value with " + code("OUTPUT") + ".", t.line);
+    }
     if (!t || t.t === "]" || t.t === ")" || this.isStatementWord(t)) { throw this.missing(name, line, more && (CMD[name] || {}).args === "nn"); }
     if ((kind === "c" || kind === "a") && t.t === "word" && isColourName(t.v) && !REPORTERS[t.u] && !this.procs[t.u]) {
       this.next();
@@ -285,7 +404,7 @@
     var t = this.peek();
     if (!t || t.t !== "[") {
       var eg = (CMD[name] || {}).eg;
-      throw new LogoError(code(name) + " needs " + (second ? "a second list of commands" : "commands") + " inside square brackets " + code("[ ]") + (eg ? ", like " + code(eg) : "") + ".", t ? t.line : line);
+      throw new LogoError(code(name) + " needs " + (second ? "a list of commands to run" : "commands") + " inside square brackets " + code("[ ]") + (eg ? ", like " + code(eg) : "") + ".", t ? t.line : line);
     }
     this.next();
     var body = this.statements(true);
@@ -294,21 +413,39 @@
     return body;
   };
 
+  // A list of data: [red green blue], [10 20 30], [Too high!]. Words and signs typed with no space between them
+  // stay one word (high! is one word, so is It's).
   Parser.prototype.dataList = function () {
-    var open = this.next(), items = [];
+    var open = this.next(), items = [], lastText = false;
     for (;;) {
       var t = this.next();
       if (!t) { throw new LogoError("This " + code("[") + " has no " + code("]") + " to close it.", open.line); }
       if (t.t === "]") { break; }
-      if (t.t === "[") { this.p--; items.push(this.dataList()); continue; }
-      if (t.t === "num") { items.push(t.v); continue; }
-      if (t.t === "op" && t.v === "-" && this.peek() && this.peek().t === "num") { items.push(-this.next().v); continue; }
-      items.push(t.t === "var" ? ":" + t.v : t.t === "quote" ? t.v : String(t.v));
+      if (t.t === "[") { this.p--; items.push(this.dataList().v); lastText = false; continue; }
+      var text = t.t === "num" ? null : t.t === "var" ? ((t.v === "?" || t.v === "#") ? t.v : ":" + t.v) : t.t === "quote" ? t.v : String(t.v);
+      if (t.glued && lastText && items.length && !Array.isArray(items[items.length - 1])) {
+        items[items.length - 1] = String(items[items.length - 1]) + (t.t === "num" ? t.raw : text);
+        continue;
+      }
+      if (t.t === "num") { items.push(t.v); lastText = true; continue; }
+      if (t.t === "op" && t.v === "-" && this.peek() && this.peek().t === "num" && this.peek().glued) { items.push(-this.next().v); lastText = true; continue; }
+      items.push(text);
+      lastText = true;
     }
     return { t: "list", v: items };
   };
 
+  // Sums and questions. AND / OR can also go between two questions: IF :x > 0 AND :x < 100 [ ... ]
   Parser.prototype.expr = function () {
+    var a = this.compare();
+    for (;;) {
+      var t = this.peek();
+      if (!(t && t.t === "word" && (t.u === "AND" || t.u === "OR"))) { return a; }
+      this.next();
+      a = { t: "logic", op: t.u, a: a, b: this.compare(), line: t.line };
+    }
+  };
+  Parser.prototype.compare = function () {
     var a = this.sum();
     var t = this.peek();
     if (t && t.t === "op" && /^(=|<|>|<=|>=|<>)$/.test(t.v)) {
@@ -345,12 +482,13 @@
     var t = this.peek();
     var prev = this.toks[this.p - 1];
     if (!t || t.t === "]" || t.t === ")" || this.isStatementWord(t)) {
-      throw new LogoError("A number is missing after " + code(prev ? (prev.raw || prev.v) : "this") + ".", prev ? prev.line : 1);
+      throw new LogoError("A value is missing after " + code(prev ? (prev.raw || prev.v) : "this") + ".", prev ? prev.line : 1);
     }
     this.next();
     if (t.t === "num") { return { t: "num", v: t.v }; }
     if (t.t === "var") { return { t: "var", name: t.v.toLowerCase(), said: t.v, line: t.line }; }
     if (t.t === "quote") { return { t: "word", v: t.v }; }
+    if (t.t === "sym") { throw new LogoError(symMessage(t.v), t.line); }
     if (t.t === "[") { this.p--; return this.dataList(); }
     if (t.t === "(") {
       var e = this.expr();
@@ -360,13 +498,22 @@
     }
     if (t.t === "op") { throw new LogoError("The " + code(t.v) + " sign needs a number before it and after it.", t.line); }
     if (t.t === "word" && REPORTERS[t.u]) {
-      var args = [];
-      for (var i = 0; i < REPORTERS[t.u].args; i++) {
+      var rep = REPORTERS[t.u], args = [];
+      for (var i = 0; i < rep.args; i++) {
         var nx = this.peek();
         if (!nx || nx.t === "]" || nx.t === ")" || this.isStatementWord(nx)) { throw this.missing(t.u, t.line); }
-        args.push(this.unary());
+        args.push(rep.kinds[i] === "q" ? this.compare() : this.unary());
       }
-      return { t: "rep", name: t.u, args: args, line: t.line };
+      return { t: "rep", name: rep.name, said: t.u, args: args, line: t.line };
+    }
+    if (t.t === "word" && this.procs[t.u] && this.procs[t.u].reports) {
+      var pr = this.procs[t.u], cargs = [];
+      for (var k = 0; k < pr.params.length; k++) {
+        var nk = this.peek();
+        if (!nk || nk.t === "]" || nk.t === ")" || this.isStatementWord(nk)) { throw this.missing(t.u, t.line); }
+        cargs.push(this.unary());
+      }
+      return { t: "call", name: t.u, args: cargs, line: t.line };
     }
     throw this.unknownWord(t);
   };
@@ -385,8 +532,13 @@
 
   /* ---------- 3. Running the program ---------- */
 
-  var LIMIT_STEPS = 200000, LIMIT_EVENTS = 60000, LIMIT_DEPTH = 400;
+  // The program runs as a generator: it can pause (yield) to wait for a typed answer, a key press, WAIT, or the next frame of
+  // a FOREVER game loop. run() answers every pause at once (Submit, the tests); the editor's live mode answers them for real.
+  var LIMIT_STEPS = 200000, LIMIT_EVENTS = 60000, LIMIT_DEPTH = 400, LIMIT_TEXT = 4000, FOREVER_TEST = 300;
   var STOP_SIGNAL = { stop: true };
+  var QUIET_END = { quiet: true };   // run() has no more typed answers or key presses to give, or a FOREVER test ran its passes
+  var UNSET = { unset: true };        // a LOCAL variable with no value yet
+  function OutputSignal(value) { this.value = value; }
 
   function colourOf(v, name, line) {
     if (typeof v === "number") {
@@ -406,17 +558,61 @@
     throw new LogoError("Logo does not know the colour " + code(v) + "." + (guess ? " Did you mean " + code(guess) + "?" : ""), line);
   }
 
-  function run(text, opts) {
+  function round6(v) { return Math.round(v * 1e6) / 1e6; }
+  function flat(list) { return list.map(function (x) { return Array.isArray(x) ? "[" + flat(x) + "]" : say(x); }).join(" "); }
+  function say(v) {   // how a value is printed: PRINT [1 2] prints 1 2, SHOW [1 2] shows [1 2]
+    if (typeof v === "number") { var r = round6(v); return String(r === 0 ? 0 : r); }
+    if (v === true || v === false) { return v ? "true" : "false"; }
+    if (Array.isArray(v)) { return flat(v); }
+    return String(v);
+  }
+  function shown(v) { return Array.isArray(v) ? "[" + flat(v) + "]" : say(v); }
+  function copy(v) { return Array.isArray(v) ? v.map(copy) : v; }
+  function isNumeric(v) { return typeof v === "number" || (typeof v === "string" && /^-?(\d+(\.\d*)?|\.\d+)$/.test(v.trim())); }
+  function same(a, b) {   // = and MEMBERP: numbers by value, words with any capitals, lists item by item
+    if (Array.isArray(a) || Array.isArray(b)) {
+      return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every(function (x, i) { return same(x, b[i]); });
+    }
+    if (isNumeric(a) && isNumeric(b)) { return Math.abs(Number(a) - Number(b)) < 1e-9; }
+    return say(a).toLowerCase() === say(b).toLowerCase();
+  }
+  function described(v) { return Array.isArray(v) ? code("[" + flat(v) + "]") : v === "" ? "an empty word" : code(say(v)); }
+
+  // Answers for run(): typed answers (inputs) and key presses (keys) given by a task, used up in order.
+  function TestIO(opts) {
+    this.inputs = (opts.inputs || []).map(String);
+    this.keys = (opts.keys || []).map(function (k) { return String(k).toLowerCase(); });
+    this.live = false;
+  }
+  TestIO.prototype.word = function () { if (!this.inputs.length) { throw QUIET_END; } return this.inputs.shift(); };
+  TestIO.prototype.keyp = function () { return this.keys.length > 0; };
+  TestIO.prototype.key = function () { if (!this.keys.length) { throw QUIET_END; } return this.keys.shift(); };
+
+  function wordsOf(text) {   // READLIST: the typed answer as a list (numbers stay numbers)
+    return String(text).trim().split(/\s+/).filter(Boolean).map(function (w) { return isNumeric(w) ? Number(w) : w; });
+  }
+
+  // Starts a program. Returns { gen, res }: gen runs it, res fills up as it runs (events, error, procedures and more).
+  // opts: random, inputs, keys (run() only), io (the editor's live answers), live, probe ({ name, args }: call a procedure
+  // after the program and keep its answer, for the "reports" check), forever (FOREVER passes for run(), default 300).
+  function start(text, opts) {
     opts = opts || {};
     var random = opts.random || Math.random;
-    var events = [], steps = 0, depth = 0, repcounts = [], calls = {};
+    var io = opts.io || new TestIO(opts);
+    var live = !!io.live;
+    var events = [], steps = 0, depth = 0, repcounts = [], calls = {}, inLoopIf = 0;
     var T = { x: 0, y: 0, h: 0, pd: true, pc: "#000000", pw: 1, fc: null, vis: true, bg: "#ffffff" };
     var globals = {};
-    var used = { bg: false };
+    var used = { bg: false, loops: {}, list: false, print: false };
+    var textSize = 0;
+    var parsed = null;
+    var res = { events: events, error: null, procs: {}, calls: calls, turtle: T, usedBg: false, used: used, probe: null, ended: "" };
+
     function pose() { return { x: T.x, y: T.y, h: T.h, vis: T.vis, pd: T.pd, pc: T.pc }; }
     function push(ev) {
       if (events.length >= LIMIT_EVENTS) {
-        throw new LogoError("Your program made the turtle do more than " + LIMIT_EVENTS.toLocaleString("en") + " things, so it was stopped. Is a REPEAT number too big?", ev.line);
+        throw new LogoError("Your program made the turtle do more than " + LIMIT_EVENTS.toLocaleString("en") + " things, so it was stopped. " +
+          (inLoopIf ? "Does something inside your " + code("WHILE") + " or " + code("UNTIL") + " loop change the answer to its question?" : "Is a REPEAT number too big?"), ev.line);
       }
       events.push(ev);
     }
@@ -436,30 +632,59 @@
       ev.b = pose();
       push(ev);
     }
+    function write(text, nl, line) {
+      textSize += text.length + 1;
+      if (textSize > LIMIT_TEXT * 40) { throw new LogoError("Your program printed far too much text, so it was stopped. Is a loop running too many times?", line); }
+      used.print = true;
+      simple("print", { text: text, nl: nl }, line);
+    }
     function lookup(name, env, line, said) {
+      var v;
       for (var e = env; e; e = e.parent) {
-        if (Object.prototype.hasOwnProperty.call(e.vars, name)) { return e.vars[name]; }
+        if (Object.prototype.hasOwnProperty.call(e.vars, name)) { v = e.vars[name]; break; }
       }
-      if (Object.prototype.hasOwnProperty.call(globals, name)) { return globals[name]; }
-      throw new LogoError("There is no variable called " + code(":" + said) + ". Make it first with " + code("MAKE \"" + said + " 50") +
-        ", or give your procedure an input called :" + esc(said) + ".", line);
+      if (v === undefined && Object.prototype.hasOwnProperty.call(globals, name)) { v = globals[name]; }
+      if (v === UNSET) {
+        throw new LogoError("The variable " + code(":" + said) + " has no value yet. Give it one with " + code("MAKE \"" + said + " 0") + " before you use it.", line);
+      }
+      if (v === undefined) {
+        if (name === "?" || name === "#") { throw new LogoError(code(said) + " only works inside the [ ] of a " + code("FOREACH") + ". It stands for the item FOREACH is on.", line); }
+        throw new LogoError("There is no variable called " + code(":" + said) + ". Make it first with " + code("MAKE \"" + said + " 50") +
+          ", or give your procedure an input called :" + esc(said) + ".", line);
+      }
+      return v;
     }
     function num(v, name, line) {
       if (typeof v === "number") { return v; }
-      if (typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v)) { return Number(v); }
-      throw new LogoError(code(name) + " needs a number, but got " + code(Array.isArray(v) ? "[" + v.join(" ") + "]" : v) + ".", line);
+      if (typeof v === "string" && isNumeric(v)) { return Number(v); }
+      throw new LogoError(code(name) + " needs a number, but got " + described(v) + ".", line);
     }
-    function evalExpr(e, env, name, line) {
+    function listOf(v, name, line) {   // a list, or a word (as its letters) for FIRST, COUNT and the others
+      if (Array.isArray(v)) { used.list = true; return v; }
+      if (v === true || v === false) { throw new LogoError(code(name) + " needs a list or a word, but got " + described(v) + ".", line); }
+      return say(v).split("");
+    }
+    function truthy(v, name, line) {
+      if (v === true || v === false) { return v; }
+      if (typeof v === "string" && /^(true|false)$/i.test(v)) { return v.toLowerCase() === "true"; }
+      var eg = CMD[name] && (name === "WHILE" || name === "UNTIL") ? CMD[name].eg : REPORTERS[name] ? REPORTERS[name].eg : CMD.IF.eg;
+      throw new LogoError(code(name) + " needs a question that is true or false, like " + code(eg) + ". It got " + described(v) + ".", line);
+    }
+    function* evalExpr(e, env, name, line) {
       switch (e.t) {
-        case "num": case "word": case "list": return e.v;
+        case "num": case "word": return e.v;
+        case "list": return copy(e.v);
         case "var": return lookup(e.name, env, e.line, e.said);
-        case "neg": return -num(evalExpr(e.a, env, name, line), name, line);
+        case "neg": return -num(yield* evalExpr(e.a, env, name, line), name, line);
+        case "logic": {
+          var la = truthy(yield* evalExpr(e.a, env, e.op, e.line), e.op, e.line);
+          if (e.op === "AND" && !la) { return false; }
+          if (e.op === "OR" && la) { return true; }
+          return truthy(yield* evalExpr(e.b, env, e.op, e.line), e.op, e.line);
+        }
         case "bin": {
-          var a = evalExpr(e.a, env, name, line), b = evalExpr(e.b, env, name, line);
-          if (e.op === "=" || e.op === "<>") {
-            var same = (typeof a === "number" || typeof b === "number") ? Number(a) === Number(b) : String(a).toLowerCase() === String(b).toLowerCase();
-            return e.op === "=" ? same : !same;
-          }
+          var a = yield* evalExpr(e.a, env, name, line), b = yield* evalExpr(e.b, env, name, line);
+          if (e.op === "=" || e.op === "<>") { var eq = same(a, b); return e.op === "=" ? eq : !eq; }
           a = num(a, e.op, e.line); b = num(b, e.op, e.line);
           switch (e.op) {
             case "+": return a + b;
@@ -473,86 +698,245 @@
           }
           return 0;
         }
-        case "rep": {
-          var args = e.args.map(function (x) { return num(evalExpr(x, env, e.name, e.line), e.name, e.line); });
-          switch (e.name) {
-            case "RANDOM":
-              if (args[0] < 1) { throw new LogoError(code("RANDOM") + " needs a number bigger than 0, like " + code("RANDOM 100") + ".", e.line); }
-              return Math.floor(random() * Math.floor(args[0]));
-            case "REPCOUNT":
-              if (!repcounts.length) { throw new LogoError(code("REPCOUNT") + " only works inside the [ ] of a REPEAT.", e.line); }
-              return repcounts[repcounts.length - 1];
-            case "SQRT":
-              if (args[0] < 0) { throw new LogoError(code("SQRT") + " needs a number that is 0 or more.", e.line); }
-              return Math.sqrt(args[0]);
-            case "XCOR": return round6(T.x);
-            case "YCOR": return round6(T.y);
-            case "HEADING": return round6(T.h);
-            case "SIN": return round6(Math.sin(args[0] * Math.PI / 180));
-            case "COS": return round6(Math.cos(args[0] * Math.PI / 180));
-            case "ROUND": return Math.round(args[0]);
-            case "INT": return Math.trunc(args[0]);
-          }
+        case "call": {
+          var vals = [];
+          for (var c = 0; c < e.args.length; c++) { vals.push(yield* evalExpr(e.args[c], env, e.name, e.line)); }
+          return yield* callProc(e.name, vals, env, e.line, true);
         }
+        case "rep": return yield* reporter(e, env);
       }
       return 0;
     }
-    function truthy(v, line) {
-      if (v === true || v === false) { return v; }
-      if (typeof v === "string" && /^(true|false)$/i.test(v)) { return v.toLowerCase() === "true"; }
-      throw new LogoError(code("IF") + " needs a question to test, like " + code("IF :size > 10 [ ... ]") + ".", line);
+    function* reporter(e, env) {
+      var said = e.said, line = e.line, n = e.name;
+      // Answers from the person using the program: the editor pauses here until they type or press a key
+      if (n === "READWORD" || n === "READLIST") {
+        var w = io.word();
+        if (w === undefined) { w = yield { k: "ask", list: n === "READLIST", line: line }; }
+        w = String(w);
+        return n === "READLIST" ? wordsOf(w) : w.trim();
+      }
+      if (n === "KEYP") { return io.keyp(); }
+      if (n === "READCHAR") {
+        var k = io.key();
+        if (k === undefined) { k = yield { k: "key", line: line }; }
+        return k;
+      }
+      if (n === "AND" || n === "OR") {   // stop early once the answer is known, as in Python
+        var first = truthy(yield* evalExpr(e.args[0], env, n, line), n, line);
+        if (n === "AND" && !first) { return false; }
+        if (n === "OR" && first) { return true; }
+        return truthy(yield* evalExpr(e.args[1], env, n, line), n, line);
+      }
+      var args = [];
+      for (var i = 0; i < e.args.length; i++) { args.push(yield* evalExpr(e.args[i], env, said, line)); }
+      var spec = REPORTERS[n];
+      for (var j = 0; j < args.length; j++) { if (spec.kinds[j] === "n") { args[j] = num(args[j], said, line); } }
+      var L;
+      switch (n) {
+        case "RANDOM":
+          if (args[0] < 1) { throw new LogoError(code("RANDOM") + " needs a number bigger than 0, like " + code("RANDOM 100") + ".", line); }
+          return Math.floor(random() * Math.floor(args[0]));
+        case "REPCOUNT":
+          if (!repcounts.length) { throw new LogoError(code("REPCOUNT") + " only works inside the [ ] of a REPEAT.", line); }
+          return repcounts[repcounts.length - 1];
+        case "SQRT":
+          if (args[0] < 0) { throw new LogoError(code("SQRT") + " needs a number that is 0 or more.", line); }
+          return Math.sqrt(args[0]);
+        case "XCOR": return round6(T.x);
+        case "YCOR": return round6(T.y);
+        case "HEADING": return round6(T.h);
+        case "SIN": return round6(Math.sin(args[0] * Math.PI / 180));
+        case "COS": return round6(Math.cos(args[0] * Math.PI / 180));
+        case "ROUND": return Math.round(args[0]);
+        case "INT": return Math.trunc(args[0]);
+        case "ABS": return Math.abs(args[0]);
+        case "ARCTAN": return round6(Math.atan(args[0]) * 180 / Math.PI);
+        case "POWER": return Math.pow(args[0], args[1]);
+        case "REMAINDER": case "MOD":
+          if (args[1] === 0) { throw new LogoError(code(said) + " cannot divide by 0, like " + code(said + " 17 0") + ". Use a number that is not 0.", line); }
+          return n === "MOD" ? ((args[0] % args[1]) + args[1]) % args[1] : args[0] % args[1];
+        case "POS": return [round6(T.x), round6(T.y)];
+        case "TOWARDS": case "DISTANCE": {
+          var p = args[0];
+          if (!Array.isArray(p) || p.length !== 2 || !isNumeric(p[0]) || !isNumeric(p[1])) {
+            throw new LogoError(code(said) + " needs a place as a list of two numbers, x then y, like " + code(spec.eg) + ".", line);
+          }
+          var dx = Number(p[0]) - T.x, dy = Number(p[1]) - T.y;
+          if (n === "DISTANCE") { return round6(Math.hypot(dx, dy)); }
+          return round6(((Math.atan2(dx, dy) * 180 / Math.PI) + 360) % 360);
+        }
+        case "FIRST": case "LAST": case "BUTFIRST": case "BUTLAST": {
+          var isList = Array.isArray(args[0]);
+          L = listOf(args[0], said, line);
+          if (!L.length) { throw new LogoError(code(said) + " cannot work on " + (isList ? "an empty list " + code("[]") : "an empty word") + ". There is nothing in it.", line); }
+          if (n === "FIRST") { return L[0]; }
+          if (n === "LAST") { return L[L.length - 1]; }
+          var rest = n === "BUTFIRST" ? L.slice(1) : L.slice(0, -1);
+          return isList ? rest : rest.join("");
+        }
+        case "ITEM": {
+          L = listOf(args[1], said, line);
+          var idx = args[0];
+          if (idx !== Math.floor(idx)) { throw new LogoError(code("ITEM") + " needs a whole number, like " + code("ITEM 2 :list") + ". It got " + code(say(idx)) + ".", line); }
+          if (idx < 1 || idx > L.length) {
+            throw new LogoError(code("ITEM " + say(idx)) + " asks for item " + say(idx) + ", but the " + (Array.isArray(args[1]) ? "list" : "word") + " only has " +
+              L.length + (L.length === 1 ? " item" : " items") + ". Items are numbered from 1 to " + L.length + ".", line);
+          }
+          return L[idx - 1];
+        }
+        case "COUNT": return listOf(args[0], said, line).length;
+        case "FPUT": case "LPUT":
+          if (!Array.isArray(args[1])) { throw new LogoError(code(said) + " needs a list second, like " + code(spec.eg) + ". It got " + described(args[1]) + ".", line); }
+          used.list = true;
+          return n === "FPUT" ? [args[0]].concat(args[1]) : args[1].concat([args[0]]);
+        case "LIST": used.list = true; return [args[0], args[1]];
+        case "EMPTYP": return Array.isArray(args[0]) ? (used.list = true, args[0].length === 0) : say(args[0]) === "";
+        case "MEMBERP":
+          L = Array.isArray(args[1]) ? (used.list = true, args[1]) : say(args[1]).split("");
+          return L.some(function (x) { return same(x, args[0]); });
+        case "WORD":
+          if (Array.isArray(args[0]) || Array.isArray(args[1])) { throw new LogoError(code("WORD") + " joins two words, not lists. To join lists, use " + code("SE") + ".", line); }
+          return say(args[0]) + say(args[1]);
+        case "SENTENCE": used.list = true; return [].concat(args[0], args[1]);
+        case "NOT": return !truthy(args[0], "NOT", line);
+        case "TRUE": return true;
+        case "FALSE": return false;
+      }
+      return 0;
     }
-    function exec(list, env) {
-      for (var i = 0; i < list.length; i++) { execOne(list[i], env); }
+    function* exec(list, env) {
+      for (var i = 0; i < list.length; i++) { yield* execOne(list[i], env); }
     }
-    function execOne(s, env) {
+    function* pause(req) {   // the editor's live mode waits here; steps start counting again afterwards
+      steps = 0;
+      return yield req;
+    }
+    function* execOne(s, env) {
       if (++steps > LIMIT_STEPS) {
-        throw new LogoError("Your program was still going after " + LIMIT_STEPS.toLocaleString("en") + " steps, so it was stopped. Is a REPEAT number too big, or does a procedure keep using itself?", s.line);
+        throw new LogoError("Your program was still going after " + LIMIT_STEPS.toLocaleString("en") + " steps, so it was stopped. Is a REPEAT number too big, " +
+          "does a WHILE or UNTIL question never change, or does a procedure keep using itself?", s.line);
       }
       switch (s.t) {
         case "repeat": {
-          var n = num(evalExpr(s.count, env, "REPEAT", s.line), "REPEAT", s.line);
+          var n = num(yield* evalExpr(s.count, env, "REPEAT", s.line), "REPEAT", s.line);
           if (n < 0) { throw new LogoError(code("REPEAT") + " needs a number that is 0 or more.", s.line); }
           n = Math.round(n);
           for (var k = 1; k <= n; k++) {
             repcounts.push(k);
-            try { exec(s.body, env); } finally { repcounts.pop(); }
+            try { yield* exec(s.body, env); } finally { repcounts.pop(); }
           }
           return;
         }
         case "if": {
-          var yes = truthy(evalExpr(s.cond, env, "IF", s.line), s.line);
-          if (yes) { exec(s.then, env); } else if (s.otherwise) { exec(s.otherwise, env); }
+          var yes = truthy(yield* evalExpr(s.cond, env, "IF", s.line), "IF", s.line);
+          if (yes) { yield* exec(s.then, env); } else if (s.otherwise) { yield* exec(s.otherwise, env); }
           return;
+        }
+        case "loopif": {   // WHILE [question] [ ... ] and UNTIL [question] [ ... ]
+          used.loops[s.until ? "UNTIL" : "WHILE"] = true;
+          inLoopIf++;   // a runaway WHILE or UNTIL gets its own hint in the "too many things" message
+          try {
+          for (;;) {
+            var ok = truthy(yield* evalExpr(s.cond, env, s.said, s.line), s.until ? "UNTIL" : "WHILE", s.line);
+            if (ok === s.until) { return; }
+            yield* exec(s.body, env);
+            if (++steps > LIMIT_STEPS) { throw new LogoError("Your " + code(s.said) + " loop was still going after " + LIMIT_STEPS.toLocaleString("en") + " steps, so it was stopped. Does something inside the loop change the answer to its question?", s.line); }
+          }
+          } finally { inLoopIf--; }
+        }
+        case "for": {
+          used.loops.FOR = true;
+          var from = num(yield* evalExpr(s.ctl.from, env, "FOR", s.line), "FOR", s.line);
+          var to = num(yield* evalExpr(s.ctl.to, env, "FOR", s.line), "FOR", s.line);
+          var step = s.ctl.step ? num(yield* evalExpr(s.ctl.step, env, "FOR", s.line), "FOR", s.line) : (to >= from ? 1 : -1);
+          if (step === 0) { throw new LogoError("The step in " + code("FOR") + " cannot be 0, or the counter would never reach the end.", s.line); }
+          if ((step > 0 && from > to) || (step < 0 && from < to)) { return; }
+          var scope = { vars: {}, parent: env };
+          for (var c = 0; ; c++) {
+            var v = round6(from + c * step);
+            if (step > 0 ? v > to + 1e-9 : v < to - 1e-9) { return; }
+            scope.vars[s.ctl.name] = v;
+            yield* exec(s.body, scope);
+          }
+        }
+        case "foreach": {
+          used.loops.FOREACH = true;
+          var items = yield* evalExpr(s.list, env, "FOREACH", s.line);
+          if (!Array.isArray(items) && (typeof items !== "string" || items === "")) {
+            throw new LogoError(code("FOREACH") + " needs a list to go through, like " + code(CMD.FOREACH.eg) + ". It got " + described(items) + ".", s.line);
+          }
+          var L = listOf(items, "FOREACH", s.line).slice();
+          for (var j = 0; j < L.length; j++) { yield* exec(s.body, { vars: { "?": L[j], "#": j + 1 }, parent: env }); }
+          return;
+        }
+        case "forever": {
+          used.loops.FOREVER = true;
+          for (var pass = 1; ; pass++) {
+            if (!live && pass > (opts.forever || FOREVER_TEST)) { res.ended = "forever"; throw QUIET_END; }
+            repcounts.push(pass);
+            try { yield* exec(s.body, env); } finally { repcounts.pop(); }
+            if (live) { yield* pause({ k: "frame" }); }
+          }
         }
         case "make": {
-          var v = evalExpr(s.value, env, "MAKE", s.line);
+          var mv = yield* evalExpr(s.value, env, "MAKE", s.line);
+          if (Array.isArray(mv)) { used.list = true; }
           for (var e = env; e; e = e.parent) {
-            if (Object.prototype.hasOwnProperty.call(e.vars, s.name)) { e.vars[s.name] = v; return; }
+            if (Object.prototype.hasOwnProperty.call(e.vars, s.name)) { e.vars[s.name] = mv; return; }
           }
-          globals[s.name] = v;
+          globals[s.name] = mv;
           return;
         }
+        case "local": {
+          var home = env;
+          while (home && !home.proc) { home = home.parent; }
+          s.names.forEach(function (nm) { if (home) { home.vars[nm] = UNSET; } });
+          return;
+        }
+        case "output": throw new OutputSignal(yield* evalExpr(s.value, env, "OUTPUT", s.line));
         case "stop": throw STOP_SIGNAL;
         case "proc": {
-          var proc = parsed.procs[s.name];
-          var vars = {};
-          proc.params.forEach(function (p, idx) { vars[p] = evalExpr(s.args[idx], env, s.name, s.line); });
-          calls[s.name] = (calls[s.name] || 0) + 1;
-          if (++depth > LIMIT_DEPTH) {
-            throw new LogoError("The procedure " + code(s.name) + " used itself too many times, so the program was stopped. Does it have an " + code("IF ... [STOP]") + " line to tell it when to finish?", s.line);
-          }
-          try { exec(proc.body, { vars: vars, parent: env }); }
-          catch (err) { if (err !== STOP_SIGNAL) { throw err; } }
-          finally { depth--; }
+          var vals = [];
+          for (var a = 0; a < s.args.length; a++) { vals.push(yield* evalExpr(s.args[a], env, s.name, s.line)); }
+          yield* callProc(s.name, vals, env, s.line, false);
           return;
         }
-        case "cmd": return command(s, env);
+        case "cmd": return yield* command(s, env);
       }
     }
-    function command(s, env) {
+    // Runs a procedure. asValue: it was used where a value goes (FD DOUBLE 40), so it must give one back with OUTPUT.
+    function* callProc(name, vals, env, line, asValue) {
+      var proc = parsed.procs[name];
+      var vars = {};
+      proc.params.forEach(function (p, idx) { vars[p] = vals[idx]; });
+      calls[name] = (calls[name] || 0) + 1;
+      if (++depth > LIMIT_DEPTH) {
+        throw new LogoError("The procedure " + code(name) + " used itself too many times, so the program was stopped. Does it have an " +
+          code(proc.reports ? "IF ... [OUTPUT ...]" : "IF ... [STOP]") + " line to tell it when to finish?" +
+          (proc.reports && proc.params.length ? " If an input is a sum, put round brackets round it: " + code(name + " (:" + proc.params[0] + " - 1)") + "." : ""), line);
+      }
+      var out, gave = false;
+      try { yield* exec(proc.body, { vars: vars, parent: env, proc: true }); }
+      catch (err) {
+        if (err instanceof OutputSignal) { out = err.value; gave = true; }
+        else if (err !== STOP_SIGNAL) { throw err; }
+      }
+      finally { depth--; }
+      if (asValue && !gave) {
+        throw new LogoError(code(name) + " did not give back a value, so Logo cannot use it here. Make sure every way through " + code(name) +
+          " reaches an " + code("OUTPUT") + " line, like " + code("OUTPUT :n * 2") + ".", line);
+      }
+      if (!asValue && gave) {
+        throw new LogoError(code(name) + " gives back the value " + code(say(out)) + ", but nothing uses it. Put a command in front, like " +
+          code("PRINT " + name + (proc.params.length ? " " + proc.params.map(function () { return "5"; }).join(" ") : "")) + ".", line);
+      }
+      return out;
+    }
+    function* command(s, env) {
       var said = s.said, line = s.line;
-      var a = s.args.map(function (x) { return evalExpr(x, env, said, line); });
+      var a = [];
+      for (var i = 0; i < s.args.length; i++) { a.push(yield* evalExpr(s.args[i], env, said, line)); }
       var rad;
       switch (s.name) {
         case "FORWARD": case "BACK": {
@@ -588,40 +972,91 @@
         case "SETXY": moveTo(num(a[0], said, line), num(a[1], said, line), line); return;
         case "SETX": moveTo(num(a[0], said, line), T.y, line); return;
         case "SETY": moveTo(T.x, num(a[0], said, line), line); return;
+        case "SETPOS":
+          if (!Array.isArray(a[0]) || a[0].length !== 2 || !isNumeric(a[0][0]) || !isNumeric(a[0][1])) {
+            throw new LogoError(code("SETPOS") + " needs a list of two numbers, x then y, like " + code("SETPOS [50 100]") + ".", line);
+          }
+          moveTo(Number(a[0][0]), Number(a[0][1]), line); return;
         case "SETHEADING": turnTo(num(a[0], said, line), line); return;
-        case "SETBACKGROUND": T.bg = colourOf(a[0], said, line); used.bg = true; simple("bg", { c: T.bg }, line); return;
-        case "LABEL": {
-          var text = Array.isArray(a[0]) ? flat(a[0]) : typeof a[0] === "number" ? String(round6(a[0])) : String(a[0]);
-          simple("label", { x: T.x, y: T.y, text: text, c: T.pc }, line); return;
-        }
+        case "SETBACKGROUND": T.bg = colourOf(a[0], said, line); used.bg = true; res.usedBg = true; simple("bg", { c: T.bg }, line); return;
+        case "LABEL": simple("label", { x: T.x, y: T.y, text: say(a[0]), c: T.pc }, line); return;
         case "ARC": {
           var angle = num(a[0], said, line), r = num(a[1], said, line);
           if (Math.abs(angle) > 3600) { angle = 3600 * Math.sign(angle); }
           var parts = Math.max(1, Math.ceil(Math.abs(angle) / 4)), pts = [];
-          for (var i = 0; i <= parts; i++) {
-            var deg = T.h + angle * i / parts;
+          for (var k = 0; k <= parts; k++) {
+            var deg = T.h + angle * k / parts;
             pts.push([round6(T.x + r * Math.sin(deg * Math.PI / 180)), round6(T.y + r * Math.cos(deg * Math.PI / 180))]);
           }
           simple("arc", { pts: pts, c: T.pc, w: T.pw, pd: T.pd }, line);
           return;
         }
-        case "WAIT": simple("wait", { s: Math.min(10, Math.max(0, num(a[0], said, line)) / 60) }, line); return;
+        case "WAIT": {
+          var secs = Math.min(10, Math.max(0, num(a[0], said, line)) / 60);
+          if (live) { yield* pause({ k: "wait", s: secs }); }   // live: the editor really waits (frame mode)
+          else { simple("wait", { s: secs }, line); }
+          return;
+        }
+        case "PRINT": write(say(a[0]), true, line); return;
+        case "SHOW": write(shown(a[0]), true, line); return;
+        case "TYPE": write(say(a[0]), false, line); return;
+        case "CLEARTEXT": simple("ctext", {}, line); return;
+        case "SETITEM": {
+          var L = a[1], idx = num(a[0], said, line);
+          if (!Array.isArray(L)) { throw new LogoError(code("SETITEM") + " needs a list variable second, like " + code("SETITEM 2 :scores 50") + ". It got " + described(L) + ".", line); }
+          used.list = true;
+          if (idx !== Math.floor(idx) || idx < 1 || idx > L.length) {
+            throw new LogoError(code("SETITEM " + say(idx)) + " asks to change item " + say(idx) + ", but the list only has " + L.length + (L.length === 1 ? " item" : " items") + ".", line);
+          }
+          L[idx - 1] = a[2];
+          return;
+        }
       }
     }
-    var parsed, error = null;
-    try {
-      parsed = parse(text);
-      exec(parsed.main, null);
-    } catch (err) {
-      if (err === STOP_SIGNAL) { error = null; }
-      else if (err instanceof LogoError) { error = err; }
-      else if (err instanceof RangeError) { error = new LogoError("Your program used procedures inside procedures too many times, so it was stopped.", 1); }
-      else { throw err; }
+    function* main() {
+      try {
+        parsed = parse(text);
+        res.procs = parsed.procs;
+        try { yield* exec(parsed.main, null); }
+        catch (err) { if (err !== STOP_SIGNAL && err !== QUIET_END) { throw err; } if (err === QUIET_END && !res.ended) { res.ended = "input"; } }
+        if (opts.probe) {   // the "reports" check: call one procedure with the given inputs and keep what it gives back
+          var pname = String(opts.probe.name).toUpperCase();
+          if (parsed.procs[pname]) {
+            steps = 0;
+            res.probe = { value: yield* callProc(pname, opts.probe.args || [], null, parsed.procs[pname].line, true) };
+          }
+        }
+      } catch (err) {
+        if (err === STOP_SIGNAL || err === QUIET_END) { res.error = null; }
+        else if (err instanceof LogoError) { res.error = err; }
+        else if (err instanceof OutputSignal) { res.error = new LogoError(code("OUTPUT") + " can only be used inside a procedure.", 1); }
+        else if (err instanceof RangeError) { res.error = new LogoError("Your program used procedures inside procedures too many times, so it was stopped.", 1); }
+        else { throw err; }
+      }
+      return res;
     }
-    return { events: events, error: error, procs: parsed ? parsed.procs : {}, calls: calls, turtle: T, usedBg: used.bg };
+    return { gen: main(), res: res };
   }
-  function round6(v) { return Math.round(v * 1e6) / 1e6; }
-  function flat(list) { return list.map(function (x) { return Array.isArray(x) ? "[" + flat(x) + "]" : String(x); }).join(" "); }
+
+  // Runs a whole program at once. WAIT and FOREVER frames do not pause; typed answers and key presses come from opts.
+  function run(text, opts) {
+    var m = start(text, opts);
+    for (;;) {
+      var r = m.gen.next();
+      if (r.done) { break; }
+      if (r.value && (r.value.k === "ask" || r.value.k === "key")) { m.gen.return(); break; }   // only the editor's live mode asks
+    }
+    return m.res;
+  }
+  function printed(events) {   // all the text a run printed, as it would show in the Output panel
+    var out = "";
+    events.forEach(function (ev) {
+      if (ev.k === "print") { out += ev.text + (ev.nl ? "\n" : ""); }
+      else if (ev.k === "ctext") { out = ""; }
+    });
+    return out;
+  }
+  function needsLive(text) { return LIVE_RE.test(stripComments(text)); }
 
   /* ---------- 4. Checks for Submit ---------- */
 
@@ -712,8 +1147,16 @@
 
   function stripComments(text) { return text.replace(/;[^\n]*/g, ""); }
 
+  // Printed text, made forgiving: capitals, extra spaces and most punctuation do not matter (as in the Python Course)
+  function loose(text) {
+    return String(text).toLowerCase().replace(/(\d)\.(?=\d)/g, "$1\u0001").replace(/[^a-z0-9\u0001\-\s]/g, " ")
+      .replace(/\u0001/g, ".").replace(/\s+/g, " ").trim();
+  }
+  function looseLines(text) { return String(text).split("\n").map(loose).filter(Boolean); }
+
   // res = run(code). target = run of the task's trace code (for a shape check with no code of its own).
-  function markAll(checks, text, res, traceSegs) {
+  // run2(opts) runs the same code again with other typed answers, key presses or a procedure call (with_input, reports).
+  function markAll(checks, text, res, traceSegs, run2) {
     var segs = segments(res.events);
     var lines = null;
     function getLines() { return lines || (lines = straightLines(segs)); }
@@ -765,15 +1208,54 @@
           ok = !!p && (c.inputs == null || p.params.length === c.inputs) && (!c.used || (res.calls[p.name] || 0) >= (c.used === true ? 1 : c.used));
           break;
         }
+        // Logo Course 2
+        case "output": {   // lines: the printed lines, in order (more lines allowed with "extra"); has / lacks: text somewhere in the output
+          var out = printed(res.events);
+          if (c.lines) {
+            var mine = looseLines(out), want = c.lines.map(loose).filter(Boolean);
+            ok = c.extra ? want.every(function (w, i) { var at = mine.indexOf(w); return at !== -1 && (i === 0 || at > mine.indexOf(want[i - 1])); })
+              : mine.length === want.length && want.every(function (w, i) { return mine[i] === w; });
+          } else if (c.has != null) { ok = (" " + loose(out) + " ").indexOf(" " + loose(c.has) + " ") !== -1 || loose(out).indexOf(loose(c.has)) !== -1; }
+          else if (c.lacks != null) { ok = loose(out).indexOf(loose(c.lacks)) === -1; }
+          else { ok = loose(out) !== ""; }
+          break;
+        }
+        case "reports": {   // the procedure c.name gives back the right answer for every case: [[inputs], answer]
+          var proc = res.procs[String(c.name).toUpperCase()];
+          ok = !!proc && (!run2 ? false : c.cases.every(function (cs) {
+            var r = run2({ probe: { name: c.name, args: cs[0] } });
+            return !r.error && r.probe && same(r.probe.value, cs[1]);
+          }));
+          break;
+        }
+        case "uses_loop": {   // the loop really ran (WHILE, UNTIL, FOR, FOREACH or FOREVER; "kind" can be a list, or leave it out for any)
+          var kinds = c.kind ? [].concat(c.kind) : ["WHILE", "UNTIL", "FOR", "FOREACH", "FOREVER"];
+          ok = kinds.some(function (k) { return !!res.used.loops[String(k).toUpperCase()]; });
+          break;
+        }
+        case "list_used": ok = !!res.used.list; break;
+        case "with_input": {   // runs the code again, typing c.inputs and pressing c.keys, then checks c.checks on that run
+          if (!run2) { ok = false; break; }
+          var again = run2({ inputs: c.inputs || [], keys: c.keys || [], forever: c.passes });
+          ok = markAll(c.checks || [], text, again, traceSegs, null).every(function (m) { return m.ok; });
+          break;
+        }
       }
       return { ok: ok, message: ok ? "" : c.fail };
     });
   }
 
   function runChecks(checks, text, callback, task) {
-    var res = run(text);
-    var trace = task && task.trace ? segments(run(task.trace).events) : null;
-    callback(markAll(checks, text, res, trace), res);
+    task = task || {};
+    var base = { inputs: task.inputs || [], keys: task.keys || [] };
+    var res = run(text, base);
+    var trace = task.trace ? segments(run(task.trace).events) : null;
+    function again(extra) {
+      var o = { inputs: base.inputs, keys: base.keys };
+      for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k) && extra[k] !== undefined) { o[k] = extra[k]; } }
+      return run(text, o);
+    }
+    callback(markAll(checks, text, res, trace, again), res);
   }
 
   /* ---------- Colours for code ---------- */
@@ -820,7 +1302,7 @@
     }
     if (ev.k === "fill" || ev.k === "label") { return 0.15; }
     if (ev.k === "wait") { return ev.s; }
-    return 0;
+    return 0;   // pen, turn of 0, print, clear: no time
   }
 
   function Stage(box) {
@@ -858,7 +1340,7 @@
   Stage.prototype.px = function (x, y) { return [this.w / 2 + x * this.scale, this.h / 2 - y * this.scale]; };
   Stage.prototype.reset = function () {
     this.stopPlay();
-    this.events = []; this.done = 0; this.current = null;
+    this.events = []; this.done = 0; this.current = null; this.bgBase = "#ffffff";
     this.repaintInk();
     this.frame();
   };
@@ -866,7 +1348,9 @@
     var ctx = this.ink.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.ink.width, this.ink.height);
+    this.replaying = true;   // a redraw (window resize) must not print the text again
     for (var i = 0; i < this.done; i++) { this.inkEvent(this.events[i], 1); }
+    this.replaying = false;
   };
   Stage.prototype.lineWidth = function (w) { return Math.max(1.6, w * this.scale * 1.2); };
   Stage.prototype.strokeLine = function (ctx, x1, y1, x2, y2, c, w) {
@@ -904,6 +1388,7 @@
       ctx.textBaseline = "alphabetic";
       ctx.fillText(ev.text, p[0], p[1]);
     } else if (ev.k === "fill") { this.flood(ev); }
+    else if ((ev.k === "print" || ev.k === "ctext") && this.onText && !this.replaying) { this.onText(ev); }   // the Output panel
   };
   // FILL: paints the space round the turtle up to the lines around it. The soft edges of lines count as space, and the new colour
   // goes under them, so the fill meets the line with no gap.
@@ -963,7 +1448,7 @@
     return { x: 0, y: 0, h: 0, vis: true, pd: true, pc: "#000000" };
   };
   Stage.prototype.background = function () {
-    var c = "#ffffff";
+    var c = this.bgBase || "#ffffff";
     var upto = this.current ? this.done + 1 : this.done;
     for (var i = 0; i < upto && i < this.events.length; i++) { if (this.events[i].k === "bg") { c = this.events[i].c; } }
     return c;
@@ -1039,22 +1524,45 @@
   };
   // Plays the events. speed: slow, normal, fast or instant. onEnd(stopped) runs at the end, or when Stop is pressed.
   Stage.prototype.play = function (events, speed, onEnd) {
+    this.stopPlay();
+    this.events = []; this.done = 0; this.current = null; this.bgBase = "#ffffff";
+    this.repaintInk();
+    this.playMore(events, speed, onEnd);
+  };
+  // Adds more events to the drawing and plays them (the editor's live mode plays a program a piece at a time).
+  // When the new events clear the screen, the old ones are dropped, so a long animation does not keep every frame.
+  Stage.prototype.playMore = function (more, speed, onEnd) {
     var self = this;
     this.stopPlay();
-    this.events = events; this.done = 0; this.current = null;
-    this.repaintInk();
+    var cut = -1;
+    for (var c = more.length - 1; c >= 0 && cut < 0; c--) { if (more[c].k === "clear") { cut = c; } }
+    if (cut > 0 || (cut === 0 && this.events.length)) {
+      var bg = this.background();
+      for (var j = 0; j < cut; j++) {
+        if (more[j].k === "bg") { bg = more[j].c; }
+        if ((more[j].k === "print" || more[j].k === "ctext") && this.onText) { this.onText(more[j]); }   // text is not wiped by a clear
+      }
+      this.bgBase = bg;
+      this.events = []; this.done = 0; this.current = null;
+      more = more.slice(cut);
+    }
+    var first = this.events.length;
+    this.events = this.events.concat(more);
+    var events = this.events;
     var sp = SPEEDS[speed] || null;
-    var times = events.map(function (ev) { return eventTime(ev, sp); });
+    var times = more.map(function (ev) { return eventTime(ev, sp); });
     var total = times.reduce(function (a, b) { return a + b; }, 0);
     if (!sp || total === 0) {
-      for (var i = 0; i < events.length; i++) { this.inkEvent(events[i], 1); }
+      for (var i = first; i < events.length; i++) { this.inkEvent(events[i], 1); }
       this.done = events.length;
+      this.current = null;
       this.frame();
       onEnd(false);
       return;
     }
+    times = new Array(first).fill(0).concat(times);
     var rate = total > sp.cap ? total / sp.cap : 1;   // big drawings speed up, so no drawing takes too long
-    var start = null, t = 0, idx = 0;
+    var start = null, t = 0, idx = first;
     this.playing = true;
     this.onEnd = onEnd;
     function tick(now) {
@@ -1305,7 +1813,74 @@
     function outlineNoteText() { return stage.showOutline ? "The dotted lines show the drawing to make. Draw over them." : "Press Show outline to see the drawing to make as dotted lines."; }
     if (task.trace) { outlineNote = el("p", "hc-preview-note", outlineNoteText()); drawBox.appendChild(outlineNote); }
     outWrap.appendChild(drawBox);
+
+    // Logo Course 2: the Output panel under the drawing (PRINT, SHOW, TYPE), the box for typed answers (READWORD, READLIST)
+    // and the arrow buttons for games (KEYP, READCHAR). The panel stays hidden until a program prints or asks something.
+    var outBox = el("div", "lc-output");
+    outBox.hidden = true;
+    var outHead = el("div", "hc-colhead");
+    outHead.appendChild(el("h3", "pc-label", "Output"));
+    outBox.appendChild(outHead);
+    var outText = el("pre", "lc-output-text");
+    outText.setAttribute("role", "log");
+    outText.setAttribute("aria-live", "polite");
+    outText.setAttribute("aria-label", "Text your program printed");
+    outText.tabIndex = 0;
+    outBox.appendChild(outText);
+    var askForm = el("form", "lc-ask");
+    askForm.hidden = true;
+    var askId = "lc-ask-" + n;
+    var askLabel = el("label", "lc-ask-label", "Your program is waiting for you. Type your answer, then press Enter:");
+    askLabel.htmlFor = askId;
+    var askInput = el("input", "lc-ask-input");
+    askInput.type = "text";
+    askInput.id = askId;
+    askInput.setAttribute("autocomplete", "off");
+    askInput.setAttribute("autocapitalize", "off");
+    askInput.setAttribute("spellcheck", "false");
+    var askBtn = el("button", "quiz-button lc-ask-btn", "Enter");
+    askBtn.type = "submit";
+    askForm.appendChild(askLabel);
+    var askRow = el("div", "lc-ask-row");
+    askRow.appendChild(askInput);
+    askRow.appendChild(askBtn);
+    askForm.appendChild(askRow);
+    outBox.appendChild(askForm);
+    var keyPad = el("div", "lc-keys");
+    keyPad.hidden = true;
+    keyPad.appendChild(el("p", "lc-keys-note", kit.COARSE ? "Tap the arrows to steer. Press ■ Stop to end the game." :
+      "Use the arrow keys on your keyboard, or click the arrows. Press Esc or ■ Stop to end the game."));
+    var pad = el("div", "lc-keys-pad");
+    [["up", "▲", "Up"], ["left", "◀", "Left"], ["down", "▼", "Down"], ["right", "▶", "Right"]].forEach(function (k) {
+      var b = el("button", "quiz-button pdf-secondary lc-key lc-key--" + k[0], k[1]);
+      b.type = "button";
+      b.setAttribute("aria-label", k[2] + " arrow");
+      b.addEventListener("click", function () { pressKey(k[0]); });
+      pad.appendChild(b);
+    });
+    keyPad.appendChild(pad);
+    outBox.appendChild(keyPad);
+    outWrap.appendChild(outBox);
     root.appendChild(outWrap);
+    var outLines = 0;
+    function clearOutput() { outText.textContent = ""; outLines = 0; outBox.hidden = !task.showOutput; }
+    function addText(text, cls) {
+      outBox.hidden = false;
+      if (cls) { var span = el("span", cls, text); outText.appendChild(span); }
+      else { outText.appendChild(document.createTextNode(text)); }
+      outLines += (text.match(/\n/g) || []).length;
+      while (outLines > 500 && outText.firstChild) {   // keep the last 500 lines
+        var first = outText.firstChild, gone = (first.textContent.match(/\n/g) || []).length;
+        outText.removeChild(first);
+        outLines -= gone;
+      }
+      outText.scrollTop = outText.scrollHeight;
+    }
+    stage.onText = function (ev) {
+      if (ev.k === "ctext") { outText.textContent = ""; outLines = 0; return; }
+      addText(ev.text + (ev.nl ? "\n" : ""));
+    };
+    clearOutput();
 
     var result = null;
     if (isTask) {
@@ -1460,7 +2035,7 @@
       runBtn.disabled = on;
       if (submitBtn) { submitBtn.disabled = on; }
     }
-    stopBtn.addEventListener("click", function () { stage.halt(); });
+    stopBtn.addEventListener("click", function () { if (live) { live.stop(); } else { stage.halt(); } });
 
     // Draws a finished run. after(stopped) runs when the turtle has finished (or Stop was pressed).
     function draw(res, speed, after) {
@@ -1468,6 +2043,7 @@
       hasRun = true;
       runNext(false);
       setBusy(true);
+      clearOutput();
       stage.play(res.events, kit.REDUCE ? "instant" : speed, function (stopped) {
         setBusy(false);
         after(stopped);
@@ -1486,6 +2062,7 @@
       cover.classList.add("is-loading");
       cover.hidden = false;
       say("");   // "Loading..." shows in the preview only, not in the line under the buttons
+      if (needsLive(area.value) || (course2 && FRAME_RE.test(stripComments(area.value)))) { runTimer = setTimeout(function () { startLive(typing); }, RUN_WAIT); return; }
       var res = run(area.value);
       runTimer = setTimeout(function () {
         cover.classList.remove("is-loading");
@@ -1505,6 +2082,105 @@
     }
     runBtn.addEventListener("click", runCode);
 
+    // Live mode: a program that asks for typed answers (READWORD, READLIST), reads keys (KEYP, READCHAR), runs FOREVER, or
+    // (Logo Course 2) uses WAIT runs a piece at a time. Between pauses the turtle draws at the chosen speed; a program with WAIT,
+    // keys or FOREVER is an animation or a game, so its pictures appear at once (frame mode) and WAIT takes real time.
+    var live = null, keyBuffer = [];
+    var course2 = kit.course === "logo-course-2";
+    function pressKey(k) {
+      if (!live) { return; }
+      if (live.waitingKey) { var f = live.waitingKey; live.waitingKey = null; f(k); }
+      else if (keyBuffer.length < 20) { keyBuffer.push(k); }
+    }
+    var KEY_NAMES = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", " ": "space", Enter: "enter" };
+    document.addEventListener("keydown", function (e) {
+      if (!live) { return; }
+      if (e.key === "Escape") { e.preventDefault(); live.stop(); return; }
+      if (!live.keys || e.ctrlKey || e.metaKey || e.altKey) { return; }
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") { return; }
+      var k = KEY_NAMES[e.key] || (e.key.length === 1 ? e.key.toLowerCase() : "");
+      if (!k) { return; }
+      e.preventDefault();   // arrow keys and space steer the turtle instead of scrolling the page
+      pressKey(k);
+    });
+    function startLive(typing) {
+      var text = area.value;
+      var usesKeys = /(^|[^A-Za-z0-9_.?:"])(READCHAR|RC|KEYP|KEY\?)(?![A-Za-z0-9_.?])/i.test(stripComments(text));
+      var frames = FRAME_RE.test(stripComments(text));
+      keyBuffer = [];
+      var io = {
+        live: true,
+        word: function () { return undefined; },
+        keyp: function () { return keyBuffer.length > 0; },
+        key: function () { return keyBuffer.length ? keyBuffer.shift() : undefined; }
+      };
+      var m = start(text, { io: io });
+      var timer = 0, raf = 0, ended = false;
+      var me = { keys: usesKeys, waitingKey: null, stop: function () { finish(true); } };
+      live = me;
+      cover.classList.remove("is-loading");
+      cover.hidden = true;
+      hasRun = true;
+      runNext(false);
+      setBusy(true);
+      clearOutput();
+      stage.reset();
+      keyPad.hidden = !usesKeys;
+      if (usesKeys) { outBox.hidden = false; }
+      function finish(stopped) {
+        if (ended) { return; }
+        ended = true;
+        clearTimeout(timer);
+        cancelAnimationFrame(raf);
+        if (stage.playing) { stage.stopPlay(); stage.current = null; stage.frame(); }
+        askForm.hidden = true;
+        keyPad.hidden = true;
+        if (live === me) { live = null; }
+        setBusy(false);
+        if (stopped) { say("Stopped. Press ▶ Run to start again."); return; }
+        if (m.res.error) {
+          showHelp(m.res.error);
+          say("The turtle stopped at line " + m.res.error.line + ". Read the yellow box to fix it.", true);
+          kit.reveal(help, false);
+        } else {
+          say("Done! Change your code and press ▶ Run again to try something new.");
+        }
+      }
+      function step(value) {
+        if (ended) { return; }
+        var r = m.gen.next(value);
+        var evs = m.res.events.splice(0);   // the new events since the last pause
+        stage.playMore(evs, frames || kit.REDUCE ? "instant" : speedSel.value, function (stopped) {
+          if (ended) { return; }
+          if (stopped) { finish(true); return; }
+          if (r.done) { finish(false); return; }
+          var req = r.value || {};
+          if (req.k === "wait") { timer = setTimeout(function () { step(); }, req.s * 1000); }
+          else if (req.k === "frame") { raf = requestAnimationFrame(function () { step(); }); }
+          else if (req.k === "key") {
+            if (keyBuffer.length) { step(keyBuffer.shift()); }
+            else { me.waitingKey = function (k) { step(k); }; }
+          } else if (req.k === "ask") {
+            outBox.hidden = false;
+            askForm.hidden = false;
+            askInput.value = "";
+            askForm.onsubmit = function (e) {
+              e.preventDefault();
+              var answer = askInput.value;
+              askForm.hidden = true;
+              addText(answer + "\n", "lc-typed");
+              if (kit.refreshNext) { kit.refreshNext(); }
+              step(answer);
+            };
+            if (kit.refreshNext) { kit.refreshNext(); }
+            Promise.resolve(kit.reveal(askForm, false)).then(function () { if (!ended) { askInput.focus({ preventScroll: true }); } });
+          } else { step(); }
+        });
+      }
+      Promise.resolve(kit.reveal(drawBox, typing)).then(function () { if (!ended) { step(); } });
+    }
+
     if (isTask) {
       var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
       submitBtn.addEventListener("click", function () {
@@ -1514,6 +2190,7 @@
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
         showHelp(null);
         say("");
+        if (live) { live.stop(); }
         runChecks(task.checks || [], area.value, function (marks, res) {
           // Submit only checks: the finished drawing appears at once (no replay of the turtle) and the screen then makes one smooth scroll.
           draw(res, "instant", function () {

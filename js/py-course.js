@@ -16,9 +16,10 @@
   // The HTML course (data-course="html-course") uses this same lesson player. js/html-course.js (window.HtmlCourse) gives it the
   // colours for HTML code and its own editor: a live preview of the web page, page checks for Submit and "Check your code" help.
   var HTML_COURSE = document.currentScript && document.currentScript.getAttribute("data-course") === "html-course";
-  // The Logo Course (data-course="logo-course") works the same way: js/logo-course.js (window.LogoCourse) gives it Logo colours and
-  // an editor where a turtle draws the code. EDITOR_COURSE is true for both, as they bring their own editor.
-  var LOGO_COURSE = document.currentScript && document.currentScript.getAttribute("data-course") === "logo-course";
+  // The Logo Courses (data-course="logo-course" and "logo-course-2") work the same way: js/logo-course.js (window.LogoCourse) gives
+  // them Logo colours and an editor where a turtle draws the code. EDITOR_COURSE is true for all of these, as they bring their own editor.
+  var LOGO_COURSE = document.currentScript && /^logo-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
+  var LOGO2 = LOGO_COURSE && document.currentScript.getAttribute("data-course") === "logo-course-2";
   var EDITOR_COURSE = HTML_COURSE || LOGO_COURSE;
   var H = LOGO_COURSE ? window.LogoCourse : HTML_COURSE ? window.HtmlCourse : window.PyHelp;
   if (!H) { return; }
@@ -34,7 +35,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGO_COURSE ? "computelounge-logocourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -548,7 +549,7 @@
     if (EDITOR_COURSE) {   // the HTML or Logo course's own editor (js/html-course.js, js/logo-course.js); it uses these helpers from this file
       return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, revealFinish: revealFinish,
         closeKeyboard: closeKeyboard, waitForSettle: waitForSettle, scrollFor: scrollFor, keyboardOpen: keyboardOpen,
-        download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE,
+        download: download, PHONE: PHONE, COARSE: COARSE, REDUCE: REDUCE, course: COURSE,
         refreshNext: function () { if (refreshNext) { refreshNext(); } } });
     }
     var self = this, n = ++editorCount, isTask = !!opts.task;
@@ -1411,8 +1412,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGO_COURSE ? "computelounge-logo-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGO_COURSE ? "Logo Course" : HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
+  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = LOGO2 ? "Logo Course 2" : LOGO_COURSE ? "Logo Course" : HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1427,7 +1428,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGO_COURSE ? "logo-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1447,7 +1448,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : LOGO_COURSE ? " on the Logo Course pages." : "."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : LOGO2 ? " on the Logo Course 2 pages." : LOGO_COURSE ? " on the Logo Course pages." : "."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });

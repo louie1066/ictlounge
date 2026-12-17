@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The flowchart symbols: a rounded box for start and stop, a rectangle for a process, a slanted box for input or output, a diamond for a decision, and arrows for the flow</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Flowchart symbols</text>
+  <rect x="40" y="70" width="220" height="56" rx="28.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150.0" y="105.92" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">START</text>
+  <text x="380" y="106" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Start or stop (terminator)</text>
+  <rect x="40" y="150" width="220" height="60" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="150.0" y="187.56" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 100</text>
+  <text x="380" y="188" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Process: do something</text>
+  <polygon points="58,234 260,234 242,294 40,294" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="150.0" y="271.56" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">PRINT XCOR</text>
+  <text x="380" y="272" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Input or output</text>
+  <polygon points="150,304.0 260.0,352 150,400.0 40.0,352" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="150" y="359.56" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Size &gt; 50?</text>
+  <text x="380" y="344" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Decision: a question</text>
+  <text x="380" y="372" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">with two ways out</text>
+  <path d="M110 444H190" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="380" y="452" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Flow line: what comes next</text>
+  <line x1="290" y1="98" x2="370" y2="98" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="290" y1="180" x2="370" y2="180" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="290" y1="264" x2="370" y2="264" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="290" y1="352" x2="370" y2="352" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="290" y1="444" x2="370" y2="444" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+</svg>

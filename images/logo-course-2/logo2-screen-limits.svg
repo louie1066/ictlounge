@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The walls of the screen at x = 150, x = -150, y = 150 and y = -150, with the middle at 0 0. The turtle at XCOR 30 and YCOR 70 is inside the walls</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="30" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where is the turtle?</text>
+  <rect x="160" y="76" width="320" height="320" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="160" y1="236" x2="480" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <line x1="320" y1="76" x2="320" y2="396" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+  <rect x="160.0" y="76.0" width="320.0" height="320.0" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <text x="320" y="64" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">y = 150</text>
+  <text x="320" y="420" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">y = -150</text>
+  <text x="152.0" y="242" font-size="20" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">x = -150</text>
+  <text x="488.0" y="242" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">x = 150</text>
+  <text x="328" y="258" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">0 0</text>
+  <line x1="352.0" y1="161.33333333333331" x2="352.0" y2="236" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 6"/>
+  <line x1="320" y1="161.33333333333331" x2="352.0" y2="161.33333333333331" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 6"/>
+  <g transform="translate(352.0 161.33333333333331) rotate(0) scale(1.6)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="374.0" y="157.33333333333331" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">XCOR 30</text>
+  <text x="374.0" y="183.33333333333331" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">YCOR 70</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XCOR and YCOR tell you where the turtle is.</text>
+</svg>

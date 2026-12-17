@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FOR [size 20 100 20] draws five squares from the same corner with sides of 20, 40, 60, 80 and 100. The start is 20, the end is 100 and the step is 20</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Counting in steps of 20</text>
+  <rect x="16" y="52" width="608" height="50" rx="8" fill="#0b1220"/>
+  <text x="28" y="83.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FOR </tspan><tspan fill="#7dd3fc">[size </tspan><tspan fill="#fbbf24">20 </tspan><tspan fill="#fbbf24">100 </tspan><tspan fill="#7dd3fc">20] </tspan><tspan fill="#7dd3fc">[REPEAT </tspan><tspan fill="#fbbf24">4 </tspan><tspan fill="#7dd3fc">[FD </tspan><tspan fill="#7dd3fc">:size </tspan><tspan fill="#7dd3fc">RT </tspan><tspan fill="#7dd3fc">90]]</tspan></text>
+  <text x="96" y="136" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">start 20</text>
+  <text x="228" y="136" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">end 100</text>
+  <text x="360" y="136" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">step 20</text>
+  <rect x="120" y="388.0" width="52.0" height="52.0" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="120" y="336.0" width="104.0" height="104.0" fill="none" stroke="#15803d" stroke-width="4"/>
+  <rect x="120" y="284.0" width="156.0" height="156.0" fill="none" stroke="#b45309" stroke-width="4"/>
+  <rect x="120" y="232.0" width="208.0" height="208.0" fill="none" stroke="#6d28d9" stroke-width="4"/>
+  <rect x="120" y="180.0" width="260.0" height="260.0" fill="none" stroke="#b91c1c" stroke-width="4"/>
+  <text x="180.0" y="410.0" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">20</text>
+  <text x="232.0" y="358.0" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">40</text>
+  <text x="284.0" y="306.0" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">60</text>
+  <text x="336.0" y="254.0" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">80</text>
+  <text x="388.0" y="202.0" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">100</text>
+  <g transform="translate(120 440) rotate(0) scale(1.2)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <text x="530" y="300" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">:size is</text>
+  <text x="530" y="332" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20, 40, 60,</text>
+  <text x="530" y="364" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80, 100</text>
+</svg>
