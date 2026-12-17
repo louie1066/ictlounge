@@ -78,12 +78,12 @@
      "code": [
       "<h1>Look up</h1>",
       "<p><a href=\"https://www.nasa.gov\">Rockets and planets</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">An encyclopedia</a></p>"
+      "<p><a href=\"https://info.cern.ch\">The first website</a></p>"
      ],
      "after": "<ul><li>Try it. You can see only the link text.</li><li>Click each link in the preview. The message shows the address from href.</li><li>The two links use different words, but each goes to the address in its own href.</li></ul>",
      "cheat": [
       {
-       "code": "<a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">An encyclopedia</a>",
+       "code": "<a href=\"https://info.cern.ch\">The first website</a>",
        "say": "The link text can be any words you choose."
       }
      ]
@@ -194,7 +194,7 @@
       "<!-- First link -->",
       "<!-- Second link -->"
      ],
-     "hint": "Write <a href=\"https://www.nasa.gov\">NASA</a> and change the address and the words. You can use https://www.nasa.gov, https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web or https://computelounge.com.",
+     "hint": "Write <a href=\"https://www.nasa.gov\">NASA</a> and change the address and the words. You can use https://www.nasa.gov, https://info.cern.ch or https://computelounge.com.",
      "checks": [
       {
        "type": "has",
@@ -225,7 +225,7 @@
      "solution": [
       "<h1>My Links</h1>",
       "<p><a href=\"https://www.nasa.gov\">NASA</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Wikipedia</a></p>"
+      "<p><a href=\"https://info.cern.ch\">The first website</a></p>"
      ]
     }
    ]
@@ -470,7 +470,7 @@
      "solution": [
       "<h1>My Favourite Websites</h1>",
       "<p><a href=\"https://www.nasa.gov\">Visit NASA</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Read Wikipedia</a></p>",
+      "<p><a href=\"https://info.cern.ch\">Read about the first website</a></p>",
       "<p><a href=\"about.html\">About me</a></p>"
      ]
     }
@@ -493,7 +493,7 @@
      },
      "code": [
       "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA</a> (new tab)</p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a> (same tab)</p>"
+      "<p><a href=\"https://info.cern.ch\">Visit the first website</a> (same tab)</p>"
      ],
      "after": "<ul><li>Try it. Click each link. The message under the preview says whether the link would open in a new tab or in the same tab.</li><li>The underscore in <code>_blank</code> is part of the name.</li><li>You may see <code>rel=\"noopener\"</code> on links in other pages. It is a safety setting that modern browsers now switch on for you, so you can leave it out for now.</li></ul>",
      "cheat": [
@@ -665,7 +665,7 @@
      "solution": [
       "<h1>Two Links</h1>",
       "<p><a href=\"https://www.nasa.gov\" target=\"_blank\">Visit NASA (opens in a new tab)</a></p>",
-      "<p><a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\">Visit Wikipedia</a></p>"
+      "<p><a href=\"https://info.cern.ch\">Visit the first website</a></p>"
      ]
     }
    ]
@@ -1099,7 +1099,7 @@
      "solution": [
       "<h1>Picture Menu</h1>",
       "<a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Visit the NASA website\"></a>",
-      "<a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\"><img src=\"star.svg\" alt=\"Read Wikipedia\"></a>"
+      "<a href=\"https://info.cern.ch\"><img src=\"star.svg\" alt=\"Visit the first website\"></a>"
      ]
     }
    ]
@@ -1308,7 +1308,7 @@
       "    <h1 id=\"top\">Space Facts</h1>",
       "    <p><a href=\"#facts\">Jump to the fun facts</a></p>",
       "    <p>Space is huge. Learn more at <a href=\"https://www.nasa.gov\" target=\"_blank\">the NASA website (opens in a new tab)</a>.</p>",
-      "    <a href=\"https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web\"><img src=\"rocket.png\" alt=\"Read about rockets on Wikipedia\"></a>",
+      "    <a href=\"https://www.nasa.gov\"><img src=\"rocket.png\" alt=\"Read about rockets on the NASA website\"></a>",
       "    <h2 id=\"facts\">Fun facts</h2>",
       "    <p>A day on Venus is longer than its year.</p>",
       "    <p><a href=\"#top\">Back to the top</a></p>",
