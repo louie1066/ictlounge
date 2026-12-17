@@ -1,0 +1,1180 @@
+{
+ "lessons": [
+  {
+   "id": "plan-your-page",
+   "title": "Plan Your Page",
+   "summary": "Turn an idea into a plan: choose a topic, think about who will read it, sketch the page, then start the code with placeholder comments.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From idea to plan",
+     "html": "<p>You now know enough HTML to build a whole web page of your own. Before you start typing, make a <strong>plan</strong>. A plan saves time, because you know what to build.</p><p>Start with three questions:</p><ul><li>What is my page about?</li><li>Who will read it?</li><li>What do I want them to know or do?</li></ul><!--term--><p>For example, a page about a school chess club could be for new students. They want to know when the club meets and how to join.</p>",
+     "terms": [
+      {
+       "word": "Audience",
+       "say": "The people you make your page for. Think about what they want to know."
+      }
+     ],
+     "image": {
+      "src": "html-course/html-plan-steps.svg",
+      "alt": "Four steps in a cycle: 1 Plan, choose a topic and who it is for. 2 Sketch, draw the page on paper first. 3 Build, write the HTML one part at a time. 4 Test, check every part works and looks right. A red arrow goes from Test back to Build: if you find a bug, fix it, then test again.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Sketch it first",
+     "html": "<p>Next, draw your page on paper. It does not need to be neat. Boxes with a few words in them are enough.</p><!--term--><p>Each box on your sketch becomes a tag. A box for the name of the page becomes an <code>&lt;h1&gt;</code>, a box of writing becomes a <code>&lt;p&gt;</code>, a picture becomes an <code>&lt;img&gt;</code>, and so on.</p>",
+     "terms": [
+      {
+       "word": "Sketch",
+       "say": "A quick drawing of your page on paper. It shows where each part goes before you write any code."
+      }
+     ],
+     "image": {
+      "src": "html-course/html-page-sketch.svg",
+      "alt": "A pencil sketch of a Chess Club page drawn as boxes: the heading Chess Club, a picture of a board, when we meet, the smaller heading How to join, ask Mr Lee, and a link to a chess website. Arrows match each box to its tag: h1, img, p, h2, p and a.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Placeholders first",
+     "html": "<p>Now start the code. Write the page frame first. Then add a comment for each box on your sketch, in the same order.</p><!--term--><p>The page still works, because the browser does not show comments. Next, replace the comments one at a time with real HTML. Run the page after each one.</p>",
+     "terms": [
+      {
+       "word": "Placeholder comment",
+       "say": "A comment that marks where a part of the page will go. You replace it with real HTML later.",
+       "eg": "<!-- Picture goes here -->"
+      }
+     ],
+     "image": {
+      "src": "html-course/html-placeholders.svg",
+      "alt": "Two code boxes. The first is a body with three placeholder comments: heading goes here, picture goes here, words go here. The browser does not show comments, so the page still works. In the second box the first comment has been replaced with the heading Chess Club, and the preview shows that heading: one part done.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Plan before you code: choose a topic and think about who will read it.",
+      "Sketch your page on paper. Each part of the sketch becomes a tag.",
+      "Start with the page frame and a placeholder comment for each part. Then fill them in one at a time."
+     ],
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Chess Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Chess Club</h1>",
+      "    <!-- Picture of a chess board -->",
+      "    <!-- When and where we meet -->",
+      "    <!-- How to join -->",
+      "  </body>",
+      "</html>"
+     ],
+     "after": "<ul><li>Try it. Only the heading shows. The comments are your to-do list.</li><li>Replace the comment on line 9 with <code>&lt;p&gt;We meet on Tuesdays in Room 4.&lt;/p&gt;</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "<!-- Picture goes here -->",
+       "say": "A placeholder comment marks a part you will add later."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Bake Sale</h1>",
+      "<!-- Price list goes here -->",
+      "<p>Friday at lunch time.</p>"
+     ],
+     "options": [
+      "Bake Sale as a heading, then Friday at lunch time.",
+      "Bake Sale, then Price list goes here, then Friday at lunch time.",
+      "Only Bake Sale",
+      "Price list goes here as a heading"
+     ],
+     "answer": 0,
+     "explain": "The browser does not show comments, so the placeholder is hidden. The heading and the paragraph show."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best first step for a new web page?",
+     "options": [
+      "Plan what it is about and who it is for",
+      "Type all the code as fast as you can",
+      "Choose the background colour",
+      "Find as many pictures as you can"
+     ],
+     "answer": 0,
+     "explain": "A plan tells you what to build. Colours and pictures come later, once you know what the page needs."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your sketch has a box for a link to the club's website. Which tag will it become?",
+     "options": [
+      "<a>",
+      "<img>",
+      "<h1>",
+      "<title>"
+     ],
+     "answer": 0,
+     "explain": "A link is made with the a tag. The img tag is for pictures, h1 is the main heading, and title goes in the head."
+    },
+    {
+     "type": "fill",
+     "ask": "Each part of the sketch is now a tag. Fill in the missing tags.",
+     "code": [
+      "<h1>Chess Club</[[h1]]>",
+      "<[[img]] src=\"star.svg\" alt=\"A gold star\">",
+      "<[[p]]>We meet on Tuesdays.</p>"
+     ],
+     "extra": [
+      "a",
+      "src"
+     ],
+     "explain": "The heading closes with </h1>. A picture uses the img tag, and a paragraph uses the p tag."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the to-do list hides the page",
+     "html": "<p>This page should show a heading and two paragraphs, but only the heading shows. One placeholder comment is not closed. Fix it.</p>",
+     "starter": [
+      "<h1>Chess Club</h1>",
+      "<!-- Picture goes here",
+      "<p>We meet on Tuesdays in Room 4.</p>",
+      "<p>Ask Mr Lee to join.</p>"
+     ],
+     "hint": "A comment carries on until the browser finds -->. Add --> to the end of line 2.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "p",
+       "min": 2,
+       "label": "Both paragraphs show",
+       "fail": "Close the comment on line 2 with -->."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Chess Club</h1>",
+      "<!-- Picture goes here -->",
+      "<p>We meet on Tuesdays in Room 4.</p>",
+      "<p>Ask Mr Lee to join.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from plan to page",
+     "pictures": true,
+     "html": "<p>Here is the plan for a page about something you like, written as placeholder comments. Replace each comment with real HTML. Your page needs:</p><ul><li>a main heading</li><li>a picture with alt text</li><li>a paragraph</li><li>a link to another website</li></ul><p>There are sample pictures you can use: <code>rocket.png</code>, <code>robot.png</code>, <code>tree.png</code>, <code>fish.gif</code>, <code>star.svg</code> and <code>sunset.jpg</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My Favourite Thing</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Main heading -->",
+      "    <!-- Picture with alt text -->",
+      "    <!-- A paragraph about it -->",
+      "    <!-- A link to find out more -->",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Replace each comment with one element, like <h1>Space</h1>, <img src=\"rocket.png\" alt=\"A red rocket\">, <p>...</p> and <a href=\"https://www.nasa.gov\">Visit the NASA website</a>.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "body h1",
+       "label": "Has a main heading",
+       "fail": "Replace the first comment with <h1>...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "img[src][alt]:not([alt=\"\"])",
+       "label": "Has a picture with alt text",
+       "fail": "Add <img src=\"...\" alt=\"...\"> with alt text that describes the picture."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "label": "Has a paragraph",
+       "fail": "Add a paragraph with <p>...</p>."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]",
+       "label": "Has a link to another website",
+       "fail": "Add a link with <a href=\"https://...\">link text</a>."
+      },
+      {
+       "type": "code_lacks",
+       "comments": true,
+       "pattern": "<!--\\s*(Main heading|Picture with alt text|A paragraph about it|A link to find out more)\\s*-->",
+       "label": "Every placeholder comment is replaced",
+       "fail": "Replace each placeholder comment with real HTML, then delete the comment."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>My Favourite Thing</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space</h1>",
+      "    <img src=\"rocket.png\" alt=\"A red rocket\">",
+      "    <p>I want to see a rocket launch one day.</p>",
+      "    <p><a href=\"https://www.nasa.gov\">Visit the NASA website</a></p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tidy-code",
+   "title": "Keep Your Code Tidy",
+   "summary": "Make your code easy to read and fix: one element on each line, indenting, small letters, and quotes around every value.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Code that is easy to read",
+     "html": "<p>The browser does not care how your code looks. Messy code and tidy code can make exactly the same page. But tidy code is much easier for <strong>you</strong> to read, and to fix when something goes wrong.</p><p>Tidy code has:</p><ul><li>one element on each line</li><li>indenting to show what is inside what</li><li>comments that label the parts of a long page</li></ul>",
+     "image": {
+      "src": "html-course/html-messy-tidy.svg",
+      "alt": "The same page written two ways. Messy code is squashed onto a few long lines, so it is hard to see what is inside what or find a missing tag. Tidy code has one element on each line, indented two spaces inside head and body. Both make the same page, but tidy code is easier for people to read and fix.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<!DOCTYPE html><html><head><title>Robot Club</title></head><body><h1>Robot Club</h1><p>We build robots on Thursdays.</p></body></html>"
+     ],
+     "after": "<ul><li>Try it. The page works, but the code is hard to read.</li><li>The next step shows the same page written tidily.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Tidy it up",
+     "html": "<p>Here is the same page, tidied up. Each element is on its own line. Lines inside another element start two spaces further in.</p><p>Now it is easy to see that the title is inside the head, and the heading is inside the body. A missing closing tag would stand out, too.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <p>We build robots on Thursdays.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "after": "<ul><li>Try it. The page looks exactly the same as before.</li><li>In the editor, press <strong>Tab</strong> to add two spaces.</li></ul>",
+     "cheat": [
+      {
+       "code": "  <h1>Robot Club</h1>",
+       "say": "Indent the lines inside an element by two spaces."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Small letters and quotes",
+     "html": "<p>Two more habits keep your code tidy:</p><ul><li>Write tags in <strong>small letters</strong>, like <code>&lt;h1&gt;</code>, not <code>&lt;H1&gt;</code>. Both work, but small letters are the normal way.</li><li>Put <strong>quotes</strong> around every attribute value, like <code>style=\"color: red\"</code>. Without quotes, the value stops at the first space.</li></ul>",
+     "image": {
+      "src": "html-course/html-quotes.svg",
+      "alt": "Two versions of a paragraph. With quotes, style=\"color: red\", the browser reads the whole value color: red and the text is red. Without quotes, style=color: red, the browser stops at the first space, reads only color:, and the text stays black.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<p style=\"color: red\">With quotes: red</p>",
+      "<p style=color: red>Without quotes: not red</p>"
+     ],
+     "after": "<ul><li>Try it. Only the first line is red.</li><li>Without quotes, the browser gets only <code>color:</code> and no colour.</li></ul>",
+     "remember": [
+      "Put each element on its own line, and indent the lines inside it.",
+      "Write tags in small letters, like <code>&lt;h1&gt;</code>.",
+      "Put quotes around every attribute value, like <code>alt=\"A robot\"</code>."
+     ],
+     "cheat": [
+      {
+       "code": "<p style=\"color: red\">Hi!</p>",
+       "say": "Put quotes around every attribute value."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1 style=\"color: green\">Robot Club</h1>",
+      "<h1 style=color: green>Robot News</h1>"
+     ],
+     "options": [
+      "Robot Club is green and Robot News is black",
+      "Both headings are green",
+      "Both headings are black",
+      "Robot News is green and Robot Club is black"
+     ],
+     "answer": 0,
+     "explain": "The first heading has quotes, so the browser reads color: green. The second has no quotes, so the value stops at the space and the heading stays black."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do we indent code?",
+     "options": [
+      "To make it easy to see what is inside what",
+      "To make the page look different",
+      "To make the page load faster",
+      "Because the browser needs the spaces"
+     ],
+     "answer": 0,
+     "explain": "The browser ignores the spaces, so the page looks the same. Indenting helps people read the code and spot a missing closing tag."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the tidy code. Add the missing closing tags.",
+     "code": [
+      "<body>",
+      "  <h1>Robot Club</[[h1]]>",
+      "  <p>We meet on Thursdays.</[[p]]>",
+      "</[[body]]>"
+     ],
+     "extra": [
+      "head",
+      "H1"
+     ],
+     "explain": "Each element closes with its own closing tag. The body closes last, because the heading and the paragraph are inside it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the colour that does not work",
+     "html": "<p>The heading should be purple, but it is black. Find the mistake on line 1 and fix it.</p>",
+     "starter": [
+      "<h1 style=color: purple>Robot Club</h1>",
+      "<p>We build robots on Thursdays.</p>"
+     ],
+     "hint": "The value has a space in it. Put quotes around it: style=\"color: purple\".",
+     "checks": [
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "purple",
+       "label": "The heading is purple",
+       "fail": "Put quotes around the style value on line 1."
+      },
+      {
+       "type": "code_has",
+       "pattern": "style\\s*=\\s*\"[^\"]*purple[^\"]*\"",
+       "label": "The value has quotes around it",
+       "fail": "Write style=\"color: purple\" with quotes."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 style=\"color: purple\">Robot Club</h1>",
+      "<p>We build robots on Thursdays.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy up the code",
+     "html": "<p>This page works, but the code is messy. Tidy it up so that:</p><ul><li>each element is on its own line, with the lines inside head and body indented</li><li>every tag is in small letters</li><li>the style value has quotes, so the heading turns teal</li></ul>",
+     "starter": [
+      "<!DOCTYPE html><html><head><title>Robot Club</title></head><body><H1 style=color: teal>Robot Club</H1><P>We build robots on Thursdays.</P></body></html>"
+     ],
+     "hint": "Press Enter after each closing tag, then press Tab to indent. Change H1 and P to h1 and p, and write style=\"color: teal\".",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\n",
+       "min": 8,
+       "label": "Each element is on its own line",
+       "fail": "Put each element on its own line. Press Enter after each closing tag."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\n[ \\t]+<h1",
+       "label": "The heading is indented inside the body",
+       "fail": "Indent the line with the h1 tag. Press Tab at the start of the line."
+      },
+      {
+       "type": "code_lacks",
+       "flags": "g",
+       "pattern": "</?[A-Z]+[\\s>]",
+       "label": "Every tag is in small letters",
+       "fail": "Change the capital letters in the tags to small letters, like <h1> and <p>."
+      },
+      {
+       "type": "style",
+       "selector": "h1",
+       "prop": "color",
+       "is": "teal",
+       "label": "The heading is teal",
+       "fail": "Put quotes around the style value: style=\"color: teal\"."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1 style=\"color: teal\">Robot Club</h1>",
+      "    <p>We build robots on Thursdays.</p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-and-fix",
+   "title": "Test and Fix Your Page",
+   "summary": "Test every part of your page with a checklist, then find and fix bugs calmly, one at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Test every part",
+     "html": "<p>A page can look fine and still have mistakes. A link might go nowhere, or a picture might have no alt text. You only find these mistakes if you test.</p><!--term--><!--term--><p>Use a checklist, so you do not forget a part.</p>",
+     "terms": [
+      {
+       "word": "Testing",
+       "say": "Checking that every part of your page looks right and works the way you planned."
+      },
+      {
+       "word": "Bug",
+       "say": "A mistake in your code that makes the page look wrong or not work."
+      }
+     ],
+     "image": {
+      "src": "html-course/html-test-checklist.svg",
+      "alt": "A testing checklist on a clipboard with five ticked boxes: the page matches your sketch, every link goes to the right place, every picture shows and has alt text, the text is easy to read, and Check your code finds no problems.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Click every link",
+     "html": "<p>Links are easy to get wrong, because they look fine until you click them.</p><ul><li>Click each link in the preview. The note shows where it goes.</li><li>Check that each web address starts with <code>https://</code>.</li><li>Check that each jump link moves to the right place.</li></ul>",
+     "code": [
+      "<h1 id=\"top\">Robot Club</h1>",
+      "<p><a href=\"#join\">How to join</a></p>",
+      "<p><a href=\"www.nasa.gov\">Robots in space</a></p>",
+      "<h2 id=\"join\">How to join</h2>",
+      "<p>Come to Room 4 on Thursday.</p>",
+      "<p><a href=\"#top\">Back to the top</a></p>"
+     ],
+     "after": "<ul><li>Try it, then click each link in the preview.</li><li>The Robots in space link looks fine, but its address has no <code>https://</code> at the start, so it is broken. Testing finds it.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Fix one bug at a time",
+     "html": "<p>When you find a bug, stay calm and follow the same steps each time.</p><ol><li><strong>Read</strong> the yellow box under your code. It names the mistake and the line.</li><li><strong>Find</strong> that line. Look closely at the tags, quotes and spelling.</li><li><strong>Fix</strong> one thing only.</li><li><strong>Run</strong> the page again and test that part.</li></ol><p>If you change lots of things at once, you will not know which change fixed the bug, or which one made a new bug.</p>",
+     "image": {
+      "src": "html-course/html-fix-loop.svg",
+      "alt": "A loop of four steps: 1 Read the message in the yellow box. 2 Find the line it names. 3 Fix one thing only. 4 Run and test that part again. If there is still a bug, go round again. Change one thing at a time, so you know what fixed it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Robot Club</h1>",
+      "<p>We meet on <strong>Thursdays.</p>",
+      "<p>Bring a pencil.</p>"
+     ],
+     "after": "<ul><li>Try it. Everything after Thursdays is bold, and the yellow box under the code names the mistake and the line.</li><li>Fix that one thing, then run it again.</li></ul>",
+     "remember": [
+      "Test every part of your page: words, pictures, links and colours.",
+      "Click every link in the preview to check where it goes.",
+      "Fix one bug at a time, then run your page again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<h1>Robot Club",
+      "<p>We build robots on Thursdays.</p>"
+     ],
+     "options": [
+      "Both lines show as a big heading",
+      "Robot Club as a heading, then a normal paragraph",
+      "Nothing shows",
+      "Only the paragraph shows"
+     ],
+     "answer": 0,
+     "explain": "The h1 is never closed, so the paragraph ends up inside the heading. Everything after it is big and bold."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your page looks fine. Do you still need to test it?",
+     "options": [
+      "Yes: a link or picture can look fine and still be wrong",
+      "No: if it looks fine, it is fine",
+      "Only if Check your code finds a problem",
+      "Only on a phone"
+     ],
+     "answer": 0,
+     "explain": "Some bugs only show when you click a link or read the code. Testing every part finds them before your visitors do."
+    },
+    {
+     "type": "quiz",
+     "ask": "Check your code says there is a problem on line 7. What should you do first?",
+     "options": [
+      "Read the message, then look closely at line 7",
+      "Delete the whole page and start again",
+      "Change lines 1 to 6",
+      "Ignore it, because the page looks fine"
+     ],
+     "answer": 0,
+     "explain": "The message tells you what is wrong and where. Read it, look at that line, and fix one thing."
+    },
+    {
+     "type": "fill",
+     "ask": "Fix the two bugs: close the heading and complete the address.",
+     "code": [
+      "<h1>Robot Club</[[h1]]>",
+      "<a href=\"[[https://]]www.nasa.gov\">Robots in space</a>"
+     ],
+     "extra": [
+      "h2",
+      "www."
+     ],
+     "explain": "The heading needs its closing tag. A web address in href must start with https://, or the link is broken."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the page that looks fine",
+     "html": "<p>This page looks fine, but testing finds a bug. Click each link in the preview. One of them does not jump where it should. Fix it.</p>",
+     "starter": [
+      "<h1 id=\"top\">Robot Club</h1>",
+      "<p><a href=\"#meet\">When we meet</a></p>",
+      "<h2 id=\"meeting\">When we meet</h2>",
+      "<p>Thursdays after school.</p>",
+      "<p><a href=\"#top\">Back to the top</a></p>"
+     ],
+     "hint": "The name after the # must match the id exactly. Look at line 2 and line 3.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href^=\"#\"]:not([href=\"#top\"])",
+       "label": "Has a jump link",
+       "fail": "Keep the jump link on line 2."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "href=\"#meet\"[\\s\\S]*id=\"meeting\"",
+       "label": "The jump link and the id match",
+       "fail": "Make the name after the # on line 2 match the id on line 3."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1 id=\"top\">Robot Club</h1>",
+      "<p><a href=\"#meeting\">When we meet</a></p>",
+      "<h2 id=\"meeting\">When we meet</h2>",
+      "<p>Thursdays after school.</p>",
+      "<p><a href=\"#top\">Back to the top</a></p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test and fix a page",
+     "pictures": true,
+     "html": "<p>This page has three bugs. Test it, then fix them one at a time. When you have finished:</p><ul><li>Fun facts is a heading, and the line under it is normal text</li><li>the picture has alt text</li><li>the link to NASA works</li></ul>",
+     "starter": [
+      "<h1>Space Club</h1>",
+      "<img src=\"rocket.png\">",
+      "<h2>Fun facts",
+      "<p>A day on Venus is longer than its year.</p>",
+      "<p><a href=\"www.nasa.gov\">Visit the NASA website</a></p>"
+     ],
+     "hint": "Close the h2 with </h2>. Add alt text to the img, like alt=\"A red rocket\". Start the address with https://.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h2 p",
+       "max": 0,
+       "label": "The paragraph is not inside the heading",
+       "fail": "Close the heading on line 3 with </h2>."
+      },
+      {
+       "type": "has",
+       "selector": "img[alt]:not([alt=\"\"])",
+       "label": "The picture has alt text",
+       "fail": "Add alt text to the picture, like alt=\"A red rocket\"."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"]",
+       "label": "The link to NASA works",
+       "fail": "Start the address with https://."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Space Club</h1>",
+      "<img src=\"rocket.png\" alt=\"A red rocket\">",
+      "<h2>Fun facts</h2>",
+      "<p>A day on Venus is longer than its year.</p>",
+      "<p><a href=\"https://www.nasa.gov\">Visit the NASA website</a></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-in-stages",
+   "title": "Build a Page in Stages",
+   "summary": "Watch a Robot Club page grow in three stages: the words, then the colours, then the pictures and links. Test after every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stage 1: the frame and the words",
+     "html": "<p>A big page is easier to build in <strong>stages</strong>. Each stage adds a few things. Then you test before you go on.</p><p>Stage 1 is the frame and the words: the title, the headings and the paragraphs. Get these right first, because everything else is added around them.</p>",
+     "image": {
+      "src": "html-course/html-build-stages.svg",
+      "alt": "Three small pages side by side. Stage 1, words: black headings and paragraphs on white. Stage 2, colours: a pale blue background and dark blue headings. Stage 3, pictures and links: a robot picture and two blue links. A green tick under each stage shows it was tested before the next stage began.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <p>We build and program robots.</p>",
+      "    <h2>When we meet</h2>",
+      "    <p>Thursdays after school in Room 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "after": "<ul><li>Try it. Check the words and headings before you add anything else.</li><li>Are the headings in the right order, h1 then h2?</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Stage 2: colours and fonts",
+     "html": "<p>Stage 2 adds the colours and the font. Only the body and the two headings change. Every other line stays the same.</p><p>Test straight away: is the text still easy to read on the background?</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body style=\"background-color: #e0f2fe\">",
+      "    <h1 style=\"color: #1e3a8a; font-family: Arial, sans-serif\">Robot Club</h1>",
+      "    <p>We build and program robots.</p>",
+      "    <h2 style=\"color: #1e3a8a\">When we meet</h2>",
+      "    <p>Thursdays after school in Room 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "after": "<ul><li>Try it. Only lines 6, 7 and 9 changed.</li><li>Dark blue text on pale blue is easy to read, so stage 2 passes the test.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Stage 3: pictures and links",
+     "html": "<p>Stage 3 adds a picture, a jump link, a link to another website and a Back to the top link.</p><p>Test each new part: does the picture show, and does every link go where it should?</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body style=\"background-color: #e0f2fe\">",
+      "    <h1 id=\"top\" style=\"color: #1e3a8a; font-family: Arial, sans-serif\">Robot Club</h1>",
+      "    <img src=\"robot.png\" alt=\"A friendly blue robot\" width=\"150\">",
+      "    <p>We build and program robots. <a href=\"#meet\">When do we meet?</a></p>",
+      "    <p>See real robots on <a href=\"https://www.nasa.gov\" target=\"_blank\">the NASA website (opens in a new tab)</a>.</p>",
+      "    <h2 id=\"meet\" style=\"color: #1e3a8a\">When we meet</h2>",
+      "    <p>Thursdays after school in Room 4.</p>",
+      "    <p><a href=\"#top\">Back to the top</a></p>",
+      "  </body>",
+      "</html>"
+     ],
+     "after": "<ul><li>Try it, then click every link in the preview.</li><li>If something breaks now, you know it was one of the stage 3 lines.</li></ul>",
+     "remember": [
+      "Build your page in stages: the words first, then the colours, then the pictures and links.",
+      "Test after every stage, so you know which change made a bug.",
+      "Save your work after each stage, so you never lose it."
+     ],
+     "cheat": [
+      {
+       "code": "<h1 id=\"top\">Robot Club</h1>",
+       "say": "Stage 3: give the heading an id for a Back to the top link."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is it a good idea to test after every stage?",
+     "options": [
+      "If something breaks, you know it was the last stage",
+      "It makes the page load faster",
+      "The browser needs it",
+      "It adds a background colour"
+     ],
+     "answer": 0,
+     "explain": "Each stage only adds a few lines. If the page breaks, the bug must be in those lines, so it is quick to find."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "code": [
+      "<body style=\"background-color: navy\">",
+      "  <h1>Robot Club</h1>",
+      "</body>"
+     ],
+     "options": [
+      "Black text on dark blue: hard to read",
+      "White text on dark blue",
+      "Black text on white",
+      "Dark blue text on white"
+     ],
+     "answer": 0,
+     "explain": "Only the background changed. The text is still black, which is hard to read on navy. Testing after stage 2 catches this, so you can change the text colour too."
+    },
+    {
+     "type": "fill",
+     "ask": "Stage 3: open the link in a new tab, and show the picture with alt text.",
+     "code": [
+      "<a href=\"https://www.nasa.gov\" [[target]]=\"_blank\">Robots in space</a>",
+      "<img [[src]]=\"robot.png\" [[alt]]=\"A friendly robot\" width=\"150\">"
+     ],
+     "extra": [
+      "href",
+      "id"
+     ],
+     "explain": "target=\"_blank\" opens the link in a new tab. src says which picture to show, and alt describes it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: stage 3 broke the page",
+     "html": "<p>Stage 3 added a link, and now some of the words have gone. Find the mistake in the link and fix it.</p>",
+     "starter": [
+      "<h1>Robot Club</h1>",
+      "<p>Learn more at <a href=\"https://www.nasa.gov>the NASA website</a>.</p>",
+      "<p>Thursdays after school.</p>"
+     ],
+     "hint": "Every attribute value needs a quote at the start and at the end. Look at the end of the address on line 2.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href=\"https://www.nasa.gov\"]",
+       "text": "the NASA website",
+       "label": "The link to NASA shows",
+       "fail": "Add the missing quote after the address on line 2."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "min": 2,
+       "label": "Both paragraphs show",
+       "fail": "Add the missing quote after the address on line 2."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Robot Club</h1>",
+      "<p>Learn more at <a href=\"https://www.nasa.gov\">the NASA website</a>.</p>",
+      "<p>Thursdays after school.</p>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add stage 3",
+     "pictures": true,
+     "html": "<p>This is the Robot Club page after stage 2. Add stage 3. Your page needs:</p><ul><li><code>id=\"top\"</code> on the main heading</li><li>a picture with alt text and a width</li><li>a link to another website that opens in a <strong>new tab</strong></li><li>a <strong>Back to the top</strong> link at the bottom</li></ul>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body style=\"background-color: #e0f2fe\">",
+      "    <h1 style=\"color: #1e3a8a; font-family: Arial, sans-serif\">Robot Club</h1>",
+      "    <p>We build and program robots.</p>",
+      "    <h2 style=\"color: #1e3a8a\">When we meet</h2>",
+      "    <p>Thursdays after school in Room 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Use <img src=\"robot.png\" alt=\"...\" width=\"150\">, add target=\"_blank\" to a link with https://, and finish with <a href=\"#top\">Back to the top</a>.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "body h1[id=\"top\"]",
+       "label": "The main heading has id=\"top\"",
+       "fail": "Add id=\"top\" to the h1."
+      },
+      {
+       "type": "has",
+       "selector": "img[src][alt][width]:not([alt=\"\"])",
+       "label": "Has a picture with alt text and a width",
+       "fail": "Add <img src=\"...\" alt=\"...\" width=\"150\">."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"][target=\"_blank\"]",
+       "label": "A link to another website opens in a new tab",
+       "fail": "Add a link with a web address and target=\"_blank\"."
+      },
+      {
+       "type": "has",
+       "selector": "a[href=\"#top\"]",
+       "label": "Has a Back to the top link",
+       "fail": "Add <a href=\"#top\">Back to the top</a>."
+      },
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "changed": true,
+       "label": "Keeps the stage 2 background",
+       "fail": "Keep the background colour on the body tag."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body style=\"background-color: #e0f2fe\">",
+      "    <h1 id=\"top\" style=\"color: #1e3a8a; font-family: Arial, sans-serif\">Robot Club</h1>",
+      "    <img src=\"robot.png\" alt=\"A friendly blue robot\" width=\"150\">",
+      "    <p>We build and program robots. <a href=\"#meet\">When do we meet?</a></p>",
+      "    <p>See real robots on <a href=\"https://www.nasa.gov\" target=\"_blank\">the NASA website (opens in a new tab)</a>.</p>",
+      "    <h2 id=\"meet\" style=\"color: #1e3a8a\">When we meet</h2>",
+      "    <p>Thursdays after school in Room 4.</p>",
+      "    <p><a href=\"#top\">Back to the top</a></p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Final Quiz and Project",
+   "summary": "Check what you have learned in the whole course, then plan, build and test a web page of your own.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Final review",
+     "html": "<p>You have reached the end of HTML Course 1. Time to check what you have learned.</p><ol><li>Answer eight quiz questions from the whole course.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the final project: a web page of your own, on a topic you choose.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p><p>When you finish, you are ready for HTML Course 2. It is planned to add CSS, lists, tables and websites with more than one page.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the head of a page hold?",
+     "options": [
+      "Information about the page, such as its title",
+      "The headings you see on the page",
+      "The pictures",
+      "The links"
+     ],
+     "answer": 0,
+     "explain": "The head holds information about the page, such as the title on the browser tab. Everything you see goes in the body."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tag makes the biggest, most important heading?",
+     "options": [
+      "<h1>",
+      "<h6>",
+      "<head>",
+      "<p>"
+     ],
+     "answer": 0,
+     "explain": "h1 is the main heading. h6 is the smallest heading, head is the top part of the page, and p is a paragraph."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which style makes the text blue?",
+     "options": [
+      "style=\"color: blue\"",
+      "style=\"background-color: blue\"",
+      "color=\"blue\"",
+      "style=\"font: blue\""
+     ],
+     "answer": 0,
+     "explain": "The color property sets the text colour. background-color colours the space behind the text."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which hex colour code is red?",
+     "options": [
+      "#ff0000",
+      "#00ff00",
+      "#0000ff",
+      "#000000"
+     ],
+     "answer": 0,
+     "explain": "The first pair is red, the second green and the third blue. ff0000 means full red, no green and no blue."
+    },
+    {
+     "type": "quiz",
+     "ask": "What should alt text do?",
+     "options": [
+      "Describe the picture for people who cannot see it",
+      "Give the picture's file name",
+      "Make the picture load faster",
+      "Turn the picture into a link"
+     ],
+     "answer": 0,
+     "explain": "A screen reader reads the alt text out loud, and it shows if the picture cannot load."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which link opens in a new tab?",
+     "options": [
+      "<a href=\"https://www.nasa.gov\" target=\"_blank\">NASA</a>",
+      "<a href=\"https://www.nasa.gov\">NASA</a>",
+      "<a href=\"#nasa\">NASA</a>",
+      "<a target=\"https://www.nasa.gov\">NASA</a>"
+     ],
+     "answer": 0,
+     "explain": "target=\"_blank\" opens the link in a new tab. The address still goes in href."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a sketch of your page for?",
+     "options": [
+      "Planning where each part goes before you code",
+      "Showing the finished page to visitors",
+      "Testing the links",
+      "Choosing the file name"
+     ],
+     "answer": 0,
+     "explain": "A sketch is part of your plan. Each box on it becomes a tag when you build the page."
+    },
+    {
+     "type": "quiz",
+     "ask": "You add a new picture and the page breaks. What is the best thing to do?",
+     "options": [
+      "Look at the code you just added, fix one thing, and test again",
+      "Start the whole page again",
+      "Delete all the pictures",
+      "Leave it, the page will fix itself"
+     ],
+     "answer": 0,
+     "explain": "The bug is almost certainly in the lines you just added. Fix one thing at a time and run the page after each fix."
+    },
+    {
+     "type": "fill",
+     "ask": "Make the picture a link that opens in a new tab.",
+     "code": [
+      "<a href=\"https://www.nasa.gov\" [[target]]=\"_blank\">",
+      "  <img [[src]]=\"rocket.png\" [[alt]]=\"Visit the NASA website\">",
+      "</a>"
+     ],
+     "extra": [
+      "href",
+      "id"
+     ],
+     "explain": "target goes on the a tag. The img inside the link needs src for the picture and alt to say where the link goes."
+    },
+    {
+     "type": "fill",
+     "ask": "Give the page a background colour, and add a placeholder comment.",
+     "code": [
+      "<body [[style]]=\"[[background-color]]: #fef3c7\">",
+      "  [[<!--]] Picture goes here [[-->]]",
+      "</body>"
+     ],
+     "extra": [
+      "color",
+      "//"
+     ],
+     "explain": "background-color goes in the style attribute of the body. A comment starts with <!-- and ends with -->."
+    },
+    {
+     "type": "code",
+     "title": "Final project: your own web page",
+     "pictures": true,
+     "project": true,
+     "html": "<p>Use everything from the course to plan, build and test a web page about a topic you choose, such as a hobby, a pet, a sport, a place or a club. Follow the four steps: plan, sketch, build in stages, then test. The starter code has a placeholder comment for each part.</p><p>Your page must have:</p><ul><li>the <code>&lt;!DOCTYPE html&gt;</code> line and the html, head and body elements</li><li>a <strong>title</strong> in the head</li><li>a <strong>comment</strong> that says who made the page</li><li>a main heading (<code>&lt;h1&gt;</code>) with <code>id=\"top\"</code></li><li>at least <strong>two</strong> smaller headings (<code>&lt;h2&gt;</code>) and at least <strong>two</strong> paragraphs</li><li>a background colour for the <strong>whole page</strong>, and a text colour on at least one heading</li><li>a <strong>picture</strong> with alt text and a width</li><li>a link to another website that opens in a <strong>new tab</strong></li><li>a <strong>jump link</strong> to one of your smaller headings, and a <strong>Back to the top</strong> link</li></ul><p><strong>Extra challenge:</strong> use a hex colour code, make a picture link, or press <strong>Add picture</strong> to use a photo of your own.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title></title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Made by: -->",
+      "    <!-- Main heading with id=\"top\" -->",
+      "    <!-- Jump link -->",
+      "    <!-- Picture -->",
+      "    <!-- First smaller heading and paragraph -->",
+      "    <!-- Second smaller heading and paragraph -->",
+      "    <!-- Link to another website -->",
+      "    <!-- Back to the top link -->",
+      "  </body>",
+      "</html>"
+     ],
+     "hint": "Fill in one placeholder at a time and run your page after each one. Give one h2 an id, like id=\"help\", and link to it with href=\"#help\".",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "^\\s*<!DOCTYPE html>",
+       "label": "Starts with <!DOCTYPE html>",
+       "fail": "Keep <!DOCTYPE html> as the first line."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<title>\\s*[^<\\s][^<]*</title>",
+       "label": "Has a title in the head",
+       "fail": "Write the name of your page between <title> and </title>."
+      },
+      {
+       "type": "code_has",
+       "comments": true,
+       "pattern": "<!--[^>]*made by:?\\s*[a-z]",
+       "label": "A comment says who made the page",
+       "fail": "Write your name in the comment, like <!-- Made by Sam -->."
+      },
+      {
+       "type": "has",
+       "selector": "body h1[id=\"top\"]",
+       "label": "The main heading has id=\"top\"",
+       "fail": "Add a main heading with <h1 id=\"top\">...</h1>."
+      },
+      {
+       "type": "has",
+       "selector": "body h2",
+       "min": 2,
+       "label": "Has at least two smaller headings",
+       "fail": "Add two smaller headings with <h2>...</h2>."
+      },
+      {
+       "type": "has",
+       "selector": "body p",
+       "min": 2,
+       "label": "Has at least two paragraphs",
+       "fail": "Add a paragraph under each smaller heading with <p>...</p>."
+      },
+      {
+       "type": "style",
+       "selector": "body",
+       "prop": "background-color",
+       "changed": true,
+       "label": "The whole page has a background colour",
+       "fail": "Add a style with a background-color to the <body> tag."
+      },
+      {
+       "type": "style",
+       "selector": "h1, h2",
+       "prop": "color",
+       "changed": true,
+       "label": "A heading has a text colour",
+       "fail": "Add style=\"color: ...\" to one of your headings."
+      },
+      {
+       "type": "has",
+       "selector": "img[src][alt][width]:not([alt=\"\"])",
+       "label": "Has a picture with alt text and a width",
+       "fail": "Add <img src=\"...\" alt=\"...\" width=\"...\">."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"https://\"][target=\"_blank\"]",
+       "label": "A link to another website opens in a new tab",
+       "fail": "Add a link with a web address and target=\"_blank\"."
+      },
+      {
+       "type": "has",
+       "selector": "a[href^=\"#\"]:not([href=\"#top\"])",
+       "label": "Has a jump link to a smaller heading",
+       "fail": "Add a link that starts with #, like href=\"#help\", and give an h2 that id."
+      },
+      {
+       "type": "has",
+       "selector": "a[href=\"#top\"]",
+       "label": "Has a Back to the top link",
+       "fail": "Add <a href=\"#top\">Back to the top</a>."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": ">\\s*(click here|here|link)\\s*</a>",
+       "label": "Each link text says where the link goes",
+       "fail": "Change the link text so it says where the link goes, not just click here."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your code to point out",
+       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Night Sky Club</title>",
+      "  </head>",
+      "  <body style=\"background-color: #eef2ff\">",
+      "    <!-- Made by Alex Chan -->",
+      "    <h1 id=\"top\" style=\"color: #3730a3\">Night Sky Club</h1>",
+      "    <p><a href=\"#join\">How to join</a></p>",
+      "    <img src=\"star.svg\" alt=\"A bright yellow star\" width=\"150\">",
+      "    <h2 style=\"color: #3730a3\">What we do</h2>",
+      "    <p>We look at the stars, the Moon and the planets.</p>",
+      "    <p>See space photos on <a href=\"https://www.nasa.gov\" target=\"_blank\">the NASA website (opens in a new tab)</a>.</p>",
+      "    <h2 id=\"join\" style=\"color: #3730a3\">How to join</h2>",
+      "    <p>Come to the science room on Friday evening.</p>",
+      "    <p><a href=\"#top\">Back to the top</a></p>",
+      "  </body>",
+      "</html>"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same page written two ways. Messy code is squashed onto a few long lines, so it is hard to see what is inside what or find a missing tag. Tidy code has one element per line, indented two spaces inside head and body. Both make the same page, but tidy code is easier for people to read and fix</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same page, written two ways</text>
+  <rect x="16" y="56" width="296" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="88" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ Messy</text>
+  <rect x="28" y="100" width="272" height="136" rx="8" fill="#0b1220"/>
+  <text x="38" y="127.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;html&gt;&lt;head&gt;&lt;title&gt;Robots</tspan></text>
+  <text x="38" y="151.65" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;</tspan></text>
+  <text x="38" y="176.3" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">Robots&lt;/h1&gt;&lt;p&gt;Join us!&lt;/p</tspan></text>
+  <text x="38" y="200.95" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&gt;&lt;/body&gt;&lt;/html&gt;</tspan></text>
+  <text x="164" y="280" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Hard to see what</text>
+  <text x="164" y="306" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">is inside what.</text>
+  <text x="164" y="344" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A missing tag</text>
+  <text x="164" y="370" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">is hard to find.</text>
+  <rect x="328" y="56" width="296" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="88" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓ Tidy</text>
+  <rect x="340" y="100" width="272" height="274" rx="8" fill="#0b1220"/>
+  <text x="350" y="127.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;html&gt;</tspan></text>
+  <text x="350" y="151.65" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;head&gt;</tspan></text>
+  <text x="350" y="176.3" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">    &lt;title&gt;Robots&lt;/title&gt;</tspan></text>
+  <text x="350" y="200.95" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;/head&gt;</tspan></text>
+  <text x="350" y="225.6" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;body&gt;</tspan></text>
+  <text x="350" y="250.25" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">    &lt;h1&gt;Robots&lt;/h1&gt;</tspan></text>
+  <text x="350" y="274.9" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">    &lt;p&gt;Join us!&lt;/p&gt;</tspan></text>
+  <text x="350" y="299.54999999999995" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;/body&gt;</tspan></text>
+  <text x="350" y="324.2" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/html&gt;</tspan></text>
+  <rect x="16" y="404" width="608" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="432" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both make the same page in the browser.</text>
+  <text x="320" y="458" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tidy code is easier for people to read and fix.</text>
+</svg>

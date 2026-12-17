@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four steps in a cycle: 1 Plan, choose a topic and who it is for. 2 Sketch, draw the page on paper first. 3 Build, write the HTML one part at a time. 4 Test, check every part works and looks right. A red arrow goes from Test back to Build: found a bug, fix it, then test again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four steps to a great page</text>
+  <rect x="40" y="70" width="250" height="130" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="112" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. Plan</text>
+  <text x="165" y="150" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Choose a topic and</text>
+  <text x="165" y="176" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">who it is for.</text>
+  <rect x="350" y="70" width="250" height="130" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="475" y="112" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">2. Sketch</text>
+  <text x="475" y="150" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Draw the page on</text>
+  <text x="475" y="176" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">paper first.</text>
+  <rect x="350" y="270" width="250" height="130" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="312" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3. Build</text>
+  <text x="475" y="350" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Write the HTML one</text>
+  <text x="475" y="376" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">part at a time.</text>
+  <rect x="40" y="270" width="250" height="130" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="312" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4. Test</text>
+  <text x="165" y="350" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Check every part</text>
+  <text x="165" y="376" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">works and looks right.</text>
+  <path d="M296 135H344" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M475 206V264" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M344 320H296" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M165 406C165 456 475 456 475 412" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Found a bug? Fix it, then test again.</text>
+</svg>
