@@ -7357,3 +7357,67 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .lc-key--left { grid-column: 1; grid-row: 2; }
 .lc-key--down { grid-column: 2; grid-row: 2; }
 .lc-key--right { grid-column: 3; grid-row: 2; }
+
+/* ---------- Game Vault: the player on a game page (js/game-vault.js) ----------
+   A text screen with a command box under it. The colours follow the Python console: dark screen in dark mode, white in light mode.
+   Full screen (gv--full) covers the page, or fills the screen when the browser allows real full screen. */
+.gv {
+  --gv-bg: #0b1220; --gv-text: #e2e8f0; --gv-cmd: #fcd34d; --gv-line: #334155; --gv-bar: #111c33;
+  display: block; margin: 16px 0 24px;
+}
+:root[data-theme="light"] .gv { --gv-bg: #ffffff; --gv-text: #0b1220; --gv-cmd: #8a5a00; --gv-line: #d0d1d5; --gv-bar: #f1f5f9; }
+.gv[hidden] { display: none; }
+.gv-card { max-width: none; }
+.gv-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 8px 12px; background: var(--gv-bar); border: 2px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0;
+}
+.gv-bar-title { margin: 0; font-weight: 700; color: var(--title); }
+.gv-bar-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.gv-btn { margin: 0; min-height: 40px; }
+.gv-screen {
+  box-sizing: border-box; height: clamp(20rem, 60vh, 38rem); height: clamp(20rem, 60dvh, 38rem); margin: 0; padding: 12px 14px; overflow-y: auto; overflow-x: hidden;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1rem; line-height: 1.5;
+  color: var(--gv-text); background: var(--gv-bg); border: 2px solid var(--border); border-radius: 0;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.gv-screen:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.gv-line { margin: 0; }
+.gv-blank { height: 0.7em; }
+.gv-cmd { color: var(--gv-cmd); font-weight: 700; }
+.gv-form { display: flex; align-items: stretch; gap: 8px; padding: 8px 12px; background: var(--gv-bar); border: 2px solid var(--border); border-top: 0; }
+.gv-prompt { display: flex; align-items: center; font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-weight: 700; color: var(--gv-cmd); }
+.gv-input {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 6px 10px; font: inherit; font-size: 1rem;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 6px;
+}
+.gv-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gv-input:disabled, .gv-send:disabled, .gv-chip:disabled { opacity: 0.55; cursor: not-allowed; }
+.gv-send { margin: 0; min-width: 5rem; }
+.gv-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: var(--gv-bar); border: 2px solid var(--border); border-top: 0; border-radius: 0 0 8px 8px; }
+.gv-chip {
+  min-height: 44px; min-width: 44px; padding: 6px 14px; font: inherit; font-size: 0.95rem; font-weight: 700; color: var(--text); background: var(--surface);
+  border: 2px solid var(--border); border-radius: 6px; cursor: pointer; touch-action: manipulation;
+}
+.gv-chip:hover:not(:disabled), .gv-chip:focus-visible { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+.gv-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gv-note { min-height: 1.5em; margin: 8px 0 0; font-weight: 700; }
+.gv-licence p { margin: 0.6em 0; }
+.lesson-table--facts th { width: 11rem; }
+@media (max-width: 767px) {
+  .lesson-table--facts th { width: 7.5rem; }
+  .gv-screen { height: clamp(18rem, 55vh, 30rem); height: clamp(18rem, 55dvh, 30rem); font-size: 0.95rem; padding: 10px; }
+  .gv-send { min-width: 4rem; padding-left: 10px; padding-right: 10px; }
+}
+/* Full screen: the player fills the screen. The text screen takes all the space left over. */
+.gv--full {
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; margin: 0; padding: 8px;
+  background: var(--bg); overflow: auto;
+}
+.gv--full:fullscreen, .gv--full:-webkit-full-screen { background: var(--bg); }
+.gv--full .gv-screen { flex: 1 1 auto; height: auto; min-height: 8rem; font-size: clamp(1rem, 1.25vw, 1.25rem); }
+.gv--full .gv-bar, .gv--full .gv-form, .gv--full .gv-quick, .gv--full .gv-note { flex: none; }
+html.gv-lock, html.gv-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { .gv-screen { scroll-behavior: auto; } }
+@media print { .gv, .gv-bar, .gv-form, .gv-quick { display: none !important; } }
