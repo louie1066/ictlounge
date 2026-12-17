@@ -1019,15 +1019,17 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
-    nav += [nav_chip(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
+    nav += [games_nav_group(root, nav_active)] if GAMES else []
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
-    drawer += [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key) for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
+    drawer += [games_drawer_group(root, nav_active)] if GAMES else []
     head = PAGE_SCRIPT.sub(lambda m: f'{m.group(1)}?v={asset_version()}"', head)
     if share and path is not None:
         # The Share button sits beside the page's first heading (the page title), in the same row.
@@ -2072,7 +2074,9 @@ def home_content(lessons=(), news=()):
                   "A weekly look at new games, consoles and the business behind them, written so anyone can follow it."),
         home_tile("blog/index.html", "blog", plural(len(BLOG["posts"]), "article"), "Blog",
                   "Longer stories about how computers and video games got to where they are, from early machines to modern consoles."),
-    ])
+    ] + ([home_tile(f"{GAME_VAULT_DIR}/index.html", "gaming", plural(len(GAMES), "game"), GAME_VAULT_NAME,
+                    "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.")]
+         if GAMES else []))
 
     audiences = (
         ("student", "For students",
@@ -2147,6 +2151,15 @@ def with_breadcrumbs(title, body):
             f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
+# The Game Vault section (see the Game Vault block further down). The name, address and introduction are set here, so renaming the section means changing this one place.
+GAME_VAULT_NAME = "Game Vault"
+GAME_VAULT_DIR = "games"          # folder of the section on the site: games/index.html, games/<id>.html
+GAME_VAULT_INTRO = ("A home for classic open source games, kept playable in your browser. Each game page explains the story, "
+                    "how to win, who made it and when, and then the game itself runs right underneath.")
+GAMES_DIR = ROOT / "content" / "games"
+GAMES = []   # filled by main() from content/games/games.json: [{"id", "title", "blurb", "summary", "description", "body", ...}]
+
+
 # Links in the "Explore" box beside the footer pages (paths from the site root).
 FOOTER_EXPLORE = [
     ("KS3 ICT", "ks3-ict/index.html"),
@@ -2161,6 +2174,7 @@ FOOTER_EXPLORE = [
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
     ("Tools", "tools/index.html"),
+    (GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html"),
 ]
 
 
@@ -2243,6 +2257,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     if TOOLS:
         items = "".join(f'<li><a href="tools/{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
         sections.append(f'<li><a href="tools/index.html">Tools</a><ul>{items}</ul></li>')
+    if GAMES:
+        items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
+        sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
     # Same as the About us and licence pages: one white lesson card holding the whole page.
     return with_breadcrumbs("Site map", (
         '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
@@ -2383,6 +2400,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
         records.append(record("Tool", "tools", "Tools", "tools/index.html", TOOLS_INTRO))
         for tool in TOOLS:
             records.append(record("Tool", "tools", tool["title"], f"tools/{tool['id']}.html", tool["summary"], body=tool["body"]))
+    # Game Vault: the landing page and each game.
+    if GAMES:
+        records.append(record("Game", GAME_VAULT_DIR, GAME_VAULT_NAME, f"{GAME_VAULT_DIR}/index.html", GAME_VAULT_INTRO))
+        for game in GAMES:
+            records.append(record("Game", GAME_VAULT_DIR, game["title"], f"{GAME_VAULT_DIR}/{game['id']}.html", game["summary"], body=game["body"]))
     for g in guides:
         r = record("Guide", "lessons", g["title"], f"guides/{g['id']}.html", g["summary"], CATEGORIES[g["category"]][0],
                    keywords=", ".join(split_list(g["tools"])))
@@ -3104,6 +3126,9 @@ BLOG_ICONS = {
     "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
     "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
+    # The News menu cards: a chip for Tech News, the same game controller as Gaming History for Gaming News.
+    "news": "M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z",
+    "gaming": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
 }
 
 
@@ -3136,6 +3161,129 @@ def blog_drawer_group(root, nav_active):
     inner += [drawer_link(f"{root}{timeline_url(tl)}", tl["title"], False, " drawer-sub") for tl in live_timelines()]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
+
+
+# One line under each News menu name (the Tech News and Gaming News cards in the header panel).
+NEWS_MENU_BLURBS = {
+    "news": "Weekly technology stories in plain English",
+    "gaming": "Weekly gaming stories in plain English",
+}
+
+
+def news_nav_group(root, nav_active):
+    """The News entry in the tablet and larger header: a button that opens a panel with a card for each news section
+    (Tech News, Gaming News), in the same style as the Blog panel."""
+    current = " is-current" if nav_active in NEWS_SECTIONS else ""
+    panel = [blog_card(f"{root}{key}/index.html", key, NEWS_SECTIONS[key]["label"], NEWS_MENU_BLURBS[key])
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-news"><span>News</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-news">{"".join(panel)}</div></div>')
+
+
+def news_drawer_group(root, nav_active):
+    """The News entry in the phone menu: a closed group with a link for each news section."""
+    inner = [drawer_link(f"{root}{key}/index.html", NEWS_SECTIONS[key]["label"], nav_active == key, " drawer-sub")
+             for key in NEWS_SECTIONS if key in LIVE_SECTIONS]
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">News</summary>'
+            f'{"".join(inner)}</details>')
+
+
+# ---------- Game Vault: a section that keeps old open source games playable in the browser ----------
+# The section name, the header label and the address are set here, so renaming the section later means changing this one place.
+
+# Menu icon for each game (a 24 x 24 stroke path, same style as the other menus). "all" is the game controller.
+GAME_ICONS = {
+    "all": BLOG_ICONS["gaming"],
+    "colossal-cave-adventure": "M9 3h6M10 3v2M14 3v2M8 7h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8zM7 10h10M10 13h4M10 16h4",
+}
+BLOG_ICONS.update(GAME_ICONS)   # blog_card() looks icons up in BLOG_ICONS, so the Game Vault cards can share it
+
+
+def load_games():
+    """Games listed in content/games/games.json, each with its page body from content/games/<id>.html."""
+    listing = GAMES_DIR / "games.json"
+    if not listing.exists():
+        return []
+    games = json.loads(listing.read_text(encoding="utf-8"))
+    for game in games:
+        game["body"] = (GAMES_DIR / f"{game['id']}.html").read_text(encoding="utf-8")
+    return games
+
+
+def games_nav_group(root, nav_active):
+    """The Game Vault entry in the tablet and larger header: a button that opens a panel with a card for each game
+    (same panel style as the Blog and News menus)."""
+    current = " is-current" if nav_active == "games" else ""
+    panel = [blog_card(f"{root}{GAME_VAULT_DIR}/index.html", "all", f"All of the {GAME_VAULT_NAME}", "Every game in the collection")]
+    panel += [blog_card(f"{root}{GAME_VAULT_DIR}/{g['id']}.html", g["id"], g["title"], g["blurb"]) for g in GAMES]
+    return (f'<div class="nav-group">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-games"><span>{esc(GAME_VAULT_NAME)}</span>{CHEVRON}</button>'
+            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-games">{"".join(panel)}</div></div>')
+
+
+def games_drawer_group(root, nav_active):
+    """The Game Vault entry in the phone menu: a closed group with a link to the section and to each game."""
+    inner = [drawer_link(f"{root}{GAME_VAULT_DIR}/index.html", f"All of the {GAME_VAULT_NAME}", False, " drawer-sub")]
+    inner += [drawer_link(f"{root}{GAME_VAULT_DIR}/{g['id']}.html", g["title"], False, " drawer-sub") for g in GAMES]
+    return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">{esc(GAME_VAULT_NAME)}</summary>'
+            f'{"".join(inner)}</details>')
+
+
+def games_index_content():
+    """The Game Vault landing page: one card for the title and introduction, then a card for each game."""
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(GAME_VAULT_NAME)}</span>'
+    cards = "".join(
+        f'<a class="card card-link" href="{g["id"]}.html"><div class="card-head"><div>'
+        f'<p class="card-label">{esc(g["tag"])} &middot; {esc(g["year"])}</p>'
+        f'<h3 class="card-title">{esc(g["title"])}</h3></div></div>'
+        f'<p class="card-text">{esc(g["card_text"])}</p></a>' for g in GAMES)
+    return (
+        '<div class="course-card course-card--split tools-intro">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<section class="intro"><h1>{esc(GAME_VAULT_NAME)}</h1><p class="lead">{esc(GAME_VAULT_INTRO)}</p></section></div>'
+        '<div class="course-card course-card--split tools-cat"><h2 class="section-title">Games you can play now</h2>'
+        f'<div class="grid">{cards}</div></div>'
+        '<div class="course-card course-card--split tools-cat"><h2 class="section-title">About the collection</h2>'
+        '<p>The Game Vault is for games that people shared freely and that deserve to stay playable. Every game here is open source, '
+        'which means its authors allow it to be copied and played. Each page gives credit to the people who made the game and shows its licence.</p>'
+        '<p>The games run inside the page. Nothing is installed, nothing is sent to a server and you do not need an account.</p></div>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def game_page_content(game):
+    """One game page: a card with the breadcrumb, title and summary, then the information and the game (content/games/<id>.html)."""
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(GAME_VAULT_NAME)}</a> / '
+             f'<span aria-current="page">{esc(game["title"])}</span>')
+    return (
+        '<div class="gv-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head tool-card gv-card">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
+        f'<h1>{esc(game["title"])}</h1>\n'
+        f'<p class="lead no-clamp">{esc(game["summary"])}</p>\n'
+        f'<hr class="tool-divider">\n{game["body"]}\n</section>\n'
+        '</article>\n</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>')
+
+
+def game_json_ld(game):
+    """schema.org VideoGame markup for a game page."""
+    data = {"@context": "https://schema.org", "@type": "VideoGame", "name": game["title"],
+            "url": f"{SITE_URL}/{GAME_VAULT_DIR}/{game['id']}.html", "description": game["description"],
+            "genre": game["tag"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+            "applicationCategory": "Game", "operatingSystem": "Any (runs in a web browser)",
+            "inLanguage": "en-GB", "datePublished": game["year"],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "publisher": {"@type": "Organization", "name": "Compute Lounge"}}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+def game_scripts(game):
+    """The scripts of a game page, in order (the game engine first, then the page's player)."""
+    return "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in game.get("scripts", []))
+
 
 
 def home_blog():
@@ -4800,6 +4948,7 @@ def main():
     for tl in TIMELINES:
         tl.update(load_timeline(tl))
     TOOLS[:] = load_tools()
+    GAMES[:] = load_games()
     PYCOURSE.update(load_pycourse("python-course"))
     PYCOURSE2.update(load_pycourse("python-course-2"))
     HTMLCOURSE.update(load_pycourse("html-course"))
@@ -4975,6 +5124,21 @@ def main():
                 description=tool["description"], nav_active="tools", content=tool_page_content(tool), path=page,
                 share=not tool.get("share"),   # tools with their own Share button (colour converter) keep it
                 extra_head=tool_json_ld(tool) + tool_scripts(tool)))
+            paths.append(page)
+            page_count += 1
+
+    # Game Vault: the landing page and one page per game (content/games).
+    if GAMES:
+        write(OUT_DIR / GAME_VAULT_DIR / "index.html", render_page(
+            template, root="../", title=f"{GAME_VAULT_NAME}: Classic Open Source Games You Can Play Online | Compute Lounge",
+            description=GAME_VAULT_INTRO, nav_active="games", content=games_index_content(), path=f"{GAME_VAULT_DIR}/"))
+        paths.append(f"{GAME_VAULT_DIR}/")
+        page_count += 1
+        for game in GAMES:
+            page = f"{GAME_VAULT_DIR}/{game['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=game["page_title"], description=game["description"], nav_active="games",
+                content=game_page_content(game), path=page, share=True, extra_head=game_json_ld(game) + game_scripts(game)))
             paths.append(page)
             page_count += 1
 
