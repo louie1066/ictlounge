@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The finished clock face with twelve dots, red at 3, 6, 9 and 12, and two hands showing 10:10. The thick blue hour hand points just past 10 and the thinner red minute hand points at 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The finished clock</text>
+  <circle cx="320" cy="250" r="154" fill="none" stroke="#475569" stroke-width="4"/>
+  <circle cx="390.0" cy="128.8" r="7" fill="#1e293b"/>
+  <circle cx="441.2" cy="180.0" r="7" fill="#1e293b"/>
+  <circle cx="460.0" cy="250.0" r="7" fill="#b91c1c"/>
+  <circle cx="441.2" cy="320.0" r="7" fill="#1e293b"/>
+  <circle cx="390.0" cy="371.2" r="7" fill="#1e293b"/>
+  <circle cx="320.0" cy="390.0" r="7" fill="#b91c1c"/>
+  <circle cx="250.0" cy="371.2" r="7" fill="#1e293b"/>
+  <circle cx="198.8" cy="320.0" r="7" fill="#1e293b"/>
+  <circle cx="180.0" cy="250.0" r="7" fill="#b91c1c"/>
+  <circle cx="198.8" cy="180.0" r="7" fill="#1e293b"/>
+  <circle cx="250.0" cy="128.8" r="7" fill="#1e293b"/>
+  <circle cx="320.0" cy="110.0" r="7" fill="#b91c1c"/>
+  <line x1="320" y1="250" x2="262.7" y2="209.8" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+  <line x1="320" y1="250" x2="413.5" y2="196.0" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="320.0" cy="250.0" r="7" fill="#1e293b"/>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CLOCK 10 10  draws a clock for 10:10</text>
+</svg>

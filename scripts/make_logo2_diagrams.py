@@ -6,6 +6,7 @@ Same look as the Course 1 diagrams (scripts/make_logo_diagrams.py, whose helpers
 thick lines, a 640 x 480 view box and text 20px or larger. Every diagram gets a <title>; the lesson JSON carries the longer alt text.
 Add the diagrams for each new section as a new function, and call it at the bottom.
 """
+import math
 import sys
 from pathlib import Path
 
@@ -1311,7 +1312,215 @@ def section_5():
     write("logo2-weather-chart.svg", svg("The finished weather chart. Seven blue bars show the temperatures from Monday to Sunday, with the day names written under them. The highest bar, Friday at 25, is red, and the Output panel says Hottest day: Fri", body))
 
 
+def circ(cx, cy, r, col=GREY[1], w=4, fill="none", dash=False):
+    d = ' stroke-dasharray="8 6"' if dash else ""
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{col}" stroke-width="{w}"{d}/>'
+
+
+def dline(x1, y1, x2, y2, col=GREY[1], w=3):
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{w}" stroke-dasharray="8 6"/>'
+
+
+def dotc(x, y, col=RED[1], r=8):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}"/>'
+
+
+def on_circle(cx, cy, r, a):   # the screen point at heading a degrees (clockwise from the top) on a circle
+    return cx + r * math.sin(math.radians(a)), cy - r * math.cos(math.radians(a))
+
+
+def section_6():
+    # ---- Lesson 1: POS, DISTANCE, TOWARDS (grid: home at (140, 330), 3 px per step)
+    ox, oy, k = 150, 340, 3.0
+    def g(x, y):
+        return ox + x * k, oy - y * k
+    def axes_grid():
+        return [line(40, oy, 600, oy, color="#94a3b8", width=3), line(ox, 60, ox, 440, color="#94a3b8", width=3), text(ox - 14, oy + 24, "0 0", size=19, fill=LINE, anchor="end")]
+    px, py = g(40, 60)
+    write("logo2-pos-grid.svg", svg("The turtle after FD 60, RT 90 and FD 40 stands 40 steps right of home and 60 steps up. POS gives the list 40 60", [
+        text(320, 34, "POS: where is the turtle?", size=27, bold=True), *axes_grid(),
+        path([(ox, oy), (ox, py), (px, py)], color=BLUE[1], width=6), turtle(px, py, 90, s=1.6),
+        dline(px, py, px, oy), dline(ox, py, px, py),
+        text(px + 18, py - 14, "turtle", size=20, bold=True, anchor="start", fill=BLUE[1]),
+        text(px, oy + 26, "x = 40", size=21, bold=True, fill=GREEN[1]), text(ox - 14, py + 7, "y = 60", size=21, bold=True, fill=RED[1], anchor="end"),
+        *code_panel(340, 330, 260, 52, ["SHOW POS"], size=21, pad=12), box(340, 394, 260, 52, GREEN, rx=8), text(470, 429, "[40 60]", size=24, mono=True, bold=True, fill=GREEN[1])]))
+    fx, fy = g(30, 40)
+    write("logo2-distance.svg", svg("Home is at 0 0 and a flag is at 30 40. The straight line from home to the flag is the longest side of a right-angled triangle with sides of 30 and 40. DISTANCE [30 40] gives 50", [
+        text(320, 34, "DISTANCE: a straight line", size=27, bold=True), *axes_grid(),
+        path([(ox, oy), (fx, oy), (fx, fy)], color=GREY[1], width=4), path([(ox, oy), (fx, fy)], color=BLUE[1], width=7),
+        text((ox + fx) / 2, oy + 28, "30", size=22, bold=True, fill=LINE), text(fx + 26, (oy + fy) / 2 + 7, "40", size=22, bold=True, fill=LINE),
+        text((ox + fx) / 2 - 22, (oy + fy) / 2 - 12, "50", size=26, bold=True, fill=BLUE[1]),
+        f'<path d="M{fx} {fy} v-30" stroke="{RED[1]}" stroke-width="5"/><path d="M{fx} {fy - 30} l34 8 l-34 8 z" fill="{RED[1]}"/>', text(fx + 44, fy - 14, "flag [30 40]", size=20, bold=True, anchor="start", fill=RED[1]),
+        *code_panel(310, 250, 290, 52, ["PRINT DISTANCE [30 40]"], size=19, pad=12), box(310, 314, 290, 52, GREEN, rx=8), text(455, 349, "50", size=26, mono=True, bold=True, fill=GREEN[1]),
+        text(455, 410, "Not 30 + 40 = 70.", size=21, bold=True, fill=RED[1]), text(455, 440, "A straight line is shorter.", size=20, fill=LINE)]))
+    ox2, oy2, k2 = 120, 410, 3.0
+    hx, hy = ox2 + 60 * k2, oy2 - 80 * k2
+    write("logo2-towards.svg", svg("The turtle is at home and a flag is at 60 80. TOWARDS [60 80] gives the heading 36.87 degrees, measured clockwise from straight up. DISTANCE [60 80] gives 100. SETH TOWARDS then FD DISTANCE walks straight to the flag", [
+        text(320, 34, "TOWARDS: which way?", size=27, bold=True),
+        dline(ox2, oy2, ox2, 90, col="#94a3b8", w=3), text(ox2, 80, "0 degrees (up)", size=19, fill=LINE),
+        path([(ox2, oy2), (hx, hy)], color=BLUE[1], width=7), turtle(ox2, oy2, 36.87, s=1.7),
+        f'<path d="M{ox2} {oy2 - 56} A56 56 0 0 1 {ox2 + 56 * math.sin(math.radians(36.87)):.1f} {oy2 - 56 * math.cos(math.radians(36.87)):.1f}" fill="none" stroke="{RED[1]}" stroke-width="5"/>',
+        text(ox2 - 14, oy2 - 76, "36.87", size=21, bold=True, fill=RED[1], anchor="end"),
+        f'<path d="M{hx} {hy} v-30" stroke="{RED[1]}" stroke-width="5"/><path d="M{hx} {hy - 30} l34 8 l-34 8 z" fill="{RED[1]}"/>', text(hx + 44, hy - 14, "[60 80]", size=21, bold=True, anchor="start", fill=RED[1]),
+        text(ox2 + 78, oy2 - 120, "100 steps", size=22, bold=True, fill=BLUE[1], anchor="end"),
+        *code_panel(330, 270, 280, 150, ["PRINT TOWARDS [60 80]", "SETH TOWARDS [60 80]", "FD DISTANCE [60 80]"], size=18, pad=12),
+        text(470, 448, "TOWARDS turns. DISTANCE walks.", size=19, bold=True, fill=LINE)]))
+    # ---- Lesson 2: SIN and COS
+    cx, cy, r = 320, 262, 150
+    px2, py2 = on_circle(cx, cy, r, 30)
+    write("logo2-sin-cos-circle.svg", svg("A circle of radius 100 with its centre at home. The point at the heading 30 degrees is at x = 100 times SIN 30, which is 50, and y = 100 times COS 30, which is 86.6. A right-angled triangle joins the centre, the point and the point's x position on the horizontal line", [
+        text(320, 32, "SIN and COS give the place", size=27, bold=True), circ(cx, cy, r), line(cx - 190, cy, cx + 190, cy, color="#94a3b8", width=3), line(cx, cy - 170, cx, cy + 170, color="#94a3b8", width=3),
+        path([(cx, cy), (px2, py2)], color=BLUE[1], width=6), dline(px2, py2, px2, cy, col=RED[1], w=4), dline(cx, py2, px2, py2, col=GREEN[1], w=4), dotc(px2, py2),
+        f'<path d="M{cx} {cy - 50} A50 50 0 0 1 {cx + 50 * math.sin(math.radians(30)):.1f} {cy - 50 * math.cos(math.radians(30)):.1f}" fill="none" stroke="{AMBER[1]}" stroke-width="5"/>', text(cx + 4, cy - 62, "30", size=19, bold=True, fill=AMBER[1], anchor="start"),
+        text(cx + 82, cy - 62, "radius 100", size=20, bold=True, fill=BLUE[1], anchor="start"),
+        text(px2 + 4, cy + 44, "x = 100 * SIN 30", size=19, bold=True, fill=RED[1], anchor="start"), text(px2 + 4, cy + 68, "= 50", size=19, bold=True, fill=RED[1], anchor="start"), text(208, py2 - 4, "y = 100 * COS 30", size=19, bold=True, fill=GREEN[1], anchor="end"), text(208, py2 + 20, "= 86.6", size=19, bold=True, fill=GREEN[1], anchor="end"),
+        text(320, 464, "x uses SIN. y uses COS.", size=23, bold=True)]))
+    body = [text(320, 32, "Twelve dots, 30 degrees apart", size=27, bold=True), circ(320, 250, 135, col="#e2e8f0", w=3)]
+    for i in range(12):
+        a = i * 30
+        dx, dy = on_circle(320, 250, 135, a)
+        lx, ly = on_circle(320, 250, 172, a)
+        body += [dotc(dx, dy, col=RED[1] if i % 3 == 0 else BLUE[1], r=9), text(lx, ly + 7, str(a), size=19 if i not in (0,) else 19, bold=True, fill=LINE)]
+    body += [text(320, 245, "FOR [a 0 330 30]", size=21, mono=True, bold=True), text(320, 274, "12 angles", size=20, fill=LINE), text(320, 470, "330 is the last. 360 is the same place as 0.", size=20, bold=True, fill=LINE)]
+    write("logo2-clock-dots.svg", svg("Twelve dots on a circle, one every 30 degrees. The dot at the top is angle 0, the dot on the right is angle 90, the one at the bottom is 180 and the one on the left is 270. The last dot is at 330, so the loop stops at 330 and not 360", body))
+    # ---- Lesson 3: polygons
+    def poly_pts(n, cx, cy, r):
+        return [on_circle(cx, cy, r, i * 360 / n) for i in range(n)]
+    cx, cy, r = 320, 248, 150
+    pts = poly_pts(6, cx, cy, r)
+    body = [text(320, 32, "Corners on a circle", size=27, bold=True), circ(cx, cy, r, col=GREY[1]), path(pts, color=BLUE[1], width=6, close=True)]
+    for i, (x, y) in enumerate(pts):
+        lx, ly = on_circle(cx, cy, r + 30, i * 60)
+        body += [dotc(x, y, r=8), text(lx, ly + 7, f"{i * 60}", size=20, bold=True, fill=RED[1])]
+    body += [text(cx, cy - 6, "360 / 6", size=26, bold=True, fill=BLUE[1]), text(cx, cy + 28, "= 60 degrees", size=22, bold=True, fill=BLUE[1]), text(320, 468, "Every corner is one radius from the centre.", size=21, bold=True)]
+    write("logo2-polygon-circle.svg", svg("A hexagon drawn inside a circle. All six corners touch the circle. The corners are at the angles 0, 60, 120, 180, 240 and 300 degrees, and 360 divided by 6 is 60, so each corner is 60 degrees round from the last", body))
+    cx, cy, r = 165, 262, 105
+    pts = poly_pts(5, cx, cy, r)
+    body = [text(320, 32, "REPCOUNT picks each corner", size=27, bold=True), circ(cx, cy, r, col=GREY[1]), path(pts, color=BLUE[1], width=6, close=True)]
+    for i in range(5):
+        x, y = on_circle(cx, cy, r, (i + 1) * 72)
+        lx, ly = on_circle(cx, cy, r + 32, (i + 1) * 72)
+        body += [dotc(x, y, r=14, col=RED[1]), text(x, y + 7, str(i + 1), size=19, bold=True, fill="#ffffff"), text(lx, ly + 7, f"{(i + 1) * 72}", size=19, bold=True, fill=LINE)]
+    body += [text(340, 100, "POLY 5 100", size=22, mono=True, bold=True, anchor="start"), *code_panel(330, 118, 290, 56, ["REPCOUNT * 360 / :n"], size=19, pad=10)]
+    for i in range(5):
+        body += [text(340, 222 + i * 40, f"pass {i + 1}:  {i + 1} * 72 = {(i + 1) * 72}", size=19, mono=True, anchor="start", fill=INK if i < 4 else RED[1], bold=(i == 4))]
+    body += [text(340, 440, "Pass 5 is 360: the top.", size=19, bold=True, anchor="start", fill=LINE)]
+    write("logo2-poly-loop.svg", svg("A pentagon with five numbered corners. For POLY 5 100, REPCOUNT goes 1, 2, 3, 4, 5 and the angle REPCOUNT times 360 divided by 5 goes 72, 144, 216, 288 and 360. The fifth corner is at 360 degrees, back at the top", body))
+    cx, cy, r = 320, 262, 165
+    body = [text(320, 32, "More corners, nearer to a circle", size=27, bold=True), circ(cx, cy, r, col=GREY[1], w=4)]
+    for n, col in ((3, RED[1]), (4, AMBER[1]), (6, GREEN[1]), (12, BLUE[1])):
+        body.append(path(poly_pts(n, cx, cy, r), color=col, width=5, close=True))
+    body += [text(60, 120, "3", size=26, bold=True, fill=RED[1]), text(60, 160, "4", size=26, bold=True, fill=AMBER[1]), text(60, 200, "6", size=26, bold=True, fill=GREEN[1]), text(60, 240, "12", size=26, bold=True, fill=BLUE[1]), text(60, 84, "corners", size=20, bold=True, fill=LINE),
+             text(320, 468, "The 12-corner shape looks almost round.", size=21, bold=True)]
+    write("logo2-poly-nested.svg", svg("Four polygons inside one circle: a triangle, a square, a hexagon and a polygon with 12 corners. All their corners touch the circle. The more corners, the more the shape looks like the circle", body))
+    # ---- Lesson 4: graphs
+    ox, oy, sx, sy = 320, 270, 40, 14
+    def gp(x, y):
+        return ox + x * sx, oy - y * sy
+    def axis_body(title, ymax=16):
+        b = [text(320, 32, title, size=27, bold=True), line(ox - 180, oy, ox + 190, oy, color="#475569", width=4), line(ox, oy + 90, ox, 60, color="#475569", width=4)]
+        for x in range(-4, 5):
+            b.append(line(ox + x * sx, oy - 5, ox + x * sx, oy + 5, color="#475569", width=3))
+            if x:
+                b.append(text(ox + x * sx, oy + 26, str(x), size=17, fill=LINE))
+        b += [text(ox + 202, oy + 7, "x", size=21, bold=True, anchor="start"), text(ox + 12, 70, "y", size=21, bold=True, anchor="start")]
+        return b
+    body = axis_body("Plotting a point", 8)
+    qx, qy = gp(2, 6)
+    body += [dline(qx, qy, qx, oy, col=GREEN[1], w=4), dline(ox, qy, qx, qy, col=RED[1], w=4), dotc(qx, qy), text(qx + 12, qy - 12, "x = 2, y = 6", size=20, bold=True, anchor="start", fill=RED[1]),
+             *code_panel(40, 330, 250, 120, ["MAKE \"sx 25", "MAKE \"sy 10", "SETXY 2 * :sx 6 * :sy"], size=17, pad=10),
+             text(450, 340, "= SETXY 50 60", size=21, mono=True, bold=True, anchor="middle", fill=BLUE[1]),
+             text(450, 372, "2 * 25 = 50 across", size=19, fill=LINE), text(450, 398, "6 * 10 = 60 up", size=19, fill=LINE), text(450, 440, "Scale factors make it fit.", size=20, bold=True)]
+    write("logo2-axes-scale.svg", svg("Axes with tick marks one step of x apart, 25 screen steps. The point x = 2, y = 6 is plotted with dashed lines to each axis. On the screen it is at SETXY 2 times sx and 6 times sy, which is 50 and 60. The scale factors sx is 25 and sy is 10", body))
+    rows = [(-2, -4), (-1, -2), (0, 0), (1, 2), (2, 4), (3, 6), (4, 8)]
+    body = [text(320, 32, "Table of values: y = 2x", size=27, bold=True), box(70, 56, 120, 44, BLUE, rx=4), text(130, 86, "x", size=24, bold=True, fill=BLUE[1]), box(190, 56, 120, 44, GREEN, rx=4), text(250, 86, "y", size=24, bold=True, fill=GREEN[1])]
+    for i, (x, y) in enumerate(rows):
+        yy = 100 + i * 46
+        body += [rect_path(70, yy, 120, 46, color="#94a3b8", width=2), rect_path(190, yy, 120, 46, color="#94a3b8", width=2), text(130, yy + 32, str(x), size=24, mono=True, bold=True), text(250, yy + 32, str(y), size=24, mono=True, bold=True)]
+    body += [*code_panel(350, 120, 260, 120, ["FOR [x -2 4 1] [", "  MAKE \"y 2 * :x", "  PRINT SE :x :y]"], size=17, pad=10), text(480, 290, "y is double x", size=23, bold=True, fill=BLUE[1]), arrow("M330 120H346", width=3),
+             text(480, 340, "The rule becomes", size=20, fill=LINE), text(480, 366, "one line of Logo:", size=20, fill=LINE), text(480, 408, "MAKE \"y 2 * :x", size=21, mono=True, bold=True, fill=GREEN[1])]
+    write("logo2-graph-table.svg", svg("A table of values for the rule y = 2x. When x is -2, y is -4. When x is -1, y is -2. When x is 0, y is 0. When x is 1, y is 2. When x is 2, y is 4, when x is 3, y is 6 and when x is 4, y is 8", body))
+    body = axis_body("The graph of y = 2x")
+    body += [path([gp(-4, -8), gp(4, 8)], color=BLUE[1], width=6)]
+    body += [dotc(*gp(x, 2 * x), col=BLUE[1], r=7) for x in (-4, -2, 0, 2, 4)]
+    body += [text(gp(4, 8)[0] + 8, gp(4, 8)[1] - 10, "(4, 8)", size=20, bold=True, anchor="start", fill=BLUE[1]), text(70, 120, "1 across,", size=21, bold=True, anchor="start", fill=LINE), text(70, 148, "2 up", size=21, bold=True, anchor="start", fill=LINE), text(320, 468, "A straight line: y goes up 2 for each 1 of x.", size=20, bold=True)]
+    write("logo2-graph-2x.svg", svg("The graph of y = 2x on axes. The line goes up to the right through home. For every step across it goes up two steps. At x = 4 the line is at y = 8. Points are marked at x = -4, -2, 0, 2 and 4", body))
+    body = axis_body("The graph of y = x * x", 16)
+    cur = [gp(i / 4, (i / 4) ** 2) for i in range(-16, 17)]
+    cur = [(x, max(y, 60)) for x, y in cur]
+    body += [path([gp(-4, -8), gp(4, 8)], color=BLUE[1], width=5)]
+    body += [path([gp(i / 4, (i / 4) ** 2) for i in range(-16, 17)], color=RED[1], width=6)]
+    body += [dotc(*gp(2, 4), col=AMBER[1], r=9), text(gp(2, 4)[0] + 14, gp(2, 4)[1] + 22, "(2, 4)", size=20, bold=True, anchor="start", fill=AMBER[1]),
+             text(gp(4, 16)[0] + 10, 78, "(4, 16)", size=20, bold=True, anchor="start", fill=RED[1]), text(gp(-4, 16)[0] - 8, 78, "(-4, 16)", size=20, bold=True, anchor="end", fill=RED[1]),
+             text(100, 440, "y = x * x", size=22, bold=True, fill=RED[1]), text(220, 440, "y = 2x", size=22, bold=True, fill=BLUE[1]), text(450, 440, "a U shape", size=22, bold=True)]
+    write("logo2-graph-xsquared.svg", svg("The graph of y = x * x as a red U-shaped curve with the blue line y = 2x. The curve is lowest at home. At x = 4 it reaches y = 16. At x = -4 it also reaches y = 16. The curve and the line cross twice, at home and at x = 2, y = 4", body))
+    # ---- Lesson 5: MOD
+    body = [text(320, 32, "MOD 17 5: what is left over?", size=27, bold=True), line(40, 190, 590, 190, color="#475569", width=4)]
+    for n in range(0, 18):
+        x = 40 + n * 32
+        body += [line(x, 182, x, 198, color="#475569", width=3)]
+        if n % 5 == 0 or n == 17:
+            body.append(text(x, 224, str(n), size=21, bold=True))
+    for j in range(3):
+        a, b = 40 + j * 160, 40 + (j + 1) * 160
+        body.append(f'<path d="M{a} 180 Q{(a + b) / 2} 100 {b} 180" fill="none" stroke="{BLUE[1]}" stroke-width="5"/>')
+        body.append(text((a + b) / 2, 118, "5", size=23, bold=True, fill=BLUE[1]))
+    body += [f'<path d="M520 180 Q537 140 554 180" fill="none" stroke="{RED[1]}" stroke-width="5"/>', text(537, 134, "2", size=23, bold=True, fill=RED[1]),
+             text(320, 290, "3 jumps of 5 reach 15.", size=23, bold=True, fill=BLUE[1]), text(320, 326, "2 steps are left over to reach 17.", size=23, bold=True, fill=RED[1]),
+             *code_panel(150, 356, 340, 52, ["PRINT MOD 17 5"], size=22, pad=12), box(270, 418, 100, 46, GREEN, rx=8), text(320, 450, "2", size=26, mono=True, bold=True, fill=GREEN[1])]
+    write("logo2-mod-jumps.svg", svg("A number line from 0 to 17 with jumps of 5 landing on 5, 10 and 15. There are 3 jumps, and 2 steps are left over to reach 17. MOD 17 5 is the leftover, 2", body))
+    body = [text(320, 32, "MOD :n 3 and every third tile", size=27, bold=True)]
+    for n in range(1, 10):
+        x = 22 + (n - 1) * 62
+        red = n % 3 == 0
+        body += [box(x, 110, 54, 54, RED if red else BLUE, rx=6), text(x + 27, 146, str(n), size=24, bold=True, fill=RED[1] if red else BLUE[1]),
+                 text(x + 27, 214, str(n % 3), size=26, mono=True, bold=True, fill=RED[1] if red else INK)]
+    body += [text(320, 84, "tile number n", size=20, bold=True, fill=LINE), text(320, 252, "MOD :n 3", size=20, bold=True, fill=LINE),
+             text(320, 304, "When MOD :n 3 = 0, the tile is red.", size=23, bold=True), *code_panel(60, 330, 520, 56, ["IFELSE MOD :n 3 = 0 [SETPC red] [SETPC blue]"], size=18, pad=12),
+             text(320, 430, "The pattern 1, 2, 0 repeats.", size=22, bold=True, fill=LINE)]
+    write("logo2-mod-cycle.svg", svg("A row of nine tiles numbered 1 to 9. Under each tile is the value of MOD n 3: 1, 2, 0, 1, 2, 0, 1, 2, 0. The tiles where MOD is 0, which are tiles 3, 6 and 9, are red. The other tiles are blue", body))
+    cl = [("red", RED), ("green", GREEN), ("blue", BLUE)]
+    body = [text(320, 32, "Go round a list with MOD", size=27, bold=True), text(40, 80, ":colours", size=21, mono=True, bold=True, anchor="start")]
+    for i, (nm, c) in enumerate(cl):
+        body += [box(170 + i * 100, 56, 92, 46, c, rx=6), text(216 + i * 100, 87, nm, size=19, bold=True, fill=c[1]), text(216 + i * 100, 122, f"item {i + 1}", size=16, fill=LINE)]
+    body += [text(40, 184, "n", size=22, mono=True, bold=True, anchor="start"), text(40, 232, "pick", size=21, mono=True, bold=True, anchor="start"), text(40, 280, "colour", size=21, mono=True, bold=True, anchor="start")]
+    for n in range(9):
+        nm, c = cl[n % 3]
+        x = 150 + n * 52
+        body += [text(x, 184, str(n), size=22, mono=True, bold=True), text(x, 232, str(1 + n % 3), size=22, mono=True, bold=True, fill=c[1]), box(x - 22, 256, 44, 36, c, rx=6)]
+    body += [*code_panel(50, 330, 540, 52, ["MAKE \"pick 1 + MOD :n 3"], size=22, pad=12), text(320, 424, "pick is always 1, 2 or 3.", size=22, bold=True), text(320, 454, "Just right for a list of three.", size=20, fill=LINE)]
+    write("logo2-mod-list-cycle.svg", svg("The list colours holds red, green and blue as items 1, 2 and 3. For n = 0 to 8, the pick 1 + MOD n 3 goes 1, 2, 3, 1, 2, 3, 1, 2, 3, so the colours go red, green, blue, red, green, blue, red, green, blue", body))
+    # ---- Lesson 6: Clock project
+    body = [text(320, 32, "Plan the clock", size=27, bold=True)]
+    jobs = [("1  Dots", "FOR, SIN, COS, MOD", GREEN), ("2  Numbers", "LABEL :h", BLUE), ("3  HAND", "draws one hand", AMBER), ("4  CLOCK", "angles, two hands", PURPLE)]
+    for i, (a, b, c) in enumerate(jobs):
+        y = 62 + i * 98
+        body += [box(120, y, 400, 70, c, rx=10), text(320, y + 32, a, size=25, bold=True, fill=c[1]), text(320, y + 58, b, size=20, mono=True, fill=c[1])]
+        if i < 3:
+            body.append(arrow(f"M320 {y + 72}V{y + 96}", width=3))
+    body.append(text(320, 462, "Four small jobs. Do them one at a time.", size=22, bold=True))
+    write("logo2-clock-plan.svg", svg("A plan for the clock in four boxes with arrows. 1 Dots: FOR, SIN, COS and MOD for the red dots. 2 Numbers: LABEL. 3 HAND: one procedure that draws a hand. 4 CLOCK: works out the angles from the hour and minute, then draws two hands. Four small jobs, one at a time", body))
+    cx, cy = 190, 255
+    def face(cx, cy, r, hh, mm):
+        b = [circ(cx, cy, r + 14, col=GREY[1], w=4)]
+        for h in range(1, 13):
+            x, y = on_circle(cx, cy, r, h * 30)
+            b.append(dotc(x, y, col=RED[1] if h % 3 == 0 else INK, r=7))
+        ha, ma = hh * 30 + mm / 2, mm * 6
+        hx, hy = on_circle(cx, cy, 70, ha)
+        mx, my = on_circle(cx, cy, 108, ma)
+        b += [f'<line x1="{cx}" y1="{cy}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="{BLUE[1]}" stroke-width="9" stroke-linecap="round"/>', f'<line x1="{cx}" y1="{cy}" x2="{mx:.1f}" y2="{my:.1f}" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>', dotc(cx, cy, col=INK, r=7)]
+        return b
+    body = [text(320, 32, "Where do the hands point? 4:20", size=26, bold=True), *face(cx, cy, 110, 4, 20)]
+    body += [text(400, 100, "Minute hand", size=22, bold=True, fill=RED[1], anchor="start"), text(400, 130, "20 * 6 = 120", size=22, mono=True, anchor="start"),
+             text(400, 190, "Hour hand", size=22, bold=True, fill=BLUE[1], anchor="start"), text(400, 220, "4 * 30 = 120", size=22, mono=True, anchor="start"), text(400, 250, "+ 20 / 2 = 10", size=22, mono=True, anchor="start"), text(400, 280, "= 130", size=22, mono=True, bold=True, anchor="start"),
+             *code_panel(360, 322, 260, 112, ["SETH :minute * 6", "SETH :hour * 30", "     + :minute / 2"], size=17, pad=10), text(320, 466, "Minute: 6 degrees each minute. Hour: 30 degrees each hour.", size=18, fill=LINE, bold=True)]
+    write("logo2-clock-angles.svg", svg("A clock face showing 4:20. The minute hand points to 120 degrees because 20 minutes times 6 is 120. The hour hand points to 130 degrees because 4 hours times 30 is 120, plus 20 minutes divided by 2 is 10. A table lists the rules: minute hand is minute times 6, hour hand is hour times 30 plus minute divided by 2", body))
+    body = [text(320, 32, "The finished clock", size=27, bold=True), *face(320, 250, 140, 10, 10), text(320, 460, "CLOCK 10 10  draws a clock for 10:10", size=21, mono=True, bold=True)]
+    write("logo2-clock-finished.svg", svg("The finished clock face with twelve dots, red at 3, 6, 9 and 12, and two hands showing 10:10. The thick blue hour hand points just past 10 and the thinner red minute hand points at 2", body))
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2, section_3, section_4, section_5):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

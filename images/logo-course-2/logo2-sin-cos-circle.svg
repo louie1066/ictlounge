@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circle of radius 100 with its centre at home. The point at the heading 30 degrees is at x = 100 times SIN 30, which is 50, and y = 100 times COS 30, which is 86.6. A right-angled triangle joins the centre, the point and the point's x position on the horizontal line</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SIN and COS give the place</text>
+  <circle cx="320" cy="262" r="150" fill="none" stroke="#475569" stroke-width="4"/>
+  <line x1="130" y1="262" x2="510" y2="262" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="320" y1="92" x2="320" y2="432" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M320.0 262.0 L395.0 132.1" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="395.0" y1="132.0961894323342" x2="395.0" y2="262" stroke="#b91c1c" stroke-width="4" stroke-dasharray="8 6"/>
+  <line x1="320" y1="132.0961894323342" x2="395.0" y2="132.0961894323342" stroke="#15803d" stroke-width="4" stroke-dasharray="8 6"/>
+  <circle cx="395.0" cy="132.1" r="8" fill="#b91c1c"/>
+  <path d="M320 212 A50 50 0 0 1 345.0 218.7" fill="none" stroke="#b45309" stroke-width="5"/>
+  <text x="324" y="200" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">30</text>
+  <text x="402" y="200" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">radius 100</text>
+  <text x="399.0" y="306" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">x = 100 * SIN 30</text>
+  <text x="399.0" y="330" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">= 50</text>
+  <text x="208" y="128.0961894323342" font-size="19" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">y = 100 * COS 30</text>
+  <text x="208" y="152.0961894323342" font-size="19" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">= 86.6</text>
+  <text x="320" y="464" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">x uses SIN. y uses COS.</text>
+</svg>

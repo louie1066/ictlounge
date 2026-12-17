@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A hexagon drawn inside a circle. All six corners touch the circle. The corners are at the angles 0, 60, 120, 180, 240 and 300 degrees, and 360 divided by 6 is 60, so each corner is 60 degrees round from the last</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Corners on a circle</text>
+  <circle cx="320" cy="248" r="150" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M320.0 98.0 L449.9 173.0 L449.9 323.0 L320.0 398.0 L190.1 323.0 L190.1 173.0 Z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320.0" cy="98.0" r="8" fill="#b91c1c"/>
+  <text x="320.0" y="75.0" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="449.9" cy="173.0" r="8" fill="#b91c1c"/>
+  <text x="475.88457268119896" y="165.0" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">60</text>
+  <circle cx="449.9" cy="323.0" r="8" fill="#b91c1c"/>
+  <text x="475.88457268119896" y="344.99999999999994" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">120</text>
+  <circle cx="320.0" cy="398.0" r="8" fill="#b91c1c"/>
+  <text x="320.0" y="435.0" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">180</text>
+  <circle cx="190.1" cy="323.0" r="8" fill="#b91c1c"/>
+  <text x="164.1154273188011" y="345.0000000000001" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">240</text>
+  <circle cx="190.1" cy="173.0" r="8" fill="#b91c1c"/>
+  <text x="164.11542731880104" y="165.0" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">300</text>
+  <text x="320" y="242" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">360 / 6</text>
+  <text x="320" y="276" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">= 60 degrees</text>
+  <text x="320" y="468" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every corner is one radius from the centre.</text>
+</svg>

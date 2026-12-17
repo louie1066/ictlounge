@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pentagon with five numbered corners. For POLY 5 100, REPCOUNT goes 1, 2, 3, 4, 5 and the angle REPCOUNT times 360 divided by 5 goes 72, 144, 216, 288 and 360. The fifth corner is at 360 degrees, back at the top</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">REPCOUNT picks each corner</text>
+  <circle cx="165" cy="262" r="105" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M165.0 157.0 L264.9 229.6 L226.7 346.9 L103.3 346.9 L65.1 229.6 Z" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="264.9" cy="229.6" r="14" fill="#b91c1c"/>
+  <text x="264.8609342109911" y="236.55321559063051" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="295.294742732436" y="226.6646717706322" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">72</text>
+  <circle cx="226.7" cy="346.9" r="14" fill="#b91c1c"/>
+  <text x="226.7174514907097" y="353.94678440936946" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="245.52657956406884" y="379.8353282293678" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">144</text>
+  <circle cx="103.3" cy="346.9" r="14" fill="#b91c1c"/>
+  <text x="103.28254850929034" y="353.9467844093695" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="84.47342043593119" y="379.8353282293678" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">216</text>
+  <circle cx="65.1" cy="229.6" r="14" fill="#b91c1c"/>
+  <text x="65.13906578900887" y="236.55321559063054" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="34.70525726756395" y="226.66467177063222" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">288</text>
+  <circle cx="165.0" cy="157.0" r="14" fill="#b91c1c"/>
+  <text x="164.99999999999997" y="164.0" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">5</text>
+  <text x="164.99999999999997" y="132.0" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">360</text>
+  <text x="340" y="100" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">POLY 5 100</text>
+  <rect x="330" y="118" width="290" height="56" rx="8" fill="#0b1220"/>
+  <text x="340" y="147.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">REPCOUNT </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">360 </tspan><tspan fill="#7dd3fc">/ </tspan><tspan fill="#7dd3fc">:n</tspan></text>
+  <text x="340" y="222" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pass 1:  1 * 72 = 72</text>
+  <text x="340" y="262" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pass 2:  2 * 72 = 144</text>
+  <text x="340" y="302" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pass 3:  3 * 72 = 216</text>
+  <text x="340" y="342" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pass 4:  4 * 72 = 288</text>
+  <text x="340" y="382" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pass 5:  5 * 72 = 360</text>
+  <text x="340" y="440" font-size="19" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Pass 5 is 360: the top.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four polygons inside one circle: a triangle, a square, a hexagon and a polygon with 12 corners. All their corners touch the circle. The more corners, the more the shape looks like the circle</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">More corners, nearer to a circle</text>
+  <circle cx="320" cy="262" r="165" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M320.0 97.0 L462.9 344.5 L177.1 344.5 Z" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320.0 97.0 L485.0 262.0 L320.0 427.0 L155.0 262.0 Z" fill="none" stroke="#b45309" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320.0 97.0 L462.9 179.5 L462.9 344.5 L320.0 427.0 L177.1 344.5 L177.1 179.5 Z" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320.0 97.0 L402.5 119.1 L462.9 179.5 L485.0 262.0 L462.9 344.5 L402.5 404.9 L320.0 427.0 L237.5 404.9 L177.1 344.5 L155.0 262.0 L177.1 179.5 L237.5 119.1 Z" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="120" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">3</text>
+  <text x="60" y="160" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">4</text>
+  <text x="60" y="200" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">6</text>
+  <text x="60" y="240" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">12</text>
+  <text x="60" y="84" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">corners</text>
+  <text x="320" y="468" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The 12-corner shape looks almost round.</text>
+</svg>

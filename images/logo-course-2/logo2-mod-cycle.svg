@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A row of nine tiles numbered 1 to 9. Under each tile is the value of MOD n 3: 1, 2, 0, 1, 2, 0, 1, 2, 0. The tiles where MOD is 0, which are tiles 3, 6 and 9, are red. The other tiles are blue</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MOD :n 3 and every third tile</text>
+  <rect x="22" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="49" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1</text>
+  <text x="49" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="84" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="111" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2</text>
+  <text x="111" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="146" y="110" width="54" height="54" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="173" y="146" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">3</text>
+  <text x="173" y="214" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="208" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="235" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">4</text>
+  <text x="235" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="270" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="297" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">5</text>
+  <text x="297" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="332" y="110" width="54" height="54" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="359" y="146" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">6</text>
+  <text x="359" y="214" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="394" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="421" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">7</text>
+  <text x="421" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="456" y="110" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="483" y="146" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">8</text>
+  <text x="483" y="214" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="518" y="110" width="54" height="54" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="545" y="146" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">9</text>
+  <text x="545" y="214" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="320" y="84" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">tile number n</text>
+  <text x="320" y="252" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">MOD :n 3</text>
+  <text x="320" y="304" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">When MOD :n 3 = 0, the tile is red.</text>
+  <rect x="60" y="330" width="520" height="56" rx="8" fill="#0b1220"/>
+  <text x="72" y="360.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">IFELSE </tspan><tspan fill="#7dd3fc">MOD </tspan><tspan fill="#7dd3fc">:n </tspan><tspan fill="#fbbf24">3 </tspan><tspan fill="#7dd3fc">= </tspan><tspan fill="#fbbf24">0 </tspan><tspan fill="#7dd3fc">[SETPC </tspan><tspan fill="#7dd3fc">red] </tspan><tspan fill="#7dd3fc">[SETPC </tspan><tspan fill="#7dd3fc">blue]</tspan></text>
+  <text x="320" y="430" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">The pattern 1, 2, 0 repeats.</text>
+</svg>
