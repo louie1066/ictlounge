@@ -3197,6 +3197,7 @@ def news_drawer_group(root, nav_active):
 GAME_ICONS = {
     "all": BLOG_ICONS["gaming"],
     "colossal-cave-adventure": "M9 3h6M10 3v2M14 3v2M8 7h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8zM7 10h10M10 13h4M10 16h4",
+    "zork-1": "M4 10a4 4 0 0 1 8 0v5H4zM8 6h9a4 4 0 0 1 4 4v5h-9M12 15v6M15 10V6h3",   # a mailbox with its flag up
 }
 BLOG_ICONS.update(GAME_ICONS)   # blog_card() looks icons up in BLOG_ICONS, so the Game Vault cards can share it
 
