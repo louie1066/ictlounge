@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FD 20 + 10 * 4 does the times first: 10 times 4 is 40, then 20 plus 40 is 60. FD (20 + 10) * 4 does the brackets first: 30 times 4 is 120</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which sum is done first?</text>
+  <rect x="20" y="60" width="294" height="340" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="167" y="94" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Times goes first</text>
+  <rect x="34" y="110" width="266" height="54" rx="8" fill="#0b1220"/>
+  <text x="48" y="148.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">20 </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">10 </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">4</tspan></text>
+  <text x="44" y="210" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1. 10 * 4 is 40</text>
+  <text x="44" y="246" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2. 20 + 40 is 60</text>
+  <rect x="44" y="278" width="120" height="46" rx="8" fill="#1d4ed8"/>
+  <text x="104" y="309" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">FD 60</text>
+  <text x="167" y="366" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">the turtle goes 60 steps</text>
+  <rect x="326" y="60" width="294" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="473" y="94" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Brackets go first</text>
+  <rect x="340" y="110" width="266" height="54" rx="8" fill="#0b1220"/>
+  <text x="354" y="148.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#f8fafc">(</tspan><tspan fill="#fbbf24">20 </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#fbbf24">10</tspan><tspan fill="#f8fafc">) </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">4</tspan></text>
+  <text x="350" y="210" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1. (20 + 10) is 30</text>
+  <text x="350" y="246" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2. 30 * 4 is 120</text>
+  <rect x="350" y="278" width="240" height="46" rx="8" fill="#15803d"/>
+  <text x="470" y="309" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">FD 120</text>
+  <text x="473" y="366" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">the turtle goes 120 steps</text>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Times and divide go before plus and minus.</text>
+  <text x="320" y="468" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">Round brackets ( ) go before everything.</text>
+</svg>

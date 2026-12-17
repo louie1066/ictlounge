@@ -1178,6 +1178,241 @@ def section_6():
     write("logo-night-sky.svg", svg("The Night sky project: a navy sky with three yellow stars placed with SETXY at -120 120, 0 70 and 110 130, a green ground line, a white shooting star and the words Night sky", parts))
 
 
+def section_7():
+    PAL = ["#000000", "#0000ff", "#00ff00", "#00ffff", "#ff0000", "#ff00ff", "#ffff00", "#ffffff",
+           "#9b603b", "#c58812", "#64a240", "#78bbbb", "#ff9577", "#9071d0", "#ffa300", "#b7b7b7"]
+
+    # 1. The four maths signs
+    cards = [("+", "plus", "FD 40 + 10", "goes 50 steps", BLUE), ("−", "minus", "FD 40 - 10", "goes 30 steps", PURPLE),
+             ("*", "times", "FD 40 * 2", "goes 80 steps", GREEN), ("/", "divide", "FD 40 / 2", "goes 20 steps", AMBER)]
+    parts = [text(320, 38, "Logo can do sums", size=28, bold=True)]
+    for k, (sign, name, code_, result, col) in enumerate(cards):
+        x, y = 20 + (k % 2) * 306, 62 + (k // 2) * 176
+        parts += [box(x, y, 294, 160, col), text(x + 52, y + 92, sign, size=64, bold=True, fill=col[1], mono=True),
+                  text(x + 52, y + 134, name, size=22, bold=True, fill=col[1]),
+                  *code_panel(x + 100, y + 32, 178, 52, [code_], size=22, pad=14),
+                  text(x + 189, y + 126, result, size=22, bold=True, fill=col[1])]
+    parts += [text(320, 442, "Put a space on each side of the sign.", size=24, bold=True),
+              text(320, 472, "FD 40 - 10 works. FD 40 -10 does not.", size=21, fill=LINE)]
+    write("logo-maths-signs.svg", svg("The four maths signs in Logo. Plus: FD 40 + 10 goes 50 steps. Minus: FD 40 - 10 goes 30 steps. Times is a star: FD 40 * 2 goes 80 steps. Divide is a slash: FD 40 / 2 goes 20 steps", parts))
+
+    # 2. Let Logo do the turn sum
+    hep = centred(polygon_pts(7, 60, 0, 0, 1.25), 480, 276)
+    parts = [text(320, 36, "Let Logo do the turn sum", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("7 ", C_NUM), ("[FD ", C_KW), ("60 ", C_NUM), ("RT ", C_KW), ("360 ", C_NUM), ("/ ", C_KW), ("7", C_NUM), ("]", C_KW)]], size=26, pad=13),
+             *label_box(20, 132, 290, 76, AMBER, "360 / 7", "is about 51.4"),
+             *label_box(20, 222, 290, 76, GREEN, "7 turns of 51.4", "make one full turn"),
+             text(165, 340, "Logo keeps every digit,", size=22), text(165, 370, "so the shape still closes.", size=22),
+             paper(340, 124, 280, 304), poly(hep, color=BLUE[1], width=7, close=True), turtle(hep[0][0], hep[0][1], 0, s=1.3),
+             text(320, 464, "Change the 7 in both places for any polygon.", size=22, bold=True)]
+    write("logo-maths-turn.svg", svg("The code REPEAT 7 [FD 60 RT 360 / 7] draws a seven sided shape. 360 divided by 7 is about 51.4, and seven turns of 51.4 make one full turn, so the shape closes", parts))
+
+    # 3. Which sum first?
+    plain = [("FD ", C_KW), ("20 ", C_NUM), ("+ ", C_KW), ("10 ", C_NUM), ("* ", C_KW), ("4", C_NUM)]
+    brack = [("FD ", C_KW), ("(", C_TEXT), ("20 ", C_NUM), ("+ ", C_KW), ("10", C_NUM), (") ", C_TEXT), ("* ", C_KW), ("4", C_NUM)]
+    parts = [text(320, 36, "Which sum is done first?", size=28, bold=True)]
+    for k, (head, cl, steps, n, col) in enumerate([("Times goes first", plain, ["1. 10 * 4 is 40", "2. 20 + 40 is 60"], 60, BLUE),
+                                                   ("Brackets go first", brack, ["1. (20 + 10) is 30", "2. 30 * 4 is 120"], 120, GREEN)]):
+        x = 20 + k * 306
+        parts += [box(x, 60, 294, 340, col), text(x + 147, 94, head, size=24, bold=True, fill=col[1]),
+                  *code_panel(x + 14, 110, 266, 54, [cl], size=24, pad=14),
+                  text(x + 24, 210, steps[0], size=22, anchor="start"), text(x + 24, 246, steps[1], size=22, anchor="start"),
+                  f'<rect x="{x + 24}" y="278" width="{n * 2}" height="46" rx="8" fill="{col[1]}"/>',
+                  text(x + 24 + n, 309, f"FD {n}", size=24, bold=True, fill="#ffffff"),
+                  text(x + 147, 366, f"the turtle goes {n} steps", size=22, bold=True, fill=col[1])]
+    parts += [text(320, 438, "Times and divide go before plus and minus.", size=22, bold=True),
+              text(320, 468, "Round brackets ( ) go before everything.", size=22, fill=LINE)]
+    write("logo-maths-order.svg", svg("FD 20 + 10 * 4 does the times first: 10 times 4 is 40, then 20 plus 40 is 60. FD (20 + 10) * 4 does the brackets first: 30 times 4 is 120", parts))
+
+    # 4. A variable is a box with a name
+    parts = [text(320, 36, "A variable is a box with a name", size=28, bold=True),
+             text(150, 80, "1. Make the box", size=22, bold=True, fill=BLUE[1]),
+             *code_panel(20, 92, 260, 60, [[("MAKE ", C_KW), ("\"size ", C_TEXT), ("50", C_NUM)]], size=28, pad=14),
+             arrow("M150 156V190"),
+             box(70, 214, 160, 116, AMBER), text(150, 292, "50", size=60, bold=True, mono=True, fill=AMBER[1]),
+             box(100, 192, 100, 40, BLUE), text(150, 220, "size", size=24, bold=True, mono=True, fill=BLUE[1]),
+             text(150, 360, "a box called size", size=22),
+             text(480, 80, "2. Use the box", size=22, bold=True, fill=GREEN[1]),
+             *code_panel(350, 92, 260, 60, [[("FD ", C_KW), (":size", C_BODY)]], size=28, pad=14),
+             arrow("M236 272H352", color=GREEN[1], marker="g"), text(294, 254, ":size", size=22, bold=True, mono=True, fill=GREEN[1]),
+             paper(360, 170, 240, 210), line(480, 350, 480, 290, color=BLUE[1], width=7), turtle(480, 290, 0, s=1.2),
+             text(480, 408, "goes 50 steps", size=22, bold=True),
+             text(320, 446, "The colon : takes the number out of the box.", size=22, bold=True),
+             text(320, 472, "The quote mark \" goes in MAKE, before the name.", size=21, fill=LINE)]
+    write("logo-variable-box.svg", svg("MAKE \"size 50 makes a box called size that holds the number 50. FD :size takes the number out of the box, so the turtle goes forward 50", parts))
+
+    # 5. Change what is in the box
+    parts = [text(320, 36, "Change what is in the box", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("MAKE ", C_KW), ("\"size ", C_TEXT), (":size ", C_BODY), ("+ ", C_KW), ("10", C_NUM)]], size=28, pad=13),
+             box(50, 146, 150, 112, AMBER), text(125, 224, "50", size=56, bold=True, mono=True, fill=AMBER[1]), text(125, 288, "size now", size=22, bold=True),
+             box(440, 146, 150, 112, GREEN), text(515, 224, "60", size=56, bold=True, mono=True, fill=GREEN[1]), text(515, 288, "size after", size=22, bold=True),
+             arrow("M208 202H432", color=GREEN[1], marker="g"), text(320, 186, "+ 10", size=30, bold=True, mono=True, fill=GREEN[1]),
+             text(60, 344, "1. Take the number out of the box: 50", size=22, anchor="start"),
+             text(60, 378, "2. Add 10 to it: 60", size=22, anchor="start"),
+             text(60, 412, "3. Put the new number back in the box.", size=22, anchor="start"),
+             text(320, 460, "The old number is gone. The box holds 60.", size=22, bold=True)]
+    write("logo-variable-change.svg", svg("MAKE \"size :size + 10 takes the number 50 out of the box called size, adds 10 and puts 60 back in the box", parts))
+
+    # 6. Two variables, two shapes
+    hexa = centred(polygon_pts(6, 50, 0, 0, 1.3), 165, 282)
+    octa = centred(polygon_pts(8, 36, 0, 0, 1.3), 475, 282)
+    parts = [text(320, 36, "Change two numbers, change the shape", size=28, bold=True),
+             *code_panel(20, 50, 600, 112, [[("MAKE ", C_KW), ("\"sides ", C_TEXT), ("6", C_NUM)], [("MAKE ", C_KW), ("\"size ", C_TEXT), ("50", C_NUM)],
+                                           [("REPEAT ", C_KW), (":sides ", C_BODY), ("[FD ", C_KW), (":size ", C_BODY), ("RT ", C_KW), ("360 / ", C_NUM), (":sides", C_BODY), ("]", C_KW)]], size=21, pad=12),
+             paper(20, 180, 290, 220), poly(hexa, color=BLUE[1], width=7, close=True), turtle(hexa[0][0], hexa[0][1], 0, s=1.1),
+             paper(330, 180, 290, 220), poly(octa, color=GREEN[1], width=7, close=True), turtle(octa[0][0], octa[0][1], 0, s=1.1),
+             text(165, 428, "sides 6, size 50", size=22, bold=True, fill=BLUE[1], mono=True), text(475, 428, "sides 8, size 36", size=22, bold=True, fill=GREEN[1], mono=True),
+             text(320, 464, "The same code draws both shapes.", size=22, bold=True)]
+    write("logo-two-variables.svg", svg("The same code with two variables draws a hexagon when sides is 6 and size is 50, and an octagon when sides is 8 and size is 36", parts))
+
+    # 7. REPCOUNT counts the loops
+    parts = [text(320, 36, "REPCOUNT counts the loops", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("4 ", C_NUM), ("[LABEL ", C_KW), ("REPCOUNT ", C_BODY), ("FD ", C_KW), ("40", C_NUM), ("]", C_KW)]], size=26, pad=13)]
+    cols = [BLUE, GREEN, AMBER, PURPLE]
+    for i, ordn in enumerate(["1st", "2nd", "3rd", "4th"]):
+        x = 20 + i * 156
+        parts += [box(x, 140, 130, 164, cols[i]), text(x + 65, 174, f"{ordn} time", size=22, bold=True, fill=cols[i][1]),
+                  text(x + 65, 250, str(i + 1), size=64, bold=True, mono=True, fill=cols[i][1]), text(x + 65, 286, "REPCOUNT", size=20, fill=INK)]
+        if i < 3:
+            parts.append(arrow(f"M{x + 134} 222H{x + 152}", width=4))
+    parts += [text(320, 350, "REPCOUNT starts at 1.", size=26, bold=True), text(320, 386, "It goes up by 1 each time round the loop.", size=22),
+              text(320, 438, "Use it in a sum, and every time round is different.", size=22, bold=True, fill=BLUE[1])]
+    write("logo-repcount-counter.svg", svg("REPEAT 4 [LABEL REPCOUNT FD 40]: REPCOUNT is 1 the first time round, 2 the second time, 3 the third time and 4 the fourth time", parts))
+
+    # 8. Growing steps make a spiral
+    cmds = [(c, n) for k in range(1, 21) for c, n in (("FD", 8 * k), ("RT", 90))]
+    sp = turtle_path(cmds, 460, 282, 1.55)
+    rows = ["REPCOUNT 1: FD 8", "REPCOUNT 2: FD 16", "REPCOUNT 3: FD 24", "REPCOUNT 4: FD 32", "...", "REPCOUNT 20: FD 160"]
+    parts = [text(320, 36, "Growing steps make a spiral", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("20 ", C_NUM), ("[FD ", C_KW), ("REPCOUNT ", C_BODY), ("* ", C_KW), ("8 ", C_NUM), ("RT ", C_KW), ("90", C_NUM), ("]", C_KW)]], size=26, pad=13),
+             box(20, 130, 270, 300, BLUE), text(155, 166, "Each time round", size=22, bold=True, fill=BLUE[1])]
+    for k, r in enumerate(rows):
+        parts.append(text(40, 214 + k * 40, r, size=20, anchor="start", mono=True, bold=(k < 4 or k == 5)))
+    parts += [paper(310, 124, 310, 312), poly(sp, color=GREEN[1], width=5), turtle(sp[0][0], sp[0][1], 0, s=0.9),
+              text(320, 466, "Longer steps each time make the turtle spiral out.", size=22, bold=True)]
+    write("logo-repcount-spiral.svg", svg("REPEAT 20 [FD REPCOUNT * 8 RT 90]: the first step is 8, then 16, then 24 and so on up to 160, so the turtle draws a square spiral that grows", parts))
+
+    # 9. REPCOUNT picks the colour
+    names = ["blue", "green", "cyan", "red", "magenta"]
+    parts = [text(320, 36, "REPCOUNT picks the colour", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("REPEAT ", C_KW), ("5 ", C_NUM), ("[SETPC ", C_KW), ("REPCOUNT ", C_BODY), ("FD ", C_KW), ("100 ", C_NUM), ("BK ", C_KW), ("100 ", C_NUM), ("RT ", C_KW), ("72", C_NUM), ("]", C_KW)]], size=21, pad=14)]
+    for k in range(5):
+        y = 134 + k * 48
+        parts += [f'<rect x="24" y="{y}" width="54" height="34" rx="8" fill="{PAL[k + 1]}" stroke="#475569" stroke-width="2.5"/>',
+                  text(92, y + 26, f"time {k + 1}: colour {k + 1} ({names[k]})", size=20, anchor="start")]
+    parts += [text(24, 384, "SETPC REPCOUNT uses the", size=22, anchor="start", bold=True), text(24, 412, "loop number as the", size=22, anchor="start", bold=True),
+              text(24, 440, "colour number.", size=22, anchor="start", bold=True), paper(400, 126, 220, 306)]
+    cx, cy = 510, 282
+    for k in range(5):
+        x2, y2 = pt(cx, cy, 92, k * 72)
+        parts.append(line(cx, cy, round(x2, 1), round(y2, 1), color=PAL[k + 1], width=7))
+    parts += [turtle(cx, cy, 0, s=0.9), text(320, 466, "Five spokes, five colours.", size=22, bold=True)]
+    write("logo-repcount-colours.svg", svg("REPEAT 5 [SETPC REPCOUNT FD 100 BK 100 RT 72] draws five spokes. The first time the colour number is 1, which is blue, then 2 green, 3 cyan, 4 red and 5 magenta", parts))
+
+    # 10. RANDOM picks for you
+    parts = [text(320, 36, "RANDOM picks a number for you", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("RANDOM ", C_KW), ("10", C_NUM)]], size=30, pad=13),
+             text(320, 146, "It can pick any one of these:", size=22)]
+    for i in range(10):
+        parts += [f'<circle cx="{48 + i * 52}" cy="196" r="22" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>', text(48 + i * 52, 205, str(i), size=24, bold=True, fill=AMBER[1])]
+    parts += [f'<circle cx="568" cy="196" r="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>', text(568, 205, "10", size=22, fill="#94a3b8"),
+              cross(568, 196), text(568, 244, "never 10", size=20, fill=RED[1], bold=True),
+              text(320, 292, "Each time you press Run, it picks one:", size=22),
+              f'<circle cx="190" cy="360" r="44" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="4"/>', text(190, 378, "7", size=52, bold=True, fill=BLUE[1]),
+              f'<circle cx="450" cy="360" r="44" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="4"/>', text(450, 378, "2", size=52, bold=True, fill=GREEN[1]),
+              text(190, 432, "Run 1", size=22, bold=True), text(450, 432, "Run 2", size=22, bold=True),
+              text(320, 468, "A different number each time. 0 up to 9.", size=22, bold=True)]
+    write("logo-random-pick.svg", svg("RANDOM 10 picks one number from 0 up to 9. It never picks 10. Each time you press Run it may pick a different number, like 7 the first time and 2 the second time", parts))
+
+    # 11. RANDOM 16 picks a colour
+    parts = [text(320, 36, "RANDOM 16 picks a colour", size=28, bold=True),
+             *code_panel(20, 52, 600, 56, [[("SETPC ", C_KW), ("RANDOM ", C_BODY), ("16", C_NUM)]], size=30, pad=13)]
+    for i in range(16):
+        x, y = 36 + (i % 8) * 72, 134 + (i // 8) * 108
+        dash = ' stroke-dasharray="7 5"' if i == 7 else ""
+        parts += [f'<rect x="{x}" y="{y}" width="64" height="64" rx="10" fill="{PAL[i]}" stroke="#475569" stroke-width="2.5"{dash}/>', text(x + 32, y + 92, str(i), size=22, bold=True)]
+    parts += [text(320, 372, "Colour 7 is white. On a white screen,", size=22, bold=True, fill=RED[1]), text(320, 402, "a white line cannot be seen!", size=22, bold=True, fill=RED[1]),
+              text(320, 448, "Colour 0 is black. It is hard to see on a dark screen.", size=21, fill=LINE)]
+    write("logo-random-colours.svg", svg("The sixteen pen colours numbered 0 to 15. SETPC RANDOM 16 picks one of them. Colour 7 is white, so it cannot be seen on a white screen", parts))
+
+    # 12. Move the range
+    parts = [text(320, 36, "Move the numbers with a sum", size=28, bold=True),
+             *code_panel(20, 50, 600, 96, [[("MAKE ", C_KW), ("\"x ", C_TEXT), ("RANDOM ", C_BODY), ("300", C_NUM)], [("MAKE ", C_KW), ("\"x ", C_TEXT), (":x ", C_BODY), ("- ", C_KW), ("150", C_NUM)]], size=24, pad=12),
+             box(60, 176, 520, 52, BLUE), text(320, 210, "RANDOM 300 picks 0 to 299", size=24, bold=True, fill=BLUE[1]),
+             text(60, 258, "0", size=22, bold=True, anchor="middle"), text(580, 258, "299", size=22, bold=True, anchor="middle"),
+             arrow("M320 270V326", color=GREEN[1], marker="g"), text(336, 306, "take away 150", size=22, bold=True, fill=GREEN[1], anchor="start"),
+             box(60, 340, 520, 52, GREEN), text(320, 374, "x is now -150 to 149", size=24, bold=True, fill=GREEN[1]),
+             f'<line x1="320" y1="394" x2="320" y2="406" stroke="{RED[1]}" stroke-width="4"/>',
+             text(60, 430, "-150", size=22, bold=True), text(320, 430, "0", size=22, bold=True, fill=RED[1]), text(580, 424, "149", size=22, bold=True),
+             text(320, 466, "Now places can be left or right of the middle.", size=22, bold=True)]
+    write("logo-random-range.svg", svg("MAKE \"x RANDOM 300 picks a number from 0 to 299. MAKE \"x :x - 150 takes away 150, so x is now from -150 to 149 and places can be left or right of the middle", parts))
+
+    # 13. Keep a random number
+    parts = [text(320, 36, "Keep a random number", size=28, bold=True),
+             text(165, 78, "Two RANDOMs", size=24, bold=True, fill=RED[1]), text(475, 78, "One RANDOM, kept", size=24, bold=True, fill=GREEN[1]),
+             *code_panel(20, 92, 290, 96, [[("FD ", C_KW), ("RANDOM ", C_BODY), ("100", C_NUM)], [("BK ", C_KW), ("RANDOM ", C_BODY), ("100", C_NUM)]], size=24, pad=14),
+             *code_panel(330, 92, 290, 126, [[("MAKE ", C_KW), ("\"len ", C_TEXT), ("RANDOM ", C_BODY), ("100", C_NUM)], [("FD ", C_KW), (":len", C_BODY)], [("BK ", C_KW), (":len", C_BODY)]], size=22, pad=14),
+             paper(20, 228, 290, 180), paper(330, 228, 290, 180),
+             line(150, 388, 150, 262, color=BLUE[1], width=7), line(180, 262, 180, 322, color=RED[1], width=7), cross(180, 336, col=RED[1]), dot(150, 388, col=GREEN[1], r=9),
+             text(202, 342, "stops here", size=20, fill=RED[1], anchor="start", bold=True), text(176, 392, "start", size=20, anchor="start", fill=GREEN[1], bold=True),
+             line(462, 388, 462, 262, color=BLUE[1], width=7), line(488, 262, 488, 388, color=GREEN[1], width=7), dot(475, 388, col=GREEN[1], r=9), tick(552, 330, col=GREEN[1]),
+             text(546, 360, "home", size=20, fill=GREEN[1], bold=True),
+             text(165, 438, "Not home: the numbers differ", size=20, fill=RED[1], bold=True), text(475, 438, "Back home: the same number", size=20, fill=GREEN[1], bold=True),
+             text(320, 470, "Each RANDOM you write picks a new number.", size=21, fill=LINE)]
+    write("logo-random-keep.svg", svg("Two separate RANDOM numbers go out and back different distances, so the turtle does not get home. One RANDOM kept in a variable called len and used twice takes the turtle out and back home", parts))
+
+    # 14. IF asks a question
+    parts = [text(320, 36, "IF asks a question", size=28, bold=True),
+             *code_panel(20, 50, 600, 56, [[("IF ", C_KW), (":size ", C_BODY), ("> ", C_KW), ("50 ", C_NUM), ("[SETPC red]", C_KW)]], size=26, pad=13),
+             f'<polygon points="200,150 350,220 200,290 50,220" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="4"/>',
+             text(200, 214, "Is :size", size=22, bold=True, mono=True), text(200, 242, "more than 50?", size=22, bold=True),
+             arrow("M356 220H430", color=GREEN[1], marker="g"), text(392, 206, "yes", size=22, bold=True, fill=GREEN[1]),
+             box(436, 186, 184, 68, GREEN), text(528, 214, "SETPC red", size=22, bold=True, mono=True, fill=GREEN[1]), text(528, 240, "runs", size=20),
+             arrow("M200 296V350", color=RED[1], marker="r"), text(214, 330, "no", size=22, bold=True, fill=RED[1], anchor="start"),
+             box(60, 356, 280, 60, GREY), text(200, 392, "the [ ] is skipped", size=22, bold=True, fill=GREY[1]),
+             text(320, 462, "The commands in [ ] run only if the answer is yes.", size=22, bold=True)]
+    write("logo-if-question.svg", svg("IF asks a question. In IF :size > 50 [SETPC red], if the answer to is :size more than 50 is yes, SETPC red runs. If the answer is no, the commands in the square brackets are skipped", parts))
+
+    # 15. IFELSE: two roads
+    parts = [text(320, 36, "IFELSE chooses one of two", size=28, bold=True),
+             *code_panel(20, 50, 600, 56, [[("IFELSE ", C_KW), (":size ", C_BODY), ("> ", C_KW), ("50 ", C_NUM), ("[SETPC red] [SETPC blue]", C_KW)]], size=22, pad=13),
+             f'<polygon points="320,120 440,190 320,260 200,190" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="4"/>',
+             text(320, 186, "Is :size", size=22, bold=True, mono=True), text(320, 216, "more than 50?", size=21, bold=True),
+             arrow("M446 190H470", color=GREEN[1], marker="g"), text(548, 150, "yes", size=22, bold=True, fill=GREEN[1]),
+             arrow("M194 190H170", color=RED[1], marker="r"), text(92, 150, "no", size=22, bold=True, fill=RED[1]),
+             box(476, 160, 144, 64, RED), text(548, 200, "SETPC red", size=21, bold=True, mono=True, fill=RED[1]),
+             box(20, 160, 144, 64, BLUE), text(92, 200, "SETPC blue", size=21, bold=True, mono=True, fill=BLUE[1]),
+             arrow("M548 230V318", marker="a"), arrow("M92 230V318", marker="a"),
+             box(70, 322, 500, 64, GREY), text(320, 362, "then the next command", size=24, bold=True, fill=GREY[1]),
+             text(320, 432, "Only ONE of the two lists runs.", size=24, bold=True), text(320, 464, "IF has one list. IFELSE has two.", size=22, fill=LINE)]
+    write("logo-ifelse-fork.svg", svg("IFELSE chooses one of two lists. If the answer to is :size more than 50 is yes, SETPC red runs. If it is no, SETPC blue runs. Then the program carries on with the next command", parts))
+
+    # 16. Coin toss
+    parts = [text(320, 36, "Toss a coin with RANDOM 2", size=28, bold=True),
+             *code_panel(20, 50, 600, 56, [[("IFELSE ", C_KW), ("RANDOM ", C_BODY), ("2 ", C_NUM), ("= ", C_KW), ("0 ", C_NUM), ("[SETPC red] [SETPC blue]", C_KW)]], size=21, pad=13),
+             text(320, 150, "RANDOM 2 picks 0 or 1. Each is as likely as the other.", size=22),
+             f'<circle cx="170" cy="236" r="52" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="5"/>', text(170, 258, "0", size=60, bold=True, fill=AMBER[1]),
+             f'<circle cx="470" cy="236" r="52" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="5"/>', text(470, 258, "1", size=60, bold=True, fill=AMBER[1]),
+             text(170, 320, "yes, it is 0", size=22, bold=True, fill=GREEN[1]), text(470, 320, "no, it is not 0", size=22, bold=True, fill=RED[1]),
+             arrow("M170 332V366", color=GREEN[1], marker="g"), arrow("M470 332V366", color=RED[1], marker="r"),
+             box(70, 372, 200, 52, RED), text(170, 406, "SETPC red", size=22, bold=True, mono=True, fill=RED[1]),
+             box(370, 372, 200, 52, BLUE), text(470, 406, "SETPC blue", size=22, bold=True, mono=True, fill=BLUE[1]),
+             text(320, 462, "Press Run again and the colours change.", size=22, bold=True)]
+    write("logo-coin-toss.svg", svg("A coin toss in Logo. RANDOM 2 picks 0 or 1. If it picks 0 the pen turns red. If it picks 1 the pen turns blue", parts))
+
+    # 17. Project: Confetti
+    import random as _r
+    rnd = _r.Random(11)
+    parts = [text(320, 34, "Project: Confetti", size=28, bold=True), '<rect x="120" y="50" width="400" height="372" rx="8" fill="#000000" stroke="#94a3b8" stroke-width="3"/>']
+    for _ in range(46):
+        cx, cy, ang = rnd.randint(150, 490), rnd.randint(80, 392), rnd.randint(0, 359)
+        col = PAL[rnd.randint(8, 15)] if rnd.random() > 0.2 else "#ffffff"
+        x2, y2 = pt(cx, cy, 22, ang)
+        parts.append(f'<line x1="{cx}" y1="{cy}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="7" stroke-linecap="round"/>')
+    parts += [text(320, 452, "Random places, colours and turns.", size=22, bold=True), text(320, 474, "One in five pieces is white.", size=20, fill=LINE)]
+    write("logo-confetti.svg", svg("The Confetti project: many short coloured strips scattered over a black screen, each in a random place, a random colour and pointing a random way. About one in five strips is white", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1185,6 +1420,6 @@ def write(name, content):
 
 if __name__ == "__main__":
     import sys
-    for fn in (section_1, section_2, section_3, section_4, section_5, section_6):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()
