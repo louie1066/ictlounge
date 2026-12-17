@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A triangle algorithm written three ways: as steps in English, in Cambridge pseudocode and in Logo</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to write one algorithm</text>
+  <rect x="16" y="66" width="176" height="250" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="104" y="98" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">English</text>
+  <text x="28" y="136.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Do this 3 times:</text>
+  <text x="28" y="163.55" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"> go forward 100,</text>
+  <text x="28" y="191.1" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"> turn right 120.</text>
+  <rect x="200" y="66" width="240" height="250" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="98" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Pseudocode</text>
+  <text x="210" y="136.0" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FOR S ← 1 TO 3</text>
+  <text x="210" y="162.1" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  CALL Forward(100)</text>
+  <text x="210" y="188.2" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  CALL Right(120)</text>
+  <text x="210" y="214.3" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NEXT S</text>
+  <rect x="448" y="66" width="176" height="250" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536" y="98" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Logo</text>
+  <rect x="458" y="114" width="156" height="112" rx="8" fill="#0b1220"/>
+  <text x="472" y="147.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">REPEAT </tspan><tspan fill="#fbbf24">3 </tspan><tspan fill="#7dd3fc">[</tspan></text>
+  <text x="472" y="175.5" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">100</tspan></text>
+  <text x="472" y="204.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">RT </tspan><tspan fill="#7dd3fc">120]</tspan></text>
+  <text x="104" y="360" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">for people</text>
+  <text x="320" y="360" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">for planning</text>
+  <text x="536" y="360" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">for the turtle</text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">All three say the same steps in the same order.</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Only the Logo can run.</text>
+</svg>
