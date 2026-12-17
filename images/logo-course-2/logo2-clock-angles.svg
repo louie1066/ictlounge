@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A clock face showing 4:20. The minute hand points to 120 degrees because 20 minutes times 6 is 120. The hour hand points to 130 degrees because 4 hours times 30 is 120, plus 20 minutes divided by 2 is 10. A table lists the rules: minute hand is minute times 6, hour hand is hour times 30 plus minute divided by 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where do the hands point? 4:20</text>
+  <circle cx="190" cy="255" r="124" fill="none" stroke="#475569" stroke-width="4"/>
+  <circle cx="245.0" cy="159.7" r="7" fill="#1e293b"/>
+  <circle cx="285.3" cy="200.0" r="7" fill="#1e293b"/>
+  <circle cx="300.0" cy="255.0" r="7" fill="#b91c1c"/>
+  <circle cx="285.3" cy="310.0" r="7" fill="#1e293b"/>
+  <circle cx="245.0" cy="350.3" r="7" fill="#1e293b"/>
+  <circle cx="190.0" cy="365.0" r="7" fill="#b91c1c"/>
+  <circle cx="135.0" cy="350.3" r="7" fill="#1e293b"/>
+  <circle cx="94.7" cy="310.0" r="7" fill="#1e293b"/>
+  <circle cx="80.0" cy="255.0" r="7" fill="#b91c1c"/>
+  <circle cx="94.7" cy="200.0" r="7" fill="#1e293b"/>
+  <circle cx="135.0" cy="159.7" r="7" fill="#1e293b"/>
+  <circle cx="190.0" cy="145.0" r="7" fill="#b91c1c"/>
+  <line x1="190" y1="255" x2="243.6" y2="300.0" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+  <line x1="190" y1="255" x2="283.5" y2="309.0" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="190.0" cy="255.0" r="7" fill="#1e293b"/>
+  <text x="400" y="100" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Minute hand</text>
+  <text x="400" y="130" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20 * 6 = 120</text>
+  <text x="400" y="190" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Hour hand</text>
+  <text x="400" y="220" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4 * 30 = 120</text>
+  <text x="400" y="250" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">+ 20 / 2 = 10</text>
+  <text x="400" y="280" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 130</text>
+  <rect x="360" y="322" width="260" height="112" rx="8" fill="#0b1220"/>
+  <text x="370" y="349.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SETH </tspan><tspan fill="#7dd3fc">:minute </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">6</tspan></text>
+  <text x="370" y="374.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SETH </tspan><tspan fill="#7dd3fc">:hour </tspan><tspan fill="#7dd3fc">* </tspan><tspan fill="#fbbf24">30</tspan></text>
+  <text x="370" y="400.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">+ </tspan><tspan fill="#7dd3fc">:minute </tspan><tspan fill="#7dd3fc">/ </tspan><tspan fill="#fbbf24">2</tspan></text>
+  <text x="320" y="466" font-size="18" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Minute: 6 degrees each minute. Hour: 30 degrees each hour.</text>
+</svg>

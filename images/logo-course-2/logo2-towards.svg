@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle is at home and a flag is at 60 80. TOWARDS [60 80] gives the heading 36.87 degrees, measured clockwise from straight up. DISTANCE [60 80] gives 100. SETH TOWARDS then FD DISTANCE walks straight to the flag</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">TOWARDS: which way?</text>
+  <line x1="120" y1="410" x2="120" y2="90" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="120" y="80" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">0 degrees (up)</text>
+  <path d="M120.0 410.0 L300.0 170.0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(120 410) rotate(36.87) scale(1.7)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <path d="M120 354 A56 56 0 0 1 153.6 365.2" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <text x="106" y="334" font-size="21" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">36.87</text>
+  <path d="M300.0 170.0 v-30" stroke="#b91c1c" stroke-width="5"/><path d="M300.0 140.0 l34 8 l-34 8 z" fill="#b91c1c"/>
+  <text x="344.0" y="156.0" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">[60 80]</text>
+  <text x="198" y="290" font-size="22" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">100 steps</text>
+  <rect x="330" y="270" width="280" height="150" rx="8" fill="#0b1220"/>
+  <text x="342" y="300.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">TOWARDS </tspan><tspan fill="#7dd3fc">[60 </tspan><tspan fill="#7dd3fc">80]</tspan></text>
+  <text x="342" y="327.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SETH </tspan><tspan fill="#7dd3fc">TOWARDS </tspan><tspan fill="#7dd3fc">[60 </tspan><tspan fill="#7dd3fc">80]</tspan></text>
+  <text x="342" y="354.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FD </tspan><tspan fill="#7dd3fc">DISTANCE </tspan><tspan fill="#7dd3fc">[60 </tspan><tspan fill="#7dd3fc">80]</tspan></text>
+  <text x="470" y="448" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">TOWARDS turns. DISTANCE walks.</text>
+</svg>

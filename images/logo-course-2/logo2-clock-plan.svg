@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for the clock in four boxes with arrows. 1 Dots: FOR, SIN, COS and MOD for the red dots. 2 Numbers: LABEL. 3 HAND: one procedure that draws a hand. 4 CLOCK: works out the angles from the hour and minute, then draws two hands. Four small jobs, one at a time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan the clock</text>
+  <rect x="120" y="62" width="400" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="94" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1  Dots</text>
+  <text x="320" y="120" font-size="20" text-anchor="middle" fill="#15803d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FOR, SIN, COS, MOD</text>
+  <path d="M320 134V158" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="120" y="160" width="400" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="192" font-size="25" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2  Numbers</text>
+  <text x="320" y="218" font-size="20" text-anchor="middle" fill="#1d4ed8" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LABEL :h</text>
+  <path d="M320 232V256" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="120" y="258" width="400" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="290" font-size="25" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3  HAND</text>
+  <text x="320" y="316" font-size="20" text-anchor="middle" fill="#b45309" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">draws one hand</text>
+  <path d="M320 330V354" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="120" y="356" width="400" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="388" font-size="25" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">4  CLOCK</text>
+  <text x="320" y="414" font-size="20" text-anchor="middle" fill="#6d28d9" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">angles, two hands</text>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four small jobs. Do them one at a time.</text>
+</svg>

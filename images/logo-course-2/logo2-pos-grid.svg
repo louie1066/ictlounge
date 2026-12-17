@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle after FD 60, RT 90 and FD 40 stands 40 steps right of home and 60 steps up. POS gives the list 40 60</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">POS: where is the turtle?</text>
+  <line x1="40" y1="340" x2="600" y2="340" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="150" y1="60" x2="150" y2="440" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <text x="136" y="364" font-size="19" text-anchor="end" fill="#475569" xml:space="preserve">0 0</text>
+  <path d="M150.0 340.0 L150.0 160.0 L270.0 160.0" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(270.0 160.0) rotate(90) scale(1.6)"><ellipse cx="-7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="-5" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="-7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><ellipse cx="7" cy="6" rx="3" ry="2.2" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><path d="M-1.4 9L0 11.2L1.4 9z" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cy="-12.5" r="4.4" fill="#4d9a4f" stroke="#14532d" stroke-width="1.4"/><circle cx="-1.6" cy="-13.6" r="0.9" fill="#14532d"/><circle cx="1.6" cy="-13.6" r="0.9" fill="#14532d"/><ellipse rx="7.5" ry="9.5" fill="#2f7d32" stroke="#14532d" stroke-width="1.4"/><circle r="3.4" fill="#000000" stroke="#ffffff" stroke-width="1.4"/></g>
+  <line x1="270.0" y1="160.0" x2="270.0" y2="340" stroke="#475569" stroke-width="3" stroke-dasharray="8 6"/>
+  <line x1="150" y1="160.0" x2="270.0" y2="160.0" stroke="#475569" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="288.0" y="146.0" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">turtle</text>
+  <text x="270.0" y="366" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">x = 40</text>
+  <text x="136" y="167.0" font-size="21" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">y = 60</text>
+  <rect x="340" y="330" width="260" height="52" rx="8" fill="#0b1220"/>
+  <text x="352" y="363.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">SHOW </tspan><tspan fill="#7dd3fc">POS</tspan></text>
+  <rect x="340" y="394" width="260" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="429" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[40 60]</text>
+</svg>
