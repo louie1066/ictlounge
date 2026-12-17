@@ -1,0 +1,596 @@
+{
+ "title": "Section 5 Notes: Images",
+ "summary": "Detailed notes for Section 5 of the HTML Course: adding a picture with the img tag, using a picture from the internet, using your own pictures, writing alt text and setting a picture's width, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "adding-pictures",
+   "lesson": "adding-images",
+   "title": "Adding a picture",
+   "intro": "<p>A picture makes a page more interesting. You add one with the <strong>img</strong> tag. It needs two attributes. <code>src</code> says <strong>which</strong> picture to show. <code>alt</code> describes the picture in words.</p>",
+   "terms": [
+    {
+     "term": "img",
+     "say": "The tag that shows a picture. It is an empty tag, so it has no closing tag."
+    },
+    {
+     "term": "src",
+     "say": "Short for source. It tells the browser which picture to show, by its file name or web address."
+    }
+   ],
+   "steps": [
+    "Pick a picture. The course has six to try: <code>robot.png</code>, <code>sunset.jpg</code>, <code>tree.png</code>, <code>rocket.png</code>, <code>fish.gif</code> and <code>star.svg</code>.",
+    "Type <code>&lt;img</code> where you want the picture to appear on the page.",
+    "Add a space, then <code>src=\"</code>, the picture's file name and a closing quote mark.",
+    "Add a space, then <code>alt=\"</code>, a few words that describe the picture and a closing quote mark.",
+    "Finish with <code>&gt;</code>. Do not write a closing tag, because img is an empty tag.",
+    "Check the file name. It must match the real file letter for letter, with the same capitals and the same file type."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-img-build.svg",
+     "alt": "An img tag built in four steps. First the tag name, img. Then src=\"robot.png\", which says which picture to show. Then alt=\"A smiling robot\", which says what the picture shows. Last, the greater than sign. A note says there is no closing tag, because img is an empty tag."
+    },
+    {
+     "src": "html-course/html-same-folder.svg",
+     "alt": "A folder called my-website holds the web page my-page.html and the picture robot.png. The page uses src=\"robot.png\" and the browser finds it because the picture is in the same folder. A picture in another folder needs the folder name too, like pictures/robot.png."
+    },
+    {
+     "src": "html-course/html-exact-name.svg",
+     "alt": "The picture file is called robot.png. src=\"robot.png\" matches exactly. Robot.png with a capital R, robot.jpg with the wrong file type, and my robot.png with a space all fail. A tip says to use small letters and no spaces in picture names."
+    }
+   ],
+   "example": {
+    "title": "a page with a picture",
+    "intro": "<p>The picture sits in the same folder as the page, so <code>src</code> is just its file name. Click <strong>Try it</strong>, then change the picture to <code>star.svg</code> and write new alt text.</p>",
+    "code": [
+     "<h1>My Pet Fish</h1>",
+     "<img src=\"fish.gif\" alt=\"An orange fish\">",
+     "<p>This is Goldie. She loves her food.</p>"
+    ],
+    "explain": [
+     "The picture shows where the img tag is written, so it comes after the heading and before the paragraph.",
+     "<code>src=\"fish.gif\"</code> is the file name, with its file type.",
+     "<code>alt</code> describes the fish in a few words.",
+     "There is no closing tag. The tag ends with <code>&gt;</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"robot.png\" alt=\"A robot\"></img>",
+     "why": "img is an empty tag, so it has no closing tag. The extra <strong>&lt;/img&gt;</strong> is not needed.",
+     "right": "<img src=\"robot.png\" alt=\"A robot\">"
+    },
+    {
+     "wrong": "<img src=\"Robot.png\" alt=\"A robot\">",
+     "why": "The real file name starts with a small r. A capital letter makes a different name, so the picture is missing.",
+     "right": "<img src=\"robot.png\" alt=\"A robot\">"
+    },
+    {
+     "wrong": "<img robot.png alt=\"A robot\">",
+     "why": "The word <strong>src</strong> and the equals sign are missing. The browser does not know that robot.png is the picture.",
+     "right": "<img src=\"robot.png\" alt=\"A robot\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the rocket",
+     "task": "<p>Show the rocket picture under the heading. Give it alt text.</p>",
+     "starter": [
+      "<h1>Blast Off</h1>"
+     ],
+     "solution": [
+      "<h1>Blast Off</h1>",
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The file name is <code>rocket.png</code>, all in small letters.</li><li>Your alt text can use different words. That is fine.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the pictures",
+     "task": "<p>Each line has one mistake. Find the three mistakes and fix them.</p>",
+     "starter": [
+      "<img src=\"tree.png\" alt=\"A tree with red apples\"></img>",
+      "<img sorce=\"star.svg\" alt=\"A yellow star\">",
+      "<img src=\"Fish.gif\" alt=\"An orange fish\">"
+     ],
+     "solution": [
+      "<img src=\"tree.png\" alt=\"A tree with red apples\">",
+      "<img src=\"star.svg\" alt=\"A yellow star\">",
+      "<img src=\"fish.gif\" alt=\"An orange fish\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>img has no closing tag, so <code>&lt;/img&gt;</code> goes.</li><li>The attribute is spelt <code>src</code>, short for source.</li><li>The file is <code>fish.gif</code>, with a small f.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "My favourite things",
+     "task": "<p>Add two pictures to the page, each with alt text, and a short paragraph under each one.</p>",
+     "starter": [
+      "<h1>My Favourite Things</h1>"
+     ],
+     "solution": [
+      "<h1>My Favourite Things</h1>",
+      "<img src=\"robot.png\" alt=\"A smiling blue robot\">",
+      "<p>I like robots because they are clever.</p>",
+      "<img src=\"sunset.jpg\" alt=\"The sun setting over the sea\">",
+      "<p>I like sunsets because the sky is so colourful.</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your pictures and words can be different. That is fine.</li><li>Each picture has its own img tag, with its own src and alt.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "pictures-from-the-internet",
+   "lesson": "images-from-the-internet",
+   "title": "Pictures from the internet",
+   "intro": "<p>A picture does not have to be a file next to your page. It can live on another website. To show it, you put its full <strong>web address</strong> in <code>src</code>, instead of a file name. But most pictures on the internet have an owner, so think before you use one.</p>",
+   "terms": [
+    {
+     "term": "Web address",
+     "say": "The full address of a page or a file on the internet. It starts with https://."
+    },
+    {
+     "term": "Online picture",
+     "say": "A picture kept on a website. You show it with its full web address, not just a file name."
+    },
+    {
+     "term": "Copyright",
+     "say": "The law that says who owns a picture, a song or a story. You need permission to use someone else's work."
+    }
+   ],
+   "steps": [
+    "Find the picture on a website.",
+    "Check who owns it. Use it only if you made it, or the website says it is free to use.",
+    "Right-click the picture and choose <strong>Copy image address</strong>. On a phone or tablet, press and hold the picture and look for a choice to copy its address.",
+    "In your code, type <code>&lt;img src=\"</code> and paste the address.",
+    "Type the closing quote mark, then add the <code>alt</code> text and the closing <code>&gt;</code>.",
+    "Check that the address starts with <code>https://</code> and is all there. One missing letter and the picture will not load."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-web-address.svg",
+     "alt": "A picture's web address split into four parts. https:// says how to fetch it. computelounge.com is the website. /images/html-course/samples/ is the folder on that website. robot.png is the file name. A note says to copy the whole address from https:// to the end, because one missing letter and the picture will not load."
+    },
+    {
+     "src": "html-course/html-copy-address.svg",
+     "alt": "Three steps to use a picture from another website. Step 1: right-click the picture. Step 2: choose Copy image address from the menu. Step 3: paste the address into src, between the quote marks. A reminder says to ask who owns the picture first."
+    },
+    {
+     "src": "html-course/html-picture-rights.svg",
+     "alt": "A guide to who owns a picture you find online. If you made it, use it freely. If the website says it is free to use, use it and give credit if it asks. If the website says nothing, do not use it: ask the owner, or find another picture."
+    }
+   ],
+   "example": {
+    "title": "an online picture",
+    "intro": "<p>The picture comes from a web address, one of this course's own sample pictures. Click <strong>Try it</strong> and change <code>rocket.png</code> at the end of the address to <code>star.svg</code>.</p>",
+    "code": [
+     "<h1>Space Mail</h1>",
+     "<img src=\"https://computelounge.com/images/html-course/samples/rocket.png\" alt=\"A red and white rocket\">",
+     "<p>Sent from the launch pad.</p>"
+    ],
+    "explain": [
+     "<code>src</code> holds a full web address, so the browser fetches the picture from the internet.",
+     "The address starts with <code>https://</code>, then the website, then the folder, then the file name.",
+     "A web address has no spaces in it.",
+     "If the picture cannot load, the alt text shows instead."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree\">",
+     "why": "The address does not start with <strong>https://</strong>. The browser thinks it is a folder next to your page, so it cannot find the picture.",
+     "right": "<img src=\"https://computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree\">"
+    },
+    {
+     "wrong": "<img src=\"https://computelounge.com/images/html-course/samples/tree.png alt=\"A tree\">",
+     "why": "The closing quote mark after the address is missing, so the browser reads the rest of the line as part of the address.",
+     "right": "<img src=\"https://computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree\">"
+    },
+    {
+     "wrong": "<img src=\"https://computelounge.com/images/html-course/samples/Tree.PNG\" alt=\"A tree\">",
+     "why": "Capital letters count. The file is called <strong>tree.png</strong>, all in small letters.",
+     "right": "<img src=\"https://computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the tree from its address",
+     "task": "<p>Show the tree picture using its full web address: <code>https://computelounge.com/images/html-course/samples/tree.png</code></p>",
+     "starter": [
+      "<h1>Our Tree</h1>"
+     ],
+     "solution": [
+      "<h1>Our Tree</h1>",
+      "<img src=\"https://computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree with red apples\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Paste the whole address between the quote marks of <code>src</code>.</li><li>The address starts with <code>https://</code> and ends with the file name.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the addresses",
+     "task": "<p>Each line has one mistake in its web address. Find the three mistakes and fix them.</p>",
+     "starter": [
+      "<img src=\"computelounge.com/images/html-course/samples/star.svg\" alt=\"A yellow star\">",
+      "<img src=\"https://computelounge.com/images/html-course/samples/sunset.JPG\" alt=\"A sunset\">",
+      "<img src=\"https://computelounge.com/images/html-course/samples/fish.gif alt=\"An orange fish\">"
+     ],
+     "solution": [
+      "<img src=\"https://computelounge.com/images/html-course/samples/star.svg\" alt=\"A yellow star\">",
+      "<img src=\"https://computelounge.com/images/html-course/samples/sunset.jpg\" alt=\"A sunset\">",
+      "<img src=\"https://computelounge.com/images/html-course/samples/fish.gif\" alt=\"An orange fish\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first address was missing <code>https://</code> at the start.</li><li>The file is <code>sunset.jpg</code>, in small letters.</li><li>The last line was missing the closing quote mark after the address.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two ways to show a picture",
+     "task": "<p>Show the robot using its file name. Show the tree using its web address. Give both pictures alt text.</p>",
+     "starter": [
+      "<h1>Two Ways</h1>",
+      "<p>A picture from a file name:</p>",
+      "<p>A picture from a web address:</p>"
+     ],
+     "solution": [
+      "<h1>Two Ways</h1>",
+      "<p>A picture from a file name:</p>",
+      "<img src=\"robot.png\" alt=\"A smiling blue robot\">",
+      "<p>A picture from a web address:</p>",
+      "<img src=\"https://computelounge.com/images/html-course/samples/tree.png\" alt=\"A tree with red apples\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A file name works when the picture is next to your page.</li><li>A web address works for a picture on another website.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-own-pictures",
+   "lesson": "your-own-images",
+   "title": "Your own pictures",
+   "intro": "<p>The best pictures for your page are your own: a photo you took or a drawing you made. On a real website you save the picture in the same folder as your page, then write its file name in <code>src</code>. In this editor you press <strong>Add picture</strong> instead. Either way, the name in your code must match the file.</p>",
+   "terms": [
+    {
+     "term": "File type",
+     "say": "The last part of a file name, after the dot. It tells the computer what kind of file it is: .jpg, .png, .gif or .svg for pictures."
+    }
+   ],
+   "steps": [
+    "Choose a picture file. The common types are <code>.jpg</code> for photos, <code>.png</code> for graphics, <code>.gif</code> for simple pictures and <code>.svg</code> for drawings.",
+    "Give it a clean name: small letters, no spaces and a hyphen between words, like <code>my-cat.jpg</code>.",
+    "In the editor, press <strong>Add picture</strong> and choose the file from your device.",
+    "Write <code>&lt;img src=\"my-cat.jpg\" alt=\"...\"&gt;</code>, using your own file name and alt text.",
+    "Look at the preview. If you see the alt text instead of the picture, the name in <code>src</code> does not match the file.",
+    "Remember that added pictures stay only while the page is open. Add them again next time."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-file-types.svg",
+     "alt": "Four picture file types. jpg is for photos, with many colours and small files. png is for graphics and logos and can have see-through parts. gif is for simple pictures with few colours and can move. svg is for drawings that stay sharp at any size. A note says the file name must end with the file type."
+    },
+    {
+     "src": "html-course/html-add-picture.svg",
+     "alt": "Four steps to use your own picture. Step 1: rename it with small letters and a hyphen, so My Cat.JPG becomes my-cat.jpg. Step 2: press the Add picture button in the editor. Step 3: write its name in src. Step 4: check that the picture shows in the preview. The name in src must be the name of the file."
+    }
+   ],
+   "example": {
+    "title": "a picture from a file",
+    "intro": "<p>Until you add a picture of your own, this page uses the sample picture <code>fish.gif</code>. Click <strong>Try it</strong>, press <strong>Add picture</strong> and choose a picture. Then change <code>fish.gif</code> to its name.</p>",
+    "code": [
+     "<h1>My Pet</h1>",
+     "<img src=\"fish.gif\" alt=\"An orange fish\">",
+     "<p>Change the picture and the alt text to your own.</p>"
+    ],
+    "explain": [
+     "<code>fish.gif</code> is the file name. The file type, <code>.gif</code>, is part of the name.",
+     "When you add your own picture, change <code>fish.gif</code> to its exact file name.",
+     "Change the alt text too, so it describes your picture."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"My Cat.JPG\" alt=\"My cat\">",
+     "why": "A space and capital letters are easy to get wrong. Rename the file with small letters and a hyphen, then use the new name.",
+     "right": "<img src=\"my-cat.jpg\" alt=\"My cat\">"
+    },
+    {
+     "wrong": "<img src=\"fish\" alt=\"A fish\">",
+     "why": "The file type is missing. The name must end with <strong>.gif</strong>.",
+     "right": "<img src=\"fish.gif\" alt=\"A fish\">"
+    },
+    {
+     "wrong": "<img src=\"fish.png\" alt=\"A fish\">",
+     "why": "The fish is a .gif file, not a .png file. The file type must match too.",
+     "right": "<img src=\"fish.gif\" alt=\"A fish\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a picture of your own",
+     "task": "<p>Press <strong>Add picture</strong> and choose any picture from your device. Show it on the page with its exact file name and alt text.</p>",
+     "starter": [
+      "<h1>My Picture</h1>"
+     ],
+     "solution": [
+      "<h1>My Picture</h1>",
+      "<img src=\"my-picture.jpg\" alt=\"A picture I added\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your file name will be different. Write the name of the file you added, exactly.</li><li>The picture shows only when the name in <code>src</code> matches the file.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the file names",
+     "task": "<p>Each line has one mistake in the file name. Find the three mistakes and fix them.</p>",
+     "starter": [
+      "<img src=\"Fish.gif\" alt=\"An orange fish\">",
+      "<img src=\"rocket\" alt=\"A red and white rocket\">",
+      "<img src=\"star.png\" alt=\"A yellow star\">"
+     ],
+     "solution": [
+      "<img src=\"fish.gif\" alt=\"An orange fish\">",
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\">",
+      "<img src=\"star.svg\" alt=\"A yellow star\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A capital F makes a different name: it is <code>fish.gif</code>.</li><li>The rocket's file type was missing: <code>.png</code>.</li><li>The star is an .svg drawing, not a .png.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A small gallery",
+     "task": "<p>Show three of the sample pictures. Put an h2 heading above each one and give each picture alt text.</p>",
+     "starter": [
+      "<h1>My Gallery</h1>"
+     ],
+     "solution": [
+      "<h1>My Gallery</h1>",
+      "<h2>A tree</h2>",
+      "<img src=\"tree.png\" alt=\"A tree with red apples\">",
+      "<h2>A star</h2>",
+      "<img src=\"star.svg\" alt=\"A yellow star\">",
+      "<h2>A rocket</h2>",
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can choose any three pictures. That is fine.</li><li>Check every file name and file type in the sample list.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "alt-text",
+   "lesson": "alt-text",
+   "title": "Alt text",
+   "intro": "<p>The <strong>alt</strong> attribute holds words that describe a picture. Alt is short for alternative, because the words stand in for the picture. They show if the picture cannot load, they are read aloud to people who cannot see it, and they help search engines understand your page.</p>",
+   "terms": [
+    {
+     "term": "Alt text",
+     "say": "Words that describe a picture. They show if the picture is missing, and are read aloud to people who cannot see it."
+    },
+    {
+     "term": "Screen reader",
+     "say": "Software that reads a web page aloud for people who cannot see the screen."
+    },
+    {
+     "term": "Decorative picture",
+     "say": "A picture that is only for looks and tells the reader nothing new. It gets an empty alt, so screen readers skip it."
+    }
+   ],
+   "steps": [
+    "Look at the picture and ask: what does it show?",
+    "Imagine you are describing it to a friend on the phone. Use a few words.",
+    "Write them in <code>alt=\"...\"</code>, inside the img tag.",
+    "Do not use the file name. Do not start with \"picture of\", because a screen reader already says that it is a picture.",
+    "If the picture is only for looks and adds nothing new, write <code>alt=\"\"</code> so screen readers skip it.",
+    "Test it: if the picture vanished, would the alt text still tell the reader what they missed?"
+   ],
+   "images": [
+    {
+     "src": "html-course/html-alt-text.svg",
+     "alt": "A page with a robot picture next to a page where the picture is missing and the words A smiling robot show in its place. A note says alt text is also read aloud to people who cannot see the picture, and helps search engines understand the page."
+    },
+    {
+     "src": "html-course/html-alt-good-bad.svg",
+     "alt": "Weak and good alt text. alt=\"image\" says nothing about this picture. alt=\"IMG_2043.jpg\" is a file name, which means nothing to a listener. alt=\"robot\" is too short. alt=\"A smiling blue robot waving\" is short, clear and specific. A note says to use alt=\"\" for a picture that is only decoration."
+    },
+    {
+     "src": "html-course/html-alt-decision.svg",
+     "alt": "A guide to choosing alt text. If the picture tells the reader something new, describe it in a few clear words, like A red and white rocket. If the picture is only for looks, leave the alt empty, written as alt equals two quote marks, and screen readers will skip it. Do not use a file name, and do not start with picture of."
+    }
+   ],
+   "example": {
+    "title": "describing and skipping",
+    "intro": "<p>The fish is part of the story, so it gets a description. The star is only a decoration, so its alt is empty. Click <strong>Try it</strong> and change the fish's alt text.</p>",
+    "code": [
+     "<h1>Ocean Facts</h1>",
+     "<img src=\"fish.gif\" alt=\"An orange fish\">",
+     "<img src=\"star.svg\" alt=\"\">",
+     "<p>Fish breathe through gills.</p>"
+    ],
+    "explain": [
+     "The fish tells the reader something, so its alt text says what it shows.",
+     "The star adds nothing new, so <code>alt=\"\"</code> tells a screen reader to skip it.",
+     "Both pictures still have an alt attribute. An empty alt is a choice, not a mistake."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"tree.png\">",
+     "why": "There is no alt attribute at all, so nobody who cannot see the picture knows what it shows.",
+     "right": "<img src=\"tree.png\" alt=\"A tree with red apples\">"
+    },
+    {
+     "wrong": "<img src=\"tree.png\" alt=\"tree.png\">",
+     "why": "A file name means nothing to a listener. Describe the picture instead.",
+     "right": "<img src=\"tree.png\" alt=\"A tree with red apples\">"
+    },
+    {
+     "wrong": "<img src=\"rocket.png\" alt=\"Picture of a rocket\">",
+     "why": "A screen reader already says that it is a picture. Start with what you can see.",
+     "right": "<img src=\"rocket.png\" alt=\"A red and white rocket taking off\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Describe the tree",
+     "task": "<p>This picture has no alt text. Add alt text that describes it.</p>",
+     "starter": [
+      "<h1>Apple Tree</h1>",
+      "<img src=\"tree.png\">"
+     ],
+     "solution": [
+      "<h1>Apple Tree</h1>",
+      "<img src=\"tree.png\" alt=\"A tree with red apples\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Look at the picture in the preview, then say what you see.</li><li>Your words can be different. That is fine.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the alt text",
+     "task": "<p>Each picture has a problem with its alt text. Find the three problems and fix them.</p>",
+     "starter": [
+      "<img src=\"robot.png\" alt=\"robot.png\">",
+      "<img src=\"fish.gif\" alt=\"Picture of a fish\">",
+      "<img src=\"rocket.png\">"
+     ],
+     "solution": [
+      "<img src=\"robot.png\" alt=\"A smiling blue robot\">",
+      "<img src=\"fish.gif\" alt=\"An orange fish\">",
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first alt text was a file name. Describe the picture instead.</li><li>The second started with \"Picture of\". Start with what you see.</li><li>The third had no alt at all.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Describe it or skip it",
+     "task": "<p>The rocket is the point of this page, so describe it. The two stars are only decoration, so give them an empty alt.</p>",
+     "starter": [
+      "<img src=\"star.svg\" alt=\"A star\">",
+      "<h1>Rocket Launch Day</h1>",
+      "<img src=\"rocket.png\" alt=\"rocket\">",
+      "<img src=\"star.svg\" alt=\"A star\">"
+     ],
+     "solution": [
+      "<img src=\"star.svg\" alt=\"\">",
+      "<h1>Rocket Launch Day</h1>",
+      "<img src=\"rocket.png\" alt=\"A red and white rocket taking off\">",
+      "<img src=\"star.svg\" alt=\"\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A picture that tells the reader nothing new gets <code>alt=\"\"</code>.</li><li>A picture that matters gets a short, clear description.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "picture-size",
+   "lesson": "image-size",
+   "title": "Picture size",
+   "intro": "<p>Pictures come in many sizes, and some are far too big for a page. The <strong>width</strong> attribute sets how wide a picture shows. The number is counted in pixels. If you set only the width, the browser works out the height, so the picture keeps its shape.</p>",
+   "terms": [
+    {
+     "term": "width",
+     "say": "Sets how wide the picture shows, in pixels. The height changes to match, so the picture keeps its shape."
+    },
+    {
+     "term": "Pixel",
+     "say": "One tiny dot on a screen. Sizes on a web page are counted in pixels."
+    },
+    {
+     "term": "Stretched picture",
+     "say": "A picture squashed or pulled out of shape, because its width and height do not match its real shape."
+    }
+   ],
+   "steps": [
+    "Choose how wide the picture should be. On most screens, 100 is small, 200 is medium and 300 is big.",
+    "In the img tag, after the alt text, type a space and <code>width=\"</code>.",
+    "Type the number and a closing quote mark, like <code>width=\"200\"</code>.",
+    "Write just the number. In this attribute the unit is always pixels, so <code>px</code> is not allowed.",
+    "Leave out the height. The browser works it out, so the picture keeps its shape.",
+    "To make a picture half as wide, divide its width by two. A picture 400 pixels wide becomes <code>width=\"200\"</code>."
+   ],
+   "images": [
+    {
+     "src": "html-course/html-img-size.svg",
+     "alt": "The same robot picture shown at widths 100, 160 and 250 pixels, growing but keeping its shape. A note says to set only the width and the height follows. Setting both width and height to the wrong shape stretches the picture."
+    },
+    {
+     "src": "html-course/html-keep-shape.svg",
+     "alt": "A picture that is really 400 pixels wide and 300 high. With width=\"200\" only, the browser works out the height as 150, and the picture keeps its shape. With width=\"200\" and height=\"100\", the picture is squashed flat and stretched out of shape. A note says to set only the width."
+    }
+   ],
+   "example": {
+    "title": "two sizes of one picture",
+    "intro": "<p>The same file shows twice, at two widths. Click <strong>Try it</strong> and change the widths.</p>",
+    "code": [
+     "<h1>Rocket Sizes</h1>",
+     "<img src=\"rocket.png\" alt=\"A small rocket\" width=\"80\">",
+     "<img src=\"rocket.png\" alt=\"A big rocket\" width=\"240\">"
+    ],
+    "explain": [
+     "One picture file can be shown as many times as you like.",
+     "240 is three times 80, so the second rocket is three times as wide, and three times as tall.",
+     "No height is set, so neither rocket is stretched."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"fish.gif\" alt=\"A fish\" width=\"200px\">",
+     "why": "The unit is already pixels, so <strong>px</strong> is not allowed here. Write just the number.",
+     "right": "<img src=\"fish.gif\" alt=\"A fish\" width=\"200\">"
+    },
+    {
+     "wrong": "<img src=\"fish.gif\" alt=\"A fish\" width=\"200\" height=\"60\">",
+     "why": "Setting both can stretch the picture out of shape. Set only the width.",
+     "right": "<img src=\"fish.gif\" alt=\"A fish\" width=\"200\">"
+    },
+    {
+     "wrong": "<img src=\"fish.gif\" alt=\"A fish\" wide=\"200\">",
+     "why": "The attribute is called <strong>width</strong>, not wide. The browser skips a word it does not know.",
+     "right": "<img src=\"fish.gif\" alt=\"A fish\" width=\"200\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A smaller tree",
+     "task": "<p>Make the tree 150 pixels wide.</p>",
+     "starter": [
+      "<h1>Small Tree</h1>",
+      "<img src=\"tree.png\" alt=\"A tree with red apples\">"
+     ],
+     "solution": [
+      "<h1>Small Tree</h1>",
+      "<img src=\"tree.png\" alt=\"A tree with red apples\" width=\"150\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add <code>width=\"150\"</code> inside the img tag.</li><li>Do not set a height. The browser works it out.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the sizes",
+     "task": "<p>Each picture has one mistake with its size. Find the three mistakes and fix them. Keep each picture 200 pixels wide.</p>",
+     "starter": [
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\" width=\"200px\">",
+      "<img src=\"fish.gif\" alt=\"An orange fish\" width=\"200\" height=\"40\">",
+      "<img src=\"star.svg\" alt=\"A yellow star\" wide=\"200\">"
+     ],
+     "solution": [
+      "<img src=\"rocket.png\" alt=\"A red and white rocket\" width=\"200\">",
+      "<img src=\"fish.gif\" alt=\"An orange fish\" width=\"200\">",
+      "<img src=\"star.svg\" alt=\"A yellow star\" width=\"200\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>px</code> is not allowed in the width attribute.</li><li>The height squashed the fish. Take it out.</li><li>The attribute is spelt <code>width</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Small, medium and large",
+     "task": "<p>Show the star three times: 50, 100 and 200 pixels wide. Give each one alt text and set only the width.</p>",
+     "starter": [
+      "<h1>Three Stars</h1>"
+     ],
+     "solution": [
+      "<h1>Three Stars</h1>",
+      "<img src=\"star.svg\" alt=\"A small yellow star\" width=\"50\">",
+      "<img src=\"star.svg\" alt=\"A medium yellow star\" width=\"100\">",
+      "<img src=\"star.svg\" alt=\"A large yellow star\" width=\"200\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The same file is used three times, each with its own width.</li><li>Because only the width is set, the stars keep their shape.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An img tag built in four steps: first the tag name img, then src=robot.png to say which picture to show, then alt=A smiling robot to say what it shows, and finally the greater than sign. There is no closing tag because img is an empty tag</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build an img tag, one piece at a time</text>
+  <rect x="20" y="58" width="600" height="44" rx="8" fill="#0b1220"/>
+  <text x="34" y="89" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">&lt;img</tspan></text>
+  <text x="320" y="132" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. Start with the tag name</text>
+  <rect x="20" y="154" width="600" height="44" rx="8" fill="#0b1220"/>
+  <text x="34" y="185" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;img</tspan><tspan fill="#fcd34d"> src="robot.png"</tspan></text>
+  <text x="320" y="228" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">2. Add src: which picture to show</text>
+  <rect x="20" y="250" width="600" height="44" rx="8" fill="#0b1220"/>
+  <text x="34" y="281" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;img</tspan><tspan fill="#94a3b8"> src="robot.png"</tspan><tspan fill="#fcd34d"> alt="A smiling robot"</tspan></text>
+  <text x="320" y="324" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">3. Add alt: what the picture shows</text>
+  <rect x="20" y="346" width="600" height="44" rx="8" fill="#0b1220"/>
+  <text x="34" y="377" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;img</tspan><tspan fill="#94a3b8"> src="robot.png"</tspan><tspan fill="#94a3b8"> alt="A smiling robot"</tspan><tspan fill="#fcd34d">&gt;</tspan></text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">4. Finish with &gt; and nothing else</text>
+  <text x="320" y="458" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">There is no closing tag: img is an empty tag.</text>
+</svg>
