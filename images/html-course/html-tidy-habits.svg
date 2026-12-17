@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four tidy habits. One: put each element on its own line. Two: indent the lines inside an element by two spaces. Three: write tags in small letters, like h1. A capital H1 also works, but small letters are the normal way. Four: always put quote marks around attribute values, like alt="A robot"</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four tidy habits</text>
+  <rect x="20" y="52" width="290" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. One element per line</text>
+  <rect x="34" y="100" width="262" height="74" rx="8" fill="#0b1220"/>
+  <text x="46" y="129" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">Robot Club</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="46" y="157" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan><tspan fill="#f8fafc">I like robots.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
+  <text x="165" y="224" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Each tag starts a new line.</text>
+  <rect x="330" y="52" width="290" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Indent inside</text>
+  <rect x="344" y="100" width="262" height="102" rx="8" fill="#0b1220"/>
+  <text x="356" y="129" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;body&gt;</tspan></text>
+  <text x="356" y="157" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;h1&gt;</tspan><tspan fill="#f8fafc">Robot Club</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="356" y="185" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/body&gt;</tspan></text>
+  <text x="475" y="224" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Move in two spaces.</text>
+  <rect x="20" y="250" width="290" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="284" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Small letters</text>
+  <rect x="34" y="298" width="262" height="74" rx="8" fill="#0b1220"/>
+  <text x="46" y="327" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">Robot Club</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="46" y="355" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;H1&gt;</tspan><tspan fill="#94a3b8">Robot Club</tspan><tspan fill="#94a3b8">&lt;/H1&gt;</tspan></text>
+  <text x="165" y="422" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Both work. Use small letters.</text>
+  <rect x="330" y="250" width="290" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="475" y="284" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Quotes on values</text>
+  <rect x="344" y="298" width="262" height="74" rx="8" fill="#0b1220"/>
+  <text x="356" y="327" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"A robot"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="356" y="355" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;img</tspan><tspan fill="#94a3b8"> alt=A robot</tspan><tspan fill="#94a3b8">&gt;</tspan></text>
+  <text x="475" y="422" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Always use quote marks.</text>
+  <path d="M268 320l6 6l11 -13" fill="none" stroke="#15803d" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 336l16 16m0 -16l-16 16" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M578 320l6 6l11 -13" fill="none" stroke="#15803d" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M580 336l16 16m0 -16l-16 16" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Tidy code is easier to read and fix.</text>
+</svg>

@@ -1658,6 +1658,82 @@ def section_7():
     write("html-build-stages.svg", svg("Three small pages side by side. Stage 1, words: black headings and paragraphs on white. Stage 2, colours: a pale blue background and dark blue headings. Stage 3, pictures and links: a robot picture and two blue links. A green tick under each stage shows it was tested before the next stage began", parts))
 
 
+def notes_7():
+    """The four diagrams that are new in the Section 7 notes. The lesson diagrams are reused in the notes with their lesson alt text."""
+    Y, S = "#fcd34d", "#fca5a5"          # attribute and value colours in the editor
+    BAD = "#f87171"                       # the part of the code that is wrong
+
+    def mono(x, y, pieces, size):
+        spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+
+    def tick(x, y, colr=GREEN[1], k=1.0):
+        return f'<path d="M{x} {y}l{8 * k:.0f} {8 * k:.0f}l{14 * k:.0f} -{16 * k:.0f}" fill="none" stroke="{colr}" stroke-width="{5 * k:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+    def num(x, y, n):
+        return [f'<circle cx="{x}" cy="{y}" r="18" fill="{BLUE[1]}"/>', text(x, y + 8, str(n), size=22, bold=True, fill="#ffffff")]
+
+    # 1. Plan with three questions
+    parts = [text(320, 36, "Plan with three questions", size=24, bold=True)]
+    rows = [("What is my page about?", "A school chess club."), ("Who will read it?", "New students."), ("What should they know or do?", "When we meet, and how to join.")]
+    for k, (q, a) in enumerate(rows):
+        y = 56 + k * 104
+        parts += [box(20, y, 600, 90, GREY, rx=12), *num(52, y + 45, k + 1), text(86, y + 38, q, size=22, bold=True, anchor="start"),
+                  text(86, y + 70, a, size=21, anchor="start", italic=True, fill=BLUE[1])]
+        if k < 2:
+            parts.append(arrow(f"M320 {y + 90}V{y + 104}", width=4))
+    parts += [arrow("M320 354V372", width=4), box(20, 374, 600, 90, GREEN, rx=12), text(320, 410, "Now you have a plan.", size=24, bold=True, fill=GREEN[1]),
+              text(320, 444, "Next, sketch the page on paper.", size=21)]
+    write("html-plan-questions.svg", svg("Plan with three questions. Question 1: what is my page about? For example, a school chess club. Question 2: who will read it? For example, new students. Question 3: what should they know or do? For example, when we meet, and how to join. Then you have a plan, and the next step is to sketch the page on paper", parts))
+
+    # 2. Four tidy habits
+    cards = [(20, 52, "1. One element per line", [[("<h1>", C_TAG), ("Robot Club", C_TEXT), ("</h1>", C_TAG)], [("<p>", C_TAG), ("I like robots.", C_TEXT), ("</p>", C_TAG)]], "Each tag starts a new line."),
+             (330, 52, "2. Indent inside", [[("<body>", C_TAG)], [("  <h1>", C_TAG), ("Robot Club", C_TEXT), ("</h1>", C_TAG)], [("</body>", C_TAG)]], "Move in two spaces."),
+             (20, 250, "3. Small letters", [[("<h1>", C_TAG), ("Robot Club", C_TEXT), ("</h1>", C_TAG)], [("<H1>", C_COM), ("Robot Club", C_COM), ("</H1>", C_COM)]], "Both work. Use small letters."),
+             (330, 250, "4. Quotes on values", [[("<img", C_TAG), (" alt", Y), ("=", C_TEXT), ('"A robot"', S), (">", C_TAG)], [("<img", C_COM), (" alt=A robot", C_COM), (">", C_COM)]], "Always use quote marks.")]
+    parts = [text(320, 34, "Four tidy habits", size=24, bold=True)]
+    for x, y, head, code, cap in cards:
+        parts += [box(x, y, 290, 186, GREY, rx=12), text(x + 145, y + 34, head, size=22, bold=True)]
+        ph = 18 + 28 * len(code)
+        parts.append(f'<rect x="{x + 14}" y="{y + 48}" width="262" height="{ph}" rx="8" fill="{CODE_BG}"/>')
+        for j, line in enumerate(code):
+            parts.append(mono(x + 26, y + 48 + 29 + j * 28, line, 18))
+        parts.append(text(x + 145, y + 172, cap, size=19))
+    # a green tick beside each good line, a grey cross beside the line to avoid
+    parts += [tick(268, 250 + 48 + 22, k=0.8), f'<path d="M270 {250 + 48 + 38}l16 16m0 -16l-16 16" stroke="{RED[1]}" stroke-width="4" stroke-linecap="round"/>',
+              tick(578, 250 + 48 + 22, k=0.8), f'<path d="M580 {250 + 48 + 38}l16 16m0 -16l-16 16" stroke="{RED[1]}" stroke-width="4" stroke-linecap="round"/>']
+    parts.append(text(320, 470, "Tidy code is easier to read and fix.", size=21, bold=True, fill=PURPLE[1]))
+    write("html-tidy-habits.svg", svg("Four tidy habits. One: put each element on its own line. Two: indent the lines inside an element by two spaces. Three: write tags in small letters, like h1. A capital H1 also works, but small letters are the normal way. Four: always put quote marks around attribute values, like alt=\"A robot\"", parts))
+
+    # 3. Four places a bug hides
+    rows = [([("<p>Meet ", C_TEXT), ("<strong>", BAD), ("Mondays.", C_TEXT), ("</p>", C_TAG)], "Tag not closed", "Add the closing tag."),
+            ([("<a", C_TAG), (" href", Y), ("=", C_TEXT), ('"', S), ("www.nasa.gov", BAD), ('"', S), (">", C_TAG)], "No https://", "Add it at the start."),
+            ([("<p", C_TAG), (" style", Y), ("=", C_TEXT), ("color: red", BAD), (">", C_TAG)], "No quote marks", "Put quotes round it."),
+            ([("<img", C_TAG), (" src", Y), ("=", C_TEXT), ('"', S), ("robt.png", BAD), ('"', S), (">", C_TAG)], "Spelt wrong", "Match the file name.")]
+    parts = [text(320, 34, "Four places a bug hides", size=24, bold=True)]
+    for k, (code, head, fix) in enumerate(rows):
+        y = 50 + k * 100
+        parts += [box(20, y, 600, 88, GREY, rx=12), *num(46, y + 44, k + 1),
+                  f'<rect x="72" y="{y + 12}" width="330" height="64" rx="8" fill="{CODE_BG}"/>', mono(84, y + 52, code, 18),
+                  text(418, y + 38, head, size=21, bold=True, anchor="start", fill=RED[1]), text(418, y + 66, fix, size=19, anchor="start")]
+    parts.append(text(320, 462, "Check these four places first.", size=21, bold=True, fill=PURPLE[1]))
+    write("html-bug-places.svg", svg("Four places a bug hides. One: a tag that is not closed, like a strong tag with no closing tag. Two: a web address with no https:// at the start. Three: an attribute value with no quote marks, like style=color: red. Four: a name that is spelt wrong, like the picture file robt.png. Check these four places first", parts))
+
+    # 4. Why test after every stage
+    parts = [text(320, 34, "Why test after every stage?", size=24, bold=True)]
+    bands = [(52, GREEN, "Stage 1: the words", "Tested. No bugs."), (140, BLUE, "Stage 2: the colours", "Tested. No bugs."), (228, AMBER, "Stage 3: pictures and links", "New lines. Not tested yet.")]
+    for k, (y, colr, head, sub) in enumerate(bands):
+        parts += [box(20, y, 390, 76, colr, rx=12), text(40, y + 34, head, size=22, bold=True, anchor="start", fill=colr[1]), text(40, y + 62, sub, size=20, anchor="start")]
+        if k < 2:
+            parts.append(tick(372, y + 28, k=1.1))
+    parts += [f'<circle cx="520" cy="266" r="46" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="4"/>', text(520, 276, "Bug!", size=28, bold=True, fill=RED[1]),
+              arrow("M466 266H416", color=RED[1], width=5),
+              text(520, 150, "The bug is in", size=21, bold=True), text(520, 178, "the new lines.", size=21, bold=True),
+              box(20, 328, 600, 140, PURPLE, rx=12), text(320, 362, "After every stage:", size=22, bold=True, fill=PURPLE[1]),
+              text(320, 400, "1. Add a few lines, then run the page.", size=21), text(320, 429, "2. Test the new part.", size=21), text(320, 458, "3. Save your work, then go on.", size=21)]
+    write("html-stage-test.svg", svg("Why test after every stage. Stage 1, the words, and stage 2, the colours, are tested and have no bugs. Stage 3, pictures and links, is new and not tested yet. A bug shows up, so the bug must be in the new stage 3 lines. After every stage: add a few lines and run the page, test the new part, then save your work and go on", parts))
+
+
 def write(name, content):
     (OUT / name).write_text(content, encoding="utf-8")
     print("wrote", name)
@@ -1677,3 +1753,4 @@ if __name__ == "__main__":
     section_6()
     notes_6()
     section_7()
+    notes_7()
