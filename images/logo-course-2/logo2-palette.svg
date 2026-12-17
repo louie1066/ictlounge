@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A colour palette drawn with FOREACH. The list has red, orange, yellow, green, blue and magenta, and FOREACH sets the pen colour to each item and draws one filled square, so there are six swatches in a row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A colour palette</text>
+  <rect x="20" y="56" width="600" height="80" rx="8" fill="#0b1220"/>
+  <text x="32" y="86.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FOREACH </tspan><tspan fill="#7dd3fc">:colours </tspan><tspan fill="#7dd3fc">[</tspan></text>
+  <text x="32" y="113.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">SETPC </tspan><tspan fill="#7dd3fc">? </tspan><tspan fill="#7dd3fc">SWATCH </tspan><tspan fill="#7dd3fc">PU </tspan><tspan fill="#7dd3fc">RT </tspan><tspan fill="#fbbf24">90 </tspan><tspan fill="#7dd3fc">FD </tspan><tspan fill="#fbbf24">40 </tspan><tspan fill="#7dd3fc">LT </tspan><tspan fill="#fbbf24">90 </tspan><tspan fill="#7dd3fc">PD]</tspan></text>
+  <rect x="40" y="196" width="72" height="72" fill="#dc2626" stroke="#1e293b" stroke-width="3"/>
+  <text x="76" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <rect x="136" y="196" width="72" height="72" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+  <text x="172" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orange</text>
+  <rect x="232" y="196" width="72" height="72" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+  <text x="268" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yellow</text>
+  <rect x="328" y="196" width="72" height="72" fill="#16a34a" stroke="#1e293b" stroke-width="3"/>
+  <text x="364" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">green</text>
+  <rect x="424" y="196" width="72" height="72" fill="#2563eb" stroke="#1e293b" stroke-width="3"/>
+  <text x="460" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">blue</text>
+  <rect x="520" y="196" width="72" height="72" fill="#c026d3" stroke="#1e293b" stroke-width="3"/>
+  <text x="556" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">magenta</text>
+  <text x="320" y="360" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One list, six colours, six swatches.</text>
+  <text x="320" y="398" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">SWATCH draws and fills one square.</text>
+  <text x="320" y="432" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Add a colour to the list to get one more swatch.</text>
+</svg>

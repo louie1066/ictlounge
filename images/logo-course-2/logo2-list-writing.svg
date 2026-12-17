@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How to write a list. Use square brackets and spaces between the items, for words or numbers. An empty list is two brackets with nothing between them. Leaving out the brackets, or adding commas, is wrong</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How to write a list</text>
+  <circle cx="38" cy="89" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M30 89 L36 96 L47 81" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="62" width="310" height="54" rx="8" fill="#0b1220"/>
+  <text x="82" y="95.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">[red orange yellow]</tspan></text>
+  <text x="396" y="96" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">spaces between items</text>
+  <circle cx="38" cy="157" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M30 157 L36 164 L47 149" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="130" width="310" height="54" rx="8" fill="#0b1220"/>
+  <text x="82" y="163.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">[40 90 65]</tspan></text>
+  <text x="396" y="164" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">numbers work too</text>
+  <circle cx="38" cy="225" r="17" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M30 225 L36 232 L47 217" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="198" width="310" height="54" rx="8" fill="#0b1220"/>
+  <text x="82" y="231.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">[]</tspan></text>
+  <text x="396" y="232" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">an empty list</text>
+  <circle cx="38" cy="293" r="17" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><path d="M31 286 L45 300 M45 286 L31 300" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="70" y="266" width="310" height="54" rx="8" fill="#0b1220"/>
+  <text x="82" y="299.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">red orange yellow</tspan></text>
+  <text x="396" y="300" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no square brackets</text>
+  <circle cx="38" cy="361" r="17" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><path d="M31 354 L45 368 M45 354 L31 368" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="70" y="334" width="310" height="54" rx="8" fill="#0b1220"/>
+  <text x="82" y="367.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">[red, orange, yellow]</tspan></text>
+  <text x="396" y="368" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">commas stick on</text>
+  <text x="320" y="432" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Square brackets, spaces, no commas.</text>
+</svg>

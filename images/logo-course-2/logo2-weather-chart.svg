@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The finished weather chart. Seven blue bars show the temperatures from Monday to Sunday, with the day names written under them. The highest bar, Friday at 25, is red, and the Output panel says Hottest day: Fri</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The finished weather chart</text>
+  <line x1="64" y1="360" x2="556" y2="360" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="81.0" y="213.0" width="38" height="147.0" fill="#1d4ed8"/>
+  <rect x="151.0" y="171.0" width="38" height="189.0" fill="#1d4ed8"/>
+  <rect x="221.0" y="139.5" width="38" height="220.5" fill="#1d4ed8"/>
+  <rect x="291.0" y="181.5" width="38" height="178.5" fill="#1d4ed8"/>
+  <rect x="361.0" y="97.5" width="38" height="262.5" fill="#b91c1c"/>
+  <rect x="431.0" y="129.0" width="38" height="231.0" fill="#1d4ed8"/>
+  <rect x="501.0" y="192.0" width="38" height="168.0" fill="#1d4ed8"/>
+  <text x="100" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Mon</text>
+  <text x="170" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tue</text>
+  <text x="240" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wed</text>
+  <text x="310" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Thu</text>
+  <text x="380" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fri</text>
+  <text x="450" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sat</text>
+  <text x="520" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sun</text>
+  <text x="380" y="87.5" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">25</text>
+  <text x="320" y="440" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Hottest day: Fri</text>
+  <text x="320" y="470" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">the highest bar is red</text>
+</svg>

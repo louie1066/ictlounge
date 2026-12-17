@@ -1132,7 +1132,186 @@ def section_4():
     ]))
 
 
+LOGO_COL = {"red": "#dc2626", "orange": "#f97316", "yellow": "#facc15", "green": "#16a34a", "blue": "#2563eb", "magenta": "#c026d3"}
+
+
+def cells(x, y, items, cw=96, h=60, col=BLUE, size=24, index=True, fills=None, sw=3, idx_size=21, start=1):
+    """A list drawn as a row of boxes. Item numbers sit in small circles under the boxes."""
+    o = []
+    for i, it in enumerate(items):
+        cx = x + i * cw
+        f = fills[i] if fills else col[0]
+        o.append(f'<rect x="{cx}" y="{y}" width="{cw}" height="{h}" fill="{f}" stroke="{col[1]}" stroke-width="{sw}"/>')
+        o.append(text(cx + cw / 2, y + h / 2 + size * 0.36, str(it), size=size, mono=True, bold=True, fill=INK))
+        if index:
+            o.append(f'<circle cx="{cx + cw / 2}" cy="{y + h + 26}" r="16" fill="#ffffff" stroke="{LINE}" stroke-width="2.5"/>')
+            o.append(text(cx + cw / 2, y + h + 33, str(i + start), size=idx_size, bold=True, fill=LINE))
+    return o
+
+
+def bars(x0, base, vals, scale, bw=30, gap=50, cols=None, size=1):
+    o = [line(x0 - 36, base, x0 + (len(vals) - 1) * gap + 36, base, color=INK, width=4)]
+    for i, v in enumerate(vals):
+        cx = x0 + i * gap
+        c = cols[i] if cols else BLUE[1]
+        o.append(f'<rect x="{cx - bw / 2}" y="{base - v * scale}" width="{bw}" height="{v * scale}" fill="{c}"/>')
+    return o
+
+
+def section_5():
+    # ---- Lesson 1: What is a list?
+    write("logo2-list-boxes.svg", svg("A variable holds one value, like :size holding 50. A list holds many values in a row of boxes. The list :colours holds red, orange and yellow, in boxes numbered 1, 2 and 3", [
+        text(320, 34, "A list is a row of boxes", size=27, bold=True),
+        text(40, 100, ":size", size=24, mono=True, bold=True, anchor="start"),
+        box(140, 70, 110, 56, BLUE, rx=6), text(195, 108, "50", size=26, mono=True, bold=True),
+        text(280, 106, "a variable holds one value", size=21, anchor="start", fill=LINE),
+        f'<line x1="30" y1="160" x2="610" y2="160" stroke="#cbd5e1" stroke-width="3"/>',
+        text(40, 214, ":colours", size=24, mono=True, bold=True, anchor="start"),
+        *cells(40, 236, ["red", "orange", "yellow"], cw=150, h=64, col=GREEN, size=26, fills=[GREEN[0]] * 3),
+        text(500, 262, "a list holds", size=21, anchor="start", fill=LINE), text(500, 290, "many values", size=21, anchor="start", fill=LINE),
+        text(40, 366, "item numbers", size=21, fill=LINE, bold=True, anchor="start"),
+        *code_panel(40, 384, 560, 52, ["MAKE \"colours [red orange yellow]"], size=21, pad=12),
+        text(320, 464, "One name, three items.", size=23, bold=True),
+    ]))
+    rows = [("tick", "[red orange yellow]", "spaces between items"), ("tick", "[40 90 65]", "numbers work too"), ("tick", "[]", "an empty list"),
+            ("cross", "red orange yellow", "no square brackets"), ("cross", "[red, orange, yellow]", "commas stick on")]
+    body = [text(320, 34, "How to write a list", size=27, bold=True)]
+    for i, (kind, code, note) in enumerate(rows):
+        y = 62 + i * 68
+        body.append(tick(38, y + 27) if kind == "tick" else cross(38, y + 27))
+        body += code_panel(70, y, 310, 54, [[(code, C_TEXT)]], size=21, pad=12)
+        body.append(text(396, y + 34, note, size=19, anchor="start", fill=GREEN[1] if kind == "tick" else RED[1], bold=True))
+    body.append(text(320, 432, "Square brackets, spaces, no commas.", size=23, bold=True))
+    write("logo2-list-writing.svg", svg("How to write a list. Use square brackets and spaces between the items, for words or numbers. An empty list is two brackets with nothing between them. Leaving out the brackets, or adding commas, is wrong", body))
+    body = [text(320, 34, "Why use a list?", size=27, bold=True), box(16, 56, 290, 372, RED, rx=14), box(334, 56, 290, 372, GREEN, rx=14),
+            text(161, 92, "5 variables", size=23, bold=True, fill=RED[1]), text(479, 92, "1 list", size=23, bold=True, fill=GREEN[1])]
+    for i, v in enumerate([40, 90, 65, 30, 80]):
+        y = 108 + i * 52
+        body += [text(52, y + 32, f"s{i + 1}", size=22, mono=True, bold=True, anchor="start"), box(112, y, 150, 42, BLUE, rx=6), text(187, y + 30, str(v), size=24, mono=True, bold=True)]
+    body += [text(479, 138, ":scores", size=23, mono=True, bold=True), *cells(350, 156, [40, 90, 65, 30, 80], cw=52, h=58, col=GREEN, size=21, idx_size=19),
+             *code_panel(346, 280, 266, 70, ["MAKE \"scores", "  [40 90 65 30 80]"], size=17, pad=10),
+             *lines_of(479, 388, ["One name keeps", "all the values together."], size=20, gap=28, anchor="middle"),
+             text(161, 400, "Five names to remember.", size=20, fill=RED[1], bold=True)]
+    write("logo2-list-vs-variables.svg", svg("Five separate variables for five scores, compared with one list called :scores that keeps all five scores together under a single name", body))
+
+    # ---- Lesson 2: FIRST, LAST, ITEM, COUNT
+    items = ["red", "orange", "yellow", "green"]
+    body = [text(320, 34, "FIRST and LAST", size=27, bold=True), text(70, 92, ":colours", size=22, mono=True, bold=True, anchor="start"),
+            *cells(70, 112, items, cw=120, h=62, col=GREEN, size=23, fills=[GREEN[0]] * 4, index=False),
+            arrow("M130 236V186", marker="g", color=GREEN[1]), arrow("M430 236V186", marker="r", color=RED[1]),
+            text(130, 266, "FIRST", size=23, bold=True, fill=GREEN[1]), text(430, 266, "LAST", size=23, bold=True, fill=RED[1]),
+            *code_panel(40, 304, 270, 50, ["PRINT FIRST :colours"], size=18, pad=10), *code_panel(330, 304, 270, 50, ["PRINT LAST :colours"], size=18, pad=10),
+            *out_panel(40, 372, 270, 62, ["red"], size=22), *out_panel(330, 372, 270, 62, ["green"], size=22)]
+    write("logo2-first-last.svg", svg("FIRST gives the first item of a list and LAST gives the last item. For the list :colours holding red, orange, yellow and green, FIRST gives red and LAST gives green", body))
+    body = [text(320, 34, "ITEM: pick by number", size=27, bold=True), text(70, 92, ":colours", size=22, mono=True, bold=True, anchor="start"),
+            *cells(70, 112, items, cw=120, h=62, col=GREEN, size=23, fills=[GREEN[0]] * 4, idx_size=23),
+            arrow("M310 330V236", marker="b", color=BLUE[1]), *code_panel(160, 340, 300, 50, ["ITEM 3 :colours"], size=21, pad=12),
+            text(296, 296, "item number 3", size=21, bold=True, fill=BLUE[1], anchor="end"), text(328, 296, "gives yellow", size=21, bold=True, fill=BLUE[1], anchor="start"),
+            box(40, 410, 560, 52, AMBER, rx=10), text(320, 444, "Items are numbered from 1, not from 0.", size=22, bold=True, fill=AMBER[1])]
+    write("logo2-item-index.svg", svg("ITEM 3 :colours gives the third item of the list, yellow. The items are numbered 1, 2, 3 and 4. Item numbers start at 1, not at 0", body))
+    body = [text(320, 34, "COUNT: how many items?", size=27, bold=True), *cells(40, 66, [5, 8, 3, 9, 6], cw=100, h=58, col=BLUE, size=25, idx_size=21),
+            f'<path d="M40 190V204H540V190" fill="none" stroke="{BLUE[1]}" stroke-width="4"/>', text(290, 238, "COUNT :scores gives 5", size=24, bold=True, fill=BLUE[1]),
+            f'<line x1="30" y1="262" x2="610" y2="262" stroke="#cbd5e1" stroke-width="3"/>', text(320, 298, "A random item from any list", size=23, bold=True),
+            *code_panel(40, 316, 560, 86, ["MAKE \"pick 1 + RANDOM COUNT :colours", "SETPC ITEM :pick :colours"], size=19, pad=12),
+            text(320, 440, "RANDOM COUNT gives 0 to COUNT - 1. Add 1 to get 1 to COUNT.", size=19, fill=LINE, bold=True)]
+    write("logo2-count.svg", svg("COUNT gives the number of items in a list: COUNT :scores is 5 for a list of five numbers. To pick a random item, make :pick equal to 1 plus RANDOM COUNT of the list, then use ITEM :pick of the list", body))
+
+    # ---- Lesson 3: FOREACH
+    body = [text(320, 34, "FOREACH: one pass per item", size=27, bold=True), *code_panel(30, 58, 580, 52, ["FOREACH [red orange yellow] [ ... ]"], size=21, pad=12)]
+    body += [f'<rect x="30" y="132" width="580" height="44" fill="{GREY[0]}" stroke="#94a3b8" stroke-width="2"/>', text(110, 162, "Pass", size=21, bold=True, fill=LINE),
+             text(310, 162, "? is the item", size=21, bold=True, fill=LINE), text(510, 162, "# is its number", size=21, bold=True, fill=LINE)]
+    for i, (c, n) in enumerate([("red", 1), ("orange", 2), ("yellow", 3)]):
+        y = 176 + i * 58
+        body += [f'<rect x="30" y="{y}" width="580" height="58" fill="{"#ffffff" if i % 2 else "#f8fafc"}" stroke="#cbd5e1" stroke-width="2"/>', text(110, y + 38, str(n), size=24, bold=True),
+                 f'<circle cx="266" cy="{y + 29}" r="14" fill="{LOGO_COL[c]}"/>', text(300, y + 38, c, size=24, mono=True, bold=True, anchor="start"), text(510, y + 38, str(n), size=24, mono=True, bold=True)]
+    body += [text(320, 400, "The commands in the second [ ] run once for each item.", size=21, bold=True), text(320, 434, "Three items means three passes.", size=21, fill=LINE)]
+    write("logo2-foreach-flow.svg", svg("FOREACH goes through a list one item at a time. On pass 1 the question mark stands for red and the hash for 1. On pass 2 it is orange and 2. On pass 3 it is yellow and 3", body))
+    names = ["red", "orange", "yellow", "green", "blue", "magenta"]
+    body = [text(320, 34, "A colour palette", size=27, bold=True), *code_panel(20, 56, 600, 80, ["FOREACH :colours [", "  SETPC ? SWATCH PU RT 90 FD 40 LT 90 PD]"], size=18, pad=12)]
+    for i, c in enumerate(names):
+        x = 40 + i * 96
+        body += [f'<rect x="{x}" y="196" width="72" height="72" fill="{LOGO_COL[c]}" stroke="{INK}" stroke-width="3"/>', text(x + 36, 304, c, size=19, mono=True, bold=True)]
+    body += [text(320, 360, "One list, six colours, six swatches.", size=24, bold=True), text(320, 398, "SWATCH draws and fills one square.", size=21, fill=LINE),
+             text(320, 432, "Add a colour to the list to get one more swatch.", size=21, fill=LINE)]
+    write("logo2-palette.svg", svg("A colour palette drawn with FOREACH. The list has red, orange, yellow, green, blue and magenta, and FOREACH sets the pen colour to each item and draws one filled square, so there are six swatches in a row", body))
+
+    # ---- Lesson 4: FPUT and LPUT
+    body = [text(320, 34, "LPUT adds to the end", size=27, bold=True), text(30, 92, ":scores", size=21, mono=True, bold=True, anchor="start"),
+            *cells(30, 104, [40, 90], cw=90, h=56, col=BLUE, size=24, idx_size=19), box(250, 104, 90, 56, GREEN, rx=4), text(295, 140, "65", size=24, mono=True, bold=True),
+            text(230, 140, "+", size=30, bold=True, fill=LINE), arrow("M400 176V248", marker="g", color=GREEN[1], width=5), text(418, 220, "LPUT", size=23, bold=True, fill=GREEN[1], anchor="start"),
+            text(30, 260, "a NEW list", size=21, bold=True, fill=GREEN[1], anchor="start"), *cells(30, 272, [40, 90, 65], cw=90, h=56, col=GREEN, size=24, fills=[GREEN[0]] * 3, idx_size=19),
+            *code_panel(20, 392, 600, 54, ["MAKE \"scores LPUT 65 :scores"], size=21, pad=12),
+            text(320, 470, "LPUT makes a new list. MAKE keeps it.", size=22, bold=True, fill=AMBER[1])]
+    write("logo2-lput.svg", svg("LPUT 65 :scores makes a new list with 65 added at the end: 40 90 65. LPUT does not change the old list, so use MAKE to keep the new one", body))
+    body = [text(320, 34, "FPUT adds to the front", size=27, bold=True), text(30, 92, "item", size=21, anchor="start", fill=LINE, bold=True),
+            box(30, 104, 90, 56, GREEN, rx=4), text(75, 140, "40", size=24, mono=True, bold=True), *cells(180, 104, [90, 65], cw=90, h=56, col=BLUE, size=24, index=False),
+            text(180, 92, ":scores", size=21, mono=True, bold=True, anchor="start"), text(150, 140, "+", size=30, bold=True, fill=LINE),
+            arrow("M400 176V232", marker="g", color=GREEN[1], width=5), text(418, 212, "FPUT", size=23, bold=True, fill=GREEN[1], anchor="start"),
+            text(30, 230, "a NEW list", size=21, bold=True, fill=GREEN[1], anchor="start"), *cells(30, 242, [40, 90, 65], cw=90, h=56, col=GREEN, size=24, fills=[GREEN[0]] * 3, idx_size=19),
+            *code_panel(20, 372, 600, 54, ["MAKE \"scores FPUT 40 :scores"], size=21, pad=12),
+            text(320, 456, "FPUT is front. LPUT is last.", size=22, bold=True, fill=AMBER[1])]
+    write("logo2-fput.svg", svg("FPUT 40 :scores makes a new list with 40 added at the front: 40 90 65. FPUT means first put and LPUT means last put", body))
+    stages = [("start", [], "MAKE \"sizes []"), ("pass 1", [20], "REPCOUNT = 1"), ("pass 2", [20, 40], "REPCOUNT = 2"), ("pass 3", [20, 40, 60], "REPCOUNT = 3")]
+    body = [text(320, 34, "Build a list in a loop", size=27, bold=True), *code_panel(30, 54, 580, 112, ["MAKE \"sizes []", "REPEAT 3 [MAKE \"n REPCOUNT * 20", "          MAKE \"sizes LPUT :n :sizes]"], size=18, pad=10)]
+    for i, (lab, vals, note) in enumerate(stages):
+        y = 186 + i * 62
+        body += [text(30, y + 38, lab, size=21, bold=True, anchor="start", fill=LINE), *(cells(140, y, vals, cw=70, h=50, col=GREEN, size=22, index=False, fills=[GREEN[0]] * len(vals)) if vals else [text(150, y + 36, "[ ] empty", size=22, mono=True, bold=True, anchor="start", fill=LINE)]),
+                 text(610, y + 36, note, size=18, anchor="end", fill=LINE)]
+    body.append(text(320, 466, "Each pass adds one item to the end.", size=22, bold=True))
+    write("logo2-build-loop.svg", svg("Building a list in a loop. The list starts empty. On pass 1 the loop adds 20, on pass 2 it adds 40 and on pass 3 it adds 60, so the list grows to 20 40 60", body))
+
+    # ---- Lesson 5: Data to pictures
+    vals = [40, 90, 65, 30, 80]
+    body = [text(320, 34, "Data becomes a picture", size=27, bold=True), *code_panel(160, 50, 320, 48, ["FOREACH :data [BAR ?]"], size=20, pad=12), *cells(110, 114, vals, cw=84, h=52, col=BLUE, size=24, index=False)]
+    for i, v in enumerate(vals):
+        cx = 152 + i * 84
+        body.append(arrow(f"M{cx} 174V194", color=LINE, width=3))
+    body += [*bars(152, 436, vals, 2.3, bw=44, gap=84), *[text(152 + i * 84, 466, str(v), size=21, mono=True, bold=True) for i, v in enumerate(vals)]]
+    write("logo2-data-to-bars.svg", svg("A list of numbers, 40 90 65 30 80, becomes a bar chart. Each number is the height of one bar, drawn by FOREACH and a BAR procedure", body))
+    body = [text(320, 34, "A scale factor", size=27, bold=True), box(16, 56, 296, 372, RED, rx=14), box(328, 56, 296, 372, GREEN, rx=14),
+            text(164, 92, "BAR ?", size=23, mono=True, bold=True, fill=RED[1]), text(476, 92, "BAR ? * 10", size=23, mono=True, bold=True, fill=GREEN[1]),
+            *bars(70, 330, [4, 9, 6], 2.0, bw=40, gap=80), *bars(390, 330, [4, 9, 6], 20.0, bw=40, gap=80),
+            text(164, 364, "data: 4 9 6", size=21, anchor="middle", fill=LINE), text(476, 364, "data: 4 9 6", size=21, anchor="middle", fill=LINE),
+            text(164, 404, "too small to read", size=21, bold=True, fill=RED[1]), text(476, 404, "scale 10: clear", size=21, bold=True, fill=GREEN[1])]
+    write("logo2-bar-scale.svg", svg("A scale factor. With the data 4, 9 and 6, BAR ? draws bars that are far too small. BAR ? times 10 uses a scale of 10 and draws bars that are easy to see", body))
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+    body = [text(320, 34, "Labels from a second list", size=27, bold=True), text(20, 88, ":days", size=21, mono=True, bold=True, anchor="start"), *cells(110, 56, days, cw=84, h=48, col=GREEN, size=21, fills=[GREEN[0]] * 5, idx_size=19)]
+    body += bars(152, 356, [30, 42, 36, 28, 46], 4.2, bw=44, gap=84)
+    for i, d in enumerate(days):
+        body += [text(152 + i * 84, 388, d, size=22, bold=True), text(152 + i * 84, 418, f"# = {i + 1}", size=18, fill=LINE)]
+    body.append(text(320, 452, "LABEL ITEM # :days uses the pass number to pick the day.", size=19, bold=True, fill=GREEN[1]))
+    write("logo2-bar-labels.svg", svg("Labels from a second list. The list :days holds Mon, Tue, Wed, Thu and Fri. On each pass of FOREACH, the hash symbol is the pass number, so ITEM # :days gives the day name to write under that bar", body))
+
+    # ---- Lesson 6: weather chart
+    data = [14, 18, 21, 17, 25]
+    rows = [("1", "14", "0", "14", True), ("2", "18", "14", "18", True), ("3", "21", "18", "21", True), ("4", "17", "21", "21", False), ("5", "25", "21", "25", True)]
+    body = [text(320, 34, "Finding the highest value", size=27, bold=True), *code_panel(20, 52, 600, 82, ["MAKE \"best 0", "FOREACH :temps [IF ? > :best [MAKE \"best ?]]"], size=19, pad=12)]
+    body += [f'<rect x="20" y="152" width="600" height="42" fill="{GREY[0]}" stroke="#94a3b8" stroke-width="2"/>', text(80, 181, "Pass", size=20, bold=True, fill=LINE), text(190, 181, "?", size=20, bold=True, fill=LINE),
+             text(330, 181, ":best before", size=20, bold=True, fill=LINE), text(500, 181, ":best after", size=20, bold=True, fill=LINE)]
+    for i, (p, q, b0, b1, changed) in enumerate(rows):
+        y = 194 + i * 46
+        body += [f'<rect x="20" y="{y}" width="600" height="46" fill="{"#ffffff" if i % 2 else "#f8fafc"}" stroke="#cbd5e1" stroke-width="2"/>', text(80, y + 32, p, size=22, bold=True), text(190, y + 32, q, size=22, mono=True, bold=True),
+                 text(330, y + 32, b0, size=22, mono=True, bold=True), text(500, y + 32, b1, size=22, mono=True, bold=True, fill=GREEN[1] if changed else LINE)]
+    body += [text(320, 458, "Pass 4: 17 is not more than 21, so :best stays 21.", size=20, bold=True, fill=LINE)]
+    write("logo2-find-highest.svg", svg("Finding the highest value in a list. :best starts at 0. For each item, if the item is more than :best, :best is changed to the item. For the list 14 18 21 17 25, :best becomes 14, 18, 21, stays 21, then becomes 25", body))
+    body = [text(320, 34, "Plan the weather chart", size=27, bold=True)]
+    jobs = [("1  Data", "two lists: temps and days", BLUE), ("2  Bars", "FOREACH and BAR", GREEN), ("3  Labels", "CAPTION ITEM # :days", AMBER), ("4  Highest", "find :best, bar in red", RED)]
+    for i, (h, d, col) in enumerate(jobs):
+        y = 62 + i * 92
+        body += [box(30, y, 580, 70, col, rx=12), text(52, y + 31, h, size=24, bold=True, anchor="start", fill=col[1]), text(52, y + 58, d, size=21, anchor="start", mono=True)]
+        if i < 3:
+            body.append(arrow(f"M320 {y + 72}V{y + 90}", width=3))
+    body.append(text(320, 450, "Four small jobs. Do them one at a time.", size=22, bold=True))
+    write("logo2-weather-plan.svg", svg("A plan for the weather chart. Job 1: store the temperatures and the day names in two lists. Job 2: draw a bar for each temperature with FOREACH and BAR. Job 3: write each day name under its bar. Job 4: find the highest temperature and draw its bar in red", body))
+    temps = [14, 18, 21, 17, 25, 22, 16]
+    dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    body = [text(320, 34, "The finished weather chart", size=27, bold=True), *bars(100, 360, temps, 10.5, bw=38, gap=70, cols=[RED[1] if v == 25 else BLUE[1] for v in temps])]
+    body += [text(100 + i * 70, 392, d, size=21, bold=True) for i, d in enumerate(dn)] + [text(100 + 4 * 70, 360 - 25 * 10.5 - 10, "25", size=22, bold=True, fill=RED[1])]
+    body += [text(320, 440, "Hottest day: Fri", size=26, bold=True, fill=RED[1]), text(320, 470, "the highest bar is red", size=20, fill=LINE)]
+    write("logo2-weather-chart.svg", svg("The finished weather chart. Seven blue bars show the temperatures from Monday to Sunday, with the day names written under them. The highest bar, Friday at 25, is red, and the Output panel says Hottest day: Fri", body))
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2, section_3, section_4):
+    for fn in (section_1, section_2, section_3, section_4, section_5):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

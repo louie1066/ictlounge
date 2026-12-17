@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A variable holds one value, like :size holding 50. A list holds many values in a row of boxes. The list :colours holds red, orange and yellow, in boxes numbered 1, 2 and 3</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A list is a row of boxes</text>
+  <text x="40" y="100" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:size</text>
+  <rect x="140" y="70" width="110" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="195" y="108" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">50</text>
+  <text x="280" y="106" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">a variable holds one value</text>
+  <line x1="30" y1="160" x2="610" y2="160" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="40" y="214" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:colours</text>
+  <rect x="40" y="236" width="150" height="64" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="115.0" y="277.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">red</text>
+  <circle cx="115.0" cy="326" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="115.0" y="333" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <rect x="190" y="236" width="150" height="64" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="265.0" y="277.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orange</text>
+  <circle cx="265.0" cy="326" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="265.0" y="333" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <rect x="340" y="236" width="150" height="64" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="415.0" y="277.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">yellow</text>
+  <circle cx="415.0" cy="326" r="16" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="415.0" y="333" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <text x="500" y="262" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">a list holds</text>
+  <text x="500" y="290" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">many values</text>
+  <text x="40" y="366" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">item numbers</text>
+  <rect x="40" y="384" width="560" height="52" rx="8" fill="#0b1220"/>
+  <text x="52" y="417.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">MAKE </tspan><tspan fill="#7dd3fc">"colours </tspan><tspan fill="#7dd3fc">[red </tspan><tspan fill="#7dd3fc">orange </tspan><tspan fill="#7dd3fc">yellow]</tspan></text>
+  <text x="320" y="464" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One name, three items.</text>
+</svg>

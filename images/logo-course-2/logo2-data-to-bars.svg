@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of numbers, 40 90 65 30 80, becomes a bar chart. Each number is the height of one bar, drawn by FOREACH and a BAR procedure</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Data becomes a picture</text>
+  <rect x="160" y="50" width="320" height="48" rx="8" fill="#0b1220"/>
+  <text x="172" y="82.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">FOREACH </tspan><tspan fill="#7dd3fc">:data </tspan><tspan fill="#7dd3fc">[BAR </tspan><tspan fill="#7dd3fc">?]</tspan></text>
+  <rect x="110" y="114" width="84" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="152.0" y="148.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <rect x="194" y="114" width="84" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="236.0" y="148.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <rect x="278" y="114" width="84" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="148.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <rect x="362" y="114" width="84" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="404.0" y="148.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">30</text>
+  <rect x="446" y="114" width="84" height="52" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="488.0" y="148.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+  <path d="M152 174V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M236 174V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M320 174V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M404 174V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M488 174V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="116" y1="436" x2="524" y2="436" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="130.0" y="344.0" width="44" height="92.0" fill="#1d4ed8"/>
+  <rect x="214.0" y="229.00000000000003" width="44" height="206.99999999999997" fill="#1d4ed8"/>
+  <rect x="298.0" y="286.5" width="44" height="149.5" fill="#1d4ed8"/>
+  <rect x="382.0" y="367.0" width="44" height="69.0" fill="#1d4ed8"/>
+  <rect x="466.0" y="252.0" width="44" height="184.0" fill="#1d4ed8"/>
+  <text x="152" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <text x="236" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">90</text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">65</text>
+  <text x="404" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">30</text>
+  <text x="488" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+</svg>
