@@ -1550,30 +1550,20 @@
     return null;
   }
 
+  // Reset asks first in a popup (js/confirm-dialog.js), so the toolbar never changes size.
   var resetBtn = $("[data-reset]");
-  var cancelBtn = $("[data-reset-cancel]");
-  var resetArmed = false;
-  function disarm() {
-    resetArmed = false;
-    resetBtn.textContent = "Reset";
-    resetBtn.classList.remove("is-armed");
-    cancelBtn.hidden = true;
-  }
   resetBtn.addEventListener("click", function () {
-    if (!resetArmed) {
-      resetArmed = true;
-      resetBtn.textContent = "Sure?";   // short, so the button does not grow and push the buttons after it onto the next line
-      resetBtn.classList.add("is-armed");
-      cancelBtn.hidden = false;
-      say("Click Sure? to reset your code, or Cancel.");
-      return;
-    }
-    disarm();
-    stop();
-    replaceCode(STARTER, "program.py", "The code is back to the starter program.");
-    clearConsole();
+    window.siteConfirm({
+      title: "Reset your code?",
+      message: "Reset replaces your code with the starter program. Your own code will be lost.",
+      confirmText: "Yes, reset"
+    }).then(function (ok) {
+      if (!ok) { say("Reset cancelled."); return; }
+      stop();
+      replaceCode(STARTER, "program.py", "The code is back to the starter program.");
+      clearConsole();
+    });
   });
-  cancelBtn.addEventListener("click", function () { disarm(); say("Reset cancelled."); });
 
   runBtn.addEventListener("click", function () { run(false); });
   stopBtn.addEventListener("click", stop);

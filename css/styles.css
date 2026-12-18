@@ -5238,10 +5238,6 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .py-size { display: inline-flex; gap: 6px; }
 .py-size-btn { min-width: 3rem; }
 .py-wrapbtn { min-width: 6.75rem; }   /* "Wrap: on" and "Wrap: off" take the same room, so the buttons after it do not move */
-/* Reset asks "Sure?" and shows Cancel. The group always has room for both, and the buttons never split onto two lines, so Reset stays where it is. */
-.py-resetgroup { display: inline-flex; flex-wrap: nowrap; gap: 10px; min-width: 12rem; }
-.py-resetbtn { min-width: 5.5rem; white-space: nowrap; }
-.py-toolbar .py-resetbtn.is-armed { border-color: #dc2626; }
 .py-status { min-height: 1.5em; }
 .py-linkbtn { padding: 0; font: inherit; font-weight: 700; color: var(--link, var(--accent-cyan)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .py-linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -7584,3 +7580,18 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .hc-addpic { display: inline-flex; align-items: center; cursor: pointer; }
 .hc-addpic[hidden] { display: none; }
 .py-fileinput:focus-visible + .hc-addpic { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Confirm popup (js/confirm-dialog.js): a native <dialog> in the middle of the screen, with Cancel first and a red confirm button. */
+.cd-dialog {
+  width: min(28rem, calc(100vw - 32px)); max-width: none; margin: auto; padding: 22px 22px 18px; box-sizing: border-box;
+  color: var(--text); background: var(--surface, #ffffff); border: 2px solid var(--border); border-radius: 10px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.cd-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.cd-title { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.25rem; color: var(--title, var(--text)); }
+.cd-message { margin: 0 0 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.cd-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.cd-buttons .quiz-button { min-height: 44px; }
+.cd-dialog .cd-confirm { color: #ffffff; background: #b91c1c; border-color: #b91c1c; }
+.cd-dialog .cd-confirm:hover, .cd-dialog .cd-confirm:focus-visible { background: #991b1b; border-color: #991b1b; }
+.cd-dialog .cd-confirm:focus-visible, .cd-dialog .cd-cancel:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 479.98px) { .cd-buttons .quiz-button { flex: 1 1 100%; } }   /* on a phone each button is full width and easy to tap */
