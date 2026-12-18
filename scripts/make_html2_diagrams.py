@@ -155,6 +155,147 @@ def section_1():
              text(320, 450, "ol and ul both hold <li> items.", size=22, bold=True, fill=PURPLE[1])]
     write("html2-list-choose.svg", svg("A flowchart for choosing a list. Words and their meanings? Yes: use dl. No: does the order matter? Yes: use ol, for steps or rankings. No: use ul, for shopping or hobbies. ol and ul both hold li items", parts))
 
+# ---------------------------------------------------------------- Section 2: CSS Style Rules
+CP, CV = "#fcd34d", "#fca5a5"      # property and value colours in CSS code panels (same as attribute and value)
+C_SEL = "#93c5fd"                  # selector colour
+
+
+def css_line(sel, prop, val, indent="  "):
+    return [(sel, C_SEL)] if sel else [(indent + prop, CP), (": ", C_TEXT), (val, CV), (";", C_TEXT)]
+
+
+def section_2():
+    # 1. Ten inline styles or one rule
+    inline = [[("<h2 ", C_TAG), ("style", Y), ("=", C_TEXT), ('"color:blue"', S), (">", C_TAG)],
+              [("<h2 ", C_TAG), ("style", Y), ("=", C_TEXT), ('"color:blue"', S), (">", C_TAG)],
+              [("<h2 ", C_TAG), ("style", Y), ("=", C_TEXT), ('"color:blue"', S), (">", C_TAG)],
+              [("... 7 more times", C_TEXT)]]
+    rule = [[("h2", C_SEL), (" {", C_TEXT)],
+            [("  color", CP), (": ", C_TEXT), ("blue", CV), (";", C_TEXT)],
+            [("}", C_TEXT)]]
+    parts = [text(320, 38, "Ten styles or one rule?", size=26, bold=True),
+             box(20, 60, 290, 340, RED, rx=12), text(165, 96, "Style on every tag", size=22, bold=True, fill=RED[1]),
+             *code_panel(34, 114, 262, 130, inline, size=17),
+             text(165, 290, "10 headings", size=21, bold=True), text(165, 320, "= 10 styles to type", size=21, bold=True),
+             text(165, 366, "Changing colour: 10 edits", size=19, fill=RED[1], bold=True),
+             box(330, 60, 290, 340, GREEN, rx=12), text(475, 96, "One style rule", size=22, bold=True, fill=GREEN[1]),
+             *code_panel(344, 114, 262, 130, rule, size=21),
+             text(475, 290, "10 headings", size=21, bold=True), text(475, 320, "= still 1 rule", size=21, bold=True),
+             text(475, 366, "Changing colour: 1 edit", size=19, fill=GREEN[1], bold=True),
+             box(20, 418, 600, 48, PURPLE, rx=10), text(320, 450, "The rule goes in one <style> block in the head.", size=20, bold=True)]
+    write("html2-css-one-rule.svg", svg("Two ways to make ten headings blue. Left: a style attribute on every h2 tag, so ten styles to type and ten edits to change the colour. Right: one style rule, h2 with color blue, that styles all ten headings, so one edit changes them all", parts))
+
+    # 2. The parts of a rule
+    line = [[("h1", C_SEL), (" { ", C_TEXT), ("color", CP), (": ", C_TEXT), ("blue", CV), ("; }", C_TEXT)]]
+    parts = [text(320, 38, "The parts of a rule", size=26, bold=True),
+             *code_panel(20, 56, 600, 62, line, size=30, pad=14)]
+    rows = [("h1", BLUE, "selector", "says which tags to style"), ("{ }", PURPLE, "curly brackets", "hold the declarations"),
+            ("color", AMBER, "property", "says what to change"), ("blue", GREEN, "value", "the new setting"),
+            (";", RED, "semicolon", "ends the declaration")]
+    for k, (code, colr, name, sub) in enumerate(rows):
+        y = 132 + k * 54
+        parts += [box(20, y, 120, 46, colr, rx=8), text(80, y + 32, code, size=24, mono=True, bold=True, fill=colr[1]),
+                  text(158, y + 32, name, size=23, anchor="start", bold=True), text(620, y + 32, sub, size=20, anchor="end", fill=LINE)]
+    parts += [box(20, 408, 600, 56, AMBER, rx=10), text(320, 434, "color: blue; is a declaration.", size=21, bold=True),
+              text(320, 456, "A missing ; can break the lines after it.", size=19)]
+    write("html2-css-rule-parts.svg", svg("The parts of a style rule, h1 { color: blue; }. The selector h1 says which tags to style. The curly brackets hold the declarations. The property color says what to change. The value blue is the new setting. The semicolon ends the declaration. A property and its value together are called a declaration", parts))
+
+    # 3. A group selector
+    rule = [[("h1, h2, h3", C_SEL), (" {", C_TEXT)], [("  color", CP), (": ", C_TEXT), ("navy", CV), (";", C_TEXT)], [("}", C_TEXT)]]
+    parts = [text(320, 38, "One rule for three tags", size=26, bold=True),
+             *code_panel(20, 60, 330, 120, rule, size=24),
+             box(380, 60, 240, 56, BLUE, rx=10), text(500, 98, "commas = and", size=22, bold=True, fill=BLUE[1]),
+             text(500, 140, "h1 and h2 and h3", size=20, fill=LINE)]
+    for k, (tag, sz) in enumerate([("h1", 40), ("h2", 32), ("h3", 26)]):
+        y = 232 + k * 62
+        parts += [arrow(f"M{185} 184C185 {y - 20} 120 {y - 20} 96 {y - 14}", color=BLUE[1], width=3) if False else "",
+                  box(60, y, 520, 50, WHITE, rx=8), text(88, y + 36, f"An {tag} heading", size=sz if sz < 40 else 36, anchor="start", bold=True, fill="#1e3a8a"),
+                  text(560, y + 33, f"<{tag}>", size=22, anchor="end", mono=True, fill=LINE)]
+    parts += [text(320, 440, "All three headings turn navy.", size=22, bold=True, fill=BLUE[1]),
+              text(320, 468, "Separate selectors with a comma.", size=20, fill=LINE)]
+    write("html2-css-group.svg", svg("A group selector. The rule h1, h2, h3 with color navy styles all three headings, an h1, an h2 and an h3, navy with one rule. A comma between selectors means and", parts))
+
+    # 4. text-align
+    parts = [text(320, 38, "text-align", size=26, bold=True)]
+    for k, (val, anchor) in enumerate([("left", "start"), ("center", "middle"), ("right", "end")]):
+        y = 64 + k * 118
+        parts += [box(20, y, 180, 104, BLUE, rx=10), text(110, y + 44, "text-align:", size=19, mono=True), text(110, y + 76, val + ";", size=24, mono=True, bold=True, fill=BLUE[1]),
+                  box(220, y, 400, 104, WHITE, rx=8),
+                  text({"start": 240, "middle": 420, "end": 600}[anchor], y + 40, "The quick brown fox", size=22, anchor=anchor),
+                  text({"start": 240, "middle": 420, "end": 600}[anchor], y + 74, "jumps over the dog.", size=22, anchor=anchor)]
+    parts += [text(320, 440, "The text moves inside its box.", size=21, bold=True, fill=PURPLE[1]),
+              text(320, 466, "The default is left.", size=19, fill=LINE)]
+    write("html2-css-text-align.svg", svg("Three boxes showing text-align. text-align left puts the text against the left edge. text-align center puts it in the middle. text-align right puts it against the right edge. The text moves inside its box, and the default is left", parts))
+
+    # 5. font-weight, font-style, line-height
+    parts = [text(320, 38, "Style the letters", size=26, bold=True)]
+    rows = [("font-weight: normal;", "Chess club", False, False), ("font-weight: bold;", "Chess club", True, False),
+            ("font-style: italic;", "Chess club", False, True)]
+    for k, (code, sample, b, i) in enumerate(rows):
+        y = 60 + k * 70
+        parts += [box(20, y, 330, 58, AMBER, rx=8), text(34, y + 38, code, size=20, anchor="start", mono=True),
+                  box(366, y, 254, 58, WHITE, rx=8), text(386, y + 40, sample, size=26, anchor="start", bold=b, italic=i)]
+    parts += [text(320, 296, "line-height: the space between lines", size=22, bold=True)]
+    for k, (val, gap, x) in enumerate([("line-height: 1;", 20, 20), ("line-height: 1.8;", 32, 330)]):
+        parts += [box(x, 312, 290, 150, GREEN if k else RED, rx=10), text(x + 145, 342, val, size=19, mono=True, bold=True, fill=(GREEN if k else RED)[1]),
+                  text(x + 24, 342 + 34 + 0, "Read the next line.", size=20, anchor="start"),
+                  text(x + 24, 342 + 34 + gap, "Lines far apart are", size=20, anchor="start"),
+                  text(x + 24, 342 + 34 + gap * 2, "easier to read.", size=20, anchor="start")]
+    write("html2-css-text-style.svg", svg("Style the letters. font-weight bold makes text thick and font-weight normal makes it thin. font-style italic leans the letters. line-height sets the space between lines: line-height 1 packs lines close together and line-height 1.8 spreads them out, which is easier to read", parts))
+
+    # 6. Backgrounds: repeat, no-repeat, size
+    def stars(x, y, w, h, size, repeat=True):
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#e0f2fe"/>']
+        pts = [(x + 6, y + 6)] if not repeat else [(x + 6 + i * (size + 4), y + 6 + j * (size + 4)) for i in range(int(w // (size + 4))) for j in range(int(h // (size + 4)))]
+        for px, py in pts:
+            cx, cy, r = px + size / 2, py + size / 2, size / 2
+            poly = " ".join(f"{cx + r * (1 if k % 2 == 0 else .45) * __import__('math').sin(k * 3.14159 / 5):.1f},{cy - r * (1 if k % 2 == 0 else .45) * __import__('math').cos(k * 3.14159 / 5):.1f}" for k in range(10))
+            out.append(f'<polygon points="{poly}" fill="#fde047" stroke="#f97316" stroke-width="2"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#475569" stroke-width="3"/>')
+        return out
+    parts = [text(320, 38, "A picture behind the page", size=26, bold=True)]
+    for k, (x, title, code, size, rep) in enumerate([(20, "repeat (default)", "background-repeat: repeat;", 34, True),
+                                                      (230, "no-repeat", "background-repeat: no-repeat;", 34, False),
+                                                      (440, "smaller picture", "background-size: 20px;", 20, True)]):
+        parts += [text(x + 90, 76, title, size=20, bold=True),
+                  *stars(x, 92, 180, 150, size, rep)]
+    parts += [box(20, 268, 600, 76, BLUE, rx=10), text(320, 302, 'background-image: url("star.svg");', size=22, mono=True, bold=True),
+              text(320, 330, "url() says where the picture file is", size=19),
+              box(20, 360, 290, 100, GREEN, rx=10), text(165, 394, "background-repeat", size=20, bold=True), text(165, 426, "copy it or not", size=19),
+              box(330, 360, 290, 100, AMBER, rx=10), text(475, 394, "background-size", size=20, bold=True), text(475, 426, "how big it is", size=19)]
+    write("html2-css-background.svg", svg("A picture behind an element. background-image with url and the picture's name puts the picture behind the element. By default a small picture repeats to fill the space, background-repeat no-repeat shows it once, and background-size sets how big the picture is", parts))
+
+    # 7. list-style-type
+    parts = [text(320, 38, "list-style-type", size=26, bold=True)]
+    cells = [("disc", ["•", "•", "•"]), ("circle", ["○", "○", "○"]), ("square", ["■", "■", "■"]),
+             ("decimal", ["1.", "2.", "3."]), ("lower-alpha", ["a.", "b.", "c."]), ("none", ["", "", ""])]
+    for k, (val, marks) in enumerate(cells):
+        x, y = 20 + (k % 3) * 204, 62 + (k // 3) * 196
+        parts += [box(x, y, 192, 180, BLUE if k < 3 else GREEN, rx=10), text(x + 96, y + 34, val, size=21, bold=True, mono=True, fill=(BLUE if k < 3 else GREEN)[1])]
+        for r, m in enumerate(marks):
+            parts += [text(x + 44, y + 80 + r * 40, m, size=22, anchor="end"), text(x + 56, y + 80 + r * 40, ["Red", "Green", "Blue"][r], size=22, anchor="start")]
+    parts += [text(320, 466, "Set it on the ul or ol, not on each li.", size=21, bold=True, fill=PURPLE[1])]
+    write("html2-css-list-style.svg", svg("Six samples of list-style-type. disc shows filled dots, circle shows hollow circles, square shows filled squares, decimal shows 1, 2, 3, lower-alpha shows a, b, c, and none shows no marker at all. Set it on the ul or ol, not on each li", parts))
+
+    # 8. CSS comments
+    code = [[("/* Colours for headings */", "#94a3b8")],
+            [("h1", C_SEL), (" {", C_TEXT)],
+            [("  color", CP), (": ", C_TEXT), ("navy", CV), (";", C_TEXT)],
+            [("}", C_TEXT)],
+            [("/* The next line is not used", "#94a3b8")],
+            [("   p { color: red; }  */", "#94a3b8")]]
+    parts = [text(320, 38, "CSS comments", size=26, bold=True),
+             *code_panel(20, 60, 380, 218, code, size=21),
+             box(420, 60, 200, 100, BLUE, rx=10), text(520, 96, "starts with", size=19), text(520, 134, "/*", size=34, bold=True, mono=True, fill=BLUE[1]),
+             box(420, 178, 200, 100, BLUE, rx=10), text(520, 214, "ends with", size=19), text(520, 252, "*/", size=34, bold=True, mono=True, fill=BLUE[1]),
+             box(20, 300, 600, 76, AMBER, rx=10), text(320, 332, "The browser ignores comments.", size=22, bold=True),
+             text(320, 362, "They are notes for people.", size=21),
+             box(20, 392, 600, 72, RED, rx=10), text(320, 424, "Not <!-- -->. That is for HTML.", size=22, bold=True, fill=RED[1]),
+             text(320, 452, "Inside <style>, use /* */ only.", size=20)]
+    write("html2-css-comment.svg", svg("CSS comments. A CSS comment starts with slash star and ends with star slash. The browser ignores everything between them, so a comment is a note for people, and it can also switch a rule off. Inside a style block use slash star comments, not the HTML angle bracket comments", parts))
+
+
 
 if __name__ == "__main__":
     section_1()
+    section_2()
