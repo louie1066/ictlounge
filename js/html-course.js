@@ -1710,6 +1710,38 @@
     return api;
   }
 
+  // The certificate on the last lesson of a course ("certificate": true in the section file): type a name, then print only the certificate.
+  // Same markup and print rules as the Logo course (generate.py pc_certificate, css .lc-cert and body.lc-print-cert).
+  function initCertificate() {
+    var box = document.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]");
+    var name = box.querySelector("[data-lc-cert-name]");
+    var print = box.querySelector("[data-lc-cert-print]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    function cleanUp() {
+      document.body.classList.remove("lc-print-cert");
+      var old = document.querySelector(".lc-print-copy");
+      if (old) { old.parentNode.removeChild(old); }
+    }
+    print.addEventListener("click", function () {
+      var copy = document.createElement("div");
+      copy.className = "lc-print-copy";
+      copy.appendChild(box.querySelector("[data-lc-cert]").cloneNode(true));
+      copy.querySelector("[data-lc-cert]").removeAttribute("data-lc-cert");
+      document.body.appendChild(copy);
+      document.body.classList.add("lc-print-cert");
+      window.print();
+      setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
+
   window.HtmlCourse = { colour: colourHtml, colourCss: colourCss, editor: makeEditor, checkCode: checkCode, checkCss: checkCss, siteProblems: siteProblems,
     runChecks: runChecks, withPictures: withPictures, buildPreview: buildPreview, cssRules: cssRules };
 }());
