@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Padding is the space inside the border, between the content and the border. A box with no padding has its words touching the border. A box with padding 20 pixels has space around the words, and the background colour fills the padding. Four values go clockwise from the top: top, right, bottom, left, as in padding 10px 20px 30px 40px</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Padding is space inside</text>
+  <text x="165" y="78" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no padding</text>
+  <rect x="40" y="92" width="250" height="74" rx="0" fill="#fef9c3" stroke="#92400e" stroke-width="4"/>
+  <text x="46" y="136" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hello there</text>
+  <text x="165" y="210" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">padding: 20px</text>
+  <rect x="40" y="224" width="250" height="116" rx="0" fill="#fef9c3" stroke="#92400e" stroke-width="4"/>
+  <rect x="60" y="244" width="210" height="76" rx="0" fill="#fde68a" stroke="#ca8a04" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="165" y="291" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hello there</text>
+  <text x="165" y="372" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The background fills</text>
+  <text x="165" y="396" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the padding too.</text>
+  <text x="475" y="78" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">four values</text>
+  <rect x="400" y="132" width="150" height="110" rx="0" fill="#fef9c3" stroke="#92400e" stroke-width="4"/>
+  <text x="475" y="196" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">content</text>
+  <text x="475" y="122" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">1  top</text>
+  <text x="585" y="192" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">2</text>
+  <text x="585" y="214" font-size="18" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">right</text>
+  <text x="475" y="270" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">3  bottom</text>
+  <text x="364" y="192" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">4</text>
+  <text x="364" y="214" font-size="18" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">left</text>
+  <rect x="330" y="312" width="290" height="56" rx="8" fill="#0b1220"/>
+  <text x="340" y="339.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">padding</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">10px 20px 30px 40px</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="475" y="396" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Clockwise from the top</text>
+  <rect x="20" y="416" width="600" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="449" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">padding: 20px;  gives all four sides 20px.</text>
+</svg>

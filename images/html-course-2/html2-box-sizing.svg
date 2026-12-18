@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two boxes with width 300 pixels, padding 20 pixels and border 5 pixels. With content-box, the default, the width is only the content, so the box is 350 pixels wide in total. With border-box, the width includes the padding and border, so the box is 300 pixels wide in total, the size you set</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">box-sizing changes the sum</text>
+  <text x="320" y="68" font-size="18" text-anchor="middle" fill="#475569" xml:space="preserve">Both boxes use  width: 300px;  padding: 20px;  border: 5px</text>
+  <text x="20" y="106" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">content-box (the default)</text>
+  <rect x="40" y="124" width="5" height="56" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="45" y="124" width="20" height="56" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="65" y="124" width="300" height="56" rx="0" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="215.0" y="160" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">content</text>
+  <rect x="365" y="124" width="20" height="56" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="385" y="124" width="5" height="56" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="208" font-size="17" text-anchor="start" fill="#475569" xml:space="preserve">border 5 + padding 20 on each side</text>
+  <text x="404" y="160" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">350px</text>
+  <text x="404" y="184" font-size="17" text-anchor="start" fill="#475569" xml:space="preserve">wider than set</text>
+  <text x="20" y="238" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">border-box</text>
+  <rect x="40" y="256" width="5" height="56" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="45" y="256" width="20" height="56" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="65" y="256" width="250" height="56" rx="0" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="190.0" y="292" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">content</text>
+  <rect x="315" y="256" width="20" height="56" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="335" y="256" width="5" height="56" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="340" font-size="17" text-anchor="start" fill="#475569" xml:space="preserve">border 5 + padding 20 on each side</text>
+  <text x="354" y="292" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">300px</text>
+  <text x="354" y="316" font-size="17" text-anchor="start" fill="#475569" xml:space="preserve">the size you set</text>
+  <rect x="20" y="360" width="600" height="100" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="394" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">content-box: width is the content only.</text>
+  <text x="320" y="422" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">border-box: width includes padding and border.</text>
+  <text x="320" y="448" font-size="17" text-anchor="middle" fill="#475569" xml:space="preserve">Drawn to scale.</text>
+</svg>
