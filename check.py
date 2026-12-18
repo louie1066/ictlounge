@@ -55,6 +55,10 @@ def main():
             G.load_pycourse(folder)
         except SystemExit as e:
             errors.append(f"{folder}: {e}")
+    try:                         # Code with Pip: every puzzle's solution must work and its starter blocks must not
+        G.load_blocks_course()
+    except SystemExit as e:
+        errors.append(f"blocks-course: {e}")
     used_images = set()
     status = Counter()
 

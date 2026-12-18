@@ -1,0 +1,31 @@
+{
+  "slug": "blocks-course",
+  "title": "Code with Pip",
+  "crumb": "Code with Pip",
+  "page_title": "Code with Pip: Free Block Coding for Children Aged 4 to 5",
+  "description": "Free block coding course for children aged 4 to 5. Tap arrow blocks to guide Pip the Penguin through the snow. Spoken instructions, so no reading is needed.",
+  "intro": "A first coding course for children aged 4 and 5, played with a grown-up. Your child taps picture blocks to help Pip the Penguin collect presents in the snow. On the way they learn what code is, why the order matters, how to fix mistakes and how to repeat things.",
+  "how": [
+    "<strong>Play together:</strong> Code with Pip is made for a child and a grown-up side by side. Every instruction is spoken aloud, so your child does not need to read.",
+    "<strong>Tap the blocks:</strong> tap an arrow to add it to Pip's code. Tap a block in the code to take it away. Then press the big green <strong>Go</strong> button.",
+    "<strong>Mistakes are fine:</strong> if Pip goes the wrong way, Pip says \"Oops\" and the block that went wrong wiggles. There is no limit on tries.",
+    "<strong>Stars and stickers:</strong> every puzzle gives up to 3 stars (3 stars means the shortest code). Finishing a section wins a sticker for the sticker book.",
+    "<strong>Best on a tablet:</strong> it also works on a phone or a computer. Turn the sound up to hear the voice.",
+    "<strong>Away from the screen:</strong> every section has a Grown-up corner with words to use, tips and a printable activity."
+  ],
+  "sections": [
+    {"number": 1, "id": "meet-pip", "title": "Meet Pip", "sticker": "hat", "file": "section-1.json",
+     "summary": "Say hello to Pip and learn that one arrow block means one step.",
+     "description": "Code with Pip Section 1 for ages 4 to 5: meet Pip the Penguin and learn that each arrow block is one instruction. Free, with spoken instructions."},
+    {"number": 2, "id": "step-by-step", "title": "Step by Step", "sticker": "snowflake",
+     "summary": "Put blocks in the right order to go round snowmen and deliver presents."},
+    {"number": 3, "id": "oops-fix-it", "title": "Oops! Fix It", "sticker": "magnifier",
+     "summary": "Find the block that went wrong and fix Pip's code."},
+    {"number": 4, "id": "do-it-again", "title": "Do It Again", "sticker": "tree",
+     "summary": "Use the repeat block to do the same thing again and again."},
+    {"number": 5, "id": "when-this-happens", "title": "When This Happens", "sticker": "bell",
+     "summary": "Tap Pip or the bell to make something happen."},
+    {"number": 6, "id": "big-christmas-delivery", "title": "Pip's Big Christmas Delivery", "sticker": "medal",
+     "summary": "Use everything you have learned, then make your own puzzle."}
+  ]
+}

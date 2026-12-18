@@ -706,6 +706,8 @@ def courses_nav_group(root, nav_active):
 # The Coding Courses entry in the header: a dropdown with a card for each HTML and Python course (same style as the Blog and Tools panels).
 # A course is listed only once its content exists. Icons are 24x24 stroke paths drawn by .tool-ico.
 PYTHON_CARDS = [
+    ("blocks-course", "Code with Pip", "Block coding for ages 4 to 5",
+     "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6"),
     ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
     ("logo-course-2", "Logo Intermediate", "Algorithms, logic, lists and games",
@@ -723,13 +725,13 @@ PYTHON_CARDS = [
 
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "html-course-2": HTMLCOURSE2, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2}
+             "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
 COURSE_GROUPS = [
-    ("Starter Coding", ("logo-course", "logo-course-2")),
+    ("Starter Coding", ("blocks-course", "logo-course", "logo-course-2")),
     ("Web Coding", ("html-course", "html-course-2")),
     ("Programming", ("python-course", "python-course-2")),
 ]
@@ -745,7 +747,7 @@ def course_groups():
 def python_nav_group(root, nav_active):
     """The Coding Courses entry in the tablet and larger header: a button that opens a panel with a heading for each kind of course
     (Starter Coding, Web Coding, Programming) and a card for each course under it."""
-    current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "html-course-2", "logo-course", "logo-course-2") else ""
+    current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "html-course-2", "logo-course", "logo-course-2", "blocks-course") else ""
     cur = lambda key: ' aria-current="page"' if nav_active == key else ""
     panel = "".join(
         f'<div class="nav-tool-group nav-course-group"><p class="nav-tool-heading">{esc(heading)}</p>'
@@ -1964,6 +1966,7 @@ HOME_ICONS = {
     "html-course-2": "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4",
     "logo-course": "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5",
     "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
+    "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
     "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
@@ -2061,7 +2064,7 @@ def home_content(lessons=(), news=()):
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
     stats = [(len(built) + py1 + py2 + web1 + web2 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(HTMLCOURSE2) + bool(LOGOCOURSE) + bool(LOGOCOURSE2), "courses")]
+             (5 + bool(HTMLCOURSE) + bool(HTMLCOURSE2) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2080,7 +2083,9 @@ def home_content(lessons=(), news=()):
                   "For anyone starting from nothing, aged 12 and up. You learn by drawing with the Python turtle, and each lesson ends with a quick quiz and a small coding task."),
         home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Intermediate",
                   "For students working towards IGCSE Computer Science. Each program sits next to the Cambridge pseudocode, so you can see how the two match up."),
-    ] + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Logo Basic",
+    ] + ([home_tile("blocks-course/index.html", "blocks-course", plural(sum(len(s["puzzles"]) for s in BLOCKSCOURSE["sections"]), "puzzle"), "Code with Pip",
+                    "A first taste of coding for children aged 4 and 5, played with a grown-up. Tap picture blocks to guide Pip the Penguin through the snow, with spoken instructions, so no reading is needed.")]
+         if BLOCKSCOURSE else []) + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Logo Basic",
                     "A first coding course for all ages, from young children to adults. Type simple commands, watch the turtle draw, and build up to stars, spirals and patterns.")]
          if LOGOCOURSE else []) + ([home_tile("logo-course-2/index.html", "logo-course-2", plural(logo2, "lesson"), "Logo Intermediate",
                     "The next step after Logo Basic, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
@@ -2194,6 +2199,7 @@ FOOTER_EXPLORE = [
     ("KS3 ICT", "ks3-ict/index.html"),
     ("IGCSE ICT", "igcse-ict/index.html"),
     ("IGCSE Computer Science", "igcse-cs/index.html"),
+    ("Code with Pip", "blocks-course/index.html"),
     ("Logo Basic", "logo-course/index.html"),
     ("Logo Intermediate", "logo-course-2/index.html"),
     ("HTML Basic", "html-course/index.html"),
@@ -2284,6 +2290,9 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             + "".join(f'<li><a href="{course["slug"]}/{l["id"]}.html">{esc(l["title"])}</a></li>' for l in sec["lessons"]) + '</ul></li>'
             for sec in course["sections"] if sec["lessons"])
         sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
+    if BLOCKSCOURSE:
+        items = "".join(f'<li><a href="blocks-course/{s["id"]}.html">Section {s["number"]}: {esc(s["title"])}</a></li>' for s in bc_built())
+        sections.append(f'<li><a href="blocks-course/index.html">{esc(BLOCKSCOURSE["crumb"])}</a>{f"<ul>{items}</ul>" if items else ""}</li>')
     if TOOLS:
         items = "".join(f'<li><a href="tools/{tool["id"]}.html">{esc(tool["title"])}</a></li>' for tool in TOOLS)
         sections.append(f'<li><a href="tools/index.html">Tools</a><ul>{items}</ul></li>')
@@ -2425,6 +2434,12 @@ def search_records(guides, lessons=(), preview=False, news=()):
                 records.append(record("Course", "python-course", section["notes_data"]["title"], f"{folder}/{pc_notes_href(section)}",
                                       section["notes_data"]["summary"], unit=f"{where}Section {section['number']}: {section['title']}",
                                       body=pycourse_notes_content(section)))
+    # Code with Pip: the landing page and each section page (spoken instructions and the Grown-up corner).
+    if BLOCKSCOURSE:
+        records.append(record("Course", "python-course", BLOCKSCOURSE["crumb"], "blocks-course/index.html", BLOCKSCOURSE["intro"]))
+        for sec in bc_built():
+            records.append(record("Course", "python-course", f'{sec["title"]} (Code with Pip)', f'blocks-course/{sec["id"]}.html', sec["summary"],
+                                  unit=f'Code with Pip, Section {sec["number"]}: {sec["title"]}', body=bc_section_text(sec)))
     # Tools: the landing page and each tool.
     if TOOLS:
         records.append(record("Tool", "tools", "Tools", "tools/index.html", TOOLS_INTRO))
@@ -3330,6 +3345,269 @@ def game_scripts(game):
     """The scripts of a game page, in order (the game engine first, then the page's player)."""
     return "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in game.get("scripts", []))
 
+
+
+# ---------- Code with Pip (/blocks-course/): block coding for ages 4 to 5 (plan: project doc claude/blocks-course-plan.md) ----------
+# Children tap picture blocks (arrows, present, repeat) to make Pip the Penguin's code, then press Go. The game runs in
+# js/blocks-course.js; each section page holds its puzzles as JSON. content/blocks-course/course.json lists the sections;
+# a section with no "file" is shown as Coming soon. Every puzzle is checked here when the site is built: its solution
+# must reach the goal and its starter blocks must not (bc_simulate is the same rules as simulate() in js/blocks-course.js).
+BLOCKSCOURSE = {}
+BC_DIR = ROOT / "content" / "blocks-course"
+BC_MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+BC_BLOCKS = set(BC_MOVES) | {"gift", "repeat"}
+BC_THINGS = {"snowman", "ice", "star"}       # snowman and ice block the way; a star is a bonus to pick up
+BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal"}
+
+
+def bc_flatten(program):
+    """The blocks in the order they run: a repeat block runs its inside n times."""
+    out = []
+    for block in program:
+        if isinstance(block, dict):
+            for _ in range(block["repeat"]):
+                out += bc_flatten(block["do"])
+        else:
+            out.append(block)
+    return out
+
+
+def bc_count(program):
+    """How many blocks a child placed (a repeat block counts as one, plus the blocks inside it)."""
+    return sum(1 + bc_count(b["do"]) if isinstance(b, dict) else 1 for b in program)
+
+
+def bc_simulate(puzzle, program):
+    """(True, "") when the program brings Pip to the goal, else (False, reason). Same rules as js/blocks-course.js."""
+    x, y = puzzle["pip"]
+    cols, rows = puzzle["cols"], puzzle["rows"]
+    presents = [tuple(p) for p in puzzle.get("presents", [])]
+    blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
+    autopick = "gift" not in puzzle["blocks"]
+    got = set()
+    steps = bc_flatten(program)
+    if not steps:
+        return False, "empty"
+    for op in steps:
+        if op in BC_MOVES:
+            nx, ny = x + BC_MOVES[op][0], y + BC_MOVES[op][1]
+            if not (0 <= nx < cols and 0 <= ny < rows):
+                return False, "edge"
+            if (nx, ny) in blocked:
+                return False, "bump"
+            x, y = nx, ny
+            if autopick and (x, y) in presents:
+                got.add((x, y))
+        elif op == "gift":
+            if (x, y) not in presents or (x, y) in got:
+                return False, "nogift"
+            got.add((x, y))
+    if len(got) < len(presents):
+        return False, "notyet"
+    if puzzle.get("tree") and (x, y) != tuple(puzzle["tree"]):
+        return False, "notree"
+    return True, ""
+
+
+def bc_program(raw, where):
+    """Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; check every block name."""
+    out = []
+    for block in raw:
+        if isinstance(block, dict):
+            if set(block) != {"repeat", "do"} or not 2 <= block["repeat"] <= 9:
+                raise SystemExit(f"{where}: a repeat block needs \"repeat\" (2 to 9) and \"do\"")
+            out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where)})
+        elif block in BC_BLOCKS - {"repeat"}:
+            out.append(block)
+        else:
+            raise SystemExit(f"{where}: unknown block {block!r}")
+    return out
+
+
+def bc_check_puzzle(puzzle, where):
+    """Stop the build if a puzzle cannot be played as written."""
+    for key in ("id", "say"):
+        if not puzzle.get(key):
+            raise SystemExit(f"{where}: missing \"{key}\"")
+    if puzzle.get("kind", "code") == "hello":
+        return
+    cols, rows = puzzle["cols"], puzzle["rows"]
+    if not (1 <= cols <= 6 and 1 <= rows <= 6):
+        raise SystemExit(f"{where}: the grid is 1 to 6 squares each way")
+    inside = lambda p: 0 <= p[0] < cols and 0 <= p[1] < rows
+    places = [puzzle["pip"]] + puzzle.get("presents", []) + ([puzzle["tree"]] if puzzle.get("tree") else []) + [t["at"] for t in puzzle.get("things", [])]
+    if not all(inside(p) for p in places):
+        raise SystemExit(f"{where}: something is outside the grid")
+    if len({tuple(p) for p in places}) != len(places):
+        raise SystemExit(f"{where}: two things are on the same square")
+    if not puzzle.get("presents"):
+        raise SystemExit(f"{where}: every puzzle needs at least one present")
+    if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
+        raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
+    if any(b not in BC_BLOCKS for b in puzzle["blocks"]):
+        raise SystemExit(f"{where}: unknown block in \"blocks\"")
+    solution = bc_program(puzzle["solution"], where)
+    start = bc_program(puzzle.get("start", []), where)
+    used = set(bc_flatten(solution)) | ({"repeat"} if any(isinstance(b, dict) for b in solution) else set())
+    if not used <= set(puzzle["blocks"]):
+        raise SystemExit(f"{where}: the solution uses a block the child does not have")
+    ok, why = bc_simulate(puzzle, solution)
+    if not ok:
+        raise SystemExit(f"{where}: the solution does not work ({why})")
+    if bc_simulate(puzzle, start)[0]:
+        raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
+
+
+def load_blocks_course():
+    """content/blocks-course/course.json plus each section file that exists. Every puzzle is checked."""
+    listing = BC_DIR / "course.json"
+    if not listing.exists():
+        return {}
+    course = json.loads(listing.read_text(encoding="utf-8"))
+    seen = set()
+    for section in course["sections"]:
+        if section["sticker"] not in BC_STICKERS:
+            raise SystemExit(f"blocks-course section {section['number']}: unknown sticker")
+        section["puzzles"], section["grownups"] = [], {}
+        if not section.get("file"):
+            continue
+        data = json.loads((BC_DIR / section["file"]).read_text(encoding="utf-8"))
+        for n, puzzle in enumerate(data["puzzles"], 1):
+            where = f"blocks-course {section['file']} puzzle {n}"
+            if puzzle.get("id") in seen:
+                raise SystemExit(f"{where}: id {puzzle.get('id')!r} is used twice")
+            seen.add(puzzle.get("id"))
+            bc_check_puzzle(puzzle, where)
+        section["puzzles"], section["grownups"] = data["puzzles"], data["grownups"]
+    return course
+
+
+def bc_built(course=None):
+    return [s for s in (course or BLOCKSCOURSE).get("sections", []) if s["puzzles"]]
+
+
+def bc_sticker_slots(course):
+    """The sticker book: one slot per section; js/blocks-course.js draws each sticker, in colour once it is earned."""
+    return ('<ul class="bc-stickers" aria-label="Sticker book">'
+            + "".join(f'<li class="bc-sticker-slot" data-bc-sticker="{s["sticker"]}" data-bc-section="{s["number"]}">'
+                      f'<span class="bc-sticker-art" aria-hidden="true"></span>'
+                      f'<span class="bc-sticker-name">{esc(s["title"])}</span></li>' for s in course["sections"])
+            + '</ul>')
+
+
+def bc_grownups_menu():
+    """Settings for grown-ups (voice, sounds, Christmas extras) and the progress file buttons, filled by js/blocks-course.js."""
+    return ('<details class="bc-grownups" data-bc-grownups><summary>Grown-ups: settings and progress</summary>'
+            '<div class="bc-grownups-body"></div></details>')
+
+
+def blocks_index_content(course):
+    """Landing page: who it is for, a big Start button, the sticker book, the sections and notes for grown-ups."""
+    crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(course["crumb"])}</span>'
+    first = bc_built(course)[0]["id"] if bc_built(course) else ""
+    cards = []
+    for s in course["sections"]:
+        count = len(s["puzzles"])
+        ids = ",".join(p["id"] for p in s["puzzles"])
+        status = (f'<p class="bc-section-progress" data-bc-section-progress="{s["number"]}" data-ids="{ids}">{plural(count, "puzzle")}</p>'
+                  if count else '<p class="pc-soon">Coming soon</p>')
+        head = (f'<span class="bc-section-num" aria-hidden="true">{s["number"]}</span>'
+                f'<span class="bc-section-text"><span class="bc-section-title">Section {s["number"]}: {esc(s["title"])}</span>'
+                f'<span class="bc-section-summary">{esc(s["summary"])}</span>{status}</span>')
+        cards.append(f'<li><a class="bc-section-card" href="{s["id"]}.html">{head}</a></li>' if count
+                     else f'<li><div class="bc-section-card bc-section-card--soon">{head}</div></li>')
+    how = "".join(f"<li>{item}</li>" for item in course["how"])
+    return (
+        '<div class="bc-page">\n'
+        '<div class="course-card course-card--split bc-home">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        '<section class="bc-hero"><div class="bc-hero-text">'
+        f'<h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
+        + (f'<p class="quiz-buttons"><a class="bc-big-button" href="{first}.html">Start playing</a></p>' if first else "")
+        + '</div><div class="bc-hero-pip" data-bc-pip aria-hidden="true"></div></section>'
+        '<h2 class="section-title">Sticker book</h2>'
+        '<p>Finish every puzzle in a section to win its sticker.</p>'
+        f'{bc_sticker_slots(course)}'
+        '<h2 class="section-title">Sections</h2>'
+        f'<ol class="bc-sections">{"".join(cards)}</ol>'
+        '<h2 class="section-title">For grown-ups</h2>'
+        f'<ul class="pc-how">{how}</ul>'
+        '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars and stickers are saved only in this web browser, on this device. '
+        'Use <strong>Save progress</strong> below to keep a copy, and <strong>Load progress</strong> to carry on using another device.</p></aside>'
+        f'{bc_grownups_menu()}'
+        '</div>\n</div>\n'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def bc_grownup_corner(section):
+    """Notes for the grown-up under the game: what the child learns, words to use, how to help, and a printable activity."""
+    g = section["grownups"]
+    words = "".join(f'<li><strong>{esc(w)}:</strong> {esc(m)}</li>' for w, m in g["words"])
+    tips = "".join(f'<li>{esc(t)}</li>' for t in g["help"])
+    act = g["activity"]
+    steps = "".join(f'<li>{esc(t)}</li>' for t in act["steps"])
+    return (
+        '<section class="bc-card bc-corner" aria-labelledby="bc-corner-title">'
+        '<h2 id="bc-corner-title">Grown-up corner</h2>'
+        f'<h3>What your child is learning</h3><p>{esc(g["learn"])}</p>'
+        f'<h3>Words to use</h3><ul>{words}</ul>'
+        f'<h3>How to help</h3><ul>{tips}</ul></section>'
+        '<section class="bc-card bc-activity" data-bc-activity aria-labelledby="bc-activity-title">'
+        f'<h2 id="bc-activity-title">Away from the screen: {esc(act["title"])}</h2>'
+        f'<p><strong>You need:</strong> {esc(act["need"])}</p>'
+        f'<ol>{steps}</ol>'
+        f'<p class="bc-activity-why">{esc(act["why"])}</p>'
+        '<p class="quiz-buttons bc-no-print"><button type="button" class="quiz-button" data-bc-print>Print this activity</button></p></section>')
+
+
+def blocks_section_content(course, section):
+    """One section page: the game (js/blocks-course.js reads the JSON in the page), then the Grown-up corner."""
+    crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course["crumb"])}</a> / '
+             f'<span aria-current="page">Section {section["number"]}: {esc(section["title"])}</span>')
+    built = bc_built(course)
+    later = [s for s in built if s["number"] > section["number"]]
+    data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
+            "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"]}
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return (
+        '<div class="bc-page">\n'
+        '<div class="course-card course-card--split bc-head">'
+        f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'<h1>Section {section["number"]}: {esc(section["title"])}</h1>'
+        f'<p class="lead">{esc(section["summary"])}</p></div>\n'
+        f'<div class="bc-app" data-bc-app><script type="application/json" data-bc-data>{payload}</script>'
+        '<noscript><p>This game needs JavaScript. Please turn it on in your browser.</p></noscript></div>\n'
+        f'{bc_grownups_menu()}\n'
+        f'{bc_grownup_corner(section)}\n'
+        '</div>\n'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def blocks_json_ld(course):
+    """schema.org Course markup for the landing page."""
+    data = {
+        "@context": "https://schema.org", "@type": "Course", "name": course["page_title"], "description": course["description"],
+        "inLanguage": "en", "educationalLevel": "Beginner", "isAccessibleForFree": True,
+        "teaches": "First programming ideas: instructions, sequence, debugging, loops and events, with picture blocks",
+        "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Children aged 4 to 5 with a grown-up"},
+        "provider": {"@type": "Organization", "name": "Compute Lounge", "sameAs": SITE_URL},
+        "offers": {"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "USD"},
+        "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT3H"},
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
+
+
+def blocks_scripts():
+    return '<script src="../js/confirm-dialog.js" defer></script>\n  <script src="../js/blocks-course.js" defer></script>\n  '
+
+
+def bc_section_text(section):
+    """Plain text of a section for the site search: the spoken instructions and the Grown-up corner."""
+    g = section["grownups"]
+    parts = [p["say"] for p in section["puzzles"]] + [g["learn"]] + [f"{w}: {m}" for w, m in g["words"]] + g["help"]
+    parts += [g["activity"]["title"], g["activity"]["need"]] + g["activity"]["steps"]
+    parts = [p.replace("{gift}", "present").replace("{home}", "Christmas tree") for p in parts]
+    return "<p>" + "</p><p>".join(esc(p) for p in parts) + "</p>"
 
 
 def home_blog():
@@ -5000,7 +5278,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('html-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('html-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -5051,6 +5329,7 @@ def main():
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
+    BLOCKSCOURSE.update(load_blocks_course())
     NAV_TARGETS.update(topic_targets(lessons, preview))
     OVERVIEW_TARGETS.update(overview_targets(lessons, preview))
     UNIT_LESSON_COUNT.clear()
@@ -5236,6 +5515,23 @@ def main():
             write(OUT_DIR / page, render_page(
                 template, root="../", title=game["page_title"], description=game["description"], nav_active="games",
                 content=game_page_content(game), path=page, share=True, extra_head=game_json_ld(game) + game_scripts(game)))
+            paths.append(page)
+            page_count += 1
+
+    # Code with Pip: the landing page and one page per built section (content/blocks-course).
+    if BLOCKSCOURSE:
+        write(OUT_DIR / "blocks-course" / "index.html", render_page(
+            template, root="../", title=f"{BLOCKSCOURSE['page_title']} | Compute Lounge", description=BLOCKSCOURSE["description"],
+            nav_active="blocks-course", content=blocks_index_content(BLOCKSCOURSE), path="blocks-course/",
+            extra_head=blocks_json_ld(BLOCKSCOURSE) + blocks_scripts()))
+        paths.append("blocks-course/")
+        page_count += 1
+        for sec in bc_built():
+            page = f"blocks-course/{sec['id']}.html"
+            write(OUT_DIR / page, render_page(
+                template, root="../", title=f"{sec['title']}: Code with Pip Section {sec['number']}, Coding for Ages 4 to 5 | Compute Lounge",
+                description=sec["description"], nav_active="blocks-course", content=blocks_section_content(BLOCKSCOURSE, sec),
+                path=page, share=True, extra_head=blocks_scripts()))
             paths.append(page)
             page_count += 1
 
