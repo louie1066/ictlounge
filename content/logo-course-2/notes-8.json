@@ -1,0 +1,1345 @@
+{
+ "title": "Section 8 Notes: Algorithms You Can See",
+ "summary": "Detailed notes for Section 8 of Logo Course 2: linear search, binary search, bubble sort, animating an algorithm with CLEAN and WAIT, arrow keys and game loops, counting steps and Big-O in plain words, and the three final projects, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "linear-search",
+   "lesson": "linear-search",
+   "title": "Linear search",
+   "intro": "<p>A search looks for one item in a list. A <strong>linear search</strong> is the simplest: start at the first item and check each one in turn, until you find the target or reach the end.</p>",
+   "terms": [
+    {
+     "term": "Search",
+     "say": "looking for one item in a list."
+    },
+    {
+     "term": "Target",
+     "say": "the item you are looking for."
+    },
+    {
+     "term": "Linear search",
+     "say": "checking the items one by one, from the first to the last."
+    }
+   ],
+   "steps": [
+    "Start at item 1: <code>MAKE \"i 1</code>.",
+    "Check item <code>:i</code> against the target: <code>IF ITEM :i :data = :target [...]</code>.",
+    "If it matches, <code>OUTPUT :i</code> to say where it was found.",
+    "Otherwise go to the next item: <code>MAKE \"i :i + 1</code>. When the list ends without a match, <code>OUTPUT 0</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-linear-search.svg",
+     "alt": "A row of seven boxes holding 100, 40, 140, 20, 120, 60 and 80. An arrow moves along them from the left, checking each in turn, until it reaches the target."
+    }
+   ],
+   "example": {
+    "title": "find an item",
+    "intro": "<p>LINEAR gives the place of the target, or 0 if it is not there.</p>",
+    "code": [
+     "MAKE \"data [100 40 140 20 120 60 80]",
+     "TO LINEAR :target",
+     "  MAKE \"i 1",
+     "  WHILE [:i <= COUNT :data] [",
+     "    IF ITEM :i :data = :target [OUTPUT :i]",
+     "    MAKE \"i :i + 1",
+     "  ]",
+     "  OUTPUT 0",
+     "END",
+     "PRINT LINEAR 120",
+     "PRINT LINEAR 99"
+    ],
+    "explain": [
+     "<code>LINEAR 120</code> prints <code>5</code>: 120 is the fifth item.",
+     "<code>LINEAR 99</code> prints <code>0</code>, because 99 is not in the list.",
+     "Zero is a good answer for \"not found\", because there is no item 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHILE [:i <= COUNT :data] [\n  IF ITEM :i :data = :target [OUTPUT :i]\n]",
+     "why": "<code>:i</code> never changes, so the loop checks item 1 for ever.",
+     "right": "WHILE [:i <= COUNT :data] [\n  IF ITEM :i :data = :target [OUTPUT :i]\n  MAKE \"i :i + 1\n]"
+    },
+    {
+     "wrong": "WHILE [:i < COUNT :data] [ ... ]",
+     "why": "The last item is never checked, because <code>&lt;</code> stops one item early. Use <code>&lt;=</code>.",
+     "right": "WHILE [:i <= COUNT :data] [ ... ]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is it there?",
+     "task": "<p>Print <code>1</code> if 60 is in the list, and <code>0</code> if it is not. Use <code>LINEAR</code> (it is written for you).</p>",
+     "starter": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "TO LINEAR :target",
+      "  MAKE \"i 1",
+      "  WHILE [:i <= COUNT :data] [",
+      "    IF ITEM :i :data = :target [OUTPUT :i]",
+      "    MAKE \"i :i + 1",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "; print the place of 60"
+     ],
+     "solution": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "TO LINEAR :target",
+      "  MAKE \"i 1",
+      "  WHILE [:i <= COUNT :data] [",
+      "    IF ITEM :i :data = :target [OUTPUT :i]",
+      "    MAKE \"i :i + 1",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "PRINT LINEAR 60"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>60 is the sixth item, so this prints <code>6</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the checks",
+     "task": "<p>Write <code>CHECKS :target</code> that gives the number of items LINEAR looks at. For 120 it should give 5. Print <code>CHECKS 120</code>.</p>",
+     "starter": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "; TO CHECKS :target ... END",
+      "; PRINT CHECKS 120"
+     ],
+     "solution": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "TO CHECKS :target",
+      "  MAKE \"i 1",
+      "  WHILE [AND :i <= COUNT :data NOT ITEM :i :data = :target] [MAKE \"i :i + 1]",
+      "  OUTPUT :i",
+      "END",
+      "PRINT CHECKS 120"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The loop moves on until the item is found.</li><li>When it stops, <code>:i</code> is the number of items looked at.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Find the biggest",
+     "task": "<p>Write <code>BIGGEST</code> that gives the biggest number in <code>:data</code>. Print <code>BIGGEST</code>. It should print 140.</p>",
+     "starter": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "; TO BIGGEST ... END"
+     ],
+     "solution": [
+      "MAKE \"data [100 40 140 20 120 60 80]",
+      "TO BIGGEST",
+      "  MAKE \"best ITEM 1 :data",
+      "  FOREACH :data [IF ? > :best [MAKE \"best ?]]",
+      "  OUTPUT :best",
+      "END",
+      "PRINT BIGGEST"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start with item 1 as the best so far.</li><li>Check every item. If one is bigger, it becomes the new best.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "binary-search",
+   "lesson": "binary-search",
+   "title": "Binary search",
+   "intro": "<p>A <strong>binary search</strong> finds an item in a <em>sorted</em> list much faster. It checks the middle item, and throws away the half that cannot hold the target. Then it repeats on the half that is left.</p>",
+   "terms": [
+    {
+     "term": "Binary search",
+     "say": "a search that checks the middle and throws half of the list away each time."
+    },
+    {
+     "term": "Sorted",
+     "say": "in order, from the smallest to the biggest."
+    },
+    {
+     "term": "Low, high and mid",
+     "say": "the first and last place still in play, and the middle place between them."
+    }
+   ],
+   "steps": [
+    "Set <code>:low</code> to 1 and <code>:high</code> to the last place.",
+    "Find the middle: <code>MAKE \"mid INT ((:low + :high) / 2)</code>.",
+    "If the middle item is the target, <code>OUTPUT :mid</code>.",
+    "If the middle item is too small, move <code>:low</code> up to <code>:mid + 1</code>. If too big, move <code>:high</code> down to <code>:mid - 1</code>. Repeat while <code>:low &lt;= :high</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-binary-halving.svg",
+     "alt": "A sorted list of 15 numbers. Each check marks the middle and greys out half of the list, so the list left to search gets shorter: 15, then 7, then 3, then 1."
+    },
+    {
+     "src": "logo-course-2/logo2-low-high-mid.svg",
+     "alt": "A row of boxes with the markers low at the left end, high at the right end and mid in the middle. After a check, low jumps to just after mid."
+    }
+   ],
+   "example": {
+    "title": "binary search for 59",
+    "intro": "<p>The same <code>BINARY</code> works for any target in a sorted list.</p>",
+    "code": [
+     "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+     "TO BINARY :target",
+     "  MAKE \"low 1",
+     "  MAKE \"high COUNT :data",
+     "  WHILE [:low <= :high] [",
+     "    MAKE \"mid INT ((:low + :high) / 2)",
+     "    IF ITEM :mid :data = :target [OUTPUT :mid]",
+     "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+     "  ]",
+     "  OUTPUT 0",
+     "END",
+     "PRINT BINARY 59",
+     "PRINT BINARY 60"
+    ],
+    "explain": [
+     "<code>BINARY 59</code> prints <code>10</code>: 59 is the 10th item.",
+     "<code>BINARY 60</code> prints <code>0</code>, because 60 is not in the list.",
+     "It needs at most 4 checks, where a linear search might need 15."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "IFELSE ITEM :mid :data < :target [MAKE \"low :mid] [MAKE \"high :mid]",
+     "why": "<code>:mid</code> has already been checked. Use <code>:mid + 1</code> and <code>:mid - 1</code>, or the loop can repeat for ever.",
+     "right": "IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]"
+    },
+    {
+     "wrong": "MAKE \"mid (:low + :high) / 2",
+     "why": "This gives 2.5 for low 2 and high 3, and ITEM needs a whole number. Use <code>INT</code>.",
+     "right": "MAKE \"mid INT ((:low + :high) / 2)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find 31",
+     "task": "<p>Use <code>BINARY</code> (written for you) to print the place of 31.</p>",
+     "starter": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "TO BINARY :target",
+      "  MAKE \"low 1",
+      "  MAKE \"high COUNT :data",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    IF ITEM :mid :data = :target [OUTPUT :mid]",
+      "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "; print the place of 31"
+     ],
+     "solution": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "TO BINARY :target",
+      "  MAKE \"low 1",
+      "  MAKE \"high COUNT :data",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    IF ITEM :mid :data = :target [OUTPUT :mid]",
+      "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "PRINT BINARY 31"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>31 is the sixth item, so it prints <code>6</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Print each middle",
+     "task": "<p>Change <code>BINARY</code> so that it prints each middle item it checks. Search for 73.</p>",
+     "starter": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "TO BINARY :target",
+      "  MAKE \"low 1",
+      "  MAKE \"high COUNT :data",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    IF ITEM :mid :data = :target [OUTPUT :mid]",
+      "    ; print the middle item",
+      "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "PRINT BINARY 73"
+     ],
+     "solution": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "TO BINARY :target",
+      "  MAKE \"low 1",
+      "  MAKE \"high COUNT :data",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    PRINT ITEM :mid :data",
+      "    IF ITEM :mid :data = :target [OUTPUT :mid]",
+      "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+      "  ]",
+      "  OUTPUT 0",
+      "END",
+      "PRINT BINARY 73"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The middle items are printed in the order the search checks them.</li><li>The last number printed is the place of 73.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the checks",
+     "task": "<p>Write <code>BCHECKS :target</code> that gives how many checks a binary search needs. For 59 it should give 3. Print <code>BCHECKS 59</code>.</p>",
+     "starter": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "; TO BCHECKS :target ... END",
+      "; PRINT BCHECKS 59"
+     ],
+     "solution": [
+      "MAKE \"data [3 8 12 19 25 31 38 44 52 59 67 73 81 88 95]",
+      "TO BCHECKS :target",
+      "  MAKE \"low 1",
+      "  MAKE \"high COUNT :data",
+      "  MAKE \"n 0",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    MAKE \"n :n + 1",
+      "    IF ITEM :mid :data = :target [OUTPUT :n]",
+      "    IFELSE ITEM :mid :data < :target [MAKE \"low :mid + 1] [MAKE \"high :mid - 1]",
+      "  ]",
+      "  OUTPUT :n",
+      "END",
+      "PRINT BCHECKS 59"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This is <code>BINARY</code> with a counter <code>:n</code>.</li><li>It gives <code>:n</code> back instead of the place.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "bubble-sort",
+   "lesson": "bubble-sort",
+   "title": "Bubble sort",
+   "intro": "<p>To <strong>sort</strong> a list is to put it in order. A <strong>bubble sort</strong> compares neighbours and <strong>swaps</strong> them if they are the wrong way round. The biggest items \"bubble\" to the end.</p>",
+   "terms": [
+    {
+     "term": "Sort",
+     "say": "put the items of a list in order."
+    },
+    {
+     "term": "Swap",
+     "say": "change two items over, with a temporary variable to hold one of them."
+    },
+    {
+     "term": "Bubble sort",
+     "say": "a sort that compares neighbours and swaps them if they are in the wrong order."
+    },
+    {
+     "term": "Pass",
+     "say": "one trip along the list. After each pass, the next biggest item is in its place."
+    }
+   ],
+   "steps": [
+    "To <strong>swap</strong> two items, keep one in a variable: <code>MAKE \"t ITEM :j :data</code>, then <code>SETITEM</code> twice.",
+    "Compare an item with the next one: <code>IF ITEM :j :data &gt; ITEM :k :data [SWAP :j :k]</code>.",
+    "Do this for every neighbouring pair: an inner loop <code>FOR [j 1 :n - :pass 1]</code>.",
+    "Repeat the pass <code>:n - 1</code> times with an outer loop <code>FOR [pass 1 :n - 1 1]</code>."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-swap.svg",
+     "alt": "A swap in three steps: the first item is saved in t, the second item is copied into the first place, and t is copied into the second place."
+    },
+    {
+     "src": "logo-course-2/logo2-bubble-pass.svg",
+     "alt": "One pass of a bubble sort on five bars. Neighbouring bars are compared and swapped if needed, so the tallest bar ends up at the right end."
+    }
+   ],
+   "example": {
+    "title": "sort a list of five",
+    "intro": "<p>SWAP and BUBBLE sort the list in place.</p>",
+    "code": [
+     "MAKE \"data [50 20 40 10 30]",
+     "TO SWAP :a :b",
+     "  LOCAL \"t",
+     "  MAKE \"t ITEM :a :data",
+     "  SETITEM :a :data ITEM :b :data",
+     "  SETITEM :b :data :t",
+     "END",
+     "TO BUBBLE",
+     "  MAKE \"n COUNT :data",
+     "  FOR [pass 1 :n - 1 1] [",
+     "    FOR [j 1 :n - :pass 1] [",
+     "      MAKE \"k :j + 1",
+     "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k]",
+     "    ]",
+     "  ]",
+     "END",
+     "BUBBLE",
+     "PRINT :data"
+    ],
+    "explain": [
+     "The list <code>[50 20 40 10 30]</code> becomes <code>10 20 30 40 50</code>.",
+     "The inner loop gets shorter on every pass, because the biggest items are already in place."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SETITEM :j :data ITEM :k :data\nSETITEM :k :data ITEM :j :data",
+     "why": "After the first line both places hold the same value, so the second item is lost. Save one in a variable first.",
+     "right": "MAKE \"t ITEM :j :data\nSETITEM :j :data ITEM :k :data\nSETITEM :k :data :t"
+    },
+    {
+     "wrong": "FOR [j 1 :n 1] [ ... ITEM :k :data ... ]",
+     "why": "When <code>:j</code> is the last place, <code>:k</code> is one past the end, and ITEM has nothing to give. Stop at <code>:n - 1</code>.",
+     "right": "FOR [j 1 :n - 1 1] [ ... ]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sort and print",
+     "task": "<p>SWAP and BUBBLE are written for you. Sort <code>:data</code> and print it.</p>",
+     "starter": [
+      "MAKE \"data [50 20 40 10 30]",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k]",
+      "    ]",
+      "  ]",
+      "END",
+      "; sort and print"
+     ],
+     "solution": [
+      "MAKE \"data [50 20 40 10 30]",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k]",
+      "    ]",
+      "  ]",
+      "END",
+      "BUBBLE",
+      "PRINT :data"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Call <code>BUBBLE</code> first, then print <code>:data</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the swaps",
+     "task": "<p>Change BUBBLE so that it counts the swaps in <code>:swaps</code>. After sorting <code>[50 20 40 10 30]</code>, print <code>:swaps</code>. It should print 7.</p>",
+     "starter": [
+      "MAKE \"data [50 20 40 10 30]",
+      "MAKE \"swaps 0",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k]",
+      "      ; count the swap",
+      "    ]",
+      "  ]",
+      "END",
+      "BUBBLE",
+      "PRINT :swaps"
+     ],
+     "solution": [
+      "MAKE \"data [50 20 40 10 30]",
+      "MAKE \"swaps 0",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k MAKE \"swaps :swaps + 1]",
+      "    ]",
+      "  ]",
+      "END",
+      "BUBBLE",
+      "PRINT :swaps"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add 1 to <code>:swaps</code> each time two items are swapped.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Sort backwards",
+     "task": "<p>Change BUBBLE so that the list ends up from biggest to smallest. Print the list. It should print <code>50 40 30 20 10</code>.</p>",
+     "starter": [
+      "MAKE \"data [50 20 40 10 30]",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data > ITEM :k :data [SWAP :j :k]",
+      "    ]",
+      "  ]",
+      "END",
+      "; sort backwards"
+     ],
+     "solution": [
+      "MAKE \"data [50 20 40 10 30]",
+      "TO SWAP :a :b",
+      "  LOCAL \"t",
+      "  MAKE \"t ITEM :a :data",
+      "  SETITEM :a :data ITEM :b :data",
+      "  SETITEM :b :data :t",
+      "END",
+      "TO BUBBLE",
+      "  MAKE \"n COUNT :data",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [",
+      "      MAKE \"k :j + 1",
+      "      IF ITEM :j :data < ITEM :k :data [SWAP :j :k]",
+      "    ]",
+      "  ]",
+      "END",
+      "BUBBLE",
+      "PRINT :data"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change <code>&gt;</code> to <code>&lt;</code>: now the smaller item moves to the end.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "animating-algorithms",
+   "lesson": "animating-algorithms",
+   "title": "Animating an algorithm",
+   "intro": "<p>An <strong>animation</strong> is a series of still pictures, called <strong>frames</strong>, shown one after another. In Logo, one frame is made with three jobs: <code>CLEAN</code> the screen, draw the picture, then <code>WAIT</code>.</p>",
+   "terms": [
+    {
+     "term": "Frame",
+     "say": "one still picture of an animation."
+    },
+    {
+     "term": "Animation",
+     "say": "frames shown one after another, so the picture seems to move."
+    },
+    {
+     "term": "WAIT",
+     "say": "pauses the program. WAIT 60 is one second."
+    }
+   ],
+   "steps": [
+    "Write a procedure that draws the picture, such as <code>BARS</code>.",
+    "Write <code>FRAME</code>: <code>CLEAN</code>, draw the picture, then <code>WAIT 15</code>.",
+    "Call <code>FRAME</code> every time something changes, such as after each swap.",
+    "Keep the pause short (10 to 30) so the show does not drag."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-frames.svg",
+     "alt": "Four frames of a box moving to the right. Each frame is a separate picture, and the box is a little further right in each."
+    },
+    {
+     "src": "logo-course-2/logo2-sort-frames.svg",
+     "alt": "Three frames of a bubble sort: the bars start in a jumble, two neighbours swap places in the next frame, and in the last frame the bars are in order."
+    }
+   ],
+   "example": {
+    "title": "a growing circle",
+    "intro": "<p>Each pass of the loop is one frame.</p>",
+    "code": [
+     "FOR [size 10 100 10] [",
+     "  CLEAN",
+     "  ARC 360 :size",
+     "  WAIT 10",
+     "]"
+    ],
+    "explain": [
+     "<code>CLEAN</code> wipes the old circle.",
+     "<code>ARC 360 :size</code> draws the new one, a little bigger.",
+     "<code>WAIT 10</code> keeps each frame on the screen for a moment."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FOR [x -100 100 40] [\n  PU SETXY :x 0 PD\n  REPEAT 4 [FD 30 RT 90]\n  WAIT 10\n]",
+     "why": "There is no <code>CLEAN</code>, so every frame stays on the screen and you get a row of squares.",
+     "right": "FOR [x -100 100 40] [\n  CLEAN\n  PU SETXY :x 0 PD\n  REPEAT 4 [FD 30 RT 90]\n  WAIT 10\n]"
+    },
+    {
+     "wrong": "CLEAN\nWAIT 10\nREPEAT 4 [FD 30 RT 90]",
+     "why": "The screen is empty while the program waits. Draw first, then wait.",
+     "right": "CLEAN\nREPEAT 4 [FD 30 RT 90]\nWAIT 10"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Slide a square",
+     "task": "<p>Slide a square from the left to the right in five frames. Add the missing <code>CLEAN</code> and <code>WAIT</code>.</p>",
+     "starter": [
+      "FOR [x -100 100 50] [",
+      "  ; wipe the screen",
+      "  PU SETXY :x 0 PD",
+      "  REPEAT 4 [FD 30 RT 90]",
+      "  ; wait",
+      "]"
+     ],
+     "solution": [
+      "FOR [x -100 100 50] [",
+      "  CLEAN",
+      "  PU SETXY :x 0 PD",
+      "  REPEAT 4 [FD 30 RT 90]",
+      "  WAIT 10",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The last frame shows the square at the right.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A growing bar",
+     "task": "<p>Draw a bar that grows from 20 to 120 high, in steps of 20. Use <code>BAR :h</code>, which is written for you.</p>",
+     "starter": [
+      "TO BAR :h",
+      "  SETPENSIZE 24",
+      "  FD :h",
+      "  BK :h",
+      "END",
+      "; FOR [h 20 120 20] [ ... ]"
+     ],
+     "solution": [
+      "TO BAR :h",
+      "  SETPENSIZE 24",
+      "  FD :h",
+      "  BK :h",
+      "END",
+      "PU SETXY 0 -90 SETH 0 PD",
+      "FOR [h 20 120 20] [",
+      "  CLEAN",
+      "  PU SETXY 0 -90 SETH 0 PD",
+      "  BAR :h",
+      "  WAIT 10",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each frame draws the bar a little taller.</li><li>The turtle goes back to the start of the bar every frame.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A bouncing square",
+     "task": "<p>Slide a square right in five frames, and then back left in five frames. Use two loops.</p>",
+     "starter": [
+      "; slide right, then slide left"
+     ],
+     "solution": [
+      "FOR [x -100 100 50] [CLEAN PU SETXY :x 0 PD REPEAT 4 [FD 30 RT 90] WAIT 10]",
+      "FOR [x 50 -100 -50] [CLEAN PU SETXY :x 0 PD REPEAT 4 [FD 30 RT 90] WAIT 10]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second loop counts down, so the step is negative.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "arrow-keys-and-game-loops",
+   "lesson": "arrow-keys-and-game-loops",
+   "title": "Arrow keys and game loops",
+   "intro": "<p>A game listens to the player. <code>READCHAR</code> waits for a key and gives back its name. <code>KEYP</code> asks if a key is waiting, and never waits. A <strong>game loop</strong> is a <code>FOREVER</code> loop that reads the keys, moves and draws, and waits a moment.</p>",
+   "terms": [
+    {
+     "term": "READCHAR",
+     "say": "waits for a key press and gives back its name, such as up, left, space or a letter."
+    },
+    {
+     "term": "KEYP",
+     "say": "true if a key press is waiting, false if not. It never waits."
+    },
+    {
+     "term": "Game loop",
+     "say": "a FOREVER loop: read the keys, move, draw, wait."
+    }
+   ],
+   "steps": [
+    "Start a <code>FOREVER [ ... ]</code> loop.",
+    "Inside it: <code>IF KEYP [ MAKE \"k READCHAR ... ]</code>, then one <code>IF :k = \"left [SETH 270]</code> line for each key.",
+    "Move: <code>FD 3</code>. Check the walls and the goal.",
+    "End the loop with a short <code>WAIT 2</code>. Stop the game with <code>STOP</code>, or the Stop button."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-key-names.svg",
+     "alt": "Four arrow keys drawn as a cross with the names up, left, down and right, and three more keys named r, space and enter."
+    },
+    {
+     "src": "logo-course-2/logo2-game-loop.svg",
+     "alt": "A game loop: is a key waiting, move forward, WAIT, and back to the first box."
+    }
+   ],
+   "example": {
+    "title": "steer the turtle",
+    "intro": "<p>The test presses right, down and left. The turtle turns each time.</p>",
+    "code": [
+     "PU SETXY -150 -100 SETH 0 PD",
+     "FOREVER [",
+     "  IF KEYP [",
+     "    MAKE \"k READCHAR",
+     "    IF :k = \"up [SETH 0]",
+     "    IF :k = \"right [SETH 90]",
+     "    IF :k = \"down [SETH 180]",
+     "    IF :k = \"left [SETH 270]",
+     "  ]",
+     "  FD 3",
+     "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+     "  WAIT 2",
+     "]"
+    ],
+    "test_keys": [
+     "right",
+     "down",
+     "left"
+    ],
+    "test_passes": 12,
+    "explain": [
+     "On a real run, press the arrow keys, or tap the arrow buttons, and watch the turtle turn.",
+     "The wall check stops the turtle going off the screen."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "IF :k = \"arrowleft [SETH 270]",
+     "why": "The key is called <code>left</code>, not <code>arrowleft</code>, so this never matches.",
+     "right": "IF :k = \"left [SETH 270]"
+    },
+    {
+     "wrong": "FOREVER [\n  MAKE \"k READCHAR\n  FD 3\n]",
+     "why": "<code>READCHAR</code> waits for a key every time, so the turtle only moves when you press a key. Use <code>IF KEYP [ ... ]</code>.",
+     "right": "FOREVER [\n  IF KEYP [MAKE \"k READCHAR]\n  FD 3\n]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Four directions",
+     "task": "<p>Finish the game. The right key must turn the turtle to heading 90, and the left key to heading 270.</p>",
+     "starter": [
+      "PU SETXY 0 0 SETH 0 PD",
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    ; right: SETH 90",
+      "    ; left: SETH 270",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  WAIT 2",
+      "]"
+     ],
+     "solution": [
+      "PU SETXY 0 0 SETH 0 PD",
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    IF :k = \"right [SETH 90]",
+      "    IF :k = \"left [SETH 270]",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  WAIT 2",
+      "]"
+     ],
+     "keys": [
+      "right",
+      "left"
+     ],
+     "passes": 20,
+     "explain": "<ul class=\"pc-points\"><li>One <code>IF</code> line for each key.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Pen colour keys",
+     "task": "<p>Add the keys <code>r</code> and <code>b</code> to the steering game. The r key makes the pen red, and the b key makes it blue.</p>",
+     "starter": [
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    IF :k = \"up [SETH 0]",
+      "    IF :k = \"right [SETH 90]",
+      "    IF :k = \"down [SETH 180]",
+      "    IF :k = \"left [SETH 270]",
+      "    ; r: red",
+      "    ; b: blue",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  WAIT 2",
+      "]"
+     ],
+     "solution": [
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    IF :k = \"up [SETH 0]",
+      "    IF :k = \"right [SETH 90]",
+      "    IF :k = \"down [SETH 180]",
+      "    IF :k = \"left [SETH 270]",
+      "    IF :k = \"r [SETPC red]",
+      "    IF :k = \"b [SETPC blue]",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  WAIT 2",
+      "]"
+     ],
+     "keys": [
+      "r",
+      "right",
+      "b"
+     ],
+     "passes": 20,
+     "explain": "<ul class=\"pc-points\"><li>A letter key gives the letter, in small letters.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Reach the flag",
+     "task": "<p>Draw a green flag at <code>120 100</code>. When the turtle gets within 12 of it, print <code>You win!</code> and stop.</p>",
+     "starter": [
+      "; draw the flag",
+      "PU SETXY -150 -100 SETH 0 PD",
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    IF :k = \"up [SETH 0]",
+      "    IF :k = \"right [SETH 90]",
+      "    IF :k = \"down [SETH 180]",
+      "    IF :k = \"left [SETH 270]",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  ; the winning test",
+      "  WAIT 2",
+      "]"
+     ],
+     "solution": [
+      "PU SETXY 120 100 SETPC green PD",
+      "ARC 360 12",
+      "PU SETXY -150 -100 SETPC black SETH 0 PD",
+      "FOREVER [",
+      "  IF KEYP [",
+      "    MAKE \"k READCHAR",
+      "    IF :k = \"up [SETH 0]",
+      "    IF :k = \"right [SETH 90]",
+      "    IF :k = \"down [SETH 180]",
+      "    IF :k = \"left [SETH 270]",
+      "  ]",
+      "  FD 3",
+      "  IF OR ABS XCOR > 180 ABS YCOR > 180 [BK 8]",
+      "  IF DISTANCE [120 100] < 12 [PRINT [You win!] STOP]",
+      "  WAIT 2",
+      "]"
+     ],
+     "keys": [
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up",
+      "up"
+     ],
+     "passes": 300,
+     "explain": "<ul class=\"pc-points\"><li><code>DISTANCE [120 100] &lt; 12</code> is true near the flag.</li><li><code>STOP</code> inside the loop ends the program.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "counting-steps",
+   "lesson": "counting-steps",
+   "title": "Counting steps and Big-O",
+   "intro": "<p>To compare algorithms, count the <strong>steps</strong>, not the seconds: a step is one small piece of work, such as one comparison. An algorithm that needs fewer steps is more <strong>efficient</strong>. What matters most is how the steps <em>grow</em> as the list gets longer.</p>",
+   "terms": [
+    {
+     "term": "Step",
+     "say": "one small piece of work, such as one check."
+    },
+    {
+     "term": "Efficient",
+     "say": "needing few steps to do the job."
+    },
+    {
+     "term": "Big-O",
+     "say": "a short way to write how fast the steps grow, such as O(n)."
+    }
+   ],
+   "steps": [
+    "Make a counter: <code>MAKE \"steps 0</code>, and add 1 each time the algorithm does one piece of work.",
+    "Use <code>LOCAL</code> so the counter belongs to the procedure.",
+    "Give the count back with <code>OUTPUT :steps</code>.",
+    "Try several list sizes with <code>FOREACH [10 20 40 80] [ ... ]</code>, and look at how the counts grow."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-count-steps.svg",
+     "alt": "Counting steps for a list of eight items: a linear search needs eight steps and a binary search needs four."
+    },
+    {
+     "src": "logo-course-2/logo2-growth.svg",
+     "alt": "A table of steps for lists of 10, 20, 40 and 80 items. Linear search doubles, binary search adds one, and bubble sort grows about four times each time."
+    }
+   ],
+   "example": {
+    "title": "steps for four list sizes",
+    "intro": "<p>The same test for all three algorithms.</p>",
+    "code": [
+     "TO LINEARSTEPS :n",
+     "  LOCAL \"steps",
+     "  MAKE \"steps 0",
+     "  FOR [i 1 :n 1] [MAKE \"steps :steps + 1]",
+     "  OUTPUT :steps",
+     "END",
+     "TO BINARYSTEPS :n",
+     "  LOCAL \"steps",
+     "  LOCAL \"low",
+     "  LOCAL \"high",
+     "  LOCAL \"mid",
+     "  MAKE \"steps 0",
+     "  MAKE \"low 1",
+     "  MAKE \"high :n",
+     "  WHILE [:low <= :high] [",
+     "    MAKE \"mid INT ((:low + :high) / 2)",
+     "    MAKE \"steps :steps + 1",
+     "    MAKE \"low :mid + 1",
+     "  ]",
+     "  OUTPUT :steps",
+     "END",
+     "TO BUBBLESTEPS :n",
+     "  LOCAL \"steps",
+     "  MAKE \"steps 0",
+     "  FOR [pass 1 :n - 1 1] [",
+     "    FOR [j 1 :n - :pass 1] [MAKE \"steps :steps + 1]",
+     "  ]",
+     "  OUTPUT :steps",
+     "END",
+     "PRINT [items linear binary bubble]",
+     "FOREACH [10 20 40 80] [",
+     "  PRINT SENTENCE SENTENCE SENTENCE ? LINEARSTEPS ? BINARYSTEPS ? BUBBLESTEPS ?",
+     "]"
+    ],
+    "explain": [
+     "Linear search: 10, 20, 40, 80. It doubles with the list.",
+     "Binary search: 4, 5, 6, 7. It adds one step each time the list doubles.",
+     "Bubble sort: 45, 190, 780, 3160. It grows about four times each time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FOR [pass 1 :n - 1 1] [\n  FOR [j 1 :n - :pass 1] [\n    MAKE \"steps 0\n    MAKE \"steps :steps + 1\n  ]\n]",
+     "why": "The counter goes back to 0 on every comparison, so it always ends at 1. Set it to 0 once, before the loops.",
+     "right": "MAKE \"steps 0\nFOR [pass 1 :n - 1 1] [\n  FOR [j 1 :n - :pass 1] [\n    MAKE \"steps :steps + 1\n  ]\n]"
+    },
+    {
+     "wrong": "TO COUNTIT :n\n  MAKE \"steps 0\n  ...\n  PRINT :steps\nEND",
+     "why": "PRINT shows the number but gives nothing back, so you cannot use it in a table. Use <code>OUTPUT :steps</code>.",
+     "right": "TO COUNTIT :n\n  MAKE \"steps 0\n  ...\n  OUTPUT :steps\nEND"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count a linear search",
+     "task": "<p>LINEARSTEPS is written for you. Print the steps for a list of 8 items, and a list of 16 items.</p>",
+     "starter": [
+      "TO LINEARSTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [i 1 :n 1] [MAKE \"steps :steps + 1]",
+      "  OUTPUT :steps",
+      "END",
+      "; print the steps for 8 and 16 items"
+     ],
+     "solution": [
+      "TO LINEARSTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [i 1 :n 1] [MAKE \"steps :steps + 1]",
+      "  OUTPUT :steps",
+      "END",
+      "PRINT LINEARSTEPS 8",
+      "PRINT LINEARSTEPS 16"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It prints 8 and 16: doubling the list doubles the steps.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Compare two searches",
+     "task": "<p>Print the steps of a linear search and of a binary search for 63 items, one on each line.</p>",
+     "starter": [
+      "TO LINEARSTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [i 1 :n 1] [MAKE \"steps :steps + 1]",
+      "  OUTPUT :steps",
+      "END",
+      "TO BINARYSTEPS :n",
+      "  LOCAL \"steps",
+      "  LOCAL \"low",
+      "  LOCAL \"high",
+      "  LOCAL \"mid",
+      "  MAKE \"steps 0",
+      "  MAKE \"low 1",
+      "  MAKE \"high :n",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    MAKE \"steps :steps + 1",
+      "    MAKE \"low :mid + 1",
+      "  ]",
+      "  OUTPUT :steps",
+      "END",
+      "; print both"
+     ],
+     "solution": [
+      "TO LINEARSTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [i 1 :n 1] [MAKE \"steps :steps + 1]",
+      "  OUTPUT :steps",
+      "END",
+      "TO BINARYSTEPS :n",
+      "  LOCAL \"steps",
+      "  LOCAL \"low",
+      "  LOCAL \"high",
+      "  LOCAL \"mid",
+      "  MAKE \"steps 0",
+      "  MAKE \"low 1",
+      "  MAKE \"high :n",
+      "  WHILE [:low <= :high] [",
+      "    MAKE \"mid INT ((:low + :high) / 2)",
+      "    MAKE \"steps :steps + 1",
+      "    MAKE \"low :mid + 1",
+      "  ]",
+      "  OUTPUT :steps",
+      "END",
+      "PRINT LINEARSTEPS 63",
+      "PRINT BINARYSTEPS 63"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It prints 63 and 6: a huge difference for a list this size.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Compare the sorts",
+     "task": "<p>Print the number of comparisons a bubble sort makes for lists of 5, 10 and 20 items.</p>",
+     "starter": [
+      "TO BUBBLESTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [MAKE \"steps :steps + 1]",
+      "  ]",
+      "  OUTPUT :steps",
+      "END",
+      "; print for 5, 10 and 20"
+     ],
+     "solution": [
+      "TO BUBBLESTEPS :n",
+      "  LOCAL \"steps",
+      "  MAKE \"steps 0",
+      "  FOR [pass 1 :n - 1 1] [",
+      "    FOR [j 1 :n - :pass 1] [MAKE \"steps :steps + 1]",
+      "  ]",
+      "  OUTPUT :steps",
+      "END",
+      "FOREACH [5 10 20] [PRINT BUBBLESTEPS ?]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It prints 10, 45 and 190.</li><li>Doubling from 10 to 20 makes about four times as many comparisons.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "final-projects",
+   "lesson": "section-8-quiz-and-project",
+   "title": "The final projects",
+   "intro": "<p>The final projects put everything together. Each one is built from small jobs, each in its own procedure, and each uses lists, loops and procedures. You choose one: a sorting show, a piece of generative art, or a game.</p>",
+   "terms": [
+    {
+     "term": "Decomposition",
+     "say": "breaking a big job into small jobs, each with its own procedure."
+    },
+    {
+     "term": "Generative art",
+     "say": "art made by a program that follows rules and makes random choices."
+    }
+   ],
+   "steps": [
+    "Plan the small jobs first, on paper.",
+    "Write and test <strong>one</strong> job at a time.",
+    "Join the jobs together with a short main program.",
+    "Test the whole program. Then change something to make it your own."
+   ],
+   "images": [
+    {
+     "src": "logo-course-2/logo2-projects.svg",
+     "alt": "Three project cards: a sorting show with coloured bars, generative art with a random walk, and a turtle mine run game with a flag and mines."
+    }
+   ],
+   "example": {
+    "title": "a mini random walk",
+    "intro": "<p>The idea of Project B in six lines.</p>",
+    "code": [
+     "MAKE \"colours [red orange blue green]",
+     "REPEAT 100 [",
+     "  SETPC ITEM (1 + RANDOM COUNT :colours) :colours",
+     "  RT RANDOM 90 - 45",
+     "  FD 4 + RANDOM 8",
+     "  IF OR ABS XCOR > 180 ABS YCOR > 180 [SETH TOWARDS [0 0]]",
+     "]"
+    ],
+    "explain": [
+     "Each pass picks a random colour, a random turn and a random distance.",
+     "The last line turns the turtle back to the middle when it gets too far away."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "REPEAT 100 [\n  SETPC ITEM RANDOM 4 :colours\n]",
+     "why": "<code>RANDOM 4</code> can give 0, but the first item of a list is number 1. Use <code>1 + RANDOM 4</code>.",
+     "right": "REPEAT 100 [\n  SETPC ITEM (1 + RANDOM 4) :colours\n]"
+    },
+    {
+     "wrong": "FOREVER [\n  FD 3\n  IF DISTANCE [100 100] < 10 [PRINT [Win!]]\n]",
+     "why": "The game prints Win! but never stops. Add <code>STOP</code> inside the <code>IF</code>.",
+     "right": "FOREVER [\n  FD 3\n  IF DISTANCE [100 100] < 10 [PRINT [Win!] STOP]\n]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A random colour",
+     "task": "<p>Draw 20 short lines, each in a random colour from the list.</p>",
+     "starter": [
+      "MAKE \"colours [red orange blue green]",
+      "; REPEAT 20 [ ... ]"
+     ],
+     "solution": [
+      "MAKE \"colours [red orange blue green]",
+      "REPEAT 20 [",
+      "  SETPC ITEM (1 + RANDOM COUNT :colours) :colours",
+      "  FD 15 RT 20",
+      "]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each pass of the loop picks a colour again.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rainbow bars",
+     "task": "<p>Draw four bars next to each other, in four different colours, from the list <code>[red blue green orange]</code>. Use <code>BAR</code>.</p>",
+     "starter": [
+      "TO BAR :h",
+      "  SETPENSIZE 24",
+      "  FD :h",
+      "  BK :h",
+      "END",
+      "MAKE \"colours [red blue green orange]",
+      "; FOREACH ..."
+     ],
+     "solution": [
+      "TO BAR :h",
+      "  SETPENSIZE 24",
+      "  FD :h",
+      "  BK :h",
+      "END",
+      "MAKE \"colours [red blue green orange]",
+      "PU SETXY -60 -90 SETH 0 PD",
+      "FOREACH :colours [SETPC ? BAR 80 PU RT 90 FD 36 LT 90 PD]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>?</code> is the colour name for the current bar.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Distance to a mine",
+     "task": "<p>Print <code>Boom!</code> if the turtle is closer than 20 to <code>[40 40]</code>. Move the turtle to <code>30 30</code> first.</p>",
+     "starter": [
+      "PU SETXY 30 30",
+      "; test the distance"
+     ],
+     "solution": [
+      "PU SETXY 30 30",
+      "IF DISTANCE [40 40] < 20 [PRINT [Boom!]]"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The turtle is about 14 away from the mine, so it prints <code>Boom!</code>.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

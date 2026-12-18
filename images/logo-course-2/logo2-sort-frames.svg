@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four frames of an animated bubble sort on seven bars. Frame 1 compares the first two bars, shown in orange. Frame 2 shows them after a swap. Later frames show the biggest bars turning green at the right end. The last frame shows all seven bars in order, all green.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A sorting show in frames</text>
+  <rect x="20" y="70" width="190" height="270" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <rect x="38" y="164" width="32" height="156" fill="#06b6d4"/>
+  <rect x="80" y="268" width="32" height="52" fill="#dc2626"/>
+  <rect x="122" y="112" width="32" height="208" fill="#7c3aed"/>
+  <rect x="164" y="216" width="32" height="104" fill="#eab308"/>
+  <text x="115" y="372" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A jumble</text>
+  <path d="M212 200H224" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="226" y="70" width="190" height="270" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <rect x="244" y="268" width="32" height="52" fill="#dc2626"/>
+  <rect x="286" y="164" width="32" height="156" fill="#06b6d4"/>
+  <rect x="328" y="112" width="32" height="208" fill="#7c3aed"/>
+  <rect x="370" y="216" width="32" height="104" fill="#eab308"/>
+  <text x="321" y="372" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After a swap</text>
+  <path d="M418 200H430" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="432" y="70" width="190" height="270" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <rect x="450" y="268" width="32" height="52" fill="#dc2626"/>
+  <rect x="492" y="216" width="32" height="104" fill="#eab308"/>
+  <rect x="534" y="164" width="32" height="156" fill="#06b6d4"/>
+  <rect x="576" y="112" width="32" height="208" fill="#7c3aed"/>
+  <text x="527" y="372" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In order</text>
+  <text x="320" y="430" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">SORT calls FRAME after every swap.</text>
+</svg>

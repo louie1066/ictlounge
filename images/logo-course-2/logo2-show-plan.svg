@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for the sorting show in four boxes. 1 ROW: draw the bars, each in its own colour. 2 SWAP: change two items over. 3 SORT: bubble sort, calls SWAP. 4 FRAME: clean, draw the row, wait. Arrows show that SORT calls SWAP and FRAME.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan the sorting show</text>
+  <rect x="20" y="80" width="290" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="126" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1  ROW</text>
+  <text x="165" y="170" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">draw the bars,</text>
+  <text x="165" y="200" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">each in its colour</text>
+  <rect x="330" y="80" width="290" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="126" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2  SWAP</text>
+  <text x="475" y="170" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">change two items</text>
+  <text x="475" y="200" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">over</text>
+  <rect x="20" y="270" width="290" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="316" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3  SORT</text>
+  <text x="165" y="360" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">bubble sort,</text>
+  <text x="165" y="390" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">calls SWAP</text>
+  <rect x="330" y="270" width="290" height="150" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="475" y="316" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4  FRAME</text>
+  <text x="475" y="360" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">CLEAN, ROW,</text>
+  <text x="475" y="390" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">WAIT</text>
+  <path d="M310 345H330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M200 270V232H500V230" fill="none" stroke="#475569" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#a)"/>
+  <text x="320" y="462" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">SORT calls SWAP and FRAME.</text>
+</svg>
