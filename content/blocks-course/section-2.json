@@ -1,0 +1,58 @@
+{
+ "puzzles": [
+  {"id": "step-1", "cols": 3, "rows": 2, "pip": [0, 1], "presents": [[2, 0]],
+   "blocks": ["right", "up"], "solution": ["right", "right", "up"],
+   "say": "Pip needs to go right, then up. Tap the blocks in the right order. Then press Go!",
+   "win": "Right, right, up! You did it!"},
+  {"id": "step-2", "cols": 3, "rows": 3, "pip": [0, 2], "presents": [[2, 0]],
+   "blocks": ["right", "up"], "solution": ["up", "up", "right", "right"],
+   "say": "The {gift} is far away. Pip goes up, then right. Count the steps!",
+   "win": "Up, up, right, right! Super!"},
+  {"id": "step-3", "cols": 3, "rows": 2, "pip": [0, 0], "presents": [[2, 0]],
+   "things": [{"type": "snowman", "at": [1, 0]}],
+   "blocks": ["right", "up", "down"], "solution": ["down", "right", "right", "up"],
+   "say": "A snowman is in the way! Pip cannot go through. Go round the snowman!",
+   "win": "Well done! Pip went round the snowman!"},
+  {"id": "step-4", "cols": 3, "rows": 1, "pip": [0, 0], "presents": [[2, 0]],
+   "blocks": ["right", "gift"], "solution": ["right", "right", "gift"],
+   "say": "This is the pick up block. Walk to the {gift}. Then tap pick up!",
+   "win": "Pip picked up the {gift}! Clever you!"},
+  {"id": "step-5", "cols": 3, "rows": 3, "pip": [0, 0], "presents": [[2, 0]], "tree": [2, 2],
+   "blocks": ["right", "down", "gift"], "solution": ["right", "right", "gift", "down", "down"],
+   "say": "Pick up the {gift}. Then take it to the {home}!",
+   "win": "Pip took the {gift} to the {home}! Hooray!"},
+  {"id": "step-6", "cols": 4, "rows": 3, "pip": [0, 2], "presents": [[3, 0]], "tree": [3, 2],
+   "things": [{"type": "snowman", "at": [1, 2]}],
+   "blocks": ["up", "down", "left", "right", "gift"],
+   "solution": ["up", "up", "right", "right", "right", "gift", "down", "down"],
+   "say": "A big one! Go round the snowman. Get the {gift}. Then go to the {home}!",
+   "win": "Amazing! You are a super coder!"}
+ ],
+ "grownups": {
+  "learn": "Order matters. In this section your child learns that Pip does the blocks one after another, from the first to the last, and that a different order gives a different result. They plan a path, go round a blocker, and use the pick up block.",
+  "words": [
+    ["Sequence", "instructions in order, one after another."],
+    ["First, next, last", "words to talk about the order."],
+    ["Plan", "thinking about the blocks before you tap Go."]
+  ],
+  "help": [
+    "Before tapping Go, ask \"What will Pip do first? And then?\"",
+    "Trace Pip's path with a finger on the screen.",
+    "Let your child press Go and watch which block lights up.",
+    "If Pip bumps into the snowman, ask \"Which block went wrong?\"",
+    "Stop after 10 to 15 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Make a Sandwich Robot",
+   "need": "Bread, a spread and a safe knife or spoon, or toy food.",
+   "steps": [
+    "Tell your child that you are a robot who can only do what they say.",
+    "Ask them to tell you how to make a sandwich, one instruction at a time.",
+    "Do exactly what they say, in that order. If they forget to open the bag, you cannot get the bread out!",
+    "Laugh about the mix-ups and try again with a better order.",
+    "Swap over. Now you give the instructions."
+   ],
+   "why": "This shows that computers follow instructions in the exact order given, so the order matters."
+  }
+ }
+}
