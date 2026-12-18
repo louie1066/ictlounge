@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Table or not. A table is for data with rows and columns, such as a timetable, scores or prices. Do not use a table to arrange a whole page with a header, a menu and page text. Use div tags and CSS for that. Screen readers announce a table as data</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Table or not?</text>
+  <rect x="20" y="60" width="280" height="320" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="160" y="94" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Use a table</text>
+  <rect x="50" y="116" width="110" height="44" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="145.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Day</text>
+  <rect x="160" y="116" width="110" height="44" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+  <text x="215.0" y="145.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lesson</text>
+  <rect x="50" y="160" width="110" height="44" rx="0" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="189.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mon</text>
+  <rect x="160" y="160" width="110" height="44" rx="0" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="215.0" y="189.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Maths</text>
+  <rect x="50" y="204" width="110" height="44" rx="0" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="233.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tue</text>
+  <rect x="160" y="204" width="110" height="44" rx="0" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="215.0" y="233.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Art</text>
+  <text x="160" y="292" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Data with rows</text>
+  <text x="160" y="318" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and columns</text>
+  <text x="160" y="352" font-size="18" text-anchor="middle" fill="#475569" xml:space="preserve">timetable, scores, prices</text>
+  <rect x="340" y="60" width="280" height="320" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="480" y="94" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Do not use a table</text>
+  <rect x="370" y="116" width="220" height="36" rx="0" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>
+  <text x="480" y="141" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">header</text>
+  <rect x="370" y="160" width="70" height="130" rx="0" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>
+  <text x="405" y="230" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">menu</text>
+  <rect x="448" y="160" width="142" height="130" rx="0" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="519" y="230" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">page text</text>
+  <text x="480" y="322" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">To arrange a whole page</text>
+  <text x="480" y="352" font-size="18" text-anchor="middle" fill="#475569" xml:space="preserve">use div and CSS instead</text>
+  <rect x="20" y="400" width="600" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="428" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A table is for data, not for the look of a page.</text>
+  <text x="320" y="454" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Screen readers announce a table as data.</text>
+</svg>
