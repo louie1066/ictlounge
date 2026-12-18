@@ -14,9 +14,12 @@
 <button type="button" class="quiz-button pdf-secondary py-size-btn" data-smaller aria-label="Smaller text">A&minus;</button>
 <button type="button" class="quiz-button pdf-secondary py-size-btn" data-bigger aria-label="Larger text">A+</button>
 </span>
+<button type="button" class="quiz-button pdf-secondary py-wrapbtn" data-wrap aria-pressed="true">Wrap: on</button>
 <button type="button" class="quiz-button pdf-secondary" data-full aria-pressed="false">Full screen</button>
-<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
-<button type="button" class="quiz-button pdf-secondary" data-reset-cancel hidden>Cancel</button>
+<span class="py-resetgroup">
+<button type="button" class="quiz-button pdf-secondary py-resetbtn" data-reset>Reset</button>
+<button type="button" class="quiz-button pdf-secondary py-cancelbtn" data-reset-cancel hidden>Cancel</button>
+</span>
 </div>
 <p class="pdf-status ce-status py-status" data-status role="status" aria-live="polite"><span data-status-text></span> <button type="button" class="py-linkbtn" data-restore hidden>Bring back my previous code</button></p>
 <div class="ce-workspace py-workspace">
@@ -75,7 +78,8 @@
 <li>Click <strong>Stop</strong> if your program does not end, for example a <code>while</code> loop that never finishes.</li>
 <li>Click <strong>Download .py</strong> to save your program as a file, and <strong>Open .py file</strong> to load it again later. Your code is also kept in this browser, so it is still there when you come back.</li>
 <li>Click <strong>Copy link to this code</strong> to get a web link with your program inside it. Anyone who opens the link sees your code in this editor. This is useful for sending a program to a class.</li>
-<li>Use <strong>A&minus;</strong> and <strong>A+</strong> to change the text size, and <strong>Full screen</strong> to show the editor on a projector.</li>
+<li>Use <strong>A&minus;</strong> and <strong>A+</strong> to change the text size (from 10 to 32 pixels), and <strong>Full screen</strong> to show the editor on a projector.</li>
+<li>Click <strong>Wrap</strong> to switch between long lines that wrap onto the next row (on) and long lines that scroll sideways (off). On a computer, drag the bar between the code box and the Output box to make one wider and the other narrower. Double-click the bar to put it back.</li>
 <li>Click <strong>Trace table</strong> to run your program one line at a time and watch the values of its variables change.</li>
 </ol>
 
