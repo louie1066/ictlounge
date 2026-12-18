@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A class styles some tags and not others. The rule .note with color red is used by every tag that has class note. Two paragraphs have class note, so Pay the bill and Call Sam are red, and the paragraph without a class, Water the plants, stays black. In CSS the selector has a dot: .note. In HTML the class has no dot: class equals note</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A class styles some tags</text>
+  <rect x="20" y="56" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="30" y="92.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.note</tspan><tspan fill="#f8fafc"> { </tspan><tspan fill="#fcd34d">color</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">red</tspan><tspan fill="#f8fafc">; }</tspan></text>
+  <text x="320" y="142" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">The same rule is used by every tag with class="note".</text>
+  <rect x="20" y="160" width="330" height="58" rx="8" fill="#0b1220"/>
+  <text x="30" y="192.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p class="note"&gt;</tspan></text>
+  <path d="M356 189H394" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="402" y="160" width="218" height="58" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="199" font-size="22" text-anchor="start" fill="#dc2626" font-weight="700" xml:space="preserve">Pay the bill</text>
+  <rect x="20" y="234" width="330" height="58" rx="8" fill="#0b1220"/>
+  <text x="30" y="266.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p&gt;</tspan></text>
+  <path d="M356 263H394" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="402" y="234" width="218" height="58" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="273" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Water the plants</text>
+  <rect x="20" y="308" width="330" height="58" rx="8" fill="#0b1220"/>
+  <text x="30" y="340.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p class="note"&gt;</tspan></text>
+  <path d="M356 337H394" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="402" y="308" width="218" height="58" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="347" font-size="22" text-anchor="start" fill="#dc2626" font-weight="700" xml:space="preserve">Call Sam</text>
+  <rect x="20" y="392" width="290" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="424" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">In CSS: .note</text>
+  <text x="165" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">with a dot</text>
+  <rect x="330" y="392" width="290" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="424" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">In HTML: class="note"</text>
+  <text x="475" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">no dot</text>
+</svg>
