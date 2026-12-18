@@ -1,0 +1,793 @@
+/* Code with Pip (/blocks-course/): block coding for children aged 4 to 5, played with a grown-up.
+   Section pages hold their puzzles as JSON in <script data-bc-data>. The child taps picture blocks to build Pip's code,
+   then presses Go; Pip walks the grid one block at a time. Every instruction is spoken (the browser's own voice), sounds
+   are made with Web Audio (no sound files) and Pip, the presents and the stickers are drawn here as SVG.
+   Progress (stars, stickers, settings) is kept in localStorage; grown-ups can save and load it as a file.
+   simulate() is the rule book: generate.py has the same rules (bc_simulate) and checks every puzzle at build time.
+   Styles: "Code with Pip" block at the end of css/styles.css. */
+(function () {
+  "use strict";
+
+  // ---------- Rules (no page needed: node can load this file to test puzzles) ----------
+  var MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+  // Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; the game uses {op: "repeat", n: 3, body: [...]}.
+  function fromJSON(list) {
+    return (list || []).map(function (b) {
+      return typeof b === "string" ? { op: b } : { op: "repeat", n: b.repeat, body: fromJSON(b["do"]) };
+    });
+  }
+
+  // The blocks in the order they run. path is where the block sits in the code ("2" or "2.0"), so it can light up.
+  function flatten(program, prefix) {
+    var out = [];
+    program.forEach(function (b, i) {
+      var path = prefix === undefined ? String(i) : prefix + "." + i;
+      if (b.op === "repeat") {
+        for (var k = 0; k < b.n; k++) {
+          flatten(b.body, path).forEach(function (s) { s.outer = s.outer || path; out.push(s); });
+        }
+      } else {
+        out.push({ op: b.op, path: path });
+      }
+    });
+    return out;
+  }
+
+  function countBlocks(program) {
+    return program.reduce(function (n, b) { return n + 1 + (b.op === "repeat" ? countBlocks(b.body) : 0); }, 0);
+  }
+
+  function key(x, y) { return x + "," + y; }
+
+  // Runs a program without drawing anything. Returns {ok, reason, steps, failAt}: steps are the squares Pip visits.
+  function simulate(puzzle, program) {
+    var x = puzzle.pip[0], y = puzzle.pip[1];
+    var presents = {}, blocked = {}, total = 0, got = 0;
+    (puzzle.presents || []).forEach(function (p) { presents[key(p[0], p[1])] = true; total++; });
+    (puzzle.things || []).forEach(function (t) {
+      if (t.type === "snowman" || t.type === "ice") blocked[key(t.at[0], t.at[1])] = t.type;
+    });
+    var autopick = puzzle.blocks.indexOf("gift") < 0;
+    var taken = {}, steps = [], run = flatten(program);
+    if (!run.length) return { ok: false, reason: "empty", steps: steps, failAt: -1 };
+    for (var i = 0; i < run.length; i++) {
+      var s = run[i], step = { op: s.op, path: s.path, outer: s.outer, x: x, y: y, pick: false };
+      if (MOVES[s.op]) {
+        var nx = x + MOVES[s.op][0], ny = y + MOVES[s.op][1];
+        if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows) {
+          step.fail = "edge"; step.tx = nx; step.ty = ny; steps.push(step);
+          return { ok: false, reason: "edge", steps: steps, failAt: i };
+        }
+        if (blocked[key(nx, ny)]) {
+          step.fail = "bump"; step.tx = nx; step.ty = ny; steps.push(step);
+          return { ok: false, reason: "bump", steps: steps, failAt: i };
+        }
+        x = nx; y = ny; step.x = x; step.y = y;
+        if (autopick && presents[key(x, y)] && !taken[key(x, y)]) { taken[key(x, y)] = true; got++; step.pick = true; }
+      } else if (s.op === "gift") {
+        if (!presents[key(x, y)] || taken[key(x, y)]) {
+          step.fail = "nogift"; steps.push(step);
+          return { ok: false, reason: "nogift", steps: steps, failAt: i };
+        }
+        taken[key(x, y)] = true; got++; step.pick = true;
+      }
+      steps.push(step);
+    }
+    if (got < total) return { ok: false, reason: "notyet", steps: steps, failAt: -1 };
+    if (puzzle.tree && (x !== puzzle.tree[0] || y !== puzzle.tree[1])) return { ok: false, reason: "notree", steps: steps, failAt: -1 };
+    return { ok: true, reason: "", steps: steps, failAt: -1 };
+  }
+
+  // 3 stars for the shortest code, 2 for up to two extra blocks, else 1.
+  function starsFor(puzzle, program) {
+    var best = countBlocks(fromJSON(puzzle.solution));
+    var used = countBlocks(program);
+    return used <= best ? 3 : used <= best + 2 ? 2 : 1;
+  }
+
+  var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor };
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+  if (typeof document === "undefined") return;
+  window.BlocksCourse = API;
+
+  // ---------- Progress and settings ----------
+  var STORE = "computelounge-blockscourse-v1";
+  var state = load();
+
+  function blank() { return { v: 1, puzzles: {}, stickers: {}, xmas: "auto", voice: true, sound: true }; }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (s && s.v === 1 && typeof s.puzzles === "object") return Object.assign(blank(), s);
+    } catch (e) { /* private browsing or bad data: start fresh */ }
+    return blank();
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ } }
+
+  // Christmas extras (hat, presents, tree) are on from 1 December to 15 January unless a grown-up chooses.
+  function xmasOn() {
+    if (state.xmas === "on") return true;
+    if (state.xmas === "off") return false;
+    var d = new Date();
+    return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 15);
+  }
+  function words(text) {
+    var x = xmasOn();
+    return String(text || "").replace(/\{gift\}/g, x ? "present" : "fish").replace(/\{home\}/g, x ? "Christmas tree" : "igloo");
+  }
+
+  // ---------- Pictures (SVG drawn in code) ----------
+  function pipSVG() {
+    var hat = xmasOn()
+      ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff"/>' +
+        '<rect x="26" y="26" width="52" height="10" rx="5" fill="#fff"/></g>'
+      : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff"/>' +
+        '<rect x="29" y="29" width="46" height="8" rx="4" fill="#fff"/></g>';
+    return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="52" cy="104" rx="30" ry="5" fill="rgba(0,40,80,.15)"/>' +
+      '<g class="bc-pip-body">' +
+      '<path class="bc-pip-wing bc-pip-wing--l" d="M22 58 Q6 70 12 86 Q22 78 26 68 Z" fill="#1f2937"/>' +
+      '<path class="bc-pip-wing bc-pip-wing--r" d="M82 58 Q98 70 92 86 Q82 78 78 68 Z" fill="#1f2937"/>' +
+      '<ellipse cx="52" cy="66" rx="32" ry="36" fill="#1f2937"/>' +
+      '<ellipse cx="52" cy="74" rx="22" ry="26" fill="#fff"/>' +
+      '<ellipse cx="52" cy="52" rx="24" ry="16" fill="#fff"/>' +
+      '<g class="bc-pip-eyes"><circle cx="43" cy="50" r="5" fill="#1f2937"/><circle cx="61" cy="50" r="5" fill="#1f2937"/>' +
+      '<circle cx="44.6" cy="48.4" r="1.6" fill="#fff"/><circle cx="62.6" cy="48.4" r="1.6" fill="#fff"/></g>' +
+      '<circle cx="36" cy="60" r="4" fill="#f7a8b8" opacity=".8"/><circle cx="68" cy="60" r="4" fill="#f7a8b8" opacity=".8"/>' +
+      '<path d="M46 58 L58 58 L52 66 Z" fill="#f59e0b"/>' +
+      '<path d="M30 84 Q52 92 74 84 L74 90 Q52 98 30 90 Z" fill="#2e9e4f"/><rect x="62" y="86" width="8" height="14" rx="3" fill="#2e9e4f"/>' +
+      '<ellipse cx="40" cy="101" rx="9" ry="4" fill="#f59e0b"/><ellipse cx="64" cy="101" rx="9" ry="4" fill="#f59e0b"/>' +
+      hat + '</g></svg>';
+  }
+
+  var ART = {
+    present: '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="22" width="44" height="32" rx="4" fill="#d93636"/>' +
+      '<rect x="5" y="16" width="50" height="10" rx="3" fill="#ef4444"/><rect x="26" y="16" width="8" height="38" fill="#fbbf24"/>' +
+      '<path d="M30 16 Q16 2 14 12 Q14 18 30 16 Q44 18 46 12 Q44 2 30 16Z" fill="#fbbf24"/></svg>',
+    fish: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30 Q24 12 42 30 Q24 48 8 30Z" fill="#f97316"/>' +
+      '<path d="M40 30 L54 18 L54 42Z" fill="#fb923c"/><circle cx="18" cy="27" r="3" fill="#1f2937"/></svg>',
+    tree: '<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="26" y="46" width="8" height="10" fill="#92400e"/>' +
+      '<path d="M30 4 L50 48 L10 48Z" fill="#15803d"/><circle cx="24" cy="34" r="3" fill="#ef4444"/><circle cx="37" cy="40" r="3" fill="#fbbf24"/>' +
+      '<circle cx="32" cy="24" r="3" fill="#3b82f6"/><path d="M30 0 L32 5 L37 5 L33 8 L35 13 L30 10 L25 13 L27 8 L23 5 L28 5Z" fill="#fbbf24"/></svg>',
+    igloo: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 50 Q6 14 30 14 Q54 14 54 50Z" fill="#fff" stroke="#93c5fd" stroke-width="2"/>' +
+      '<path d="M22 50 Q22 36 30 36 Q38 36 38 50Z" fill="#1e3a5f"/><path d="M10 38 H50 M14 26 H46" stroke="#93c5fd" stroke-width="2"/></svg>',
+    snowman: '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="42" r="15" fill="#fff" stroke="#93c5fd" stroke-width="2"/>' +
+      '<circle cx="30" cy="20" r="11" fill="#fff" stroke="#93c5fd" stroke-width="2"/><circle cx="26" cy="18" r="1.8" fill="#1f2937"/>' +
+      '<circle cx="34" cy="18" r="1.8" fill="#1f2937"/><path d="M30 21 L38 23 L30 24Z" fill="#f97316"/>' +
+      '<rect x="19" y="28" width="22" height="4" rx="2" fill="#d93636"/></svg>',
+    ice: '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="32" rx="24" ry="16" fill="#1e6fb8"/>' +
+      '<ellipse cx="30" cy="30" rx="18" ry="10" fill="#3b8fd9"/><path d="M18 28 q6 -4 12 0 q6 4 12 0" stroke="#bfdbfe" stroke-width="2" fill="none"/></svg>',
+    star: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 L37 22 L54 23 L41 34 L45 51 L30 42 L15 51 L19 34 L6 23 L23 22Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/></svg>'
+  };
+
+  var STICKERS = {
+    hat: '<path d="M18 62 Q48 -4 80 50 Z" fill="#d93636"/><circle cx="80" cy="48" r="9" fill="#fff"/><rect x="12" y="56" width="62" height="16" rx="8" fill="#fff"/>',
+    snowflake: '<g stroke="#2f7fd8" stroke-width="6" stroke-linecap="round"><path d="M50 12 V88 M17 31 L83 69 M17 69 L83 31"/>' +
+      '<path d="M40 18 L50 26 L60 18 M40 82 L50 74 L60 82"/></g>',
+    magnifier: '<circle cx="42" cy="42" r="22" fill="#cfe8ff" stroke="#374151" stroke-width="7"/><path d="M58 58 L82 82" stroke="#92400e" stroke-width="11" stroke-linecap="round"/>',
+    tree: '<rect x="44" y="74" width="12" height="16" fill="#92400e"/><path d="M50 10 L80 76 L20 76Z" fill="#15803d"/>' +
+      '<circle cx="40" cy="56" r="5" fill="#ef4444"/><circle cx="58" cy="64" r="5" fill="#fbbf24"/><circle cx="52" cy="40" r="5" fill="#3b82f6"/>',
+    bell: '<path d="M50 14 Q74 18 74 50 L80 70 H20 L26 50 Q26 18 50 14Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>' +
+      '<circle cx="50" cy="76" r="7" fill="#b45309"/><path d="M38 14 Q50 4 62 14" stroke="#d93636" stroke-width="5" fill="none"/>',
+    medal: '<path d="M34 8 L50 40 L66 8" stroke="#d93636" stroke-width="10" fill="none"/><circle cx="50" cy="62" r="24" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>' +
+      '<path d="M50 48 L54 58 L65 58 L56 65 L59 76 L50 69 L41 76 L44 65 L35 58 L46 58Z" fill="#fff"/>'
+  };
+  function stickerSVG(name) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>' +
+      (STICKERS[name] || "") + '</svg>';
+  }
+
+  var BLOCK_ICON = {
+    up: '<path d="M30 10 L50 32 H38 V52 H22 V32 H10Z"/>',
+    down: '<path d="M30 50 L50 28 H38 V8 H22 V28 H10Z"/>',
+    left: '<path d="M10 30 L32 10 V22 H52 V38 H32 V50Z"/>',
+    right: '<path d="M50 30 L28 10 V22 H8 V38 H28 V50Z"/>',
+    gift: '<rect x="12" y="24" width="36" height="26" rx="3"/><rect x="9" y="17" width="42" height="9" rx="2"/>' +
+      '<path d="M30 17 Q18 5 16 13 Q16 18 30 17 Q42 18 44 13 Q42 5 30 17Z"/>',
+    repeat: '<path d="M14 26 A16 16 0 0 1 44 20 L50 14 V32 H32 L38 26 A9 9 0 0 0 21 28Z"/><path d="M46 34 A16 16 0 0 1 16 40 L10 46 V28 H28 L22 34 A9 9 0 0 0 39 32Z"/>'
+  };
+  var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat" };
+  function blockIcon(op) {
+    return '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[op] + '</g></svg>';
+  }
+
+  // ---------- Voice and sounds ----------
+  var voice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    var list = window.speechSynthesis.getVoices();
+    var pref = ["en-GB", "en-AU", "en-US", "en"];
+    for (var p = 0; p < pref.length && !voice; p++) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].lang && list[i].lang.replace("_", "-").indexOf(pref[p]) === 0) { voice = list[i]; break; }
+      }
+    }
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function speak(text) {
+    if (!state.voice || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(words(text));
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : "en-GB";
+      u.rate = 0.88;
+      u.pitch = 1.15;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* no voice on this device */ }
+  }
+
+  var audio = null;
+  function unlockAudio() {
+    if (audio || !(window.AudioContext || window.webkitAudioContext)) return;
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
+  }
+  function tone(freq, start, length, type, volume) {
+    if (!audio || !state.sound) return;
+    var t = audio.currentTime + start, osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.15, t + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain); gain.connect(audio.destination);
+    osc.start(t); osc.stop(t + length + 0.02);
+  }
+  var SOUND = {
+    tap: function () { tone(880, 0, 0.06, "triangle", 0.08); },
+    step: function () { tone(523, 0, 0.09, "triangle", 0.1); tone(659, 0.05, 0.08, "triangle", 0.07); },
+    pick: function () { tone(1047, 0, 0.12, "sine", 0.12); tone(1319, 0.08, 0.15, "sine", 0.1); },
+    oops: function () { tone(220, 0, 0.18, "square", 0.05); tone(165, 0.15, 0.25, "square", 0.05); },
+    win: function () { [784, 988, 1175, 1568, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.12, 0.4, "sine", 0.12); }); }
+  };
+
+  // ---------- Helpers ----------
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
+  function starsHTML(n, size) {
+    var out = "";
+    for (var i = 1; i <= 3; i++) out += '<span class="bc-star' + (i <= n ? " is-on" : "") + (size ? " bc-star--" + size : "") + '" aria-hidden="true">&#9733;</span>';
+    return out;
+  }
+
+  // ---------- The game on a section page ----------
+  function Game(root, data) {
+    this.root = root;
+    this.data = data;
+    this.index = 0;
+    this.program = [];
+    this.target = null;      // the repeat block that new blocks go into, or null for the main code
+    this.running = false;
+    this.started = false;
+    this.build();
+  }
+
+  Game.prototype.build = function () {
+    var g = this;
+    Array.prototype.slice.call(g.root.children).forEach(function (n) { if (!n.hasAttribute("data-bc-data")) n.remove(); });
+    g.dots = el("ol", "bc-dots");
+    g.dots.setAttribute("aria-label", "Puzzles");
+    g.top = el("div", "bc-top");
+    g.say = el("p", "bc-say");
+    g.say.setAttribute("aria-live", "polite");
+    g.hear = el("button", "bc-icon-btn bc-hear", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    g.hear.type = "button";
+    g.hear.setAttribute("aria-label", "Hear it again");
+    g.hear.addEventListener("click", function () { speak(g.puzzle().say); });
+    g.top.appendChild(g.say);
+    g.top.appendChild(g.hear);
+
+    g.board = el("div", "bc-board");
+    g.play = el("div", "bc-play");
+    g.stage = el("div", "bc-stage");
+    g.stage.appendChild(g.board);
+
+    g.strip = el("div", "bc-strip");
+    g.strip.setAttribute("aria-label", "Pip's code");
+    g.strip.addEventListener("click", function (e) { if (e.target === g.strip) { g.target = null; g.drawStrip(); } });
+    g.palette = el("div", "bc-palette");
+    g.palette.setAttribute("aria-label", "Blocks");
+    g.go = el("button", "bc-go", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Go</span>');
+    g.go.type = "button";
+    g.go.addEventListener("click", function () { g.run(); });
+    g.clear = el("button", "bc-icon-btn bc-clear", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    g.clear.type = "button";
+    g.clear.setAttribute("aria-label", "Clear Pip's code");
+    g.clear.addEventListener("click", function () {
+      if (g.running) return;
+      SOUND.tap();
+      g.program = []; g.target = null; g.drawStrip(); g.placePip(g.puzzle().pip, true);
+    });
+
+    var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
+    codeHead.appendChild(g.clear);
+    g.code = el("div", "bc-code");
+    g.code.appendChild(codeHead);
+    g.code.appendChild(g.strip);
+    var row = el("div", "bc-controls");
+    row.appendChild(g.palette);
+    row.appendChild(g.go);
+    g.code.appendChild(row);
+
+    g.play.appendChild(g.stage);
+    g.play.appendChild(g.code);
+
+    g.overlay = el("div", "bc-overlay");
+    g.overlay.hidden = true;
+
+    g.root.appendChild(g.dots);
+    g.root.appendChild(g.top);
+    g.root.appendChild(g.play);
+    g.root.appendChild(g.overlay);
+
+    // First screen: one big button, so the voice and sounds may start (browsers need a tap first).
+    var first = 0;
+    for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
+    g.splash(first);
+  };
+
+  Game.prototype.puzzle = function () { return this.data.puzzles[this.index]; };
+
+  Game.prototype.splash = function (first) {
+    var g = this;
+    g.load(first, true);
+    g.showOverlay('<div class="bc-pip-big">' + pipSVG() + '</div>' +
+      '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Pip!") + '</p>' +
+      '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>');
+    g.overlay.querySelector("[data-bc-start]").addEventListener("click", function () {
+      unlockAudio(); SOUND.tap();
+      g.started = true;
+      g.hideOverlay();
+      speak(g.puzzle().say);
+    });
+  };
+
+  Game.prototype.drawDots = function () {
+    var g = this;
+    g.dots.innerHTML = "";
+    g.data.puzzles.forEach(function (p, i) {
+      var li = el("li");
+      var stars = state.puzzles[p.id] || 0;
+      var b = el("button", "bc-dot" + (i === g.index ? " is-current" : "") + (stars ? " is-done" : ""),
+        '<span class="bc-dot-num">' + (i + 1) + '</span><span class="bc-dot-stars">' + starsHTML(stars, "sm") + '</span>');
+      b.type = "button";
+      b.setAttribute("aria-label", "Puzzle " + (i + 1) + (stars ? ", " + stars + " stars" : ""));
+      if (i === g.index) b.setAttribute("aria-current", "step");
+      b.addEventListener("click", function () {
+        if (g.running) return;
+        SOUND.tap(); g.load(i); speak(g.puzzle().say);
+      });
+      li.appendChild(b);
+      g.dots.appendChild(li);
+    });
+  };
+
+  Game.prototype.load = function (i, quiet) {
+    var g = this, p;
+    g.index = i;
+    p = g.puzzle();
+    g.program = fromJSON(p.start);
+    g.target = null;
+    g.say.textContent = words(p.say);
+    g.drawDots();
+    g.drawBoard();
+    var hello = p.kind === "hello";
+    g.code.hidden = hello;
+    g.root.classList.toggle("bc-app--hello", hello);
+    if (!hello) { g.drawPalette(); g.drawStrip(); }
+    if (!quiet) g.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  Game.prototype.drawBoard = function () {
+    var g = this, p = g.puzzle(), x = xmasOn();
+    g.board.innerHTML = "";
+    g.board.style.setProperty("--cols", p.cols);
+    g.board.style.setProperty("--rows", p.rows);
+    g.board.setAttribute("role", "img");
+    g.board.setAttribute("aria-label", g.describe());
+    g.cells = {};
+    for (var y = 0; y < p.rows; y++) {
+      for (var c = 0; c < p.cols; c++) {
+        var cell = el("div", "bc-cell" + ((c + y) % 2 ? " bc-cell--alt" : ""));
+        g.cells[key(c, y)] = cell;
+        g.board.appendChild(cell);
+      }
+    }
+    function put(at, html, cls) {
+      var cell = g.cells[key(at[0], at[1])];
+      if (cell) { var t = el("div", "bc-thing " + cls, html); cell.appendChild(t); }
+    }
+    (p.presents || []).forEach(function (at) { put(at, x ? ART.present : ART.fish, "bc-thing--gift"); });
+    if (p.tree) put(p.tree, x ? ART.tree : ART.igloo, "bc-thing--home");
+    (p.things || []).forEach(function (t) { put(t.at, ART[t.type], "bc-thing--" + t.type); });
+    g.pip = el("button", "bc-pip", pipSVG());
+    g.pip.type = "button";
+    g.pip.setAttribute("aria-label", "Pip the Penguin");
+    g.pip.tabIndex = p.kind === "hello" ? 0 : -1;
+    g.pip.addEventListener("click", function () { g.tapPip(); });
+    g.board.appendChild(g.pip);
+    g.placePip(p.pip, true);
+  };
+
+  Game.prototype.describe = function () {
+    var p = this.puzzle();
+    var at = function (a) { return "row " + (a[1] + 1) + ", square " + (a[0] + 1); };
+    var parts = ["A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + "."];
+    (p.presents || []).forEach(function (a) { parts.push(words("A {gift} is at ") + at(a) + "."); });
+    if (p.tree) parts.push(words("The {home} is at ") + at(p.tree) + ".");
+    (p.things || []).forEach(function (t) { parts.push("A " + (t.type === "ice" ? "hole in the ice" : t.type) + " is at " + at(t.at) + "."); });
+    return parts.join(" ");
+  };
+
+  Game.prototype.placePip = function (at, instant) {
+    var g = this;
+    if (instant) g.pip.classList.add("bc-no-move");
+    g.pip.style.setProperty("--x", at[0]);
+    g.pip.style.setProperty("--y", at[1]);
+    if (instant) { void g.pip.offsetWidth; g.pip.classList.remove("bc-no-move"); }
+    if (instant) {
+      Object.keys(g.cells).forEach(function (k) {
+        var t = g.cells[k].querySelector(".bc-thing--gift");
+        if (t) t.classList.remove("is-taken");
+      });
+    }
+  };
+
+  Game.prototype.tapPip = function () {
+    var g = this, p = g.puzzle();
+    unlockAudio();
+    if (p.kind !== "hello" || g.running) return;
+    g.running = true;
+    g.pip.classList.add("bc-wave");
+    SOUND.pick();
+    speak(p.win);
+    wait(1800).then(function () {
+      g.pip.classList.remove("bc-wave");
+      g.running = false;
+      g.solved(3);
+    });
+  };
+
+  Game.prototype.drawPalette = function () {
+    var g = this, p = g.puzzle();
+    g.palette.innerHTML = "";
+    p.blocks.forEach(function (op) {
+      var b = el("button", "bc-block bc-block--" + op, blockIcon(op));
+      b.type = "button";
+      b.setAttribute("aria-label", "Add " + BLOCK_NAME[op]);
+      b.addEventListener("click", function () { g.add(op); });
+      g.palette.appendChild(b);
+    });
+  };
+
+  var MAX_BLOCKS = 14;
+
+  Game.prototype.add = function (op) {
+    var g = this;
+    if (g.running) return;
+    if (countBlocks(g.program) >= MAX_BLOCKS) { SOUND.oops(); return; }
+    SOUND.tap();
+    var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : { op: op };
+    (g.target ? g.target.body : g.program).push(block);
+    if (op === "repeat") g.target = block;
+    g.placePip(g.puzzle().pip, true);
+    g.drawStrip();
+  };
+
+  Game.prototype.remove = function (list, i) {
+    var g = this;
+    if (g.running) return;
+    SOUND.tap();
+    var gone = list.splice(i, 1)[0];
+    if (gone === g.target || (gone.op === "repeat" && g.inside(gone, g.target))) g.target = null;
+    g.placePip(g.puzzle().pip, true);
+    g.drawStrip();
+  };
+
+  Game.prototype.inside = function (block, wanted) {
+    var g = this;
+    return block.body.some(function (b) { return b === wanted || (b.op === "repeat" && g.inside(b, wanted)); });
+  };
+
+  Game.prototype.drawStrip = function () {
+    var g = this;
+    g.strip.innerHTML = "";
+    g.strip.classList.toggle("is-target", !g.target);
+    if (!g.program.length) {
+      g.strip.appendChild(el("span", "bc-strip-empty", "Tap the blocks below"));
+      g.strip.firstChild.setAttribute("aria-hidden", "true");
+    }
+    function draw(list, into, prefix) {
+      list.forEach(function (b, i) {
+        var path = prefix === undefined ? String(i) : prefix + "." + i;
+        if (b.op === "repeat") {
+          var box = el("div", "bc-loop" + (b === g.target ? " is-target" : ""));
+          box.dataset.path = path;
+          var head = el("div", "bc-loop-head");
+          var rm = el("button", "bc-block bc-block--repeat bc-block--placed", blockIcon("repeat"));
+          rm.type = "button";
+          rm.setAttribute("aria-label", "Take away the repeat block");
+          rm.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + new Array(b.n + 1).join("&#9679;") + '</span><span class="bc-loop-num">' + b.n + '</span>');
+          count.type = "button";
+          count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
+          count.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (g.running) return;
+            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.drawStrip();
+          });
+          head.appendChild(rm); head.appendChild(count);
+          var body = el("div", "bc-loop-body");
+          body.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { g.target = b; g.drawStrip(); } });
+          if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
+          draw(b.body, body, path);
+          box.appendChild(head); box.appendChild(body);
+          into.appendChild(box);
+        } else {
+          var btn = el("button", "bc-block bc-block--" + b.op + " bc-block--placed", blockIcon(b.op));
+          btn.type = "button";
+          btn.dataset.path = path;
+          btn.setAttribute("aria-label", BLOCK_NAME[b.op] + ". Tap to take it away.");
+          btn.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          into.appendChild(btn);
+        }
+      });
+    }
+    draw(g.program, g.strip);
+  };
+
+  Game.prototype.light = function (step) {
+    var g = this;
+    g.strip.querySelectorAll(".is-running").forEach(function (n) { n.classList.remove("is-running"); });
+    if (!step) return;
+    var n = g.strip.querySelector('[data-path="' + step.path + '"]');
+    if (n) n.classList.add("is-running");
+    var parts = step.path.split(".");
+    for (var k = 1; k < parts.length; k++) {
+      var loop = g.strip.querySelector('.bc-loop[data-path="' + parts.slice(0, k).join(".") + '"]');
+      if (loop) loop.classList.add("is-running");
+    }
+  };
+
+  var OOPS = {
+    empty: "Tap the arrow blocks to make Pip's code first.",
+    edge: "Oops! Pip can't go that way. Let's try again.",
+    bump: "Oops! Something is in the way. Let's try again.",
+    nogift: "Oops! There is no {gift} there. Let's try again.",
+    notyet: "Pip didn't get the {gift} yet. Let's try again.",
+    notree: "Pip needs to go to the {home}. Let's try again."
+  };
+
+  Game.prototype.run = function () {
+    var g = this, p = g.puzzle();
+    if (g.running) return;
+    unlockAudio();
+    var result = simulate(p, g.program);
+    if (result.reason === "empty") { SOUND.oops(); speak(OOPS.empty); g.say.textContent = words(OOPS.empty); return; }
+    g.running = true;
+    g.root.classList.add("is-running");
+    g.placePip(p.pip, true);
+    var chain = wait(250);
+    result.steps.forEach(function (step) {
+      chain = chain.then(function () {
+        g.light(step);
+        if (step.fail === "edge" || step.fail === "bump") {
+          g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
+          g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
+          return wait(260);
+        }
+        if (MOVES[step.op]) { g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); SOUND.step(); }
+        if (step.pick) {
+          var t = g.cells[key(step.x, step.y)].querySelector(".bc-thing--gift");
+          if (t) t.classList.add("is-taken");
+          setTimeout(SOUND.pick, 250);
+        }
+        return wait(600);
+      });
+    });
+    chain.then(function () {
+      if (result.ok) {
+        g.light(null);
+        g.running = false;
+        g.root.classList.remove("is-running");
+        g.pip.classList.add("bc-happy");
+        SOUND.win();
+        speak(p.win);
+        return wait(1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(starsFor(p, g.program)); });
+      }
+      SOUND.oops();
+      var msg = OOPS[result.reason];
+      speak(msg);
+      g.say.textContent = words(msg);
+      g.pip.classList.add("bc-oops");
+      var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
+      if (bad) bad.classList.add("bc-wiggle");
+      return wait(1600).then(function () {
+        g.pip.classList.remove("bc-oops");
+        if (bad) bad.classList.remove("bc-wiggle");
+        g.light(null);
+        g.placePip(p.pip, true);
+        g.running = false;
+        g.root.classList.remove("is-running");
+      });
+    });
+  };
+
+  Game.prototype.solved = function (stars) {
+    var g = this, p = g.puzzle();
+    state.puzzles[p.id] = Math.max(stars, state.puzzles[p.id] || 0);
+    var all = g.data.puzzles.every(function (q) { return state.puzzles[q.id]; });
+    var newSticker = all && !state.stickers[g.data.section];
+    if (all) state.stickers[g.data.section] = true;
+    save();
+    g.drawDots();
+    var last = g.index === g.data.puzzles.length - 1;
+    var html = '<div class="bc-stars-big">' + starsHTML(stars, "lg") + '</div>' +
+      '<p class="bc-overlay-title">' + (stars === 3 ? "Super!" : stars === 2 ? "Well done!" : "You did it!") + '</p>' +
+      (stars < 3 && p.kind !== "hello" ? '<p class="bc-overlay-note">For 3 stars, try with fewer blocks.</p>' : "") +
+      '<p class="bc-overlay-buttons">' +
+      (stars < 3 && p.kind !== "hello" ? '<button type="button" class="bc-small-button" data-bc-again>Try again</button>' : "") +
+      '<button type="button" class="bc-big-button" data-bc-next>' + (last ? "Finish" : "Next") + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>';
+    g.showOverlay(html);
+    var again = g.overlay.querySelector("[data-bc-again]");
+    if (again) again.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(g.index, true); speak(p.say); });
+    g.overlay.querySelector("[data-bc-next]").addEventListener("click", function () {
+      SOUND.tap();
+      g.hideOverlay();
+      if (all && (last || newSticker)) { g.sticker(); return; }
+      var next = g.index + 1;
+      if (next >= g.data.puzzles.length) next = 0;
+      for (var k = 0; k < g.data.puzzles.length; k++) {      // the next puzzle not done yet
+        var n = (g.index + 1 + k) % g.data.puzzles.length;
+        if (!state.puzzles[g.data.puzzles[n].id]) { next = n; break; }
+      }
+      g.load(next);
+      speak(g.puzzle().say);
+    });
+  };
+
+  Game.prototype.sticker = function () {
+    var g = this, d = g.data;
+    SOUND.win();
+    speak("Hooray! You finished " + d.title + ". Here is your sticker!");
+    g.showOverlay('<div class="bc-sticker-big">' + stickerSVG(d.sticker) + '</div>' +
+      '<p class="bc-overlay-title">You won a sticker!</p>' +
+      '<p class="bc-overlay-buttons"><a class="bc-small-button" href="' + d.home + '">Sticker book</a>' +
+      (d.next ? '<a class="bc-big-button" href="' + d.next + '">Next section</a>' : '<button type="button" class="bc-big-button" data-bc-replay>Play again</button>') + '</p>');
+    var replay = g.overlay.querySelector("[data-bc-replay]");
+    if (replay) replay.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(0); speak(g.puzzle().say); });
+  };
+
+  Game.prototype.showOverlay = function (html) {
+    this.overlay.innerHTML = '<div class="bc-overlay-card" role="dialog" aria-modal="false">' + html + '</div>';
+    this.overlay.hidden = false;
+    this.play.setAttribute("inert", "");
+    this.dots.setAttribute("inert", "");
+    var focus = this.overlay.querySelector(".bc-big-button");
+    if (focus) focus.focus({ preventScroll: true });
+    if (this.started) this.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });   // the card sits near the top of the game
+  };
+  Game.prototype.hideOverlay = function () {
+    this.overlay.hidden = true;
+    this.overlay.innerHTML = "";
+    this.play.removeAttribute("inert");
+    this.dots.removeAttribute("inert");
+  };
+
+  // ---------- Grown-ups menu (landing page and section pages) ----------
+  function grownups(box, onChange) {
+    var body = box.querySelector(".bc-grownups-body");
+    function row(label, name, options) {
+      return '<fieldset class="bc-setting"><legend>' + label + '</legend>' + options.map(function (o) {
+        return '<label><input type="radio" name="' + name + '" value="' + o[0] + '"' + (String(state[name]) === o[0] ? " checked" : "") + '> ' + o[1] + '</label>';
+      }).join("") + '</fieldset>';
+    }
+    body.innerHTML =
+      row("Voice", "voice", [["true", "On"], ["false", "Off"]]) +
+      row("Sounds", "sound", [["true", "On"], ["false", "Off"]]) +
+      row("Christmas extras (hat, presents, tree)", "xmas", [["auto", "December to mid January"], ["on", "Always"], ["off", "Never (fish and igloo)"]]) +
+      '<p class="quiz-buttons"><button type="button" class="quiz-button" data-bc-save>Save progress</button>' +
+      '<input type="file" id="bc-load-' + Math.random().toString(36).slice(2, 7) + '" class="visually-hidden" accept=".json,application/json" data-bc-load>' +
+      '<label class="quiz-button pdf-secondary" data-bc-load-label>Load progress</label>' +
+      '<button type="button" class="quiz-button pdf-secondary" data-bc-reset>Start again</button></p>' +
+      '<p class="pc-status" role="status" aria-live="polite" data-bc-status></p>';
+    var input = body.querySelector("[data-bc-load]"), status = body.querySelector("[data-bc-status]");
+    body.querySelector("[data-bc-load-label]").setAttribute("for", input.id);
+    body.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.type === "radio") {
+        state[t.name] = t.name === "xmas" ? t.value : t.value === "true";
+        if (t.name === "voice" && !state.voice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        save(); onChange();
+      }
+    });
+    body.querySelector("[data-bc-save]").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify({ app: "computelounge-code-with-pip", saved: new Date().toISOString(), progress: state }, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "code-with-pip-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      status.textContent = "Progress saved to your downloads.";
+    });
+    input.addEventListener("change", function () {
+      var file = input.files[0];
+      if (!file) return;
+      file.text().then(function (text) {
+        var data = JSON.parse(text);
+        if (!data || data.app !== "computelounge-code-with-pip" || !data.progress || data.progress.v !== 1) throw new Error("bad");
+        state = Object.assign(blank(), data.progress);
+        save();
+        status.textContent = "Progress loaded.";
+        onChange(true);
+      }).catch(function () { status.textContent = "That file is not a Code with Pip progress file."; });
+      input.value = "";
+    });
+    body.querySelector("[data-bc-reset]").addEventListener("click", function () {
+      var ask = window.siteConfirm ? window.siteConfirm({ title: "Start again?", message: "This takes away all stars and stickers saved in this browser.", confirmText: "Yes, start again" })
+        : Promise.resolve(window.confirm("Take away all stars and stickers?"));
+      ask.then(function (yes) {
+        if (!yes) return;
+        var keep = { xmas: state.xmas, voice: state.voice, sound: state.sound };
+        state = Object.assign(blank(), keep);
+        save();
+        status.textContent = "Progress cleared.";
+        onChange(true);
+      });
+    });
+  }
+
+  // ---------- Landing page: Pip, the sticker book and progress per section ----------
+  function drawHome() {
+    document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
+    document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
+      var earned = !!state.stickers[slot.getAttribute("data-bc-section")];
+      slot.classList.toggle("is-earned", earned);
+      slot.querySelector(".bc-sticker-art").innerHTML = stickerSVG(slot.getAttribute("data-bc-sticker"));
+      slot.setAttribute("aria-label", slot.querySelector(".bc-sticker-name").textContent + (earned ? ": sticker won" : ": not won yet"));
+    });
+    document.querySelectorAll("[data-bc-section-progress]").forEach(function (n) {
+      if (!n.dataset.ids) return;
+      var ids = n.dataset.ids.split(","), done = ids.filter(function (id) { return state.puzzles[id]; }).length;
+      n.textContent = done + " of " + ids.length + " puzzles done";
+    });
+  }
+
+  // ---------- Printing the activity ----------
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-bc-print]");
+    if (!btn) return;
+    document.documentElement.classList.add("bc-printing");
+    window.print();
+    setTimeout(function () { document.documentElement.classList.remove("bc-printing"); }, 500);
+  });
+  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("bc-printing"); });
+
+  // ---------- Start ----------
+  function start() {
+    var app = document.querySelector("[data-bc-app]"), game = null;
+    if (app) {
+      var data = JSON.parse(app.querySelector("[data-bc-data]").textContent);
+      game = new Game(app, data);
+    }
+    drawHome();
+    document.querySelectorAll("[data-bc-grownups]").forEach(function (box) {
+      grownups(box, function (reload) {
+        drawHome();
+        if (game) { game.drawDots(); game.load(game.index, true); if (reload) game.splash(0); }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

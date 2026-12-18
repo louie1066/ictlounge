@@ -1,0 +1,54 @@
+{
+  "puzzles": [
+    {"id": "meet-1", "kind": "hello", "cols": 1, "rows": 1, "pip": [0, 0],
+     "say": "This is Pip the Penguin. Tap Pip to say hello!",
+     "win": "Hello! I'm Pip. Let's play!"},
+    {"id": "meet-2", "cols": 2, "rows": 1, "pip": [0, 0], "presents": [[1, 0]],
+     "blocks": ["right"], "solution": ["right"],
+     "say": "Pip wants the {gift}. Tap the arrow. Then tap the green Go button!",
+     "win": "Yay! You got the {gift}!"},
+    {"id": "meet-3", "cols": 3, "rows": 1, "pip": [0, 0], "presents": [[2, 0]],
+     "blocks": ["right"], "solution": ["right", "right"],
+     "say": "The {gift} is further away. One arrow is one step. How many steps does Pip need?",
+     "win": "Two steps! Well done!"},
+    {"id": "meet-4", "cols": 1, "rows": 3, "pip": [0, 2], "presents": [[0, 0]],
+     "blocks": ["up"], "solution": ["up", "up"],
+     "say": "Now the {gift} is up high. Use the up arrow. Count the steps!",
+     "win": "Up, up and away! Great job!"},
+    {"id": "meet-5", "cols": 3, "rows": 1, "pip": [2, 0], "presents": [[0, 0]],
+     "blocks": ["right", "left"], "solution": ["left", "left"],
+     "say": "Which way is the {gift}? Pick the arrow that points to it.",
+     "win": "You picked the right arrow!"},
+    {"id": "meet-6", "cols": 3, "rows": 3, "pip": [1, 0], "presents": [[1, 2]],
+     "blocks": ["up", "down", "left", "right"], "solution": ["down", "down"],
+     "say": "Pip is at the top. The {gift} is at the bottom. Which arrow goes down?",
+     "win": "Brilliant! You are a coder!"}
+  ],
+  "grownups": {
+    "learn": "Code is a list of instructions. In this section your child finds out that tapping an arrow block gives Pip an instruction, that Pip only does what the blocks say, and that one arrow means one step.",
+    "words": [
+      ["Instruction", "one thing to do, like \"go up one step\"."],
+      ["Code", "the instructions we give to a computer, or to Pip."],
+      ["Arrow", "shows which way Pip moves."]
+    ],
+    "help": [
+      "Sit beside your child and let them do the tapping.",
+      "Point to Pip, then to the present, and ask \"Which way does Pip need to go?\"",
+      "Count the squares out loud together before tapping the arrows.",
+      "If Pip goes the wrong way, say \"Oops, let's fix it!\" Mistakes are part of coding.",
+      "Stop after 10 to 15 minutes, while it is still fun."
+    ],
+    "activity": {
+      "title": "Robot Grown-up",
+      "need": "A clear space on the floor and a soft toy to be the present.",
+      "steps": [
+        "Put the toy a few big steps away from you.",
+        "Tell your child that you are a robot. You can only move when they give you an instruction.",
+        "Your child gives one instruction at a time, like \"one step forward\" or \"one step to the side\".",
+        "Do exactly what they say, even if it is the wrong way! Make silly robot noises.",
+        "When you reach the toy, swap over: now your child is the robot."
+      ],
+      "why": "This shows that a computer only follows the instructions it is given, one at a time, in the order they are given."
+    }
+  }
+}
