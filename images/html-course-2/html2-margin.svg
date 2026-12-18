@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Margin is the space outside the border. With margin 20 pixels, a box has 20 pixels of empty space on every side, outside its border. The space has no colour, and it pushes other boxes away. The rule margin 0 auto centres a box that has a width: the left and right margins are equal. Padding is inside the border and margin is outside it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Margin is space outside</text>
+  <text x="165" y="78" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">margin: 20px</text>
+  <rect x="40" y="92" width="250" height="190" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-dasharray="8 5"/>
+  <rect x="90" y="132" width="150" height="110" rx="0" fill="#fef9c3" stroke="#92400e" stroke-width="4"/>
+  <text x="165" y="194" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box</text>
+  <text x="165" y="118" font-size="19" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">20px</text>
+  <text x="165" y="268" font-size="19" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">20px</text>
+  <text x="64" y="192" font-size="18" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">20</text>
+  <text x="266" y="192" font-size="18" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">20</text>
+  <text x="165" y="316" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Margin has no colour.</text>
+  <text x="165" y="342" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It pushes other boxes away.</text>
+  <text x="475" y="78" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">margin: 0 auto</text>
+  <rect x="340" y="96" width="270" height="200" rx="0" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="410" y="126" width="130" height="80" rx="0" fill="#fef9c3" stroke="#92400e" stroke-width="4"/>
+  <text x="475" y="174" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">width: 130px</text>
+  <path d="M346 176H404" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M604 176H546" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <text x="375" y="160" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">auto</text>
+  <text x="575" y="160" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">auto</text>
+  <text x="475" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Equal space on both sides.</text>
+  <text x="475" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The box needs a width.</text>
+  <rect x="20" y="384" width="600" height="82" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="418" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Padding: inside the border.</text>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Margin: outside the border.</text>
+</svg>

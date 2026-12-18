@@ -410,7 +410,115 @@ def section_3():
     write("html2-specificity.svg", svg("A ladder of three rules that clash. An id rule, #title with color purple, is the strongest. A class rule, .note with color green, is stronger than a tag rule. A tag rule, p with color blue, is the weakest. An id beats a class, and a class beats a tag. If two rules are equally strong, the rule lower down in the style block wins", parts))
 
 
+def rect(x, y, w, h, fill="none", stroke=INK, sw=3, rx=0, dash=None):
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>'
+
+
+def section_4():
+    # 1. Borders: width, style, colour, radius
+    code = [[("border", CP), (": ", C_TEXT), ("3px", CV), (" ", C_TEXT), ("solid", "#86efac"), (" ", C_TEXT), ("navy", "#93c5fd"), (";", C_TEXT)]]
+    parts = [text(320, 38, "A border has three parts", size=26, bold=True),
+             *code_panel(120, 56, 400, 56, code, size=26, pad=10),
+             text(243, 140, "width", size=21, bold=True, fill=RED[1]), text(320, 140, "style", size=21, bold=True, fill=GREEN[1]), text(405, 140, "colour", size=21, bold=True, fill=BLUE[1])]
+    for k, (name, dash, sw) in enumerate([("solid", None, 4), ("dashed", "14 8", 4), ("dotted", "2 8", 5), ("double", None, 8)]):
+        x = 20 + k * 154
+        if name == "double":
+            parts += [rect(x + 2, 170, 126, 76, "#ffffff", "#1e3a8a", 3, 0), rect(x + 9, 177, 112, 62, "#ffffff", "#1e3a8a", 3, 0)]
+        else:
+            parts += [rect(x, 168, 130, 80, "#ffffff", "#1e3a8a", sw, 0, dash)]
+        parts += [text(x + 65, 216, name, size=21, bold=True, mono=True)]
+    parts += [text(320, 286, "border-style", size=20, fill=LINE),
+              rect(70, 310, 200, 90, "#ffffff", "#1e3a8a", 4, 0), text(170, 362, "square corners", size=20),
+              rect(370, 310, 200, 90, "#ffffff", "#1e3a8a", 4, 24), text(470, 352, "border-radius:", size=19, bold=True, mono=True), text(470, 378, "24px", size=19, bold=True, mono=True),
+              box(20, 418, 600, 50, AMBER, rx=10), text(320, 450, "No style, no border: the default style is none.", size=21, bold=True)]
+    write("html2-border.svg", svg("A border has three parts: width, style and colour, as in border 3px solid navy. The border styles solid, dashed, dotted and double look different. Below, one box has square corners and one has rounded corners made with border-radius 24 pixels. A border needs a style, because the default style is none and then nothing shows", parts))
+
+    # 2. Padding: the space inside the border, and four values
+    parts = [text(320, 38, "Padding is space inside", size=26, bold=True),
+             text(165, 78, "no padding", size=21, bold=True, fill=RED[1]),
+             rect(40, 92, 250, 74, "#fef9c3", "#92400e", 4), text(46, 136, "Hello there", size=24, anchor="start", bold=True),
+             text(165, 210, "padding: 20px", size=21, bold=True, fill=GREEN[1], mono=True),
+             rect(40, 224, 250, 116, "#fef9c3", "#92400e", 4), rect(60, 244, 210, 76, "#fde68a", "#ca8a04", 2, 0, "6 4"),
+             text(165, 291, "Hello there", size=24, bold=True),
+             text(165, 372, "The background fills", size=19), text(165, 396, "the padding too.", size=19),
+             text(475, 78, "four values", size=21, bold=True, fill=PURPLE[1]),
+             rect(400, 132, 150, 110, "#fef9c3", "#92400e", 4), text(475, 196, "content", size=21, bold=True),
+             text(475, 122, "1  top", size=20, bold=True, fill=PURPLE[1]), text(585, 192, "2", size=20, bold=True, fill=PURPLE[1]),
+             text(585, 214, "right", size=18, bold=True, fill=PURPLE[1]), text(475, 270, "3  bottom", size=20, bold=True, fill=PURPLE[1]),
+             text(364, 192, "4", size=20, bold=True, fill=PURPLE[1]), text(364, 214, "left", size=18, bold=True, fill=PURPLE[1]),
+             *code_panel(330, 312, 290, 56, [[("padding", CP), (": ", C_TEXT), ("10px 20px 30px 40px", CV), (";", C_TEXT)]], size=17, pad=10),
+             text(475, 396, "Clockwise from the top", size=19, bold=True, fill=PURPLE[1]),
+             box(20, 416, 600, 52, BLUE, rx=10), text(320, 449, "padding: 20px;  gives all four sides 20px.", size=21, bold=True, mono=True)]
+    write("html2-padding.svg", svg("Padding is the space inside the border, between the content and the border. A box with no padding has its words touching the border. A box with padding 20 pixels has space around the words, and the background colour fills the padding. Four values go clockwise from the top: top, right, bottom, left, as in padding 10px 20px 30px 40px", parts))
+
+    # 3. Margin: space outside, and centring with auto
+    parts = [text(320, 38, "Margin is space outside", size=26, bold=True),
+             text(165, 78, "margin: 20px", size=21, bold=True, fill=GREEN[1], mono=True),
+             rect(40, 92, 250, 190, "#fef3c7", "#b45309", 3, 0, "8 5"), rect(90, 132, 150, 110, "#fef9c3", "#92400e", 4), text(165, 194, "Box", size=24, bold=True),
+             text(165, 118, "20px", size=19, bold=True, fill=AMBER[1]), text(165, 268, "20px", size=19, bold=True, fill=AMBER[1]),
+             text(64, 192, "20", size=18, bold=True, fill=AMBER[1]), text(266, 192, "20", size=18, bold=True, fill=AMBER[1]),
+             text(165, 316, "Margin has no colour.", size=20), text(165, 342, "It pushes other boxes away.", size=20),
+             text(475, 78, "margin: 0 auto", size=21, bold=True, fill=PURPLE[1], mono=True),
+             rect(340, 96, 270, 200, "#ffffff", LINE, 3), rect(410, 126, 130, 80, "#fef9c3", "#92400e", 4), text(475, 174, "width: 130px", size=17, bold=True),
+             arrow("M346 176H404", width=3, color=PURPLE[1]), arrow("M604 176H546", width=3, color=PURPLE[1]),
+             text(375, 160, "auto", size=19, bold=True, fill=PURPLE[1]), text(575, 160, "auto", size=19, bold=True, fill=PURPLE[1]),
+             text(475, 330, "Equal space on both sides.", size=20), text(475, 356, "The box needs a width.", size=20),
+             box(20, 384, 600, 82, AMBER, rx=10), text(320, 418, "Padding: inside the border.", size=21, bold=True), text(320, 448, "Margin: outside the border.", size=21, bold=True)]
+    write("html2-margin.svg", svg("Margin is the space outside the border. With margin 20 pixels, a box has 20 pixels of empty space on every side, outside its border. The space has no colour, and it pushes other boxes away. The rule margin 0 auto centres a box that has a width: the left and right margins are equal. Padding is inside the border and margin is outside it", parts))
+
+    # 4. Width: pixels, percent and max-width
+    def bar(x, y, w, label, fill="#bfdbfe", edge="#1d4ed8"):
+        return [rect(x, y, w, 40, fill, edge, 3), text(x + w / 2, y + 28, label, size=19, bold=True, mono=True)]
+    parts = [text(320, 38, "Width: px, % and max-width", size=26, bold=True),
+             text(20, 76, "The page is 600px wide", size=20, anchor="start", fill=LINE), rect(20, 86, 600, 18, "#e2e8f0", LINE, 2),
+             text(20, 142, "width: 300px", size=20, anchor="start", bold=True, mono=True), *bar(20, 152, 300, "300px"),
+             text(20, 224, "width: 50%", size=20, anchor="start", bold=True, mono=True), *bar(20, 234, 300, "half of the page"),
+             text(20, 306, "max-width: 300px", size=20, anchor="start", bold=True, mono=True),
+             *bar(20, 316, 300, "wide page: stops at 300px"),
+             rect(20, 368, 200, 6, "#e2e8f0", LINE, 1), *bar(20, 378, 200, "shrinks to fit"), text(232, 404, "page only 200px wide", size=18, anchor="start", fill=LINE),
+             arrow("M330 336H430", width=3, color=PURPLE[1]), text(530, 322, "it can be narrower,", size=19, bold=True, fill=PURPLE[1]), text(530, 346, "never wider", size=19, bold=True, fill=PURPLE[1]),
+             box(20, 430, 600, 40, AMBER, rx=10), text(320, 458, "Use max-width so a box can shrink on a phone.", size=20, bold=True)]
+    write("html2-width.svg", svg("Three ways to size a box. Width 300 pixels is always 300 pixels wide. Width 50 percent is half of the space around it. Max-width 300 pixels means the box stops at 300 pixels on a wide page but shrinks to fit on a narrow page, so it can be narrower but never wider. Use max-width so a box can shrink on a phone", parts))
+
+    # 5. The box model: four layers
+    parts = [text(320, 38, "Every tag is a box", size=26, bold=True),
+             rect(20, 60, 390, 396, "#fef3c7", "#b45309", 3, 0, "10 6"), text(215, 88, "margin", size=22, bold=True, fill=AMBER[1]),
+             rect(60, 102, 310, 316, "#1e293b", "#1e293b", 3), text(215, 128, "border", size=22, bold=True, fill="#ffffff"),
+             rect(76, 140, 278, 262, "#bbf7d0", "#15803d", 2), text(215, 168, "padding", size=22, bold=True, fill=GREEN[1]),
+             rect(116, 184, 198, 176, "#bfdbfe", "#1d4ed8", 3), text(215, 262, "content", size=24, bold=True, fill=BLUE[1]), text(215, 292, "text or picture", size=18, fill=BLUE[1]),
+             box(430, 70, 190, 78, AMBER, rx=10), text(525, 102, "margin", size=21, bold=True, fill=AMBER[1]), text(525, 130, "space outside", size=18),
+             box(430, 168, 190, 78, WHITE, rx=10), text(525, 200, "border", size=21, bold=True), text(525, 228, "the edge line", size=18),
+             box(430, 266, 190, 78, GREEN, rx=10), text(525, 298, "padding", size=21, bold=True, fill=GREEN[1]), text(525, 326, "space inside", size=18),
+             box(430, 364, 190, 78, BLUE, rx=10), text(525, 396, "content", size=21, bold=True, fill=BLUE[1]), text(525, 424, "the words", size=18)]
+    write("html2-box-model.svg", svg("The box model. Every tag is a box made of four layers. From the inside out: the content, which is the text or picture; the padding, which is space inside the border; the border, which is the edge line; and the margin, which is space outside the border", parts))
+
+    # 6. box-sizing: content-box adds, border-box includes
+    def row(y, content_w, title, total_label, note, colr):
+        b, pd = 5, 20
+        x0 = 40
+        parts = [text(20, y - 18, title, size=21, bold=True, anchor="start", mono=True, fill=colr[1])]
+        x = x0
+        for w, fill, edge, lab in [(b, "#1e293b", "#1e293b", ""), (pd, "#bbf7d0", "#15803d", ""), (content_w, "#bfdbfe", "#1d4ed8", "content"), (pd, "#bbf7d0", "#15803d", ""), (b, "#1e293b", "#1e293b", "")]:
+            parts.append(rect(x, y, w, 56, fill, edge, 2))
+            if lab:
+                parts.append(text(x + w / 2, y + 36, lab, size=19, bold=True, fill=BLUE[1]))
+            x += w
+        parts += [text(x0, y + 84, "border 5 + padding 20 on each side", size=17, anchor="start", fill=LINE), text(x + 14, y + 36, total_label, size=21, bold=True, anchor="start", fill=colr[1]),
+                  text(x + 14, y + 60, note, size=17, anchor="start", fill=LINE)]
+        return parts
+    parts = [text(320, 38, "box-sizing changes the sum", size=26, bold=True),
+             text(320, 68, "Both boxes use  width: 300px;  padding: 20px;  border: 5px", size=18, fill=LINE),
+             *row(124, 300, "content-box (the default)", "350px", "wider than set", RED),
+             *row(256, 250, "border-box", "300px", "the size you set", GREEN),
+             box(20, 360, 600, 100, PURPLE, rx=10),
+             text(320, 394, "content-box: width is the content only.", size=20, bold=True), text(320, 422, "border-box: width includes padding and border.", size=20, bold=True),
+             text(320, 448, "Drawn to scale.", size=17, fill=LINE)]
+    write("html2-box-sizing.svg", svg("Two boxes with width 300 pixels, padding 20 pixels and border 5 pixels. With content-box, the default, the width is only the content, so the box is 350 pixels wide in total. With border-box, the width includes the padding and border, so the box is 300 pixels wide in total, the size you set", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
