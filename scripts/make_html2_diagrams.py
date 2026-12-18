@@ -517,8 +517,102 @@ def section_4():
     write("html2-box-sizing.svg", svg("Two boxes with width 300 pixels, padding 20 pixels and border 5 pixels. With content-box, the default, the width is only the content, so the box is 350 pixels wide in total. With border-box, the width includes the padding and border, so the box is 300 pixels wide in total, the size you set", parts))
 
 
+def section_5():
+    def cell(x, y, w, h, label, fill="#ffffff", edge=INK, size=22, bold=False, sw=3):
+        return [rect(x, y, w, h, fill, edge, sw), text(x + w / 2, y + h / 2 + size * 0.35, label, size=size, bold=bold)]
+
+    # 1. When to use a table
+    parts = [text(320, 38, "Table or not?", size=26, bold=True),
+             box(20, 60, 280, 320, GREEN, rx=12), text(160, 94, "Use a table", size=24, bold=True, fill=GREEN[1]),
+             *cell(50, 116, 110, 44, "Day", "#bbf7d0", GREEN[1], 20, True), *cell(160, 116, 110, 44, "Lesson", "#bbf7d0", GREEN[1], 20, True),
+             *cell(50, 160, 110, 44, "Mon", "#ffffff", GREEN[1], 20), *cell(160, 160, 110, 44, "Maths", "#ffffff", GREEN[1], 20),
+             *cell(50, 204, 110, 44, "Tue", "#ffffff", GREEN[1], 20), *cell(160, 204, 110, 44, "Art", "#ffffff", GREEN[1], 20),
+             text(160, 292, "Data with rows", size=21), text(160, 318, "and columns", size=21),
+             text(160, 352, "timetable, scores, prices", size=18, fill=LINE),
+             box(340, 60, 280, 320, RED, rx=12), text(480, 94, "Do not use a table", size=24, bold=True, fill=RED[1]),
+             rect(370, 116, 220, 36, "#fecaca", RED[1], 3), text(480, 141, "header", size=20),
+             rect(370, 160, 70, 130, "#fecaca", RED[1], 3), text(405, 230, "menu", size=20),
+             rect(448, 160, 142, 130, "#ffffff", RED[1], 3), text(519, 230, "page text", size=20),
+             text(480, 322, "To arrange a whole page", size=21), text(480, 352, "use div and CSS instead", size=18, fill=LINE),
+             box(20, 400, 600, 64, AMBER, rx=10), text(320, 428, "A table is for data, not for the look of a page.", size=21, bold=True),
+             text(320, 454, "Screen readers announce a table as data.", size=18)]
+    write("html2-table-use.svg", svg("Table or not. A table is for data with rows and columns, such as a timetable, scores or prices. Do not use a table to arrange a whole page with a header, a menu and page text. Use div tags and CSS for that. Screen readers announce a table as data", parts))
+
+    # 2. The parts of a table
+    parts = [text(320, 34, "The parts of a table", size=26, bold=True),
+             text(180, 74, "My week", size=21, bold=True),
+             *cell(30, 84, 150, 46, "Day", "#fde68a", AMBER[1], 21, True), *cell(180, 84, 150, 46, "Lesson", "#fde68a", AMBER[1], 21, True),
+             *cell(30, 130, 150, 46, "Mon", "#dbeafe", BLUE[1], 21), *cell(180, 130, 150, 46, "Maths", "#dbeafe", BLUE[1], 21),
+             *cell(30, 176, 150, 46, "Tue", "#dbeafe", BLUE[1], 21), *cell(180, 176, 150, 46, "Art", "#dbeafe", BLUE[1], 21),
+             text(352, 70, "caption", size=20, bold=True, anchor="start", mono=True), text(352, 108, "th  heading cell", size=20, bold=True, anchor="start", fill=AMBER[1]),
+             text(352, 158, "td  data cell", size=20, bold=True, anchor="start", fill=BLUE[1]),
+             text(352, 204, "tr  one row", size=20, bold=True, anchor="start", fill=PURPLE[1]), arrow("M346 198H336", width=3, color=PURPLE[1]),
+             arrow("M346 104H336", width=3, color=AMBER[1]), arrow("M346 154H336", width=3, color=BLUE[1]), arrow("M346 66H250", width=3),
+             *code_panel(20, 244, 600, 212, ["<table>", "  <caption>My week</caption>", "  <tr> <th>Day</th> <th>Lesson</th> </tr>", "  <tr> <td>Mon</td> <td>Maths</td> </tr>",
+                                              "  <tr> <td>Tue</td> <td>Art</td> </tr>", "</table>"], size=21, pad=14)]
+    write("html2-table-parts.svg", svg("The parts of a table. The table tag holds everything. The caption is the title of the table. Each tr tag is one row. A th tag is a heading cell, shown in bold, and a td tag is a data cell. The example has a caption, My week, a heading row with Day and Lesson, and two data rows, Monday Maths and Tuesday Art", parts))
+
+    # 3. colspan and rowspan
+    parts = [text(320, 36, "Joining cells", size=26, bold=True),
+             text(150, 80, 'colspan="2"', size=22, bold=True, mono=True, fill=PURPLE[1]),
+             *cell(20, 96, 180, 52, "A", "#ddd6fe", PURPLE[1], 24, True), *cell(200, 96, 90, 52, "B"),
+             *cell(20, 148, 90, 52, "C"), *cell(110, 148, 90, 52, "D"), *cell(200, 148, 90, 52, "E"),
+             text(150, 226, "A is across two columns", size=19), text(150, 252, "Row 1 has only 2 cells", size=19, fill=LINE),
+             text(480, 80, 'rowspan="2"', size=22, bold=True, mono=True, fill=GREEN[1]),
+             *cell(350, 96, 90, 104, "A", "#bbf7d0", GREEN[1], 24, True), *cell(440, 96, 90, 52, "B"), *cell(530, 96, 90, 52, "C"),
+             *cell(440, 148, 90, 52, "D"), *cell(530, 148, 90, 52, "E"),
+             text(485, 226, "A is down two rows", size=19), text(485, 252, "Row 2 has only 2 cells", size=19, fill=LINE),
+             *code_panel(20, 280, 600, 84, [[("<td", C_TAG), (" colspan", CP), ("=", C_TEXT), ('"2"', CV), (">A</td>", C_TAG)], [("<td", C_TAG), (" rowspan", CP), ("=", C_TEXT), ('"2"', CV), (">A</td>", C_TAG)]], size=22, pad=12),
+             box(20, 384, 600, 80, AMBER, rx=10), text(320, 416, "A joined cell takes the place of other cells.", size=21, bold=True), text(320, 446, "Leave those cells out, or the grid gets too wide.", size=20)]
+    write("html2-table-span.svg", svg("Joining cells. The colspan attribute makes one cell stretch across columns: with colspan 2, cell A covers two columns, so its row has only two cells. The rowspan attribute makes one cell stretch down rows: with rowspan 2, cell A covers two rows, so the second row has one cell fewer. A joined cell takes the place of other cells, so leave those cells out", parts))
+
+    # 4. border-collapse
+    parts = [text(320, 36, "border-collapse", size=26, bold=True),
+             text(160, 80, "default: separate", size=21, bold=True, fill=RED[1]), text(480, 80, "collapse: joined", size=21, bold=True, fill=GREEN[1])]
+    for r in range(2):
+        for c in range(2):
+            parts += [rect(40 + c * 124, 100 + r * 76, 112, 64, "#ffffff", INK, 3)]
+    parts += [text(96, 138, "A", size=22, bold=True), text(220, 138, "B", size=22, bold=True), text(96, 214, "C", size=22, bold=True), text(220, 214, "D", size=22, bold=True),
+              text(160, 270, "each cell has its own border", size=19), text(160, 296, "so there are gaps", size=19)]
+    for r in range(2):
+        for c in range(2):
+            parts += [rect(360 + c * 100, 100 + r * 70, 100, 70, "#ffffff", INK, 3)]
+    parts += [text(410, 142, "A", size=22, bold=True), text(510, 142, "B", size=22, bold=True), text(410, 212, "C", size=22, bold=True), text(510, 212, "D", size=22, bold=True),
+              text(480, 270, "neighbours share one line", size=19), text(480, 296, "so there are no gaps", size=19),
+              *code_panel(40, 322, 560, 58, [[("table", C_SEL), (" { ", C_TEXT), ("border-collapse", CP), (": ", C_TEXT), ("collapse", CV), ("; }", C_TEXT)]], size=22, pad=12),
+              box(20, 400, 600, 64, AMBER, rx=10), text(320, 428, "Write it once, on the table.", size=21, bold=True), text(320, 454, "The default is separate.", size=19)]
+    write("html2-table-collapse.svg", svg("Border collapse. By default each cell draws its own border, so two borders and a small gap sit between neighbouring cells. With border-collapse collapse written on the table, neighbouring cells share one line and there are no gaps. Write the rule once, on the table. The default value is separate", parts))
+
+    # 5. striped rows
+    rows = [("Row 1", "#ffffff"), ("Row 2", "#bae6fd"), ("Row 3", "#ffffff"), ("Row 4", "#bae6fd"), ("Row 5", "#ffffff")]
+    parts = [text(320, 36, "Striped rows", size=26, bold=True)]
+    for k, (lab, fill) in enumerate(rows):
+        y = 56 + k * 46
+        parts += [rect(20, y, 270, 46, fill, INK, 3), text(40, y + 31, lab, size=22, anchor="start", bold=True),
+                  text(330, y + 31, str(k + 1) + (" odd" if (k + 1) % 2 else " even"), size=21, anchor="start", bold=True, fill=BLUE[1] if k % 2 else LINE)]
+    parts += [text(480, 100, "counted from 1", size=19, anchor="start", fill=LINE),
+              *code_panel(20, 294, 600, 112, [[("tr:nth-child(even)", C_SEL), (" {", C_TEXT)], [("  background-color", CP), (": ", C_TEXT), ("#bae6fd", CV), (";", C_TEXT)], [("}", C_TEXT)]], size=21, pad=12),
+              box(20, 416, 600, 56, AMBER, rx=10), text(320, 440, "even = rows 2, 4, 6 ...   odd = rows 1, 3, 5 ...", size=20, bold=True),
+              text(320, 462, "Every second row gets a colour, so the eye follows a row.", size=18)]
+    write("html2-table-stripes.svg", svg("Striped rows. The selector tr colon nth-child even picks every second row, rows 2, 4, 6 and so on, counted from 1. The rule gives those rows a light blue background colour, so the eye can follow a row across the table. The selector odd picks rows 1, 3, 5", parts))
+
+    # 6. text-align and vertical-align
+    parts = [text(320, 36, "Lining up text in a cell", size=26, bold=True)]
+    spec = [("left", "top", 10, "start", 0), ("center", "middle", 220, "middle", 1), ("right", "bottom", 430, "end", 2)]
+    for al, va, x, anc, k in spec:
+        parts += [rect(x, 90, 200, 130, "#f1f5f9", INK, 3)]
+        tx = x + 12 if anc == "start" else (x + 100 if anc == "middle" else x + 188)
+        ty = {"top": 120, "middle": 164, "bottom": 206}[va]
+        parts += [text(tx, ty, "Maths", size=24, anchor=anc, bold=True, fill=BLUE[1]),
+                  text(x + 100, 252, f"text-align: {al};", size=18, bold=True, mono=True), text(x + 100, 278, "vertical-align:", size=18, bold=True, mono=True), text(x + 100, 304, f"{va};", size=18, bold=True, mono=True)]
+    parts += [text(320, 340, "text-align moves the words left or right.", size=21), text(320, 368, "vertical-align moves them up or down.", size=21),
+              box(20, 390, 600, 74, AMBER, rx=10), text(320, 420, "Defaults: td is left and middle. th is centre and middle.", size=20, bold=True), text(320, 450, "The cell must be taller than the words to see a change.", size=18)]
+    write("html2-table-align.svg", svg("Lining up text in a table cell. Three tall cells show the word Maths. In the first, text-align left and vertical-align top put the word in the top left corner. In the second, centre and middle put it in the middle. In the third, right and bottom put it in the bottom right corner. The text-align property moves words left or right and the vertical-align property moves them up or down", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Striped rows. The selector tr colon nth-child even picks every second row, rows 2, 4, 6 and so on, counted from 1. The rule gives those rows a light blue background colour, so the eye can follow a row across the table. The selector odd picks rows 1, 3, 5</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Striped rows</text>
+  <rect x="20" y="56" width="270" height="46" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="40" y="87" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row 1</text>
+  <text x="330" y="87" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">1 odd</text>
+  <rect x="20" y="102" width="270" height="46" rx="0" fill="#bae6fd" stroke="#1e293b" stroke-width="3"/>
+  <text x="40" y="133" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row 2</text>
+  <text x="330" y="133" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">2 even</text>
+  <rect x="20" y="148" width="270" height="46" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="40" y="179" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row 3</text>
+  <text x="330" y="179" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">3 odd</text>
+  <rect x="20" y="194" width="270" height="46" rx="0" fill="#bae6fd" stroke="#1e293b" stroke-width="3"/>
+  <text x="40" y="225" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row 4</text>
+  <text x="330" y="225" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">4 even</text>
+  <rect x="20" y="240" width="270" height="46" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="40" y="271" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row 5</text>
+  <text x="330" y="271" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">5 odd</text>
+  <text x="480" y="100" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">counted from 1</text>
+  <rect x="20" y="294" width="600" height="112" rx="8" fill="#0b1220"/>
+  <text x="32" y="327.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">tr:nth-child(even)</tspan><tspan fill="#f8fafc"> {</tspan></text>
+  <text x="32" y="357.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  background-color</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">#bae6fd</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="32" y="387.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">}</tspan></text>
+  <rect x="20" y="416" width="600" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="440" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">even = rows 2, 4, 6 ...   odd = rows 1, 3, 5 ...</text>
+  <text x="320" y="462" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Every second row gets a colour, so the eye follows a row.</text>
+</svg>
