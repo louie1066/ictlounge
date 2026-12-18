@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A description list. dl holds pairs: dt is the word, such as Browser, and dd is its meaning, such as Shows web pages. The page shows each word with its meaning under it, moved to the right</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A description list</text>
+  <rect x="20" y="64" width="380" height="224" rx="8" fill="#0b1220"/>
+  <text x="34" y="99.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;dl&gt;</tspan></text>
+  <text x="34" y="129.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  &lt;dt&gt;</tspan><tspan fill="#f8fafc">Browser</tspan><tspan fill="#fcd34d">&lt;/dt&gt;</tspan></text>
+  <text x="34" y="159.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  &lt;dd&gt;</tspan><tspan fill="#f8fafc">Shows web pages.</tspan><tspan fill="#86efac">&lt;/dd&gt;</tspan></text>
+  <text x="34" y="190.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  &lt;dt&gt;</tspan><tspan fill="#f8fafc">Tag</tspan><tspan fill="#fcd34d">&lt;/dt&gt;</tspan></text>
+  <text x="34" y="220.8" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">  &lt;dd&gt;</tspan><tspan fill="#f8fafc">A word in &lt; &gt;.</tspan><tspan fill="#86efac">&lt;/dd&gt;</tspan></text>
+  <text x="34" y="251.25" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/dl&gt;</tspan></text>
+  <rect x="418" y="74" width="202" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="519" y="108" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;dt&gt;</text>
+  <text x="519" y="140" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the word</text>
+  <rect x="418" y="186" width="202" height="92" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="519" y="220" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;dd&gt;</text>
+  <text x="519" y="252" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">its meaning</text>
+  <rect x="20" y="308" width="600" height="156" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="44" y="344" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Browser</text>
+  <text x="84" y="376" font-size="22" text-anchor="start" fill="#475569" xml:space="preserve">Shows web pages.</text>
+  <text x="44" y="412" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Tag</text>
+  <text x="84" y="444" font-size="22" text-anchor="start" fill="#475569" xml:space="preserve">A word in &lt; &gt;.</text>
+  <text x="470" y="396" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The meaning is</text>
+  <text x="470" y="424" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">moved to the right.</text>
+</svg>

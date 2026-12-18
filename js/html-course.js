@@ -498,6 +498,17 @@
           if (ids[idM[2]]) { add(lt, "Two elements have <code>id=\"" + escapeHtml(idM[2]) + "\"</code>. Every id must be different, because it names just one place."); }
           ids[idM[2]] = true;
         }
+        // Lists (HTML Course 2): items must sit inside their list, and a list inside a list goes inside an item
+        var parent = stack.length ? stack[stack.length - 1].name : "";
+        if (name === "li" && parent !== "ul" && parent !== "ol" && parent !== "menu" && parent !== "li") {   // li in li: "never closed" explains it
+          add(lt, "An " + tagc("li") + " must go inside a " + tagc("ul") + " or an " + tagc("ol") + ". Put the list around your items.");
+        }
+        if ((name === "ul" || name === "ol") && (parent === "ul" || parent === "ol")) {
+          add(lt, "A list inside a list must go inside an " + tagc("li") + ". Move " + tagc(name) + " before the " + tagc("li", true) + " of the item above it.");
+        }
+        if ((name === "dt" || name === "dd") && !/^(dl|div|dt|dd)$/.test(parent)) {   // in a dt or dd: "not closed" explains it
+          add(lt, "A " + tagc(name) + " must go inside a " + tagc("dl") + ", the tag that starts a description list.");
+        }
         if (VOID.indexOf(name) !== -1 || /\/>$/.test(tagText)) { continue; }
         if (name === "script" || name === "style") {   // their insides are not HTML: skip to the closing tag
           var endS = code.toLowerCase().indexOf("</" + name, i);
@@ -1182,9 +1193,10 @@
       });
       widthNote = el("span", "hc-widthnote", "Fits the box");
       widthRow.appendChild(widthNote);
-      previewBox.appendChild(widthRow);
     }
     previewBox.appendChild(frameWrap);
+    // Under the preview, so the code box and the preview still start on the same line on laptops
+    if (widthRow) { previewBox.appendChild(widthRow); }
     var formBox = null;
     if (C2) {
       formBox = el("div", "hc-formbox");
