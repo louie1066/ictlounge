@@ -5127,14 +5127,15 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 @media (min-width: 1024px) {
   html.ce-full-open, html.ce-full-open body { overflow: hidden; }
   .ce.ce--full {
-    position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 10vw; overflow: auto; background: var(--bg);   /* 10vw each side: the boxes take 80% of the width */
-    --ce-h: min(calc(100vh - 15.5rem), calc(80vh - 56px)); --ce-h: min(calc(100dvh - 15.5rem), calc(80dvh - 56px));   /* the preview (ce-h + 56px) takes at most 80% of the height */
+    position: fixed; inset: 0; z-index: 2000; margin: 0; padding: 12px 20px; overflow: auto; background: var(--bg);   /* 20px each side: the boxes use nearly the whole width */
+    --ce-h: calc(100vh - 15.5rem); --ce-h: calc(100dvh - 15.5rem);   /* the boxes fill the height below the buttons */
   }
   .ce.ce--full .ce-keynote, .ce.ce--full .ce-images { display: none; }
   .ce.ce--full .ce-preview { height: calc((var(--ce-h) + 56px) / var(--fs-zoom, 1)); }   /* zoom multiplies the height, so it is divided here to keep the box the same size */
 }
 .ce-status { margin: 8px 0 12px; overflow-wrap: anywhere; }
 .ce-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.ce-split { display: none; }   /* the drag bar is for side by side columns (1024px and up) */
 .ce-codecol, .ce-previewcol { min-width: 0; }
 .ce-tabs { display: flex; gap: 6px; }
 .ce-tab {
@@ -5204,7 +5205,11 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 @media (min-width: 768px) { .ce { --ce-h: 24rem; } .ce-tab { flex: 0 0 auto; min-width: 8rem; } }
 @media (min-width: 1024px) {
   .ce { --ce-h: 30rem; }
-  .ce-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ce-workspace { position: relative; grid-template-columns: minmax(0, var(--ce-colA, 1fr)) minmax(0, var(--ce-colB, 1fr)); align-items: start; }   /* js/code-editor.js sets --ce-colA, --ce-colB and --ce-split when the bar is dragged */
+  .ce-split { display: block; position: absolute; top: 0; bottom: 0; left: calc((100% - 20px) * var(--ce-split, 0.5)); width: 20px; cursor: col-resize; touch-action: none; z-index: 2; }   /* sits in the 20px gap between the two columns */
+  .ce-split::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 8px; width: 4px; border-radius: 2px; background: var(--border); }
+  .ce-split:hover::before, .ce-split.is-dragging::before, .ce-split:focus-visible::before { background: var(--accent-cyan); }
+  .ce-split:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
   .ce-preview { height: calc(30rem + 56px); }   /* + the row of page buttons above the code tabs */
   .ce .ce-label { display: flex; align-items: center; min-height: 44px; margin: 0; }
 }
@@ -5281,9 +5286,9 @@ html.py-full-open, html.ce-full-open { scrollbar-gutter: auto; }   /* the page b
   --ce-h: calc(100vh - 230px); --ce-h: calc(100dvh - 230px);
 }
 .py.py--full .ce-keynote { display: none; }
-@media (min-width: 768px) { .py.py--full { padding-left: 10vw; padding-right: 10vw; } }   /* the boxes take 80% of the width */
+@media (min-width: 768px) { .py.py--full { padding-left: 20px; padding-right: 20px; } }   /* the boxes use nearly the whole width */
 @media (min-width: 1024px) {
-  .py.py--full { --ce-h: min(calc(100vh - 210px), 80vh); --ce-h: min(calc(100dvh - 210px), 80dvh); }   /* and at most 80% of the height */
+  .py.py--full { --ce-h: calc(100vh - 210px); --ce-h: calc(100dvh - 210px); }   /* the box fills the height below the buttons */
   .py.py--full.py--turtle .py-console { height: 28vh; }
   .py.py--full.py--turtle .py-turtle { max-width: min(560px, calc(100vh - 28vh - 240px)); }   /* the drawing can be bigger than 400px; it keeps its square shape */
 }
@@ -7244,8 +7249,8 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-full { position: fixed; inset: 0; z-index: 2000; box-sizing: border-box; margin: 0; padding: 10px 20px; overflow: auto; background: var(--bg); --hc-chrome: 18.2rem; }
 .pc-editor.hc-full { --hc-chrome: 11.7rem; }
 .hc-full .pc-editor { margin-top: 6px; }
-.hc-full .pc-editor, .pc-editor.hc-full { --ce-h: min(calc((100vh - var(--hc-chrome)) / 2), 40vh); --ce-h: min(calc((100dvh - var(--hc-chrome)) / 2), 40dvh); }   /* stacked: both boxes together take at most 80% of the height */
-@media (min-width: 768px) { .hc-full { padding-left: 10vw; padding-right: 10vw; } }   /* the boxes take 80% of the width */
+.hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc((100vh - var(--hc-chrome)) / 2); --ce-h: calc((100dvh - var(--hc-chrome)) / 2); }   /* stacked: both boxes share the height below the buttons */
+@media (min-width: 768px) { .hc-full { padding-left: 20px; padding-right: 20px; } }   /* the boxes use nearly the whole width */
 .hc-full .pc-keynote, .hc-full .pc-test { display: none; }
 .hc-full .pc-status { min-height: 0; margin: 2px 0 6px; }
 .hc-full .pc-checks-title { margin: 4px 0; }
@@ -7253,7 +7258,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-full .pc-checks li { margin: 0; }
 .hc-full .pc-hint { margin: 0 0 6px; }
 @media (min-width: 1024px) {
-  .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: min(calc(100vh - var(--hc-chrome)), 80vh); --ce-h: min(calc(100dvh - var(--hc-chrome)), 80dvh); }   /* side by side: each box at most 80% of the height */
+  .hc-full .pc-editor, .pc-editor.hc-full { --ce-h: calc(100vh - var(--hc-chrome)); --ce-h: calc(100dvh - var(--hc-chrome)); }   /* side by side: each box fills the height below the buttons */
 }
 /* Full screen editors (HTML, CSS and JavaScript Editor, Python Editor, and the HTML and Logo course editors): the boxes are bigger,
    so the code, the Python output and the page preview are bigger too. --fs-zoom is the multiplier: 1.3 on a laptop, 1.5 on a big screen.
