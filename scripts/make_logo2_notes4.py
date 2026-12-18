@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-4.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-4.json: the Section 4 notes page of Logo Course 2 (Loops That Stop When You Say).
+"""Writes content/logo-course-2/notes-4.json: the Section 4 notes page of Logo Intermediate (Loops That Stop When You Say).
 One concept per lesson: what it is, key words, step by step, diagrams, a worked example (Try it), common mistakes and practice
 tasks (Easy, Medium, Challenge) with starter code and a hidden solution. Reading level about 11 to 12 years."""
 import json
@@ -23,7 +23,7 @@ OUTSIDE = ["TO OUTSIDE", "  OUTPUT XCOR > 100 OR XCOR < -100 OR YCOR > 100 OR YC
 
 notes = {
     "title": "Section 4 Notes: Loops That Stop When You Say",
-    "summary": "Detailed notes for Section 4 of Logo Course 2: count-controlled and condition-controlled loops, WHILE and infinite loops, UNTIL and post-condition loops, FOR with a step, random walks with stopping rules, and READWORD input with validation, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 4 of Logo Intermediate: count-controlled and condition-controlled loops, WHILE and infinite loops, UNTIL and post-condition loops, FOR with a step, random walks with stopping rules, and READWORD input with validation, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "two-kinds-of-loop", "lesson": "repeat-vs-while", "title": "Count-Controlled and Condition-Controlled Loops",

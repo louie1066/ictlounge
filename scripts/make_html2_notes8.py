@@ -167,7 +167,7 @@ concepts = [
      "explain": pts("display: block puts the label on its own line.", "input:focus changes the border when the box is used.")}]},
 ]
 notes = {"title": "Section 8 Notes: Forms",
-         "summary": "Detailed notes for Section 8 of HTML Course 2: the form tag and name attribute, input boxes with labels, for and id, input types, radio buttons, checkboxes and select, textarea, validation with required, placeholder, min and max, and styling forms with attribute selectors and :focus.",
+         "summary": "Detailed notes for Section 8 of HTML and CSS Advanced: the form tag and name attribute, input boxes with labels, for and id, input types, radio buttons, checkboxes and select, textarea, validation with required, placeholder, min and max, and styling forms with attribute selectors and :focus.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-8.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-8.json", "a").write("\n")

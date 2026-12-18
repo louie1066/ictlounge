@@ -1,5 +1,5 @@
 # Source of content/html-course/notes-5.json. Edit the JSON directly for small changes.
-"""Writes content/html-course/notes-5.json: the Section 5 notes page of HTML Course 1 (Images).
+"""Writes content/html-course/notes-5.json: the Section 5 notes page of HTML Basic (Images).
 
 Five concepts, one for each of the first five lessons. The key word cards and the lesson diagrams (with their lesson alt text)
 are copied from section-5.json, so the notes use the lesson words exactly. The five new diagrams come from notes_5() in
@@ -302,7 +302,7 @@ concepts.append({
 
 notes = {
     "title": "Section 5 Notes: Images",
-    "summary": "Detailed notes for Section 5 of the HTML Course: adding a picture with the img tag, using a picture from the internet, using your own pictures, writing alt text and setting a picture's width, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 5 of HTML Basic: adding a picture with the img tag, using a picture from the internet, using your own pictures, writing alt text and setting a picture's width, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": concepts,
 }
 (ROOT / "notes-5.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

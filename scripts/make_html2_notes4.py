@@ -145,7 +145,7 @@ concepts = [
      "explain": pts("The margin is outside the 300 pixels.", "The padding and border are inside it.")}]},
 ]
 notes = {"title": "Section 4 Notes: The Box Model",
-         "summary": "Detailed notes for Section 4 of HTML Course 2: borders and rounded corners, padding and margin, width, height and max-width, and the box model with box-sizing, with diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 4 of HTML and CSS Advanced: borders and rounded corners, padding and margin, width, height and max-width, and the box model with box-sizing, with diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-4.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-4.json", "a").write("\n")

@@ -1,7 +1,7 @@
-"""Draws the SVG diagrams for HTML Course 2 into images/html-course-2/.
+"""Draws the SVG diagrams for HTML and CSS Advanced into images/html-course-2/.
 
 Run:  python3 scripts/make_html2_diagrams.py
-Same look and helpers as HTML Course 1 (scripts/make_html_diagrams.py): white background, Arial text, thick lines, 640 wide,
+Same look and helpers as HTML Basic (scripts/make_html_diagrams.py): white background, Arial text, thick lines, 640 wide,
 text 20px or larger. Every diagram gets a <title>; the lesson JSON carries the longer alt text.
 Add the diagrams for each new section as a new function, and call it at the bottom.
 """

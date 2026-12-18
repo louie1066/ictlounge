@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-10.json (HTML Course 2, Section 10 Responsive Design and the Head).
+"""Builds content/html-course-2/section-10.json (HTML and CSS Advanced, Section 10 Responsive Design and the Head).
 Run: python3 scripts/make_html2_section10.py
 Diagrams come from scripts/make_html2_diagrams.py (section_10). Notes: scripts/make_html2_notes10.py reuses T, ALT, REM and the page helpers.
 New check types in use: meta (a named metatag, or charset), css_rule with media, at_width (computed at a phone width).

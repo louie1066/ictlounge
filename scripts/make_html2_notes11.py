@@ -140,7 +140,7 @@ concepts = [
      "starter": HOME, "files": {"events.html": EVENTS, "join.html": without(JOIN, "viewport"), "styles.css": CSS_FULL}, "solution": HOME, "solution_files": EV_FILES, "explain": pts("Every page needs the viewport tag.")}]},
 ]
 notes = {"title": "Section 11 Notes: Final Project",
-         "summary": "Detailed notes for Section 11 of HTML Course 2: planning a website with a site map and a wireframe, the shared stylesheet, building the pages from a template, testing and accessibility, and putting a website online.",
+         "summary": "Detailed notes for Section 11 of HTML and CSS Advanced: planning a website with a site map and a wireframe, the shared stylesheet, building the pages from a template, testing and accessibility, and putting a website online.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-11.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-11.json", "a").write("\n")

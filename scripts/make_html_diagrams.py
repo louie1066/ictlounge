@@ -1,4 +1,4 @@
-"""Draws the SVG diagrams for HTML Course 1 into images/html-course/.
+"""Draws the SVG diagrams for HTML Basic into images/html-course/.
 
 Run:  python3 scripts/make_html_diagrams.py
 Same look as the Python Course diagrams: white background, Arial text, thick lines, 640 wide, text 20px or larger.

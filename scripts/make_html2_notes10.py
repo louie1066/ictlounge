@@ -142,7 +142,7 @@ concepts = [
      "explain": pts("CSS changes the look. The script is untouched.")}]},
 ]
 notes = {"title": "Section 10 Notes: Responsive Design and the Head",
-         "summary": "Detailed notes for Section 10 of HTML Course 2: the head and body, metatags, the viewport, media queries, pictures that shrink to fit, and the three layers of a web page with a peek at JavaScript.",
+         "summary": "Detailed notes for Section 10 of HTML and CSS Advanced: the head and body, metatags, the viewport, media queries, pictures that shrink to fit, and the three layers of a web page with a peek at JavaScript.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-10.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-10.json", "a").write("\n")

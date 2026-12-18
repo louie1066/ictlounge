@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-6.json (HTML Course 2, Section 6 Sound, Video and Embeds). Run: python3 scripts/make_html2_section6.py
+"""Builds content/html-course-2/section-6.json (HTML and CSS Advanced, Section 6 Sound, Video and Embeds). Run: python3 scripts/make_html2_section6.py
 Diagrams come from scripts/make_html2_diagrams.py (section_6). Notes: scripts/make_html2_notes6.py reuses T, ALT, REM, C2, L and page from here.
 Sample media (made by scripts/make_html2_media.py): chime.mp3, ball.mp4, ball-poster.png, ball.vtt. The iframe lesson shows sample-page.html.
 No Exam corner in this section (Mark, 18 Dec 2026: the courses are for anyone, not only IGCSE students)."""

@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-5.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-5.json: the Section 5 notes page of Logo Course 2 (Lists and Data).
+"""Writes content/logo-course-2/notes-5.json: the Section 5 notes page of Logo Intermediate (Lists and Data).
 One concept per lesson (the last one is about finding the highest value): what it is, key words, step by step, diagrams, a worked
 example (Try it), common mistakes and practice tasks (Easy, Medium, Challenge) with starter code and a hidden solution.
 Reading level about 11 to 12 years."""
@@ -27,7 +27,7 @@ NEXT50 = "PU RT 90 FD 50 LT 90 PD"
 
 notes = {
     "title": "Section 5 Notes: Lists and Data",
-    "summary": "Detailed notes for Section 5 of Logo Course 2: lists and items, FIRST, LAST, ITEM and COUNT, FOREACH with ? and #, building lists with FPUT and LPUT, bar charts from data with a scale factor and labels, and finding the highest value, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 5 of Logo Intermediate: lists and items, FIRST, LAST, ITEM and COUNT, FOREACH with ? and #, building lists with FPUT and LPUT, bar charts from data with a scale factor and labels, and finding the highest value, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "lists-and-items", "lesson": "what-is-a-list", "title": "Lists and Items",

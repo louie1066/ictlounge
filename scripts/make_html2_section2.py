@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-2.json (HTML Course 2, Section 2 CSS Style Rules). Run: python3 scripts/make_html2_section2.py
+"""Builds content/html-course-2/section-2.json (HTML and CSS Advanced, Section 2 CSS Style Rules). Run: python3 scripts/make_html2_section2.py
 Diagrams come from scripts/make_html2_diagrams.py (section_2). Notes: scripts/make_html2_notes2.py reuses T, ALT, REM, C2 and L from here."""
 import json
 from pathlib import Path

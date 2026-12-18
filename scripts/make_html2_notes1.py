@@ -132,7 +132,7 @@ concepts = [
      "explain": "<ul class=\"pc-points\"><li>Your subject and words will be different. That is fine.</li></ul>"}]},
 ]
 notes = {"title": "Section 1 Notes: Lists",
-         "summary": "Detailed notes for Section 1 of HTML Course 2: bulleted lists with ul and li, numbered lists with ol, start and reversed, lists inside lists, and description lists with dl, dt and dd, with diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 1 of HTML and CSS Advanced: bulleted lists with ul and li, numbered lists with ol, start and reversed, lists inside lists, and description lists with dl, dt and dd, with diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-1.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-1.json", "a").write("\n")
