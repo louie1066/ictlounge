@@ -475,11 +475,11 @@ lessons.append({"id": "css-comments", "title": "CSS Comments",
 
 # ---------- Lesson 8 ----------
 lessons.append({"id": "section-2-quiz-and-project", "title": "Section 2 Quiz and Project",
- "summary": "Check what you know about CSS rules, restyle a Course 1 page with one style block, and try an exam-style task.",
+ "summary": "Check what you know about CSS rules, restyle a Course 1 page with one style block.",
  "certificate": False,
  "steps": [
   {"type": "learn", "title": "Section 2 review",
-   "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: restyle a page from Course 1.</li><li>Try the Exam corner: a task worded like an IGCSE ICT exam question.</li></ol><p>Look at the picture to remember the parts of a rule.</p>",
+   "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: restyle a page from Course 1.</li></ol><p>Look at the picture to remember the parts of a rule.</p>",
    "image": img("html2-css-rule-parts", ALT["parts"]),
    "remember": REM[8]},
   {"type": "quiz", "ask": "Which part of this rule is a declaration? <code>p { color: red; }</code>",
@@ -530,19 +530,6 @@ lessons.append({"id": "section-2-quiz-and-project", "title": "Section 2 Quiz and
                 "      h2 {", "        color: teal;", "      }", "      p {", "        color: #333333;", "        font-size: 20px;", "        line-height: 1.6;", "      }", "      li {", "        color: darkgreen;", "      }", "      body {", "        background-color: lightyellow;", "      }", "    </style>", "  </head>", "  <body>",
                 "    <h1>My Dog Biscuit</h1>", "    <h2>What he looks like</h2>", "    <p>Biscuit is small and brown with big ears.</p>", "    <h2>What he likes</h2>",
                 "    <ul>", "      <li>Long walks</li>", "      <li>Chasing balls</li>", "    </ul>", "    <p>He is the best dog in the world.</p>", "  </body>", "</html>"]},
-  {"type": "code", "title": "Exam corner: the school rules page", "exam": True,
-   "html": "<p>The webpage <strong>RULES.HTML</strong> is open in the editor. A style block holds one empty rule.</p><ol><li>Add a rule to the style block so that all <strong>h1</strong> headings are <strong>centred</strong>.</li><li>Use <strong>one rule</strong> to make the text of all <strong>h1</strong> and <strong>h2</strong> headings <strong>darkgreen</strong>.</li><li>Add a rule so that all <strong>paragraphs</strong> are <strong>navy</strong> and <strong>18 pixels</strong> high.</li><li>Add a rule so that the bullets of the bulleted list are <strong>squares</strong>.</li><li>Add a <strong>comment</strong> above your rules that says <strong>School rules styles</strong>.</li><li>Save the webpage.</li></ol>",
-   "starter": ["<!DOCTYPE html>", "<html>", "  <head>", "    <title>School rules</title>", "    <style>", "      body { }", "    </style>", "  </head>", "  <body>", "    <h1>School rules</h1>", "    <p>Everyone must follow these rules.</p>",
-               "    <h2>In the classroom</h2>", "    <ul>", "      <li>Listen to your teacher.</li>", "      <li>Keep the room tidy.</li>", "    </ul>", "    <p>Thank you for helping us.</p>", "  </body>", "</html>"],
-   "hint": "Write h1 { text-align: center; } first. Then h1, h2 { color: darkgreen; }, then p { color: navy; font-size: 18px; }, then ul { list-style-type: square; }. The comment starts with /* and ends with */.",
-   "checks": [rule("h1", "text-align", "center"),
-              {"type": "code_has", "pattern": "h1\\s*,\\s*h2|h2\\s*,\\s*h1", "label": "h1 and h2 share one rule", "fail": "Write the selectors with a comma, <code>h1, h2 {</code>, so that one rule styles both."},
-              rule("h1", "color", "darkgreen"), rule("h2", "color", "darkgreen"),
-              rule("p", "color", "navy"), rule("p", "font-size", "18px"), rule("ul", "list-style-type", "square"),
-              {"type": "code_has", "pattern": "/\\*\\s*School rules styles\\s*\\*/", "label": "Has the comment School rules styles", "fail": "Add the comment <code>/* School rules styles */</code> above your rules."},
-              VALID],
-   "solution": ["<!DOCTYPE html>", "<html>", "  <head>", "    <title>School rules</title>", "    <style>", "      /* School rules styles */", "      body { }", "      h1 { text-align: center; }", "      h1, h2 { color: darkgreen; }", "      p {", "        color: navy;", "        font-size: 18px;", "      }", "      ul { list-style-type: square; }", "    </style>", "  </head>", "  <body>", "    <h1>School rules</h1>", "    <p>Everyone must follow these rules.</p>",
-                "    <h2>In the classroom</h2>", "    <ul>", "      <li>Listen to your teacher.</li>", "      <li>Keep the room tidy.</li>", "    </ul>", "    <p>Thank you for helping us.</p>", "  </body>", "</html>"]},
  ]})
 
 for l in lessons:
