@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of a form. A form tag holds two boxes, Name with the answer Sam and Age with the answer 13, and a Send button. When the form is sent it sends name equals Sam and age equals 13. The word before the equals sign is the name attribute of the box, and the word after it is the answer. A box with no name attribute sends nothing</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What a form sends</text>
+  <rect x="20" y="52" width="290" height="270" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="80" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;form&gt;</text>
+  <text x="36" y="116" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="36" y="124" width="258" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="46" y="149.65" font-size="19" text-anchor="start" fill="#64748b" xml:space="preserve">Sam</text>
+  <text x="36" y="196" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="36" y="204" width="258" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="46" y="229.65" font-size="19" text-anchor="start" fill="#64748b" xml:space="preserve">13</text>
+  <rect x="36" y="262" width="130" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="101" y="292" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Send</text>
+  <path d="M316 187H352" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="358" y="52" width="262" height="270" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="489" y="84" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The form sends</text>
+  <text x="489" y="130" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name=Sam</text>
+  <text x="489" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">age=13</text>
+  <text x="489" y="226" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">name= is the box's</text>
+  <text x="489" y="250" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">name attribute,</text>
+  <text x="489" y="274" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">then the answer</text>
+  <rect x="20" y="338" width="600" height="140" rx="8" fill="#0b1220"/>
+  <text x="32" y="371.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;form&gt;</tspan></text>
+  <text x="32" y="401.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;input </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"name"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="431.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;input </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"age"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="462.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/form&gt;</tspan></text>
+</svg>

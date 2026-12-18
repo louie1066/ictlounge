@@ -785,6 +785,120 @@ def section_7():
     write("html2-layout-navbar.svg", svg("From a list to a nav bar in three steps. Step 1: a list of links, Home, Blog and About, with bullets. Step 2: list-style none removes the bullets. Step 3: display flex on the list puts the links in a row, making a nav bar. The rule nav ul has list-style none, display flex and gap 16 pixels", parts))
 
 
+def section_8():
+    FLD = ("#ffffff", "#475569")
+
+    def field(x, y, w, h, hint="", fill="#ffffff", edge="#475569", sw=3, size=19, color="#64748b"):
+        out = [rect(x, y, w, h, fill, edge, sw, rx=6)]
+        if hint:
+            out.append(text(x + 10, y + h / 2 + size * 0.35, hint, size=size, anchor="start", fill=color))
+        return out
+
+    # 1. The parts of a form: boxes on the page, and what they send
+    parts = [text(320, 34, "What a form sends", size=26, bold=True),
+             rect(20, 52, 290, 270, "#ffffff", "#475569", 3, rx=10), text(165, 80, "<form>", size=21, bold=True, mono=True, fill=BLUE[1]),
+             text(36, 116, "Name", size=19, anchor="start", bold=True), *field(36, 124, 258, 38, "Sam"),
+             text(36, 196, "Age", size=19, anchor="start", bold=True), *field(36, 204, 258, 38, "13"),
+             rect(36, 262, 130, 44, "#1d4ed8", "#1d4ed8", 2, rx=8), text(101, 292, "Send", size=21, bold=True, fill="#ffffff"),
+             arrow("M316 187H352", width=5),
+             box(358, 52, 262, 270, GREEN, rx=10), text(489, 84, "The form sends", size=21, bold=True, fill=GREEN[1]),
+             text(489, 130, "name=Sam", size=24, bold=True, mono=True), text(489, 176, "age=13", size=24, bold=True, mono=True),
+             text(489, 226, "name= is the box's", size=18), text(489, 250, "name attribute,", size=18), text(489, 274, "then the answer", size=18),
+             *code_panel(20, 338, 600, 140, [[("<form>", C_TAG)],
+                                             [("  <input ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"name\"", CV), (">", C_TAG)],
+                                             [("  <input ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"age\"", CV), (">", C_TAG)],
+                                             [("</form>", C_TAG)]], size=21, pad=12)]
+    write("html2-form-parts.svg", svg("The parts of a form. A form tag holds two boxes, Name with the answer Sam and Age with the answer 13, and a Send button. When the form is sent it sends name equals Sam and age equals 13. The word before the equals sign is the name attribute of the box, and the word after it is the answer. A box with no name attribute sends nothing", parts))
+
+    # 2. A label joined to its box with for and id
+    parts = [text(320, 34, "A label joined to its box", size=26, bold=True),
+             text(24, 100, "Your name", size=24, bold=True, anchor="start"), *field(24, 114, 300, 46, "click the words..."),
+             text(24, 200, "...and the cursor jumps into the box", size=20, anchor="start", fill=GREEN[1]),
+             *code_panel(20, 232, 600, 104, [[("<label ", C_TAG), ("for", CP), ("=", C_TEXT), ("\"nm\"", CV), (">Your name</label>", C_TAG)],
+                                             [("<input ", C_TAG), ("id", CP), ("=", C_TEXT), ("\"nm\"", CV), (" ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"name\"", CV), (">", C_TAG)]], size=21, pad=14),
+             box(20, 360, 600, 70, GREEN, rx=10), text(320, 388, "The for and the id hold the same word.", size=21, bold=True),
+             text(320, 416, "That word joins the label to its box.", size=19)]
+    write("html2-form-label.svg", svg("A label joined to its box. The label Your name has for equals nm, and the input box has id equals nm and name equals name. Because the two words match, clicking the label puts the cursor in the box. The for and the id hold the same word", parts))
+
+    # 3. Input types
+    rows = [("text", "a short answer", "Sam"), ("email", "must look like an address", "sam@mail.com"), ("number", "digits only, with arrows", "13"),
+            ("date", "a calendar pops up", "14 / 05 / 2013"), ("password", "shows dots", "\u25cf\u25cf\u25cf\u25cf\u25cf\u25cf"), ("color", "a colour picker", ""),
+            ("range", "a slider", "")]
+    parts = [text(320, 34, "The type changes the box", size=26, bold=True)]
+    for k, (t, say, ex) in enumerate(rows):
+        y = 52 + k * 58
+        parts += [text(24, y + 32, t, size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(150, y + 32, say, size=18, anchor="start")]
+        if t == "color":
+            parts += [rect(430, y + 6, 70, 40, "#2563eb", "#475569", 3, rx=6)]
+        elif t == "range":
+            parts += [rect(430, y + 22, 170, 8, "#cbd5e1", "#94a3b8", 1, rx=4), f'<circle cx="520" cy="{y + 26}" r="12" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>']
+        else:
+            parts += field(430, y + 6, 190, 40, ex, color="#0f172a")
+    parts += [box(20, 458, 600, 18, WHITE, rx=4, sw=1)] if False else []
+    write("html2-form-types.svg", svg("Seven input types and what each box looks like. Type text is a short answer. Type email must look like an email address. Type number takes digits only and has arrows. Type date opens a calendar. Type password shows dots instead of letters. Type color opens a colour picker. Type range is a slider. One tag, input, makes all seven. Only the type attribute changes", parts, h=470))
+
+    # 4. Choices: radio, checkbox, select
+    def radio(x, y, on=False):
+        return [f'<circle cx="{x}" cy="{y}" r="13" fill="#ffffff" stroke="#475569" stroke-width="3"/>'] + ([f'<circle cx="{x}" cy="{y}" r="7" fill="#1d4ed8"/>'] if on else [])
+
+    def tick(x, y, on=False):
+        return [rect(x - 13, y - 13, 26, 26, "#ffffff", "#475569", 3, rx=4)] + ([f'<path d="M{x - 8} {y}l6 7l11 -14" fill="none" stroke="#1d4ed8" stroke-width="4"/>'] if on else [])
+    parts = [text(320, 34, "Three ways to choose", size=26, bold=True),
+             box(20, 52, 190, 250, BLUE, rx=10), text(115, 82, "radio", size=22, bold=True, mono=True, fill=BLUE[1]), text(115, 106, "pick one", size=18),
+             *radio(48, 150, True), text(72, 157, "Small", size=20, anchor="start"), *radio(48, 200), text(72, 207, "Medium", size=20, anchor="start"), *radio(48, 250), text(72, 257, "Large", size=20, anchor="start"),
+             box(225, 52, 190, 250, GREEN, rx=10), text(320, 82, "checkbox", size=22, bold=True, mono=True, fill=GREEN[1]), text(320, 106, "tick any number", size=18),
+             *tick(253, 150, True), text(277, 157, "Chess", size=20, anchor="start"), *tick(253, 200, True), text(277, 207, "Art", size=20, anchor="start"), *tick(253, 250), text(277, 257, "Music", size=20, anchor="start"),
+             box(430, 52, 190, 250, PURPLE, rx=10), text(525, 82, "select", size=22, bold=True, mono=True, fill=PURPLE[1]), text(525, 106, "a drop-down list", size=18),
+             *field(446, 130, 158, 42, "Class 9B  \u25be", color="#0f172a", size=19), rect(446, 172, 158, 108, "#ffffff", "#475569", 2),
+             text(458, 200, "Class 9A", size=18, anchor="start"), rect(447, 210, 156, 28, "#bfdbfe", "#bfdbfe", 1), text(458, 230, "Class 9B", size=18, anchor="start"), text(458, 262, "Class 9C", size=18, anchor="start"),
+             *code_panel(20, 318, 600, 146, [[("<input ", C_TAG), ("type", CP), ("=", C_TEXT), ("\"radio\"", CV), (" ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"size\"", CV), (" ", C_TAG), ("value", CP), ("=", C_TEXT), ("\"S\"", CV), (">", C_TAG)],
+                                             [("<input ", C_TAG), ("type", CP), ("=", C_TEXT), ("\"checkbox\"", CV), (" ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"club\"", CV), (">", C_TAG)],
+                                             [("<select ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"class\"", CV), (">", C_TAG)],
+                                             [("  <option>", C_TAG), ("Class 9A", C_TEXT), ("</option>", C_TAG)],
+                                             [("</select>", C_TAG)]], size=18, pad=12)]
+    write("html2-form-choices.svg", svg("Three ways to choose. Radio buttons let you pick only one choice, such as Small, Medium or Large, and radio buttons with the same name belong together. Checkboxes let you tick any number of choices, such as Chess, Art and Music. A select is a drop-down list with an option tag for each choice, such as Class 9A, 9B and 9C", parts))
+
+    # 5. Longer answers and the button
+    parts = [text(320, 34, "A longer answer and a button", size=26, bold=True),
+             text(24, 84, "Tell us about yourself", size=22, bold=True, anchor="start"),
+             rect(24, 98, 380, 150, "#ffffff", "#475569", 3, rx=6),
+             text(38, 130, "I like chess and robots.", size=20, anchor="start", fill="#0f172a"), text(38, 160, "I am in Class 9B.", size=20, anchor="start", fill="#0f172a"),
+             rect(380, 224, 20, 20, "#cbd5e1", "#94a3b8", 1, rx=3),
+             text(430, 128, "textarea", size=22, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(430, 156, "many lines", size=19, anchor="start"), text(430, 182, "has an end tag", size=19, anchor="start"),
+             rect(24, 268, 150, 48, "#1d4ed8", "#1d4ed8", 2, rx=8), text(99, 301, "Send", size=22, bold=True, fill="#ffffff"),
+             text(200, 290, "button", size=22, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(200, 314, "type=\"submit\" sends the form", size=19, anchor="start"),
+             *code_panel(20, 340, 600, 124, [[("<textarea ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"about\"", CV), (" ", C_TAG), ("rows", CP), ("=", C_TEXT), ("\"4\"", CV), (">", C_TAG)],
+                                             [("</textarea>", C_TAG)],
+                                             [("<button ", C_TAG), ("type", CP), ("=", C_TEXT), ("\"submit\"", CV), (">", C_TAG), ("Send", C_TEXT), ("</button>", C_TAG)]], size=20, pad=12)]
+    write("html2-form-textarea.svg", svg("A longer answer and a button. A textarea is a big box for several lines of text. It has a start tag and an end tag, and the rows attribute sets how tall it is. A button with type submit sends the form", parts))
+
+    # 6. Checking answers before sending
+    parts = [text(320, 34, "Checking answers before sending", size=26, bold=True),
+             text(24, 80, "Email", size=20, bold=True, anchor="start"), *field(24, 90, 340, 42, "you@school.com", color="#94a3b8"),
+             text(384, 118, "placeholder", size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(384, 142, "a grey hint", size=18, anchor="start"),
+             text(24, 176, "Age (10 to 18)", size=20, bold=True, anchor="start"), *field(24, 186, 340, 42, "25", color="#0f172a", edge=RED[1]),
+             text(24, 252, "\u26a0 Please select a value that is no more than 18.", size=18, anchor="start", fill=RED[1], bold=True),
+             text(384, 214, "min and max", size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+             rect(24, 276, 130, 44, "#1d4ed8", "#1d4ed8", 2, rx=8), text(89, 306, "Send", size=21, bold=True, fill="#ffffff"),
+             text(176, 306, "required: blank box = no sending", size=18, anchor="start", fill=RED[1], bold=True),
+             *code_panel(20, 338, 600, 126, [[("<input ", C_TAG), ("type", CP), ("=", C_TEXT), ("\"email\"", CV), (" ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"mail\"", CV), (" ", C_TAG), ("required", CP), (">", C_TAG)],
+                                             [("<input ", C_TAG), ("type", CP), ("=", C_TEXT), ("\"number\"", CV), (" ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"age\"", CV)],
+                                             [("       ", C_TAG), ("min", CP), ("=", C_TEXT), ("\"10\"", CV), (" ", C_TAG), ("max", CP), ("=", C_TEXT), ("\"18\"", CV), (">", C_TAG)]], size=19, pad=12)]
+    write("html2-form-validation.svg", svg("Checking answers before sending. An email box with the grey placeholder hint you at school dot com. A number box with min 10 and max 18 where the visitor typed 25, so the browser shows a warning and does not send the form. The required attribute stops the form from being sent while a box is empty. Checking answers before they are sent is called validation", parts))
+
+    # 7. Styling: attribute selector and :focus
+    parts = [text(320, 34, "Styling the boxes", size=26, bold=True),
+             text(150, 76, "normal", size=21, bold=True), *field(24, 90, 250, 46, "Sam", color="#0f172a", edge="#94a3b8", sw=2),
+             text(490, 76, ":focus (typing here)", size=21, bold=True, fill=GREEN[1], mono=True), *field(366, 90, 250, 46, "Sam|", color="#0f172a", edge="#1d4ed8", sw=5),
+             *code_panel(20, 164, 600, 150, [[("input[type=\"text\"]", C_SEL), (" {", C_TEXT)],
+                                              [("  padding", CP), (": ", C_TEXT), ("10px", CV), (";", C_TEXT)],
+                                              [("  border", CP), (": ", C_TEXT), ("2px solid gray", CV), (";", C_TEXT)], [("}", C_TEXT)]], size=21, pad=12),
+             *code_panel(20, 326, 600, 140, [[("input:focus", C_SEL), (" {", C_TEXT)],
+                                              [("  border-color", CP), (": ", C_TEXT), ("blue", CV), (";", C_TEXT)],
+                                              [("  background", CP), (": ", C_TEXT), ("#eff6ff", CV), (";", C_TEXT)], [("}", C_TEXT)]], size=21, pad=12)]
+    write("html2-form-style.svg", svg("Styling form boxes. The selector input with type equals text in square brackets picks only text boxes, and gives them padding and a grey border. The selector input colon focus picks the box the visitor is typing in, so it can get a blue border and a pale blue background. On the left a normal box, on the right the box with focus", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -793,3 +907,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()

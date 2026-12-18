@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three ways to choose. Radio buttons let you pick only one choice, such as Small, Medium or Large, and radio buttons with the same name belong together. Checkboxes let you tick any number of choices, such as Chess, Art and Music. A select is a drop-down list with an option tag for each choice, such as Class 9A, 9B and 9C</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to choose</text>
+  <rect x="20" y="52" width="190" height="250" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115" y="82" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">radio</text>
+  <text x="115" y="106" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">pick one</text>
+  <circle cx="48" cy="150" r="13" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <circle cx="48" cy="150" r="7" fill="#1d4ed8"/>
+  <text x="72" y="157" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Small</text>
+  <circle cx="48" cy="200" r="13" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="72" y="207" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Medium</text>
+  <circle cx="48" cy="250" r="13" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="72" y="257" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Large</text>
+  <rect x="225" y="52" width="190" height="250" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="82" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">checkbox</text>
+  <text x="320" y="106" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">tick any number</text>
+  <rect x="240" y="137" width="26" height="26" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M245 150l6 7l11 -14" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="277" y="157" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Chess</text>
+  <rect x="240" y="187" width="26" height="26" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M245 200l6 7l11 -14" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="277" y="207" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Art</text>
+  <rect x="240" y="237" width="26" height="26" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="277" y="257" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Music</text>
+  <rect x="430" y="52" width="190" height="250" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="525" y="82" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">select</text>
+  <text x="525" y="106" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">a drop-down list</text>
+  <rect x="446" y="130" width="158" height="42" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="456" y="157.65" font-size="19" text-anchor="start" fill="#0f172a" xml:space="preserve">Class 9B  ▾</text>
+  <rect x="446" y="172" width="158" height="108" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="458" y="200" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Class 9A</text>
+  <rect x="447" y="210" width="156" height="28" rx="0" fill="#bfdbfe" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="458" y="230" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Class 9B</text>
+  <text x="458" y="262" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Class 9C</text>
+  <rect x="20" y="318" width="600" height="146" rx="8" fill="#0b1220"/>
+  <text x="32" y="348.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;input </tspan><tspan fill="#fcd34d">type</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"radio"</tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"size"</tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#fcd34d">value</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"S"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="374.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;input </tspan><tspan fill="#fcd34d">type</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"checkbox"</tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"club"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="400.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;select </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"class"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="426.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;option&gt;</tspan><tspan fill="#f8fafc">Class 9A</tspan><tspan fill="#7dd3fc">&lt;/option&gt;</tspan></text>
+  <text x="32" y="452.4" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/select&gt;</tspan></text>
+</svg>

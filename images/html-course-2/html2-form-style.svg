@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Styling form boxes. The selector input with type equals text in square brackets picks only text boxes, and gives them padding and a grey border. The selector input colon focus picks the box the visitor is typing in, so it can get a blue border and a pale blue background. On the left a normal box, on the right the box with focus</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Styling the boxes</text>
+  <text x="150" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">normal</text>
+  <rect x="24" y="90" width="250" height="46" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="34" y="119.65" font-size="19" text-anchor="start" fill="#0f172a" xml:space="preserve">Sam</text>
+  <text x="490" y="76" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">:focus (typing here)</text>
+  <rect x="366" y="90" width="250" height="46" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="376" y="119.65" font-size="19" text-anchor="start" fill="#0f172a" xml:space="preserve">Sam|</text>
+  <rect x="20" y="164" width="600" height="150" rx="8" fill="#0b1220"/>
+  <text x="32" y="197.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">input[type="text"]</tspan><tspan fill="#f8fafc"> {</tspan></text>
+  <text x="32" y="227.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  padding</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">10px</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="32" y="257.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  border</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">2px solid gray</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="32" y="288.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">}</tspan></text>
+  <rect x="20" y="326" width="600" height="140" rx="8" fill="#0b1220"/>
+  <text x="32" y="359.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">input:focus</tspan><tspan fill="#f8fafc"> {</tspan></text>
+  <text x="32" y="389.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  border-color</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">blue</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="32" y="419.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  background</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">#eff6ff</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="32" y="450.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">}</tspan></text>
+</svg>
