@@ -7783,3 +7783,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-dots { gap: 6px; }
   .bc-dot { min-width: 44px; padding: 4px 3px; }
 }
+
+/* Code with Pip: Grown-up peek (Pip's code written as words, off by default) */
+.bc-peek { margin: 8px 0 0; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; overflow-wrap: anywhere; }
+.bc-peek[hidden] { display: none; }
