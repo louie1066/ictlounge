@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Where a link opens. target equals underscore self opens the page in the same tab, which is what happens when there is no target. target equals underscore blank opens a new tab. A name such as target equals pics opens a window called pics, and every link with the same name uses that window again. A base tag in the head with target equals underscore blank makes every link on the page open a new tab</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where a link opens</text>
+  <rect x="20" y="58" width="600" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="92" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">target="_self"</text>
+  <text x="36" y="128" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">the same tab (the default)</text>
+  <rect x="400" y="86" width="90" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="445" y="109" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Club</text>
+  <rect x="20" y="164" width="600" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="198" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">target="_blank"</text>
+  <text x="36" y="234" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">a new tab</text>
+  <rect x="400" y="192" width="90" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="445" y="215" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Club</text>
+  <rect x="496" y="192" width="90" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="541" y="215" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">News</text>
+  <rect x="20" y="270" width="600" height="92" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="304" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">target="pics"</text>
+  <text x="36" y="340" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">one window named pics, used again</text>
+  <rect x="400" y="298" width="90" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="445" y="321" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Club</text>
+  <rect x="496" y="298" width="90" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="541" y="321" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">pics</text>
+  <rect x="20" y="384" width="600" height="82" rx="8" fill="#0b1220"/>
+  <text x="32" y="415.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;base </tspan><tspan fill="#fcd34d">target</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"_blank"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="442.55" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">in the head: every link opens a new tab</tspan></text>
+</svg>

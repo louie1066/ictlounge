@@ -622,9 +622,13 @@
   // editor opens that page in the preview when it is clicked (see makeEditor, watchPreview).
   function withLinks(code, pages) {
     var notes = [];
+    // <base target="..."> in the head (Section 9): the target of every link that has none of its own
+    var baseTag = /<base\b[^>]*\starget\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(code);
+    var baseTarget = baseTag ? (baseTag[1] || baseTag[2] || baseTag[3] || "").trim() : "";
     var out = code.replace(/<a\b[^>]*>/gi, function (tag) {
-      var newTab = /\starget\s*=\s*["']?_blank/i.test(tag);
-      var named = /\starget\s*=\s*["']?([^"'\s>_][^"'\s>]*)/i.exec(tag);   // target="news": a named window
+      var own = /\starget\s*=/i.test(tag) ? tag : baseTarget ? tag.replace(/^<a\b/i, "<a target=\"" + baseTarget + "\"") : tag;
+      var newTab = /\starget\s*=\s*["']?_blank/i.test(own);
+      var named = /\starget\s*=\s*["']?([^"'\s>_][^"'\s>]*)/i.exec(own);   // target="news": a named window
       // The preview may not open windows, so a target would make the click do nothing: it is left out of the preview only
       tag = tag.replace(/\starget\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
       return tag.replace(/(\shref\s*=\s*)(["'])(.*?)\2/i, function (all, before, quote, value) {
@@ -642,6 +646,8 @@
         return before + quote + "#" + id + quote;
       });
     });
+    // The preview may not open windows, so a base target is left out of the preview too (the notes above already use it)
+    out = out.replace(/<base\b[^>]*>/gi, function (tag) { return tag.replace(/\starget\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, ""); });
     return notes.length ? out + NOTE_STYLE + notes.join("") : out;
   }
 

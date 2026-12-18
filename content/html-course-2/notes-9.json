@@ -1,0 +1,1230 @@
+{
+ "title": "Section 9 Notes: A Website with Several Files",
+ "summary": "Detailed notes for Section 9 of HTML Course 2: websites as folders of files, file names, index.html, relative and absolute paths, external stylesheets and the link tag, menus that link your pages, the cascade, mailto: email links, and link targets with base.",
+ "concepts": [
+  {
+   "id": "files-folders-paths",
+   "lesson": "files-and-folders",
+   "title": "Files, folders and paths",
+   "intro": "<p>A <strong>website</strong> is a folder of files: pages, a stylesheet and pictures. The home page is always <strong>index.html</strong>. Every <code>src</code> and <code>href</code> holds a <strong>path</strong> to a file. A <strong>relative path</strong>, such as <code>images/robot.png</code>, starts from the page's own folder, so it works on any computer. An <strong>absolute path</strong>, such as <code>C:\\Users\\Sam\\robot.png</code>, only works on one computer. <strong>../</strong> goes up one folder.</p>",
+   "terms": [
+    {
+     "term": "website",
+     "say": "A folder of pages, a stylesheet and pictures that work together."
+    },
+    {
+     "term": "file name",
+     "say": "Use small letters and no spaces, and end with .html, .css or .png."
+    },
+    {
+     "term": "folder",
+     "say": "Holds files. A slash after a name means a folder."
+    },
+    {
+     "term": "index.html",
+     "say": "The home page. A web server opens it first."
+    },
+    {
+     "term": "relative path",
+     "say": "Starts from the page's own folder. It works on any computer."
+    },
+    {
+     "term": "absolute path",
+     "say": "The whole way from the top, such as C:\\Users\\... or https://... For your own files it breaks when the website moves."
+    },
+    {
+     "term": "../",
+     "say": "Means go up one folder."
+    }
+   ],
+   "steps": [
+    "Make one folder for the whole website.",
+    "Save the home page in it as <code>index.html</code>.",
+    "Make a folder called <code>images</code> inside it for the pictures.",
+    "Name every file in small letters with no spaces.",
+    "Write paths from the page's own folder: <code>about.html</code>, <code>images/robot.png</code>.",
+    "Press Check your code. It warns you about absolute paths and file names that do not match."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-site-folder.svg",
+     "alt": "A website is a folder of files. The folder club-website holds two pages, index.html and about.html, a stylesheet called styles.css, and a folder called images that holds robot.png and logo.png. index.html is the home page. Good file names use small letters, no spaces and the right ending, such as .html, .css or .png"
+    },
+    {
+     "src": "html-course-2/html2-site-paths.svg",
+     "alt": "Relative and absolute paths. A relative path such as images/robot.png starts from the page's own folder, so it works on any computer and on the web. An absolute path such as C colon backslash Users backslash Sam backslash site backslash images backslash robot.png gives the whole way from the top of one computer, so it breaks when the website is moved. Two dots and a slash go up one folder, as in ../index.html"
+    }
+   ],
+   "example": {
+    "title": "a home page with a picture and a link",
+    "intro": "<p>Click <strong>Try it</strong>. Click the file tabs, then press Run and click <strong>About us</strong>.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Robot Club</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Robot Club</h1>",
+     "    <img src=\"images/robot.png\" alt=\"A small robot\" width=\"150\">",
+     "    <p><a href=\"about.html\">About us</a></p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "about.html": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>About us</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>About us</h1>",
+      "    <p>We meet on Mondays.</p>",
+      "    <a href=\"index.html\">Home</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  background: #f0f9ff;",
+      "}",
+      "h1 {",
+      "  color: navy;",
+      "}"
+     ]
+    },
+    "explain": [
+     "images/robot.png is in the images folder.",
+     "about.html is in the same folder as index.html.",
+     "Both paths are relative, so the website can move."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<img src=\"C:\\Users\\Sam\\robot.png\">",
+     "why": "This path is only on Sam's computer. The picture breaks online.",
+     "right": "<img src=\"images/robot.png\">"
+    },
+    {
+     "wrong": "<a href=\"About Us.html\">About</a>",
+     "why": "The file is called about.html. Names must match exactly, with no spaces.",
+     "right": "<a href=\"about.html\">About</a>"
+    },
+    {
+     "wrong": "<img src=\"robot.png\">",
+     "why": "The picture is in the images folder, so the path must say so.",
+     "right": "<img src=\"images/robot.png\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the file name",
+     "task": "<p>The link does not open the about page. Fix it so it matches the file tab.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "    <a href=\"About.html\">About us</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <h1>About us</h1>",
+       "    <p>We meet on Mondays.</p>",
+       "    <a href=\"index.html\">Home</a>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "    <a href=\"about.html\">About us</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <h1>About us</h1>",
+       "    <p>We meet on Mondays.</p>",
+       "    <a href=\"index.html\">Home</a>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>File names must match exactly, capital letters included.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Make the path relative",
+     "task": "<p>Change the picture's path so it works on any computer. The picture is <code>tree.png</code> in the <code>images</code> folder.</p>",
+     "starter": [
+      "<h1>Our garden</h1>",
+      "<img src=\"C:\\Users\\Ana\\Desktop\\site\\images\\tree.png\" alt=\"A tree\">"
+     ],
+     "solution": [
+      "<h1>Our garden</h1>",
+      "<img src=\"images/tree.png\" alt=\"A tree\">"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start from the page's own folder: images/tree.png.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Up one folder",
+     "task": "<p>This page is saved in the folder <code>clubs/</code>. Write a link back to the home page, <code>index.html</code>, which is one folder up.</p>",
+     "starter": [
+      "<h1>Chess club</h1>",
+      "<!-- Link back to the home page here -->"
+     ],
+     "solution": [
+      "<h1>Chess club</h1>",
+      "<a href=\"../index.html\">Home</a>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>../ means go up one folder.</li><li>Then index.html is the home page in that folder.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "external-stylesheets",
+   "lesson": "external-stylesheets",
+   "title": "External stylesheets",
+   "intro": "<p>An <strong>external stylesheet</strong> is a file, usually <code>styles.css</code>, that holds the CSS rules for the whole website. Each page joins itself to it with a <strong>link tag</strong> in its head. A <strong>.css file</strong> holds only rules, with no <code>&lt;style&gt;</code> tags. Change one rule, and every page changes.</p>",
+   "terms": [
+    {
+     "term": "external stylesheet",
+     "say": "A .css file of rules that can style every page of a website."
+    },
+    {
+     "term": "link tag",
+     "say": "Joins a page to a stylesheet. It goes in the head."
+    },
+    {
+     "term": ".css file",
+     "say": "Holds only CSS rules. It has no style tags."
+    }
+   ],
+   "steps": [
+    "Make a file called <code>styles.css</code> in the website folder.",
+    "Move your rules into it, without the <code>&lt;style&gt;</code> tags.",
+    "In the head of every page, add <code>&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code>.",
+    "Delete the old <code>style</code> blocks, so each rule lives in one place.",
+    "Press Run on each page to check that it uses the new rules."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-site-stylesheet.svg",
+     "alt": "One stylesheet for many pages. Three pages, index.html, about.html and join.html, all point to one file called styles.css. Each page links to it in its head with link rel equals stylesheet href equals styles.css. Change one rule in the stylesheet, and every page changes"
+    }
+   ],
+   "example": {
+    "title": "two pages, one stylesheet",
+    "intro": "<p>Click <strong>Try it</strong>. Change a colour in the <strong>styles.css</strong> tab, press Run, then visit both pages.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Robot Club</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Robot Club</h1>",
+     "    <a href=\"about.html\">About us</a>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "about.html": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>About us</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>About us</h1>",
+      "    <p>We meet on Mondays.</p>",
+      "    <a href=\"index.html\">Home</a>",
+      "  </body>",
+      "</html>"
+     ],
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  background: #f0f9ff;",
+      "}",
+      "h1 {",
+      "  color: navy;",
+      "}"
+     ]
+    },
+    "explain": [
+     "Both pages link to styles.css.",
+     "One change in styles.css changes both pages."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<style>\nh1 { color: navy; }\n</style>",
+     "why": "This is in styles.css. A .css file holds only rules, so the style tags break the first rule.",
+     "right": "h1 { color: navy; }"
+    },
+    {
+     "wrong": "<link href=\"styles.css\">",
+     "why": "Without rel=\"stylesheet\", the browser does not know it is a stylesheet.",
+     "right": "<link rel=\"stylesheet\" href=\"styles.css\">"
+    },
+    {
+     "wrong": "<link rel=\"stylesheet\" href=\"style.css\">",
+     "why": "The file is called styles.css. A wrong name means no styles at all.",
+     "right": "<link rel=\"stylesheet\" href=\"styles.css\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Link the stylesheet",
+     "task": "<p>Add a link tag to the head so the page uses styles.css.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <!-- Link the stylesheet here -->",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The link tag goes in the head.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Clean up the .css file",
+     "task": "<p>The heading should be orange. Fix <strong>styles.css</strong>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "<style>",
+       "h1 {",
+       "  color: orange;",
+       "}",
+       "</style>"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: orange;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>A .css file holds only rules, with no style tags.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move the rules out",
+     "task": "<p>Move the rules from the style block into <strong>styles.css</strong>, delete the style block, and link the page to the stylesheet.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <style>",
+      "      h1 {",
+      "        color: teal;",
+      "      }",
+      "      p {",
+      "        font-size: 20px;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "    <p>Hello!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "/* Move the rules here */"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "    <p>Hello!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: teal;",
+       "}",
+       "p {",
+       "  font-size: 20px;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The rules now live in one file that every page can use.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "links-and-menus",
+   "lesson": "links-between-pages",
+   "title": "Links between your pages",
+   "intro": "<p>An <strong>internal link</strong> goes to another page of your own website with a relative path, such as <code>&lt;a href=\"about.html\"&gt;</code>. Put a <strong>navigation menu</strong> with the same links at the top of every page, so visitors can always reach every page.</p>",
+   "terms": [
+    {
+     "term": "internal link",
+     "say": "A link to another page of your own website, with a relative path."
+    },
+    {
+     "term": "navigation menu",
+     "say": "The same links on every page, so visitors can always move around."
+    }
+   ],
+   "steps": [
+    "Write the menu once: a <code>nav</code> holding one link for each page.",
+    "Use the exact file names: <code>index.html</code>, <code>about.html</code>.",
+    "Copy the menu into the top of the body of every page.",
+    "Style the menu in styles.css, so it looks the same everywhere.",
+    "Press Run and click every link on every page."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-site-menu.svg",
+     "alt": "The same menu on every page. Two pages of one website, the Home page index.html and the About us page about.html, both have the same navigation bar with the links Home, About and Join. The link for the page you are on is shown in yellow. The menu is a nav tag holding links with relative paths: index.html, about.html and join.html"
+    }
+   ],
+   "example": {
+    "title": "a menu on two pages",
+    "intro": "<p>Click <strong>Try it</strong>, press Run and move between the pages with the menu.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Home</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <nav>",
+     "      <a href=\"index.html\">Home</a>",
+     "      <a href=\"about.html\">About</a>",
+     "    </nav>",
+     "    <h1>Home</h1>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "about.html": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>About us</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"index.html\">Home</a>",
+      "      <a href=\"about.html\">About</a>",
+      "    </nav>",
+      "    <h1>About us</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  background: #f0f9ff;",
+      "}",
+      "h1 {",
+      "  color: navy;",
+      "}",
+      "nav {",
+      "  display: flex;",
+      "  gap: 16px;",
+      "  background: navy;",
+      "  padding: 10px;",
+      "}",
+      "nav a {",
+      "  color: white;",
+      "}"
+     ]
+    },
+    "explain": [
+     "Each page has its own copy of the same menu.",
+     "styles.css styles the menu on both pages."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<a href=\"home.html\">Home</a>",
+     "why": "The home page is called index.html.",
+     "right": "<a href=\"index.html\">Home</a>"
+    },
+    {
+     "wrong": "<a href=\"https://www.mysite.com/about.html\">About</a>",
+     "why": "A full address breaks while you test the website on your own computer. Use a relative path for your own pages.",
+     "right": "<a href=\"about.html\">About</a>"
+    },
+    {
+     "wrong": "(a menu only on index.html)",
+     "why": "Visitors on the other pages cannot move on. Every page needs the menu.",
+     "right": "<nav> ... </nav> on every page"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a link home",
+     "task": "<p>Add a link to the home page, index.html, on the about page.</p>",
+     "starter": [
+      "<h1>About us</h1>",
+      "<!-- Link home here -->"
+     ],
+     "solution": [
+      "<h1>About us</h1>",
+      "<a href=\"index.html\">Home</a>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>index.html is the home page.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the menu",
+     "task": "<p>One link in the menu on <strong>about.html</strong> is broken. Press Check your code, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"index.html\">Home</a>",
+      "      <a href=\"about.html\">About</a>",
+      "    </nav>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <nav>",
+       "      <a href=\"Index.html\">Home</a>",
+       "      <a href=\"about.html\">About</a>",
+       "    </nav>",
+       "    <h1>About us</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}",
+       "nav {",
+       "  display: flex;",
+       "  gap: 16px;",
+       "  background: navy;",
+       "  padding: 10px;",
+       "}",
+       "nav a {",
+       "  color: white;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"index.html\">Home</a>",
+      "      <a href=\"about.html\">About</a>",
+      "    </nav>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <nav>",
+       "      <a href=\"index.html\">Home</a>",
+       "      <a href=\"about.html\">About</a>",
+       "    </nav>",
+       "    <h1>About us</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}",
+       "nav {",
+       "  display: flex;",
+       "  gap: 16px;",
+       "  background: navy;",
+       "  padding: 10px;",
+       "}",
+       "nav a {",
+       "  color: white;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Index.html with a capital I is a different name from index.html.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A menu for both pages",
+     "task": "<p>Add the same menu to both pages, with links to index.html and about.html.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <h1>About us</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}",
+       "nav {",
+       "  display: flex;",
+       "  gap: 16px;",
+       "  background: navy;",
+       "  padding: 10px;",
+       "}",
+       "nav a {",
+       "  color: white;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"index.html\">Home</a>",
+      "      <a href=\"about.html\">About</a>",
+      "    </nav>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <title>About us</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <nav>",
+       "      <a href=\"index.html\">Home</a>",
+       "      <a href=\"about.html\">About</a>",
+       "    </nav>",
+       "    <h1>About us</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}",
+       "nav {",
+       "  display: flex;",
+       "  gap: 16px;",
+       "  background: navy;",
+       "  padding: 10px;",
+       "}",
+       "nav a {",
+       "  color: white;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Write the menu once, then copy it to the other page.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-cascade",
+   "lesson": "which-style-wins",
+   "title": "Which style wins: the cascade",
+   "intro": "<p>Styles come from three places: the stylesheet, an <strong>internal style</strong> block, and an <strong>inline style</strong> attribute. The <strong>cascade</strong> decides which wins. When two rules with the same selector clash, the last one wins, so a style block after the link tag beats the stylesheet. An inline style beats both. A rule with an id or a class still beats a plain tag rule.</p>",
+   "terms": [
+    {
+     "term": "cascade",
+     "say": "The rules that decide which style wins when two styles clash."
+    },
+    {
+     "term": "internal style",
+     "say": "A style block in the head. It styles one page only."
+    },
+    {
+     "term": "inline style",
+     "say": "A style attribute on one tag. It beats the other two."
+    }
+   ],
+   "steps": [
+    "Put rules for the whole website in styles.css.",
+    "For one page only, add a <code>style</code> block after the link tag.",
+    "Use an inline style only for one tag, and only when nothing else will do.",
+    "If a style does not show, ask: is another rule later, or more exact?"
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-site-cascade.svg",
+     "alt": "Which style wins: the cascade. Three rules give a paragraph a colour. The stylesheet styles.css, linked in the head, makes it blue. A style block that comes after the link makes it green, and wins over the stylesheet. A style attribute on the tag itself makes it red, and wins over both. So the paragraph Hello is red"
+    }
+   ],
+   "example": {
+    "title": "three colours, one winner",
+    "intro": "<p>Click <strong>Try it</strong>. Then move the style block above the link tag and press Run again.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Cascade</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "    <style>",
+     "      p {",
+     "        color: green;",
+     "      }",
+     "    </style>",
+     "  </head>",
+     "  <body>",
+     "    <p>Stylesheet, then a style block</p>",
+     "    <p style=\"color: red;\">An inline style</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "p {",
+      "  color: blue;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The first paragraph is green: the style block comes last.",
+     "The second is red: the inline style beats both."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<style> h1 { color: purple; } </style>\n<link rel=\"stylesheet\" href=\"styles.css\">",
+     "why": "The stylesheet comes last, so its h1 rule wins.",
+     "right": "<link rel=\"stylesheet\" href=\"styles.css\">\n<style> h1 { color: purple; } </style>"
+    },
+    {
+     "wrong": "<p style=\"color: red;\"> on every paragraph",
+     "why": "Inline styles on every tag are hard to change. Use one rule in styles.css.",
+     "right": "p { color: red; }"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Predict and check",
+     "task": "<p>Which colour will the heading be? Run it to check, then make it purple with an inline style.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Test</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  color: blue;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Test</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 style=\"color: purple;\">Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: blue;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The inline style beats the stylesheet.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Put them in order",
+     "task": "<p>Make the page's own rule win by putting the link tag and the style block in the right order.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Order</title>",
+      "    <style>",
+      "      h1 {",
+      "        color: orange;",
+      "      }",
+      "    </style>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  color: blue;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Order</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "    <style>",
+      "      h1 {",
+      "        color: orange;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: blue;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The later rule wins, so the style block goes after the link.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One page, one change",
+     "task": "<p>Without changing styles.css, make the paragraphs on this page grey with a style block.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Page</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p>One</p>",
+      "    <p>Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  color: black;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Page</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "    <style>",
+      "      p {",
+      "        color: grey;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <p>One</p>",
+      "    <p>Two</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p {",
+       "  color: black;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>A style block changes only its own page.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "email-and-targets",
+   "lesson": "email-links",
+   "title": "Email links and where links open",
+   "intro": "<p>A <strong>mailto:</strong> link opens the visitor's email app with a new email to you. <code>?subject=</code> fills in the <strong>subject</strong>, with <code>%20</code> for each space. The <strong>target</strong> attribute says where a link opens: <strong>_blank and _self</strong> mean a new tab or the same tab, and any other word makes a <strong>named window</strong> that is used again. A <strong>base target</strong> in the head sets the target for every link.</p>",
+   "terms": [
+    {
+     "term": "mailto:",
+     "say": "Starts a link that opens the visitor's email app, with a new email to that address."
+    },
+    {
+     "term": "subject",
+     "say": "?subject= fills in the email's subject line. Use %20 for a space."
+    },
+    {
+     "term": "target",
+     "say": "Says where a link opens."
+    },
+    {
+     "term": "_blank and _self",
+     "say": "_blank opens a new tab. _self opens in the same tab, which is the default."
+    },
+    {
+     "term": "named window",
+     "say": "A target with your own name opens one window, and every link with that name uses it again."
+    },
+    {
+     "term": "base target",
+     "say": "Sets the target for every link on the page. It goes in the head."
+    }
+   ],
+   "steps": [
+    "For an email link, write <code>href=\"mailto:</code>, then the address.",
+    "To fill in the subject, add <code>?subject=</code> and the words, with <code>%20</code> for spaces.",
+    "For another website, add <code>target=\"_blank\"</code> so your page stays open.",
+    "To set every link at once, put <code>&lt;base target=\"_blank\"&gt;</code> in the head.",
+    "Give a link its own target when it must open somewhere else."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-site-mailto.svg",
+     "alt": "An email link. The link href equals mailto colon club at school dot com, question mark subject equals Join percent 20 the percent 20 club, with the words Email us. Clicking it opens the visitor's email app with a new email to club at school dot com, with the subject Join the club already filled in. Percent 20 stands for a space in an address"
+    },
+    {
+     "src": "html-course-2/html2-site-targets.svg",
+     "alt": "Where a link opens. target equals underscore self opens the page in the same tab, which is what happens when there is no target. target equals underscore blank opens a new tab. A name such as target equals pics opens a window called pics, and every link with the same name uses that window again. A base tag in the head with target equals underscore blank makes every link on the page open a new tab"
+    }
+   ],
+   "example": {
+    "title": "a contact page",
+    "intro": "<p>Click <strong>Try it</strong>, press Run and click each link. A note says what would happen on a real website.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Contact</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Contact</h1>",
+     "    <p><a href=\"mailto:club@school.com?subject=Hello%20club\">Email us</a></p>",
+     "    <p><a href=\"https://www.nasa.gov\" target=\"_blank\">NASA</a></p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "  background: #f0f9ff;",
+      "}",
+      "h1 {",
+      "  color: navy;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The email link fills in the subject Hello club.",
+     "NASA opens in a new tab."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<a href=\"club@school.com\">Email us</a>",
+     "why": "Without mailto:, the browser looks for a file with that name.",
+     "right": "<a href=\"mailto:club@school.com\">Email us</a>"
+    },
+    {
+     "wrong": "mailto:club@school.com?subject=Join the club",
+     "why": "Spaces are not allowed in an address. Use %20.",
+     "right": "mailto:club@school.com?subject=Join%20the%20club"
+    },
+    {
+     "wrong": "<a href=\"https://www.nasa.gov\" target=\"blank\">",
+     "why": "The special value needs its underscore: _blank.",
+     "right": "<a href=\"https://www.nasa.gov\" target=\"_blank\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "An email link",
+     "task": "<p>Make a link that starts a new email to <code>art@school.com</code>.</p>",
+     "starter": [
+      "<!-- Write the email link here -->"
+     ],
+     "solution": [
+      "<a href=\"mailto:art@school.com\">Email the art club</a>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>mailto: comes before the address.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add a subject",
+     "task": "<p>Make the email link fill in the subject <strong>Art club</strong>.</p>",
+     "starter": [
+      "<a href=\"mailto:art@school.com\">Email us</a>"
+     ],
+     "solution": [
+      "<a href=\"mailto:art@school.com?subject=Art%20club\">Email us</a>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>?subject= adds the subject, and %20 is the space.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "New tabs for every link",
+     "task": "<p>Make every link on the page open a new tab with one tag in the head.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Links</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "    <!-- One tag here -->",
+      "  </head>",
+      "  <body>",
+      "    <p><a href=\"https://www.nasa.gov\">NASA</a></p>",
+      "    <p><a href=\"https://www.esa.int\">ESA</a></p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Links</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "    <base target=\"_blank\">",
+      "  </head>",
+      "  <body>",
+      "    <p><a href=\"https://www.nasa.gov\">NASA</a></p>",
+      "    <p><a href=\"https://www.esa.int\">ESA</a></p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "  background: #f0f9ff;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>base sets the target for every link that has none.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
