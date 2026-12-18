@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The iframe tag. An iframe is a window on your page that shows another page inside a box. The other page has its own scroll bar, and your own text carries on below it. The src attribute names the page to show and the title attribute describes it for screen readers</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A page inside a page: iframe</text>
+  <rect x="20" y="52" width="330" height="322" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 94V68a6 6 0 0 1 6-6h220a6 6 0 0 1 6 6V94" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="86" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">My page</text>
+  <rect x="32" y="102" width="306" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="122" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">my-page.html</text>
+  <rect x="28" y="138" width="314" height="228" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="185" y="172" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">My page</text>
+  <rect x="40" y="194" width="290" height="140" rx="0" fill="#f1f5f9" stroke="#6d28d9" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="56" y="210" width="258" height="28" rx="0" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="185" y="231" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Another page</text>
+  <text x="185" y="268" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">shown in a box</text>
+  <text x="185" y="292" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">with its own scroll</text>
+  <text x="185" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">My text carries on here.</text>
+  <text x="490" y="100" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">iframe</text>
+  <text x="490" y="128" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">is a window</text>
+  <text x="490" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">onto another</text>
+  <text x="490" y="176" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">page</text>
+  <path d="M424 150H356" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="20" y="388" width="600" height="80" rx="8" fill="#0b1220"/>
+  <text x="34" y="423.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;iframe</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"sample-page.html"</tspan></text>
+  <text x="34" y="453.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">        title</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"A sample page"</tspan><tspan fill="#7dd3fc">&gt;&lt;/iframe&gt;</tspan></text>
+</svg>

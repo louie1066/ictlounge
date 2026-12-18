@@ -472,7 +472,8 @@
           } else if (pathM && files && !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(pathM[3].trim()) && pathM[3].trim()) {
             var want = cleanPath(pathM[3].split("#")[0]);
             var isPage = /\.(html?|css)$/i.test(want);
-            if (isPage && want && !has(files, want)) {
+            // sample-page.html is a sample file of the course (an iframe shows it), so it is not a missing file
+            if (isPage && want && !has(files, want) && SAMPLE_MEDIA.indexOf(want.replace(/^(images\/)?/, "")) === -1) {
               var near = Object.keys(files).filter(function (f) { return f.toLowerCase() === want.toLowerCase(); })[0];
               add(lt, "Your website has no file called <code>" + escapeHtml(want) + "</code>." + (near
                 ? " There is <code>" + escapeHtml(near) + "</code>: file names must match exactly, capital letters included."
@@ -571,7 +572,7 @@
   var SITE_ADDRESS = "https://computelounge.com";
   /* HTML Course 2 adds a sound clip, a video, its captions and a poster picture (made by scripts/make_html2_media.py). Like the
      pictures they load by their short name, or inside an images/ folder (src="images/chime.mp3"), as a website with folders would. */
-  var SAMPLE_MEDIA = ["chime.mp3", "ball.mp4", "ball.vtt", "ball-poster.png"];
+  var SAMPLE_MEDIA = ["chime.mp3", "ball.mp4", "ball.vtt", "ball-poster.png", "sample-page.html"];   // sample-page.html is shown by an iframe (Section 6)
   var MEDIA_DIR = "/images/html-course-2/";
   function has(obj, key) { return !!obj && Object.prototype.hasOwnProperty.call(obj, key); }
   function sampleUrl(v) {
@@ -588,7 +589,7 @@
     return has(added, short) ? added[short] : "";
   }
   function withPictures(code, added) {
-    code = code.replace(/<(img|audio|video|source|track)\b[^>]*>/gi, function (tag) {
+    code = code.replace(/<(img|audio|video|source|track|iframe)\b[^>]*>/gi, function (tag) {
       return tag.replace(/(\s(?:src|poster)\s*=\s*)(["'])(.*?)\2/gi, function (all, before, quote, value) {
         var v = value.trim(), url = addedUrl(v, added) || sampleUrl(v);
         return url ? before + quote + url + quote : all;

@@ -610,9 +610,79 @@ def section_5():
     write("html2-table-align.svg", svg("Lining up text in a table cell. Three tall cells show the word Maths. In the first, text-align left and vertical-align top put the word in the top left corner. In the second, centre and middle put it in the middle. In the third, right and bottom put it in the bottom right corner. The text-align property moves words left or right and the vertical-align property moves them up or down", parts))
 
 
+def section_6():
+    def player(x, y, w, tag_fill="#e2e8f0"):
+        """A media control bar: play button, progress line, volume. Returns parts."""
+        return [rect(x, y, w, 56, tag_fill, INK, 3, rx=28),
+                f'<path d="M{x + 24} {y + 16}L{x + 24} {y + 40}L{x + 44} {y + 28}Z" fill="{INK}"/>',
+                rect(x + 66, y + 25, w - 200, 6, "#ffffff", INK, 2, rx=3), f'<circle cx="{x + 100}" cy="{y + 28}" r="9" fill="{BLUE[1]}"/>',
+                text(x + w - 104, y + 35, "0:01", size=18),
+                f'<path d="M{x + w - 62} {y + 22}h8l10-8v28l-10-8h-8z" fill="{INK}"/>', f'<path d="M{x + w - 42} {y + 20}q9 8 0 16" fill="none" stroke="{INK}" stroke-width="3"/>']
+
+    # 1. audio
+    parts = [text(320, 38, "Sound on a page: audio", size=26, bold=True),
+             *player(110, 70, 420),
+             text(154, 150, "play and pause", size=19, bold=True, fill=GREEN[1]),
+             text(320, 150, "where it is", size=19, bold=True, fill=BLUE[1]),
+             text(496, 150, "volume", size=19, bold=True, fill=PURPLE[1]),
+             *code_panel(20, 176, 600, 112, [[("<audio", C_TAG), (" src", CP), ("=", C_TEXT), ('"chime.mp3"', CV), (" controls", CP), (">", C_TAG)], [("</audio>", C_TAG)]], size=22, pad=14),
+             box(20, 306, 290, 150, GREEN, rx=10), text(165, 340, "with controls", size=22, bold=True, fill=GREEN[1]), *player(34, 358, 262, "#ffffff")[:3], text(165, 442, "the player shows", size=19),
+             box(330, 306, 290, 150, RED, rx=10), text(475, 340, "without controls", size=22, bold=True, fill=RED[1]), text(475, 392, "nothing shows", size=22), text(475, 442, "the page looks empty", size=19)]
+    write("html2-media-audio.svg", svg("The audio tag. The audio tag with a src attribute holds the name of the sound file, such as chime dot mp3. With the controls attribute the browser shows a player with a play and pause button, a bar that shows where you are, and a volume button. Without controls the player does not show, so the page looks empty", parts))
+
+    # 2. video + poster
+    b, top = browser(20, 56, 300, 272, tab="Bounce", url="bounce.html")
+    parts = [text(320, 36, "Video on a page: video", size=26, bold=True), *b,
+             rect(40, top + 10, 260, 104, "#bbf7d0", GREEN[1], 3), f'<circle cx="170" cy="{top + 62}" r="24" fill="#f97316" stroke="{INK}" stroke-width="3"/>',
+             *player(40, top + 124, 260, "#e2e8f0")[:3],
+             text(470, 88, "the picture", size=20, bold=True, fill=GREEN[1]), text(470, 114, "is the poster", size=20, bold=True, fill=GREEN[1]), arrow("M370 100H326", width=3, color=GREEN[1]),
+             text(470, 214, "the bar is made", size=20, bold=True, fill=PURPLE[1]), text(470, 240, "by controls", size=20, bold=True, fill=PURPLE[1]), arrow("M370 226H326", width=3, color=PURPLE[1]),
+             *code_panel(20, 340, 600, 124, [[("<video", C_TAG), (" src", CP), ("=", C_TEXT), ('"ball.mp4"', CV)], [("       poster", CP), ("=", C_TEXT), ('"ball-poster.png"', CV)], [("       controls", CP), (">", C_TAG), ("</video>", C_TAG)]], size=21, pad=14)]
+    write("html2-media-video.svg", svg("The video tag. The video tag with a src attribute holds the name of the video file, such as ball dot mp4. The poster attribute names a picture that shows before the video starts, and the controls attribute adds the play bar under the picture", parts))
+
+    # 3. autoplay and muted
+    def row(y, code_text, ok, words, sub):
+        col = GREEN if ok else RED
+        return [box(20, y, 600, 100, col, rx=10), text(36, y + 36, code_text, size=22, bold=True, mono=True, anchor="start"),
+                text(36, y + 70, words, size=21, anchor="start", bold=True, fill=col[1]), text(36, y + 92, sub, size=18, anchor="start")]
+    parts = [text(320, 36, "autoplay, muted and loop", size=26, bold=True),
+             *row(54, "<video autoplay>", False, "Blocked: it waits for a click", "A video with sound may not start by itself."),
+             *row(164, "<video autoplay muted>", True, "Plays by itself, with no sound", "The browser allows it because the sound is off."),
+             *row(274, "<video autoplay muted loop>", True, "Plays again and again", "loop starts the video again when it ends."),
+             box(20, 384, 600, 80, AMBER, rx=10), text(320, 416, "Browsers stop sound that starts by itself.", size=21, bold=True), text(320, 448, "A visitor can still press play when they are ready.", size=20)]
+    write("html2-media-autoplay.svg", svg("Autoplay, muted and loop. A video with autoplay alone is usually blocked by the browser, because a sound that starts by itself is annoying. A video with autoplay and muted plays by itself with the sound off. Adding loop makes the video start again when it ends", parts))
+
+    # 4. aspect ratio
+    parts = [text(320, 36, "The shape of a video", size=26, bold=True),
+             rect(20, 70, 288, 162, "#bfdbfe", BLUE[1], 3), text(164, 160, "16 : 9", size=30, bold=True), text(164, 262, "wide, like most videos", size=19), text(164, 286, "aspect-ratio: 16 / 9;", size=19, bold=True, mono=True),
+             rect(344, 70, 216, 162, "#ddd6fe", PURPLE[1], 3), text(452, 160, "4 : 3", size=30, bold=True), text(452, 262, "older and squarer", size=19), text(452, 286, "aspect-ratio: 4 / 3;", size=19, bold=True, mono=True),
+             box(20, 312, 290, 140, RED, rx=10), text(165, 344, "Width and height both", size=20, bold=True, fill=RED[1]), text(165, 370, "set by hand", size=20, bold=True, fill=RED[1]), text(165, 404, "the picture can look", size=19), text(165, 428, "squashed or stretched", size=19),
+             box(330, 312, 290, 140, GREEN, rx=10), text(475, 344, "Set the width only", size=20, bold=True, fill=GREEN[1]), text(475, 370, "and give an aspect-ratio", size=20, bold=True, fill=GREEN[1]), text(475, 404, "the height follows", size=19), text(475, 428, "and the shape is kept", size=19)]
+    write("html2-media-ratio.svg", svg("The shape of a video. The aspect ratio is the width compared with the height. A 16 to 9 video is wide, like most videos, and a 4 to 3 video is squarer. Setting both a width and a height by hand can squash or stretch the picture. Setting only a width and an aspect ratio lets the height follow, so the shape is kept", parts))
+
+    # 5. fallback and captions
+    parts = [text(320, 36, "Fallback text and captions", size=26, bold=True),
+             *code_panel(20, 56, 600, 148, [[("<video", C_TAG), (" src", CP), ("=", C_TEXT), ('"ball.mp4"', CV), (" controls", CP), (">", C_TAG)], [("  <track", C_TAG), (" kind", CP), ("=", C_TEXT), ('"captions"', CV), (" src", CP), ("=", C_TEXT), ('"ball.vtt"', CV), (">", C_TAG)], [("  Your browser cannot play this video.", C_TEXT)], [("</video>", C_TAG)]], size=21, pad=12),
+             box(20, 226, 290, 150, GREEN, rx=10), text(165, 258, "Browser can play it", size=21, bold=True, fill=GREEN[1]), rect(60, 276, 210, 58, "#bbf7d0", GREEN[1], 3), text(165, 312, "the video", size=21), text(165, 358, "fallback words stay hidden", size=18),
+             box(330, 226, 290, 150, AMBER, rx=10), text(475, 258, "Browser cannot", size=21, bold=True, fill=AMBER[1]), rect(360, 276, 230, 58, "#ffffff", AMBER[1], 3), text(475, 301, "Your browser cannot", size=18), text(475, 322, "play this video.", size=18), text(475, 358, "the words show instead", size=18),
+             box(20, 392, 600, 74, BLUE, rx=10), text(320, 424, "track adds captions: the words people say or hear.", size=21, bold=True), text(320, 452, "They help people who cannot hear, and anyone with the sound off.", size=19)]
+    write("html2-media-fallback.svg", svg("Fallback text and captions. Words written between the video tags are fallback text. A browser that can play the video hides them, and a browser that cannot play it shows them instead. A track tag with kind captions and a captions file adds captions, the words that are spoken or heard, which help people who cannot hear and anyone who has the sound off", parts))
+
+    # 6. iframe
+    b, top = browser(20, 52, 330, 322, tab="My page", url="my-page.html")
+    parts = [text(320, 34, "A page inside a page: iframe", size=26, bold=True), *b,
+             text(185, top + 34, "My page", size=24, bold=True), rect(40, top + 56, 290, 140, "#f1f5f9", PURPLE[1], 4, dash="8 6"),
+             rect(56, top + 72, 258, 28, "#ddd6fe", PURPLE[1], 2), text(185, top + 93, "Another page", size=19, bold=True),
+             text(185, top + 130, "shown in a box", size=19), text(185, top + 154, "with its own scroll", size=19), text(185, top + 226, "My text carries on here.", size=19),
+             text(490, 100, "iframe", size=22, bold=True, mono=True, fill=PURPLE[1]), text(490, 128, "is a window", size=20), text(490, 152, "onto another", size=20), text(490, 176, "page", size=20), arrow("M424 150H356", width=3, color=PURPLE[1]),
+             *code_panel(20, 388, 600, 80, [[("<iframe", C_TAG), (" src", CP), ("=", C_TEXT), ('"sample-page.html"', CV)], [("        title", CP), ("=", C_TEXT), ('"A sample page"', CV), ("></iframe>", C_TAG)]], size=21, pad=14)]
+    write("html2-media-iframe.svg", svg("The iframe tag. An iframe is a window on your page that shows another page inside a box. The other page has its own scroll bar, and your own text carries on below it. The src attribute names the page to show and the title attribute describes it for screen readers", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()
