@@ -5152,7 +5152,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .ce-panel[hidden] { display: none; }
 .ce-panel:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ce-gutter, .ce-highlight, .ce-area {
-  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.5; tab-size: 2;
+  font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: var(--ce-fs, 0.9rem); line-height: 1.5; tab-size: 2;
   letter-spacing: 0; font-variant-ligatures: none; white-space: pre; text-size-adjust: none; -webkit-text-size-adjust: none;
 }
 .ce-gutter { margin: 0; padding: 10px 8px 30px; overflow: hidden; text-align: right; user-select: none; color: var(--ce-gutter-text); background: var(--ce-gutter-bg); border-right: 1px solid var(--border); }
@@ -5164,7 +5164,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   overflow: auto; background: transparent; color: transparent; caret-color: var(--ce-text); outline: none;
 }
 .ce-area::selection { background: var(--ce-select); color: transparent; }
-@media (pointer: coarse) { .ce-gutter, .ce-highlight, .ce-area { font-size: 16px; } }   /* 16px stops phones zooming in when a box is tapped */
+@media (pointer: coarse) { .ce-gutter, .ce-highlight, .ce-area { font-size: var(--ce-fs, 16px); } }   /* 16px stops phones zooming in when a box is tapped */
 .ce-tag, .ce-sel { color: var(--ce-tag); }
 .ce-sel { color: var(--ce-sel); }
 .ce-attr { color: var(--ce-attr); }
@@ -7256,7 +7256,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .ce.ce--full, .py.py--full, .hc-full { --fs-zoom: 1.3; }
 @media (min-width: 1600px) { .ce.ce--full, .py.py--full, .hc-full { --fs-zoom: 1.5; } }
 @media (min-width: 1024px) {   /* the HTML, CSS and JavaScript Editor has full screen from 1024px up */
-  .ce.ce--full :is(.ce-gutter, .ce-highlight, .ce-area) { font-size: calc(0.9rem * var(--fs-zoom)); }
+  .ce.ce--full :is(.ce-gutter, .ce-highlight, .ce-area) { font-size: calc(var(--ce-fs, 0.9rem) * var(--fs-zoom)); }
   .ce.ce--full .ce-preview { zoom: var(--fs-zoom); }   /* text and pictures in the previewed page grow, like zooming a browser tab */
 }
 .hc-full .hc-preview { zoom: var(--fs-zoom); height: calc(var(--ce-h) / var(--fs-zoom)); }   /* the box keeps the height of the code box */

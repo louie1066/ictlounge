@@ -992,5 +992,31 @@
   showTab("html", false);
   root.hidden = false;
   LANGS.forEach(function (lang) { syncScroll(lang); });
+
+  // Text size (A- and A+): one size for all three code boxes, the same sizes as the Python Editor. The coloured copy, the line numbers and the
+  // typing box all read --ce-fs (css/styles.css), so they always stay level. The choice is kept under its own localStorage key, not in the saved code.
+  var SIZES = [14, 16, 18, 20, 24, 28, 32];   // text sizes in px
+  var SIZE_KEY = STORE_KEY + "-size";
+  var sizeIndex = window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? 1 : 0;   // phones start at 16px, which stops them zooming in when a box is tapped
+  try {
+    var savedSize = parseInt(localStorage.getItem(SIZE_KEY), 10);
+    if (SIZES[savedSize]) { sizeIndex = savedSize; }
+  } catch (e) { /* storage is off: the editor starts at the normal size */ }
+  var smallerButton = $("[data-smaller]"), biggerButton = $("[data-bigger]");
+  function applySize() {
+    root.style.setProperty("--ce-fs", SIZES[sizeIndex] + "px");
+    smallerButton.disabled = sizeIndex === 0;
+    biggerButton.disabled = sizeIndex === SIZES.length - 1;
+    LANGS.forEach(function (lang) { syncScroll(lang); });
+  }
+  function changeSize(step) {
+    sizeIndex = Math.max(0, Math.min(SIZES.length - 1, sizeIndex + step));
+    applySize();
+    try { localStorage.setItem(SIZE_KEY, String(sizeIndex)); } catch (e) { /* storage is off or full */ }
+  }
+  smallerButton.addEventListener("click", function () { changeSize(-1); });
+  biggerButton.addEventListener("click", function () { changeSize(1); });
+  applySize();
+
   stale(false);
 })();
