@@ -207,7 +207,8 @@
   ];
 
   var STORE_KEY = "computelounge-python-editor-v1";
-  var SIZES = [14, 16, 18, 20, 24, 28, 32];   // text sizes in px for A- and A+
+  var SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32];   // text sizes in px for A- and A+
+  var OLD_SIZES = [14, 16, 18, 20, 24, 28, 32];       // the list before 10 and 12 were added: older saved code holds a position in this list
   var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   var MAX_OUTPUT = 200000;                     // characters kept in the output box
   var MAX_FILE = 500 * 1024;                   // largest .py file that can be opened
@@ -277,8 +278,12 @@
   area.setAttribute("autocomplete", "off");
   area.setAttribute("autocapitalize", "off");
   area.setAttribute("autocorrect", "off");
+  var measure = document.createElement("div");   // invisible copy of the text, used to count how many rows each line takes when Wrap is on
+  measure.className = "ce-measure";
+  measure.setAttribute("aria-hidden", "true");
   wrap.appendChild(pre);
   wrap.appendChild(area);
+  wrap.appendChild(measure);
   panel.appendChild(gutter);
   panel.appendChild(wrap);
 
@@ -289,14 +294,46 @@
   traceBar.hidden = true;
   wrap.insertBefore(traceBar, area);
   var escapeArmed = false;  // true after Esc, so the next Tab leaves the box
+  var wrapOn = true;        // Wrap: on/off (set at start-up)
+  var rowStart = [];        // rowStart[i] = how many rows of text come before line i + 1 (the same as i when Wrap is off)
+  var rowCount = [];        // rowCount[i] = how many rows line i + 1 takes (1 unless Wrap is on and the line is long)
+
+  // With Wrap on, a long line takes more than one row, so its number is followed by empty rows. The invisible copy (.ce-measure) gets the
+  // same font and the same width as the text inside the typing box, and each line's height is read from it. The coloured copy gets a right
+  // padding that matches the typing box's scroll bar, so both wrap at exactly the same place.
+  function measureRows(lines) {
+    var cs = window.getComputedStyle(area), i;
+    var padLeft = parseFloat(cs.paddingLeft) || 0, padRight = parseFloat(cs.paddingRight) || 0;
+    var width = area.clientWidth - padLeft - padRight;
+    rowStart = []; rowCount = [];
+    if (!wrapOn || width <= 0) {   // Wrap off, or the box is hidden: one row per line
+      pre.style.paddingRight = "";
+      for (i = 0; i < lines.length; i++) { rowStart.push(i); rowCount.push(1); }
+      return;
+    }
+    pre.style.paddingRight = (wrap.clientWidth - area.clientWidth + padRight) + "px";
+    var row = parseFloat(cs.lineHeight) || 20, html = "", total = 0;
+    measure.style.width = width + "px";
+    measure.style.fontFamily = cs.fontFamily; measure.style.fontSize = cs.fontSize; measure.style.lineHeight = cs.lineHeight;
+    measure.style.letterSpacing = cs.letterSpacing; measure.style.tabSize = cs.tabSize;
+    for (i = 0; i < lines.length; i++) { html += "<div>" + (escapeHtml(lines[i]) || " ") + "</div>"; }
+    measure.innerHTML = html;
+    for (i = 0; i < lines.length; i++) {
+      var rows = Math.max(1, Math.round(measure.children[i].offsetHeight / row));
+      rowStart.push(total); rowCount.push(rows); total += rows;
+    }
+    measure.innerHTML = "";
+  }
 
   function paint() {
     var text = area.value;
     pre.innerHTML = colourPython(text) + "\n";   // the extra line keeps the last empty line the same height as the textarea
-    var lines = text.split("\n").length, numbers = [];
-    for (var i = 1; i <= lines; i++) {
+    var lines = text.split("\n"), numbers = [];
+    measureRows(lines);
+    for (var i = 1; i <= lines.length; i++) {
       numbers.push(i === errorLine ? "<span class=\"py-errline\">" + i + "</span>" :
         i === traceLine ? "<span class=\"py-traceno\">" + i + "</span>" : String(i));
+      for (var extra = rowCount[i - 1] - 1; extra > 0; extra--) { numbers.push(""); }
     }
     gutter.innerHTML = numbers.join("\n");
     syncScroll();
@@ -384,7 +421,7 @@
     area.focus();
     area.setSelectionRange(start, start + lines[n - 1].length);
     var lineHeight = parseFloat(getComputedStyle(area).lineHeight) || 20;
-    area.scrollTop = Math.max(0, (n - 3) * lineHeight);
+    area.scrollTop = Math.max(0, ((rowStart[n - 1] || 0) - 2) * lineHeight);
     syncScroll();
   }
 
@@ -1273,8 +1310,8 @@
     traceNext.innerHTML = "Next line to run: <strong>line " + n + "</strong> <code>" + escapeHtml(text) + "</code>";
     // Scroll the code box so the line is in view
     var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
-    var top = (n - 1) * lh;
-    if (top < area.scrollTop || top + lh > area.scrollTop + area.clientHeight - 20) {
+    var top = (rowStart[n - 1] === undefined ? n - 1 : rowStart[n - 1]) * lh, rows = rowCount[n - 1] || 1;
+    if (top < area.scrollTop || top + rows * lh > area.scrollTop + area.clientHeight - 20) {
       area.scrollTop = Math.max(0, top - 2 * lh);
       syncScroll();
     }
@@ -1285,8 +1322,8 @@
     var lh = parseFloat(getComputedStyle(area).lineHeight) || 20;
     var padTop = parseFloat(getComputedStyle(area).paddingTop) || 0;
     traceBar.hidden = false;
-    traceBar.style.height = lh + "px";
-    traceBar.style.transform = "translateY(" + (padTop + (traceLine - 1) * lh - area.scrollTop) + "px)";
+    traceBar.style.height = (rowCount[traceLine - 1] || 1) * lh + "px";   // a wrapped line is marked over all of its rows
+    traceBar.style.transform = "translateY(" + (padTop + (rowStart[traceLine - 1] === undefined ? traceLine - 1 : rowStart[traceLine - 1]) * lh - area.scrollTop) + "px)";
   }
 
   // The program has ended: changes made by the last line go into the table.
@@ -1365,7 +1402,7 @@
 
   /* ---------- 8. Text size, full screen, saving, Reset and start-up ---------- */
 
-  var sizeIndex = COARSE ? 1 : 0;
+  var sizeIndex = Math.max(0, SIZES.indexOf(COARSE ? 16 : 14));   // phones and tablets start at 16px, computers at 14px
 
   function applySize() {
     root.style.setProperty("--py-fs", SIZES[sizeIndex] + "px");
@@ -1401,11 +1438,101 @@
     }
   });
 
+  // Wrap: on/off. On by default, so students can see the end of every line. The choice is kept under its own localStorage key.
+  var WRAP_KEY = STORE_KEY + "-wrap";
+  var wrapButton = $("[data-wrap]");
+  try { if (localStorage.getItem(WRAP_KEY) === "off") { wrapOn = false; } } catch (e) { /* storage is off: wrap stays on */ }
+  function applyWrap() {
+    root.classList.toggle("ce--wrap", wrapOn);
+    wrapButton.textContent = wrapOn ? "Wrap: on" : "Wrap: off";
+    wrapButton.setAttribute("aria-pressed", wrapOn ? "true" : "false");
+    area.setAttribute("wrap", wrapOn ? "soft" : "off");
+    paint();
+  }
+  wrapButton.addEventListener("click", function () {
+    wrapOn = !wrapOn;
+    applyWrap();
+    try { localStorage.setItem(WRAP_KEY, wrapOn ? "on" : "off"); } catch (e) { /* storage is off or full */ }
+  });
+
+  // Drag bar between the code box and the output (computers, 1024px and up; the bar is hidden below that, where the boxes are stacked).
+  // It sets how much of the width each side gets. The columns read --ce-colA and --ce-colB and the bar reads --ce-split (css/styles.css).
+  // Pointer capture keeps the drag going over the output box. Mouse, touch and pen all work. Arrow keys move it by 2% (10% with Shift),
+  // Home or a double click puts it back to the starting width. The width is kept under its own localStorage key.
+  var SPLIT_KEY = STORE_KEY + "-split";
+  var SPLIT_START = 0.535;                                   // the code box starts a little wider than the output (1.15 : 1)
+  var SPLIT_MIN = 0.25, SPLIT_MAX = 0.75, SPLIT_GAP = 20;   // each side keeps at least a quarter of the width; the gap between the columns is 20px
+  var workspace = $(".py-workspace");
+  var splitBar = document.createElement("div");
+  splitBar.className = "ce-split";
+  splitBar.setAttribute("role", "separator");
+  splitBar.setAttribute("aria-orientation", "vertical");
+  splitBar.setAttribute("aria-label", "Width of the code box");
+  splitBar.setAttribute("aria-valuemin", String(SPLIT_MIN * 100));
+  splitBar.setAttribute("aria-valuemax", String(SPLIT_MAX * 100));
+  splitBar.tabIndex = 0;
+  workspace.appendChild(splitBar);
+  var splitRatio = SPLIT_START;
+  try {
+    var savedSplit = parseFloat(localStorage.getItem(SPLIT_KEY));
+    if (savedSplit >= SPLIT_MIN && savedSplit <= SPLIT_MAX) { splitRatio = savedSplit; }
+  } catch (e) { /* storage is off: the two sides start at the normal widths */ }
+  function applySplit() {
+    splitRatio = Math.max(SPLIT_MIN, Math.min(SPLIT_MAX, splitRatio));
+    root.style.setProperty("--ce-colA", (splitRatio * 100).toFixed(2) + "fr");
+    root.style.setProperty("--ce-colB", ((1 - splitRatio) * 100).toFixed(2) + "fr");
+    root.style.setProperty("--ce-split", splitRatio.toFixed(4));
+    splitBar.setAttribute("aria-valuenow", String(Math.round(splitRatio * 100)));
+  }
+  function saveSplit() {
+    try { localStorage.setItem(SPLIT_KEY, splitRatio.toFixed(4)); } catch (e) { /* storage is off or full */ }
+  }
+  splitBar.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) { return; }
+    event.preventDefault();
+    splitBar.setPointerCapture(event.pointerId);
+    splitBar.classList.add("is-dragging");
+    splitBar.focus();
+  });
+  splitBar.addEventListener("pointermove", function (event) {
+    if (!splitBar.hasPointerCapture(event.pointerId)) { return; }
+    var box = workspace.getBoundingClientRect();
+    splitRatio = (event.clientX - box.left - SPLIT_GAP / 2) / (box.width - SPLIT_GAP);
+    applySplit();
+  });
+  function endDrag(event) {
+    if (!splitBar.hasPointerCapture(event.pointerId)) { return; }
+    splitBar.releasePointerCapture(event.pointerId);
+    splitBar.classList.remove("is-dragging");
+    saveSplit();
+  }
+  splitBar.addEventListener("pointerup", endDrag);
+  splitBar.addEventListener("pointercancel", endDrag);
+  splitBar.addEventListener("dblclick", function () { splitRatio = SPLIT_START; applySplit(); saveSplit(); });
+  splitBar.addEventListener("keydown", function (event) {
+    var step = event.shiftKey ? 0.1 : 0.02;
+    if (event.key === "ArrowLeft") { splitRatio -= step; }
+    else if (event.key === "ArrowRight") { splitRatio += step; }
+    else if (event.key === "Home") { splitRatio = SPLIT_START; }
+    else { return; }
+    event.preventDefault();
+    applySplit();
+    saveSplit();
+  });
+  applySplit();
+
+  // When the code box changes width (the bar is dragged, the window is resized, full screen, a scroll bar appears), the wrapped rows are measured again.
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { if (wrapOn) { paint(); } }).observe(area);
+  } else {
+    window.addEventListener("resize", function () { if (wrapOn) { paint(); } });
+  }
+
   var saveTimer = null;
   function saveSoon() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify({ code: area.value, name: nameBox.value, size: sizeIndex })); } catch (e) { /* storage blocked or full */ }
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ code: area.value, name: nameBox.value, px: SIZES[sizeIndex] })); } catch (e) { /* storage blocked or full */ }
     }, 400);
   }
 
@@ -1414,7 +1541,9 @@
       var data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (data && typeof data.code === "string") {
         if (typeof data.name === "string") { nameBox.value = cleanName(data.name); }
-        if (typeof data.size === "number" && SIZES[data.size]) { sizeIndex = data.size; }
+        // The size is saved in px. Code saved before 10px and 12px were added holds a position in the old list instead, so that is converted.
+        var savedPx = typeof data.px === "number" ? data.px : (typeof data.size === "number" ? OLD_SIZES[data.size] : 0);
+        if (SIZES.indexOf(savedPx) !== -1) { sizeIndex = SIZES.indexOf(savedPx); }
         return data.code;
       }
     } catch (e) { /* nothing saved, or storage blocked */ }
@@ -1427,14 +1556,16 @@
   function disarm() {
     resetArmed = false;
     resetBtn.textContent = "Reset";
+    resetBtn.classList.remove("is-armed");
     cancelBtn.hidden = true;
   }
   resetBtn.addEventListener("click", function () {
     if (!resetArmed) {
       resetArmed = true;
-      resetBtn.textContent = "Click again to reset";
+      resetBtn.textContent = "Sure?";   // short, so the button does not grow and push the buttons after it onto the next line
+      resetBtn.classList.add("is-armed");
       cancelBtn.hidden = false;
-      say("Reset replaces your code with the starter program. Click again to reset, or Cancel.");
+      say("Click Sure? to reset your code, or Cancel.");
       return;
     }
     disarm();
@@ -1457,6 +1588,7 @@
 
   var saved = load();
   area.value = saved === null ? STARTER : saved;
+  applyWrap();
   applySize();
   root.hidden = false;
   syncScroll();

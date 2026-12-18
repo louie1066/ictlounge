@@ -5237,6 +5237,11 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .py-fileinput:focus-visible + .py-open { outline: 3px solid var(--focus); outline-offset: 2px; }
 .py-size { display: inline-flex; gap: 6px; }
 .py-size-btn { min-width: 3rem; }
+.py-wrapbtn { min-width: 6.75rem; }   /* "Wrap: on" and "Wrap: off" take the same room, so the buttons after it do not move */
+/* Reset asks "Sure?" and shows Cancel. The group always has room for both, and the buttons never split onto two lines, so Reset stays where it is. */
+.py-resetgroup { display: inline-flex; flex-wrap: nowrap; gap: 10px; min-width: 12rem; }
+.py-resetbtn { min-width: 5.5rem; white-space: nowrap; }
+.py-toolbar .py-resetbtn.is-armed { border-color: #dc2626; }
 .py-status { min-height: 1.5em; }
 .py-linkbtn { padding: 0; font: inherit; font-weight: 700; color: var(--link, var(--accent-cyan)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .py-linkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -5280,7 +5285,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
 .py-turtle canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; }
 .py--running .py-run { opacity: 0.45; }
 @media (min-width: 1024px) {
-  .py-workspace { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .py-workspace { grid-template-columns: minmax(0, var(--ce-colA, 1.15fr)) minmax(0, var(--ce-colB, 1fr)); }   /* js/python-editor.js sets --ce-colA, --ce-colB and --ce-split when the bar is dragged; the bar itself is the .ce-split rule above */
   .py-console { height: calc(var(--ce-h) + 2px); }
 }
 /* Full screen: the editor covers the whole window. The page behind it does not scroll. */
