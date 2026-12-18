@@ -10,7 +10,7 @@ window.CodeEditorSamples = (function () {
 
   var BLANK = {
     id: "blank", name: "Blank page",
-    html: lines("<html>", "<body>", "", "</body>", "</html>"),
+    html: lines("<!DOCTYPE html>", "<html>", "<body>", "", "</body>", "</html>"),
     css: "/* CSS goes here */",
     js: "// JavaScript goes here"
   };

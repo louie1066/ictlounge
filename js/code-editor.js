@@ -18,7 +18,7 @@
   /* ---------- 1. Starter code and helpers ---------- */
 
   // The editor opens with an empty page (the "Blank page" sample). The other samples are in js/code-editor-samples.js.
-  var SAMPLES = window.CodeEditorSamples || { list: [], blank: { html: "<html>\n<body>\n\n</body>\n</html>", css: "/* CSS goes here */", js: "// JavaScript goes here" } };
+  var SAMPLES = window.CodeEditorSamples || { list: [], blank: { html: "<!DOCTYPE html>\n<html>\n<body>\n\n</body>\n</html>", css: "/* CSS goes here */", js: "// JavaScript goes here" } };
   var STARTER = SAMPLES.blank;
 
   var LANGS = ["html", "css", "js"];
