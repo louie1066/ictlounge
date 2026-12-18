@@ -1,0 +1,57 @@
+{
+ "puzzles": [
+  {"id": "again-1", "cols": 4, "rows": 1, "pip": [0, 0], "presents": [[3, 0]],
+   "blocks": ["right", "repeat"], "solution": [{"repeat": 3, "do": ["right"]}],
+   "say": "Look! A repeat block. It does a block again and again. Tap repeat. Tap right. Make the number 3!",
+   "win": "Right, right, right! One block did it three times!"},
+  {"id": "again-2", "cols": 6, "rows": 1, "pip": [0, 0], "presents": [[5, 0]],
+   "blocks": ["right", "repeat"], "solution": [{"repeat": 5, "do": ["right"]}],
+   "say": "The {gift} is very far away! Use repeat to save tapping. How many steps?",
+   "win": "Five steps with just two blocks! Clever!"},
+  {"id": "again-3", "cols": 1, "rows": 5, "pip": [0, 4], "presents": [[0, 0]],
+   "blocks": ["up", "repeat"], "solution": [{"repeat": 4, "do": ["up"]}],
+   "say": "Pip needs to go a long way up. Use repeat with the up arrow.",
+   "win": "Up, up, up, up! Super!"},
+  {"id": "again-4", "cols": 4, "rows": 4, "pip": [0, 3], "presents": [[3, 0]],
+   "blocks": ["up", "right", "repeat"], "solution": [{"repeat": 3, "do": ["up", "right"]}],
+   "say": "Pip climbs the snowy stairs: up, right, up, right. What goes again and again?",
+   "win": "A pattern! Up, right, up, right, up, right!"},
+  {"id": "again-5", "cols": 4, "rows": 1, "pip": [0, 0], "presents": [[3, 0]],
+   "blocks": ["right", "gift", "repeat"], "solution": [{"repeat": 3, "do": ["right"]}, "gift"],
+   "say": "Walk to the {gift} with repeat. Then tap pick up. Pick up goes after the repeat!",
+   "win": "You used repeat and pick up! Hooray!"},
+  {"id": "again-6", "cols": 5, "rows": 2, "pip": [0, 1], "presents": [[4, 0]], "tree": [4, 1],
+   "things": [{"type": "snowman", "at": [2, 1]}],
+   "blocks": ["up", "down", "right", "gift", "repeat"],
+   "solution": ["up", {"repeat": 4, "do": ["right"]}, "gift", "down"],
+   "say": "Go up and round the snowman. Use repeat. Get the {gift}. Then go to the {home}!",
+   "win": "Wonderful! You are a repeat champion!"}
+ ],
+ "grownups": {
+  "learn": "Coders do not like doing the same thing over and over by hand, so they use a loop. In this section your child learns that the repeat block does the blocks inside it again and again, and that the number says how many times. Using repeat makes the code shorter.",
+  "words": [
+    ["Repeat", "do the same thing again."],
+    ["Loop", "the coder's word for repeating."],
+    ["Pattern", "something that happens again and again in the same way."]
+  ],
+  "help": [
+    "Ask \"What is Pip doing again and again?\" before choosing the blocks to repeat.",
+    "Count the steps together to choose the number.",
+    "Try without repeat first, then with it. Ask \"Which code is shorter?\"",
+    "Look for patterns in the real world, like stairs, fence posts or a drum beat.",
+    "Stop after 10 to 15 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Clap, Stomp, Repeat",
+   "need": "Just you and your child, and a bit of space.",
+   "steps": [
+    "Make a simple pattern together: clap, stomp.",
+    "Say \"Repeat three times!\" and do clap, stomp, clap, stomp, clap, stomp.",
+    "Now let your child make up a pattern and say how many times to repeat it.",
+    "Do their pattern exactly. Count the repeats out loud.",
+    "Try a longer pattern, like clap, clap, stomp."
+   ],
+   "why": "This shows that a repeat (a loop) does the same instructions again and again, a set number of times."
+  }
+ }
+}
