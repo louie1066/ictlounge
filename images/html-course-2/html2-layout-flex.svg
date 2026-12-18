@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>display flex makes a row. With no flex, the three boxes A, B and C each sit on their own line. When the parent box has display flex, the boxes sit side by side in a row. The parent box is the flex container and its children are the flex items. The rule is .row with display flex</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">display: flex makes a row</text>
+  <text x="150" y="74" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no flex</text>
+  <rect x="30" y="88" width="240" height="196" rx="0" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="46" y="102" width="208" height="46" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="150" y="133" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="46" y="162" width="208" height="46" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="150" y="193" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="46" y="222" width="208" height="46" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="150" y="253" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="150" y="308" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">each box on its own line</text>
+  <text x="470" y="74" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">display: flex</text>
+  <rect x="320" y="88" width="300" height="80" rx="0" fill="#ffffff" stroke="#15803d" stroke-width="4" stroke-dasharray="8 6"/>
+  <rect x="336" y="104" width="82" height="48" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="377.0" y="134.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="430" y="104" width="82" height="48" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="471.0" y="134.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="524" y="104" width="82" height="48" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+  <text x="565.0" y="134.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="470" y="198" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">flex container</text>
+  <text x="470" y="222" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">the box with display: flex</text>
+  <text x="470" y="258" font-size="19" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">flex items</text>
+  <text x="470" y="282" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">its children, now in a row</text>
+  <rect x="20" y="330" width="600" height="132" rx="8" fill="#0b1220"/>
+  <text x="34" y="366.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.row</tspan><tspan fill="#f8fafc"> {</tspan></text>
+  <text x="34" y="397.9" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  display</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">flex</tspan><tspan fill="#f8fafc">;</tspan></text>
+  <text x="34" y="429.8" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">}</tspan></text>
+</svg>
