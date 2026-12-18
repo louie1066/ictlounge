@@ -95,7 +95,7 @@
   var STORE = "computelounge-blockscourse-v1";
   var state = load();
 
-  function blank() { return { v: 1, puzzles: {}, stickers: {}, xmas: "auto", voice: true, sound: true }; }
+  function blank() { return { v: 1, puzzles: {}, stickers: {}, xmas: "auto", voice: true, sound: true, peek: false }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -314,6 +314,8 @@
     g.code = el("div", "bc-code");
     g.code.appendChild(codeHead);
     g.code.appendChild(g.strip);
+    g.peek = el("p", "bc-peek");
+    g.code.appendChild(g.peek);
     var row = el("div", "bc-controls");
     row.appendChild(g.palette);
     row.appendChild(g.go);
@@ -544,6 +546,18 @@
       });
     }
     draw(g.program, g.strip);
+    g.drawPeek();
+  };
+
+  // Grown-up peek: Pip's blocks written as words. Shown only when the grown-ups menu switches it on.
+  Game.prototype.drawPeek = function () {
+    var g = this;
+    g.peek.hidden = !state.peek;
+    if (!state.peek) return;
+    function words(list) {
+      return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + words(b.body) + " }" : b.op === "gift" ? "pick up" : b.op; }).join(", ");
+    }
+    g.peek.textContent = "Grown-up peek: " + (g.program.length ? words(g.program) : "no blocks yet");
   };
 
   Game.prototype.light = function (step) {
@@ -695,6 +709,7 @@
     body.innerHTML =
       row("Voice", "voice", [["true", "On"], ["false", "Off"]]) +
       row("Sounds", "sound", [["true", "On"], ["false", "Off"]]) +
+      row("Grown-up peek (show Pip's code as words under the blocks)", "peek", [["true", "On"], ["false", "Off"]]) +
       row("Christmas extras (hat, presents, tree)", "xmas", [["auto", "December to mid January"], ["on", "Always"], ["off", "Never (fish and igloo)"]]) +
       '<p class="quiz-buttons"><button type="button" class="quiz-button" data-bc-save>Save progress</button>' +
       '<input type="file" id="bc-load-' + Math.random().toString(36).slice(2, 7) + '" class="visually-hidden" accept=".json,application/json" data-bc-load>' +
@@ -738,7 +753,7 @@
         : Promise.resolve(window.confirm("Take away all stars and stickers?"));
       ask.then(function (yes) {
         if (!yes) return;
-        var keep = { xmas: state.xmas, voice: state.voice, sound: state.sound };
+        var keep = { xmas: state.xmas, voice: state.voice, sound: state.sound, peek: state.peek };
         state = Object.assign(blank(), keep);
         save();
         status.textContent = "Progress cleared.";
