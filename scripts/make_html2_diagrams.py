@@ -1136,6 +1136,90 @@ def section_10():
     write("html2-head-layers.svg", svg("Three layers of a web page. HTML is the content: the words, pictures and links, such as a button. CSS is the presentation: how the page looks, such as a navy button with white text. JavaScript is the behaviour: what the page does, such as showing a message when the button is clicked. Keep each layer in its own place", parts))
 
 
+def section_11():
+    # 1. Site map of a three-page website
+    def page_box(x, y, name, file, col):
+        return [box(x, y, 200, 76, col, rx=10), text(x + 100, y + 34, name, size=26, bold=True), text(x + 100, y + 62, file, size=19, mono=True)]
+    parts = [text(320, 34, "A site map", size=26, bold=True),
+             *page_box(220, 56, "Home", "index.html", BLUE), *page_box(40, 216, "Events", "events.html", GREEN), *page_box(400, 216, "Join", "join.html", AMBER),
+             arrow("M250 134L150 212"), arrow("M130 212L230 134"), arrow("M390 134L490 212"), arrow("M510 212L410 134"),
+             arrow("M244 244H396"), arrow("M396 264H244"),
+             box(220, 372, 200, 60, GREY, rx=10), text(320, 410, "styles.css", size=24, bold=True, mono=True),
+             arrow("M220 402H14V96H216", color="#64748b", width=3),
+             text(320, 462, "Every page links to the other two and to one stylesheet.", size=19)]
+    write("html2-final-sitemap.svg", svg("A site map of a three-page website. The Home page, index.html, is at the top. The Events page, events.html, and the Join page, join.html, are below it. Arrows run both ways between Home and Events, between Home and Join, and between Events and Join, so every page links to the other two. A grey box at the bottom, styles.css, is the one stylesheet that all three pages use", parts))
+
+    # 2. Wireframes: desktop and phone
+    def blk(x, y, w, h, name, col):
+        return [box(x, y, w, h, col, rx=6, sw=2), text(x + w / 2, y + h / 2 + 7, name, size=20, bold=True)]
+    parts = [text(320, 34, "A wireframe", size=26, bold=True),
+             rect(20, 56, 380, 340, WHITE[0], LINE, 3, rx=8),
+             *blk(32, 68, 356, 54, "header", AMBER), *blk(32, 130, 356, 40, "nav", PURPLE),
+             *blk(32, 178, 232, 160, "main", BLUE), *blk(272, 178, 116, 160, "aside", GREEN), *blk(32, 346, 356, 40, "footer", GREY),
+             text(210, 424, "Desktop", size=21, bold=True),
+             rect(450, 56, 150, 340, WHITE[0], LINE, 3, rx=14),
+             *blk(460, 68, 130, 40, "header", AMBER), *blk(460, 114, 130, 56, "nav", PURPLE), *blk(460, 176, 130, 112, "main", BLUE),
+             *blk(460, 294, 130, 46, "aside", GREEN), *blk(460, 346, 130, 40, "footer", GREY),
+             text(525, 424, "Phone", size=21, bold=True),
+             text(320, 464, "Draw the boxes first. Then write the code.", size=19)]
+    write("html2-final-wireframe.svg", svg("A wireframe of a page, drawn before any code. On the left, the desktop layout is boxes labelled header, nav, main and aside side by side, and footer. On the right, the phone layout has the same boxes stacked one under another in a narrow column, with the aside under the main part", parts))
+
+    # 3. Colour palette and contrast
+    sw = [("#1e3a8a", "navy", "#ffffff"), ("#ffffff", "white", INK), ("#f97316", "orange", INK), ("#dbeafe", "light blue", INK)]
+    parts = [text(320, 34, "A colour palette", size=26, bold=True)]
+    for k, (c, n, tc) in enumerate(sw):
+        x = 20 + k * 150
+        parts += [rect(x, 56, 130, 110, c, INK, 3, rx=10), text(x + 65, 100, n, size=22, bold=True, fill=tc), text(x + 65, 130, c, size=18, mono=True, fill=tc)]
+    parts += [text(320, 214, "Contrast: can you read it?", size=24, bold=True),
+              rect(20, 234, 290, 120, "#ffffff", INK, 3, rx=10), text(165, 288, "Easy to read", size=28, bold=True, fill="#1e3a8a"), text(165, 328, "navy on white", size=19),
+              rect(330, 234, 290, 120, "#ffffff", INK, 3, rx=10), text(475, 288, "Hard to read", size=28, bold=True, fill="#cbd5e1"), text(475, 328, "pale grey on white", size=19),
+              box(20, 376, 290, 50, GREEN, rx=10), text(165, 409, "Good contrast", size=21, bold=True, fill=GREEN[1]),
+              box(330, 376, 290, 50, RED, rx=10), text(475, 409, "Poor contrast", size=21, bold=True, fill=RED[1]),
+              text(320, 462, "Pick 3 or 4 colours and use them on every page.", size=19)]
+    write("html2-final-palette.svg", svg("A colour palette and contrast. Four swatches: navy, white, orange and light blue, each with its code. Below, two boxes compare contrast. Navy text on a white background is easy to read and has good contrast. Pale grey text on a white background is hard to read and has poor contrast", parts))
+
+    # 4. The page template
+    def row(x, y, w, name, col):
+        return [box(x, y, w, 40, col, rx=8, sw=2), text(x + w / 2, y + 27, name, size=18, bold=True)]
+    hx, bx = 20, 340
+    parts = [text(320, 34, "A page template", size=26, bold=True),
+             box(hx, 56, 290, 350, AMBER, rx=12), text(hx + 145, 90, "head", size=26, bold=True, mono=True, fill=AMBER[1]),
+             *row(hx + 14, 108, 262, "charset utf-8", WHITE), *row(hx + 14, 156, 262, "viewport", WHITE), *row(hx + 14, 204, 262, "title", WHITE),
+             *row(hx + 14, 252, 262, "description", WHITE), *row(hx + 14, 300, 262, "link to styles.css", WHITE),
+             text(hx + 145, 372, "the same on every page", size=18, fill=AMBER[1], bold=True),
+             box(bx, 56, 280, 350, BLUE, rx=12), text(bx + 140, 90, "body", size=26, bold=True, mono=True, fill=BLUE[1]),
+             *row(bx + 14, 108, 252, "header", WHITE), *row(bx + 14, 156, 252, "nav", WHITE), *row(bx + 14, 204, 252, "main", WHITE),
+             *row(bx + 14, 252, 252, "footer", WHITE),
+             text(bx + 140, 322, "the same menu", size=18, fill=BLUE[1], bold=True), text(bx + 140, 346, "on every page", size=18, fill=BLUE[1], bold=True),
+             text(320, 452, "Copy the template, then change the title and the main part.", size=19)]
+    write("html2-final-template.svg", svg("A page template. The head holds five lines that are the same on every page: the charset utf-8, the viewport, a title, a description and the link to styles.css. The body holds a header, a nav menu, a main part and a footer. The menu is the same on every page, and the title and the main part change", parts))
+
+    # 5. Test checklist
+    items = ["Every link goes to the right page", "Every path is relative", "The page fits Phone, Tablet and Desktop", "The spelling is right", "Every picture has alt text", "The headings are in order"]
+    parts = [text(320, 34, "Test checklist", size=26, bold=True)]
+    for k, it in enumerate(items):
+        y = 62 + k * 58
+        parts += [rect(30, y, 40, 40, GREEN[0], GREEN[1], 3, rx=6), f'<path d="M39 {y + 21}L48 {y + 31}L63 {y + 9}" fill="none" stroke="{GREEN[1]}" stroke-width="6"/>',
+                  text(88, y + 28, it, size=22, anchor="start")]
+    parts += [box(30, 420, 580, 44, AMBER, rx=10), text(320, 450, "Fix one mistake. Then test again.", size=22, bold=True, fill=AMBER[1])]
+    write("html2-final-checklist.svg", svg("A test checklist with six ticked boxes: every link goes to the right page, every path is relative, the page fits Phone, Tablet and Desktop, the spelling is right, every picture has alt text, and the headings are in order. A note at the bottom says to fix one mistake and then test again", parts))
+
+    # 6. Going online
+    b, btop = browser(416, 150, 214, 170, tab="Space Club", url="www.spaceclub.example")
+    parts = [text(320, 34, "Putting a website online", size=26, bold=True),
+             box(20, 150, 130, 150, AMBER, rx=12), text(85, 182, "my-website", size=19, bold=True, mono=True),
+             text(85, 214, "index.html", size=18, mono=True), text(85, 240, "events.html", size=18, mono=True), text(85, 266, "styles.css", size=18, mono=True),
+             arrow("M154 225H212"), text(183, 205, "upload", size=18, bold=True, fill=AMBER[1]),
+             box(216, 130, 130, 190, BLUE, rx=12), text(281, 172, "web host", size=24, bold=True, fill=BLUE[1]),
+             text(281, 206, "keeps your", size=18), text(281, 228, "files safe and", size=18), text(281, 250, "ready to send", size=18),
+             arrow("M412 225H350"), text(381, 205, "visit", size=18, bold=True, fill=GREEN[1]),
+             *b, text(523, btop + 40, "Space Club", size=22, bold=True), text(523, btop + 72, "Welcome!", size=18),
+             text(630, 112, "domain name", size=20, bold=True, fill=GREEN[1], anchor="end"), arrow("M600 122V196", color=GREEN[1], width=3),
+             text(320, 400, "1. Upload your files to a web host.", size=21),
+             text(320, 432, "2. Visitors type your domain name.", size=21)]
+    write("html2-final-online.svg", svg("Putting a website online. A folder called my-website holds index.html, events.html and styles.css. An arrow labelled upload carries the files to a web host, a computer that keeps the files ready to send. An arrow labelled visit goes from a browser showing the address www.spaceclub.example, which is the domain name, to the web host, and the page Space Club appears", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -1147,3 +1231,4 @@ if __name__ == "__main__":
     section_8()
     section_9()
     section_10()
+    section_11()

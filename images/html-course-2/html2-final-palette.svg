@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A colour palette and contrast. Four swatches: navy, white, orange and light blue, each with its code. Below, two boxes compare contrast. Navy text on a white background is easy to read and has good contrast. Pale grey text on a white background is hard to read and has poor contrast</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A colour palette</text>
+  <rect x="20" y="56" width="130" height="110" rx="10" fill="#1e3a8a" stroke="#1e293b" stroke-width="3"/>
+  <text x="85" y="100" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">navy</text>
+  <text x="85" y="130" font-size="18" text-anchor="middle" fill="#ffffff" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#1e3a8a</text>
+  <rect x="170" y="56" width="130" height="110" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="235" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">white</text>
+  <text x="235" y="130" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#ffffff</text>
+  <rect x="320" y="56" width="130" height="110" rx="10" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+  <text x="385" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">orange</text>
+  <text x="385" y="130" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#f97316</text>
+  <rect x="470" y="56" width="130" height="110" rx="10" fill="#dbeafe" stroke="#1e293b" stroke-width="3"/>
+  <text x="535" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">light blue</text>
+  <text x="535" y="130" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#dbeafe</text>
+  <text x="320" y="214" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Contrast: can you read it?</text>
+  <rect x="20" y="234" width="290" height="120" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="165" y="288" font-size="28" text-anchor="middle" fill="#1e3a8a" font-weight="700" xml:space="preserve">Easy to read</text>
+  <text x="165" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">navy on white</text>
+  <rect x="330" y="234" width="290" height="120" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="475" y="288" font-size="28" text-anchor="middle" fill="#cbd5e1" font-weight="700" xml:space="preserve">Hard to read</text>
+  <text x="475" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">pale grey on white</text>
+  <rect x="20" y="376" width="290" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="409" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Good contrast</text>
+  <rect x="330" y="376" width="290" height="50" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="409" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Poor contrast</text>
+  <text x="320" y="462" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Pick 3 or 4 colours and use them on every page.</text>
+</svg>
