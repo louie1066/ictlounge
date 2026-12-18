@@ -626,7 +626,14 @@
     } else if (data.type === "nav") {
       var target = data.href.replace(/^\.\//, "").replace(/[?#].*$/, "");
       var found = pageIndex(target);
-      if (found !== -1) { openPage(found, true); say("Opened " + pages[current].name + " from a link in the preview."); statusLine.classList.remove("ce-bad"); }
+      if (found !== -1) {
+        // A link to another of your pages shows that page in the preview straight away, as a real link would. The code box switches to the same page,
+        // so the code and the preview always match. (Only a click on a link does this: typing never redraws the preview, only Run does.)
+        openPage(found, true);
+        draw();
+        say("Showing " + pages[current].name + " in the preview. The code box now shows that page too.");
+        statusLine.classList.remove("ce-bad");
+      }
       else { errorLine.textContent = "That link goes to “" + target + "”, but you have no page with that name. Use New page to make it."; }
     } else if (data.type === "img") {
       errorLine.textContent = data.src
