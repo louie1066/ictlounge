@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Koch rule. A straight line of length len is replaced by four lines, each one third as long. The turtle goes straight, turns left 60, goes, turns right 120, goes, turns left 60, goes. The middle two lines make a pointed bump.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The Koch rule</text>
+  <path d="M80.0 100.0 L560.0 100.0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="76" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">one line, len long</text>
+  <path d="M320 118V168" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="344" y="150" font-size="21" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">replace it with four lines</text>
+  <path d="M80.0 396.0 L240.0 396.0 L320.0 257.4 L400.0 396.0 L560.0 396.0" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80.0" cy="396.0" r="6" fill="#1e293b"/>
+  <circle cx="240.0" cy="396.0" r="6" fill="#1e293b"/>
+  <circle cx="320.0" cy="257.4" r="6" fill="#1e293b"/>
+  <circle cx="400.0" cy="396.0" r="6" fill="#1e293b"/>
+  <circle cx="560.0" cy="396.0" r="6" fill="#1e293b"/>
+  <text x="160" y="424" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">len / 3</text>
+  <text x="236" y="322" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">len / 3</text>
+  <text x="404" y="322" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">len / 3</text>
+  <text x="480" y="424" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">len / 3</text>
+  <text x="240.0" y="430.0" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">LT 60</text>
+  <text x="320.0" y="243.43593539448977" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">RT 120</text>
+  <text x="400.0" y="430.0" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">LT 60</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">The turns add up to 0: 60 - 120 + 60.</text>
+</svg>

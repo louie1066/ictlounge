@@ -6,6 +6,7 @@ Same look as the Course 1 diagrams (scripts/make_logo_diagrams.py, whose helpers
 thick lines, a 640 x 480 view box and text 20px or larger. Every diagram gets a <title>; the lesson JSON carries the longer alt text.
 Add the diagrams for each new section as a new function, and call it at the bottom.
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -1520,7 +1521,280 @@ def section_6():
     write("logo2-clock-finished.svg", svg("The finished clock face with twelve dots, red at 3, 6, 9 and 12, and two hands showing 10:10. The thick blue hour hand points just past 10 and the thinner red minute hand points at 2", body))
 
 
+# ---------------------------------------------------------------- Section 7: Recursion and Fractals
+def _alts():
+    """The long alt text of each picture, read from section-7.json (run make_logo2_section7.py first), used as the SVG title."""
+    f = OUT.parent.parent / "content" / "logo-course-2" / "section-7.json"
+    alts = {}
+    if f.exists():
+        def walk(o):
+            if isinstance(o, dict):
+                if "src" in o and "alt" in o:
+                    alts[o["src"].split("/")[-1]] = o["alt"]
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(json.loads(f.read_text(encoding="utf-8")))
+    return alts
+
+
+def _turtle_pts(start, heading, cmds):
+    """Walks the turtle in screen coordinates (y down). heading is clockwise from the top. cmds: ("F", n), ("L", a), ("R", a)."""
+    x, y = start
+    h = heading
+    pts = [(x, y)]
+    for c, v in cmds:
+        if c == "F":
+            x += v * math.sin(math.radians(h))
+            y -= v * math.cos(math.radians(h))
+            pts.append((x, y))
+        elif c == "L":
+            h -= v
+        else:
+            h += v
+    return pts
+
+
+def koch_cmds(length, level, out=None):
+    out = [] if out is None else out
+    if level == 0:
+        out.append(("F", length))
+        return out
+    koch_cmds(length / 3, level - 1, out)
+    out.append(("L", 60))
+    koch_cmds(length / 3, level - 1, out)
+    out.append(("R", 120))
+    koch_cmds(length / 3, level - 1, out)
+    out.append(("L", 60))
+    koch_cmds(length / 3, level - 1, out)
+    return out
+
+
+def sierp_tris(x, y, size, level, out=None):
+    """Triangles pointing up, bottom-left corner (x, y) in screen coordinates."""
+    out = [] if out is None else out
+    if level == 0:
+        out.append([(x, y), (x + size, y), (x + size / 2, y - size * math.sqrt(3) / 2)])
+        return out
+    h = size / 2
+    sierp_tris(x, y, h, level - 1, out)
+    sierp_tris(x + h, y, h, level - 1, out)
+    sierp_tris(x + h / 2, y - h * math.sqrt(3) / 2, h, level - 1, out)
+    return out
+
+
+def tree_segs(x, y, heading, size, a, scale, stop, out=None):
+    out = [] if out is None else out
+    if size < stop:
+        return out
+    x2, y2 = x + size * scale * math.sin(math.radians(heading)), y - size * scale * math.cos(math.radians(heading))
+    out.append((x, y, x2, y2, size))
+    tree_segs(x2, y2, heading - a, size * 0.7, a, scale, stop, out)
+    tree_segs(x2, y2, heading + a, size * 0.7, a, scale, stop, out)
+    return out
+
+
+TRUNK = "#92400e"
+LEAF = "#15803d"
+
+
+def tree_svg(segs, leaf_below=12, wscale=0.05, scale=1.0):
+    body = []
+    for x1, y1, x2, y2, size in sorted(segs, key=lambda s: -s[4]):
+        col = LEAF if size < leaf_below else TRUNK
+        body.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="{max(1.6, size * scale * wscale):.1f}" stroke-linecap="round"/>')
+    return body
+
+
+def unfold(title_text, left, right, alt, name, down_label="Going down", up_label="Coming back up"):
+    """Rows of calls going down on the left, and the answers coming back up on the right."""
+    body = [text(320, 34, title_text, size=27, bold=True), text(160, 70, down_label, size=21, bold=True, fill=BLUE[1]), text(480, 70, up_label, size=21, bold=True, fill=GREEN[1])]
+    n = len(left)
+    for i in range(n):
+        y = 84 + i * 72
+        base = i == n - 1
+        body += [box(20, y, 300, 52, AMBER if base else BLUE, rx=8), text(170, y + 34, left[i], size=21, mono=True, bold=True, fill=AMBER[1] if base else BLUE[1]),
+                 box(380, y, 240, 52, GREEN, rx=8), text(500, y + 34, right[i], size=22, mono=True, bold=True, fill=GREEN[1]),
+                 f'<path d="M322 {y + 26}H378" stroke="{LINE}" stroke-width="3" stroke-dasharray="6 6" fill="none"/>']
+        if i < n - 1:
+            body.append(arrow(f"M170 {y + 54}V{y + 70}", width=4, marker="b", color=BLUE[1]))
+            body.append(arrow(f"M500 {y + 70}V{y + 54}", width=4, marker="g", color=GREEN[1]))
+    body.append(text(320, 462, "The base case turns the calls around.", size=21, bold=True, fill=LINE))
+    write(name, svg(alt, body))
+
+
+def section_7():
+    alts = _alts()
+
+    def A(name, fallback):
+        return alts.get(name, fallback)
+
+    # 1. Base case and recursive case as a flow chart
+    n = "logo2-base-case.svg"
+    body = [text(320, 34, "The two parts of recursion", size=27, bold=True),
+            *term(40, 56, 200, 44, "COUNTDOWN :n", BLUE, size=20), arrow("M140 102V128", width=4),
+            *diamond(140, 178, 220, 100, ":n = 0 ?", AMBER, size=22),
+            arrow("M250 178H300", width=4, marker="r", color=RED[1]), text(275, 166, "yes", size=19, bold=True, fill=RED[1]),
+            *term(302, 156, 96, 44, "STOP", RED, size=22),
+            arrow("M140 228V262", width=4), text(158, 252, "no", size=19, bold=True, anchor="start", fill=GREEN[1]),
+            *proc_box(40, 264, 200, 46, "PRINT :n", GREEN, size=21, mono=True), arrow("M140 312V338", width=4),
+            *proc_box(40, 340, 200, 46, "COUNTDOWN :n - 1", GREEN, size=19, mono=True),
+            f'<path d="M40 363H18V178H30" fill="none" stroke="{LINE}" stroke-width="4" marker-end="url(#a)"/>',
+            box(24, 404, 214, 46, AMBER, rx=8), text(131, 434, "Base case: stop", size=20, bold=True, fill=AMBER[1]),
+            box(262, 404, 214, 46, GREEN, rx=8), text(369, 434, "Recursive case: go on", size=19, bold=True, fill=GREEN[1]),
+            *code_panel(414, 56, 210, 226, ["TO COUNTDOWN :n", " IF :n = 0 [", "  PRINT [Go!]", "  STOP]", " PRINT :n", " COUNTDOWN", "   :n - 1", "END"], size=17, pad=10)]
+    body += [text(520, 306, "Each call is closer", size=19, bold=True, fill=LINE), text(520, 330, "to the base case.", size=19, bold=True, fill=LINE)]
+    write(n, svg(A(n, "A flow chart for a recursive procedure"), body))
+
+    # 2. Call stack for DOWN 3
+    n = "logo2-call-stack.svg"
+    body = [text(320, 34, "The call stack for DOWN 3", size=27, bold=True), text(130, 74, "Call stack", size=22, bold=True, fill=LINE)]
+    names = ["DOWN 0", "DOWN 1", "DOWN 2", "DOWN 3"]
+    for i, nm in enumerate(names):
+        y = 100 + i * 70
+        top = i == 0
+        body += [box(30, y, 200, 56, AMBER if top else BLUE, rx=8), text(130, y + 37, nm, size=24, mono=True, bold=True, fill=AMBER[1] if top else BLUE[1])]
+    body += [text(130, 392, "oldest, finishes last", size=19, fill=LINE), text(130, 442, "newest on top", size=19, bold=True, fill=AMBER[1]),
+             f'<path d="M258 130H238" stroke="{AMBER[1]}" stroke-width="4" marker-end="url(#a)" fill="none"/>', text(262, 108, "finishes", size=18, bold=True, anchor="start", fill=AMBER[1]), text(262, 128, "first", size=18, bold=True, anchor="start", fill=AMBER[1])]
+    body += [box(380, 70, 240, 330, GREY, rx=8), text(392, 96, "Output", size=20, anchor="start", bold=True, fill=LINE)]
+    rows = [("3", BLUE), ("2", BLUE), ("1", BLUE), ("bottom", AMBER), ("1", GREEN), ("2", GREEN), ("3", GREEN)]
+    for i, (r, c) in enumerate(rows):
+        body.append(text(404, 136 + i * 38, r, size=26, mono=True, bold=True, anchor="start", fill=c[1]))
+    body += [text(492, 132, "going down", size=19, bold=True, anchor="start", fill=BLUE[1]), text(492, 290, "coming back,", size=19, bold=True, anchor="start", fill=GREEN[1]), text(492, 312, "top call first", size=19, bold=True, anchor="start", fill=GREEN[1])]
+    body += [text(500, 428, "Each call waits for", size=19, bold=True, fill=LINE), text(500, 452, "the call above it.", size=19, bold=True, fill=LINE)]
+    write(n, svg(A(n, "The call stack for DOWN 3"), body))
+
+    # 3 and 4. Unfolding FACT and SUMTO
+    n = "logo2-fact-unfold.svg"
+    unfold("FACT 4 unfolding", ["FACT 4 = 4 * FACT 3", "FACT 3 = 3 * FACT 2", "FACT 2 = 2 * FACT 1", "FACT 1 = 1 * FACT 0", "FACT 0 = 1  (base)"],
+           ["4 * 6 = 24", "3 * 2 = 6", "2 * 1 = 2", "1 * 1 = 1", "1"], A(n, "FACT 4 unfolding"), n)
+    n = "logo2-sumto-unfold.svg"
+    unfold("SUMTO 4 unfolding", ["SUMTO 4 = 4 + SUMTO 3", "SUMTO 3 = 3 + SUMTO 2", "SUMTO 2 = 2 + SUMTO 1", "SUMTO 1 = 1 + SUMTO 0", "SUMTO 0 = 0  (base)"],
+           ["4 + 6 = 10", "3 + 3 = 6", "2 + 1 = 3", "1 + 0 = 1", "0"], A(n, "SUMTO 4 unfolding"), n)
+
+    # 5. Loop or recursion
+    n = "logo2-loop-vs-recursion.svg"
+    body = [text(320, 34, "Two ways to add 1 + 2 + 3 + 4", size=27, bold=True), text(160, 74, "Loop (iteration)", size=23, bold=True, fill=BLUE[1]), text(480, 74, "Recursion", size=23, bold=True, fill=GREEN[1]),
+            *code_panel(20, 92, 280, 80, ["FOR [i 1 4 1] [", " MAKE \"total", "  :total + :i]"], size=16, pad=8)]
+    vals = [0, 1, 3, 6, 10]
+    for i, v in enumerate(vals):
+        x = 22 + i * 56
+        last = i == len(vals) - 1
+        body += [box(x, 214, 48, 50, GREEN if last else GREY, rx=6), text(x + 24, 248, str(v), size=24, mono=True, bold=True, fill=GREEN[1] if last else INK)]
+        if i < 4:
+            body.append(arrow(f"M{x + 49} 239H{x + 55}", width=3))
+    body += [text(160, 296, "one box called total,", size=20, fill=LINE), text(160, 322, "its value changes", size=20, fill=LINE), text(160, 366, "total: 0, 1, 3, 6, 10", size=21, mono=True, bold=True, fill=BLUE[1]),
+             text(160, 410, "Short. Fast. No pile of calls.", size=20, bold=True)]
+    for i in range(5):
+        y = 92 + i * 56
+        body += [box(342, y, 140, 44, AMBER if i == 4 else GREY, rx=6), text(412, y + 30, f"SUMTO {4 - i}", size=21, mono=True, bold=True, fill=AMBER[1] if i == 4 else INK),
+                 text(556, y + 30, f"gives {[10, 6, 3, 1, 0][i]}", size=21, mono=True, bold=True, fill=GREEN[1])]
+    body += [text(480, 388, "a pile of waiting calls,", size=20, fill=LINE), text(480, 414, "answers come back up", size=20, fill=LINE), text(480, 450, "Good for shapes made of copies.", size=19, bold=True)]
+    write(n, svg(A(n, "Two ways to add 1 + 2 + 3 + 4"), body))
+
+    # 6. The Koch rule
+    n = "logo2-koch-rule.svg"
+    body = [text(320, 34, "The Koch rule", size=27, bold=True), path([(80, 100), (560, 100)], color=BLUE[1], width=7), text(320, 76, "one line, len long", size=21, bold=True, fill=BLUE[1]),
+            arrow("M320 118V168", width=5), text(344, 150, "replace it with four lines", size=21, bold=True, anchor="start", fill=LINE)]
+    pts = _turtle_pts((80, 396), 90, [("F", 160), ("L", 60), ("F", 160), ("R", 120), ("F", 160), ("L", 60), ("F", 160)])
+    body += [path(pts, color=GREEN[1], width=7)]
+    for (x, y) in pts:
+        body.append(dotc(x, y, col=INK, r=6))
+    body += [text(160, 424, "len / 3", size=20, bold=True), text(236, 322, "len / 3", size=20, bold=True, anchor="end"), text(404, 322, "len / 3", size=20, bold=True, anchor="start"), text(480, 424, "len / 3", size=20, bold=True),
+             text(pts[1][0], pts[1][1] + 34, "LT 60", size=21, bold=True, fill=RED[1]), text(pts[2][0], pts[2][1] - 14, "RT 120", size=21, bold=True, fill=RED[1]), text(pts[3][0], pts[3][1] + 34, "LT 60", size=21, bold=True, fill=RED[1]),
+             text(320, 462, "The turns add up to 0: 60 - 120 + 60.", size=20, fill=LINE)]
+    write(n, svg(A(n, "The Koch rule"), body))
+
+    # 7. Koch curve level by level (2 x 2)
+    n = "logo2-koch-levels.svg"
+    body = [text(320, 32, "The Koch curve, level by level", size=26, bold=True)]
+    for lv in range(4):
+        cx0 = 20 + (lv % 2) * 310
+        cy0 = 56 + (lv // 2) * 210
+        body += [box(cx0, cy0, 300, 196, GREY, rx=10), text(cx0 + 150, cy0 + 30, f"Level {lv}: {4 ** lv} line{'s' if lv else ''}", size=22, bold=True)]
+        pts = _turtle_pts((cx0 + 20, cy0 + 150), 90, koch_cmds(260, lv))
+        body.append(path(pts, color=BLUE[1] if lv < 3 else GREEN[1], width=4 if lv < 2 else (3 if lv == 2 else 2.2)))
+    write(n, svg(A(n, "The Koch curve at levels 0, 1, 2 and 3"), body))
+
+    # 8. Snowflake
+    n = "logo2-koch-snowflake.svg"
+    body = [text(320, 34, "Three curves make a snowflake", size=26, bold=True), text(150, 86, "1. A triangle", size=22, bold=True, fill=BLUE[1]), text(485, 86, "2. A curve on every side", size=22, bold=True, fill=GREEN[1])]
+    tri = _turtle_pts((50, 150), 90, [("F", 190), ("R", 120), ("F", 190), ("R", 120), ("F", 190)])
+    body += [path(tri, color=BLUE[1], width=6)]
+    for (a, b, lab) in ((0, 1, "1"), (1, 2, "2"), (2, 3, "3")):
+        mx, my = (tri[a][0] + tri[b][0]) / 2, (tri[a][1] + tri[b][1]) / 2
+        off = {"1": (0, -16), "2": (30, 12), "3": (-30, 12)}[lab]
+        body.append(text(mx + off[0], my + off[1], lab, size=22, bold=True, fill=BLUE[1]))
+    body += [text(tri[1][0] + 8, tri[1][1] + 42, "RT 120", size=21, bold=True, fill=RED[1], anchor="start"), text(tri[2][0], tri[2][1] + 36, "RT 120", size=21, bold=True, fill=RED[1])]
+    snow = _turtle_pts((385, 175), 90, koch_cmds(190, 3) + [("R", 120)] + koch_cmds(190, 3) + [("R", 120)] + koch_cmds(190, 3))
+    body += [path(snow, color=GREEN[1], width=2.4, close=True), arrow("M268 230H312", width=5)]
+    body += [*code_panel(70, 392, 500, 52, ["REPEAT 3 [KOCH :len :level RT 120]"], size=21, pad=12), text(320, 470, "Three level 3 curves: 3 x 64 = 192 tiny lines.", size=20, fill=LINE)]
+    write(n, svg(A(n, "Three Koch curves joined in a triangle make a snowflake"), body))
+
+    # 9. Sierpinski levels (2 x 2)
+    n = "logo2-sierp-levels.svg"
+    body = [text(320, 32, "The Sierpinski triangle, level by level", size=26, bold=True)]
+    for lv in range(4):
+        cx0 = 20 + (lv % 2) * 310
+        cy0 = 54 + (lv // 2) * 212
+        body += [box(cx0, cy0, 300, 198, GREY, rx=10), text(cx0 + 150, cy0 + 30, f"Level {lv}: {3 ** lv} triangle{'s' if lv else ''}", size=22, bold=True)]
+        for tri in sierp_tris(cx0 + 80, cy0 + 186, 140, lv):
+            pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in tri)
+            body.append(f'<polygon points="{pts}" fill="{BLUE[0]}" stroke="{BLUE[1] if lv < 3 else GREEN[1]}" stroke-width="{[3, 2.4, 1.8, 1.2][lv]}" stroke-linejoin="round"/>')
+    write(n, svg(A(n, "The Sierpinski triangle at levels 0, 1, 2 and 3"), body))
+
+    # 10. A fractal tree
+    n = "logo2-tree-branching.svg"
+    body = [text(320, 32, "A fractal tree", size=27, bold=True)]
+    segs = tree_segs(200, 452, 0, 50, 30, 2.2, 12)
+    body += tree_svg(segs, leaf_below=17, wscale=0.07, scale=2.2)
+    body += [text(222, 404, "trunk 50", size=20, bold=True, anchor="start", fill=TRUNK), text(146, 318, "35", size=21, bold=True, fill=TRUNK), text(254, 318, "35", size=21, bold=True, fill=TRUNK), text(72, 292, "24.5", size=20, bold=True, fill=TRUNK),
+             box(396, 76, 232, 128, GREEN, rx=10), text(512, 108, "Each branch is", size=21, bold=True, fill=GREEN[1]), text(512, 136, "0.7 times as long", size=21, bold=True, fill=GREEN[1]), text(512, 164, "as the one before.", size=21, bold=True, fill=GREEN[1]),
+             box(396, 226, 232, 98, AMBER, rx=10), text(512, 258, "Base case:", size=21, bold=True, fill=AMBER[1]), text(512, 288, "shorter than 5?", size=21, bold=True, fill=AMBER[1]), text(512, 314, "STOP", size=21, bold=True, mono=True, fill=AMBER[1]),
+             *code_panel(396, 346, 232, 104, ["TREE :size * 0.7", "RT 60", "TREE :size * 0.7"], size=16, pad=10)]
+    write(n, svg(A(n, "A fractal tree"), body))
+
+    # 11. The turtle walks out and back
+    n = "logo2-tree-return.svg"
+    base, top = (150, 430), (150, 270)
+    left = (150 - 110 * math.sin(math.radians(30)), 270 - 110 * math.cos(math.radians(30)))
+    right = (150 + 110 * math.sin(math.radians(30)), 270 - 110 * math.cos(math.radians(30)))
+    body = [text(320, 32, "One branch: out and back", size=27, bold=True), path([base, top], color=TRUNK, width=10), path([top, left], color=LEAF, width=8), path([top, right], color=LEAF, width=8),
+            *term(8, left[1] - 62, 104, 40, "next TREE", GREEN, size=17), *term(196, right[1] - 62, 104, 40, "next TREE", GREEN, size=17),
+            f'<path d="M176 262V424" fill="none" stroke="{RED[1]}" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#r)"/>',
+            dotc(base[0], base[1], col=INK, r=9), text(base[0] - 30, base[1] + 30, "start", size=19, bold=True, anchor="end"), text(base[0] - 24, 360, "1", size=24, bold=True, anchor="end", fill=TRUNK), text(60, 262, "2", size=24, bold=True, fill=GREEN[1]), text(246, 262, "3", size=24, bold=True, fill=GREEN[1]),
+            text(204, 362, "5", size=24, bold=True, anchor="start", fill=RED[1])]
+    steps = [("1", "FD :size", TRUNK), ("2", "LT 30, smaller TREE", LEAF), ("3", "RT 60, smaller TREE", LEAF), ("4", "LT 30 (face up)", INK), ("5", "BK :size (walk back)", RED[1])]
+    for i, (num, label, col) in enumerate(steps):
+        y = 86 + i * 62
+        body += [box(330, y, 292, 50, GREY, rx=8), text(352, y + 34, num, size=24, bold=True, fill=col, anchor="middle"), text(376, y + 34, label, size=20, mono=True, bold=True, anchor="start")]
+    body += [text(476, 424, "Every call ends where it began.", size=20, bold=True, fill=LINE), text(476, 450, "Then the waiting call carries on.", size=19, fill=LINE)]
+    write(n, svg(A(n, "The path of the turtle for one branch of the tree"), body))
+
+    # 12. Plan the forest
+    n = "logo2-forest-plan.svg"
+    body = [text(320, 32, "Plan the forest", size=27, bold=True)]
+    jobs = [("1  TREE :size", "recursion + RANDOM angle", GREEN), ("2  Colours", "brown trunk, green leaves", BLUE), ("3  Place", "a random x on the ground", AMBER), ("4  FOREST :count", "FOR plants many trees", PURPLE)]
+    for i, (a, b, c) in enumerate(jobs):
+        y = 62 + i * 98
+        body += [box(120, y, 400, 70, c, rx=10), text(320, y + 32, a, size=25, bold=True, fill=c[1]), text(320, y + 58, b, size=20, mono=True, fill=c[1])]
+        if i < 3:
+            body.append(arrow(f"M320 {y + 72}V{y + 96}", width=3))
+    body.append(text(320, 462, "Four small jobs. Do them one at a time.", size=22, bold=True))
+    write(n, svg(A(n, "A plan for the forest in four boxes"), body))
+
+    # 13. The finished forest
+    n = "logo2-forest-finished.svg"
+    body = [text(320, 30, "The finished forest", size=27, bold=True), f'<line x1="20" y1="440" x2="620" y2="440" stroke="{LEAF}" stroke-width="6" stroke-linecap="round"/>']
+    for x, size, a in ((90, 30, 24), (185, 34, 32), (280, 28, 20), (375, 33, 28), (470, 29, 36), (555, 31, 26)):
+        body += tree_svg(tree_segs(x, 440, 0, size, a, 1.9, 5), leaf_below=10, wscale=0.07, scale=1.9)
+    body.append(text(320, 470, "FOREST 6  plants six random trees", size=20, mono=True, bold=True, fill=LINE))
+    write(n, svg(A(n, "A finished forest"), body))
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2, section_3, section_4, section_5, section_6):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

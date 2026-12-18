@@ -612,7 +612,7 @@
     function push(ev) {
       if (events.length >= LIMIT_EVENTS) {
         throw new LogoError("Your program made the turtle do more than " + LIMIT_EVENTS.toLocaleString("en") + " things, so it was stopped. " +
-          (inLoopIf ? "Does something inside your " + code("WHILE") + " or " + code("UNTIL") + " loop change the answer to its question?" : "Is a REPEAT number too big?"), ev.line);
+          (inLoopIf ? "Does something inside your " + code("WHILE") + " or " + code("UNTIL") + " loop change the answer to its question?" : "Is a REPEAT number too big, or does a procedure that uses itself stop too late?"), ev.line);
       }
       events.push(ev);
     }

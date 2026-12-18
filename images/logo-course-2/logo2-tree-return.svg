@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The path of the turtle for one branch of the tree. It goes forward along the branch, turns left and draws the left tree, turns right and draws the right tree, turns left to face the same way as at the start, then goes back the same length to where it began.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One branch: out and back</text>
+  <path d="M150.0 430.0 L150.0 270.0" fill="none" stroke="#92400e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150.0 270.0 L95.0 174.7" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150.0 270.0 L205.0 174.7" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="8" y="112.73720558371173" width="104" height="40" rx="20.0" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="60.0" y="138.85720558371173" font-size="17" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">next TREE</text>
+  <rect x="196" y="112.73720558371173" width="104" height="40" rx="20.0" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="248.0" y="138.85720558371173" font-size="17" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">next TREE</text>
+  <path d="M176 262V424" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#r)"/>
+  <circle cx="150.0" cy="430.0" r="9" fill="#1e293b"/>
+  <text x="120" y="460" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">start</text>
+  <text x="126" y="360" font-size="24" text-anchor="end" fill="#92400e" font-weight="700" xml:space="preserve">1</text>
+  <text x="60" y="262" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">2</text>
+  <text x="246" y="262" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3</text>
+  <text x="204" y="362" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">5</text>
+  <rect x="330" y="86" width="292" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="120" font-size="24" text-anchor="middle" fill="#92400e" font-weight="700" xml:space="preserve">1</text>
+  <text x="376" y="120" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD :size</text>
+  <rect x="330" y="148" width="292" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="182" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">2</text>
+  <text x="376" y="182" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LT 30, smaller TREE</text>
+  <rect x="330" y="210" width="292" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="244" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3</text>
+  <text x="376" y="244" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 60, smaller TREE</text>
+  <rect x="330" y="272" width="292" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="306" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="376" y="306" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LT 30 (face up)</text>
+  <rect x="330" y="334" width="292" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="352" y="368" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">5</text>
+  <text x="376" y="368" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">BK :size (walk back)</text>
+  <text x="476" y="424" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Every call ends where it began.</text>
+  <text x="476" y="450" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">Then the waiting call carries on.</text>
+</svg>
