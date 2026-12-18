@@ -170,6 +170,7 @@
 
   var boxes = {};          // lang -> { area, pre, gutter }
   var timer = null;
+  var wrapOn = false;      // Wrap: on/off (set at start-up)
   var escapeArmed = false; // true after Esc, so the next Tab leaves the box instead of adding spaces
   var NAMES = { html: "HTML code", css: "CSS code", js: "JavaScript code" };
 
@@ -192,11 +193,15 @@
     area.setAttribute("autocomplete", "off");
     area.setAttribute("autocapitalize", "off");
     area.setAttribute("autocorrect", "off");
+    var measure = document.createElement("div");
+    measure.className = "ce-measure";
+    measure.setAttribute("aria-hidden", "true");
     wrap.appendChild(pre);
     wrap.appendChild(area);
+    wrap.appendChild(measure);
     panel.appendChild(gutter);
     panel.appendChild(wrap);
-    boxes[lang] = { area: area, pre: pre, gutter: gutter };
+    boxes[lang] = { area: area, pre: pre, gutter: gutter, measure: measure };
 
     area.addEventListener("input", function () { paint(lang); changed(); });
     area.addEventListener("scroll", function () { syncScroll(lang); });
@@ -208,10 +213,37 @@
     var box = boxes[lang];
     var text = box.area.value;
     box.pre.innerHTML = COLOURERS[lang](text) + "\n";   // the extra line keeps the last empty line the same height as the textarea
-    var lines = text.split("\n").length, numbers = [];
-    for (var i = 1; i <= lines; i++) { numbers.push(i); }
-    box.gutter.textContent = numbers.join("\n");
+    box.gutter.textContent = lineNumbers(box, text);
     syncScroll(lang);
+  }
+
+  // Line numbers. With Wrap on, a long line takes more than one row, so its number is followed by empty rows.
+  // The invisible copy (.ce-measure) gets the same font and the same width as the text inside the typing box,
+  // and each line's height is read from it. The coloured copy gets a right padding that matches the typing box's
+  // scroll bar, so both wrap at exactly the same place.
+  function lineNumbers(box, text) {
+    var lines = text.split("\n"), numbers = [], i;
+    var cs = window.getComputedStyle(box.area);
+    var padLeft = parseFloat(cs.paddingLeft) || 0, padRight = parseFloat(cs.paddingRight) || 0;
+    var width = box.area.clientWidth - padLeft - padRight;
+    if (!wrapOn || width <= 0) {   // Wrap off, or the box is hidden (another tab): one number per line
+      box.pre.style.paddingRight = "";
+      for (i = 1; i <= lines.length; i++) { numbers.push(i); }
+      return numbers.join("\n");
+    }
+    box.pre.style.paddingRight = (box.area.parentNode.clientWidth - box.area.clientWidth + padRight) + "px";
+    var m = box.measure, row = parseFloat(cs.lineHeight) || 20, html = "";
+    m.style.width = width + "px";
+    m.style.fontFamily = cs.fontFamily; m.style.fontSize = cs.fontSize; m.style.lineHeight = cs.lineHeight;
+    m.style.letterSpacing = cs.letterSpacing; m.style.tabSize = cs.tabSize;
+    for (i = 0; i < lines.length; i++) { html += "<div>" + (escapeHtml(lines[i]) || " ") + "</div>"; }
+    m.innerHTML = html;
+    for (i = 0; i < lines.length; i++) {
+      numbers.push(i + 1);
+      for (var extra = Math.round(m.children[i].offsetHeight / row) - 1; extra > 0; extra--) { numbers.push(""); }
+    }
+    m.innerHTML = "";
+    return numbers.join("\n");
   }
 
   function syncScroll(lang) {
@@ -837,7 +869,7 @@
       if (on && focus) { tab.focus(); }
     });
     LANGS.forEach(function (name) { $("[data-panel=\"" + name + "\"]").hidden = name !== lang; });
-    if (boxes[lang]) { syncScroll(lang); }
+    if (boxes[lang]) { paint(lang); }   // the box now has a width, so wrapped line numbers can be measured
   }
 
   tabs.forEach(function (tab, index) {
@@ -1007,7 +1039,7 @@
     root.style.setProperty("--ce-fs", SIZES[sizeIndex] + "px");
     smallerButton.disabled = sizeIndex === 0;
     biggerButton.disabled = sizeIndex === SIZES.length - 1;
-    LANGS.forEach(function (lang) { syncScroll(lang); });
+    LANGS.forEach(function (lang) { paint(lang); });   // a new size changes where long lines wrap
   }
   function changeSize(step) {
     sizeIndex = Math.max(0, Math.min(SIZES.length - 1, sizeIndex + step));
@@ -1017,6 +1049,33 @@
   smallerButton.addEventListener("click", function () { changeSize(-1); });
   biggerButton.addEventListener("click", function () { changeSize(1); });
   applySize();
+
+  // Wrap: on/off. On by default, so students can see the end of every line. The choice is kept under its own localStorage key.
+  var WRAP_KEY = STORE_KEY + "-wrap";
+  var wrapButton = $("[data-wrap]");
+  wrapOn = true;
+  try { if (localStorage.getItem(WRAP_KEY) === "off") { wrapOn = false; } } catch (e) { /* storage is off: wrap stays on */ }
+  function applyWrap() {
+    root.classList.toggle("ce--wrap", wrapOn);
+    wrapButton.textContent = wrapOn ? "Wrap: on" : "Wrap: off";
+    LANGS.forEach(function (lang) { boxes[lang].area.setAttribute("wrap", wrapOn ? "soft" : "off"); paint(lang); });
+  }
+  wrapButton.addEventListener("click", function () {
+    wrapOn = !wrapOn;
+    applyWrap();
+    try { localStorage.setItem(WRAP_KEY, wrapOn ? "on" : "off"); } catch (e) { /* storage is off or full */ }
+  });
+  applyWrap();
+  // When a box changes width (window resized, full screen, a scroll bar appears, a tab is opened), the wrapped rows are measured again.
+  if (window.ResizeObserver) {
+    var resized = new ResizeObserver(function (entries) {
+      if (!wrapOn) { return; }
+      entries.forEach(function (entry) { LANGS.forEach(function (lang) { if (boxes[lang].area === entry.target) { paint(lang); } }); });
+    });
+    LANGS.forEach(function (lang) { resized.observe(boxes[lang].area); });
+  } else {
+    window.addEventListener("resize", function () { if (wrapOn) { LANGS.forEach(paint); } });
+  }
 
   stale(false);
 })();

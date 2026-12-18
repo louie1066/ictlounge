@@ -5164,6 +5164,11 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   overflow: auto; background: transparent; color: transparent; caret-color: var(--ce-text); outline: none;
 }
 .ce-area::selection { background: var(--ce-select); color: transparent; }
+/* Wrap: on (js/code-editor.js adds ce--wrap). The coloured copy and the typing box wrap at the same width, and an invisible copy (.ce-measure)
+   measures how many rows each line takes, so the line number column can leave gaps under a wrapped line. */
+.ce--wrap :is(.ce-highlight, .ce-area), .ce-measure { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+.ce--wrap .ce-area { overflow-x: hidden; }
+.ce-measure { position: absolute; top: 0; left: 0; margin: 0; padding: 0; visibility: hidden; pointer-events: none; }
 @media (pointer: coarse) { .ce-gutter, .ce-highlight, .ce-area { font-size: var(--ce-fs, 16px); } }   /* 16px stops phones zooming in when a box is tapped */
 .ce-tag, .ce-sel { color: var(--ce-tag); }
 .ce-sel { color: var(--ce-sel); }
