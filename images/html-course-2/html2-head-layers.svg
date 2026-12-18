@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three layers of a web page. HTML is the content: the words, pictures and links, such as a button. CSS is the presentation: how the page looks, such as a navy button with white text. JavaScript is the behaviour: what the page does, such as showing a message when the button is clicked. Keep each layer in its own place</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three layers of a web page</text>
+  <rect x="20" y="56" width="600" height="112" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="90" font-size="23" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">HTML = content</text>
+  <text x="40" y="118" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">the words, pictures and links</text>
+  <rect x="40" y="130" width="560" height="28" rx="5" fill="#0b1220" stroke="#0b1220" stroke-width="1"/>
+  <text x="52" y="150" font-size="16" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;button id="hello"&gt;Say hello&lt;/button&gt;</text>
+  <rect x="20" y="184" width="600" height="112" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="40" y="218" font-size="23" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">CSS = presentation</text>
+  <text x="40" y="246" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">how the page looks</text>
+  <rect x="40" y="258" width="560" height="28" rx="5" fill="#0b1220" stroke="#0b1220" stroke-width="1"/>
+  <text x="52" y="278" font-size="16" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">button { background: navy; color: white; }</text>
+  <rect x="20" y="312" width="600" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="346" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">JavaScript = behaviour</text>
+  <text x="40" y="374" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">what the page does</text>
+  <rect x="40" y="386" width="560" height="28" rx="5" fill="#0b1220" stroke="#0b1220" stroke-width="1"/>
+  <text x="52" y="406" font-size="16" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">hello.addEventListener("click", sayHello);</text>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep each layer in its own place.</text>
+</svg>
