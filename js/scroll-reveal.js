@@ -1,7 +1,7 @@
 /* Shared "glide to the result" helpers for the HTML, CSS and JavaScript Editor and the Python Editor (Tools menu).
    They do the same job as the helpers in js/py-course.js that the course editors use: on a phone, close the soft keyboard,
    then scroll smoothly just far enough to show the preview or output below the header.
-   window.ScrollReveal = { keyboardOpen, closeKeyboard, reveal, pause, REDUCE }. */
+   window.ScrollReveal = { keyboardOpen, closeKeyboard, reveal, revealAboveKeyboard, pause, REDUCE }. */
 (function () {
   "use strict";
 
@@ -94,7 +94,36 @@
     });
   }
 
+  // Calls fn when the visible height has stopped changing (the keyboard has finished opening or closing), 250 ms to 1.2 s.
+  function waitForSettle(fn) {
+    var last = viewH(), stable = 0, t0 = Date.now();
+    (function tick() {
+      setTimeout(function () {
+        var h = viewH(), spent = Date.now() - t0;
+        if (Math.abs(h - last) < 1) { stable++; } else { stable = 0; last = h; }
+        if ((stable >= 2 && spent >= 250) || spent > 1200) { fn(); } else { tick(); }
+      }, 100);
+    })();
+  }
+
+  // For a box the visitor is about to type in: once the keyboard has finished opening, scroll just far enough that the box
+  // (and its heading, from) sits above the keyboard. A slow keyboard is handled too: if the visible height changes again within
+  // the next 2.5 seconds, it scrolls again. Safe to call again, for example when the box is tapped.
+  function revealAboveKeyboard(target, from) {
+    var again = null;
+    var go = function () { waitForSettle(function () { if (target.isConnected) { scrollToNow(target, from); } }); };
+    var onResize = function () { clearTimeout(again); again = setTimeout(go, 150); };
+    window.addEventListener("resize", onResize);
+    if (window.visualViewport) { window.visualViewport.addEventListener("resize", onResize); }
+    setTimeout(function () {
+      clearTimeout(again);
+      window.removeEventListener("resize", onResize);
+      if (window.visualViewport) { window.visualViewport.removeEventListener("resize", onResize); }
+    }, 2500);
+    go();
+  }
+
   function pause(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
 
-  window.ScrollReveal = { keyboardOpen: keyboardOpen, closeKeyboard: closeKeyboard, reveal: reveal, pause: pause, REDUCE: REDUCE };
+  window.ScrollReveal = { keyboardOpen: keyboardOpen, closeKeyboard: closeKeyboard, reveal: reveal, revealAboveKeyboard: revealAboveKeyboard, pause: pause, REDUCE: REDUCE };
 })();

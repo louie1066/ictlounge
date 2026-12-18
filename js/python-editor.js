@@ -509,8 +509,12 @@
       });
       traceButtons();
       say("Waiting for your answer in the output box.");
+      // The answer box opens the phone keyboard, which covers the output. Once the keyboard has finished opening, scroll the box above it.
+      // It runs again when the box is tapped (some phones only open the keyboard on a tap).
+      var showBox = function () { consoleBox.scrollTop = consoleBox.scrollHeight; SR.revealAboveKeyboard(box); };
+      box.addEventListener("focus", showBox);
       box.focus({ preventScroll: true });
-      label.scrollIntoView({ block: "nearest" });
+      if (document.activeElement !== box) { showBox(); }
     });
   }
 
