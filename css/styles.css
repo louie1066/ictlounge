@@ -5211,6 +5211,11 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .ce-split:hover::before, .ce-split.is-dragging::before, .ce-split:focus-visible::before { background: var(--accent-cyan); }
   .ce-split:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
   .ce-preview { height: calc(30rem + 56px); }   /* + the row of page buttons above the code tabs */
+  /* The row of page buttons must stay ONE line high, because the preview height above counts it as one line. With many pages the names scroll sideways
+     (js/code-editor.js scrolls the open page into view). The 8px of padding under the names is where a thin scroll bar sits, so it never changes the height. */
+  .ce-pages { flex-wrap: nowrap; }
+  .ce-pagelist { position: relative; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 8px; margin-bottom: -8px; }
+  .ce-pagechip, .ce-pagebtn { flex: none; white-space: nowrap; }
   .ce .ce-label { display: flex; align-items: center; min-height: 44px; margin: 0; }
 }
 

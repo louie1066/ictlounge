@@ -317,6 +317,7 @@
 
   function drawPages() {
     pageList.textContent = "";
+    var activeChip = null;
     pages.forEach(function (page, index) {
       var chip = document.createElement("button");
       chip.type = "button";
@@ -325,7 +326,13 @@
       chip.setAttribute("aria-pressed", index === current ? "true" : "false");
       chip.addEventListener("click", function () { openPage(index); });
       pageList.appendChild(chip);
+      if (index === current) { activeChip = chip; }
     });
+    // With many pages the row scrolls sideways (it stays one line high), so the page being edited is scrolled into view
+    if (activeChip) {
+      if (activeChip.offsetLeft + activeChip.offsetWidth > pageList.scrollLeft + pageList.clientWidth) { pageList.scrollLeft = activeChip.offsetLeft + activeChip.offsetWidth - pageList.clientWidth; }
+      else if (activeChip.offsetLeft < pageList.scrollLeft) { pageList.scrollLeft = activeChip.offsetLeft; }
+    }
     $("[data-delpage]").disabled = pages.length < 2;
     boxes.html.area.setAttribute("aria-label", "HTML code for " + pages[current].name);
   }
@@ -565,7 +572,9 @@
       "document.addEventListener(\"error\",function(e){var t=e.target;if(t&&t.tagName===\"IMG\"){" +
       "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"data:\")===0?\"\":v});}},true);" +
       "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a){return;}" +
-      "var h=a.getAttribute(\"href\")||\"\";if(/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(h)||!h){return;}" +
+      "var h=a.getAttribute(\"href\")||\"\";" +
+      "if(/^(?:https?:)?\\/\\//i.test(h)){var u=h.indexOf(\"//\")===0?\"https:\"+h:h;if(a.getAttribute(\"target\")!==\"_blank\"){e.preventDefault();window.open(u,\"_blank\");}s({type:\"ext\",href:u});return;}" +
+      "if(/^(?:[a-z][a-z0-9+.-]*:|\\/\\/|#)/i.test(h)||!h){return;}" +
       "e.preventDefault();s({type:\"nav\",href:h});});})();<\/script>";
   }
 
@@ -623,6 +632,11 @@
       var line = data.line - jsStartLine;
       var where = line >= 1 ? " on line " + line : "";
       errorLine.textContent = "JavaScript error" + where + ": " + data.message;
+    } else if (data.type === "ext") {
+      // A link to another website. Websites refuse to be shown inside another page, so the browser opens it in a new tab (the preview allows pop-ups for this).
+      var site = String(data.href || "").replace(/^https?:\/\//i, "").replace(/[\/?#].*$/, "").slice(0, 80);
+      say("That link goes to " + site + ". Websites cannot be shown inside the preview, so it opens in a new tab. If nothing opened, your browser blocked the pop-up.");
+      statusLine.classList.remove("ce-bad");
     } else if (data.type === "nav") {
       var target = data.href.replace(/^\.\//, "").replace(/[?#].*$/, "");
       var found = pageIndex(target);
