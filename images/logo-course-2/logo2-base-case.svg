@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flow chart for a recursive procedure. A question asks: is it the base case? If yes, stop. If no, do a small piece of work, then call the procedure again with a smaller input, and go back to the question.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The two parts of recursion</text>
+  <rect x="40" y="56" width="200" height="44" rx="22.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140.0" y="85.2" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">COUNTDOWN :n</text>
+  <path d="M140 102V128" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="140,128.0 250.0,178 140,228.0 30.0,178" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="140" y="185.92" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">:n = 0 ?</text>
+  <path d="M250 178H300" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#r)"/>
+  <text x="275" y="166" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="302" y="156" width="96" height="44" rx="22.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="350.0" y="185.92" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">STOP</text>
+  <path d="M140 228V262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="158" y="252" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">no</text>
+  <rect x="40" y="264" width="200" height="46" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="140.0" y="294.56" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PRINT :n</text>
+  <path d="M140 312V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="40" y="340" width="200" height="46" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="140.0" y="369.84" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNTDOWN :n - 1</text>
+  <path d="M40 363H18V178H30" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="404" width="214" height="46" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="131" y="434" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Base case: stop</text>
+  <rect x="262" y="404" width="214" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="369" y="434" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Recursive case: go on</text>
+  <rect x="414" y="56" width="210" height="226" rx="8" fill="#0b1220"/>
+  <text x="424" y="83.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">TO </tspan><tspan fill="#7dd3fc">COUNTDOWN </tspan><tspan fill="#7dd3fc">:n</tspan></text>
+  <text x="424" y="108.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">IF </tspan><tspan fill="#7dd3fc">:n </tspan><tspan fill="#7dd3fc">= </tspan><tspan fill="#fbbf24">0 </tspan><tspan fill="#7dd3fc">[</tspan></text>
+  <text x="424" y="134.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">[Go!]</tspan></text>
+  <text x="424" y="159.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">STOP]</tspan></text>
+  <text x="424" y="185.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">PRINT </tspan><tspan fill="#7dd3fc">:n</tspan></text>
+  <text x="424" y="210.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">COUNTDOWN</tspan></text>
+  <text x="424" y="236.0" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc"> </tspan><tspan fill="#7dd3fc">:n </tspan><tspan fill="#7dd3fc">- </tspan><tspan fill="#fbbf24">1</tspan></text>
+  <text x="424" y="261.5" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">END</tspan></text>
+  <text x="520" y="306" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Each call is closer</text>
+  <text x="520" y="330" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">to the base case.</text>
+</svg>

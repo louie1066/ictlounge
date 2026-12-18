@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Sierpinski triangle at levels 0, 1, 2 and 3. Level 0 is one triangle. Level 1 has 3 triangles, level 2 has 9 and level 3 has 27. Each level replaces every triangle with three triangles half the size, one in each corner.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The Sierpinski triangle, level by level</text>
+  <rect x="20" y="54" width="300" height="198" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="170" y="84" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 0: 1 triangle</text>
+  <polygon points="100.0,240.0 240.0,240.0 170.0,118.8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="330" y="54" width="300" height="198" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="480" y="84" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 1: 3 triangles</text>
+  <polygon points="410.0,240.0 480.0,240.0 445.0,179.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="480.0,240.0 550.0,240.0 515.0,179.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="445.0,179.4 515.0,179.4 480.0,118.8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="20" y="266" width="300" height="198" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="170" y="296" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 2: 9 triangles</text>
+  <polygon points="100.0,452.0 135.0,452.0 117.5,421.7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="135.0,452.0 170.0,452.0 152.5,421.7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="117.5,421.7 152.5,421.7 135.0,391.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="170.0,452.0 205.0,452.0 187.5,421.7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="205.0,452.0 240.0,452.0 222.5,421.7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="187.5,421.7 222.5,421.7 205.0,391.4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="135.0,391.4 170.0,391.4 152.5,361.1" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="170.0,391.4 205.0,391.4 187.5,361.1" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="152.5,361.1 187.5,361.1 170.0,330.8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="330" y="266" width="300" height="198" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="480" y="296" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 3: 27 triangles</text>
+  <polygon points="410.0,452.0 427.5,452.0 418.8,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="427.5,452.0 445.0,452.0 436.2,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="418.8,436.8 436.2,436.8 427.5,421.7" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="445.0,452.0 462.5,452.0 453.8,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="462.5,452.0 480.0,452.0 471.2,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="453.8,436.8 471.2,436.8 462.5,421.7" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="427.5,421.7 445.0,421.7 436.2,406.5" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="445.0,421.7 462.5,421.7 453.8,406.5" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="436.2,406.5 453.8,406.5 445.0,391.4" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="480.0,452.0 497.5,452.0 488.8,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="497.5,452.0 515.0,452.0 506.2,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="488.8,436.8 506.2,436.8 497.5,421.7" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="515.0,452.0 532.5,452.0 523.8,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="532.5,452.0 550.0,452.0 541.2,436.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="523.8,436.8 541.2,436.8 532.5,421.7" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="497.5,421.7 515.0,421.7 506.2,406.5" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="515.0,421.7 532.5,421.7 523.8,406.5" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="506.2,406.5 523.8,406.5 515.0,391.4" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="445.0,391.4 462.5,391.4 453.8,376.2" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="462.5,391.4 480.0,391.4 471.2,376.2" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="453.8,376.2 471.2,376.2 462.5,361.1" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="480.0,391.4 497.5,391.4 488.8,376.2" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="497.5,391.4 515.0,391.4 506.2,376.2" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="488.8,376.2 506.2,376.2 497.5,361.1" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="462.5,361.1 480.0,361.1 471.2,345.9" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="480.0,361.1 497.5,361.1 488.8,345.9" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="471.2,345.9 488.8,345.9 480.0,330.8" fill="#dbeafe" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

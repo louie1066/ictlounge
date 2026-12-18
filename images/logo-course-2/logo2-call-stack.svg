@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The call stack for DOWN 3. Four boxes pile up: DOWN 3 at the bottom, then DOWN 2, DOWN 1 and DOWN 0 on top. Going down, the calls print 3, 2 and 1, and the top call prints bottom. Coming back, the top call finishes first, so the numbers 1, 2 and 3 print as the boxes are taken off the pile.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The call stack for DOWN 3</text>
+  <text x="130" y="74" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Call stack</text>
+  <rect x="30" y="100" width="200" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="130" y="137" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DOWN 0</text>
+  <rect x="30" y="170" width="200" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="130" y="207" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DOWN 1</text>
+  <rect x="30" y="240" width="200" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="130" y="277" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DOWN 2</text>
+  <rect x="30" y="310" width="200" height="56" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="130" y="347" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DOWN 3</text>
+  <text x="130" y="392" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">oldest, finishes last</text>
+  <text x="130" y="442" font-size="19" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">newest on top</text>
+  <path d="M258 130H238" stroke="#b45309" stroke-width="4" marker-end="url(#a)" fill="none"/>
+  <text x="262" y="108" font-size="18" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">finishes</text>
+  <text x="262" y="128" font-size="18" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">first</text>
+  <rect x="380" y="70" width="240" height="330" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="392" y="96" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">Output</text>
+  <text x="404" y="136" font-size="26" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="404" y="174" font-size="26" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="404" y="212" font-size="26" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="404" y="250" font-size="26" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bottom</text>
+  <text x="404" y="288" font-size="26" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="404" y="326" font-size="26" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="404" y="364" font-size="26" text-anchor="start" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="492" y="132" font-size="19" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">going down</text>
+  <text x="492" y="290" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">coming back,</text>
+  <text x="492" y="312" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">top call first</text>
+  <text x="500" y="428" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Each call waits for</text>
+  <text x="500" y="452" font-size="19" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">the call above it.</text>
+</svg>
