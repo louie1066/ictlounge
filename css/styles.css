@@ -7261,6 +7261,32 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 .hc-full .hc-preview { zoom: var(--fs-zoom); height: calc(var(--ce-h) / var(--fs-zoom)); }   /* the box keeps the height of the code box */
 
+/* HTML Course 2 (js/html-course.js, .hc-c2): file tabs over the code box, the preview width buttons, the form catcher box,
+   examples of several files, and the Exam corner task. */
+.hc-codehead { flex-wrap: wrap; row-gap: 6px; }
+.hc-filetabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 -2px; }
+.hc-filetab { font: inherit; font-size: 0.9rem; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; padding: 5px 12px; min-height: 36px;
+  color: var(--text); background: var(--bg); border: 2px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; cursor: pointer; }
+.hc-filetab[aria-selected="true"] { background: var(--surface); color: var(--title); font-weight: 700; box-shadow: inset 0 3px 0 #1d5fa6; }
+.hc-filetab:hover { color: var(--link); }
+.hc-filetab:focus-visible, .hc-widthbtn:focus-visible { outline: 3px solid #1d5fa6; outline-offset: 2px; }
+.hc-widths { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.hc-widthbtn { font: inherit; font-size: 0.9rem; padding: 4px 12px; min-height: 36px; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 999px; cursor: pointer; }
+.hc-widthbtn[aria-pressed="true"] { color: #ffffff; background: #1d5fa6; border-color: #1d5fa6; }
+.hc-widthnote { font-size: 0.85rem; color: var(--muted, var(--text)); }
+.hc-framewrap--sized { overflow: hidden; border-radius: 6px; }
+.hc-framewrap--sized .hc-preview { transform-origin: 0 0; max-width: none; }
+.hc-formbox { margin: 8px 0 0; padding: 10px 14px; border: 2px solid #1d5fa6; border-radius: 8px; background: var(--surface); }
+.hc-formbox[hidden] { display: none; }
+.hc-formbox p { margin: 0 0 6px; }
+.hc-formbox-list { margin: 0 0 6px; padding-left: 1.2em; }
+.hc-formbox-list code { word-break: break-all; }
+.hc-formbox-note { font-size: 0.9rem; }
+.pc-example--files .pc-file-label, .pc-file-block .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
+.pc-example--files > .pc-file-label:first-child { margin-top: 0; }
+.pc-file-block[hidden] { display: none; }
+.pc-exam-note { padding: 10px 14px; border-left: 5px solid #8a5a00; background: var(--surface); border-radius: 6px; }
+
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
    the important part highlighted. They replace the blue cards for new words. */
 .keyterm { background: var(--keyterm-bg); border: 2px solid var(--keyterm-border); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
