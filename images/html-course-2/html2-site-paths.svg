@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Relative and absolute paths. A relative path such as images/robot.png starts from the page's own folder, so it works on any computer and on the web. An absolute path such as C colon backslash Users backslash Sam backslash site backslash images backslash robot.png gives the whole way from the top of one computer, so it breaks when the website is moved. Two dots and a slash go up one folder, as in ../index.html</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Relative and absolute paths</text>
+  <rect x="20" y="56" width="600" height="170" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="90" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Relative path</text>
+  <text x="40" y="118" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">starts from the page's own folder</text>
+  <rect x="40" y="132" width="560" height="44" rx="6" fill="#0b1220" stroke="#0b1220" stroke-width="1"/>
+  <text x="56" y="161" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">images/robot.png</text>
+  <text x="40" y="208" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">✔ works on any computer and on the web</text>
+  <rect x="20" y="242" width="600" height="170" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="276" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Absolute path</text>
+  <text x="40" y="304" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">the whole way from the top of one computer</text>
+  <rect x="40" y="318" width="560" height="44" rx="6" fill="#0b1220" stroke="#0b1220" stroke-width="1"/>
+  <text x="52" y="347" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">C:\Users\Sam\site\images\robot.png</text>
+  <text x="40" y="394" font-size="19" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">✘ breaks when the website is moved</text>
+  <text x="320" y="448" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Up one folder:</text>
+  <text x="330" y="448" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">../index.html</text>
+</svg>

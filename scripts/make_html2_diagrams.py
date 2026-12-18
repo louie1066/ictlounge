@@ -899,6 +899,134 @@ def section_8():
     write("html2-form-style.svg", svg("Styling form boxes. The selector input with type equals text in square brackets picks only text boxes, and gives them padding and a grey border. The selector input colon focus picks the box the visitor is typing in, so it can get a blue border and a pale blue background. On the left a normal box, on the right the box with focus", parts))
 
 
+def section_9():
+    def folder(x, y, w, h, label, col=AMBER, size=20):
+        """A folder: a tab on top of a box, with its name inside."""
+        return [f'<path d="M{x} {y + 10}v-6a4 4 0 0 1 4-4h{w * 0.35:.0f}l8 10z" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>',
+                rect(x, y + 10, w, h - 10, col[0], col[1], 3, rx=6),
+                text(x + w / 2, y + h / 2 + 12, label, size=size, bold=True, mono=True, fill=col[1])]
+
+    def file_(x, y, w, label, col=BLUE, size=19, h=40):
+        """A file: a page with a folded corner, and its name beside it."""
+        return [f'<path d="M{x} {y}h18l8 8v{h - 8}h-26z" fill="#ffffff" stroke="{col[1]}" stroke-width="3"/>',
+                f'<path d="M{x + 18} {y}v8h8" fill="none" stroke="{col[1]}" stroke-width="2"/>',
+                text(x + 38, y + h / 2 + 7, label, size=size, anchor="start", bold=True, mono=True, fill=col[1])]
+
+    def branch(x, y1, y2, ys):
+        """Tree lines: a line down from (x, y1), with a short line across to each row."""
+        return [f'<path d="M{x} {y1}V{y2}" stroke="{LINE}" stroke-width="3" fill="none"/>'] + \
+               [f'<path d="M{x} {yy}H{x + 22}" stroke="{LINE}" stroke-width="3" fill="none"/>' for yy in ys]
+
+    # 1. A website is a folder of files
+    parts = [text(320, 34, "A website is a folder of files", size=26, bold=True),
+             *folder(24, 56, 250, 56, "club-website/"),
+             *branch(52, 112, 362, [150, 206, 262, 342]),
+             *file_(78, 132, 0, "index.html"), *file_(78, 188, 0, "about.html"),
+             *file_(78, 244, 0, "styles.css", col=PURPLE),
+             *folder(78, 318, 150, 46, "images/", size=19),
+             *branch(108, 364, 444, [398, 444]),
+             *file_(134, 380, 0, "robot.png", col=GREEN, h=36), *file_(134, 426, 0, "logo.png", col=GREEN, h=36),
+             box(330, 120, 290, 84, BLUE, rx=10), text(475, 152, "index.html", size=21, bold=True, mono=True, fill=BLUE[1]),
+             text(475, 182, "the home page", size=19),
+             box(330, 220, 290, 84, PURPLE, rx=10), text(475, 252, "styles.css", size=21, bold=True, mono=True, fill=PURPLE[1]),
+             text(475, 282, "one stylesheet for all", size=19),
+             box(330, 320, 290, 128, AMBER, rx=10), text(475, 352, "Good file names", size=21, bold=True, fill=AMBER[1]),
+             text(475, 384, "small letters", size=19), text(475, 410, "no spaces", size=19), text(475, 436, "the right ending", size=19)]
+    write("html2-site-folder.svg", svg("A website is a folder of files. The folder club-website holds two pages, index.html and about.html, a stylesheet called styles.css, and a folder called images that holds robot.png and logo.png. index.html is the home page. Good file names use small letters, no spaces and the right ending, such as .html, .css or .png", parts))
+
+    # 2. One stylesheet for every page
+    parts = [text(320, 34, "One stylesheet, many pages", size=26, bold=True),
+             box(24, 60, 170, 110, BLUE, rx=10), text(109, 98, "index.html", size=20, bold=True, mono=True, fill=BLUE[1]), text(109, 130, "home page", size=18),
+             box(235, 60, 170, 110, BLUE, rx=10), text(320, 98, "about.html", size=20, bold=True, mono=True, fill=BLUE[1]), text(320, 130, "about us", size=18),
+             box(446, 60, 170, 110, BLUE, rx=10), text(531, 98, "join.html", size=20, bold=True, mono=True, fill=BLUE[1]), text(531, 130, "join the club", size=18),
+             arrow("M109 172L262 226", width=4), arrow("M320 172V224", width=4), arrow("M531 172L378 226", width=4),
+             box(205, 232, 230, 66, PURPLE, rx=10), text(320, 274, "styles.css", size=23, bold=True, mono=True, fill=PURPLE[1]),
+             text(320, 330, "Each page links to it in its head:", size=20, bold=True),
+             *code_panel(20, 346, 600, 62, [[("<link ", C_TAG), ("rel", CP), ("=", C_TEXT), ("\"stylesheet\"", CV), (" ", C_TAG), ("href", CP), ("=", C_TEXT), ("\"styles.css\"", CV), (">", C_TAG)]], size=21, pad=12),
+             text(320, 446, "Change one rule, and every page changes.", size=20, fill=GREEN[1], bold=True)]
+    write("html2-site-stylesheet.svg", svg("One stylesheet for many pages. Three pages, index.html, about.html and join.html, all point to one file called styles.css. Each page links to it in its head with link rel equals stylesheet href equals styles.css. Change one rule in the stylesheet, and every page changes", parts))
+
+    # 3. Relative and absolute paths
+    parts = [text(320, 34, "Relative and absolute paths", size=26, bold=True),
+             box(20, 56, 600, 170, GREEN, rx=10), text(40, 90, "Relative path", size=22, bold=True, anchor="start", fill=GREEN[1]),
+             text(40, 118, "starts from the page's own folder", size=19, anchor="start"),
+             rect(40, 132, 560, 44, "#0b1220", "#0b1220", 1, rx=6), text(56, 161, "images/robot.png", size=21, anchor="start", mono=True, fill="#e2e8f0"),
+             text(40, 208, "\u2714 works on any computer and on the web", size=19, anchor="start", bold=True, fill=GREEN[1]),
+             box(20, 242, 600, 170, RED, rx=10), text(40, 276, "Absolute path", size=22, bold=True, anchor="start", fill=RED[1]),
+             text(40, 304, "the whole way from the top of one computer", size=19, anchor="start"),
+             rect(40, 318, 560, 44, "#0b1220", "#0b1220", 1, rx=6), text(52, 347, "C:\\Users\\Sam\\site\\images\\robot.png", size=19, anchor="start", mono=True, fill="#e2e8f0"),
+             text(40, 394, "\u2718 breaks when the website is moved", size=19, anchor="start", bold=True, fill=RED[1]),
+             text(320, 448, "Up one folder:", size=20, bold=True, anchor="end"), text(330, 448, "../index.html", size=20, bold=True, anchor="start", mono=True, fill=PURPLE[1])]
+    write("html2-site-paths.svg", svg("Relative and absolute paths. A relative path such as images/robot.png starts from the page's own folder, so it works on any computer and on the web. An absolute path such as C colon backslash Users backslash Sam backslash site backslash images backslash robot.png gives the whole way from the top of one computer, so it breaks when the website is moved. Two dots and a slash go up one folder, as in ../index.html", parts))
+
+    # 4. The same menu on every page
+    def mini(x, title, page, here):
+        b, top = browser(x, 56, 290, 250, tab=title, url=page)
+        out = b + [rect(x + 8, top, 274, 46, "#1e3a8a", "#1e3a8a", 1)]
+        for k, (w, label) in enumerate([("Home", 0), ("About", 1), ("Join", 2)]):
+            tx = x + 50 + k * 92
+            out.append(text(tx, top + 30, w, size=19, bold=True, fill="#fde68a" if label == here else "#ffffff"))
+        out.append(text(x + 145, top + 104, title, size=24, bold=True))
+        return out
+    parts = [text(320, 34, "The same menu on every page", size=26, bold=True),
+             *mini(20, "Home", "index.html", 0), *mini(330, "About us", "about.html", 1),
+             *code_panel(20, 322, 600, 146, [[("<nav>", C_TAG)],
+                                              [("  <a ", C_TAG), ("href", CP), ("=", C_TEXT), ("\"index.html\"", CV), (">", C_TAG), ("Home", C_TEXT), ("</a>", C_TAG)],
+                                              [("  <a ", C_TAG), ("href", CP), ("=", C_TEXT), ("\"about.html\"", CV), (">", C_TAG), ("About", C_TEXT), ("</a>", C_TAG)],
+                                              [("  <a ", C_TAG), ("href", CP), ("=", C_TEXT), ("\"join.html\"", CV), (">", C_TAG), ("Join", C_TEXT), ("</a>", C_TAG)],
+                                              [("</nav>", C_TAG)]], size=18, pad=10)]
+    write("html2-site-menu.svg", svg("The same menu on every page. Two pages of one website, the Home page index.html and the About us page about.html, both have the same navigation bar with the links Home, About and Join. The link for the page you are on is shown in yellow. The menu is a nav tag holding links with relative paths: index.html, about.html and join.html", parts))
+
+    # 5. The cascade: which style wins
+    rows = [("styles.css", "p { color: blue; }", "linked in the head", BLUE, "blue"),
+            ("<style> block", "p { color: green; }", "comes after the link", GREEN, "green"),
+            ("style attribute", "style=\"color: red;\"", "on the tag itself", RED, "red")]
+    parts = [text(320, 34, "Which style wins?", size=26, bold=True)]
+    for k, (name, code, where, col, c) in enumerate(rows):
+        y = 60 + k * 96
+        parts += [box(20, y, 470, 82, col, rx=10), text(36, y + 32, name, size=21, bold=True, anchor="start", mono=True, fill=col[1]),
+                  text(36, y + 64, code, size=19, anchor="start", mono=True), text(476, y + 32, where, size=17, anchor="end")]
+    parts += [arrow("M560 330V78", width=6), text(560, 356, "wins", size=22, bold=True, fill=RED[1]),
+              text(560, 380, "over the", size=18), text(560, 402, "ones below", size=18),
+              box(20, 360, 470, 100, WHITE, rx=10), text(255, 394, "<p style=\"color: red;\">Hello</p>", size=19, mono=True),
+              text(255, 438, "Hello", size=28, bold=True, fill="#dc2626")]
+    write("html2-site-cascade.svg", svg("Which style wins: the cascade. Three rules give a paragraph a colour. The stylesheet styles.css, linked in the head, makes it blue. A style block that comes after the link makes it green, and wins over the stylesheet. A style attribute on the tag itself makes it red, and wins over both. So the paragraph Hello is red", parts))
+
+    # 6. An email link
+    parts = [text(320, 34, "An email link", size=26, bold=True),
+             *code_panel(20, 56, 600, 100, [[("<a ", C_TAG), ("href", CP), ("=", C_TEXT), ("\"mailto:club@school.com", CV)],
+                                            [("   ?subject=Join%20the%20club\"", CV), (">", C_TAG), ("Email us", C_TEXT), ("</a>", C_TAG)]], size=20, pad=14),
+             arrow("M320 160V196", width=5),
+             box(60, 200, 520, 200, WHITE, rx=12), rect(60, 200, 520, 44, "#e2e8f0", "#475569", 3, rx=12),
+             text(84, 230, "New email", size=20, bold=True, anchor="start"),
+             text(84, 280, "To:", size=20, bold=True, anchor="start"), text(170, 280, "club@school.com", size=20, anchor="start", mono=True, fill=BLUE[1]),
+             text(84, 324, "Subject:", size=20, bold=True, anchor="start"), text(184, 324, "Join the club", size=20, anchor="start", fill=BLUE[1]),
+             rect(84, 346, 110, 40, "#1d4ed8", "#1d4ed8", 2, rx=8), text(139, 373, "Send", size=19, bold=True, fill="#ffffff"),
+             text(320, 440, "%20 stands for a space in an address.", size=20, bold=True, fill=PURPLE[1])]
+    write("html2-site-mailto.svg", svg("An email link. The link href equals mailto colon club at school dot com, question mark subject equals Join percent 20 the percent 20 club, with the words Email us. Clicking it opens the visitor's email app with a new email to club at school dot com, with the subject Join the club already filled in. Percent 20 stands for a space in an address", parts))
+
+    # 7. Where a link opens
+    def tabs(x, y, names, new=None):
+        out = []
+        for k, n in enumerate(names):
+            col = GREEN if k == new else GREY_
+            out += [rect(x + k * 96, y, 90, 34, col[0], col[1], 2, rx=6), text(x + k * 96 + 45, y + 23, n, size=17, bold=k == new)]
+        return out
+    GREY_ = ("#f1f5f9", "#475569")
+    rows = [("target=\"_self\"", "the same tab (the default)", ["Club"], 0),
+            ("target=\"_blank\"", "a new tab", ["Club", "News"], 1),
+            ("target=\"pics\"", "one window named pics, used again", ["Club", "pics"], 1)]
+    parts = [text(320, 34, "Where a link opens", size=26, bold=True)]
+    for k, (code, say, names, new) in enumerate(rows):
+        y = 58 + k * 106
+        parts += [box(20, y, 600, 92, BLUE if k != 2 else PURPLE, rx=10),
+                  text(36, y + 34, code, size=20, bold=True, anchor="start", mono=True, fill=(BLUE if k != 2 else PURPLE)[1]),
+                  text(36, y + 70, say, size=18, anchor="start"), *tabs(400, y + 28, names, new)]
+    parts += [*code_panel(20, 384, 600, 82, [[("<base ", C_TAG), ("target", CP), ("=", C_TEXT), ("\"_blank\"", CV), (">", C_TAG)],
+                                              [("in the head: every link opens a new tab", "#94a3b8")]], size=19, pad=12)]
+    write("html2-site-targets.svg", svg("Where a link opens. target equals underscore self opens the page in the same tab, which is what happens when there is no target. target equals underscore blank opens a new tab. A name such as target equals pics opens a window called pics, and every link with the same name uses that window again. A base tag in the head with target equals underscore blank makes every link on the page open a new tab", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -908,3 +1036,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()

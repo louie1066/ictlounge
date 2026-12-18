@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same menu on every page. Two pages of one website, the Home page index.html and the About us page about.html, both have the same navigation bar with the links Home, About and Join. The link for the page you are on is shown in yellow. The menu is a nav tag holding links with relative paths: index.html, about.html and join.html</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same menu on every page</text>
+  <rect x="20" y="56" width="290" height="250" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 98V72a6 6 0 0 1 6-6h210a6 6 0 0 1 6 6V98" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="90" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Home</text>
+  <rect x="32" y="106" width="266" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="126" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">index.html</text>
+  <rect x="28" y="142" width="274" height="156" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="28" y="142" width="274" height="46" rx="0" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="70" y="172" font-size="19" text-anchor="middle" fill="#fde68a" font-weight="700" xml:space="preserve">Home</text>
+  <text x="162" y="172" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">About</text>
+  <text x="254" y="172" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Join</text>
+  <text x="165" y="246" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Home</text>
+  <rect x="330" y="56" width="290" height="250" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M344 98V72a6 6 0 0 1 6-6h210a6 6 0 0 1 6 6V98" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="356" y="90" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">About us</text>
+  <rect x="342" y="106" width="266" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="358" y="126" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">about.html</text>
+  <rect x="338" y="142" width="274" height="156" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="338" y="142" width="274" height="46" rx="0" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="380" y="172" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Home</text>
+  <text x="472" y="172" font-size="19" text-anchor="middle" fill="#fde68a" font-weight="700" xml:space="preserve">About</text>
+  <text x="564" y="172" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Join</text>
+  <text x="475" y="246" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">About us</text>
+  <rect x="20" y="322" width="600" height="146" rx="8" fill="#0b1220"/>
+  <text x="30" y="350.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;nav&gt;</tspan></text>
+  <text x="30" y="376.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;a </tspan><tspan fill="#fcd34d">href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"index.html"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Home</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+  <text x="30" y="402.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;a </tspan><tspan fill="#fcd34d">href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"about.html"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">About</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+  <text x="30" y="428.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;a </tspan><tspan fill="#fcd34d">href</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"join.html"</tspan><tspan fill="#7dd3fc">&gt;</tspan><tspan fill="#f8fafc">Join</tspan><tspan fill="#7dd3fc">&lt;/a&gt;</tspan></text>
+  <text x="30" y="454.4" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/nav&gt;</tspan></text>
+</svg>
