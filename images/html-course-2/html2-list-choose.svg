@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart for choosing a list. Words and their meanings? Yes: use dl. No: does the order matter? Yes: use ol, for steps or rankings. No: use ul, for shopping or hobbies. ol and ul both hold li items</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which list should I use?</text>
+  <rect x="20" y="70" width="380" height="66" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="210" y="112" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Words and their meanings?</text>
+  <path d="M400 103H462" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="431" y="88" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="466" y="73" width="154" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="543" y="112" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;dl&gt;</text>
+  <path d="M210 136V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="228" y="168" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="20" y="188" width="380" height="66" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="210" y="230" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Does the order matter?</text>
+  <path d="M120 254V310" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="102" y="290" font-size="20" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <path d="M300 254V310" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="318" y="290" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="26" y="314" width="180" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="120" y="353" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;ol&gt;</text>
+  <rect x="214" y="314" width="180" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="300" y="353" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;ul&gt;</text>
+  <text x="120" y="402" font-size="20" text-anchor="middle" fill="#15803d" xml:space="preserve">steps, rankings</text>
+  <text x="300" y="402" font-size="20" text-anchor="middle" fill="#1d4ed8" xml:space="preserve">shopping, hobbies</text>
+  <text x="543" y="162" font-size="20" text-anchor="middle" fill="#b45309" xml:space="preserve">a glossary</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">ol and ul both hold &lt;li&gt; items.</text>
+</svg>

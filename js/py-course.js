@@ -15,7 +15,8 @@
 
   // The HTML course (data-course="html-course") uses this same lesson player. js/html-course.js (window.HtmlCourse) gives it the
   // colours for HTML code and its own editor: a live preview of the web page, page checks for Submit and "Check your code" help.
-  var HTML_COURSE = document.currentScript && document.currentScript.getAttribute("data-course") === "html-course";
+  var HTML_COURSE = document.currentScript && /^html-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
+  var HTML2 = HTML_COURSE && document.currentScript.getAttribute("data-course") === "html-course-2";   // HTML Course 2: own progress and file name
   // The Logo Courses (data-course="logo-course" and "logo-course-2") work the same way: js/logo-course.js (window.LogoCourse) gives
   // them Logo colours and an editor where a turtle draws the code. EDITOR_COURSE is true for all of these, as they bring their own editor.
   var LOGO_COURSE = document.currentScript && /^logo-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
@@ -35,7 +36,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1252,6 +1253,8 @@
 
   function initTry(box) {
     var code = box.querySelector("code").textContent;
+    // HTML Course 2: an example of several files has data-files ({ "styles.css": "..." }); its code blocks are all hidden for the editor
+    var files = box.getAttribute("data-files") ? JSON.parse(box.getAttribute("data-files")) : null;
     var bar = el("p", "pc-try-bar");
     var btn = el("button", "quiz-button pc-try", "Try it");
     btn.type = "button";
@@ -1260,9 +1263,10 @@
     btn.addEventListener("click", function () {
       bar.remove();
       box.querySelector("pre").hidden = true;
+      box.querySelectorAll(".pc-file-block, .pc-example--files > .pc-file-label").forEach(function (b) { b.hidden = true; });
       var pair = box.closest(".pc-pair");   // Python beside pseudocode: the editor needs the full width, so the pair stacks
       if (pair) { pair.classList.add("has-editor"); }
-      var editor = new Editor(box, { code: code });
+      var editor = new Editor(box, files ? { code: code, files: files } : { code: code });
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
@@ -1429,7 +1433,13 @@
 
   function initHelp(box, task, taskId, lessonId, onPass) {
     var solution = typeof task.solution === "string" ? task.solution.replace(/\s+$/, "") : "";
-    var lines = solution ? solution.split("\n") : [];
+    var shown = solution;   // HTML Course 2: a solution of several files is shown file by file, each under its name
+    if (solution && task.solutionFiles) {
+      shown = "<!-- index.html -->\n" + solution + Object.keys(task.solutionFiles).map(function (k) {
+        return "\n\n" + (/\.css$/i.test(k) ? "/* " + k + " */" : "<!-- " + k + " -->") + "\n" + task.solutionFiles[k].replace(/\s+$/, "");
+      }).join("");
+    }
+    var lines = shown ? shown.split("\n") : [];
     var canShow = lines.length > 0 && !SOLUTIONS_OFF;
     var h = progress.help[taskId] || { open: false, lines: 0, skipped: false, lesson: lessonId };
     var folded = false, askSkip = false, waitLeft = 0, timer = null, undoText = null, message = "";
@@ -1520,6 +1530,16 @@
     }
 
     function copyIn() {
+      if (box.hcSite && task.solutionFiles) {   // HTML Course 2: a website of several files gets every file of the solution
+        undoText = box.hcSite.getSite();
+        var all = {};
+        all[box.hcSite.main] = solution + "\n";
+        Object.keys(task.solutionFiles).forEach(function (k) { all[k] = task.solutionFiles[k].replace(/\s+$/, "") + "\n"; });
+        box.hcSite.setSite(all);
+        message = "The solution is in your editor, in every file. Press Run to see it work, then Submit. Undo copy brings your own code back.";
+        render("undo");
+        return;
+      }
       var a = area();
       if (!a) { return; }
       undoText = a.value;
@@ -1529,6 +1549,13 @@
       render("undo");
     }
     function undoCopy() {
+      if (box.hcSite && undoText !== null && typeof undoText === "object") {
+        box.hcSite.setSite(undoText);
+        undoText = null;
+        message = "Your own code is back.";
+        render("copy");
+        return;
+      }
       var a = area();
       if (!a || undoText === null) { return; }
       a.value = undoText;
@@ -1571,8 +1598,13 @@
     var saved = progress.code[taskId];
     var title = step.querySelector(".pc-step-title").textContent.replace(/^(Your turn|Project):\s*/i, "");
     var fileName = (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (LOGO_COURSE ? ".txt" : HTML_COURSE ? ".html" : ".py");
+    var files = null;   // HTML Course 2: the task's other files, each saved under taskId|name
+    if (task.files) {
+      files = {};
+      Object.keys(task.files).forEach(function (k) { var v = progress.code[taskId + "|" + k]; files[k] = typeof v === "string" ? v : task.files[k]; });
+    }
     new Editor(box.querySelector("[data-pc-editor]"), {
-      code: typeof saved === "string" ? saved : task.starter, task: task, taskId: taskId, fileName: fileName, onPass: onPass
+      code: typeof saved === "string" ? saved : task.starter, task: task, taskId: taskId, fileName: fileName, onPass: onPass, files: files
     });
     initHelp(box, task, taskId, lessonId, onPass);
   }
@@ -1582,8 +1614,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGO2 ? "Logo Course 2" : LOGO_COURSE ? "Logo Course" : HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
+  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = LOGO2 ? "Logo Course 2" : LOGO_COURSE ? "Logo Course" : HTML2 ? "HTML Course 2" : HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1607,7 +1639,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1627,7 +1659,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : LOGO2 ? " on the Logo Course 2 pages." : LOGO_COURSE ? " on the Logo Course pages." : "."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML2 ? " on the HTML Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : LOGO2 ? " on the Logo Course 2 pages." : LOGO_COURSE ? " on the Logo Course pages." : "."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
@@ -1781,6 +1813,7 @@
   }
 
   document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
+    if (c.hasAttribute("data-css") && H.colourCss) { c.innerHTML = H.colourCss(c.textContent); return; }   // a .css file (HTML Course 2)
     if (!c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");

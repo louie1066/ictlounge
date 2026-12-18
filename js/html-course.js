@@ -251,9 +251,139 @@
     return out;
   }
 
+  /* CSS help (HTML Course 2): mistakes in a <style> block or a .css file. Browsers skip CSS they cannot read without any
+     message, so each of these is explained in plain words. add(index, html) records a problem at a place in the CSS text. */
+  var CSS_PROPS = ("color background background-color background-image background-repeat background-size background-position " +
+    "background-attachment font font-family font-size font-weight font-style font-variant line-height letter-spacing word-spacing " +
+    "text-align text-decoration text-transform text-indent text-shadow vertical-align white-space word-break overflow-wrap " +
+    "list-style list-style-type list-style-position list-style-image border border-top border-right border-bottom border-left " +
+    "border-width border-style border-color border-radius border-collapse border-spacing margin margin-top margin-right " +
+    "margin-bottom margin-left padding padding-top padding-right padding-bottom padding-left width height max-width min-width " +
+    "max-height min-height box-sizing display position top right bottom left z-index float clear overflow overflow-x overflow-y " +
+    "visibility opacity cursor flex flex-direction flex-wrap flex-flow justify-content align-items align-content align-self " +
+    "flex-grow flex-shrink flex-basis gap row-gap column-gap order grid grid-template-columns grid-template-rows grid-template-areas " +
+    "grid-column grid-row grid-area place-items object-fit object-position aspect-ratio box-shadow outline outline-offset " +
+    "transition transform animation content caption-side table-layout empty-cells resize accent-color caret-color " +
+    "scroll-behavior filter all user-select pointer-events src").split(" ");
+  var CSS_SIZES = /^(font-size|width|height|max-width|min-width|max-height|min-height|margin(-top|-right|-bottom|-left)?|padding(-top|-right|-bottom|-left)?|border-width|border-radius|gap|row-gap|column-gap|top|left|right|bottom|letter-spacing|text-indent)$/;
+  function knownProp(name) {
+    return CSS_PROPS.indexOf(name) !== -1 || /^--/.test(name) || /^-(webkit|moz|ms)-/.test(name) ||
+      /^border-(top|right|bottom|left)-(width|style|color|left-radius|right-radius)$/.test(name);
+  }
+  function guessProp(name) {
+    var best = "", score = 3;
+    CSS_PROPS.forEach(function (k) { var d = distance(name, k); if (d < score) { score = d; best = k; } });
+    return best;
+  }
+  function cssDeclProblem(text, add, at) {   // one "name: value" between { } (text has no ;)
+    var part = text.trim();
+    if (!part) { return; }
+    var lead = text.length - text.replace(/^\s+/, "").length;
+    var colon = part.indexOf(":");
+    if (colon === -1) {
+      add(at + lead, part.indexOf("=") !== -1
+        ? "In CSS, use a colon, not an equals sign: <code>" + escapeHtml(part.replace("=", ": ")) + "</code>."
+        : "<code>" + escapeHtml(part) + "</code> needs a colon between the property and the value, like <code>color: red;</code>.");
+      return;
+    }
+    var name = part.slice(0, colon).trim().toLowerCase(), val = part.slice(colon + 1).trim();
+    var second = /(^|\s)([a-z-]+)\s*:/i.exec(val.replace(/url\([^)]*\)/gi, function (u) { return u.replace(/:/g, " "); }));
+    if (second) {   // color: red  font-size: 20px  -> a ; is missing after red
+      add(at + lead + colon + 1 + part.slice(colon + 1).indexOf(second[2]), "A semicolon <code>;</code> is missing before <code>" + escapeHtml(second[2]) +
+        "</code>. Every property ends with a semicolon, like <code>color: red;</code>");
+      return;
+    }
+    if (name === "colour" || name === "background-colour") {
+      add(at + lead, "Write <code>" + name.replace("colour", "color") + "</code>, the American spelling. <code>" + name + "</code> does not work in code.");
+      return;
+    }
+    if (!knownProp(name)) {
+      var g = guessProp(name);
+      add(at + lead, "<code>" + escapeHtml(name) + "</code> is not a CSS property, so the browser skips it." + (g ? " Did you mean <code>" + g + "</code>?" : " Check the spelling."));
+      return;
+    }
+    if (!val) { add(at + lead, "<code>" + escapeHtml(name) + ":</code> has no value after the colon."); return; }
+    var colourMistake = /^(color|background-color|border-color)$/.test(name) ? colourProblem(name, val) : "";
+    if (colourMistake) { add(at + lead, colourMistake); return; }
+    if (CSS_SIZES.test(name) && val.split(/\s+/).some(function (w) { return /^\d*\.?\d+$/.test(w) && parseFloat(w) !== 0; })) {
+      add(at + lead, "A size needs a unit after the number, like <code>" + name + ": " + (val.match(/\d*\.?\d+/) || ["20"])[0] + "px;</code>");
+    }
+  }
+  function cssProblems(css, add) {
+    var open = [], buf = "", bufAt = 0, i = 0, n = css.length;
+    function startBuf(k) { if (!buf.trim()) { buf = ""; bufAt = k; } }
+    while (i < n) {
+      var ch = css.charAt(i);
+      if (css.substr(i, 2) === "/*") {
+        var e = css.indexOf("*/", i + 2);
+        if (e === -1) { add(i, "A CSS comment starts here with <code>/*</code> but never ends, so everything after it is ignored. End it with <code>*/</code>."); return; }
+        i = e + 2;
+        continue;
+      }
+      if (ch === "\"" || ch === "'") {
+        var j = css.indexOf(ch, i + 1);
+        j = j === -1 ? n : j;
+        startBuf(i);
+        buf += css.slice(i, j + 1);
+        i = j + 1;
+        continue;
+      }
+      var inRule = open.length && open[open.length - 1].rule;
+      if (ch === "{") {
+        var sel = buf.trim();
+        if (inRule) {   // a { inside a rule: the rule before was not closed
+          add(open[open.length - 1].at, "The rule that starts on this line has no closing <code>}</code>. Add <code>}</code> after its last property.");
+          open.pop();
+        }
+        if (!sel) { add(i, "There is a <code>{</code> here with no selector before it. Write the selector first, like <code>h1 {</code>."); }
+        else if (/\.\s*\./.test(sel) || /^#\s/.test(sel)) { add(bufAt, "Check the selector <code>" + escapeHtml(sel) + "</code>. A class starts with one dot and an id with one #, with no space after it."); }
+        open.push({ rule: !/^@(media|supports|container|layer)\b/i.test(sel), at: bufAt });
+        buf = "";
+        bufAt = i + 1;
+        i++;
+        continue;
+      }
+      if (ch === "}") {
+        if (inRule) { cssDeclProblem(buf, add, bufAt); }
+        else if (buf.trim()) { add(bufAt, "<code>" + escapeHtml(buf.trim()) + "</code> is not inside a rule. Put it between <code>{</code> and <code>}</code> after a selector."); }
+        if (!open.length) { add(i, "There is a <code>}</code> here, but no rule is open. Delete it, or check the <code>{</code> before it."); }
+        open.pop();
+        buf = "";
+        bufAt = i + 1;
+        i++;
+        continue;
+      }
+      if (ch === ";") {
+        if (inRule) { cssDeclProblem(buf, add, bufAt); }
+        else if (/^\s*[a-z-]+\s*:/i.test(buf) && !/^\s*@/.test(buf)) {
+          add(bufAt + buf.length - buf.replace(/^\s+/, "").length, "<code>" + escapeHtml(buf.trim()) + "</code> is not inside a rule. Put it between <code>{</code> and <code>}</code> after a selector, like <code>p { " + escapeHtml(buf.trim()) + "; }</code>.");
+        }
+        buf = "";
+        bufAt = i + 1;
+        i++;
+        continue;
+      }
+      startBuf(i);
+      buf += ch;
+      i++;
+    }
+    if (open.length && open[open.length - 1].rule && buf.trim()) { cssDeclProblem(buf, add, bufAt); }
+    open.forEach(function (o) { add(o.at, (o.rule ? "The rule that starts on this line" : "The <code>@media</code> group that starts on this line") + " is never closed. Add <code>}</code> at its end."); });
+  }
+  // The problems in one .css file, in line order: { line, html }
+  function checkCss(css) {
+    var problems = [];
+    cssProblems(css, function (index, html) { problems.push({ line: lineAt(css, index), html: html }); });
+    problems.sort(function (a, b) { return a.line - b.line; });
+    return problems;
+  }
+  // A path that only works on one computer (C:\..., file://..., /Users/...)
+  function absolutePath(v) { return /^(file:|[a-z]:[\\\/]|\/(users|home)\/|\\\\)/i.test(v.trim()); }
+
   /* Returns a list of problems, in line order: { line, html }. The page usually still shows, because browsers guess what was
      meant, but each of these can break a page in ways that are hard to spot. */
-  function checkCode(code) {
+  // files (HTML Course 2): every file of the website, so links to stylesheets, pages and pictures can be checked by name
+  function checkCode(code, files) {
     var problems = [], stack = [], i = 0, inSvg = 0, seen = {};
     var ids = {}, hashLinks = [];   // every id on the page, and every link that jumps to one (href="#name")
     var unknown = {}, forced = [];   // misspelt names already reported; tags closed early because of a closing tag out of order
@@ -329,6 +459,27 @@
         if (name === "img" && stop !== -1 && !/\salt\s*=/i.test(tagText)) {
           add(lt, "This " + tagc("img") + " has no <code>alt</code> text. Add a few words that describe the picture, like <code>alt=\"A red bus\"</code>.");
         }
+        if (stop !== -1) {
+          var cls = /\s(class|id)\s*=\s*(["'])\s*([.#])([^"']*)\2/i.exec(tagText);
+          if (cls) {
+            add(lt, "Leave out the <code>" + cls[3] + "</code> here: write <code>" + cls[1].toLowerCase() + "=\"" + escapeHtml(cls[4]) +
+              "\"</code>. The <code>" + cls[3] + "</code> is only used in CSS, to say that a selector is " + (cls[3] === "." ? "a class." : "an id."));
+          }
+          var pathM = /\s(src|href)\s*=\s*(["'])(.*?)\2/i.exec(tagText);
+          if (pathM && absolutePath(pathM[3])) {
+            add(lt, "<code>" + escapeHtml(pathM[3]) + "</code> is an absolute path: it says where the file is on one computer. " +
+              "It will break when the website is moved. Use a relative path instead, like <code>" + escapeHtml(pathM[3].replace(/^.*[\\\/]/, "")) + "</code>.");
+          } else if (pathM && files && !/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(pathM[3].trim()) && pathM[3].trim()) {
+            var want = cleanPath(pathM[3].split("#")[0]);
+            var isPage = /\.(html?|css)$/i.test(want);
+            if (isPage && want && !has(files, want)) {
+              var near = Object.keys(files).filter(function (f) { return f.toLowerCase() === want.toLowerCase(); })[0];
+              add(lt, "Your website has no file called <code>" + escapeHtml(want) + "</code>." + (near
+                ? " There is <code>" + escapeHtml(near) + "</code>: file names must match exactly, capital letters included."
+                : " Check that the name matches the file tab exactly."));
+            }
+          }
+        }
         if (name === "a" && stop !== -1) {
           var hrefM = /\shref\s*=\s*(["'])(.*?)\1/i.exec(tagText), where = hrefM ? hrefM[2].trim() : "";
           if (!hrefM && !/\s(id|name)\s*=/i.test(tagText)) {
@@ -347,10 +498,22 @@
           if (ids[idM[2]]) { add(lt, "Two elements have <code>id=\"" + escapeHtml(idM[2]) + "\"</code>. Every id must be different, because it names just one place."); }
           ids[idM[2]] = true;
         }
+        // Lists (HTML Course 2): items must sit inside their list, and a list inside a list goes inside an item
+        var parent = stack.length ? stack[stack.length - 1].name : "";
+        if (name === "li" && parent !== "ul" && parent !== "ol" && parent !== "menu" && parent !== "li") {   // li in li: "never closed" explains it
+          add(lt, "An " + tagc("li") + " must go inside a " + tagc("ul") + " or an " + tagc("ol") + ". Put the list around your items.");
+        }
+        if ((name === "ul" || name === "ol") && (parent === "ul" || parent === "ol")) {
+          add(lt, "A list inside a list must go inside an " + tagc("li") + ". Move " + tagc(name) + " before the " + tagc("li", true) + " of the item above it.");
+        }
+        if ((name === "dt" || name === "dd") && !/^(dl|div|dt|dd)$/.test(parent)) {   // in a dt or dd: "not closed" explains it
+          add(lt, "A " + tagc(name) + " must go inside a " + tagc("dl") + ", the tag that starts a description list.");
+        }
         if (VOID.indexOf(name) !== -1 || /\/>$/.test(tagText)) { continue; }
         if (name === "script" || name === "style") {   // their insides are not HTML: skip to the closing tag
           var endS = code.toLowerCase().indexOf("</" + name, i);
           if (endS === -1) { add(lt, "The " + tagc(name) + " tag is never closed. Add " + tagc(name, true) + " after it."); break; }
+          if (name === "style") { var from = i; cssProblems(code.slice(i, endS), function (k, h) { add(from + k, h); }); }
           i = endS;
           stack.push({ name: name, at: lt });
           continue;
@@ -406,14 +569,29 @@
   var SAMPLE_PICTURES = ["robot.png", "sunset.jpg", "tree.png", "rocket.png", "fish.gif", "star.svg"];
   var SAMPLE_DIR = "/images/html-course/samples/";
   var SITE_ADDRESS = "https://computelounge.com";
+  /* HTML Course 2 adds a sound clip, a video, its captions and a poster picture (made by scripts/make_html2_media.py). Like the
+     pictures they load by their short name, or inside an images/ folder (src="images/chime.mp3"), as a website with folders would. */
+  var SAMPLE_MEDIA = ["chime.mp3", "ball.mp4", "ball.vtt", "ball-poster.png"];
+  var MEDIA_DIR = "/images/html-course-2/";
+  function has(obj, key) { return !!obj && Object.prototype.hasOwnProperty.call(obj, key); }
+  function sampleUrl(v) {
+    var short = v.replace(/^(\.\/)?(images\/)?/, "");
+    if (SAMPLE_PICTURES.indexOf(short) !== -1) { return location.origin + SAMPLE_DIR + short; }
+    if (SAMPLE_MEDIA.indexOf(short) !== -1) { return location.origin + MEDIA_DIR + short; }
+    if (v.indexOf(SITE_ADDRESS + SAMPLE_DIR) === 0 || v.indexOf(SITE_ADDRESS + MEDIA_DIR) === 0) { return location.origin + v.slice(SITE_ADDRESS.length); }
+    return "";
+  }
+  // added: pictures from Add picture, by file name. A path such as images/my-dog.jpg finds my-dog.jpg too.
+  function addedUrl(v, added) {
+    if (has(added, v)) { return added[v]; }
+    var short = v.replace(/^(\.\/)?([\w-]+\/)*/, "");
+    return has(added, short) ? added[short] : "";
+  }
   function withPictures(code, added) {
-    return code.replace(/<img\b[^>]*>/gi, function (tag) {
-      return tag.replace(/(\ssrc\s*=\s*)(["'])(.*?)\2/i, function (all, before, quote, value) {
-        var v = value.trim();
-        if (added && Object.prototype.hasOwnProperty.call(added, v)) { return before + quote + added[v] + quote; }
-        if (SAMPLE_PICTURES.indexOf(v) !== -1) { return before + quote + location.origin + SAMPLE_DIR + v + quote; }
-        if (v.indexOf(SITE_ADDRESS + SAMPLE_DIR) === 0) { return before + quote + location.origin + v.slice(SITE_ADDRESS.length) + quote; }
-        return all;
+    return code.replace(/<(img|audio|video|source|track)\b[^>]*>/gi, function (tag) {
+      return tag.replace(/(\s(?:src|poster)\s*=\s*)(["'])(.*?)\2/gi, function (all, before, quote, value) {
+        var v = value.trim(), url = addedUrl(v, added) || sampleUrl(v);
+        return url ? before + quote + url + quote : all;
       });
     });
   }
@@ -434,34 +612,63 @@
   var NOTE_STYLE = "<style>hc-note{display:none}hc-note:target{display:block;position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483647;" +
     "box-sizing:border-box;padding:10px 12px;border-radius:8px;background:#1e3a8a;color:#fff;font:16px/1.4 Arial,Helvetica,sans-serif;" +
     "text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.4)}hc-note b{word-break:break-all}</style>";
-  function withLinks(code) {
+  // pages (HTML Course 2): the names of the learner's own pages (file tabs). A link to one of them gets data-hc-page, and the
+  // editor opens that page in the preview when it is clicked (see makeEditor, watchPreview).
+  function withLinks(code, pages) {
     var notes = [];
     var out = code.replace(/<a\b[^>]*>/gi, function (tag) {
       var newTab = /\starget\s*=\s*["']?_blank/i.test(tag);
+      var named = /\starget\s*=\s*["']?([^"'\s>_][^"'\s>]*)/i.exec(tag);   // target="news": a named window
       // The preview may not open windows, so a target would make the click do nothing: it is left out of the preview only
       tag = tag.replace(/\starget\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
       return tag.replace(/(\shref\s*=\s*)(["'])(.*?)\2/i, function (all, before, quote, value) {
         var v = value.trim();
         if (v.charAt(0) === "#") { return all; }
+        var page = v.replace(/^\.\//, "").split("#")[0];
+        if (pages && pages.indexOf(page) !== -1) { return before + quote + "#hc-goto" + quote + " data-hc-page=" + quote + page + quote; }
         var id = "hc-link-" + (notes.length + 1);
+        var where = /^mailto:/i.test(v)
+          ? "On a real page, this link would open the visitor's email app, with a new email to this address."
+          : "In this editor, links do not leave your page. On a real page, this link would open in " +
+            (newTab ? "a <b>new tab</b>" : named ? "the window named <b>" + escapeHtml(named[1]) + "</b>" : "the <b>same tab</b>") + ".";
         notes.push("<hc-note id=\"" + id + "\"><b>" + (v ? v.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "(no address)") + "</b><br>" +
-          "In this editor, links do not leave your page. On a real page, this link would open in " + (newTab ? "a <b>new tab</b>" : "the <b>same tab</b>") +
-          ". <a href=\"#hc-close\" style=\"color:#fde68a;white-space:nowrap\">Close</a></hc-note>");
+          where + " <a href=\"#hc-close\" style=\"color:#fde68a;white-space:nowrap\">Close</a></hc-note>");
         return before + quote + "#" + id + quote;
       });
     });
     return notes.length ? out + NOTE_STYLE + notes.join("") : out;
   }
 
-  /* "style" checks need the styles the browser really uses, so the page is drawn in a hidden iframe. sandbox="allow-same-origin"
-     without allow-scripts: this script can read the page, but the page's own scripts never run. Calls back with its document,
+  /* HTML Course 2: a website of several files. files: { "index.html": "...", "styles.css": "...", "about.html": "..." }.
+     A <link rel="stylesheet" href="styles.css"> to one of the files is swapped for a <style> holding that file, so the page
+     looks as it would on a real web server. A link to a file that is not there is left alone (Check your code explains it). */
+  function cleanPath(v) { return v.trim().replace(/^\.\//, ""); }
+  function withStylesheets(code, files) {
+    if (!files) { return code; }
+    return code.replace(/<link\b[^>]*>/gi, function (tag) {
+      var h = /\shref\s*=\s*(["'])(.*?)\1/i.exec(tag);
+      if (!h || !/\srel\s*=\s*["']?stylesheet/i.test(tag)) { return tag; }
+      var name = cleanPath(h[2]);
+      return has(files, name) && /\.css$/i.test(name) ? "<style data-hc-file=\"" + escapeHtml(name) + "\">" + files[name].replace(/<\/style/gi, "<\\/style") + "</style>" : tag;
+    });
+  }
+  function pageNames(files) { return files ? Object.keys(files).filter(function (k) { return /\.html?$/i.test(k); }) : null; }
+
+  // The page the preview shows. With files, the stylesheets are put in and local page links marked.
+  function buildPreview(code, files, pictures) {
+    return withBase(withPictures(withLinks(withStylesheets(code, files), pageNames(files)), pictures));
+  }
+
+  /* "style" and "computed" checks need the styles the browser really uses, so the page is drawn in a hidden iframe.
+     sandbox="allow-same-origin" without allow-scripts: this script can read the page, but the page's own scripts never run.
+     width: how wide the page is drawn (800 unless an at_width check asks for another width). Calls back with its document,
      or null if it did not load within 3 seconds. */
-  function drawHidden(code, callback) {
+  function drawHidden(code, callback, width) {
     var frame = document.createElement("iframe"), done = false;
     frame.setAttribute("sandbox", "allow-same-origin");
     frame.setAttribute("aria-hidden", "true");
     frame.tabIndex = -1;
-    frame.style.cssText = "position:absolute;left:-10000px;top:0;width:800px;height:600px;border:0;visibility:hidden";
+    frame.style.cssText = "position:absolute;left:-10000px;top:0;width:" + (width || 800) + "px;height:600px;border:0;visibility:hidden";
     function finish(doc) {
       if (done) { return; }
       done = true;
@@ -473,18 +680,18 @@
       finish(doc && doc.body ? doc : null);
     });
     setTimeout(function () { finish(null); }, 3000);
-    // Style checks never need the pictures themselves, and the page's load must not wait for a slow picture
-    frame.srcdoc = code.replace(/<img\b[^>]*>/gi, function (tag) { return tag.replace(/\ssrc\s*=\s*(["']).*?\1/i, ""); });
+    // Style checks never need the pictures or media themselves, and the page's load must not wait for them
+    frame.srcdoc = code.replace(/<(img|audio|video|source|track|iframe)\b[^>]*>/gi, function (tag) { return tag.replace(/\s(src|poster)\s*=\s*(["']).*?\2/gi, ""); });
     document.body.appendChild(frame);
   }
 
-  /* One "style" check on a drawn page. c: { selector, prop (a CSS property such as color, font-size, font-family, font-weight,
-     font-style), count (how many matching elements must pass, default 1), and one test:
-       is: a value such as "red", "#ff0000" or "24px". The browser turns it into its own form first, so red, #f00 and
+  /* One "style" (or "computed") check on a drawn page. c: { selector, prop (a CSS property such as color, font-size, font-family,
+     font-weight, font-style, display, border-top-style), count (how many matching elements must pass, default 1), and one test:
+       is: a value such as "red", "#ff0000", "24px" or "flex". The browser turns it into its own form first, so red, #f00 and
            rgb(255, 0, 0) all match.
        changed: true passes when the value is not what the same tag has with no style (any colour the learner chose).
        contains: words the value must include, such as "arial" (capitals do not matter).
-       min / max: numbers in px, for font-size.
+       min / max: numbers in px, for font-size, width, padding and so on.
        contrast: a number such as 4.5. Passes when the text colour and the background behind it (the nearest background
            colour on the element or the elements around it, or white) have at least that contrast ratio. Use prop "color". } */
   function styleOk(doc, c) {
@@ -533,42 +740,220 @@
     return passing.length >= (c.count || 1);
   }
 
-  // checks: [{ type, label, fail, ... }]. Calls back with [{ ok, message }] in the same order.
-  //   code_has / code_lacks: { pattern, flags (default "i"), min (default 1), comments (true: look inside comments too) }
-  //   has: { selector, min (default 1, or 0 with max 0), max, text (the element must contain it; capitals and spaces do not matter) }
-  //   valid: no problems found by Check your code
-  //   style: the style the browser really gives an element (see styleOk); the page is drawn first, so the answer comes later
-  function runChecks(checks, code, callback) {
-    if (checks.some(function (c) { return c.type === "style"; })) {
-      drawHidden(code, function (drawn) { callback(markAll(checks, code, drawn)); });
-    } else {
-      callback(markAll(checks, code, null));
+  /* The CSS of a page as a list of rules: { selectors: ["h1", "h2"], decls: { color: "red" }, media: "(max-width: 600px)" or "" }.
+     It reads every <style> block and every linked stylesheet that is one of the files. */
+  function squashCss(text) { return String(text).replace(/\s+/g, " ").replace(/\s*([,>+~(:)])\s*/g, "$1").trim().toLowerCase(); }
+  function cssRules(css) {
+    var rules = [], media = [];
+    css = css.replace(/\/\*[\s\S]*?(\*\/|$)/g, " ");
+    var re = /([^{}]*)\{|\}/g, m, body = null, sel = "";
+    var depth = [];
+    var last = 0;
+    while ((m = re.exec(css)) !== null) {
+      if (m[0] === "}") {
+        if (body !== null) {
+          var decls = {};
+          css.slice(body, m.index).split(";").forEach(function (d) {
+            var k = d.indexOf(":");
+            if (k > 0) { decls[d.slice(0, k).trim().toLowerCase()] = d.slice(k + 1).replace(/!important/i, "").trim(); }
+          });
+          rules.push({ selectors: sel.split(",").map(squashCss).filter(Boolean), decls: decls, media: media.join(" and ") });
+          body = null;
+        } else { depth.pop(); media.pop(); }
+        last = re.lastIndex;
+        continue;
+      }
+      var head = m[1].trim();
+      if (/^@/.test(head)) { depth.push(head); media.push(head.replace(/^@media\s*/i, "")); }
+      else { sel = head; body = re.lastIndex; }
+      last = re.lastIndex;
     }
+    return rules;
+  }
+  function pageCss(code, files) {
+    var out = [];
+    stripComments(withStylesheets(code, files)).replace(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi, function (all, css) { out.push(css); return all; });
+    return out.join("\n");
   }
 
-  function markAll(checks, code, drawn) {
-    var doc = new DOMParser().parseFromString(code, "text/html");
-    var problems = null;
+  /* checks: [{ type, label, fail, ... }]. Calls back with [{ ok, message }] in the same order. files (HTML Course 2) holds every file
+     of the website by name; code is the main page. A check with "page" looks at that page instead, and css_rule / code_has /
+     code_lacks with "file" look at that one file.
+       code_has / code_lacks: { pattern, flags (default "i"), min (default 1), comments (true: look inside comments too), file }
+       has, count: { selector, min (default 1, or 0 with max 0), max, text (the element must contain it; capitals and spaces do not matter) }
+       valid: no problems found by Check your code (in every file of the website)
+       style, computed: the style the browser really gives an element (see styleOk); "computed" is the HTML Course 2 name
+       at_width: { width (px), then a computed check: selector, prop and one test }: the page drawn that wide, as on a phone
+       css_rule: { selector, prop, value (optional, capitals and spaces do not matter) or contains, media (optional: the rule must
+           be inside an @media whose condition contains this text), file (optional: only in this .css file) }
+       attr: { selector, name, value (optional, exact) or contains }: an element has the attribute, such as colspan="2" or controls
+       file_link: { href (optional) }: the page links to a stylesheet with a relative path (href="styles.css"), and the file exists
+       meta: { name (a metatag name such as description or viewport) or charset: true, content (optional: words it must contain) } */
+  var DRAWN = { style: 1, computed: 1, at_width: 1 };
+  function runChecks(checks, code, callback, files) {
+    var widths = [];
+    checks.forEach(function (c) {
+      if (DRAWN[c.type]) {
+        var w = c.type === "at_width" ? c.width : 800;
+        if (widths.indexOf(w) === -1) { widths.push(w); }
+      }
+    });
+    var drawn = {}, pagesFor = {};
+    checks.forEach(function (c) { pagesFor[c.page || ""] = true; });
+    var jobs = [];
+    Object.keys(pagesFor).forEach(function (page) {
+      widths.forEach(function (w) { jobs.push({ page: page, width: w }); });
+    });
+    function next() {
+      var job = jobs.shift();
+      if (!job) { callback(markAll(checks, code, drawn, files)); return; }
+      var src = job.page && files && has(files, job.page) ? files[job.page] : code;
+      drawHidden(withStylesheets(src, files), function (doc) { drawn[job.page + "@" + job.width] = doc ? snapshot(doc, checks, job) : null; next(); }, job.width);
+    }
+    next();
+  }
+  // The answers a drawn page gives, worked out before the hidden iframe is removed
+  function snapshot(doc, checks, job) {
     return checks.map(function (c) {
-      var ok = false;
+      if (!DRAWN[c.type] || (c.page || "") !== job.page || (c.type === "at_width" ? c.width : 800) !== job.width) { return null; }
+      return styleOk(doc, c);
+    });
+  }
+
+  function markAll(checks, code, drawn, files) {
+    var docs = {};
+    function docFor(page) {
+      var key = page || "";
+      if (!docs[key]) { docs[key] = new DOMParser().parseFromString(page && files && has(files, page) ? files[page] : code, "text/html"); }
+      return docs[key];
+    }
+    function textFor(c) { return c.file && files && has(files, c.file) ? files[c.file] : c.page && files && has(files, c.page) ? files[c.page] : code; }
+    var problems = null;
+    return checks.map(function (c, k) {
+      var ok = false, doc, list;
       if (c.type === "code_has" || c.type === "code_lacks") {
-        var text = c.comments ? code : stripComments(code);
+        var raw = textFor(c);
+        var text = c.comments ? raw : /\.css$/i.test(c.file || "") ? raw.replace(/\/\*[\s\S]*?(\*\/|$)/g, " ") : stripComments(raw);
         var found = (text.match(new RegExp(c.pattern, (c.flags || "i").replace("g", "") + "g")) || []).length;
         ok = c.type === "code_has" ? found >= (c.min || 1) : found === 0;
-      } else if (c.type === "has") {
-        var list = [];
-        try { list = Array.prototype.slice.call(doc.querySelectorAll(c.selector)); } catch (e) { list = []; }
+      } else if (c.type === "has" || c.type === "count") {
+        list = [];
+        try { list = Array.prototype.slice.call(docFor(c.page).querySelectorAll(c.selector)); } catch (e) { list = []; }
         if (c.text) { list = list.filter(function (e) { return squash(e.textContent).indexOf(squash(c.text)) !== -1; }); }
         var least = c.min != null ? c.min : c.max === 0 ? 0 : 1;   // "max": 0 means "none of these"
         ok = list.length >= least && (c.max == null || list.length <= c.max);
       } else if (c.type === "valid") {
-        problems = problems || checkCode(code);
+        problems = problems || siteProblems(code, files);
         ok = problems.length === 0;
-      } else if (c.type === "style") {
-        ok = !!drawn && styleOk(drawn, c);
+      } else if (DRAWN[c.type]) {
+        var d = drawn[(c.page || "") + "@" + (c.type === "at_width" ? c.width : 800)];
+        ok = !!d && !!d[k];
+      } else if (c.type === "css_rule") {
+        var css = c.file && files ? (has(files, c.file) ? files[c.file] : "") : pageCss(textFor(c), files);
+        var wantSel = squashCss(c.selector), wantProp = String(c.prop).toLowerCase();
+        ok = cssRules(css).some(function (r) {
+          if (r.selectors.indexOf(wantSel) === -1 || !has(r.decls, wantProp)) { return false; }
+          if (c.media != null && squashCss(r.media).indexOf(squashCss(c.media)) === -1) { return false; }
+          var v = squashCss(r.decls[wantProp]);
+          if (c.value != null) { return v === squashCss(c.value); }
+          if (c.contains != null) { return v.indexOf(squashCss(c.contains)) !== -1; }
+          return true;
+        });
+      } else if (c.type === "attr") {
+        list = [];
+        try { list = Array.prototype.slice.call(docFor(c.page).querySelectorAll(c.selector)); } catch (e) { list = []; }
+        ok = list.some(function (e) {
+          if (!e.hasAttribute(c.name)) { return false; }
+          var v = e.getAttribute(c.name).trim();
+          if (c.value != null) { return v.toLowerCase() === String(c.value).toLowerCase(); }
+          if (c.contains != null) { return v.toLowerCase().indexOf(String(c.contains).toLowerCase()) !== -1; }
+          return true;
+        });
+      } else if (c.type === "file_link") {
+        doc = docFor(c.page);
+        ok = Array.prototype.some.call(doc.querySelectorAll("link[href]"), function (l) {
+          if (!/\bstylesheet\b/i.test(l.getAttribute("rel") || "")) { return false; }
+          var h = cleanPath(l.getAttribute("href"));
+          if (absolutePath(h) || /^([a-z]+:|\/)/i.test(h)) { return false; }
+          if (c.href != null && h !== c.href) { return false; }
+          return !files || has(files, h);
+        });
+      } else if (c.type === "meta") {
+        doc = docFor(c.page);
+        var metas = Array.prototype.filter.call(doc.querySelectorAll("head meta, meta"), function (mt) {
+          return c.charset ? mt.hasAttribute("charset") : (mt.getAttribute("name") || "").toLowerCase() === String(c.name).toLowerCase();
+        });
+        ok = metas.some(function (mt) {
+          if (c.content == null) { return c.charset || !!(mt.getAttribute("content") || "").trim(); }
+          var v = squash(c.charset ? mt.getAttribute("charset") : mt.getAttribute("content") || "");
+          return String(c.content).toLowerCase().split(/\s*,\s*/).every(function (w) { return v.indexOf(squash(w)) !== -1; });
+        });
       }
       return { ok: ok, message: ok ? "" : c.fail };
     });
+  }
+
+  // Check your code for every file of a website (or the one page): { file, line, html }, the main page first
+  function siteProblems(code, files, main) {
+    var out = checkCode(code, files).map(function (p) { p.file = main || ""; return p; });
+    if (!files) { return out; }
+    Object.keys(files).forEach(function (name) {
+      if (name === main || (!main && files[name] === code)) { return; }
+      var list = /\.css$/i.test(name) ? checkCss(files[name]) : /\.html?$/i.test(name) ? checkCode(files[name], files) : [];
+      list.forEach(function (p) { p.file = name; out.push(p); });
+    });
+    return out;
+  }
+
+  /* ---------- 5. ZIP (HTML Course 2, Download ZIP): copied from makeZip in js/code-editor.js, a ZIP with no compression ---------- */
+
+  var CRC_TABLE = (function () {
+    var table = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  // entries: [{ name, bytes (Uint8Array) }]. Returns a Uint8Array holding the ZIP file.
+  function makeZip(entries) {
+    var encoder = new TextEncoder();
+    var now = new Date();
+    var time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+    var date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    var parts = [], central = [], offset = 0;
+
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+
+    entries.forEach(function (entry) {
+      var name = encoder.encode(entry.name);
+      var crc = crc32(entry.bytes);
+      var size = entry.bytes.length;
+      // bit 11 of the flags says the file name is UTF-8
+      var local = [0x50, 0x4b, 3, 4].concat(u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc), u32(size), u32(size),
+        u16(name.length), u16(0));
+      parts.push(new Uint8Array(local), name, entry.bytes);
+      central.push(new Uint8Array([0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc),
+        u32(size), u32(size), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset))), name);
+      offset += local.length + name.length + size;
+    });
+    var centralSize = central.reduce(function (sum, p) { return sum + p.length; }, 0);
+    var end = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(entries.length), u16(entries.length),
+      u32(centralSize), u32(offset), u16(0)));
+    var all = parts.concat(central, [end]);
+    var out = new Uint8Array(all.reduce(function (sum, p) { return sum + p.length; }, 0));
+    var at = 0;
+    all.forEach(function (p) { out.set(p, at); at += p.length; });
+    return out;
   }
 
   /* ---------- 4. The editor ---------- */
@@ -580,7 +965,19 @@
   // scrollFor, keyboardOpen, PHONE, COARSE, REDUCE). opts: { code, task, taskId, fileName, onPass }, as for the Python editor.
   function makeEditor(mount, opts, kit) {
     var el = kit.el, n = ++editorCount, isTask = !!opts.task;
-    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : ""));
+    var C2 = kit.course === "html-course-2";   // HTML Course 2: file tabs, width buttons, the form catcher and Download ZIP
+    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : ""));
+    // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
+    // main page. files is null for a page on its own (every HTML Course 1 editor).
+    var mainName = opts.main || "index.html";
+    var files = null, cur = mainName, previewPage = mainName;
+    if (opts.files && Object.keys(opts.files).length) {
+      files = {};
+      files[mainName] = opts.code;
+      Object.keys(opts.files).forEach(function (k) { if (k !== mainName) { files[k] = opts.files[k]; } });
+    }
+    function isCss(name) { return /\.css$/i.test(name); }
+    function storeKey(name) { return name === mainName ? opts.taskId : opts.taskId + "|" + name; }
 
     // Buttons
     var bar = el("div", "pc-toolbar");
@@ -622,6 +1019,14 @@
       bar.appendChild(fileInput);
       bar.appendChild(upLabel);
     }
+    var zipBtn = null;
+    if (files) {   // a website of several files: download them all, with the pictures, as one ZIP
+      zipBtn = el("button", "quiz-button pdf-secondary hc-zipbtn", "Download ZIP");
+      zipBtn.type = "button";
+      zipBtn.title = "Download every file of your website, and its pictures, as one ZIP file";
+      bar.appendChild(zipBtn);
+      if (saveBtn) { saveBtn.title = "Save the file that is open as a file on this device"; }
+    }
     // Full screen (tablets and larger): the editor, the preview and (in a task) the list of checks fill the window
     var fullBtn = el("button", "quiz-button pdf-secondary hc-fullbtn", "⛶ Full screen");
     fullBtn.type = "button";
@@ -636,6 +1041,22 @@
     var codeHead = el("div", "hc-colhead hc-codehead");
     codeHead.appendChild(el("h3", "pc-label", "Your code"));
     root.appendChild(codeHead);
+    var tabBar = null;
+    if (files) {
+      tabBar = el("div", "hc-filetabs");
+      tabBar.setAttribute("role", "tablist");
+      tabBar.setAttribute("aria-label", "Files of your website");
+      Object.keys(files).forEach(function (name) {
+        var t = el("button", "hc-filetab" + (isCss(name) ? " hc-filetab--css" : ""), name);
+        t.type = "button";
+        t.setAttribute("role", "tab");
+        t.setAttribute("data-file", name);
+        t.setAttribute("aria-selected", name === cur ? "true" : "false");
+        t.addEventListener("click", function () { switchTo(name); });
+        tabBar.appendChild(t);
+      });
+      codeHead.appendChild(tabBar);   // in the heading row, so the code box and the preview still start on the same line
+    }
 
     // Code box: a transparent textarea over a coloured <pre>, with line numbers
     var panel = el("div", "ce-panel py-panel pc-panel");
@@ -646,6 +1067,7 @@
     pre.setAttribute("aria-hidden", "true");
     var area = el("textarea", "ce-area");
     area.setAttribute("aria-label", isTask ? "Your HTML code" : "Example HTML code");
+    function labelArea() { if (files) { area.setAttribute("aria-label", (isTask ? "Your code: " : "Example code: ") + cur); } }
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     area.setAttribute("wrap", "off");
     wrap.appendChild(pre);
@@ -738,6 +1160,9 @@
     var frame = el("iframe", "hc-preview");
     frame.title = "Preview of your web page";
     frame.setAttribute("sandbox", "");   // the page cannot run scripts, open windows or reach this site
+    // HTML Course 2: this script reads the page (allow-same-origin, still no scripts) to catch forms and links to the learner's
+    // other pages, and allow-forms lets a form check required boxes before it "sends"
+    if (C2) { frame.setAttribute("sandbox", "allow-same-origin allow-forms"); }
     // The preview has no browser tab, so the page's <title> is shown beside the heading, drawn like a tab on top of the preview
     var previewHead = el("div", "hc-colhead");
     previewHead.appendChild(pLabel);
@@ -752,7 +1177,33 @@
     frameWrap.appendChild(frame);
     var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
     frameWrap.appendChild(cover);
+    var widthRow = null, widthNote = null, shownWidth = 0;
+    if (C2) {   // Phone / Tablet / Desktop: draw the page that wide, shrunk to fit the box, so media queries can be seen working
+      widthRow = el("div", "hc-widths");
+      widthRow.setAttribute("role", "group");
+      widthRow.setAttribute("aria-label", "Preview width");
+      [["Phone", 390], ["Tablet", 768], ["Desktop", 1280]].forEach(function (w) {
+        var b = el("button", "hc-widthbtn", w[0]);
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("data-width", w[1]);
+        b.title = "Show the page " + w[1] + " pixels wide, like a " + w[0].toLowerCase() + " screen";
+        b.addEventListener("click", function () { setWidth(shownWidth === w[1] ? 0 : w[1]); });
+        widthRow.appendChild(b);
+      });
+      widthNote = el("span", "hc-widthnote", "Fits the box");
+      widthRow.appendChild(widthNote);
+    }
     previewBox.appendChild(frameWrap);
+    // Under the preview, so the code box and the preview still start on the same line on laptops
+    if (widthRow) { previewBox.appendChild(widthRow); }
+    var formBox = null;
+    if (C2) {
+      formBox = el("div", "hc-formbox");
+      formBox.hidden = true;
+      formBox.setAttribute("role", "status");
+      previewBox.appendChild(formBox);
+    }
     previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. Press ▶ Run to see your latest code."));
     outWrap.appendChild(previewBox);
     root.appendChild(outWrap);
@@ -768,7 +1219,7 @@
 
     var errorLines = [];
     function paint() {
-      pre.innerHTML = colourHtml(area.value) + "\n";
+      pre.innerHTML = (isCss(cur) ? colourCss(area.value) : colourHtml(area.value)) + "\n";
       var count = area.value.split("\n").length, nums = [];
       for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); }
       gutter.innerHTML = nums.join("\n");
@@ -832,8 +1283,12 @@
       cover.hidden = true;
       status.classList.remove("is-loading");
       runNext(false);
-      frame.srcdoc = withBase(withPictures(withLinks(area.value), pictures));
-      var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(area.value));
+      syncFiles();
+      if (files && !isCss(cur)) { previewPage = cur; }
+      var page = files ? files[previewPage] : area.value;
+      if (formBox) { formBox.hidden = true; }
+      frame.srcdoc = C2 ? buildPreview(page, files, pictures) : withBase(withPictures(withLinks(area.value), pictures));
+      var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(page));
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
       tabText.textContent = name;
       tab.hidden = !name;
@@ -843,7 +1298,8 @@
       if (errorLines.length) { errorLines = []; }
       paint();
       runNext(true);
-      if (isTask) { kit.progress.code[opts.taskId] = area.value; kit.saveProgress(true); }
+      if (files) { files[cur] = area.value; }
+      if (isTask) { kit.progress.code[storeKey(cur)] = area.value; kit.saveProgress(true); }
     });
 
     // Orange marks Run as the next button to press while the code has changed since the last run (js/py-course.js update()).
@@ -854,12 +1310,44 @@
     }
     function setCode(code) {
       area.value = code;
+      if (files) { files[cur] = code; }
       errorLines = [];
       area.scrollTop = 0;
       paint();
       if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.hidden = false; }
       runNext(true);
-      if (isTask) { kit.progress.code[opts.taskId] = code; kit.saveProgress(); }
+      if (isTask) { kit.progress.code[storeKey(cur)] = code; kit.saveProgress(); }
+    }
+    // Files: keep the open tab's text in files, open another tab, and read or replace the whole website (Reset, the help ladder)
+    function syncFiles() { if (files) { files[cur] = area.value; } }
+    function mainCode() { syncFiles(); return files ? files[mainName] : area.value; }
+    function switchTo(name, keepLines) {
+      if (!files || !has(files, name) || name === cur) { return; }
+      syncFiles();
+      cur = name;
+      area.value = files[cur];
+      if (!keepLines) { errorLines = []; }
+      area.scrollTop = 0;
+      labelArea();
+      tabBar.querySelectorAll(".hc-filetab").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-file") === cur ? "true" : "false"); });
+      if (fileInput) { fileInput.accept = isCss(cur) ? ".css,text/css,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
+      paint();
+    }
+    function getSite() { syncFiles(); var all = {}; if (files) { Object.keys(files).forEach(function (k) { all[k] = files[k]; }); } else { all[mainName] = area.value; } return all; }
+    function setSite(all) {
+      if (!files) { setCode(all[mainName] != null ? all[mainName] : area.value); return; }
+      var keep = cur;
+      Object.keys(files).forEach(function (k) {
+        if (all[k] == null) { return; }
+        files[k] = all[k];
+        if (isTask) { kit.progress.code[storeKey(k)] = all[k]; }
+      });
+      area.value = files[keep];
+      errorLines = [];
+      paint();
+      if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.hidden = false; }
+      runNext(true);
+      if (isTask) { kit.saveProgress(); }
     }
 
     function goToLine(line) {
@@ -873,7 +1361,11 @@
       area.scrollTop = Math.max(0, (line - 3) * lh);
       sync();
     }
-    gotoBtn.addEventListener("click", function () { goToLine(Number(gotoBtn.getAttribute("data-line")) || 1); });
+    gotoBtn.addEventListener("click", function () {
+      var f = gotoBtn.getAttribute("data-file");
+      if (f && files) { switchTo(f, true); }
+      goToLine(Number(gotoBtn.getAttribute("data-line")) || 1);
+    });
 
     function say(text, bad) {
       status.textContent = text;
@@ -917,19 +1409,22 @@
 
     // Shows the Check your code box (at most 4 problems, the first gets "Show me line N"). Returns the number of problems.
     function showHelp() {
-      var problems = checkCode(area.value);
+      var problems = C2 ? siteProblems(mainCode(), files, mainName) : checkCode(area.value);
+      problems.forEach(function (p) { p.file = p.file || mainName; });
       helpList.textContent = "";
-      errorLines = problems.map(function (p) { return p.line; });
+      errorLines = problems.filter(function (p) { return p.file === cur; }).map(function (p) { return p.line; });
       paint();
       if (!problems.length) { help.hidden = true; gotoBtn.hidden = true; return 0; }
+      function where(p) { return files ? p.file + ", line " + p.line : "Line " + p.line; }
       problems.slice(0, 4).forEach(function (p) {
         var li = el("li");
-        li.innerHTML = "<strong>Line " + p.line + ":</strong> " + p.html;
+        li.innerHTML = "<strong>" + escapeHtml(where(p)) + ":</strong> " + p.html;
         helpList.appendChild(li);
       });
       if (problems.length > 4) { helpList.appendChild(el("li", null, "…and " + (problems.length - 4) + " more. Fix these first, then click Run again.")); }
-      gotoBtn.textContent = "Show me line " + problems[0].line;
+      gotoBtn.textContent = "Show me " + (files ? where(problems[0]) : "line " + problems[0].line);
       gotoBtn.setAttribute("data-line", problems[0].line);
+      gotoBtn.setAttribute("data-file", files ? problems[0].file : "");
       gotoBtn.hidden = false;
       help.hidden = false;
       return problems.length;
@@ -965,7 +1460,7 @@
         render();
         var count = showHelp();
         submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
-        runChecks(opts.task.checks || [], area.value, function (marks) {
+        runChecks(opts.task.checks || [], mainCode(), function (marks) {
         submitBtn.disabled = false;
         var passed = marks.every(function (m) { return m.ok; });
         marks.forEach(function (m, k) {
@@ -983,9 +1478,20 @@
         if (passed && opts.onPass) { opts.onPass(); }
         if (passed && kit.PHONE.matches) { kit.revealFinish(previewBox); }
         else { kit.reveal(result, typing); }
-        });
+        }, C2 ? getSite() : undefined);
       });
       resetBtn.addEventListener("click", function () {
+        if (files) {
+          beforeReset = getSite();
+          var start = {};
+          start[mainName] = opts.task.starter;
+          Object.keys(opts.task.files || {}).forEach(function (k) { start[k] = opts.task.files[k]; });
+          setSite(start);
+          help.hidden = true;
+          undoBtn.hidden = false;
+          say("The starter code is back in every file. Click Undo reset to get your own code back.");
+          return;
+        }
         beforeReset = area.value;
         setCode(opts.task.starter);
         help.hidden = true;
@@ -994,7 +1500,7 @@
       });
       undoBtn.addEventListener("click", function () {
         if (beforeReset === null) { return; }
-        setCode(beforeReset);
+        if (files) { setSite(beforeReset); } else { setCode(beforeReset); }
         beforeReset = null;
         undoBtn.hidden = true;
         say("Your code is back.");
@@ -1002,25 +1508,27 @@
       });
       area.addEventListener("input", function () { if (!undoBtn.hidden) { undoBtn.hidden = true; beforeReset = null; } });
       saveBtn.addEventListener("click", function () {
-        var url = URL.createObjectURL(new Blob([area.value], { type: "text/html" }));
+        var saveName = files ? cur : opts.fileName;
+        var url = URL.createObjectURL(new Blob([area.value], { type: isCss(cur) ? "text/css" : "text/html" }));
         var a = document.createElement("a");
         a.href = url;
-        a.download = opts.fileName;
+        a.download = saveName;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say("Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
+        say(files ? "Saved " + saveName + " in your downloads. Download ZIP saves every file of your website at once."
+          : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
       });
       fileInput.addEventListener("change", function () {
         var file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) { return; }
-        if (file.size > 500 * 1024) { say("That file is too big. Choose an .html file smaller than 500 KB.", true); return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (isCss(cur) ? " .css" : "n .html") + " file smaller than 500 KB.", true); return; }
         var reader = new FileReader();
         reader.onload = function () {
           setCode(String(reader.result).replace(/\r\n?/g, "\n"));
-          say("Opened “" + file.name + "”.");
+          say(files ? "Opened “" + file.name + "” in the " + cur + " tab." : "Opened “" + file.name + "”.");
         };
         reader.onerror = function () { say("“" + file.name + "” could not be read.", true); };
         reader.readAsText(file);
@@ -1051,10 +1559,145 @@
       if (e.key === "Escape" && fullBox.classList.contains("hc-full") && !document.fullscreenElement && document.activeElement !== area) { setFull(false); }
     });
 
+    /* ---------- HTML Course 2 extras ---------- */
+    function setupC2() {
+      // Preview width. The page is drawn W pixels wide (so its media queries see a phone, tablet or desktop) and shrunk to fit.
+      function applyWidth() {
+        frame.style.width = frame.style.height = frame.style.transform = frame.style.zoom = "";
+        frameWrap.style.height = "";
+        frameWrap.classList.toggle("hc-framewrap--sized", !!shownWidth);
+        if (!shownWidth) { widthNote.textContent = "Fits the box"; return; }
+        var h = frame.offsetHeight, room = frameWrap.clientWidth || 1, k = Math.min(1, room / shownWidth);
+        frameWrap.style.height = h + "px";
+        frame.style.zoom = "1";
+        frame.style.width = shownWidth + "px";
+        frame.style.height = (h / k) + "px";
+        frame.style.transform = k < 1 ? "scale(" + k + ")" : "";
+        widthNote.textContent = shownWidth + " px wide" + (k < 1 ? ", shrunk to fit" : "");
+      }
+      setWidth = function (w) {
+        shownWidth = w;
+        widthRow.querySelectorAll(".hc-widthbtn").forEach(function (b) { b.setAttribute("aria-pressed", Number(b.getAttribute("data-width")) === w ? "true" : "false"); });
+        applyWidth();
+      };
+      var resizeTimer = null;
+      window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(applyWidth, 150); });
+      fullBtn.addEventListener("click", function () { setTimeout(applyWidth, 60); });
+
+      // Forms and links inside the preview. The preview cannot run scripts, so this script listens to it from outside.
+      frame.addEventListener("load", function () {
+        var doc = null;
+        try { doc = frame.contentDocument; } catch (e) { doc = null; }
+        if (!doc) { return; }
+        doc.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a[data-hc-page]");
+          if (!a) { return; }
+          e.preventDefault();
+          previewPage = a.getAttribute("data-hc-page");
+          var page = files[previewPage];
+          if (formBox) { formBox.hidden = true; }
+          frame.srcdoc = buildPreview(page, files, pictures);
+          var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(page));
+          tabText.textContent = t ? t[1].replace(/\s+/g, " ").trim() : "";
+          tab.hidden = !tabText.textContent;
+          say("The preview shows " + previewPage + ", the page your link goes to.");
+        });
+        doc.addEventListener("submit", function (e) {
+          e.preventDefault();
+          showForm(e.target, e.submitter);
+        });
+      });
+      if (zipBtn) { zipBtn.addEventListener("click", downloadZip); }
+    }
+    var setWidth = function () {};
+
+    // The form catcher: what the form would send, as name=value pairs, instead of leaving the page
+    function showForm(form, submitter) {
+      var data;
+      try { data = new FormData(form, submitter || undefined); } catch (e) { data = new FormData(form); }
+      var pairs = [], unnamed = 0;
+      data.forEach(function (value, key) {
+        pairs.push([key, typeof value === "string" ? value : value.name ? value.name + " (a file)" : "(no file)"]);
+      });
+      form.querySelectorAll("input, select, textarea").forEach(function (f) {
+        if (!f.name && !/^(submit|button|reset|image)$/i.test(f.type || "")) { unnamed++; }
+      });
+      formBox.textContent = "";
+      var action = (form.getAttribute("action") || "").trim();
+      var method = (form.getAttribute("method") || "get").trim().toUpperCase();
+      var head = el("p", "hc-formbox-title");
+      head.innerHTML = "<strong>Your form was caught before it left the page.</strong> On a real website it would send this" +
+        (action ? " to <code>" + escapeHtml(action) + "</code>" : "") + " (method " + escapeHtml(method) + "):";
+      formBox.appendChild(head);
+      if (pairs.length) {
+        var list = el("ul", "hc-formbox-list");
+        pairs.forEach(function (p) {
+          var li = el("li");
+          li.appendChild(el("code", null, p[0] + "=" + p[1]));
+          list.appendChild(li);
+        });
+        formBox.appendChild(list);
+      } else {
+        formBox.appendChild(el("p", null, "Nothing. Only boxes with a name attribute are sent."));
+      }
+      if (unnamed) {
+        formBox.appendChild(el("p", "hc-formbox-note", unnamed === 1 ? "1 box has no name attribute, so it is not sent."
+          : unnamed + " boxes have no name attribute, so they are not sent."));
+      }
+      formBox.hidden = false;
+      say("Your form was caught. Read the box under the preview to see what it would send.");
+      kit.reveal(formBox, false);
+    }
+
+    // Download ZIP: every file of the website, plus each picture, sound or video the pages use (samples and added pictures)
+    function bytesOfDataUrl(url) {
+      var bin = atob(url.slice(url.indexOf(",") + 1)), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) { out[i] = bin.charCodeAt(i); }
+      return out;
+    }
+    function downloadZip() {
+      var site = getSite(), enc = new TextEncoder(), entries = [], media = {}, waits = [];
+      Object.keys(site).forEach(function (name) {
+        entries.push({ name: name, bytes: enc.encode(site[name].replace(/\s*$/, "\n")) });
+        if (isCss(name)) { return; }
+        site[name].replace(/\s(?:src|poster)\s*=\s*(["'])(.*?)\1/gi, function (all, q, v) {
+          v = cleanPath(v);
+          if (!v || /^([a-z]+:|\/)/i.test(v) || media[v]) { return all; }
+          var added = addedUrl(v, pictures), sample = sampleUrl(v);
+          if (added) { media[v] = true; entries.push({ name: v, bytes: bytesOfDataUrl(added) }); }
+          else if (sample) {
+            media[v] = true;
+            waits.push(fetch(sample).then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+              .then(function (buf) { if (buf) { entries.push({ name: v, bytes: new Uint8Array(buf) }); } })
+              .catch(function () { /* left out: the ZIP still has the pages */ }));
+          }
+          return all;
+        });
+      });
+      Promise.all(waits).then(function () {
+        var url = URL.createObjectURL(new Blob([makeZip(entries)], { type: "application/zip" }));
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "my-website.zip";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        say("Saved my-website.zip in your downloads, with " + entries.length + " files. Unzip it and double-click " + mainName + " to open your website.");
+      });
+    }
+
+    if (C2) { setupC2(); }
+    labelArea();
     setCode(opts.code);
-    if (isTask && opts.task.starter !== opts.code) { say("Your saved code is back from last time."); }
-    return { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); } };
+    var savedOther = files && isTask && Object.keys(opts.task.files || {}).some(function (k) { return has(files, k) && files[k] !== opts.task.files[k]; });
+    if (isTask && (opts.task.starter !== opts.code || savedOther)) { say("Your saved code is back from last time."); }
+    var api = { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); }, getSite: getSite, setSite: setSite, main: mainName };
+    var taskBox = mount.closest("[data-pc-task]");
+    if (taskBox) { taskBox.hcSite = api; }   // the help ladder (js/py-course.js) copies a solution of several files with it
+    return api;
   }
 
-  window.HtmlCourse = { colour: colourHtml, editor: makeEditor, checkCode: checkCode, runChecks: runChecks, withPictures: withPictures };
+  window.HtmlCourse = { colour: colourHtml, colourCss: colourCss, editor: makeEditor, checkCode: checkCode, checkCss: checkCss, siteProblems: siteProblems,
+    runChecks: runChecks, withPictures: withPictures, buildPreview: buildPreview, cssRules: cssRules };
 }());

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two numbered lists. ol start="5" numbers Lion, Tiger and Bear as 5, 6 and 7: it starts at 5. ol reversed numbers Bronze, Silver and Gold as 3, 2 and 1: it counts down. reversed needs no value</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change the numbers</text>
+  <rect x="20" y="64" width="290" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="36" y="82" width="258" height="56" rx="8" fill="#0b1220"/>
+  <text x="50" y="118.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;ol </tspan><tspan fill="#fcd34d">start</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"5"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <rect x="36" y="160" width="258" height="170" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="206" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">5.</text>
+  <text x="98" y="206" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Lion</text>
+  <text x="90" y="250" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">6.</text>
+  <text x="98" y="250" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Tiger</text>
+  <text x="90" y="294" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">7.</text>
+  <text x="98" y="294" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bear</text>
+  <text x="165" y="370" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Starts at 5</text>
+  <rect x="330" y="64" width="290" height="340" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="346" y="82" width="258" height="56" rx="8" fill="#0b1220"/>
+  <text x="360" y="118.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;ol </tspan><tspan fill="#fcd34d">reversed</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <rect x="346" y="160" width="258" height="170" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="400" y="206" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">3.</text>
+  <text x="408" y="206" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Bronze</text>
+  <text x="400" y="250" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">2.</text>
+  <text x="408" y="250" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Silver</text>
+  <text x="400" y="294" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">1.</text>
+  <text x="408" y="294" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Gold</text>
+  <text x="475" y="370" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Counts down</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">reversed needs no value. start needs a number.</text>
+</svg>
