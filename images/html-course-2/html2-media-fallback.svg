@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Fallback text and captions. Words written between the video tags are fallback text. A browser that can play the video hides them, and a browser that cannot play it shows them instead. A track tag with kind captions and a captions file adds captions, the words that are spoken or heard, which help people who cannot hear and anyone who has the sound off</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fallback text and captions</text>
+  <rect x="20" y="56" width="600" height="148" rx="8" fill="#0b1220"/>
+  <text x="32" y="89.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;video</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"ball.mp4"</tspan><tspan fill="#fcd34d"> controls</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="119.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;track</tspan><tspan fill="#fcd34d"> kind</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"captions"</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"ball.vtt"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="32" y="149.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">  Your browser cannot play this video.</tspan></text>
+  <text x="32" y="180.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/video&gt;</tspan></text>
+  <rect x="20" y="226" width="290" height="150" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="258" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Browser can play it</text>
+  <rect x="60" y="276" width="210" height="58" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="312" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the video</text>
+  <text x="165" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">fallback words stay hidden</text>
+  <rect x="330" y="226" width="290" height="150" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="258" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Browser cannot</text>
+  <rect x="360" y="276" width="230" height="58" rx="0" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="301" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Your browser cannot</text>
+  <text x="475" y="322" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">play this video.</text>
+  <text x="475" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the words show instead</text>
+  <rect x="20" y="392" width="600" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="424" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">track adds captions: the words people say or hear.</text>
+  <text x="320" y="452" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">They help people who cannot hear, and anyone with the sound off.</text>
+</svg>
