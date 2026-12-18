@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of steps for a list that doubles in size. For 10, 20, 40 and 80 items, linear search needs 10, 20, 40 and 80 steps, so it doubles each time. Binary search needs 4, 5, 6 and 7 steps, so it adds one each time. Bubble sort needs 45, 190, 780 and 3160 steps, so it grows about four times each time.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Steps when the list doubles</text>
+  <text x="90" y="90" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">items</text>
+  <text x="230" y="90" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">linear</text>
+  <text x="390" y="90" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">binary</text>
+  <text x="550" y="90" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">bubble</text>
+  <line x1="20" y1="104" x2="620" y2="104" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  <text x="90" y="150" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="230" y="150" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="390" y="150" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <text x="550" y="150" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">45</text>
+  <text x="90" y="206" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <text x="230" y="206" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <text x="390" y="206" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <text x="550" y="206" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">190</text>
+  <text x="90" y="262" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <text x="230" y="262" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
+  <text x="390" y="262" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <text x="550" y="262" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">780</text>
+  <text x="90" y="318" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+  <text x="230" y="318" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">80</text>
+  <text x="390" y="318" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <text x="550" y="318" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3160</text>
+  <text x="230" y="392" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">doubles</text>
+  <text x="390" y="392" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">adds one</text>
+  <text x="550" y="392" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">about 4 times</text>
+  <text x="320" y="450" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">The shape of the growth matters most.</text>
+</svg>

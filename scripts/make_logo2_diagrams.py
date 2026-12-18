@@ -1523,10 +1523,10 @@ def section_6():
 
 # ---------------------------------------------------------------- Section 7: Recursion and Fractals
 def _alts():
-    """The long alt text of each picture, read from section-7.json (run make_logo2_section7.py first), used as the SVG title."""
-    f = OUT.parent.parent / "content" / "logo-course-2" / "section-7.json"
+    """The long alt text of each picture, read from section-7.json and section-8.json (run make_logo2_section7.py and make_logo2_section8.py first), used as the SVG title."""
     alts = {}
-    if f.exists():
+    for f in [OUT.parent.parent / "content" / "logo-course-2" / n for n in ("section-7.json", "section-8.json")]:
+      if f.exists():
         def walk(o):
             if isinstance(o, dict):
                 if "src" in o and "alt" in o:
@@ -1794,7 +1794,300 @@ def section_7():
     write(n, svg(A(n, "A finished forest"), body))
 
 
+def section_8():
+    alts = _alts()
+
+    def A(name, fallback):
+        return alts.get(name, fallback)
+
+    GR, OR, GN, BL = "#94a3b8", "#f97316", GREEN[1], BLUE[1]
+    RAIN = ["#dc2626", "#f97316", "#eab308", "#16a34a", "#06b6d4", "#2563eb", "#7c3aed", "#db2777"]
+    DATA = [100, 40, 140, 20, 120, 60, 80]
+
+    def keybox(x, y, w, label, col=GREY, size=22, h=54):
+        return [box(x, y, w, h, col, rx=8), text(x + w / 2, y + h / 2 + size * 0.36, label, size=size, bold=True, fill=col[1])]
+
+    # random wiggle helper (fixed seed so the picture never changes)
+    import random as _r
+
+    def walk_path(seed, x, y, count, step, col_count=5, c=(320, 250), lim=(250, 170)):
+        rnd = _r.Random(seed)
+        h = rnd.uniform(0, 360)
+        segs = []
+        for k in range(count):
+            h += rnd.uniform(-45, 45)
+            d = step * rnd.uniform(0.5, 1.6)
+            nx, ny = x + d * math.sin(math.radians(h)), y - d * math.cos(math.radians(h))
+            if abs(nx - c[0]) > lim[0] or abs(ny - c[1]) > lim[1]:
+                h = math.degrees(math.atan2(c[0] - x, y - c[1]))
+                nx, ny = x + d * math.sin(math.radians(h)), y - d * math.cos(math.radians(h))
+            segs.append((x, y, nx, ny, rnd.randrange(col_count)))
+            x, y = nx, ny
+        return segs
+
+    # 1. Linear search
+    n = "logo2-linear-search.svg"
+    fills = ["#e2e8f0"] * 4 + [GREEN[0]] + [BLUE[0]] * 2
+    body = [text(320, 40, "Linear search for 120", size=28, bold=True)]
+    body += cells(40, 200, DATA, cw=80, size=24, fills=fills, col=BLUE)
+    for i in range(5):
+        cx = 80 + i * 80
+        body += [arrow(f"M{cx} 150V192", width=4, marker="g" if i == 4 else "a", color=GN if i == 4 else LINE), text(cx, 134, f"{i + 1}", size=24, bold=True, fill=GN if i == 4 else LINE)]
+    body += [text(320, 100, "check the items in order", size=22, fill=LINE),
+             text(320, 360, "Found it! 120 is item 5.", size=26, bold=True, fill=GN),
+             text(320, 402, "The last two items were never checked.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Linear search"), body))
+
+    # 2. Bar colours
+    n = "logo2-bar-colours.svg"
+    cs = [GR] * 4 + [GN] + [BL] * 2
+    body = [text(320, 36, "Bars show a linear search", size=28, bold=True)] + bars(70, 330, DATA, 1.55, bw=44, gap=62, cols=cs)
+    key = [(GR, "grey: checked"), (OR, "orange: checking now"), (GN, "green: found"), (BL, "blue: waiting")]
+    for i, (c, t) in enumerate(key):
+        x = 40 + (i % 2) * 300
+        y = 366 + (i // 2) * 44
+        body += [f'<rect x="{x}" y="{y}" width="26" height="26" fill="{c}"/>', text(x + 38, y + 22, t, size=22, anchor="start")]
+    write(n, svg(A(n, "Bar colours"), body))
+
+    # 3. Binary halving
+    n = "logo2-binary-halving.svg"
+    vals = [3, 8, 12, 19, 25, 31, 38, 44, 52, 59, 67, 73, 81, 88, 95]
+    cw = 40
+    body = [text(320, 36, "Binary search for 59", size=28, bold=True)]
+    rounds = [(1, 15, 8, "Round 1: middle is 44"), (9, 15, 12, "Round 2: middle is 73"), (9, 11, 10, "Round 3: middle is 59")]
+    for r, (lo, hi, mid, label) in enumerate(rounds):
+        y = 90 + r * 120
+        body.append(text(20, y - 8, label, size=22, anchor="start", bold=True, fill=LINE))
+        for i, v in enumerate(vals):
+            k = i + 1
+            f = GREEN[0] if (k == mid and r == 2) else (AMBER[0] if k == mid else (BLUE[0] if lo <= k <= hi else "#e2e8f0"))
+            c = GN if (k == mid and r == 2) else (AMBER[1] if k == mid else (BL if lo <= k <= hi else GR))
+            body.append(f'<rect x="{20 + i * cw}" y="{y}" width="{cw}" height="52" fill="{f}" stroke="{c}" stroke-width="3"/>')
+            body.append(text(20 + i * cw + cw / 2, y + 34, str(v), size=20, mono=True, bold=True, fill=INK if lo <= k <= hi else GR))
+    body += [text(320, 452, "Each round the list left to search is about half as long.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Binary halving"), body))
+
+    # 4. low, high, mid
+    n = "logo2-low-high-mid.svg"
+    body = [text(320, 36, "low, high and mid", size=28, bold=True)]
+    rows = [(1, 15, 8), (9, 15, 12), (9, 11, 10)]
+    for r, (lo, hi, mid) in enumerate(rows):
+        y = 100 + r * 130
+        body.append(text(14, y - 34, f"Round {r + 1}:  low {lo}   high {hi}   mid {mid}", size=22, anchor="start", bold=True, fill=LINE))
+        for k in range(1, 16):
+            x = 20 + (k - 1) * 40
+            f = GREEN[0] if (k == mid and r == 2) else (AMBER[0] if k == mid else (BLUE[0] if lo <= k <= hi else "#e2e8f0"))
+            col = GN if (k == mid and r == 2) else (AMBER[1] if k == mid else (BL if lo <= k <= hi else GR))
+            body.append(f'<rect x="{x}" y="{y}" width="40" height="46" fill="{f}" stroke="{col}" stroke-width="3"/>')
+            body.append(text(x + 20, y + 31, str(k), size=20, bold=True, fill=INK))
+    body += [text(320, 452, "Shaded boxes are still possible. The shading shrinks.", size=22, fill=LINE)]
+    write(n, svg(A(n, "low high mid"), body))
+
+    # 5. Swap
+    n = "logo2-swap.svg"
+    body = [text(320, 36, "A swap needs a helper", size=28, bold=True)]
+    steps = [("1  Save item 1 in t", [(50, BLUE), (20, GREEN)], "t = 50", ("t", None)),
+             ("2  Copy item 2 into item 1", [(20, GREEN), (20, GREEN)], "t = 50", ("a", None)),
+             ("3  Copy t into item 2", [(20, GREEN), (50, BLUE)], "t = 50", ("b", None))]
+    for i, (lab, items, tv, _) in enumerate(steps):
+        y = 80 + i * 130
+        body.append(text(20, y + 12, lab, size=24, anchor="start", bold=True))
+        for j, (v, c) in enumerate(items):
+            x = 60 + j * 130
+            body += [box(x, y + 28, 110, 56, c, rx=8), text(x + 55, y + 65, str(v), size=28, mono=True, bold=True, fill=c[1])]
+        body += [box(420, y + 28, 150, 56, AMBER, rx=8), text(495, y + 65, tv, size=26, mono=True, bold=True, fill=AMBER[1])]
+    body += [text(320, 466, "Without t, one value would be lost.", size=22, fill=LINE)]
+    write(n, svg(A(n, "A swap"), body))
+
+    # 6. One bubble pass
+    n = "logo2-bubble-pass.svg"
+    start = [50, 30, 90, 20, 70]
+    states = [[50, 30, 90, 20, 70], [30, 50, 90, 20, 70], [30, 50, 90, 20, 70], [30, 50, 20, 90, 70], [30, 50, 20, 70, 90]]
+    labels = ["Start", "50 > 30: swap", "50 < 90: stay", "90 > 20: swap", "90 > 70: swap"]
+    body = [text(320, 36, "One pass of bubble sort", size=28, bold=True)]
+    for i, st in enumerate(states):
+        y = 70 + i * 78
+        body.append(text(14, y + 34, labels[i], size=21, anchor="start", bold=True, fill=LINE))
+        for j, v in enumerate(st):
+            done = i == 4 and j == 4
+            c = GREEN if done else (AMBER if (i > 0 and j in (i - 1, i)) else BLUE)
+            body += [box(300 + j * 66, y, 60, 52, c, rx=6, sw=3), text(300 + j * 66 + 30, y + 35, str(v), size=22, mono=True, bold=True, fill=INK)]
+    body += [text(320, 470, "90 bubbled to the end.", size=22, bold=True, fill=GN)]
+    write(n, svg(A(n, "One pass"), body))
+
+    # 7. All the passes
+    n = "logo2-bubble-passes.svg"
+    tab = [("Start", [50, 30, 90, 20, 70], 0), ("After pass 1", [30, 50, 20, 70, 90], 1), ("After pass 2", [30, 20, 50, 70, 90], 2), ("After pass 3", [20, 30, 50, 70, 90], 3), ("After pass 4", [20, 30, 50, 70, 90], 4)]
+    body = [text(320, 36, "The passes of a bubble sort", size=28, bold=True)]
+    for i, (lab, vs, k) in enumerate(tab):
+        y = 70 + i * 78
+        body.append(text(14, y + 34, lab, size=22, anchor="start", bold=True, fill=LINE))
+        for j, v in enumerate(vs):
+            c = GREEN if j >= 5 - min(k, 4) and k > 0 else BLUE
+            body += [box(300 + j * 66, y, 60, 52, c, rx=6, sw=3), text(300 + j * 66 + 30, y + 35, str(v), size=22, mono=True, bold=True, fill=INK)]
+    body += [text(320, 470, "Green: already in its final place.", size=22, bold=True, fill=GN)]
+    write(n, svg(A(n, "Passes"), body))
+
+    # 8. Frames of an animation
+    n = "logo2-frames.svg"
+    body = [text(320, 36, "An animation is many frames", size=28, bold=True)]
+    for i in range(4):
+        x = 20 + i * 154
+        body += [box(x, 90, 140, 200, GREY, rx=8), f'<rect x="{x + 16 + i * 26}" y="170" width="34" height="34" fill="{BL}"/>', text(x + 70, 326, f"Frame {i + 1}", size=24, bold=True)]
+        if i < 3:
+            body.append(arrow(f"M{x + 142} 190H{x + 152}", width=4))
+    body += [text(320, 392, "Each frame: CLEAN, draw, WAIT", size=26, bold=True, fill=LINE), text(320, 430, "The box moves a little each time.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Frames"), body))
+
+    # 9. Sort frames
+    n = "logo2-sort-frames.svg"
+    sets = [[3, 1, 4, 2], [1, 3, 4, 2], [1, 2, 3, 4]]
+    capt = ["A jumble", "After a swap", "In order"]
+    body = [text(320, 36, "A sorting show in frames", size=28, bold=True)]
+    for i, st in enumerate(sets):
+        x = 20 + i * 206
+        body.append(box(x, 70, 190, 270, GREY, rx=8))
+        for j, v in enumerate(st):
+            body.append(f'<rect x="{x + 18 + j * 42}" y="{320 - v * 52}" width="32" height="{v * 52}" fill="{RAIN[(v * 2 - 2) % 8]}"/>')
+        body.append(text(x + 95, 372, capt[i], size=21, bold=True))
+        if i < 2:
+            body.append(arrow(f"M{x + 192} 200H{x + 204}", width=4))
+    body.append(text(320, 430, "SORT calls FRAME after every swap.", size=24, bold=True, fill=LINE))
+    write(n, svg(A(n, "Sort frames"), body))
+
+    # 10. Key names
+    n = "logo2-key-names.svg"
+    body = [text(320, 36, "What READCHAR gives back", size=28, bold=True)]
+    body += keybox(250, 80, 140, "up", BLUE, 28, 70) + keybox(100, 170, 140, "left", BLUE, 28, 70) + keybox(250, 170, 140, "down", BLUE, 28, 70) + keybox(400, 170, 140, "right", BLUE, 28, 70)
+    body += [text(320, 276, "the arrow keys", size=22, fill=LINE)]
+    body += keybox(60, 320, 140, "r", GREEN, 28, 66) + keybox(250, 320, 140, "space", GREEN, 28, 66) + keybox(440, 320, 140, "enter", GREEN, 28, 66)
+    body += [text(130, 420, "letters: small", size=22, fill=LINE), text(320, 420, "the space bar", size=22, fill=LINE), text(510, 420, "the Enter key", size=22, fill=LINE),
+             text(320, 462, "The name is a word, like \"left.", size=22, bold=True)]
+    write(n, svg(A(n, "Key names"), body))
+
+    # 11. Game loop
+    n = "logo2-game-loop.svg"
+    body = [text(320, 36, "A game loop", size=28, bold=True)]
+    body += [*diamond(320, 120, 300, 100, "KEYP: key waiting?", AMBER, size=21), arrow("M470 120H508", width=4, marker="g", color=GN), text(489, 104, "yes", size=20, bold=True, fill=GN),
+             *proc_box_(510, 92, 124, 56, "READCHAR", 19), arrow("M572 150V240H452", width=4),
+             arrow("M320 172V212", width=4), text(338, 200, "no", size=20, bold=True, anchor="start", fill=RED[1]),
+             *proc_box_(190, 214, 260, 52, "turn, FD 3, check", 22), arrow("M320 268V304", width=4),
+             *proc_box_(190, 306, 260, 52, "WAIT 2", 24),
+             f'<path d="M190 332H40V120H168" fill="none" stroke="{LINE}" stroke-width="4" marker-end="url(#a)"/>',
+             text(320, 408, "FOREVER repeats this for ever.", size=24, bold=True, fill=LINE), text(320, 444, "Press Stop (or Esc) to end it.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Game loop"), body))
+
+    # 12. Counting steps
+    n = "logo2-count-steps.svg"
+    body = [text(320, 36, "Counting steps for 8 items", size=28, bold=True)]
+    body += [text(20, 90, "Linear search", size=24, anchor="start", bold=True)]
+    body += cells(20, 106, [1, 2, 3, 4, 5, 6, 7, 8], cw=76, h=50, size=22, fills=["#e2e8f0"] * 8, col=BLUE, index=False)
+    for i in range(8):
+        body.append(f'<path d="M{58 + i * 76} 164l6 8l10 -14" fill="none" stroke="{GN}" stroke-width="4"/>')
+    body += [text(620, 90, "8 steps", size=24, anchor="end", bold=True, fill=BL)]
+    body += [text(20, 250, "Binary search", size=24, anchor="start", bold=True)]
+    body += cells(20, 266, [1, 2, 3, 4, 5, 6, 7, 8], cw=76, h=50, size=22, fills=[BLUE[0]] * 3 + [AMBER[0], BLUE[0], AMBER[0], AMBER[0], AMBER[0]], col=BLUE, index=False)
+    for i in (3, 5, 6, 7):
+        body.append(f'<path d="M{58 + i * 76} 324l6 8l10 -14" fill="none" stroke="{GN}" stroke-width="4"/>')
+    body += [text(620, 250, "4 steps", size=24, anchor="end", bold=True, fill=BL),
+             text(320, 420, "Fewer steps means more efficient.", size=26, bold=True, fill=LINE), text(320, 456, "A tick is one step.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Counting steps"), body))
+
+    # 13. Growth table
+    n = "logo2-growth.svg"
+    body = [text(320, 36, "Steps when the list doubles", size=28, bold=True)]
+    cols_x = [90, 230, 390, 550]
+    heads = ["items", "linear", "binary", "bubble"]
+    for x, h in zip(cols_x, heads):
+        body.append(text(x, 90, h, size=24, bold=True, fill=LINE))
+    body.append(line(20, 104, 620, 104, color=LINE, width=3))
+    rows = [("10", "10", "4", "45"), ("20", "20", "5", "190"), ("40", "40", "6", "780"), ("80", "80", "7", "3160")]
+    for r, row in enumerate(rows):
+        y = 150 + r * 56
+        for x, v, c in zip(cols_x, row, [INK, BL, GN, RED[1]]):
+            body.append(text(x, y, v, size=28, bold=True, mono=True, fill=c))
+    body += [text(230, 392, "doubles", size=21, fill=BL, bold=True), text(390, 392, "adds one", size=21, fill=GN, bold=True), text(550, 392, "about 4 times", size=21, fill=RED[1], bold=True),
+             text(320, 450, "The shape of the growth matters most.", size=24, fill=LINE, bold=True)]
+    write(n, svg(A(n, "Growth"), body))
+
+    # 14. Projects
+    n = "logo2-projects.svg"
+    body = [text(320, 36, "Choose one final project", size=28, bold=True)]
+    for i, (lab, col) in enumerate([("A  Sorting Show", BLUE), ("B  Generative Art", PURPLE), ("C  Mine Run", GREEN)]):
+        x = 16 + i * 210
+        body += [box(x, 70, 198, 330, col, rx=12), text(x + 99, 108, lab, size=22, bold=True, fill=col[1])]
+        body.append(f'<rect x="{x + 14}" y="124" width="170" height="220" fill="#ffffff" stroke="{col[1]}" stroke-width="2"/>')
+    for j, v in enumerate([3, 1, 4, 2, 5, 6]):
+        body.append(f'<rect x="{38 + j * 26}" y="{330 - v * 28}" width="20" height="{v * 28}" fill="{RAIN[j]}"/>')
+    for x1, y1, x2, y2, k in walk_path(5, 325, 234, 90, 7, 5, c=(325, 234), lim=(70, 95)):
+        body.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{RAIN[k]}" stroke-width="3" stroke-linecap="round"/>')
+    body += [f'<circle cx="{490 + 74}" cy="160" r="14" fill="{GREEN[0]}" stroke="{GN}" stroke-width="4"/>'] + [f'<circle cx="{x}" cy="{y}" r="12" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="4"/>' for x, y in ((520, 230), (570, 200), (540, 280))]
+    body += [f'<path d="M450 330H560V176" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="8 7"/>', f'<circle cx="450" cy="330" r="9" fill="{INK}"/>']
+    body += [text(320, 440, "Each project has two parts and a certificate.", size=24, bold=True, fill=LINE)]
+    write(n, svg(A(n, "Projects"), body))
+
+    # 15. Sorting show plan
+    n = "logo2-show-plan.svg"
+    body = [text(320, 36, "Plan the sorting show", size=28, bold=True)]
+    jobs = [("1  ROW", "draw the bars,", "each in its colour", BLUE, 20, 80), ("2  SWAP", "change two items", "over", GREEN, 330, 80), ("3  SORT", "bubble sort,", "calls SWAP", AMBER, 20, 270), ("4  FRAME", "CLEAN, ROW,", "WAIT", PURPLE, 330, 270)]
+    for t, a, b, c, x, y in jobs:
+        body += [box(x, y, 290, 150, c, rx=12), text(x + 145, y + 46, t, size=28, bold=True, mono=True, fill=c[1]), text(x + 145, y + 90, a, size=22), text(x + 145, y + 120, b, size=22)]
+    body += [arrow("M310 345H330", width=4), arrow("M200 270V232H500V230", width=4, dash=True), text(320, 462, "SORT calls SWAP and FRAME.", size=24, bold=True, fill=LINE)]
+    write(n, svg(A(n, "Show plan"), body))
+
+    # 16. Show finished
+    n = "logo2-show-finished.svg"
+    vs = [1, 2, 3, 4, 5, 6, 7, 8]
+    body = [text(320, 36, "The finished sorting show", size=28, bold=True), box(40, 60, 560, 370, GREY, rx=8)]
+    for j, v in enumerate(vs):
+        body.append(f'<rect x="{80 + j * 62}" y="{400 - v * 38}" width="44" height="{v * 38}" fill="{RAIN[j]}"/>')
+    body += [text(320, 462, "Shortest on the left, tallest on the right.", size=22, fill=LINE)]
+    write(n, svg(A(n, "Show finished"), body))
+
+    # 17. Random walk
+    n = "logo2-s8-random-walk.svg"
+    col5 = ["#dc2626", "#f97316", "#db2777", "#2563eb", "#16a34a"]
+    body = [text(320, 36, "A random walk", size=28, bold=True), box(20, 56, 400, 400, GREY, rx=8)]
+    for x1, y1, x2, y2, k in walk_path(3, 220, 256, 220, 12, 5, c=(220, 256), lim=(175, 185)):
+        body.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col5[k]}" stroke-width="3" stroke-linecap="round"/>')
+    body += [box(436, 90, 190, 300, PURPLE, rx=10), text(531, 124, "Each step:", size=22, bold=True, fill=PURPLE[1])]
+    for i, t in enumerate(["random colour", "random turn", "random distance", "too far? face", "the middle"]):
+        body.append(text(531, 166 + i * 44 if i < 4 else 166 + 3 * 44 + 28, t, size=21))
+    write(n, svg(A(n, "Random walk"), body))
+
+    # 18. Art finished
+    n = "logo2-art-finished.svg"
+    col6 = ["#dc2626", "#f97316", "#eab308", "#16a34a", "#2563eb", "#7c3aed"]
+    body = [text(320, 36, "Generative art", size=28, bold=True), box(20, 56, 600, 400, GREY, rx=8)]
+    for seed, sx, sy, cnt, w in ((11, 150, 170, 120, 3), (12, 470, 190, 100, 5), (13, 320, 380, 80, 7)):
+        for x1, y1, x2, y2, k in walk_path(seed, sx, sy, cnt, 14, 6, c=(320, 256), lim=(270, 185)):
+            body.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col6[k]}" stroke-width="{w}" stroke-linecap="round"/>')
+    write(n, svg(A(n, "Art finished"), body))
+
+    # 19. Mine run plan
+    n = "logo2-mine-run.svg"
+    body = [text(320, 36, "Plan the Turtle Mine Run", size=28, bold=True), box(20, 56, 420, 400, GREY, rx=8)]
+    body += [f'<circle cx="390" cy="104" r="20" fill="{GREEN[0]}" stroke="{GN}" stroke-width="5"/>'] + [f'<circle cx="{x}" cy="{y}" r="18" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="5"/>' for x, y in ((170, 330), (260, 240), (340, 300))]
+    body += [f'<path d="M60 420H390V130" fill="none" stroke="{INK}" stroke-width="4" stroke-dasharray="9 8" marker-end="url(#a)"/>', f'<polygon points="60,404 48,430 72,430" fill="{INK}"/>']
+    body += [text(60, 456, "", size=1), text(340, 96, "flag", size=20, bold=True, fill=GN, anchor="end")]
+    for i, (t1, t2, c) in enumerate([("Steer with", "the arrow keys", BLUE), ("Near a mine:", "Boom!", RED), ("Near the flag:", "You win!", GREEN)]):
+        y = 80 + i * 124
+        body += [box(452, y, 176, 104, c, rx=10), text(540, y + 42, t1, size=20, bold=True, fill=c[1]), text(540, y + 76, t2, size=22, bold=True, fill=INK)]
+    write(n, svg(A(n, "Mine run plan"), body))
+
+    # 20. Mine run finished
+    n = "logo2-mine-finished.svg"
+    body = [text(320, 36, "The finished Mine Run", size=28, bold=True), box(40, 56, 560, 400, GREY, rx=8)]
+    body += [f'<circle cx="540" cy="110" r="22" fill="{GREEN[0]}" stroke="{GN}" stroke-width="5"/>'] + [f'<circle cx="{x}" cy="{y}" r="18" fill="{RED[0]}" stroke="{RED[1]}" stroke-width="5"/>' for x, y in ((190, 350), (310, 260), (430, 330))]
+    body += [f'<path d="M80 420H540V134" fill="none" stroke="{INK}" stroke-width="5"/>', f'<polygon points="80,404 68,430 92,430" fill="{INK}"/>', text(540, 80, "You win!", size=22, bold=True, fill=GN)]
+    write(n, svg(A(n, "Mine run finished"), body))
+
+
+def proc_box_(x, y, w, h, label, size=21):
+    return proc_box(x, y, w, h, label, GREEN, size=size, mono=True)
+
+
 if __name__ == "__main__":
-    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7):
+    for fn in (section_1, section_2, section_3, section_4, section_5, section_6, section_7, section_8):
         if len(sys.argv) < 2 or fn.__name__ == sys.argv[1]:
             fn()

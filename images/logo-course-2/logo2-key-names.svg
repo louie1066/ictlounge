@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four arrow keys drawn as a cross, with their names under them: up, left, down and right. Beside them are three more keys: the letter r, the space bar and the Enter key, with the names r, space and enter. READCHAR gives back one of these names as a word.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What READCHAR gives back</text>
+  <rect x="250" y="80" width="140" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="125.08" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">up</text>
+  <rect x="100" y="170" width="140" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="170.0" y="215.08" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">left</text>
+  <rect x="250" y="170" width="140" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="215.08" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">down</text>
+  <rect x="400" y="170" width="140" height="70" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="470.0" y="215.08" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">right</text>
+  <text x="320" y="276" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">the arrow keys</text>
+  <rect x="60" y="320" width="140" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="130.0" y="363.08" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">r</text>
+  <rect x="250" y="320" width="140" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="363.08" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">space</text>
+  <rect x="440" y="320" width="140" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510.0" y="363.08" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">enter</text>
+  <text x="130" y="420" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">letters: small</text>
+  <text x="320" y="420" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">the space bar</text>
+  <text x="510" y="420" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">the Enter key</text>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The name is a word, like "left.</text>
+</svg>

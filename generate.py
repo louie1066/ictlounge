@@ -4669,7 +4669,7 @@ def pc_certificate(section, lesson):
         f'<div class="lc-cert" data-lc-cert>\n<p class="lc-cert-top">Certificate of achievement</p>\n'
         f'<p class="lc-cert-name" data-lc-cert-name>Your name</p>\n'
         f'<p>finished <strong>Section {section["number"]}: {esc(section["title"])}</strong> of <strong>{esc(section["course"]["title"])}</strong> '
-        f'and made a picture for the Art Gallery.</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n</div>\n'
+        f'{esc(lesson.get("certificate_text", "and made a picture for the Art Gallery."))}</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n</div>\n'
         '<p class="lc-cert-form"><label for="lc-cert-input">Type your name for the certificate:</label> '
         '<input type="text" id="lc-cert-input" maxlength="40" autocomplete="off" data-lc-cert-input> '
         '<button type="button" class="quiz-button pdf-secondary" data-lc-cert-print>Print certificate</button></p>\n</div>\n')
@@ -4680,7 +4680,7 @@ def pycourse_lesson_content(section, lesson):
     course = section["course"]
     order = pc_lessons(course)
     index = [l["id"] for _, l in order].index(lesson["id"])
-    nxt = order[index + 1][1] if index + 1 < len(order) else None
+    nxt = order[index + 1][1] if index + 1 < len(order) and not lesson.get("final") else None   # "final": true = an alternative last lesson (a project): no "Next lesson"
     number = section["lessons"].index(lesson) + 1
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(course["crumb"])}</a> / '
              f'<span aria-current="page">{esc(lesson["title"])}</span>')

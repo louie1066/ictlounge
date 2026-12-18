@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for the Turtle Mine Run. The screen shows a green flag at the top right, three red mines in the middle, and the turtle at the bottom left. A dotted path goes from the turtle along the bottom and up the right side to the flag, missing the mines. Three notes explain: steer with the arrow keys, near a mine means Boom, near the flag means You win.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan the Turtle Mine Run</text>
+  <rect x="20" y="56" width="420" height="400" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <circle cx="390" cy="104" r="20" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
+  <circle cx="170" cy="330" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="5"/>
+  <circle cx="260" cy="240" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="5"/>
+  <circle cx="340" cy="300" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="5"/>
+  <path d="M60 420H390V130" fill="none" stroke="#1e293b" stroke-width="4" stroke-dasharray="9 8" marker-end="url(#a)"/>
+  <polygon points="60,404 48,430 72,430" fill="#1e293b"/>
+  <text x="60" y="456" font-size="1" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <text x="340" y="96" font-size="20" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">flag</text>
+  <rect x="452" y="80" width="176" height="104" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="540" y="122" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Steer with</text>
+  <text x="540" y="156" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the arrow keys</text>
+  <rect x="452" y="204" width="176" height="104" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="540" y="246" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Near a mine:</text>
+  <text x="540" y="280" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Boom!</text>
+  <rect x="452" y="328" width="176" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="540" y="370" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Near the flag:</text>
+  <text x="540" y="404" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You win!</text>
+</svg>

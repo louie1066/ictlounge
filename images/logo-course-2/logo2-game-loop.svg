@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A game loop drawn as a circle of boxes with arrows. Box 1: is a key waiting? If yes, READCHAR and turn. Box 2: move forward. Box 3: WAIT. An arrow goes from WAIT back to the first box, so the loop repeats for ever until you press Stop.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A game loop</text>
+  <polygon points="320,70.0 470.0,120 320,170.0 170.0,120" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="127.56" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">KEYP: key waiting?</text>
+  <path d="M470 120H508" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#g)"/>
+  <text x="489" y="104" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="510" y="92" width="124" height="56" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="572.0" y="126.84" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">READCHAR</text>
+  <path d="M572 150V240H452" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M320 172V212" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="338" y="200" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="190" y="214" width="260" height="52" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="247.92" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">turn, FD 3, check</text>
+  <path d="M320 268V304" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="190" y="306" width="260" height="52" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="340.64" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WAIT 2</text>
+  <path d="M190 332H40V120H168" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="408" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">FOREVER repeats this for ever.</text>
+  <text x="320" y="444" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">Press Stop (or Esc) to end it.</text>
+</svg>

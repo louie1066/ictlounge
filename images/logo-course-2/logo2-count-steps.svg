@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Counting steps for a list of 8 items. A linear search checks items 1 to 8, which is 8 steps. A binary search checks item 4, then 6, then 7, then 8, which is 4 steps. Each step is one tick mark.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Counting steps for 8 items</text>
+  <text x="20" y="90" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Linear search</text>
+  <rect x="20" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="58.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="96" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="134.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="172" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="248" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="286.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="324" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="362.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="400" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="438.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="476" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="514.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <rect x="552" y="106" width="76" height="50" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="590.0" y="138.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8</text>
+  <path d="M58 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M134 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M210 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M286 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M362 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M438 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M514 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M590 164l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="620" y="90" font-size="24" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">8 steps</text>
+  <text x="20" y="250" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Binary search</text>
+  <rect x="20" y="266" width="76" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="58.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="96" y="266" width="76" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="134.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="172" y="266" width="76" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="248" y="266" width="76" height="50" fill="#fef3c7" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="286.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="324" y="266" width="76" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="362.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="400" y="266" width="76" height="50" fill="#fef3c7" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="438.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="476" y="266" width="76" height="50" fill="#fef3c7" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="514.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <rect x="552" y="266" width="76" height="50" fill="#fef3c7" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="590.0" y="298.92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8</text>
+  <path d="M286 324l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M438 324l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M514 324l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <path d="M590 324l6 8l10 -14" fill="none" stroke="#15803d" stroke-width="4"/>
+  <text x="620" y="250" font-size="24" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">4 steps</text>
+  <text x="320" y="420" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Fewer steps means more efficient.</text>
+  <text x="320" y="456" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">A tick is one step.</text>
+</svg>
