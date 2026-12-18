@@ -581,8 +581,13 @@
   }
   markRunNext(true);
 
+  var SR = window.ScrollReveal;   // js/scroll-reveal.js: the same glide-to-the-result helpers the course editors use
+  var outputLabel = document.getElementById("py-output-label");
+
   function run(traceMode) {
     if (running) { return; }
+    var typing = SR.keyboardOpen();   // measured before the keyboard closes (Android moves focus to the button, so focus alone is not enough)
+    typing = SR.closeKeyboard() || typing;
     markRunNext(false);
     var code = area.value;
     tracing = traceMode === true;
@@ -594,7 +599,14 @@
     clearConsole();
     setRunning(true);
     say("Loading Python…");
-    loadSkulpt().then(function () {
+    // As in the course editors: close the keyboard, glide (smoothly) to the output or the drawing, and only then start the program,
+    // so the visitor sees it from the first line. A short pause after a scroll lets the eye catch up.
+    var turtleRun = usesTurtle(code);
+    turtleBox.hidden = !turtleRun;
+    var shown = SR.reveal(turtleRun ? turtleBox : consoleBox, typing, turtleRun ? null : outputLabel);
+    Promise.all([loadSkulpt(), shown]).then(function (done) {
+      return done[1] ? SR.pause(150) : null;
+    }).then(function () {
       if (stopRequested) { throw STOP; }
       startProgram(code);
     }).catch(function (e) {
@@ -699,6 +711,7 @@
     helpBox.hidden = false;
     errorLine = target || 0;
     paint();
+    SR.reveal(helpBox);   // the yellow help box is under the output: glide down to it (nothing moves if it is already on screen)
   }
 
   /* ---------- 6. Friendly error help ---------- */

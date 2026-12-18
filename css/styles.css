@@ -5117,7 +5117,7 @@ label.ff-opt input { width: 1.2em; height: 1.2em; margin: 0; accent-color: #1d6f
   .ce-runrow .ce-run { flex: 1 1 auto; }
   .ce-status { order: 7; }
   .ce-previewcol > .ce-label { order: 8; }
-  .ce-preview { order: 9; }
+  .ce-previewcol > .hc-framewrap { order: 9; }   /* the preview sits inside .hc-framewrap, so the wrapper is what gets placed (without this it came first, above the code) */
   .ce-error { order: 10; }
   .ce-images { order: 11; }
   .ce-filebar { order: 12; display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }

@@ -936,7 +936,10 @@
   // Run: shows the page again right now and starts the JavaScript from the top (the page also updates by itself after you stop typing).
   // Run: "Loading..." on the preview for a moment, then the page is drawn and the screen glides down to it.
   var RUN_WAIT = 700;
+  var SR = window.ScrollReveal;   // js/scroll-reveal.js: the same glide-to-the-result helpers the course editors use
   runButton.addEventListener("click", function () {
+    var typing = SR.keyboardOpen();   // measured before the keyboard closes (Android moves focus to the button, so focus alone is not enough)
+    typing = SR.closeKeyboard() || typing;
     clearTimeout(timer);
     save();
     clearTimeout(runTimer);
@@ -953,17 +956,14 @@
       cover.classList.remove("is-loading");
       draw();
       say("Ran your code.");
-      showPreview();
+      showPreview(typing);
     }, RUN_WAIT);
   });
 
-  // After Run, glide down to the preview if it is not fully on screen (on a phone it is below the code).
-  function showPreview() {
+  // After Run, wait for the keyboard to close, then glide down (smoothly) to the preview if it is not fully on screen (on a phone it is below the code).
+  function showPreview(typing) {
     if (root.classList.contains("ce--full")) { return; }
-    var box = frame.getBoundingClientRect();
-    if (box.top >= 0 && box.bottom <= window.innerHeight) { return; }
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("#ce-preview-label").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    SR.reveal(frame.parentNode, typing, $("#ce-preview-label"));
   }
 
   // Samples: fill all three boxes with a ready-made page. If you have changed the code, it asks before replacing it.
