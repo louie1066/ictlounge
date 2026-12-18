@@ -679,6 +679,112 @@ def section_6():
     write("html2-media-iframe.svg", svg("The iframe tag. An iframe is a window on your page that shows another page inside a box. The other page has its own scroll bar, and your own text carries on below it. The src attribute names the page to show and the title attribute describes it for screen readers", parts))
 
 
+def section_7():
+    def lbl(x, y, w, h, name, col, size=22, sub=None):
+        out = [box(x, y, w, h, col, rx=8), text(x + w / 2, y + h / 2 + (size * 0.35 if not sub else -2), name, size=size, bold=True, mono=True, fill=col[1])]
+        if sub:
+            out.append(text(x + w / 2, y + h / 2 + 22, sub, size=17))
+        return out
+
+    # 1. Semantic tags: a page map
+    parts = [text(320, 36, "The parts of a page", size=26, bold=True),
+             *lbl(20, 54, 600, 64, "<header>", BLUE, sub="title and logo"),
+             *lbl(20, 128, 600, 50, "<nav>", PURPLE, size=21),
+             rect(20, 188, 420, 196, "#ffffff", GREEN[1], 3, rx=8), text(230, 214, "<main>", size=21, bold=True, mono=True, fill=GREEN[1]),
+             *lbl(36, 228, 388, 66, "<article>", AMBER, size=20, sub="a blog post"),
+             *lbl(36, 304, 388, 66, "<article>", AMBER, size=20, sub="another post"),
+             *lbl(452, 188, 168, 196, "<aside>", GREY if False else RED, size=21, sub="fact box"),
+             *lbl(20, 394, 600, 64, "<footer>", BLUE, sub="who made it, contact")]
+    write("html2-layout-semantic.svg", svg("A page map made of semantic tags. The header at the top holds the title and logo. The nav under it holds the main links. The main part holds the main content: here two articles, each a blog post. An aside beside the main part holds extra information such as a fact box. The footer at the bottom says who made the page and how to contact them", parts))
+
+    # 2. Why they matter: what a screen reader and a search engine hear
+    parts = [text(320, 36, "Who reads the tags?", size=26, bold=True),
+             box(20, 56, 290, 270, RED, rx=10), text(165, 90, "Only div tags", size=22, bold=True, fill=RED[1]),
+             *[x for k in range(4) for x in (rect(44, 108 + k * 50, 242, 38, "#ffffff", RED[1], 2, rx=6), text(165, 134 + k * 50, "div", size=20, mono=True))],
+             text(165, 316, "\u201cgroup, group, group\u201d", size=18),
+             box(330, 56, 290, 270, GREEN, rx=10), text(475, 90, "Semantic tags", size=22, bold=True, fill=GREEN[1]),
+             *[x for k, w in enumerate(["header", "nav", "main", "footer"]) for x in (rect(354, 108 + k * 50, 242, 38, "#ffffff", GREEN[1], 2, rx=6), text(475, 134 + k * 50, w, size=20, mono=True))],
+             text(475, 316, "\u201cnavigation, main, footer\u201d", size=18),
+             box(20, 342, 600, 120, BLUE, rx=10),
+             text(320, 374, "A screen reader can jump straight to main or nav.", size=20, bold=True),
+             text(320, 404, "A search engine can tell the article from the menu.", size=20, bold=True),
+             text(320, 440, "The page looks the same. It is easier to understand.", size=19)]
+    write("html2-layout-why.svg", svg("Who reads the tags. On the left, a page made only of div tags: a screen reader can only say group, group, group. On the right, the same page made with header, nav, main and footer: a screen reader can say navigation, main and footer, and can jump straight to the main content or the links. A search engine can tell the article from the menu. The page looks the same, but it is easier to understand", parts))
+
+    # 3. display: flex
+    def items(x, y, n, w, h, gap, fill="#fde68a", edge="#b45309", labels=None, heights=None):
+        out = []
+        for k in range(n):
+            hh = heights[k] if heights else h
+            out += [rect(x + k * (w + gap), y, w, hh, fill, edge, 3, rx=6), text(x + k * (w + gap) + w / 2, y + min(hh, 44) / 2 + 8, (labels or "ABCDEFG")[k], size=21, bold=True)]
+        return out
+    parts = [text(320, 36, "display: flex makes a row", size=26, bold=True),
+             text(150, 74, "no flex", size=21, bold=True, fill=RED[1]),
+             rect(30, 88, 240, 196, "#ffffff", LINE, 3, dash="8 6"),
+             *[x for k in range(3) for x in (rect(46, 102 + k * 60, 208, 46, "#fde68a", "#b45309", 3, rx=6), text(150, 133 + k * 60, "ABC"[k], size=21, bold=True))],
+             text(150, 308, "each box on its own line", size=18),
+             text(470, 74, "display: flex", size=21, bold=True, fill=GREEN[1], mono=True),
+             rect(320, 88, 300, 80, "#ffffff", GREEN[1], 4, dash="8 6"), *items(336, 104, 3, 82, 48, 12),
+             text(470, 198, "flex container", size=19, bold=True, fill=GREEN[1]), text(470, 222, "the box with display: flex", size=17),
+             text(470, 258, "flex items", size=19, bold=True, fill="#b45309"), text(470, 282, "its children, now in a row", size=17),
+             *code_panel(20, 330, 600, 132, [[(".row", C_SEL), (" {", C_TEXT)], [("  display", CP), (": ", C_TEXT), ("flex", CV), (";", C_TEXT)], [("}", C_TEXT)]], size=22, pad=14)]
+    write("html2-layout-flex.svg", svg("display flex makes a row. With no flex, the three boxes A, B and C each sit on their own line. When the parent box has display flex, the boxes sit side by side in a row. The parent box is the flex container and its children are the flex items. The rule is .row with display flex", parts))
+
+    # 4. justify-content and gap
+    parts = [text(320, 34, "justify-content spreads the row", size=26, bold=True)]
+    rows = [("flex-start", [0, 92, 184]), ("center", [160, 252, 344]), ("space-between", [0, 252, 504]), ("space-around", [52, 250, 448])]
+    for k, (name, xs) in enumerate(rows):
+        y = 52 + k * 84
+        parts += [text(24, y + 22, name, size=19, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+                  rect(24, y + 30, 592, 46, "#ffffff", LINE, 2, dash="6 5")]
+        parts += [x for j, xx in enumerate(xs) for x in (rect(30 + xx, y + 34, 80, 38, "#fde68a", "#b45309", 3, rx=6), text(70 + xx, y + 60, "ABC"[j], size=19, bold=True))]
+    parts += [box(20, 394, 600, 72, GREEN, rx=10), text(320, 424, "gap: 20px;  puts 20px between every item", size=21, bold=True, mono=True),
+              text(320, 452, "flex-start is the default", size=19)]
+    write("html2-layout-justify.svg", svg("justify-content spreads the items along the row. flex-start puts them at the start, which is the default. center puts them in the middle. space-between puts the first item at the start, the last at the end and equal space between them. space-around puts equal space around each item. gap 20 pixels puts 20 pixels between every item", parts))
+
+    # 5. align-items
+    parts = [text(320, 34, "align-items: top to bottom", size=26, bold=True)]
+    for k, name in enumerate(["flex-start", "center", "flex-end", "stretch"]):
+        x = 20 + k * 154
+        parts += [text(x + 70, 72, name, size=18, bold=True, mono=True, fill=PURPLE[1]), rect(x, 86, 140, 200, "#ffffff", LINE, 2, dash="6 5")]
+        hs = [60, 110, 80]
+        for j, h in enumerate(hs):
+            hh = 188 if name == "stretch" else h
+            yy = {"flex-start": 92, "center": 186 - hh / 2, "flex-end": 280 - hh, "stretch": 92}[name]
+            parts += [rect(x + 8 + j * 44, yy, 36, hh, "#fde68a", "#b45309", 3, rx=5), text(x + 26 + j * 44, yy + 26, "ABC"[j], size=18, bold=True)]
+    parts += [box(20, 310, 600, 72, BLUE, rx=10), text(320, 342, "align-items: center;  is the one used most.", size=21, bold=True, mono=True),
+              text(320, 370, "It lines up a logo and links in a header.", size=19),
+              box(20, 394, 600, 72, AMBER, rx=10), text(320, 426, "stretch is the default:", size=21, bold=True), text(320, 454, "every item is as tall as the tallest.", size=19)]
+    write("html2-layout-align.svg", svg("align-items lines the items up from top to bottom. Three boxes of different heights. flex-start lines them up along the top, center lines up their middles, flex-end lines them up along the bottom, and stretch, the default, makes every item as tall as the row. align-items center is the one used most, for example to line up a logo and links in a header", parts))
+
+    # 6. flex-wrap
+    parts = [text(320, 34, "flex-wrap: a new line when full", size=26, bold=True),
+             text(165, 72, "no wrap", size=21, bold=True, fill=RED[1]), rect(20, 86, 290, 74, "#ffffff", LINE, 3, dash="6 5")]
+    parts += [x for j in range(6) for x in (rect(26 + j * 47, 94, 42, 58, "#fde68a", "#b45309", 3, rx=5), text(47 + j * 47, 130, "ABCDEF"[j], size=18, bold=True))]
+    parts += [text(165, 190, "6 items squashed thin", size=18),
+              text(475, 72, "flex-wrap: wrap", size=21, bold=True, fill=GREEN[1], mono=True), rect(330, 86, 290, 160, "#ffffff", LINE, 3, dash="6 5")]
+    parts += [x for j in range(6) for x in (rect(342 + (j % 3) * 90, 98 + (j // 3) * 74, 82, 60, "#fde68a", "#b45309", 3, rx=5), text(383 + (j % 3) * 90, 136 + (j // 3) * 74, "ABCDEF"[j], size=20, bold=True))]
+    parts += [text(475, 272, "the row is full, so D, E, F", size=18), text(475, 296, "move onto the next line", size=18),
+              *code_panel(20, 318, 600, 76, [[(".cards", C_SEL), (" { ", C_TEXT), ("display", CP), (": ", C_TEXT), ("flex", CV), ("; ", C_TEXT), ("flex-wrap", CP), (": ", C_TEXT), ("wrap", CV), ("; }", C_TEXT)]], size=21, pad=14),
+              box(20, 408, 600, 58, GREEN, rx=10), text(320, 444, "Try the Phone button: the cards wrap on a small screen.", size=20, bold=True)]
+    write("html2-layout-wrap.svg", svg("flex-wrap. With no wrap, six items squeeze into one row and become thin. With flex-wrap wrap, the row fills up and items D, E and F move onto the next line. The rule is .cards with display flex and flex-wrap wrap. On a phone screen the cards wrap onto more lines", parts))
+
+    # 7. A nav bar
+    parts = [text(320, 34, "From a list to a nav bar", size=26, bold=True),
+             text(160, 72, "1. a list", size=21, bold=True), rect(20, 86, 280, 112, "#ffffff", LINE, 3),
+             *bullet_rows(64, 116, ["Home", "Blog", "About"], size=21, gap=32),
+             text(480, 72, "2. list-style: none", size=21, bold=True), rect(340, 86, 280, 112, "#ffffff", LINE, 3),
+             text(376, 116, "Home", size=21, anchor="start"), text(376, 148, "Blog", size=21, anchor="start"), text(376, 180, "About", size=21, anchor="start"),
+             arrow("M304 142H334", width=3),
+             text(320, 228, "3. display: flex", size=21, bold=True),
+             rect(20, 240, 600, 50, "#1d4ed8", "#1d4ed8", 2, rx=8),
+             text(110, 273, "Home", size=22, bold=True, fill="#ffffff"), text(210, 273, "Blog", size=22, bold=True, fill="#ffffff"), text(320, 273, "About", size=22, bold=True, fill="#ffffff"),
+             *code_panel(20, 302, 600, 166, [[("nav ul", C_SEL), (" {", C_TEXT)], [("  list-style", CP), (": ", C_TEXT), ("none", CV), (";", C_TEXT), ("  /* 2 */", "#94a3b8")],
+                                              [("  display", CP), (": ", C_TEXT), ("flex", CV), (";", C_TEXT), ("     /* 3 */", "#94a3b8")], [("  gap", CP), (": ", C_TEXT), ("16px", CV), (";", C_TEXT)],
+                                              [("}", C_TEXT)]], size=20, pad=12)]
+    write("html2-layout-navbar.svg", svg("From a list to a nav bar in three steps. Step 1: a list of links, Home, Blog and About, with bullets. Step 2: list-style none removes the bullets. Step 3: display flex on the list puts the links in a row, making a nav bar. The rule nav ul has list-style none, display flex and gap 16 pixels", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -686,3 +792,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
