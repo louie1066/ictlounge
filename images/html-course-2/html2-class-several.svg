@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A tag can have more than one class. The rules are .note with color red and .big with font-size 30 pixels. A paragraph with class note is red. A paragraph with class big is large. A paragraph with class note big is red and large. Separate the class names with a space, not a comma</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two classes on one tag</text>
+  <rect x="20" y="56" width="600" height="92" rx="8" fill="#0b1220"/>
+  <text x="30" y="90.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.note</tspan><tspan fill="#f8fafc"> { </tspan><tspan fill="#fcd34d">color</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">red</tspan><tspan fill="#f8fafc">; }</tspan></text>
+  <text x="30" y="124.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">.big</tspan><tspan fill="#f8fafc"> { </tspan><tspan fill="#fcd34d">font-size</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">30px</tspan><tspan fill="#f8fafc">; }</tspan></text>
+  <rect x="20" y="168" width="380" height="62" rx="8" fill="#0b1220"/>
+  <text x="32" y="202.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p class="note"&gt;</tspan></text>
+  <path d="M406 199H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="446" y="168" width="174" height="62" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="464" y="212" font-size="22" text-anchor="start" fill="#dc2626" font-weight="700" xml:space="preserve">Hello</text>
+  <rect x="20" y="244" width="380" height="62" rx="8" fill="#0b1220"/>
+  <text x="32" y="278.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p class="big"&gt;</tspan></text>
+  <path d="M406 275H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="446" y="244" width="174" height="62" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="464" y="291" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hello</text>
+  <rect x="20" y="320" width="380" height="62" rx="8" fill="#0b1220"/>
+  <text x="32" y="354.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p class="note big"&gt;</tspan></text>
+  <path d="M406 351H440" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="446" y="320" width="174" height="62" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="464" y="367" font-size="34" text-anchor="start" fill="#dc2626" font-weight="700" xml:space="preserve">Hello</text>
+  <rect x="20" y="402" width="600" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="430" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put a space between class names.</text>
+  <text x="320" y="454" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Not a comma: class="note big"</text>
+</svg>

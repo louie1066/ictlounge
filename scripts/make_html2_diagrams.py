@@ -296,6 +296,121 @@ def section_2():
 
 
 
+# ---------------------------------------------------------------- Section 3: Classes, ids, div and span
+GREY = ("#e2e8f0", "#475569")
+
+
+def page_box(x, y, w, h, fill="#ffffff"):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="#475569" stroke-width="2"/>'
+
+
+def section_3():
+    # 1. A class styles some tags, not all
+    css = [[(".note", C_SEL), (" { ", C_TEXT), ("color", CP), (": ", C_TEXT), ("red", CV), ("; }", C_TEXT)]]
+    parts = [text(320, 38, "A class styles some tags", size=26, bold=True),
+             *code_panel(20, 56, 600, 56, css, size=26, pad=10),
+             text(320, 142, "The same rule is used by every tag with class=\"note\".", size=19, fill=LINE)]
+    rows = [('<p class="note">', "Pay the bill", True), ("<p>", "Water the plants", False), ('<p class="note">', "Call Sam", True)]
+    for k, (tag, words, red) in enumerate(rows):
+        y = 160 + k * 74
+        parts += [*code_panel(20, y, 330, 58, [[(tag, C_TAG)]], size=22, pad=10), arrow(f"M356 {y + 29}H394", width=4),
+                  page_box(402, y, 218, 58), text(420, y + 39, words, size=22, anchor="start", bold=red, fill="#dc2626" if red else INK)]
+    parts += [box(20, 392, 290, 70, BLUE, rx=10), text(165, 424, "In CSS: .note", size=22, bold=True, fill=BLUE[1]), text(165, 450, "with a dot", size=20),
+              box(330, 392, 290, 70, GREEN, rx=10), text(475, 424, "In HTML: class=\"note\"", size=21, bold=True, fill=GREEN[1]), text(475, 450, "no dot", size=20)]
+    write("html2-class-some.svg", svg("A class styles some tags and not others. The rule .note with color red is used by every tag that has class note. Two paragraphs have class note, so Pay the bill and Call Sam are red, and the paragraph without a class, Water the plants, stays black. In CSS the selector has a dot: .note. In HTML the class has no dot: class equals note", parts))
+
+    # 2. A style attribute vs a class
+    inline = [[('<p ', C_TAG), ("style", Y), ("=", C_TEXT), ('"color:red"', S), (">", C_TAG)]] * 3
+    cls = [[(".tip", C_SEL), (" {", C_TEXT)], [("  color", CP), (": ", C_TEXT), ("red", CV), (";", C_TEXT)], [("}", C_TEXT)]]
+    tags = [[('<p ', C_TAG), ("class", Y), ("=", C_TEXT), ('"tip"', S), (">", C_TAG)]] * 3
+    parts = [text(320, 38, "A style or a class?", size=26, bold=True),
+             box(20, 60, 290, 340, RED, rx=12), text(165, 96, "style on each tag", size=22, bold=True, fill=RED[1]),
+             *code_panel(34, 114, 262, 120, inline, size=18),
+             text(165, 280, "3 tags = 3 styles", size=21, bold=True), text(165, 312, "to type and to change", size=20),
+             text(165, 372, "Change the look: 3 edits", size=19, bold=True, fill=RED[1]),
+             box(330, 60, 290, 340, GREEN, rx=12), text(475, 96, "one class", size=22, bold=True, fill=GREEN[1]),
+             *code_panel(344, 114, 262, 100, cls, size=19),
+             *code_panel(344, 224, 262, 100, tags, size=18),
+             text(475, 352, "3 tags = 1 rule", size=21, bold=True),
+             text(475, 380, "Change the look: 1 edit", size=19, bold=True, fill=GREEN[1]),
+             box(20, 418, 600, 48, PURPLE, rx=10), text(320, 450, "Tags that share a look should share a class.", size=20, bold=True)]
+    write("html2-class-vs-style.svg", svg("Two ways to give three paragraphs the same look. Left: a style attribute on every tag, so three styles to type and three edits to change the look. Right: one class rule, .tip with color red, and class tip on each of the three paragraphs, so one edit changes all of them. Tags that share a look should share a class", parts))
+
+    # 3. Several classes on one tag
+    css = [[(".note", C_SEL), (" { ", C_TEXT), ("color", CP), (": ", C_TEXT), ("red", CV), ("; }", C_TEXT)],
+           [(".big", C_SEL), (" { ", C_TEXT), ("font-size", CP), (": ", C_TEXT), ("30px", CV), ("; }", C_TEXT)]]
+    parts = [text(320, 38, "Two classes on one tag", size=26, bold=True),
+             *code_panel(20, 56, 600, 92, css, size=24, pad=10)]
+    rows = [('<p class="note">', "Hello", "#dc2626", 22), ('<p class="big">', "Hello", INK, 34), ('<p class="note big">', "Hello", "#dc2626", 34)]
+    for k, (tag, words, colr, sz) in enumerate(rows):
+        y = 168 + k * 76
+        parts += [*code_panel(20, y, 380, 62, [[(tag, C_TAG)]], size=22, pad=12), arrow(f"M406 {y + 31}H440", width=4),
+                  page_box(446, y, 174, 62), text(464, y + 44 if sz < 30 else y + 47, words, size=sz, anchor="start", bold=True, fill=colr)]
+    parts += [box(20, 402, 600, 62, AMBER, rx=10), text(320, 430, "Put a space between class names.", size=22, bold=True),
+              text(320, 454, "Not a comma: class=\"note big\"", size=20)]
+    write("html2-class-several.svg", svg("A tag can have more than one class. The rules are .note with color red and .big with font-size 30 pixels. A paragraph with class note is red. A paragraph with class big is large. A paragraph with class note big is red and large. Separate the class names with a space, not a comma", parts))
+
+    # 4. div groups tags into one box
+    code = [[("<div ", C_TAG), ("class", Y), ("=", C_TEXT), ('"card"', S), (">", C_TAG)],
+            [("  <h2>", C_TAG), ("Cats", C_TEXT), ("</h2>", C_TAG)],
+            [("  <p>", C_TAG), ("They purr.", C_TEXT), ("</p>", C_TAG)],
+            [("</div>", C_TAG)]]
+    b, top = browser(330, 60, 290, 246, tab="Pets")
+    parts = [text(320, 38, "A div is a box around tags", size=26, bold=True),
+             *code_panel(20, 70, 290, 150, code, size=19, pad=12), arrow("M314 140H326", width=4),
+             *b, f'<rect x="346" y="{top + 14}" width="258" height="130" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="3" stroke-dasharray="8 5"/>',
+             text(362, top + 56, "Cats", size=28, anchor="start", bold=True), text(362, top + 94, "They purr.", size=21, anchor="start"),
+             text(475, top + 132, "div class=\"card\"", size=17, fill="#92400e", bold=True),
+             box(20, 322, 600, 56, BLUE, rx=10), text(320, 358, ".card { background-color: lightyellow; }", size=22, mono=True, bold=True, fill=BLUE[1]),
+             box(20, 392, 290, 74, GREEN, rx=10), text(165, 424, "One class on the div", size=20, bold=True, fill=GREEN[1]), text(165, 450, "styles the whole group", size=20),
+             box(330, 392, 290, 74, AMBER, rx=10), text(475, 424, "A div starts", size=20, bold=True), text(475, 450, "on a new line", size=20)]
+    write("html2-div-box.svg", svg("A div is a box that groups tags. The code has a div with class card holding an h2 heading Cats and a paragraph They purr. The page shows one light yellow box around both, made by the rule .card with background-color lightyellow. One class on the div styles the whole group, and a div starts on a new line", parts))
+
+    # 5. span stays in the line, div breaks it
+    parts = [text(320, 38, "span or div inside a line?", size=26, bold=True),
+             box(20, 60, 290, 284, GREEN, rx=12), text(165, 96, "<span>", size=26, bold=True, mono=True, fill=GREEN[1]), text(165, 124, "stays in the line", size=20, fill=GREEN[1]),
+             page_box(36, 142, 258, 110), text(50, 186, "The sea is", size=22, anchor="start"),
+             f'<rect x="164" y="164" width="120" height="30" rx="4" fill="#fde047"/>', text(170, 186, "very cold", size=22, anchor="start", bold=True),
+             text(50, 226, "today.", size=22, anchor="start"),
+             text(165, 286, "Only the marked words", size=20), text(165, 314, "change.", size=20),
+             box(330, 60, 290, 284, RED, rx=12), text(475, 96, "<div>", size=26, bold=True, mono=True, fill=RED[1]), text(475, 124, "breaks the line", size=20, fill=RED[1]),
+             page_box(346, 142, 258, 110), text(362, 170, "The sea is", size=22, anchor="start"),
+             f'<rect x="352" y="178" width="130" height="30" rx="4" fill="#fde047"/>', text(358, 200, "very cold", size=22, anchor="start", bold=True),
+             text(362, 236, "today.", size=22, anchor="start"),
+             text(475, 286, "Three lines instead", size=20), text(475, 314, "of one.", size=20),
+             box(20, 366, 600, 100, BLUE, rx=10), text(320, 402, "span: a few words inside a tag", size=22, bold=True, fill=BLUE[1]),
+             text(320, 436, "div: a group of tags", size=22, bold=True, fill=BLUE[1])]
+    write("html2-span-line.svg", svg("Span or div inside a line of text. A span around the words very cold stays in the line, so the sentence The sea is very cold today reads as one line and only the marked words change. A div around the same words breaks the line, so the sentence splits into three lines. Use span for a few words inside a tag and div for a group of tags", parts))
+
+    # 6. class and id: many or one
+    parts = [text(320, 38, "A class is shared. An id is one.", size=26, bold=True),
+             box(20, 60, 290, 280, BLUE, rx=12), text(165, 96, "class", size=26, bold=True, fill=BLUE[1]), text(165, 124, "like a team shirt", size=20, fill=BLUE[1])]
+    for k in range(3):
+        parts += [box(40, 140 + k * 56, 250, 46, WHITE, rx=8), text(165, 172 + k * 56, '<p class="note">', size=21, mono=True, bold=True)]
+    parts += [text(165, 326, "Many tags can share it", size=19, bold=True, fill=BLUE[1]),
+              box(330, 60, 290, 280, GREEN, rx=12), text(475, 96, "id", size=26, bold=True, fill=GREEN[1]), text(475, 124, "like a student number", size=20, fill=GREEN[1]),
+              box(350, 140, 250, 46, WHITE, rx=8), text(475, 172, '<h1 id="title">', size=21, mono=True, bold=True),
+              box(350, 196, 250, 46, RED, rx=8), text(475, 228, '<p id="title">', size=21, mono=True, bold=True, fill=RED[1]),
+              text(475, 268, "A second tag with the", size=19, fill=RED[1], bold=True), text(475, 290, "same id is not allowed", size=19, fill=RED[1], bold=True),
+              text(475, 326, "Only one tag can have it", size=19, bold=True, fill=GREEN[1]),
+              box(20, 362, 290, 100, BLUE, rx=10), text(165, 398, ".note { }", size=26, mono=True, bold=True, fill=BLUE[1]), text(165, 440, "a dot in CSS", size=21),
+              box(330, 362, 290, 100, GREEN, rx=10), text(475, 398, "#title { }", size=26, mono=True, bold=True, fill=GREEN[1]), text(475, 440, "a hash sign in CSS", size=21)]
+    write("html2-id-one.svg", svg("A class is shared and an id is one. Many tags can share a class, such as three paragraphs with class note, and the CSS selector is .note with a dot. An id belongs to only one tag, such as an h1 with id title, and a second tag with the same id is not allowed. The CSS selector for an id is #title with a hash sign", parts))
+
+    # 7. The specificity ladder
+    parts = [text(320, 38, "Which rule wins?", size=26, bold=True),
+             arrow("M596 400V92", width=6, color=PURPLE[1]), text(630, 78, "stronger", size=20, bold=True, fill=PURPLE[1], anchor="end")]
+    rungs = [("id", "#title", "purple", PURPLE, 92), ("class", ".note", "green", BLUE, 202), ("tag", "p", "blue", GREY, 312)]
+    for k, (name, sel, colr, col, y) in enumerate(rungs):
+        parts += [box(20, y, 540, 92, col, rx=12), text(40, y + 38, name, size=28, anchor="start", bold=True, fill=col[1]),
+                  text(40, y + 72, ["strongest", "stronger", "weakest"][k], size=19, anchor="start", fill=LINE),
+                  *code_panel(172, y + 14, 376, 64, [[(sel, C_SEL), (" { ", C_TEXT), ("color", CP), (": ", C_TEXT), (colr, CV), ("; }", C_TEXT)]], size=21, pad=12)]
+    parts += [box(20, 410, 600, 64, AMBER, rx=10), text(320, 438, "id beats class. Class beats tag.", size=21, bold=True),
+              text(320, 462, "Equal strength: the rule lower down wins.", size=18)]
+    write("html2-specificity.svg", svg("A ladder of three rules that clash. An id rule, #title with color purple, is the strongest. A class rule, .note with color green, is stronger than a tag rule. A tag rule, p with color blue, is the weakest. An id beats a class, and a class beats a tag. If two rules are equally strong, the rule lower down in the style block wins", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()
