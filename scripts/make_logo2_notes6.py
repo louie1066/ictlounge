@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-6.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-6.json: the Section 6 notes page of Logo Course 2 (Turtle Geometry and Maths).
+"""Writes content/logo-course-2/notes-6.json: the Section 6 notes page of Logo Intermediate (Turtle Geometry and Maths).
 One concept per lesson (the sixth is the clock project): what it is, key words, step by step, diagrams, a worked example (Try it),
 common mistakes and practice tasks (Easy, Medium, Challenge) with starter code and a hidden solution. Reading level about 11 to 12 years."""
 import json
@@ -28,7 +28,7 @@ HAND = ["TO HAND :angle :len :size", "  SETPENSIZE :size", "  SETH :angle", "  F
 
 notes = {
     "title": "Section 6 Notes: Turtle Geometry and Maths",
-    "summary": "Detailed notes for Section 6 of Logo Course 2: POS, DISTANCE and TOWARDS, SIN and COS for points on a circle, polygons on a circle, plotting graphs with scale factors, MOD for repeating patterns, and the angles of the hands on a clock, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 6 of Logo Intermediate: POS, DISTANCE and TOWARDS, SIN and COS for points on a circle, polygons on a circle, plotting graphs with scale factors, MOD for repeating patterns, and the angles of the hands on a clock, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "pos-distance-towards", "lesson": "pos-distance-towards", "title": "POS, DISTANCE and TOWARDS",

@@ -744,7 +744,7 @@ PA = {
          "image": img("logo2-show-finished.svg", "The finished sorting show: eight bars in rainbow colours standing in order, from the shortest on the left to the tallest on the right."),
          "html": "<p>You built a program that <strong>shows</strong> an algorithm at work. You used a list, procedures, a bubble sort, SWAP and an animation, all in one project.</p>"
                  "<p>Want more? Change the numbers in <code>:data</code> (keep them to multiples of 20 up to 160), or make <code>WAIT</code> shorter to speed the show up.</p>"
-                 "<p>Print your certificate on the next screen. Then try Python Course, which uses the same ideas.</p>"},
+                 "<p>Print your certificate on the next screen. Then try Python Basic, which uses the same ideas.</p>"},
     ],
 }
 
@@ -795,7 +795,7 @@ PB = {
          "image": img("logo2-art-finished.svg", "A finished piece of generative art: three coloured random walks in different places, drawn with thin, medium and thick pens, in six colours."),
          "html": "<p>You made art with an algorithm. The rules are yours, but the program makes thousands of small random choices, so you never get the same picture twice.</p>"
                  "<p>Want more? Add a <code>SETBG black</code> for a night sky, add a fourth walk, or turn the walk into a spiral by making each turn a little bigger.</p>"
-                 "<p>Print your certificate on the next screen. Then try Python Course, which uses the same ideas.</p>"},
+                 "<p>Print your certificate on the next screen. Then try Python Basic, which uses the same ideas.</p>"},
     ],
 }
 
@@ -847,7 +847,7 @@ PC = {
          "image": img("logo2-mine-finished.svg", "The finished Turtle Mine Run: a green flag at the top right, three red mines, and the turtle's path in black from the bottom left along the bottom edge and up the right side to the flag."),
          "html": "<p>You made a game with a game loop, key presses, a list of positions and <code>DISTANCE</code> tests. That is how real games decide whether you won or lost.</p>"
                  "<p>Want more? Add a fourth mine to the list, move the flag (change <strong>both</strong> places it appears), or add a counter that shows how many steps you took.</p>"
-                 "<p>Print your certificate on the next screen. Then try Python Course, which uses the same ideas.</p>"},
+                 "<p>Print your certificate on the next screen. Then try Python Basic, which uses the same ideas.</p>"},
     ],
 }
 

@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-1.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-1.json: the Section 1 notes page of Logo Course 2 (Plan Before You Draw).
+"""Writes content/logo-course-2/notes-1.json: the Section 1 notes page of Logo Intermediate (Plan Before You Draw).
 One concept per lesson: what it is, key words, step by step, diagrams, a worked example (Try it), common mistakes and practice
 tasks (Easy, Medium, Challenge) with starter code and a hidden solution. Reading level about 11 to 12 years."""
 import json
@@ -21,7 +21,7 @@ def pts(*items):
 
 notes = {
     "title": "Section 1 Notes: Plan Before You Draw",
-    "summary": "Detailed notes for Section 1 of Logo Course 2: algorithms and sequence, pseudocode, decomposition, flowcharts, dry runs with trace tables, PRINT, and syntax and logic errors, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 1 of Logo Intermediate: algorithms and sequence, pseudocode, decomposition, flowcharts, dry runs with trace tables, PRINT, and syntax and logic errors, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "algorithms", "lesson": "algorithms", "title": "Algorithms and sequence",

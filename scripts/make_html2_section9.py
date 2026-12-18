@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-9.json (HTML Course 2, Section 9 A Website with Several Files).
+"""Builds content/html-course-2/section-9.json (HTML and CSS Advanced, Section 9 A Website with Several Files).
 Run: python3 scripts/make_html2_section9.py
 Diagrams come from scripts/make_html2_diagrams.py (section_9). Notes: scripts/make_html2_notes9.py reuses T, ALT, REM and the page helpers.
 First section that uses file tabs in its content: "files" / "solution_files" hold the other files of the website (index.html is the

@@ -1615,7 +1615,7 @@
      the furthest step wins, and code from the file replaces code here). */
 
   var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGO2 ? "Logo Course 2" : LOGO_COURSE ? "Logo Course" : HTML2 ? "HTML Course 2" : HTML_COURSE ? "HTML Course" : COURSE2 ? "Python Course 2" : "Python Course";
+  var COURSE_NAME = LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1659,7 +1659,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Course 2 pages." : HTML2 ? " on the HTML Course 2 pages." : HTML_COURSE ? " on the HTML Course pages." : LOGO2 ? " on the Logo Course 2 pages." : LOGO_COURSE ? " on the Logo Course pages." : "."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Intermediate pages." : HTML2 ? " on the HTML and CSS Advanced pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });

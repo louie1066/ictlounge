@@ -1,6 +1,6 @@
 {
  "title": "Section 2 Notes: Headings and Text",
- "summary": "Detailed notes for Section 2 of the HTML Course: headings h1 to h6 and how to put them in order, paragraphs and wrapping, how the browser treats spaces and new lines, and line breaks, with diagrams, worked examples, common mistakes and practice tasks.",
+ "summary": "Detailed notes for Section 2 of HTML Basic: headings h1 to h6 and how to put them in order, paragraphs and wrapping, how the browser treats spaces and new lines, and line breaks, with diagrams, worked examples, common mistakes and practice tasks.",
  "concepts": [
   {
    "id": "headings",
@@ -557,7 +557,7 @@
     },
     {
      "wrong": "<p>Hello</p>\n<br><br><br>\n<p>Bye</p>",
-     "why": "Do not use lots of line breaks just to add space on the page. You will learn better ways in HTML Course 2.",
+     "why": "Do not use lots of line breaks just to add space on the page. You will learn better ways in HTML and CSS Advanced.",
      "right": "<p>Hello</p>\n<p>Bye</p>"
     }
    ],

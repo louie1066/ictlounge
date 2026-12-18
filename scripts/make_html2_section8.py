@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-8.json (HTML Course 2, Section 8 Forms).
+"""Builds content/html-course-2/section-8.json (HTML and CSS Advanced, Section 8 Forms).
 Run: python3 scripts/make_html2_section8.py
 Diagrams come from scripts/make_html2_diagrams.py (section_8). Notes: scripts/make_html2_notes8.py reuses T, ALT, REM, C2, L and page from here.
 The form catcher (first used here) shows what a form would send, so every lesson can use real forms.

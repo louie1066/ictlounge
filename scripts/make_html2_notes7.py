@@ -174,7 +174,7 @@ concepts = [
      "explain": pts("justify-content: center puts the links in the middle of the bar.", "White link text is easy to read on a dark background.")}]},
 ]
 notes = {"title": "Section 7 Notes: Page Layout",
-         "summary": "Detailed notes for Section 7 of HTML Course 2: the semantic tags header, nav, main, footer, article, section and aside, why screen readers and search engines use them, and flexbox rows with display: flex, justify-content, gap, align-items and flex-wrap, with a navigation bar, diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 7 of HTML and CSS Advanced: the semantic tags header, nav, main, footer, article, section and aside, why screen readers and search engines use them, and flexbox rows with display: flex, justify-content, gap, align-items and flex-wrap, with a navigation bar, diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-7.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-7.json", "a").write("\n")

@@ -143,7 +143,7 @@ concepts = [
      "explain": pts("none removes the markers. upper-roman gives I, II, III.")}]},
 ]
 notes = {"title": "Section 2 Notes: CSS Style Rules",
-         "summary": "Detailed notes for Section 2 of HTML Course 2: style rules and their parts, group selectors, fonts and text properties, backgrounds, list styles and CSS comments, with diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 2 of HTML and CSS Advanced: style rules and their parts, group selectors, fonts and text properties, backgrounds, list styles and CSS comments, with diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-2.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-2.json", "a").write("\n")

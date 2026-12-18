@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-4.json (HTML Course 2, Section 4 The Box Model). Run: python3 scripts/make_html2_section4.py
+"""Builds content/html-course-2/section-4.json (HTML and CSS Advanced, Section 4 The Box Model). Run: python3 scripts/make_html2_section4.py
 Diagrams come from scripts/make_html2_diagrams.py (section_4). Notes: scripts/make_html2_notes4.py reuses T, ALT, REM, C2 and L from here.
 No Exam corner in this section (Mark, 18 Dec 2026: the courses are for anyone, not only IGCSE students)."""
 import json

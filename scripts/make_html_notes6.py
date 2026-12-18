@@ -1,5 +1,5 @@
 # Source of content/html-course/notes-6.json. Edit the JSON directly for small changes.
-"""Writes content/html-course/notes-6.json: the Section 6 notes page of HTML Course 1 (Hyperlinks).
+"""Writes content/html-course/notes-6.json: the Section 6 notes page of HTML Basic (Hyperlinks).
 
 Five concepts, one for each of the first five lessons. The key word cards and the lesson diagrams (with their lesson alt text)
 are copied from section-6.json, so the notes use the lesson words exactly. The five new diagrams come from notes_6() in
@@ -307,7 +307,7 @@ concepts.append({
 
 notes = {
     "title": "Section 6 Notes: Hyperlinks",
-    "summary": "Detailed notes for Section 6 of the HTML Course: making a link with the a tag, linking to other websites and your own pages, opening a link in a new tab, jump links with id, and picture links, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 6 of HTML Basic: making a link with the a tag, linking to other websites and your own pages, opening a link in a new tab, jump links with id, and picture links, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": concepts,
 }
 (ROOT / "notes-6.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

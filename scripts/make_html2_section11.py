@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-11.json (HTML Course 2, Section 11 Final Project).
+"""Builds content/html-course-2/section-11.json (HTML and CSS Advanced, Section 11 Final Project).
 Run: python3 scripts/make_html2_section11.py
 Diagrams come from scripts/make_html2_diagrams.py (section_11). Notes: scripts/make_html2_notes11.py reuses T, ALT, REM, SITE and the page helpers.
 The project is a three-page Space Club website: index.html, events.html, join.html and one stylesheet, styles.css (file tabs).
@@ -424,9 +424,9 @@ lessons.append({"id": "section-11-quiz-and-project", "title": "Final Quiz and Pr
    "hint": "Start from the page template: copy the head and the nav onto every page. Build styles.css first. Home: header, nav, main (h2, ul, img), footer. Events: a table. Join: a form with labels.",
    "checks": FINAL_CHECKS, "solution": HOME, "solution_files": {"events.html": EVENTS, "join.html": JOIN, "styles.css": CSS_FULL}},
   {"type": "learn", "title": "What next?",
-   "html": "<p>Well done! You finished HTML Course 2. You can now plan and build a small, modern website that works on a phone.</p>"
+   "html": "<p>Well done! You finished HTML and CSS Advanced. You can now plan and build a small, modern website that works on a phone.</p>"
            "<ul><li>Try the <a href=\"../tools/html-css-js-editor.html\">Code Editor tool</a> to build your own pages with HTML, CSS and JavaScript.</li>"
-           "<li>Learn to program with the <a href=\"../python-course/index.html\">Python Course</a>.</li></ul>"
+           "<li>Learn to program with the <a href=\"../python-course/index.html\">Python Basic</a>.</li></ul>"
            "<p>Press <strong>Finish lesson</strong> to print your certificate.</p>"},
  ]})
 

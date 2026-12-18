@@ -173,7 +173,7 @@ concepts = [
      "explain": pts("An iframe is a box, so the box model from Section 4 works on it.")}]},
 ]
 notes = {"title": "Section 6 Notes: Sound, Video and Embeds",
-         "summary": "Detailed notes for Section 6 of HTML Course 2: the audio and video tags with controls and poster, autoplay, muted and loop, video size and aspect-ratio, fallback text and captions with the track tag, and showing another page with iframe, with diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 6 of HTML and CSS Advanced: the audio and video tags with controls and poster, autoplay, muted and loop, video size and aspect-ratio, fallback text and captions with the track tag, and showing another page with iframe, with diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-6.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-6.json", "a").write("\n")

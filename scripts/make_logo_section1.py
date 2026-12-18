@@ -23,7 +23,7 @@ def grownup(text):
 
 
 course = {
-    "title": "Draw with Logo",
+    "title": "Logo Basic: Draw with Logo",
     "page_title": "Learn Logo: Free Turtle Drawing Course for Kids and Beginners",
     "intro": "Learn to code by drawing. In Logo you type simple commands, and a turtle walks across the screen and draws lines as it goes. "
              "Each lesson teaches one new idea in short steps, with quick quizzes and small drawing tasks. Start with straight lines, "

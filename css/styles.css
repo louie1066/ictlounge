@@ -6069,6 +6069,12 @@ html.js .share { display: block; }
   html.js .nav-group-panel--list .nav-tool:nth-of-type(3n+2) { --g-d: #fbbf24; --g-l: #a16207; }
   html.js .nav-group-panel--list .nav-tool:nth-of-type(3n+3) { --g-d: #22d3ee; --g-l: #0e7490; }
   html.js .nav-group-panel--list .nav-tool-blurb { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Coding Courses: a heading (Starter Coding, Web Coding, Programming) over each pair of courses; one colour per group */
+  html.js .nav-group-panel--courses .nav-course-group { gap: 2px; margin: 0 0 10px; }
+  html.js .nav-group-panel--courses .nav-course-group:last-child { margin-bottom: 0; }
+  html.js .nav-group-panel--courses .nav-course-group:nth-of-type(1) .nav-tool { --g-d: #fb7185; --g-l: #be123c; }
+  html.js .nav-group-panel--courses .nav-course-group:nth-of-type(2) .nav-tool { --g-d: #fbbf24; --g-l: #a16207; }
+  html.js .nav-group-panel--courses .nav-course-group:nth-of-type(3) .nav-tool { --g-d: #22d3ee; --g-l: #0e7490; }
 }
 
 /* Tablets in portrait (768px to 929px): keep the smaller top-bar chips so every item stays on one row. */

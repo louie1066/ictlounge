@@ -146,7 +146,7 @@ concepts = [
      "explain": pts("The id rule beats the class rule for that one item.", "The other items keep the class look.")}]},
 ]
 notes = {"title": "Section 3 Notes: Classes, ids, div and span",
-         "summary": "Detailed notes for Section 3 of HTML Course 2: classes and class selectors, using a tag and a class together, several classes, div and span, ids, and which rule wins, with diagrams, worked examples, common mistakes and practice tasks.",
+         "summary": "Detailed notes for Section 3 of HTML and CSS Advanced: classes and class selectors, using a tag and a class together, several classes, div and span, ids, and which rule wins, with diagrams, worked examples, common mistakes and practice tasks.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-3.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-3.json", "a").write("\n")

@@ -170,7 +170,7 @@ concepts = [
      "explain": pts("base sets the target for every link that has none.")}]},
 ]
 notes = {"title": "Section 9 Notes: A Website with Several Files",
-         "summary": "Detailed notes for Section 9 of HTML Course 2: websites as folders of files, file names, index.html, relative and absolute paths, external stylesheets and the link tag, menus that link your pages, the cascade, mailto: email links, and link targets with base.",
+         "summary": "Detailed notes for Section 9 of HTML and CSS Advanced: websites as folders of files, file names, index.html, relative and absolute paths, external stylesheets and the link tag, menus that link your pages, the cascade, mailto: email links, and link targets with base.",
          "concepts": concepts}
 json.dump(notes, open(C2 / "notes-9.json", "w"), indent=1, ensure_ascii=False)
 open(C2 / "notes-9.json", "a").write("\n")

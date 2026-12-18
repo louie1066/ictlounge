@@ -706,17 +706,17 @@ def courses_nav_group(root, nav_active):
 # The Coding Courses entry in the header: a dropdown with a card for each HTML and Python course (same style as the Blog and Tools panels).
 # A course is listed only once its content exists. Icons are 24x24 stroke paths drawn by .tool-ico.
 PYTHON_CARDS = [
-    ("logo-course", "Draw with Logo", "Draw shapes and patterns with the turtle",
+    ("logo-course", "Logo Basic", "Draw shapes and patterns with the turtle",
      "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5"),
-    ("logo-course-2", "Logo 2: Think Like a Programmer", "Algorithms, logic, lists and games",
+    ("logo-course-2", "Logo Intermediate", "Algorithms, logic, lists and games",
      "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11"),
-    ("html-course", "HTML Course 1", "Build your first web pages",
+    ("html-course", "HTML Basic", "Build your first web pages",
      "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"),
-    ("html-course-2", "HTML Course 2", "Advanced HTML and CSS: style a whole website",
+    ("html-course-2", "HTML and CSS Advanced", "Style a whole website with CSS",
      "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4"),
-    ("python-course", "Python Course 1", "Learn Python by drawing with the turtle",
+    ("python-course", "Python Basic", "Learn Python by drawing with the turtle",
      "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
-    ("python-course-2", "Python Course 2", "Real projects and Cambridge pseudocode",
+    ("python-course-2", "Python Intermediate", "Real projects and Cambridge pseudocode",
      "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"),
 ]
 
@@ -727,24 +727,47 @@ def python_courses():
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
+# The Coding Courses menu is split into three headings, each with its two courses.
+COURSE_GROUPS = [
+    ("Starter Coding", ("logo-course", "logo-course-2")),
+    ("Web Coding", ("html-course", "html-course-2")),
+    ("Programming", ("python-course", "python-course-2")),
+]
+
+
+def course_groups():
+    """[(heading, [(key, label, blurb, icon), ...]), ...] for the built courses; a heading with no built course is left out."""
+    cards = {card[0]: card for card in python_courses()}
+    groups = [(heading, [cards[key] for key in keys if key in cards]) for heading, keys in COURSE_GROUPS]
+    return [(heading, items) for heading, items in groups if items]
+
+
 def python_nav_group(root, nav_active):
-    """The Coding Courses entry in the tablet and larger header: a button that opens a panel with a card for each course."""
+    """The Coding Courses entry in the tablet and larger header: a button that opens a panel with a heading for each kind of course
+    (Starter Coding, Web Coding, Programming) and a card for each course under it."""
     current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "html-course-2", "logo-course", "logo-course-2") else ""
     cur = lambda key: ' aria-current="page"' if nav_active == key else ""
     panel = "".join(
-        f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
-        f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
-        f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
-        for key, label, blurb, icon in python_courses())
+        f'<div class="nav-tool-group nav-course-group"><p class="nav-tool-heading">{esc(heading)}</p>'
+        + "".join(
+            f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
+            f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+            f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
+            for key, label, blurb, icon in items)
+        + '</div>'
+        for heading, items in course_groups())
     return (f'<div class="nav-group">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-python"><span>Coding Courses</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-python">{panel}</div></div>')
+            f'<div class="nav-group-panel nav-group-panel--list nav-group-panel--courses" id="nav-group-python">{panel}</div></div>')
 
 
 def python_drawer_group(root, nav_active):
-    """The Coding Courses entry in the phone menu."""
-    inner = "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in python_courses())
+    """The Coding Courses entry in the phone menu: a small heading for each kind of course, then its courses."""
+    inner = "".join(
+        f'<p class="drawer-heading">{esc(heading)}</p>'
+        + "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") for key, label, _, _ in items)
+        for heading, items in course_groups())
     return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Coding Courses</summary>{inner}</details>')
 
 
@@ -2053,18 +2076,18 @@ def home_content(lessons=(), news=()):
                   "Starts with binary and hexadecimal, then moves on to how computers store text, sound and pictures. There are interactive tables along the way, so you can see the numbers change as you click.", feature=True),
         home_tile("ks3-ict/index.html", "ks3-ict", course_label(by_course["ks3-ict"]), "Key Stage 3 ICT",
                   "Years 7 to 9 projects like spreadsheet modelling, web design and databases. They are a good warm-up for IGCSE and most of the skills carry straight over."),
-        home_tile("python-course/index.html", "python-course", plural(py1, "lesson") if py1 else "Coming soon", "Python Course 1",
+        home_tile("python-course/index.html", "python-course", plural(py1, "lesson") if py1 else "Coming soon", "Python Basic",
                   "For anyone starting from nothing, aged 12 and up. You learn by drawing with the Python turtle, and each lesson ends with a quick quiz and a small coding task."),
-        home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Course 2",
+        home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Intermediate",
                   "For students working towards IGCSE Computer Science. Each program sits next to the Cambridge pseudocode, so you can see how the two match up."),
-    ] + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Draw with Logo",
+    ] + ([home_tile("logo-course/index.html", "logo-course", plural(logo1, "lesson"), "Logo Basic",
                     "A first coding course for all ages, from young children to adults. Type simple commands, watch the turtle draw, and build up to stars, spirals and patterns.")]
-         if LOGOCOURSE else []) + ([home_tile("logo-course-2/index.html", "logo-course-2", plural(logo2, "lesson"), "Logo 2: Think Like a Programmer",
-                    "The next step after Draw with Logo, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
-         if LOGOCOURSE2 else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Course 1",
+         if LOGOCOURSE else []) + ([home_tile("logo-course-2/index.html", "logo-course-2", plural(logo2, "lesson"), "Logo Intermediate",
+                    "The next step after Logo Basic, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
+         if LOGOCOURSE2 else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Basic",
                     "Build your own web pages from the first tag. You type HTML in the editor and see your page change as you go, with quick quizzes and small tasks in every lesson.")]
-         if HTMLCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML Course 2",
-                    "The next step after HTML Course 1. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
+         if HTMLCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
+                    "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
          if HTMLCOURSE2 else []))
     more = "".join([
         home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
@@ -2171,12 +2194,12 @@ FOOTER_EXPLORE = [
     ("KS3 ICT", "ks3-ict/index.html"),
     ("IGCSE ICT", "igcse-ict/index.html"),
     ("IGCSE Computer Science", "igcse-cs/index.html"),
-    ("Logo Course", "logo-course/index.html"),
-    ("Logo Course 2", "logo-course-2/index.html"),
-    ("HTML Course", "html-course/index.html"),
-    ("HTML Course 2", "html-course-2/index.html"),
-    ("Python Course", "python-course/index.html"),
-    ("Python Course 2", "python-course-2/index.html"),
+    ("Logo Basic", "logo-course/index.html"),
+    ("Logo Intermediate", "logo-course-2/index.html"),
+    ("HTML Basic", "html-course/index.html"),
+    ("HTML and CSS Advanced", "html-course-2/index.html"),
+    ("Python Basic", "python-course/index.html"),
+    ("Python Intermediate", "python-course-2/index.html"),
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
@@ -2391,7 +2414,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course-2": "Course 2, ", "html-course": "HTML Course, ", "html-course-2": "HTML Course 2, ", "logo-course": "Logo Course, ", "logo-course-2": "Logo Course 2, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "html-course-2": "HTML and CSS Advanced, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -4132,17 +4155,17 @@ LOGOCOURSE = {}
 LOGOCOURSE2 = {}
 PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, HTMLCOURSE2, PYCOURSE, PYCOURSE2]
 PC_COURSE_SETUP = {
-    "python-course": {"nav": "python-course", "crumb": "Python Course", "store": "computelounge-pycourse-v1",
+    "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
-    "python-course-2": {"nav": "python-course-2", "crumb": "Python Course 2", "store": "computelounge-pycourse2-v1",
+    "python-course-2": {"nav": "python-course-2", "crumb": "Python Intermediate", "store": "computelounge-pycourse2-v1",
                         "app": "computelounge-python-course-2", "script_course": "python-course-2", "lang": "python"},
-    "html-course": {"nav": "html-course", "crumb": "HTML Course", "store": "computelounge-htmlcourse-v1",
+    "html-course": {"nav": "html-course", "crumb": "HTML Basic", "store": "computelounge-htmlcourse-v1",
                     "app": "computelounge-html-course", "script_course": "html-course", "lang": "html"},
-    "html-course-2": {"nav": "html-course-2", "crumb": "HTML Course 2", "store": "computelounge-htmlcourse2-v1",
+    "html-course-2": {"nav": "html-course-2", "crumb": "HTML and CSS Advanced", "store": "computelounge-htmlcourse2-v1",
                       "app": "computelounge-html-course-2", "script_course": "html-course-2", "lang": "html"},
-    "logo-course": {"nav": "logo-course", "crumb": "Logo Course", "store": "computelounge-logocourse-v1",
+    "logo-course": {"nav": "logo-course", "crumb": "Logo Basic", "store": "computelounge-logocourse-v1",
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
-    "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Course 2", "store": "computelounge-logocourse2-v1",
+    "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}

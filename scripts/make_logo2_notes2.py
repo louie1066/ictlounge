@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-2.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-2.json: the Section 2 notes page of Logo Course 2 (Functions That Give Answers).
+"""Writes content/logo-course-2/notes-2.json: the Section 2 notes page of Logo Intermediate (Functions That Give Answers).
 One concept per lesson: what it is, key words, step by step, diagrams, a worked example (Try it), common mistakes and practice
 tasks (Easy, Medium, Challenge) with starter code and a hidden solution. Reading level about 11 to 12 years."""
 import json
@@ -23,7 +23,7 @@ DOUBLE = ["TO DOUBLE :n", "  OUTPUT :n * 2", "END"]
 
 notes = {
     "title": "Section 2 Notes: Functions That Give Answers",
-    "summary": "Detailed notes for Section 2 of Logo Course 2: PRINT, SE, TYPE and SHOW, functions and OUTPUT, using functions inside commands, local and global variables, and useful shape functions with test cases, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 2 of Logo Intermediate: PRINT, SE, TYPE and SHOW, functions and OUTPUT, using functions inside commands, local and global variables, and useful shape functions with test cases, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "print-output", "lesson": "print-and-show", "title": "PRINT, SE, TYPE and SHOW",

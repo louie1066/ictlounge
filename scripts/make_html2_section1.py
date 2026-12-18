@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-1.json (HTML Course 2, Section 1 Lists). Run: python3 scripts/make_html2_section1.py"""
+"""Builds content/html-course-2/section-1.json (HTML and CSS Advanced, Section 1 Lists). Run: python3 scripts/make_html2_section1.py"""
 import json
 from pathlib import Path
 

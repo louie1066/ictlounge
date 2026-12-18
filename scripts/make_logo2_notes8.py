@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-8.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-8.json: the Section 8 notes page of Logo Course 2 (Algorithms You Can See).
+"""Writes content/logo-course-2/notes-8.json: the Section 8 notes page of Logo Intermediate (Algorithms You Can See).
 One concept per lesson (searching, sorting, animation, arrow keys, counting steps, final projects): what it is, key words, step by step,
 diagrams, a worked example (Try it), common mistakes and practice tasks (Easy, Medium, Challenge). Reading level about 11 to 12 years."""
 import json
@@ -35,7 +35,7 @@ LIST3 = "MAKE \"data [50 20 40 10 30]"
 
 notes = {
     "title": "Section 8 Notes: Algorithms You Can See",
-    "summary": "Detailed notes for Section 8 of Logo Course 2: linear search, binary search, bubble sort, animating an algorithm with CLEAN and WAIT, arrow keys and game loops, counting steps and Big-O in plain words, and the three final projects, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 8 of Logo Intermediate: linear search, binary search, bubble sort, animating an algorithm with CLEAN and WAIT, arrow keys and game loops, counting steps and Big-O in plain words, and the three final projects, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {"id": "linear-search", "lesson": "linear-search", "title": "Linear search",
          "intro": "<p>A search looks for one item in a list. A <strong>linear search</strong> is the simplest: start at the first item and check each one in turn, until you find the target or reach the end.</p>",

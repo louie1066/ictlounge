@@ -1,5 +1,5 @@
 # Source of content/logo-course-2/notes-7.json. Edit the JSON directly for small changes.
-"""Writes content/logo-course-2/notes-7.json: the Section 7 notes page of Logo Course 2 (Recursion and Fractals).
+"""Writes content/logo-course-2/notes-7.json: the Section 7 notes page of Logo Intermediate (Recursion and Fractals).
 One concept per lesson (the sixth is the forest project): what it is, key words, step by step, diagrams, a worked example (Try it),
 common mistakes and practice tasks (Easy, Medium, Challenge) with starter code and a hidden solution. Reading level about 11 to 12 years."""
 import json
@@ -39,7 +39,7 @@ FOREST = ["TO FOREST :count", "  FOR [i 1 :count 1] [", "    MAKE \"x -120 + RAN
 
 notes = {
     "title": "Section 7 Notes: Recursion and Fractals",
-    "summary": "Detailed notes for Section 7 of Logo Course 2: recursion with a base case and a call stack, recursive functions such as factorial, the Koch curve and snowflake, the Sierpinski triangle, random fractal trees and a forest project, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 7 of Logo Intermediate: recursion with a base case and a call stack, recursive functions such as factorial, the Koch curve and snowflake, the Sierpinski triangle, random fractal trees and a forest project, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": [
         {
             "id": "recursion-base-case-call-stack", "lesson": "recursion-base-case-call-stack", "title": "Recursion, base case and the call stack",

@@ -1,5 +1,5 @@
 # Source of content/html-course/notes-7.json. Edit the JSON directly for small changes.
-"""Writes content/html-course/notes-7.json: the Section 7 notes page of HTML Course 1 (Final Project).
+"""Writes content/html-course/notes-7.json: the Section 7 notes page of HTML Basic (Final Project).
 
 Four concepts, one for each content lesson (plan, tidy code, test and fix, build in stages). The key word cards and the lesson
 diagrams (with their lesson alt text) are copied from section-7.json, so the notes use the lesson words exactly. The four new
@@ -260,7 +260,7 @@ concepts.append({
 
 notes = {
     "title": "Section 7 Notes: Final Project",
-    "summary": "Detailed notes for Section 7 of the HTML Course: planning a page, keeping your code tidy, testing and fixing bugs, and building a page in stages, with diagrams, worked examples, common mistakes and practice tasks.",
+    "summary": "Detailed notes for Section 7 of HTML Basic: planning a page, keeping your code tidy, testing and fixing bugs, and building a page in stages, with diagrams, worked examples, common mistakes and practice tasks.",
     "concepts": concepts,
 }
 (ROOT / "notes-7.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sample sound and video for HTML Course 2 (Section 6, Sound, Video and Embeds), made here so there is no licence to check.
+"""Sample sound and video for HTML and CSS Advanced (Section 6, Sound, Video and Embeds), made here so there is no licence to check.
 
 Writes to images/html-course-2/:
   chime.mp3        a 2-second three-note chime (C, E, G), for <audio>

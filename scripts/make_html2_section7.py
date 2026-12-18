@@ -1,4 +1,4 @@
-"""Builds content/html-course-2/section-7.json (HTML Course 2, Section 7 Page Layout: semantic tags and flexbox).
+"""Builds content/html-course-2/section-7.json (HTML and CSS Advanced, Section 7 Page Layout: semantic tags and flexbox).
 Run: python3 scripts/make_html2_section7.py
 Diagrams come from scripts/make_html2_diagrams.py (section_7). Notes: scripts/make_html2_notes7.py reuses T, ALT, REM, C2, L and page from here.
 The Phone / Tablet / Desktop buttons above the preview are first used in the flex-wrap lesson.
