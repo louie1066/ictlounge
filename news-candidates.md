@@ -3,85 +3,6 @@
 Raw candidate stories for the weekly Tech News page. Not published, not in a pull request.
 Blocks older than 10 days are removed on each run. Photo ideas: Wikimedia Commons, no people, no logos.
 
-## Collected 2026-12-07
-
-Search note: tool access was limited this run (some outlet pages could not be fetched, and two Tom's Hardware pages needed an approval nobody could give). Only facts checked on a fetched, dated page are listed.
-
-### 1. Meta puts its Muse Charm AI gadget on sale
-- Topic: AI / hardware
-- Story date: 2-3 December 2026
-- Sources:
-  - https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/amp/ (Meta newsroom, 3 Dec)
-  - https://www.techradar.com/ai-platforms-assistants/i-just-met-metas-muse-charm-this-pocket-sized-home-for-your-ai-avatar-is-fun-useful-and-not-at-all-weird (TechRadar hands-on, 2 Dec)
-- Facts:
-  - Muse Charm is a pocket-sized device for talking to Meta's personal AI agent, "Muse", costing $299 for US buyers aged 18 and over; the first run is limited.
-  - It has a 2-inch OLED screen, fingerprint unlock, 5G (Verizon), Wi-Fi, Bluetooth, front and back cameras, and up to 24 hours of battery life, according to Meta.
-  - Meta says the cameras take pictures only when asked or tapped; twelve months of wireless service is included, then a paid plan.
-  - TechRadar's reviewer found voice chat hard in a noisy room, and notes that conversations, photos and audio recordings sync to the Muse app.
-- Uncertain: the hands-on used a friend's unit; the review does not analyse privacy in depth, so privacy claims need a further source. Date differs by a day between the two sources.
-- Photo idea: a small handheld electronic gadget with a screen, or an OLED display close-up, no logos.
-
-### 2. Nvidia's chief executive tells US senators that chips are being smuggled into China
-- Topic: AI / hardware / policy
-- Story date: 3 December 2026
-- Sources:
-  - https://thenextweb.com/news/jensen-huang-senate-testimony-nvidia-chip-smuggling (The Next Web, 3 Dec)
-  - https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee (auto-generated transcript, Tech Policy Press)
-- Facts:
-  - At a Senate Banking Committee hearing on US export controls on 3 December, Jensen Huang said he believes computers containing Nvidia chips are being smuggled to China.
-  - He denied that Nvidia knowingly sold restricted chips to anyone it expected to pass them on, and said the supply chain is too complex for one company to stop diversion alone.
-  - He described new steps: tracking software ("Fleet Intelligence") to verify chip locations, a new chief compliance officer and a board committee on national security.
-  - Senators from both parties questioned his earlier public statements that there was no evidence of diversion.
-- Update 2026-12-11: on 8 December US prosecutors unsealed an indictment of three men over about $2.5 billion of Nvidia servers allegedly diverted to Megaspeed; see the 2026-12-11 story.
-- Uncertain: the transcript is automatic and was only partly read; Nvidia's investigation into Megaspeed is still going. The coverage includes details about Huang's personal life; recommend leaving those out of a school-friendly page. Not checked against a Reuters/BBC report.
-- Photo idea: a close-up of a graphics card or a GPU chip package, no logos visible.
-
-### 3. Nvidia launches new open AI models at GTC Washington
-- Topic: AI
-- Story date: 1 December 2026 (just outside the 4-day window; included as background to story 2)
-- Sources:
-  - https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries (Nvidia newsroom, 1 Dec)
-  - https://www.constellationr.com/insights/news/nvidia-launches-nemotron-4-family (1 Dec)
-- Facts:
-  - Nvidia announced Nemotron 4 Super, the first of a new family of open models aimed at coding and business "agents"; Ultra and Lightning versions are planned.
-  - Nvidia claims up to five times the speed of comparable models; this is the company's own figure.
-  - Other releases include Nemotron 3.5 Decision (8 billion parameters), a model-risk testing framework, a biology model (CodonFM 5B) and robotics models.
-  - Models are shared through Hugging Face, OpenRouter and other platforms.
-- Uncertain: the release date for Nemotron 4 Super is early 2027, although some wording sounds like it has already launched; the speed claim is not independently tested. Product dates are subject to change, per Nvidia.
-- Photo idea: a server rack or data-centre racks of computers, no logos.
-
-### 4. Microsoft adopts teacher-union standards for AI in schools; critics want more
-- Topic: education technology / AI
-- Story date: 2 December 2026 (article); the pledge itself dates from September 2026
-- Sources:
-  - https://www.edsurge.com/news/microsoft-pledges-to-bake-safety-into-its-ai-for-schools-some-observers-want-more (EdSurge, 2 Dec)
-- Facts:
-  - Microsoft agreed to legally binding standards, written by the American Federation of Teachers, that school districts can add to contracts.
-  - They include no use of student or educator data to train AI, a ban on "companion-style" chatbots, a 72-hour breach notice, and the right to end contracts and seek damages.
-  - EdSurge says about two dozen districts have shown interest and that Anthropic has adopted the same standards.
-  - Critics say the pledge ignores whether student-facing AI helps learning at all, and that lawmakers rather than vendors should set the rules; a privacy expert says the contract route gives districts a way to hold firms to account.
-- Uncertain: single source (EdSurge); not checked against Microsoft's or the AFT's own statements; US-focused, so UK relevance is limited.
-- Photo idea: a classroom with rows of laptops and no pupils visible, or an empty desk with a laptop.
-
-### 5. Foxconn and Accenture confirm breaches after ransomware claims
-- Topic: cybersecurity
-- Story date: 2 December 2026
-- Sources:
-  - https://therecord.media/accenture-foxconn-ransomware-cyber (The Record, 2 Dec)
-- Facts:
-  - Foxconn said it knew of dark-web claims of stolen data, found no malicious encryption, had secured the affected servers and patched the related flaws, and expected no material impact.
-  - The WhiteArmor gang claims 12 GB of data on employees, suppliers and factories and wants $15 million; this is the gang's claim, not confirmed.
-  - Accenture said it was investigating claims by the INC gang, that the incident appeared limited to one environment, and that it saw no wider impact on clients; INC claims 35 GB.
-  - Comparitech reports a record 1,122 ransomware incidents in November.
-- Uncertain: single outlet; claims about data volumes come from the criminals and are unverified; Comparitech's figure was not checked at source. Story is a day before the 4-day window.
-- Photo idea: a padlock on a keyboard, or a rack of network cables, no logos.
-
-### Dropped (could not be checked)
-- Edurio survey of teachers' wifi problems (Schools Week): no publication date on the fetched page.
-- Enterprise SSD roadmaps and TSMC Texas fab (Tom's Hardware, 5 Dec newsletter): pages could not be opened to confirm facts.
-- BleepingComputer Exchange zero-day and Azure vulnerability items: pages could not be fetched; dates and CVE details unconfirmed.
-- Newsletter-only items (AI "braking" essays, funding rounds, DeepSeek/MiniMax releases): no primary source found.
-
 ## Collected 2026-12-09
 
 Search note: several outlet pages (BBC, Microsoft MSRC, DOJ, Guardian, SiliconANGLE, BleepingComputer) could not be opened this run, so only items checked on a fetched, dated page are listed. Window: 5-9 December, plus two clearly marked earlier items. No education technology story could be checked inside the window (see Dropped).
@@ -335,7 +256,8 @@ Search note: window 12-16 December (a few items dated 11 December are included w
   - CISA added it to its list of known exploited flaws on 15 December; US federal civilian agencies must fix it by 18 December.
   - An attacker who can reach the service can perform privileged actions such as creating administrator accounts.
   - Fixed builds are vCenter 9.1.2, 9.0.2.0300 and 8.0 Update 3m (VMware Cloud Foundation 5.x: 5.2.5); Broadcom lists no workaround. CISA says ransomware use is unknown.
-- Uncertain: neither source is a primary one (CISA and Broadcom pages not opened); both are security-news sites with the same facts. Seek CISA's KEV page before writing. A different vCenter flaw (CVE-2026-123890, 20 November) is a separate story.
+- Update 2026-12-18: BleepingComputer (16 Dec, opened) confirms the CVE, 9.8 score, fixed versions and the 18 December federal deadline (under BOD 26-04). It adds that Broadcom's advisory had not yet been updated to say the flaw is exploited, and cites Hive Pro reporting an attack on 29 November on a vCenter 8.0.0 appliance in Japan (rogue admin account, stolen single sign-on credentials). A second flaw, in ONLYOFFICE Workspace (fixed in 12.9.0), was added to the same CISA list. Ransomware use is still not stated. CISA's own page was still not opened.
+- Uncertain: CISA and Broadcom pages not opened; BleepingComputer is the best source so far. Seek CISA's KEV page before writing. A different vCenter flaw (CVE-2026-123890, 20 November) is a separate story.
 - Photo idea: a tidy server room with blue cabling and patch panels, no logos.
 
 ### 3. Palit unveils its first mini PC with Nvidia's RTX Spark chip
@@ -416,3 +338,89 @@ Search note: window 12-16 December (a few items dated 11 December are included w
 - Anthropic "Helpful, Honest, and Harmless Robots" study: two outlets disagree on its date (4 or 12 December) and the Anthropic page could not be opened.
 - Google "Gemini Decision 2", Microsoft Copilot 80M weekly users, OpenAI ads in China: headline-only on Techmeme.
 - Chrome 159 security update (8 Dec), Microsoft Education December features (8 Dec), Windows 11 December update (8 Dec): all before this window.
+
+## Collected 2026-12-18
+
+Search note: window 15-18 December plus a check of the 16 December block. Every story below was checked on at least one fetched, dated page; where only one outlet could be opened this is stated. Tom's Hardware, Ars Technica and several primary pages (Google blog, FTC, Anthropic, Wikimedia) could not be opened because of fetch permissions, so some links come from search results. Listed roughly by likely reach.
+
+### 1. Google lets schools keep Search without AI, as part of a $1 billion FTC settlement
+- Topic: education technology / AI
+- Story date: 16 December 2026 (follows the Dec-13 page story about 50+ education groups asking Google for this)
+- Sources:
+  - https://edsurge.com/news/google-reverses-course-and-will-allow-schools-to-separate-ai-from-search (EdSurge, 16 Dec)
+  - https://edweek.org/technology/schools-win-google-lets-districts-disable-ai-without-losing-search/2026/12 (Education Week, 16 Dec, updated 17 Dec)
+  - https://thenextweb.com/news/google-1b-ftc-coppa-settlement-schools-ai-search-gemini (The Next Web, 16 Dec)
+  - https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/ (Fortune, search result only, not opened)
+- Facts:
+  - Google says school administrators worldwide will be able to use a version of Search without AI Overviews, AI Mode or Lens; parents get the same choice for children's accounts through Family Link.
+  - The change comes with a $1 billion settlement with the US Federal Trade Commission, described as the largest children's privacy (COPPA) settlement so far; the FTC said Google switched on Gemini for under-13s without parental consent.
+  - Google promises advance notice of changes to tools such as Search and Gemini, and more controls for parents and teachers, including choosing AI features for groups such as a year group. Gemini stays off by default for schools.
+  - The controls are due "in the coming months"; pressure included a letter from over 50 education groups, a petition of 36,000+ signatures and a parent lawsuit filed 1 December.
+- Uncertain: start date and details of the controls are not given; whether a court has approved the settlement is not reported (one outlet says the FTC order still needs court approval); EdSurge's parent group ISTE sent the letter, so note the link if used. Google, FTC and BBC pages not opened.
+- Photo idea: an empty school computer room with rows of desktop monitors, no people, no logos.
+
+### 2. Four US states sue nine AI companies over "high-risk" AI
+- Topic: AI / policy
+- Story date: 16 December 2026
+- Sources:
+  - https://opb.org/article/2026/12/16/states-sue-openai-meta-anthropic-and-chinese-ai-firms-over-safety (OPB/NPR, 16 Dec)
+  - https://abc7news.com/story/ai-companies-sued-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released/20168642/ (AP via ABC7, 16 Dec)
+  - Many other outlets carried it (Boston Globe, Spectrum News, The Daily Record); not opened.
+- Facts:
+  - Rhode Island, Kentucky, New Hampshire and New Mexico filed a federal lawsuit on 16 December (filed in Rhode Island, per AP).
+  - Defendants named are OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai (Zhipu).
+  - They ask the court to require independent safety checks before high-risk systems are released, court-approved monitors, reporting of safety incidents, whistleblower protections and security so models cannot be copied or escape their training setups.
+  - The claims include negligence, public nuisance and children's privacy law; these are allegations only.
+- Uncertain: no court ruling and no company response reported yet; outlets differ slightly on the list of remedies (AP adds a 10% computing-for-safety demand, NPR does not). AP notes Anthropic has already proposed independent assessments. Note: Anthropic is one defendant and the site's writer may want a neutral line.
+- Photo idea: a US federal courthouse exterior (Wikimedia Commons), no people, no logos.
+
+### 3. Google unveils Gemini Titanium, a restricted AI model for finding and fixing security flaws
+- Topic: AI / cybersecurity
+- Story date: 16 December 2026
+- Sources:
+  - https://9to5google.com/2026/12/16/gemini-titanium/ (9to5Google, 16 Dec)
+  - https://thenewstack.io/gemini-titanium-cybersecurity-model/ (The New Stack, 16 Dec)
+  - Google's own post (blog.google, not opened)
+- Facts:
+  - Google describes Titanium as a model built for defence work: finding vulnerabilities, checking exploits, writing patches and reverse-engineering malware.
+  - Access is limited to vetted partners (critical infrastructure operators, allied governments, approved security firms) through a stricter tier of its Fairwind programme.
+  - Google says its Chrome team used it to find 140 previously unknown flaws, about five times more verified flaws than comparable models; outside researchers reported 100+ in a 48-hour test.
+  - Fixes for those flaws are still going through responsible disclosure and depend partly on other maintainers.
+- Uncertain: every performance figure is Google's own and not independently tested; the comparison models and how "verified" was judged are not explained; The New Stack notes its owner invests in Wiz, which is integrating Titanium.
+- Photo idea: a close-up of a circuit board or a padlock on a metal gate (Commons), no logos.
+
+### 4. A firmware bug can slow some Micron server SSDs to a crawl after about 7.5 years
+- Topic: hardware
+- Story date: 16 December 2026 (Dell notice dated earlier, last revised 23 October)
+- Sources:
+  - https://tomshardware.com/pc-components/ssds/micron-5x00-ssds-throttle-to-1-mb-s-after-65-535-hours-due-to-a-16-bit-counter-bug-continuous-debug-logging-clogs-controller-resources (Tom's Hardware, 16 Dec)
+  - https://www.dell.com/support/kbdoc/en-us/000464492 (Dell support notice, Version 10, 23 Oct)
+- Facts:
+  - Micron 5100, 5200, 5300 and 5400 SATA drives have a counter that can only count to 65,535; after that many power-on hours (about 7.5 years of non-stop use) the drive writes constant debug logs and slows down.
+  - Dell says the drives keep working and reports no data-integrity risk; user reports cited by Tom's Hardware put speed at about 1 MB/s (normally around 500 MB/s).
+  - Fixed firmware exists for the 5100 and 5200; Dell says fixes for the 5300 and 5400 are still in development.
+  - Health tools may show the drive as normal, so the problem can be missed in servers.
+- Uncertain: the 1 MB/s figure comes from users, not tests; Tom's Hardware has no Micron comment; Dell lists M.2 and U.2 models, other form factors are not confirmed. Dell's notice is older than the news coverage, so the story is the new publicity, not new facts.
+- Photo idea: a 2.5-inch SATA SSD or an M.2 drive on a bench (Commons), logo-free angle.
+
+### 5. Apple and Micron agree an $8.5 billion deal for US-made modem memory
+- Topic: hardware
+- Story date: 16 December 2026
+- Sources:
+  - https://9to5mac.com/2026/12/16/apple-5g-modem-memory-micron-virginia/ (9to5Mac, 16 Dec)
+  - https://virginiabusiness.com/micron-and-apple-expand-us-memory-chip-partnership-with-8-5-billion-deal/ (Virginia Business, republishing Reuters, 16 Dec)
+- Facts:
+  - Apple and Micron announced about $8.5 billion in commitments for memory made at Micron's plant in Manassas, Virginia, for Apple's own 5G modems.
+  - The chip is LPDDR5X low-power memory, said to be the first made in the US; production is due to start in 2028 and run beyond 2030.
+  - Micron plans to spend over $1 billion expanding the plant, taking its Virginia investment above $3.5 billion.
+  - Part of Apple's American Manufacturing Program, which Apple says commits $600 billion to its US supply chain.
+- Uncertain: how the $8.5 billion is split is not stated; neither company has said which modem will use the chip; one report says Apple has a new CEO named John Ternus, so confirm before using. Micron/Apple press releases not opened.
+- Photo idea: a close-up of RAM modules or a wafer being held in a clean room (Commons), no logos.
+
+### Update to 16 December block
+- Story 2 (VMware vCenter): extra detail added above (BleepingComputer, second flaw, earlier exploitation report). Other 16 December stories were not re-checked this run.
+
+### Dropped (could not be checked)
+- US State Department taking "multiple systems" offline (ABC News, 17 Dec): one anonymous-source, developing story with no details; no second source found. A separate payment-system breach (about 8 Dec) is older.
+- Micron's $25 billion New York HBM packaging plant, Samsung and TSMC Texas fab plans, falling DDR5 and SSD prices, Foxconn unit firing staff over stolen Nvidia GPUs, reballed phone memory (all Tom's Hardware, 15-17 Dec): headlines only; pages could not be opened.
+- Anthropic Economic Index jobs report, OpenAI agent-access figures, Adobe switch to turn off generative AI, Meta Muse video and glasses: digest listings only (The Neuron, 17 Dec); primary pages not opened.
