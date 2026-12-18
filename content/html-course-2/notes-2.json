@@ -1,0 +1,892 @@
+{
+ "title": "Section 2 Notes: CSS Style Rules",
+ "summary": "Detailed notes for Section 2 of HTML Course 2: style rules and their parts, group selectors, fonts and text properties, backgrounds, list styles and CSS comments, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "style-rules",
+   "lesson": "parts-of-a-rule",
+   "title": "Style rules and their parts",
+   "intro": "<p>A <strong>style rule</strong> styles every tag of one kind at once, so you write a style once instead of on every tag. Rules go in a <strong>style tag</strong> in the head. Every rule has a <strong>selector</strong> that says which tags to style, <strong>curly brackets</strong>, and one or more <strong>declarations</strong> inside them. A declaration is a property, a colon, a value and a semicolon.</p>",
+   "terms": [
+    {
+     "term": "CSS",
+     "say": "The language that styles a web page. The letters stand for Cascading Style Sheets."
+    },
+    {
+     "term": "Style rule",
+     "say": "One instruction that styles every tag of one kind at once."
+    },
+    {
+     "term": "style tag",
+     "say": "Holds your CSS rules. It goes in the head of the page."
+    },
+    {
+     "term": "Selector",
+     "say": "The part before the curly brackets. It says which tags the rule styles."
+    },
+    {
+     "term": "Declaration",
+     "say": "One property and its value, ending with a semicolon. A rule can have many."
+    },
+    {
+     "term": "Curly brackets",
+     "say": "The signs <code>{ }</code> that hold all the declarations of a rule."
+    }
+   ],
+   "steps": [
+    "Put <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code> in the head, after the title.",
+    "Inside it, write the selector, such as <code>h1</code>, then a space and <code>{</code>.",
+    "On the next lines, write one declaration for each change: a property, a colon, a value and a semicolon.",
+    "End the rule with <code>}</code>.",
+    "Press Run. Every tag that matches the selector is styled."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-css-one-rule.svg",
+     "alt": "Two ways to make ten headings blue. On the left, a style attribute on every h2 tag: ten styles to type, and ten edits to change the colour. On the right, one style rule, h2 with color blue, that styles all ten headings: one edit changes them all. The rule goes in one style block in the head."
+    },
+    {
+     "src": "html-course-2/html2-css-rule-parts.svg",
+     "alt": "The parts of the style rule h1 { color: blue; }. The selector h1 says which tags to style. The curly brackets hold the declarations. The property color says what to change. The value blue is the new setting. The semicolon ends the declaration. A property and its value together make a declaration."
+    }
+   ],
+   "example": {
+    "title": "a club notice",
+    "intro": "<p>Click <strong>Try it</strong>, then add <code>font-size: 36px;</code> to the h1 rule and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Chess Club</title>",
+     "    <style>",
+     "      h1 {",
+     "        color: white;",
+     "        background-color: darkblue;",
+     "      }",
+     "      p {",
+     "        color: darkblue;",
+     "        font-size: 20px;",
+     "      }",
+     "    </style>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Chess Club</h1>",
+     "    <p>We meet on Thursdays.</p>",
+     "    <p>Everyone is welcome.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "h1 is the selector of the first rule, and it has two declarations.",
+     "p is the selector of the second rule. Both paragraphs get both declarations.",
+     "Each declaration ends with a semicolon."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p {\n  color: green\n  font-size: 22px;\n}",
+     "why": "The first declaration has no semicolon, so the browser cannot see where it ends. Check your code points to it.",
+     "right": "p {\n  color: green;\n  font-size: 22px;\n}"
+    },
+    {
+     "wrong": "p {\n  color: green;\n  font-size: 22px;",
+     "why": "The rule has no closing curly bracket. The rules after it can stop working.",
+     "right": "p {\n  color: green;\n  font-size: 22px;\n}"
+    },
+    {
+     "wrong": "p {\n  colour: green;\n}",
+     "why": "CSS uses the American spelling, so colour does nothing.",
+     "right": "p {\n  color: green;\n}"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A green heading",
+     "task": "<p>Write a rule that makes every h1 green.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Green Park</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <style>",
+      "      h1 {",
+      "        color: green;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Green Park</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The selector is h1. The declaration is color: green;.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the missing semicolon",
+     "task": "<p>The browser cannot read this rule. Fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Planets</title>",
+      "    <style>",
+      "      h2 {",
+      "        color: purple",
+      "        font-size: 28px;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h2>Planets</h2>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Planets</title>",
+      "    <style>",
+      "      h2 {",
+      "        color: purple;",
+      "        font-size: 28px;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h2>Planets</h2>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every declaration ends with a semicolon.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A noticeboard",
+     "task": "<p>Write a rule for h1 with a text colour and a background colour, and a rule for p with a font size.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Noticeboard</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Noticeboard</h1>",
+      "    <p>Lost: one blue pencil case.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Noticeboard</title>",
+      "    <style>",
+      "      h1 {",
+      "        color: white;",
+      "        background-color: crimson;",
+      "      }",
+      "      p {",
+      "        font-size: 22px;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Noticeboard</h1>",
+      "    <p>Lost: one blue pencil case.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your colours and size will be different. That is fine.</li><li>The h1 rule has two declarations.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "group-selectors",
+   "lesson": "styling-tags",
+   "title": "Styling tags and group selectors",
+   "intro": "<p>The selector for a tag is its name without the angle brackets, such as <code>p</code> or <code>li</code>. A <strong>group selector</strong> has several selectors with commas between them, so one rule styles them all. When two rules set the same property for the same tag, the rule lower down wins. If they set different properties, both apply.</p>",
+   "terms": [
+    {
+     "term": "Group selector",
+     "say": "Several selectors separated by commas, so they share one rule."
+    }
+   ],
+   "steps": [
+    "Write the tag names with no angle brackets: <code>h1</code>, <code>h2</code>, <code>p</code>, <code>li</code>.",
+    "To share one rule, put a comma between the selectors: <code>h1, h2, h3</code>.",
+    "Write the declarations once, inside the curly brackets.",
+    "If a tag has two rules, check which one is lower down. That one wins for properties they both set.",
+    "Press Run and look at every tag in the group."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-css-group.svg",
+     "alt": "A group selector. The rule h1, h2, h3 with color navy styles an h1, an h2 and an h3, so all three headings turn navy with one rule. A comma between selectors means and."
+    }
+   ],
+   "example": {
+    "title": "headings that match",
+    "intro": "<p>Click <strong>Try it</strong>. Then add <code>p</code> to the group and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Gardening</title>",
+     "    <style>",
+     "      h1, h2 {",
+     "        color: darkred;",
+     "        font-family: Georgia, serif;",
+     "      }",
+     "      li { color: navy; }",
+     "      li { color: green; font-size: 20px; }",
+     "    </style>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Gardening</h1>",
+     "    <h2>Plants</h2>",
+     "    <ul>",
+     "      <li>Roses</li>",
+     "      <li>Tulips</li>",
+     "    </ul>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "h1 and h2 share one rule.",
+     "The two li rules both set colour, so the lower one wins and the items are green.",
+     "Only the second rule sets a size, so the items are also 20px."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p> {\n  color: red;\n}",
+     "why": "A selector is the tag name without the angle brackets.",
+     "right": "p {\n  color: red;\n}"
+    },
+    {
+     "wrong": "h1 h2 {\n  color: teal;\n}",
+     "why": "A space is not a comma. This rule styles an h2 that is inside an h1, so nothing changes.",
+     "right": "h1, h2 {\n  color: teal;\n}"
+    },
+    {
+     "wrong": "h1, h2, {\n  color: teal;\n}",
+     "why": "There is a comma after the last selector, so the rule is not read well.",
+     "right": "h1, h2 {\n  color: teal;\n}"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three headings, one rule",
+     "task": "<p>Make h1, h2 and h3 all brown with one rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <h2>Animals</h2>",
+      "    <h3>Cows</h3>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <style>",
+      "      h1, h2, h3 {",
+      "        color: brown;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <h2>Animals</h2>",
+      "    <h3>Cows</h3>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The commas mean and.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which rule wins?",
+     "task": "<p>The paragraph is green, but you want it blue. Change the page so it is blue without deleting the green rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Colour</title>",
+      "    <style>",
+      "      p { color: green; }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <p>Colour me blue.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Colour</title>",
+      "    <style>",
+      "      p { color: green; }",
+      "      p { color: blue; }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <p>Colour me blue.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second rule is lower down, so it wins.</li><li>You could also change green to blue.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Style a menu page",
+     "task": "<p>Use a group selector for h1 and h2 with one colour. Give p a font size and li a different colour.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Cafe</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Cafe Menu</h1>",
+      "    <p>Fresh food every day.</p>",
+      "    <h2>Drinks</h2>",
+      "    <ul>",
+      "      <li>Milk</li>",
+      "      <li>Juice</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Cafe</title>",
+      "    <style>",
+      "      h1, h2 {",
+      "        color: darkred;",
+      "      }",
+      "      p {",
+      "        font-size: 20px;",
+      "      }",
+      "      li {",
+      "        color: darkgreen;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Cafe Menu</h1>",
+      "    <p>Fresh food every day.</p>",
+      "    <h2>Drinks</h2>",
+      "    <ul>",
+      "      <li>Milk</li>",
+      "      <li>Juice</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your colours and size will be different. That is fine.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-properties",
+   "lesson": "font-and-text",
+   "title": "Font and text properties",
+   "intro": "<p>Inside a rule you can set <code>font-family</code>, <code>font-size</code> and <code>color</code> as in Course 1, and more. <strong>font-weight</strong> makes text bold, <strong>font-style</strong> makes it italic, <strong>text-align</strong> moves it left, centre or right inside its box, and <strong>line-height</strong> sets the space between lines.</p>",
+   "terms": [
+    {
+     "term": "font-weight",
+     "say": "Makes text bold or normal."
+    },
+    {
+     "term": "font-style",
+     "say": "Makes text italic (leaning) or normal."
+    },
+    {
+     "term": "text-align",
+     "say": "Moves text to the left, the centre or the right of its box."
+    },
+    {
+     "term": "line-height",
+     "say": "Sets the space between lines of text. A number such as 1.5 means one and a half times the text size."
+    }
+   ],
+   "steps": [
+    "Pick the tags to style and write their selector.",
+    "Use <code>font-weight: bold;</code> for thick text and <code>font-style: italic;</code> for leaning text.",
+    "Use <code>text-align</code> with left, center or right. Use the American spelling <code>center</code>.",
+    "For long text, add <code>line-height: 1.5;</code>. Write a plain number with no unit.",
+    "Press Run and read the page. Is it easy to read?"
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-css-text-align.svg",
+     "alt": "Three boxes showing text-align. Left puts the text against the left edge, center puts it in the middle, and right puts it against the right edge. The text moves inside its box. The default is left."
+    },
+    {
+     "src": "html-course-2/html2-css-text-style.svg",
+     "alt": "Ways to style letters. font-weight bold makes text thick, and font-weight normal makes it thin. font-style italic leans the letters. line-height sets the space between lines: line-height 1 packs the lines close together, and line-height 1.8 spreads them out, which is easier to read."
+    }
+   ],
+   "example": {
+    "title": "a book page",
+    "intro": "<p>Click <strong>Try it</strong>, then change the line-height to 1 and press Run. Change it back to 1.8.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>The Fox</title>",
+     "    <style>",
+     "      h1 {",
+     "        text-align: center;",
+     "        font-family: Georgia, serif;",
+     "      }",
+     "      p {",
+     "        line-height: 1.8;",
+     "        font-size: 18px;",
+     "      }",
+     "      h2 {",
+     "        font-style: italic;",
+     "        text-align: right;",
+     "      }",
+     "    </style>",
+     "  </head>",
+     "  <body>",
+     "    <h1>The Fox</h1>",
+     "    <p>A fox walked down the quiet lane. The sun was low, and every window glowed gold.</p>",
+     "    <h2>Be as quick as a fox.</h2>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "text-align: center puts the heading in the middle.",
+     "line-height: 1.8 gives the lines room.",
+     "The second heading is italic and on the right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p {\n  font-style: bold;\n}",
+     "why": "Bold is a weight, not a style.",
+     "right": "p {\n  font-weight: bold;\n}"
+    },
+    {
+     "wrong": "h1 {\n  text-align: centre;\n}",
+     "why": "CSS uses the American spelling center.",
+     "right": "h1 {\n  text-align: center;\n}"
+    },
+    {
+     "wrong": "p {\n  line-height: 1.5px;\n}",
+     "why": "1.5px is only one and a half pixels, so the lines would overlap. A plain number is times the text size.",
+     "right": "p {\n  line-height: 1.5;\n}"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Centre the title",
+     "task": "<p>Centre the heading and make the paragraph bold.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Welcome</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Welcome</h1>",
+      "    <p>Sit down and be ready.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Welcome</title>",
+      "    <style>",
+      "      h1 {",
+      "        text-align: center;",
+      "      }",
+      "      p {",
+      "        font-weight: bold;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Welcome</h1>",
+      "    <p>Sit down and be ready.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>text-align moves the heading inside its box.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the bold",
+     "task": "<p>The paragraph should be bold, not leaning. Fix the rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Books</title>",
+      "    <style>",
+      "      p {",
+      "        font-style: bold;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <p>Important: bring your books.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Books</title>",
+      "    <style>",
+      "      p {",
+      "        font-weight: bold;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <p>Important: bring your books.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>font-weight makes text bold. font-style makes it italic.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A reading page",
+     "task": "<p>Make a page about a book you like. Centre the h1, give it a font family, make the paragraphs easy to read with a line-height, and put the author's name in an italic h2 heading.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Book</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Book</h1>",
+      "    <p>It is about a brave dog who finds a lost map.</p>",
+      "    <h2>By a famous author</h2>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Book</title>",
+      "    <style>",
+      "      h1 {",
+      "        text-align: center;",
+      "        font-family: Georgia, serif;",
+      "      }",
+      "      p {",
+      "        line-height: 1.6;",
+      "      }",
+      "      h2 {",
+      "        font-style: italic;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>My Book</h1>",
+      "    <p>It is about a brave dog who finds a lost map.</p>",
+      "    <h2>By a famous author</h2>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your page will be different. That is fine.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "backgrounds-lists-comments",
+   "lesson": "backgrounds",
+   "title": "Backgrounds, lists and comments",
+   "intro": "<p><strong>background-image</strong> puts a picture behind an element, and <strong>url()</strong> gives the file. <strong>background-repeat</strong> and <strong>background-size</strong> control the copies and the size. <strong>list-style-type</strong> changes the bullets or numbers of a list. A <strong>CSS comment</strong> between <code>/*</code> and <code>*/</code> is ignored by the browser.</p>",
+   "terms": [
+    {
+     "term": "background-image",
+     "say": "Puts a picture behind an element."
+    },
+    {
+     "term": "url()",
+     "say": "Gives the address of a file inside a CSS rule. The name goes in quotes."
+    },
+    {
+     "term": "background-repeat",
+     "say": "Chooses whether the background picture is copied to fill the space."
+    },
+    {
+     "term": "background-size",
+     "say": "Sets how big the background picture is."
+    },
+    {
+     "term": "list-style-type",
+     "say": "Changes the bullet or number style of a list."
+    },
+    {
+     "term": "CSS comment",
+     "say": "A note for people. The browser ignores it."
+    }
+   ],
+   "steps": [
+    "Write the picture in a rule: <code>background-image: url(\"star.svg\");</code>.",
+    "Add <code>background-repeat: no-repeat;</code> if you want the picture once.",
+    "Add <code>background-size: 60px;</code> to make the picture smaller or bigger.",
+    "Check that the text is easy to read on the background.",
+    "For a list, set <code>list-style-type</code> on the ul or ol. Use <code>none</code> to take the bullets away.",
+    "Use <code>/* */</code> for notes, or to switch a rule off while you test."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-css-background.svg",
+     "alt": "A picture behind an element. background-image with url and the picture's name puts the picture behind the element. A small picture repeats to fill the space by default. background-repeat no-repeat shows it once. background-size sets how big the picture is."
+    },
+    {
+     "src": "html-course-2/html2-css-list-style.svg",
+     "alt": "Six samples of list-style-type. disc shows filled dots, circle shows hollow circles, square shows filled squares, decimal shows 1, 2, 3, lower-alpha shows a, b, c, and none shows no marker at all. Set it on the ul or ol, not on each li."
+    },
+    {
+     "src": "html-course-2/html2-css-comment.svg",
+     "alt": "CSS comments. A CSS comment starts with slash star and ends with star slash. The browser ignores everything between them, so a comment is a note for people, and it can also switch a rule off. Inside a style block use slash star comments, not HTML comments."
+    }
+   ],
+   "example": {
+    "title": "a sticker page",
+    "intro": "<p>Click <strong>Try it</strong>, then take the comment marks away from the last rule and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Stickers</title>",
+     "    <style>",
+     "      /* Page background */",
+     "      body {",
+     "        background-color: lightcyan;",
+     "        background-image: url(\"star.svg\");",
+     "        background-repeat: no-repeat;",
+     "        background-size: 70px;",
+     "      }",
+     "      /* List style */",
+     "      ul { list-style-type: square; }",
+     "      /*",
+     "      h1 { color: crimson; }",
+     "      */",
+     "    </style>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Stickers</h1>",
+     "    <ul>",
+     "      <li>Stars</li>",
+     "      <li>Moons</li>",
+     "    </ul>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "The picture shows once, 70 pixels wide, on top of the light blue.",
+     "The list has square bullets.",
+     "The h1 rule is in a comment, so the heading keeps its default colour."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "body {\n  background-image: \"star.svg\";\n}",
+     "why": "A picture needs url( ) around its name.",
+     "right": "body {\n  background-image: url(\"star.svg\");\n}"
+    },
+    {
+     "wrong": "ul {\n  list-type: square;\n}",
+     "why": "The property is called list-style-type. Check your code points to this.",
+     "right": "ul {\n  list-style-type: square;\n}"
+    },
+    {
+     "wrong": "/* Heading colour\nh1 { color: navy; }",
+     "why": "The comment never ends, so the rule after it is ignored. Check your code points to this.",
+     "right": "/* Heading colour */\nh1 { color: navy; }"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A yellow page",
+     "task": "<p>Give the body a light yellow background.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Sunshine</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunshine</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Sunshine</title>",
+      "    <style>",
+      "      body {",
+      "        background-color: lightyellow;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunshine</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Your colour can be different. Pick one that makes the text easy to read.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One small star",
+     "task": "<p>Put the star picture behind the page once, 60 pixels wide.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>One Star</title>",
+      "    <style>",
+      "      body {",
+      "        background-image: url(\"star.svg\");",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>One Star</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>One Star</title>",
+      "    <style>",
+      "      body {",
+      "        background-image: url(\"star.svg\");",
+      "        background-repeat: no-repeat;",
+      "        background-size: 60px;",
+      "      }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <h1>One Star</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>no-repeat shows the picture once.</li><li>background-size sets the width.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A tidy menu",
+     "task": "<p>Remove the bullets from the menu, number the steps with capital Roman numbers, and add a comment above each rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Menu</title>",
+      "    <style>",
+      "",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Home</li>",
+      "      <li>About</li>",
+      "    </ul>",
+      "    <ol>",
+      "      <li>Choose</li>",
+      "      <li>Click</li>",
+      "      <li>Enjoy</li>",
+      "    </ol>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Menu</title>",
+      "    <style>",
+      "      /* No bullets */",
+      "      ul { list-style-type: none; }",
+      "      /* Roman numbers */",
+      "      ol { list-style-type: upper-roman; }",
+      "    </style>",
+      "  </head>",
+      "  <body>",
+      "    <ul>",
+      "      <li>Home</li>",
+      "      <li>About</li>",
+      "    </ul>",
+      "    <ol>",
+      "      <li>Choose</li>",
+      "      <li>Click</li>",
+      "      <li>Enjoy</li>",
+      "    </ol>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>none removes the markers. upper-roman gives I, II, III.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

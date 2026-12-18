@@ -588,11 +588,16 @@
     return has(added, short) ? added[short] : "";
   }
   function withPictures(code, added) {
-    return code.replace(/<(img|audio|video|source|track)\b[^>]*>/gi, function (tag) {
+    code = code.replace(/<(img|audio|video|source|track)\b[^>]*>/gi, function (tag) {
       return tag.replace(/(\s(?:src|poster)\s*=\s*)(["'])(.*?)\2/gi, function (all, before, quote, value) {
         var v = value.trim(), url = addedUrl(v, added) || sampleUrl(v);
         return url ? before + quote + url + quote : all;
       });
+    });
+    // CSS (HTML Course 2): url("star.svg") in a <style> block or a style attribute finds the same pictures
+    return code.replace(/url\(\s*(["']?)([^"')]+?)\1\s*\)/gi, function (all, quote, value) {
+      var v = value.trim(), url = addedUrl(v, added) || sampleUrl(v);
+      return url ? "url(" + (quote || '"') + url + (quote || '"') + ")" : all;
     });
   }
 
