@@ -1066,6 +1066,71 @@
     try { localStorage.setItem(WRAP_KEY, wrapOn ? "on" : "off"); } catch (e) { /* storage is off or full */ }
   });
   applyWrap();
+
+  // Drag bar between the code and the preview (computers, 1024px and up; the bar is hidden below that). It sets how much of the width each side gets.
+  // The columns read --ce-colA and --ce-colB and the bar reads --ce-split (css/styles.css). Pointer capture keeps the drag going over the preview window.
+  // Mouse, touch and pen all work. Arrow keys move it by 2% (10% with Shift), Home puts it back in the middle. The width is kept under its own localStorage key.
+  var SPLIT_KEY = STORE_KEY + "-split";
+  var SPLIT_MIN = 0.25, SPLIT_MAX = 0.75, SPLIT_GAP = 20;   // each side keeps at least a quarter of the width; the gap between the columns is 20px
+  var workspace = $(".ce-workspace");
+  var splitBar = document.createElement("div");
+  splitBar.className = "ce-split";
+  splitBar.setAttribute("role", "separator");
+  splitBar.setAttribute("aria-orientation", "vertical");
+  splitBar.setAttribute("aria-label", "Width of the code box");
+  splitBar.setAttribute("aria-valuemin", String(SPLIT_MIN * 100));
+  splitBar.setAttribute("aria-valuemax", String(SPLIT_MAX * 100));
+  splitBar.tabIndex = 0;
+  workspace.appendChild(splitBar);
+  var splitRatio = 0.5;
+  try {
+    var savedSplit = parseFloat(localStorage.getItem(SPLIT_KEY));
+    if (savedSplit >= SPLIT_MIN && savedSplit <= SPLIT_MAX) { splitRatio = savedSplit; }
+  } catch (e) { /* storage is off: the two sides start equal */ }
+  function applySplit() {
+    splitRatio = Math.max(SPLIT_MIN, Math.min(SPLIT_MAX, splitRatio));
+    root.style.setProperty("--ce-colA", (splitRatio * 100).toFixed(2) + "fr");
+    root.style.setProperty("--ce-colB", ((1 - splitRatio) * 100).toFixed(2) + "fr");
+    root.style.setProperty("--ce-split", splitRatio.toFixed(4));
+    splitBar.setAttribute("aria-valuenow", String(Math.round(splitRatio * 100)));
+  }
+  function saveSplit() {
+    try { localStorage.setItem(SPLIT_KEY, splitRatio.toFixed(4)); } catch (e) { /* storage is off or full */ }
+  }
+  splitBar.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) { return; }
+    event.preventDefault();
+    splitBar.setPointerCapture(event.pointerId);
+    splitBar.classList.add("is-dragging");
+    splitBar.focus();
+  });
+  splitBar.addEventListener("pointermove", function (event) {
+    if (!splitBar.hasPointerCapture(event.pointerId)) { return; }
+    var box = workspace.getBoundingClientRect();
+    splitRatio = (event.clientX - box.left - SPLIT_GAP / 2) / (box.width - SPLIT_GAP);
+    applySplit();
+  });
+  function endDrag(event) {
+    if (!splitBar.hasPointerCapture(event.pointerId)) { return; }
+    splitBar.releasePointerCapture(event.pointerId);
+    splitBar.classList.remove("is-dragging");
+    saveSplit();
+  }
+  splitBar.addEventListener("pointerup", endDrag);
+  splitBar.addEventListener("pointercancel", endDrag);
+  splitBar.addEventListener("dblclick", function () { splitRatio = 0.5; applySplit(); saveSplit(); });
+  splitBar.addEventListener("keydown", function (event) {
+    var step = event.shiftKey ? 0.1 : 0.02;
+    if (event.key === "ArrowLeft") { splitRatio -= step; }
+    else if (event.key === "ArrowRight") { splitRatio += step; }
+    else if (event.key === "Home") { splitRatio = 0.5; }
+    else { return; }
+    event.preventDefault();
+    applySplit();
+    saveSplit();
+  });
+  applySplit();
+
   // When a box changes width (window resized, full screen, a scroll bar appears, a tab is opened), the wrapped rows are measured again.
   if (window.ResizeObserver) {
     var resized = new ResizeObserver(function (entries) {
