@@ -1,0 +1,57 @@
+{
+ "puzzles": [
+  {"id": "fix-1", "cols": 3, "rows": 1, "pip": [0, 0], "presents": [[2, 0]],
+   "blocks": ["right", "left"], "start": ["right", "left"], "solution": ["right", "right"],
+   "say": "Oh no! Pip went the wrong way. Tap the wrong block to take it away. Then fix it!",
+   "win": "You fixed it! Well done!"},
+  {"id": "fix-2", "cols": 1, "rows": 3, "pip": [0, 2], "presents": [[0, 0]],
+   "blocks": ["up", "down"], "start": ["down", "up", "up"], "solution": ["up", "up"],
+   "say": "Press Go and watch. Which block goes wrong? Take it away!",
+   "win": "Found it! You are a code detective!"},
+  {"id": "fix-3", "cols": 3, "rows": 2, "pip": [0, 1], "presents": [[2, 0]],
+   "blocks": ["right", "up"], "start": ["right", "up"], "solution": ["right", "up", "right"],
+   "say": "Pip stops too soon. A block is missing. Can you add it?",
+   "win": "Great! Now the code is just right!"},
+  {"id": "fix-4", "cols": 3, "rows": 2, "pip": [0, 0], "presents": [[2, 0]],
+   "things": [{"type": "snowman", "at": [1, 0]}],
+   "blocks": ["right", "up", "down"], "start": ["right", "right"], "solution": ["down", "right", "right", "up"],
+   "say": "Pip bumps into the snowman! Fix the code so Pip goes round.",
+   "win": "Round the snowman! Brilliant fixing!"},
+  {"id": "fix-5", "cols": 3, "rows": 1, "pip": [0, 0], "presents": [[2, 0]],
+   "blocks": ["right", "gift"], "start": ["right", "right"], "solution": ["right", "right", "gift"],
+   "say": "Pip walked to the {gift} but did not take it. What block is missing?",
+   "win": "You remembered pick up! Hooray!"},
+  {"id": "fix-6", "cols": 3, "rows": 3, "pip": [0, 0], "presents": [[2, 0]], "tree": [2, 2],
+   "blocks": ["right", "down", "gift"], "start": ["right", "right", "gift", "down"],
+   "solution": ["right", "right", "gift", "down", "down"],
+   "say": "Pip has the {gift} but is not {home} yet. Fix the code!",
+   "win": "Pip is {home}! You are a super fixer!"}
+ ],
+ "grownups": {
+  "learn": "Every coder makes mistakes, and fixing them is part of coding. In this section your child learns that Pip only follows the blocks, so when something goes wrong the mistake is in the code. They find the wrong or missing block and fix it. Coders call this debugging.",
+  "words": [
+    ["Mistake", "something in the code that is not right."],
+    ["Fix", "change the code to make it right."],
+    ["Debugging", "finding and fixing mistakes in code."]
+  ],
+  "help": [
+    "Say \"Oops!\" cheerfully and treat mistakes as a game.",
+    "Ask your child to press Go and watch where Pip goes wrong.",
+    "Ask \"Which block do you think is the wrong one?\" before they tap.",
+    "Praise finding the mistake, not just getting the answer.",
+    "Stop after 10 to 15 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Silly Tower Detective",
+   "need": "Some building blocks or stacking cups.",
+   "steps": [
+    "Build a small tower of 4 or 5 blocks in a pattern, such as red, blue, red, blue.",
+    "Ask your child to close their eyes. Change one block so the pattern is wrong.",
+    "Your child opens their eyes and finds the mistake. Ask \"Which block is wrong?\"",
+    "Fix it together, then swap. Now your child makes a mistake for you to find.",
+    "Say \"You are a code detective!\" each time."
+   ],
+   "why": "This practises spotting what is wrong in a pattern of steps and fixing it, which is what coders do when they debug."
+  }
+ }
+}
