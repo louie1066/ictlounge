@@ -1,0 +1,1185 @@
+{
+ "title": "Section 10 Notes: Responsive Design and the Head",
+ "summary": "Detailed notes for Section 10 of HTML Course 2: the head and body, metatags, the viewport, media queries, pictures that shrink to fit, and the three layers of a web page with a peek at JavaScript.",
+ "concepts": [
+  {
+   "id": "head-and-metatags",
+   "lesson": "metatags",
+   "title": "The head and metatags",
+   "intro": "<p>Every page has a <strong>head</strong> and a <strong>body</strong>. The body holds what the visitor sees. The head holds <strong>metadata</strong>: information about the page. A <strong>metatag</strong> has a <code>name</code> and a <code>content</code>. The <strong>charset</strong> tag comes first. The <strong>description</strong> may be shown by search engines. Google ignores the <strong>keywords</strong> tag. The <strong>author</strong> tag names who made the page.</p>",
+   "terms": [
+    {
+     "term": "head",
+     "say": "Holds information about the page. Most of it does not show on the page."
+    },
+    {
+     "term": "body",
+     "say": "Holds everything the visitor sees on the page."
+    },
+    {
+     "term": "metadata",
+     "say": "Information about the page, not part of the page. Browsers and search engines read it."
+    },
+    {
+     "term": "metatag",
+     "say": "A tag in the head that gives information about the page. It has no closing tag."
+    },
+    {
+     "term": "charset",
+     "say": "Says which letters and symbols the page uses. Use UTF-8."
+    },
+    {
+     "term": "description",
+     "say": "A short summary of the page. A search engine may show it under the title."
+    },
+    {
+     "term": "keywords",
+     "say": "A list of words about the page. Google ignores it, so you do not need it."
+    },
+    {
+     "term": "author",
+     "say": "The name of the person who made the page."
+    }
+   ],
+   "steps": [
+    "Write <code>&lt;head&gt;</code> before the body.",
+    "Add <code>&lt;meta charset=\"utf-8\"&gt;</code> as the first line of the head.",
+    "Add a <code>title</code> that names this page.",
+    "Add <code>&lt;meta name=\"description\" content=\"...\"&gt;</code> with one or two clear sentences.",
+    "Give every page its own title and description."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-head-parts.svg",
+     "alt": "The head and the body of a page. The head holds the meta charset tag, the title Robot Club, and the link to styles.css. It holds information about the page and is not drawn on the page, although the title shows in the browser tab. The body holds the heading Robot Club and the paragraph We build robots, which are the things the visitor sees on the page"
+    },
+    {
+     "src": "html-course-2/html2-head-search.svg",
+     "alt": "How a search result is made from the head. A search result shows a title, Robot Club - Build and Program Robots, in blue, and a short description under it. The title comes from the title tag and the description comes from the meta tag with name description. A search engine may show these two lines of your head, or may choose other words if they fit the search better"
+    }
+   ],
+   "example": {
+    "title": "a complete head",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Only the body shows on the page.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <meta charset=\"utf-8\">",
+     "    <meta name=\"description\" content=\"A friendly after-school club where you build and program robots.\">",
+     "    <meta name=\"author\" content=\"Sam Lee\">",
+     "    <title>Robot Club</title>",
+     "    <link rel=\"stylesheet\" href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Robot Club</h1>",
+     "    <p>We build robots after school.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  font-family: Arial, sans-serif;",
+      "}",
+      "h1 {",
+      "  color: navy;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The charset is first.",
+     "The title, description and author are in the head, so they do not show on the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<body>\n  <title>My page</title>",
+     "why": "The title is information about the page, so it belongs in the head.",
+     "right": "<head>\n  <title>My page</title>\n</head>"
+    },
+    {
+     "wrong": "<meta name=\"description\" text=\"A club\">",
+     "why": "The words of a metatag go in the content attribute.",
+     "right": "<meta name=\"description\" content=\"A club\">"
+    },
+    {
+     "wrong": "<meta name=\"keywords\" content=\"robots\"> (to rank higher)",
+     "why": "Google ignores the keywords tag. Write a clear title and description instead.",
+     "right": "<meta name=\"description\" content=\"We build robots.\">"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the title",
+     "task": "<p>Add the title <em>Chess Club</em> to the head.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <!-- Add the title here -->",
+      "  </head>",
+      "  <body>",
+      "    <h1>Chess Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <title>Chess Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Chess Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The title goes in the head.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the description",
+     "task": "<p>The description has its words in the wrong attribute. Press Check your code, then fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"description\" text=\"We play chess.\">",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"description\" content=\"We play chess.\">",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Words go in content.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A full head",
+     "task": "<p>Write a head with the charset, a title, a description and an author.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <!-- Write the head here -->",
+      "  </head>",
+      "  <body>",
+      "    <h1>Art Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"description\" content=\"The school art club meets on Fridays to paint and draw.\">",
+      "    <meta name=\"author\" content=\"Ana Cruz\">",
+      "    <title>Art Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Art Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Charset first, then the other tags.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "viewport-notes",
+   "lesson": "viewport",
+   "title": "The viewport",
+   "intro": "<p>The <strong>viewport</strong> is the part of the screen where the page is drawn. Without help, a phone draws a page wide and shrinks it. The tag with <strong>width=device-width</strong> makes the page as wide as the screen, and <strong>initial-scale</strong>=1 means no zoom. Computer browsers ignore it, so test on a real phone too.</p>",
+   "terms": [
+    {
+     "term": "viewport",
+     "say": "The part of the screen where the page is drawn."
+    },
+    {
+     "term": "width=device-width",
+     "say": "Makes the page as wide as the phone's screen."
+    },
+    {
+     "term": "initial-scale",
+     "say": "How zoomed in the page starts. 1 means no zoom."
+    }
+   ],
+   "steps": [
+    "Open the head of the page.",
+    "Add <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code>.",
+    "Do the same on every page of the website.",
+    "Test with the Phone button, and on a real phone if you can."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-head-viewport.svg",
+     "alt": "The viewport tag. Without a viewport tag, a phone draws the page as if the screen were wide and then shrinks it, so the text is tiny. With the tag meta name viewport content width equals device-width, initial-scale equals 1, the page is drawn as wide as the phone screen, so the text is a normal size and fits"
+    }
+   ],
+   "example": {
+    "title": "a page with a viewport tag",
+    "intro": "<p>Click <strong>Try it</strong>. This editor is not a real phone, so the tag does not change it.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <meta charset=\"utf-8\">",
+     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+     "    <title>Robot Club</title>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Robot Club</h1>",
+     "    <p>We build robots.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "The viewport tag is in the head.",
+     "A real phone draws this page at the width of its screen."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<meta name=\"viewport\" content=\"width=device, initial-scale=1\">",
+     "why": "The setting is width=device-width, with a hyphen.",
+     "right": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+     "wrong": "(the viewport tag only on index.html)",
+     "why": "Every page needs it, or visitors get tiny text on the other pages.",
+     "right": "the viewport tag in the head of every page"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the tag",
+     "task": "<p>Add the viewport tag to the head.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <!-- Add the viewport tag here -->",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>It goes in the head.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the setting",
+     "task": "<p>Fix the viewport tag.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device, initial-scale=1\">",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <title>Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Club</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>width=device-width.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Both pages",
+     "task": "<p>Add the viewport tag to both pages.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <!-- Viewport tag -->",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <meta charset=\"utf-8\">",
+       "    <!-- Viewport tag -->",
+       "    <title>About</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <h1>About</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <title>Home</title>",
+      "    <link rel=\"stylesheet\" href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Home</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "about.html": [
+       "<!DOCTYPE html>",
+       "<html>",
+       "  <head>",
+       "    <meta charset=\"utf-8\">",
+       "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+       "    <title>About</title>",
+       "    <link rel=\"stylesheet\" href=\"styles.css\">",
+       "  </head>",
+       "  <body>",
+       "    <h1>About</h1>",
+       "  </body>",
+       "</html>"
+      ],
+      "styles.css": [
+       "body {",
+       "  font-family: Arial, sans-serif;",
+       "}",
+       "h1 {",
+       "  color: navy;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Every page needs it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "media-queries-notes",
+   "lesson": "media-queries",
+   "title": "Media queries",
+   "intro": "<p><strong>Responsive design</strong> means a page changes its layout to fit the screen. A <strong>media query</strong> is a rule that only works when the screen meets a condition. <strong>max-width</strong>: 600px means 600px wide or narrower. The width where the layout changes is the <strong>breakpoint</strong>. Write the media query after the normal rules so it wins.</p>",
+   "terms": [
+    {
+     "term": "responsive design",
+     "say": "A page that changes its layout to fit the screen."
+    },
+    {
+     "term": "media query",
+     "say": "A rule that only works when the screen meets a condition, such as being narrow."
+    },
+    {
+     "term": "breakpoint",
+     "say": "The screen width where the layout changes, such as 600px."
+    },
+    {
+     "term": "max-width",
+     "say": "In a media query: the screen is this wide or narrower."
+    }
+   ],
+   "steps": [
+    "Write the normal rules first, for wide screens.",
+    "After them, write <code>@media (max-width: 600px) { }</code>.",
+    "Inside the curly brackets, write the rules that change on phones.",
+    "Press Desktop, Tablet and Phone to test."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-head-media.svg",
+     "alt": "A media query changes the layout. On a wide screen three cards sit in a row because the cards box uses display flex. On a phone the three cards sit in a column. The change comes from a media query, at media max-width 600px, which holds a rule that sets flex-direction to column. The rule inside only works on screens 600 pixels wide or narrower"
+    }
+   ],
+   "example": {
+    "title": "cards that stack",
+    "intro": "<p>Click <strong>Try it</strong>, press Run, then use the Phone and Desktop buttons.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <meta charset=\"utf-8\">",
+     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+     "    <style>",
+     "      body {",
+     "        font-family: Arial, sans-serif;",
+     "        margin: 0;",
+     "        padding: 12px;",
+     "      }",
+     "      h1 {",
+     "        color: navy;",
+     "      }",
+     "      .cards {",
+     "        display: flex;",
+     "        gap: 12px;",
+     "      }",
+     "      .card {",
+     "        background: #dbeafe;",
+     "        border: 2px solid #1e3a8a;",
+     "        padding: 12px;",
+     "        width: 150px;",
+     "      }",
+     "      @media (max-width: 600px) {",
+     "        .cards {",
+     "          flex-direction: column;",
+     "        }",
+     "      }",
+     "    </style>",
+     "    <title>Robot Club</title>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Robot Club</h1>",
+     "    <div class=\"cards\">",
+     "      <div class=\"card\">Build</div>",
+     "      <div class=\"card\">Code</div>",
+     "      <div class=\"card\">Race</div>",
+     "    </div>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "The cards sit in a row on wide screens.",
+     "At 600px or narrower, the media query puts them in a column."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "@media (min-width: 600px) { nav { flex-direction: column; } }",
+     "why": "min-width means 600px or wider, so phones are left out.",
+     "right": "@media (max-width: 600px) { nav { flex-direction: column; } }"
+    },
+    {
+     "wrong": "(the media query before the normal rules)",
+     "why": "The later rule wins when two clash, so the normal rule would beat the media query.",
+     "right": "(the media query after the normal rules)"
+    },
+    {
+     "wrong": "@media (max-width: 600) { ... }",
+     "why": "The width needs a unit: 600px.",
+     "right": "@media (max-width: 600px) { ... }"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the colour on phones",
+     "task": "<p>Add a media query so the heading is red on screens 600px wide or narrower.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <style>",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      /* Add the media query here */",
+      "    </style>",
+      "    <title>Test</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <style>",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      @media (max-width: 600px) {",
+      "        h1 {",
+      "          color: red;",
+      "        }",
+      "      }",
+      "    </style>",
+      "    <title>Test</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Hello</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put it after the normal rule.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the breakpoint",
+     "task": "<p>The cards should stack on phones. Fix the media query.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      body {",
+      "        font-family: Arial, sans-serif;",
+      "        margin: 0;",
+      "        padding: 12px;",
+      "      }",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      .cards {",
+      "        display: flex;",
+      "        gap: 12px;",
+      "      }",
+      "      .card {",
+      "        background: #dbeafe;",
+      "        border: 2px solid #1e3a8a;",
+      "        padding: 12px;",
+      "        width: 150px;",
+      "      }",
+      "      @media (min-width: 600px) {",
+      "        .cards {",
+      "          flex-direction: column;",
+      "        }",
+      "      }",
+      "    </style>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">Build</div>",
+      "      <div class=\"card\">Code</div>",
+      "      <div class=\"card\">Race</div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      body {",
+      "        font-family: Arial, sans-serif;",
+      "        margin: 0;",
+      "        padding: 12px;",
+      "      }",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      .cards {",
+      "        display: flex;",
+      "        gap: 12px;",
+      "      }",
+      "      .card {",
+      "        background: #dbeafe;",
+      "        border: 2px solid #1e3a8a;",
+      "        padding: 12px;",
+      "        width: 150px;",
+      "      }",
+      "      @media (max-width: 600px) {",
+      "        .cards {",
+      "          flex-direction: column;",
+      "        }",
+      "      }",
+      "    </style>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">Build</div>",
+      "      <div class=\"card\">Code</div>",
+      "      <div class=\"card\">Race</div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>max-width is for narrow screens.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Smaller cards on phones",
+     "task": "<p>On screens 600px wide or narrower, put the cards in a column and make each card <code>100%</code> wide.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      body {",
+      "        font-family: Arial, sans-serif;",
+      "        margin: 0;",
+      "        padding: 12px;",
+      "      }",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      .cards {",
+      "        display: flex;",
+      "        gap: 12px;",
+      "      }",
+      "      .card {",
+      "        background: #dbeafe;",
+      "        border: 2px solid #1e3a8a;",
+      "        padding: 12px;",
+      "        width: 150px;",
+      "      }",
+      "    </style>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">Build</div>",
+      "      <div class=\"card\">Code</div>",
+      "      <div class=\"card\">Race</div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      body {",
+      "        font-family: Arial, sans-serif;",
+      "        margin: 0;",
+      "        padding: 12px;",
+      "      }",
+      "      h1 {",
+      "        color: navy;",
+      "      }",
+      "      .cards {",
+      "        display: flex;",
+      "        gap: 12px;",
+      "      }",
+      "      .card {",
+      "        background: #dbeafe;",
+      "        border: 2px solid #1e3a8a;",
+      "        padding: 12px;",
+      "        width: 150px;",
+      "      }",
+      "      @media (max-width: 600px) {",
+      "        .cards {",
+      "          flex-direction: column;",
+      "        }",
+      "        .card {",
+      "          width: auto;",
+      "        }",
+      "      }",
+      "    </style>",
+      "    <title>Robot Club</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Robot Club</h1>",
+      "    <div class=\"cards\">",
+      "      <div class=\"card\">Build</div>",
+      "      <div class=\"card\">Code</div>",
+      "      <div class=\"card\">Race</div>",
+      "    </div>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A media query can hold several rules.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "flexible-pictures-notes",
+   "lesson": "flexible-pictures",
+   "title": "Pictures that shrink to fit",
+   "intro": "<p>A picture wider than the screen <strong>overflows</strong>, and the visitor must scroll sideways. <strong>max-width: 100%</strong> stops a picture being wider than its box. <strong>height: auto</strong> keeps its shape.</p>",
+   "terms": [
+    {
+     "term": "overflow",
+     "say": "When something is wider than its box and sticks out, so the page scrolls sideways."
+    },
+    {
+     "term": "max-width: 100%",
+     "say": "A picture never gets wider than the box it is in."
+    },
+    {
+     "term": "height: auto",
+     "say": "Keeps the picture's shape when its width changes."
+    }
+   ],
+   "steps": [
+    "Add <code>img { max-width: 100%; height: auto; }</code> to your stylesheet.",
+    "Press Phone to check that nothing is cut off.",
+    "Keep the width attribute: it sets the size on wide screens."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-head-pictures.svg",
+     "alt": "Pictures that fit the screen. A picture with a fixed width of 600 pixels is wider than a phone screen, so it is cut off and the page scrolls sideways. With the rule img max-width 100 percent and height auto, the picture shrinks to fit the width of the screen and keeps its shape"
+    }
+   ],
+   "example": {
+    "title": "a picture that fits",
+    "intro": "<p>Click <strong>Try it</strong>, press Run, then press Phone and Desktop.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <meta charset=\"utf-8\">",
+     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+     "    <style>",
+     "      img {",
+     "        max-width: 100%;",
+     "        height: auto;",
+     "      }",
+     "    </style>",
+     "    <title>Sunset</title>",
+     "  </head>",
+     "  <body>",
+     "    <h1>Sunset</h1>",
+     "    <img src=\"images/sunset.jpg\" alt=\"A sunset over the sea\" width=\"600\">",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "On Phone, the picture shrinks to the screen.",
+     "On Desktop, it keeps its own width, 600px."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "img { max-width: 100%; height: 100px; }",
+     "why": "A fixed height squashes the picture when its width shrinks.",
+     "right": "img { max-width: 100%; height: auto; }"
+    },
+    {
+     "wrong": "img { width: 600px; }",
+     "why": "A fixed width cannot shrink, so a phone page scrolls sideways.",
+     "right": "img { max-width: 100%; }"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fit the picture",
+     "task": "<p>Add a rule so the picture never gets wider than its box.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      /* Write the img rule here */",
+      "    </style>",
+      "    <title>Sunset</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunset</h1>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset over the sea\" width=\"600\">",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      img {",
+      "        max-width: 100%;",
+      "      }",
+      "    </style>",
+      "    <title>Sunset</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunset</h1>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset over the sea\" width=\"600\">",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>max-width: 100%.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Stop the squashing",
+     "task": "<p>The picture looks squashed. Fix the rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      img {",
+      "        max-width: 100%;",
+      "        height: 100px;",
+      "      }",
+      "    </style>",
+      "    <title>Sunset</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunset</h1>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset over the sea\" width=\"600\">",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      img {",
+      "        max-width: 100%;",
+      "        height: auto;",
+      "      }",
+      "    </style>",
+      "    <title>Sunset</title>",
+      "  </head>",
+      "  <body>",
+      "    <h1>Sunset</h1>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset over the sea\" width=\"600\">",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>height: auto.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A gallery",
+     "task": "<p>Make both pictures fit a phone and keep their shape.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      /* Write the img rule here */",
+      "    </style>",
+      "    <title>Gallery</title>",
+      "  </head>",
+      "  <body>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset\" width=\"600\">",
+      "    <img src=\"images/tree.png\" alt=\"A tree\" width=\"400\">",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "    <style>",
+      "      img {",
+      "        max-width: 100%;",
+      "        height: auto;",
+      "      }",
+      "    </style>",
+      "    <title>Gallery</title>",
+      "  </head>",
+      "  <body>",
+      "    <img src=\"images/sunset.jpg\" alt=\"A sunset\" width=\"600\">",
+      "    <img src=\"images/tree.png\" alt=\"A tree\" width=\"400\">",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One rule styles every picture.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "three-layers-notes",
+   "lesson": "three-layers",
+   "title": "Three layers and a peek at JavaScript",
+   "intro": "<p>A page has three layers: the <strong>content layer</strong> (HTML), the <strong>presentation layer</strong> (CSS) and the <strong>behaviour layer</strong> (JavaScript). JavaScript goes in a <strong>script tag</strong>. It reacts to an <strong>event</strong>, such as a click. The editor cannot run scripts, so here you read them and build the page they need. The script finds tags by their <code>id</code>.</p>",
+   "terms": [
+    {
+     "term": "content layer",
+     "say": "HTML: the words, pictures and links."
+    },
+    {
+     "term": "presentation layer",
+     "say": "CSS: how the page looks."
+    },
+    {
+     "term": "behaviour layer",
+     "say": "JavaScript: what the page does when someone clicks or types."
+    },
+    {
+     "term": "script tag",
+     "say": "Holds JavaScript code."
+    },
+    {
+     "term": "event",
+     "say": "Something that happens on a page, such as a click."
+    }
+   ],
+   "steps": [
+    "Write the content in HTML.",
+    "Style it with CSS.",
+    "Give the tags the ids the script needs.",
+    "Add the script at the end of the body.",
+    "Keep each layer separate."
+   ],
+   "images": [
+    {
+     "src": "html-course-2/html2-head-layers.svg",
+     "alt": "Three layers of a web page. HTML is the content: the words, pictures and links, such as a button. CSS is the presentation: how the page looks, such as a navy button with white text. JavaScript is the behaviour: what the page does, such as showing a message when the button is clicked. Keep each layer in its own place"
+    }
+   ],
+   "example": {
+    "title": "a button and a script",
+    "intro": "<p>Click <strong>Try it</strong>. The button shows, but the editor does not run the script. On a real website, a click shows a message.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <meta charset=\"utf-8\">",
+     "    <style>",
+     "      button {",
+     "        background: navy;",
+     "        color: white;",
+     "        padding: 8px 16px;",
+     "        font-size: 18px;",
+     "      }",
+     "    </style>",
+     "    <title>Hello</title>",
+     "  </head>",
+     "  <body>",
+     "    <button id=\"hello\">Say hello</button>",
+     "    <p id=\"message\"></p>",
+     "    <script>",
+     "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+     "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+     "      });",
+     "    </script>",
+     "  </body>",
+     "</html>"
+    ],
+    "explain": [
+     "The ids match the script.",
+     "The style block is the presentation layer."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<button id=\"helo\">",
+     "why": "The script looks for hello, so it cannot find a button called helo.",
+     "right": "<button id=\"hello\">"
+    },
+    {
+     "wrong": "(styles written in the script)",
+     "why": "Keep looks in CSS and behaviour in JavaScript, so each layer is easy to change.",
+     "right": "button { background: navy; }"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the button",
+     "task": "<p>Add the button the script needs.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <!-- Add the button here -->",
+      "    <p id=\"message\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <button id=\"hello\">Say hello</button>",
+      "    <p id=\"message\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The id must match the script.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the id",
+     "task": "<p>The paragraph id does not match the script. Fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <button id=\"hello\">Say hello</button>",
+      "    <p id=\"msg\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <button id=\"hello\">Say hello</button>",
+      "    <p id=\"message\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The script uses message.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Style the button",
+     "task": "<p>Give the button a green background in the style block.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <style>",
+      "      /* Style the button here */",
+      "    </style>",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <button id=\"hello\">Say hello</button>",
+      "    <p id=\"message\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <meta charset=\"utf-8\">",
+      "    <style>",
+      "      button {",
+      "        background: green;",
+      "        color: white;",
+      "      }",
+      "    </style>",
+      "    <title>Hello</title>",
+      "  </head>",
+      "  <body>",
+      "    <button id=\"hello\">Say hello</button>",
+      "    <p id=\"message\"></p>",
+      "    <script>",
+      "      document.getElementById(\"hello\").addEventListener(\"click\", function () {",
+      "        document.getElementById(\"message\").textContent = \"Hello, Sam!\";",
+      "      });",
+      "    </script>",
+      "  </body>",
+      "</html>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>CSS changes the look. The script is untouched.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

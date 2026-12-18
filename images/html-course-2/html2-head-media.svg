@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A media query changes the layout. On a wide screen three cards sit in a row because the cards box uses display flex. On a phone the three cards sit in a column. The change comes from a media query, at media max-width 600px, which holds a rule that sets flex-direction to column. The rule inside only works on screens 600 pixels wide or narrower</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A media query changes the layout</text>
+  <rect x="20" y="56" width="380" height="190" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 98V72a6 6 0 0 1 6-6h220a6 6 0 0 1 6 6V98" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="90" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Wide screen</text>
+  <rect x="32" y="106" width="356" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="126" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">index.html</text>
+  <rect x="28" y="142" width="364" height="96" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="34" y="156" width="110" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="89.0" y="197.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 1</text>
+  <rect x="154" y="156" width="110" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="209.0" y="197.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 2</text>
+  <rect x="274" y="156" width="110" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="329.0" y="197.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 3</text>
+  <text x="210" y="274" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wide: cards in a row</text>
+  <rect x="450" y="56" width="130" height="220" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+  <rect x="460" y="82" width="110" height="168" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="515.0" cy="263" r="6" fill="#64748b"/>
+  <rect x="468" y="90" width="94" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="515.0" y="115.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 1</text>
+  <rect x="468" y="134" width="94" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="515.0" y="159.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 2</text>
+  <rect x="468" y="178" width="94" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="515.0" y="203.0" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">card 3</text>
+  <text x="515" y="298" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Phone: in a column</text>
+  <rect x="20" y="314" width="600" height="150" rx="8" fill="#0b1220"/>
+  <text x="32" y="344.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">.cards </tspan><tspan fill="#f8fafc">{ </tspan><tspan fill="#fcd34d">display</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">flex</tspan><tspan fill="#f8fafc">; }</tspan></text>
+  <text x="32" y="370.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#c4b5fd">@media </tspan><tspan fill="#fca5a5">(max-width: 600px) </tspan><tspan fill="#f8fafc">{</tspan></text>
+  <text x="32" y="396.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  .cards </tspan><tspan fill="#f8fafc">{ </tspan><tspan fill="#fcd34d">flex-direction</tspan><tspan fill="#f8fafc">: </tspan><tspan fill="#fca5a5">column</tspan><tspan fill="#f8fafc">; }</tspan></text>
+  <text x="32" y="422.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">}</tspan></text>
+  <text x="32" y="448.4" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">Only works on screens 600px wide or narrower.</tspan></text>
+</svg>

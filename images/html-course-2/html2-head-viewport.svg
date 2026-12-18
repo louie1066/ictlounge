@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" font-family="Arial, Helvetica, sans-serif">
+  <title>The viewport tag. Without a viewport tag, a phone draws the page as if the screen were wide and then shrinks it, so the text is tiny. With the tag meta name viewport content width equals device-width, initial-scale equals 1, the page is drawn as wide as the phone screen, so the text is a normal size and fits</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="520" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The viewport tag</text>
+  <text x="140" y="380" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No viewport tag</text>
+  <text x="140" y="406" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">wide page, tiny text</text>
+  <text x="500" y="380" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With a viewport tag</text>
+  <text x="500" y="406" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">page fits the screen</text>
+  <rect x="40" y="56" width="200" height="300" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+  <rect x="50" y="82" width="180" height="248" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="140.0" cy="343" r="6" fill="#64748b"/>
+  <rect x="50" y="82" width="180" height="16" rx="0" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
+  <rect x="56" y="112" width="100.8" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="126" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="140" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="154" width="100.8" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="168" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="182" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="196" width="100.8" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="210" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="56" y="224" width="168" height="5" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="400" y="56" width="200" height="300" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+  <rect x="410" y="82" width="180" height="248" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="500.0" cy="343" r="6" fill="#64748b"/>
+  <rect x="410" y="82" width="180" height="30" rx="0" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="500.0" y="103" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Robot Club</text>
+  <text x="422" y="152" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">We build</text>
+  <text x="422" y="182" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">robots.</text>
+  <rect x="422" y="210" width="156" height="8" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="422" y="230" width="156" height="8" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="422" y="250" width="109.19999999999999" height="8" rx="0" fill="#94a3b8" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="422" y="272" width="156" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M262 206H378" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="186" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">add</text>
+  <text x="320" y="238" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the tag</text>
+  <rect x="20" y="420" width="600" height="80" rx="8" fill="#0b1220"/>
+  <text x="30" y="448.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;meta </tspan><tspan fill="#fcd34d">name</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"viewport"</tspan></text>
+  <text x="30" y="474.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">      content</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"width=device-width, initial-scale=1"&gt;</tspan></text>
+</svg>

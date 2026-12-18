@@ -1027,6 +1027,115 @@ def section_9():
     write("html2-site-targets.svg", svg("Where a link opens. target equals underscore self opens the page in the same tab, which is what happens when there is no target. target equals underscore blank opens a new tab. A name such as target equals pics opens a window called pics, and every link with the same name uses that window again. A base tag in the head with target equals underscore blank makes every link on the page open a new tab", parts))
 
 
+def section_10():
+    def phone(x, y, w, h, label=None):
+        """A phone: a dark rounded body with a white screen. Returns (parts, screen_x, screen_y, screen_w, screen_h)."""
+        out = [rect(x, y, w, h, "#1e293b", "#0f172a", 3, rx=22), rect(x + 10, y + 26, w - 20, h - 52, "#ffffff", "#0f172a", 2, rx=4),
+               f'<circle cx="{x + w / 2}" cy="{y + h - 13}" r="6" fill="#64748b"/>']
+        return out, x + 10, y + 26, w - 20, h - 52
+
+    # 1. Head and body
+    lines = ["<!DOCTYPE html>", "<html>", "  <head>", "    <meta charset=\"utf-8\">", "    <title>Robot Club</title>", "    <link rel=\"stylesheet\"", "      href=\"styles.css\">", "  </head>",
+             "  <body>", "    <h1>Robot Club</h1>", "    <p>We build robots.</p>", "  </body>", "</html>"]
+    size, pad, lh = 17, 14, 17 * 1.45
+    top = 56
+    def rows(a, b):   # the y range of code lines a..b (0-based)
+        return top + pad + a * lh + 3, (b - a + 1) * lh
+    hy, hh = rows(2, 7)
+    by, bh = rows(8, 11)
+    b, btop = browser(372, 56, 250, 214, tab="Robot Club", url="index.html")
+    parts = [text(320, 34, "The head and the body", size=26, bold=True),
+             *code_panel(20, top, 336, 13 * lh + 2 * pad, lines, size=size, pad=pad),
+             f'<rect x="20" y="{hy:.1f}" width="336" height="{hh:.1f}" fill="{AMBER[1]}" opacity="0.30"/>',
+             f'<rect x="20" y="{by:.1f}" width="336" height="{bh:.1f}" fill="{BLUE[1]}" opacity="0.38"/>',
+             *b, text(497, btop + 56, "Robot Club", size=28, bold=True), text(497, btop + 96, "We build robots.", size=19),
+             text(497, 296, "The title shows in the tab", size=18, fill=AMBER[1], bold=True),
+             box(372, 312, 250, 66, AMBER, rx=10), text(497, 340, "head", size=22, bold=True, mono=True, fill=AMBER[1]), text(497, 366, "information about the page", size=17),
+             box(372, 392, 250, 66, BLUE, rx=10), text(497, 420, "body", size=22, bold=True, mono=True, fill=BLUE[1]), text(497, 446, "what the visitor sees", size=17)]
+    write("html2-head-parts.svg", svg("The head and the body of a page. The head holds the meta charset tag, the title Robot Club, and the link to styles.css. It holds information about the page and is not drawn on the page, although the title shows in the browser tab. The body holds the heading Robot Club and the paragraph We build robots, which are the things the visitor sees on the page", parts))
+
+    # 2. A search result built from the head
+    parts = [text(320, 34, "How a search result is made", size=26, bold=True),
+             box(20, 56, 600, 168, WHITE, rx=12),
+             text(40, 94, "www.robotclub.example", size=17, anchor="start", fill="#475569"),
+             text(40, 132, "Robot Club - Build and Program Robots", size=26, anchor="start", bold=True, fill="#1d4ed8"),
+             text(40, 168, "A friendly after-school club where you build", size=19, anchor="start"),
+             text(40, 194, "and program your own robots. Join us on Mondays.", size=19, anchor="start"),
+             arrow("M200 226V258", width=5), arrow("M440 226V258", width=5),
+             text(120, 252, "title", size=19, bold=True, fill=BLUE[1]), text(520, 252, "description", size=19, bold=True, fill=GREEN[1]),
+             *code_panel(20, 270, 600, 134, [[("<title>", C_TAG), ("Robot Club - Build and Program Robots", C_TEXT), ("</title>", C_TAG)],
+                                              [("<meta ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"description\"", CV)],
+                                              [("      content", CP), ("=", C_TEXT), ("\"A friendly after-school club where", CV)],
+                                              [("      you build and program your own robots.\"", CV), (">", C_TAG)]], size=17, pad=14),
+             text(320, 440, "A search engine may show these two lines of your head.", size=19, bold=True, fill=GREEN[1]),
+             text(320, 466, "It can choose other words if they fit the search better.", size=17)]
+    write("html2-head-search.svg", svg("How a search result is made from the head. A search result shows a title, Robot Club - Build and Program Robots, in blue, and a short description under it. The title comes from the title tag and the description comes from the meta tag with name description. A search engine may show these two lines of your head, or may choose other words if they fit the search better", parts))
+
+    # 3. The viewport
+    p1, sx, sy, sw_, sh = phone(40, 56, 200, 300)
+    p2, tx, ty, tw, th = phone(400, 56, 200, 300)
+    def tiny_page(x, y, w):   # a wide page shrunk: tiny text lines
+        out = [rect(x, y, w, 16, "#1e3a8a", "#1e3a8a", 1)]
+        for k in range(9):
+            out.append(rect(x + 6, y + 30 + k * 14, w - 12 if k % 3 else (w - 12) * 0.6, 5, "#94a3b8", "#94a3b8", 1))
+        return out
+    parts = [text(320, 34, "The viewport tag", size=26, bold=True),
+             text(140, 380, "No viewport tag", size=21, bold=True, fill=RED[1]), text(140, 406, "wide page, tiny text", size=18),
+             text(500, 380, "With a viewport tag", size=21, bold=True, fill=GREEN[1]), text(500, 406, "page fits the screen", size=18),
+             *p1, *tiny_page(sx, sy, sw_), *p2,
+             rect(tx, ty, tw, 30, "#1e3a8a", "#1e3a8a", 1), text(tx + tw / 2, ty + 21, "Robot Club", size=17, bold=True, fill="#ffffff"),
+             text(tx + 12, ty + 70, "We build", size=24, bold=True, anchor="start"), text(tx + 12, ty + 100, "robots.", size=24, bold=True, anchor="start"),
+             rect(tx + 12, ty + 128, tw - 24, 8, "#94a3b8", "#94a3b8", 1), rect(tx + 12, ty + 148, tw - 24, 8, "#94a3b8", "#94a3b8", 1), rect(tx + 12, ty + 168, (tw - 24) * 0.7, 8, "#94a3b8", "#94a3b8", 1),
+             rect(tx + 12, ty + 190, tw - 24, 46, "#dbeafe", BLUE[1], 2, rx=6),
+             arrow("M262 206H378", width=6), text(320, 186, "add", size=20, bold=True), text(320, 238, "the tag", size=20, bold=True),
+             *code_panel(20, 420, 600, 80, [[("<meta ", C_TAG), ("name", CP), ("=", C_TEXT), ("\"viewport\"", CV)],
+                                             [("      content", CP), ("=", C_TEXT), ("\"width=device-width, initial-scale=1\">", CV)]], size=18, pad=10)]
+    write("html2-head-viewport.svg", svg("The viewport tag. Without a viewport tag, a phone draws the page as if the screen were wide and then shrinks it, so the text is tiny. With the tag meta name viewport content width equals device-width, initial-scale equals 1, the page is drawn as wide as the phone screen, so the text is a normal size and fits", parts, h=520))
+
+    # 4. Media queries
+    def block(x, y, w, h, label):
+        return [rect(x, y, w, h, "#dbeafe", BLUE[1], 2, rx=6), text(x + w / 2, y + h / 2 + 6, label, size=17, bold=True, fill=BLUE[1])]
+    parts = [text(320, 34, "A media query changes the layout", size=26, bold=True)]
+    b, bt = browser(20, 56, 380, 190, tab="Wide screen", url="index.html")
+    parts += [*b, *block(34, bt + 14, 110, 70, "card 1"), *block(154, bt + 14, 110, 70, "card 2"), *block(274, bt + 14, 110, 70, "card 3"),
+              text(210, 274, "Wide: cards in a row", size=19, bold=True)]
+    p, sx, sy, sw_, sh = phone(450, 56, 130, 220)
+    parts += [*p, *block(sx + 8, sy + 8, sw_ - 16, 38, "card 1"), *block(sx + 8, sy + 52, sw_ - 16, 38, "card 2"), *block(sx + 8, sy + 96, sw_ - 16, 38, "card 3"),
+              text(515, 298, "Phone: in a column", size=19, bold=True)]
+    parts += [*code_panel(20, 314, 600, 150, [[(".cards ", C_TAG), ("{ ", C_TEXT), ("display", CP), (": ", C_TEXT), ("flex", CV), ("; }", C_TEXT)],
+                                               [("@media ", "#c4b5fd"), ("(max-width: 600px) ", CV), ("{", C_TEXT)],
+                                               [("  .cards ", C_TAG), ("{ ", C_TEXT), ("flex-direction", CP), (": ", C_TEXT), ("column", CV), ("; }", C_TEXT)],
+                                               [("}", C_TEXT)],
+                                               [("Only works on screens 600px wide or narrower.", "#94a3b8")]], size=18, pad=12)]
+    write("html2-head-media.svg", svg("A media query changes the layout. On a wide screen three cards sit in a row because the cards box uses display flex. On a phone the three cards sit in a column. The change comes from a media query, at media max-width 600px, which holds a rule that sets flex-direction to column. The rule inside only works on screens 600 pixels wide or narrower", parts))
+
+    # 5. Pictures that shrink
+    p1, sx, sy, sw_, sh = phone(40, 56, 200, 290)
+    p2, tx, ty, tw, th = phone(400, 56, 200, 290)
+    parts = [text(320, 34, "Pictures that fit the screen", size=26, bold=True), *p1,
+             rect(sx, sy + 20, sw_, 110, "#fde68a", AMBER[1], 3), text(sx + 70, sy + 82, "600px wide", size=20, bold=True),
+             text(sx + sw_ - 14, sy + 86, "\u203a\u203a", size=34, bold=True, fill=RED[1]),
+             text(sx + sw_ / 2, sy + 168, "cut off: the page", size=17, fill=RED[1], bold=True), text(sx + sw_ / 2, sy + 190, "scrolls sideways", size=17, fill=RED[1], bold=True),
+             *p2, rect(tx + 8, ty + 20, tw - 16, 76, "#fde68a", AMBER[1], 3), text(tx + tw / 2, ty + 66, "fits", size=22, bold=True),
+             text(tx + tw / 2, ty + 138, "shrunk to fit", size=17, fill=GREEN[1], bold=True),
+             text(140, 378, "Fixed width", size=21, bold=True, fill=RED[1]), text(500, 378, "max-width: 100%", size=21, bold=True, fill=GREEN[1]),
+             *code_panel(20, 392, 600, 86, [[("img ", C_TAG), ("{ ", C_TEXT), ("max-width", CP), (": ", C_TEXT), ("100%", CV), ("; ", C_TEXT), ("height", CP), (": ", C_TEXT), ("auto", CV), ("; }", C_TEXT)],
+                                              [("never wider than its box, and the right shape", "#94a3b8")]], size=19, pad=12),
+             arrow("M262 200H378", width=6)]
+    write("html2-head-pictures.svg", svg("Pictures that fit the screen. A picture with a fixed width of 600 pixels is wider than a phone screen, so it is cut off and the page scrolls sideways. With the rule img max-width 100 percent and height auto, the picture shrinks to fit the width of the screen and keeps its shape", parts))
+
+    # 6. Three layers
+    def layer(y, col, name, job, code):
+        return [box(20, y, 600, 112, col, rx=12), text(40, y + 34, name, size=23, bold=True, anchor="start", fill=col[1]), text(40, y + 62, job, size=19, anchor="start"),
+                rect(40, y + 74, 560, 28, CODE_BG, CODE_BG, 1, rx=5), text(52, y + 94, code, size=16, anchor="start", mono=True, fill="#e2e8f0")]
+    parts = [text(320, 34, "Three layers of a web page", size=26, bold=True),
+             *layer(56, BLUE, "HTML = content", "the words, pictures and links", "<button id=\"hello\">Say hello</button>"),
+             *layer(184, PURPLE, "CSS = presentation", "how the page looks", "button { background: navy; color: white; }"),
+             *layer(312, GREEN, "JavaScript = behaviour", "what the page does", "hello.addEventListener(\"click\", sayHello);"),
+             text(320, 456, "Keep each layer in its own place.", size=20, bold=True)]
+    write("html2-head-layers.svg", svg("Three layers of a web page. HTML is the content: the words, pictures and links, such as a button. CSS is the presentation: how the page looks, such as a navy button with white text. JavaScript is the behaviour: what the page does, such as showing a message when the button is clicked. Keep each layer in its own place", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -1037,3 +1146,4 @@ if __name__ == "__main__":
     section_7()
     section_8()
     section_9()
+    section_10()
