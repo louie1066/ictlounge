@@ -231,7 +231,11 @@
   }
 
   restartBtn.addEventListener("click", function () {
-    if (waiting && history.length > 2 && !window.confirm("Start a new game? Your current game will be lost unless you saved it.")) { return; }
+    if (waiting && history.length > 2) {
+      window.siteConfirm({ title: "Start a new game?", message: "Your current game will be lost unless you saved it.", confirmText: "Yes, start a new game" })
+        .then(function (ok) { if (ok) { start(); } });
+      return;
+    }
     start();
   });
 

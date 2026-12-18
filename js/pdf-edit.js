@@ -934,10 +934,14 @@
     });
     clear.addEventListener("click", function () {
       if (busy) return;
-      if (dirty && !window.confirm("Your changes have not been saved. Choose a different file anyway?")) return;
-      reset();
-      status.textContent = "";
-      pick.focus();
+      function choose() {
+        reset();
+        status.textContent = "";
+        pick.focus();
+      }
+      if (!dirty) { choose(); return; }
+      window.siteConfirm({ title: "Choose a different file?", message: "Your changes have not been saved. If you choose a different file, they will be lost.", confirmText: "Yes, choose a different file" })
+        .then(function (ok) { if (ok) { choose(); } });
     });
     window.addEventListener("beforeunload", function (e) {
       if (dirty) { e.preventDefault(); e.returnValue = ""; }

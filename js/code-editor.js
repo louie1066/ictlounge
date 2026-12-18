@@ -380,7 +380,15 @@
   $("[data-delpage]").addEventListener("click", function () {
     if (pages.length < 2) { return; }
     var name = pages[current].name;
-    if (!window.confirm("Delete the page " + name + "? Its HTML will be lost. The CSS and JavaScript stay.")) { return; }
+    window.siteConfirm({
+      title: "Delete this page?",
+      message: "Delete the page " + name + "? Its HTML will be lost. The CSS and JavaScript stay.",
+      confirmText: "Yes, delete the page"
+    }).then(function (ok) { if (ok) { deletePage(name); } });
+  });
+
+  function deletePage(name) {
+    if (pages.length < 2) { return; }
     pages.splice(current, 1);
     current = Math.max(0, current - 1);
     boxes.html.area.value = pages[current].html;
@@ -390,7 +398,7 @@
     stale(false);
     say(name + " deleted. Now editing " + pages[current].name + ".");
     statusLine.classList.remove("ce-bad");
-  });
+  }
 
   /* ---------- 4. Pictures ---------- */
 
@@ -837,7 +845,6 @@
       });
       return Promise.all(pending).then(function () {
         clearTimeout(timer);
-        disarmReset();
         images = newImages.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
         setAll({ pages: newPages, current: 0, css: cssFile ? text(cssFile).replace(/\n$/, "") : "", js: jsFile ? text(jsFile).replace(/\n$/, "") : "", v: 2 });
         showTab("html", false);
@@ -904,27 +911,18 @@
     });
   });
 
-  // Clear takes two clicks. The first only asks; the second wipes the HTML, CSS and JavaScript boxes back to an empty page.
+  // Clear asks first in a popup. Yes wipes the HTML, CSS and JavaScript boxes back to an empty page.
   var resetButton = $("[data-reset]");
-  var cancelButton = $("[data-reset-cancel]");
-  var resetTimer = null;
-
-  function disarmReset() {
-    clearTimeout(resetTimer);
-    resetButton.textContent = "Clear";
-    cancelButton.hidden = true;
-  }
 
   resetButton.addEventListener("click", function () {
-    if (cancelButton.hidden) {
-      resetButton.textContent = "Yes, clear";
-      cancelButton.hidden = false;
-      say("This wipes all your pages, the CSS and the JavaScript. Your pictures stay. Click “Yes, clear” to go ahead, or Cancel to keep your code.");
-      statusLine.classList.remove("ce-bad");
-      resetTimer = setTimeout(function () { disarmReset(); say(""); }, 10000);
-      return;
-    }
-    disarmReset();
+    window.siteConfirm({
+      title: "Clear everything?",
+      message: "This wipes all your pages, the CSS and the JavaScript. Your pictures stay.",
+      confirmText: "Yes, clear"
+    }).then(function (ok) { if (ok) { clearAll(); } else { say("Clear cancelled. Your code is unchanged."); } });
+  });
+
+  function clearAll() {
     clearTimeout(timer);
     try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
     setSite(STARTER);
@@ -933,8 +931,7 @@
     loadedCode = stateJson();
     stale("Cleared. You have one empty page again. Press ▶ Run to see it.");
     say("Cleared. You have one empty page again.");
-  });
-  cancelButton.addEventListener("click", function () { disarmReset(); say("Clear cancelled. Your code is unchanged."); });
+  }
 
   // Run: shows the page again right now and starts the JavaScript from the top (the page also updates by itself after you stop typing).
   // Run: "Loading..." on the preview for a moment, then the page is drawn and the screen glides down to it.
@@ -982,12 +979,18 @@
     var chosen = SAMPLES.list.filter(function (sample) { return sample.id === sampleBox.value; })[0];
     if (!chosen) { return; }
     var now = stateJson();
-    if (now !== loadedCode && now !== blankJson &&
-        !window.confirm("Replace your code (all pages, CSS and JavaScript) with the sample “" + chosen.name + "”? Your own code will be lost.")) {
-      sampleBox.value = "";
+    if (now !== loadedCode && now !== blankJson) {
+      window.siteConfirm({
+        title: "Replace your code with a sample?",
+        message: "Replace your code (all pages, CSS and JavaScript) with the sample “" + chosen.name + "”? Your own code will be lost.",
+        confirmText: "Yes, load the sample"
+      }).then(function (ok) { if (ok) { loadSample(chosen); } else { sampleBox.value = ""; } });
       return;
     }
-    disarmReset();
+    loadSample(chosen);
+  });
+
+  function loadSample(chosen) {
     clearTimeout(timer);
     setSite(chosen);
     showTab("html", false);
@@ -996,7 +999,7 @@
     stale(false);
     say("Sample loaded: " + chosen.name + ". Press ▶ Run to see it.");
     statusLine.classList.remove("ce-bad");
-  });
+  }
 
   // Full screen (desktop): the editor fills the screen. The boxes are not rebuilt, so nothing is lost when you leave full screen.
   var fullButton = $("[data-full]");
@@ -1027,7 +1030,14 @@
     event.target.value = "";
     if (!file) { return; }
     var now = stateJson();
-    if (now !== loadedCode && now !== blankJson && !window.confirm("Opening a ZIP replaces your code in the editor. Continue?")) { return; }
+    if (now !== loadedCode && now !== blankJson) {
+      window.siteConfirm({
+        title: "Open this ZIP?",
+        message: "Opening a ZIP replaces your code in the editor. Your own code will be lost.",
+        confirmText: "Yes, open the ZIP"
+      }).then(function (ok) { if (ok) { openZip(file); } });
+      return;
+    }
     openZip(file);
   });
   $("[data-file]").addEventListener("change", function (event) {

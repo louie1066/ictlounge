@@ -376,7 +376,14 @@
     });
     clear.addEventListener("click", function () {
       if (busy) return;
-      if (dirty && !window.confirm("Take all the pictures out of the list?")) return;
+      if (dirty) {
+        window.siteConfirm({ title: "Clear the list?", message: "All the pictures will be taken out of the list.", confirmText: "Yes, clear the list" })
+          .then(function (ok) { if (ok) { clearList(); } });
+        return;
+      }
+      clearList();
+    });
+    function clearList() {
       generation++;
       queue = [];
       drawing = false;
@@ -388,7 +395,7 @@
       status.textContent = "";
       refresh();
       pick.focus();
-    });
+    }
 
     // ---------- making the PDF ----------
     async function embed(doc, file) {
