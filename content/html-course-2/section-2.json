@@ -2142,12 +2142,12 @@
   {
    "id": "section-2-quiz-and-project",
    "title": "Section 2 Quiz and Project",
-   "summary": "Check what you know about CSS rules, restyle a Course 1 page with one style block, and try an exam-style task.",
+   "summary": "Check what you know about CSS rules, restyle a Course 1 page with one style block.",
    "steps": [
     {
      "type": "learn",
      "title": "Section 2 review",
-     "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: restyle a page from Course 1.</li><li>Try the Exam corner: a task worded like an IGCSE ICT exam question.</li></ol><p>Look at the picture to remember the parts of a rule.</p>",
+     "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: restyle a page from Course 1.</li></ol><p>Look at the picture to remember the parts of a rule.</p>",
      "image": {
       "src": "html-course-2/html2-css-rule-parts.svg",
       "alt": "The parts of the style rule h1 { color: blue; }. The selector h1 says which tags to style. The curly brackets hold the declarations. The property color says what to change. The value blue is the new setting. The semicolon ends the declaration. A property and its value together make a declaration.",
@@ -2418,130 +2418,6 @@
       "      <li>Chasing balls</li>",
       "    </ul>",
       "    <p>He is the best dog in the world.</p>",
-      "  </body>",
-      "</html>"
-     ]
-    },
-    {
-     "type": "code",
-     "title": "Exam corner: the school rules page",
-     "exam": true,
-     "html": "<p>The webpage <strong>RULES.HTML</strong> is open in the editor. A style block holds one empty rule.</p><ol><li>Add a rule to the style block so that all <strong>h1</strong> headings are <strong>centred</strong>.</li><li>Use <strong>one rule</strong> to make the text of all <strong>h1</strong> and <strong>h2</strong> headings <strong>darkgreen</strong>.</li><li>Add a rule so that all <strong>paragraphs</strong> are <strong>navy</strong> and <strong>18 pixels</strong> high.</li><li>Add a rule so that the bullets of the bulleted list are <strong>squares</strong>.</li><li>Add a <strong>comment</strong> above your rules that says <strong>School rules styles</strong>.</li><li>Save the webpage.</li></ol>",
-     "starter": [
-      "<!DOCTYPE html>",
-      "<html>",
-      "  <head>",
-      "    <title>School rules</title>",
-      "    <style>",
-      "      body { }",
-      "    </style>",
-      "  </head>",
-      "  <body>",
-      "    <h1>School rules</h1>",
-      "    <p>Everyone must follow these rules.</p>",
-      "    <h2>In the classroom</h2>",
-      "    <ul>",
-      "      <li>Listen to your teacher.</li>",
-      "      <li>Keep the room tidy.</li>",
-      "    </ul>",
-      "    <p>Thank you for helping us.</p>",
-      "  </body>",
-      "</html>"
-     ],
-     "hint": "Write h1 { text-align: center; } first. Then h1, h2 { color: darkgreen; }, then p { color: navy; font-size: 18px; }, then ul { list-style-type: square; }. The comment starts with /* and ends with */.",
-     "checks": [
-      {
-       "type": "css_rule",
-       "selector": "h1",
-       "prop": "text-align",
-       "label": "Has the rule h1 { text-align: center; }",
-       "fail": "Add <code>text-align: center;</code> to the <code>h1</code> rule in your style block.",
-       "value": "center"
-      },
-      {
-       "type": "code_has",
-       "pattern": "h1\\s*,\\s*h2|h2\\s*,\\s*h1",
-       "label": "h1 and h2 share one rule",
-       "fail": "Write the selectors with a comma, <code>h1, h2 {</code>, so that one rule styles both."
-      },
-      {
-       "type": "css_rule",
-       "selector": "h1",
-       "prop": "color",
-       "label": "Has the rule h1 { color: darkgreen; }",
-       "fail": "Add <code>color: darkgreen;</code> to the <code>h1</code> rule in your style block.",
-       "value": "darkgreen"
-      },
-      {
-       "type": "css_rule",
-       "selector": "h2",
-       "prop": "color",
-       "label": "Has the rule h2 { color: darkgreen; }",
-       "fail": "Add <code>color: darkgreen;</code> to the <code>h2</code> rule in your style block.",
-       "value": "darkgreen"
-      },
-      {
-       "type": "css_rule",
-       "selector": "p",
-       "prop": "color",
-       "label": "Has the rule p { color: navy; }",
-       "fail": "Add <code>color: navy;</code> to the <code>p</code> rule in your style block.",
-       "value": "navy"
-      },
-      {
-       "type": "css_rule",
-       "selector": "p",
-       "prop": "font-size",
-       "label": "Has the rule p { font-size: 18px; }",
-       "fail": "Add <code>font-size: 18px;</code> to the <code>p</code> rule in your style block.",
-       "value": "18px"
-      },
-      {
-       "type": "css_rule",
-       "selector": "ul",
-       "prop": "list-style-type",
-       "label": "Has the rule ul { list-style-type: square; }",
-       "fail": "Add <code>list-style-type: square;</code> to the <code>ul</code> rule in your style block.",
-       "value": "square"
-      },
-      {
-       "type": "code_has",
-       "pattern": "/\\*\\s*School rules styles\\s*\\*/",
-       "label": "Has the comment School rules styles",
-       "fail": "Add the comment <code>/* School rules styles */</code> above your rules."
-      },
-      {
-       "type": "valid",
-       "label": "Has no mistakes for Check your code to point out",
-       "fail": "Check your code found a problem. Read the yellow box under your code to fix it."
-      }
-     ],
-     "solution": [
-      "<!DOCTYPE html>",
-      "<html>",
-      "  <head>",
-      "    <title>School rules</title>",
-      "    <style>",
-      "      /* School rules styles */",
-      "      body { }",
-      "      h1 { text-align: center; }",
-      "      h1, h2 { color: darkgreen; }",
-      "      p {",
-      "        color: navy;",
-      "        font-size: 18px;",
-      "      }",
-      "      ul { list-style-type: square; }",
-      "    </style>",
-      "  </head>",
-      "  <body>",
-      "    <h1>School rules</h1>",
-      "    <p>Everyone must follow these rules.</p>",
-      "    <h2>In the classroom</h2>",
-      "    <ul>",
-      "      <li>Listen to your teacher.</li>",
-      "      <li>Keep the room tidy.</li>",
-      "    </ul>",
-      "    <p>Thank you for helping us.</p>",
       "  </body>",
       "</html>"
      ]

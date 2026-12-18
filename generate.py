@@ -4565,9 +4565,7 @@ def pc_step_html(lesson, number, step):
             task["tests"] = tests
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
-        exam = ('<p class="pc-exam-note"><strong>Exam corner.</strong> This task is worded like a question in the IGCSE ICT practical exam '
-                '(Cambridge 0417, website authoring). Read every word: exam questions say exactly what to do.</p>') if step.get("exam") else ""
-        body += (f'{exam}{step.get("html", "")}{pc_figure(step)}'
+        body += (f'{step.get("html", "")}{pc_figure(step)}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
                  f'{test_box}'
@@ -4579,8 +4577,6 @@ def pc_step_html(lesson, number, step):
                  '<noscript><p class="tool-noscript">The code editor needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
     project = " pc-step--project" if step.get("project") else ""
-    if step.get("exam"):   # HTML Course 2 "Exam corner": a task worded the way IGCSE ICT 0417 practical exam questions are
-        project += " pc-step--exam"
     return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}" aria-labelledby="pc-step-{sid}">\n'
             f'<h2 class="pc-step-title" id="pc-step-{sid}">{esc(title)}</h2>\n{body}</section>\n')
 

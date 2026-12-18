@@ -277,11 +277,11 @@ lessons.append({"id": "description-lists", "title": "Description Lists",
 
 # ---------- Lesson 5 ----------
 lessons.append({"id": "section-1-quiz-and-project", "title": "Section 1 Quiz and Project",
- "summary": "Check what you know about lists, then build a top 5 page and try an exam-style task.",
+ "summary": "Check what you know about lists, then build a top 5 page.",
  "certificate": False,
  "steps": [
   {"type": "learn", "title": "Section 1 review",
-   "html": "<p>Time to check what you have learned in Section 1.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a top 5 page.</li><li>Try the Exam corner: a task worded like an IGCSE ICT exam question.</li></ol><p>Use the flowchart to choose the right list.</p>",
+   "html": "<p>Time to check what you have learned in Section 1.</p><ol><li>Answer six quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Build the section project: a top 5 page.</li></ol><p>Use the flowchart to choose the right list.</p>",
    "image": img("html2-list-choose", ALT["choose"]),
    "remember": REM[5]},
   {"type": "quiz", "ask": "Which tag starts a numbered list?", "options": ["<ol>", "<ul>", "<nl>", "<li>"], "answer": 0,
@@ -319,21 +319,6 @@ lessons.append({"id": "section-1-quiz-and-project", "title": "Section 1 Quiz and
      {"type": "count", "selector": "dl > dd", "min": 2, "label": "Each word has a meaning", "fail": "Write a meaning in a <dd> after each word."},
      VALID],
    "solution": L("<h1>My Top 5 Animals</h1>", "<ol reversed>", "  <li>Penguin</li>", "  <li>Dolphin</li>", "  <li>Owl", "    <ul>", "      <li>It can turn its head a long way.</li>", "      <li>It hunts at night.</li>", "    </ul>", "  </li>", "  <li>Tiger</li>", "  <li>Elephant</li>", "</ol>", "<p>I like animals that are clever or strong.</p>", "<dl>", "  <dt>Nocturnal</dt>", "  <dd>Awake and active at night.</dd>", "  <dt>Mammal</dt>", "  <dd>An animal that feeds its babies milk.</dd>", "</dl>")},
-  {"type": "code", "title": "Exam corner: the mountains page", "exam": True,
-   "html": "<p>The webpage <strong>MOUNTAINS.HTML</strong> is open in the editor.</p><ol><li>Replace the text <strong>list here</strong> with the five mountains below, in this order, as a <strong>numbered list</strong>:<br>Mount Everest, K2, Kangchenjunga, Lhotse, Makalu</li><li>Inside the item <strong>Mount Everest</strong>, add a <strong>bulleted list</strong> with these two items:<br>8,849 metres high<br>On the border of Nepal and China</li><li>After the numbered list, add a <strong>description list</strong>. Use the term <strong>Summit</strong> with the description <strong>The highest point of a mountain.</strong></li><li>Save the webpage.</li></ol>",
-   "starter": L("<!DOCTYPE html>", "<html>", "  <head>", "    <title>The highest mountains</title>", "  </head>", "  <body>", "    <h1>The five highest mountains</h1>", "    <p>list here</p>", "  </body>", "</html>"),
-   "hint": "Delete the paragraph <p>list here</p> and write <ol> with five li items in its place. The bulleted list goes inside the first li, before its </li>.",
-   "checks": [
-     {"type": "code_lacks", "pattern": "list here", "label": "The text \"list here\" is replaced", "fail": "Delete the text list here and its paragraph."},
-     {"type": "count", "selector": "body > ol > li", "min": 5, "max": 5, "label": "A numbered list has the five mountains", "fail": "Write the five mountains as five li items inside one <ol>."},
-     {"type": "has", "selector": "ol > li:first-child", "text": "Mount Everest", "label": "Mount Everest is first", "fail": "Keep the mountains in the order given: Mount Everest first."},
-     {"type": "has", "selector": "ol > li:last-child", "text": "Makalu", "label": "Makalu is last", "fail": "Keep the mountains in the order given: Makalu last."},
-     {"type": "count", "selector": "ol > li:first-child > ul > li", "min": 2, "max": 2, "label": "Mount Everest has a bulleted list with two items", "fail": "Inside the Mount Everest item, add a <ul> with the two facts, each in its own li."},
-     {"type": "has", "selector": "ol > li:first-child li", "text": "8,849 metres high", "label": "The height is written exactly", "fail": "Write the first fact exactly as given: 8,849 metres high."},
-     {"type": "has", "selector": "dl > dt", "text": "Summit", "label": "The description list has the term Summit", "fail": "Add <dl> with <dt>Summit</dt> after the numbered list."},
-     {"type": "has", "selector": "dl > dd", "text": "The highest point of a mountain.", "label": "Summit has its description", "fail": "Add <dd>The highest point of a mountain.</dd> straight after the dt."},
-     VALID],
-   "solution": L("<!DOCTYPE html>", "<html>", "  <head>", "    <title>The highest mountains</title>", "  </head>", "  <body>", "    <h1>The five highest mountains</h1>", "    <ol>", "      <li>Mount Everest", "        <ul>", "          <li>8,849 metres high</li>", "          <li>On the border of Nepal and China</li>", "        </ul>", "      </li>", "      <li>K2</li>", "      <li>Kangchenjunga</li>", "      <li>Lhotse</li>", "      <li>Makalu</li>", "    </ol>", "    <dl>", "      <dt>Summit</dt>", "      <dd>The highest point of a mountain.</dd>", "    </dl>", "  </body>", "</html>")},
  ]})
 
 for l in lessons:

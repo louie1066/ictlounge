@@ -7276,8 +7276,8 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 }
 .hc-full .hc-preview { zoom: var(--fs-zoom); height: calc(var(--ce-h) / var(--fs-zoom)); }   /* the box keeps the height of the code box */
 
-/* HTML Course 2 (js/html-course.js, .hc-c2): file tabs over the code box, the preview width buttons, the form catcher box,
-   examples of several files, and the Exam corner task. */
+/* HTML Course 2 (js/html-course.js, .hc-c2): file tabs over the code box, the preview width buttons, the form catcher box and
+   examples of several files. */
 .hc-codehead { flex-wrap: wrap; row-gap: 6px; }
 .hc-filetabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 -2px; }
 .hc-filetab { font: inherit; font-size: 0.9rem; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; padding: 5px 12px; min-height: 36px;
@@ -7300,7 +7300,6 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .pc-example--files .pc-file-label, .pc-file-block .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
 .pc-example--files > .pc-file-label:first-child { margin-top: 0; }
 .pc-file-block[hidden] { display: none; }
-.pc-exam-note { padding: 10px 14px; border-left: 5px solid #8a5a00; background: var(--surface); border-radius: 6px; }
 
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
    the important part highlighted. They replace the blue cards for new words. */
