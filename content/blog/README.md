@@ -17,6 +17,10 @@ Optional meta fields: `updated` (ISO date), `image_alt`. The "In this article" l
 - At least 3 numbered sources in `<h2 id="sources">Sources</h2>` as `<ol><li id="src-N">`; every `[N]` citation must exist.
 - Every picture is a `<figure class="lesson-figure">` with alt text of 25+ characters and a caption that contains "Photo:" and an https link to the author or licence page.
 - No SVG: no `<svg>` and no `.svg` pictures in articles. Photos only, from Wikimedia Commons (CC or public domain) or Mark's own.
+  Exception (Mark's request, 19 Dec 2026): the `video-game-articles` category may also use ComputeLounge's own genre scenes
+  from `images/blog/genre/*.svg`, in `<figure class="lesson-figure genre-art">` with an "Illustration:" caption. They show the
+  type of game only: never a game's own characters, logos, items or scenes (made by `scripts/make_genre_svgs.py`).
+  On these articles the category's article list is the sticky right-hand card (`STICKY_CATEGORY_CARD` in generate.py).
 - Pictures: 4:3, 1200x900 webp, stored in `images/blog/`; the `image` meta (hero) must be one of them. Avoid identifiable private people and children.
 - Record every picture in `content/blog/photo-licences.md`.
 - Write in our own words (British English); quotes under 15 words, one per source. Say where sources disagree.
