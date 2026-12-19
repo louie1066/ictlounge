@@ -1,0 +1,417 @@
+{
+ "puzzles": [
+  {
+   "id": "loop-1",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     3,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "blocks": [
+    "right",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "New idea! Put a repeat inside a repeat. Pip walks 3 steps and picks up a {gift}. Pip does that two times. Tap the inside of a repeat to put blocks in it.",
+   "win": "A repeat inside a repeat! Pip picked up both. Brilliant!"
+  },
+  {
+   "id": "loop-2",
+   "cols": 7,
+   "rows": 3,
+   "pip": [
+    0,
+    2
+   ],
+   "presents": [
+    [
+     3,
+     1
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "right"
+       ]
+      },
+      "up",
+      "gift"
+     ]
+    }
+   ],
+   "say": "Big stairs! Go right 3 steps. Go up 1. Pick up the {gift}. Do all that two times.",
+   "win": "Two big steps up. Great stair climbing!"
+  },
+  {
+   "id": "loop-3",
+   "cols": 3,
+   "rows": 8,
+   "pip": [
+    1,
+    7
+   ],
+   "presents": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "blocks": [
+    "up",
+    "gift",
+    "repeat"
+   ],
+   "start": [
+    {
+     "repeat": 3,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "up"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "up"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "Oh no! Pip walks off the top of the map. Press Go and watch. Which number is too big? Fix it!",
+   "win": "You fixed the number. Good debugging!"
+  },
+  {
+   "id": "loop-4",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     3,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "blocks": [
+    "right",
+    "left",
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    },
+    "down",
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "left"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "There and back! Walk right 3 and pick up. Do that two times. Go down. Then walk back left the same way. Tap the empty snow in Pip's code to start a new repeat.",
+   "win": "There and back again. Two loops inside loops!"
+  },
+  {
+   "id": "loop-5",
+   "cols": 7,
+   "rows": 5,
+   "pip": [
+    6,
+    0
+   ],
+   "presents": [
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "blocks": [
+    "left",
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "left"
+       ]
+      },
+      {
+       "repeat": 2,
+       "do": [
+        "down"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "Pip starts at the top right. Go left 3. Go down 2. Pick up the {gift}. Do that two times. Use a repeat inside a repeat!",
+   "win": "Down the big stairs, and everything picked up. Well done!"
+  },
+  {
+   "id": "loop-6",
+   "cols": 6,
+   "rows": 5,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     5,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "blocks": [
+    "right",
+    "left",
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 5,
+       "do": [
+        "right"
+       ]
+      },
+      "gift",
+      "down",
+      {
+       "repeat": 5,
+       "do": [
+        "left"
+       ]
+      },
+      "gift",
+      "down"
+     ]
+    }
+   ],
+   "say": "A snowy snake! Walk right 5 and pick up. Go down. Walk left 5 and pick up. Go down. The snake does this two times.",
+   "win": "You made a snake with a few blocks. Super coding!"
+  },
+  {
+   "id": "loop-7",
+   "cols": 8,
+   "rows": 7,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "tree": [
+    7,
+    6
+   ],
+   "things": [
+    {
+     "type": "snowman",
+     "at": [
+      5,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      1,
+      5
+     ]
+    }
+   ],
+   "blocks": [
+    "right",
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "right"
+       ]
+      },
+      {
+       "repeat": 3,
+       "do": [
+        "down"
+       ]
+      },
+      "gift"
+     ]
+    },
+    "right"
+   ],
+   "say": "The big finish! Go right 3. Go down 3. Pick up the {gift}. Do that two times. Then take one step right to the {home}.",
+   "win": "You did it! Loops inside loops are no problem for you!"
+  }
+ ],
+ "grownups": {
+  "learn": "In Section 1 your child used one repeat at a time. Now a repeat goes inside another repeat. The inside repeat makes a small pattern, such as \"walk 3 steps\". The outside repeat does that pattern again and again. Coders call this a nested loop. Nested loops make big patterns with only a few blocks, like the rows of a picture or the steps of a dance.",
+  "words": [
+   [
+    "Nested loop",
+    "a repeat inside another repeat."
+   ],
+   [
+    "Inner loop",
+    "the repeat on the inside. It runs all its times each time the outer loop goes round."
+   ],
+   [
+    "Outer loop",
+    "the big repeat that holds the other one."
+   ],
+   [
+    "Pattern",
+    "something that happens again and again in the same way."
+   ]
+  ],
+  "help": [
+   "Before tapping, say the pattern out loud: \"3 steps, pick up, 3 steps, pick up.\" Ask \"What is the small part that repeats?\"",
+   "Build the inside first. Tap the outer repeat, tap the inner repeat inside it, then put the move blocks in the inner repeat.",
+   "To get back out of a repeat, tap the empty snow in the code box. To put a block in the outer repeat, tap its edge, not the inner one.",
+   "If Pip goes wrong, ask \"Was the inside number wrong or the outside number?\"",
+   "Stop after 15 to 20 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Dance Pattern",
+   "need": "Paper and a pencil, and room to move. Optional: masking tape to mark squares on the floor.",
+   "steps": [
+    "Make up a dance with two moves, for example \"clap 3 times, then jump 1 time\".",
+    "Write it on paper like code: a big loop with a small loop inside. For example: Do this 2 times: (clap 3 times, jump).",
+    "A grown-up reads the code out loud and your child dances it, counting each clap and jump.",
+    "Change one number, such as 3 claps to 4, and dance it again. What changed?",
+    "Swap: the grown-up writes a dance code and your child reads it out and dances."
+   ],
+   "why": "The small loop (3 claps) is inside the big loop (do it 2 times). It is the same idea as the repeat inside a repeat in the puzzles. Counting moves out loud shows how the inside number and the outside number work together."
+  }
+ }
+}
