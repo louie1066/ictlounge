@@ -716,6 +716,8 @@ PYTHON_CARDS = [
      "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11"),
     ("html-course", "HTML Basic", "Build your first web pages",
      "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"),
+    ("css-course", "CSS Basic", "Colour and style your web pages",
+     "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"),
     ("html-course-2", "HTML and CSS Advanced", "Style a whole website with CSS",
      "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4"),
     ("python-course", "Python Basic", "Learn Python by drawing with the turtle",
@@ -726,7 +728,7 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "html-course-2": HTMLCOURSE2, "logo-course": LOGOCOURSE,
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
@@ -734,7 +736,7 @@ def python_courses():
 # The Coding Courses menu is split into three headings, each with its two courses.
 COURSE_GROUPS = [
     ("Starter Coding", ("blocks-course", "blocks-course-2", "logo-course", "logo-course-2")),
-    ("Web Coding", ("html-course", "html-course-2")),
+    ("Web Coding", ("html-course", "css-course", "html-course-2")),
     ("Programming", ("python-course", "python-course-2")),
 ]
 
@@ -2042,6 +2044,7 @@ HOME_ICONS = {
     "python-course": "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     "python-course-2": "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5",
     "html-course": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+    "css-course": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0",
     "html-course-2": "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4",
     "logo-course": "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5",
     "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
@@ -2138,13 +2141,14 @@ def home_content(lessons=(), news=()):
     py2 = sum(len(s.get("lessons", [])) for s in PYCOURSE2.get("sections", []))
     web1 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE.get("sections", []))
     web2 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE2.get("sections", []))
+    css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + web2 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(HTMLCOURSE2) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2173,7 +2177,9 @@ def home_content(lessons=(), news=()):
                     "The next step after Logo Basic, for ages 10 to 14 and adults. Plan with algorithms and flowcharts, then use decisions, loops, lists and functions to make pictures, charts and small games.")]
          if LOGOCOURSE2 else []) + ([home_tile("html-course/index.html", "html-course", plural(web1, "lesson"), "HTML Basic",
                     "Build your own web pages from the first tag. You type HTML in the editor and see your page change as you go, with quick quizzes and small tasks in every lesson.")]
-         if HTMLCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
+         if HTMLCOURSE else []) + ([home_tile("css-course/index.html", "css-course", plural(css1, "lesson"), "CSS Basic",
+                    "The gentle next step after HTML Basic. The HTML is already written, so you only write CSS: colours, fonts, boxes, backgrounds, hover effects and simple layouts, and see the page change every time.")]
+         if CSSCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
                     "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
          if HTMLCOURSE2 else []))
     more = "".join([
@@ -2286,6 +2292,7 @@ FOOTER_EXPLORE = [
     ("Logo Basic", "logo-course/index.html"),
     ("Logo Intermediate", "logo-course-2/index.html"),
     ("HTML Basic", "html-course/index.html"),
+    ("CSS Basic", "css-course/index.html"),
     ("HTML and CSS Advanced", "html-course-2/index.html"),
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
@@ -2508,7 +2515,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "html-course-2": "HTML and CSS Advanced, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -4850,13 +4857,16 @@ HTMLCOURSE = {}
 # HTML Course 2 "Advanced HTML and CSS" (/html-course-2/): the same editor, plus file tabs (a website of several files), preview
 # width buttons, a form catcher, CSS help and Download ZIP (js/html-course.js turns these on for data-course="html-course-2").
 HTMLCOURSE2 = {}
+# CSS Basic "Style Your Web Pages" (/css-course/): the HTML Course 2 editor with "css_first" (course.json): styles.css opens first
+# and index.html is locked, a Goal preview shows the finished page, colour values show a swatch, and hover_rule checks :hover rules.
+CSSCOURSE = {}
 # The Logo Course "Draw with Logo" (/logo-course/) also uses the same lesson player. Its "lang" is "logo": example code and task
 # editors draw with a turtle on a canvas (js/logo-course.js), and its code tasks use the LOGO_CHECK_TYPES below.
 LOGOCOURSE = {}
 # Logo Course 2 "Think Like a Programmer with Logo" (/logo-course-2/): the same editor and checks, plus text output, typed answers,
 # key presses and the Logo Course 2 check types below. Cambridge pseudocode can sit beside the Logo ("pseudo"), as in Python Course 2.
 LOGOCOURSE2 = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, HTMLCOURSE2, PYCOURSE, PYCOURSE2]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, PYCOURSE, PYCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -4866,6 +4876,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-html-course", "script_course": "html-course", "lang": "html"},
     "html-course-2": {"nav": "html-course-2", "crumb": "HTML and CSS Advanced", "store": "computelounge-htmlcourse2-v1",
                       "app": "computelounge-html-course-2", "script_course": "html-course-2", "lang": "html"},
+    "css-course": {"nav": "css-course", "crumb": "CSS Basic", "store": "computelounge-csscourse-v1",
+                   "app": "computelounge-css-course", "script_course": "css-course", "lang": "html"},
     "logo-course": {"nav": "logo-course", "crumb": "Logo Basic", "store": "computelounge-logocourse-v1",
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
@@ -4885,7 +4897,10 @@ HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid", "style",
                     # block or a .css file), computed (as style, on the page with its stylesheets), at_width (computed at a width in px),
                     # attr (an element has an attribute, such as colspan="2"), count (at least / at most so many elements),
                     # file_link (the page links to a stylesheet with a relative path), meta (a named metatag, or charset, with content)
-                    "css_rule", "computed", "at_width", "attr", "count", "file_link", "meta"}
+                    "css_rule", "computed", "at_width", "attr", "count", "file_link", "meta",
+                    # CSS Basic: hover_rule (the selector has a :hover rule with prop, and value / contains if given; "over" names
+                    # what to point at in the preview hint, such as "the button")
+                    "hover_rule"}
 # Logo tasks (js/logo-course.js): lines (straight lines drawn: min, max, len), shape (same drawing as "code" or as the task's
 # "trace", with "move" to allow it anywhere and "extra" to allow more lines), ends_at (x, y, heading), closed (back at the start
 # of the first line), colours (min different pen colours, or one "colour"), pen_size (min), fills (min, and "inside" [x1 y1 x2 y2]: where the fill must start), label (text), bg,
@@ -4962,6 +4977,8 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: an \"attr\" check needs the attribute's name")
                     if check["type"] == "css_rule" and not (check.get("selector") and check.get("prop")) or check["type"] == "css_rule" and "value" in check and "contains" in check:
                         sys.exit(f"{where}: a \"css_rule\" check needs a selector and a prop, and at most one of value or contains")
+                    if check["type"] == "hover_rule" and not (check.get("selector") and check.get("prop") and ":" not in check["selector"]):
+                        sys.exit(f"{where}: a \"hover_rule\" check needs a selector (without :hover) and a prop")
                     if check["type"] == "meta" and not (check.get("name") or check.get("charset")):
                         sys.exit(f"{where}: a \"meta\" check needs a name (such as description) or charset: true")
                     if check["type"] == "at_width" and not (isinstance(check.get("width"), int) and 200 <= check["width"] <= 2000):
@@ -5060,6 +5077,9 @@ def pc_vfiles_text(vfiles):
     return {name: "".join(l + "\n" for l in body) for name, body in vfiles.items()}
 
 
+PC_CSS_FIRST = [False]   # set while a "css_first" course (CSS Basic) is written, so pc_code shows styles.css first
+
+
 def pc_code(lines, tryit=False, later=False, files=None, vfiles=None):
     """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
     With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen.
@@ -5076,6 +5096,12 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None):
     if not files:
         return (f'<div class="ce pc-example"{attrs}><pre class="pc-code"><code>{esc(code)}</code></pre></div>\n')
     data = {name: "\n".join(body) for name, body in files.items()}
+    if PC_CSS_FIRST[0] and "styles.css" in data:   # CSS Basic: the CSS first; the given HTML under it, folded away
+        css = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
+                      f'{" data-css" if name.lower().endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items())
+        return (f'<div class="ce pc-example pc-example--files pc-example--cssfirst"{attrs} data-files="{esc(json.dumps(data))}">{css}'
+                f'<details class="pc-given-html"><summary>index.html (given: you do not need to change this)</summary>'
+                f'<pre class="pc-code"><code>{esc(code)}</code></pre></details></div>\n')
     blocks = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
                      f'{" data-css" if name.lower().endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items())
     return (f'<div class="ce pc-example pc-example--files"{attrs} data-files="{esc(json.dumps(data))}">'
@@ -5357,6 +5383,10 @@ def pc_step_html(lesson, number, step):
             task["pictures"] = True
         if step.get("files"):   # HTML Course 2: the other files of the website (file tabs), and the solution's versions of them
             task["files"] = {name: "\n".join(body) for name, body in step["files"].items()}
+            if step.get("unlock"):   # CSS Basic: index.html can be changed in this task
+                task["unlock"] = True
+            if step.get("goal") is False:   # CSS Basic: no Goal preview for this task
+                task["goal"] = False
             if step.get("solution_files"):
                 task["solutionFiles"] = {name: "\n".join(body) for name, body in step["solution_files"].items()}
         if step.get("vfiles"):   # Python Course 2: the starting virtual files (the editor's Files panel)
@@ -5498,7 +5528,8 @@ def pycourse_lesson_content(section, lesson):
     after = course.get("next_course")   # the last lesson of a course can point to the next course ({"href", "label"})
     next_link = (f'<a class="quiz-button pc-next pc-gold" href="{nxt["id"]}.html">Next lesson: {esc(nxt["title"])}</a>' if nxt
                  else f'<a class="quiz-button pc-next pc-gold" href="{esc(after["href"])}">{esc(after["label"])}</a>'
-                      '<a class="quiz-button pdf-secondary" href="index.html">Back to all sections</a>' if after and (ROOT / "content" / after["href"].split("/")[1]).exists()
+                      + (f'<a class="quiz-button pdf-secondary" href="{esc(after["also"]["href"])}">{esc(after["also"]["label"])}</a>' if after.get("also") else "")   # a second course to try
+                      + '<a class="quiz-button pdf-secondary" href="index.html">Back to all sections</a>' if after and (ROOT / "content" / after["href"].split("/")[1]).exists()
                  else '<a class="quiz-button pc-next pc-gold" href="index.html">Back to all sections</a>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
@@ -5800,7 +5831,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('html-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -5849,6 +5880,7 @@ def main():
     PYCOURSE2.update(load_pycourse("python-course-2"))
     HTMLCOURSE.update(load_pycourse("html-course"))
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
+    CSSCOURSE.update(load_pycourse("css-course"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
@@ -6066,6 +6098,7 @@ def main():
         if not course:
             continue
         slug, scripts = course["slug"], pc_scripts(course)
+        PC_CSS_FIRST[0] = bool(course.get("css_first"))
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",

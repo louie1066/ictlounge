@@ -1,0 +1,68 @@
+{
+ "title": "CSS Basic: Style Your Web Pages",
+ "page_title": "Learn CSS: Free Beginner Course to Style Your Web Pages",
+ "intro": "The next step after HTML Basic. The HTML is already written for you, so you only write CSS and see the page change every time you press Run. Learn style rules, selectors, colours, fonts, the box model, backgrounds, hover effects and simple layouts, then give a whole page a makeover.",
+ "description": "A free beginner CSS course for ages 12 and up. Style ready-made web pages with colours, fonts, borders, backgrounds, hover effects and flexbox, with a live preview and a goal picture to match.",
+ "level": "Beginner",
+ "teaches": "CSS: style rules, selectors, colour names, hex, rgb and hsl, fonts and text, the box model, backgrounds and gradients, hover and transitions, display, flexbox and position",
+ "css_first": true,
+ "before": "You should know a little HTML first. New to HTML? Start with <a href=\"../html-course/index.html\">HTML Basic</a>.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and see the page it makes.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a page will show, spot the bug and fill in the gaps in code as you go.",
+  "<strong>Style:</strong> the editor opens on <strong>styles.css</strong>. The HTML is in the <strong>index.html</strong> tab with a lock, so you only write CSS. A <strong>Goal</strong> picture under the preview shows how the page should look. Click a colour in your CSS to see it as a swatch, with its hex, rgb and hsl codes.",
+  "<strong>Build:</strong> press <strong>Run</strong> to see your page. <strong>Submit</strong> checks your CSS, and <strong>Check your code</strong> explains any mistake and the line it is on.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads styles.css, <strong>Download ZIP</strong> downloads the whole page, and <strong>Reset code</strong> brings back the starter code."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet CSS",
+   "summary": "Find out what CSS does, write your first rule, learn the parts of a rule, see the three places CSS can live, and add comments."
+  },
+  {
+   "number": 2,
+   "title": "Selectors",
+   "summary": "Choose what to style: every tag of a kind, groups, classes, ids, elements inside other elements, and find out which rule wins."
+  },
+  {
+   "number": 3,
+   "title": "Colours",
+   "summary": "Use colour names, hex codes, rgb and hsl, make things see-through, and pick text and background colours that are easy to read."
+  },
+  {
+   "number": 4,
+   "title": "Text and Fonts",
+   "summary": "Change fonts and sizes with px, em, rem and %, make text bold or italic, line it up and space it out, and add shadows."
+  },
+  {
+   "number": 5,
+   "title": "The Box Model",
+   "summary": "Every element is a box. Add borders, padding and margins, set widths, centre a box, and round the corners."
+  },
+  {
+   "number": 6,
+   "title": "Backgrounds",
+   "summary": "Add background pictures, size and place them, make colour gradients, and keep text on top of a picture easy to read."
+  },
+  {
+   "number": 7,
+   "title": "Hover and Simple Effects",
+   "summary": "Change a button when the mouse is over it, help keyboard users with focus, stripe a list, and add smooth transitions and transforms."
+  },
+  {
+   "number": 8,
+   "title": "Simple Layout",
+   "summary": "Use display, centre things, put boxes in a row with flexbox, let them wrap on a phone, and pin a badge with position."
+  },
+  {
+   "number": 9,
+   "title": "Final Project: Page Makeover",
+   "summary": "Plan a style, give the same page two complete makeovers using only CSS, check them, and print your certificate."
+  }
+ ],
+ "next_course": {
+  "href": "../html-course-2/index.html",
+  "label": "Next: HTML and CSS Advanced"
+ }
+}

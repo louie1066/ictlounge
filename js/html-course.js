@@ -860,9 +860,9 @@
       } else if (DRAWN[c.type]) {
         var d = drawn[(c.page || "") + "@" + (c.type === "at_width" ? c.width : 800)];
         ok = !!d && !!d[k];
-      } else if (c.type === "css_rule") {
+      } else if (c.type === "css_rule" || c.type === "hover_rule") {   // hover_rule (CSS Basic): the same, on selector:hover
         var css = c.file && files ? (has(files, c.file) ? files[c.file] : "") : pageCss(textFor(c), files);
-        var wantSel = squashCss(c.selector), wantProp = String(c.prop).toLowerCase();
+        var wantSel = squashCss(c.type === "hover_rule" ? c.selector + ":hover" : c.selector), wantProp = String(c.prop).toLowerCase();
         ok = cssRules(css).some(function (r) {
           if (r.selectors.indexOf(wantSel) === -1 || !has(r.decls, wantProp)) { return false; }
           if (c.media != null && squashCss(r.media).indexOf(squashCss(c.media)) === -1) { return false; }
@@ -977,7 +977,10 @@
   // scrollFor, keyboardOpen, PHONE, COARSE, REDUCE). opts: { code, task, taskId, fileName, onPass }, as for the Python editor.
   function makeEditor(mount, opts, kit) {
     var el = kit.el, n = ++editorCount, isTask = !!opts.task;
-    var C2 = kit.course === "html-course-2";   // HTML Course 2: file tabs, width buttons, the form catcher and Download ZIP
+    // CSS Basic (data-course="css-course") uses every HTML Course 2 extra, plus: styles.css opens first and index.html is locked
+    // (a task with "unlock" can change it), a Goal preview of the finished page, colour swatches and the hover hint.
+    var CSSC = kit.course === "css-course";
+    var C2 = kit.course === "html-course-2" || CSSC;   // HTML Course 2: file tabs, width buttons, the form catcher and Download ZIP
     var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
@@ -987,6 +990,11 @@
       files = {};
       files[mainName] = opts.code;
       Object.keys(opts.files).forEach(function (k) { if (k !== mainName) { files[k] = opts.files[k]; } });
+    }
+    var locked = {};   // CSS Basic: file name -> true for a file that is shown but cannot be changed
+    if (CSSC && files && has(files, "styles.css")) {
+      cur = "styles.css";
+      if (!(opts.task && opts.task.unlock)) { locked[mainName] = true; }
     }
     function isCss(name) { return /\.css$/i.test(name); }
     function storeKey(name) { return name === mainName ? opts.taskId : opts.taskId + "|" + name; }
@@ -1058,8 +1066,11 @@
       tabBar = el("div", "hc-filetabs");
       tabBar.setAttribute("role", "tablist");
       tabBar.setAttribute("aria-label", "Files of your website");
-      Object.keys(files).forEach(function (name) {
-        var t = el("button", "hc-filetab" + (isCss(name) ? " hc-filetab--css" : ""), name);
+      var order = Object.keys(files);
+      if (CSSC) { order.sort(function (a, b) { return isCss(b) - isCss(a); }); }   // CSS Basic: the stylesheet tab first
+      order.forEach(function (name) {
+        var t = el("button", "hc-filetab" + (isCss(name) ? " hc-filetab--css" : "") + (locked[name] ? " hc-filetab--locked" : ""), (locked[name] ? "🔒 " : "") + name);
+        if (locked[name]) { t.title = name + " is given. You do not need to change it."; }
         t.type = "button";
         t.setAttribute("role", "tab");
         t.setAttribute("data-file", name);
@@ -1087,6 +1098,17 @@
     panel.appendChild(gutter);
     panel.appendChild(wrap);
     root.appendChild(panel);
+    // CSS Basic: a line under the code box while a locked file is open, and the colour swatch row (click a colour in the code)
+    var lockNote = null, swatch = null;
+    if (CSSC) {
+      lockNote = el("p", "hc-locknote");
+      lockNote.hidden = true;
+      root.appendChild(lockNote);
+      swatch = el("p", "hc-swatch");
+      swatch.hidden = true;
+      swatch.setAttribute("aria-live", "polite");
+      root.appendChild(swatch);
+    }
     root.appendChild(bar);      // the buttons sit under the code box, where the eyes are after typing
     root.appendChild(status);
     if (!kit.COARSE) { root.appendChild(el("p", "ce-keynote pc-keynote", "Tab adds two spaces. To move to the next button instead, press Esc, then Tab.")); }
@@ -1207,6 +1229,47 @@
       widthRow.appendChild(widthNote);
     }
     previewBox.appendChild(frameWrap);
+    // CSS Basic: the hover hint (shown while the CSS has a :hover rule) and the Goal preview (a task's finished page, to match)
+    var hoverHint = null, hoverOver = "the part you styled";
+    if (CSSC) {
+      (opts.task && opts.task.checks || []).forEach(function (c) { if (c.type === "hover_rule" && c.over) { hoverOver = c.over; } });
+      hoverHint = el("p", "hc-hoverhint");
+      hoverHint.hidden = true;
+      hoverHint.textContent = (kit.COARSE ? "👆 Tap " : "🖱 Move your mouse over ") + hoverOver + " in the preview to see the hover style.";
+      previewBox.appendChild(hoverHint);
+    }
+    if (CSSC && isTask && typeof opts.task.solution === "string" && opts.task.goal !== false) {
+      var goalSite = {};
+      goalSite[mainName] = opts.task.solution;
+      Object.keys(opts.task.solutionFiles || {}).forEach(function (k) { goalSite[k] = opts.task.solutionFiles[k]; });
+      var goalBox = el("div", "hc-goal");
+      var goalHead = el("div", "hc-goalhead");
+      goalHead.appendChild(el("h3", "pc-label", "Goal"));
+      var goalBtn = el("button", "hc-goalbtn", "Hide goal");
+      goalBtn.type = "button";
+      goalBtn.setAttribute("aria-expanded", "true");
+      goalHead.appendChild(goalBtn);
+      goalBox.appendChild(goalHead);
+      var goalWrap = el("div", "hc-goalwrap");
+      var goalFrame = el("iframe", "hc-preview hc-goalframe");
+      goalFrame.title = "Goal: how your page should look when the task is done";
+      goalFrame.setAttribute("sandbox", "");
+      goalFrame.setAttribute("tabindex", "-1");
+      goalFrame.srcdoc = buildPreview(goalSite[mainName], goalSite, {});
+      goalWrap.appendChild(goalFrame);
+      goalWrap.appendChild(el("p", "hc-goalnote", "Make your preview look like this. The goal cannot be changed."));
+      goalBox.appendChild(goalWrap);
+      goalBtn.id = "hc-goalbtn-" + n;
+      goalWrap.id = "hc-goal-" + n;
+      goalBtn.setAttribute("aria-controls", goalWrap.id);
+      goalBtn.addEventListener("click", function () {
+        var show = goalWrap.hidden;
+        goalWrap.hidden = !show;
+        goalBtn.textContent = show ? "Hide goal" : "Show goal";
+        goalBtn.setAttribute("aria-expanded", show ? "true" : "false");
+      });
+      previewBox.appendChild(goalBox);
+    }
     // Under the preview, so the code box and the preview still start on the same line on laptops
     if (widthRow) { previewBox.appendChild(widthRow); }
     var formBox = null;
@@ -1254,6 +1317,7 @@
     var escapeArmed = false;
     area.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
+      if (area.readOnly) { return; }   // a locked file: Tab moves on, nothing is typed
       if (e.key === "Escape") { escapeArmed = true; return; }
       if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) {
         if (escapeArmed) { escapeArmed = false; return; }
@@ -1304,6 +1368,7 @@
       var name = t ? t[1].replace(/\s+/g, " ").trim() : "";
       tabText.textContent = name;
       tab.hidden = !name;
+      if (hoverHint) { hoverHint.hidden = !/:hover\b/i.test(files ? Object.keys(files).map(function (k) { return files[k]; }).join("\n") : area.value); }
     }
     area.addEventListener("input", function () {
       if (picLabel.hidden && /<img\b/i.test(area.value)) { picLabel.hidden = false; }
@@ -1330,6 +1395,59 @@
       runNext(true);
       if (isTask) { kit.progress.code[storeKey(cur)] = code; kit.saveProgress(); }
     }
+    // CSS Basic colour swatch: click (or move the cursor onto) a colour value such as red, #ff8800, rgb(...) or hsl(...) to see
+    // the colour and the same colour written as hex, rgb and hsl. Read-only help: the code is not changed.
+    var swatchCtx = null;
+    function readColour(word) {   // the browser's own reading of a colour, or null if the word is not a colour
+      if (/^(currentcolor|inherit|initial|unset|revert|none|auto)$/i.test(word)) { return null; }
+      try { swatchCtx = swatchCtx || document.createElement("canvas").getContext("2d"); } catch (e) { return null; }
+      if (!swatchCtx) { return null; }
+      swatchCtx.fillStyle = "#010203"; swatchCtx.fillStyle = word; var a = String(swatchCtx.fillStyle);
+      swatchCtx.fillStyle = "#040506"; swatchCtx.fillStyle = word; var b = String(swatchCtx.fillStyle);
+      if (a !== b) { return null; }
+      var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(a);
+      if (m) { return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16), a: 1 }; }
+      m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?\s*\)/i.exec(a);
+      return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] == null ? 1 : +m[4] } : null;
+    }
+    function hslOf(c) {
+      var r = c.r / 255, g = c.g / 255, b = c.b / 255, max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, sat = 0;
+      if (max !== min) {
+        var d = max - min;
+        sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        h *= 60;
+      }
+      return "hsl(" + Math.round(h) + ", " + Math.round(sat * 100) + "%, " + Math.round(l * 100) + "%)";
+    }
+    var COLOUR_WORD = /#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^)]*\)|[a-z]{3,}/gi;
+    function showSwatch() {
+      if (!swatch || area.readOnly) { return; }
+      var v = area.value, at = area.selectionStart, ls = v.lastIndexOf("\n", at - 1) + 1, le = v.indexOf("\n", at);
+      if (le === -1) { le = v.length; }
+      var line = v.slice(ls, le), col = at - ls, m, word = null;
+      COLOUR_WORD.lastIndex = 0;
+      while ((m = COLOUR_WORD.exec(line)) !== null) {
+        if (col >= m.index && col <= m.index + m[0].length && line.slice(0, m.index).indexOf(":") !== -1) { word = m[0]; break; }
+      }
+      var c = word && readColour(word);
+      if (!c) { swatch.hidden = true; return; }
+      var hex = "#" + [c.r, c.g, c.b].map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+      swatch.innerHTML = "";
+      var chip = el("span", "hc-swatch-chip");
+      chip.style.background = "rgba(" + c.r + ", " + c.g + ", " + c.b + ", " + c.a + ")";
+      chip.setAttribute("aria-hidden", "true");
+      swatch.appendChild(chip);
+      swatch.appendChild(el("span", "hc-swatch-text",
+        word + " = " + hex + " = rgb(" + c.r + ", " + c.g + ", " + c.b + ") = " + hslOf(c) + (c.a < 1 ? " (see-through: alpha " + c.a + ")" : "")));
+      swatch.hidden = false;
+    }
+    if (swatch) {
+      area.addEventListener("click", showSwatch);
+      area.addEventListener("keyup", function (e) { if (/^(Arrow|Home|End)/.test(e.key)) { showSwatch(); } });
+      area.addEventListener("input", function () { swatch.hidden = true; });
+    }
+
     // Files: keep the open tab's text in files, open another tab, and read or replace the whole website (Reset, the help ladder)
     function syncFiles() { if (files) { files[cur] = area.value; } }
     function mainCode() { syncFiles(); return files ? files[mainName] : area.value; }
@@ -1343,7 +1461,20 @@
       labelArea();
       tabBar.querySelectorAll(".hc-filetab").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-file") === cur ? "true" : "false"); });
       if (fileInput) { fileInput.accept = isCss(cur) ? ".css,text/css,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
+      applyLock();
       paint();
+    }
+    // CSS Basic: a locked file can be read and run but not typed in
+    function applyLock() {
+      var lk = !!locked[cur];
+      area.readOnly = lk;
+      root.classList.toggle("hc-is-locked", lk);
+      if (lockNote) {
+        lockNote.hidden = !lk;
+        lockNote.textContent = "🔒 " + cur + " holds the page's HTML. You do not need to change this. Write your CSS in the styles.css tab.";
+      }
+      if (swatch && lk) { swatch.hidden = true; }
+      [saveBtn, upLabel].forEach(function (b) { if (b) { b.hidden = lk; } });
     }
     function getSite() { syncFiles(); var all = {}; if (files) { Object.keys(files).forEach(function (k) { all[k] = files[k]; }); } else { all[mainName] = area.value; } return all; }
     function setSite(all) {
@@ -1701,7 +1832,8 @@
 
     if (C2) { setupC2(); }
     labelArea();
-    setCode(opts.code);
+    setCode(cur === mainName ? opts.code : files[cur]);   // CSS Basic opens on styles.css; opts.code is still index.html
+    applyLock();
     var savedOther = files && isTask && Object.keys(opts.task.files || {}).some(function (k) { return has(files, k) && files[k] !== opts.task.files[k]; });
     if (isTask && (opts.task.starter !== opts.code || savedOther)) { say("Your saved code is back from last time."); }
     var api = { focus: function (quiet) { area.focus(quiet ? { preventScroll: true } : undefined); }, getSite: getSite, setSite: setSite, main: mainName };
