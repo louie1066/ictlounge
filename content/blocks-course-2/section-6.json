@@ -1,0 +1,115 @@
+{
+  "puzzles": [
+    {
+      "id": "sleigh-1",
+      "cols": 8,
+      "rows": 4,
+      "pip": [0, 3],
+      "presents": [[2, 2], [4, 1], [6, 0]],
+      "tree": [7, 0],
+      "blocks": ["up", "right", "gift", "repeat", "magic"],
+      "solution": [{ "repeat": 3, "do": ["magic"] }, "right"],
+      "routine": ["up", "right", "right", "gift"],
+      "start": [{ "repeat": 3, "do": ["magic"] }, "right"],
+      "start_routine": ["up", "right", "gift"],
+      "say": "Help Pip load Santa's sleigh! Each {gift} is up one, then right two. The magic move is not quite right. Fix it, then press Go.",
+      "win": "You fixed the magic move! Every {gift} is on the sleigh."
+    },
+    {
+      "id": "snow-picture",
+      "kind": "path",
+      "cols": 7,
+      "rows": 7,
+      "pip": [0, 0],
+      "blocks": ["up", "down", "left", "right", "repeat", "magic"],
+      "solution": [{ "repeat": 3, "do": ["magic"] }],
+      "routine": ["right", "right", "down", "down"],
+      "say": "Draw a picture in the snow! First make your own magic move. Then use it in Pip's code with a repeat. Pip leaves footprints. Then press Go.",
+      "win": "Look at Pip's footprints! Your magic move made a picture."
+    },
+    {
+      "id": "make-a-run",
+      "kind": "build",
+      "cols": 6,
+      "rows": 6,
+      "pip": [0, 5],
+      "snowmen": 4,
+      "blocks": ["up", "down", "left", "right", "repeat", "magic"],
+      "example": {
+        "presents": [[5, 0]],
+        "things": [{ "type": "snowman", "at": [1, 5] }, { "type": "snowman", "at": [3, 4] }, { "type": "snowman", "at": [5, 2] }, { "type": "snowman", "at": [0, 1] }]
+      },
+      "solution": [{ "repeat": 5, "do": ["magic"] }],
+      "routine": ["up", "right"],
+      "say": "Make a sleigh run for a grown-up! Tap the {gift}, then tap the snow. Add snowmen too. Then tap Ready.",
+      "solve": "Great! Now a grown-up makes Pip's code. They can make a magic move too. You can help! Then press Go.",
+      "win": "Sleigh run done! You are a great puzzle maker!"
+    },
+    {
+      "id": "last-run",
+      "cols": 8,
+      "rows": 2,
+      "pip": [0, 0],
+      "boards": [
+        { "presents": [[2, 1], [5, 1], [7, 1]] },
+        { "presents": [[1, 1], [3, 1], [4, 1], [6, 1]] }
+      ],
+      "blocks": ["up", "down", "right", "gift", "repeat", "magic", "if-gift"],
+      "solution": [{ "repeat": 7, "do": ["right", { "if": "down", "see": "gift", "do": ["magic"] }] }],
+      "routine": ["down", "gift", "up"],
+      "start": [{ "repeat": 7, "do": ["right", "magic"] }],
+      "start_routine": ["down", "gift", "up"],
+      "say": "Santa's last run! Pip goes along the top row. Pip only goes down when there is a {gift} below. Use an if block with the magic move. The code must work on both maps.",
+      "win": "Both maps work! Santa's sleigh run is done."
+    },
+    {
+      "id": "real-code",
+      "kind": "reveal",
+      "cols": 7,
+      "rows": 7,
+      "pip": [0, 0],
+      "blocks": ["up", "down", "left", "right", "repeat", "magic"],
+      "solution": [{ "repeat": 3, "do": ["magic"] }],
+      "routine": ["right", "right", "down", "down"],
+      "say": "This is your snow picture code. Coders write it like this, in real code. Press Go and watch each line light up.",
+      "win": "Yes! You can read real code. You are a coder!"
+    }
+  ],
+  "certificate": {
+    "text": "has finished Pip's Coding Quest and can use repeats, moves of their own, choices and counting.",
+    "stickers": true,
+    "next": "When your child is 8 or older, the next step is",
+    "link": "../logo-course/index.html",
+    "link_text": "Draw with Logo"
+  },
+  "grownups": {
+    "learn": "This last section uses everything from the course. Your child fixes a magic move, draws a picture in the snow with a move of their own, makes a puzzle for you, and uses a choice (if) together with a magic move. At the end your child sees their own snow picture code written as real code, watches each line light up as Pip walks, and finds the line that makes Pip go one way. Reading code and matching it to what happens is how real coders check their work.",
+    "words": [
+      ["Program", "all the instructions together, the whole code."],
+      ["Routine", "a set of instructions with a name, like the magic move. Coders also call it a function."],
+      ["Debug", "find the mistake in the code and fix it."],
+      ["Algorithm", "a plan of steps that solves a problem, worked out before writing the code."]
+    ],
+    "help": [
+      "In the first puzzle, press Go first and watch where Pip stops. Then ask: which block in the magic move is wrong?",
+      "In the snow picture there is no wrong answer, as long as Pip stays on the snow. Ask what the picture looks like.",
+      "When your child makes a sleigh run for you, think out loud while you write the code: \"Up, right... I can make that a magic move!\"",
+      "In the last run, point at each square of the top row and ask: is there a present below? If yes, Pip goes down.",
+      "On the real code page, read each line aloud together and point to the matching block.",
+      "Stop after 15 to 20 minutes, while it is still fun."
+    ],
+    "activity": {
+      "title": "Sleigh Run Map",
+      "need": "Squared paper (or a grid of 5 by 5 squares drawn on paper), pencils, a small toy as the sleigh, and some small pieces of paper for cards.",
+      "steps": [
+        "Your child draws a map on the grid: a few roofs with a present on them, and a snowman or two to go around.",
+        "Together, make one magic move card, for example up, right, right. Write the arrows on the card and give it a name.",
+        "Write the plan on cards: arrow cards, repeat cards with a number, and the magic move card.",
+        "You follow the cards with the toy sleigh, one card at a time. Your child checks each move.",
+        "If the sleigh goes the wrong way, debug together: find the card and fix it.",
+        "Swap over: you draw the map and your child makes the cards."
+      ],
+      "why": "The magic move card is a routine: a set of steps with a name that you can use again and again. Planning the cards before moving is an algorithm, and fixing a wrong card is debugging, just like real coders do."
+    }
+  }
+}
