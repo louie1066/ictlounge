@@ -1,0 +1,1640 @@
+{
+ "title": "Section 10 Notes: Testing, Debugging and Exam-style Problems",
+ "summary": "Detailed notes for Section 10 of Python for Real Projects: the three kinds of error, debugging step by step, tracing whole algorithms, finding and fixing errors, amending an algorithm, planning test data and a sponsored walk tracker, with Python beside Cambridge pseudocode, trace tables to fill in and practice tasks.",
+ "concepts": [
+  {
+   "id": "three-kinds-of-error",
+   "lesson": "three-kinds-of-error",
+   "title": "Three kinds of error",
+   "intro": "<p>A <strong>bug</strong> is any mistake that stops a program working as it should. There are three kinds, and the exam asks you to name them. Each one behaves in its own way.</p>",
+   "terms": [
+    {
+     "term": "Bug",
+     "say": "A mistake in a program that stops it working as it should.",
+     "eg": "total = total - n",
+     "mark": "-"
+    },
+    {
+     "term": "Syntax error",
+     "say": "A mistake in the rules of the language, so the program will not run at all.",
+     "eg": "if 5 > 3",
+     "mark": "3"
+    },
+    {
+     "term": "Runtime error",
+     "say": "The program starts, then crashes while it is running.",
+     "eg": "print(nums[3])",
+     "mark": "3"
+    },
+    {
+     "term": "Logic error",
+     "say": "The program runs but gives the wrong answer.",
+     "eg": "a + b / 2",
+     "mark": "/"
+    },
+    {
+     "term": "IndexError",
+     "say": "The error you get when you ask for an index past the end of a string or list."
+    },
+    {
+     "term": "Missing colon",
+     "say": "The : that must end an if, for or while line. Without it Python gives a syntax error.",
+     "eg": "for n in names:",
+     "mark": ":"
+    },
+    {
+     "term": "Brackets",
+     "say": "Brackets make the sum inside them happen first.",
+     "eg": "(a + b) / 2",
+     "mark": "(a + b)"
+    }
+   ],
+   "steps": [
+    "A <strong>syntax error</strong> breaks the rules of Python, such as a missing colon. Python checks every line before it starts, so nothing runs, not even the first <code>print</code>.",
+    "A <strong>runtime error</strong> happens while the program runs. The lines before it work, then the program crashes and the lines after it never run.",
+    "<code>nums = [4, 8, 2]</code> has indexes 0, 1 and 2. Asking for <code>nums[3]</code> gives an <code>IndexError</code>.",
+    "A <strong>logic error</strong> is the sneaky one. The program runs to the end with no error message, but the answer is wrong.",
+    "In <code>a + b / 2</code> Python divides first, so 6 and 8 give 10.0, not 7.0. Put <code>(a + b)</code> in brackets.",
+    "Only a test shows a logic error. Work out the right answer by hand first, then compare.",
+    "To name the kind of error: no output at all is a syntax error, a crash part way is a runtime error, a wrong answer is a logic error."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/err-syntax.svg",
+     "alt": "The program print Start, if 5 > 3, print Yes, print End. Line 2 has no colon at the end. Python checks every line before it runs anything, finds the missing colon and shows a SyntaxError on line 2. Nothing is shown, not even Start",
+     "width": 640,
+     "height": 420,
+     "caption": "A syntax error stops the program before it starts."
+    },
+    {
+     "src": "python-course-2/err-runtime.svg",
+     "alt": "The program runs line by line. Line 1 shows Start. Line 2 makes the list 4, 8, 2 with indexes 0 to 2. Line 3 asks for index 3, which does not exist, so the program crashes with an IndexError. Line 4 never runs",
+     "width": 640,
+     "height": 420,
+     "caption": "A runtime error crashes the program part way."
+    },
+    {
+     "src": "python-course-2/err-logic.svg",
+     "alt": "The program works out a + b / 2 with a = 6 and b = 8. Python divides first: 8 / 2 is 4.0, then 6 + 4.0 is 10.0. The answer should be 7.0. There is no error message, so only checking the answer shows the bug",
+     "width": 640,
+     "height": 430,
+     "caption": "A logic error runs but gives the wrong answer."
+    }
+   ],
+   "example": {
+    "title": "fix the logic error",
+    "intro": "<p>Click <strong>Try it</strong>. Then delete the brackets and run it again. There is no error message, but the answer changes.</p>",
+    "code": [
+     "a = 6",
+     "b = 8",
+     "avg = (a + b) / 2",
+     "print(avg)"
+    ],
+    "pseudo": [
+     "A ← 6",
+     "B ← 8",
+     "Avg ← (A + B) / 2",
+     "OUTPUT Avg"
+    ],
+    "explain": [
+     "The program shows <code>7.0</code>, the right average of 6 and 8.",
+     "Without the brackets it shows <code>10.0</code>. Python divides 8 by 2 first. That is a logic error.",
+     "Pseudocode uses brackets in the same way."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. The first row is done for you. Write the value of each variable when it is set, then the output.",
+     "code": [
+      "a = 6",
+      "b = 8",
+      "avg = a + b / 2",
+      "print(avg)"
+     ],
+     "columns": [
+      "a",
+      "b",
+      "avg",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "8",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "10.0",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "10.0"
+      ]
+     ],
+     "given": 1,
+     "explain": "Python divides 8 by 2 first, so avg is 6 + 4.0 = 10.0. The program shows no error message, but the right answer is 7.0. Brackets fix it."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "for n in names",
+     "why": "A for line must end in a colon. This is a syntax error, so nothing runs.",
+     "right": "for n in names:"
+    },
+    {
+     "wrong": "print(nums[3])",
+     "why": "A list of 3 items has indexes 0, 1 and 2. Index 3 gives an IndexError.",
+     "right": "print(nums[2])"
+    },
+    {
+     "wrong": "avg = a + b / 2",
+     "why": "Python divides first, so the answer is wrong. This is a logic error.",
+     "right": "avg = (a + b) / 2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the syntax error",
+     "task": "<p>This program has a syntax error. Fix it so it shows <code>2</code>, <code>4</code> and <code>6</code>.</p>",
+     "starter": [
+      "for n in [1, 2, 3]",
+      "    print(n * 2)",
+      ""
+     ],
+     "solution": [
+      "for n in [1, 2, 3]:",
+      "    print(n * 2)"
+     ],
+     "explain": "<p>The <code>for</code> line needs a colon. Python reports the problem before it shows anything.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the runtime error",
+     "task": "<p>The program should show the first and the last item. It crashes with an <code>IndexError</code>. Fix it so it shows <code>4</code> then <code>2</code>.</p>",
+     "starter": [
+      "nums = [4, 8, 2]",
+      "print(nums[0])",
+      "print(nums[3])",
+      ""
+     ],
+     "solution": [
+      "nums = [4, 8, 2]",
+      "print(nums[0])",
+      "print(nums[2])"
+     ],
+     "explain": "<p>The last item of 3 is at index 2. The first <code>print</code> works before the crash.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the logic error",
+     "task": "<p>The average of 6, 9 and 9 should be <code>8.0</code>, but the program shows a different number with no error message. Fix it so it shows <code>Average: 8.0</code>.</p>",
+     "starter": [
+      "m1 = 6",
+      "m2 = 9",
+      "m3 = 9",
+      "avg = m1 + m2 + m3 / 3",
+      "print(\"Average:\", avg)",
+      ""
+     ],
+     "solution": [
+      "m1 = 6",
+      "m2 = 9",
+      "m3 = 9",
+      "avg = (m1 + m2 + m3) / 3",
+      "print(\"Average:\", avg)"
+     ],
+     "explain": "<p>Hand check: 6 + 9 + 9 = 24, and 24 / 3 = 8. Without brackets only <code>m3</code> is divided.</p>"
+    }
+   ],
+   "remember": [
+    "A syntax error stops the program before it starts. A runtime error crashes it part way. A logic error runs but gives the wrong answer.",
+    "Logic errors are the hardest to find, because there is no error message."
+   ]
+  },
+  {
+   "id": "debugging-step-by-step",
+   "lesson": "debugging-step-by-step",
+   "title": "Debugging step by step",
+   "intro": "<p><strong>Debugging</strong> is finding and fixing the bugs in a program. Do it in a calm order: read the message, look at the line, fix one thing, run again.</p>",
+   "terms": [
+    {
+     "term": "Debugging",
+     "say": "Finding and fixing the bugs in a program.",
+     "eg": "find, fix, run again",
+     "mark": "fix"
+    },
+    {
+     "term": "Error message",
+     "say": "Python's note that names the error and the line it found it on.",
+     "eg": "NameError ... line 4",
+     "mark": "line 4"
+    },
+    {
+     "term": "Debug print",
+     "say": "An extra print that shows a value while you hunt for a bug. Remove it after.",
+     "eg": "print(\"debug:\", total)",
+     "mark": "debug:"
+    },
+    {
+     "term": "NameError",
+     "say": "The error you get when you use a name Python does not know, often a misspelt variable.",
+     "eg": "print(scor)",
+     "mark": "scor"
+    },
+    {
+     "term": "TypeError",
+     "say": "The error you get when you join text and a number with <code>+</code>."
+    },
+    {
+     "term": "Typo",
+     "say": "A mistake in typing, such as a misspelt name.",
+     "eg": "scor",
+     "mark": "scor"
+    },
+    {
+     "term": "Line number",
+     "say": "The number in the error message that says which line Python was reading.",
+     "eg": "line 3",
+     "mark": "3"
+    }
+   ],
+   "steps": [
+    "Start with the <strong>error message</strong>. It gives the kind of error, the line number and a short note on what went wrong.",
+    "A <code>NameError</code> means Python does not know a name. Check the spelling: it is often a typo, such as <code>scor</code> for <code>score</code>.",
+    "A <code>TypeError</code> on <code>\"Cost: \" + cost</code> means text and a number were joined. Use a comma: <code>print(\"Cost:\", cost)</code>.",
+    "The real mistake can be on the line above. A missing <code>]</code> on line 1 is only noticed when Python reads line 2.",
+    "A logic error gives no message. Add a <strong>debug print</strong> inside the loop to watch the values change.",
+    "Fix <strong>one</strong> bug, then run the program again. Fixing several at once hides which change worked.",
+    "When the program is right, remove the debug prints. They were only for finding the bug."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/debug-error-message.svg",
+     "alt": "An error message cut into its parts: Error on line 3 tells you where to look, TypeError tells you the kind of error, and the rest says what went wrong: Python cannot join text and a number with +",
+     "width": 640,
+     "height": 400,
+     "caption": "Read the kind of error and the line number."
+    },
+    {
+     "src": "python-course-2/debug-print.svg",
+     "alt": "A loop with a debug print inside it. Each time round it shows debug: 2 2, debug: 4 4 and debug: 6 6. The total always matches n, which shows that total = n replaces the total. It should be total = total + n",
+     "width": 640,
+     "height": 430,
+     "caption": "A debug print shows the values inside a loop."
+    },
+    {
+     "src": "python-course-2/debug-cycle.svg",
+     "alt": "The debugging cycle: run the program, read the error message or the output, fix one bug, then run it again. Go round until the output is right",
+     "width": 640,
+     "height": 420,
+     "caption": "Run, read, fix one bug, run again."
+    }
+   ],
+   "example": {
+    "title": "watch the total",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>total + n</code> to just <code>n</code> and watch the debug lines.</p>",
+    "code": [
+     "total = 0",
+     "for n in [2, 4, 6]:",
+     "    total = total + n",
+     "    print(\"debug:\", n, total)",
+     "print(\"Total:\", total)"
+    ],
+    "pseudo": [
+     "Total ← 0",
+     "FOR I ← 1 TO 3",
+     "  Total ← Total + Nums[I]",
+     "  OUTPUT \"debug: \", Total",
+     "NEXT I",
+     "OUTPUT \"Total: \", Total"
+    ],
+    "explain": [
+     "The debug lines show <code>debug: 2 2</code>, <code>debug: 4 6</code> and <code>debug: 6 12</code>, then <code>Total: 12</code>.",
+     "With the bug, the total always equals <code>n</code>, so the program shows <code>Total: 6</code>. The debug lines make that easy to see.",
+     "Remove the debug print once the bug is fixed."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This program should show the highest score, 9. Trace it to find the bug. The first row is done for you.",
+     "code": [
+      "best = 0",
+      "for s in [4, 9, 2]:",
+      "    if s < best:",
+      "        best = s",
+      "print(best)"
+     ],
+     "columns": [
+      "s",
+      "best",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "4",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "0"
+      ]
+     ],
+     "given": 1,
+     "explain": "No score is less than 0, so best never changes and the program shows 0. The bug is the test: it should be s > best."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "print(\"Cost: \" + cost)",
+     "why": "cost is a number. + cannot join text and a number, so this gives a TypeError.",
+     "right": "print(\"Cost:\", cost)"
+    },
+    {
+     "wrong": "print(scor)",
+     "why": "A typo. Python has no name scor, so it gives a NameError.",
+     "right": "print(score)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the NameError",
+     "task": "<p>Read the error message, then fix the program so it shows <code>Score: 10</code>.</p>",
+     "starter": [
+      "score = 0",
+      "for p in [3, 5, 2]:",
+      "    score = score + p",
+      "print(\"Score:\", scor)",
+      ""
+     ],
+     "solution": [
+      "score = 0",
+      "for p in [3, 5, 2]:",
+      "    score = score + p",
+      "print(\"Score:\", score)"
+     ],
+     "explain": "<p>The error names <code>scor</code> and the line. The fix is the spelling.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the TypeError",
+     "task": "<p>Fix the program so it shows <code>Cost: 12</code>.</p>",
+     "starter": [
+      "price = 4",
+      "cost = price * 3",
+      "print(\"Cost: \" + cost)",
+      ""
+     ],
+     "solution": [
+      "price = 4",
+      "cost = price * 3",
+      "print(\"Cost:\", cost)"
+     ],
+     "explain": "<p>A comma lets <code>print</code> show text and a number together.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Find it with a debug print",
+     "task": "<p>The program should count the numbers over 5. It should show <code>Over: 2</code> but shows a different number. Add a debug print inside the loop to see which numbers are counted, then fix the bug and remove the debug print.</p>",
+     "starter": [
+      "nums = [3, 8, 5, 10]",
+      "over = 0",
+      "for n in nums:",
+      "    if n >= 5:",
+      "        over = over + 1",
+      "print(\"Over:\", over)",
+      ""
+     ],
+     "solution": [
+      "nums = [3, 8, 5, 10]",
+      "over = 0",
+      "for n in nums:",
+      "    if n > 5:",
+      "        over = over + 1",
+      "print(\"Over:\", over)"
+     ],
+     "explain": "<p>The debug print shows that 5 is counted. 5 is not over 5, so the test is <code>&gt;</code>, not <code>&gt;=</code>.</p>"
+    }
+   ],
+   "remember": [
+    "Read the error message: it names the error and the line.",
+    "The real mistake is often on the line above.",
+    "Fix one bug, then run again."
+   ]
+  },
+  {
+   "id": "tracing-whole-algorithms",
+   "lesson": "tracing-whole-algorithms",
+   "title": "Tracing whole algorithms",
+   "intro": "<p>Exam questions often give an algorithm in pseudocode and a list of <strong>input values</strong>. You complete a trace table to show what it does, then say what it is for.</p>",
+   "terms": [
+    {
+     "term": "Purpose",
+     "say": "What an algorithm is for, said in one short sentence.",
+     "eg": "counts the numbers over 5",
+     "mark": "counts"
+    },
+    {
+     "term": "Trace table",
+     "say": "A table that records the value of each variable, and the output, during a dry run.",
+     "eg": "n | total | OUTPUT",
+     "mark": "OUTPUT"
+    },
+    {
+     "term": "Input values",
+     "say": "The numbers or words an exam question says are typed in, used in order.",
+     "eg": "5, 3, 8, -1",
+     "mark": "-1"
+    },
+    {
+     "term": "Rogue value",
+     "say": "A special value, such as -1, that ends a loop. It is not a real piece of data.",
+     "eg": "while n != -1:",
+     "mark": "-1"
+    },
+    {
+     "term": "Palindrome",
+     "say": "A word that reads the same backwards.",
+     "eg": "\"level\"",
+     "mark": "level"
+    }
+   ],
+   "steps": [
+    "Make one column for each variable, and one for <code>OUTPUT</code>.",
+    "Take the input values in order, one for each <code>INPUT</code>. Cross each one off when you use it.",
+    "Start a new row each time a value changes. Write every <code>OUTPUT</code>. Leave a box empty when nothing changes there.",
+    "The <strong>rogue value</strong> ends the loop. It is read, but it is not added or counted.",
+    "Then state the <strong>purpose</strong>. Say what the algorithm is for, not how it works: \"counts the numbers over 5\".",
+    "A good purpose starts with a verb, such as counts, finds, totals or checks.",
+    "In the exam there is no computer, so check your trace by working through it once more with the input values."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/exam-trace-method.svg",
+     "alt": "How to complete an exam trace table: 1 make one column for each variable and one for OUTPUT, 2 take the input values in order, one for each INPUT, 3 start a new row when a value changes, 4 write every OUTPUT. The input values 4, 6, -1 are crossed off as they are used",
+     "width": 640,
+     "height": 510,
+     "caption": "How to complete an exam trace table."
+    },
+    {
+     "src": "python-course-2/exam-purpose.svg",
+     "alt": "Two answers to What is the purpose of this algorithm? The weak answer describes each step: it loops through the list, checks each number and adds 1 to c. The good answer says what it is for: it counts how many numbers are more than 5",
+     "width": 640,
+     "height": 420,
+     "caption": "Say what it is for, not how it works."
+    }
+   ],
+   "example": {
+    "title": "total until -1",
+    "intro": "<p>Click <strong>Try it</strong>. Type <code>4</code>, press Enter, type <code>6</code>, press Enter, then type <code>-1</code>.</p>",
+    "code": [
+     "total = 0",
+     "count = 0",
+     "n = int(input())",
+     "while n != -1:",
+     "    total = total + n",
+     "    count = count + 1",
+     "    n = int(input())",
+     "print(total)",
+     "print(count)"
+    ],
+    "pseudo": [
+     "Total ← 0",
+     "Count ← 0",
+     "INPUT Num",
+     "WHILE Num <> -1 DO",
+     "  Total ← Total + Num",
+     "  Count ← Count + 1",
+     "  INPUT Num",
+     "ENDWHILE",
+     "OUTPUT Total",
+     "OUTPUT Count"
+    ],
+    "explain": [
+     "The program shows <code>10</code> then <code>2</code>.",
+     "-1 is read but not added: it only ends the loop.",
+     "Its purpose is to total the numbers typed and count how many there were."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Complete the trace table for the input values 7, 2, 6, -1. The first row is done for you.",
+     "code": [
+      "total = 0",
+      "count = 0",
+      "n = int(input())",
+      "while n != -1:",
+      "    total = total + n",
+      "    count = count + 1",
+      "    n = int(input())",
+      "print(total)",
+      "print(count)"
+     ],
+     "pseudo": [
+      "Total ← 0",
+      "Count ← 0",
+      "INPUT Num",
+      "WHILE Num <> -1 DO",
+      "  Total ← Total + Num",
+      "  Count ← Count + 1",
+      "  INPUT Num",
+      "ENDWHILE",
+      "OUTPUT Total",
+      "OUTPUT Count"
+     ],
+     "columns": [
+      "n",
+      "total",
+      "count",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "7",
+       "7",
+       "1",
+       ""
+      ],
+      [
+       "2",
+       "9",
+       "2",
+       ""
+      ],
+      [
+       "6",
+       "15",
+       "3",
+       ""
+      ],
+      [
+       "-1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "15"
+      ],
+      [
+       "",
+       "",
+       "",
+       "3"
+      ]
+     ],
+     "given": 1,
+     "explain": "Each value is added and counted until -1 is read. -1 stops the loop, so it is not added. The algorithm shows 15, then 3."
+    },
+    {
+     "ask": "This algorithm checks a word. Trace it for the word level. The first row is done for you.",
+     "code": [
+      "w = \"level\"",
+      "n = len(w)",
+      "same = True",
+      "for i in range(n // 2):",
+      "    if w[i] != w[n - 1 - i]:",
+      "        same = False",
+      "print(same)"
+     ],
+     "columns": [
+      "i",
+      "same",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "True",
+       ""
+      ],
+      [
+       "0",
+       "",
+       ""
+      ],
+      [
+       "1",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "True"
+      ]
+     ],
+     "given": 1,
+     "explain": "n // 2 is 2, so i is 0 then 1. l matches l and e matches e, so same stays True. The purpose: it checks if a word reads the same backwards."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "while n == -1:",
+     "why": "This loop would only run when n is -1. The loop must run until -1 is read.",
+     "right": "while n != -1:"
+    },
+    {
+     "wrong": "Purpose: loops through nums",
+     "why": "This says how it works. A purpose says what the algorithm is for.",
+     "right": "Purpose: counts numbers over 5"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count until -1",
+     "task": "<p>Ask <code>Number: </code> until the user types <code>-1</code>, then show how many numbers were typed. Test it: <code>5</code>, <code>8</code>, <code>-1</code> shows <code>Count: 2</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "count = 0",
+      "n = int(input(\"Number: \"))",
+      "while n != -1:",
+      "    count = count + 1",
+      "    n = int(input(\"Number: \"))",
+      "print(\"Count:\", count)"
+     ],
+     "solution_pseudo": [
+      "Count ← 0",
+      "INPUT Num",
+      "WHILE Num <> -1 DO",
+      "  Count ← Count + 1",
+      "  INPUT Num",
+      "ENDWHILE",
+      "OUTPUT \"Count: \", Count"
+     ],
+     "explain": "<p>The first input is read before the loop, and the next one at the end of the loop. -1 is never counted.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Average until -1",
+     "task": "<p>Read numbers until <code>-1</code>, then show the average. Test it: <code>4</code>, <code>6</code>, <code>8</code>, <code>-1</code> shows <code>Average: 6.0</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "total = 0",
+      "count = 0",
+      "n = int(input(\"Number: \"))",
+      "while n != -1:",
+      "    total = total + n",
+      "    count = count + 1",
+      "    n = int(input(\"Number: \"))",
+      "avg = total / count",
+      "print(\"Average:\", avg)"
+     ],
+     "explain": "<p>Hand check: 4 + 6 + 8 = 18, and 18 / 3 = 6. If the first number is -1, count is 0 and the divide crashes (Section 9).</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Palindrome check",
+     "task": "<p>Ask <code>Word: </code> and show <code>True</code> if it reads the same backwards, or <code>False</code> if not. Test it: <code>level</code> shows <code>True</code> and <code>lemon</code> shows <code>False</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "w = input(\"Word: \")",
+      "n = len(w)",
+      "same = True",
+      "for i in range(n // 2):",
+      "    if w[i] != w[n - 1 - i]:",
+      "        same = False",
+      "print(same)"
+     ],
+     "explain": "<p>Compare the first letter with the last, the second with the one before the last, and so on. One mismatch makes <code>same</code> False.</p>"
+    }
+   ],
+   "remember": [
+    "Use a new row each time a value changes, and write every OUTPUT.",
+    "To state the purpose, say what the algorithm does, not how."
+   ]
+  },
+  {
+   "id": "find-and-fix-the-errors",
+   "lesson": "find-and-fix-the-errors",
+   "title": "Find and fix the errors",
+   "intro": "<p>An exam question gives you an algorithm that <em>should</em> do one job but has an error. You find the line and write the <strong>correction</strong>. Most errors hide in a few places.</p>",
+   "terms": [
+    {
+     "term": "Off-by-one error",
+     "say": "A loop or index that goes one step too far or stops one step too soon.",
+     "eg": "range(1, 3)",
+     "mark": "1"
+    },
+    {
+     "term": "Correction",
+     "say": "The whole line, rewritten correctly.",
+     "eg": "Line 1: total = 0",
+     "mark": "total = 0"
+    },
+    {
+     "term": "Stop value",
+     "say": "The number range stops before. It is never reached.",
+     "eg": "range(1, 4)",
+     "mark": "4"
+    },
+    {
+     "term": "Wrong comparison",
+     "say": "A test with the wrong symbol, such as > where >= is needed.",
+     "eg": "if m > 50:",
+     "mark": ">"
+    }
+   ],
+   "steps": [
+    "Read what the algorithm <em>should</em> do. Then read it line by line and ask whether each line does its part.",
+    "Answer in two parts: the <strong>line number</strong> that is wrong, then the whole <strong>correction</strong> for that line.",
+    "Check the start value. A total that starts at 1 instead of 0 is always one too big.",
+    "Check the loop. <code>range(1, 3)</code> starts at index 1, so the first item is missed. The stop value is never reached.",
+    "Check each comparison. If 50 should pass, <code>m &gt; 50</code> is wrong and <code>m &gt;= 50</code> is right.",
+    "Pseudocode arrays often count from 1 and Python counts from 0, so read the loop limits with care.",
+    "After the correction, trace the algorithm again with a small example to make sure the answer is right."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/fix-answer-format.svg",
+     "alt": "A good answer to a find-the-error question. A table with three columns: Line, Error and Correction. The row reads: line 1, total = 1 starts the total at 1, correction total = 0",
+     "width": 640,
+     "height": 380,
+     "caption": "Give the line, the error and the correction."
+    },
+    {
+     "src": "python-course-2/fix-off-by-one.svg",
+     "alt": "The list Ali, Bo, Cat with indexes 0, 1 and 2. range(1, 3) visits only indexes 1 and 2, so Ali is missed. range(3) visits 0, 1 and 2, every item. Pseudocode arrays often count from 1, Python counts from 0",
+     "width": 640,
+     "height": 420,
+     "caption": "range(1, 3) misses the first item."
+    }
+   ],
+   "example": {
+    "title": "every name",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>range(3)</code> to <code>range(1, 3)</code> and see which name is lost.</p>",
+    "code": [
+     "names = [\"Ali\", \"Bo\", \"Cat\"]",
+     "for i in range(3):",
+     "    print(names[i])"
+    ],
+    "pseudo": [
+     "FOR I ← 1 TO 3",
+     "  OUTPUT Names[I]",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>Ali</code>, <code>Bo</code> and <code>Cat</code>: indexes 0, 1 and 2.",
+     "With <code>range(1, 3)</code> it shows only <code>Bo</code> and <code>Cat</code>. Ali is at index 0 and is missed.",
+     "The pseudocode loop runs from 1 to 3 because its array starts at 1."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This loop should add up all three numbers. Trace it to find the error. The first row is done for you.",
+     "code": [
+      "nums = [4, 6, 5]",
+      "t = 0",
+      "i = 0",
+      "while i < 2:",
+      "    t = t + nums[i]",
+      "    i = i + 1",
+      "print(t)"
+     ],
+     "columns": [
+      "t",
+      "i",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "4",
+       "1",
+       ""
+      ],
+      [
+       "10",
+       "2",
+       ""
+      ],
+      [
+       "",
+       "",
+       "10"
+      ]
+     ],
+     "given": 1,
+     "explain": "When i is 2 the test i < 2 is False, so nums[2] is never added. The program shows 10, not 15. The error is on line 4. Correction: while i < 3:"
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "total = 1",
+     "why": "The total starts one too big. Correction: start at 0.",
+     "right": "total = 0"
+    },
+    {
+     "wrong": "for i in range(1, 3):",
+     "why": "The first item, index 0, is missed in a list of 3.",
+     "right": "for i in range(3):"
+    },
+    {
+     "wrong": "if m > 50:",
+     "why": "50 should pass, but 50 is not more than 50.",
+     "right": "if m >= 50:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the start value",
+     "task": "<p>The program should show <code>Total: 15</code>. Find the error and write the correction.</p>",
+     "starter": [
+      "total = 1",
+      "for n in [4, 5, 6]:",
+      "    total = total + n",
+      "print(\"Total:\", total)",
+      ""
+     ],
+     "solution": [
+      "total = 0",
+      "for n in [4, 5, 6]:",
+      "    total = total + n",
+      "print(\"Total:\", total)"
+     ],
+     "explain": "<p>Line 1 is wrong: the total must start at 0. Correction: <code>total = 0</code>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the off-by-one",
+     "task": "<p>The program should show all three days. Fix it so it shows <code>Mon</code>, <code>Tue</code> and <code>Wed</code>.</p>",
+     "starter": [
+      "days = [\"Mon\", \"Tue\", \"Wed\"]",
+      "for i in range(1, 3):",
+      "    print(days[i])",
+      ""
+     ],
+     "solution": [
+      "days = [\"Mon\", \"Tue\", \"Wed\"]",
+      "for i in range(3):",
+      "    print(days[i])"
+     ],
+     "explain": "<p>Line 2 is wrong: <code>range(1, 3)</code> skips index 0. Correction: <code>for i in range(3):</code>.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two errors in the lowest",
+     "task": "<p>The program should show <code>Lowest: 4</code>. It has two errors: one on line 3 and one on line 4. Fix both.</p>",
+     "starter": [
+      "scores = [9, 6, 8, 4]",
+      "low = scores[0]",
+      "for i in range(1, 3):",
+      "    if scores[i] > low:",
+      "        low = scores[i]",
+      "print(\"Lowest:\", low)",
+      ""
+     ],
+     "solution": [
+      "scores = [9, 6, 8, 4]",
+      "low = scores[0]",
+      "for i in range(1, 4):",
+      "    if scores[i] < low:",
+      "        low = scores[i]",
+      "print(\"Lowest:\", low)"
+     ],
+     "explain": "<p>Line 3: the stop value 3 misses the last score, so use <code>range(1, 4)</code>. Line 4: for the lowest the test is <code>&lt;</code>.</p>"
+    }
+   ],
+   "remember": [
+    "Give the line number and the corrected line.",
+    "Check where loops start and stop: off-by-one errors hide there."
+   ]
+  },
+  {
+   "id": "amend-an-algorithm",
+   "lesson": "amend-an-algorithm",
+   "title": "Amend an algorithm",
+   "intro": "<p>To <strong>amend</strong> an algorithm is to change it so it does something new, and still does everything it did before. The exam may ask you to add a counter, a check or a new result.</p>",
+   "terms": [
+    {
+     "term": "Amend",
+     "say": "Change an algorithm so it does something new, and keep what it already did.",
+     "eg": "hot = hot + 1",
+     "mark": "hot"
+    },
+    {
+     "term": "Retest",
+     "say": "Running the old tests again after a change, to check nothing broke.",
+     "eg": "Total: 80",
+     "mark": "80"
+    },
+    {
+     "term": "Indentation",
+     "say": "The spaces at the start of a line. They decide which lines sit inside an if or a loop.",
+     "eg": "    total = total + t",
+     "mark": "    "
+    }
+   ],
+   "steps": [
+    "Work out what is new. To count the hot days you need three new things: a counter, a test, and a result.",
+    "Start the counter <strong>before</strong> the loop: <code>hot = 0</code>. Put it inside the loop and it resets every time round.",
+    "Put the test and <code>hot = hot + 1</code> <strong>inside</strong> the loop, so every temperature is checked.",
+    "Keep the old lines where they were. Do not move <code>total = total + t</code> inside the <code>if</code>, or only hot days are added.",
+    "Add the new result after the loop: <code>print(\"Hot days:\", hot)</code>.",
+    "Another amendment adds validation: a <code>while</code> loop that asks again until the answer is allowed.",
+    "<strong>Retest</strong>: run the old tests again. The total must still be right."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/amend-new-lines.svg",
+     "alt": "An amended program. The old lines, which add up the temperatures, are grey and unchanged. The new lines are green: hot = 0 before the loop, the if t > 20 test and hot = hot + 1 inside the loop, and print Hot days at the end",
+     "width": 640,
+     "height": 460,
+     "caption": "New lines added, old lines kept."
+    }
+   ],
+   "example": {
+    "title": "count the hot days",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>20</code> to <code>15</code> and predict the hot days before you run it.</p>",
+    "code": [
+     "temps = [14, 22, 19, 25]",
+     "total = 0",
+     "hot = 0",
+     "for t in temps:",
+     "    total = total + t",
+     "    if t > 20:",
+     "        hot = hot + 1",
+     "print(\"Total:\", total)",
+     "print(\"Hot days:\", hot)"
+    ],
+    "pseudo": [
+     "Total ← 0",
+     "Hot ← 0",
+     "FOR I ← 1 TO 4",
+     "  Total ← Total + T[I]",
+     "  IF T[I] > 20",
+     "    THEN",
+     "      Hot ← Hot + 1",
+     "  ENDIF",
+     "NEXT I",
+     "OUTPUT Total",
+     "OUTPUT Hot"
+    ],
+    "explain": [
+     "The program shows <code>Total: 80</code> and <code>Hot days: 2</code>: 22 and 25 are over 20.",
+     "With 15 it shows 3 hot days. The total is still 80, so the old feature still works.",
+     "The new lines are <code>hot = 0</code>, the <code>if</code> with its counter, and the last <code>print</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "        total = total + t",
+     "why": "Inside the if, only hot days are added. The old feature is broken.",
+     "right": "    total = total + t"
+    },
+    {
+     "wrong": "    hot = 0",
+     "why": "Inside the loop, the counter goes back to 0 every time round.",
+     "right": "hot = 0"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the cold days",
+     "task": "<p>Amend the program so it also counts the days under 10. It should show <code>Total: 70</code> and <code>Cold days: 1</code>.</p>",
+     "starter": [
+      "temps = [14, 22, 9, 25]",
+      "total = 0",
+      "for t in temps:",
+      "    total = total + t",
+      "print(\"Total:\", total)",
+      ""
+     ],
+     "solution": [
+      "temps = [14, 22, 9, 25]",
+      "total = 0",
+      "cold = 0",
+      "for t in temps:",
+      "    total = total + t",
+      "    if t < 10:",
+      "        cold = cold + 1",
+      "print(\"Total:\", total)",
+      "print(\"Cold days:\", cold)"
+     ],
+     "explain": "<p>Three new things: <code>cold = 0</code> before the loop, the test inside it, and the new <code>print</code>. The old lines stay.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add validation",
+     "task": "<p>The program saves any age. Amend it so it asks again until the age is from 5 to 17. Test it: <code>30</code> then <code>12</code> shows <code>Try again</code> then <code>Age saved: 12</code>.</p>",
+     "starter": [
+      "age = int(input(\"Age: \"))",
+      "print(\"Age saved:\", age)",
+      ""
+     ],
+     "solution": [
+      "age = int(input(\"Age: \"))",
+      "while age < 5 or age > 17:",
+      "    print(\"Try again\")",
+      "    age = int(input(\"Age: \"))",
+      "print(\"Age saved:\", age)"
+     ],
+     "solution_pseudo": [
+      "INPUT Age",
+      "WHILE Age < 5 OR Age > 17 DO",
+      "  OUTPUT \"Try again\"",
+      "  INPUT Age",
+      "ENDWHILE",
+      "OUTPUT \"Age saved: \", Age"
+     ],
+     "explain": "<p>The <code>while</code> loop sits between the input and the save. The old <code>print</code> is unchanged.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Find the lowest too",
+     "task": "<p>Amend the program so it also shows the lowest temperature. It should show <code>Total: 80</code> and <code>Lowest: 14</code>.</p>",
+     "starter": [
+      "temps = [14, 22, 19, 25]",
+      "total = 0",
+      "for t in temps:",
+      "    total = total + t",
+      "print(\"Total:\", total)",
+      ""
+     ],
+     "solution": [
+      "temps = [14, 22, 19, 25]",
+      "total = 0",
+      "low = temps[0]",
+      "for t in temps:",
+      "    total = total + t",
+      "    if t < low:",
+      "        low = t",
+      "print(\"Total:\", total)",
+      "print(\"Lowest:\", low)"
+     ],
+     "explain": "<p>Start <code>low</code> at the first temperature, not at 0. Then retest: the total is still 80.</p>"
+    }
+   ],
+   "remember": [
+    "Add new lines, but keep the old ones working.",
+    "Test the old feature again after you change the code."
+   ],
+   "trace": [
+    {
+     "ask": "Trace the amended program. The first row is done for you.",
+     "code": [
+      "temps = [12, 26, 19]",
+      "total = 0",
+      "hot = 0",
+      "for t in temps:",
+      "    total = total + t",
+      "    if t > 20:",
+      "        hot = hot + 1",
+      "print(total)",
+      "print(hot)"
+     ],
+     "columns": [
+      "t",
+      "total",
+      "hot",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "12",
+       "12",
+       "",
+       ""
+      ],
+      [
+       "26",
+       "38",
+       "1",
+       ""
+      ],
+      [
+       "19",
+       "57",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "57"
+      ],
+      [
+       "",
+       "",
+       "",
+       "1"
+      ]
+     ],
+     "given": 1,
+     "explain": "The total grows every time round. hot only goes up for 26, which is over 20. The program shows 57, then 1."
+    }
+   ]
+  },
+  {
+   "id": "plan-your-test-data",
+   "lesson": "plan-your-test-data",
+   "title": "Plan your test data",
+   "intro": "<p>Before you test a program, write a <strong>test plan</strong>: a table of the tests you will run, with the result you expect. Then run each test and compare the actual result.</p>",
+   "terms": [
+    {
+     "term": "Test plan",
+     "say": "A table of the tests you will run, with the data and the result you expect.",
+     "eg": "100 | extreme | Accepted",
+     "mark": "Accepted"
+    },
+    {
+     "term": "Expected result",
+     "say": "What the program should do with this test data. You work it out before running.",
+     "eg": "0 gives Accepted",
+     "mark": "Accepted"
+    },
+    {
+     "term": "Actual result",
+     "say": "What the program really did. If it is not the expected result, there is a bug.",
+     "eg": "0 gave Rejected",
+     "mark": "Rejected"
+    },
+    {
+     "term": "Normal data",
+     "say": "Valid data that the program should accept."
+    },
+    {
+     "term": "Abnormal data",
+     "say": "Data that the program should reject, such as the wrong data type or a value far outside the range."
+    },
+    {
+     "term": "Extreme data",
+     "say": "The largest and the smallest value that the program should accept."
+    },
+    {
+     "term": "Boundary data",
+     "say": "A value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them."
+    },
+    {
+     "term": "Test row",
+     "say": "One row of the test plan: the data, its kind, and the expected and actual results.",
+     "eg": "101 | boundary | Rejected",
+     "mark": "101"
+    },
+    {
+     "term": "Mismatch",
+     "say": "The actual result is not the expected result, so there is a bug.",
+     "eg": "Accepted, not Rejected",
+     "mark": "not"
+    }
+   ],
+   "steps": [
+    "A test plan has four columns: <code>Data</code>, <code>Kind</code>, <code>Expected</code> and <code>Actual</code>.",
+    "For marks from 0 to 100, choose one of each kind: normal <code>55</code>, abnormal <code>-20</code> or <code>abc</code>, extreme <code>0</code> and <code>100</code>, boundary <code>-1</code> and <code>101</code>.",
+    "Work out each <strong>expected result</strong> from the rules, <strong>before</strong> you run anything. Never copy it from what the program shows.",
+    "Run each test and write the <strong>actual result</strong> in the last column.",
+    "If a row has a <strong>mismatch</strong>, there is a bug. The kind of data tells you where to look.",
+    "Here 0 is rejected. It is extreme data, so the comparison <code>m &gt; 0</code> should be <code>m &gt;= 0</code>.",
+    "Fix the bug, then run the whole test plan again."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/testplan-mark-plan.svg",
+     "alt": "A test plan for a program that accepts marks from 0 to 100. Columns Data, Kind, Expected and Actual. 55 normal, Accepted. -20 abnormal, Rejected. 0 and 100 extreme, Accepted. -1 and 101 boundary, Rejected. The Actual column is empty until the tests are run",
+     "width": 640,
+     "height": 490,
+     "caption": "A test plan before the tests are run."
+    },
+    {
+     "src": "python-course-2/testplan-actual.svg",
+     "alt": "A test plan for marks from 0 to 100 with columns Data, Kind, Expected and Actual. 55 normal, expected Accepted, actual Accepted. -20 abnormal, expected Rejected, actual Rejected. 0 extreme, expected Accepted, actual Rejected, marked in red because they do not match. 101 boundary, expected Rejected, actual Rejected",
+     "width": 640,
+     "height": 460,
+     "caption": "A mismatch is marked where actual is not expected."
+    }
+   ],
+   "example": {
+    "title": "check a mark",
+    "intro": "<p>Click <strong>Try it</strong> five times. Type <code>55</code>, <code>0</code>, <code>100</code>, <code>-1</code> and <code>101</code>, and compare each result with the plan.</p>",
+    "code": [
+     "m = int(input(\"Mark: \"))",
+     "if m >= 0 and m <= 100:",
+     "    print(\"Accepted\")",
+     "else:",
+     "    print(\"Rejected\")"
+    ],
+    "pseudo": [
+     "INPUT Mark",
+     "IF Mark >= 0 AND Mark <= 100",
+     "  THEN",
+     "    OUTPUT \"Accepted\"",
+     "  ELSE",
+     "    OUTPUT \"Rejected\"",
+     "ENDIF"
+    ],
+    "explain": [
+     "<code>55</code>, <code>0</code> and <code>100</code> show <code>Accepted</code>. <code>-1</code> and <code>101</code> show <code>Rejected</code>.",
+     "Every actual result matches its expected result, so this version passes the test plan."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This program should accept marks from 0 to 100, but it has a bug. The five tests, in order, are 55, 0, 100, -1 and 101. Write the expected result, then the actual result of the program. The first row is done for you.",
+     "code": [
+      "m = int(input(\"Mark: \"))",
+      "if m > 0 and m <= 100:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Rejected\")"
+     ],
+     "columns": [
+      "Expected",
+      "Actual"
+     ],
+     "rows": [
+      [
+       "Accepted",
+       "Accepted"
+      ],
+      [
+       "Accepted",
+       "Rejected"
+      ],
+      [
+       "Accepted",
+       "Accepted"
+      ],
+      [
+       "Rejected",
+       "Rejected"
+      ],
+      [
+       "Rejected",
+       "Rejected"
+      ]
+     ],
+     "given": 1,
+     "explain": "The expected results come from the rules: 0 to 100 is accepted. The actual result for 0 is Rejected, a mismatch. The bug is m > 0, which should be m >= 0.",
+     "note": "Fill in every box with Accepted or Rejected."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "if m > 0 and m <= 100:",
+     "why": "0 is extreme data and should be accepted. This test rejects it.",
+     "right": "if m >= 0 and m <= 100:"
+    },
+    {
+     "wrong": "if m >= 0 and m < 100:",
+     "why": "100 is extreme data and should be accepted. This test rejects it.",
+     "right": "if m >= 0 and m <= 100:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Write the checker",
+     "task": "<p>Ask <code>Mark: </code>. Show <code>Accepted</code> for a mark from 0 to 100, or <code>Rejected</code> if not. Test it with <code>55</code> and <code>101</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "m = int(input(\"Mark: \"))",
+      "if m >= 0 and m <= 100:",
+      "    print(\"Accepted\")",
+      "else:",
+      "    print(\"Rejected\")"
+     ],
+     "solution_pseudo": [
+      "INPUT Mark",
+      "IF Mark >= 0 AND Mark <= 100",
+      "  THEN",
+      "    OUTPUT \"Accepted\"",
+      "  ELSE",
+      "    OUTPUT \"Rejected\"",
+      "ENDIF"
+     ],
+     "explain": "<p>Both limits are in the test, joined by <code>and</code>. 0 and 100 are accepted.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the bug with a test",
+     "task": "<p>A bus pass is for ages 13 to 18. Test it with <code>13</code>. It should show <code>Pass</code> but shows a different message. Fix the bug.</p>",
+     "starter": [
+      "age = int(input(\"Age: \"))",
+      "if age > 13 and age <= 18:",
+      "    print(\"Pass\")",
+      "else:",
+      "    print(\"No pass\")",
+      ""
+     ],
+     "solution": [
+      "age = int(input(\"Age: \"))",
+      "if age >= 13 and age <= 18:",
+      "    print(\"Pass\")",
+      "else:",
+      "    print(\"No pass\")"
+     ],
+     "explain": "<p>13 is the lowest age that is accepted, so the test must be <code>&gt;=</code>.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Pass the test plan",
+     "task": "<p>A password must have 8 to 12 characters. Ask <code>Password: </code> and show <code>OK</code> or <code>Bad length</code>. Test it with 7, 8, 12 and 13 characters. The expected results are <code>Bad length</code>, <code>OK</code>, <code>OK</code> and <code>Bad length</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "p = input(\"Password: \")",
+      "n = len(p)",
+      "if n >= 8 and n <= 12:",
+      "    print(\"OK\")",
+      "else:",
+      "    print(\"Bad length\")"
+     ],
+     "explain": "<p>8 and 12 are extreme data and must be accepted. 7 and 13 are boundary data and must be rejected.</p>"
+    }
+   ],
+   "remember": [
+    "Work out the expected result before you run the test.",
+    "Use at least one of each kind: normal, abnormal, extreme and boundary."
+   ]
+  },
+  {
+   "id": "testing-quiz-and-project",
+   "lesson": "testing-quiz-and-project",
+   "title": "The sponsored walk tracker",
+   "intro": "<p>The biggest programming question in the exam gives you a <strong>scenario</strong>: a short story about a real problem and a list of <strong>requirements</strong>. The project practises it: plan first, build one stage at a time, then test.</p>",
+   "terms": [
+    {
+     "term": "Scenario",
+     "say": "A short story about a real problem that a program must solve.",
+     "eg": "A school holds a sponsored walk.",
+     "mark": "sponsored walk"
+    },
+    {
+     "term": "Requirement",
+     "say": "One thing the program must do.",
+     "eg": "Total km",
+     "mark": "Total"
+    }
+   ],
+   "steps": [
+    "Read the scenario twice. List every <strong>requirement</strong>: each one is worth marks.",
+    "For the walk: input names and distances until <code>end</code>, validate 0 to 50 km, store in parallel arrays, show the total, the money at 2 per km, the top walker and how many walked over 20 km.",
+    "Plan before you type: which arrays, which loops, which results.",
+    "Build one stage at a time: input and validate first, then store, then the totals. Test after each stage.",
+    "<code>names</code> and <code>kms</code> are parallel arrays. The same index belongs to the same walker.",
+    "The top walker is found like the highest: keep <code>top</code>, the index of the highest so far, and show <code>names[top]</code>.",
+    "Test with normal, abnormal, extreme and boundary distances, and with no walkers at all."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/walk-project-plan.svg",
+     "alt": "The plan for the sponsored walk tracker. Read the scenario, then list the jobs: input each name and distance until end, validate the distance from 0 to 50 km, store names and kms in parallel arrays, find the total, the money at 2 per km, the top walker and how many walked over 20 km, then show the report. Test with normal, abnormal, extreme and boundary data",
+     "width": 640,
+     "height": 560,
+     "caption": "The plan for the sponsored walk tracker."
+    }
+   ],
+   "example": {
+    "title": "the walk tracker",
+    "intro": "<p>Click <strong>Try it</strong>. Type <code>Ana</code>, <code>12</code>, <code>Raj</code>, <code>60</code> (it is rejected), <code>25</code>, then <code>end</code>.</p>",
+    "code": [
+     "names = []",
+     "kms = []",
+     "name = input(\"Name: \")",
+     "while name != \"end\":",
+     "    k = int(input(\"Km: \"))",
+     "    while k < 0 or k > 50:",
+     "        print(\"Invalid\")",
+     "        k = int(input(\"Km: \"))",
+     "    names.append(name)",
+     "    kms.append(k)",
+     "    name = input(\"Name: \")",
+     "n = len(names)",
+     "print(\"Walkers:\", n)",
+     "total = 0",
+     "top = 0",
+     "over = 0",
+     "for i in range(n):",
+     "    total = total + kms[i]",
+     "    if kms[i] > kms[top]:",
+     "        top = i",
+     "    if kms[i] > 20:",
+     "        over = over + 1",
+     "if n == 0:",
+     "    print(\"No walkers\")",
+     "else:",
+     "    print(\"Total km:\", total)",
+     "    print(\"Money:\", total * 2)",
+     "    nm = names[top]",
+     "    best = kms[top]",
+     "    print(\"Top:\", nm, best)",
+     "    print(\"Over 20 km:\", over)"
+    ],
+    "explain": [
+     "The report shows <code>Walkers: 2</code>, <code>Total km: 37</code>, <code>Money: 74</code>, <code>Top: Raj 25</code> and <code>Over 20 km: 1</code>.",
+     "60 km is not allowed, so it shows <code>Invalid</code> and asks again.",
+     "If you type <code>end</code> straight away, it shows <code>No walkers</code> and does not crash."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for i in range(1, n):",
+     "why": "Index 0 is the first walker. This loop misses them.",
+     "right": "for i in range(n):"
+    },
+    {
+     "wrong": "if kms[i] >= 20:",
+     "why": "Over 20 km means more than 20, so exactly 20 does not count.",
+     "right": "if kms[i] > 20:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Valid distance",
+     "task": "<p>Ask <code>Km: </code>. If it is not from 0 to 50, show <code>Invalid</code> and ask again. Then show the saved distance. Test it: <code>60</code> then <code>12</code> shows <code>Invalid</code> then <code>Saved: 12</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "k = int(input(\"Km: \"))",
+      "while k < 0 or k > 50:",
+      "    print(\"Invalid\")",
+      "    k = int(input(\"Km: \"))",
+      "print(\"Saved:\", k)"
+     ],
+     "explain": "<p>The same validation loop as the project. It asks again until the distance is allowed.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Total and money",
+     "task": "<p>Ask <code>Km: </code> three times and add them up. The money is 2 per km. Test it: <code>12</code>, <code>0</code>, <code>25</code> shows <code>Total km: 37</code> and <code>Money: 74</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "total = 0",
+      "for i in range(3):",
+      "    k = int(input(\"Km: \"))",
+      "    total = total + k",
+      "print(\"Total km:\", total)",
+      "print(\"Money:\", total * 2)"
+     ],
+     "explain": "<p>Hand check: 12 + 0 + 25 = 37, and 37 x 2 = 74.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Top walker and over 20",
+     "task": "<p>Using the lists, show the top walker and how many walked over 20 km. It should show <code>Top: Raj 30</code> and <code>Over 20 km: 2</code>.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "kms = [12, 30, 25]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "kms = [12, 30, 25]",
+      "top = 0",
+      "over = 0",
+      "for i in range(3):",
+      "    if kms[i] > kms[top]:",
+      "        top = i",
+      "    if kms[i] > 20:",
+      "        over = over + 1",
+      "nm = names[top]",
+      "best = kms[top]",
+      "print(\"Top:\", nm, best)",
+      "print(\"Over 20 km:\", over)"
+     ],
+     "explain": "<p>Raj at index 1 has the most. 30 and 25 are over 20. Lee is index 2 and is checked too, because the loop starts at 0.</p>"
+    }
+   ],
+   "remember": [
+    "Read the scenario twice and list what the program must do.",
+    "Plan the arrays and loops first, then write the code, then test."
+   ],
+   "trace": [
+    {
+     "ask": "Trace the walk algorithm. The first row is done for you. Write the values that change each time round the loop.",
+     "code": [
+      "km = [8, 30, 30]",
+      "total = 0",
+      "best = 0",
+      "for i in range(3):",
+      "    total = total + km[i]",
+      "    if km[i] > km[best]:",
+      "        best = i",
+      "print(total)",
+      "print(best)"
+     ],
+     "columns": [
+      "i",
+      "total",
+      "best",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "8",
+       "",
+       ""
+      ],
+      [
+       "1",
+       "38",
+       "1",
+       ""
+      ],
+      [
+       "2",
+       "68",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "68"
+      ],
+      [
+       "",
+       "",
+       "",
+       "1"
+      ]
+     ],
+     "given": 1,
+     "explain": "At i = 1, 30 is more than 8, so best becomes 1. At i = 2, 30 is not more than 30, so best stays 1. The program shows 68, then 1."
+    }
+   ]
+  }
+ ]
+}
