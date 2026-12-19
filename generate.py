@@ -1854,6 +1854,15 @@ def unit_page(key, topic, lessons, preview):
     return f"{unit_title} | Compute Lounge", description, content
 
 
+# Shorter names for the unit cards on the course landing pages, so every card fits its title on one line (the same size as the
+# IGCSE ICT and KS3 cards). Only the card shows the short name; the unit page, side menus and lessons keep the full unit name.
+CARD_NAMES = {
+    "the-internet-and-its-uses": "The Internet",
+    "automated-and-emerging-technologies": "Emerging Tech",
+    "algorithm-design-and-problem-solving": "Algorithm Design",
+}
+
+
 def unit_card(key, topic, lessons, preview):
     """One unit card on a course page. A unit with built lessons is a collapsible card: the head is a
     button, and its list of lesson links slides open under it (js/main.js). A unit with no built
@@ -1862,19 +1871,21 @@ def unit_card(key, topic, lessons, preview):
     built = [i for i in lessons if i["course_key"] == key and i["unit"] == unit and lesson_link(i, preview)]
     count = sum(1 for i in built if not i.get("is_test") and not i.get("is_summary"))
     label = f"{count} lesson{'' if count == 1 else 's'}" if built else "Coming soon"
+    short = CARD_NAMES.get(unit, topic)                       # the name shown on the card
+    tip = f' title="{esc(topic)}"' if short != topic else ""   # the full name shows as a tooltip when the card name is shorter
     if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
-                f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(topic)}</h3></div></div>')
-        return f'<div class="card card-static" id="{unit}">{head}</div>'
+                f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(short)}</h3></div></div>')
+        return f'<div class="card card-static" id="{unit}"{tip}>{head}</div>'
     links = "".join(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
     if unit_has_overview(unit):
         links = f'<li><a href="{unit}.html">Unit overview</a></li>' + links
     return (
-        f'<div class="card card-unit" id="{unit}">'
+        f'<div class="card card-unit" id="{unit}"{tip}>'
         f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" '
         f'aria-controls="{unit}-lessons"><span class="unit-icon">{unit_icon(unit)}</span>'
         f'<span class="unit-text"><span class="card-label">{label}</span>'
-        f'<span class="card-title">{esc(topic)}</span></span>'
+        f'<span class="card-title">{esc(short)}</span></span>'
         f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
         f'<div class="unit-panel" id="{unit}-lessons"><ul class="unit-lessons">{links}</ul></div>'
         f'</div>'

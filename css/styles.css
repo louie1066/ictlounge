@@ -8215,7 +8215,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .course-card--tiles .unit-icon-svg { width: 30px; height: 30px; }
   .course-card--tiles ul.unit-lessons { padding-left: 62px; }   /* 12px gutter + 40px icon + 10px gap */
 }
-@media (min-width: 1024px) and (max-width: 1119px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
   /* The columns are narrowest here (the right-hand card takes a share), so the cards go to 2 columns instead of shrinking the text further. */
   .course-card--tiles .grid { grid-template-columns: repeat(2, 1fr); }
 }
