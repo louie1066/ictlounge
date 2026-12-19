@@ -1,0 +1,1775 @@
+{
+ "title": "Section 7 Notes: 2D Arrays",
+ "summary": "Detailed notes for Section 7 of Python for Real Projects: 2D arrays, rows and columns, reading and changing cells, nested loops, row and column totals, building and searching a grid, tracing nested loops and noughts and crosses, with Python beside Cambridge pseudocode, trace tables to fill in and practice tasks.",
+ "concepts": [
+  {
+   "id": "rows-and-columns",
+   "lesson": "rows-and-columns",
+   "title": "Rows and columns",
+   "intro": "<p>A <strong>2D array</strong> stores values in a grid, like desks in a classroom. In Python it is a list of lists: one small list for each row, all inside one big list.</p>",
+   "terms": [
+    {
+     "term": "2D array",
+     "say": "A list that holds other lists, set out in rows and columns.",
+     "eg": "grid = [[1, 2], [3, 4]]",
+     "mark": "[[1, 2], [3, 4]]"
+    },
+    {
+     "term": "Row",
+     "say": "One line of cells going across.",
+     "eg": "grid[1]",
+     "mark": "[1]"
+    },
+    {
+     "term": "Column",
+     "say": "One line of cells going down.",
+     "eg": "grid[0][2], grid[1][2]",
+     "mark": "[2]"
+    },
+    {
+     "term": "Row index",
+     "say": "The first number. It picks the row.",
+     "eg": "grid[2][0]",
+     "mark": "[2]"
+    },
+    {
+     "term": "Column index",
+     "say": "The second number. It picks the cell in that row.",
+     "eg": "grid[2][0]",
+     "mark": "[0]"
+    },
+    {
+     "term": "Cell",
+     "say": "One box in a grid. You find it with its row and its column.",
+     "eg": "grid[1][2]",
+     "mark": "[1][2]"
+    },
+    {
+     "term": "ARRAY[1:3, 1:3]",
+     "say": "Pseudocode for a grid with rows 1 to 3 and columns 1 to 3. Both start at 1.",
+     "eg": "ARRAY[1:3, 1:3] OF STRING",
+     "mark": "1:3, 1:3"
+    }
+   ],
+   "steps": [
+    "Write each row as a list: <code>[\"Ava\", \"Ben\", \"Cal\"]</code>.",
+    "Put all the rows inside one big list. That is a 2D array.",
+    "Write each row on its own line, so the code looks like the grid.",
+    "To read one cell, give the row index first, then the column index: <code>seats[1][2]</code>.",
+    "With only one index you get a whole row: <code>seats[0]</code>.",
+    "Python counts rows and columns from 0, so the top left cell is <code>seats[0][0]</code>.",
+    "Pseudocode counts from 1 and uses one pair of brackets with a comma: <code>Seats[1, 1]</code>."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/grid-rows-columns.svg",
+     "alt": "The seating plan drawn as a grid of 3 rows and 3 columns: Ava, Ben, Cal in row 0; Dev, Eli, Fay in row 1; Gus, Hal, Ivy in row 2. Row 1 is shaded across the grid. Column 2 is shaded down the grid. Fay is where they cross: seats[1][2]",
+     "width": 640,
+     "height": 470,
+     "caption": "A row goes across. A column goes down."
+    },
+    {
+     "src": "python-course-2/grid-lookup.svg",
+     "alt": "Finding seats[2][0] in two steps. Step 1: the row index 2 goes down to the bottom row, Gus, Hal, Ivy. Step 2: the column index 0 goes along that row to the first cell, Gus",
+     "width": 640,
+     "height": 450,
+     "caption": "Go down to the row, then along to the cell."
+    },
+    {
+     "src": "python-course-2/grid-index-0-1.svg",
+     "alt": "The same 3 by 3 grid numbered two ways. Python numbers the rows and columns 0, 1, 2, and the top left cell is seats[0][0]. Pseudocode numbers them 1, 2, 3, and the same cell is Seats[1, 1]",
+     "width": 640,
+     "height": 460,
+     "caption": "Python starts at 0. Pseudocode starts at 1."
+    }
+   ],
+   "example": {
+    "title": "the seating plan",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>seats[1][2]</code> to <code>seats[2][0]</code> and run it again.</p>",
+    "code": [
+     "seats = [",
+     "    [\"Ava\", \"Ben\", \"Cal\"],",
+     "    [\"Dev\", \"Eli\", \"Fay\"],",
+     "    [\"Gus\", \"Hal\", \"Ivy\"]",
+     "]",
+     "print(seats[1][2])",
+     "print(seats[0])"
+    ],
+    "pseudo": [
+     "DECLARE Seats :",
+     "  ARRAY[1:3, 1:3] OF STRING",
+     "OUTPUT Seats[2, 3]"
+    ],
+    "explain": [
+     "<code>seats[1][2]</code> is row 1, column 2, so the program shows <code>Fay</code>.",
+     "<code>seats[0]</code> has one index, so it shows the whole first row: <code>['Ava', 'Ben', 'Cal']</code>.",
+     "In pseudocode the same cell is <code>Seats[2, 3]</code>, because it counts from 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "print(seats[3][0])",
+     "why": "There are 3 rows, numbered 0, 1 and 2. There is no row 3, so Python gives an IndexError.",
+     "right": "print(seats[2][0])"
+    },
+    {
+     "wrong": "print(seats[1, 2])",
+     "why": "The comma is pseudocode. Python needs two pairs of square brackets.",
+     "right": "print(seats[1][2])"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pick a snack",
+     "task": "<p>A snack machine has crisps and nuts in row 1, and apple and juice in row 2. Turn this pseudocode into Python. It should output <code>juice</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "snacks = [",
+      "    [\"crisps\", \"nuts\"],",
+      "    [\"apple\", \"juice\"]",
+      "]",
+      "print(snacks[1][1])"
+     ],
+     "pseudo": [
+      "// Snacks is ARRAY[1:2, 1:2]",
+      "OUTPUT Snacks[2, 2]"
+     ],
+     "explain": "<p>Pseudocode row 2, column 2 is Python row 1, column 1. Take 1 away from each.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the corners",
+     "task": "<p>Add up the four corner cells of the grid. It should output <code>Corners: 20</code>.</p>",
+     "starter": [
+      "g = [",
+      "    [2, 9, 4],",
+      "    [7, 5, 3],",
+      "    [6, 1, 8]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "g = [",
+      "    [2, 9, 4],",
+      "    [7, 5, 3],",
+      "    [6, 1, 8]",
+      "]",
+      "top = g[0][0] + g[0][2]",
+      "low = g[2][0] + g[2][2]",
+      "print(\"Corners:\", top + low)"
+     ],
+     "solution_pseudo": [
+      "Top ← G[1, 1] + G[1, 3]",
+      "Low ← G[3, 1] + G[3, 3]",
+      "OUTPUT \"Corners: \", Top + Low"
+     ],
+     "explain": "<p>The corners are row 0 and row 2, column 0 and column 2: 2 + 4 + 6 + 8 = 20. Two helper variables keep the lines short.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who sits there?",
+     "task": "<p>Ask for a row and a seat, both counting from 1, and output who sits there. Test it: row 3, seat 2 gives <code>Hal</code>. Row 1, seat 1 gives <code>Ava</code>.</p>",
+     "starter": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "r = int(input(\"Row: \"))",
+      "c = int(input(\"Seat: \"))",
+      "print(seats[r - 1][c - 1])"
+     ],
+     "explain": "<p>People count from 1 but Python counts from 0, so take 1 away from both numbers.</p>"
+    }
+   ],
+   "remember": [
+    "A 2D array is a list of lists.",
+    "Write the row first, then the column.",
+    "Python starts at 0, but pseudocode often starts at 1."
+   ]
+  },
+  {
+   "id": "reading-and-changing-cells",
+   "lesson": "reading-and-changing-cells",
+   "title": "Reading and changing cells",
+   "intro": "<p>You change one cell of a grid the same way as one element of a list, but with two indexes. <code>len</code> tells you how many rows and columns a grid has.</p>",
+   "terms": [
+    {
+     "term": "len(grid)",
+     "say": "The number of rows, because the big list holds one list for each row.",
+     "eg": "rows = len(grid)",
+     "mark": "len(grid)"
+    },
+    {
+     "term": "len(grid[0])",
+     "say": "The number of columns: how many cells are in the first row.",
+     "eg": "cols = len(grid[0])",
+     "mark": "grid[0]"
+    },
+    {
+     "term": "IndexError",
+     "say": "The error Python gives when an index is past the end of a row or of the grid.",
+     "eg": "grid[3][0]",
+     "mark": "[3]"
+    }
+   ],
+   "steps": [
+    "To change a cell, put it on the left of <code>=</code>: <code>cinema[1][2] = \"X\"</code>.",
+    "Only that one cell changes. Every other cell stays the same.",
+    "<code>len(cinema)</code> counts the rows.",
+    "<code>len(cinema[0])</code> counts the cells in row 0, which is the number of columns. Every row has the same length.",
+    "The last row is <code>len(grid) - 1</code>. The last column is <code>len(grid[0]) - 1</code>.",
+    "Before you change a cell, read it with <code>if</code> to check it is free.",
+    "In pseudocode, change a cell with an arrow: <code>Cinema[2, 3] ← \"X\"</code>."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/grid-change.svg",
+     "alt": "Before: a cinema of 3 rows and 4 seats, all free, shown as dashes. The line cinema[1][2] = \"X\" changes one cell. After: row 1, seat 2 holds X and every other seat is still free",
+     "width": 640,
+     "height": 470,
+     "caption": "One line changes one cell."
+    },
+    {
+     "src": "python-course-2/grid-len.svg",
+     "alt": "A grid of 3 rows and 4 columns. An arrow down the side is labelled len(grid) = 3, the number of rows. An arrow along the top row is labelled len(grid[0]) = 4, the number of columns",
+     "width": 640,
+     "height": 440,
+     "caption": "len counts rows. len of a row counts columns."
+    }
+   ],
+   "example": {
+    "title": "check before you book",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>c</code> to 1 and <code>r</code> to 0, and run it again.</p>",
+    "code": [
+     "cinema = [",
+     "    [\"-\", \"X\", \"-\"],",
+     "    [\"-\", \"-\", \"-\"]",
+     "]",
+     "r = 1",
+     "c = 0",
+     "if cinema[r][c] == \"-\":",
+     "    cinema[r][c] = \"X\"",
+     "    print(\"Booked\")",
+     "else:",
+     "    print(\"Taken\")",
+     "print(cinema[r])"
+    ],
+    "pseudo": [
+     "R ← 2",
+     "C ← 1",
+     "IF Cinema[R, C] = \"-\"",
+     "  THEN",
+     "    Cinema[R, C] ← \"X\"",
+     "    OUTPUT \"Booked\"",
+     "  ELSE",
+     "    OUTPUT \"Taken\"",
+     "ENDIF"
+    ],
+    "explain": [
+     "Row 1, seat 0 is free, so the program shows <code>Booked</code> and then <code>['X', '-', '-']</code>.",
+     "Row 0, seat 1 already holds X, so with those numbers it shows <code>Taken</code>.",
+     "In pseudocode <code>R</code> is 2 and <code>C</code> is 1, because it counts from 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "cinema[c][r] = \"X\"",
+     "why": "The row always comes first. With the indexes swapped you change the wrong seat, or get an IndexError.",
+     "right": "cinema[r][c] = \"X\""
+    },
+    {
+     "wrong": "cols = len(cinema)",
+     "why": "len(cinema) counts the rows, not the columns.",
+     "right": "cols = len(cinema[0])"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mark the treasure",
+     "task": "<p>Turn this pseudocode into Python. Make the grid <code>m</code> first, then show row 2. It should output <code>['.', '.', 'T']</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "m = [",
+      "    [\".\", \".\", \".\"],",
+      "    [\".\", \".\", \".\"]",
+      "]",
+      "m[1][2] = \"T\"",
+      "print(m[1])"
+     ],
+     "pseudo": [
+      "// M is ARRAY[1:2, 1:3]",
+      "// and every cell holds \".\"",
+      "M[2, 3] ← \"T\""
+     ],
+     "explain": "<p>Pseudocode row 2, column 3 is Python row 1, column 2. <code>m[1]</code> is the whole second row.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the spaces",
+     "task": "<p>A car park has rows of spaces, and 0 means a space is empty. Use <code>len</code> to work out how many spaces there are. It should output <code>Spaces: 15</code>. Then add a row and run it again: it should show 20.</p>",
+     "starter": [
+      "park = [",
+      "    [0, 0, 0, 0, 0],",
+      "    [0, 0, 0, 0, 0],",
+      "    [0, 0, 0, 0, 0]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "park = [",
+      "    [0, 0, 0, 0, 0],",
+      "    [0, 0, 0, 0, 0],",
+      "    [0, 0, 0, 0, 0]",
+      "]",
+      "rows = len(park)",
+      "cols = len(park[0])",
+      "print(\"Spaces:\", rows * cols)"
+     ],
+     "solution_pseudo": [
+      "Rows ← 3",
+      "Cols ← 5",
+      "OUTPUT \"Spaces: \", Rows * Cols"
+     ],
+     "explain": "<p>3 rows times 5 columns is 15. With <code>len</code>, the answer changes by itself when the grid changes.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Book a seat",
+     "task": "<p>Ask for a row and a seat, both counting from 1. If the seat holds <code>-</code>, put <code>X</code> in it and output <code>Booked</code>. If not, output <code>Taken</code>. Then show that row. Test it: row 1, seat 2 gives <code>Taken</code>. Row 2, seat 3 gives <code>Booked</code> and <code>['-', '-', 'X']</code>.</p>",
+     "starter": [
+      "cinema = [",
+      "    [\"-\", \"X\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "cinema = [",
+      "    [\"-\", \"X\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "r = int(input(\"Row: \")) - 1",
+      "c = int(input(\"Seat: \")) - 1",
+      "if cinema[r][c] == \"-\":",
+      "    cinema[r][c] = \"X\"",
+      "    print(\"Booked\")",
+      "else:",
+      "    print(\"Taken\")",
+      "print(cinema[r])"
+     ],
+     "solution_pseudo": [
+      "INPUT R, C",
+      "IF Cinema[R, C] = \"-\"",
+      "  THEN",
+      "    Cinema[R, C] ← \"X\"",
+      "    OUTPUT \"Booked\"",
+      "  ELSE",
+      "    OUTPUT \"Taken\"",
+      "ENDIF"
+     ],
+     "explain": "<p>Taking 1 away straight after <code>input</code> turns the seat people count into the index Python uses. The pseudocode does not need this, because its array starts at 1.</p>"
+    }
+   ],
+   "remember": [
+    "<code>len(grid)</code> gives the number of rows.",
+    "<code>len(grid[0])</code> gives the number of columns.",
+    "Use an index that is too big and the program crashes."
+   ]
+  },
+  {
+   "id": "looping-through-a-grid",
+   "lesson": "looping-through-a-grid",
+   "title": "Looping through a grid",
+   "intro": "<p>To visit every cell you need a <strong>nested loop</strong>: one loop inside another. The outer loop picks a row, and the inner loop goes along it.</p>",
+   "terms": [
+    {
+     "term": "Outer loop",
+     "say": "The loop on the outside. It runs once for each row.",
+     "eg": "for r in range(rows):",
+     "mark": "r"
+    },
+    {
+     "term": "Inner loop",
+     "say": "The loop inside. It runs through every column for each row.",
+     "eg": "for c in range(cols):",
+     "mark": "c"
+    },
+    {
+     "term": "Nested loop",
+     "say": "A loop inside another loop. The inner loop runs all the way through each time the outer loop goes round once.",
+     "eg": "for x in row:",
+     "mark": "row"
+    },
+    {
+     "term": "end=\" \"",
+     "say": "Ends a print with a space instead of a new line, so the next value goes on the same line.",
+     "eg": "print(x, end=\" \")",
+     "mark": "end=\" \""
+    }
+   ],
+   "steps": [
+    "Store the size first: <code>rows = len(g)</code> and <code>cols = len(g[0])</code>.",
+    "The outer loop picks a row: <code>for r in range(rows):</code>.",
+    "Indent the inner loop inside it: <code>for c in range(cols):</code>.",
+    "Indent again for the code that uses each cell: <code>g[r][c]</code>.",
+    "The inner loop goes along the whole row before <code>r</code> changes.",
+    "To print a grid, use <code>end=\" \"</code> in the inner loop, and an empty <code>print()</code> after it.",
+    "If you only read the values, <code>for row in g:</code> and <code>for x in row:</code> need no indexes."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/grid-loop-order.svg",
+     "alt": "A grid of 2 rows and 3 columns holding 1 to 6. Numbered arrows show the order the loops visit the cells: along row 0 from left to right, then back to the start of row 1 and along it. The outer loop picks the row, r = 0 then r = 1. The inner loop goes along it, c = 0, 1, 2",
+     "width": 640,
+     "height": 460,
+     "caption": "Along row 0, then along row 1."
+    },
+    {
+     "src": "python-course-2/grid-print-rows.svg",
+     "alt": "The code that prints a grid. print(g[r][c], end=\" \") runs inside the inner loop and keeps the values on one line with spaces. print() lines up with the inner loop, so it runs after each row and starts a new line. The output is 1 2 3, then 4 5 6 on the next line",
+     "width": 640,
+     "height": 460,
+     "caption": "print() after the inner loop starts a new row."
+    }
+   ],
+   "example": {
+    "title": "print the grid",
+    "intro": "<p>Click <strong>Try it</strong>. Then move <code>print()</code> 4 spaces to the right, so it is inside the inner loop, and run it again.</p>",
+    "code": [
+     "g = [",
+     "    [1, 2, 3],",
+     "    [4, 5, 6]",
+     "]",
+     "rows = len(g)",
+     "cols = len(g[0])",
+     "for r in range(rows):",
+     "    for c in range(cols):",
+     "        x = g[r][c]",
+     "        print(x, end=\" \")",
+     "    print()"
+    ],
+    "pseudo": [
+     "FOR R ← 1 TO 2",
+     "  FOR C ← 1 TO 3",
+     "    OUTPUT G[R, C]",
+     "  NEXT C",
+     "NEXT R"
+    ],
+    "explain": [
+     "The program shows <code>1 2 3</code> and then <code>4 5 6</code> on the next line.",
+     "The inner loop runs 3 times for each of the 2 rows: 6 cells in all.",
+     "With <code>print()</code> inside the inner loop, every value goes on its own line."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the order the loops visit the cells. The first row is done for you.",
+     "code": [
+      "g = [[7, 8], [9, 6]]",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        print(g[r][c])"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 2",
+      "    OUTPUT G[R, C]",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "",
+       "7"
+      ],
+      [
+       "",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "",
+       "8"
+      ],
+      [
+       "1",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "",
+       "9"
+      ],
+      [
+       "",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "",
+       "6"
+      ]
+     ],
+     "given": 1,
+     "explain": "r stays 0 while c goes 0, 1, so 7 and 8 come out. Then r becomes 1 and c starts again at 0, so 9 and 6 come out."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "for c in range(len(g)):",
+     "why": "len(g) counts the rows. If there are fewer rows than columns, the last columns are missed.",
+     "right": "for c in range(len(g[0])):"
+    },
+    {
+     "wrong": "print(x)",
+     "why": "Without end=\" \" every value goes on its own line, so it does not look like a grid.",
+     "right": "print(x, end=\" \")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Times table grid",
+     "task": "<p>Turn this pseudocode into Python. Keep each row on one line, so it outputs <code>1 2 3</code>, <code>2 4 6</code> and <code>3 6 9</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "for r in range(1, 4):",
+      "    for c in range(1, 4):",
+      "        print(r * c, end=\" \")",
+      "    print()"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 3",
+      "    OUTPUT R * C",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "explain": "<p><code>range(1, 4)</code> gives 1, 2 and 3, the same as <code>1 TO 3</code> in pseudocode.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the even numbers",
+     "task": "<p>Use two loops to count the even numbers in the grid. It should output <code>Even: 4</code>.</p>",
+     "starter": [
+      "g = [",
+      "    [3, 8, 5],",
+      "    [2, 7, 4],",
+      "    [9, 6, 1]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "g = [",
+      "    [3, 8, 5],",
+      "    [2, 7, 4],",
+      "    [9, 6, 1]",
+      "]",
+      "count = 0",
+      "for row in g:",
+      "    for x in row:",
+      "        if x % 2 == 0:",
+      "            count = count + 1",
+      "print(\"Even:\", count)"
+     ],
+     "solution_pseudo": [
+      "Count ← 0",
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 3",
+      "    IF G[R, C] MOD 2 = 0",
+      "      THEN",
+      "        Count ← Count + 1",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R",
+      "OUTPUT \"Even: \", Count"
+     ],
+     "explain": "<p>A number is even when it divides by 2 with nothing left over: <code>x % 2 == 0</code>. The evens are 8, 2, 4 and 6.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Draw a box",
+     "task": "<p>Ask for a number of rows and a number of columns. Draw a box of <code>#</code> that size, with a space after each one. Test it: 2 rows and 4 columns gives <code># # # #</code> on 2 lines.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "h = int(input(\"Rows: \"))",
+      "w = int(input(\"Columns: \"))",
+      "for r in range(h):",
+      "    for c in range(w):",
+      "        print(\"#\", end=\" \")",
+      "    print()"
+     ],
+     "explain": "<p>The program never uses <code>r</code> or <code>c</code>. The loops are only there to repeat the right number of times.</p>"
+    }
+   ],
+   "remember": [
+    "The outer loop goes through the rows.",
+    "The inner loop goes through the columns.",
+    "The inner loop finishes before the outer loop moves on."
+   ]
+  },
+  {
+   "id": "row-and-column-totals",
+   "lesson": "row-and-column-totals",
+   "title": "Row and column totals",
+   "intro": "<p>Adding up each row gives a <strong>row total</strong>. Adding up each column gives a <strong>column total</strong>. The big question is where to set the total back to 0.</p>",
+   "terms": [
+    {
+     "term": "Row total",
+     "say": "Everything in one row added up.",
+     "eg": "total = total + grid[r][c]",
+     "mark": "grid[r][c]"
+    },
+    {
+     "term": "Column total",
+     "say": "Everything in one column added up. You swap the loops for this.",
+     "eg": "total = total + row[c]",
+     "mark": "row[c]"
+    },
+    {
+     "term": "Grand total",
+     "say": "Every value in the grid added up. Set it to 0 once, before both loops.",
+     "eg": "whole = whole + x",
+     "mark": "whole"
+    }
+   ],
+   "steps": [
+    "For one row, loop along it and add each value: <code>total = total + x</code>.",
+    "For every row, put that loop inside an outer loop over the rows.",
+    "Set <code>total = 0</code> inside the outer loop, before the inner loop, so each row starts again from 0.",
+    "Print the total after the inner loop, lined up with it, so it prints once for each row.",
+    "For column totals, swap the loops: the columns go on the outside and the rows inside.",
+    "Inside, <code>row[c]</code> takes column <code>c</code> from each row in turn.",
+    "For a grand total, set it to 0 once, before both loops."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/grid-row-totals.svg",
+     "alt": "The step counter grid: Zoe 4, 6, 5, 7, 3; Raj 5, 2, 6, 4, 5; Mia 7, 5, 8, 6, 4. An arrow runs along each row to its total at the end: Zoe 25, Raj 22, Mia 30",
+     "width": 640,
+     "height": 450,
+     "caption": "A row total goes along a row."
+    },
+    {
+     "src": "python-course-2/grid-reset-total.svg",
+     "alt": "Where total = 0 goes. On the left, inside the outer loop: each row starts at 0, giving Zoe 25, Raj 22, Mia 30. On the right, before both loops: the total never goes back to 0 and keeps growing, giving Zoe 25, Raj 47, Mia 77",
+     "width": 640,
+     "height": 470,
+     "caption": "Reset the total inside the outer loop."
+    },
+    {
+     "src": "python-course-2/grid-column-totals.svg",
+     "alt": "The same step counter grid with an arrow down each column to a total underneath: Day 1 16, Day 2 13, Day 3 19, Day 4 17, Day 5 12. For column totals, the column loop is on the outside and the inner loop goes down the rows",
+     "width": 640,
+     "height": 450,
+     "caption": "A column total goes down a column."
+    }
+   ],
+   "example": {
+    "title": "steps for each friend",
+    "intro": "<p>Three friends wore step counters for 5 days. Each row is one friend, in thousands of steps. Click <strong>Try it</strong>. Then move <code>total = 0</code> above the outer loop and run it again.</p>",
+    "code": [
+     "names = [\"Zoe\", \"Raj\", \"Mia\"]",
+     "steps = [",
+     "    [4, 6, 5, 7, 3],",
+     "    [5, 2, 6, 4, 5],",
+     "    [7, 5, 8, 6, 4]",
+     "]",
+     "for r in range(3):",
+     "    total = 0",
+     "    for x in steps[r]:",
+     "        total = total + x",
+     "    print(names[r], total)"
+    ],
+    "pseudo": [
+     "FOR R ← 1 TO 3",
+     "  Total ← 0",
+     "  FOR C ← 1 TO 5",
+     "    Total ← Total +",
+     "      Steps[R, C]",
+     "  NEXT C",
+     "  OUTPUT Names[R], Total",
+     "NEXT R"
+    ],
+    "explain": [
+     "The program shows <code>Zoe 25</code>, <code>Raj 22</code> and <code>Mia 30</code>.",
+     "<code>names</code> is a parallel array, so <code>names[r]</code> goes with row <code>r</code>.",
+     "With <code>total = 0</code> above both loops, the totals keep growing: Raj gets 47 and Mia 77."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace these column totals. Watch where total goes back to 0.",
+     "code": [
+      "g = [[1, 4], [3, 2]]",
+      "for c in range(2):",
+      "    total = 0",
+      "    for r in range(2):",
+      "        x = g[r][c]",
+      "        total = total + x",
+      "    print(total)"
+     ],
+     "pseudo": [
+      "FOR C ← 1 TO 2",
+      "  Total ← 0",
+      "  FOR R ← 1 TO 2",
+      "    Total ← Total + G[R, C]",
+      "  NEXT R",
+      "  OUTPUT Total",
+      "NEXT C"
+     ],
+     "columns": [
+      "c",
+      "r",
+      "total",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "4",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "4"
+      ],
+      [
+       "1",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "4",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "6",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "6"
+      ]
+     ],
+     "given": 1,
+     "explain": "Column 0 holds 1 and 3, so total goes 0, 1, 4 and 4 is printed. Then total goes back to 0. Column 1 holds 4 and 2, so total goes 4, 6 and 6 is printed."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "total = 0 before both loops",
+     "why": "The total never goes back to 0, so each row adds on to the one before. Raj gets 47 instead of 22.",
+     "right": "total = 0 in the outer loop"
+    },
+    {
+     "wrong": "total = total + row[0]",
+     "why": "This always adds column 0. For column totals, use the column the outer loop is on.",
+     "right": "total = total + row[c]"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One row of sales",
+     "task": "<p>Turn this pseudocode into Python. It adds up row 2 of the sales grid and should output <code>16</code>.</p>",
+     "starter": [
+      "sales = [",
+      "    [3, 5, 2, 4],",
+      "    [6, 1, 7, 2]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "sales = [",
+      "    [3, 5, 2, 4],",
+      "    [6, 1, 7, 2]",
+      "]",
+      "total = 0",
+      "for x in sales[1]:",
+      "    total = total + x",
+      "print(total)"
+     ],
+     "pseudo": [
+      "Total ← 0",
+      "FOR C ← 1 TO 4",
+      "  Total ← Total + Sales[2, C]",
+      "NEXT C",
+      "OUTPUT Total"
+     ],
+     "explain": "<p>Pseudocode row 2 is <code>sales[1]</code> in Python. Looping over that one row needs only one loop.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Totals for each test",
+     "task": "<p>Each row holds one student's marks on 3 tests. Output a column total for each test: <code>Test 1 22</code>, <code>Test 2 20</code> and <code>Test 3 21</code>.</p>",
+     "starter": [
+      "marks = [",
+      "    [7, 5, 9],",
+      "    [6, 8, 4],",
+      "    [9, 7, 8]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "marks = [",
+      "    [7, 5, 9],",
+      "    [6, 8, 4],",
+      "    [9, 7, 8]",
+      "]",
+      "for c in range(3):",
+      "    total = 0",
+      "    for row in marks:",
+      "        total = total + row[c]",
+      "    t = c + 1",
+      "    print(\"Test\", t, total)"
+     ],
+     "solution_pseudo": [
+      "FOR C ← 1 TO 3",
+      "  Total ← 0",
+      "  FOR R ← 1 TO 3",
+      "    Total ← Total +",
+      "      Marks[R, C]",
+      "  NEXT R",
+      "  OUTPUT \"Test \", C, Total",
+      "NEXT C"
+     ],
+     "explain": "<p>The test is the column, so the column loop goes on the outside. <code>t = c + 1</code> numbers the tests from 1.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wettest town",
+     "task": "<p>Each row holds 4 weeks of rain for one town. Output each town's total, then the town with the most rain. It should output <code>Leeds 55</code>, <code>Rome 9</code> and <code>Wettest: Leeds</code>.</p>",
+     "starter": [
+      "towns = [\"Leeds\", \"Rome\"]",
+      "rain = [",
+      "    [12, 30, 8, 5],",
+      "    [2, 0, 6, 1]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "towns = [\"Leeds\", \"Rome\"]",
+      "rain = [",
+      "    [12, 30, 8, 5],",
+      "    [2, 0, 6, 1]",
+      "]",
+      "best = 0",
+      "wet = \"\"",
+      "for r in range(2):",
+      "    total = 0",
+      "    for x in rain[r]:",
+      "        total = total + x",
+      "    print(towns[r], total)",
+      "    if total > best:",
+      "        best = total",
+      "        wet = towns[r]",
+      "print(\"Wettest:\", wet)"
+     ],
+     "explain": "<p>The <code>if</code> goes after the inner loop, once the row total is finished. It keeps the biggest total in <code>best</code> and that town's name in <code>wet</code>.</p>"
+    }
+   ],
+   "remember": [
+    "Set the total back to 0 inside the outer loop, before the inner loop.",
+    "For column totals, put the column loop on the outside."
+   ]
+  },
+  {
+   "id": "build-and-search-a-grid",
+   "lesson": "build-and-search-a-grid",
+   "title": "Build and search a grid",
+   "intro": "<p>Loops can build a grid for you, one row at a time. A search in a grid is a linear search with two loops, and it must save both the row and the column of a match.</p>",
+   "terms": [
+    {
+     "term": "Empty row",
+     "say": "A new empty list, made inside the outer loop, so every row is its own list.",
+     "eg": "row = []",
+     "mark": "[]"
+    },
+    {
+     "term": "Saved position",
+     "say": "The row and column copied into other variables at the moment a match is found.",
+     "eg": "col = c",
+     "mark": "col"
+    }
+   ],
+   "steps": [
+    "To build a grid, start with an empty list: <code>board = []</code>.",
+    "In the outer loop, make a new empty row: <code>row = []</code>.",
+    "In the inner loop, add each cell to the row with <code>append</code>.",
+    "After the inner loop, append the finished row to the grid.",
+    "To search, set <code>found = False</code>, then check every cell with two loops.",
+    "When a cell matches, set <code>found = True</code> and save <code>row = r</code> and <code>col = c</code>.",
+    "After the loops, <code>r</code> and <code>c</code> hold the last cell visited, not the match, so use <code>row</code> and <code>col</code>."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/grid-build.svg",
+     "alt": "Building a grid row by row. The inner loop appends a dash four times to make one row. The outer loop then appends that row to board. After three times round the outer loop, board holds 3 rows of 4 dashes",
+     "width": 640,
+     "height": 470,
+     "caption": "Build one row, then add it to the grid."
+    },
+    {
+     "src": "python-course-2/grid-search.svg",
+     "alt": "Searching the seating plan for Hal. The loops check the cells in order, row by row: Ava, Ben, Cal, Dev, Eli, Fay, Gus, then Hal. At Hal, found becomes True and the program saves row = 2 and col = 1. People count from 1, so it shows Row 3, Seat 2",
+     "width": 640,
+     "height": 470,
+     "caption": "Check every cell, row by row."
+    },
+    {
+     "src": "python-course-2/grid-save-position.svg",
+     "alt": "A grid holding 4, 7 in row 0 and 5, 2 in row 1. The 7 is found at row 0, column 1, and the program saves row = 0 and col = 1. The loops keep going to the last cell, so after the loops r = 1 and c = 1, which is the 2, not the 7",
+     "width": 640,
+     "height": 450,
+     "caption": "Save the position when you find it."
+    }
+   ],
+   "example": {
+    "title": "find the treasure",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>want</code> to <code>\"boat\"</code> and run it again.</p>",
+    "code": [
+     "grid = [",
+     "    [\"sand\", \"palm\", \"rock\"],",
+     "    [\"crab\", \"gold\", \"sand\"],",
+     "    [\"rock\", \"shell\", \"palm\"]",
+     "]",
+     "want = \"gold\"",
+     "found = False",
+     "for r in range(3):",
+     "    for c in range(3):",
+     "        if grid[r][c] == want:",
+     "            found = True",
+     "            row = r",
+     "            col = c",
+     "if found:",
+     "    print(\"Row\", row + 1)",
+     "    print(\"Column\", col + 1)",
+     "else:",
+     "    print(\"Not on the map\")"
+    ],
+    "pseudo": [
+     "Found ← FALSE",
+     "FOR R ← 1 TO 3",
+     "  FOR C ← 1 TO 3",
+     "    IF Grid[R, C] = Want",
+     "      THEN",
+     "        Found ← TRUE",
+     "        Row ← R",
+     "        Col ← C",
+     "    ENDIF",
+     "  NEXT C",
+     "NEXT R"
+    ],
+    "explain": [
+     "The program shows <code>Row 2</code> and <code>Column 2</code>. Gold is at index [1][1], and people count from 1.",
+     "With <code>\"boat\"</code>, <code>found</code> stays False and it shows <code>Not on the map</code>.",
+     "The pseudocode does not add 1, because its array already starts at 1."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This grid holds two 7s. Trace the search to see which position is saved.",
+     "code": [
+      "g = [[4, 7], [7, 2]]",
+      "found = False",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        if g[r][c] == 7:",
+      "            found = True",
+      "            row = r",
+      "            col = c",
+      "print(row, col)"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "found",
+      "row",
+      "col",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "False",
+       "",
+       "",
+       ""
+      ],
+      [
+       "0",
+       "0",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "True",
+       "0",
+       "1",
+       ""
+      ],
+      [
+       "1",
+       "0",
+       "",
+       "1",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "1 0"
+      ]
+     ],
+     "given": 1,
+     "explain": "The first 7 is at row 0, column 1, so row and col are saved as 0 and 1. The loops keep going and find the second 7 at row 1, column 0, so row and col change to 1 and 0. found is already True, so it does not change."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "found = False in outer loop",
+     "why": "found goes back to False at the start of every row, so a match in an early row is forgotten.",
+     "right": "found = False before loops"
+    },
+    {
+     "wrong": "print(\"Row\", r + 1)",
+     "why": "After the loops, r is the last row visited, not the row of the match.",
+     "right": "print(\"Row\", row + 1)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A grid of zeros",
+     "task": "<p>Turn this pseudocode into Python. Build the grid with <code>append</code>, then show it. It should output <code>[[0, 0, 0, 0], [0, 0, 0, 0]]</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "g = []",
+      "for r in range(2):",
+      "    row = []",
+      "    for c in range(4):",
+      "        row.append(0)",
+      "    g.append(row)",
+      "print(g)"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 4",
+      "    G[R, C] ← 0",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "explain": "<p>In pseudocode the array is declared first, so the loops only fill it in. In Python the loops build each row with <code>append</code>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find a letter",
+     "task": "<p>Ask for a letter and search the grid <code>box</code> for it. Output its row and column, counting from 1, or <code>Not found</code>. Test it: o gives <code>Row 2</code> and <code>Column 2</code>. z gives <code>Not found</code>.</p>",
+     "starter": [
+      "box = [",
+      "    [\"c\", \"a\", \"t\"],",
+      "    [\"d\", \"o\", \"g\"],",
+      "    [\"s\", \"u\", \"n\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "box = [",
+      "    [\"c\", \"a\", \"t\"],",
+      "    [\"d\", \"o\", \"g\"],",
+      "    [\"s\", \"u\", \"n\"]",
+      "]",
+      "want = input(\"Letter: \")",
+      "found = False",
+      "for r in range(3):",
+      "    for c in range(3):",
+      "        if box[r][c] == want:",
+      "            found = True",
+      "            row = r",
+      "            col = c",
+      "if found:",
+      "    print(\"Row\", row + 1)",
+      "    print(\"Column\", col + 1)",
+      "else:",
+      "    print(\"Not found\")"
+     ],
+     "solution_pseudo": [
+      "INPUT Want",
+      "Found ← FALSE",
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 3",
+      "    IF Box[R, C] = Want",
+      "      THEN",
+      "        Found ← TRUE",
+      "        Row ← R",
+      "        Col ← C",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R",
+      "IF Found",
+      "  THEN",
+      "    OUTPUT \"Row \", Row",
+      "    OUTPUT \"Column \", Col",
+      "  ELSE",
+      "    OUTPUT \"Not found\"",
+      "ENDIF"
+     ],
+     "explain": "<p>Set <code>found = False</code> once, before both loops. Save <code>r</code> and <code>c</code> at the moment of the match.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Any size grid",
+     "task": "<p>Ask for a number of rows and a number of columns. Build a grid of <code>-</code> that size with <code>append</code>, then show it one row per line. Test it: 2 rows and 3 columns gives <code>['-', '-', '-']</code> on 2 lines.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "h = int(input(\"Rows: \"))",
+      "w = int(input(\"Columns: \"))",
+      "grid = []",
+      "for r in range(h):",
+      "    row = []",
+      "    for c in range(w):",
+      "        row.append(\"-\")",
+      "    grid.append(row)",
+      "for row in grid:",
+      "    print(row)"
+     ],
+     "explain": "<p><code>row = []</code> is inside the outer loop, so every row is a new list. The last loop shows each row on its own line.</p>"
+    }
+   ],
+   "remember": [
+    "Build a grid one row at a time with <code>append</code>.",
+    "Save both the row and the column when you find something."
+   ]
+  },
+  {
+   "id": "tracing-2d-arrays",
+   "lesson": "tracing-2d-arrays",
+   "title": "Tracing 2D arrays",
+   "intro": "<p>Exam questions often give a grid and nested loops, then ask you to complete a trace table. The trick is to know which loop variable changes, and when.</p>",
+   "terms": [
+    {
+     "term": "Starting value",
+     "say": "The first value a biggest or smallest variable holds. Use the first cell, not 0.",
+     "eg": "big = g[0][0]",
+     "mark": "g[0][0]"
+    }
+   ],
+   "steps": [
+    "Give the outer variable, the inner variable, each total and OUTPUT a column.",
+    "Fill in the first row with the starting values.",
+    "The inner variable changes on almost every row of the table.",
+    "The outer variable only changes when a row of the grid is finished.",
+    "Write a value only when it changes. Leave the other boxes empty.",
+    "For the biggest or smallest value, start at the first cell: <code>big = g[0][0]</code>.",
+    "At the end, run the code and check your OUTPUT column."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/trace-nested.svg",
+     "alt": "A trace table for adding up a 2 by 2 grid holding 2, 4 in row 0 and 1, 3 in row 1. Columns r, c, total and OUTPUT. Rows: total 0; r 0, c 0, total 2; c 1, total 6; r 1, c 0, total 7; c 1, total 10; output 10. The inner variable c changes on every row; the outer variable r changes only when a row of the grid ends",
+     "width": 640,
+     "height": 470,
+     "caption": "c changes on every row. r changes when a grid row ends."
+    }
+   ],
+   "example": {
+    "title": "the biggest value",
+    "intro": "<p>Here is a program and its finished trace table. Click <strong>Try it</strong> and check the output matches the table.</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">r</th><th scope=\"col\">c</th><th scope=\"col\">big</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td></td><td></td><td>3</td><td></td></tr><tr><td>0</td><td>0</td><td></td><td></td></tr><tr><td></td><td>1</td><td>8</td><td></td></tr><tr><td>1</td><td>0</td><td>9</td><td></td></tr><tr><td></td><td>1</td><td></td><td></td></tr><tr><td></td><td></td><td></td><td>9</td></tr></tbody></table></div>",
+    "code": [
+     "g = [[3, 8], [9, 1]]",
+     "big = g[0][0]",
+     "for r in range(2):",
+     "    for c in range(2):",
+     "        if g[r][c] > big:",
+     "            big = g[r][c]",
+     "print(big)"
+    ],
+    "pseudo": [
+     "Big ← G[1, 1]",
+     "FOR R ← 1 TO 2",
+     "  FOR C ← 1 TO 2",
+     "    IF G[R, C] > Big",
+     "      THEN",
+     "        Big ← G[R, C]",
+     "    ENDIF",
+     "  NEXT C",
+     "NEXT R",
+     "OUTPUT Big"
+    ],
+    "explain": [
+     "The program shows <code>9</code>.",
+     "<code>big</code> starts as 3, the first cell. Then 8 and 9 are each bigger, so <code>big</code> goes 3, 8, 9.",
+     "<code>r</code> changes only twice, but <code>c</code> changes on every row of the table."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace this count of the X marks. The first row is done for you.",
+     "code": [
+      "b = [[\"X\", \"O\"],",
+      "     [\"X\", \"X\"]]",
+      "n = 0",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        if b[r][c] == \"X\":",
+      "            n = n + 1",
+      "print(n)"
+     ],
+     "pseudo": [
+      "N ← 0",
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 2",
+      "    IF B[R, C] = \"X\"",
+      "      THEN",
+      "        N ← N + 1",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R",
+      "OUTPUT N"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "n",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "",
+       ""
+      ],
+      [
+       "1",
+       "0",
+       "2",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "3",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "3"
+      ]
+     ],
+     "given": 1,
+     "explain": "The X at [0][0] makes n 1. The O at [0][1] does not change n, so that box stays empty. Both cells in row 1 hold X, so n becomes 2, then 3."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "big = 0",
+     "why": "If every value is below 0, like winter temperatures, none is bigger than 0, so the answer is wrong.",
+     "right": "big = g[0][0]"
+    },
+    {
+     "wrong": "r: 0, 0, 1, 1",
+     "why": "Only write a value when it changes. r changes once, when row 0 is finished.",
+     "right": "r: 0, 1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trace a grid total",
+     "task": "<p>Dry run this program on paper with a trace table (columns <code>x</code>, <code>total</code> and <code>OUTPUT</code>). Then open it in the Python Editor to check your OUTPUT column.</p>",
+     "starter": [
+      "g = [[5, 3], [2, 4]]",
+      "total = 0",
+      "for row in g:",
+      "    for x in row:",
+      "        total = total + x",
+      "print(total)"
+     ],
+     "solution": [
+      "g = [[5, 3], [2, 4]]",
+      "total = 0",
+      "for row in g:",
+      "    for x in row:",
+      "        total = total + x",
+      "print(total)"
+     ],
+     "solution_pseudo": [
+      "Total ← 0",
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 2",
+      "    Total ← Total + G[R, C]",
+      "  NEXT C",
+      "NEXT R",
+      "OUTPUT Total"
+     ],
+     "explain": "<p>The trace table:</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">x</th><th scope=\"col\">total</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td></td><td>0</td><td></td></tr><tr><td>5</td><td>5</td><td></td></tr><tr><td>3</td><td>8</td><td></td></tr><tr><td>2</td><td>10</td><td></td></tr><tr><td>4</td><td>14</td><td></td></tr><tr><td></td><td></td><td>14</td></tr></tbody></table></div>"
+    },
+    {
+     "level": "Medium",
+     "title": "The smallest and where",
+     "task": "<p>Find the smallest value in the grid and where it is. Output <code>Smallest: 4</code>, then <code>Row 2</code> and <code>Column 2</code>, counting from 1.</p>",
+     "starter": [
+      "g = [",
+      "    [12, 7, 15],",
+      "    [9, 4, 11]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "g = [",
+      "    [12, 7, 15],",
+      "    [9, 4, 11]",
+      "]",
+      "low = g[0][0]",
+      "row = 0",
+      "col = 0",
+      "for r in range(2):",
+      "    for c in range(3):",
+      "        if g[r][c] < low:",
+      "            low = g[r][c]",
+      "            row = r",
+      "            col = c",
+      "print(\"Smallest:\", low)",
+      "print(\"Row\", row + 1)",
+      "print(\"Column\", col + 1)"
+     ],
+     "solution_pseudo": [
+      "Low ← G[1, 1]",
+      "Row ← 1",
+      "Col ← 1",
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 3",
+      "    IF G[R, C] < Low",
+      "      THEN",
+      "        Low ← G[R, C]",
+      "        Row ← R",
+      "        Col ← C",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "explain": "<p>Start <code>row</code> and <code>col</code> at 0 too, in case the first cell is the smallest. Use range loops, so you have <code>r</code> and <code>c</code> to save.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Trace to find the bug",
+     "task": "<p>This program should print the biggest row total, which is 14. It prints 24. Trace it with columns <code>x</code>, <code>total</code> and <code>best</code> to see why, then fix it.</p>",
+     "starter": [
+      "g = [[3, 4], [6, 8], [1, 2]]",
+      "best = 0",
+      "total = 0",
+      "for row in g:",
+      "    for x in row:",
+      "        total = total + x",
+      "    if total > best:",
+      "        best = total",
+      "print(best)"
+     ],
+     "solution": [
+      "g = [[3, 4], [6, 8], [1, 2]]",
+      "best = 0",
+      "for row in g:",
+      "    total = 0",
+      "    for x in row:",
+      "        total = total + x",
+      "    if total > best:",
+      "        best = total",
+      "print(best)"
+     ],
+     "explain": "<p>The trace shows <code>total</code> going 7, then 21, then 24. It never goes back to 0, so each row adds on to the last one. Move <code>total = 0</code> inside the outer loop.</p>"
+    }
+   ],
+   "remember": [
+    "In a trace table, the inner loop's variable changes on every line.",
+    "The outer loop's variable only changes when a row ends."
+   ]
+  },
+  {
+   "id": "2d-arrays-quiz-and-project",
+   "lesson": "2d-arrays-quiz-and-project",
+   "title": "Putting it together: noughts and crosses",
+   "intro": "<p>The section project is two-player noughts and crosses. The board is a 3 by 3 2D array, and a player wins with 3 in a row: across, down or corner to corner.</p>",
+   "terms": [
+    {
+     "term": "Diagonal",
+     "say": "A line from corner to corner.",
+     "eg": "board[0][0], board[1][1], board[2][2]",
+     "mark": "[1][1]"
+    },
+    {
+     "term": "b[i][2 - i]",
+     "say": "The diagonal from top right to bottom left. As the row goes up, the column goes down.",
+     "eg": "b[0][2], b[1][1], b[2][0]",
+     "mark": "b[0][2]"
+    }
+   ],
+   "steps": [
+    "The board is a 3 by 3 grid. Every square starts as <code>\"-\"</code>.",
+    "<code>show()</code> prints each row of the board on its own line.",
+    "People type rows and columns from 1 to 3, so take 1 away from each before you use them.",
+    "<code>valid(r, c)</code> checks the square is on the board and still holds <code>\"-\"</code>.",
+    "<code>wins(p)</code> counts the player's marks on each line: <code>b[i][j]</code> goes along row i, and <code>b[j][i]</code> goes down column i.",
+    "For the diagonals, count <code>b[i][i]</code> and <code>b[i][2 - i]</code>. A count of 3 means a win.",
+    "The game loop runs <code>while moves &lt; 9 and not won:</code>, and only swaps player after a good move."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/ttt-win-lines.svg",
+     "alt": "Three noughts and crosses boards showing the 8 winning lines. The first board shows the 3 rows, b[i][0] to b[i][2]. The second shows the 3 columns, b[0][i] to b[2][i]. The third shows the 2 diagonals: b[i][i] from top left to bottom right, and b[i][2 - i] from top right to bottom left",
+     "width": 640,
+     "height": 450,
+     "caption": "8 lines: 3 rows, 3 columns, 2 diagonals."
+    },
+    {
+     "src": "python-course-2/ttt-plan.svg",
+     "alt": "A structure diagram for noughts and crosses. The game splits into four parts: show the board (print each row), take a move (ask for a row and column, check it is on the board and free), check for a win (3 rows, 3 columns, 2 diagonals) and end the game (a win, or a draw after 9 moves). The board is a 3 by 3 2D array",
+     "width": 640,
+     "height": 470,
+     "caption": "Plan the parts, then build one at a time."
+    }
+   ],
+   "example": {
+    "title": "check every row and column",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>p</code> to <code>\"O\"</code> and run it again.</p>",
+    "code": [
+     "b = [",
+     "    [\"O\", \"X\", \"-\"],",
+     "    [\"-\", \"X\", \"O\"],",
+     "    [\"-\", \"X\", \"-\"]",
+     "]",
+     "p = \"X\"",
+     "won = False",
+     "for i in range(3):",
+     "    rw = 0",
+     "    cl = 0",
+     "    for j in range(3):",
+     "        if b[i][j] == p:",
+     "            rw = rw + 1",
+     "        if b[j][i] == p:",
+     "            cl = cl + 1",
+     "    if rw == 3 or cl == 3:",
+     "        won = True",
+     "print(won)"
+    ],
+    "pseudo": [
+     "Won ← FALSE",
+     "FOR I ← 1 TO 3",
+     "  Rw ← 0",
+     "  Cl ← 0",
+     "  FOR J ← 1 TO 3",
+     "    IF B[I, J] = P",
+     "      THEN",
+     "        Rw ← Rw + 1",
+     "    ENDIF",
+     "    IF B[J, I] = P",
+     "      THEN",
+     "        Cl ← Cl + 1",
+     "    ENDIF",
+     "  NEXT J",
+     "  IF Rw = 3 OR Cl = 3",
+     "    THEN",
+     "      Won ← TRUE",
+     "  ENDIF",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>True</code>: X fills the middle column, so <code>cl</code> reaches 3 when <code>i</code> is 1.",
+     "<code>rw</code> counts along row i and <code>cl</code> counts down column i, in the same inner loop.",
+     "With <code>\"O\"</code> it shows <code>False</code>. The diagonals need their own check."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace this check of the other diagonal. The first row is done for you.",
+     "code": [
+      "b = [[\"-\", \"-\", \"O\"],",
+      "     [\"X\", \"O\", \"-\"],",
+      "     [\"O\", \"X\", \"-\"]]",
+      "d = 0",
+      "for i in range(3):",
+      "    if b[i][2 - i] == \"O\":",
+      "        d = d + 1",
+      "print(d == 3)"
+     ],
+     "pseudo": [
+      "D ← 0",
+      "FOR I ← 1 TO 3",
+      "  IF B[I, 4 - I] = \"O\"",
+      "    THEN",
+      "      D ← D + 1",
+      "  ENDIF",
+      "NEXT I",
+      "OUTPUT D = 3"
+     ],
+     "columns": [
+      "i",
+      "d",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "1",
+       ""
+      ],
+      [
+       "1",
+       "2",
+       ""
+      ],
+      [
+       "2",
+       "3",
+       ""
+      ],
+      [
+       "",
+       "",
+       "True"
+      ]
+     ],
+     "given": 1,
+     "explain": "When i is 0, 1 and 2, the column 2 - i is 2, 1 and 0. Those cells all hold O, so d goes 1, 2, 3, and d == 3 prints True."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "b[i][3 - i]",
+     "why": "When i is 0 this is column 3, which is off the board. Python columns are 0 to 2. (Pseudocode, counting from 1, does use 4 - I.)",
+     "right": "b[i][2 - i]"
+    },
+    {
+     "wrong": "r = int(row)",
+     "why": "People type 1 to 3, but Python counts rows from 0, so the move lands one square too far.",
+     "right": "r = int(row) - 1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the Xs",
+     "task": "<p>Turn this pseudocode into Python with two loops. It should output <code>3</code>.</p>",
+     "starter": [
+      "board = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"O\", \"X\", \"-\"],",
+      "    [\"-\", \"O\", \"X\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "board = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"O\", \"X\", \"-\"],",
+      "    [\"-\", \"O\", \"X\"]",
+      "]",
+      "count = 0",
+      "for row in board:",
+      "    for sq in row:",
+      "        if sq == \"X\":",
+      "            count = count + 1",
+      "print(count)"
+     ],
+     "pseudo": [
+      "Count ← 0",
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 3",
+      "    IF Board[R, C] = \"X\"",
+      "      THEN",
+      "        Count ← Count + 1",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R",
+      "OUTPUT Count"
+     ],
+     "explain": "<p>You only read the squares, so <code>for row in board:</code> and <code>for sq in row:</code> are enough.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Is it free?",
+     "task": "<p>Ask for a row and a column, from 1 to 3. Output <code>Off the board</code>, <code>Free</code> or <code>Taken</code>. Test it: 1 and 1 gives <code>Taken</code>. 2 and 2 gives <code>Free</code>. 4 and 1 gives <code>Off the board</code>.</p>",
+     "starter": [
+      "board = [",
+      "    [\"X\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"O\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "board = [",
+      "    [\"X\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"O\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "r = int(input(\"Row: \")) - 1",
+      "c = int(input(\"Col: \")) - 1",
+      "ok = 0 <= r <= 2",
+      "ok = ok and 0 <= c <= 2",
+      "if not ok:",
+      "    print(\"Off the board\")",
+      "elif board[r][c] == \"-\":",
+      "    print(\"Free\")",
+      "else:",
+      "    print(\"Taken\")"
+     ],
+     "explain": "<p>Check the square is on the board first. If you read <code>board[3][0]</code>, the program crashes with an IndexError.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who has won?",
+     "task": "<p>Write a function <code>wins(p)</code> that checks all 8 lines and returns True or False. Ask for a player and output <code>X wins</code> or <code>No win</code>. Test it: X gives <code>X wins</code>. O gives <code>No win</code>.</p>",
+     "starter": [
+      "board = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"O\", \"X\", \"-\"],",
+      "    [\"-\", \"O\", \"X\"]",
+      "]",
+      ""
+     ],
+     "solution": [
+      "board = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"O\", \"X\", \"-\"],",
+      "    [\"-\", \"O\", \"X\"]",
+      "]",
+      "def wins(p):",
+      "    b = board",
+      "    for i in range(3):",
+      "        rw = 0",
+      "        cl = 0",
+      "        for j in range(3):",
+      "            if b[i][j] == p:",
+      "                rw = rw + 1",
+      "            if b[j][i] == p:",
+      "                cl = cl + 1",
+      "        if rw == 3 or cl == 3:",
+      "            return True",
+      "    d1 = 0",
+      "    d2 = 0",
+      "    for i in range(3):",
+      "        if b[i][i] == p:",
+      "            d1 = d1 + 1",
+      "        if b[i][2 - i] == p:",
+      "            d2 = d2 + 1",
+      "    return d1 == 3 or d2 == 3",
+      "p = input(\"Player: \")",
+      "if wins(p):",
+      "    print(p, \"wins\")",
+      "else:",
+      "    print(\"No win\")"
+     ],
+     "explain": "<p>This is the <code>wins</code> function from the project. <code>return True</code> stops it as soon as a row or column is full, and the last line checks both diagonals.</p>"
+    }
+   ],
+   "remember": [
+    "Check all 8 lines: 3 rows, 3 columns and 2 diagonals.",
+    "Count the player's marks on a line. 3 means a win.",
+    "Build and test one part of the game at a time."
+   ]
+  }
+ ]
+}
