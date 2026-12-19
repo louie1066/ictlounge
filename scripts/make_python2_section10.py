@@ -44,10 +44,12 @@ def tf(ask, true, explain):
     return {"type": "quiz", "ask": "True or False: " + ask, "options": ["True", "False"], "answer": 0 if true else 1, "explain": explain}
 
 
-def quiz(ask, options, explain, code=None, pseudo=None):
+def quiz(ask, options, explain, code=None, pseudo=None, lines=False):
     s = {"type": "quiz", "ask": ask}
     if code:
         s["code"] = code
+    if lines:
+        s["lines"] = True
     if pseudo:
         s["pseudo"] = pseudo
     s.update({"options": options, "answer": 0, "explain": explain})
@@ -66,11 +68,13 @@ def fill(ask, code, extra, explain):
     return {"type": "fill", "ask": ask, "code": code, "extra": extra, "explain": explain}
 
 
-def trace(ask, code, columns, rows, explain, given=1, pseudo=None, html=None, inputs=None):
+def trace(ask, code, columns, rows, explain, given=1, pseudo=None, html=None, inputs=None, lines=False):
     s = {"type": "trace", "ask": ask}
     if html:
         s["html"] = html
     s["code"] = code
+    if lines:
+        s["lines"] = True
     if pseudo:
         s["pseudo"] = pseudo
     if inputs:
@@ -97,7 +101,7 @@ def task(title, html, starter, hint, solution, checks=None, tests=None, inputs=N
     return s
 
 
-def learn(title, html, code=None, after=None, cheat=None, image=None, terms=None, remember=None, pseudo=None):
+def learn(title, html, code=None, after=None, cheat=None, image=None, terms=None, remember=None, pseudo=None, lines=False):
     s = {"type": "learn", "title": title, "html": html}
     if terms:
         s["terms"] = terms
@@ -105,6 +109,8 @@ def learn(title, html, code=None, after=None, cheat=None, image=None, terms=None
         s["remember"] = remember
     if code:
         s["code"] = code
+    if lines:
+        s["lines"] = True   # line numbers beside the code: the text names lines
     if pseudo:
         s["pseudo"] = pseudo
     if after:
@@ -157,8 +163,8 @@ L1 = {
               f"<p>Every programmer makes mistakes. A mistake that stops a program working as it should is called a <strong>bug</strong>.{T}</p>"
               f"<p>There are three kinds of bug. The first is a <strong>syntax error</strong>: a line breaks the rules of Python, such as a missing colon.{T} "
               "Python checks every line before it starts, so nothing runs at all.</p>",
-              code=SYNTAX,
-              after=ul("Run it. Python shows a <code>SyntaxError</code> for line 2.", "<code>Start</code> is never shown, even though line 1 is fine.",
+              code=SYNTAX, lines=True,
+              after=ul("Run it. Python shows a <code>SyntaxError</code> on line 2.", "<code>Start</code> is never shown, even though line 1 is fine.",
                        "Add the missing <code>:</code> after <code>if 5 &gt; 3</code> and run it again."),
               cheat=[cheat("SyntaxError", "A rule of Python is broken. Nothing runs until it is fixed.")],
               image=img("err-syntax", "The program print Start, if 5 > 3, print Yes, print End. Line 2 has no colon at the end. Python checks every line before it runs anything, finds the missing colon and shows a SyntaxError on line 2. Nothing is shown, not even Start", 420),
@@ -167,7 +173,7 @@ L1 = {
         learn("Runtime errors",
               f"<p>A <strong>runtime error</strong> happens while the program is running.{T} The lines before it work, then the program crashes.</p>"
               "<p>Here the list has three items, at indexes 0, 1 and 2. Line 3 asks for index 3, which is not there.</p>",
-              code=RUNTIME,
+              code=RUNTIME, lines=True,
               after=ul("The program shows <code>Start</code>, then stops with an <code>IndexError</code> on line 3.", "<code>End</code> is never shown.",
                        "Dividing by zero is another runtime error: <code>ZeroDivisionError</code>."),
               cheat=[cheat("IndexError", "The program asked for an index that is not in the list."),
@@ -177,7 +183,7 @@ L1 = {
         learn("Logic errors",
               f"<p>A <strong>logic error</strong> is the sneaky one.{T} The program runs to the end with no error message, but the answer is wrong.</p>"
               "<p>This program should show the average of 6 and 8, which is 7.0.</p>",
-              code=LOGIC,
+              code=LOGIC, lines=True,
               after=ul("The program shows <code>10.0</code>, not <code>7.0</code>.", "Python divides first, so it works out 8 / 2 = 4.0 and then adds 6.",
                        "Fix it with brackets: <code>avg = (a + b) / 2</code>."),
               cheat=[cheat("avg = (a + b) / 2", "Brackets make the adding happen before the dividing.")],
@@ -222,7 +228,7 @@ L2 = {
     "steps": [
         learn("Read the error message",
               f"<p>Finding and fixing bugs is called <strong>debugging</strong>.{T} Start with the <strong>error message</strong>.{T} It tells you two things: the kind of error and the line Python was on.</p>",
-              code=["price = 4", "cost = price * 3", "print(\"Cost: \" + cost)"],
+              code=["price = 4", "cost = price * 3", "print(\"Cost: \" + cost)"], lines=True,
               after=ul("Run it. The message names a <code>TypeError</code> on line 3.", "<code>\"Cost: \"</code> is text and <code>cost</code> is a number. <code>+</code> cannot join them.",
                        "Fix it with a comma: <code>print(\"Cost:\", cost)</code>."),
               cheat=[cheat("Error on line 3: TypeError", "Read the line number and the kind of error first."),
@@ -235,14 +241,14 @@ L2 = {
              "A NameError means Python does not know that name. A spelling mistake in a variable name is the usual cause."),
         learn("The real mistake can be on the line above",
               "<p>Sometimes Python only notices a problem on the next line. Here the list on line 1 has no closing <code>]</code>. Python keeps reading, reaches line 2 and gives up there.</p>",
-              code=["nums = [3, 7, 1", "print(len(nums))"],
+              code=["nums = [3, 7, 1", "print(len(nums))"], lines=True,
               after=ul("Python itself reports a <code>SyntaxError</code> on line 2.", "The help box points you back to line 1, where the <code>]</code> is missing.",
                        "If a line looks fine, check the line above it for a missing bracket or quote."),
               cheat=[cheat("nums = [3, 7, 1]", "Every opening bracket needs a closing one.")]),
         learn("Watch the values with a debug print",
               f"<p>A logic error has no message, so you need to see what the program is doing. Add a <strong>debug print</strong> inside the loop.{T} It shows the values each time round.</p>"
               "<p>This program should add up 2, 4 and 6 to make 12.</p>",
-              code=["total = 0", "for n in [2, 4, 6]:", "    total = n", "    print(\"debug:\", n, total)", "print(\"Total:\", total)"],
+              code=["total = 0", "for n in [2, 4, 6]:", "    total = n", "    print(\"debug:\", n, total)", "print(\"Total:\", total)"], lines=True,
               after=ul("The debug lines show <code>total</code> is always the same as <code>n</code>.", "So line 3 replaces the total instead of adding to it. It should be <code>total = total + n</code>.",
                        "Take the debug print out once the bug is fixed."),
               cheat=[cheat("print(\"debug:\", n, total)", "Show the values while you hunt for a bug. Remove it after.")],
@@ -362,18 +368,18 @@ L4 = {
         learn("Answer with the line and the correction",
               "<p>An exam question might say: <em>this algorithm should add up the numbers, but it has an error. Find the error and write the correction.</em></p>"
               "<p>Give the line that is wrong, then the whole line as it should be.</p>",
-              code=["total = 1", "for n in [4, 5, 6]:", "    total = total + n", "print(\"Total:\", total)"],
+              code=["total = 1", "for n in [4, 5, 6]:", "    total = total + n", "print(\"Total:\", total)"], lines=True,
               after=ul("The program shows <code>Total: 16</code>, but 4 + 5 + 6 is 15.", "Error: line 1, <code>total = 1</code>.", "Correction: <code>total = 0</code>."),
               cheat=[cheat("Error: line 1  Fix: total = 0", "Give the line, then the whole corrected line.")],
               image=img("fix-answer-format", "A good answer to a find-the-error question. A table with three columns: Line, Error and Correction. The row reads: line 1, total = 1 starts the total at 1, correction total = 0", 380)),
         quiz("This program should count the numbers over 5. Which answer gives the error and its correction?",
-             ["count = count - 1 should be count = count + 1", "count = 0 should be count = 1", "if n > 5: should be if n < 5:", "print(count) should be print(n)"],
-             "The program takes 1 away each time it finds a number over 5. A count must go up, so the line should be count = count + 1.",
-             code=["count = 0", "for n in [8, 3, 6, 1]:", "    if n > 5:", "        count = count - 1", "print(count)"]),
+             ["Line 4: count = count + 1", "Line 1: count = 1", "Line 3: if n < 5:", "Line 5: print(n)"],
+             "Line 4 takes 1 away each time it finds a number over 5. A count must go up, so the correction is count = count + 1.",
+             code=["count = 0", "for n in [8, 3, 6, 1]:", "    if n > 5:", "        count = count - 1", "print(count)"], lines=True),
         learn("Off-by-one errors",
               f"<p>Many bugs hide at the start or the end of a loop. A loop that goes one step too far, or stops one step too soon, has an <strong>off-by-one error</strong>.{T}</p>",
-              code=["names = [\"Ali\", \"Bo\", \"Cat\"]", "for i in range(1, 3):", "    print(names[i])"],
-              after=ul("The program shows <code>Bo</code> and <code>Cat</code>. <code>Ali</code> is missing.", "Python lists start at index 0, so the loop should be <code>range(0, 3)</code> or <code>range(3)</code>.",
+              code=["names = [\"Ali\", \"Bo\", \"Cat\"]", "for i in range(1, 3):", "    print(names[i])"], lines=True,
+              after=ul("The program shows <code>Bo</code> and <code>Cat</code>. <code>Ali</code> is missing.", "Line 2 is the error. Python lists start at index 0, so the loop should be <code>range(0, 3)</code> or <code>range(3)</code>.",
                        "Pseudocode arrays often start at 1, which is why this mistake is so common."),
               cheat=[cheat("for i in range(len(names)):", "Visit every index, from 0 to the last one.")],
               image=img("fix-off-by-one", "The list Ali, Bo, Cat with indexes 0, 1 and 2. range(1, 3) visits only indexes 1 and 2, so Ali is missed. range(3) visits 0, 1 and 2, every item. Pseudocode arrays often count from 1, Python counts from 0", 420),
@@ -383,7 +389,7 @@ L4 = {
               ["nums = [3, 5, 2]", "t = 0", "i = 0", "while i < 2:", "    t = t + nums[i]", "    i = i + 1", "print(t)"],
               ["t", "i", "OUTPUT"],
               [["0", "0", ""], ["3", "1", None], ["8", "2", None], [None, None, "8"]],
-              "When i is 2 the test i < 2 is False, so nums[2] is never added. The program shows 8, not 10. Correction: while i < 3:"),
+              "When i is 2 the test i < 2 is False, so nums[2] is never added. The program shows 8, not 10. Error on line 4. Correction: while i < 3:", lines=True),
         predict(["n = 0", "while n < 5:", "    n = n + 1", "print(n)"],
                 ["5", "4", "6", "0"],
                 "n goes up to 4, then the loop adds 1 more to make 5. Now n < 5 is False, so the loop stops and shows 5."),

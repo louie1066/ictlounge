@@ -5142,21 +5142,25 @@ PC_CSS_FIRST = [False]   # set while a "css_first" course (CSS Basic) is written
 PC_JS_FIRST = [False]    # set while JavaScript Basic is written: a page-mode example shows script.js first, the given files folded
 
 
-def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False):
+def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False, numbered=False):
     """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
     With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen.
     files (HTML Course 2): the other files of a website, {"styles.css": [lines]}. Each is shown under its name, and Try it opens
     them all in one editor with file tabs."""
     code = "\n".join(lines)
+    # numbered (a step with "lines": true): line numbers down the left, for questions that name a line. The numbers sit outside
+    # <code>, so Try it and the colouring still read only the program.
+    gutter = (f'<span class="pc-ln" aria-hidden="true">{chr(10).join(str(k) for k in range(1, len(lines) + 1))}</span>' if numbered else "")
+    pre_cls = "pc-code pc-code--lines" if numbered else "pc-code"
     attrs = (' data-pc-try' if tryit else (' data-pc-try-later' if later else "")) + (' data-unlock' if unlock else "")   # unlock: CSS Basic, index.html can be changed
     if vfiles:   # Python Course 2: the example's starting files, shown under the code (Try it puts them in the editor's Files panel)
         data = pc_vfiles_text(vfiles)
         blocks = "".join(f'<div class="pc-vfile"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code pc-vfile-text"><code>{esc(text)}</code></pre></div>'
                          for name, text in data.items())
         return (f'<div class="ce pc-example pc-example--vfiles"{attrs} data-vfiles="{esc(json.dumps(data))}">'
-                f'<pre class="pc-code"><code>{esc(code)}</code></pre>{blocks}</div>\n')
+                f'<pre class="{pre_cls}">{gutter}<code>{esc(code)}</code></pre>{blocks}</div>\n')
     if not files:
-        return (f'<div class="ce pc-example"{attrs}><pre class="pc-code"><code>{esc(code)}</code></pre></div>\n')
+        return (f'<div class="ce pc-example"{attrs}><pre class="{pre_cls}">{gutter}<code>{esc(code)}</code></pre></div>\n')
     data = {name: "\n".join(body) for name, body in files.items()}
     if PC_JS_FIRST[0] and "script.js" in data:   # JavaScript Basic: script.js first; index.html and styles.css under it, folded away
         given = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
@@ -5220,15 +5224,15 @@ def pc_pseudo(lines, label="Cambridge pseudocode"):
             f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
 
 
-def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python", vfiles=None):
+def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python", vfiles=None, numbered=False):
     """The code (Python, or Logo in Logo Course 2) and its pseudocode side by side (stacked on narrow screens). With only one of the
     two, that one is shown alone. Try it opens the editor across the full width (the pair gets .has-editor)."""
     if code_lines and pseudo_lines:
         return (f'<div class="pc-pair"><div class="pc-pair-col"><p class="pc-pair-label">{esc(lang)}</p>'
-                + pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
+                + pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles, numbered=numbered) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
     if pseudo_lines:
         return pc_pseudo(pseudo_lines)
-    return pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles) if code_lines else ""
+    return pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles, numbered=numbered) if code_lines else ""
 
 
 def pc_figure(step):
@@ -5385,7 +5389,7 @@ def pc_step_html(lesson, number, step):
         body += pc_figure(step)
         body += (pc_code(step["code"], tryit=True, files=step["files"]) if step.get("files") else
                  pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
-                         vfiles=step.get("vfiles")))
+                         vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
@@ -5393,7 +5397,7 @@ def pc_step_html(lesson, number, step):
         body += pc_figure(step)
         body += (pc_code(step["code"], later=bool(step.get("predict")), files=step["files"]) if step.get("files") and step.get("code") else   # HTML Course 2: a website of several files
                  pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
-                         vfiles=step.get("vfiles")))
+                         vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
@@ -5420,7 +5424,7 @@ def pc_step_html(lesson, number, step):
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
-        body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"))
+        body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"), numbered=bool(step.get("lines")))
         body += pc_trace_table(sid, step)
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "code":
