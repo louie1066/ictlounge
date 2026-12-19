@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>scores.txt holds the records Ana,30 and Raj,25, one per line. split(",") turns the line Ana,30 into the fields "Ana" (p[0]) and "30" (p[1]). score = int(p[1]) makes the score a number. Each line holds the fields of one record, split by a comma</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One line is one record</text>
+  <path d="M20 62H208L230 84V232H20Z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M208 62V84H230" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="32" y="90" font-size="19" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">scores.txt</text>
+  <rect x="26" y="102" width="198" height="32" rx="4" fill="#fcd34d" fill-opacity="0.35"/>
+  <text x="34" y="124" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana,30</text>
+  <text x="34" y="158" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Raj,25</text>
+  <path d="M236 116H270" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="98" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">split(",")</text>
+  <rect x="280" y="110" width="120" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="340.0" y="142.7" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Ana"</text>
+  <rect x="410" y="110" width="100" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="460.0" y="142.7" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"30"</text>
+  <text x="340" y="186" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p[0]</text>
+  <text x="460" y="186" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">p[1]</text>
+  <rect x="250" y="210" width="370" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="435" y="254" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score = int(p[1])</text>
+  <rect x="20" y="306" width="600" height="110" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="346" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each line holds the fields of one record,</text>
+  <text x="320" y="382" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">split by a comma</text>
+</svg>

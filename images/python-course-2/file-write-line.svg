@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="Arial, Helvetica, sans-serif">
+  <title>To write the number 25 as one line, str() turns it into the text "25", and + "\n" adds the new line: f.write(str(score) + "\n"). f.write(25) gives a TypeError because write needs a string. Without "\n" the lines run together, such as 251830</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="440" fill="#ffffff"/>
+  <text x="320" y="38" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">write() needs text and a \n</text>
+  <rect x="40" y="70" width="120" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="100.0" y="107.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25</text>
+  <text x="100" y="150" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">a number</text>
+  <path d="M166 98H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="250" y="150" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">str()</text>
+  <rect x="212" y="70" width="120" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="272.0" y="107.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"25"</text>
+  <text x="338" y="106" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="360" y="70" width="90" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="405.0" y="106.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"\n"</text>
+  <path d="M456 98H490" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="496" y="70" width="120" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="556.0" y="107.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">25↵</text>
+  <text x="556" y="150" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">one line</text>
+  <rect x="20" y="186" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="34" y="224.0" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">f.write(str(score) + "\n")</text>
+  <rect x="20" y="266" width="290" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="304" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">f.write(25)</text>
+  <text x="165" y="344" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">TypeError:</text>
+  <text x="165" y="374" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">write needs a string</text>
+  <rect x="330" y="266" width="290" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="304" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">no "\n"</text>
+  <text x="475" y="344" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">lines run together:</text>
+  <text x="475" y="374" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">251830</text>
+</svg>

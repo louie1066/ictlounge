@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="Arial, Helvetica, sans-serif">
+  <title>try: opens save.txt for reading and prints it; except FileNotFoundError: prints No saved game. If save.txt exists, the try part runs and the file is shown. If save.txt is missing, the except part runs and shows No saved game instead of crashing</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="440" fill="#ffffff"/>
+  <text x="320" y="38" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">When the file might be missing</text>
+  <rect x="20" y="62" width="600" height="164" rx="8" fill="#0b1220"/>
+  <text x="34" y="96.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">try:</text>
+  <text x="34" y="125.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    f = open("save.txt", "r")</text>
+  <text x="34" y="154.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    print(f.read())</text>
+  <text x="34" y="183.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">except FileNotFoundError:</text>
+  <text x="34" y="212.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    print("No saved game")</text>
+  <rect x="20" y="250" width="290" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="290" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">save.txt exists</text>
+  <text x="165" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">try runs:</text>
+  <text x="165" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the file is shown</text>
+  <rect x="330" y="250" width="290" height="170" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="290" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">save.txt is missing</text>
+  <text x="475" y="330" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">except runs:</text>
+  <text x="475" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">“No saved game”</text>
+</svg>

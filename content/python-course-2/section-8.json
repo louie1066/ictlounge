@@ -1,0 +1,2117 @@
+{
+ "lessons": [
+  {
+   "id": "why-use-files",
+   "title": "Why Use Files?",
+   "summary": "Keep data after a program ends by storing it in a text file. Open a file, read it and close it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Data that disappears",
+     "html": "<p>A game stores your best score in a variable. When the program ends, the variable is gone, and so is your score.</p><p>To keep data for next time, a program saves it in a <strong>file</strong>.</p><!--term--><p>In this course the files are <strong>text files</strong>.</p><!--term--><p>When you click <strong>Try it</strong>, a <strong>Files</strong> panel under the output shows the files the program can use.</p>",
+     "terms": [
+      {
+       "word": "File",
+       "say": "A named store of data, kept in storage, that is still there after the program ends.",
+       "eg": "pets.txt",
+       "mark": ".txt"
+      },
+      {
+       "word": "Text file",
+       "say": "A file that holds lines of text, one after another.",
+       "eg": "cat",
+       "mark": "cat"
+      }
+     ],
+     "vfiles": {
+      "pets.txt": [
+       "cat",
+       "dog",
+       "fish"
+      ]
+     },
+     "code": [
+      "f = open(\"pets.txt\", \"r\")",
+      "text = f.read()",
+      "f.close()",
+      "print(text)"
+     ],
+     "after": "<ul><li>The program shows the three lines of <code>pets.txt</code>: cat, dog and fish.</li><li>The file is still there after the program ends. Run it again and it shows the same lines.</li></ul>",
+     "cheat": [
+      {
+       "code": "text = f.read()",
+       "say": "Read the whole file into one string."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-keeps-data.svg",
+      "alt": "When a program ends, its variables in memory, such as best = 42 and name = Ana, are gone. A file called best.txt in storage still holds 42 and Ana. A file keeps data after the program ends, so it can be loaded the next time",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do programs store data in a file?",
+     "options": [
+      "So the data is still there after the program ends",
+      "So the program runs faster",
+      "Because variables cannot hold text",
+      "So the program does not need input"
+     ],
+     "answer": 0,
+     "explain": "Variables are lost when a program ends. A file is saved in storage, so the data can be loaded again next time."
+    },
+    {
+     "type": "learn",
+     "title": "Open, use, close",
+     "html": "<p>To use a file, a program first opens it.</p><!--term--><p>The second value in <code>open</code> is the <strong>mode</strong>.</p><!--term--><p><code>\"r\"</code> means read. When the program has finished with the file, it closes it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "open()",
+       "say": "Opens a file so the program can use it. It needs the file name and a mode.",
+       "eg": "open(\"pets.txt\", \"r\")",
+       "mark": "open"
+      },
+      {
+       "word": "Mode",
+       "say": "How the file is opened: \"r\" to read, \"w\" to write or \"a\" to add to the end.",
+       "eg": "open(\"pets.txt\", \"r\")",
+       "mark": "\"r\""
+      },
+      {
+       "word": "close()",
+       "say": "Closes a file when the program has finished with it.",
+       "eg": "f.close()",
+       "mark": "close"
+      }
+     ],
+     "vfiles": {
+      "pets.txt": [
+       "cat",
+       "dog",
+       "fish"
+      ]
+     },
+     "code": [
+      "f = open(\"pets.txt\", \"r\")",
+      "text = f.read()",
+      "f.close()",
+      "print(\"Pets:\")",
+      "print(text)"
+     ],
+     "after": "<ul><li><code>f</code> is the name the program uses for the open file.</li><li><code>f.read()</code> gives every line of the file as one string.</li><li><code>f.close()</code> comes after the last time the file is used.</li></ul>",
+     "cheat": [
+      {
+       "code": "f = open(\"pets.txt\", \"r\")",
+       "say": "Open a file to read it (\"r\")."
+      },
+      {
+       "code": "f.close()",
+       "say": "Close the file when you have finished with it."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-open-close.svg",
+      "alt": "Every file job has three steps. 1 Open: f = open(name, \"r\"). 2 Use: text = f.read(). 3 Close: f.close(). Closing tells Python you have finished with the file",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "f = open(\"colours.txt\", \"r\")",
+      "print(f.read())",
+      "f.close()"
+     ],
+     "vfiles": {
+      "colours.txt": [
+       "red",
+       "blue"
+      ]
+     },
+     "options": [
+      "red, then blue",
+      "red",
+      "colours.txt",
+      "blue, then red"
+     ],
+     "answer": 0,
+     "explain": "f.read() gives the whole file, so both lines are shown, in the order they are stored."
+    },
+    {
+     "type": "learn",
+     "title": "Files in pseudocode",
+     "html": "<p>Exam questions use pseudocode for files. The words are different, but the steps are the same: open, use, close.</p><!--term--><p>In pseudocode the file name goes after every command. In Python, the open file has a name of its own, like <code>f</code>.</p>",
+     "terms": [
+      {
+       "word": "OPENFILE",
+       "say": "Pseudocode for opening a file, FOR READ or FOR WRITE. CLOSEFILE closes it.",
+       "eg": "OPENFILE \"pets.txt\" FOR READ",
+       "mark": "FOR READ"
+      }
+     ],
+     "remember": [
+      "A file keeps data after the program ends.",
+      "Open a file, use it, then close it.",
+      "<code>\"r\"</code> opens a file to read it."
+     ],
+     "vfiles": {
+      "pets.txt": [
+       "cat",
+       "dog",
+       "fish"
+      ]
+     },
+     "code": [
+      "f = open(\"pets.txt\", \"r\")",
+      "pet = f.readline()",
+      "print(pet)",
+      "f.close()"
+     ],
+     "pseudo": [
+      "OPENFILE \"pets.txt\" FOR READ",
+      "READFILE \"pets.txt\", Pet",
+      "OUTPUT Pet",
+      "CLOSEFILE \"pets.txt\""
+     ],
+     "after": "<ul><li>Both versions show the first line, <code>cat</code>.</li><li><code>readline()</code> reads one line. You will use it a lot in the next lesson.</li></ul>",
+     "cheat": [
+      {
+       "code": "OPENFILE \"a.txt\" FOR READ",
+       "say": "Pseudocode: open a file to read it."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-pseudo-python.svg",
+      "alt": "A table of pseudocode beside Python. OPENFILE \"a.txt\" FOR READ is f = open(\"a.txt\", \"r\"). READFILE \"a.txt\", Line is line = f.readline(). OPENFILE \"a.txt\" FOR WRITE is f = open(\"a.txt\", \"w\"). WRITEFILE \"a.txt\", Line is f.write(line + \"\\n\"). CLOSEFILE \"a.txt\" is f.close(). WRITEFILE adds the new line by itself",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: a program should close a file when it has finished using it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Closing the file tells Python you have finished with it. It is a good habit, and exam answers expect it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so it shows everything in pets.txt.",
+     "code": [
+      "f = [[open]](\"pets.txt\", [[\"r\"]])",
+      "text = f.[[read]]()",
+      "f.[[close]]()",
+      "print(text)"
+     ],
+     "extra": [
+      "\"w\"",
+      "write",
+      "input"
+     ],
+     "explain": "open with \"r\" opens the file to read. f.read() gives all of it. f.close() closes it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing pets",
+     "html": "<p>This program should show the pets in <code>pets.txt</code>. Instead it stops with an error. Find the bug and fix it.</p>",
+     "vfiles": {
+      "pets.txt": [
+       "cat",
+       "dog",
+       "fish"
+      ]
+     },
+     "starter": [
+      "f = open(\"pets\", \"r\")",
+      "text = f.read()",
+      "f.close()",
+      "print(text)"
+     ],
+     "hint": "Look at the Files panel. What is the file's full name?",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "cat",
+       "label": "Shows cat",
+       "fail": "The program should show cat."
+      },
+      {
+       "type": "output_has",
+       "text": "fish",
+       "label": "Shows fish",
+       "fail": "The program should show fish."
+      }
+     ],
+     "solution": [
+      "f = open(\"pets.txt\", \"r\")",
+      "text = f.read()",
+      "f.close()",
+      "print(text)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: today's menu",
+     "html": "<p>The canteen keeps its menu in <code>menu.txt</code>. Write a program that:</p><ul><li>shows <code>Today's menu:</code></li><li>opens <code>menu.txt</code> to read it</li><li>shows everything in the file</li><li>closes the file</li></ul>",
+     "vfiles": {
+      "menu.txt": [
+       "Pizza 4.50",
+       "Pasta 3.80",
+       "Salad 2.90"
+      ]
+     },
+     "starter": [
+      "# Show the menu file",
+      ""
+     ],
+     "hint": "Start with print(\"Today's menu:\"). Then open, read, close and print, as in the example.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Today's menu",
+       "label": "Shows Today's menu",
+       "fail": "The program should show Today's menu."
+      },
+      {
+       "type": "output_has",
+       "text": "Pasta 3.80",
+       "label": "Shows Pasta 3.80",
+       "fail": "The program should show Pasta 3.80."
+      },
+      {
+       "type": "output_has",
+       "text": "Salad 2.90",
+       "label": "Shows Salad 2.90",
+       "fail": "The program should show Salad 2.90."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\.close\\(\\)",
+       "label": "Closes the file",
+       "fail": "Close the file with f.close()."
+      }
+     ],
+     "solution": [
+      "print(\"Today's menu:\")",
+      "f = open(\"menu.txt\", \"r\")",
+      "text = f.read()",
+      "f.close()",
+      "print(text)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading-line-by-line",
+   "title": "Reading Line by Line",
+   "summary": "Read a file one line at a time with readline() and a for loop, and remove the hidden new line with strip().",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One line at a time",
+     "html": "<p><code>read()</code> gives the whole file. Often a program needs one line at a time.</p><!--term--><p>Every line in a text file ends with a hidden <strong>new line</strong> character.</p><!--term-->",
+     "terms": [
+      {
+       "word": "readline()",
+       "say": "Reads the next line of a file. After the last line, it gives an empty string.",
+       "eg": "line = f.readline()",
+       "mark": "readline"
+      },
+      {
+       "word": "Newline",
+       "say": "The hidden character at the end of a line, written \\n. It starts the next line.",
+       "eg": "\"Ana\\n\"",
+       "mark": "\\n"
+      }
+     ],
+     "vfiles": {
+      "names.txt": [
+       "Ana",
+       "Raj",
+       "Lee"
+      ]
+     },
+     "code": [
+      "f = open(\"names.txt\", \"r\")",
+      "first = f.readline()",
+      "second = f.readline()",
+      "f.close()",
+      "print(first)",
+      "print(second)"
+     ],
+     "pseudo": [
+      "OPENFILE \"names.txt\" FOR READ",
+      "READFILE \"names.txt\", First",
+      "READFILE \"names.txt\", Second",
+      "CLOSEFILE \"names.txt\"",
+      "OUTPUT First",
+      "OUTPUT Second"
+     ],
+     "after": "<ul><li>The program shows <code>Ana</code> and <code>Raj</code>, with a blank line after each.</li><li>The blank lines come from the hidden <code>\\n</code> at the end of each line.</li></ul>",
+     "cheat": [
+      {
+       "code": "line = f.readline()",
+       "say": "Read the next line of the file."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-newline.svg",
+      "alt": "A file called names.txt holds the lines Ana, Raj and Lee. Each line really ends with a hidden new line character, written \\n, so the first line is Ana\\n. f.readline() gives Ana\\n, and print shows it with an extra blank line",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "f = open(\"names.txt\", \"r\")",
+      "a = f.readline()",
+      "b = f.readline()",
+      "f.close()",
+      "print(b.strip())"
+     ],
+     "vfiles": {
+      "names.txt": [
+       "Ana",
+       "Raj",
+       "Lee"
+      ]
+     },
+     "options": [
+      "Raj",
+      "Ana",
+      "Lee",
+      "Ana, then Raj"
+     ],
+     "answer": 0,
+     "explain": "Each readline() reads the next line, so a is Ana and b is Raj. Only b is printed."
+    },
+    {
+     "type": "learn",
+     "title": "strip() removes the new line",
+     "html": "<p>The hidden <code>\\n</code> causes trouble. <code>\"Ana\\n\"</code> is not equal to <code>\"Ana\"</code>, so a comparison fails.</p><!--term-->",
+     "terms": [
+      {
+       "word": "strip()",
+       "say": "Removes spaces and the new line from both ends of a string.",
+       "eg": "line.strip()",
+       "mark": "strip"
+      }
+     ],
+     "vfiles": {
+      "names.txt": [
+       "Ana",
+       "Raj",
+       "Lee"
+      ]
+     },
+     "code": [
+      "f = open(\"names.txt\", \"r\")",
+      "name = f.readline().strip()",
+      "f.close()",
+      "if name == \"Ana\":",
+      "    print(\"Hello, Ana!\")"
+     ],
+     "after": "<ul><li>The program shows <code>Hello, Ana!</code>.</li><li>Take out <code>.strip()</code> and nothing is shown: <code>\"Ana\\n\"</code> does not match.</li></ul>",
+     "cheat": [
+      {
+       "code": "name = f.readline().strip()",
+       "say": "Read a line and remove its \\n."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-strip.svg",
+      "alt": "The line Raj followed by a hidden new line goes through line.strip() and comes out as just Raj. Raj with \\n == Raj is False, so without strip() a match is missed. int of 25\\n after strip() is 25. Strip first, then compare or convert",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "readline() has already read every line of the file. What does the next readline() give?",
+     "options": [
+      "An empty string \"\"",
+      "The first line again",
+      "An error",
+      "The last line again"
+     ],
+     "answer": 0,
+     "explain": "After the last line there is nothing left, so readline() gives an empty string. A program can use that to know the file has ended."
+    },
+    {
+     "type": "learn",
+     "title": "Loop through every line",
+     "html": "<p>A <code>for</code> loop can read a file line by line, from the first line to the last. Python stops the loop at the end of the file.</p><p>Exam pseudocode uses READFILE inside a loop that runs once for each line.</p>",
+     "remember": [
+      "Each line ends with a hidden <code>\\n</code>.",
+      "Use <code>strip()</code> before you compare or convert a line.",
+      "<code>for line in f:</code> reads every line."
+     ],
+     "vfiles": {
+      "names.txt": [
+       "Ana",
+       "Raj",
+       "Lee"
+      ]
+     },
+     "code": [
+      "f = open(\"names.txt\", \"r\")",
+      "for line in f:",
+      "    print(line.strip())",
+      "f.close()"
+     ],
+     "pseudo": [
+      "OPENFILE \"names.txt\" FOR READ",
+      "FOR I ← 1 TO 3",
+      "  READFILE \"names.txt\", Name",
+      "  OUTPUT Name",
+      "NEXT I",
+      "CLOSEFILE \"names.txt\""
+     ],
+     "after": "<ul><li>The program shows Ana, Raj and Lee, with no blank lines.</li><li><code>line</code> holds one line each time round the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "for line in f:",
+       "say": "Loop through every line of the file."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-readline.svg",
+      "alt": "readline() reads the next line of names.txt each time it is called: the 1st call gives Ana\\n, the 2nd gives Raj\\n, the 3rd gives Lee\\n, and the 4th gives an empty string. An empty string means there are no more lines",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: f.readline() reads the whole file at once.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "readline() reads one line. read() reads the whole file."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so it shows every line of zoo.txt without blank lines.",
+     "code": [
+      "f = open(\"zoo.txt\", \"r\")",
+      "for [[line]] in f:",
+      "    print(line.[[strip]]())",
+      "f.close()"
+     ],
+     "extra": [
+      "readline",
+      "close",
+      "f"
+     ],
+     "explain": "for line in f: gives one line each time. strip() removes the \\n so there are no blank lines."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the answer that is never right",
+     "html": "<p>This quiz keeps the answer in <code>answer.txt</code>. When you type <code>Paris</code> it should show <code>Correct!</code>, but it shows <code>Try again</code>. Find the bug and fix it.</p><p>Submit types <code>Paris</code> for you.</p>",
+     "vfiles": {
+      "answer.txt": [
+       "Paris"
+      ]
+     },
+     "starter": [
+      "f = open(\"answer.txt\", \"r\")",
+      "right = f.readline()",
+      "f.close()",
+      "guess = input(\"Answer: \")",
+      "if guess == right:",
+      "    print(\"Correct!\")",
+      "else:",
+      "    print(\"Try again\")"
+     ],
+     "hint": "What is hidden at the end of the line that was read? How do you remove it?",
+     "inputs": [
+      "Paris"
+     ],
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Correct!",
+       "label": "Shows Correct!",
+       "fail": "The program should show Correct!."
+      },
+      {
+       "type": "output_lacks",
+       "text": "Try again",
+       "label": "Does not show Try again",
+       "fail": "The program should not show Try again here."
+      }
+     ],
+     "solution": [
+      "f = open(\"answer.txt\", \"r\")",
+      "right = f.readline().strip()",
+      "f.close()",
+      "guess = input(\"Answer: \")",
+      "if guess == right:",
+      "    print(\"Correct!\")",
+      "else:",
+      "    print(\"Try again\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add up the scores",
+     "html": "<p><code>scores.txt</code> holds one score on each line. Write a program that reads every line, adds the scores up and shows <code>Total: </code> and the total.</p>",
+     "vfiles": {
+      "scores.txt": [
+       "12",
+       "7",
+       "20",
+       "5"
+      ]
+     },
+     "starter": [
+      "total = 0",
+      ""
+     ],
+     "hint": "Loop with for line in f:. Turn each line into a number with int(line.strip()) before you add it.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Total: 44",
+       "label": "Shows Total: 44",
+       "fail": "The program should show Total: 44."
+      },
+      {
+       "type": "code_has",
+       "pattern": "open\\(",
+       "label": "Opens the file",
+       "fail": "Open scores.txt with open()."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b44\\b",
+       "label": "Works the total out",
+       "fail": "Add the numbers from the file; do not type 44."
+      }
+     ],
+     "solution": [
+      "total = 0",
+      "f = open(\"scores.txt\", \"r\")",
+      "for line in f:",
+      "    n = int(line.strip())",
+      "    total = total + n",
+      "f.close()",
+      "print(\"Total:\", total)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing-to-a-file",
+   "title": "Writing to a File",
+   "summary": "Open a file with \"w\" to write to it. Turn numbers into text and add the new line yourself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Write a new file",
+     "html": "<p>To save data, open a file in <strong>write mode</strong>.</p><!--term--><p>If the file does not exist yet, Python makes it.</p><p>In pseudocode, READFILE reads a line and WRITEFILE writes one.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Write mode",
+       "say": "Opening a file with \"w\" so the program can write to it.",
+       "eg": "open(\"todo.txt\", \"w\")",
+       "mark": "\"w\""
+      },
+      {
+       "word": "READFILE / WRITEFILE",
+       "say": "Pseudocode for reading one line from a file, or writing one line to it.",
+       "eg": "WRITEFILE \"todo.txt\", Job",
+       "mark": "WRITEFILE"
+      }
+     ],
+     "code": [
+      "f = open(\"todo.txt\", \"w\")",
+      "f.write(\"Shop\\n\")",
+      "f.write(\"Swim\\n\")",
+      "f.close()",
+      "print(\"Saved\")"
+     ],
+     "pseudo": [
+      "OPENFILE \"todo.txt\" FOR WRITE",
+      "WRITEFILE \"todo.txt\", \"Shop\"",
+      "WRITEFILE \"todo.txt\", \"Swim\"",
+      "CLOSEFILE \"todo.txt\""
+     ],
+     "after": "<ul><li>Look at the Files panel: <code>todo.txt</code> now holds two lines.</li><li>Python's <code>write()</code> does not add a new line, so each line ends with <code>\\n</code>.</li><li>Pseudocode's WRITEFILE starts a new line by itself.</li></ul>",
+     "cheat": [
+      {
+       "code": "f = open(\"todo.txt\", \"w\")",
+       "say": "Open a file to write it (\"w\")."
+      },
+      {
+       "code": "f.write(\"Swim\\n\")",
+       "say": "Write a line. Add \\n yourself."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-modes.svg",
+      "alt": "Choose the mode when you open a file. \"r\" reads, and the file must exist. \"w\" writes, and wipes the file first. \"a\" appends, adding to the end. In pseudocode, OPENFILE uses FOR READ or FOR WRITE; \"a\" is a Python extra",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "learn",
+     "title": "\"w\" wipes the file first",
+     "html": "<p>Be careful. Opening an existing file with <code>\"w\"</code> deletes everything in it before you write.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Overwrite",
+       "say": "Replace what was in a file. Opening with \"w\" overwrites the file.",
+       "eg": "open(\"todo.txt\", \"w\")",
+       "mark": "\"w\""
+      }
+     ],
+     "vfiles": {
+      "todo.txt": [
+       "Shop",
+       "Swim",
+       "Read"
+      ]
+     },
+     "code": [
+      "f = open(\"todo.txt\", \"w\")",
+      "f.write(\"Swim\\n\")",
+      "f.close()"
+     ],
+     "after": "<ul><li>Before the program runs, the Files panel shows three jobs.</li><li>Afterwards, <code>todo.txt</code> holds only <code>Swim</code>.</li><li>Click <strong>Reset files</strong> to bring the three jobs back.</li></ul>",
+     "cheat": [
+      {
+       "code": "open(name, \"w\")",
+       "say": "Write mode wipes the file first."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-write-wipes.svg",
+      "alt": "Before: a file holds Shop, Swim and Read. Opening it with \"w\" makes it empty. After f.write(\"Swim\\n\") it holds only Swim. Opening with \"w\" deletes what was there; use \"a\" to keep the old lines",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "f = open(\"log.txt\", \"w\")",
+      "f.write(\"new\\n\")",
+      "f.close()",
+      "f = open(\"log.txt\", \"r\")",
+      "print(f.read().strip())",
+      "f.close()"
+     ],
+     "vfiles": {
+      "log.txt": [
+       "old"
+      ]
+     },
+     "options": [
+      "new",
+      "old, then new",
+      "old",
+      "new, then old"
+     ],
+     "answer": 0,
+     "explain": "\"w\" wipes log.txt before writing, so old is gone. The file only holds new."
+    },
+    {
+     "type": "learn",
+     "title": "Numbers and new lines",
+     "html": "<p><code>write()</code> only takes text (a string). To save a number, turn it into text with <code>str()</code>.</p><p>Then add <code>\"\\n\"</code>, so the next value starts on a new line.</p>",
+     "remember": [
+      "<code>\"w\"</code> wipes the file first.",
+      "<code>write()</code> only takes strings: use <code>str()</code> for numbers.",
+      "Add <code>\"\\n\"</code> yourself to end each line."
+     ],
+     "code": [
+      "scores = [25, 18, 30]",
+      "f = open(\"scores.txt\", \"w\")",
+      "for s in scores:",
+      "    f.write(str(s) + \"\\n\")",
+      "f.close()"
+     ],
+     "pseudo": [
+      "OPENFILE \"scores.txt\" FOR WRITE",
+      "FOR I ← 1 TO 3",
+      "  WRITEFILE \"scores.txt\", S[I]",
+      "NEXT I",
+      "CLOSEFILE \"scores.txt\""
+     ],
+     "after": "<ul><li><code>scores.txt</code> holds 25, 18 and 30, one on each line.</li><li><code>f.write(s)</code> on its own would give a TypeError.</li><li>Without <code>\"\\n\"</code>, the file would hold <code>251830</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "f.write(str(n) + \"\\n\")",
+       "say": "Write a number as one line."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-write-line.svg",
+      "alt": "To write the number 25 as one line, str() turns it into the text \"25\", and + \"\\n\" adds the new line: f.write(str(score) + \"\\n\"). f.write(25) gives a TypeError because write needs a string. Without \"\\n\" the lines run together, such as 251830",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A program runs f.write(\"A\") and then f.write(\"B\"). What does the file hold?",
+     "options": [
+      "One line: AB",
+      "Two lines: A and B",
+      "Only B",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "write() adds exactly the text it is given. With no \"\\n\", B goes straight after A on the same line."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: opening a file with \"w\" deletes what was in it before.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Write mode starts the file again. Use \"a\" if you want to keep the old lines."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so pet.txt holds the line Rex.",
+     "code": [
+      "f = open(\"pet.txt\", [[\"w\"]])",
+      "f.[[write]](\"Rex\" + [[\"\\n\"]])",
+      "f.close()"
+     ],
+     "extra": [
+      "\"r\"",
+      "read",
+      "print"
+     ],
+     "explain": "\"w\" opens the file to write. write() puts the text in the file, and \"\\n\" ends the line."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the times that run together",
+     "html": "<p>This program should save each lap time on its own line in <code>times.txt</code>. But the file holds <code>12159</code>. Find the bug and fix it.</p>",
+     "starter": [
+      "times = [12, 15, 9]",
+      "f = open(\"times.txt\", \"w\")",
+      "for t in times:",
+      "    f.write(str(t))",
+      "f.close()"
+     ],
+     "hint": "What does write() need at the end of each line?",
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "times.txt",
+       "text": "12\n15\n9",
+       "label": "times.txt holds 12, 15 and 9 on separate lines",
+       "fail": "times.txt should hold 12\n15\n9. Look at the Files panel after you run your program."
+      }
+     ],
+     "solution": [
+      "times = [12, 15, 9]",
+      "f = open(\"times.txt\", \"w\")",
+      "for t in times:",
+      "    f.write(str(t) + \"\\n\")",
+      "f.close()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the shopping list",
+     "html": "<p>Write a program that:</p><ul><li>asks <code>Item: </code> three times</li><li>writes each item on its own line in <code>shopping.txt</code></li><li>shows <code>Saved 3 items</code> at the end</li></ul><p>Submit types <code>milk</code>, <code>eggs</code> and <code>bread</code>.</p>",
+     "starter": [
+      "# Ask for 3 items, save them",
+      ""
+     ],
+     "hint": "Open shopping.txt with \"w\" before the loop. Inside a for loop that runs 3 times, use input() and f.write(item + \"\\n\").",
+     "inputs": [
+      "milk",
+      "eggs",
+      "bread"
+     ],
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "shopping.txt",
+       "text": "milk\neggs\nbread",
+       "label": "shopping.txt holds milk, eggs and bread, one per line",
+       "fail": "shopping.txt should hold milk\neggs\nbread. Look at the Files panel after you run your program."
+      },
+      {
+       "type": "output_has",
+       "text": "Saved 3 items",
+       "label": "Shows Saved 3 items",
+       "fail": "The program should show Saved 3 items."
+      }
+     ],
+     "solution": [
+      "f = open(\"shopping.txt\", \"w\")",
+      "for i in range(3):",
+      "    item = input(\"Item: \")",
+      "    f.write(item + \"\\n\")",
+      "f.close()",
+      "print(\"Saved 3 items\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adding-to-a-file",
+   "title": "Adding to a File",
+   "summary": "Open a file with \"a\" to add new lines to the end and keep the old ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add to the end",
+     "html": "<p>A visitor log should keep every name. Writing with <code>\"w\"</code> would lose the old ones.</p><!--term--><p>IGCSE pseudocode only uses READ and WRITE. Append is a useful Python extra (A Level pseudocode has FOR APPEND).</p>",
+     "terms": [
+      {
+       "word": "Append mode",
+       "say": "Opening a file with \"a\" so new lines are added to the end. The old lines stay.",
+       "eg": "open(\"log.txt\", \"a\")",
+       "mark": "\"a\""
+      }
+     ],
+     "vfiles": {
+      "visitors.txt": [
+       "Ana",
+       "Raj"
+      ]
+     },
+     "code": [
+      "f = open(\"visitors.txt\", \"a\")",
+      "f.write(\"Lee\\n\")",
+      "f.close()",
+      "print(\"Added Lee\")"
+     ],
+     "after": "<ul><li>Look at the Files panel: Ana and Raj are still there, and Lee is added at the end.</li><li>Opening a file that does not exist with <code>\"a\"</code> makes a new, empty file first.</li></ul>",
+     "cheat": [
+      {
+       "code": "f = open(\"log.txt\", \"a\")",
+       "say": "Open a file to add to the end (\"a\")."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-append.svg",
+      "alt": "visitors.txt holds Ana and Raj. After opening it with \"a\" and running f.write(\"Lee\\n\"), it holds Ana, Raj and Lee. The old lines stay and the new line goes last",
+      "width": 640,
+      "height": 420
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which mode adds new lines to the end of a file and keeps the old ones?",
+     "options": [
+      "\"a\"",
+      "\"w\"",
+      "\"r\"",
+      "\"e\""
+     ],
+     "answer": 0,
+     "explain": "\"a\" means append: add to the end. \"w\" wipes the file first, and \"r\" only reads."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "f = open(\"days.txt\", \"a\")",
+      "f.write(\"Tue\\n\")",
+      "f.close()",
+      "f = open(\"days.txt\", \"r\")",
+      "for line in f:",
+      "    print(line.strip())",
+      "f.close()"
+     ],
+     "vfiles": {
+      "days.txt": [
+       "Mon"
+      ]
+     },
+     "options": [
+      "Mon, then Tue",
+      "Tue",
+      "Mon",
+      "Tue, then Mon"
+     ],
+     "answer": 0,
+     "explain": "Append keeps Mon and adds Tue after it, so the loop shows both, in that order."
+    },
+    {
+     "type": "learn",
+     "title": "Run it more than once",
+     "html": "<p>A real file keeps its changes between runs. The Files panel does too.</p><p>Run this program twice with two different names. Every name is kept. Click <strong>Reset files</strong> to start again.</p>",
+     "vfiles": {
+      "visitors.txt": [
+       "Ana",
+       "Raj"
+      ]
+     },
+     "code": [
+      "name = input(\"Name: \")",
+      "f = open(\"visitors.txt\", \"a\")",
+      "f.write(name + \"\\n\")",
+      "f.close()",
+      "print(\"Welcome,\", name)"
+     ],
+     "after": "<ul><li>Each run adds one line to the end.</li><li>Change <code>\"a\"</code> to <code>\"w\"</code> and run it twice: only the last name is kept.</li></ul>",
+     "cheat": [
+      {
+       "code": "f.write(name + \"\\n\")",
+       "say": "Add the text and a new line."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "\"w\" or \"a\"?",
+     "html": "<p>Choose the mode by asking: do I want to keep what is already in the file?</p><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Job</th><th scope=\"col\">Mode</th></tr></thead><tbody><tr><td>Save a new high score table</td><td><code>\"w\"</code></td></tr><tr><td>Add a line to a log or diary</td><td><code>\"a\"</code></td></tr><tr><td>Load saved data</td><td><code>\"r\"</code></td></tr></tbody></table>",
+     "remember": [
+      "<code>\"a\"</code> adds to the end and keeps the old lines.",
+      "<code>\"w\"</code> starts the file again.",
+      "Each run of an append program adds more lines."
+     ],
+     "vfiles": {
+      "diary.txt": [
+       "Mon: rain"
+      ]
+     },
+     "code": [
+      "f = open(\"diary.txt\", \"a\")",
+      "f.write(\"Tue: sun\\n\")",
+      "f.close()"
+     ],
+     "after": "<ul><li>The diary keeps Monday and adds Tuesday.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"w\" new  \"a\" add  \"r\" read",
+       "say": "Choose the mode for the job."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: opening a file that does not exist with \"a\" makes a new, empty file.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Both \"a\" and \"w\" make the file if it is missing. Only \"r\" needs the file to exist already."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so it adds a message to the end of log.txt.",
+     "code": [
+      "msg = \"Door opened\"",
+      "f = open(\"log.txt\", [[\"a\"]])",
+      "f.write(msg + [[\"\\n\"]])",
+      "f.[[close]]()"
+     ],
+     "extra": [
+      "\"w\"",
+      "\"r\"",
+      "read"
+     ],
+     "explain": "\"a\" adds to the end. \"\\n\" ends the line. close() closes the file."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the diary that forgets",
+     "html": "<p>This diary should keep every day. After you add Tuesday, <code>diary.txt</code> should hold Monday and Tuesday. But Monday is lost. Find the bug and fix it.</p><p>Submit types <code>Tue: sun</code>.</p>",
+     "vfiles": {
+      "diary.txt": [
+       "Mon: rain"
+      ]
+     },
+     "starter": [
+      "entry = input(\"Today: \")",
+      "f = open(\"diary.txt\", \"w\")",
+      "f.write(entry + \"\\n\")",
+      "f.close()"
+     ],
+     "hint": "Which mode keeps the old lines?",
+     "inputs": [
+      "Tue: sun"
+     ],
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "diary.txt",
+       "text": "Mon: rain",
+       "label": "diary.txt still holds Mon: rain",
+       "fail": "diary.txt should hold Mon: rain. Look at the Files panel after you run your program."
+      },
+      {
+       "type": "file_has",
+       "name": "diary.txt",
+       "text": "Tue: sun",
+       "label": "diary.txt holds Tue: sun",
+       "fail": "diary.txt should hold Tue: sun. Look at the Files panel after you run your program."
+      }
+     ],
+     "solution": [
+      "entry = input(\"Today: \")",
+      "f = open(\"diary.txt\", \"a\")",
+      "f.write(entry + \"\\n\")",
+      "f.close()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: save a new score",
+     "html": "<p><code>scores.txt</code> holds a name and a score on each line. Write a program that:</p><ul><li>asks <code>Name: </code> and <code>Score: </code></li><li>adds a new line to the end of <code>scores.txt</code>, such as <code>Zoe 42</code></li><li>shows <code>Saved</code></li></ul><p>Submit types <code>Zoe</code> and <code>42</code>.</p>",
+     "vfiles": {
+      "scores.txt": [
+       "Ana 30",
+       "Raj 25"
+      ]
+     },
+     "starter": [
+      "# Ask, then add a line",
+      ""
+     ],
+     "hint": "Open with \"a\". Join the parts: name + \" \" + score + \"\\n\". The score from input() is already text.",
+     "inputs": [
+      "Zoe",
+      "42"
+     ],
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "scores.txt",
+       "text": "Ana 30",
+       "label": "scores.txt still holds Ana 30",
+       "fail": "scores.txt should hold Ana 30. Look at the Files panel after you run your program."
+      },
+      {
+       "type": "file_has",
+       "name": "scores.txt",
+       "text": "Zoe 42",
+       "label": "scores.txt holds Zoe 42",
+       "fail": "scores.txt should hold Zoe 42. Look at the Files panel after you run your program."
+      },
+      {
+       "type": "output_has",
+       "text": "Saved",
+       "label": "Shows Saved",
+       "fail": "The program should show Saved."
+      }
+     ],
+     "solution": [
+      "name = input(\"Name: \")",
+      "score = input(\"Score: \")",
+      "f = open(\"scores.txt\", \"a\")",
+      "rec = name + \" \" + score",
+      "f.write(rec + \"\\n\")",
+      "f.close()",
+      "print(\"Saved\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "files-and-arrays",
+   "title": "Files and Arrays",
+   "summary": "Read a file into a list, use the standard methods on it, and write a list back to a file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read a file into a list",
+     "html": "<p>A file of numbers is most useful in a list. Then you can total it, find the highest, or sort it.</p><p>Read each line, strip it, turn it into a number and append it to the list.</p>",
+     "vfiles": {
+      "temps.txt": [
+       "18",
+       "21",
+       "19",
+       "24",
+       "16"
+      ]
+     },
+     "code": [
+      "temps = []",
+      "f = open(\"temps.txt\", \"r\")",
+      "for line in f:",
+      "    t = int(line.strip())",
+      "    temps.append(t)",
+      "f.close()",
+      "print(temps)"
+     ],
+     "pseudo": [
+      "OPENFILE \"temps.txt\" FOR READ",
+      "FOR I ← 1 TO 5",
+      "  READFILE \"temps.txt\", T[I]",
+      "NEXT I",
+      "CLOSEFILE \"temps.txt\""
+     ],
+     "after": "<ul><li>The program shows <code>[18, 21, 19, 24, 16]</code>.</li><li><code>int()</code> turns each line into a number, so the list holds numbers, not text.</li></ul>",
+     "cheat": [
+      {
+       "code": "temps.append(t)",
+       "say": "Add each value from the file to a list."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-to-list.svg",
+      "alt": "temps.txt holds 18, 21, 19 and 24 on separate lines. The code temps = [], then for line in f, t = int(line.strip()) and temps.append(t), builds the list 18, 21, 19, 24 with indexes 0 to 3. Now the standard methods such as total, max, min and average can be used on the list",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "temps = []",
+      "f = open(\"temps.txt\", \"r\")",
+      "for line in f:",
+      "    t = int(line.strip())",
+      "    temps.append(t)",
+      "f.close()",
+      "print(len(temps), max(temps))"
+     ],
+     "vfiles": {
+      "temps.txt": [
+       "18",
+       "21",
+       "19",
+       "24",
+       "16"
+      ]
+     },
+     "options": [
+      "5 24",
+      "5 16",
+      "4 24",
+      "24 5"
+     ],
+     "answer": 0,
+     "explain": "The file has 5 lines, so the list has 5 numbers. The highest is 24."
+    },
+    {
+     "type": "learn",
+     "title": "Use the standard methods",
+     "html": "<p>Once the data is in a list, everything from Section 5 works: totals, counts, the highest and the average.</p>",
+     "vfiles": {
+      "temps.txt": [
+       "18",
+       "21",
+       "19",
+       "24",
+       "16"
+      ]
+     },
+     "code": [
+      "temps = []",
+      "f = open(\"temps.txt\", \"r\")",
+      "for line in f:",
+      "    t = int(line.strip())",
+      "    temps.append(t)",
+      "f.close()",
+      "total = 0",
+      "for t in temps:",
+      "    total = total + t",
+      "avg = total / len(temps)",
+      "print(\"Average:\", avg)"
+     ],
+     "after": "<ul><li>The program shows <code>Average: 19.6</code>.</li><li>Reading the file is one job. Working out the average is another. Keep them as separate parts.</li></ul>",
+     "cheat": [
+      {
+       "code": "avg = total / len(temps)",
+       "say": "Average of the values read from the file."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Each line read from a file is text such as \"21\\n\". What must happen before it is added to a list of numbers?",
+     "options": [
+      "Strip it, then turn it into a number with int()",
+      "Nothing: Python does it for you",
+      "Turn it into a number with str()",
+      "Add \"\\n\" to the end"
+     ],
+     "answer": 0,
+     "explain": "The line is text and ends with \\n. strip() removes the \\n, and int() turns \"21\" into the number 21."
+    },
+    {
+     "type": "learn",
+     "title": "Write a list to a file",
+     "html": "<p>To save a list, loop through it and write each element on its own line.</p>",
+     "remember": [
+      "Read the lines into a list, work on the list, then write it back.",
+      "Strip and convert each line as you read it.",
+      "Write each element with <code>\"\\n\"</code>."
+     ],
+     "code": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "f = open(\"class.txt\", \"w\")",
+      "for n in names:",
+      "    f.write(n + \"\\n\")",
+      "f.close()",
+      "print(\"Saved\", len(names))"
+     ],
+     "pseudo": [
+      "OPENFILE \"class.txt\" FOR WRITE",
+      "FOR I ← 1 TO 3",
+      "  WRITEFILE \"class.txt\", N[I]",
+      "NEXT I",
+      "CLOSEFILE \"class.txt\""
+     ],
+     "after": "<ul><li><code>class.txt</code> holds Ana, Raj and Lee, one on each line.</li><li>Read the file back into a list later and you get the same three names.</li></ul>",
+     "cheat": [
+      {
+       "code": "for n in names:",
+       "say": "Loop through the list to write each element."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/list-to-file.svg",
+      "alt": "The list names holds Ana, Raj and Lee. The loop for n in names: f.write(n + \"\\n\") writes them to class.txt, one element per line. The \\n starts the next line",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: a program can read a file into a list, change the list, and then write the list back to the file.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "That is how most programs update a file: load, change, save."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so marks holds the numbers from marks.txt.",
+     "code": [
+      "marks = []",
+      "f = open(\"marks.txt\", \"r\")",
+      "for line in f:",
+      "    m = int(line.[[strip]]())",
+      "    marks.[[append]](m)",
+      "f.close()"
+     ],
+     "extra": [
+      "split",
+      "write",
+      "close"
+     ],
+     "explain": "strip() removes the \\n so int() works. append() adds each mark to the end of the list."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong highest",
+     "html": "<p>This program should show <code>Highest: 30</code>. It shows <code>Highest: 9</code>. Find the bug and fix it.</p>",
+     "vfiles": {
+      "nums.txt": [
+       "9",
+       "12",
+       "30",
+       "7"
+      ]
+     },
+     "starter": [
+      "nums = []",
+      "f = open(\"nums.txt\", \"r\")",
+      "for line in f:",
+      "    nums.append(line.strip())",
+      "f.close()",
+      "print(\"Highest:\", max(nums))"
+     ],
+     "hint": "The list holds text such as \"9\" and \"30\". Text is compared letter by letter, so \"9\" comes after \"3\". What turns text into a number?",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Highest: 30",
+       "label": "Shows Highest: 30",
+       "fail": "The program should show Highest: 30."
+      }
+     ],
+     "solution": [
+      "nums = []",
+      "f = open(\"nums.txt\", \"r\")",
+      "for line in f:",
+      "    n = int(line.strip())",
+      "    nums.append(n)",
+      "f.close()",
+      "print(\"Highest:\", max(nums))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the weather report",
+     "html": "<p><code>temps.txt</code> holds one temperature on each line. Write a program that reads them into a list, then shows:</p><ul><li><code>Average: </code> and the average</li><li><code>Highest: </code> and the highest temperature</li></ul>",
+     "vfiles": {
+      "temps.txt": [
+       "18",
+       "21",
+       "19",
+       "24",
+       "16"
+      ]
+     },
+     "starter": [
+      "temps = []",
+      ""
+     ],
+     "hint": "Read the file into the list first, as in the example. Then work out the total, the average and the highest.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Average: 19.6",
+       "label": "Shows Average: 19.6",
+       "fail": "The program should show Average: 19.6."
+      },
+      {
+       "type": "output_has",
+       "text": "Highest: 24",
+       "label": "Shows Highest: 24",
+       "fail": "The program should show Highest: 24."
+      },
+      {
+       "type": "code_has",
+       "pattern": "open\\(",
+       "label": "Reads the file",
+       "fail": "Read the temperatures from temps.txt."
+      }
+     ],
+     "solution": [
+      "temps = []",
+      "f = open(\"temps.txt\", \"r\")",
+      "for line in f:",
+      "    t = int(line.strip())",
+      "    temps.append(t)",
+      "f.close()",
+      "total = 0",
+      "high = temps[0]",
+      "for t in temps:",
+      "    total = total + t",
+      "    if t > high:",
+      "        high = t",
+      "avg = total / len(temps)",
+      "print(\"Average:\", avg)",
+      "print(\"Highest:\", high)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safer-file-code",
+   "title": "Safer File Code",
+   "summary": "Use with to close files for you, and try with except FileNotFoundError when a file might be missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "with closes the file for you",
+     "html": "<p>It is easy to forget <code>close()</code>. Python has a safer way.</p><!--term--><p>The indented lines can use the file. When they end, the file is closed.</p><p>Keeping the file name in a constant, <code>ZOO</code>, keeps the line short.</p>",
+     "terms": [
+      {
+       "word": "with",
+       "say": "Opens a file for the indented lines under it, then closes it for you.",
+       "eg": "with open(ZOO, \"r\") as f:",
+       "mark": "with"
+      }
+     ],
+     "vfiles": {
+      "zoo.txt": [
+       "lion",
+       "zebra",
+       "panda"
+      ]
+     },
+     "code": [
+      "ZOO = \"zoo.txt\"",
+      "with open(ZOO, \"r\") as f:",
+      "    for line in f:",
+      "        print(line.strip())",
+      "print(\"File closed\")"
+     ],
+     "after": "<ul><li>The program shows lion, zebra and panda, then <code>File closed</code>.</li><li>There is no <code>f.close()</code>: the end of the block closes the file.</li></ul>",
+     "cheat": [
+      {
+       "code": "with open(name, \"r\") as f:",
+       "say": "Open a file; it closes when the block ends."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-with.svg",
+      "alt": "The code with open(\"zoo.txt\", \"r\") as f: is followed by indented lines that loop over the file and print each line, then an unindented print(\"Done\"). In the indented lines the file is open. After the block the file is closed, so no close() is needed",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a with block close its file?",
+     "options": [
+      "When the indented lines under it end",
+      "Never: you still need close()",
+      "As soon as the file is opened",
+      "When the computer is turned off"
+     ],
+     "answer": 0,
+     "explain": "Everything indented under with can use the file. The first line that is not indented comes after the file has been closed."
+    },
+    {
+     "type": "learn",
+     "title": "When the file is missing",
+     "html": "<p>Opening a missing file with <code>\"r\"</code> stops the program with an error.</p><!--term--><p>You met <code>try</code> and <code>except</code> in Section 3. They can catch this error too, so the program carries on.</p>",
+     "terms": [
+      {
+       "word": "FileNotFoundError",
+       "say": "The error when a program opens a file to read it, but the file does not exist.",
+       "eg": "except FileNotFoundError:",
+       "mark": "FileNotFoundError"
+      }
+     ],
+     "code": [
+      "try:",
+      "    f = open(\"save.txt\", \"r\")",
+      "    print(f.read())",
+      "    f.close()",
+      "except FileNotFoundError:",
+      "    print(\"No saved game yet\")"
+     ],
+     "after": "<ul><li>There is no <code>save.txt</code>, so the program shows <code>No saved game yet</code>.</li><li>Without try and except, it would stop with an error.</li></ul>",
+     "cheat": [
+      {
+       "code": "except FileNotFoundError:",
+       "say": "Runs if the file to read does not exist."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-not-found.svg",
+      "alt": "try: opens save.txt for reading and prints it; except FileNotFoundError: prints No saved game. If save.txt exists, the try part runs and the file is shown. If save.txt is missing, the except part runs and shows No saved game instead of crashing",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "ZOO = \"zoo.txt\"",
+      "with open(ZOO, \"r\") as f:",
+      "    lines = f.readlines()",
+      "print(len(lines))"
+     ],
+     "vfiles": {
+      "zoo.txt": [
+       "lion",
+       "zebra",
+       "panda"
+      ]
+     },
+     "options": [
+      "3",
+      "1",
+      "0",
+      "an error"
+     ],
+     "answer": 0,
+     "explain": "readlines() gives a list of every line. zoo.txt has 3 lines. len(lines) works after the block, because the list was made while the file was open."
+    },
+    {
+     "type": "learn",
+     "title": "Save, then load",
+     "html": "<p>A game saves the player's level, then loads it again. Putting the file name in a constant keeps the lines short and the name the same every time.</p>",
+     "remember": [
+      "<code>with open(...) as f:</code> closes the file for you.",
+      "Use the file only in the indented lines.",
+      "Catch FileNotFoundError when a file might be missing."
+     ],
+     "code": [
+      "FILE = \"save.txt\"",
+      "level = 4",
+      "with open(FILE, \"w\") as f:",
+      "    f.write(str(level) + \"\\n\")",
+      "with open(FILE, \"r\") as f:",
+      "    saved = int(f.readline())",
+      "print(\"Level\", saved)"
+     ],
+     "after": "<ul><li>The program shows <code>Level 4</code>.</li><li>The first block saves, the second loads. Each closes its file by itself.</li></ul>",
+     "cheat": [
+      {
+       "code": "FILE = \"save.txt\"",
+       "say": "Keep the file name in a constant."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: with open(ZOO, \"r\") as f: closes the file for you.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "When the indented block ends, the file is closed, even if you forget."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so it shows every animal in zoo.txt.",
+     "code": [
+      "ZOO = \"zoo.txt\"",
+      "[[with]] open(ZOO, \"r\") [[as]] f:",
+      "    for line in [[f]]:",
+      "        print(line.strip())"
+     ],
+     "extra": [
+      "try",
+      "close",
+      "zoo"
+     ],
+     "explain": "with ... as f: opens the file and names it f. The loop reads f line by line."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the closed file",
+     "html": "<p>This program should show <code>lion zebra</code>. It stops with an error about a closed file. Find the bug and fix it.</p>",
+     "vfiles": {
+      "zoo.txt": [
+       "lion",
+       "zebra",
+       "panda"
+      ]
+     },
+     "starter": [
+      "ZOO = \"zoo.txt\"",
+      "with open(ZOO, \"r\") as f:",
+      "    a = f.readline()",
+      "b = f.readline()",
+      "print(a.strip(), b.strip())"
+     ],
+     "hint": "Which lines are inside the with block? The file is closed after the block.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "lion zebra",
+       "label": "Shows lion zebra",
+       "fail": "The program should show lion zebra."
+      }
+     ],
+     "solution": [
+      "ZOO = \"zoo.txt\"",
+      "with open(ZOO, \"r\") as f:",
+      "    a = f.readline()",
+      "    b = f.readline()",
+      "print(a.strip(), b.strip())"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: load the best score",
+     "html": "<p>A game keeps its best score in <code>best.txt</code>. Write a program that:</p><ul><li>reads the best score from <code>best.txt</code> and shows <code>Best: </code> and the score</li><li>shows <code>Best: 0</code> if the file does not exist</li></ul><p>Submit runs it twice: once with <code>best.txt</code>, and once with no files at all.</p>",
+     "vfiles": {
+      "best.txt": [
+       "42"
+      ]
+     },
+     "starter": [
+      "# Load the best score safely",
+      ""
+     ],
+     "hint": "Put the open and read inside try:. In except FileNotFoundError:, set best to 0. Show best after both.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "except\\s+FileNotFoundError",
+       "label": "Catches FileNotFoundError",
+       "fail": "Use except FileNotFoundError: for the missing file."
+      }
+     ],
+     "tests": [
+      {
+       "name": "best.txt holds 42",
+       "kind": "normal",
+       "inputs": [],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Best: 42",
+         "label": "Shows Best: 42",
+         "fail": "The program should show Best: 42."
+        }
+       ]
+      },
+      {
+       "name": "No best.txt yet",
+       "kind": "abnormal",
+       "inputs": [],
+       "vfiles": {},
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Best: 0",
+         "label": "Shows Best: 0",
+         "fail": "The program should show Best: 0."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Best: 42",
+         "label": "Does not show Best: 42",
+         "fail": "The program should not show Best: 42 here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "FILE = \"best.txt\"",
+      "try:",
+      "    with open(FILE, \"r\") as f:",
+      "        txt = f.readline()",
+      "        best = int(txt)",
+      "except FileNotFoundError:",
+      "    best = 0",
+      "print(\"Best:\", best)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "files-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know about files. Then build the high score file: load it, add a score, sort it and save the top 5.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 check",
+     "html": "<p>Time to check what you have learned in Section 8.</p><ol><li>Learn how a line can hold a whole record.</li><li>Answer some quiz questions.</li><li>Complete a program with gaps.</li><li>See how the high score file fits together.</li><li>Find a bug.</li><li>Build the section project: the high score file.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>",
+     "cheat": [
+      {
+       "code": "open  read  write  close",
+       "say": "The four file skills from Section 8."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Records in a file",
+     "html": "<p>A high score file needs a name and a score on each line. One line can hold a whole <strong>record</strong>.</p><!--term--><p>The fields are split by a comma. <code>split(\",\")</code> from Section 2 separates them again.</p>",
+     "terms": [
+      {
+       "word": "Record",
+       "say": "All the data about one thing, such as a name and a score, kept together on one line.",
+       "eg": "Ana,30",
+       "mark": ","
+      }
+     ],
+     "vfiles": {
+      "scores.txt": [
+       "Ana,30",
+       "Raj,25"
+      ]
+     },
+     "code": [
+      "f = open(\"scores.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    print(p[0], \"scored\", p[1])",
+      "f.close()"
+     ],
+     "after": "<ul><li>The program shows <code>Ana scored 30</code> and <code>Raj scored 25</code>.</li><li><code>p[0]</code> is the name and <code>p[1]</code> is the score, as text.</li><li>Use <code>int(p[1])</code> to work with the score as a number.</li></ul>",
+     "cheat": [
+      {
+       "code": "p = rec.split(\",\")",
+       "say": "Split a record into its fields."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/file-record-split.svg",
+      "alt": "scores.txt holds the records Ana,30 and Raj,25, one per line. split(\",\") turns the line Ana,30 into the fields \"Ana\" (p[0]) and \"30\" (p[1]). score = int(p[1]) makes the score a number. Each line holds the fields of one record, split by a comma",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A file opened with \"w\" already holds 10 lines. The program writes 2 lines. How many lines does the file hold now?",
+     "options": [
+      "2",
+      "12",
+      "10",
+      "8"
+     ],
+     "answer": 0,
+     "explain": "\"w\" wipes the file first, so only the 2 new lines are left. With \"a\" it would hold 12."
+    },
+    {
+     "type": "quiz",
+     "ask": "A line read from a file is \"Raj,25\\n\". Which code gives the number 25?",
+     "options": [
+      "int(line.strip().split(\",\")[1])",
+      "int(line)",
+      "line.split(\",\")[0]",
+      "str(line[4:])"
+     ],
+     "answer": 0,
+     "explain": "strip() removes the \\n, split(\",\") makes [\"Raj\", \"25\"], [1] picks \"25\", and int() makes it a number."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: f.write(score) works when score holds the number 25.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "write() only takes strings. Use f.write(str(score) + \"\\n\")."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "f = open(\"scores.txt\", \"r\")",
+      "best = 0",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    if int(p[1]) > best:",
+      "        best = int(p[1])",
+      "f.close()",
+      "print(best)"
+     ],
+     "vfiles": {
+      "scores.txt": [
+       "Ana,30",
+       "Raj,25"
+      ]
+     },
+     "options": [
+      "30",
+      "25",
+      "55",
+      "Ana"
+     ],
+     "answer": 0,
+     "explain": "The loop finds the highest score in the file. 30 is more than 25, so best ends as 30."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program so it saves a record such as Kai,80 on its own line.",
+     "code": [
+      "name = \"Kai\"",
+      "score = 80",
+      "f = open(\"hiscores.txt\", [[\"a\"]])",
+      "rec = name + [[\",\"]] + [[str]](score)",
+      "f.write(rec + \"\\n\")",
+      "f.close()"
+     ],
+     "extra": [
+      "\"r\"",
+      "int",
+      "\" \""
+     ],
+     "explain": "\"a\" adds to the end. A comma separates the fields, and str() turns the score into text."
+    },
+    {
+     "type": "learn",
+     "title": "How the high score file fits together",
+     "html": "<p>The project keeps the top 5 scores in <code>hiscores.txt</code>. Each line is a record: <code>name,score</code>.</p><p>The program has four parts. Load the file into two parallel lists. Add the new score. Sort, most points first. Then save the top 5 with <code>\"w\"</code>.</p>",
+     "remember": [
+      "One line is one record. Use <code>split(\",\")</code> to get its fields.",
+      "Load the file into lists, change the lists, then save.",
+      "Plan the parts, then build and test one at a time."
+     ],
+     "code": [
+      "rec = \"Kai,80\"",
+      "p = rec.split(\",\")",
+      "names = [p[0]]",
+      "scores = [int(p[1])]",
+      "print(names, scores)"
+     ],
+     "after": "<ul><li>The program shows <code>['Kai'] [80]</code>.</li><li>Loading the whole file is the same, with a loop and <code>append</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "load  add  sort  save",
+       "say": "The four parts of the high score program."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/highscore-plan.svg",
+      "alt": "A structure diagram for the high score file. It splits into four parts: load (the file into two lists), add (the new score), sort (most points first) and save (the top 5, with \"w\"). Each line of the file is a record: name,score. Read, change the lists, then write it all back",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the scores on one line",
+     "html": "<p>This program saves the top 5 scores, but <code>hiscores.txt</code> ends up as one long line. Find the bug and fix it.</p>",
+     "vfiles": {
+      "hiscores.txt": [
+       "Mia,90",
+       "Oli,75",
+       "Ava,60",
+       "Sam,55",
+       "Zed,40"
+      ]
+     },
+     "starter": [
+      "names = []",
+      "pts = []",
+      "f = open(\"hiscores.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    names.append(p[0])",
+      "    pts.append(int(p[1]))",
+      "f.close()",
+      "f = open(\"hiscores.txt\", \"w\")",
+      "for i in range(5):",
+      "    rec = names[i] + \",\"",
+      "    rec = rec + str(pts[i])",
+      "    f.write(rec)",
+      "    who = names[i]",
+      "    print(i + 1, who, pts[i])",
+      "f.close()"
+     ],
+     "hint": "Look at the f.write line. What ends each line in a text file?",
+     "checks": [
+      {
+       "type": "file_has",
+       "name": "hiscores.txt",
+       "text": "Mia,90\nOli,75",
+       "label": "hiscores.txt holds Mia,90 and Oli,75 on separate lines",
+       "fail": "hiscores.txt should hold Mia,90\nOli,75. Look at the Files panel after you run your program."
+      }
+     ],
+     "solution": [
+      "names = []",
+      "pts = []",
+      "f = open(\"hiscores.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    names.append(p[0])",
+      "    pts.append(int(p[1]))",
+      "f.close()",
+      "f = open(\"hiscores.txt\", \"w\")",
+      "for i in range(5):",
+      "    rec = names[i] + \",\"",
+      "    rec = rec + str(pts[i])",
+      "    f.write(rec + \"\\n\")",
+      "    who = names[i]",
+      "    print(i + 1, who, pts[i])",
+      "f.close()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: the high score file",
+     "html": "<p>Build the high score table for a game. <code>hiscores.txt</code> holds the top 5 scores, one record per line, such as <code>Mia,90</code>. Your program must:</p><ul><li>load the file into two parallel lists, <code>names</code> and <code>pts</code></li><li>ask <code>Name: </code> and <code>Score: </code> and add them to the lists</li><li>sort with a bubble sort, most points first, swapping the names too</li><li>save the top 5 back to the file, one record per line</li><li>show each place, such as <code>1 Mia 90</code></li></ul><p>The tests type a name and a score, then check what you show and what is in the file.</p>",
+     "project": true,
+     "image": {
+      "src": "python-course-2/highscore-plan.svg",
+      "alt": "A structure diagram for the high score file. It splits into four parts: load (the file into two lists), add (the new score), sort (most points first) and save (the top 5, with \"w\"). Each line of the file is a record: name,score. Read, change the lists, then write it all back",
+      "width": 640,
+      "height": 450
+     },
+     "vfiles": {
+      "hiscores.txt": [
+       "Mia,90",
+       "Oli,75",
+       "Ava,60",
+       "Sam,55",
+       "Zed,40"
+      ]
+     },
+     "starter": [
+      "# Load the high scores",
+      "# Add the new score",
+      "# Sort: most points first",
+      "# Save and show the top 5",
+      ""
+     ],
+     "hint": "Work in order. Load with a loop and split(\",\"). Append the new name and score. Copy the bubble sort from Section 6 with <. Save with \"w\" and a for loop over range(5).",
+     "checks": [
+      {
+       "type": "code_lacks",
+       "pattern": "\\bsort",
+       "label": "Does not use sort()",
+       "fail": "Write the bubble sort yourself, without sort() or sorted()."
+      },
+      {
+       "type": "code_has",
+       "pattern": "split\\(",
+       "label": "Splits each record",
+       "fail": "Use split(\",\") to get the name and the score from each line."
+      }
+     ],
+     "tests": [
+      {
+       "name": "A score in the middle",
+       "kind": "normal",
+       "inputs": [
+        "Kai",
+        "80"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "1 Mia 90",
+         "label": "Shows 1 Mia 90",
+         "fail": "The program should show 1 Mia 90."
+        },
+        {
+         "type": "output_has",
+         "text": "2 Kai 80",
+         "label": "Shows 2 Kai 80",
+         "fail": "The program should show 2 Kai 80."
+        },
+        {
+         "type": "output_has",
+         "text": "5 Sam 55",
+         "label": "Shows 5 Sam 55",
+         "fail": "The program should show 5 Sam 55."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Zed",
+         "label": "Does not show Zed",
+         "fail": "The program should not show Zed here."
+        },
+        {
+         "type": "file_has",
+         "name": "hiscores.txt",
+         "text": "Kai,80",
+         "label": "hiscores.txt holds Kai,80",
+         "fail": "hiscores.txt should hold Kai,80. Look at the Files panel after you run your program."
+        },
+        {
+         "type": "file_has",
+         "name": "hiscores.txt",
+         "text": "Sam,55",
+         "label": "hiscores.txt holds Sam,55",
+         "fail": "hiscores.txt should hold Sam,55. Look at the Files panel after you run your program."
+        }
+       ]
+      },
+      {
+       "name": "A new top score",
+       "kind": "extreme",
+       "inputs": [
+        "Ivy",
+        "100"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "1 Ivy 100",
+         "label": "Shows 1 Ivy 100",
+         "fail": "The program should show 1 Ivy 100."
+        },
+        {
+         "type": "output_has",
+         "text": "2 Mia 90",
+         "label": "Shows 2 Mia 90",
+         "fail": "The program should show 2 Mia 90."
+        },
+        {
+         "type": "file_has",
+         "name": "hiscores.txt",
+         "text": "Ivy,100",
+         "label": "hiscores.txt holds Ivy,100",
+         "fail": "hiscores.txt should hold Ivy,100. Look at the Files panel after you run your program."
+        }
+       ]
+      },
+      {
+       "name": "A score too low for the table",
+       "kind": "boundary",
+       "inputs": [
+        "Leo",
+        "30"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "5 Zed 40",
+         "label": "Shows 5 Zed 40",
+         "fail": "The program should show 5 Zed 40."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Leo",
+         "label": "Does not show Leo",
+         "fail": "The program should not show Leo here."
+        },
+        {
+         "type": "file_has",
+         "name": "hiscores.txt",
+         "text": "Zed,40",
+         "label": "hiscores.txt holds Zed,40",
+         "fail": "hiscores.txt should hold Zed,40. Look at the Files panel after you run your program."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "names = []",
+      "pts = []",
+      "f = open(\"hiscores.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    names.append(p[0])",
+      "    pts.append(int(p[1]))",
+      "f.close()",
+      "nm = input(\"Name: \")",
+      "sc = int(input(\"Score: \"))",
+      "names.append(nm)",
+      "pts.append(sc)",
+      "n = len(pts) - 1",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(n):",
+      "        j = i + 1",
+      "        if pts[i] < pts[j]:",
+      "            t = pts[i]",
+      "            pts[i] = pts[j]",
+      "            pts[j] = t",
+      "            t = names[i]",
+      "            names[i] = names[j]",
+      "            names[j] = t",
+      "            swapped = True",
+      "f = open(\"hiscores.txt\", \"w\")",
+      "for i in range(5):",
+      "    rec = names[i] + \",\"",
+      "    rec = rec + str(pts[i])",
+      "    f.write(rec + \"\\n\")",
+      "    who = names[i]",
+      "    print(i + 1, who, pts[i])",
+      "f.close()"
+     ]
+    }
+   ]
+  }
+ ]
+}

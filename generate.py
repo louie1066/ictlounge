@@ -4949,6 +4949,10 @@ def load_pycourse(slug):
                             re.fullmatch(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*\.(html|css)", k) and k != "index.html" and isinstance(v, list)
                             for k, v in step[key].items())):
                         sys.exit(f"{where}: \"{key}\" maps file names in small letters (such as styles.css, about.html; not index.html) to lists of lines")
+                if "vfiles" in step and not (isinstance(step["vfiles"], dict) and step["vfiles"] and all(
+                        re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.txt", k) and isinstance(v, list) and all(isinstance(x, str) for x in v)
+                        for k, v in step["vfiles"].items())):   # Python Course 2: virtual files, {"scores.txt": [lines]}
+                    sys.exit(f"{where}: \"vfiles\" maps .txt file names in small letters to lists of lines")
                 if step.get("solution_files") and set(step["solution_files"]) != set(step.get("files", {})):
                     sys.exit(f"{where}: \"solution_files\" must have the same file names as \"files\"")
                 if step.get("outline", "on") not in ("on", "off"):
@@ -5009,13 +5013,24 @@ def pc_lessons(course):
     return [(section, lesson) for section in course.get("sections", []) for lesson in section["lessons"]]
 
 
-def pc_code(lines, tryit=False, later=False, files=None):
+def pc_vfiles_text(vfiles):
+    """Virtual files (Python Course 2): {name: [lines]} to {name: text}. A text file ends with a new line (an empty list is an empty file)."""
+    return {name: "".join(l + "\n" for l in body) for name, body in vfiles.items()}
+
+
+def pc_code(lines, tryit=False, later=False, files=None, vfiles=None):
     """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
     With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen.
     files (HTML Course 2): the other files of a website, {"styles.css": [lines]}. Each is shown under its name, and Try it opens
     them all in one editor with file tabs."""
     code = "\n".join(lines)
     attrs = ' data-pc-try' if tryit else (' data-pc-try-later' if later else "")
+    if vfiles:   # Python Course 2: the example's starting files, shown under the code (Try it puts them in the editor's Files panel)
+        data = pc_vfiles_text(vfiles)
+        blocks = "".join(f'<div class="pc-vfile"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code pc-vfile-text"><code>{esc(text)}</code></pre></div>'
+                         for name, text in data.items())
+        return (f'<div class="ce pc-example pc-example--vfiles"{attrs} data-vfiles="{esc(json.dumps(data))}">'
+                f'<pre class="pc-code"><code>{esc(code)}</code></pre>{blocks}</div>\n')
     if not files:
         return (f'<div class="ce pc-example"{attrs}><pre class="pc-code"><code>{esc(code)}</code></pre></div>\n')
     data = {name: "\n".join(body) for name, body in files.items()}
@@ -5067,15 +5082,15 @@ def pc_pseudo(lines, label="Cambridge pseudocode"):
             f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
 
 
-def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python"):
+def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python", vfiles=None):
     """The code (Python, or Logo in Logo Course 2) and its pseudocode side by side (stacked on narrow screens). With only one of the
     two, that one is shown alone. Try it opens the editor across the full width (the pair gets .has-editor)."""
     if code_lines and pseudo_lines:
         return (f'<div class="pc-pair"><div class="pc-pair-col"><p class="pc-pair-label">{esc(lang)}</p>'
-                + pc_code(code_lines, tryit=tryit, later=later) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
+                + pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles) + '</div>' + pc_pseudo(pseudo_lines) + '</div>\n')
     if pseudo_lines:
         return pc_pseudo(pseudo_lines)
-    return pc_code(code_lines, tryit=tryit, later=later) if code_lines else ""
+    return pc_code(code_lines, tryit=tryit, later=later, vfiles=vfiles) if code_lines else ""
 
 
 def pc_figure(step):
@@ -5231,14 +5246,16 @@ def pc_step_html(lesson, number, step):
         body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
         body += (pc_code(step["code"], tryit=True, files=step["files"]) if step.get("files") else
-                 pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python")))
+                 pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
+                         vfiles=step.get("vfiles")))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
         body += (pc_code(step["code"], later=bool(step.get("predict")), files=step["files"]) if step.get("files") and step.get("code") else   # HTML Course 2: a website of several files
-                 pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python")))
+                 pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
+                         vfiles=step.get("vfiles")))
         letters = "ABCD"
         # The content lists the right answer first, so the order is shuffled here (the same order on every build)
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
@@ -5300,6 +5317,8 @@ def pc_step_html(lesson, number, step):
             task["files"] = {name: "\n".join(body) for name, body in step["files"].items()}
             if step.get("solution_files"):
                 task["solutionFiles"] = {name: "\n".join(body) for name, body in step["solution_files"].items()}
+        if step.get("vfiles"):   # Python Course 2: the starting virtual files (the editor's Files panel)
+            task["vfiles"] = pc_vfiles_text(step["vfiles"])
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
             task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
@@ -5309,6 +5328,9 @@ def pc_step_html(lesson, number, step):
             task["outline"] = step.get("outline", "on")
         if tests:
             task["tests"] = tests
+            for t in tests:   # Python Course 2: a test can start from its own virtual files ({} = no files at all)
+                if isinstance(t.get("vfiles"), dict):
+                    t["vfiles"] = pc_vfiles_text(t["vfiles"]) if t["vfiles"] and isinstance(next(iter(t["vfiles"].values())), list) else t["vfiles"]
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
         body += (f'{step.get("html", "")}{pc_figure(step)}'
