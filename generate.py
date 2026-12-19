@@ -766,7 +766,7 @@ def python_nav_group(root, nav_active):
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-python"><span>Coding Courses</span>{CHEVRON}</button>'
-            + split_panel("nav-group-python", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools")
+            + split_panel("nav-group-python", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools nav-split-list--stack")
             + '</div>')
 
 
@@ -3333,7 +3333,7 @@ def blog_nav_group(root, nav_active):
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
             + split_panel("nav-group-blog", "nav-group-panel--tools nav-group-panel--split", items,
-                          list_class="nav-split-list--tools", hrefs={"nav-blog-all": f"{root}blog/index.html"})
+                          list_class="nav-split-list--tools nav-split-list--stack", hrefs={"nav-blog-all": f"{root}blog/index.html"})
             + '</div>')
 
 

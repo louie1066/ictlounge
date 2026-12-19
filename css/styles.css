@@ -6518,6 +6518,8 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   html.js .nav-split-list--pdf.is-active { display: block; columns: 16rem 2; column-gap: 24px; }
   html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
   html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
+  /* Coding Courses and Blog: the cards on the right sit in one column, one under another. */
+  html.js .nav-split-list--stack.is-active { grid-template-columns: minmax(0, 24rem); }
 }
 
 /* ---------- Python Course: section notes (python-course/section-N-notes.html) and the "Section notes" buttons ---------- */
