@@ -1891,34 +1891,70 @@ def course_content(key, lessons, preview=False):
         '<div class="lesson-layout course-layout">\n<article class="lesson">\n'
         f'<div class="course-card course-card--tiles{" course-card--numbered" if key == "igcse-ict" else ""}">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{esc(name)}</h1>{home_carousel("../")}<p class="lead">{esc(description)}</p></section>'
+        f'<section class="intro"><h1>{esc(name)}</h1>{home_carousel("../")}<p class="lead">{esc(description)}</p>{course_intro(key)}</section>'
         f'{body}'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         f'</div>\n</article>\n{course_side(key)}</div>\n'
     )
 
 
+def course_intro(key):
+    """The longer introduction (COURSE_INTRO) as paragraphs under the one-line description."""
+    return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
+
+
 def course_side(key):
-    """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS), as on the coding course pages.
-    1. One card for each course section (for example Theory and Practical): a link to each unit card on this page.
-       These cards scroll away with the page.
-    2. Explore (the site links), the sticky card. It is the last card, so nothing slides under it.
-       The course being viewed is shown but not linked."""
-    cards = ""
-    for n, (heading, topics) in enumerate(MENU.get(key, []), start=1):
-        rows = "".join(f'<li><a href="#{slug(topic)}">{esc(topic)}</a></li>' for topic in topics)
-        cards += ('<div class="unit-box news-box">\n'
-                  f'<h2 class="unit-box-title" id="course-side-{n}">{esc(heading)}</h2>\n'
-                  f'<ul class="unit-list">{rows}</ul>\n</div>\n')
+    """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS): one sticky card, "Explore the Site"
+    (the site links). Mark removed the Theory / Practical / Year cards on 19 Dec 2026. The course being viewed is shown but
+    not linked. data-max-rows makes js/main.js stop the list at 16 links and scroll the rest."""
     here = f"{key}/index.html"
     explore = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
         else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
-    cards += ('<div class="unit-box news-box news-box--sticky explore-box">\n'
-              '<h2 class="unit-box-title" id="course-explore-title">Explore</h2>\n'
-              f'<ul class="unit-list">{explore}</ul>\n</div>\n')
-    return f'<aside class="lesson-side page-side course-side" aria-label="{esc(CATEGORIES[key][0])} menus">\n{cards}</aside>\n'
+    card = ('<div class="unit-box news-box news-box--sticky explore-box">\n'
+            '<h2 class="unit-box-title" id="course-explore-title">Explore the Site</h2>\n'
+            f'<ul class="unit-list" data-max-rows="16">{explore}</ul>\n</div>\n')
+    return f'<aside class="lesson-side page-side course-side" aria-label="Explore the site">\n{card}</aside>\n'
 
+
+# Longer introduction on each course landing page (Mark, 19 Dec 2026), shown under the carousel and the one-line description.
+# Each item is a paragraph of trusted HTML. Keep these true to what is built: units not built yet are said to be coming soon.
+COURSE_INTRO = {
+    "ks3-ict": (
+        "Key Stage 3 covers Years 7 to 9, the first three years of secondary school. This is where students move from simply "
+        "using computers to understanding how they work and what they can make with them. The course has three years with four "
+        "units in each, so a class can work through one unit at a time.",
+        "Year 7 starts with staying safe online, then moves on to spreadsheet modelling, desktop publishing and movie making. "
+        "Year 8 covers web design, the history of computers, computer components and EV3 robotics. Year 9 finishes with blogging, "
+        "a whodunit database, vlogging and advanced PowerPoint. The units are being added one at a time, so every unit is marked "
+        "Coming soon for now. Each one will have short lessons with clear explanations and pictures that teachers can use in class "
+        "and students can work through alone.",
+        'Key Stage 3 is also a good warm-up for the next step. The skills carry straight over to <a href="../igcse-ict/index.html">'
+        'IGCSE ICT</a> and <a href="../igcse-cs/index.html">IGCSE Computer Science</a>.',
+    ),
+    "igcse-ict": (
+        "IGCSE ICT is the Cambridge 0417 course on Information and Communication Technology, usually taken in the last two years of "
+        "secondary school. It has two sides. Theory is about how technology works and how it is used in the real world. Practical is "
+        "about doing real jobs with software, such as managing files, editing pictures, building spreadsheets and databases, and "
+        "making websites. The exam tests both, so this page keeps them in two sections.",
+        "The ten theory units run from types of computers and input and output devices through storage, networks, the effects of "
+        "using ICT, ICT applications, the systems life cycle, safety and security, audience and communication. Every lesson uses short "
+        "sections, labelled diagrams and key words that are explained the first time they appear. Most units also have a one-page "
+        "summary with a key words table and two sets of multiple choice questions, so students can check what they know. The eleven "
+        "practical units are on the way and are marked Coming soon.",
+    ),
+    "igcse-cs": (
+        "Cambridge IGCSE Computer Science (0478) teaches how computers work and how to write programs that solve problems. The course "
+        "has two papers. Paper 1 is Computer Systems: how data is stored and sent, how hardware and software work, the internet, and "
+        "new technologies such as automation. Paper 2 is Algorithms, Programming and Logic: planning a solution, writing code, "
+        "databases and Boolean logic.",
+        "The lessons follow the syllabus order, in plain English and with new diagrams. Data Representation is ready first. It starts "
+        "with binary and hexadecimal, then moves on to how computers store text, sound and pictures, with interactive tables where you "
+        "click to see the numbers change. The other units are marked Coming soon and will be added next. To practise for Paper 2, try "
+        'the <a href="../python-course-2/index.html">Python Intermediate course</a>, where every program sits next to the Cambridge '
+        "pseudocode.",
+    ),
+}
 
 
 # Home page picture carousel (v316). One tuple per slide, in display order:

@@ -1021,3 +1021,27 @@ document.addEventListener("click", function (event) {
     update();
   });
 })();
+
+
+// Course landing pages: the Explore the Site list shows 16 links, then scrolls. The CSS max-height (--rows-h) is set to the
+// bottom edge of the 16th link, so the cut falls exactly between two links. Lists with 16 links or fewer do not scroll.
+(function () {
+  var lists = document.querySelectorAll("ul[data-max-rows]");
+  if (!lists.length) return;
+  function fit() {
+    Array.prototype.forEach.call(lists, function (list) {
+      var rows = parseInt(list.getAttribute("data-max-rows"), 10);
+      var items = list.children;
+      list.classList.remove("is-capped");
+      list.style.removeProperty("--rows-h");
+      if (items.length <= rows) return;
+      var last = items[rows - 1];
+      var height = last.getBoundingClientRect().bottom - list.getBoundingClientRect().top + list.scrollTop;
+      list.style.setProperty("--rows-h", Math.ceil(height) + "px");
+      list.classList.add("is-capped");
+    });
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
