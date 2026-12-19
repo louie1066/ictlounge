@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>The list 12, 7, 31, 25, 18 searched for 31. The while loop finds 31 at index 2 and stops, so 25 and 18 are skipped. The loop line is while not found and i &lt; n, which keeps going only while both parts are true. A for loop checks all 5 items. This while loop checks only 3</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A while loop can stop as soon as it finds it</text>
+  <rect x="70" y="70" width="100" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="120.0" y="110.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="170" y="70" width="100" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="220.0" y="110.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="270" y="70" width="100" height="64" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="110.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">31</text>
+  <rect x="370" y="70" width="100" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="420.0" y="110.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">25</text>
+  <rect x="470" y="70" width="100" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="520.0" y="110.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18</text>
+  <rect x="70" y="134" width="100" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="120.0" y="161.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="170" y="134" width="100" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="220.0" y="161.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="270" y="134" width="100" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="161.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="370" y="134" width="100" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="420.0" y="161.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="470" y="134" width="100" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520.0" y="161.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="320.0" y="204" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">found!</text>
+  <text x="420.0" y="204" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">skipped</text>
+  <rect x="374" y="74" width="192" height="56" rx="6" fill="#e2e8f0" fill-opacity="0.75"/>
+  <rect x="20" y="232" width="600" height="104" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="270" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">while not found and i &lt; n:</text>
+  <text x="320" y="312" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">keep going only while both are true</text>
+  <rect x="20" y="352" width="290" height="82" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">for loop:</text>
+  <text x="165" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">checks all 5 items</text>
+  <rect x="330" y="352" width="290" height="82" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">while loop:</text>
+  <text x="475" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">checks 3 items here</text>
+</svg>

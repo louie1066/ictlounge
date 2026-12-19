@@ -1155,7 +1155,8 @@
     function lockNote(i) {
       var kind = steps[i].getAttribute("data-pc-step");
       return kind === "quiz" ? "Answer the question to continue." : kind === "fill" ? "Fill in every gap correctly to continue."
-        : kind === "code" ? "Submit a program that passes every check to continue." : "";
+        : kind === "code" ? "Submit a program that passes every check to continue."
+        : kind === "trace" ? "Fill in the trace table correctly to continue." : "";
     }
 
     function show(i, focus) {
@@ -1244,6 +1245,8 @@
       if (kind === "quiz") { initQuiz(step, function () { complete(i); }); }
       if (kind === "fill") { initFill(step, function () { complete(i); }); }
       if (kind === "code") { initTask(step, id, function () { complete(i); }); }
+      if (kind === "trace") { initTrace(step.querySelector("[data-pc-trace]"), function () { complete(i); }); }
+      step.querySelectorAll("[data-pc-trace-demo]").forEach(function (b) { initTrace(b, null); });
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });
 
@@ -1410,6 +1413,148 @@
       label();
     });
     label();
+  }
+
+  /* ---------- 4b. Trace tables (engine F, Course 2 Section 6 on) ----------
+     A "trace" step: the learner types the missing values into the table and presses Check. Each box turns green or red.
+     After two tries "Show the answers" fills every box (the step then counts as done, like the help ladder).
+     Once the table is right (or shown), "Step through" plays the dry run: rows appear one at a time and the line of code
+     that made each row lights up. A learn step's worked table ([data-pc-trace-demo]) has Step through from the start.
+     Matching ignores capitals, extra spaces and quotes, and 5.0 equals 5; an answer written a||b takes either. */
+  function traceNorm(v) {
+    var s = String(v).trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, " ").toLowerCase();
+    return /^-?\d+\.0+$/.test(s) ? s.replace(/\.0+$/, "") : s;
+  }
+  function traceMatch(value, answer) {
+    return answer.split("||").some(function (a) { return traceNorm(a) === traceNorm(value); });
+  }
+
+  function initTrace(box, onPass) {
+    var step = box.closest("[data-pc-step]") || box.parentNode;
+    var table = box.querySelector("[data-pc-trace-table]");
+    var answers = JSON.parse(table.getAttribute("data-answers") || "[]");
+    var cells = Array.prototype.slice.call(table.querySelectorAll("[data-pc-cell]"));
+    var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+    var status = box.querySelector("[data-pc-trace-status]");
+    var demo = box.hasAttribute("data-pc-trace-demo");
+    var feedback = demo ? null : step.querySelector("[data-pc-feedback]");
+    var verdict = feedback ? feedback.querySelector("[data-pc-verdict]") : null;
+    var explain = verdict ? verdict.nextElementSibling : null;
+    var row = el("p", "quiz-buttons pc-trace-buttons");
+    var check = el("button", "quiz-button", "Check");
+    check.type = "button";
+    var showBtn = el("button", "quiz-button pdf-secondary", "Show the answers");
+    showBtn.type = "button";
+    showBtn.hidden = true;
+    var playBtn = el("button", "quiz-button pdf-secondary pc-trace-play", "Step through ▶");
+    playBtn.type = "button";
+    playBtn.hidden = !demo;
+    if (!demo) { check.setAttribute("data-pc-action", ""); row.appendChild(check); row.appendChild(showBtn); }
+    row.appendChild(playBtn);
+    box.appendChild(row);
+    var tries = 0, done = false, pos = -1, lineEls = null;
+    // On a phone a wide table scrolls sideways inside its box: say so, but only while it does not fit
+    var wrap = box.querySelector(".pc-trace-wrap");
+    var swipe = el("p", "pc-trace-swipe", "Swipe the table sideways to see every column →");
+    wrap.parentNode.insertBefore(swipe, wrap);
+    var fits = function () { swipe.hidden = wrap.scrollWidth <= wrap.clientWidth + 1; };
+    fits();
+    window.addEventListener("resize", fits);
+    new MutationObserver(fits).observe(step, { attributes: true, attributeFilter: ["class"] });   // the step was hidden when first measured
+
+    // The Python box beside the table: its lines are wrapped once, so Step through can light one up (the text stays the same)
+    var code = step.querySelector(".pc-pair-col .pc-code code, .ce.pc-example .pc-code code");
+    function wrapLines() {
+      if (lineEls || !code) { return; }
+      code.innerHTML = code.innerHTML.split("\n").map(function (part, k) {
+        return '<span class="pc-tline" data-tline="' + (k + 1) + '">' + part + "</span>";
+      }).join("\n");
+      lineEls = code.querySelectorAll(".pc-tline");
+    }
+    function light(n) {
+      if (!lineEls) { return; }
+      Array.prototype.forEach.call(lineEls, function (l) { l.classList.toggle("is-now", Number(l.getAttribute("data-tline")) === n); });
+    }
+
+    cells.forEach(function (input, k) {
+      input.addEventListener("input", function () {
+        input.classList.remove("is-wrong", "is-right");
+        if (feedback && !done) { feedback.hidden = true; }
+      });
+      input.addEventListener("keydown", function (e) {   // Enter goes to the next box, and Checks after the last one
+        if (e.key !== "Enter") { return; }
+        e.preventDefault();
+        if (cells[k + 1]) { cells[k + 1].focus(); } else if (!done) { check.click(); }
+      });
+    });
+
+    function pass(text) {
+      done = true;
+      cells.forEach(function (c) { c.readOnly = true; });
+      check.hidden = true;
+      showBtn.hidden = true;
+      playBtn.hidden = false;
+      playBtn.setAttribute("data-pc-suggest", "");   // Step through is suggested next, then Continue
+      verdict.innerHTML = text;
+      explain.hidden = false;
+      var later = step.querySelector("[data-pc-try-later]");   // the code can now be run with Try it
+      if (later) { later.removeAttribute("data-pc-try-later"); initTry(later); }
+      onPass();
+    }
+
+    check.addEventListener("click", function () {
+      if (done) { return; }
+      var typing = closeKeyboard();
+      var wrong = 0;
+      cells.forEach(function (c, k) {
+        var ok = traceMatch(c.value, answers[k]);
+        c.classList.toggle("is-right", ok);
+        c.classList.toggle("is-wrong", !ok);
+        if (!ok) { wrong++; }
+      });
+      tries++;
+      feedback.hidden = false;
+      feedback.className = "pc-feedback " + (wrong ? "is-wrong" : "is-right");
+      if (!wrong) {
+        pass("<strong>Correct!</strong> Every value is right. Click <strong>Step through</strong> to watch the dry run line by line.");
+      } else {
+        verdict.innerHTML = "<strong>Not quite.</strong> " + (wrong === 1 ? "One box is" : wrong + " boxes are") +
+          " wrong (shown in red). Dry run the code again, one line at a time." + (tries >= 2 ? " You can also click <strong>Show the answers</strong>." : "");
+        explain.hidden = true;
+        showBtn.hidden = tries < 2;
+      }
+      reveal(feedback, typing);
+      refreshNext();
+    });
+
+    showBtn.addEventListener("click", function () {
+      cells.forEach(function (c, k) {
+        if (!traceMatch(c.value, answers[k])) { c.value = answers[k].split("||")[0]; c.classList.remove("is-wrong"); c.classList.add("is-shown"); }
+      });
+      feedback.className = "pc-feedback is-right";
+      pass("<strong>Here are the answers.</strong> The boxes with a dotted edge were filled in for you. Compare them with yours, then click <strong>Step through</strong>.");
+      refreshNext();
+    });
+
+    playBtn.addEventListener("click", function () {
+      playBtn.removeAttribute("data-pc-suggest");
+      wrapLines();
+      if (pos === -1 || pos >= rows.length - 1) {   // start (again): hide every row
+        pos = -1;
+        rows.forEach(function (r) { r.classList.add("pc-row-later"); r.classList.remove("is-now"); });
+      }
+      pos++;
+      var r = rows[pos];
+      r.classList.remove("pc-row-later");
+      rows.forEach(function (x) { x.classList.toggle("is-now", x === r); });
+      var n = Number(r.getAttribute("data-line")) || 0;
+      light(n);
+      var last = pos === rows.length - 1;
+      playBtn.textContent = last ? "Start again ↺" : "Next line ▶";
+      status.textContent = "Row " + (pos + 1) + " of " + rows.length + (n ? ": line " + n + " runs." : ".") + (last ? " That is the end of the dry run." : "");
+      if (last) { setTimeout(function () { if (pos === rows.length - 1) { rows.forEach(function (x) { x.classList.remove("is-now"); }); light(0); } }, 2500); }
+      refreshNext();
+    });
   }
 
   /* ---------- 5a. The help ladder ----------
@@ -1824,6 +1969,7 @@
   var notesEl = document.querySelector("[data-pc-notes]");
   if (notesEl) {
     notesEl.querySelectorAll("[data-pc-try]").forEach(initTry);
+    notesEl.querySelectorAll("[data-pc-trace-demo]").forEach(function (b) { initTrace(b, null); });
     var printBtn = notesEl.querySelector("[data-pc-print]");
     var opened = [];
     var reclose = function () { opened.forEach(function (d) { d.open = false; }); opened = []; };

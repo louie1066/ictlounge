@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" font-family="Arial, Helvetica, sans-serif">
+  <title>Two trace tables for a program that should total 4, 3, 2 and 1. What should happen: total goes 4, 7, 9, 10. What the code does: n goes down first, so total goes 3, 5, 6, 6. The first row already differs, which shows the bug: the lines are in the wrong order. Method: use small data, fill in the rows one line at a time, and look for the first row that differs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="460" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use a trace table to find an error</text>
+  <text x="165" y="78" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">What should happen</text>
+  <text x="475" y="78" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">What the code does</text>
+  <rect x="45" y="92" width="120" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="105.0" y="119.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n</text>
+  <rect x="165" y="92" width="120" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="225.0" y="119.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">total</text>
+  <rect x="45" y="132" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="159.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="165" y="132" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="225.0" y="159.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <rect x="45" y="172" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="199.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="165" y="172" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="225.0" y="199.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <rect x="45" y="212" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="239.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="165" y="212" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="225.0" y="239.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <rect x="45" y="252" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="279.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="165" y="252" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="225.0" y="279.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <rect x="355" y="92" width="120" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="415.0" y="119.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">n</text>
+  <rect x="475" y="92" width="120" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="535.0" y="119.2" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">total</text>
+  <rect x="355" y="132" width="120" height="40" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="415.0" y="159.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="475" y="132" width="120" height="40" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="535.0" y="159.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="355" y="172" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="415.0" y="199.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="475" y="172" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="199.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="355" y="212" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="415.0" y="239.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="475" y="212" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="239.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="355" y="252" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="415.0" y="279.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="475" y="252" width="120" height="40" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="535.0" y="279.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <rect x="20" y="312" width="600" height="132" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="344" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1. Use small data you can work out yourself.</text>
+  <text x="40" y="378" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2. Fill in the rows, one line at a time.</text>
+  <text x="40" y="412" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3. The first row that differs shows the bug.</text>
+</svg>

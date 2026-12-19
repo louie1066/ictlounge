@@ -1351,6 +1351,236 @@ def array_diagrams():
     save("grade-calculator-plan.svg", "A structure diagram for the class grade calculator. It splits into three parts: get the marks (ask for each mark and check it is 0 to 100), show each student (name, mark and the grade from the grade function), and show the class results (average, top student and how many passed). Names and marks are parallel arrays", b, h=470)
 
 
+def search_sort_diagrams():
+    # --- Section 6: Linear Search, Bubble Sort and Trace Tables ------------------------------------------------
+    G, R, A = "#15803d", "#b91c1c", "#b45309"
+
+    def grid(x, y, widths, rows, h=40, head=None, size=20, hi_row=None, mono=False):
+        """A small table: widths per column, rows of strings; head is the first row (blue)."""
+        out = []
+        all_rows = ([head] if head else []) + rows
+        for r, row in enumerate(all_rows):
+            cx = x
+            for c, w in enumerate(widths):
+                col = BLUE if (head and r == 0) else (AMBER if hi_row is not None and r - (1 if head else 0) == hi_row else WHITE)
+                out.append(box(cx, y + r * h, w, h, col, rx=0, sw=2))
+                out.append(text(cx + w / 2, y + r * h + h / 2 + size * 0.36, row[c], size, bold=(head and r == 0), mono=mono or not (head and r == 0)))
+                cx += w
+        return out
+
+    # 1 Linear search: check each item in turn
+    vals, cell, x0 = [12, 7, 31, 25, 18], 100, 70
+    b = [text(320, 38, "Linear search: check each item in turn", 26, bold=True)]
+    b += [box(20, 60, 600, 48, GREY), text(320, 93, "Search item:  25", 24, mono=True, bold=True)]
+    b += number_boxes(x0, 150, vals, cell, 70, WHITE, size=26, hi={3}, hicol=GREEN)
+    b += idx_chips(x0, 220, [0, 1, 2, 3, 4], cell)
+    for k in range(4):
+        cx = x0 + k * cell + cell / 2
+        b += [cross(cx, 300) if k < 3 else tick(cx, 300)]
+        b += [text(cx, 344, ["12 = 25?", "7 = 25?", "31 = 25?", "25 = 25?"][k], 17, fill=R if k < 3 else G, bold=True)]
+    b += [text(x0 + 4 * cell + cell / 2, 344, "not needed", 17, fill=LINE)]
+    b += [arrow(f"M{x0 + 30} 136H{x0 + 3 * cell + 70}", color=A)]
+    b += [text(320, 400, "Start at the first item. Move one box at a time.", 21, bold=True)]
+    save("search-pointer.svg", "A list of five locker numbers: 12, 7, 31, 25 and 18. The search item is 25. An arrow moves along the list from the left. 12, 7 and 31 do not match and get a cross. 25 matches and gets a tick. 18 is never checked", b, h=430)
+
+    # 2 Found flag
+    b = [text(320, 38, "A found flag remembers the answer", 26, bold=True)]
+    b += number_boxes(x0, 64, vals, cell, 60, WHITE, size=24, hi={3}, hicol=GREEN)
+    b += [text(x0 - 10, 102, "", 20)]
+    rows = [("before the loop", "False", WHITE), ("check 12, 7, 31", "False", WHITE), ("check 25: match!", "True", GREEN), ("check 18", "True", GREEN)]
+    b += [box(60, 150, 300, 44, BLUE), text(210, 180, "What happens", 21, bold=True), box(360, 150, 220, 44, BLUE), text(470, 180, "found", 21, mono=True, bold=True)]
+    for k, (what, v, col) in enumerate(rows):
+        y = 194 + k * 44
+        b += [box(60, y, 300, 44, WHITE, rx=0, sw=2), text(210, y + 29, what, 20), box(360, y, 220, 44, col, rx=0, sw=2), text(470, y + 29, v, 22, mono=True, bold=True)]
+    b += [box(20, 392, 600, 64, GREY), *lines2(320, 418, "Once found is True, it stays True.", "After the loop, test found to choose the message.", 20)]
+    save("search-found-flag.svg", "A table follows the found flag during a search for 25. It starts as False before the loop and stays False while 12, 7 and 31 are checked. When 25 matches it becomes True, and it stays True. After the loop the program tests found to choose its message", b, h=470)
+
+    # 3 Stop early with while
+    b = [text(320, 38, "A while loop can stop as soon as it finds it", 25, bold=True)]
+    b += number_boxes(x0, 70, vals, cell, 64, WHITE, size=24, hi={2}, hicol=GREEN)
+    b += idx_chips(x0, 134, [0, 1, 2, 3, 4], cell)
+    b += [text(x0 + 2 * cell + cell / 2, 204, "found!", 21, fill=G, bold=True)]
+    b += [text(x0 + 3.5 * cell + cell / 2 - 50, 204, "skipped", 21, fill=LINE, bold=True)]
+    b += [f'<rect x="{x0 + 3 * cell + 4}" y="74" width="{2 * cell - 8}" height="56" rx="6" fill="#e2e8f0" fill-opacity="0.75"/>']
+    b += [box(20, 232, 600, 104, BLUE), text(320, 270, "while not found and i < n:", 23, mono=True, bold=True),
+          text(320, 312, "keep going only while both are true", 21)]
+    b += [box(20, 352, 290, 82, WHITE), *lines2(165, 384, "for loop:", "checks all 5 items", 20, bold=False)]
+    b += [box(330, 352, 290, 82, GREEN), *lines2(475, 384, "while loop:", "checks 3 items here", 20, bold=False)]
+    save("search-stop-early.svg", "The list 12, 7, 31, 25, 18 searched for 31. The while loop finds 31 at index 2 and stops, so 25 and 18 are skipped. The loop line is while not found and i < n, which keeps going only while both parts are true. A for loop checks all 5 items. This while loop checks only 3", b, h=450)
+
+    # 4 Position or -1
+    codes = ["K4", "M2", "P7", "R1"]
+    cell2, xc = 120, 80
+    b = [text(320, 38, "Report where it is, or -1", 27, bold=True)]
+    b += number_boxes(xc, 66, codes, cell2, 64, WHITE, size=26, hi={2}, hicol=GREEN)
+    b += idx_chips(xc, 130, [0, 1, 2, 3], cell2)
+    b += [box(20, 196, 290, 120, GREEN), *lines2(165, 236, "Search for P7", "pos = 2", 22, bold=True), text(165, 296, "Found at index 2", 20)]
+    b += [box(330, 196, 290, 120, RED), *lines2(475, 236, "Search for Z9", "pos = -1", 22, bold=True), text(475, 296, "Not found", 20)]
+    b += [box(20, 336, 600, 66, GREY), *lines2(320, 362, "-1 can never be a real index,", "so it means \"not found\".", 21)]
+    save("search-position.svg", "A list of codes K4, M2, P7 and R1 with indexes 0 to 3. Searching for P7 sets pos to 2, so the program shows Found at index 2. Searching for Z9 leaves pos as -1, so it shows Not found. -1 can never be a real index, so it means not found", b, h=420)
+
+    # 5 Not found goes after the loop
+    b = [text(320, 38, "Decide \"not found\" after the loop", 26, bold=True)]
+    b += [box(20, 62, 290, 44, RED), text(165, 92, "Inside the loop", 22, bold=True)]
+    b += [box(330, 62, 290, 44, GREEN), text(475, 92, "After the loop", 22, bold=True)]
+    left = ["Not found", "Found", "Not found"]
+    for k, t in enumerate(left):
+        b += [box(40, 122 + k * 52, 250, 44, WHITE, rx=6, sw=2), text(165, 151 + k * 52, t, 22, mono=True)]
+    b += [box(350, 122, 250, 44, WHITE, rx=6, sw=2), text(475, 151, "Found", 22, mono=True)]
+    b += [cross(165, 300), tick(475, 300)]
+    b += [box(20, 330, 600, 80, GREY), *lines2(320, 360, "One item not matching does not mean", "it is missing. Only the whole list can tell you.", 20)]
+    save("search-not-found-after.svg", "Two outputs for a search for dog in cat, dog, hen. With the message inside the loop, the program shows Not found, Found, Not found, which is wrong. With the message after the loop, it shows Found once, which is right. One item not matching does not mean the item is missing", b, h=430)
+
+    # 6 Search parallel arrays
+    nm, pt = ["Ana", "Ben", "Cy"], [14, 9, 21]
+    cell3, xp = 140, 190
+    b = [text(320, 38, "Search one list, read the other", 27, bold=True)]
+    b += [text(xp - 14, 102, "names", 22, anchor="end", mono=True, bold=True), text(xp - 14, 172, "pts", 22, anchor="end", mono=True, bold=True)]
+    b += number_boxes(xp, 66, nm, cell3, 60, WHITE, size=24, hi={1}, hicol=GREEN)
+    b += number_boxes(xp, 136, pt, cell3, 60, WHITE, size=24, hi={1}, hicol=GREEN)
+    b += idx_chips(xp, 198, [0, 1, 2], cell3)
+    b += [f'<rect x="{xp + cell3 - 6}" y="58" width="{cell3 + 12}" height="186" rx="10" fill="none" stroke="{A}" stroke-width="4" stroke-dasharray="10 6"/>']
+    b += [box(20, 268, 290, 100, BLUE), *lines2(165, 304, "1. Search names", "for Ben: pos = 1", 21)]
+    b += [box(330, 268, 290, 100, GREEN), *lines2(475, 304, "2. Read pts[pos]", "pts[1] is 9", 21)]
+    b += [text(320, 410, "Ben has 9", 26, bold=True, fill=G)]
+    save("search-parallel.svg", "Two parallel arrays: names holds Ana, Ben and Cy, and pts holds 14, 9 and 21. Step 1: search names for Ben and get pos = 1. Step 2: read pts[1], which is 9. The program shows Ben has 9", b, h=430)
+
+    # 7 Count every match
+    days = ["Y", "N", "Y", "Y", "N"]
+    b = [text(320, 38, "Count every match: do not stop early", 26, bold=True)]
+    b += number_boxes(x0, 66, days, cell, 64, WHITE, size=28, hi={0, 2, 3}, hicol=GREEN)
+    for k, d in enumerate(days):
+        cx = x0 + k * cell + cell / 2
+        b += [text(cx, 158, "+1" if d == "Y" else "", 22, fill=G, bold=True)]
+    run = [1, 1, 2, 3, 3]
+    b += [text(x0, 194, "count after each item:", 18, anchor="start", bold=True, fill=LINE)]
+    b += number_boxes(x0, 202, run, cell, 48, WHITE, size=22)
+    b += [box(20, 270, 600, 62, GREY), text(320, 309, "Present: 3", 26, mono=True, bold=True)]
+    b += [box(20, 346, 600, 66, BLUE), *lines2(320, 372, "A search for one item can stop.", "A count must check every item.", 21)]
+    save("search-count.svg", "A register list Y, N, Y, Y, N. Each Y adds 1 to count, so count goes 1, 1, 2, 3, 3. The program shows Present: 3. A search for one item can stop early, but a count must check every item", b, h=430)
+
+    # 8 Parts of a trace table
+    b = [text(320, 36, "The parts of a trace table", 27, bold=True)]
+    b += code_panel(20, 56, 600, 142, ["total = 0", "for n in [4, 6, 5]:", "    total = total + n", "print(total)"], size=21)
+    b += grid(20, 216, [100, 110, 130], [["", "0", ""], ["4", "4", ""], ["6", "10", ""], ["5", "15", ""], ["", "", "15"]], head=["n", "total", "OUTPUT"], h=38, size=20, hi_row=4)
+    b += [box(380, 216, 240, 60, PURPLE), *lines2(500, 240, "One column for", "each variable", 18, bold=True)]
+    b += [box(380, 290, 240, 60, AMBER), *lines2(500, 314, "OUTPUT: what", "print shows", 18, bold=True)]
+    b += [box(380, 364, 240, 60, GREEN), *lines2(500, 388, "A new row when", "values change", 18, bold=True)]
+    b += [text(320, 478, "Empty box: no change on that row", 20, fill=LINE, bold=True)]
+    save("trace-table-parts.svg", "A program that totals 4, 6 and 5, and its trace table. There is one column per variable, n and total, plus an OUTPUT column for what print shows. Each row is written when values change: total starts at 0, then n is 4 and total 4, n 6 and total 10, n 5 and total 15. The last row shows the output 15. An empty box means no change on that row", b, h=500)
+
+    # 9 Dry run: line by line
+    b = [text(320, 36, "Dry run: follow the code line by line", 26, bold=True)]
+    b += code_panel(20, 56, 300, 160, ["x = 1", "while x < 20:", "    x = x * 3", "print(x)"], size=21, bands={0: "#fbbf24", 2: "#fbbf24", 3: "#fbbf24"})
+    b += grid(380, 56, [110, 130], [["1", ""], ["3", ""], ["9", ""], ["27", ""], ["", "27"]], head=["x", "OUTPUT"], h=36, size=20)
+    b += [arrow("M326 136H372", color=A)]
+    b += [box(20, 300, 600, 156, GREY)]
+    b += [text(40, 334, "1. Read one line. Do what it says.", 20, anchor="start"),
+          text(40, 368, "2. A variable changes? Write its new value.", 20, anchor="start"),
+          text(40, 402, "3. A loop test? Work out True or False.", 20, anchor="start"),
+          text(40, 436, "4. A print? Write it in OUTPUT.", 20, anchor="start")]
+    save("trace-dry-run.svg", "A dry run of a while loop. x starts at 1 and is multiplied by 3 while it is under 20, so the trace table shows x as 1, 3, 9 and 27, then the output 27. The steps: read one line and do what it says; when a variable changes, write its new value; at a loop test, work out True or False; at a print, write it in OUTPUT", b, h=470)
+
+    # 10 Swap with a temp variable (three cups)
+    b = [text(320, 36, "Swap with a temp variable", 27, bold=True)]
+    steps = [("start", "5", "9", ""), ("temp = a", "5", "9", "5"), ("a = b", "9", "9", "5"), ("b = temp", "9", "5", "5")]
+    b += [text(200, 78, "a", 22, mono=True, bold=True), text(320, 78, "b", 22, mono=True, bold=True), text(440, 78, "temp", 22, mono=True, bold=True)]
+    for k, (code, a, bb, t) in enumerate(steps):
+        y = 92 + k * 72
+        b += [text(120, y + 40, code, 20, anchor="end", mono=True, bold=True)]
+        for j, v in enumerate([a, bb, t]):
+            col = AMBER if (k == 1 and j == 2) or (k == 2 and j == 0) or (k == 3 and j == 1) else WHITE
+            b += [box(150 + j * 120, y, 100, 56, col), text(200 + j * 120, y + 37, v, 26, bold=True)]
+    b += [box(20, 390, 600, 62, GREY), *lines2(320, 416, "Without temp, a = b wipes out the 5", "and both boxes end up as 9.", 20)]
+    save("swap-cups.svg", "Swapping two variables with a third one. a is 5 and b is 9. temp = a copies 5 into temp. a = b puts 9 into a. b = temp puts 5 into b. Now a is 9 and b is 5. Without temp, a = b wipes out the 5 and both end up as 9", b, h=470)
+
+    # 11 Compare neighbours
+    b = [text(320, 36, "Compare two neighbours", 27, bold=True)]
+    b += number_boxes(170, 66, [8, 3], 150, 70, WHITE, size=30, hi={0, 1})
+    b += idx_chips(170, 136, ["nums[0]", "nums[1]"], 150, h=40, size=18)
+    b += [box(60, 200, 520, 52, BLUE), text(320, 234, "Is nums[0] > nums[1]?  8 > 3: Yes", 21, mono=True, bold=True)]
+    b += [arrow("M320 256V286")]
+    b += [text(320, 316, "So swap them", 22, bold=True, fill=G)]
+    b += number_boxes(170, 330, [3, 8], 150, 70, GREEN, size=30)
+    b += [text(320, 440, "The bigger one moves to the right.", 22, bold=True)]
+    save("sort-neighbours.svg", "Two neighbouring elements, nums[0] = 8 and nums[1] = 3. The test asks: is nums[0] greater than nums[1]? 8 > 3 is true, so they are swapped. Now the list is 3, 8 and the bigger one has moved to the right", b, h=460)
+
+    # 12 One pass
+    b = [text(320, 36, "One pass: the largest bubbles to the end", 25, bold=True)]
+    rows = [([5, 1, 4, 2], (0, 1), "swap"), ([1, 5, 4, 2], (1, 2), "swap"), ([1, 4, 5, 2], (2, 3), "swap"), ([1, 4, 2, 5], None, "")]
+    for k, (items, pair, note) in enumerate(rows):
+        y = 60 + k * 86
+        hi = set(pair) if pair else {3}
+        b += number_boxes(130, y, items, 90, 64, WHITE, size=26, hi=hi, hicol=AMBER if pair else GREEN)
+        b += [text(120, y + 40, f"i = {k}" if pair else "end", 20, anchor="end", mono=True, bold=True)]
+        if note:
+            b += [text(510, y + 40, f"{items[pair[0]]} > {items[pair[1]]}: {note}", 20, anchor="start", fill=A, bold=True)]
+        else:
+            b += [text(510, y + 40, "5 is in place", 20, anchor="start", fill=G, bold=True)]
+    b += [box(20, 410, 600, 50, GREY), text(320, 443, "3 comparisons for 4 items: i goes 0, 1, 2", 21, bold=True)]
+    save("sort-one-pass.svg", "One pass of a bubble sort on 5, 1, 4, 2. i = 0 compares 5 and 1 and swaps. i = 1 compares 5 and 4 and swaps. i = 2 compares 5 and 2 and swaps. After the pass the list is 1, 4, 2, 5 and the largest value, 5, is in its place at the end. 4 items need 3 comparisons", b, h=480)
+
+    # 13 All passes
+    b = [text(320, 36, "Bubble sort: pass after pass", 27, bold=True)]
+    rows = [("start", [5, 1, 4, 2], set()), ("after pass 1", [1, 4, 2, 5], {3}), ("after pass 2", [1, 2, 4, 5], {2, 3}), ("after pass 3", [1, 2, 4, 5], {0, 1, 2, 3})]
+    for k, (lab, items, done) in enumerate(rows):
+        y = 64 + k * 82
+        b += [text(200, y + 40, lab, 21, anchor="end", bold=True)]
+        b += number_boxes(220, y, items, 90, 62, WHITE, size=26, hi=done, hicol=GREEN)
+    b += [box(20, 400, 600, 64, GREY), *lines2(320, 426, "Each pass puts one more item in place (green).", "4 items need at most 3 passes.", 20)]
+    save("sort-all-passes.svg", "A bubble sort of 5, 1, 4, 2 pass by pass. After pass 1 the list is 1, 4, 2, 5 with 5 in place. After pass 2 it is 1, 2, 4, 5 with 4 and 5 in place. After pass 3 every item is in place. Each pass puts one more item in place, so 4 items need at most 3 passes", b, h=480)
+
+    # 14 Swapped flag
+    b = [text(320, 36, "The swapped flag: stop when nothing moves", 25, bold=True)]
+    rows = [("pass 1", [2, 1, 3, 4], "1 swap", "True", GREEN), ("pass 2", [1, 2, 3, 4], "0 swaps", "False", RED)]
+    b += [text(470, 76, "swapped", 21, mono=True, bold=True)]
+    for k, (lab, items, n, flag, col) in enumerate(rows):
+        y = 92 + k * 96
+        b += [text(96, y + 40, lab, 21, anchor="end", bold=True)]
+        b += number_boxes(110, y, items, 70, 62, WHITE, size=24)
+        b += [box(420, y + 6, 100, 50, col), text(470, y + 39, flag, 22, mono=True, bold=True), text(580, y + 39, n, 20, bold=True, fill=LINE)]
+    b += [box(20, 300, 600, 52, BLUE), text(320, 334, "while swapped:  repeat the passes", 22, mono=True, bold=True)]
+    b += [box(20, 366, 600, 80, GREY), *lines2(320, 394, "A pass with no swaps means the list is sorted,", "so the sort stops after 2 passes, not 3.", 20)]
+    save("sort-swapped-flag.svg", "The list 2, 1, 3, 4 is sorted with a swapped flag. Pass 1 makes 1 swap, so swapped is True and another pass runs. Pass 2 makes no swaps, so swapped stays False and the loop stops. A pass with no swaps means the list is sorted, so the sort stops after 2 passes, not 3", b, h=460)
+
+    # 15 Ascending and descending
+    b = [text(320, 36, "Ascending or descending", 27, bold=True)]
+    b += [box(20, 60, 290, 50, GREEN), text(165, 93, "nums[i] > nums[i + 1]", 19, mono=True, bold=True)]
+    b += [box(330, 60, 290, 50, PURPLE), text(475, 93, "nums[i] < nums[i + 1]", 19, mono=True, bold=True)]
+    b += number_boxes(35, 130, [1, 3, 6, 9], 65, 56, WHITE, size=24)
+    b += number_boxes(345, 130, [9, 6, 3, 1], 65, 56, WHITE, size=24)
+    for k, h in enumerate([20, 40, 70, 100]):
+        b += [f'<rect x="{50 + k * 65}" y="{320 - h}" width="34" height="{h}" fill="#86efac" stroke="{G}" stroke-width="2"/>']
+        b += [f'<rect x="{360 + k * 65}" y="{320 - [100, 70, 40, 20][k]}" width="34" height="{[100, 70, 40, 20][k]}" fill="#c4b5fd" stroke="{PURPLE[1]}" stroke-width="2"/>']
+    b += [text(165, 360, "Ascending", 24, bold=True, fill=G), text(165, 390, "smallest first", 20)]
+    b += [text(475, 360, "Descending", 24, bold=True, fill=PURPLE[1]), text(475, 390, "largest first", 20)]
+    b += [text(320, 438, "Change > to < and the sort turns round.", 21, bold=True)]
+    save("sort-asc-desc.svg", "Two results side by side. With the test nums[i] > nums[i + 1], the list ends in ascending order 1, 3, 6, 9: smallest first. With nums[i] < nums[i + 1], it ends in descending order 9, 6, 3, 1: largest first. Changing > to < turns the sort round", b, h=460)
+
+    # 16 Find the error with a dry run
+    b = [text(320, 36, "Use a trace table to find an error", 26, bold=True)]
+    b += [text(165, 78, "What should happen", 20, bold=True, fill=G), text(475, 78, "What the code does", 20, bold=True, fill=R)]
+    b += grid(45, 92, [120, 120], [["4", "4"], ["3", "7"], ["2", "9"], ["1", "10"]], head=["n", "total"], h=40, size=20)
+    b += grid(355, 92, [120, 120], [["3", "3"], ["2", "5"], ["1", "6"], ["0", "6"]], head=["n", "total"], h=40, size=20, hi_row=0)
+    b += [box(20, 312, 600, 132, GREY)]
+    b += [text(40, 344, "1. Use small data you can work out yourself.", 20, anchor="start"),
+          text(40, 378, "2. Fill in the rows, one line at a time.", 20, anchor="start"),
+          text(40, 412, "3. The first row that differs shows the bug.", 20, anchor="start")]
+    save("trace-find-error.svg", "Two trace tables for a program that should total 4, 3, 2 and 1. What should happen: total goes 4, 7, 9, 10. What the code does: n goes down first, so total goes 3, 5, 6, 6. The first row already differs, which shows the bug: the lines are in the wrong order. Method: use small data, fill in the rows one line at a time, and look for the first row that differs", b, h=460)
+
+    # 17 Leaderboard plan
+    b = [text(320, 36, "Plan: sports leaderboard", 27, bold=True)]
+    b += [box(220, 58, 200, 56, BLUE), text(320, 93, "Leaderboard", 23, bold=True)]
+    parts = [("Input", "points for each", "player (0 to 50)"), ("Sort", "high to low,", "both lists"), ("Show", "rank, name", "and points"), ("Search", "find a player,", "show their rank")]
+    for k, (h1, l1, l2) in enumerate(parts):
+        cx = 85 + k * 157
+        b += [arrow(f"M320 116V140H{cx}V170", head=True)]
+        b += [box(cx - 72, 174, 144, 56, GREEN), text(cx, 210, h1, 22, bold=True)]
+        b += [box(cx - 72, 244, 144, 90, WHITE), *lines2(cx, 282, l1, l2, 17)]
+    b += [box(20, 356, 600, 92, GREY), *lines2(320, 388, "Data: names and points are parallel arrays.", "Swap both lists together when you sort.", 20)]
+    save("leaderboard-plan.svg", "A structure diagram for the sports leaderboard. It splits into four parts: input the points for each player and check they are 0 to 50; sort high to low, swapping both lists; show each rank, name and points; and search for a player to show their rank. Names and points are parallel arrays, so both lists are swapped together", b, h=470)
+
+
 if __name__ == "__main__":
     diagrams()
     more_diagrams()
@@ -1366,4 +1596,5 @@ if __name__ == "__main__":
     check_diagrams_3()
     proc_diagrams()
     array_diagrams()
+    search_sort_diagrams()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

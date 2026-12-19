@@ -4824,7 +4824,7 @@ PC_COURSE_SETUP = {
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
 }
-PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
+PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace"}   # "trace": engine F, a trace table the learner fills in (see pc_trace_table)
 PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "call", "file_has",
                   "length", "shape", "colours", "used", "segments"}
 # HTML tasks (js/html-course.js): code_has / code_lacks look at the code as typed; "has" counts the elements that match a CSS
@@ -4879,6 +4879,21 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: a quiz needs 4 options (or True/False) and an answer number inside them")
                 if step["type"] == "fill" and "[[" not in "".join(step["code"]):
                     sys.exit(f"{where}: a fill step needs at least one [[gap]] in its code")
+                if "trace_table" in step:   # engine F: {columns, rows, lines (optional), caption (optional)}
+                    tt = step["trace_table"]
+                    cols, rows = tt.get("columns"), tt.get("rows")
+                    if not (isinstance(cols, list) and cols and all(isinstance(c, str) and c for c in cols)
+                            and isinstance(rows, list) and rows and all(isinstance(r, list) and len(r) == len(cols) and all(isinstance(x, str) for x in r) for r in rows)):
+                        sys.exit(f"{where}: \"trace_table\" needs \"columns\" (names) and \"rows\" (lists of strings, one per column)")
+                    if "lines" in tt and not (isinstance(tt["lines"], list) and len(tt["lines"]) == len(rows) and all(isinstance(n, int) and n >= 0 for n in tt["lines"])):
+                        sys.exit(f"{where}: trace_table \"lines\" gives one code line number per row (0 for none)")
+                    gaps = sum(1 for r in rows for x in r if PC_TRACE_GAP.match(x))
+                    if step["type"] == "trace" and not gaps:
+                        sys.exit(f"{where}: a trace step needs at least one [[answer]] cell for the learner to fill in")
+                    if step["type"] != "trace" and gaps:
+                        sys.exit(f"{where}: only a trace step can have [[answer]] cells; a learn step shows a worked table")
+                if step["type"] == "trace" and not (step.get("trace_table") and step.get("ask") and step.get("explain") and step.get("code")):
+                    sys.exit(f"{where}: a trace step needs ask, code, trace_table and explain")
                 allowed = PC_CHECK_TYPES_BY_LANG.get(course["lang"], PC_CHECK_TYPES)
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
@@ -5054,6 +5069,40 @@ def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python"):
     return pc_code(code_lines, tryit=tryit, later=later) if code_lines else ""
 
 
+# Engine F: trace tables (Course 2, Section 6 on). "trace_table": {"columns": [...], "rows": [[...]], "lines": [n per row], "caption"}.
+# In a "trace" step, a cell written [[value]] is a box the learner fills in (several right answers: [[a||b]]); other cells are given,
+# and "" means the value did not change on that row. In a learn step every cell is given (a worked example). "lines" are the
+# Python line numbers (from 1) that make each row, so "Step through" can light up each line as its row appears.
+PC_TRACE_GAP = re.compile(r"^\[\[(.*)\]\]$", re.S)
+
+
+def pc_trace_table(tt, sid):
+    """A trace table for js/py-course.js (initTrace). The answers are kept on the table, as the fill step keeps its answers."""
+    cols, answers, body = tt["columns"], [], ""
+    widths = [max(3, max(len(PC_TRACE_GAP.sub(lambda m: m.group(1).split("||")[0], r[c])) for r in tt["rows"]) + 1) for c in range(len(cols))]
+    lines = tt.get("lines", [])
+    for r, row in enumerate(tt["rows"]):
+        cells = ""
+        for c, cell in enumerate(row):
+            m = PC_TRACE_GAP.match(cell)
+            if m:
+                answers.append(m.group(1))
+                cells += (f'<td class="pc-tcell"><input class="pc-trace-in" type="text" data-pc-cell="{len(answers) - 1}" '
+                          f'style="width:{widths[c]}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '
+                          f'aria-label="Row {r + 1}, {esc(cols[c])}"></td>')
+            else:
+                cells += f'<td>{esc(cell)}</td>'
+        line = f' data-line="{lines[r]}"' if r < len(lines) and lines[r] else ""
+        body += f'<tr data-pc-row="{r}"{line}>{cells}</tr>'
+    out_cls = ' class="pc-trace-out"'   # the OUTPUT column (kept outside the f-string for older Pythons)
+    head = "".join(f'<th scope="col"{out_cls if c.upper() == "OUTPUT" else ""}>{esc(c)}</th>' for c in cols)
+    cap = f'<caption>{esc(tt["caption"])}</caption>' if tt.get("caption") else ""
+    data = f' data-answers="{esc(json.dumps(answers))}"' if answers else ""
+    return (f'<div class="pc-trace-wrap" tabindex="0" role="group" aria-label="Trace table"><table class="pc-trace pc-trace--engine" data-pc-trace-table{data}>{cap}'
+            f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+            '<p class="pc-trace-status" data-pc-trace-status aria-live="polite"></p>')
+
+
 def pc_figure(step):
     """A step's picture (a diagram or a flowchart), with the alt text from the content file."""
     img = step.get("image")
@@ -5165,7 +5214,7 @@ def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
-    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps"}
+    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table"}
     if kind == "quiz" and step.get("predict"):
         titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
@@ -5177,6 +5226,8 @@ def pc_step_html(lesson, number, step):
         body += pc_figure(step)
         body += (pc_code(step["code"], tryit=True, files=step["files"]) if step.get("files") else
                  pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python")))
+        if step.get("trace_table"):   # a worked trace table with Step through
+            body += f'<div class="pc-tracebox" data-pc-trace data-pc-trace-demo>{pc_trace_table(step["trace_table"], sid)}</div>\n'
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
@@ -5198,6 +5249,14 @@ def pc_step_html(lesson, number, step):
         body += (f'<fieldset class="pc-quiz" data-pc-quiz data-answer="{right}"><legend class="visually-hidden">{esc(step["ask"])}</legend>'
                  f'<ul class="quiz-options">{opts}</ul></fieldset>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
+    elif kind == "trace":   # engine F: fill in the trace table, then Check
+        body += (f'{step.get("html", "")}<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}'
+                 + pc_pair(step.get("code"), step.get("pseudo"), later=True, lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python")) +
+                 '<p class="pc-trace-tip">Type a value into every box. An empty square with no box means \"no change\". Type <code>True</code> or <code>False</code> for a flag. '
+                 'Capital letters and extra spaces do not matter.</p>\n'
+                 f'<div class="pc-tracebox" data-pc-trace>{pc_trace_table(step["trace_table"], sid)}</div>\n'
+                 f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
+                 + pc_remember(step.get("remember", [])))
     elif kind == "fill":
         code, answers = pc_fill_code(step["code"])
         tiles = sorted(answers + step.get("extra", []), key=lambda w: hashlib.md5((sid + w).encode()).hexdigest())

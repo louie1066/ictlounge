@@ -6151,6 +6151,37 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-trace caption { padding: 0 0 6px; text-align: left; font-weight: 700; color: var(--title); }
 .pc-trace th, .pc-trace td { padding: 6px 14px; text-align: center; border: 1px solid var(--border); font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1rem; }
 .pc-trace th { background: var(--current-row); color: var(--title); }
+/* Engine F: a trace table the learner fills in (step type "trace"), or a worked one with Step through. The table scrolls
+   sideways inside its box on phones; every box is at least 44px tall to tap. */
+.pc-tracebox { margin: 14px 0 0; }
+.pc-trace--engine th.pc-trace-out { border-bottom: 3px solid var(--accent-cyan); }
+.pc-trace--engine td { min-width: 3.2em; height: 44px; }
+.pc-trace--engine td.pc-tcell { padding: 3px 6px; }
+.pc-trace-in {
+  box-sizing: content-box; min-width: 2.5ch; max-width: 18ch; min-height: 36px; padding: 2px 6px; text-align: center;
+  font: inherit; color: var(--text); background: var(--surface); border: 2px dashed var(--accent-cyan); border-radius: 6px;
+}
+.pc-trace-in:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-style: solid; }
+.pc-trace-in.is-right { border-style: solid; border-color: #16a34a; background: var(--panel-green-bg); }
+.pc-trace-in.is-wrong { border-style: solid; border-color: #dc2626; background: var(--panel-red-bg); }
+.pc-trace-in.is-shown { border-style: dotted; border-color: var(--panel-yellow-border); background: var(--panel-yellow-bg); }
+.pc-trace-in[readonly] { cursor: default; }
+.pc-trace tr.is-now td { background: var(--panel-yellow-bg); box-shadow: inset 0 2px var(--panel-yellow-border), inset 0 -2px var(--panel-yellow-border); }
+.pc-trace tr.pc-row-later td { color: transparent; }
+.pc-trace tr.pc-row-later .pc-trace-in { visibility: hidden; }
+.pc-trace-status { min-height: 1.4em; margin: 6px 0 0; font-size: 0.95rem; font-weight: 700; color: var(--text-muted); }
+.pc-trace-status:empty { min-height: 0; margin: 0; }
+.pc-trace-buttons { margin: 10px 0 0; }
+.pc-trace-buttons .quiz-button { min-height: 44px; }
+.pc-trace-tip { margin: 8px 0 0; font-size: 0.95rem; color: var(--text-muted); }
+.pc-trace-swipe { margin: 0 0 6px; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); }
+.pc-trace-swipe[hidden] { display: none; }
+.pc-tline.is-now { background: rgba(249, 115, 22, 0.32); box-shadow: 0 0 0 2px #f97316; border-radius: 3px; }
+.pc-trace-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 479.98px) {   /* phones: narrower cells, so a table of four columns fits without scrolling */
+  .pc-trace--engine th, .pc-trace--engine td { padding: 5px 6px; font-size: 0.95rem; }
+  .pc-trace--engine td { min-width: 2.4em; }
+}
 
 /* Progress bar, Back and Continue */
 .pc-progress { display: flex; align-items: center; gap: 14px; margin: 20px 0 4px; }

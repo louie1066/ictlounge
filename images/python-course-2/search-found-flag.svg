@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" width="640" height="470" font-family="Arial, Helvetica, sans-serif">
+  <title>A table follows the found flag during a search for 25. It starts as False before the loop and stays False while 12, 7 and 31 are checked. When 25 matches it becomes True, and it stays True. After the loop the program tests found to choose its message</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="470" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A found flag remembers the answer</text>
+  <rect x="70" y="64" width="100" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="120.0" y="102.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="170" y="64" width="100" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="220.0" y="102.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="270" y="64" width="100" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320.0" y="102.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">31</text>
+  <rect x="370" y="64" width="100" height="60" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="420.0" y="102.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">25</text>
+  <rect x="470" y="64" width="100" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="520.0" y="102.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18</text>
+  <text x="60" y="102" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="60" y="150" width="300" height="44" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210" y="180" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What happens</text>
+  <rect x="360" y="150" width="220" height="44" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="470" y="180" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">found</text>
+  <rect x="60" y="194" width="300" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="223" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">before the loop</text>
+  <rect x="360" y="194" width="220" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="223" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="60" y="238" width="300" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="267" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">check 12, 7, 31</text>
+  <rect x="360" y="238" width="220" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="267" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">False</text>
+  <rect x="60" y="282" width="300" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="311" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">check 25: match!</text>
+  <rect x="360" y="282" width="220" height="44" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="311" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="60" y="326" width="300" height="44" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="355" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">check 18</text>
+  <rect x="360" y="326" width="220" height="44" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="470" y="355" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">True</text>
+  <rect x="20" y="392" width="600" height="64" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="414" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Once found is True, it stays True.</text>
+  <text x="320" y="438" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">After the loop, test found to choose the message.</text>
+</svg>
