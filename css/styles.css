@@ -7881,6 +7881,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-overlay-card { position: relative; z-index: 1; }
 .bc-hero-pip { position: relative; }
 .bc-hero-pip .bc-snowdrift { inset: -14% -22%; z-index: 0; overflow: hidden; }
+.bc-hero-pip .bc-snowdrift--front { z-index: 2; }     /* the line above has more weight than .bc-snowdrift--front, so these flakes sat behind Pip */
 .bc-hero-pip svg { position: relative; z-index: 1; }
 .bc-pip-big { position: relative; }
 .bc-pip-big .bc-snowdrift { inset: -14% -22%; }
@@ -8017,3 +8018,31 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-counter.is-pop { transform: scale(1.12); }
 .bc-counter.is-lit { box-shadow: 0 0 0 5px rgba(109, 40, 217, .4); }
 @media (prefers-reduced-motion: reduce) { .bc-counter { transition: none; } .bc-counter.is-pop { transform: none; } }
+
+/* Pip's Coding Quest: calm snow ("calm_snow"), Stop, Back and hints ("help") */
+.bc-snowdrift--calm span { animation: bc-calm-fall var(--fall, 9s) linear infinite, bc-calm-sway var(--sway-time, 3s) ease-in-out infinite alternate; }
+@keyframes bc-calm-fall { from { top: -6%; } to { top: 104%; } }
+@keyframes bc-calm-sway { from { translate: calc(var(--sway, 8px) * -1) 0; } to { translate: var(--sway, 8px) 0; } }
+.bc-app--help { --bc-stop: #b91c1c; --bc-stop-edge: #7f1d1d; }
+.bc-go--help .bc-go-stop { display: none; }
+.bc-app--help.is-running .bc-go--help, .bc-app--help.is-running .bc-go--help:hover:not(:disabled):not(:active) { background: var(--bc-stop); box-shadow: 0 6px 0 var(--bc-stop-edge); opacity: 1; transform: none; }
+.bc-app--help.is-running .bc-go--help .bc-go-play { display: none; }
+.bc-app--help.is-running .bc-go--help .bc-go-stop { display: block; }
+.bc-app--help.is-running .bc-go--help span.bc-go-stop { display: inline; }
+.bc-app--help .bc-code-head { gap: 8px; }
+.bc-app--help .bc-code-head .bc-code-label { margin-right: auto; }
+.bc-hint-btn { min-height: 56px; padding: 8px 16px; }
+.bc-hint-btn svg { width: 26px; height: 26px; }
+.bc-hintbox { margin: 10px 0 0; padding: 10px 12px; border: 3px solid #facc15; border-radius: 14px; background: var(--surface); }
+.bc-hintbox[hidden] { display: none; }
+.bc-hint-text { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.bc-hint-small { margin: 8px 0 4px; font-size: 1rem; color: var(--text-muted); }
+.bc-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bc-block--mini { width: 40px; height: 40px; padding: 4px; border-radius: 10px; cursor: default; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.bc-chip-loop { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border: 3px solid var(--bc-repeat); border-radius: 12px; background: rgba(245, 158, 11, .12); }
+.bc-chip-loop--if { border-color: var(--bc-if); background: rgba(124, 58, 237, .1); }
+.bc-chip-note { font-weight: 800; font-size: 1rem; color: var(--text); }
+.bc-hint-pulse { animation: bc-hint-pulse .6s ease-in-out 6 alternate; outline: 4px solid #facc15; outline-offset: 3px; }
+@keyframes bc-hint-pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .bc-hint-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bc-snowdrift--calm span { animation: bc-drift-calm 18s linear infinite !important; translate: none; } }
