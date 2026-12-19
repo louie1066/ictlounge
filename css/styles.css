@@ -8159,7 +8159,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .carousel { margin: 12px 0 16px; border-radius: var(--home-radius); box-shadow: var(--home-shadow); }
 .course-card--tiles .grid { gap: 16px; }
 .course-card--tiles .card-unit,
-.course-card--tiles .card-static {
+.course-card--tiles .card-static,
+.course-card--tiles .card-link {
   border: 1px solid var(--border);
   border-radius: var(--home-radius);
   background: var(--surface);
@@ -8168,11 +8169,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .course-card--tiles .card-unit:hover,
-.course-card--tiles .card-unit:focus-within {
+.course-card--tiles .card-unit:focus-within,
+.course-card--tiles .card-link:hover,
+.course-card--tiles .card-link:focus-visible {
   border-color: var(--home-accent);
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 16px 32px rgba(15, 23, 42, 0.12);
 }
-.course-card--tiles .card-unit:not(.is-open):hover { transform: translateY(-3px); }
+.course-card--tiles .card-unit:not(.is-open):hover,
+.course-card--tiles .card-link:hover { transform: translateY(-3px); }
 .course-card--tiles .card-static { padding: 16px 18px; opacity: 0.85; }
 .course-card--tiles .unit-icon {
   display: grid;
@@ -8188,12 +8192,15 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles ul.unit-lessons { list-style: none; margin: 0; padding: 0 18px 12px 84px; } /* beats the lesson-list bullets; 84px = 18px gutter + 52px icon square + 14px gap */
 @media (min-width: 1024px) {
   .course-card--tiles .card-unit,
-  .course-card--tiles .card-static { background: var(--surface); }   /* replaces the v286 blue-grey tint */
+  .course-card--tiles .card-static,
+  .course-card--tiles .card-link { background: var(--surface); }   /* replaces the v286 blue-grey tint */
 }
 @media (prefers-reduced-motion: reduce) {
   .course-card--tiles .card-unit,
-  .course-card--tiles .card-static { transition: none; }
-  .course-card--tiles .card-unit:hover { transform: none; }
+  .course-card--tiles .card-static,
+  .course-card--tiles .card-link { transition: none; }
+  .course-card--tiles .card-unit:hover,
+  .course-card--tiles .card-link:hover { transform: none; }
 }
 /* The landing page now sits inside .lesson, so its section headings drop the lesson h2 line (the section already has one). */
 .course-card--tiles .course-section > .section-title { border-top: 0; padding-top: 0; margin-top: 0; }
@@ -8220,7 +8227,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    (long unit titles wrap to 2-5 lines depending on the column width) and sets --unit-card-h on the page card; each card then
    gets that as its minimum height, and the button inside fills it (2px less = the card's top and bottom border). Open cards still grow. */
 .course-card--tiles .card-unit,
-.course-card--tiles .card-static { min-height: var(--unit-card-h, 0); }
+.course-card--tiles .card-static,
+.course-card--tiles .card-link { min-height: var(--unit-card-h, 0); }
 .course-card--tiles .card-toggle { min-height: calc(var(--unit-card-h, 0px) - 2px); }
 
 /* v503 (19 Dec 2026): course landing pages, desktop (1024px+). Unit titles were wrapping onto up to 5 lines in the narrow
@@ -8253,6 +8261,18 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .course-card--tiles .unit-icon { width: 36px; height: 36px; }
   .course-card--tiles .unit-icon-svg { width: 28px; height: 28px; }
   .course-card--tiles ul.unit-lessons { padding: 0 12px 10px 58px; }   /* 12px gutter + 36px icon + 10px gap */
+}
+
+/* v505 (19 Dec 2026): Tools landing page (generate.py tools_index_content). It is built like the course landing pages, so the tool tiles
+   (a.card-link, not a drop-down button) join the tile rules above. The padding and gaps match the unit cards from v504 (the link itself is
+   the padded box, and .card-head holds the icon and text), the content is centred when a card is stretched to the tallest one, and the
+   small heading for each PDF group sits straight under "PDF Tools". */
+.course-card--tiles .card-link { padding: 10px 14px; justify-content: center; }
+.course-card--tiles .card-head { gap: 12px; }
+.course-card--tiles .section-title + .section-subtitle { margin-top: 0; }
+@media (min-width: 1024px) {
+  .course-card--tiles .card-link { padding: 8px 12px; }
+  .course-card--tiles .card-head { gap: 10px; }
 }
 
 /* ---------- v501 (19 Dec 2026): home page sections grouped by purpose ---------- */

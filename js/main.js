@@ -1053,7 +1053,7 @@ document.addEventListener("click", function (event) {
 (function () {
   var page = document.querySelector(".course-card--tiles");
   if (!page) return;
-  var cards = page.querySelectorAll(".card-unit, .card-static");
+  var cards = page.querySelectorAll(".card-unit, .card-static, .card-link");
   if (!cards.length) return;
   var queued = false;
   function equalise() {
