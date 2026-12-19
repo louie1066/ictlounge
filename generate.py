@@ -4756,13 +4756,13 @@ def tools_side(current=None):
 
 
 def tool_card(tool):
-    """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, one-line label, title).
+    """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, title, then the one-line description).
     The icon is images/pdf-tools/<tool id>.svg (drawn by scripts/make_pdf_tool_icons.py)."""
     icon = tool["id"] if (ROOT / "images" / "pdf-tools" / f'{tool["id"]}.svg').exists() else UNIT_ICON_FALLBACK
     folder = "pdf-tools" if icon == tool["id"] else "units"
     return (f'<a class="card card-link" href="{tool["id"]}.html"><div class="card-head">'
             f'<span class="unit-icon"><img class="unit-icon-svg" src="../images/{folder}/{icon}.svg" alt="" width="40" height="40"></span>'
-            f'<div><p class="card-label">{esc(tool["blurb"])}</p><h3 class="card-title">{esc(tool["title"])}</h3></div></div></a>')
+            f'<div><h3 class="card-title">{esc(tool["title"])}</h3><p class="card-label">{esc(tool["blurb"])}</p></div></div></a>')
 
 
 def tools_index_content():
