@@ -8,6 +8,7 @@
       connector at each turn. The page order (and Tab order) stays oldest first; only each card's grid row and column are set.
    6. Bold decade labels (1600s, 1900s, 1950s...) sit on the line.
    7. Ancient cards get a year flag (18,000 BCE start, 2500 BCE, 150 BCE, 100 BCE) on the empty side of the line.
+   8. Small arrows on the line show which way to read it, wherever a stretch of line has no year label.
    Without JavaScript the timeline still scrolls (or wraps) and every link works. */
 (function () {
   "use strict";
@@ -28,8 +29,9 @@
       item.style.gridRow = ""; item.style.gridColumn = ""; item.classList.remove("tl-item--rtl", "tl-item--below");
       var old = item.querySelector(".tl-turn");
       if (old) { old.remove(); }
+      Array.prototype.forEach.call(item.querySelectorAll(".tl-dir"), function (a) { a.remove(); });
     });
-    if (!wide.matches) { view.setAttribute("tabindex", "0"); return; }
+    if (!wide.matches) { view.setAttribute("tabindex", "0"); addArrows(items.length); return; }
     view.removeAttribute("tabindex");   // nothing scrolls on a wide screen, so the box is not a stop for the keyboard
     var cols = getComputedStyle(track).gridTemplateColumns.split(" ").length;
     items.forEach(function (item, i) {
@@ -47,6 +49,25 @@
         turn.setAttribute("aria-hidden", "true");
         item.appendChild(turn);
       }
+    });
+    addArrows(cols);
+  }
+  // 8. Direction arrows on the line (cols = cards per row; one row when the timeline scrolls). An arrow goes where the line has room:
+  //    between two cards with no year label beside the gap, before the first dot of a row, and after the last dot of a row (where
+  //    the line turns down). On right-to-left rows the CSS flips the arrow.
+  function free(item, side) { return !item.querySelector(".tl-year--" + side); }
+  function arrow(item, where) {
+    var a = document.createElement("span");
+    a.className = "tl-dir tl-dir--" + where; a.setAttribute("aria-hidden", "true");
+    item.appendChild(a);
+  }
+  function addArrows(cols) {
+    items.forEach(function (item, i) {
+      var pos = i % cols, last = i === items.length - 1;
+      if (pos === 0 && free(item, "entry")) { arrow(item, "start"); }
+      if (last) { return; }
+      if (pos === cols - 1) { if (free(item, "exit")) { arrow(item, "end"); } }
+      else if (free(item, "exit") && free(items[i + 1], "entry")) { arrow(item, "gap"); }
     });
   }
   // 6. Key years on the line. Each mark gets a bold label on the line. If a card falls in that period (data-year), the label sits

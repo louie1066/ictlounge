@@ -7144,11 +7144,23 @@ body.ppf-viewing { overflow: hidden; }
 .tl-year--exit { left: auto; right: 3px; }   /* a period with no card yet: the label sits after the last card before it */
 .tl-item--rtl .tl-year--entry { left: auto; right: 3px; }
 .tl-item--rtl .tl-year--exit { left: 3px; right: auto; }
+/* Direction arrows on the line (added by js/timeline.js): a small triangle pointing the way the line is read */
+.tl-dir {
+  position: absolute; z-index: 1; top: 50%; width: 0; height: 0; margin-top: -7px; pointer-events: none;
+  border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 11px solid var(--text-muted);
+}
+.tl-dir--gap { right: -5px; }   /* on the join between two cards */
+.tl-dir--start { left: 16px; }   /* before the first dot of a row */
+.tl-dir--end { right: 16px; }   /* after the last dot of a row, before the line turns down */
+.tl-item--rtl .tl-dir { transform: scaleX(-1); }
+.tl-item--rtl .tl-dir--gap { right: auto; left: -5px; }
+.tl-item--rtl .tl-dir--start { left: auto; right: 16px; }
+.tl-item--rtl .tl-dir--end { right: auto; left: 16px; }
 @media (max-width: 767px) {
   .tl { --tl-w: 150px; }
   .lesson-card ol.tl-track { height: auto; }
   .tl-track::before { top: 14px; }
-  .tl-dot, .tl-year { top: 14px; }
+  .tl-dot, .tl-year, .tl-dir { top: 14px; }
   .tl-item, .tl-item:nth-child(even) { justify-content: flex-start; padding-top: 44px; }
   .tl-item::after, .tl-item:nth-child(even)::after { top: 24px; bottom: auto; height: 20px; }
   .tl-card { height: auto; min-height: 168px; grid-template-rows: 70px auto auto; }
