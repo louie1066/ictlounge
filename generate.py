@@ -1886,13 +1886,38 @@ def course_content(key, lessons, preview=False):
                         f'<div class="grid">{cards}</div></section>')
     body = "".join(sections) or '<p class="lead">No lessons yet. Check back soon.</p>'
     return (
-        f'<div class="course-card{" course-card--numbered" if key == "igcse-ict" else ""}">'
+        '<div class="lesson-layout course-layout">\n<article class="lesson">\n'
+        f'<div class="course-card course-card--tiles{" course-card--numbered" if key == "igcse-ict" else ""}">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
+        f'{home_carousel("../")}'
         f'<section class="intro"><h1>{esc(name)}</h1><p class="lead">{esc(description)}</p></section>'
         f'{body}'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
-        f'</div>'
+        f'</div>\n</article>\n{course_side(key)}</div>\n'
     )
+
+
+def course_side(key):
+    """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS), as on the coding course pages.
+    1. One card for each course section (for example Theory and Practical): a link to each unit card on this page.
+       These cards scroll away with the page.
+    2. Explore (the site links), the sticky card. It is the last card, so nothing slides under it.
+       The course being viewed is shown but not linked."""
+    cards = ""
+    for n, (heading, topics) in enumerate(MENU.get(key, []), start=1):
+        rows = "".join(f'<li><a href="#{slug(topic)}">{esc(topic)}</a></li>' for topic in topics)
+        cards += ('<div class="unit-box news-box">\n'
+                  f'<h2 class="unit-box-title" id="course-side-{n}">{esc(heading)}</h2>\n'
+                  f'<ul class="unit-list">{rows}</ul>\n</div>\n')
+    here = f"{key}/index.html"
+    explore = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
+        else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    cards += ('<div class="unit-box news-box news-box--sticky explore-box">\n'
+              '<h2 class="unit-box-title" id="course-explore-title">Explore</h2>\n'
+              f'<ul class="unit-list">{explore}</ul>\n</div>\n')
+    return f'<aside class="lesson-side page-side course-side" aria-label="{esc(CATEGORIES[key][0])} menus">\n{cards}</aside>\n'
+
 
 
 # Home page picture carousel (v316). One tuple per slide, in display order:
@@ -1922,7 +1947,7 @@ def home_image_url(name):
     return f"images/home/{name}?v={digest}"
 
 
-def home_carousel():
+def home_carousel(root=""):
     """The picture carousel under the home page intro. Without JavaScript it shows the first picture only;
     js/carousel.js adds the 5 second rotation, the arrows and the pause button."""
     total = len(HOME_SLIDES)
@@ -1934,7 +1959,7 @@ def home_carousel():
         slides.append(
             f'<div class="carousel-slide{" is-active" if first else ""}" role="group" aria-roledescription="slide" '
             f'aria-label="{number} of {total}">'
-            f'<img src="{home_image_url(file)}" srcset="{home_image_url(small)} 800w, {home_image_url(file)} 1600w" '
+            f'<img src="{root}{home_image_url(file)}" srcset="{root}{home_image_url(small)} 800w, {root}{home_image_url(file)} 1600w" '
             f'sizes="(max-width: 1100px) 100vw, 1170px" width="{width}" height="{height}" alt="{esc(alt)}" {loading} '
             f'decoding="async" style="object-position:{position}">'
             f'<p class="carousel-caption">{esc(caption)}</p></div>'
@@ -1951,7 +1976,7 @@ def home_carousel():
         '<path d="M8 5 V19 M16 5 V19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>'
         '<svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">'
         '<path d="M8 4.5 L19 12 L8 19.5 Z" fill="currentColor"/></svg></button>'
-        f'<script src="js/carousel.js?v={asset_version()}" defer></script>'
+        f'<script src="{root}js/carousel.js?v={asset_version()}" defer></script>'
         '</section>'
     )
 
@@ -2156,7 +2181,7 @@ def home_content(lessons=(), news=()):
     return (
         '<div class="home">'
         f'{hero}'
-        f'{home_carousel()}<section class="home-section" aria-labelledby="home-courses"><div class="home-head"><p class="home-kicker">Courses</p><h2 id="home-courses">Pick where you are starting</h2><p>Most students begin with Key Stage 3, move on to an IGCSE, and pick up programming along the way. Every course is split into units, and every unit into short lessons you can get through in one sitting.</p></div>'
+        f'<section class="home-section" aria-labelledby="home-courses"><div class="home-head"><p class="home-kicker">Courses</p><h2 id="home-courses">Pick where you are starting</h2><p>Most students begin with Key Stage 3, move on to an IGCSE, and pick up programming along the way. Every course is split into units, and every unit into short lessons you can get through in one sitting.</p></div>'
         f'<div class="home-tiles">{courses}</div></section><section class="home-section" aria-labelledby="home-more"><div class="home-head"><p class="home-kicker">Practise and explore</p><h2 id="home-more">Tools, revision and reading</h2><p>Check what you have learned, use free tools for schoolwork, and keep up with the world of technology and games.</p></div>'
         f'<div class="home-tiles">{more}</div></section><section class="home-section home-band" aria-labelledby="home-who"><div class="home-head"><p class="home-kicker">Who it is for</p><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
         f'<div class="home-auds">{audience_html}</div></section><section class="home-section" aria-labelledby="home-how"><div class="home-head"><p class="home-kicker">Our approach</p><h2 id="home-how">How every lesson is made</h2><p>Good revision notes should be accurate, easy to read and focused on the exam. Here is roughly how I make each page.</p></div>'
