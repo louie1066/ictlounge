@@ -3175,7 +3175,7 @@ def news_json_ld(item, key="news"):
 # pages are all built from these files. Nothing under build/ is edited by hand.
 BLOG_DIR = ROOT / "content" / "blog"
 BLOG_META = re.compile(r"\A\s*<!--blog\s*(\{.*?\})\s*-->", re.S)
-BLOG_FIGURE = re.compile(r'<figure class="lesson-figure"[^>]*>.*?</figure>', re.S)   # [^>]* allows a data-layout marker
+BLOG_FIGURE = re.compile(r'<figure class="lesson-figure(?: genre-art)?"[^>]*>.*?</figure>', re.S)   # [^>]* allows a data-layout marker
 BLOG_H2 = re.compile(r'<h2(?: id="([^"]*)")?>(.*?)</h2>', re.S)   # groups: id (or empty), heading text
 BLOG_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 BLOG_INTRO = ("Articles about the history of computing and gaming, written in plain English, with the sources and picture "
@@ -3211,8 +3211,21 @@ BLOG_CATEGORIES = {
         "image": "images/blog/gaming-history-arcade-cabinets.webp",
         "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
+    },    "video-game-articles": {
+        "label": "Video Game Articles",
+        "description": "Articles about the games themselves, starting with the ten best-selling games on classic Nintendo and Sega consoles.",
+        "menu_blurb": "Top-10 lists and the classic games behind them",   # header menu card (2 lines at most)
+        "intro": "Articles about the games themselves: what they were, who made them, how well they sold and what players and magazines thought of them. Every article lists its sources and the credit for every picture.",
+        "body": [
+            "The first articles in this category are top-10 lists for four classic consoles: the Nintendo Entertainment System, the Super Nintendo, the Sega Mega Drive and the Sega Master System. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
+            "Sales figures for games from the 1980s and 1990s are not always exact. Some count copies sold to shops rather than to players, and some include copies packed in the box with the console. Each article explains how its figures were counted and says where sources disagree.",
+        ],
+        "image": "images/blog/gaming-tl-super-famicom.webp",
+        "image_alt": "A grey Super Famicom console with its four-colour-button controller, photographed on a white background",
+        "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
+GENRE_ART_CATEGORIES = {"video-game-articles"}   # categories allowed original SVG genre scenes (see load_blog)
 BLOG = {"posts": []}   # filled by main(): every article, newest first. The menus, home page, site map and search read it.
 
 
@@ -3243,12 +3256,20 @@ def load_blog():
                 sys.exit(f"Build stopped. {name}: image must be a photo file under images/blog/ (no drawn SVG pictures in the blog)")
             # Drawn SVG is blocked in blog articles, except small icons marked class="ghost-icon" (Mark's override, 10 Dec 2026).
             body_no_icons = re.sub(r'<svg class="ghost-icon".*?</svg>', '', body, flags=re.S)
+            # Mark's request (19 Dec 2026): Video Game Articles may also use original genre scenes drawn by ComputeLounge,
+            # as SVG files in images/blog/genre/, in a figure marked class="lesson-figure genre-art" (no game characters).
+            if key in GENRE_ART_CATEGORIES:
+                body_no_icons = re.sub(r'<figure class="lesson-figure genre-art"[^>]*>.*?</figure>', '', body_no_icons, flags=re.S)
             if "<svg" in body_no_icons or re.search(r'src="[^"]+\.svg"', body_no_icons):
                 sys.exit(f"Build stopped. {name}: blog articles use photos, not drawn SVG pictures")
             figures = BLOG_FIGURE.findall(body)
             if not figures:
                 sys.exit(f"Build stopped. {name}: an article needs at least one picture")
             for figure in figures:
+                if "genre-art" in figure and key in GENRE_ART_CATEGORIES:
+                    if not re.search(r'alt="[^"]{25,}"', figure) or "Illustration:" not in figure or not re.search(r'src="[^"]*images/blog/genre/[a-z0-9-]+\.svg"', figure):
+                        sys.exit(f"Build stopped. {name}: a genre illustration needs alt text of 25+ characters, an 'Illustration:' caption and an SVG from images/blog/genre/")
+                    continue
                 if not re.search(r'alt="[^"]{25,}"', figure) or "Photo:" not in figure or "https://" not in figure:
                     sys.exit(f"Build stopped. {name}: every picture needs alt text of at least 25 characters and a caption crediting the photo (Photo: Name, licence, via Wikimedia Commons) with links")
             if 'id="sources"' not in body or body.count("<li id=\"src-") < 3:
@@ -3274,6 +3295,7 @@ BLOG_ICONS = {
     "computing-history": "M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2",
     "computing-history-timeline": "M2 12h20M5 12V8M10 12v4M15 12V8M20 12v4M5 6.5h.01M10 17.5h.01M15 6.5h.01M20 17.5h.01",
     "gaming-history-timeline": "M2 20h20M6 20v-2M12 20v2M18 20v-2M7 5h10a3 3 0 0 1 3 3v1.5a2.5 2.5 0 0 1-4.6 1.4L14.5 10h-5l-.9 0.9A2.5 2.5 0 0 1 4 9.5V8a3 3 0 0 1 3-3zM8.5 6.5v3M7 8h3M15.5 7.5h.01M17 9h.01",
+    "video-game-articles": "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
     "gaming-history": "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.5 1.6L15.5 14h-7l-1 1.6A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7 10.5v3M5.5 12h3M16 11.5h.01M18 13h.01",
     # The News menu cards: a chip for Tech News, the same game controller as Gaming History for Gaming News.
     "news": "M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z",
@@ -4145,7 +4167,7 @@ def arrange_blog_figures(body):
         tokens += [body[pos:m.start()], m.group(0)]
         pos = m.end()
     tokens.append(body[pos:])
-    mark = lambda fig, cls: fig.replace('class="lesson-figure"', f'class="lesson-figure {cls}"', 1)
+    mark = lambda fig, cls: fig.replace('class="lesson-figure', f'class="lesson-figure {cls}', 1)   # also genre-art figures
     figs = list(range(1, len(tokens), 2))
     k = 0
     while k < len(figs):
@@ -4191,6 +4213,9 @@ def blog_picture_warnings(posts):
                            f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
     return out
 
+STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
+
+
 def blog_post_content(post):
     """One article: the lesson layout (cards on the left, sticky "In this article" card on the right).
     Pictures are written once in the source, next to the text they belong to. They float right on tablets and
@@ -4230,6 +4255,14 @@ def blog_post_content(post):
             f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n'
             '<div class="unit-box news-week-box blog-toc">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
             f'{contents}</div>\n</aside>\n')
+    if post["category"] in STICKY_CATEGORY_CARD:
+        # Mark's request (19 Dec 2026): on these articles the list of the category's other posts is the sticky card.
+        # "In this article" comes first and scrolls away (desktop only); the category card is last, so it sticks.
+        side = ('<aside class="lesson-side" aria-label="Article menus">\n'
+                '<div class="unit-box news-box news-week-box blog-toc">\n<h2 class="unit-box-title" id="news-week-title">In this article</h2>\n'
+                f'{contents}</div>\n'
+                f'<div class="unit-box news-box news-box--sticky">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
+                f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n</aside>\n')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card blog-article">\n'
