@@ -249,10 +249,36 @@
     return out;
   }
 
+  // Pip's Coding Quest Section 6: real code with the magic move written out first ("my move is { ... }").
+  // Each row has the path of its block (so it can light up when the block runs) and the block's op. The move's rows
+  // have paths "m.0" like flatten(). A program with no magic move gives exactly codeLines() (Code with Pip has none).
+  function codeRows(list, prefix, pad) {
+    var out = [];
+    pad = pad || "";
+    list.forEach(function (b, i) {
+      var path = prefix === undefined ? String(i) : prefix + "." + i;
+      if (b.body) out = out.concat([{ text: pad + (b.op === "repeat" ? "repeat " + b.n + " times {" : ifWords(b) + " {"), path: path, op: b.op }],
+        codeRows(b.body, path, pad + "  "), [{ text: pad + "}", path: "", op: "" }]);
+      else out.push({ text: pad + (CODE_WORD[b.op] || b.op), path: path, op: b.op });
+    });
+    return out;
+  }
+  function realRows(program, routine) {
+    var head = usesMagic(program) && routine && routine.length
+      ? [{ text: "my move is {", path: "", op: "" }].concat(codeRows(routine, "m", "  "), [{ text: "}", path: "", op: "" }]) : [];
+    return head.concat(codeRows(program));
+  }
+  function realLines(program, routine) { return realRows(program, routine).map(function (r) { return r.text; }); }
+  // The way Pip goes first: the reveal step asks the child to find the line that makes Pip go that way.
+  function askOp(program, routine) {
+    var first = flatten(program, undefined, routine).filter(function (s) { return MOVES[s.op]; })[0];
+    return first ? first.op : "";
+  }
+
   var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor, usesMagic: usesMagic,
     usesIf: usesIf, usesCounter: usesCounter, boardOf: boardOf, simulateAll: simulateAll,
     simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION,
-    canReach: canReach, codeWords: codeWords, codeLines: codeLines };
+    canReach: canReach, codeWords: codeWords, codeLines: codeLines, realRows: realRows, realLines: realLines, askOp: askOp };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof document === "undefined") return;
   window.BlocksCourse = API;
@@ -627,6 +653,9 @@
     g.code = el("div", "bc-code");
     g.code.appendChild(codeHead);
     g.code.appendChild(g.strip);
+    g.revealBox = el("div", "bc-reveal");     // Section 6 reveal step: the child's blocks and the same code as real code
+    g.revealBox.hidden = true;
+    g.code.appendChild(g.revealBox);
     g.peek = el("p", "bc-peek");
     g.code.appendChild(g.peek);
     g.hintBox = el("div", "bc-hintbox");
@@ -678,7 +707,10 @@
   // Event puzzles keep one script per card; build puzzles keep the presents and snowmen, and the grown-up's code once Ready.
   Game.prototype.keep = function () {
     var p = this.data.puzzles[this.index];
-    if (p.kind === "build") state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
+    if (p.kind === "build") {
+      state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
+      if (this.magic) state.code[p.id].routine = this.routine;      // Pip's Coding Quest: the grown-up may make a magic move too
+    } else if (this.reveal) return;                                 // the reveal step only shows code: nothing to keep
     else if (this.event) state.code[p.id] = this.scripts;
     else if (this.magic) state.code[p.id] = { main: this.program, routine: this.routine };
     else if (p.kind !== "hello") state.code[p.id] = this.program;
@@ -694,6 +726,7 @@
       this.custom.presents = saved.presents || [];
       this.custom.things = saved.things || [];
       if (saved.ready) { this.making = false; this.program = saved.program || []; }
+      if (this.magic && Array.isArray(saved.routine)) this.routine = saved.routine;
       return;
     }
     if (this.event) {
@@ -752,7 +785,8 @@
     g.custom = null;
     g.map = 0; g.mapsDone = {};
     p = g.puzzle();
-    g.path = p.kind === "path";
+    g.reveal = p.kind === "reveal";          // Section 6: the child's snow picture as real code
+    g.path = p.kind === "path" || g.reveal;  // footprints in the snow
     g.making = p.kind === "build";
     if (p.kind === "build") g.custom = Object.assign({}, p, { presents: [], things: [] });
     g.tool = "gift";
@@ -762,7 +796,8 @@
     if (g.back) g.back.setAttribute("aria-label", i === 0 ? "Back to the course page" : "Back to puzzle " + i);
     g.program = fromJSON(p.start);
     g.target = null;
-    g.magic = !p.kind && (p.blocks || []).indexOf("magic") >= 0;     // a puzzle with a magic move of the child's own
+    // a puzzle with a magic move of the child's own (Pip's Coding Quest Section 6: the free path and build-your-own too)
+    g.magic = (!p.kind || p.kind === "path" || p.kind === "build") && (p.blocks || []).indexOf("magic") >= 0;
     g.routine = fromJSON(p.start_routine);
     g.into = "main";
     g.event = p.kind === "event";
@@ -774,6 +809,7 @@
     }
     var saved = state.code[p.id];           // the code the child left in this puzzle
     if (saved) g.restore(saved);
+    if (g.reveal) g.useMine(p);
     state.last = { page: pageName(), index: i };
     save();
     g.root.classList.toggle("bc-app--event", g.event);
@@ -794,6 +830,9 @@
     g.root.classList.toggle("bc-app--making", g.making);
     if (g.making) g.drawTools();
     if (!hello) { g.drawPalette(); g.drawStrip(); }
+    g.root.classList.toggle("bc-app--reveal", g.reveal);       // CSS hides the blocks, the strip, the peek and the bin
+    g.revealBox.hidden = !g.reveal;
+    if (g.reveal) { g.code.querySelector(".bc-code-label").textContent = "My real code"; g.drawReveal(); }
     if (!quiet) g.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
@@ -981,6 +1020,7 @@
     SOUND.pick();
     g.making = false;
     g.program = [];
+    if (g.magic) { g.routine = []; g.into = "main"; }    // a new puzzle: the grown-up starts with an empty magic move too
     g.target = null;
     g.root.classList.remove("bc-app--making");
     g.maker.hidden = true;
@@ -1360,6 +1400,95 @@
     });
   };
 
+  // ---------- Section 6 reveal step (Pip's Coding Quest): "kind": "reveal" ----------
+  // Shows the child's own snow picture code (saved when the free path puzzle was won) as small blocks and as real code,
+  // one line per block. Go: Pip walks it and each line lights up. Then Pip asks which line makes Pip go one way, and the
+  // child taps that line to win. If there is no saved code, or it does not fit this board, the puzzle's own code is used.
+  Game.prototype.useMine = function (p) {
+    var g = this, mine = state.myProg;
+    g.program = fromJSON(p.solution); g.routine = fromJSON(p.routine); g.mine = false;
+    if (mine && Array.isArray(mine.main) && mine.main.length) {
+      var routine = Array.isArray(mine.routine) ? mine.routine : [], fits = false;
+      try { fits = simulate(p, mine.main, routine).ok && !!askOp(mine.main, routine); } catch (e) { fits = false; }
+      if (fits) { g.program = mine.main; g.routine = routine; g.mine = true; }
+    }
+    g.asking = false; g.ask = askOp(g.program, g.routine);
+  };
+
+  Game.prototype.drawReveal = function () {
+    var g = this, box = g.revealBox;
+    box.innerHTML = "";
+    var blocks = el("div", "bc-reveal-blocks");
+    blocks.appendChild(el("p", "bc-reveal-title", g.mine ? "My blocks" : "Pip's blocks"));
+    if (usesMagic(g.program) && g.routine.length) {
+      blocks.appendChild(el("p", "bc-hint-small", "My magic move"));
+      blocks.appendChild(hintChips(g.routine));
+      blocks.appendChild(el("p", "bc-hint-small", "Pip's code"));
+    }
+    blocks.appendChild(hintChips(g.program));
+    var code = el("div", "bc-reveal-code");
+    code.appendChild(el("p", "bc-reveal-title", "Real code"));
+    var lines = el("div", "bc-reveal-lines");
+    realRows(g.program, g.routine).forEach(function (r) {
+      var line = el("button", "bc-code-line");
+      line.type = "button";
+      line.textContent = words(r.text);
+      if (r.path) line.dataset.path = r.path;
+      line.setAttribute("aria-label", lineSay(r));
+      line.addEventListener("click", function () { g.pickLine(r, line); });
+      lines.appendChild(line);
+    });
+    code.appendChild(lines);
+    box.appendChild(blocks);
+    box.appendChild(code);
+    box.classList.toggle("is-asking", !!g.asking);
+  };
+
+  // What a line of real code says, for the voice ("repeat 4 times {" is read "repeat 4 times").
+  function lineSay(r) {
+    var t = words(r.text.trim()).replace(/\s*\{$/, "");
+    if (t === "}") return "This line ends the box.";
+    if (t === "my move is") return "This line starts my magic move.";
+    return "This line says " + t + ".";
+  }
+
+  Game.prototype.askLine = function () {
+    var g = this;
+    g.light(null);
+    g.running = false;
+    g.root.classList.remove("is-running");
+    g.asking = true;
+    g.revealBox.classList.add("is-asking");
+    SOUND.pick();
+    // when that way is only inside the magic move, say where to look (the "my move" line runs the whole move)
+    g.askInMove = !realRows(g.program, g.routine).some(function (r) { return r.op === g.ask && r.path.charAt(0) !== "m"; });
+    g.tell((g.askInMove ? "Look in my magic move. Tap" : "Now tap") + " the line of real code that makes Pip go " + g.ask + ".");
+    return Promise.resolve();
+  };
+
+  Game.prototype.pickLine = function (r, line) {
+    var g = this, p = g.puzzle();
+    if (g.running) return;
+    unlockAudio();
+    if (!g.asking) { SOUND.tap(); g.tell(lineSay(r)); return; }        // before Go: tap a line to hear what it says
+    if (r.op === g.ask) {
+      g.running = true;
+      g.asking = false;
+      g.revealBox.classList.remove("is-asking");
+      line.classList.add("is-right");
+      g.pip.classList.add("bc-happy");
+      SOUND.win();
+      g.tell(p.win);
+      wait(1800).then(function () { g.pip.classList.remove("bc-happy"); line.classList.remove("is-right"); g.running = false; g.solved(3); });
+      return;
+    }
+    SOUND.oops();
+    line.classList.add("bc-wiggle");
+    setTimeout(function () { line.classList.remove("bc-wiggle"); }, 900);
+    g.tell(r.op === "magic" ? "That line runs the whole magic move. Find the line inside the move that makes Pip go " + g.ask + "."
+      : "Not that one. " + lineSay(r) + " Find the line that makes Pip go " + g.ask + ".");
+  };
+
   Game.prototype.pick = function (src) {
     var g = this;
     if (g.running) return;
@@ -1388,16 +1517,16 @@
   };
 
   Game.prototype.light = function (step) {
-    var g = this;
-    g.strip.querySelectorAll(".is-running").forEach(function (n) { n.classList.remove("is-running"); });
+    var g = this, root = g.reveal ? g.revealBox : g.strip;      // the reveal step lights the lines of real code
+    root.querySelectorAll(".is-running").forEach(function (n) { n.classList.remove("is-running"); });
     if (!step) return;
     [step.path, step.call].forEach(function (path) {
       if (!path) return;
-      var n = g.strip.querySelector('[data-path="' + path + '"]');
+      var n = root.querySelector('[data-path="' + path + '"]');
       if (n) n.classList.add("is-running");
       var parts = path.split(".");
       for (var k = 1; k < parts.length; k++) {
-        var loop = g.strip.querySelector('.bc-loop[data-path="' + parts.slice(0, k).join(".") + '"]');
+        var loop = root.querySelector((g.reveal ? "" : ".bc-loop") + '[data-path="' + parts.slice(0, k).join(".") + '"]');
         if (loop) loop.classList.add("is-running");
       }
     });
@@ -1563,6 +1692,7 @@
       var why = result.reason === "nomagic" ? OOPS.nomagic : g.magic ? "Put some blocks in Pip's code first." : OOPS.empty;
       SOUND.oops(); speak(why); g.say.textContent = words(why); return;
     }
+    if (g.reveal) { g.asking = false; g.revealBox.classList.remove("is-asking"); }     // Go again: watch first, then the question
     g.running = true;
     var id = ++g.runId;                        // Stop makes this number old, and the run then does nothing more
     g.root.classList.add("is-running");
@@ -1636,6 +1766,7 @@
 
   Game.prototype.won = function (p) {
     var g = this, id = g.runId;
+    if (g.reveal) return g.askLine();         // Section 6 reveal: Pip has walked the code; now the child finds a line
     g.light(null);
     g.running = false;
     g.root.classList.remove("is-running");
@@ -1761,7 +1892,11 @@
   Game.prototype.solved = function (stars) {
     var g = this, p = g.puzzle(), build = p.kind === "build";
     state.puzzles[p.id] = Math.max(stars, state.puzzles[p.id] || 0);
-    if (p.kind === "path") state.myCode = codeLines(g.program);   // the child's own code, for the certificate
+    if (p.kind === "path") {                                       // the child's own code, for the certificate
+      state.myCode = realLines(g.program, g.routine);              // same as codeLines() when there is no magic move
+      if (g.data.puzzles.some(function (q) { return q.kind === "reveal"; }))       // ... and for the reveal step (Pip's Coding Quest)
+        state.myProg = JSON.parse(JSON.stringify({ main: g.program, routine: g.routine }));
+    }
     delete state.code[p.id];                    // finished: the next visit starts from the starter again
     var all = g.data.puzzles.every(function (q) { return state.puzzles[q.id]; });
     var newSticker = all && !state.stickers[g.data.section];
@@ -1772,7 +1907,7 @@
     var html = '<div class="bc-stars-big">' + starsHTML(stars, "lg") + '</div>' +
       '<p class="bc-overlay-title">' + (stars === 3 ? "Super!" : stars === 2 ? "Well done!" : "You did it!") + '</p>' +
       (stars < 3 && p.kind !== "hello" ? '<p class="bc-overlay-note">' + (g.shown ? "You looked at the answer, so this is 1 star. Try again for more!" : "For 3 stars, try with fewer blocks.") + '</p>' : "") +
-      (build ? '<p class="bc-overlay-note">This is real code:</p>' + realCode(codeLines(g.program)) : "") +
+      (build ? '<p class="bc-overlay-note">This is real code:</p>' + realCode(realLines(g.program, g.routine)) : "") +
       '<p class="bc-overlay-buttons">' +
       (stars < 3 && p.kind !== "hello" ? '<button type="button" class="bc-small-button" data-bc-again>Try again</button>' : "") +
       (build ? '<button type="button" class="bc-small-button" data-bc-again>Make another</button>' : "") +

@@ -8046,3 +8046,28 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @keyframes bc-hint-pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .bc-hint-pulse { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .bc-snowdrift--calm span { animation: bc-drift-calm 18s linear infinite !important; translate: none; } }
+
+/* Pip's Coding Quest Section 6: the reveal step (the child's blocks beside the same code as real code; js drawReveal)
+   and the stickers on the certificate. */
+.bc-app--reveal .bc-palette, .bc-app--reveal .bc-strip, .bc-app--reveal .bc-peek, .bc-app--reveal .bc-clear { display: none; }
+.bc-app--reveal .bc-controls { justify-content: center; }
+.bc-reveal { display: grid; gap: 12px; margin: 8px 0 10px; }
+.bc-reveal[hidden] { display: none; }
+@media (min-width: 768px) { .bc-reveal { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; } }
+.bc-reveal-title { margin: 0 0 6px; font-size: 1.1rem; font-weight: 800; color: var(--text); }
+.bc-reveal-blocks, .bc-reveal-code { min-width: 0; }
+.bc-reveal-lines { display: flex; flex-direction: column; padding: 8px; border-radius: 12px; background: #0f2a44; overflow-x: auto; }
+.bc-code-line { display: block; width: 100%; min-height: 44px; padding: 6px 10px; border: 3px solid transparent; border-radius: 10px; background: transparent;
+  color: #e6f4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.15rem; line-height: 1.3; text-align: left; white-space: pre; cursor: pointer; }
+.bc-code-line:hover { background: rgba(255, 255, 255, .08); }
+.bc-code-line:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
+.bc-code-line.is-running { border-color: #facc15; background: rgba(250, 204, 21, .22); }
+.bc-reveal.is-asking .bc-code-line { border-color: rgba(147, 197, 253, .45); border-style: dashed; }
+.bc-code-line.is-right, .bc-reveal.is-asking .bc-code-line.is-right { border: 3px solid #4ade80; background: rgba(74, 222, 128, .25); }
+.bc-code-line.bc-wiggle { animation: bc-line-shake .1s ease-in-out 6 alternate; }
+@keyframes bc-line-shake { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .bc-code-line.bc-wiggle { animation: none; } }
+.bc-cert-stickers { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; margin: 10px auto; }
+@media (min-width: 768px) { .bc-cert-stickers { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 640px; } }
+.bc-cert-stickers .bc-sticker-slot { font-size: .8rem; color: #0f2a44; }
+.bc-cert-stickers .bc-sticker-art { width: 64px; height: 64px; }

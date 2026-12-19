@@ -3590,12 +3590,17 @@ def bc_check_event_puzzle(puzzle, where):
 def bc_check_free_puzzle(puzzle, kind, where):
     """Section 6. "path": Pip walks anywhere on the snow (any arrows win if Pip stays on the snow).
     "build": the child puts one present and up to "snowmen" snowmen on the snow, then a grown-up writes the code.
-    A build puzzle has an "example" (presents and things) that its solution must solve, so the rules are still checked."""
+    A build puzzle has an "example" (presents and things) that its solution must solve, so the rules are still checked.
+    Pip's Coding Quest: these may offer the magic block too (then the solution uses a "routine" at least twice).
+    "reveal": the child's own path code shown as real code (same board as an earlier path puzzle, checked in
+    load_blocks_course); its solution and routine are the code shown when the child has no saved path code."""
     if puzzle.get("presents") or puzzle.get("tree") or puzzle.get("things"):
         raise SystemExit(f"{where}: a {kind} puzzle starts with only Pip on the snow")
-    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"}:
-        raise SystemExit(f"{where}: a {kind} puzzle uses only arrows and repeat")
-    if kind == "path":
+    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat", "magic"}:
+        raise SystemExit(f"{where}: a {kind} puzzle uses only arrows, repeat and the magic move")
+    if kind == "reveal" and "start" in puzzle:
+        raise SystemExit(f"{where}: a reveal step shows code, so it has no starter blocks")
+    if kind in ("path", "reveal"):
         bc_check_puzzle({**puzzle, "kind": "code"}, where, need_present=False)
         return
     if not puzzle.get("solve"):
@@ -3614,11 +3619,11 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: missing \"{key}\"")
     kind = puzzle.get("kind", "code")
-    if kind not in ("code", "hello", "event", "path", "build"):
-        raise SystemExit(f"{where}: kind is code, hello, event, path or build")
+    if kind not in ("code", "hello", "event", "path", "build", "reveal"):
+        raise SystemExit(f"{where}: kind is code, hello, event, path, build or reveal")
     if kind == "hello":
         return
-    if kind in ("path", "build"):
+    if kind in ("path", "build", "reveal"):
         return bc_check_free_puzzle(puzzle, kind, where)
     cols, rows, big = puzzle["cols"], puzzle["rows"], BC_RULES["max_grid"]
     if not (1 <= cols <= big and 1 <= rows <= big):
@@ -3706,6 +3711,10 @@ def load_blocks_course(slug="blocks-course"):
                 raise SystemExit(f"{where}: id {puzzle.get('id')!r} is used twice")
             seen.add(puzzle.get("id"))
             bc_check_puzzle(puzzle, where)
+            # a reveal step shows the code of an earlier free path puzzle, so it needs the same board
+            if puzzle.get("kind") == "reveal" and not any(q.get("kind") == "path" and all(q[k] == puzzle[k] for k in ("cols", "rows", "pip"))
+                                                          for q in data["puzzles"][:n - 1]):
+                raise SystemExit(f"{where}: a reveal step comes after a path puzzle with the same board")
         section["puzzles"], section["grownups"] = data["puzzles"], data["grownups"]
         if data.get("certificate"):
             section["certificate"] = data["certificate"]
@@ -3718,9 +3727,9 @@ def bc_built(course=None):
     return [s for s in (course or BLOCKSCOURSE).get("sections", []) if s["puzzles"]]
 
 
-def bc_sticker_slots(course):
+def bc_sticker_slots(course, cls="bc-stickers", label="Sticker book"):
     """The sticker book: one slot per section; js/blocks-course.js draws each sticker, in colour once it is earned."""
-    return ('<ul class="bc-stickers" aria-label="Sticker book">'
+    return (f'<ul class="{cls}" aria-label="{label}">'
             + "".join(f'<li class="bc-sticker-slot" data-bc-sticker="{s["sticker"]}" data-bc-section="{s["number"]}">'
                       f'<span class="bc-sticker-art" aria-hidden="true"></span>'
                       f'<span class="bc-sticker-name">{esc(s["title"])}</span></li>' for s in course["sections"])
@@ -3818,16 +3827,17 @@ def blocks_section_content(course, section):
         f'<p class="lead">{esc(section["summary"])}</p></div>\n'
         f'<div class="bc-app" data-bc-app><script type="application/json" data-bc-data>{payload}</script>'
         '<noscript><p>This game needs JavaScript. Please turn it on in your browser.</p></noscript></div>\n'
-        f'{bc_certificate(section)}'
+        f'{bc_certificate(section, course)}'
         f'{bc_grownups_menu()}\n'
         f'{bc_grownup_corner(section)}\n'
         '</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
-def bc_certificate(section):
+def bc_certificate(section, course=None):
     """Last section only: the "I am a coder!" certificate, locked until the section sticker is won. js/blocks-course.js
-    shows it and fills in Pip, the date and the child's own snow path as real code; it prints on its own."""
+    shows it and fills in Pip, the date and the child's own snow path as real code; it prints on its own.
+    "stickers": true (Pip's Coding Quest) puts the course's stickers on it too."""
     cert = section.get("certificate")
     if not cert:
         return ""
@@ -3840,6 +3850,7 @@ def bc_certificate(section):
         '<p class="bc-cert-big">I am a coder!</p>'
         '<p class="bc-cert-name"><input type="text" maxlength="30" autocomplete="off" aria-label="Your child\'s name (not saved)" placeholder="Name"></p>'
         f'<p>{esc(cert["text"])}</p>'
+        + (bc_sticker_slots(course, "bc-stickers bc-cert-stickers", "My stickers") if cert.get("stickers") and course else "") +
         '<div data-bc-cert-code-box><p class="bc-cert-code-title">My real code:</p><pre class="bc-realcode" data-bc-cert-code></pre></div>'
         '<p data-bc-cert-date></p></div>'
         '<p class="quiz-buttons bc-no-print" data-bc-cert-buttons hidden>'
