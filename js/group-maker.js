@@ -6,7 +6,7 @@
    2. Names: one name per line, how many groups, and the "30 names, 6 groups of 5" line
    3. Files: read a CSV, TSV, TXT or Excel (.xlsx) file, pick the column that holds the names
    4. Groups: deal the shuffled names into groups, then sort each group A to Z
-   5. Cards and the 4 second reveal: names spin in every slot, then settle one by one, card by card
+   5. Cards and the 4 second reveal: the cards spin face-hidden, then stop and open one by one
    6. Sound: a drum roll that speeds up and gets louder for 4 seconds, then a cymbal crash
    7. Copy the groups as text
    8. Saved classes (the same list Name Picker uses; kept in this browser only)
@@ -19,9 +19,9 @@
   var MAX_GROUPS = 50;
   var MAX_FILE_BYTES = 5 * 1024 * 1024;
   var ANIMATION_MS = 4000;   // the whole reveal, from the button press to the finished groups
-  var LOCK_FROM = 1700;      // the first name settles after this many milliseconds
-  var LOCK_TO = 3800;        // the last name has settled by this time
-  var SWAP_MS = 70;          // a spinning name changes this often
+  var LOCK_FROM = 1700;      // the first card stops spinning and opens after this many milliseconds
+  var LOCK_TO = 3800;        // the last card has opened by this time
+  var TURN_MS = 600;         // about one full turn of a card per this many milliseconds (fast in the middle, slow at the ends)
   // Card colours: one hue each. The CSS turns a hue into soft card colours for light and dark mode.
   var HUES = [210, 345, 150, 35, 270, 180, 15, 85, 300, 55, 235, 0];
 
@@ -524,17 +524,14 @@
 
   /* ---------- 5. Cards and the reveal ---------- */
 
-  var slots = [];       // every name slot while the reveal runs
-  var pool = [];        // every name, for the spinning
+  var spinners = [];    // every card while the reveal runs: { card, openAt, done }
   var startTime = 0;
   var frameId = 0;
   var statusStep = 0;
 
   function buildCards(groups, spinning) {
     el.cards.innerHTML = "";
-    slots = [];
-    var total = groups.reduce(function (sum, g) { return sum + g.length; }, 0);
-    var k = 0;
+    spinners = [];
     groups.forEach(function (g, gi) {
       var card = document.createElement("section");
       card.className = "gm-card";
@@ -552,34 +549,27 @@
         finalName.className = "gm-final";
         finalName.textContent = name;
         li.appendChild(finalName);
-        if (spinning) {
-          // The finished name is in the slot from the start but hidden, so the card keeps its size while names spin.
-          var spin = document.createElement("span");
-          spin.className = "gm-spinner";
-          spin.setAttribute("aria-hidden", "true");
-          spin.textContent = pool[randomIndex(pool.length)];
-          li.classList.add("gm-slot--spin");
-          li.appendChild(spin);
-          slots.push({
-            li: li, spin: spin, done: false,
-            lockAt: LOCK_FROM + (total > 1 ? k / (total - 1) : 1) * (LOCK_TO - LOCK_FROM),
-            swapped: performance.now() - Math.random() * SWAP_MS
-          });
-        }
-        k += 1;
         list.appendChild(li);
       });
       card.appendChild(title);
       card.appendChild(list);
+      if (spinning) {
+        // The card spins with a cover over its names, then stops face-on and the cover fades away.
+        // Cards open one after another, left to right; each spins a whole number of turns so it stops straight.
+        var openAt = LOCK_FROM + (groups.length > 1 ? gi / (groups.length - 1) : 1) * (LOCK_TO - LOCK_FROM);
+        card.style.setProperty("--gm-spin-ms", Math.round(openAt) + "ms");
+        card.style.setProperty("--gm-turns", (360 * Math.max(3, Math.round(openAt / TURN_MS))) + "deg");
+        card.classList.add("gm-card--spin");
+        spinners.push({ card: card, openAt: openAt, done: false });
+      }
       el.cards.appendChild(card);
     });
   }
 
-  function lockSlot(s) {
+  function openCard(s) {
     s.done = true;
-    s.li.classList.remove("gm-slot--spin");
-    s.li.classList.add("gm-slot--lock");
-    if (s.spin.parentNode) { s.spin.parentNode.removeChild(s.spin); }
+    s.card.classList.remove("gm-card--spin");
+    s.card.classList.add("gm-card--open");
   }
 
   function setStatus(text) { el.status.textContent = text; }
@@ -598,20 +588,14 @@
     el.bar.style.transform = "scaleX(" + Math.max(0, t / ANIMATION_MS).toFixed(3) + ")";
     if (t > 2000 && statusStep < 1) { statusStep = 1; setStatus("Sorting everyone into groups..."); }
     if (t > 3300 && statusStep < 2) { statusStep = 2; setStatus("Here they come..."); }
-    for (var i = 0; i < slots.length; i += 1) {
-      var s = slots[i];
-      if (s.done) { continue; }
-      if (t >= s.lockAt) { lockSlot(s); continue; }
-      if (now - s.swapped >= SWAP_MS) {
-        s.swapped = now;
-        s.spin.textContent = pool[randomIndex(pool.length)];
-      }
+    for (var i = 0; i < spinners.length; i += 1) {
+      if (!spinners[i].done && t >= spinners[i].openAt) { openCard(spinners[i]); }
     }
     frameId = window.requestAnimationFrame(frame);
   }
 
   function finish() {
-    slots.forEach(function (s) { if (!s.done) { lockSlot(s); } });
+    spinners.forEach(function (s) { if (!s.done) { openCard(s); } });
     el.bar.style.transform = "scaleX(1)";
     el.cards.classList.add("gm-cards--done");
     el.cards.removeAttribute("aria-busy");
@@ -658,7 +642,6 @@
     }
 
     lastGroups = dealGroups(names, count);   // the groups are decided here; the reveal only shows them
-    pool = names;
     busy = true;
     setMakeButtons(true);
     el.copy.hidden = true;
