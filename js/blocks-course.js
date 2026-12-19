@@ -172,7 +172,15 @@
   window.BlocksCourse = API;
 
   // ---------- Progress and settings ----------
-  var STORE = "computelounge-blockscourse-v1";
+  // Each course saves on its own. The page wrapper (generate.py bc_page_open) names the course; Code with Pip keeps its
+  // first key and file name, so progress saved before Pip's Coding Quest still loads.
+  var PAGE = document.querySelector("[data-bc-course]");
+  var COURSE = PAGE ? PAGE.getAttribute("data-bc-course") : "blocks-course";
+  var COURSE_NAME = (PAGE && PAGE.getAttribute("data-bc-name")) || "Code with Pip";
+  var FIRST = COURSE === "blocks-course";
+  var STORE = FIRST ? "computelounge-blockscourse-v1" : "computelounge-" + COURSE.replace(/-/g, "") + "-v1";
+  var APP = FIRST ? "computelounge-code-with-pip" : "computelounge-" + COURSE;
+  var FILE = COURSE_NAME.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-");
   var state = load();
 
   function blank() { return { v: 1, puzzles: {}, stickers: {}, code: {}, last: null, xmas: "auto", voice: true, sound: true, peek: false }; }
@@ -253,7 +261,22 @@
     bell: '<path d="M50 14 Q74 18 74 50 L80 70 H20 L26 50 Q26 18 50 14Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>' +
       '<circle cx="50" cy="76" r="7" fill="#b45309"/><path d="M38 14 Q50 4 62 14" stroke="#d93636" stroke-width="5" fill="none"/>',
     medal: '<path d="M34 8 L50 40 L66 8" stroke="#d93636" stroke-width="10" fill="none"/><circle cx="50" cy="62" r="24" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>' +
-      '<path d="M50 48 L54 58 L65 58 L56 65 L59 76 L50 69 L41 76 L44 65 L35 58 L46 58Z" fill="#fff"/>'
+      '<path d="M50 48 L54 58 L65 58 L56 65 L59 76 L50 69 L41 76 L44 65 L35 58 L46 58Z" fill="#fff"/>',
+    // Pip's Coding Quest: compass (Bigger Board), loops, magic wand (Make a Move), signpost, counting beads, sleigh.
+    compass: '<circle cx="50" cy="50" r="30" fill="#fff" stroke="#2f7fd8" stroke-width="6"/><path d="M50 24 L58 50 L50 76 L42 50Z" fill="#d93636"/>' +
+      '<path d="M50 50 L58 50 L50 76 L42 50Z" fill="#94a3b8"/><circle cx="50" cy="50" r="4" fill="#1f2937"/>',
+    loops: '<circle cx="38" cy="50" r="20" fill="none" stroke="#f59e0b" stroke-width="8"/><circle cx="62" cy="50" r="20" fill="none" stroke="#2f7fd8" stroke-width="8"/>' +
+      '<path d="M18 50 l-6 -8 M18 50 l8 -6" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>',
+    magic: '<path d="M26 78 L64 40" stroke="#1f2937" stroke-width="9" stroke-linecap="round"/><path d="M58 46 L70 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M70 14 L74 26 L86 30 L74 34 L70 46 L66 34 L54 30 L66 26Z" fill="#fbbf24"/><circle cx="34" cy="30" r="4" fill="#a855f7"/><circle cx="80" cy="60" r="4" fill="#2f7fd8"/>',
+    signpost: '<rect x="46" y="20" width="8" height="66" rx="3" fill="#92400e"/><path d="M20 26 H60 L70 34 L60 42 H20Z" fill="#2b8a45"/>' +
+      '<path d="M80 48 H40 L30 56 L40 64 H80Z" fill="#2f7fd8"/>',
+    abacus: '<rect x="18" y="20" width="64" height="60" rx="6" fill="none" stroke="#92400e" stroke-width="6"/>' +
+      '<path d="M18 40 H82 M18 60 H82" stroke="#92400e" stroke-width="3"/>' +
+      '<circle cx="32" cy="40" r="7" fill="#d93636"/><circle cx="47" cy="40" r="7" fill="#d93636"/><circle cx="68" cy="40" r="7" fill="#d93636"/>' +
+      '<circle cx="32" cy="60" r="7" fill="#2f7fd8"/><circle cx="54" cy="60" r="7" fill="#2f7fd8"/><circle cx="69" cy="60" r="7" fill="#2f7fd8"/>',
+    sleigh: '<path d="M18 46 H70 Q78 46 78 56 Q78 66 66 66 H26 Q18 66 18 56Z" fill="#d93636"/><path d="M14 74 H80 Q90 74 88 64" stroke="#b45309" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M30 66 V74 M64 66 V74" stroke="#b45309" stroke-width="5"/><rect x="28" y="32" width="18" height="16" rx="2" fill="#2b8a45"/><rect x="50" y="36" width="14" height="12" rx="2" fill="#fbbf24"/>'
   };
   function stickerSVG(name) {
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>' +
@@ -772,12 +795,25 @@
     });
   };
 
-  var MAX_BLOCKS = 14;
+  var MAX_BLOCKS = 14;      // a course can raise it ("max_blocks" in its course.json)
+
+  // How deep a repeat block sits: 1 in the main code, 2 inside another repeat.
+  function depthOf(list, block, d) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === block) return d;
+      if (list[i].op === "repeat") { var k = depthOf(list[i].body, block, d + 1); if (k) return k; }
+    }
+    return 0;
+  }
 
   Game.prototype.add = function (op) {
     var g = this;
     if (g.running) return;
-    if (countBlocks(g.program) >= MAX_BLOCKS) { SOUND.oops(); return; }
+    if (countBlocks(g.program) >= (g.data.max_blocks || MAX_BLOCKS)) { SOUND.oops(); return; }
+    // "nest" (a course setting): how many repeats may sit inside each other. Code with Pip has no limit.
+    if (op === "repeat" && g.data.nest && g.target && depthOf(g.program, g.target, 1) >= g.data.nest) {
+      SOUND.oops(); g.tell("Only two repeats can go inside each other. Tap outside this repeat first."); return;
+    }
     SOUND.tap();
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : { op: op };
     (g.target ? g.target.body : g.program).push(block);
@@ -871,15 +907,24 @@
           rm.setAttribute("aria-label", "Take away the repeat block");
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
           g.dragOut(rm, list, i);
-          var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + new Array(b.n + 1).join("&#9679;") + '</span><span class="bc-loop-num">' + b.n + '</span>');
+          var most = g.data.repeat_max || 5;      // Pip's Coding Quest goes up to 10
+          var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + loopDots(b.n) + '</span><span class="bc-loop-num">' + b.n + '</span>');
           count.type = "button";
           count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
-          count.addEventListener("click", function (e) {
-            e.stopPropagation();
-            if (g.running) return;
-            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.keep(); g.drawStrip();
-          });
+          count.addEventListener("click", function (e) { e.stopPropagation(); g.setRepeat(b, b.n >= most ? 2 : b.n + 1); });
           head.appendChild(rm); head.appendChild(count);
+          if (most > 5) {                          // big numbers: a minus and a plus button, so 9 is not 7 taps away
+            var steps = el("span", "bc-loop-steps");
+            [["-", "Fewer times", -1], ["+", "More times", 1]].forEach(function (s) {
+              var sb = el("button", "bc-loop-step", s[0] === "-" ? "&minus;" : "+");
+              sb.type = "button";
+              sb.setAttribute("aria-label", s[1]);
+              sb.disabled = s[2] < 0 ? b.n <= 2 : b.n >= most;
+              sb.addEventListener("click", function (e) { e.stopPropagation(); g.setRepeat(b, b.n + s[2]); });
+              steps.appendChild(sb);
+            });
+            head.appendChild(steps);
+          }
           var body = el("div", "bc-loop-body");
           body.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { g.target = b; g.drawStrip(); } });
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
@@ -900,6 +945,21 @@
     if (g.event) g.drawEvents(draw);
     else draw(g.program, g.strip);
     g.drawPeek();
+  };
+
+  // Dots for a repeat number, in rows of five (easier to count): 7 = five dots, then two.
+  function loopDots(n) {
+    var rows = [];
+    for (var i = 0; i < n; i += 5) rows.push(new Array(Math.min(5, n - i) + 1).join("&#9679;"));
+    return rows.join("<br>");
+  }
+
+  // Change a repeat number. Pip's Coding Quest says the number out loud (big numbers are hard to count from dots).
+  Game.prototype.setRepeat = function (b, n) {
+    var g = this, most = g.data.repeat_max || 5;
+    if (g.running || n < 2 || n > most) return;
+    SOUND.tap(); b.n = n; g.keep(); g.drawStrip();
+    if (most > 5) speak(String(n));
   };
 
   // Event puzzles: one card per thing to tap ("When I tap [picture]"), each holding that thing's own blocks.
@@ -1227,10 +1287,10 @@
       }
     });
     body.querySelector("[data-bc-save]").addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify({ app: "computelounge-code-with-pip", saved: new Date().toISOString(), progress: state }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ app: APP, saved: new Date().toISOString(), progress: state }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "code-with-pip-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = FILE + "-progress-" + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       status.textContent = "Progress saved to your downloads.";
@@ -1240,12 +1300,12 @@
       if (!file) return;
       file.text().then(function (text) {
         var data = JSON.parse(text);
-        if (!data || data.app !== "computelounge-code-with-pip" || !data.progress || data.progress.v !== 1) throw new Error("bad");
+        if (!data || data.app !== APP || !data.progress || data.progress.v !== 1) throw new Error("bad");
         state = Object.assign(blank(), data.progress);
         save();
         status.textContent = "Progress loaded.";
         onChange(true);
-      }).catch(function () { status.textContent = "That file is not a Code with Pip progress file."; });
+      }).catch(function () { status.textContent = "That file is not a " + COURSE_NAME + " progress file."; });
       input.value = "";
     });
     body.querySelector("[data-bc-reset]").addEventListener("click", function () {

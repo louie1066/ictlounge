@@ -1,0 +1,62 @@
+{
+ "puzzles": [
+  {"id": "big-1", "cols": 8, "rows": 2, "pip": [0, 1], "presents": [[7, 1]],
+   "blocks": ["right", "repeat"], "solution": [{"repeat": 7, "do": ["right"]}],
+   "say": "Welcome back! The snow is bigger now. The {gift} is 7 steps away. Use repeat and make the number 7.",
+   "win": "Seven steps with two blocks! Great start!"},
+  {"id": "big-2", "cols": 6, "rows": 8, "pip": [0, 7], "presents": [[5, 0]],
+   "blocks": ["up", "right", "repeat"], "solution": [{"repeat": 7, "do": ["up"]}, {"repeat": 5, "do": ["right"]}],
+   "say": "Go all the way up. Then go right to the {gift}. You need two repeat blocks. Count the squares!",
+   "win": "Up to the top and across. Brilliant counting!"},
+  {"id": "big-3", "cols": 8, "rows": 8, "pip": [0, 7], "presents": [[7, 0]],
+   "blocks": ["up", "right", "repeat"], "solution": [{"repeat": 7, "do": ["up", "right"]}],
+   "say": "Giant snowy stairs! Up, right, up, right. Which two blocks go inside the repeat? How many times?",
+   "win": "Seven times up and right. What a climb!"},
+  {"id": "big-4", "cols": 8, "rows": 4, "pip": [0, 3], "presents": [[7, 0]], "tree": [7, 3],
+   "things": [{"type": "snowman", "at": [4, 1]}, {"type": "snowman", "at": [4, 2]}, {"type": "snowman", "at": [4, 3]}],
+   "blocks": ["up", "down", "right", "gift", "repeat"],
+   "solution": [{"repeat": 3, "do": ["up"]}, {"repeat": 7, "do": ["right"]}, "gift", {"repeat": 3, "do": ["down"]}],
+   "say": "A wall of snowmen! Go over the top. Pick up the {gift}. Then take it down to the {home}.",
+   "win": "Over the wall and home. Super coding!"},
+  {"id": "big-5", "cols": 8, "rows": 3, "pip": [0, 0], "presents": [[7, 2]],
+   "blocks": ["down", "right", "repeat"],
+   "start": [{"repeat": 5, "do": ["right"]}, {"repeat": 2, "do": ["down"]}],
+   "solution": [{"repeat": 7, "do": ["right"]}, {"repeat": 2, "do": ["down"]}],
+   "say": "Pip's code has a mistake. Press Go and watch Pip. Which number is wrong? Fix it!",
+   "win": "You found the wrong number and fixed it. Good debugging!"},
+  {"id": "big-6", "cols": 8, "rows": 5, "pip": [0, 4], "presents": [[4, 4], [4, 0]], "tree": [7, 0],
+   "things": [{"type": "snowman", "at": [5, 4]}, {"type": "ice", "at": [2, 2]}],
+   "blocks": ["up", "right", "gift", "repeat"],
+   "solution": [{"repeat": 4, "do": ["right"]}, "gift", {"repeat": 4, "do": ["up"]}, "gift", {"repeat": 3, "do": ["right"]}],
+   "say": "There is a {gift} to the right and one at the top. Pick up both. Then go to the {home}.",
+   "win": "Two picked up and delivered. You are a big board expert!"}
+ ],
+ "grownups": {
+  "learn": "Code with Pip used small boards and repeat numbers up to 5. Here the snowy map grows to 8 by 8 and the repeat block goes up to 10. Your child plans a longer route, counts squares to choose each repeat number and puts several repeat blocks one after another. Coders call this planning an algorithm: a list of steps that solves a problem.",
+  "words": [
+    ["Algorithm", "a list of steps that solves a problem."],
+    ["Repeat (loop)", "do the blocks inside again; the number says how many times."],
+    ["Debug", "find the mistake in the code and fix it."],
+    ["Plan", "work out the route before tapping the blocks."]
+  ],
+  "help": [
+    "Before tapping anything, trace Pip's route on the screen with a finger and say it out loud.",
+    "Count the squares together to choose each repeat number. Point at each square as you count.",
+    "If Pip stops early or goes too far, ask \"Was the number too small or too big?\"",
+    "For 3 stars, ask \"Can one repeat do that instead of lots of arrows?\"",
+    "Stop after 15 to 20 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Giant Snow Map",
+   "need": "Masking tape or chalk to make a grid of 8 by 8 squares on the floor or the playground (or use floor tiles), a small toy as the present, paper and a pencil.",
+   "steps": [
+    "Make the grid and put the toy on one square. Your child stands on another square as Pip.",
+    "Your child writes the code on paper with arrows and numbers, for example: up 3, right 5.",
+    "A grown-up reads the code out loud and your child walks it, counting each step.",
+    "Did Pip reach the present? If not, find the wrong number together and fix it.",
+    "Swap: your child hides the toy and writes the code for the grown-up to walk."
+   ],
+   "why": "Writing \"up 3\" instead of \"up, up, up\" is exactly what the repeat block does. Walking the code shows why counting carefully matters."
+  }
+ }
+}
