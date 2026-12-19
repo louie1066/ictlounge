@@ -1155,6 +1155,7 @@
     function lockNote(i) {
       var kind = steps[i].getAttribute("data-pc-step");
       return kind === "quiz" ? "Answer the question to continue." : kind === "fill" ? "Fill in every gap correctly to continue."
+        : kind === "trace" ? "Complete the trace table correctly to continue."
         : kind === "code" ? "Submit a program that passes every check to continue." : "";
     }
 
@@ -1243,6 +1244,7 @@
       var kind = step.getAttribute("data-pc-step");
       if (kind === "quiz") { initQuiz(step, function () { complete(i); }); }
       if (kind === "fill") { initFill(step, function () { complete(i); }); }
+      if (kind === "trace") { initTrace(step, function () { complete(i); }); }
       if (kind === "code") { initTask(step, id, function () { complete(i); }); }
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });
@@ -1410,6 +1412,78 @@
       label();
     });
     label();
+  }
+
+  /* Trace table step (engine item F). Every box holds one cell; data-answers has the right values in reading order ("" = leave empty).
+     Check marks each box green or red. Spaces, capitals and quote marks do not matter. After two checks that do not pass,
+     "Show the answers" fills in the table (the step still counts as done, like the help ladder's solution). */
+  function traceNorm(v) {
+    return String(v).trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function initTrace(step, onPass) {
+    var box = step.querySelector("[data-pc-trace]");
+    var answers = JSON.parse(box.getAttribute("data-answers"));
+    var inputs = Array.prototype.slice.call(box.querySelectorAll("[data-pc-cell]"));
+    var feedback = step.querySelector("[data-pc-feedback]");
+    var verdict = feedback.querySelector("[data-pc-verdict]");
+    var explain = verdict.nextElementSibling;
+    var row = el("p", "quiz-buttons");
+    var check = el("button", "quiz-button", "Check");
+    check.type = "button";
+    check.setAttribute("data-pc-action", "");
+    var showBtn = el("button", "quiz-button pdf-secondary", "Show the answers");
+    showBtn.type = "button";
+    showBtn.hidden = true;
+    row.appendChild(check);
+    row.appendChild(showBtn);
+    box.parentNode.insertBefore(row, feedback);
+    var tries = 0;
+
+    function finish(text) {
+      inputs.forEach(function (inp) { inp.readOnly = true; });
+      check.hidden = true;
+      showBtn.hidden = true;
+      feedback.hidden = false;
+      feedback.className = "pc-feedback is-right";
+      verdict.innerHTML = text;
+      explain.hidden = false;
+      reveal(feedback);
+      onPass();
+    }
+    inputs.forEach(function (inp) {
+      inp.addEventListener("input", function () { inp.classList.remove("is-wrong"); if (!check.hidden) { feedback.hidden = true; } });
+      inp.addEventListener("keydown", function (e) {   // Enter moves to the next box, and Checks from the last one
+        if (e.key !== "Enter") { return; }
+        e.preventDefault();
+        var k = inputs.indexOf(inp);
+        if (k < inputs.length - 1) { inputs[k + 1].focus(); } else { check.click(); }
+      });
+    });
+    check.addEventListener("click", function () {
+      closeKeyboard();
+      var wrong = 0;
+      inputs.forEach(function (inp, k) {
+        var ok = traceNorm(inp.value) === traceNorm(answers[k]);
+        inp.classList.toggle("is-wrong", !ok);
+        inp.classList.toggle("is-right", ok);
+        if (!ok) { wrong++; }
+      });
+      tries++;
+      if (!wrong) { finish("<strong>Correct!</strong> Every value in the table is right."); return; }
+      feedback.hidden = false;
+      feedback.className = "pc-feedback is-wrong";
+      verdict.innerHTML = "<strong>Not quite.</strong> " + (wrong === 1 ? "One box is" : wrong + " boxes are") +
+        " wrong (shown in red). Trace the code again, one line at a time, and fix the red boxes." +
+        (tries >= 2 ? " Still stuck? Click <strong>Show the answers</strong>." : "");
+      explain.hidden = true;
+      showBtn.hidden = tries < 2;
+      reveal(feedback);
+    });
+    showBtn.addEventListener("click", function () {
+      inputs.forEach(function (inp, k) { inp.value = answers[k]; inp.classList.remove("is-wrong"); inp.classList.add("is-right"); });
+      finish("<strong>Here are the answers.</strong> Compare them with yours, row by row.");
+    });
   }
 
   /* ---------- 5a. The help ladder ----------

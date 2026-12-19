@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" width="640" height="470" font-family="Arial, Helvetica, sans-serif">
+  <title>A bubble sort on 7, 3, 9, 2. Pass 1 makes 2 swaps and gives 3, 7, 2, 9. Pass 2 makes 1 swap and gives 3, 2, 7, 9. Pass 3 makes 1 swap and gives 2, 3, 7, 9. Pass 4 makes no swaps, so the sort stops. swapped is set to False at the start of each pass</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="470" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep doing passes until nothing swaps</text>
+  <text x="20" y="98" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Start</text>
+  <rect x="130" y="64" width="74" height="54" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="167.0" y="99.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="204" y="64" width="74" height="54" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="241.0" y="99.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="278" y="64" width="74" height="54" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="315.0" y="99.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="352" y="64" width="74" height="54" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="389.0" y="99.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="20" y="172" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pass 1</text>
+  <rect x="130" y="136" width="74" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="167.0" y="171.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="204" y="136" width="74" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="241.0" y="171.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="278" y="136" width="74" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="315.0" y="171.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="352" y="136" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="389.0" y="171.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <text x="440" y="172" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">2 swaps</text>
+  <text x="20" y="244" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pass 2</text>
+  <rect x="130" y="208" width="74" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="167.0" y="243.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="204" y="208" width="74" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="241.0" y="243.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="278" y="208" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="315.0" y="243.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="352" y="208" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="389.0" y="243.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <text x="440" y="244" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">1 swap</text>
+  <text x="20" y="316" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pass 3</text>
+  <rect x="130" y="280" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="167.0" y="315.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="204" y="280" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="241.0" y="315.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="278" y="280" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="315.0" y="315.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="352" y="280" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="389.0" y="315.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <text x="440" y="316" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">1 swap</text>
+  <text x="20" y="388" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pass 4</text>
+  <rect x="130" y="352" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="167.0" y="387.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="204" y="352" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="241.0" y="387.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="278" y="352" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="315.0" y="387.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="352" y="352" width="74" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="389.0" y="387.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <text x="440" y="388" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">0 swaps: stop</text>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">swapped = False at the start of each pass</text>
+</svg>
