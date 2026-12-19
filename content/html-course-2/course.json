@@ -15,6 +15,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "html-course-2/section-1-lists.svg", "width": 480, "height": 340,
+                 "alt": "Two lists: a bulleted list with a smaller list inside it, and a numbered list with items 1, 2 and 3"},
    "title": "Lists",
    "file": "section-1.json",
    "notes": "notes-1.json",
@@ -22,6 +24,8 @@
   },
   {
    "number": 2,
+     "picture": {"src": "html-course-2/section-2-style-rules.svg", "width": 480, "height": 340,
+                 "alt": "One CSS rule, h2 with color teal, styles all three headings on the page at once"},
    "title": "CSS Style Rules",
    "file": "section-2.json",
    "notes": "notes-2.json",
@@ -29,6 +33,8 @@
   },
   {
    "number": 3,
+     "picture": {"src": "html-course-2/section-3-classes-div-span.svg", "width": 480, "height": 340,
+                 "alt": "A div box holding three lines of a page: one line picked out by a class called note, and one word picked out by a span"},
    "title": "Classes, ids, div and span",
    "file": "section-3.json",
    "notes": "notes-3.json",
@@ -36,6 +42,8 @@
   },
   {
    "number": 4,
+     "picture": {"src": "html-course-2/section-4-box-model.svg", "width": 480, "height": 340,
+                 "alt": "Two boxes with a gap between them: a margin of 20 pixels, a thick border, padding inside the box and a width measured across the top"},
    "title": "The Box Model",
    "file": "section-4.json",
    "notes": "notes-4.json",
@@ -43,6 +51,8 @@
   },
   {
    "number": 5,
+     "picture": {"src": "html-course-2/section-5-tables.svg", "width": 480, "height": 340,
+                 "alt": "A table with a heading cell spanning three columns, a row of column headings Name, Maths and Art, and two striped rows of scores"},
    "title": "Tables",
    "file": "section-5.json",
    "notes": "notes-5.json",
@@ -50,6 +60,8 @@
   },
   {
    "number": 6,
+     "picture": {"src": "html-course-2/section-6-media.svg", "width": 480, "height": 340,
+                 "alt": "A video player with a play button and controls, an audio player with a speaker and a progress bar, and the tags video, audio and iframe"},
    "title": "Sound, Video and Embeds",
    "file": "section-6.json",
    "notes": "notes-6.json",
@@ -57,6 +69,8 @@
   },
   {
    "number": 7,
+     "picture": {"src": "html-course-2/section-7-layout.svg", "width": 480, "height": 340,
+                 "alt": "A page layout wireframe: a header across the top, a nav bar, a main area next to an aside, and a footer at the bottom"},
    "title": "Page Layout",
    "file": "section-7.json",
    "notes": "notes-7.json",
@@ -64,6 +78,8 @@
   },
   {
    "number": 8,
+     "picture": {"src": "html-course-2/section-8-forms.svg", "width": 480, "height": 340,
+                 "alt": "A sign-up form with a text box labelled Name, two radio buttons, a drop-down list and a Submit button"},
    "title": "Forms",
    "file": "section-8.json",
    "notes": "notes-8.json",
@@ -71,6 +87,8 @@
   },
   {
    "number": 9,
+     "picture": {"src": "html-course-2/section-9-several-files.svg", "width": 480, "height": 340,
+                 "alt": "A website folder holding index.html, about.html, style.css and an images folder with a picture, and the pages linked by a menu"},
    "title": "A Website with Several Files",
    "summary": "Split a website into pages, a stylesheet and a folder of pictures. Link them with relative paths, and see which style wins in the cascade.",
    "file": "section-9.json",
@@ -78,6 +96,8 @@
   },
   {
    "number": 10,
+     "picture": {"src": "html-course-2/section-10-responsive.svg", "width": 480, "height": 340,
+                 "alt": "The same three blocks of content in three columns on a wide screen and stacked in one column on a phone"},
    "title": "Responsive Design and the Head",
    "summary": "Add metatags for search engines, make pages fit a phone with the viewport and media queries, and take a first peek at JavaScript.",
    "file": "section-10.json",
@@ -85,6 +105,8 @@
   },
   {
    "number": 11,
+     "picture": {"src": "html-course-2/section-11-final-project.svg", "width": 480, "height": 340,
+                 "alt": "A small website of three linked pages, Home, About and Contact, which is downloaded as a ZIP file and earns a certificate"},
    "title": "Final Project",
    "summary": "Plan, build and test a website of three pages that uses everything from the course, then download it as a ZIP and print your certificate.",
    "file": "section-11.json",
