@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>The program asks What is your age, the user types 12, and the program works out age plus 1 to give 13; the maths symbols plus, minus, times, divide, DIV and MOD are shown</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="36" width="250" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="139" y="66" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">What is your age?</text>
+  <path d="M139 84V108" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="14" y="110" width="250" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="139" y="140" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">user types 12</text>
+  <path d="M139 158V182" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="14" y="184" width="250" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="139" y="214" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">age + 1 = 13</text>
+  <text x="380" y="54" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">maths</text>
+  <rect x="316" y="70" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="351" y="101" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">+</text>
+  <rect x="396" y="70" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="431" y="101" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">-</text>
+  <rect x="316" y="126" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="351" y="157" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">*</text>
+  <rect x="396" y="126" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="431" y="157" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">/</text>
+  <rect x="316" y="182" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="351" y="213" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">//</text>
+  <rect x="396" y="182" width="70" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="431" y="213" font-size="25" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">%</text>
+  <text x="380" y="262" font-size="18" text-anchor="middle" fill="#1e293b">DIV is //</text>
+  <text x="380" y="288" font-size="18" text-anchor="middle" fill="#1e293b">MOD is %</text>
+</svg>

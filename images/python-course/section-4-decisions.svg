@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>An if, elif, else ladder: if age is less than 13 the answer is child, elif age is less than 20 the answer is teen, else the answer is adult</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="36" width="236" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="72" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">if age &lt; 13:</text>
+  <path d="M258 64H316" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="318" y="36" width="144" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="390" y="72" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"child"</text>
+  <path d="M138 94V130" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="152" y="118" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">no</text>
+  <rect x="20" y="132" width="236" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="168" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">elif age &lt; 20:</text>
+  <path d="M258 160H316" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="318" y="132" width="144" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="390" y="168" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"teen"</text>
+  <path d="M138 190V226" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="152" y="214" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">no</text>
+  <rect x="20" y="228" width="236" height="56" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="264" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">else:</text>
+  <path d="M258 256H316" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="318" y="228" width="144" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="390" y="264" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"adult"</text>
+</svg>

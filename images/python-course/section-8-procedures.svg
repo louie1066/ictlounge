@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A procedure called square draws a square of any size: calling square 60, square 120 and square 180 draws three squares from the same corner</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M44 292V112H224V292H44" fill="none" stroke="#15803d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44 292V172H164V292H44" fill="none" stroke="#b45309" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M44 292V232H104V292H44" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(44.0 292.0) rotate(0.0)" fill="#86efac" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"><circle cx="-8.7" cy="-7.0" r="3.4"/><circle cx="-8.7" cy="7.0" r="3.4"/><circle cx="8.7" cy="-7.0" r="3.4"/><circle cx="8.7" cy="7.0" r="3.4"/><path d="M-2.5 11.2L0 16.1L2.5 11.2Z"/><circle cx="0" cy="-11.9" r="4.2"/><ellipse cx="0" cy="0" rx="8.4" ry="11.2"/><path d="M0 -7.0V7.0M-5.3 0H5.3" fill="none" stroke-width="1.8"/></g>
+  <rect x="290" y="34" width="180" height="87" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="302" y="59" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">def square(n):</text>
+  <text x="302" y="83" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    # draw a</text>
+  <text x="302" y="107" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    # square</text>
+  <rect x="290" y="158" width="180" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="380" y="186" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">square(60)</text>
+  <rect x="290" y="212" width="180" height="42" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="380" y="240" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">square(120)</text>
+  <rect x="290" y="266" width="180" height="42" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="380" y="294" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">square(180)</text>
+</svg>

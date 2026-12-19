@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A while loop as a flowchart: while x is less than 5 the program does x equals x plus 1 and goes back to the test; when the test is no, it stops</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <polygon points="190,48 290,92 190,136 90,92" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="190" y="100" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">x &lt; 5 ?</text>
+  <path d="M190 137V196" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="204" y="172" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">Yes</text>
+  <rect x="90" y="198" width="200" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="190" y="229" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">x = x + 1</text>
+  <path d="M90 222H44V92H88" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M291 92H370" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="330" y="80" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">No</text>
+  <rect x="372" y="66" width="96" height="52" rx="26" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="420" y="98" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">stop</text>
+  <text x="240" y="300" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">while x &lt; 5:</text>
+</svg>
