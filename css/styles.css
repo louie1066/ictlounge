@@ -7723,6 +7723,15 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-small-button { min-height: 56px; padding: 8px 22px; font-size: 1.1rem; background: var(--bg); color: var(--text); border: 2px solid var(--border); }
 main .bc-big-button, main .bc-big-button:hover { color: #fff; text-decoration: none; }
 main .bc-small-button, main .bc-small-button:hover { color: var(--text); text-decoration: none; }
+/* Mouseovers for the green buttons (Go, tick, Play, Next, Carry on, Next section...) on screens with a mouse. Darker green keeps white text AA. */
+@media (hover: hover) {
+  .bc-go:hover:not(:disabled):not(:active), .bc-ready:hover:not(:disabled):not(:active) { background: #23763b; transform: translateY(-3px); box-shadow: 0 9px 0 var(--bc-go-edge); }
+  .bc-big-button:hover:not(:disabled) { background: #23763b; transform: translateY(-2px); box-shadow: 0 7px 0 var(--bc-go-edge); }
+  .bc-big-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--bc-go-edge); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bc-go, .bc-ready, .bc-big-button { transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
+}
 .bc-big-button svg { width: 26px; height: 26px; }
 .bc-star { color: #c8d3df; font-size: 1rem; line-height: 1; }
 .bc-star.is-on { color: var(--bc-star); }
