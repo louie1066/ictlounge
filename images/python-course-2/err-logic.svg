@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>The program works out a + b / 2 with a = 6 and b = 8. Python divides first: 8 / 2 is 4.0, then 6 + 4.0 is 10.0. The answer should be 7.0. There is no error message, so only checking the answer shows the bug</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Logic error: runs, but the answer is wrong</text>
+  <rect x="30" y="64" width="280" height="60" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="170" y="103" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">a + b / 2</text>
+  <text x="170" y="156" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Python divides first:</text>
+  <text x="170" y="190" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">8 / 2 = 4.0</text>
+  <text x="170" y="224" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6 + 4.0 = 10.0</text>
+  <rect x="330" y="64" width="280" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="103" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(a + b) / 2</text>
+  <text x="470" y="156" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Brackets add first:</text>
+  <text x="470" y="190" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6 + 8 = 14</text>
+  <text x="470" y="224" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">14 / 2 = 7.0</text>
+  <rect x="30" y="250" width="280" height="64" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="170" y="290" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">shows 10.0</text>
+  <path d="M272 272L292 292M292 272L272 292" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="330" y="250" width="280" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="290" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">shows 7.0</text>
+  <path d="M570 282L578.4 291.6L594 272.4" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="340" width="580" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="380" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No error message: only checking the answer finds it</text>
+</svg>
