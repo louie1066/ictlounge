@@ -4277,6 +4277,45 @@ def blog_picture_warnings(posts):
                            f"(needs {BLOG_FLOAT_MIN} to float right); it sits on its own row")
     return out
 
+MAGAZINE_CATEGORIES = {"video-game-articles"}   # blog categories whose numbered game sections get the magazine layout
+VGA_FACTS = ("Play it today", "Price at launch", "Music", "Speedrun record")   # the "Fast facts" box (2 x 2)
+
+
+def magazine_games(body):
+    """Mark's request (20 Dec 2026): the Video Game Articles looked bare, so each numbered game section ("1. Title: 40 million
+    copies") is laid out like a magazine feature. Only wrappers are added, so the article text is never changed:
+    - header: big rank number, the heading and the picture side by side;
+    - story: the five main parts (release, kind of game, sales, reception, why it matters) in two columns;
+    - "Did you know?": a highlighted box; "Play it today", "Price at launch", "Music", "Speedrun record": a Fast facts box.
+    css/styles.css ("Video Game Articles") sets the look; phones keep one column. Runs after arrange_blog_figures."""
+    pieces = re.split(r"(?=<h2\b)", body)
+    out = []
+    for piece in pieces:
+        m = re.match(r'(<h2[^>]*>(\d+)\. .*?</h2>)\s*(<figure\b.*?</figure>)?\s*(.*)$', piece, re.S)
+        if not m:
+            out.append(piece)
+            continue
+        heading, rank, figure, rest = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        parts = re.split(r"(?=<h3>)", rest)
+        lead = parts[0]   # anything before the first h3 (normally empty)
+        story, did, facts = [], "", []
+        for part in parts[1:]:
+            name = re.match(r"<h3>(.*?)</h3>", part, re.S).group(1)
+            if name == "Did you know?":
+                did = f'<div class="vga-did">{part.strip()}</div>'
+            elif name in VGA_FACTS:
+                facts.append(f'<div class="vga-fact">{part.strip()}</div>')
+            else:
+                story.append(f'<div class="vga-part">{part.strip()}</div>')
+        out.append(
+            f'<section class="vga-game">\n<div class="vga-head"><span class="vga-rank" aria-hidden="true">{rank}</span>'
+            f'<div class="vga-title">{heading}</div>{figure}</div>\n{lead}'
+            f'<div class="vga-story">{"".join(story)}</div>\n{did}\n'
+            + (f'<div class="vga-facts" role="group" aria-label="Fast facts">{"".join(facts)}</div>\n' if facts else "")
+            + '</section>\n')
+    return "".join(out)
+
+
 STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
 
 
@@ -4301,6 +4340,9 @@ def blog_post_content(post):
                      f'<span class="guide-nav-title">{esc(newer["title"])}</span></span>{ARROW_RIGHT}</a>')
     pager = f'<nav class="guide-nav" aria-label="Older and newer articles">{"".join(links)}</nav>' if links else ""
     body = arrange_blog_figures(post["body"].replace("{{root}}", "../../"))
+    magazine = post["category"] in MAGAZINE_CATEGORIES
+    if magazine:
+        body = magazine_games(body)
     first = [True]
 
     def lazy(match):   # every picture after the first loads lazily; the first is the one at the top of the page
@@ -4335,7 +4377,7 @@ def blog_post_content(post):
         f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
         f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
         '<p class="view-count" data-view-count hidden></p>\n</header>\n'
-        f'<div class="blog-body">\n{body}\n</div>\n'
+        f'<div class="blog-body{" blog-body--mag" if magazine else ""}">\n{body}\n</div>\n'
         f'<footer class="lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n'
         f'</section>\n'
         f'</article>\n{side}</div>\n'
