@@ -8373,3 +8373,19 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .unit-text .card-title,
 .course-card--tiles .card-static .card-title,
 .course-card--tiles .card-link .card-title { color: var(--accent-cyan); }
+
+/* 2026-12-20: Code with Pip and Pip's Coding Quest landing pages: a main card and a right-hand column (as the Tools and Python
+   course pages). First card: the Starter Coding courses (scrolls away). Second card: the course sections, sticky; hidden on phones. */
+.bc-side .unit-box-title { margin-bottom: 8px; }
+.bc-side .news-box--sticky { z-index: 2; }
+@media (min-width: 1024px) {
+  .bc-side .news-box:not(.news-box--sticky) { position: static; }
+  .page-side.bc-side > .bc-side-sections { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
+  :root.nav-row-hidden .page-side.bc-side > .bc-side-sections { top: calc(var(--brand-h) + 6px); }
+}
+@media (max-width: 767.98px) { .bc-side-sections { display: none; } }
+/* The Pip landing card now sits inside .lesson (for the right-hand column), so keep its own look: no lesson h2 line or colour,
+   the sticker grid without lesson bullets and indent, and the plain bullets in "For grown-ups". */
+.lesson .bc-home h2 { border-top: 0; padding-top: 0; margin-top: 0; color: var(--accent-cyan); }
+.lesson .bc-home ul.bc-stickers { list-style: none; padding: 0; margin: 12px 0 8px; }
+.lesson .bc-home ul.pc-how { list-style: disc; padding-left: 1.25em; margin: 0 0 4px; }

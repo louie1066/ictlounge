@@ -3919,6 +3919,28 @@ def bc_grownups_menu():
             '<div class="bc-grownups-body"></div></details>')
 
 
+def bc_side(course):
+    """Right-hand column on a Code with Pip / Pip's Coding Quest landing page: a card of the Starter Coding courses (the course
+    being viewed is shown but not linked), then a sticky "Course sections" card with a link to each built section.
+    The sections card is hidden on phones (the section cards are right there); css .bc-side."""
+    here = course["slug"]
+    starter = next((items for heading, items in course_groups() if heading == "Starter Coding"), [])
+    courses = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if key == here
+        else f'<li><a href="../{key}/index.html">{esc(label)}</a></li>' for key, label, _, _ in starter)
+    sections = "".join(
+        f'<li><a href="{s["id"]}.html">{s["number"]}. {esc(s["title"])}</a></li>' if s["puzzles"]
+        else f'<li><span class="unit-current">{s["number"]}. {esc(s["title"])} (coming soon)</span></li>'
+        for s in course["sections"])
+    return (f'<aside class="lesson-side page-side bc-side" aria-label="{esc(course["crumb"])} menu">\n'
+            '<div class="unit-box news-box bc-side-courses">\n'
+            '<h2 class="unit-box-title" id="bc-side-courses-title">Starter Coding courses</h2>\n'
+            f'<ul class="unit-list">{courses}</ul>\n</div>\n'
+            '<div class="unit-box news-box news-box--sticky bc-side-sections">\n'
+            '<h2 class="unit-box-title" id="bc-side-sections-title">Course sections</h2>\n'
+            f'<ul class="unit-list">{sections}</ul>\n</div>\n</aside>\n')
+
+
 def blocks_index_content(course):
     """Landing page: who it is for, a big Start button, the sticker book, the sections and notes for grown-ups."""
     crumb = f'<a href="../index.html">Home</a> / <span aria-current="page">{esc(course["crumb"])}</span>'
@@ -3937,6 +3959,7 @@ def blocks_index_content(course):
     how = "".join(f"<li>{item}</li>" for item in course["how"])
     return (
         f'{bc_page_open(course)}\n'
+        '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split bc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         '<section class="bc-hero"><div class="bc-hero-text">'
@@ -3953,7 +3976,8 @@ def blocks_index_content(course):
         '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars, stickers and where your child got to are saved automatically in this web browser, on this device. '
         'Use <strong>Save progress</strong> below to keep a copy, and <strong>Load progress</strong> to carry on using another device.</p></aside>'
         f'{bc_grownups_menu()}'
-        '</div>\n</div>\n'
+        '</div>\n</article>\n'
+        f'{bc_side(course)}</div>\n</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
