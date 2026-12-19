@@ -5031,6 +5031,10 @@ def load_pycourse(slug):
                 for task in concept.get("practice", []):
                     if not (task.get("starter") and task.get("solution")):
                         sys.exit(f"{where}: every practice task needs a starter and a solution")
+                for block in [concept.get("example") or {}] + concept.get("practice", []) + concept.get("trace", []):
+                    vf = block.get("vfiles")
+                    if vf is not None and not (isinstance(vf, dict) and all(re.fullmatch(r"[a-z0-9_]+\.txt", k) and isinstance(v, list) for k, v in vf.items())):
+                        sys.exit(f"{where}: \"vfiles\" maps .txt file names in small letters to lists of lines")
                 for tr in concept.get("trace", []):
                     rows, cols = tr.get("rows"), tr.get("columns")
                     if not (tr.get("ask") and tr.get("code") and tr.get("explain") and cols and rows
@@ -5621,14 +5625,14 @@ def pc_notes_concept(section, concept, number):
     ex = concept.get("example")
     if ex:
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
-        out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
-                   else pc_code(ex["code"], tryit=True, files=ex.get("files")))
+        out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True, vfiles=ex.get("vfiles")) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
+                   else pc_code(ex["code"], tryit=True, files=ex.get("files"), vfiles=ex.get("vfiles")))   # vfiles: the starting virtual files (Section 8 on)
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
     if concept.get("trace"):   # trace tables to fill in (engine item F), checked by js/py-course.js as in a lesson trace step
         out.append('<h3 class="section-divider">Trace it yourself</h3>')
         for tr in concept["trace"]:
             out.append(f'<div class="pc-notes-trace" data-pc-notes-trace><p class="pc-ask">{esc(tr["ask"])}</p>\n'
-                       + pc_pair(tr["code"], tr.get("pseudo")) + pc_trace_table(cid, tr)
+                       + pc_pair(tr["code"], tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
                        + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div></div>')
     if concept.get("mistakes"):
         rows = "".join(
@@ -5660,14 +5664,17 @@ def pc_notes_concept(section, concept, number):
             tasks.append(
                 f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
                 f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
-                + (pc_pseudo(task["pseudo"]) if task.get("pseudo") else "") +   # the pseudocode to turn into Python (Python Course 2)
-                f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name)}" '
-                f'target="_blank" rel="noopener">Open in Python Editor<span class="visually-hidden"> (opens in a new tab)</span></a></p>'
+                + (pc_pseudo(task["pseudo"]) if task.get("pseudo") else "")   # the pseudocode to turn into Python (Python Course 2)
+                + (f'<p class="pc-tiles-label">Starter code and files:</p>{pc_code(task["starter"], tryit=True, vfiles=task["vfiles"] or None)}' if task.get("vfiles") is not None else   # file tasks start right here: the site's Python Editor cannot open files
+                   f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name)}" '
+                   f'target="_blank" rel="noopener">Open in Python Editor<span class="visually-hidden"> (opens in a new tab)</span></a></p>') +
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-                f'{pc_pair(task["solution"], task.get("solution_pseudo"), tryit=True)}{task.get("explain", "")}</details></div>')
+                f'{pc_pair(task["solution"], task.get("solution_pseudo"), tryit=True, vfiles=task.get("vfiles") or None)}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
-                   '<p class="pc-practice-intro">Click <strong>Open in Python Editor</strong> to start a task with its starter code. '
-                   'Try it yourself before you look at the solution.</p>' + "".join(tasks))
+                   + ('<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to start it with its files. '
+                      if any(t.get("vfiles") is not None for t in concept["practice"]) else
+                      '<p class="pc-practice-intro">Click <strong>Open in Python Editor</strong> to start a task with its starter code. ')
+                   + 'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     if concept.get("remember"):   # a Remember box at the end of the card, as at the end of a lesson
         out.append(pc_remember(concept["remember"]))
     if concept.get("lesson"):
