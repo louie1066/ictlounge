@@ -8316,3 +8316,10 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 
 /* v504 (19 Dec 2026): Tools landing cards show the tool name first, then its one-line description underneath. */
 .tools-cat .card-title + .card-label { margin-top: 4px; }
+
+/* v506 (19 Dec 2026): landing page tiles (Tools and the course landing pages) keep the icon and text at the top of the card,
+   not centred, when a card is stretched to match the tallest card in its row. */
+.course-card--tiles .card-link { justify-content: flex-start; }
+.course-card--tiles .card-head,
+.course-card--tiles .card-toggle,
+.course-card--tiles .card-static { align-items: flex-start; }
