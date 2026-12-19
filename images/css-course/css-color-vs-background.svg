@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the about 140 colour names: crimson, navy, teal, gold and darkgreen</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">color and background-color</text>
+  <rect x="20" y="66" width="330" height="128" rx="8" fill="#0b1220"/>
+  <text x="34" y="98.0" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">h1</tspan><tspan fill="#e2e8f0"> {</tspan></text>
+  <text x="34" y="124.1" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">white</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="34" y="150.2" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">  background-color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">navy</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="34" y="176.3" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <path d="M354 130H370" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="374" y="66" width="246" height="128" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="390" y="102" width="214" height="58" rx="8" fill="#000080" stroke="#475569" stroke-width="2"/>
+  <text x="497" y="141" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Book Club</text>
+  <rect x="20" y="214" width="290" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="250" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">color</text>
+  <text x="165" y="284" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">colours the text</text>
+  <rect x="330" y="214" width="290" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="250" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">background-color</text>
+  <text x="475" y="284" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">colours the space behind</text>
+  <text x="320" y="340" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Some of the 140 colour names</text>
+  <rect x="20" y="356" width="112" height="52" rx="8" fill="crimson" stroke="#475569" stroke-width="2"/>
+  <text x="76" y="436" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">crimson</text>
+  <rect x="142" y="356" width="112" height="52" rx="8" fill="navy" stroke="#475569" stroke-width="2"/>
+  <text x="198" y="436" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">navy</text>
+  <rect x="264" y="356" width="112" height="52" rx="8" fill="teal" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="436" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">teal</text>
+  <rect x="386" y="356" width="112" height="52" rx="8" fill="gold" stroke="#475569" stroke-width="2"/>
+  <text x="442" y="436" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">gold</text>
+  <rect x="508" y="356" width="112" height="52" rx="8" fill="darkgreen" stroke="#475569" stroke-width="2"/>
+  <text x="564" y="436" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">darkgreen</text>
+  <text x="320" y="468" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Each name is one word, with no spaces.</text>
+</svg>
