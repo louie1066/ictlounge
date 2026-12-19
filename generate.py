@@ -700,7 +700,8 @@ def courses_nav_group(root, nav_active):
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
             + split_panel("nav-group-courses", "nav-group-panel--mega nav-group-panel--split", items,
-                          foot=f'<div class="nav-mega-foot">{foot}</div>')
+                          foot=f'<div class="nav-mega-foot">{foot}</div>',
+                          hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in CATEGORIES})
             + '</div>')
 
 
@@ -3386,12 +3387,15 @@ def blog_nav_group(root, nav_active):
     items = [("nav-blog-all", "All Blog Posts", True, every)]
     items += [(f"nav-blog-{slug(heading)}", heading, False, group(heading, [blog_card(*link) for link in links]))
               for heading, links in rows]
+    # Each row is also a link: a row with one card goes to that page; a row with several goes to the Categories list on the Blog page
+    hrefs = {"nav-blog-all": f"{root}blog/index.html"}
+    for heading, links in rows:
+        hrefs[f"nav-blog-{slug(heading)}"] = links[0][0] if len(links) == 1 else f"{root}blog/index.html#categories"
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
             + split_panel("nav-group-blog", "nav-group-panel--tools nav-group-panel--split", items,
-                          list_class="nav-split-list--tools nav-split-list--stack", hrefs={"nav-blog-all": f"{root}blog/index.html"},
-                          grouped=("nav-blog-all",))
+                          list_class="nav-split-list--tools nav-split-list--stack", hrefs=hrefs, grouped=("nav-blog-all",))
             + '</div>')
 
 
@@ -4118,7 +4122,7 @@ def blog_index_content():
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>Blog</h1>\n<p class="lead no-clamp blog-lead">{BLOG_INTRO}</p>\n</section>\n'
-        f'<section class="lesson-card news-list"><h2 class="news-list-title">Categories</h2>{categories}</section>\n'
+        f'<section class="lesson-card news-list" id="categories"><h2 class="news-list-title">Categories</h2>{categories}</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Latest articles</h2>{latest}</section>\n'
         '</article>\n'
         f'{blog_categories_card()}'
