@@ -624,6 +624,13 @@
     var button = card.querySelector(".card-toggle");
     var panel = card.querySelector(".unit-panel");
     if (!button || !panel) return;
+    // Only one unit open at a time (Mark, 19 Dec 2026): opening a unit closes any other open unit.
+    if (open) {
+      cards.forEach(function (other) {
+        var otherButton = other.querySelector(".card-toggle");
+        if (other !== card && otherButton && otherButton.getAttribute("aria-expanded") === "true") setUnit(other, false);
+      });
+    }
     // Stop any slide already running, so a quick second click reverses it from where it is.
     if (card._slide) {
       card._slide.onfinish = null;
