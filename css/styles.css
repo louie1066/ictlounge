@@ -7861,6 +7861,18 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-event-pic { width: 42px; height: 42px; }
 }
 
+/* Pip's Coding Quest Section 3: the magic move block (pink) and its card above Pip's code */
+.bc-page { --bc-magic: #be185d; --bc-magic-edge: #831843; }
+.bc-block--magic { background: var(--bc-magic); box-shadow: 0 5px 0 var(--bc-magic-edge); border-radius: 34px 16px 34px 16px; }
+.bc-block--magic:active { box-shadow: 0 2px 0 var(--bc-magic-edge); }
+.bc-magic-card--routine { border-color: #f9a8d4; }
+.bc-magic-card--routine.is-target { border-color: var(--bc-magic); box-shadow: 0 0 0 4px rgba(190, 24, 93, .25); }
+.bc-magic-card--routine .bc-event-head { background: rgba(190, 24, 93, .1); color: var(--bc-magic); }
+:root:not([data-theme="light"]) .bc-magic-card--routine .bc-event-head { color: #f9a8d4; background: rgba(249, 168, 212, .12); }
+.bc-magic-card--routine .bc-event-body { border-color: #f9a8d4; }
+.bc-magic-card--routine .bc-event-body > .bc-loop-hint:not(.bc-loop-hint--end) { color: var(--bc-magic); }
+:root:not([data-theme="light"]) .bc-magic-card--routine .bc-event-body > .bc-loop-hint:not(.bc-loop-hint--end) { color: #f9a8d4; }
+
 /* Code with Pip: drag a block out of the code to take it away */
 .bc-block--placed { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .bc-block--placed.is-dragging { opacity: .3; }

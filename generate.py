@@ -3369,7 +3369,7 @@ BC_DIR = ROOT / "content" / "blocks-course"
 BC_DEFAULTS = {"max_grid": 6, "repeat_max": 9, "nest": 0, "max_blocks": 14}
 BC_RULES = dict(BC_DEFAULTS)        # the limits of the course being loaded (set by load_blocks_course)
 BC_MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
-BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat"}
+BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat", "magic"}   # "magic": run the puzzle's own move (routine), Pip's Coding Quest Section 3
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
@@ -3379,16 +3379,22 @@ BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "compass", "loops", "magic", "signpost", "abacus", "sleigh"}     # last six: Pip's Coding Quest
 
 
-def bc_flatten(program):
-    """The blocks in the order they run: a repeat block runs its inside n times."""
+def bc_flatten(program, routine=None):
+    """The blocks in the order they run: a repeat block runs its inside n times; a magic block runs the routine."""
     out = []
     for block in program:
         if isinstance(block, dict):
             for _ in range(block["repeat"]):
-                out += bc_flatten(block["do"])
+                out += bc_flatten(block["do"], routine)
+        elif block == "magic":
+            out += bc_flatten(routine or [])
         else:
             out.append(block)
     return out
+
+
+def bc_uses_magic(program):
+    return any(bc_uses_magic(b["do"]) if isinstance(b, dict) else b == "magic" for b in program)
 
 
 def bc_count(program):
@@ -3396,15 +3402,18 @@ def bc_count(program):
     return sum(1 + bc_count(b["do"]) if isinstance(b, dict) else 1 for b in program)
 
 
-def bc_simulate(puzzle, program):
-    """(True, "") when the program brings Pip to the goal, else (False, reason). Same rules as js/blocks-course.js."""
+def bc_simulate(puzzle, program, routine=None):
+    """(True, "") when the program brings Pip to the goal, else (False, reason). Same rules as js/blocks-course.js.
+    routine: the blocks of the child's magic move (Section 3 of Pip's Coding Quest)."""
     x, y = puzzle["pip"]
     cols, rows = puzzle["cols"], puzzle["rows"]
     presents = [tuple(p) for p in puzzle.get("presents", [])]
     blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
     autopick = "gift" not in puzzle["blocks"]
     got = set()
-    steps = bc_flatten(program)
+    if bc_uses_magic(program) and not routine:
+        return False, "nomagic"
+    steps = bc_flatten(program, routine)
     if not steps:
         return False, "empty"
     for op in steps:
@@ -3428,9 +3437,9 @@ def bc_simulate(puzzle, program):
     return True, ""
 
 
-def bc_program(raw, where, depth=1):
+def bc_program(raw, where, depth=1, routine=False):
     """Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; check every block name, the repeat number and how deep
-    repeats go inside each other (the course's "nest"; 0 = no limit)."""
+    repeats go inside each other (the course's "nest"; 0 = no limit). A routine cannot hold a magic block (no loops)."""
     out, most, nest = [], BC_RULES["repeat_max"], BC_RULES["nest"]
     for block in raw:
         if isinstance(block, dict):
@@ -3438,7 +3447,9 @@ def bc_program(raw, where, depth=1):
                 raise SystemExit(f"{where}: a repeat block needs \"repeat\" (2 to {most}) and \"do\"")
             if nest and depth > nest:
                 raise SystemExit(f"{where}: repeats go only {nest} deep inside each other")
-            out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where, depth + 1)})
+            out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where, depth + 1, routine)})
+        elif routine and block == "magic":
+            raise SystemExit(f"{where}: the magic move cannot use itself")
         elif block in BC_BLOCKS - {"repeat"}:
             out.append(block)
         else:
@@ -3549,15 +3560,26 @@ def bc_check_puzzle(puzzle, where, need_present=True):
         raise SystemExit(f"{where}: unknown block in \"blocks\" (action blocks are only for event puzzles)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
-    used = set(bc_flatten(solution)) | ({"repeat"} if any(isinstance(b, dict) for b in solution) else set())
+    # Magic move puzzles: "routine" is the move in the solution, "start_routine" the move the child starts with
+    magic = "magic" in puzzle["blocks"]
+    if not magic and ("routine" in puzzle or "start_routine" in puzzle):
+        raise SystemExit(f"{where}: \"routine\" needs the magic block in \"blocks\"")
+    routine = bc_program(puzzle.get("routine", []), where, routine=True)
+    start_routine = bc_program(puzzle.get("start_routine", []), where, routine=True)
+    if magic and (not routine or bc_flatten(solution, ["*"]).count("*") < 2):
+        raise SystemExit(f"{where}: a magic move puzzle needs a \"routine\" that the solution uses at least twice")
+
+    def blocks_in(prog):
+        return {b for b in bc_flatten(prog, ["magic"])} | ({"repeat"} if any(isinstance(b, dict) for b in prog) else set())
+    used = blocks_in(solution) | blocks_in(routine)
     if not used <= set(puzzle["blocks"]):
         raise SystemExit(f"{where}: the solution uses a block the child does not have")
-    if max(bc_count(solution), bc_count(start)) > BC_RULES["max_blocks"]:
+    if max(bc_count(solution) + bc_count(routine), bc_count(start) + bc_count(start_routine)) > BC_RULES["max_blocks"]:
         raise SystemExit(f"{where}: more than {BC_RULES['max_blocks']} blocks (the most a child can place)")
-    ok, why = bc_simulate(puzzle, solution)
+    ok, why = bc_simulate(puzzle, solution, routine)
     if not ok:
         raise SystemExit(f"{where}: the solution does not work ({why})")
-    if bc_simulate(puzzle, start)[0]:
+    if bc_simulate(puzzle, start, start_routine)[0]:
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
