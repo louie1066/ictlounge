@@ -8254,3 +8254,47 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .course-card--tiles .unit-icon-svg { width: 28px; height: 28px; }
   .course-card--tiles ul.unit-lessons { padding: 0 12px 10px 58px; }   /* 12px gutter + 36px icon + 10px gap */
 }
+
+/* ---------- v501 (19 Dec 2026): home page colour-coded cards ---------- */
+/* Each category has a pastel card colour: lessons = sky blue, coding courses = lavender, tools = mint, news = peach,
+   blog = rose, Game Vault = butter yellow. generate.py adds .home-tile--c-NAME (HOME_TILE_CAT). Every colour is a variable, so
+   light and dark mode both come from one set of rules. --cat-ink is the dark (light mode) or light (dark mode) text colour
+   used for the label, icon and "Explore" link: at least 4.5:1 on the card colour (AA). */
+.home {
+  --c-lessons-bg: #e3f0fb; --c-lessons-edge: #b4d3ee; --c-lessons-chip: #c8e0f6; --c-lessons-ink: #1d5f9a;
+  --c-coding-bg:  #ece6fa; --c-coding-edge:  #cdc1ef; --c-coding-chip:  #dbd0f6; --c-coding-ink:  #5b3fa6;
+  --c-tools-bg:   #ddf3e6; --c-tools-edge:   #b1dfc4; --c-tools-chip:   #c3ebd2; --c-tools-ink:   #1f6b44;
+  --c-news-bg:    #fde8d8; --c-news-edge:    #f3c7a1; --c-news-chip:    #fad5b8; --c-news-ink:    #9a4a10;
+  --c-blog-bg:    #fbe3ee; --c-blog-edge:    #f0b7d0; --c-blog-chip:    #f7cfe0; --c-blog-ink:    #a02a60;
+  --c-vault-bg:   #fff3c4; --c-vault-edge:   #ecd883; --c-vault-chip:   #fbe69a; --c-vault-ink:   #7a5a00;
+}
+:root:not([data-theme="light"]) .home {
+  --c-lessons-bg: #172a3d; --c-lessons-edge: #2e4d6b; --c-lessons-chip: #21405c; --c-lessons-ink: #8cc4f2;
+  --c-coding-bg:  #251f3b; --c-coding-edge:  #4b4079; --c-coding-chip:  #372e58; --c-coding-ink:  #c4b2f5;
+  --c-tools-bg:   #15301f; --c-tools-edge:   #2d5a3f; --c-tools-chip:   #1f4630; --c-tools-ink:   #86d9a8;
+  --c-news-bg:    #3a2616; --c-news-edge:    #6b4426; --c-news-chip:    #523420; --c-news-ink:    #f5b27d;
+  --c-blog-bg:    #3a1c2b; --c-blog-edge:    #6b3550; --c-blog-chip:    #522a3f; --c-blog-ink:    #f2a0c4;
+  --c-vault-bg:   #35300f; --c-vault-edge:   #6b6120; --c-vault-chip:   #4d4618; --c-vault-ink:   #f0d567;
+}
+/* Link each category name to the three variables the tiles, tool pills and latest cards use. */
+.home-tile--c-lessons { --cat-bg: var(--c-lessons-bg); --cat-edge: var(--c-lessons-edge); --cat-chip: var(--c-lessons-chip); --cat-ink: var(--c-lessons-ink); }
+.home-tile--c-coding  { --cat-bg: var(--c-coding-bg);  --cat-edge: var(--c-coding-edge);  --cat-chip: var(--c-coding-chip);  --cat-ink: var(--c-coding-ink); }
+.home-tile--c-tools, .home-toolrow .home-tool { --cat-bg: var(--c-tools-bg); --cat-edge: var(--c-tools-edge); --cat-chip: var(--c-tools-chip); --cat-ink: var(--c-tools-ink); }
+.home-tile--c-news, .home-latest-grid > div:first-child .card-link { --cat-bg: var(--c-news-bg); --cat-edge: var(--c-news-edge); --cat-chip: var(--c-news-chip); --cat-ink: var(--c-news-ink); }
+.home-tile--c-blog, .home-latest-grid > div:last-child .card-link { --cat-bg: var(--c-blog-bg); --cat-edge: var(--c-blog-edge); --cat-chip: var(--c-blog-chip); --cat-ink: var(--c-blog-ink); }
+.home-tile--c-vault   { --cat-bg: var(--c-vault-bg);   --cat-edge: var(--c-vault-edge);   --cat-chip: var(--c-vault-chip);   --cat-ink: var(--c-vault-ink); }
+
+/* The tiles: pastel background and edge, a deeper chip behind the icon, coloured label and "Explore" link. */
+.home-tile[class*="home-tile--c-"] { background: var(--cat-bg); border-color: var(--cat-edge); }
+.home-tile--feature[class*="home-tile--c-"] { background: linear-gradient(160deg, var(--cat-bg) 55%, var(--cat-chip) 160%); }
+.home-tile[class*="home-tile--c-"]:hover,
+.home-tile[class*="home-tile--c-"]:focus-visible { border-color: var(--cat-ink); }
+.home-tile[class*="home-tile--c-"] .home-tile-icon { background: var(--cat-chip); color: var(--cat-ink); }
+.home-tile[class*="home-tile--c-"] .home-tile-label,
+.home-tile[class*="home-tile--c-"] .home-tile-more { color: var(--cat-ink); }
+/* "Popular tools" pills and the latest news and blog cards use the same colours as their sections. */
+.home-toolrow .home-tool { background: var(--cat-bg); border-color: var(--cat-edge); }
+.home-toolrow .home-tool .home-ico { color: var(--cat-ink); }
+.home-toolrow .home-tool:hover, .home-toolrow .home-tool:focus-visible { border-color: var(--cat-ink); }
+.home .home-latest-grid > div:first-child a.card-link,
+.home .home-latest-grid > div:last-child a.card-link { background: var(--cat-bg); border-color: var(--cat-edge); }
