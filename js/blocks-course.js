@@ -501,7 +501,7 @@
       f.style.setProperty("--size", (5 + (i * 5) % 7) + "px");
       f.style.setProperty("--top", ((i * 53) % 90 + 4) + "%");       // where a flake rests when motion is reduced
       if (calm) {                                  // Pip's Coding Quest: all flakes fall at nearly the same speed, and every one sways (8 to 10 seconds)
-        f.style.setProperty("--fall", (8 + (i * 3) % 3) + "s");
+        f.style.setProperty("--fall", (8 + (i * 7) % 3) + "s");
         f.style.setProperty("--sway", (6 + (i * 5) % 7) + "px");
         f.style.setProperty("--sway-time", (2.5 + (i * 7) % 5 / 4) + "s");
         f.style.animationDelay = "-" + ((i * 7) % 10) + "s, -" + ((i * 3) % 5) + "s";

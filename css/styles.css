@@ -7881,6 +7881,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-overlay-card { position: relative; z-index: 1; }
 .bc-hero-pip { position: relative; }
 .bc-hero-pip .bc-snowdrift { inset: -14% -22%; z-index: 0; overflow: hidden; }
+.bc-hero-pip .bc-snowdrift--front { z-index: 2; }     /* the line above has more weight than .bc-snowdrift--front, so these flakes sat behind Pip */
 .bc-hero-pip svg { position: relative; z-index: 1; }
 .bc-pip-big { position: relative; }
 .bc-pip-big .bc-snowdrift { inset: -14% -22%; }
