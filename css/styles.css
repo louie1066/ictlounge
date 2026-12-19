@@ -8394,7 +8394,6 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    (generate.py magazine_games adds only wrappers, the article text is unchanged). Phones keep one column. */
 .blog-body--mag .vga-game { clear: both; margin: 28px 0 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
 .blog-body--mag .vga-head { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; border-bottom: 3px solid var(--accent-cyan); }
-.blog-body--mag .vga-rank { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--accent-cyan); }
 .blog-body--mag .vga-title h2, .blog-body--mag .vga-game h2 { margin: 0; padding: 0; border: 0; clear: none; font-size: 1.5rem; line-height: 1.25; }
 .blog-body--mag .vga-head .lesson-figure { float: none; width: 100%; max-width: 300px; margin: 0; }
 .blog-body--mag .vga-part { break-inside: avoid; margin: 0 0 14px; }
@@ -8409,7 +8408,6 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (min-width: 768px) {
   .blog-body--mag .vga-game { padding: 20px 22px; }
   .blog-body--mag .vga-head { flex-direction: row; align-items: center; gap: 18px; }
-  .blog-body--mag .vga-rank { font-size: 5rem; }
   .blog-body--mag .vga-title { flex: 1 1 auto; min-width: 0; }
   .blog-body--mag .vga-head .lesson-figure { flex: 0 0 34%; max-width: 280px; }
   .blog-body--mag .vga-story { column-width: 17rem; column-count: 2; column-gap: 28px; column-rule: 1px solid var(--border); }
@@ -8417,4 +8415,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .blog-body--mag .blog-facts { column-count: 2; column-gap: 28px; }
   .blog-body--mag .blog-facts li { break-inside: avoid; }
 }
-@media (max-width: 767.98px) { .blog-body--mag .vga-rank { display: none; } }   /* phones: the heading already starts with the number */
+
+/* Game heading (20 Dec 2026): the number is part of the heading (no second number), name big, copies sold below it. */
+.blog-body--mag .vga-game h2 { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; line-height: 1.15; }
+.blog-body--mag .vga-num { grid-row: 1 / span 2; font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--accent-cyan); }
+.blog-body--mag .vga-name { font-size: 1.7rem; font-weight: 800; align-self: end; }
+.blog-body--mag .vga-copies { grid-column: 2; font-size: 1.05rem; font-weight: 600; color: var(--text-muted); align-self: start; margin-top: 4px; }
+@media (min-width: 768px) {
+  .blog-body--mag .vga-num { font-size: 5.5rem; }
+  .blog-body--mag .vga-name { font-size: 2.2rem; }
+  .blog-body--mag .vga-copies { font-size: 1.25rem; }
+}
