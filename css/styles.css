@@ -7356,7 +7356,35 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .hc-formbox-note { font-size: 0.9rem; }
 .pc-example--files .pc-file-label, .pc-file-block .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
 .pc-example--files > .pc-file-label:first-child { margin-top: 0; }
-.pc-file-block[hidden] { display: none; }
+.pc-file-block[hidden], .pc-given-html[hidden] { display: none; }
+/* CSS Basic (js/html-course.js, data-course="css-course"): the locked index.html tab and its note, the colour swatch row,
+   the hover hint and the Goal preview; examples show styles.css first with the given HTML folded under it. */
+.hc-filetab--locked { font-weight: 400; }
+.hc-is-locked .ce-area { cursor: default; }
+.hc-is-locked .ce-highlight, .hc-is-locked .ce-gutter { opacity: 0.8; }
+.hc-locknote, .hc-swatch, .hc-hoverhint { margin: 6px 0 0; font-size: 0.9rem; }
+.hc-locknote[hidden], .hc-swatch[hidden], .hc-hoverhint[hidden] { display: none; }
+.hc-swatch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hc-swatch-chip { flex: none; width: 28px; height: 28px; border-radius: 6px; border: 2px solid var(--border);
+  background-image: linear-gradient(45deg, #cccccc 25%, transparent 25%, transparent 75%, #cccccc 75%); }
+.hc-swatch-text { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; overflow-wrap: anywhere; }
+.hc-hoverhint { font-weight: 700; color: var(--title); }
+.hc-goal { margin: 12px 0 0; }
+.hc-goalhead { display: flex; align-items: center; gap: 12px; min-height: 36px; }
+.hc-goalhead .pc-label { margin: 0; }
+.hc-goalbtn { font: inherit; font-size: 0.9rem; padding: 4px 12px; min-height: 36px; color: var(--text); background: var(--surface);
+  border: 2px solid var(--border); border-radius: 999px; cursor: pointer; }
+.hc-goalbtn:hover { color: var(--link); }
+.hc-goalbtn:focus-visible { outline: 3px solid #1d5fa6; outline-offset: 2px; }
+.hc-goalwrap[hidden] { display: none; }
+.hc-goalframe { height: 180px; border-style: dashed; pointer-events: none; }
+@media (min-width: 1024px) { .hc-goalframe { height: 200px; } }
+.hc-full .hc-goalframe { height: 160px; }
+.hc-goalnote { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted, var(--text)); }
+.pc-given-html { margin: 10px 0 0; }
+.pc-given-html summary { cursor: pointer; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
+.pc-given-html summary:focus-visible { outline: 3px solid #1d5fa6; outline-offset: 2px; }
+.pc-given-html .pc-code { margin-top: 6px; }
 /* Virtual files (Python Course 2 Section 8): the files under an example, and the editor's Files panel under the output */
 .pc-vfile .pc-file-label, .pc-files .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
 .pc-vfile .pc-file-label::before { content: "\1F4C4\00A0"; }   /* a page icon before each file name */

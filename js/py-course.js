@@ -15,8 +15,9 @@
 
   // The HTML course (data-course="html-course") uses this same lesson player. js/html-course.js (window.HtmlCourse) gives it the
   // colours for HTML code and its own editor: a live preview of the web page, page checks for Submit and "Check your code" help.
-  var HTML_COURSE = document.currentScript && /^html-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
+  var HTML_COURSE = document.currentScript && /^(html|css)-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
   var HTML2 = HTML_COURSE && document.currentScript.getAttribute("data-course") === "html-course-2";   // HTML Course 2: own progress and file name
+  var CSSC = HTML_COURSE && document.currentScript.getAttribute("data-course") === "css-course";       // CSS Basic: own progress and file name
   // The Logo Courses (data-course="logo-course" and "logo-course-2") work the same way: js/logo-course.js (window.LogoCourse) gives
   // them Logo colours and an editor where a turtle draws the code. EDITOR_COURSE is true for all of these, as they bring their own editor.
   var LOGO_COURSE = document.currentScript && /^logo-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
@@ -36,7 +37,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1398,7 +1399,8 @@
   }
 
   function initTry(box) {
-    var code = box.querySelector("code").textContent;
+    var given = box.querySelector(".pc-given-html code");   // CSS Basic: index.html is folded under the CSS, not the first code block
+    var code = (given || box.querySelector("code")).textContent;
     // HTML Course 2: an example of several files has data-files ({ "styles.css": "..." }); its code blocks are all hidden for the editor
     var files = box.getAttribute("data-files") ? JSON.parse(box.getAttribute("data-files")) : null;
     var bar = el("p", "pc-try-bar");
@@ -1409,12 +1411,12 @@
     btn.addEventListener("click", function () {
       bar.remove();
       box.querySelector("pre").hidden = true;
-      box.querySelectorAll(".pc-file-block, .pc-example--files > .pc-file-label").forEach(function (b) { b.hidden = true; });
+      box.querySelectorAll(".pc-file-block, .pc-example--files > .pc-file-label, .pc-given-html").forEach(function (b) { b.hidden = true; });
       var pair = box.closest(".pc-pair");   // Python beside pseudocode: the editor needs the full width, so the pair stacks
       if (pair) { pair.classList.add("has-editor"); }
       var vfiles = box.getAttribute("data-vfiles") ? JSON.parse(box.getAttribute("data-vfiles")) : null;   // Python: the example's starting files
       if (vfiles) { box.querySelectorAll(".pc-vfile").forEach(function (b) { b.hidden = true; }); }   // the editor's Files panel shows them instead
-      var editor = new Editor(box, files ? { code: code, files: files } : vfiles ? { code: code, vfiles: vfiles } : { code: code });
+      var editor = new Editor(box, files ? { code: code, files: files, unlock: box.hasAttribute("data-unlock") } : vfiles ? { code: code, vfiles: vfiles } : { code: code });
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
@@ -1654,10 +1656,11 @@
   function initHelp(box, task, taskId, lessonId, onPass) {
     var solution = typeof task.solution === "string" ? task.solution.replace(/\s+$/, "") : "";
     var shown = solution;   // HTML Course 2: a solution of several files is shown file by file, each under its name
+    var skipMain = CSSC && task.solutionFiles && solution === String(task.starter || "").replace(/\s+$/, "");   // CSS Basic: the given HTML is not shown
     if (solution && task.solutionFiles) {
-      shown = "<!-- index.html -->\n" + solution + Object.keys(task.solutionFiles).map(function (k) {
+      shown = (skipMain ? "" : "<!-- index.html -->\n" + solution) + Object.keys(task.solutionFiles).map(function (k) {
         return "\n\n" + (/\.css$/i.test(k) ? "/* " + k + " */" : "<!-- " + k + " -->") + "\n" + task.solutionFiles[k].replace(/\s+$/, "");
-      }).join("");
+      }).join("").replace(/^\n+/, "");
     }
     var lines = shown ? shown.split("\n") : [];
     var canShow = lines.length > 0 && !SOLUTIONS_OFF;
@@ -1834,8 +1837,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
+  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1859,7 +1862,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1879,7 +1882,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Intermediate pages." : HTML2 ? " on the HTML and CSS Advanced pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Intermediate pages." : HTML2 ? " on the HTML and CSS Advanced pages." : CSSC ? " on the CSS Basic pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });

@@ -1,0 +1,1106 @@
+{
+ "title": "Section 1 Notes: Meet CSS",
+ "summary": "Detailed notes for Section 1 of CSS Basic: what CSS is, your first rule, the parts of a rule, the three places CSS can live with the link tag, and CSS comments, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-css-is",
+   "lesson": "what-css-is",
+   "title": "What CSS is",
+   "intro": "<p>A web page is made of two languages. <strong>HTML</strong> says what is on the page: the headings, paragraphs, pictures and links. <strong>CSS</strong> says how it looks: the colours, sizes, fonts and spacing. The look of something is its <strong>style</strong>. The same HTML can look completely different with different CSS.</p>",
+   "terms": [
+    {
+     "term": "CSS",
+     "say": "The language that says how a web page looks: colours, sizes and spacing."
+    },
+    {
+     "term": "Style",
+     "say": "How something looks: its colour, size, font and the space around it."
+    }
+   ],
+   "steps": [
+    "Open the <strong>index.html</strong> tab to see what is on the page. It is locked, because you only write CSS.",
+    "Open the <strong>styles.css</strong> tab. This is where your CSS goes.",
+    "Change a colour in styles.css.",
+    "Press <strong>Run</strong> and watch the page change. The words stay the same."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-plain-vs-styled.svg",
+     "alt": "The same HTML page twice. On the left, HTML only: a black heading Pet Club and black text on white. On the right, the same HTML with CSS: a white heading on a teal band and centred teal text on a pale blue page. HTML says what is on the page, and CSS says how it looks."
+    }
+   ],
+   "example": {
+    "title": "two looks for one page",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>black</code> to <code>white</code> and <code>gold</code> to <code>navy</code>. Press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Zoo</h1>",
+     "    <p>Open every day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  background-color: black;",
+      "}",
+      "h1 {",
+      "  color: gold;",
+      "}",
+      "p {",
+      "  color: white;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The HTML gives the heading and the paragraph.",
+     "The CSS makes the page dark, the heading gold and the paragraph white.",
+     "Changing only the CSS gives the page a new look."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "h1 { color: blue; }\n(page uses h2)",
+     "why": "A rule only styles the tags it names. If the page has no h1, nothing changes.",
+     "right": "h2 { color: blue; }"
+    },
+    {
+     "wrong": "Typing CSS into index.html",
+     "why": "In this course the HTML is given and locked. Your CSS goes in the styles.css tab.",
+     "right": "styles.css:\nh1 { color: blue; }"
+    }
+   ],
+   "remember": [
+    "HTML says what is on the page. CSS says how it looks.",
+    "The same HTML can look very different with different CSS."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A blue heading",
+     "task": "<p>Make the heading blue.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: blue; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The rule starts with h1, the tag the page uses.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A dark page",
+     "task": "<p>Give the body a black background and make the paragraph white, so it is easy to read.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: black;",
+       "}",
+       "p { color: white; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>body colours the whole page.</li><li>Light text on a dark background is easy to read.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Your own look",
+     "task": "<p>Give the Toy Shop page a look of your own: a background colour for the body, and different colours for the h1 and the p.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: ivory;",
+       "}",
+       "h1 { color: red; }",
+       "p { color: purple; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Your colours will be different. That is fine.</li><li>Check that all the text is easy to read.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-first-rule",
+   "lesson": "your-first-rule",
+   "title": "Your first rule",
+   "intro": "<p>CSS is written as <strong>rules</strong>. A rule picks what to style, then says how to style it. The rule <code>h1 { color: red; }</code> makes every h1 heading red. The property <strong>color</strong> sets the text colour. CSS uses the US spelling, with no u.</p>",
+   "terms": [
+    {
+     "term": "Rule",
+     "say": "One CSS instruction. It picks what to style and says how to style it."
+    },
+    {
+     "term": "color",
+     "say": "The property for text colour. CSS uses the US spelling, with no u."
+    }
+   ],
+   "steps": [
+    "Write the name of the tag to style, with no angle brackets: <code>h1</code>.",
+    "Add a space and an opening curly bracket <code>{</code>.",
+    "Write <code>color:</code>, a colour name such as <code>red</code>, and a semicolon.",
+    "Close the rule with <code>}</code>.",
+    "Press Run. Every h1 on the page is red."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-first-rule.svg",
+     "alt": "The rule h1 { color: red; } in the file styles.css, and the page it makes: the heading Hello is red, and the plain paragraph under it is not changed. A rule picks what to style, then says how to style it."
+    }
+   ],
+   "example": {
+    "title": "a rule for each tag",
+    "intro": "<p>Click <strong>Try it</strong>. Change <code>teal</code> to <code>crimson</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Zoo</h1>",
+     "    <p>Open every day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1 { color: teal; }",
+      "p { color: purple; }"
+     ]
+    },
+    "explain": [
+     "The h1 rule only styles the heading.",
+     "The p rule only styles the paragraph."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "h1 { colour: red; }",
+     "why": "CSS uses the US spelling. The browser ignores colour.",
+     "right": "h1 { color: red; }"
+    },
+    {
+     "wrong": "<h1> { color: red; }",
+     "why": "In CSS, the tag name has no angle brackets.",
+     "right": "h1 { color: red; }"
+    }
+   ],
+   "remember": [
+    "A rule starts with what to style, then the style inside curly brackets.",
+    "CSS spells colour as <code>color</code>, with no u.",
+    "Change the CSS and press Run to see the page change."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A red paragraph",
+     "task": "<p>Make the paragraph red.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p { color: red; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The rule starts with p.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the spelling",
+     "task": "<p>The heading should be green. Fix the rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { colour: green; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>CSS spells it color.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two colours",
+     "task": "<p>Make the heading orange and the paragraph navy.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: orange; }",
+       "p { color: navy; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Write one rule for each tag.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "parts-of-a-rule",
+   "lesson": "parts-of-a-rule",
+   "title": "The parts of a rule",
+   "intro": "<p>Every rule has the same parts: <code>selector { property: value; }</code>. The <strong>selector</strong> picks what to style. The <strong>property</strong> is what to change, and the <strong>value</strong> is its setting. A property, a colon, a value and a semicolon make a <strong>declaration</strong>. The <strong>curly brackets</strong> hold the declarations, and one rule can hold many of them.</p>",
+   "terms": [
+    {
+     "term": "Selector",
+     "say": "Picks which elements the rule styles."
+    },
+    {
+     "term": "Property",
+     "say": "The thing you want to change, like colour or size."
+    },
+    {
+     "term": "Value",
+     "say": "The setting you give the property."
+    },
+    {
+     "term": "Declaration",
+     "say": "One property and its value. It ends with a semicolon."
+    },
+    {
+     "term": "Curly brackets",
+     "say": "Hold the declarations for one selector."
+    }
+   ],
+   "steps": [
+    "Write the selector, then <code>{</code>.",
+    "On the next line, indent two spaces and write a declaration: <code>color: white;</code>.",
+    "Add more declarations, one on each line, each ending with a semicolon.",
+    "Close the rule with <code>}</code> on its own line.",
+    "Press Run. If nothing happens, check for a missing semicolon or bracket."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-rule-parts.svg",
+     "alt": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change, and the value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows the pattern selector { property: value; }."
+    }
+   ],
+   "example": {
+    "title": "a heading band",
+    "intro": "<p>Click <strong>Try it</strong>, then add <code>font-size: 48px;</code> as a new line and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Zoo</h1>",
+     "    <p>Open every day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1 {",
+      "  color: white;",
+      "  background-color: green;",
+      "  text-align: center;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The selector is h1.",
+     "The rule has three declarations.",
+     "background-color colours the space behind the text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "h1 {\n  color: navy\n  font-size: 40px;\n}",
+     "why": "The first declaration has no semicolon, so the browser cannot read the rule.",
+     "right": "h1 {\n  color: navy;\n  font-size: 40px;\n}"
+    },
+    {
+     "wrong": "h1 {\n  color = navy;\n}",
+     "why": "A declaration uses a colon, not an equals sign.",
+     "right": "h1 {\n  color: navy;\n}"
+    },
+    {
+     "wrong": "h1 {\n  color: navy;",
+     "why": "The rule has no closing bracket, so the rules after it can stop working.",
+     "right": "h1 {\n  color: navy;\n}"
+    }
+   ],
+   "remember": [
+    "A rule is <code>selector { property: value; }</code>.",
+    "Every declaration ends with a semicolon.",
+    "One pair of curly brackets can hold many declarations."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the parts",
+     "task": "<p>Write a rule that makes the paragraph brown. Then say which part is the selector, the property and the value.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p { color: brown; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>p is the selector.</li><li>color is the property and brown is the value.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the rule",
+     "task": "<p>The heading should be white on navy, but the rule does not work. Fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  color: white",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: white;",
+       "  background-color: navy;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Every declaration ends with a semicolon.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three declarations",
+     "task": "<p>Give the heading a text colour, a background colour and <code>text-align: center</code>, in one rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: yellow;",
+       "  background-color: purple;",
+       "  text-align: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>One pair of curly brackets holds all three declarations.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "where-css-lives",
+   "lesson": "where-css-lives",
+   "title": "Where CSS lives",
+   "intro": "<p>CSS can go in three places. An <strong>inline style</strong> is a style attribute on one tag. A <strong>style tag</strong> in the head holds rules for one page. A <strong>stylesheet</strong> is a separate .css file that many pages can share. A <strong>link tag</strong> in the head joins the stylesheet to the page. This course uses a stylesheet called styles.css, because one change restyles every page that links to it.</p>",
+   "terms": [
+    {
+     "term": "Inline style",
+     "say": "A style attribute on one tag. It styles only that tag."
+    },
+    {
+     "term": "style tag",
+     "say": "Holds rules in the head of one page."
+    },
+    {
+     "term": "Stylesheet",
+     "say": "A separate .css file of rules. Many pages can share it."
+    },
+    {
+     "term": "link tag",
+     "say": "Joins a stylesheet to a page. It goes in the head."
+    }
+   ],
+   "steps": [
+    "Write your rules in a file called <code>styles.css</code>.",
+    "In the head of each page, add <code>&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code>.",
+    "Check that the name in <code>href</code> matches the file name exactly, with the same small letters.",
+    "Press Run. Every page with the link uses the same rules."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-three-places.svg",
+     "alt": "Three places to write CSS. 1, an inline style: a style attribute on one tag, which styles only that tag. 2, a style tag in the head, which styles one page. 3, a stylesheet file called styles.css, which every page of a website can share. This course uses styles.css."
+    },
+    {
+     "src": "css-course/css-link-tag.svg",
+     "alt": "The head of index.html with a link tag: link rel equals stylesheet, href equals styles.css. An arrow joins it to the file styles.css, which holds a rule that makes h1 teal. href is the stylesheet's file name. The link goes in the head, and one stylesheet can style every page."
+    }
+   ],
+   "example": {
+    "title": "the link at work",
+    "intro": "<p>Click <strong>Try it</strong>, then click the index.html tab and find the link tag in the head.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Zoo</h1>",
+     "    <p>Open every day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1 { color: darkgreen; }"
+     ]
+    },
+    "explain": [
+     "The link tag in the head names styles.css.",
+     "So the rule in styles.css styles the heading."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "href=\"style.css\"",
+     "why": "The file is called styles.css. A name that does not match means no CSS at all.",
+     "right": "href=\"styles.css\""
+    },
+    {
+     "wrong": "<link href=\"styles.css\">",
+     "why": "Without rel=\"stylesheet\" the browser does not know it is a stylesheet.",
+     "right": "<link rel=\"stylesheet\"\n  href=\"styles.css\">"
+    }
+   ],
+   "remember": [
+    "CSS can go in three places: a style attribute, a style tag, or a stylesheet file.",
+    "One stylesheet can style every page of a website, so this course uses styles.css.",
+    "The link tag in the head joins styles.css to the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Use the stylesheet",
+     "task": "<p>Make the heading purple, using styles.css.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: purple; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The link tag in index.html already joins styles.css.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Move an inline style",
+     "task": "<p>In this task the index.html tab is unlocked. Delete the style attribute from the h1, and write the same style as a rule in styles.css.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 style=\"color: red;\">",
+      "      City Zoo",
+      "    </h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>",
+      "      City Zoo",
+      "    </h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: red; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The page looks the same, but the style now lives in styles.css.</li></ul>",
+     "unlock": true
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the link",
+     "task": "<p>The page has no style. The index.html tab is unlocked. Find the mistake in the link tag and fix it.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"style.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { color: green; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The href must say styles.css, the exact file name.</li></ul>",
+     "unlock": true
+    }
+   ]
+  },
+  {
+   "id": "css-comments",
+   "lesson": "css-comments",
+   "title": "CSS comments",
+   "intro": "<p>A <strong>CSS comment</strong> is a note for people. It starts with <code>/*</code> and ends with <code>*/</code>, and the browser skips everything between them. Use comments to label the parts of a stylesheet, or put one around a rule to switch it off while you test. HTML comments do not work in CSS.</p>",
+   "terms": [
+    {
+     "term": "CSS comment",
+     "say": "A note in your CSS. The browser skips it."
+    }
+   ],
+   "steps": [
+    "Type <code>/*</code>, your note, then <code>*/</code>.",
+    "Put a comment above a rule to say what it styles.",
+    "To switch a rule off, put <code>/*</code> before it and <code>*/</code> after it.",
+    "Press Run. Take the marks away to switch the rule on again."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-comment.svg",
+     "alt": "CSS comments. A comment between slash star and star slash, such as Main heading, is a note for people: the browser skips it. Putting a whole rule inside a comment switches it off while you test, so the paragraph is not red. HTML comments do not work in CSS."
+    }
+   ],
+   "example": {
+    "title": "a labelled stylesheet",
+    "intro": "<p>Click <strong>Try it</strong>. Take the comment marks away from the p rule and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Zoo</h1>",
+     "    <p>Open every day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "/* Heading */",
+      "h1 { color: navy; }",
+      "",
+      "/* Switched off */",
+      "/* p { color: red; } */"
+     ]
+    },
+    "explain": [
+     "The first comment labels the h1 rule.",
+     "The p rule is inside a comment, so the paragraph stays black."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<!-- Heading -->\nh1 { color: navy; }",
+     "why": "An HTML comment is not a CSS comment. It breaks the rule under it.",
+     "right": "/* Heading */\nh1 { color: navy; }"
+    },
+    {
+     "wrong": "/* Heading\nh1 { color: navy; }",
+     "why": "The comment never ends, so the rule is skipped too.",
+     "right": "/* Heading */\nh1 { color: navy; }"
+    }
+   ],
+   "remember": [
+    "A CSS comment starts with <code>/*</code> and ends with <code>*/</code>.",
+    "The browser ignores comments, so use them to explain your CSS.",
+    "HTML comments (<code>&lt;!-- --&gt;</code>) do not work in CSS."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Label a rule",
+     "task": "<p>Add a comment above the rule that says what it styles.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { color: teal; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Zoo</h1>",
+      "    <p>Open every day.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "/* Main heading */",
+       "h1 { color: teal; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Your words can be different.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Switch it off",
+     "task": "<p>Switch off the p rule with a comment, so the paragraph is black.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { color: blue; }",
+       "p { color: red; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: blue; }",
+       "/* p { color: red; } */"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The whole rule goes between /* and */.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the comment",
+     "task": "<p>The heading should be maroon. Fix the comment.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "<!-- Heading -->",
+       "h1 { color: maroon; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Toy Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Toy Shop</h1>",
+      "    <p>New games today!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "/* Heading */",
+       "h1 { color: maroon; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>CSS comments use /* and */.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
