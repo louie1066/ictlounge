@@ -7728,6 +7728,8 @@ main .bc-small-button, main .bc-small-button:hover { color: var(--text); text-de
   .bc-go:hover:not(:disabled):not(:active), .bc-ready:hover:not(:disabled):not(:active) { background: #23763b; transform: translateY(-3px); box-shadow: 0 9px 0 var(--bc-go-edge); }
   .bc-big-button:hover:not(:disabled) { background: #23763b; transform: translateY(-2px); box-shadow: 0 7px 0 var(--bc-go-edge); }
   .bc-big-button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--bc-go-edge); }
+  /* Grey Sticker book button: lifts its border to the blue arrow colour and brightens the face on hover */
+  .bc-small-button:hover:not(:disabled) { background: var(--surface); border-color: var(--bc-arrow); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .bc-go, .bc-ready, .bc-big-button { transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
