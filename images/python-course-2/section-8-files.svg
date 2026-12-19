@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A program writes data to a file called scores.txt and reads it back</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="24" y="100" width="140" height="96" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="94" y="142" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Python</text>
+  <text x="94" y="174" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">program</text>
+  <path d="M168 126H326" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="247" y="116" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">write</text>
+  <path d="M326 172H168" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="247" y="202" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">read</text>
+  <path d="M340 56H416L452 92V232H340Z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M416 56V92H452" fill="#e2e8f0" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="356" y="112" width="80" height="10" rx="3" fill="#1d4ed8" opacity="0.35"/>
+  <rect x="356" y="140" width="60" height="10" rx="3" fill="#1d4ed8" opacity="0.35"/>
+  <rect x="356" y="168" width="80" height="10" rx="3" fill="#1d4ed8" opacity="0.35"/>
+  <rect x="356" y="196" width="60" height="10" rx="3" fill="#1d4ed8" opacity="0.35"/>
+  <text x="396" y="262" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">scores.txt</text>
+  <rect x="70" y="290" width="340" height="36" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="240" y="315" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">f = open("scores.txt")</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of five scores, 7, 3, 9, 4 and 6, in numbered boxes. The largest is 9, the total is 29 and the average is 5.8</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="30" y="40" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">scores</text>
+  <rect x="64" y="82" width="64" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="96" y="122" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">7</text>
+  <text x="96" y="168" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">0</text>
+  <rect x="136" y="82" width="64" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="168" y="122" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">3</text>
+  <text x="168" y="168" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">1</text>
+  <rect x="208" y="82" width="64" height="58" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="122" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">9</text>
+  <text x="240" y="168" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">2</text>
+  <rect x="280" y="82" width="64" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="312" y="122" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">4</text>
+  <text x="312" y="168" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">3</text>
+  <rect x="352" y="82" width="64" height="58" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="384" y="122" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">6</text>
+  <text x="384" y="168" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">4</text>
+  <text x="240" y="56" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">largest</text>
+  <path d="M240 64V80" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="64" y="212" width="168" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="148" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">total = 29</text>
+  <rect x="248" y="212" width="168" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="332" y="246" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">average = 5.8</text>
+  <text x="240" y="312" font-size="17" text-anchor="middle" fill="#475569">sum of the values, then divide by the count</text>
+</svg>

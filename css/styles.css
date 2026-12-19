@@ -6375,12 +6375,15 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-lesson-link::before { content: counter(pcl) "."; min-width: 1.6em; color: var(--text-muted); }
 .pc-lesson-link:hover, .pc-lesson-link:focus-visible { background: var(--current-row); border-left-color: #EF5D15; }
 .pc-lesson-link .pc-lesson-name { flex: 1 1 auto; }
-/* Section picture (trial): desktop only. The lesson links take the left half of the card, the picture the right half. */
+/* Section picture: desktop only. The lesson links take the left half of the card and the picture the right half.
+   The picture is as tall as the links (it is positioned inside its box, so it never makes the card taller) and sits on a
+   white card, or a soft grey-blue one in dark mode. The pictures are transparent SVGs. */
 .pc-section-pic { display: none; }
 @media (min-width: 1024px) {
-  .pc-section-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-  .pc-section-pic { display: block; margin: 14px 0 0; }
-  .pc-section-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+  .pc-section-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .pc-section-pic { display: block; position: relative; min-height: 240px; margin: 14px 0 8px; background: #ffffff; border: 1px solid var(--border); border-radius: 4px; }
+  .pc-section-pic img { position: absolute; top: 8px; left: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; }
+  :root[data-theme="dark"] .pc-section-pic { background: #d9e2ec; }
 }
 .pc-tick { flex: none; margin-left: auto; color: #15803d; font-weight: 700; }
 :root[data-theme="dark"] .pc-tick { color: #4ade80; }
