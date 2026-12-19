@@ -598,6 +598,53 @@
     g.drawStrip();
   };
 
+  // Drag a placed block out of Pip's code to take it away. Let go inside the code area and it stays where it was.
+  // A tap (no drag) still takes the block away, so both ways work. Works with finger, pen and mouse.
+  Game.prototype.dragOut = function (node, list, i) {
+    var g = this;
+    node.addEventListener("pointerdown", function (e) {
+      if (g.running || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var id = e.pointerId, sx = e.clientX, sy = e.clientY, ghost = null, out = false;
+      function leaving(x, y) {                      // outside the code area, with a little room so a wobble does not count
+        var r = g.strip.getBoundingClientRect(), m = 12;
+        return x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m;
+      }
+      function move(ev) {
+        if (ev.pointerId !== id) return;
+        if (!ghost) {
+          if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 10) return;   // small movement is still a tap
+          ghost = node.cloneNode(true);
+          ["aria-label", "data-path", "id"].forEach(function (a) { ghost.removeAttribute(a); });
+          ghost.setAttribute("aria-hidden", "true");
+          ghost.tabIndex = -1;
+          ghost.className += " bc-ghost";
+          g.root.appendChild(ghost);
+          node.classList.add("is-dragging");
+        }
+        ev.preventDefault();
+        ghost.style.left = ev.clientX + "px";
+        ghost.style.top = ev.clientY + "px";
+        out = leaving(ev.clientX, ev.clientY);
+        ghost.classList.toggle("is-leaving", out);
+      }
+      function end(ev) {
+        if (ev.pointerId !== id) return;
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", end);
+        document.removeEventListener("pointercancel", end);
+        if (!ghost) return;                         // it was a tap: the click handler takes the block away
+        ghost.remove();
+        node.classList.remove("is-dragging");
+        g.justDragged = true;                       // the click that follows a drag must not remove it a second time
+        setTimeout(function () { g.justDragged = false; }, 80);
+        if (out && ev.type === "pointerup" && !g.running) g.remove(list, i);
+      }
+      document.addEventListener("pointermove", move, { passive: false });
+      document.addEventListener("pointerup", end);
+      document.addEventListener("pointercancel", end);
+    });
+  };
+
   Game.prototype.inside = function (block, wanted) {
     var g = this;
     return block.body.some(function (b) { return b === wanted || (b.op === "repeat" && g.inside(b, wanted)); });
@@ -622,7 +669,8 @@
           var rm = el("button", "bc-block bc-block--repeat bc-block--placed", blockIcon("repeat"));
           rm.type = "button";
           rm.setAttribute("aria-label", "Take away the repeat block");
-          rm.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
+          g.dragOut(rm, list, i);
           var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + new Array(b.n + 1).join("&#9679;") + '</span><span class="bc-loop-num">' + b.n + '</span>');
           count.type = "button";
           count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
@@ -643,7 +691,8 @@
           btn.type = "button";
           btn.dataset.path = path;
           btn.setAttribute("aria-label", BLOCK_NAME[b.op] + ". Tap to take it away.");
-          btn.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          btn.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
+          g.dragOut(btn, list, i);
           into.appendChild(btn);
         }
       });
