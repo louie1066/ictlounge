@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Mixing light with rgb. Red, green and blue light overlap. Red and green make yellow, green and blue make cyan, red and blue make magenta, and all three make white. rgb(255, 255, 0) is yellow. Each number goes from 0 to 255</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">rgb mixes red, green and blue light</text>
+  <rect x="20" y="58" width="330" height="270" rx="10" fill="#000000"/>
+  <g style="isolation:isolate"><circle cx="142" cy="160" r="78" fill="#ff0000" style="mix-blend-mode:screen"/><circle cx="228" cy="160" r="78" fill="#00ff00" style="mix-blend-mode:screen"/><circle cx="185" cy="232" r="78" fill="#0000ff" style="mix-blend-mode:screen"/></g>
+  <rect x="368" y="82" width="36" height="36" rx="6" fill="#ffff00" stroke="#475569" stroke-width="2"/>
+  <text x="414" y="108" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">red + green = yellow</text>
+  <rect x="368" y="144" width="36" height="36" rx="6" fill="#00ffff" stroke="#475569" stroke-width="2"/>
+  <text x="414" y="170" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">green + blue = cyan</text>
+  <rect x="368" y="206" width="36" height="36" rx="6" fill="#ff00ff" stroke="#475569" stroke-width="2"/>
+  <text x="414" y="232" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">red + blue = magenta</text>
+  <rect x="368" y="268" width="36" height="36" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="414" y="294" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">all three = white</text>
+  <rect x="20" y="346" width="600" height="58" rx="8" fill="#0b1220"/>
+  <text x="34" y="384.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">rgb(255, 255, 0)</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each number goes from 0 (off) to 255 (full).</text>
+</svg>

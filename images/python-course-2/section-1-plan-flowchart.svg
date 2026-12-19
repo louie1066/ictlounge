@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 406" width="480" height="406" font-family="Arial, Helvetica, sans-serif">
+  <title>A small flowchart: start, input a mark, decide if the mark is 50 or more, output Pass or Retry, then stop</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="406" fill="#ffffff"/>
+  <rect x="170" y="8" width="140" height="40" rx="20" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="240" y="35" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">START</text>
+  <path d="M240 49V66" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <polygon points="150,68 346,68 330,112 134,112" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="97" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">INPUT Mark</text>
+  <path d="M240 113V132" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <polygon points="240,134 345,182 240,230 135,182" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="189" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">Mark &gt;= 50?</text>
+  <path d="M134 182H115V268" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="124" y="170" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700">Yes</text>
+  <path d="M346 182H365V268" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="356" y="170" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700">No</text>
+  <polygon points="30,270 216,270 200,314 14,314" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115" y="299" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">OUTPUT "Pass"</text>
+  <polygon points="280,270 466,270 450,314 264,314" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="365" y="299" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">OUTPUT "Retry"</text>
+  <path d="M115 315V338H365V315" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M240 338V356" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="170" y="358" width="140" height="40" rx="20" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="240" y="385" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">STOP</text>
+</svg>

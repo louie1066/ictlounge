@@ -2072,11 +2072,11 @@ def home_ico(name, cls="home-ico"):
 
 
 def home_tile(href, icon, label, title, text, feature=False):
-    """One section tile: icon, small count label, title, two sentences and an arrow."""
+    """One section tile: icon, title, small count label, two sentences and an arrow."""
     return (f'<a class="home-tile{" home-tile--feature" if feature else ""}" href="{href}">'
             f'<span class="home-tile-icon">{home_ico(icon)}</span>'
-            f'<span class="home-tile-label">{esc(label)}</span>'
             f'<h3 class="home-tile-title">{esc(title)}</h3>'
+            f'<span class="home-tile-label">{esc(label)}</span>'
             f'<p class="home-tile-text">{esc(text)}</p>'
             f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></a>')
 
@@ -4763,13 +4763,13 @@ def tools_side(current=None):
 
 
 def tool_card(tool):
-    """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, one-line label, title).
+    """One tool card on the Tools landing page: the same card as a unit on the IGCSE course pages (icon, title, then the one-line description).
     The icon is images/pdf-tools/<tool id>.svg (drawn by scripts/make_pdf_tool_icons.py)."""
     icon = tool["id"] if (ROOT / "images" / "pdf-tools" / f'{tool["id"]}.svg').exists() else UNIT_ICON_FALLBACK
     folder = "pdf-tools" if icon == tool["id"] else "units"
     return (f'<a class="card card-link" href="{tool["id"]}.html"><div class="card-head">'
             f'<span class="unit-icon"><img class="unit-icon-svg" src="../images/{folder}/{icon}.svg" alt="" width="40" height="40"></span>'
-            f'<div><p class="card-label">{esc(tool["blurb"])}</p><h3 class="card-title">{esc(tool["title"])}</h3></div></div></a>')
+            f'<div><h3 class="card-title">{esc(tool["title"])}</h3><p class="card-label">{esc(tool["blurb"])}</p></div></div></a>')
 
 
 def tools_index_content():
@@ -5646,6 +5646,12 @@ def pycourse_index_content(course):
                 f'<li><a class="pc-lesson-link" href="{lesson["id"]}.html" data-pc-link="{lesson["id"]}">'
                 f'<span class="pc-lesson-name">{esc(lesson["title"])}</span></a></li>' for lesson in section["lessons"])
             body = f'<ol class="pc-lesson-list">{rows}</ol>'
+            # Optional section picture (course.json "picture": {"src", "alt", "width", "height"}): on desktop the lesson
+            # links take the left half of the card and the picture the right half. Hidden on phones and tablets (CSS).
+            pic = section.get("picture")
+            if pic:
+                body = (f'<div class="pc-section-body">{body}<figure class="pc-section-pic"><img src="../images/{esc(pic["src"])}" '
+                        f'alt="{esc(pic["alt"])}" width="{pic["width"]}" height="{pic["height"]}" loading="lazy" decoding="async"></figure></div>')
             badge = f'<p class="pc-progress-text" data-pc-section-progress="{section["number"]}"></p>'
         else:
             body = ""

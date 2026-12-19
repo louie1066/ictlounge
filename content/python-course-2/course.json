@@ -7,6 +7,8 @@
   "teaches": "Python programming and Cambridge IGCSE pseudocode: planning, flowcharts, strings, validation, arrays, files and testing",
   "sections": [
     {"number": 1, "title": "Plan Before You Code", "file": "section-1.json", "notes": "notes-1.json",
+     "picture": {"src": "python-course-2/section-1-plan-flowchart.svg", "width": 480, "height": 406,
+                 "alt": "A small flowchart: start, input a mark, decide if the mark is 50 or more, output Pass or Retry, then stop"},
      "summary": "Follow the four stages of making a program. Break a problem into parts, read flowcharts and Cambridge pseudocode, and turn a flowchart into a working Python program."},
     {"number": 2, "title": "Working with Strings", "file": "section-2.json", "notes": "notes-2.json",
      "summary": "Count, slice and join text. Loop over letters, search and split strings, and tidy output with f-strings."},
@@ -22,7 +24,7 @@
      "summary": "Use rows and columns. Loop through a grid and total each row and column."},
     {"number": 8, "title": "File Handling", "file": "section-8.json", "notes": "notes-8.json",
      "summary": "Save data in a file, read it back and add to it."},
-    {"number": 9, "title": "Data Analysis", "file": "section-9.json",
+    {"number": 9, "title": "Data Analysis", "file": "section-9.json", "notes": "notes-9.json",
      "summary": "Read data from a file, run the standard methods on it, and print a report and a text bar chart."},
     {"number": 10, "title": "Testing, Debugging and Exam-style Problems",
      "summary": "Trace whole algorithms, find and fix errors, and practise exam-style scenario problems."},

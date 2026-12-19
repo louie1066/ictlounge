@@ -1,0 +1,1670 @@
+{
+ "title": "Section 9 Notes: Data Analysis",
+ "summary": "Detailed notes for Section 9 of Python for Real Projects: the analysis pipeline, skipping bad rows, totals, averages and extremes, counting groups, tidy reports with f-strings and text bar charts, with Python beside Cambridge pseudocode, trace tables to fill in and practice tasks.",
+ "concepts": [
+  {
+   "id": "the-analysis-pipeline",
+   "lesson": "the-analysis-pipeline",
+   "title": "The analysis pipeline",
+   "intro": "<p><strong>Data analysis</strong> turns a file full of readings into useful facts, such as the average or the hottest day. Every analysis program follows the same four stages: load, clean, analyse, report.</p>",
+   "terms": [
+    {
+     "term": "Data analysis",
+     "say": "Using a program to find useful facts in data.",
+     "eg": "average, highest, count",
+     "mark": "average"
+    },
+    {
+     "term": "Pipeline",
+     "say": "Steps done in order, where the result of each step feeds the next: load, clean, analyse, report.",
+     "eg": "load, clean, analyse, report",
+     "mark": "load"
+    },
+    {
+     "term": "Raw data",
+     "say": "Data exactly as it is in the file, before it has been checked.",
+     "eg": "Mon,18",
+     "mark": "Mon"
+    },
+    {
+     "term": "Stage",
+     "say": "One step of the pipeline with one job, such as load or clean.",
+     "eg": "# Stage 1: load",
+     "mark": "Stage 1"
+    },
+    {
+     "term": "Clean data",
+     "say": "Data after the bad rows have been taken out. Only clean data is analysed.",
+     "eg": "temps = [18, 24, 18]",
+     "mark": "temps"
+    }
+   ],
+   "steps": [
+    "<strong>Load</strong>: read each line of the file into arrays (lists).",
+    "<strong>Clean</strong>: check every reading and leave out the bad ones (part 2).",
+    "<strong>Analyse</strong>: work out totals, averages, the highest and the lowest (parts 3 and 4).",
+    "<strong>Report</strong>: show the results in a tidy way, with headings and bar charts (parts 5 and 6).",
+    "Each line of <code>weather.txt</code> is a record, such as <code>Mon,18</code>: a day, a comma, then a temperature.",
+    "<code>p = rec.split(\",\")</code> cuts the record into fields. <code>p[0]</code> is the day and <code>p[1]</code> is the temperature as text.",
+    "Load the fields into parallel arrays: <code>days</code> and <code>temps</code>. The same index belongs to the same day."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-pipeline.svg",
+     "alt": "The analysis pipeline: 1 Load the file, 2 Clean by skipping bad rows, 3 Analyse with totals and groups, 4 Report the results. The result of each stage feeds the next",
+     "width": 640,
+     "height": 380,
+     "caption": "Load, clean, analyse, report."
+    },
+    {
+     "src": "python-course-2/data-parallel-arrays.svg",
+     "alt": "The file weather.txt holds the lines Mon,18 and Tue,21 down to Fri,16. Loading it makes two parallel lists: days holds Mon, Tue, Wed, Thu, Fri and temps holds 18, 21, 19, 24, 16. The same place in each list belongs to the same reading",
+     "width": 640,
+     "height": 450,
+     "caption": "Each record goes into two parallel arrays."
+    }
+   ],
+   "example": {
+    "title": "load the weather",
+    "intro": "<p>Click <strong>Try it</strong>. The Files panel holds <code>weather.txt</code>. Then add a line, such as <code>Sat,20</code>, and run it again.</p>",
+    "code": [
+     "days = []",
+     "temps = []",
+     "f = open(\"weather.txt\", \"r\")",
+     "for line in f:",
+     "    rec = line.strip()",
+     "    p = rec.split(\",\")",
+     "    days.append(p[0])",
+     "    temps.append(int(p[1]))",
+     "f.close()",
+     "print(days)",
+     "print(temps)"
+    ],
+    "pseudo": [
+     "Count ← 0",
+     "File ← \"weather.txt\"",
+     "OPENFILE File FOR READ",
+     "WHILE NOT EOF(File)",
+     "  READFILE File, Rec",
+     "  Count ← Count + 1",
+     "  // Split Rec at the comma",
+     "  Days[Count] ← Field1",
+     "  Temps[Count] ← Field2",
+     "ENDWHILE",
+     "CLOSEFILE File"
+    ],
+    "vfiles": {
+     "weather.txt": [
+      "Mon,18",
+      "Tue,21",
+      "Wed,19",
+      "Thu,24",
+      "Fri,16"
+     ]
+    },
+    "explain": [
+     "The program shows <code>['Mon', 'Tue', 'Wed', 'Thu', 'Fri']</code> and <code>[18, 21, 19, 24, 16]</code>.",
+     "This is the load stage. The other stages use the two arrays, not the file.",
+     "Pseudocode has no <code>split</code>, so it uses <code>Field1</code> and <code>Field2</code> for the two parts of the record."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "temps.append(p[1])",
+     "why": "p[1] is text. The analyse stage cannot add or compare text as numbers.",
+     "right": "temps.append(int(p[1]))"
+    },
+    {
+     "wrong": "days.append(p[1])",
+     "why": "Indexes start at 0. The day is the first field, p[0].",
+     "right": "days.append(p[0])"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the readings",
+     "task": "<p>Open <code>sun.txt</code> and count its lines. It should show <code>Readings: 4</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "count = 0",
+      "f = open(\"sun.txt\", \"r\")",
+      "for line in f:",
+      "    count = count + 1",
+      "f.close()",
+      "print(\"Readings:\", count)"
+     ],
+     "solution_pseudo": [
+      "Count ← 0",
+      "OPENFILE \"sun.txt\" FOR READ",
+      "WHILE NOT EOF(\"sun.txt\")",
+      "  READFILE \"sun.txt\", Rec",
+      "  Count ← Count + 1",
+      "ENDWHILE",
+      "CLOSEFILE \"sun.txt\"",
+      "OUTPUT \"Readings: \", Count"
+     ],
+     "explain": "<p>Each time round the loop is one line, so the counter goes up by 1.</p>",
+     "vfiles": {
+      "sun.txt": [
+       "Mon,6",
+       "Tue,8",
+       "Wed,3",
+       "Thu,9"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Load the sunshine",
+     "task": "<p><code>sun.txt</code> holds the hours of sunshine for each day, such as <code>Mon,6</code>. Load it into <code>days</code> and <code>hours</code> and show both. It should show <code>['Mon', 'Tue', 'Wed', 'Thu']</code> and <code>[6, 8, 3, 9]</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "days = []",
+      "hours = []",
+      "f = open(\"sun.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    days.append(p[0])",
+      "    hours.append(int(p[1]))",
+      "f.close()",
+      "print(days)",
+      "print(hours)"
+     ],
+     "explain": "<p>The same pattern as the example: strip, split, then add each field to its own array.</p>",
+     "vfiles": {
+      "sun.txt": [
+       "Mon,6",
+       "Tue,8",
+       "Wed,3",
+       "Thu,9"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Two stages",
+     "task": "<p>Load <code>sun.txt</code> into <code>hours</code> (stage 1). Then, in a separate loop over <code>hours</code>, add them up (stage 2). Show <code>Total sun: 26</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "# Stage 1: load",
+      "hours = []",
+      "f = open(\"sun.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    hours.append(int(p[1]))",
+      "f.close()",
+      "# Stage 2: analyse",
+      "total = 0",
+      "for h in hours:",
+      "    total = total + h",
+      "print(\"Total sun:\", total)"
+     ],
+     "explain": "<p>Keeping the stages apart means you can test the load on its own before you add the maths.</p>",
+     "vfiles": {
+      "sun.txt": [
+       "Mon,6",
+       "Tue,8",
+       "Wed,3",
+       "Thu,9"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Plan the pipeline: load, clean, analyse, report.",
+    "Load the file into parallel arrays first.",
+    "Give each stage one job."
+   ]
+  },
+  {
+   "id": "skipping-bad-rows",
+   "lesson": "skipping-bad-rows",
+   "title": "Skipping bad rows",
+   "intro": "<p>Real files have mistakes: a missing reading, or a word where a number should be. The clean stage checks every row, skips the bad ones and counts them, so the analysis only uses good data.</p>",
+   "terms": [
+    {
+     "term": "Bad row",
+     "say": "A line that is missing a part or holds the wrong kind of data.",
+     "eg": "Wed,abc",
+     "mark": "abc"
+    },
+    {
+     "term": "ValueError",
+     "say": "The error int() gives when the text is not a number, such as \"abc\".",
+     "eg": "int(\"abc\")",
+     "mark": "abc"
+    },
+    {
+     "term": "Skip",
+     "say": "Leave a bad row out and carry on with the next one.",
+     "eg": "skipped = skipped + 1",
+     "mark": "skipped"
+    },
+    {
+     "term": "Empty field",
+     "say": "A field with nothing in it. Tue, splits into Tue and an empty string.",
+     "eg": "p = [\"Tue\", \"\"]",
+     "mark": "\"\""
+    },
+    {
+     "term": "Skipped count",
+     "say": "A counter of the bad rows left out, so the report can say how many there were.",
+     "eg": "skipped = skipped + 1",
+     "mark": "skipped"
+    }
+   ],
+   "steps": [
+    "<code>Tue,</code> has an empty field: <code>p[1]</code> is <code>\"\"</code>.",
+    "<code>Wed,abc</code> has the wrong kind of data: <code>p[1]</code> is <code>\"abc\"</code>.",
+    "<code>int(\"\")</code> and <code>int(\"abc\")</code> both stop the program with a <code>ValueError</code>.",
+    "Put the risky lines under <code>try:</code>. If <code>int()</code> fails, Python jumps to <code>except ValueError:</code>.",
+    "In <code>except</code>, add 1 to <code>skipped</code>. The loop then carries on with the next line.",
+    "Append to the arrays only inside <code>try</code>, after <code>int()</code> worked, so bad rows never reach them.",
+    "Pseudocode has no <code>try</code>. The notes show the Python only for this part."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-bad-rows.svg",
+     "alt": "The file weather.txt has five rows. Mon,18, Thu,24 and Fri,18 are good. Tue, is a bad row because the number is missing. Wed,abc is a bad row because abc is not a number. A bad row is missing a part or holds the wrong kind of data",
+     "width": 640,
+     "height": 470,
+     "caption": "Two kinds of bad row."
+    },
+    {
+     "src": "python-course-2/data-try-except.svg",
+     "alt": "A flow of try and except. The program tries t = int(p[1]). If it works, it uses the number and adds it to the lists. If it gives a ValueError, the except part skips the row. Then the loop carries on with the next row",
+     "width": 640,
+     "height": 430,
+     "caption": "except runs when int() fails."
+    },
+    {
+     "src": "python-course-2/data-skip-count.svg",
+     "alt": "Of the five rows, Mon,18 and Thu,24 and Fri,18 are good and go into the days and temps lists. The bad rows Tue, and Wed,abc are skipped, and the program adds 1 to a skipped counter each time, so skipped is 2",
+     "width": 640,
+     "height": 440,
+     "caption": "Skip the row and count it."
+    }
+   ],
+   "example": {
+    "title": "skip and count",
+    "intro": "<p>Click <strong>Try it</strong>. Then fix <code>Tue,</code> in the Files panel to <code>Tue,20</code> and run it again.</p>",
+    "code": [
+     "days = []",
+     "temps = []",
+     "skipped = 0",
+     "f = open(\"weather.txt\", \"r\")",
+     "for line in f:",
+     "    rec = line.strip()",
+     "    p = rec.split(\",\")",
+     "    try:",
+     "        t = int(p[1])",
+     "        days.append(p[0])",
+     "        temps.append(t)",
+     "    except ValueError:",
+     "        skipped = skipped + 1",
+     "f.close()",
+     "print(len(temps), \"good rows\")",
+     "print(skipped, \"skipped\")"
+    ],
+    "vfiles": {
+     "weather.txt": [
+      "Mon,18",
+      "Tue,",
+      "Wed,abc",
+      "Thu,24",
+      "Fri,18"
+     ]
+    },
+    "explain": [
+     "The program shows <code>3 good rows</code> and <code>2 skipped</code>.",
+     "After the fix it shows <code>4 good rows</code> and <code>1 skipped</code>.",
+     "The program never crashes, whatever is in the file."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. The first row is done for you. Write the value of rec and skipped each time round the loop, then the output.",
+     "code": [
+      "days = []",
+      "temps = []",
+      "skipped = 0",
+      "f = open(\"weather.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        t = int(p[1])",
+      "        days.append(p[0])",
+      "        temps.append(t)",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(len(temps), \"good rows\")",
+      "print(skipped, \"skipped\")"
+     ],
+     "vfiles": {
+      "weather.txt": [
+       "Mon,18",
+       "Tue,",
+       "Wed,abc",
+       "Thu,24",
+       "Fri,18"
+      ]
+     },
+     "columns": [
+      "rec",
+      "skipped",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "Mon,18",
+       "",
+       ""
+      ],
+      [
+       "Tue,",
+       "1",
+       ""
+      ],
+      [
+       "Wed,abc",
+       "2",
+       ""
+      ],
+      [
+       "Thu,24",
+       "",
+       ""
+      ],
+      [
+       "Fri,18",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "3 good rows"
+      ],
+      [
+       "",
+       "",
+       "2 skipped"
+      ]
+     ],
+     "given": 1,
+     "explain": "Tue, has an empty field and Wed,abc is not a number, so int() fails on both and skipped goes up to 2. The other 3 rows reach temps."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "temps.append(int(p[1]))",
+     "why": "Outside try, a bad row stops the program with a ValueError.",
+     "right": "    t = int(p[1])"
+    },
+    {
+     "wrong": "except:",
+     "why": "A bare except hides every error, even typing mistakes. Name the error you expect.",
+     "right": "except ValueError:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is it a number?",
+     "task": "<p>Ask <code>Reading: </code>. If it is a whole number, show <code>OK</code>. If not, show <code>Bad row</code>. Test it: <code>12</code> shows <code>OK</code>. <code>abc</code> shows <code>Bad row</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "s = input(\"Reading: \")",
+      "try:",
+      "    n = int(s)",
+      "    print(\"OK\")",
+      "except ValueError:",
+      "    print(\"Bad row\")"
+     ],
+     "explain": "<p>If <code>int(s)</code> fails, the <code>print(\"OK\")</code> line never runs.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rain readings",
+     "task": "<p><code>rain.txt</code> holds the rain in mm for each day. Load the good readings into <code>rain</code> and count the bad rows. It should show <code>3 good rows</code> and <code>2 skipped</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "rain = []",
+      "skipped = 0",
+      "f = open(\"rain.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        rain.append(int(p[1]))",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(len(rain), \"good rows\")",
+      "print(skipped, \"skipped\")"
+     ],
+     "explain": "<p><code>0</code> is a good reading: a dry day. Only <code>x</code> and the empty field are bad.</p>",
+     "vfiles": {
+      "rain.txt": [
+       "Mon,5",
+       "Tue,x",
+       "Wed,0",
+       "Thu,",
+       "Fri,2"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Total the good rows",
+     "task": "<p><code>sales.txt</code> holds the cakes sold each day. Add up the good rows and count the bad ones. Show <code>Total: 10</code> and <code>Skipped: 2</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "total = 0",
+      "skipped = 0",
+      "f = open(\"sales.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        n = int(p[1])",
+      "        total = total + n",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(\"Total:\", total)",
+      "print(\"Skipped:\", skipped)"
+     ],
+     "explain": "<p>Add inside <code>try</code>, after <code>int()</code> worked. A bad row adds nothing.</p>",
+     "vfiles": {
+      "sales.txt": [
+       "Mon,3",
+       "Tue,x",
+       "Wed,5",
+       "Thu,",
+       "Fri,2"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Check every row before you use it. <code>int()</code> on bad text gives a <code>ValueError</code>, so catch it with <code>try</code> and <code>except</code>.",
+    "Skip a bad row, and count how many you skipped."
+   ]
+  },
+  {
+   "id": "totals-averages-and-extremes",
+   "lesson": "totals-averages-and-extremes",
+   "title": "Totals, averages and extremes",
+   "intro": "<p>The analyse stage works on the clean arrays. Three standard jobs come up again and again: the total, the average, and the highest or lowest reading with its day.</p>",
+   "terms": [
+    {
+     "term": "Range",
+     "say": "The highest minus the lowest. It shows how spread out the readings are.",
+     "eg": "rng = top - low",
+     "mark": "top - low"
+    },
+    {
+     "term": "Hand check",
+     "say": "Working out the answer yourself, so you can test that the program is right.",
+     "eg": "18 + 24 + 18 = 60",
+     "mark": "60"
+    }
+   ],
+   "steps": [
+    "Total: start at 0 and add each reading in a loop.",
+    "Average: divide the total by <code>len(temps)</code>, the number of good readings. Do not divide by the number of lines in the file.",
+    "Highest: keep <code>best</code>, the index of the highest so far. Start at 0, the first reading.",
+    "If <code>temps[i] &gt; temps[best]</code>, the new reading is higher, so <code>best = i</code>.",
+    "<code>days[best]</code> is the day of the highest reading, because the arrays are parallel.",
+    "Lowest: the same, with <code>&lt;</code> in place of <code>&gt;</code>.",
+    "Test with a small file and do a hand check: work out the answer yourself first."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-average.svg",
+     "alt": "The good readings are 18, 24 and 18. The total is 60. The average is the total divided by the number of good readings, 60 divided by 3, which is 20.0. It is not 60 divided by 5 lines, because two rows were skipped",
+     "width": 640,
+     "height": 460,
+     "caption": "Divide by the good readings only."
+    },
+    {
+     "src": "python-course-2/data-highest.svg",
+     "alt": "Three readings sit in places 0, 1 and 2 with the values 18, 24 and 18 and the days Mon, Thu and Fri. The program keeps the place of the highest in best, which is 1. Then days[best] gives Thu and temps[best] gives 24",
+     "width": 640,
+     "height": 440,
+     "caption": "best holds the index of the highest."
+    }
+   ],
+   "example": {
+    "title": "average and hottest",
+    "intro": "<p>Click <strong>Try it</strong>. Do a hand check: (18 + 24 + 18) / 3 = 20. Then change 24 to 30 and run it again.</p>",
+    "code": [
+     "temps = [18, 24, 18]",
+     "days = [\"Mon\", \"Thu\", \"Fri\"]",
+     "total = 0",
+     "best = 0",
+     "for i in range(len(temps)):",
+     "    total = total + temps[i]",
+     "    if temps[i] > temps[best]:",
+     "        best = i",
+     "avg = total / len(temps)",
+     "print(\"Average:\", avg)",
+     "print(\"Hottest:\", days[best])"
+    ],
+    "pseudo": [
+     "Total ← 0",
+     "Best ← 1",
+     "FOR I ← 1 TO 3",
+     "  Total ← Total + Temps[I]",
+     "  IF Temps[I] > Temps[Best]",
+     "    THEN",
+     "      Best ← I",
+     "  ENDIF",
+     "NEXT I",
+     "Avg ← Total / 3",
+     "OUTPUT \"Average: \", Avg",
+     "OUTPUT \"Hottest: \", Days[Best]"
+    ],
+    "explain": [
+     "The program shows <code>Average: 20.0</code> and <code>Hottest: Thu</code>.",
+     "One loop does two jobs: it adds to the total and checks for a new highest.",
+     "Pseudocode arrays usually start at 1, so <code>Best</code> starts at 1."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. The first row is done for you. Write the value of i and best each time they change, then the output.",
+     "code": [
+      "temps = [18, 24, 12, 24]",
+      "days = [\"A\", \"B\", \"C\", \"D\"]",
+      "best = 0",
+      "for i in range(4):",
+      "    if temps[i] > temps[best]:",
+      "        best = i",
+      "print(days[best], temps[best])"
+     ],
+     "columns": [
+      "i",
+      "best",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "1",
+       "1",
+       ""
+      ],
+      [
+       "2",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "B 24"
+      ]
+     ],
+     "given": 1,
+     "explain": "24 beats 18, so best becomes 1. 12 is lower, and the second 24 is not higher than 24, so best stays 1 and the program shows the first hottest day, B."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "avg = total / 5",
+     "why": "5 is the number of lines. Bad rows were skipped, so divide by the good readings.",
+     "right": "avg = total / len(temps)"
+    },
+    {
+     "wrong": "if temps[i] > best:",
+     "why": "best is a position, not a reading. Compare with the reading at that position.",
+     "right": "if temps[i] > temps[best]:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Average sunshine",
+     "task": "<p>Find the average of the hours in <code>hours</code>. It should show <code>Average: 6.0</code>.</p>",
+     "starter": [
+      "hours = [6, 8, 4]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "hours = [6, 8, 4]",
+      "total = 0",
+      "for h in hours:",
+      "    total = total + h",
+      "avg = total / len(hours)",
+      "print(\"Average:\", avg)"
+     ],
+     "solution_pseudo": [
+      "Total ← 0",
+      "FOR I ← 1 TO 3",
+      "  Total ← Total + Hours[I]",
+      "NEXT I",
+      "Avg ← Total / 3",
+      "OUTPUT \"Average: \", Avg"
+     ],
+     "explain": "<p>Hand check: 6 + 8 + 4 = 18, and 18 / 3 = 6.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Coldest day",
+     "task": "<p>Find the lowest temperature and its day. It should show <code>Coldest: Tue 9</code>.</p>",
+     "starter": [
+      "temps = [18, 9, 21]",
+      "days = [\"Mon\", \"Tue\", \"Wed\"]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "temps = [18, 9, 21]",
+      "days = [\"Mon\", \"Tue\", \"Wed\"]",
+      "low = 0",
+      "for i in range(len(temps)):",
+      "    if temps[i] < temps[low]:",
+      "        low = i",
+      "d = days[low]",
+      "t = temps[low]",
+      "print(\"Coldest:\", d, t)"
+     ],
+     "explain": "<p>The same as the highest, but with <code>&lt;</code>. <code>low</code> is a position, so it picks the day too.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The range",
+     "task": "<p>Load the good readings from <code>weather.txt</code>, skipping the bad rows. Show <code>Highest: 21</code>, <code>Lowest: 12</code> and <code>Range: 9</code>. You can use <code>max()</code> and <code>min()</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "temps = []",
+      "skipped = 0",
+      "f = open(\"weather.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        t = int(p[1])",
+      "        temps.append(t)",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "top = max(temps)",
+      "low = min(temps)",
+      "print(\"Highest:\", top)",
+      "print(\"Lowest:\", low)",
+      "print(\"Range:\", top - low)"
+     ],
+     "explain": "<p>Hand check: the good readings are 12, 21, 15 and 12, so 21 - 12 = 9.</p>",
+     "vfiles": {
+      "weather.txt": [
+       "Mon,12",
+       "Tue,",
+       "Wed,21",
+       "Thu,xx",
+       "Fri,15",
+       "Sat,12"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Divide by the number of good readings, not the number of lines.",
+    "Keep the place of the highest so you can find its day.",
+    "Test with data whose answer you already know."
+   ]
+  },
+  {
+   "id": "counting-groups",
+   "lesson": "counting-groups",
+   "title": "Counting groups",
+   "intro": "<p>Sometimes the question is not \"what is the average?\" but \"how many of each kind?\". Each reading goes into one category, and each category has its own counter.</p>",
+   "terms": [
+    {
+     "term": "Category",
+     "say": "The group a reading belongs to, such as cold, mild or hot.",
+     "eg": "cold, mild, hot",
+     "mark": "cold"
+    },
+    {
+     "term": "Frequency",
+     "say": "How many readings fall in one category.",
+     "eg": "Cold: 2",
+     "mark": "2"
+    }
+   ],
+   "steps": [
+    "Choose the categories and their limits: cold is below 15, mild is below 22, hot is the rest.",
+    "Make one counter for each category and set each one to 0.",
+    "Loop through the readings. Use <code>if</code>, <code>elif</code> and <code>else</code>, so each reading goes into exactly one category.",
+    "The order matters: check the lowest limit first. A reading of 12 is also below 22, but <code>elif</code> is skipped once <code>if</code> is true.",
+    "Check the limits: 15 is not below 15, so it is mild.",
+    "At the end, the counters must add up to the number of good readings. If they do not, a reading was missed or counted twice.",
+    "Pseudocode puts an <code>IF</code> inside the <code>ELSE</code>, or uses <code>CASE OF</code>."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-categories.svg",
+     "alt": "A number line with two limits, 15 and 22. A reading under 15 is cold and adds to the cold counter. A reading from 15 to 21 is mild and adds to the mild counter. A reading of 22 or more is hot and adds to the hot counter. Each category has its own counter, and if, elif and else send each reading one way only",
+     "width": 640,
+     "height": 430,
+     "caption": "Each reading goes into one category."
+    },
+    {
+     "src": "python-course-2/data-counters-add-up.svg",
+     "alt": "The cold counter is 0, the mild counter is 2 and the hot counter is 1. They add up to 3, which equals the number of good readings, len(temps). If the counters do not add up to the number of good readings, there is a bug",
+     "width": 640,
+     "height": 420,
+     "caption": "The counters add up to the readings."
+    }
+   ],
+   "example": {
+    "title": "cold, mild or hot",
+    "intro": "<p>Click <strong>Try it</strong>. Then add 15 to the list and predict which counter goes up.</p>",
+    "code": [
+     "temps = [18, 24, 12, 25, 9]",
+     "cold = 0",
+     "mild = 0",
+     "hot = 0",
+     "for t in temps:",
+     "    if t < 15:",
+     "        cold = cold + 1",
+     "    elif t < 22:",
+     "        mild = mild + 1",
+     "    else:",
+     "        hot = hot + 1",
+     "print(cold, mild, hot)"
+    ],
+    "pseudo": [
+     "FOR I ← 1 TO 5",
+     "  T ← Temps[I]",
+     "  IF T < 15",
+     "    THEN",
+     "      Cold ← Cold + 1",
+     "    ELSE",
+     "      IF T < 22",
+     "        THEN",
+     "          Mild ← Mild + 1",
+     "        ELSE",
+     "          Hot ← Hot + 1",
+     "      ENDIF",
+     "  ENDIF",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>2 1 2</code>: 12 and 9 are cold, 18 is mild, 24 and 25 are hot.",
+     "2 + 1 + 2 = 5, the number of readings, so nothing was missed.",
+     "With 15 added, <code>mild</code> goes up to 2."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. The first row is done for you. Write the value of t, and the counter that changes, each time round the loop.",
+     "code": [
+      "temps = [18, 24, 12, 25, 9]",
+      "cold = 0",
+      "mild = 0",
+      "hot = 0",
+      "for t in temps:",
+      "    if t < 15:",
+      "        cold = cold + 1",
+      "    elif t < 22:",
+      "        mild = mild + 1",
+      "    else:",
+      "        hot = hot + 1",
+      "print(cold, mild, hot)"
+     ],
+     "columns": [
+      "t",
+      "cold",
+      "mild",
+      "hot",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       "0",
+       "0",
+       ""
+      ],
+      [
+       "18",
+       "",
+       "1",
+       "",
+       ""
+      ],
+      [
+       "24",
+       "",
+       "",
+       "1",
+       ""
+      ],
+      [
+       "12",
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "25",
+       "",
+       "",
+       "2",
+       ""
+      ],
+      [
+       "9",
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "2 1 2"
+      ]
+     ],
+     "given": 1,
+     "explain": "Each reading changes exactly one counter. 18 is mild, 24 and 25 are hot, 12 and 9 are cold. 2 + 1 + 2 = 5 readings."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "if t < 22:",
+     "why": "Two ifs count a cold reading twice, because 12 is below 15 and below 22. Use elif.",
+     "right": "elif t < 22:"
+    },
+    {
+     "wrong": "if t <= 15:",
+     "why": "Cold is below 15, so 15 must be mild. Check each limit with a test.",
+     "right": "if t < 15:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pass or fail",
+     "task": "<p>A pass is 50 or more. Count the passes and fails in <code>marks</code>. It should show <code>Pass: 3</code> and <code>Fail: 2</code>.</p>",
+     "starter": [
+      "marks = [45, 72, 38, 90, 50]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "marks = [45, 72, 38, 90, 50]",
+      "ok = 0",
+      "bad = 0",
+      "for m in marks:",
+      "    if m >= 50:",
+      "        ok = ok + 1",
+      "    else:",
+      "        bad = bad + 1",
+      "print(\"Pass:\", ok)",
+      "print(\"Fail:\", bad)"
+     ],
+     "solution_pseudo": [
+      "FOR I ← 1 TO 5",
+      "  IF Marks[I] >= 50",
+      "    THEN",
+      "      Ok ← Ok + 1",
+      "    ELSE",
+      "      Bad ← Bad + 1",
+      "  ENDIF",
+      "NEXT I"
+     ],
+     "explain": "<p>50 is a pass, so the test is <code>&gt;= 50</code>. Hand check: 72, 90 and 50 pass.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dry or wet",
+     "task": "<p>Load <code>rain.txt</code>, skipping bad rows. A day with 0 mm is dry, any more is wet. Show <code>Dry: 2</code>, <code>Wet: 3</code> and <code>Skipped: 2</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "dry = 0",
+      "wet = 0",
+      "skipped = 0",
+      "f = open(\"rain.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        mm = int(p[1])",
+      "        if mm == 0:",
+      "            dry = dry + 1",
+      "        else:",
+      "            wet = wet + 1",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(\"Dry:\", dry)",
+      "print(\"Wet:\", wet)",
+      "print(\"Skipped:\", skipped)"
+     ],
+     "explain": "<p>Count inside <code>try</code>, after <code>int()</code> worked. 2 + 3 + 2 = 7, the number of lines.</p>",
+     "vfiles": {
+      "rain.txt": [
+       "Mon,0",
+       "Tue,3",
+       "Wed,x",
+       "Thu,8",
+       "Fri,0",
+       "Sat,",
+       "Sun,5"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Three groups add up",
+     "task": "<p>Load <code>sales.txt</code>, skipping bad rows. Under 20 is low, under 50 is mid, the rest is high. Show <code>Low: 1</code>, <code>Mid: 2</code>, <code>High: 2</code>, then <code>Counted: 5</code> and <code>Good rows: 5</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "sales = []",
+      "skipped = 0",
+      "f = open(\"sales.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        s = int(p[1])",
+      "        sales.append(s)",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "low = 0",
+      "mid = 0",
+      "high = 0",
+      "for s in sales:",
+      "    if s < 20:",
+      "        low = low + 1",
+      "    elif s < 50:",
+      "        mid = mid + 1",
+      "    else:",
+      "        high = high + 1",
+      "print(\"Low:\", low)",
+      "print(\"Mid:\", mid)",
+      "print(\"High:\", high)",
+      "counted = low + mid + high",
+      "print(\"Counted:\", counted)",
+      "n = len(sales)",
+      "print(\"Good rows:\", n)"
+     ],
+     "explain": "<p>Load and clean first, then count. The last two lines prove that every good reading was counted once.</p>",
+     "vfiles": {
+      "sales.txt": [
+       "Mon,12",
+       "Tue,55",
+       "Wed,x",
+       "Thu,30",
+       "Fri,48",
+       "Sat,70"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Use one counter for each category.",
+    "Use if / elif / else so each reading is counted once.",
+    "The counters add up to the number of good readings."
+   ]
+  },
+  {
+   "id": "a-tidy-report",
+   "lesson": "a-tidy-report",
+   "title": "A tidy report",
+   "intro": "<p>The report stage shows the results so a reader understands them at a glance: a heading, then the results, lined up in columns. An <strong>f-string</strong> puts values straight into the text.</p>",
+   "terms": [
+    {
+     "term": "Report",
+     "say": "Tidy output with headings that sums up the results of the analysis.",
+     "eg": "WEATHER REPORT",
+     "mark": "REPORT"
+    },
+    {
+     "term": "f-string",
+     "say": "A string that starts with f. Each name in { } is replaced by its value.",
+     "eg": "f\"{day}: {t}\"",
+     "mark": "{day}"
+    },
+    {
+     "term": "Width",
+     "say": "The number of spaces a value fills. A short value is padded with spaces.",
+     "eg": "f\"{day:<6}\"",
+     "mark": "6"
+    },
+    {
+     "term": "Alignment",
+     "say": "&lt; lines values up on the left. &gt; lines them up on the right, which suits numbers.",
+     "eg": "f\"{t:>4}\"",
+     "mark": ">"
+    }
+   ],
+   "steps": [
+    "Start with a heading and a line under it, such as <code>WEATHER REPORT</code>.",
+    "<code>f\"{day}: {t}\"</code> swaps <code>{day}</code> and <code>{t}</code> for their values. Do not forget the <code>f</code>.",
+    "<code>{day:&lt;6}</code> fills 6 spaces, with the day on the left.",
+    "<code>{t:&gt;4}</code> fills 4 spaces, with the number on the right, so units line up under units.",
+    "<code>{avg:.1f}</code> shows the number with 1 decimal place.",
+    "Give the column headings the same widths as the values below them.",
+    "Pseudocode has no f-strings. Use <code>OUTPUT</code> with commas between the parts."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-fstring-report.svg",
+     "alt": "The f-string f\"{day}: {t} degrees\" has two slots, day and t. The slots are filled with the values Thu and 24, so the program shows Thu: 24 degrees. An f-string starts with f and each name goes in curly brackets",
+     "width": 640,
+     "height": 420,
+     "caption": "An f-string puts values into the text."
+    },
+    {
+     "src": "python-course-2/data-columns.svg",
+     "alt": "The f-string f\"{day:<6}{t:>4}\" gives each day a space 6 characters wide, with the text on the left, and each temperature a space 4 characters wide, with the number on the right. The rows Mon 18, Thu 24 and Fri 9 line up in straight columns",
+     "width": 640,
+     "height": 450,
+     "caption": "Width and alignment line up the columns."
+    },
+    {
+     "src": "python-course-2/data-report-layout.svg",
+     "alt": "A tidy report has a heading, WEATHER REPORT, and a line of dashes first. Then come the results, one on each line: Readings: 3, Skipped: 2 and Average: 20.0. Each result line is made with an f-string",
+     "width": 640,
+     "height": 440,
+     "caption": "Heading first, then the results."
+    }
+   ],
+   "example": {
+    "title": "a weather table",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>&lt;6</code> to <code>&lt;9</code> and see the numbers move.</p>",
+    "code": [
+     "days = [\"Mon\", \"Thu\", \"Fri\"]",
+     "temps = [18, 24, 9]",
+     "print(\"Day   Temp\")",
+     "for i in range(3):",
+     "    d = days[i]",
+     "    t = temps[i]",
+     "    print(f\"{d:<6}{t:>4}\")",
+     "avg = sum(temps) / 3",
+     "print(f\"Average: {avg:.1f}\")"
+    ],
+    "pseudo": [
+     "OUTPUT \"Day   Temp\"",
+     "FOR I ← 1 TO 3",
+     "  OUTPUT Days[I], Temps[I]",
+     "NEXT I",
+     "Avg ← (18 + 24 + 9) / 3",
+     "OUTPUT \"Average: \", Avg"
+    ],
+    "explain": [
+     "Each row has the day on the left and the temperature lined up on the right, under <code>Temp</code>.",
+     "The last line shows <code>Average: 17.0</code>.",
+     "Changing 6 to 9 moves the numbers 3 spaces to the right, away from the heading. Headings and values need the same widths."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "print(\"{d}: {t}\")",
+     "why": "Without the f, Python shows the braces and the names, not the values.",
+     "right": "print(f\"{d}: {t}\")"
+    },
+    {
+     "wrong": "print(f\"{avg:.1f\")",
+     "why": "Every { needs its }. The format goes inside the braces.",
+     "right": "print(f\"{avg:.1f}\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One f-string",
+     "task": "<p>Use one f-string to show <code>Ana scored 30 points</code>.</p>",
+     "starter": [
+      "n = \"Ana\"",
+      "s = 30",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "n = \"Ana\"",
+      "s = 30",
+      "msg = f\"{n} scored {s} points\"",
+      "print(msg)"
+     ],
+     "explain": "<p>Each name in braces is swapped for its value. The spaces around the braces stay as they are.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Line up the table",
+     "task": "<p>Show each name with <code>:&lt;6</code> and each score with <code>:&gt;4</code>. The first line should be <code>Ana     30</code> and the last <code>Lee    100</code>.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "pts = [30, 7, 100]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "pts = [30, 7, 100]",
+      "for i in range(3):",
+      "    n = names[i]",
+      "    s = pts[i]",
+      "    print(f\"{n:<6}{s:>4}\")"
+     ],
+     "explain": "<p>Right alignment puts the units of 30, 7 and 100 under each other.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Sunshine report",
+     "task": "<p>Load <code>sun.txt</code>, skipping bad rows. Show <code>SUN REPORT</code>, then <code>Good rows: 3</code>, <code>Skipped: 2</code> and <code>Average: 8.0</code> (1 decimal place).</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "hours = []",
+      "skipped = 0",
+      "f = open(\"sun.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        h = int(p[1])",
+      "        hours.append(h)",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "avg = sum(hours) / len(hours)",
+      "print(\"SUN REPORT\")",
+      "print(\"----------\")",
+      "n = len(hours)",
+      "print(f\"Good rows: {n}\")",
+      "print(f\"Skipped: {skipped}\")",
+      "print(f\"Average: {avg:.1f}\")"
+     ],
+     "explain": "<p>Hand check: (6 + 8 + 10) / 3 = 8. The report says how many rows were skipped, so the reader can trust it.</p>",
+     "vfiles": {
+      "sun.txt": [
+       "Mon,6",
+       "Tue,",
+       "Wed,8",
+       "Thu,x",
+       "Fri,10"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Show headings first, then the results.",
+    "An f-string puts values straight into text.",
+    "Width and alignment line up the columns."
+   ]
+  },
+  {
+   "id": "text-bar-charts",
+   "lesson": "text-bar-charts",
+   "title": "Text bar charts",
+   "intro": "<p>A bar chart shows the size of each reading at a glance. In a text program, a bar is a row of characters, made by multiplying a string by a number.</p>",
+   "terms": [
+    {
+     "term": "Text bar chart",
+     "say": "A chart made of repeated characters, such as ##### for 5.",
+     "eg": "#####",
+     "mark": "#"
+    },
+    {
+     "term": "String repetition",
+     "say": "* with a string and a whole number repeats the string.",
+     "eg": "\"#\" * 3",
+     "mark": "* 3"
+    },
+    {
+     "term": "Scale",
+     "say": "Divide big numbers so the bars fit on the screen.",
+     "eg": "n = int(s / 10)",
+     "mark": "/ 10"
+    }
+   ],
+   "steps": [
+    "<code>\"#\" * 5</code> gives <code>#####</code>. The number must be a whole number (an int).",
+    "Make one bar for each reading, in a loop.",
+    "Put a label before each bar, lined up with a width: <code>f\"{day:&lt;5}{bar}\"</code>.",
+    "A reading of 120 makes a bar too long for a phone. Scale it: divide by 10 first.",
+    "<code>s / 10</code> gives a decimal, such as 4.5, so turn it into an int: <code>int(s / 10)</code>.",
+    "Show the real value after the bar, so the reader knows what one <code>#</code> stands for.",
+    "Pseudocode has no string repetition. It uses a loop that adds one <code>#</code> at a time."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-bar-repeat.svg",
+     "alt": "Multiplying a string by a number repeats it. \"#\" * 5 makes five hash characters, \"-\" * 10 makes ten dashes and \"ab\" * 3 makes ababab. The number says how many times to repeat. This is how a text bar chart draws a bar",
+     "width": 640,
+     "height": 420,
+     "caption": "A bar is a character times a number."
+    },
+    {
+     "src": "python-course-2/data-bar-label.svg",
+     "alt": "A text bar chart has one line for each reading. Each line starts with a label, the day, then the bar. Mon has a bar of 18 hashes, Thu has 24 and Fri has 18. The code makes the bar with \"#\" * t and prints the label and the bar with an f-string",
+     "width": 640,
+     "height": 420,
+     "caption": "The label goes before the bar."
+    },
+    {
+     "src": "python-course-2/data-bar-scale.svg",
+     "alt": "Big numbers make bars too long, so the program scales them down. Dividing by 10, the value 120 gets 12 hash characters, 45 gets 4 and 80 gets 8. One hash stands for 10. Every value is divided by the same number so the bars keep their shape",
+     "width": 640,
+     "height": 450,
+     "caption": "Scale big numbers down."
+    }
+   ],
+   "example": {
+    "title": "a labelled chart",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>\"#\"</code> to <code>\"*\"</code> and run it again.</p>",
+    "code": [
+     "days = [\"Mon\", \"Tue\", \"Wed\"]",
+     "cakes = [3, 5, 2]",
+     "for i in range(3):",
+     "    bar = \"#\" * cakes[i]",
+     "    d = days[i]",
+     "    print(f\"{d:<5}{bar}\")"
+    ],
+    "pseudo": [
+     "FOR I ← 1 TO 3",
+     "  Bar ← \"\"",
+     "  FOR J ← 1 TO Cakes[I]",
+     "    Bar ← Bar & \"#\"",
+     "  NEXT J",
+     "  OUTPUT Days[I], \" \", Bar",
+     "NEXT I"
+    ],
+    "explain": [
+     "The chart shows <code>Mon  ###</code>, <code>Tue  #####</code> and <code>Wed  ##</code>.",
+     "The labels all fill 5 spaces, so the bars start in the same column.",
+     "The pseudocode builds each bar one character at a time with <code>&amp;</code>."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. The first row is done for you. Write the values of s and n, and the line it shows, each time round the loop.",
+     "code": [
+      "sales = [120, 45, 80]",
+      "for s in sales:",
+      "    n = int(s / 10)",
+      "    print(\"#\" * n, s)"
+     ],
+     "columns": [
+      "s",
+      "n",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "120",
+       "12",
+       "############ 120"
+      ],
+      [
+       "45",
+       "4",
+       "#### 45"
+      ],
+      [
+       "80",
+       "8",
+       "######## 80"
+      ]
+     ],
+     "given": 1,
+     "explain": "Each sale is divided by 10 and turned into an int, so 45 gives 4, not 4.5. The bar has n characters, then the real value."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "\"#\" + 5",
+     "why": "+ cannot join text and a number, so this gives a TypeError. Use *.",
+     "right": "\"#\" * 5"
+    },
+    {
+     "wrong": "n = s / 10",
+     "why": "s / 10 is a decimal, such as 4.5, and a string cannot be repeated 4.5 times.",
+     "right": "n = int(s / 10)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A row of stars",
+     "task": "<p>Ask <code>Stars: </code> and show that many <code>*</code> on one line. Test it: <code>4</code> shows <code>****</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "n = int(input(\"Stars: \"))",
+      "print(\"*\" * n)"
+     ],
+     "explain": "<p><code>input()</code> gives text, so <code>int()</code> turns it into a number first.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Label the bars",
+     "task": "<p>Show a bar of <code>#</code> for each person's votes, with the name before it in 5 spaces. It should show <code>Ana  ####</code>, <code>Raj  ##</code> and <code>Lee  #####</code>.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "votes = [4, 2, 5]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Raj\", \"Lee\"]",
+      "votes = [4, 2, 5]",
+      "for i in range(3):",
+      "    bar = \"#\" * votes[i]",
+      "    n = names[i]",
+      "    print(f\"{n:<5}{bar}\")"
+     ],
+     "explain": "<p>The same index picks the name and its votes, because the lists are parallel.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Chart from the file",
+     "task": "<p>Load <code>sales.txt</code>, skipping bad rows. Show a labelled bar for each good row, then the skipped count. It should show <code>Mon  ###</code>, <code>Wed  #####</code>, <code>Fri  ##</code> and <code>Skipped: 2</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "skipped = 0",
+      "f = open(\"sales.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        n = int(p[1])",
+      "        bar = \"#\" * n",
+      "        d = p[0]",
+      "        print(f\"{d:<5}{bar}\")",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(\"Skipped:\", skipped)"
+     ],
+     "explain": "<p>A bad row has no number, so it gets no bar. It is counted instead.</p>",
+     "vfiles": {
+      "sales.txt": [
+       "Mon,3",
+       "Tue,x",
+       "Wed,5",
+       "Thu,",
+       "Fri,2"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A bar is a character times a number: <code>\"#\" * 5</code>.",
+    "Scale big numbers down so the bars fit.",
+    "Put the label before the bar."
+   ]
+  },
+  {
+   "id": "data-analysis-quiz-and-project",
+   "lesson": "data-analysis-quiz-and-project",
+   "title": "The weather analyser",
+   "intro": "<p>The project puts every stage together: load and clean the file, analyse the good readings, and show a tidy report with a bar chart. Build and test one stage at a time.</p>",
+   "steps": [
+    "Plan the stages first: load and clean, analyse, report.",
+    "Load and clean in one loop: good readings go into <code>days</code> and <code>temps</code>, bad rows add 1 to <code>skipped</code>.",
+    "Before you divide, check <code>len(temps) == 0</code>. A file with only bad rows would give a <code>ZeroDivisionError</code>.",
+    "Analyse: the average, and the index of the hottest day.",
+    "Report: a heading, the counts, the average to 1 decimal place, then a bar for each day.",
+    "Test with four files: normal data, only bad rows, one reading, and readings right on the category limits.",
+    "Hand check every result against the file before you trust it."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/data-project-plan.svg",
+     "alt": "The plan for the weather analyser: load weather.txt, clean by skipping and counting bad rows, analyse with the average, the hottest day and group counts, then report with printed results and a text bar chart. The report shows WEATHER REPORT, Readings, Skipped, Average, Hottest, Cold, Mild, Hot and a CHART with one bar for each day. Build one stage at a time",
+     "width": 640,
+     "height": 560,
+     "caption": "The stages of the weather analyser."
+    }
+   ],
+   "example": {
+    "title": "the analyser",
+    "intro": "<p>Click <strong>Try it</strong>. Then delete every good row in the Files panel and run it again.</p>",
+    "code": [
+     "days = []",
+     "temps = []",
+     "skipped = 0",
+     "f = open(\"weather.txt\", \"r\")",
+     "for line in f:",
+     "    rec = line.strip()",
+     "    p = rec.split(\",\")",
+     "    try:",
+     "        t = int(p[1])",
+     "        days.append(p[0])",
+     "        temps.append(t)",
+     "    except ValueError:",
+     "        skipped = skipped + 1",
+     "f.close()",
+     "print(\"WEATHER REPORT\")",
+     "print(f\"Skipped: {skipped}\")",
+     "if len(temps) == 0:",
+     "    print(\"No good readings\")",
+     "else:",
+     "    n = len(temps)",
+     "    a = sum(temps) / n",
+     "    print(f\"Average: {a:.1f}\")",
+     "    for i in range(n):",
+     "        bar = \"#\" * temps[i]",
+     "        d = days[i]",
+     "        print(f\"{d:<5}{bar}\")"
+    ],
+    "vfiles": {
+     "weather.txt": [
+      "Mon,18",
+      "Tue,",
+      "Wed,abc",
+      "Thu,24",
+      "Fri,18"
+     ]
+    },
+    "explain": [
+     "The report shows <code>Skipped: 2</code>, <code>Average: 20.0</code> and a bar for Mon, Thu and Fri.",
+     "With only bad rows, it shows <code>No good readings</code> and does not crash.",
+     "The analyse and report lines are under <code>else</code>, so they only run when there is data."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "avg = total / len(temps)",
+     "why": "With no good readings, len(temps) is 0, and dividing by 0 crashes the program. Check first.",
+     "right": "if len(temps) == 0:"
+    },
+    {
+     "wrong": "print(\"Skipped:\", 0)",
+     "why": "Never type a result into the code. Show the variable, so the report is true for any file.",
+     "right": "print(\"Skipped:\", skipped)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No good readings",
+     "task": "<p>If <code>temps</code> is empty, show <code>No good readings</code>. If not, show the average. Test it with <code>[]</code>, then with <code>[10, 20]</code> (it should show <code>15.0</code>).</p>",
+     "starter": [
+      "temps = []",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "temps = []",
+      "if len(temps) == 0:",
+      "    print(\"No good readings\")",
+      "else:",
+      "    n = len(temps)",
+      "    print(sum(temps) / n)"
+     ],
+     "solution_pseudo": [
+      "IF Count = 0",
+      "  THEN",
+      "    OUTPUT \"No good readings\"",
+      "  ELSE",
+      "    OUTPUT Total / Count",
+      "ENDIF"
+     ],
+     "explain": "<p>The check comes before the divide, so the program can never divide by 0.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rain total and average",
+     "task": "<p>Load <code>rain.txt</code>, skipping bad rows. Show <code>Total: 15</code> and <code>Average: 5.0</code>. If there are no good readings, show <code>No good readings</code> instead.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "rain = []",
+      "skipped = 0",
+      "f = open(\"rain.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        rain.append(int(p[1]))",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "if len(rain) == 0:",
+      "    print(\"No good readings\")",
+      "else:",
+      "    total = sum(rain)",
+      "    a = total / len(rain)",
+      "    print(\"Total:\", total)",
+      "    print(f\"Average: {a:.1f}\")"
+     ],
+     "explain": "<p>Test it twice: with the file as it is, then with only bad rows in it. Hand check: 4 + 9 + 2 = 15, and 15 / 3 = 5.</p>",
+     "vfiles": {
+      "rain.txt": [
+       "Mon,4",
+       "Tue,x",
+       "Wed,9",
+       "Thu,",
+       "Fri,2"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Rain analyser",
+     "task": "<p>Load <code>rain.txt</code>, skipping and counting bad rows. Show <code>RAIN REPORT</code>, <code>Skipped: 2</code>, <code>Wettest: Wed 9</code>, then a labelled bar for each good day, such as <code>Mon  ####</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "days = []",
+      "rain = []",
+      "skipped = 0",
+      "f = open(\"rain.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    try:",
+      "        mm = int(p[1])",
+      "        days.append(p[0])",
+      "        rain.append(mm)",
+      "    except ValueError:",
+      "        skipped = skipped + 1",
+      "f.close()",
+      "print(\"RAIN REPORT\")",
+      "print(\"Skipped:\", skipped)",
+      "if len(rain) > 0:",
+      "    top = 0",
+      "    for i in range(len(rain)):",
+      "        w = rain[i]",
+      "        if w > rain[top]:",
+      "            top = i",
+      "    d = days[top]",
+      "    w = rain[top]",
+      "    print(\"Wettest:\", d, w)",
+      "    for i in range(len(rain)):",
+      "        bar = \"#\" * rain[i]",
+      "        d = days[i]",
+      "        print(f\"{d:<5}{bar}\")"
+     ],
+     "explain": "<p>All four stages in one program. Build the load first, test it, then add the analysis and the report.</p>",
+     "vfiles": {
+      "rain.txt": [
+       "Mon,4",
+       "Tue,x",
+       "Wed,9",
+       "Thu,",
+       "Fri,2"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Build and test one stage at a time.",
+    "Check the totals against the file by hand.",
+    "Skip bad rows, but say how many you skipped."
+   ]
+  }
+ ]
+}

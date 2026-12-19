@@ -142,5 +142,241 @@ def section_1():
     write("css-comment.svg", svg("CSS comments. The comment Main heading, between slash star and star slash, is a note for people: the browser skips it. Putting a whole rule such as p color red inside a comment switches it off while you test. HTML comments do not work in CSS", parts))
 
 
+def section_2():
+    page_ink = "#000000"
+
+    # 1. A tag selector picks every element of that kind
+    b, top = browser(352, 80, 268, 290, tab="Pets")
+    parts = [text(320, 40, "A tag selector picks every p", size=26, bold=True),
+             text(170, 96, "styles.css", size=22, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 112, 300, 70, [css_line("p", "color", "blue")], size=22),
+             arrow("M326 147H346", width=5),
+             *b, text(372, top + 46, "Pets", size=30, anchor="start", bold=True, fill=page_ink),
+             text(372, top + 92, "Dogs bark.", size=21, anchor="start", fill="#2563eb"),
+             text(372, top + 126, "Cats purr.", size=21, anchor="start", fill="#2563eb"),
+             text(372, top + 160, "Fish swim.", size=21, anchor="start", fill="#2563eb"),
+             box(20, 210, 300, 130, AMBER, rx=10), text(170, 252, "The selector is p.", size=22, bold=True),
+             text(170, 292, "All three paragraphs", size=21), text(170, 320, "turn blue.", size=21),
+             box(20, 388, 600, 76, PURPLE, rx=10), text(320, 420, "The h1 is a different tag,", size=22, bold=True),
+             text(320, 449, "so it is not changed.", size=22, bold=True)]
+    write("css-tag-selector.svg", svg("The rule p { color: blue; } in styles.css, and the page it makes: a black heading Pets and three paragraphs, Dogs bark, Cats purr and Fish swim, all in blue. A tag selector picks every element of that kind. The h1 is a different tag, so it is not changed", parts))
+
+    # 2. Grouping with a comma
+    parts = [text(320, 40, "Group selectors with a comma", size=26, bold=True),
+             text(165, 84, "Two rules", size=22, bold=True, fill=RED[1]),
+             *code_panel(20, 98, 290, 100, [css_line("h1", "color", "navy"), css_line("h2", "color", "navy")], size=20),
+             text(475, 84, "One rule", size=22, bold=True, fill=GREEN[1]),
+             *code_panel(330, 98, 290, 100, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="374" cy="126" r="11" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 238, "Both give the same result", size=22, bold=True),
+             box(120, 256, 400, 110, WHITE, rx=10),
+             text(320, 304, "Big heading", size=34, bold=True, fill="#1e3a8a"),
+             text(320, 346, "Smaller heading", size=24, bold=True, fill="#1e3a8a"),
+             box(20, 384, 600, 70, GREEN, rx=10), text(320, 428, "Share one rule, write it once.", size=22, bold=True)]
+    write("css-grouping.svg", svg("Two ways to style h1 and h2 the same. On the left, two rules: h1 color navy and h2 color navy. On the right, one rule with a comma between the selectors: h1, h2 color navy. Both give navy headings. A comma lets selectors share one rule, so you write it once", parts))
+
+    # 3. A class selector starts with a dot
+    parts = [text(320, 40, "A class selector starts with a dot", size=26, bold=True),
+             text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 96, 340, 116, [[("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Milk</p>", C_TAG)],
+                                            [("<p>", C_TAG), ("Bread</p>", C_TAG)],
+                                            [("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Eggs</p>", C_TAG)]], size=18),
+             text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
+             *code_panel(386, 96, 234, 116, [[(".note", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 254, "The page", size=22, bold=True),
+             box(20, 268, 180, 70, WHITE, rx=10), text(110, 314, "Milk", size=28, bold=True, fill="#dc2626"),
+             box(230, 268, 180, 70, WHITE, rx=10), text(320, 314, "Bread", size=28, bold=True, fill=page_ink),
+             box(440, 268, 180, 70, WHITE, rx=10), text(530, 314, "Eggs", size=28, bold=True, fill="#dc2626"),
+             box(20, 362, 600, 94, AMBER, rx=10), text(320, 402, "Many elements can share one class.", size=22, bold=True),
+             text(320, 436, "You choose the name. The dot goes in CSS only.", size=20)]
+    write("css-class-selector.svg", svg("A class selector. The HTML has three paragraphs: Milk and Eggs have class=note, and Bread has no class. The rule .note color red, with a dot before the class name, makes Milk and Eggs red and leaves Bread black. Many elements can share one class", parts))
+
+    # 4. An id selector starts with a hash sign
+    parts = [text(320, 40, "An id selector starts with #", size=26, bold=True),
+             text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 96, 340, 110, [[("<h1 ", C_TAG), ("id", PROP), ("=", C_TEXT), ('"top"', VAL), (">Pets</h1>", C_TAG)],
+                                           [("<p>", C_TAG), ("Dogs bark.", C_TEXT), ("</p>", C_TAG)]], size=18),
+             text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
+             *code_panel(386, 96, 234, 110, [[("#top", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 236, "The page", size=22, bold=True),
+             box(120, 252, 400, 108, WHITE, rx=10),
+             text(140, 302, "Pets", size=36, anchor="start", bold=True, fill="#dc2626"),
+             text(140, 342, "Dogs bark.", size=24, anchor="start", fill=page_ink),
+             box(20, 380, 600, 78, RED, rx=10), text(320, 414, "An id names one element only.", size=22, bold=True),
+             text(320, 442, "Use each id once on a page.", size=21)]
+    write("css-id-selector.svg", svg("An id selector. The HTML has a heading with id=top and a paragraph. The rule #top color red, with a hash sign before the id, makes only the heading red. An id names one element only, so use each id once on a page", parts))
+
+    # 5. A descendant selector: a space means inside
+    parts = [text(320, 40, "A space means inside", size=26, bold=True),
+             *code_panel(20, 64, 600, 64, [css_line("nav a", "color", "red")], size=26),
+             box(20, 150, 290, 130, ("#e2e8f0", "#475569"), rx=10),
+             text(165, 180, "nav", size=20, bold=True, mono=True, fill=LINE),
+             text(85, 232, "Home", size=26, bold=True, fill="#dc2626"),
+             text(240, 232, "About", size=26, bold=True, fill="#dc2626"),
+             text(165, 266, "links inside the nav", size=19, fill=LINE),
+             box(20, 296, 290, 62, WHITE, rx=10), text(165, 336, "Contact", size=26, bold=True, fill=page_ink),
+             box(330, 150, 290, 130, GREEN, rx=10), text(475, 192, "Home and About", size=22, bold=True),
+             text(475, 226, "are inside the nav,", size=20), text(475, 254, "so they are red.", size=20),
+             box(330, 296, 290, 62, AMBER, rx=10), text(475, 335, "Contact is outside.", size=21, bold=True),
+             box(20, 380, 600, 76, PURPLE, rx=10), text(320, 414, "nav a means an a inside a nav.", size=22, bold=True),
+             text(320, 442, "Only those links are styled.", size=20)]
+    write("css-descendant-selector.svg", svg("A descendant selector. The rule nav a color red has a space between nav and a, which means a inside nav. The links Home and About are inside the nav, so they are red. The link Contact is outside the nav, so it is not changed", parts))
+
+    # 6. The universal selector
+    parts = [text(320, 40, "The * picks everything", size=26, bold=True),
+             *code_panel(20, 64, 290, 120, [[("*", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=22),
+             f'<circle cx="43" cy="95" r="16" fill="none" stroke="#86efac" stroke-width="3"/>',
+             arrow("M316 124H346", width=5),
+             box(352, 64, 268, 270, WHITE, rx=10),
+             text(372, 118, "Heading", size=32, anchor="start", bold=True, fill="#1e3a8a"),
+             text(372, 164, "A paragraph", size=22, anchor="start", fill="#1e3a8a"),
+             text(372, 204, "Another one", size=22, anchor="start", fill="#1e3a8a"),
+             text(372, 250, "A link", size=22, anchor="start", bold=True, fill="#1e3a8a"),
+             text(372, 296, "A list item", size=22, anchor="start", fill="#1e3a8a"),
+             box(20, 204, 290, 130, AMBER, rx=10), text(165, 244, "* matches every", size=22, bold=True),
+             text(165, 278, "element on the page,", size=21), text(165, 308, "so all the text is navy.", size=21),
+             box(20, 356, 600, 100, PURPLE, rx=10), text(320, 396, "Use it for something you want", size=22, bold=True),
+             text(320, 430, "everywhere. A rule that is more exact still wins.", size=19)]
+    write("css-universal-selector.svg", svg("The universal selector. The rule * color navy picks every element on the page, so the heading, the paragraphs, the link and the list item are all navy. Use it for something you want everywhere. A rule that is more exact still wins", parts))
+
+    # 7. The specificity ladder
+    base = 316
+    parts = [text(320, 40, "Which rule wins?", size=26, bold=True)]
+    steps = [(20, 90, BLUE, "Tag", "p"), (226, 160, AMBER, "Class", ".note"), (432, 230, GREEN, "id", "#top")]
+    for x, h, colr, name, ex in steps:
+        parts += [box(x, base - h, 188, h, colr, rx=10), text(x + 94, base - h + 38, name, size=26, bold=True),
+                  text(x + 94, base - h + 74, ex, size=28, bold=True, mono=True, fill=colr[1])]
+    parts += [arrow("M40 346H600", width=4),
+              text(40, 378, "weaker", size=21, anchor="start", bold=True, fill=LINE),
+              text(600, 378, "stronger", size=21, anchor="end", bold=True, fill=LINE),
+              box(20, 396, 600, 62, PURPLE, rx=10),
+              text(320, 434, "Same strength? The later rule wins.", size=23, bold=True)]
+    write("css-specificity-ladder.svg", svg("The specificity ladder, from weaker to stronger: a tag selector such as p is weakest, a class selector such as .note is stronger, and an id selector such as #top is strongest. If two rules are equally strong, the later rule wins", parts))
+
+
+def section_3():
+    import math
+
+    def chip(x, y, w, h, fill, rx=8):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="#475569" stroke-width="2"/>'
+
+    # 1. color vs background-color, and some colour names
+    parts = [text(320, 40, "color and background-color", size=26, bold=True),
+             *code_panel(20, 66, 330, 128, [[("h1", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("white", VAL), (";", PUN)],
+                                            [("  background-color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=18),
+             arrow("M354 130H370", width=4),
+             box(374, 66, 246, 128, WHITE, rx=10), chip(390, 102, 214, 58, "#000080"),
+             text(497, 141, "Book Club", size=26, bold=True, fill="#ffffff"),
+             box(20, 214, 290, 92, AMBER, rx=10), text(165, 250, "color", size=24, bold=True, mono=True), text(165, 284, "colours the text", size=20),
+             box(330, 214, 290, 92, BLUE, rx=10), text(475, 250, "background-color", size=21, bold=True, mono=True), text(475, 284, "colours the space behind", size=20),
+             text(320, 340, "Some of the 140 colour names", size=22, bold=True)]
+    for i, name in enumerate(["crimson", "navy", "teal", "gold", "darkgreen"]):
+        x = 20 + i * 122
+        parts += [chip(x, 356, 112, 52, name), text(x + 56, 436, name, size=18, mono=True)]
+    parts.append(text(320, 468, "Each name is one word, with no spaces.", size=20))
+    write("css-color-vs-background.svg", svg("Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the about 140 colour names: crimson, navy, teal, gold and darkgreen", parts))
+
+    # 2. A hex code in three pairs
+    parts = [text(320, 40, "A hex code has three pairs", size=26, bold=True),
+             text(84, 140, "#", size=60, bold=True, mono=True)]
+    for x, col, pair, say in [(122, RED, "ff", "red: all"), (288, GREEN, "80", "green: half"), (454, BLUE, "00", "blue: none")]:
+        parts += [box(x, 76, 150, 90, col, rx=10), text(x + 75, 140, pair, size=54, bold=True, mono=True, fill=col[1]),
+                  text(x + 75, 196, say, size=21, bold=True)]
+    parts += [chip(130, 216, 180, 64, "#ff8000"), text(330, 258, "= #ff8000, orange", size=22, anchor="start", bold=True),
+              box(20, 302, 600, 76, AMBER, rx=10), text(320, 334, "Each pair goes from 00 (none)", size=22, bold=True),
+              text(320, 364, "to ff (all). ff is 255.", size=21),
+              chip(20, 398, 290, 60, "#000000"), text(165, 436, "#000000 black", size=22, bold=True, mono=True, fill="#ffffff"),
+              chip(330, 398, 290, 60, "#ffffff"), text(475, 436, "#ffffff white", size=22, bold=True, mono=True)]
+    write("css-hex-code.svg", svg("The hex code #ff8000 split into three pairs: ff is red at full, 80 is green at about half, and 00 is blue at none, which makes orange. Each pair goes from 00, none, to ff, all. #000000 is black and #ffffff is white", parts))
+
+    # 3. Mixing light with rgb
+    parts = [text(320, 38, "rgb mixes red, green and blue light", size=25, bold=True),
+             '<rect x="20" y="58" width="330" height="270" rx="10" fill="#000000"/>',
+             '<g style="isolation:isolate">'
+             '<circle cx="142" cy="160" r="78" fill="#ff0000" style="mix-blend-mode:screen"/>'
+             '<circle cx="228" cy="160" r="78" fill="#00ff00" style="mix-blend-mode:screen"/>'
+             '<circle cx="185" cy="232" r="78" fill="#0000ff" style="mix-blend-mode:screen"/></g>']
+    for i, (fill, say) in enumerate([("#ffff00", "red + green = yellow"), ("#00ffff", "green + blue = cyan"),
+                                     ("#ff00ff", "red + blue = magenta"), ("#ffffff", "all three = white")]):
+        y = 82 + i * 62
+        parts += [chip(368, y, 36, 36, fill, rx=6), text(414, y + 26, say, size=19, anchor="start", bold=True)]
+    parts += [*code_panel(20, 346, 600, 58, [[("color", PROP), (": ", PUN), ("rgb(255, 255, 0)", VAL), (";", PUN)]], size=24),
+              text(320, 444, "Each number goes from 0 (off) to 255 (full).", size=21, bold=True)]
+    write("css-rgb-mixing.svg", svg("Mixing light with rgb. Red, green and blue light overlap. Red and green make yellow, green and blue make cyan, red and blue make magenta, and all three make white. rgb(255, 255, 0) is yellow. Each number goes from 0 to 255", parts))
+
+    # 4. The hsl colour wheel
+    cx, cy, r, hole = 165, 236, 124, 54
+    parts = [text(320, 38, "hsl: hue, saturation, lightness", size=25, bold=True)]
+    for h in range(0, 360, 10):
+        a0, a1 = math.radians(h - 5), math.radians(h + 5.5)
+        x0, y0 = cx + r * math.sin(a0), cy - r * math.cos(a0)
+        x1, y1 = cx + r * math.sin(a1), cy - r * math.cos(a1)
+        parts.append(f'<path d="M{cx} {cy}L{x0:.1f} {y0:.1f}A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}z" fill="hsl({h}, 100%, 50%)"/>')
+    parts += [f'<circle cx="{cx}" cy="{cy}" r="{hole}" fill="#ffffff" stroke="#475569" stroke-width="2"/>',
+              text(cx, cy + 8, "hue", size=24, bold=True)]
+    parts += [text(cx, cy - r - 12, "0 red", size=20, bold=True),   # 0 at the top; 120 and 240 sit below the wheel, on their side
+              text(cx + 92, cy + r + 34, "120 green", size=20, bold=True), text(cx - 92, cy + r + 34, "240 blue", size=20, bold=True),
+              text(cx, cy + r + 76, "Hue goes from 0 to 360.", size=19)]
+    parts += ['<defs><linearGradient id="sat"><stop offset="0" stop-color="hsl(0, 0%, 50%)"/><stop offset="1" stop-color="hsl(0, 100%, 50%)"/></linearGradient>'
+              '<linearGradient id="lit"><stop offset="0" stop-color="#000000"/><stop offset="0.5" stop-color="#ff0000"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>',
+              text(340, 96, "Saturation", size=22, anchor="start", bold=True),
+              '<rect x="340" y="108" width="280" height="40" rx="6" fill="url(#sat)" stroke="#475569" stroke-width="2"/>',
+              text(340, 174, "0% grey", size=19, anchor="start"), text(620, 174, "100% strong", size=19, anchor="end"),
+              text(340, 222, "Lightness", size=22, anchor="start", bold=True),
+              '<rect x="340" y="234" width="280" height="40" rx="6" fill="url(#lit)" stroke="#475569" stroke-width="2"/>',
+              text(340, 300, "0% black", size=19, anchor="start"), text(480, 300, "50%", size=19), text(620, 300, "100% white", size=19, anchor="end"),
+              box(340, 330, 280, 128, AMBER, rx=10), text(480, 370, "hsl(120, 100%, 50%)", size=20, bold=True, mono=True),
+              text(480, 404, "hue, saturation,", size=20), text(480, 432, "then lightness", size=20)]
+    write("css-hsl-wheel.svg", svg("The hsl colour wheel. Hue is a place on the wheel from 0 to 360: 0 is red, 120 green and 240 blue. Saturation goes from grey at 0% to strong colour at 100%. Lightness goes from black at 0%, through the full colour at 50%, to white at 100%", parts))
+
+    # 5. opacity vs rgba
+    parts = [text(320, 38, "Two ways to see through", size=26, bold=True),
+             text(165, 86, "opacity: 0.5", size=22, bold=True, mono=True),
+             '<g opacity="0.5">' + chip(20, 102, 290, 140, "#000080") + text(165, 186, "Hello!", size=38, bold=True, fill="#ffffff") + '</g>',
+             text(165, 272, "Box and words fade", size=21, bold=True),
+             text(475, 86, "rgba(0, 0, 255, 0.3)", size=20, bold=True, mono=True),
+             '<rect x="330" y="102" width="290" height="140" rx="8" fill="rgba(0, 0, 255, 0.3)" stroke="#475569" stroke-width="2"/>',
+             text(475, 186, "Hello!", size=38, bold=True, fill="#0b1220"),
+             text(475, 272, "Only the colour fades", size=21, bold=True)]
+    for i, o in enumerate(["0", "0.25", "0.5", "0.75", "1"]):
+        x = 20 + i * 122
+        parts += [f'<rect x="{x}" y="306" width="112" height="70" rx="8" fill="#000080" opacity="{o}"/>',
+                  f'<rect x="{x}" y="306" width="112" height="70" rx="8" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>',
+                  text(x + 56, 406, o, size=22, bold=True, mono=True)]
+    parts += [text(20, 448, "0 = see-through", size=20, anchor="start"), text(620, 448, "1 = solid", size=20, anchor="end")]
+    write("css-opacity-rgba.svg", svg("Two ways to make something see-through. opacity 0.5 fades the whole box, so the words fade too. rgba(0, 0, 255, 0.3) fades only the blue background, so the words stay solid. A scale from 0, see-through, to 1, solid", parts))
+
+    # 6. Good and bad contrast
+    parts = [text(320, 40, "Contrast: easy or hard to read", size=26, bold=True)]
+    for i, (bg, fg, ratio, ok) in enumerate([("#ffffff", "#000080", "16:1", True), ("#ffffff", "#ffff00", "1.1:1", False), ("#c0c0c0", "#808080", "2.2:1", False)]):
+        y = 64 + i * 92
+        col = GREEN if ok else RED
+        parts += [chip(20, y, 400, 76, bg), text(220, y + 49, "Easy to read" if ok else "Hard to read", size=30, bold=True, fill=fg),
+                  box(440, y, 180, 76, col, rx=10), text(530, y + 34, ratio, size=24, bold=True),
+                  text(530, y + 62, "good" if ok else "too low", size=19, bold=True, fill=col[1])]
+    parts += [box(20, 350, 600, 106, PURPLE, rx=10), text(320, 392, "Normal text needs at least 4.5:1.", size=24, bold=True),
+              text(320, 428, "Black on white is 21:1, the most.", size=21)]
+    write("css-contrast.svg", svg("Good and bad contrast. Navy text on white has a contrast ratio of about 16 to 1 and is easy to read. Yellow on white is about 1.1 to 1, and grey on silver about 2.2 to 1: both are too low. Normal text needs at least 4.5 to 1", parts))
+
+    # 7. Three colour themes
+    parts = [text(320, 40, "Three colour themes, one page", size=26, bold=True)]
+    themes = [("Day", "#fff8dc", "#000080", "#333333", ["Bright and", "clear."]),
+              ("Night", "#0f173c", "#ffd700", "#ffffff", ["Calm and", "dark."]),
+              ("Sea", "#c2f0f0", "#004d4d", "#134e4a", ["Cool and", "fresh."])]
+    for i, (name, bg, h, p, lines) in enumerate(themes):
+        x = 20 + i * 210
+        parts += [chip(x, 64, 180, 266, bg, rx=12), text(x + 90, 120, name, size=32, bold=True, fill=h),
+                  text(x + 90, 166, lines[0], size=21, fill=p), text(x + 90, 194, lines[1], size=21, fill=p)]
+        for k, c in enumerate([bg, h, p]):
+            parts.append(f'<circle cx="{x + 46 + k * 44}" cy="276" r="18" fill="{c}" stroke="#475569" stroke-width="2"/>')
+    parts += [box(20, 350, 600, 106, AMBER, rx=10), text(320, 392, "A theme is a few colours that go together.", size=22, bold=True),
+              text(320, 428, "Check each text colour on its background.", size=20)]
+    write("css-colour-themes.svg", svg("Three colour themes for the same card. Day: dark blue text on pale yellow. Night: gold and white text on dark navy. Sea: dark teal text on light aqua. A colour theme is a small set of colours that work well together, and every text colour must be easy to read on its background", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
+    section_3()

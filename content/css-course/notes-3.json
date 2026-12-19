@@ -1,0 +1,1455 @@
+{
+ "title": "Section 3 Notes: Colours",
+ "summary": "Detailed notes for Section 3 of CSS Basic: colour names, color and background-color, hex codes, rgb(), hsl(), see-through colours with opacity and rgba(), and choosing colours with good contrast, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "colour-names",
+   "lesson": "colour-names",
+   "title": "Colour names",
+   "intro": "<p>Two properties set colours. <code>color</code> sets the colour of the <strong>text</strong>. <code>background-color</code> sets the colour of the space <strong>behind</strong> an element. Put background-color on the <code>body</code> to colour the whole page. The easiest values are <strong>colour names</strong>: CSS knows about 140 of them, such as <code>navy</code>, <code>crimson</code> and <code>darkgreen</code>.</p>",
+   "terms": [
+    {
+     "term": "background-color",
+     "say": "The property for the colour behind an element."
+    },
+    {
+     "term": "Colour name",
+     "say": "A word CSS knows as a colour. There are about 140."
+    }
+   ],
+   "steps": [
+    "Decide what to colour: the text, or the space behind it.",
+    "For the text, write <code>color</code>. For the space behind, write <code>background-color</code>.",
+    "Add a colour name as the value, such as <code>navy</code>. Write it as one word.",
+    "Press <strong>Run</strong>. Click the colour name in the code to see a swatch of it."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-color-vs-background.svg",
+     "alt": "Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the about 140 colour names CSS knows: crimson, navy, teal, gold and darkgreen, each written as one word."
+    }
+   ],
+   "example": {
+    "title": "a cafe sign",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>maroon</code> to <code>darkgreen</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Cafe</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Corner Cafe</h1>",
+     "    <p>Hot drinks all day.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  background-color: ivory;",
+      "}",
+      "h1 {",
+      "  color: white;",
+      "  background-color: maroon;",
+      "}",
+      "p { color: maroon; }"
+     ]
+    },
+    "explain": [
+     "The body rule colours the whole page ivory.",
+     "The h1 has white text on a maroon band.",
+     "The paragraph text is maroon too, so the colours match."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "h1 { color: dark green; }",
+     "why": "A colour name is one word. With a space, the browser does not know the colour and skips it.",
+     "right": "h1 { color: darkgreen; }"
+    },
+    {
+     "wrong": "p { background: red; }\n(wanted red text)",
+     "why": "A background colour goes behind the text. To colour the letters, use <code>color</code>.",
+     "right": "p { color: red; }"
+    }
+   ],
+   "remember": [
+    "<code>color</code> changes the text. <code>background-color</code> changes the colour behind it.",
+    "A colour name is one word with no spaces, like <code>darkgreen</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A coloured page",
+     "task": "<p>Give the whole page a <code>lavender</code> background.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: lavender;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Put background-color on the body.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A heading band",
+     "task": "<p>Give the heading white text on a <code>darkgreen</code> band.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: white;",
+       "  background-color: darkgreen;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>color sets the text, background-color the band behind it.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the names",
+     "task": "<p>The heading should be dark blue and the paragraphs light grey on black. Fix the two mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  background-color: black;",
+       "}",
+       "h1 { color: dark blue; }",
+       "p { colour: lightgray; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: black;",
+       "}",
+       "h1 { color: darkblue; }",
+       "p { color: lightgray; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Colour names are one word: darkblue.</li><li>The property is spelled color, with no u.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "hex-codes",
+   "lesson": "hex-codes",
+   "title": "Hex codes",
+   "intro": "<p>A <strong>hex code</strong> is a <code>#</code> and six digits or letters. It is three pairs: red, then green, then blue. Each pair is in <strong>hexadecimal</strong>, which counts in 16s using 0 to 9 and a to f. A pair goes from <code>00</code> (none of that colour) to <code>ff</code> (all of it). So <code>#ff0000</code> is red, <code>#000000</code> is black and <code>#ffffff</code> is white. Hex codes can make over 16 million colours.</p>",
+   "terms": [
+    {
+     "term": "Hex code",
+     "say": "A hash sign and six digits or letters that make a colour."
+    },
+    {
+     "term": "Hexadecimal",
+     "say": "Counting in 16s. It uses 0 to 9, then a to f."
+    }
+   ],
+   "steps": [
+    "Start with a <code>#</code>.",
+    "Write the red pair, then the green pair, then the blue pair.",
+    "Use <code>00</code> for none, <code>ff</code> for all, and numbers in between for some, like <code>80</code> for about half.",
+    "Press Run, then click the hex code to check its colour in the swatch."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-hex-code.svg",
+     "alt": "The hex code #ff8000 split into three pairs. The first pair, ff, is red at full strength. The second pair, 80, is green at about half. The third pair, 00, is blue at none. Together they make orange. Each pair goes from 00, none, to ff, all. #000000 is black and #ffffff is white."
+    }
+   ],
+   "example": {
+    "title": "a dark lab",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>#00ff00</code> to <code>#ff8000</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Lab</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Colour Lab</h1>",
+     "    <p>Mix the lights.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  background-color: #000000;",
+      "}",
+      "h1 { color: #00ff00; }",
+      "p { color: #ffffff; }"
+     ]
+    },
+    "explain": [
+     "#000000 has every pair at 00, so the page is black.",
+     "#00ff00 has only green at full, so the heading is bright green.",
+     "#ffffff is white."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p { color: ff0000; }",
+     "why": "A hex code must start with <code>#</code>. Without it, the browser skips the colour.",
+     "right": "p { color: #ff0000; }"
+    },
+    {
+     "wrong": "p { color: #ff000; }",
+     "why": "A hex code has six digits after the <code>#</code>. This one has five.",
+     "right": "p { color: #ff0000; }"
+    }
+   ],
+   "remember": [
+    "A hex code has three pairs: red, then green, then blue.",
+    "<code>00</code> means none of that colour and <code>ff</code> means all of it.",
+    "<code>#000000</code> is black and <code>#ffffff</code> is white."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Blue paragraphs",
+     "task": "<p>Make both paragraphs blue with the hex code <code>#0000ff</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p { color: #0000ff; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Blue is the last pair, so #0000ff.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Black and white",
+     "task": "<p>Make the page black and the heading white, using hex codes only.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: #000000;",
+       "}",
+       "h1 { color: #ffffff; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Black is #000000.</li><li>White is #ffffff.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the codes",
+     "task": "<p>The heading should be red (<code>#ff0000</code>) and the paragraphs green (<code>#008000</code>). Fix both mistakes.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 { color: ff0000; }",
+       "p { color: #00800; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: #ff0000; }",
+       "p { color: #008000; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Every hex code starts with #.</li><li>Count six digits after the #.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "rgb-colours",
+   "lesson": "rgb-colours",
+   "title": "rgb() colours",
+   "intro": "<p>A screen mixes red, green and blue light. <code>rgb()</code> sets each light, or <strong>channel</strong>, with a number from 0 (off) to 255 (full), in the order red, green, blue. Light does not mix like paint: red and green light make yellow, and all three at 255 make white. rgb and hex make the same colours, so <code>rgb(255, 0, 0)</code> is <code>#ff0000</code>.</p>",
+   "terms": [
+    {
+     "term": "rgb()",
+     "say": "Mixes red, green and blue light. Each number is 0 to 255."
+    },
+    {
+     "term": "Channel",
+     "say": "One of the three lights: red, green or blue."
+    }
+   ],
+   "steps": [
+    "Write <code>rgb(</code>.",
+    "Add three numbers from 0 to 255, with commas between: red, then green, then blue.",
+    "Close the bracket and end the line with a semicolon: <code>color: rgb(0, 128, 0);</code>.",
+    "Press Run. Small numbers make dark colours, big numbers make bright ones."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-rgb-mixing.svg",
+     "alt": "Mixing light with rgb. Three circles of red, green and blue light overlap. Red and green make yellow, green and blue make cyan, red and blue make magenta, and all three make white. Below, rgb(255, 255, 0) is yellow: full red, full green and no blue. Each number goes from 0 to 255."
+    }
+   ],
+   "example": {
+    "title": "mixing lights",
+    "intro": "<p>Click <strong>Try it</strong>, then change the heading to <code>rgb(255, 0, 255)</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Lab</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Colour Lab</h1>",
+     "    <p>Mix the lights.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  background-color: black;",
+      "}",
+      "h1 {",
+      "  color: rgb(255, 255, 0);",
+      "}",
+      "p {",
+      "  color: rgb(0, 255, 255);",
+      "}"
+     ]
+    },
+    "explain": [
+     "Full red and full green light make a yellow heading.",
+     "Full green and full blue light make cyan."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "color: rgb(255, 0);",
+     "why": "rgb() needs three numbers: red, green and blue.",
+     "right": "color: rgb(255, 0, 0);"
+    },
+    {
+     "wrong": "color: rgb(300, 0, 0);",
+     "why": "Each number goes up to 255. Bigger numbers are treated as 255.",
+     "right": "color: rgb(255, 0, 0);"
+    }
+   ],
+   "remember": [
+    "Write <code>rgb(red, green, blue)</code>, with each number from 0 to 255.",
+    "<code>rgb(255, 0, 0)</code> and <code>#ff0000</code> are the same red.",
+    "Light does not mix like paint: red and green light make yellow."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Red heading",
+     "task": "<p>Make the heading red using <code>rgb()</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: rgb(255, 0, 0);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Red is the first number.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two dark colours",
+     "task": "<p>Make the heading dark blue, <code>rgb(0, 0, 128)</code>, and the paragraphs dark green, <code>rgb(0, 100, 0)</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: rgb(0, 0, 128);",
+       "}",
+       "p {",
+       "  color: rgb(0, 100, 0);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Small numbers make dark colours.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Yellow on black",
+     "task": "<p>Make the page black and the heading yellow, using <code>rgb()</code> for both. Also fix the paragraph rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p {",
+       "  color: rgb(255, 255);",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color:",
+       "    rgb(0, 0, 0);",
+       "}",
+       "h1 {",
+       "  color: rgb(255, 255, 0);",
+       "}",
+       "p {",
+       "  color: rgb(255, 255, 255);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Black is rgb(0, 0, 0).</li><li>Red and green light make yellow.</li><li>rgb() always needs three numbers.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "hsl-colours",
+   "lesson": "hsl-colours",
+   "title": "hsl() colours",
+   "intro": "<p><code>hsl()</code> picks a colour the way people think about it. The <strong>hue</strong> is a place on the colour wheel from 0 to 360: 0 is red, 120 is green and 240 is blue. The <strong>saturation</strong> is how strong the colour is, from 0% (grey) to 100%. The <strong>lightness</strong> goes from 0% (black), through 50% (the normal colour), to 100% (white). Keep the hue the same and change the lightness to get shades that match.</p>",
+   "terms": [
+    {
+     "term": "hsl()",
+     "say": "Picks a colour by hue, saturation and lightness."
+    },
+    {
+     "term": "Hue",
+     "say": "Where the colour sits on the colour wheel, from 0 to 360."
+    },
+    {
+     "term": "Saturation",
+     "say": "How strong the colour is. 0% is grey."
+    },
+    {
+     "term": "Lightness",
+     "say": "How light the colour is. 0% is black and 100% is white."
+    }
+   ],
+   "steps": [
+    "Pick a hue from the colour wheel, such as 120 for green.",
+    "Choose the saturation as a %. Use 100% for a strong colour.",
+    "Choose the lightness as a %. Low numbers are dark, high numbers are pale.",
+    "Write them in order: <code>hsl(120, 100%, 25%)</code>. Remember the % signs.",
+    "For a matching shade, copy the rule and change only the lightness."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-hsl-wheel.svg",
+     "alt": "The hsl colour wheel. Hue is a place on the wheel from 0 to 360: 0 is red, 60 yellow, 120 green, 180 cyan, 240 blue and 300 magenta. Below, a strip for saturation goes from grey at 0% to strong colour at 100%, and a strip for lightness goes from black at 0%, through the full colour at 50%, to white at 100%."
+    }
+   ],
+   "example": {
+    "title": "shades of purple",
+    "intro": "<p>Click <strong>Try it</strong>, then change both <code>280</code> values to <code>20</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Park</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>City Park</h1>",
+     "    <p>Open from 8.</p>",
+     "    <p>Dogs welcome.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1 {",
+      "  color: hsl(280, 80%, 25%);",
+      "}",
+      "p {",
+      "  color: hsl(280, 80%, 40%);",
+      "}"
+     ]
+    },
+    "explain": [
+     "Both rules use the hue 280, a purple.",
+     "The heading has a lower lightness, so it is a darker shade."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "color: hsl(240, 100, 30);",
+     "why": "Saturation and lightness need a % sign. Without them the colour is skipped.",
+     "right": "color: hsl(240, 100%, 30%);"
+    },
+    {
+     "wrong": "color: hsl(120, 0%, 30%);",
+     "why": "0% saturation always gives grey, whatever the hue.",
+     "right": "color: hsl(120, 80%, 30%);"
+    }
+   ],
+   "remember": [
+    "Hue is a place on the colour wheel: 0 is red, 120 is green and 240 is blue.",
+    "Keep the same hue and change the lightness to make lighter and darker shades."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Green heading",
+     "task": "<p>Make the heading green with <code>hsl(120, 100%, 25%)</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: hsl(120, 100%, 25%);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>120 is green on the colour wheel.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Matching shades",
+     "task": "<p>Use the hue 200 for both rules. Give the heading lightness 20% and the paragraphs lightness 35%.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: hsl(200, 90%, 20%);",
+       "}",
+       "p {",
+       "  color: hsl(200, 90%, 35%);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Only the lightness changes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the hsl",
+     "task": "<p>The heading should be dark red and the paragraphs dark blue. Fix both rules.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  color: hsl(0, 100, 30);",
+       "}",
+       "p {",
+       "  color: hsl(240, 0%, 30%);",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Park</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>City Park</h1>",
+      "    <p>Open from 8.</p>",
+      "    <p>Dogs welcome.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: hsl(0, 100%, 30%);",
+       "}",
+       "p {",
+       "  color: hsl(240, 100%, 30%);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Add the % signs.</li><li>0% saturation is grey: use 100% for a strong blue.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "see-through-colours",
+   "lesson": "see-through-colours",
+   "title": "See-through colours",
+   "intro": "<p>There are two ways to make something see-through. <code>opacity</code> fades a whole element, its background and its text, with a number from 0 (invisible) to 1 (solid). <code>rgba()</code> is an rgb colour with a fourth number from 0 to 1. It fades only that one colour, so you can have a see-through background behind solid, easy-to-read text. A long value can go on the line under its property.</p>",
+   "terms": [
+    {
+     "term": "opacity",
+     "say": "How see-through a whole element is, from 0 (invisible) to 1 (solid)."
+    },
+    {
+     "term": "rgba()",
+     "say": "An rgb colour with a fourth number for how see-through it is."
+    }
+   ],
+   "steps": [
+    "Decide what should fade: the whole element, or only its background.",
+    "To fade the whole element, write <code>opacity: 0.5;</code> (any number from 0 to 1).",
+    "To fade only a colour, use <code>rgba()</code>: red, green, blue, then how solid it is.",
+    "If the line gets long, put the value on the next line, under <code>background-color:</code>.",
+    "Press Run and check the text is still easy to read."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-opacity-rgba.svg",
+     "alt": "Two ways to make something see-through. On the left, opacity 0.5 fades the whole box, so the words fade too. On the right, background-color rgba(0, 0, 255, 0.3) fades only the blue background, so the words stay solid and dark. Below, a scale from 0, fully see-through, to 1, fully solid."
+    }
+   ],
+   "example": {
+    "title": "two ways to fade",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>0.3</code> to <code>0.8</code> in both rules and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>News</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>News</h1>",
+     "    <p class=\"old\">",
+     "      Old story.",
+     "    </p>",
+     "    <p class=\"note\">",
+     "      Read me.",
+     "    </p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".old { opacity: 0.3; }",
+      ".note {",
+      "  background-color:",
+      "    rgba(255, 0, 0, 0.3);",
+      "}"
+     ]
+    },
+    "explain": [
+     "opacity fades the whole old story.",
+     "rgba() fades only the red background of the note. Its text stays solid."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "opacity: 50;",
+     "why": "opacity goes from 0 to 1. Anything above 1 counts as 1, fully solid.",
+     "right": "opacity: 0.5;"
+    },
+    {
+     "wrong": "background-color:\n  rgba(255, 0, 0);",
+     "why": "rgba() needs a fourth number for how solid the colour is.",
+     "right": "background-color:\n  rgba(255, 0, 0, 0.3);"
+    }
+   ],
+   "remember": [
+    "<code>opacity</code> fades the whole element, including its text.",
+    "<code>rgba()</code> fades only one colour, so the text can stay solid.",
+    "0 is fully see-through and 1 is fully solid."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fade the old story",
+     "task": "<p>Give the <code>.old</code> paragraph an opacity of 0.4.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".old { opacity: 0.4; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>0.4 is less than half solid.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A see-through note",
+     "task": "<p>Give <code>.note</code> a see-through yellow background: <code>rgba(255, 215, 0, 0.4)</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note {",
+       "  background-color:",
+       "    rgba(255, 215, 0, 0.4);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The value can go on the line under the property.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the fading",
+     "task": "<p>The old story should be half see-through, and the note should have a see-through blue background. Fix both rules.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".old { opacity: 5; }",
+       ".note {",
+       "  background-color:",
+       "    rgba(0, 0, 255);",
+       "}"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>News</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>News</h1>",
+      "    <p class=\"old\">",
+      "      Old story.",
+      "    </p>",
+      "    <p class=\"note\">",
+      "      Read me.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".old { opacity: 0.5; }",
+       ".note {",
+       "  background-color:",
+       "    rgba(0, 0, 255, 0.3);",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Half see-through is 0.5.</li><li>rgba() needs four numbers.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "easy-to-read",
+   "lesson": "easy-to-read",
+   "title": "Easy to read",
+   "intro": "<p><strong>Contrast</strong> is how different the text colour is from the background. The <strong>contrast ratio</strong> measures it, from 1:1 (no difference) to 21:1 (black on white). Normal text needs at least <strong>4.5:1</strong>, so use dark text on a light background or light text on a dark one. Some people cannot tell red from green, so never show meaning with colour alone: add a word such as <strong>Error:</strong> too.</p>",
+   "terms": [
+    {
+     "term": "Contrast",
+     "say": "How different the text colour is from the background colour."
+    },
+    {
+     "term": "Contrast ratio",
+     "say": "A number for contrast. It goes from 1:1 (none) to 21:1 (black on white)."
+    }
+   ],
+   "steps": [
+    "Look at the background colour behind your text.",
+    "If the background is light, choose a dark text colour. If it is dark, choose a light one.",
+    "Avoid pairs that are too alike, like yellow on white or grey on silver.",
+    "Aim for a contrast ratio of at least 4.5:1. The course checks this for you in tasks that ask for it.",
+    "If colour shows meaning, add a word as well."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-contrast.svg",
+     "alt": "Good and bad contrast. Navy text on white has a contrast ratio of about 16 to 1 and is easy to read. Yellow text on white is about 1.1 to 1 and is very hard to read. Grey text on silver is also hard to read. Normal text needs a contrast ratio of at least 4.5 to 1."
+    }
+   ],
+   "example": {
+    "title": "a dark page that is easy to read",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>white</code> to <code>navy</code> and press Run. The paragraphs almost vanish.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Tips</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Tips</h1>",
+     "    <p class=\"tip\">",
+     "      Drink water.",
+     "    </p>",
+     "    <p class=\"tip\">",
+     "      Sleep well.",
+     "    </p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "body {",
+      "  background-color: #1e293b;",
+      "}",
+      "h1 { color: gold; }",
+      "p { color: white; }"
+     ]
+    },
+    "explain": [
+     "Light text on a very dark page gives high contrast.",
+     "Navy on the dark page is too alike, so the contrast is very low."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "p { color: yellow; }\n(on a white page)",
+     "why": "Yellow and white are both very light. The contrast ratio is about 1:1.",
+     "right": "p { color: navy; }"
+    },
+    {
+     "wrong": "Only red text shows\nan error",
+     "why": "Some people cannot see red. Add a word so everyone knows what it means.",
+     "right": "Error: name missing."
+    }
+   ],
+   "remember": [
+    "Use dark text on a light background, or light text on a dark one.",
+    "Normal text needs a contrast ratio of at least 4.5:1.",
+    "Some people cannot tell red from green, so never use colour alone to show meaning."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it readable",
+     "task": "<p>The tips are hard to read. Change their colour to a dark one, such as <code>darkslategray</code>.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".tip { color: lightgray; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".tip { color: darkslategray; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Dark text on a white page has high contrast.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A dark page",
+     "task": "<p>Make the page dark navy (<code>#0b1d3a</code>) and all the text white.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "body {",
+       "  background-color: #0b1d3a;",
+       "}",
+       "h1, p { color: white; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Light text on a dark page has high contrast.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the contrast",
+     "task": "<p>Every pair here is too alike. Fix both rules so all the text is easy to read.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1 {",
+       "  color: silver;",
+       "  background-color: gray;",
+       "}",
+       ".tip { color: khaki; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Tips</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Tips</h1>",
+      "    <p class=\"tip\">",
+      "      Drink water.",
+      "    </p>",
+      "    <p class=\"tip\">",
+      "      Sleep well.",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 {",
+       "  color: white;",
+       "  background-color: #333333;",
+       "}",
+       ".tip { color: darkgreen; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Make one colour of each pair much darker than the other.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

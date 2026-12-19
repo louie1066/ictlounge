@@ -6375,6 +6375,13 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-lesson-link::before { content: counter(pcl) "."; min-width: 1.6em; color: var(--text-muted); }
 .pc-lesson-link:hover, .pc-lesson-link:focus-visible { background: var(--current-row); border-left-color: #EF5D15; }
 .pc-lesson-link .pc-lesson-name { flex: 1 1 auto; }
+/* Section picture (trial): desktop only. The lesson links take the left half of the card, the picture the right half. */
+.pc-section-pic { display: none; }
+@media (min-width: 1024px) {
+  .pc-section-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .pc-section-pic { display: block; margin: 14px 0 0; }
+  .pc-section-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+}
 .pc-tick { flex: none; margin-left: auto; color: #15803d; font-weight: 700; }
 :root[data-theme="dark"] .pc-tick { color: #4ade80; }
 .pc-tick.is-helped { color: #b45309; }   /* finished, but a solution was used or a task skipped: amber (5:1 on white) */
@@ -6861,7 +6868,7 @@ body.ppf-viewing { overflow: hidden; }
   background: var(--home-tint);
 }
 .home-tile-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-.home-tile-title { margin: 4px 0 8px; font-size: 1.2rem; font-weight: 800; color: var(--title); }
+.home-tile-title { margin: 4px 0 4px; font-size: 1.2rem; font-weight: 800; color: var(--accent-yellow); }  /* v506: title first, in the amber accent (light and dark) */
 .home-tile-text { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.6; color: var(--text); flex: 1; }
 .home-tile-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; color: var(--home-accent); }
 .home-tile:hover .home-tile-more .home-ico { transform: translateX(4px); }
@@ -8334,3 +8341,13 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-con-note { color: var(--muted, var(--ce-text)); font-style: italic; }
 .hc-stopbtn[hidden] { display: none; }
 .hc-full .hc-js-console .hc-console, .hc-full.hc-js-console .hc-console { height: var(--ce-h); max-height: none; }
+
+/* v504 (19 Dec 2026): Tools landing cards show the tool name first, then its one-line description underneath. */
+.tools-cat .card-title + .card-label { margin-top: 4px; }
+
+/* v506 (19 Dec 2026): landing page tiles (Tools and the course landing pages) keep the icon and text at the top of the card,
+   not centred, when a card is stretched to match the tallest card in its row. */
+.course-card--tiles .card-link { justify-content: flex-start; }
+.course-card--tiles .card-head,
+.course-card--tiles .card-toggle,
+.course-card--tiles .card-static { align-items: flex-start; }
