@@ -14,6 +14,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "html-course/section-1-meet-html.svg", "width": 480, "height": 340,
+                 "alt": "A few lines of HTML code with html, body and a p tag saying Hello, and the web page a browser shows from them"},
    "title": "Meet HTML",
    "file": "section-1.json",
    "notes": "notes-1.json",
@@ -21,6 +23,8 @@
   },
   {
    "number": 2,
+     "picture": {"src": "html-course/section-2-headings-text.svg", "width": 480, "height": 340,
+                 "alt": "A web page showing six sizes of heading from big to small, then a paragraph of text; the tags h1, h2, h3 and p are named at the side"},
    "title": "Headings and Text",
    "file": "section-2.json",
    "notes": "notes-2.json",
@@ -28,6 +32,8 @@
   },
   {
    "number": 3,
+     "picture": {"src": "html-course/section-3-font-style.svg", "width": 480, "height": 340,
+                 "alt": "A web page with red text, big text, small text and bold italic text, with the code style equals color red, font-size 24 pixels"},
    "title": "Font Colour, Size and Style",
    "file": "section-3.json",
    "notes": "notes-3.json",
@@ -35,6 +41,8 @@
   },
   {
    "number": 4,
+     "picture": {"src": "html-course/section-4-colours.svg", "width": 480, "height": 340,
+                 "alt": "Four colour swatches, red, blue, gold and green, each named with its hexadecimal code such as FF0000"},
    "title": "Background Colour and Colour Codes",
    "file": "section-4.json",
    "notes": "notes-4.json",
@@ -42,6 +50,8 @@
   },
   {
    "number": 5,
+     "picture": {"src": "html-course/section-5-images.svg", "width": 480, "height": 340,
+                 "alt": "A web page holding a picture of green hills under a blue sky with a sun, with the code img src and alt text below it"},
    "title": "Images",
    "file": "section-5.json",
    "notes": "notes-5.json",
@@ -49,6 +59,8 @@
   },
   {
    "number": 6,
+     "picture": {"src": "html-course/section-6-links.svg", "width": 480, "height": 340,
+                 "alt": "Two web pages joined by a link: clicking the underlined link on the first page takes you to the second page; the code is an a tag with href"},
    "title": "Hyperlinks",
    "file": "section-6.json",
    "notes": "notes-6.json",
@@ -56,6 +68,8 @@
   },
   {
    "number": 7,
+     "picture": {"src": "html-course/section-7-final-project.svg", "width": 480, "height": 340,
+                 "alt": "A finished web page with a heading, a picture, a paragraph and a link, beside a checklist: headings, image, link and colours"},
    "title": "Final Project",
    "file": "section-7.json",
    "notes": "notes-7.json",
