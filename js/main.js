@@ -663,6 +663,15 @@
       setUnit(card, button.getAttribute("aria-expanded") !== "true");
     });
   });
+
+  // Course landing pages: a unit link in the right-hand menu (or a #unit address) opens that unit's card.
+  function openFromHash() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    var card = id && document.getElementById(id);
+    if (card && card.classList.contains("card-unit") && !card.classList.contains("is-open")) setUnit(card, true);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();
 
 /* Stop copying and pasting site content (applies to every page).

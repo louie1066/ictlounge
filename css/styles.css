@@ -8079,3 +8079,65 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* The Restart button (next to Hint and the bin): on the narrowest phones the row wraps instead of pushing the page sideways. */
 .bc-restart { margin-left: 8px; }
 @media (max-width: 380px) { .bc-code-head { flex-wrap: wrap; row-gap: 8px; justify-content: flex-end; } .bc-code-head .bc-code-label { margin-right: auto; } }
+
+/* ---------- v500 (19 Dec 2026): course landing pages (KS3, IGCSE ICT, IGCSE CS) ---------- */
+/* generate.py course_content(): the carousel (moved from the home page) sits under the top breadcrumb, the unit cards
+   look like the home page tiles (rounded corners, soft shadow, icon in a tinted square, teal edge on hover), and a
+   right-hand column holds a card per course section with links to the units, then the sticky Explore card.
+   The drop-down behaviour (js/main.js) is unchanged. All rules are scoped to .course-card--tiles. */
+.course-card--tiles {
+  --home-radius: 14px;
+  --home-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --home-accent: #0f766e;
+  --home-tint: #e6f4f2;
+}
+:root:not([data-theme="light"]) .course-card--tiles {
+  --home-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --home-accent: #5eead4;
+  --home-tint: #12302f;
+}
+.course-card--tiles .carousel { margin: 4px 0 20px; border-radius: var(--home-radius); box-shadow: var(--home-shadow); }
+.course-card--tiles .grid { gap: 16px; }
+.course-card--tiles .card-unit,
+.course-card--tiles .card-static {
+  border: 1px solid var(--border);
+  border-radius: var(--home-radius);
+  background: var(--surface);
+  box-shadow: var(--home-shadow);
+  overflow: hidden;                      /* keeps the open lesson list inside the rounded corners */
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.course-card--tiles .card-unit:hover,
+.course-card--tiles .card-unit:focus-within {
+  border-color: var(--home-accent);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+.course-card--tiles .card-unit:not(.is-open):hover { transform: translateY(-3px); }
+.course-card--tiles .card-static { padding: 16px 18px; opacity: 0.85; }
+.course-card--tiles .unit-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--home-tint);
+}
+.course-card--tiles .card-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.course-card--tiles .card-title { font-size: 1.1rem; font-weight: 800; color: var(--title); }
+.course-card--tiles .unit-toggle { color: var(--home-accent); }
+.course-card--tiles ul.unit-lessons { list-style: none; margin: 0; padding: 0 18px 12px 84px; } /* beats the lesson-list bullets; 84px = 18px gutter + 52px icon square + 14px gap */
+@media (min-width: 1024px) {
+  .course-card--tiles .card-unit,
+  .course-card--tiles .card-static { background: var(--surface); }   /* replaces the v286 blue-grey tint */
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card--tiles .card-unit,
+  .course-card--tiles .card-static { transition: none; }
+  .course-card--tiles .card-unit:hover { transform: none; }
+}
+/* The landing page now sits inside .lesson, so its section headings drop the lesson h2 line (the section already has one). */
+.course-card--tiles .course-section > .section-title { border-top: 0; padding-top: 0; margin-top: 0; }
+/* Mark asked for the site links (Explore) as the sticky card on these pages, so it shows on tablets and desktop too. */
+@media (min-width: 768px) { .course-side > .explore-box { display: block; } }
+/* A unit link in the right-hand menu stops the card below the fixed header. */
+.course-card--tiles .card-unit[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
