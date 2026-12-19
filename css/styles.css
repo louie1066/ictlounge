@@ -8176,3 +8176,10 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* v502 (19 Dec 2026): course landing pages. Every unit card is the same size. js/main.js measures the tallest closed card
+   (long unit titles wrap to 2-5 lines depending on the column width) and sets --unit-card-h on the page card; each card then
+   gets that as its minimum height, and the button inside fills it (2px less = the card's top and bottom border). Open cards still grow. */
+.course-card--tiles .card-unit,
+.course-card--tiles .card-static { min-height: var(--unit-card-h, 0); }
+.course-card--tiles .card-toggle { min-height: calc(var(--unit-card-h, 0px) - 2px); }

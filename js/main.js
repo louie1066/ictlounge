@@ -1045,3 +1045,31 @@ document.addEventListener("click", function (event) {
   window.addEventListener("resize", fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
+
+
+// Course landing pages: all unit cards are the same size. Long unit titles wrap onto 2-5 lines, so the tallest closed card
+// is measured (with the minimum height cleared) and its height is set as --unit-card-h on the page card; the CSS uses it as
+// every card's minimum height. Open cards are skipped when measuring, because their lesson list makes them taller on purpose.
+(function () {
+  var page = document.querySelector(".course-card--tiles");
+  if (!page) return;
+  var cards = page.querySelectorAll(".card-unit, .card-static");
+  if (!cards.length) return;
+  var queued = false;
+  function equalise() {
+    queued = false;
+    page.style.removeProperty("--unit-card-h");
+    var tallest = 0;
+    Array.prototype.forEach.call(cards, function (card) {
+      var box = card.classList.contains("is-open") ? card.querySelector(".card-toggle") : card;
+      if (!box) return;
+      var h = box.getBoundingClientRect().height + (box === card ? 0 : 2);   // +2 = the card's border, when only the button is measured
+      if (h > tallest) tallest = h;
+    });
+    if (tallest) page.style.setProperty("--unit-card-h", Math.ceil(tallest) + "px");
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(equalise); } }
+  equalise();
+  window.addEventListener("resize", queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+})();
