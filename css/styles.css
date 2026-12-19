@@ -6537,8 +6537,6 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
   /* Coding Courses and Blog: the cards on the right sit in one column, one under another. */
   html.js .nav-split-list--stack.is-active { grid-template-columns: minmax(0, 24rem); }
-  /* Blog "All Blog Posts" row: headed groups (reuses the PDF Tools heading style) but in one column, not two. */
-  html.js .nav-split-list--stack.nav-split-list--pdf.is-active { columns: 1; max-width: 24rem; }
 }
 
 /* ---------- Python Course: section notes (python-course/section-N-notes.html) and the "Section notes" buttons ---------- */
