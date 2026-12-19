@@ -3806,7 +3806,7 @@ def blocks_section_content(course, section):
     data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
             "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"],
             "certificate": bool(section.get("certificate"))}
-    for k in ("repeat_max", "nest", "max_blocks", "reorder"):     # a course's own limits and settings for the game (Code with Pip has none)
+    for k in ("repeat_max", "nest", "max_blocks", "reorder", "scroll_to_board"):     # a course's own limits and settings for the game (Code with Pip has none)
         if k in course:
             data[k] = course[k]
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
