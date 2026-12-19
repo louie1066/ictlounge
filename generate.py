@@ -5326,7 +5326,7 @@ def pc_trace_table(sid, step):
         body += f"<tr>{cells}</tr>"
     head = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
     return (f'<div class="pc-trace" data-pc-trace data-answers="{esc(json.dumps(answers))}">'
-            '<p class="pc-trace-note">Write a value only when it changes. Leave a box empty if nothing changes there.</p>'
+            f'<p class="pc-trace-note">{esc(step.get("note") or "Write a value only when it changes. Leave a box empty if nothing changes there.")}</p>'
             f'<div class="table-wrap"><table class="lesson-table pc-trace-table"><thead><tr>{head}</tr></thead>'
             f'<tbody>{body}</tbody></table></div></div>\n')
 
