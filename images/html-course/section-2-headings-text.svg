@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A web page showing six sizes of heading from big to small, then a paragraph of text; the tags h1, h2, h3 and p are named at the side</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="24" y="24" width="432" height="292" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M25.5 46V33a7.5 7.5 0 0 1 7.5 -7.5H447a7.5 7.5 0 0 1 7.5 7.5V46Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M24 46H456" stroke="#475569" stroke-width="2"/>
+  <circle cx="38" cy="35.0" r="4.5" fill="#ef4444"/>
+  <circle cx="54" cy="35.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="70" cy="35.0" r="4.5" fill="#22c55e"/>
+  <text x="48" y="92" font-size="36" text-anchor="start" fill="#1e293b" font-weight="700">Heading 1</text>
+  <text x="432" y="92" font-size="18" text-anchor="end" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">h1</text>
+  <text x="48" y="134" font-size="28" text-anchor="start" fill="#1e293b" font-weight="700">Heading 2</text>
+  <text x="432" y="134" font-size="18" text-anchor="end" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">h2</text>
+  <text x="48" y="168" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">Heading 3</text>
+  <text x="432" y="168" font-size="18" text-anchor="end" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">h3</text>
+  <rect x="48" y="196" width="330" height="11" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="0"/>
+  <rect x="48" y="218" width="360" height="11" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="0"/>
+  <rect x="48" y="240" width="280" height="11" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="0"/>
+  <text x="432" y="226" font-size="18" text-anchor="end" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">p</text>
+  <text x="48" y="296" font-size="17" text-anchor="start" fill="#475569">br starts a new line</text>
+</svg>
