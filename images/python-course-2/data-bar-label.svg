@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>A text bar chart has one line for each reading. Each line starts with a label, the day, then the bar. Mon has a bar of 18 hashes, Thu has 24 and Fri has 18. The code makes the bar with "#" * t and prints the label and the bar with an f-string</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Label first, then the bar</text>
+  <rect x="60" y="60" width="520" height="112" rx="8" fill="#0b1220"/>
+  <text x="74" y="93.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Mon  ##################</text>
+  <text x="74" y="120.55" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Thu  ########################</text>
+  <text x="74" y="148.1" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Fri  ##################</text>
+  <text x="104" y="236" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">label</text>
+  <text x="300" y="236" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">bar</text>
+  <path d="M104 208V178" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M300 208V178" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="40" y="290" width="560" height="100" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="332" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bar = "#" * t</text>
+  <text x="320" y="368" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print(f"{day:&lt;5}{bar}")</text>
+</svg>
