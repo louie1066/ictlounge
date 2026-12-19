@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart. If the length of times is more than 0, work out total divided by length. If not, show No times yet. Without the check, an empty list causes a ZeroDivisionError</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An empty list has no average</text>
+  <rect x="220" y="62" width="200" height="56" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">times = []</text>
+  <polygon points="320,134.0 470.0,176 320,218.0 170.0,176" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="184" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">len(times) &gt; 0 ?</text>
+  <path d="M170 176H110V236" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="140" y="166" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <path d="M470 176H530V236" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="500" y="166" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No</text>
+  <rect x="20" y="240" width="260" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="150" y="268" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">work out</text>
+  <text x="150" y="293" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">total / len(times)</text>
+  <rect x="360" y="240" width="260" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="490" y="268" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">show</text>
+  <text x="490" y="293" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">"No times yet"</text>
+  <rect x="20" y="342" width="600" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="377" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">No check: ZeroDivisionError</text>
+</svg>

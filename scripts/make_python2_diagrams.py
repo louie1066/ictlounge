@@ -1,4 +1,4 @@
-"""Draws the SVG diagrams for Python Course 2 (Section 1, then Section 2 Working with Strings) into images/python-course-2/.
+"""Draws the SVG diagrams for Python Course 2 (Section 1, then Section 2 Working with Strings, and later sections) into images/python-course-2/.
 
 Run:  python3 scripts/make_python2_diagrams.py
 Same look as the Course 1 diagrams (images/python-course): white background, Arial text, thick lines, 640 wide.
@@ -1141,6 +1141,216 @@ def proc_diagrams():
 
 
 
+def idx_chips(x, y, items, cell, col=GREEN, h=40, size=20):
+    """Small index chips under or over a row of boxes."""
+    return number_boxes(x, y, items, cell, h, col, size=size)
+
+
+def array_diagrams():
+    # --- Section 5: 1D Arrays and the Standard Methods ---------------------------------------------------
+    G, R, A = "#15803d", "#b91c1c", "#b45309"
+    # 1 One name, many values
+    vals, cell = [6200, 8100, 4500, 9300, 7000], 100
+    x0 = 70
+    b = [text(320, 38, "One name, many values", 28, bold=True)]
+    b += chip(20, 70, 140, 50, "steps", BLUE, 26, mono=True)
+    b += [arrow("M160 95H200V140")]
+    b += number_boxes(x0, 150, vals, cell, 74, WHITE, size=26, hi={3})
+    b += [text(x0 + 3.5 * cell - 14, 104, "one element", 20, anchor="end", bold=True, fill=A), arrow(f"M{x0 + 3.5 * cell - 8} 98H{x0 + 3.5 * cell}V146", color=A, head=True)]
+    b += idx_chips(x0, 236, [0, 1, 2, 3, 4], cell)
+    b += [text(x0, 306, "index: the position number, starting at 0", 22, anchor="start", bold=True, fill=G)]
+    b += [box(20, 336, 600, 62, GREY), text(320, 376, "steps = [6200, 8100, 4500, 9300, 7000]", 21, mono=True, bold=True)]
+    save("array-boxes.svg", "A list called steps drawn as a row of five boxes holding 6200, 8100, 4500, 9300 and 7000. Each box is one element. Under each box is its index, 0 to 4", b, h=420)
+
+    # 2 Index 0 in Python, 1 in pseudocode
+    b = [text(320, 36, "Two ways to number the same boxes", 27, bold=True)]
+    b += [text(x0, 82, "Pseudocode: Steps[1] to Steps[5]", 21, anchor="start", bold=True, fill=PURPLE[1])]
+    b += number_boxes(x0, 94, [1, 2, 3, 4, 5], cell, 44, PURPLE, size=22, hi={2})
+    b += number_boxes(x0, 138, vals, cell, 74, WHITE, size=26, hi={2})
+    b += number_boxes(x0, 212, [0, 1, 2, 3, 4], cell, 44, GREEN, size=22, hi={2})
+    b += [text(x0, 284, "Python: steps[0] to steps[4]", 21, anchor="start", bold=True, fill=G)]
+    b += [box(20, 314, 600, 112, WHITE), text(320, 352, "The same element, 4500:", 23, bold=True),
+          text(320, 398, "steps[2]  in Python,  Steps[3]  in pseudocode", 21, mono=True)]
+    save("array-index-0-1.svg", "The same five values with two rows of numbers. Pseudocode numbers them 1 to 5 above the boxes. Python numbers them 0 to 4 below. The value 4500 is steps[2] in Python and Steps[3] in pseudocode", b, h=450)
+
+    # 3 Changing one element
+    b = [text(320, 36, "Change one element", 28, bold=True)]
+    b += [text(x0, 82, "Before", 22, anchor="start", bold=True, fill=LINE)]
+    b += number_boxes(x0, 94, vals, cell, 64, WHITE, size=24)
+    b += [box(160, 182, 320, 52, BLUE), text(320, 216, "steps[2] = 5000", 24, mono=True, bold=True), arrow("M320 236V262")]
+    b += [text(x0, 290, "After", 22, anchor="start", bold=True, fill=LINE)]
+    b += number_boxes(x0, 302, [6200, 8100, 5000, 9300, 7000], cell, 64, WHITE, size=24, hi={2})
+    b += idx_chips(x0, 370, [0, 1, 2, 3, 4], cell)
+    b += [text(320, 446, "Only index 2 changes. The old 4500 is gone.", 22, bold=True)]
+    save("array-change.svg", "Before: the list holds 6200, 8100, 4500, 9300, 7000. The line steps[2] = 5000 puts 5000 in the box with index 2. After: the list holds 6200, 8100, 5000, 9300, 7000. Only that one box changed", b, h=470)
+
+    # 4 append adds to the end
+    b = [text(320, 36, "append adds to the end", 28, bold=True)]
+    rows = [("times = []", []), ("times.append(8)", [8]), ("times.append(15)", [8, 15]), ("times.append(22)", [8, 15, 22])]
+    for k, (code, items) in enumerate(rows):
+        y = 70 + k * 92
+        b += [box(20, y, 270, 60, BLUE), text(155, y + 39, code, 21, mono=True, bold=True), arrow(f"M292 {y + 30}H330")]
+        if items:
+            b += number_boxes(340, y, items, 90, 60, WHITE, size=26, hi={len(items) - 1})
+        else:
+            b.append(f'<rect x="340" y="{y}" width="90" height="60" rx="6" fill="none" stroke="{LINE}" stroke-width="3" stroke-dasharray="8 6"/>')
+            b.append(text(450, y + 38, "empty", 20, anchor="start", fill=LINE))
+    b += [text(320, 446, "The list grows by one each time.", 23, bold=True)]
+    save("array-append.svg", "Four steps. times starts as an empty list. times.append(8) gives a list holding 8. append(15) adds 15 on the end, and append(22) adds 22 on the end, so the list grows by one each time", b, h=470)
+
+    # 5 Loop by index
+    buses, cell = [8, 15, 22, 29], 110
+    xb = 100
+    b = [text(320, 36, "range(len(buses)) gives every index", 26, bold=True)]
+    b += number_boxes(xb, 66, buses, cell, 64, WHITE, size=26)
+    b += idx_chips(xb, 130, [0, 1, 2, 3], cell)
+    b += [box(20, 196, 600, 50, GREY), text(320, 229, "len(buses) is 4, so i is 0, 1, 2, then 3", 21, bold=True)]
+    b += [box(140, 262, 160, 44, BLUE), text(220, 292, "i", 22, mono=True, bold=True), box(300, 262, 200, 44, BLUE), text(400, 292, "buses[i]", 22, mono=True, bold=True)]
+    for k, v in enumerate(buses):
+        y = 306 + k * 40
+        b += [box(140, y, 160, 40, WHITE, rx=0, sw=2), text(220, y + 28, str(k), 22), box(300, y, 200, 40, WHITE, rx=0, sw=2), text(400, y + 28, str(v), 22)]
+    save("array-loop-index.svg", "A list of bus times 8, 15, 22 and 29 with indexes 0 to 3. len(buses) is 4, so the loop variable i takes the values 0, 1, 2 and 3. A table shows each i and the value buses[i]: 8, 15, 22 and 29", b, h=480)
+
+    # 6 Filling a list from input
+    b = [text(320, 36, "Fill a list from input", 28, bold=True)]
+    for k, nm in enumerate(["Ana", "Raj", "Lee"]):
+        cx = 140 + k * 180
+        b += [box(cx - 80, 66, 160, 56, BLUE), text(cx, 102, f"Name: {nm}", 21, bold=True)]
+        b += [text(cx, 150, f"time {k + 1}", 19, fill=LINE), arrow(f"M{cx} 160V214")]
+        b += [box(cx - 80, 220, 160, 64, WHITE), text(cx, 262, nm, 26, bold=True)]
+        b += number_boxes(cx - 80, 284, [k], 160, 40, GREEN, size=20)
+    b += [box(20, 350, 600, 70, GREY), *lines2(320, 378, "Each time round the loop, input gives one", "name and append puts it on the end.", 22)]
+    save("array-fill-input.svg", "Three times round a loop. The user types Ana, then Raj, then Lee. Each name goes on the end of the list, so Ana gets index 0, Raj index 1 and Lee index 2", b, h=440)
+
+    # 7 Totalling trace
+    b = [text(320, 36, "Totalling: add each value to the total", 26, bold=True)]
+    b += number_boxes(160, 62, [4, 7, 3, 6], 80, 56, WHITE, size=26)
+    b += [text(150, 98, "sales", 22, anchor="end", mono=True, bold=True)]
+    b += [box(150, 140, 150, 44, BLUE), text(225, 170, "s", 22, mono=True, bold=True), box(300, 140, 190, 44, BLUE), text(395, 170, "total", 22, mono=True, bold=True)]
+    rows = [("start", "0"), ("4", "0 + 4 = 4"), ("7", "4 + 7 = 11"), ("3", "11 + 3 = 14"), ("6", "14 + 6 = 20")]
+    for k, (s, t) in enumerate(rows):
+        y = 184 + k * 40
+        col = AMBER if k == 4 else WHITE
+        b += [box(150, y, 150, 40, WHITE, rx=0, sw=2), text(225, y + 28, s, 21, fill=LINE if k == 0 else INK), box(300, y, 190, 40, col, rx=0, sw=2), text(395, y + 28, t, 21)]
+    b += [text(320, 420, "Total: 20", 26, bold=True, fill=G)]
+    save("array-total-trace.svg", "The sales list 4, 7, 3 and 6. A table follows total: it starts at 0, then becomes 4, 11, 14 and finally 20 as each value is added. The program shows Total: 20", b, h=440)
+
+    # 8 Counting
+    b = [text(320, 36, "Counting: add 1 when the rule is true", 26, bold=True)]
+    b += [box(20, 60, 600, 46, GREY), text(320, 92, "Rule:  s >= 5", 24, mono=True, bold=True)]
+    sales, cell, xs = [4, 7, 3, 6], 120, 80
+    counts = [0, 1, 1, 2]
+    b += number_boxes(xs, 126, sales, cell, 64, WHITE, size=28, hi={1, 3}, hicol=GREEN)
+    for k, v in enumerate(sales):
+        cx = xs + k * cell + cell / 2
+        b.append(tick(cx, 226) if v >= 5 else cross(cx, 226))
+        b += [text(cx, 278, "+1" if v >= 5 else "no", 22, bold=True, fill=G if v >= 5 else R)]
+        b += [box(cx - 40, 296, 80, 50, BLUE if v >= 5 else WHITE), text(cx, 330, str(counts[k]), 24, bold=True)]
+    b += [text(xs - 10, 330, "count", 21, anchor="end", mono=True, bold=True)]
+    b += [text(320, 400, "Big sales: 2", 26, bold=True, fill=G)]
+    save("array-count.svg", "The rule is s is at least 5. The sales 4, 7, 3 and 6 are checked in turn. 7 and 6 pass, so count goes 0, 1, 1, 2. The program shows Big sales: 2", b, h=420)
+
+    # 9 Highest so far
+    temps, cell, xt = [21, 25, 19, 28, 23], 100, 70
+    high = [21, 25, 25, 28, 28]
+    b = [text(320, 36, "Keep the highest so far", 28, bold=True)]
+    b += [text(xt, 78, "temps", 22, anchor="start", mono=True, bold=True)]
+    b += number_boxes(xt, 90, temps, cell, 64, WHITE, size=28)
+    b += idx_chips(xt, 154, [0, 1, 2, 3, 4], cell)
+    b += [text(xt, 236, "highest after each step", 22, anchor="start", mono=False, bold=True)]
+    changed = {0, 1, 3}
+    b += number_boxes(xt, 248, high, cell, 64, BLUE, size=28, hi=changed)
+    for k in range(5):
+        cx = xt + k * cell + cell / 2
+        b += [text(cx, 340, "start" if k == 0 else ("new!" if k in changed else "same"), 20, bold=True, fill=A if k in changed else LINE)]
+    b += [box(20, 362, 600, 56, GREY), text(320, 398, "if t > highest:  highest = t", 23, mono=True, bold=True)]
+    save("array-max-walk.svg", "Temperatures 21, 25, 19, 28 and 23. highest starts at the first value, 21. It changes to 25, stays 25 for 19, changes to 28, and stays 28 for 23. The rule is: if t is bigger than highest, highest becomes t", b, h=440)
+
+    # 10 Highest and lowest
+    b = [text(320, 36, "Highest and lowest: one sign changes", 26, bold=True)]
+    for x, title, sign, col, ans in [(20, "Highest (maximum)", ">", AMBER, "28"), (330, "Lowest (minimum)", "<", BLUE, "19")]:
+        b += [box(x, 64, 290, 280, col), text(x + 145, 104, title, 24, bold=True)]
+        b += code_panel(x + 15, 124, 260, 120, [f"{'top' if sign == '>' else 'low'} = temps[0]", "for t in temps:", f"  if t {sign} {'top' if sign == '>' else 'low'}:"], size=20)
+        b += [text(x + 145, 290, f"Answer: {ans}", 26, bold=True)]
+    b += [box(20, 362, 600, 56, GREY), text(320, 398, "Shortcuts: max(temps) and min(temps)", 23, bold=True)]
+    save("array-max-min.svg", "Two panels side by side. To find the highest, start from temps[0] and use if t > top. To find the lowest, use the same code with a less-than sign. For 21, 25, 19, 28, 23 the highest is 28 and the lowest is 19", b, h=440)
+
+    # 11 Why start from the first element
+    night, cell, xn = [-3, -7, -1, -5], 110, 100
+    b = [text(320, 36, "Night temperatures: why start from [0]?", 25, bold=True)]
+    b += number_boxes(xn, 62, night, cell, 64, WHITE, size=28)
+    b += [box(20, 152, 290, 200, RED), text(165, 190, "highest = 0", 24, mono=True, bold=True), *lines2(165, 236, "No value beats 0,", "so the answer is 0.", 22),
+          text(160, 316, "0 is not in the list!", 22, bold=True, fill=R), cross(286, 310)]
+    b += [box(330, 152, 290, 200, GREEN), text(475, 190, "highest = night[0]", 22, mono=True, bold=True), *lines2(475, 236, "Starts at -3, then", "-1 beats it.", 22),
+          text(460, 316, "Answer: -1", 24, bold=True, fill=G), tick(586, 310)]
+    b += [text(320, 400, "Start from the first element, not from 0.", 23, bold=True)]
+    save("array-max-start-zero.svg", "Night temperatures -3, -7, -1 and -5. Starting highest at 0 gives the wrong answer 0, because every value is below 0 and 0 is not in the list. Starting at night[0] gives the right answer, -1", b, h=420)
+
+    # 12 Average
+    rt, cell, xr = [310, 280, 295, 315], 110, 100
+    b = [text(320, 36, "Average = total ÷ how many", 28, bold=True)]
+    b += number_boxes(xr, 64, rt, cell, 64, WHITE, size=26)
+    yb = 140
+    b.append(f'<path d="M{xr} {yb}V{yb + 16}H{xr + 4 * cell}V{yb}" fill="none" stroke="{LINE}" stroke-width="4"/>')
+    b += [arrow(f"M{xr + 2 * cell} {yb + 18}V{yb + 50}")]
+    b += [box(60, 214, 200, 80, BLUE), text(160, 248, "total", 22, bold=True), text(160, 280, "1200", 26, bold=True)]
+    b += [text(290, 266, "÷", 40, bold=True)]
+    b += [box(320, 214, 150, 80, PURPLE), text(395, 248, "how many", 21, bold=True), text(395, 280, "4", 26, bold=True)]
+    b += [text(500, 266, "=", 40, bold=True), box(530, 214, 90, 80, GREEN), text(575, 264, "300.0", 22, bold=True)]
+    b += [box(20, 318, 600, 62, GREY), text(320, 357, "average = total / len(times)", 23, mono=True, bold=True)]
+    save("array-average.svg", "Four reaction times 310, 280, 295 and 315 are added to make a total of 1200. The total is divided by how many there are, 4, to give the average 300.0", b, h=400)
+
+    # 13 Divide by zero
+    b = [text(320, 36, "An empty list has no average", 28, bold=True)]
+    b += [box(220, 62, 200, 56, WHITE), text(320, 98, "times = []", 23, mono=True, bold=True)]
+    b += [diamond(320, 176, 300, 84), text(320, 184, "len(times) > 0 ?", 22, mono=True, bold=True)]
+    b += [arrow("M170 176H110V236"), text(140, 166, "Yes", 22, bold=True, fill=G), arrow("M470 176H530V236"), text(500, 166, "No", 22, bold=True, fill=R)]
+    b += [box(20, 240, 260, 80, GREEN), *lines2(150, 272, "work out", "total / len(times)", 21)]
+    b += [box(360, 240, 260, 80, AMBER), *lines2(490, 272, "show", '"No times yet"', 21)]
+    b += [box(20, 342, 600, 56, RED), text(320, 377, "No check: ZeroDivisionError", 23, mono=True, bold=True)]
+    save("array-divide-zero.svg", "A flowchart. If the length of times is more than 0, work out total divided by length. If not, show No times yet. Without the check, an empty list causes a ZeroDivisionError", b, h=420)
+
+    # 14 Parallel arrays
+    names, jumps, cell, xp = ["Ava", "Ben", "Cai"], ["3.4", "4.1", "3.8"], 140, 180
+    b = [text(320, 36, "Parallel arrays share an index", 28, bold=True)]
+    b += [text(xp - 14, 100, "names", 22, anchor="end", mono=True, bold=True), text(xp - 14, 184, "jumps", 22, anchor="end", mono=True, bold=True)]
+    b += number_boxes(xp, 64, names, cell, 60, WHITE, size=26, hi={1})
+    b += number_boxes(xp, 148, jumps, cell, 60, WHITE, size=26, hi={1})
+    b += idx_chips(xp, 216, [0, 1, 2], cell)
+    b.append(f'<rect x="{xp + cell - 6}" y="56" width="{cell + 12}" height="208" rx="10" fill="none" stroke="{A}" stroke-width="4" stroke-dasharray="10 6"/>')
+    b += [box(20, 290, 600, 112, GREY), text(320, 330, "Index 1 is one person:", 23, bold=True), text(320, 376, "names[1] is Ben,  jumps[1] is 4.1", 22, mono=True)]
+    save("parallel-arrays.svg", "Two lists lined up. names holds Ava, Ben and Cai. jumps holds 3.4, 4.1 and 3.8. A dashed frame goes round index 1 in both lists: names[1] is Ben and jumps[1] is 4.1, so they belong to the same person", b, h=420)
+
+    # 15 Find the winner
+    b = [text(320, 36, "Find the position, then the name", 27, bold=True)]
+    b += [text(xp - 14, 100, "jumps", 22, anchor="end", mono=True, bold=True)]
+    b += number_boxes(xp, 64, jumps, cell, 60, WHITE, size=26, hi={1})
+    b += idx_chips(xp, 124, [0, 1, 2], cell)
+    cx = xp + 1.5 * cell
+    b += [arrow(f"M{cx} 166V196", color=A), box(cx - 100, 200, 200, 56, BLUE), text(cx, 236, "best = 1", 24, mono=True, bold=True)]
+    b += [text(20, 222, "1  Find where the", 22, anchor="start", bold=True), text(20, 250, "biggest jump is", 22, anchor="start", bold=True)]
+    b += [arrow(f"M{cx} 258V288", color=A)]
+    b += [text(cx + 16, 280, "2  same index", 21, anchor="start", bold=True, fill=A)]
+    b += [text(xp - 14, 334, "names", 22, anchor="end", mono=True, bold=True)]
+    b += number_boxes(xp, 292, names, cell, 60, WHITE, size=26, hi={1})
+    b += [box(20, 376, 600, 56, GREY), text(320, 412, "names[best]  →  Winner: Ben", 24, bold=True, fill=G)]
+    save("parallel-winner.svg", "Step 1: look through jumps and find where the biggest value, 4.1, is. It is index 1, so best is 1. Step 2: use the same index in names. names[1] is Ben, so the winner is Ben", b, h=450)
+
+    # 16 Grade calculator plan
+    b = [box(150, 20, 340, 60, BLUE), text(320, 59, "Class grade calculator", 27, bold=True)]
+    groups = [(10, ["Get the", "marks"], ["Ask for each", "mark"], ["Check it is", "0 to 100"]),
+              (220, ["Show each", "student"], ["Name and", "mark"], ["grade(mark)", "gives A, B, C"]),
+              (430, ["Show the", "class results"], ["Average and", "top student"], ["Count who", "passed"])]
+    for x, top, c1, c2 in groups:
+        cx = x + 100
+        b.append(arrow(f"M320 82V110H{cx}V134"))
+        b += [box(x, 136, 200, 72, PURPLE), *lines2(cx, 166, top[0], top[1], 21, bold=True)]
+        b += [arrow(f"M{cx} 210V236"), box(x + 10, 238, 180, 72, WHITE), *lines2(cx, 268, c1[0], c1[1], 20)]
+        b += [arrow(f"M{cx} 312V338"), box(x + 10, 340, 180, 72, WHITE), *lines2(cx, 370, c2[0], c2[1], 20)]
+    b += [text(320, 450, "Data: names and marks are parallel arrays", 22, bold=True, fill=LINE)]
+    save("grade-calculator-plan.svg", "A structure diagram for the class grade calculator. It splits into three parts: get the marks (ask for each mark and check it is 0 to 100), show each student (name, mark and the grade from the grade function), and show the class results (average, top student and how many passed). Names and marks are parallel arrays", b, h=470)
+
+
 if __name__ == "__main__":
     diagrams()
     more_diagrams()
@@ -1155,4 +1365,5 @@ if __name__ == "__main__":
     check_diagrams_2()
     check_diagrams_3()
     proc_diagrams()
+    array_diagrams()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="Arial, Helvetica, sans-serif">
+  <title>Two panels side by side. To find the highest, start from temps[0] and use if t &gt; top. To find the lowest, use the same code with a less-than sign. For 21, 25, 19, 28, 23 the highest is 28 and the lowest is 19</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="440" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Highest and lowest: one sign changes</text>
+  <rect x="20" y="64" width="290" height="280" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Highest (maximum)</text>
+  <rect x="35" y="124" width="260" height="120" rx="8" fill="#0b1220"/>
+  <text x="49" y="158.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">top = temps[0]</text>
+  <text x="49" y="187.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for t in temps:</text>
+  <text x="49" y="216.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  if t &gt; top:</text>
+  <text x="165" y="290" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Answer: 28</text>
+  <rect x="330" y="64" width="290" height="280" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lowest (minimum)</text>
+  <rect x="345" y="124" width="260" height="120" rx="8" fill="#0b1220"/>
+  <text x="359" y="158.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">low = temps[0]</text>
+  <text x="359" y="187.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for t in temps:</text>
+  <text x="359" y="216.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  if t &lt; low:</text>
+  <text x="475" y="290" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Answer: 19</text>
+  <rect x="20" y="362" width="600" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="398" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shortcuts: max(temps) and min(temps)</text>
+</svg>

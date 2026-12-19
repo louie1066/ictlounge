@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>The rule is s is at least 5. The sales 4, 7, 3 and 6 are checked in turn. 7 and 6 pass, so count goes 0, 1, 1, 2. The program shows Big sales: 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Counting: add 1 when the rule is true</text>
+  <rect x="20" y="60" width="600" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="92" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Rule:  s &gt;= 5</text>
+  <rect x="80" y="126" width="120" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="140.0" y="168.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="200" y="126" width="120" height="64" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="260.0" y="168.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="320" y="126" width="120" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="380.0" y="168.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="440" y="126" width="120" height="64" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="500.0" y="168.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <path d="M128.0 214L152.0 238M152.0 214L128.0 238" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="140.0" y="278" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="100.0" y="296" width="80" height="50" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="140.0" y="330" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <path d="M246.0 226L255.8 237.2L274.0 214.8" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="260.0" y="278" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">+1</text>
+  <rect x="220.0" y="296" width="80" height="50" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="260.0" y="330" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M368.0 214L392.0 238M392.0 214L368.0 238" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="380.0" y="278" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="340.0" y="296" width="80" height="50" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="380.0" y="330" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M486.0 226L495.8 237.2L514.0 214.8" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500.0" y="278" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">+1</text>
+  <rect x="460.0" y="296" width="80" height="50" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="500.0" y="330" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="70" y="330" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">count</text>
+  <text x="320" y="400" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Big sales: 2</text>
+</svg>
