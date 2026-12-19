@@ -1380,6 +1380,18 @@
     return "Pip picked up " + result.got + ". The counter says " + result.counter + ". Add one each time Pip picks one up.";
   }
 
+  // Pip's Coding Quest ("scroll_to_board" in its course.json): pressing Go scrolls smoothly up to the snow, because on a phone the
+  // Go button is below the board and Pip would walk out of sight. Does nothing when the whole stage is already on screen.
+  Game.prototype.showBoard = function () {
+    var g = this;
+    if (!g.data.scroll_to_board) return;
+    var css = getComputedStyle(document.documentElement);      // the header: brand bar, plus the menu bar that comes back when scrolling up
+    var head = (parseFloat(css.getPropertyValue("--brand-h")) || 0) + (parseFloat(css.getPropertyValue("--nav-h")) || 0);   // 0 for the menu bar on phones
+    var r = g.stage.getBoundingClientRect(), top = head + 8;
+    if (r.top >= top && r.bottom <= window.innerHeight) return;
+    window.scrollTo({ top: window.pageYOffset + r.top - top, behavior: reduce ? "auto" : "smooth" });
+  };
+
   Game.prototype.run = function () {
     var g = this;
     if (g.running || g.event) return;
@@ -1393,6 +1405,7 @@
     }
     g.running = true;
     g.root.classList.add("is-running");
+    g.showBoard();
     if (maps > 1) { g.mapsDone = {}; g.drawMaps(); }
     function next() {
       return g.animate(p, result).then(function () {
