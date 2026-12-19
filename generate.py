@@ -4296,6 +4296,14 @@ def magazine_games(body):
             out.append(piece)
             continue
         heading, rank, figure, rest = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        # One number only (Mark, 20 Dec 2026): the number, the name and the copies sold are three parts of the h2,
+        # the copies on their own line under the name. The words are the same as the source heading.
+        hm = re.match(r'(<h2[^>]*>)\d+\. (.*?)</h2>', heading, re.S)
+        name, _, copies = hm.group(2).rpartition(": ")
+        if not name:   # a heading with no ": " (such as "4. Fantasy Zone") is all name, with no copies line
+            name, copies = copies, ""
+        heading = (f'{hm.group(1)}<span class="vga-num">{rank}</span> <span class="vga-name">{name}</span>'
+                   + (f' <span class="vga-copies">{copies}</span>' if copies else "") + '</h2>')
         parts = re.split(r"(?=<h3>)", rest)
         lead = parts[0]   # anything before the first h3 (normally empty)
         story, did, facts = [], "", []
@@ -4308,7 +4316,7 @@ def magazine_games(body):
             else:
                 story.append(f'<div class="vga-part">{part.strip()}</div>')
         out.append(
-            f'<section class="vga-game">\n<div class="vga-head"><span class="vga-rank" aria-hidden="true">{rank}</span>'
+            f'<section class="vga-game">\n<div class="vga-head">'
             f'<div class="vga-title">{heading}</div>{figure}</div>\n{lead}'
             f'<div class="vga-story">{"".join(story)}</div>\n{did}\n'
             + (f'<div class="vga-facts" role="group" aria-label="Fast facts">{"".join(facts)}</div>\n' if facts else "")
