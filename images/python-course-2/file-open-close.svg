@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" font-family="Arial, Helvetica, sans-serif">
+  <title>Every file job has three steps. 1 Open: f = open(name, "r"). 2 Use: text = f.read(). 3 Close: f.close(). Closing tells Python you have finished with the file</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="460" fill="#ffffff"/>
+  <text x="320" y="38" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every file job has three steps</text>
+  <rect x="40" y="66" width="560" height="92" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="70" y="104" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1 Open</text>
+  <text x="70" y="140" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">f = open(name, "r")</text>
+  <path d="M320 160V180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="40" y="182" width="560" height="92" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="70" y="220" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2 Use</text>
+  <text x="70" y="256" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">text = f.read()</text>
+  <path d="M320 276V296" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="40" y="298" width="560" height="92" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="70" y="336" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3 Close</text>
+  <text x="70" y="372" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">f.close()</text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">Closing tells Python you have finished with the file</text>
+</svg>

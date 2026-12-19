@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="Arial, Helvetica, sans-serif">
+  <title>temps.txt holds 18, 21, 19 and 24 on separate lines. The code temps = [], then for line in f, t = int(line.strip()) and temps.append(t), builds the list 18, 21, 19, 24 with indexes 0 to 3. Now the standard methods such as total, max, min and average can be used on the list</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="440" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Read a file into a list</text>
+  <path d="M20 64H178L200 86V284H20Z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M178 64V86H200" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="32" y="92" font-size="19" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">temps.txt</text>
+  <text x="34" y="126" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">18</text>
+  <text x="34" y="160" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">21</text>
+  <text x="34" y="194" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">19</text>
+  <text x="34" y="228" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">24</text>
+  <rect x="220" y="64" width="400" height="150" rx="8" fill="#0b1220"/>
+  <text x="234" y="97.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">temps = []</text>
+  <text x="234" y="124.55" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for line in f:</text>
+  <text x="234" y="152.1" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    t = int(line.strip())</text>
+  <text x="234" y="179.65" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    temps.append(t)</text>
+  <path d="M420 216V250" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="240" y="256" width="86" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="283.0" y="289.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18</text>
+  <text x="283" y="330" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0</text>
+  <rect x="332" y="256" width="86" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="375.0" y="289.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">21</text>
+  <text x="375" y="330" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1</text>
+  <rect x="424" y="256" width="86" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="467.0" y="289.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">19</text>
+  <text x="467" y="330" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">2</text>
+  <rect x="516" y="256" width="86" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="559.0" y="289.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">24</text>
+  <text x="559" y="330" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3</text>
+  <rect x="20" y="356" width="600" height="70" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="400" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Now use total, max, min and average on the list</text>
+</svg>

@@ -143,6 +143,83 @@
     ""
   ].join("\n");
 
+  /* Virtual files (engine item A, Python Course 2 Section 8 on). Skulpt cannot write real files, so open() is replaced by this
+     module. Each editor keeps its files in a plain object { "scores.txt": "text" } (the Files panel shows it); the module reads
+     and writes it through __course_fread__ and __course_fwrite__. It is installed as a builtin by a short setup run before the
+     learner's program (not as a line 1 prefix, which would break a program that starts with "with" or "try"), so error lines
+     do not change. Modes "r", "w" and "a"; read, readline, readlines, for line in f, write, close and with. */
+  var FILES_MODULE = [
+    "class FileNotFoundError(Exception):",
+    "    pass",
+    "class _File:",
+    "    def __init__(self, name, mode):",
+    "        self.name = name",
+    "        self.mode = mode",
+    "        self.closed = False",
+    "        self._pos = 0",
+    "        text = __course_fread__(name)",
+    "        if mode == 'r':",
+    "            if text is None:",
+    "                raise FileNotFoundError(\"No such file: '\" + name + \"'\")",
+    "            self._lines = text.splitlines(True)",
+    "        elif mode == 'w':",
+    "            __course_fwrite__(name, '')",
+    "        elif mode == 'a':",
+    "            if text is None:",
+    "                __course_fwrite__(name, '')",
+    "        else:",
+    "            raise ValueError(\"invalid mode: '\" + str(mode) + \"'. Use 'r', 'w' or 'a'\")",
+    "    def _need(self, reading):",
+    "        if self.closed:",
+    "            raise ValueError('I/O operation on closed file')",
+    "        if reading and self.mode != 'r':",
+    "            raise ValueError(\"this file is open for writing ('\" + self.mode + \"'), so it cannot be read\")",
+    "        if not reading and self.mode == 'r':",
+    "            raise ValueError(\"this file is open for reading ('r'), so it cannot be written to\")",
+    "    def readline(self):",
+    "        self._need(True)",
+    "        if self._pos >= len(self._lines):",
+    "            return ''",
+    "        self._pos += 1",
+    "        return self._lines[self._pos - 1]",
+    "    def read(self):",
+    "        self._need(True)",
+    "        rest = ''.join(self._lines[self._pos:])",
+    "        self._pos = len(self._lines)",
+    "        return rest",
+    "    def readlines(self):",
+    "        self._need(True)",
+    "        rest = self._lines[self._pos:]",
+    "        self._pos = len(self._lines)",
+    "        return rest",
+    "    def __iter__(self):",
+    "        self._need(True)",
+    "        return self",
+    "    def __next__(self):",
+    "        line = self.readline()",
+    "        if line == '':",
+    "            raise StopIteration",
+    "        return line",
+    "    def write(self, text):",
+    "        self._need(False)",
+    "        if not isinstance(text, str):",
+    "            raise TypeError('write() argument must be str, not ' + type(text).__name__)",
+    "        __course_fwrite__(self.name, __course_fread__(self.name) + text)",
+    "        return len(text)",
+    "    def close(self):",
+    "        self.closed = True",
+    "    def __enter__(self):",
+    "        return self",
+    "    def __exit__(self, *args):",
+    "        self.closed = True",
+    "        return False",
+    "def open(name, mode='r'):",
+    "    if not isinstance(name, str):",
+    "        raise TypeError('the file name must be a string')",
+    "    return _File(name, mode)",
+    ""
+  ].join("\n");
+
   function readModule(name) {
     var files = window.Sk.builtinFiles && window.Sk.builtinFiles.files;
     if (!files || files[name] === undefined) { throw "File not found: '" + name + "'"; }
@@ -268,6 +345,7 @@
     me.stop = function () { me.stopped = true; if (me.rejectInput) { me.rejectInput(STOP); } };
     active = me;
     var output = "", log = [], inputs = (o.inputs || []).slice();
+    var files = o.files || {};   // the virtual files (changed in place, so the editor sees what the program wrote)
     var turtle = usesTurtle(o.code);
 
     return loadSkulpt().then(function () {
@@ -281,6 +359,21 @@
       });
       Sk.builtins.__course_fast__ = new Sk.builtin.func(function () { return o.fast ? Sk.builtin.bool.true$ : Sk.builtin.bool.false$; });
       Sk.builtinFiles.files["src/lib/_course_check.py"] = RECORDER;
+      Sk.builtinFiles.files["src/lib/_course_files.py"] = FILES_MODULE;
+      Sk.builtins.__course_fread__ = new Sk.builtin.func(function (name) {
+        var k = Sk.ffi.remapToJs(name);
+        return Object.prototype.hasOwnProperty.call(files, k) ? new Sk.builtin.str(files[k]) : Sk.builtin.none.none$;
+      });
+      Sk.builtins.__course_fwrite__ = new Sk.builtin.func(function (name, text) {
+        files[Sk.ffi.remapToJs(name)] = Sk.ffi.remapToJs(text);
+        if (o.onFiles) { o.onFiles(files); }
+        return Sk.builtin.none.none$;
+      });
+      Sk.builtins.__course_install__ = new Sk.builtin.func(function (open, missing) {
+        Sk.builtins.open = open;
+        Sk.builtins.FileNotFoundError = missing;
+        return Sk.builtin.none.none$;
+      });
       Sk.configure({
         output: function (text) { if (me.quiet) { return; } output += text; o.write(text); },
         read: readModule,
@@ -309,16 +402,20 @@
       Sk.TurtleGraphics = { target: o.turtle, width: 400, height: 400 };
       if (o.onStart) { o.onStart(); }
       var source = turtle ? "import _course_check; " + o.code : o.code;
-      return Sk.misceval.asyncToPromise(function () {
-        return Sk.importMainWithBody("<stdin>", false, source, true);
-      }, { "*": function () { if (me.stopped) { throw STOP; } } });
+      return Sk.misceval.asyncToPromise(function () {   // the setup run: puts the virtual open() in place of Skulpt's own
+        return Sk.importMainWithBody("<setup>", false, "import _course_files as _f\n__course_install__(_f.open, _f.FileNotFoundError)", true);
+      }).then(function () {
+        return Sk.misceval.asyncToPromise(function () {
+          return Sk.importMainWithBody("<stdin>", false, source, true);
+        }, { "*": function () { if (me.stopped) { throw STOP; } } });
+      });
     }).then(function (mod) {
-      return { ok: true, output: output, log: log, turtle: turtle, call: callFunction(me, mod) };
+      return { ok: true, output: output, log: log, turtle: turtle, call: callFunction(me, mod), files: files };
     }, function (err) {
-      if (err === NEEDMORE || me.ranOut) { return { ok: true, ranOut: true, output: output, log: log, turtle: turtle, call: null }; }
+      if (err === NEEDMORE || me.ranOut) { return { ok: true, ranOut: true, output: output, log: log, turtle: turtle, call: null, files: files }; }
       if (err === STOP || me.stopped) { return { stopped: true, output: output, log: log, turtle: turtle }; }
       if (err && err.message === "load") { return { loadFailed: true, output: output, log: log, turtle: turtle }; }
-      return { ok: false, error: H.errorInfo(err), output: output, log: log, turtle: turtle };
+      return { ok: false, error: H.errorInfo(err), output: output, log: log, turtle: turtle, files: files };
     }).then(function (result) {
       if (active === me) { active = null; }
       return result;
@@ -546,7 +643,13 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
-  /* opts: { code, taskId, task: { checks, inputs, starter }, fileName, onPass } — without task it is a Try it editor (Run only). */
+  function copyFiles(f) {
+    var out = {};
+    if (f) { Object.keys(f).forEach(function (k) { out[k] = String(f[k]); }); }
+    return out;
+  }
+
+  /* opts: { code, taskId, task: { checks, inputs, starter }, fileName, onPass, vfiles } (vfiles: starting virtual files, as task.vfiles) — without task it is a Try it editor (Run only). */
   function Editor(mount, opts) {
     if (EDITOR_COURSE) {   // the HTML or Logo course's own editor (js/html-course.js, js/logo-course.js); it uses these helpers from this file
       return H.editor(mount, opts, { el: el, progress: progress, saveProgress: saveProgress, reveal: reveal, revealFinish: revealFinish,
@@ -709,6 +812,45 @@
     turtleBox.appendChild(turtleEl);
     outWrap.appendChild(turtleBox);
     root.appendChild(outWrap);
+
+    // Virtual files (Python Course 2 Section 8 on): the files a program can open, shown under the output. Run keeps changes
+    // between runs, like a real disk; Reset files puts the starting files back; Submit always starts from the starting files.
+    var startFiles = opts.vfiles || (opts.task && opts.task.vfiles) || null;
+    var fsNow = copyFiles(startFiles);
+    var filesBox = el("div", "pc-files");
+    var filesHead = el("div", "pc-files-head");
+    var filesLabel = el("h3", "pc-label", "Files");
+    filesLabel.id = "pc-files-" + n;
+    var resetFilesBtn = el("button", "py-linkbtn", "Reset files");
+    resetFilesBtn.type = "button";
+    filesHead.appendChild(filesLabel);
+    filesHead.appendChild(resetFilesBtn);
+    var filesList = el("div", "pc-files-list");
+    filesList.setAttribute("aria-labelledby", filesLabel.id);
+    filesBox.appendChild(filesHead);
+    filesBox.appendChild(filesList);
+    root.appendChild(filesBox);
+    function renderFiles() {
+      var names = Object.keys(fsNow);
+      filesBox.hidden = !names.length && !startFiles;
+      resetFilesBtn.hidden = !startFiles && !names.length;
+      filesList.textContent = "";
+      if (!names.length) { filesList.appendChild(el("p", "pc-files-none", "No files yet.")); return; }
+      names.forEach(function (name) {
+        var card = el("div", "pc-vfile");
+        card.appendChild(el("p", "pc-file-label", name + (fsNow[name] === "" ? " (empty)" : "")));
+        var pre = el("pre", "pc-code pc-vfile-text");
+        pre.appendChild(el("code", null, fsNow[name]));
+        card.appendChild(pre);
+        filesList.appendChild(card);
+      });
+    }
+    resetFilesBtn.addEventListener("click", function () {
+      fsNow = copyFiles(startFiles);
+      renderFiles();
+      say("The files are back to how they started.");
+    });
+    renderFiles();
 
     var result = null;
     if (isTask) {
@@ -925,18 +1067,20 @@
       // Show the output (or the drawing) first: close the keyboard, scroll there, and only then start the program,
       // so the learner sees it from the first line. A short pause after a scroll lets the eye catch up.
       stopEarly = false;
-      var code = area.value;
+      var code = area.value, runFiles = null;
       var p = (opt.keep ? Promise.resolve(false) : reveal(turtle ? turtleBox : outCol, typing)).then(function (moved) {
         return moved ? pause(150) : null;
       }).then(function () {
         if (stopEarly) { return { stopped: true, output: "", log: [], turtle: turtle }; }   // Stop was clicked while the page was scrolling
         if (!fast) { setTimeout(function () { if (running && status.textContent === "Loading Python…") { say("Running…"); } }, 300); }
         if (opt.heading) { write((consoleBox.textContent && !/\n$/.test(consoleBox.textContent + pending) ? "\n" : "") + opt.heading + "\n"); }
-        return runProgram({ code: code, fast: fast, inputs: inputs, strict: opt.strict, write: write, ask: ask, turtle: turtleEl, onStart: onStart });
+        runFiles = opt.fresh ? copyFiles(opt.files || startFiles) : fsNow;   // Submit starts from the starting files (or the test's own) every time
+        return runProgram({ code: code, fast: fast, inputs: inputs, strict: opt.strict, write: write, ask: ask, turtle: turtleEl, onStart: onStart, files: runFiles });
       });
       return p.then(function (res) {
         flush();
         setRunning(false);
+        if (runFiles) { fsNow = runFiles; runFiles = null; renderFiles(); }
         if (res.loadFailed) { say("Python could not be loaded. Check your internet connection and try again.", true); }
         else if (res.stopped) { say("Program stopped."); }
         else if (!res.ok) { showError(res.error); reveal(outCol); }
@@ -972,7 +1116,7 @@
           if (aborted) { return null; }
           timedOut = false;
           return start(true, t.inputs || [], function () { guardOn = true; armGuard(); },
-            { keep: k > 0, strict: true, heading: "--- Test " + (k + 1) + ": " + t.name + " ---" }).then(function (res) {
+            { keep: k > 0, strict: true, fresh: true, files: t.vfiles, heading: "--- Test " + (k + 1) + ": " + t.name + " ---" }).then(function (res) {
             stopGuard();
             if (res.loadFailed || (res.stopped && !timedOut)) { aborted = true; return null; }   // Stop was clicked
             outcomes[k] = { res: res, timedOut: timedOut };
@@ -1036,7 +1180,7 @@
         result.hidden = true;
         timedOut = false;
         if (opts.task.tests) { submitTests(); return; }
-        start(true, opts.task.inputs, function () { guardOn = true; armGuard(); }).then(function (res) {
+        start(true, opts.task.inputs, function () { guardOn = true; armGuard(); }, { fresh: true }).then(function (res) {
           stopGuard();
           if (timedOut) {
             result.hidden = false;
@@ -1268,7 +1412,9 @@
       box.querySelectorAll(".pc-file-block, .pc-example--files > .pc-file-label").forEach(function (b) { b.hidden = true; });
       var pair = box.closest(".pc-pair");   // Python beside pseudocode: the editor needs the full width, so the pair stacks
       if (pair) { pair.classList.add("has-editor"); }
-      var editor = new Editor(box, files ? { code: code, files: files } : { code: code });
+      var vfiles = box.getAttribute("data-vfiles") ? JSON.parse(box.getAttribute("data-vfiles")) : null;   // Python: the example's starting files
+      if (vfiles) { box.querySelectorAll(".pc-vfile").forEach(function (b) { b.hidden = true; }); }   // the editor's Files panel shows them instead
+      var editor = new Editor(box, files ? { code: code, files: files } : vfiles ? { code: code, vfiles: vfiles } : { code: code });
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
@@ -1888,7 +2034,7 @@
 
   document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
     if (c.hasAttribute("data-css") && H.colourCss) { c.innerHTML = H.colourCss(c.textContent); return; }   // a .css file (HTML Course 2)
-    if (!c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py
+    if (!c.closest(".pc-fillcode, .pc-pseudocode, .pc-vfile-text")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");
   if (lessonEl) { initLesson(lessonEl); }

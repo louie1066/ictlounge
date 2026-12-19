@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>The code with open("zoo.txt", "r") as f: is followed by indented lines that loop over the file and print each line, then an unindented print("Done"). In the indented lines the file is open. After the block the file is closed, so no close() is needed</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="38" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">with closes the file for you</text>
+  <rect x="20" y="66" width="600" height="150" rx="8" fill="#0b1220"/>
+  <rect x="24" y="80.0" width="592" height="30.45" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="34" y="101.0" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">with open("zoo.txt", "r") as f:</text>
+  <rect x="24" y="110.44999999999999" width="592" height="30.45" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="34" y="131.45" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    for line in f:</text>
+  <rect x="24" y="140.9" width="592" height="30.45" rx="4" fill="#60a5fa" fill-opacity="0.35"/>
+  <text x="34" y="161.9" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">        print(line.strip())</text>
+  <text x="34" y="192.35" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print("Done")</text>
+  <rect x="20" y="240" width="290" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="280" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Indented lines:</text>
+  <text x="165" y="316" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the file is open</text>
+  <path d="M149 364L160.2 376.8L181 351.2" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="330" y="240" width="290" height="170" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="280" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the block:</text>
+  <text x="475" y="316" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the file is closed,</text>
+  <text x="475" y="348" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">no close() needed</text>
+</svg>

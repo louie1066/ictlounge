@@ -6411,6 +6411,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   .py.pc-editor > .pc-reset-row { order: 4; }
   .py.pc-editor > .pc-status { order: 5; }
   .py.pc-editor > .pc-outputs { order: 6; }
+  .py.pc-editor > .pc-files { order: 6; }   /* virtual files: after the output */
   .py.pc-editor > .pc-result { order: 7; }
 }
 /* Task editors: "Reset code" and "Undo reset" links under the code box, on the right. */
@@ -7356,6 +7357,16 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .pc-example--files .pc-file-label, .pc-file-block .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
 .pc-example--files > .pc-file-label:first-child { margin-top: 0; }
 .pc-file-block[hidden] { display: none; }
+/* Virtual files (Python Course 2 Section 8): the files under an example, and the editor's Files panel under the output */
+.pc-vfile .pc-file-label, .pc-files .pc-file-label { margin: 10px 0 2px; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; font-weight: 700; color: var(--title); }
+.pc-vfile .pc-file-label::before { content: "\1F4C4\00A0"; }   /* a page icon before each file name */
+.pc-vfile[hidden], .pc-files[hidden] { display: none; }
+.pc-vfile-text { margin: 0; border-style: dashed; }
+.pc-vfile-text code { white-space: pre; }
+.pc-files { margin-top: 14px; }
+.pc-files-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-files-head .pc-label { margin: 0; }
+.pc-files-none { margin: 6px 0 0; color: var(--text-muted); font-size: 0.95rem; }
 
 /* Key word cards (course learn steps, "terms" in the lesson JSON): the word first, a one-line meaning, then a short example with
    the important part highlighted. They replace the blue cards for new words. */

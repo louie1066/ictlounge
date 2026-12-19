@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>A structure diagram for the high score file. It splits into four parts: load (the file into two lists), add (the new score), sort (most points first) and save (the top 5, with "w"). Each line of the file is a record: name,score. Read, change the lists, then write it all back</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">High score file plan</text>
+  <rect x="200" y="56" width="240" height="56" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="92" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">High scores</text>
+  <path d="M320 114V140H84V164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="10" y="166" width="148" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="84" y="204" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Load</text>
+  <path d="M84 228V254" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="14" y="256" width="140" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="84" y="288" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">file to</text>
+  <text x="84" y="311" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">two lists</text>
+  <path d="M320 114V140H242V164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="168" y="166" width="148" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="242" y="204" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add</text>
+  <path d="M242 228V254" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="172" y="256" width="140" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="242" y="288" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the new</text>
+  <text x="242" y="311" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">score</text>
+  <path d="M320 114V140H400V164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="326" y="166" width="148" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="400" y="204" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort</text>
+  <path d="M400 228V254" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="330" y="256" width="140" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="400" y="288" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">most points</text>
+  <text x="400" y="311" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">first</text>
+  <path d="M320 114V140H558V164" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="484" y="166" width="148" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="558" y="204" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save</text>
+  <path d="M558 228V254" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="488" y="256" width="140" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="558" y="288" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">top 5</text>
+  <text x="558" y="311" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">with "w"</text>
+  <text x="320" y="388" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Records: name,score on each line</text>
+  <text x="320" y="428" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Read, change the lists, write it all back</text>
+</svg>

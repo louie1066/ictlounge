@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>visitors.txt holds Ana and Raj. After opening it with "a" and running f.write("Lee\n"), it holds Ana, Raj and Lee. The old lines stay and the new line goes last</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"a" adds to the end</text>
+  <path d="M30 66H238L260 88V266H30Z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M238 66V88H260" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="42" y="94" font-size="19" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">visitors.txt</text>
+  <text x="44" y="128" font-size="24" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana</text>
+  <text x="44" y="164" font-size="24" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Raj</text>
+  <path d="M268 166H360" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="314" y="150" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"a"</text>
+  <path d="M370 66H588L610 88V266H370Z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M588 66V88H610" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="382" y="94" font-size="19" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">visitors.txt</text>
+  <text x="384" y="128" font-size="24" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana</text>
+  <text x="384" y="164" font-size="24" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Raj</text>
+  <rect x="376" y="176" width="228" height="34" rx="4" fill="#86efac" fill-opacity="0.35"/>
+  <text x="384" y="200" font-size="24" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Lee</text>
+  <rect x="20" y="290" width="600" height="56" rx="8" fill="#0b1220"/>
+  <text x="34" y="328.0" font-size="24" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">f.write("Lee\n")</text>
+  <text x="320" y="392" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The old lines stay. The new line goes last.</text>
+</svg>

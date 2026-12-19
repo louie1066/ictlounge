@@ -203,6 +203,22 @@
         p("A variable must be given a value before it is used, for example " + c(name + " = 0") + ". If you meant it as text, put it in quote marks: " + c("\"" + name + "\"") + ".") };
     }
 
+    if (t === "TypeError" && /^write\(\) argument must be str/.test(m)) {   // virtual files (Python Course 2 Section 8)
+      return { html: p("Line " + n + " writes a number to a file, but " + c("write()") + " only takes text (a string).") +
+        p("Turn the number into text first, and add the new line yourself: " + c("f.write(str(score) + \"\\n\")") + ".") };
+    }
+    if (t === "FileNotFoundError") {
+      return { html: p("Line " + n + " opens a file to read it, but there is no file called " + c((/'([^']*)'/.exec(m) || [, "that"])[1]) + ".") +
+        p("Check the spelling and the " + c(".txt") + " at the end. The Files panel shows the files that exist. To make a new file, open it with " + c("\"w\"") + " or " + c("\"a\"") + ".") };
+    }
+    if (t === "ValueError" && /closed file/.test(m)) {
+      return { html: p("Line " + n + " uses a file after it was closed.") +
+        p("Do all your reading or writing before " + c("f.close()") + ", or keep it indented inside the " + c("with") + " block.") };
+    }
+    if (t === "ValueError" && /cannot be read|cannot be written|invalid mode/.test(m)) {
+      return { html: p("Line " + n + " uses a file in the wrong mode.") +
+        p("Open with " + c("\"r\"") + " to read, " + c("\"w\"") + " to write a new file, or " + c("\"a\"") + " to add to the end.") };
+    }
     if (t === "TypeError") {
       if (/concatenate|for \+: '(int|float)' and 'str'|for \+: 'str' and '(int|float)'/.test(m)) {
         return { html: p("Line " + n + " tries to join text and a number with " + c("+") + ". Python cannot add these together.") +
