@@ -5599,6 +5599,12 @@ def pycourse_index_content(course):
                 f'<li><a class="pc-lesson-link" href="{lesson["id"]}.html" data-pc-link="{lesson["id"]}">'
                 f'<span class="pc-lesson-name">{esc(lesson["title"])}</span></a></li>' for lesson in section["lessons"])
             body = f'<ol class="pc-lesson-list">{rows}</ol>'
+            # Optional section picture (course.json "picture": {"src", "alt", "width", "height"}): on desktop the lesson
+            # links take the left half of the card and the picture the right half. Hidden on phones and tablets (CSS).
+            pic = section.get("picture")
+            if pic:
+                body = (f'<div class="pc-section-body">{body}<figure class="pc-section-pic"><img src="../images/{esc(pic["src"])}" '
+                        f'alt="{esc(pic["alt"])}" width="{pic["width"]}" height="{pic["height"]}" loading="lazy" decoding="async"></figure></div>')
             badge = f'<p class="pc-progress-text" data-pc-section-progress="{section["number"]}"></p>'
         else:
             body = ""

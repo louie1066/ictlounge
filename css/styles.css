@@ -6375,6 +6375,13 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-lesson-link::before { content: counter(pcl) "."; min-width: 1.6em; color: var(--text-muted); }
 .pc-lesson-link:hover, .pc-lesson-link:focus-visible { background: var(--current-row); border-left-color: #EF5D15; }
 .pc-lesson-link .pc-lesson-name { flex: 1 1 auto; }
+/* Section picture (trial): desktop only. The lesson links take the left half of the card, the picture the right half. */
+.pc-section-pic { display: none; }
+@media (min-width: 1024px) {
+  .pc-section-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .pc-section-pic { display: block; margin: 14px 0 0; }
+  .pc-section-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+}
 .pc-tick { flex: none; margin-left: auto; color: #15803d; font-weight: 700; }
 :root[data-theme="dark"] .pc-tick { color: #4ade80; }
 .pc-tick.is-helped { color: #b45309; }   /* finished, but a solution was used or a task skipped: amber (5:1 on white) */
