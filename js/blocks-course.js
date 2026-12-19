@@ -20,14 +20,18 @@
   }
 
   // The blocks in the order they run. path is where the block sits in the code ("2" or "2.0"), so it can light up.
-  function flatten(program, prefix) {
+  // routine: the blocks of the magic move (Pip's Coding Quest Section 3). A magic block runs them; their paths start
+  // with "m" ("m.0") and step.call is the path of the magic block that ran them.
+  function flatten(program, prefix, routine) {
     var out = [];
     program.forEach(function (b, i) {
       var path = prefix === undefined ? String(i) : prefix + "." + i;
       if (b.op === "repeat") {
         for (var k = 0; k < b.n; k++) {
-          flatten(b.body, path).forEach(function (s) { s.outer = s.outer || path; out.push(s); });
+          flatten(b.body, path, routine).forEach(function (s) { s.outer = s.outer || path; out.push(s); });
         }
+      } else if (b.op === "magic") {
+        flatten(routine || [], "m").forEach(function (s) { s.call = s.call || path; out.push(s); });
       } else {
         out.push({ op: b.op, path: path });
       }
@@ -39,10 +43,14 @@
     return program.reduce(function (n, b) { return n + 1 + (b.op === "repeat" ? countBlocks(b.body) : 0); }, 0);
   }
 
+  function usesMagic(program) {
+    return program.some(function (b) { return b.op === "magic" || (b.op === "repeat" && usesMagic(b.body)); });
+  }
+
   function key(x, y) { return x + "," + y; }
 
   // Runs a program without drawing anything. Returns {ok, reason, steps, failAt}: steps are the squares Pip visits.
-  function simulate(puzzle, program) {
+  function simulate(puzzle, program, routine) {
     var x = puzzle.pip[0], y = puzzle.pip[1];
     var presents = {}, blocked = {}, total = 0, got = 0;
     (puzzle.presents || []).forEach(function (p) { presents[key(p[0], p[1])] = true; total++; });
@@ -50,10 +58,11 @@
       if (t.type === "snowman" || t.type === "ice") blocked[key(t.at[0], t.at[1])] = t.type;
     });
     var autopick = puzzle.blocks.indexOf("gift") < 0;
-    var taken = {}, steps = [], run = flatten(program);
+    if (usesMagic(program) && !(routine && routine.length)) return { ok: false, reason: "nomagic", steps: [], failAt: -1 };
+    var taken = {}, steps = [], run = flatten(program, undefined, routine);
     if (!run.length) return { ok: false, reason: "empty", steps: steps, failAt: -1 };
     for (var i = 0; i < run.length; i++) {
-      var s = run[i], step = { op: s.op, path: s.path, outer: s.outer, x: x, y: y, pick: false };
+      var s = run[i], step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
       if (MOVES[s.op]) {
         var nx = x + MOVES[s.op][0], ny = y + MOVES[s.op][1];
         if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows) {
@@ -80,10 +89,10 @@
     return { ok: true, reason: "", steps: steps, failAt: -1 };
   }
 
-  // 3 stars for the shortest code, 2 for up to two extra blocks, else 1.
-  function starsFor(puzzle, program) {
-    var best = countBlocks(fromJSON(puzzle.solution));
-    var used = countBlocks(program);
+  // 3 stars for the shortest code, 2 for up to two extra blocks, else 1. The magic move's blocks count too.
+  function starsFor(puzzle, program, routine) {
+    var best = countBlocks(fromJSON(puzzle.solution)) + countBlocks(fromJSON(puzzle.routine));
+    var used = countBlocks(program) + countBlocks(routine || []);
     return used <= best ? 3 : used <= best + 2 ? 2 : 1;
   }
 
@@ -150,7 +159,7 @@
   }
 
   // Blocks written as real code words. codeWords: one line (Grown-up peek). codeLines: one block per line (the reveal).
-  var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow" };
+  var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow", magic: "my move" };
   function codeWords(list) {
     return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }" : CODE_WORD[b.op] || b.op; }).join(", ");
   }
@@ -164,7 +173,7 @@
     return out;
   }
 
-  var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor,
+  var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor, usesMagic: usesMagic,
     simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION,
     canReach: canReach, codeWords: codeWords, codeLines: codeLines };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -302,10 +311,13 @@
   BLOCK_ICON.lights = '<path d="M25 5 L30 21 L46 26 L30 31 L25 47 L20 31 L4 26 L20 21Z"/><path d="M46 37 L48.5 45.5 L57 48 L48.5 50.5 L46 59 L43.5 50.5 L35 48 L43.5 45.5Z"/>';
   BLOCK_ICON.snow = '<path d="M14 31 Q7 31 7 24 Q7 16 16 17 Q18 8 28 9 Q37 9 40 17 Q51 15 52 24 Q53 31 45 31Z"/>' +
     '<circle cx="17" cy="41" r="3.5"/><circle cx="31" cy="45" r="3.5"/><circle cx="45" cy="40" r="3.5"/><circle cx="23" cy="54" r="3.5"/><circle cx="39" cy="54" r="3.5"/>';
+  // Pip's Coding Quest Section 3: the magic move block (a wand with a star) runs the child's own move.
+  BLOCK_ICON.magic = '<path d="M8 52 L34 26" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+    '<path d="M42 4 L46 15 L57 18 L46 22 L42 33 L38 22 L27 18 L38 15Z"/><circle cx="20" cy="16" r="3.5"/><circle cx="52" cy="44" r="3.5"/>';
   var TAP_ICON = '<svg class="bc-tap-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="9" fill="currentColor"/>' +
     '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
   var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat",
-    jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow" };
+    jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow", magic: "Magic move" };
   // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
@@ -401,6 +413,8 @@
     this.index = 0;
     this.program = [];
     this.target = null;      // the repeat block that new blocks go into, or null for the main code
+    this.routine = [];       // magic move puzzles: the blocks of the child's own move
+    this.into = "main";      // magic move puzzles: the card new blocks go into ("main" or "routine")
     this.running = false;
     this.started = false;
     this.build();
@@ -444,6 +458,7 @@
         Object.keys(g.scripts).forEach(function (src) { g.scripts[src] = []; });
         g.program = g.scripts[g.current];
       } else g.program = [];
+      g.routine = [];
       g.target = null; g.keep(); g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
@@ -508,6 +523,7 @@
     var p = this.data.puzzles[this.index];
     if (p.kind === "build") state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
     else if (this.event) state.code[p.id] = this.scripts;
+    else if (this.magic) state.code[p.id] = { main: this.program, routine: this.routine };
     else if (p.kind !== "hello") state.code[p.id] = this.program;
     state.last = { page: pageName(), index: this.index };
     save();
@@ -525,6 +541,9 @@
     if (this.event) {
       p.events.forEach(function (src) { if (Array.isArray(saved[src])) g.scripts[src] = saved[src]; });
       this.program = this.scripts[this.current];
+    } else if (this.magic && Array.isArray(saved.main)) {
+      this.program = saved.main;
+      this.routine = Array.isArray(saved.routine) ? saved.routine : [];
     } else if (Array.isArray(saved)) this.program = saved;
   };
 
@@ -577,6 +596,9 @@
     g.tool = "gift";
     g.program = fromJSON(p.start);
     g.target = null;
+    g.magic = !p.kind && (p.blocks || []).indexOf("magic") >= 0;     // a puzzle with a magic move of the child's own
+    g.routine = fromJSON(p.start_routine);
+    g.into = "main";
     g.event = p.kind === "event";
     g.done = {}; g.ranAs = {};             // event puzzles: which things already did the right thing, and with which code
     if (g.event) {
@@ -589,7 +611,7 @@
     state.last = { page: pageName(), index: i };
     save();
     g.root.classList.toggle("bc-app--event", g.event);
-    g.code.querySelector(".bc-code-label").textContent = g.event ? "My code" : "Pip's code";
+    g.code.querySelector(".bc-code-label").textContent = g.event || g.magic ? "My code" : "Pip's code";
     g.go.hidden = g.event;
     g.say.textContent = words(p.say);
     g.drawDots();
@@ -809,14 +831,18 @@
   Game.prototype.add = function (op) {
     var g = this;
     if (g.running) return;
-    if (countBlocks(g.program) >= (g.data.max_blocks || MAX_BLOCKS)) { SOUND.oops(); return; }
+    if (countBlocks(g.program) + countBlocks(g.routine) >= (g.data.max_blocks || MAX_BLOCKS)) { SOUND.oops(); return; }
+    var card = g.into === "routine" ? g.routine : g.program;
+    if (op === "magic" && g.into === "routine") {
+      SOUND.oops(); g.tell("The magic move can't go inside itself. Tap Pip's code first."); return;
+    }
     // "nest" (a course setting): how many repeats may sit inside each other. Code with Pip has no limit.
-    if (op === "repeat" && g.data.nest && g.target && depthOf(g.program, g.target, 1) >= g.data.nest) {
+    if (op === "repeat" && g.data.nest && g.target && depthOf(card, g.target, 1) >= g.data.nest) {
       SOUND.oops(); g.tell("Only two repeats can go inside each other. Tap outside this repeat first."); return;
     }
     SOUND.tap();
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : { op: op };
-    (g.target ? g.target.body : g.program).push(block);
+    (g.target ? g.target.body : card).push(block);
     if (op === "repeat") g.target = block;
     g.placePip(g.puzzle().pip, true);
     g.keep();
@@ -889,9 +915,9 @@
   Game.prototype.drawStrip = function () {
     var g = this;
     g.strip.innerHTML = "";
-    g.strip.classList.toggle("is-target", !g.target && !g.event);
-    g.strip.classList.toggle("bc-strip--events", !!g.event);
-    if (!g.event && !g.program.length) {
+    g.strip.classList.toggle("is-target", !g.target && !g.event && !g.magic);
+    g.strip.classList.toggle("bc-strip--events", !!(g.event || g.magic));
+    if (!g.event && !g.magic && !g.program.length) {
       g.strip.appendChild(el("span", "bc-strip-empty", "Tap the blocks below"));
       g.strip.firstChild.setAttribute("aria-hidden", "true");
     }
@@ -926,7 +952,10 @@
             head.appendChild(steps);
           }
           var body = el("div", "bc-loop-body");
-          body.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { g.target = b; g.drawStrip(); } });
+          body.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (!g.running) { g.target = b; g.into = path.charAt(0) === "m" ? "routine" : "main"; g.drawStrip(); }
+          });
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
           draw(b.body, body, path);
           // Repeats inside repeats (Pip's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
@@ -945,9 +974,10 @@
       });
     }
     if (g.event) g.drawEvents(draw);
+    else if (g.magic) g.drawMagic(draw);
     else draw(g.program, g.strip);
     // Same big "+" at the end of Pip's code, to go back out of every repeat
-    if (g.data.nest && !g.event && g.program.some(function (x) { return x.op === "repeat"; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
+    if (g.data.nest && !g.event && !g.magic && g.program.some(function (x) { return x.op === "repeat"; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
     g.drawPeek();
   };
 
@@ -990,6 +1020,31 @@
     });
   };
 
+  // Magic move puzzles: a card for the child's own move ("My magic move"), then a card for Pip's code.
+  // Tap a card to put new blocks in it. Paths in the move start with "m", so its blocks light up when it runs.
+  Game.prototype.drawMagic = function (draw) {
+    var g = this;
+    [["routine", g.routine, "m", '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON.magic + '</g></svg>', "My magic move"],
+     ["main", g.program, undefined, pipSVG(), "Pip's code"]].forEach(function (c) {
+      var card = el("div", "bc-event bc-magic-card bc-magic-card--" + c[0] + (g.into === c[0] && !g.target ? " is-target" : ""));
+      card.dataset.card = c[0];
+      var head = el("button", "bc-event-head", '<span class="bc-event-pic">' + c[3] + '</span><span class="bc-event-when">' + c[4] + '</span>');
+      head.type = "button";
+      head.setAttribute("aria-label", c[4] + ". Tap to put blocks here.");
+      function pick(e) { e.stopPropagation(); if (!g.running) { SOUND.tap(); g.into = c[0]; g.target = null; g.drawStrip(); } }
+      head.addEventListener("click", pick);
+      var body = el("div", "bc-event-body");
+      body.addEventListener("click", pick);
+      if (!c[1].length) body.appendChild(el("span", "bc-loop-hint", "+"));
+      draw(c[1], body, c[2]);
+      // a big "+" after a repeat, to go back out of it into this card (the gap around a repeat is too small for a finger)
+      if (c[1].some(function (x) { return x.op === "repeat"; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-card-end", "+")).setAttribute("aria-hidden", "true");
+      card.appendChild(head);
+      card.appendChild(body);
+      g.strip.appendChild(card);
+    });
+  };
+
   Game.prototype.pick = function (src) {
     var g = this;
     if (g.running) return;
@@ -1010,6 +1065,10 @@
       }).join("; ");
       return;
     }
+    if (g.magic) {
+      g.peek.textContent = "Grown-up peek: my move = { " + asWords(g.routine) + " }; Pip's code: " + (g.program.length ? asWords(g.program) : "no blocks yet");
+      return;
+    }
     g.peek.textContent = "Grown-up peek: " + (g.program.length ? asWords(g.program) : "no blocks yet");
   };
 
@@ -1017,13 +1076,16 @@
     var g = this;
     g.strip.querySelectorAll(".is-running").forEach(function (n) { n.classList.remove("is-running"); });
     if (!step) return;
-    var n = g.strip.querySelector('[data-path="' + step.path + '"]');
-    if (n) n.classList.add("is-running");
-    var parts = step.path.split(".");
-    for (var k = 1; k < parts.length; k++) {
-      var loop = g.strip.querySelector('.bc-loop[data-path="' + parts.slice(0, k).join(".") + '"]');
-      if (loop) loop.classList.add("is-running");
-    }
+    [step.path, step.call].forEach(function (path) {
+      if (!path) return;
+      var n = g.strip.querySelector('[data-path="' + path + '"]');
+      if (n) n.classList.add("is-running");
+      var parts = path.split(".");
+      for (var k = 1; k < parts.length; k++) {
+        var loop = g.strip.querySelector('.bc-loop[data-path="' + parts.slice(0, k).join(".") + '"]');
+        if (loop) loop.classList.add("is-running");
+      }
+    });
   };
 
   var OOPS = {
@@ -1032,15 +1094,19 @@
     bump: "Oops! Something is in the way. Let's try again.",
     nogift: "Oops! There is no {gift} there. Let's try again.",
     notyet: "Pip didn't get the {gift} yet. Let's try again.",
-    notree: "Pip needs to go to the {home}. Let's try again."
+    notree: "Pip needs to go to the {home}. Let's try again.",
+    nomagic: "The magic move is empty. Put some blocks in it first."
   };
 
   Game.prototype.run = function () {
     var g = this, p = g.puzzle();
     if (g.running || g.event) return;
     unlockAudio();
-    var result = simulate(p, g.program);
-    if (result.reason === "empty") { SOUND.oops(); speak(OOPS.empty); g.say.textContent = words(OOPS.empty); return; }
+    var result = simulate(p, g.program, g.routine);
+    if (result.reason === "empty" || result.reason === "nomagic") {
+      var why = result.reason === "nomagic" ? OOPS.nomagic : g.magic ? "Put some blocks in Pip's code first." : OOPS.empty;
+      SOUND.oops(); speak(why); g.say.textContent = words(why); return;
+    }
     g.running = true;
     g.root.classList.add("is-running");
     g.placePip(p.pip, true);
@@ -1079,7 +1145,7 @@
         speak(p.win);
         var free = g.path || p.kind === "build";   // free path and build-your-own: any working code gets 3 stars
         // A free path waits longer, so the child can look at the footprint picture first.
-        return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program)); });
+        return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program, g.routine)); });
       }
       SOUND.oops();
       var msg = OOPS[result.reason];

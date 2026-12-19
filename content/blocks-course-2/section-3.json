@@ -1,0 +1,557 @@
+{
+ "puzzles": [
+  {
+   "id": "move-1",
+   "cols": 7,
+   "rows": 1,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "blocks": [
+    "right",
+    "gift",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "magic",
+    "magic"
+   ],
+   "routine": [
+    "right",
+    "right",
+    "gift"
+   ],
+   "start": [],
+   "start_routine": [
+    "right",
+    "right",
+    "gift"
+   ],
+   "say": "New block! This is Pip's magic move. Look in the pink box: right, right, pick up. Tap the magic move block 3 times to put it in Pip's code. Then press Go.",
+   "win": "Magic! One move, used 3 times. Well done!"
+  },
+  {
+   "id": "move-2",
+   "cols": 7,
+   "rows": 4,
+   "pip": [
+    0,
+    3
+   ],
+   "presents": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "magic",
+    "magic"
+   ],
+   "routine": [
+    "up",
+    "right",
+    "right"
+   ],
+   "start": [
+    "magic",
+    "magic",
+    "magic"
+   ],
+   "say": "Now you make the magic move. Pip's code uses it 3 times. Make a move that climbs one step. Tap the pink box at the top, then put the arrows in it.",
+   "win": "You made your own magic move! Pip climbed all the steps."
+  },
+  {
+   "id": "move-3",
+   "cols": 8,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     3,
+     1
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "things": [
+    {
+     "type": "snowman",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      6,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "right",
+    "magic",
+    "magic"
+   ],
+   "routine": [
+    "up",
+    "right",
+    "right",
+    "down"
+   ],
+   "say": "Make a magic move that hops over a snowman: up, right, right, down. Then use it in Pip's code. Pip must pick up everything on the way.",
+   "win": "Hop, hop, hop! Your magic move worked 3 times."
+  },
+  {
+   "id": "move-4",
+   "cols": 7,
+   "rows": 4,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "magic",
+    "magic"
+   ],
+   "routine": [
+    "right",
+    "right",
+    "down"
+   ],
+   "start": [
+    "magic",
+    "magic",
+    "magic"
+   ],
+   "start_routine": [
+    "right",
+    "right",
+    "up"
+   ],
+   "say": "Oh no! The magic move goes the wrong way. Press Go to see. Then fix the magic move so Pip goes down the steps.",
+   "win": "You fixed it! One fix made all 3 steps right."
+  },
+  {
+   "id": "move-5",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "things": [
+    {
+     "type": "ice",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      0
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      5,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "magic"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      "right",
+      "magic",
+      "right",
+      "right",
+      "magic"
+     ]
+    }
+   ],
+   "routine": [
+    "up",
+    "gift",
+    "down"
+   ],
+   "say": "Each {gift} is in a little gap above Pip. Make a magic move: up, pick up, down. Pip walks 1 step, then 2 steps, again and again. Use a repeat too.",
+   "win": "A magic move inside a repeat! Pip got everything."
+  },
+  {
+   "id": "move-6",
+   "cols": 7,
+   "rows": 3,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "things": [
+    {
+     "type": "ice",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      0,
+      2
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      5,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      5,
+      2
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "repeat",
+    "magic"
+   ],
+   "solution": [
+    "right",
+    "magic",
+    {
+     "repeat": 3,
+     "do": [
+      "right"
+     ]
+    },
+    "magic",
+    {
+     "repeat": 2,
+     "do": [
+      "right"
+     ]
+    },
+    "magic"
+   ],
+   "routine": [
+    {
+     "repeat": 2,
+     "do": [
+      "down"
+     ]
+    },
+    {
+     "repeat": 2,
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "say": "A magic move can have a repeat inside it. Each {gift} is at the bottom of a deep path. Make a move that goes down 2 and up 2, then use it at each path.",
+   "win": "Down and up, down and up! What a great magic move."
+  },
+  {
+   "id": "move-7",
+   "cols": 8,
+   "rows": 3,
+   "pip": [
+    0,
+    2
+   ],
+   "presents": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "tree": [
+    7,
+    2
+   ],
+   "things": [
+    {
+     "type": "snowman",
+     "at": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3,
+      2
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      6,
+      2
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      6,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "repeat",
+    "magic"
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      "magic"
+     ]
+    },
+    "right",
+    "magic"
+   ],
+   "routine": [
+    {
+     "repeat": 2,
+     "do": [
+      "up"
+     ]
+    },
+    {
+     "repeat": 2,
+     "do": [
+      "right"
+     ]
+    },
+    {
+     "repeat": 2,
+     "do": [
+      "down"
+     ]
+    }
+   ],
+   "say": "Big finish! Pip must climb over each tall stack of snowmen to get to the {home}. Make a magic move with repeats inside it. Then use it again and again.",
+   "win": "You did it! Pip is at the {home}. You are a magic move star!"
+  }
+ ],
+ "grownups": {
+  "learn": "Now your child makes a move of their own. They build it once in the pink \"My magic move\" box, then put the magic move block in Pip's code again and again. When Pip gets to a magic move block, Pip does every block in the move, then carries on. Coders call this a routine, a function or a procedure. It is like learning \"how to brush your teeth\" once and then doing it every morning without learning it again.",
+  "words": [
+   [
+    "Routine (function)",
+    "a set of blocks you build once, give a name, and use many times. Here it is the magic move."
+   ],
+   [
+    "Define",
+    "to build the routine: putting the blocks in the pink box."
+   ],
+   [
+    "Call",
+    "to use the routine. Each magic move block in Pip's code calls the move."
+   ],
+   [
+    "Debug",
+    "to find and fix a mistake. In puzzle 4, one fix in the move fixes every place it is used."
+   ]
+  ],
+  "help": [
+   "Before building, look at the board together and find the part Pip does again and again. Point at it and give it a name, such as \"hop over\".",
+   "Tap the pink \"My magic move\" box to put blocks in the move. Tap the \"Pip's code\" box to put blocks in Pip's code.",
+   "Watch the lights when Pip runs: the magic move block lights up, then each block in the move lights up in turn.",
+   "If Pip goes wrong, ask \"Is the mistake in the move or in Pip's code?\" A fix in the move changes every place it is used.",
+   "Stop after 15 to 20 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Robot Recipe",
+   "need": "A piece of card, a pencil and some room to move.",
+   "steps": [
+    "Together, make up a short move and give it a name, for example \"Wiggle\": turn round, clap 2 times, jump.",
+    "Write the move on the card, with its name at the top. This card is your routine.",
+    "On paper, write a short plan that uses the name, for example: walk 3 steps, Wiggle, walk 2 steps, Wiggle.",
+    "Your child is the robot. A grown-up reads the plan out loud. Each time the robot hears \"Wiggle\", they look at the card and do all of it.",
+    "Change one thing on the card, such as 3 claps instead of 2. Read the plan again. Every Wiggle changes!"
+   ],
+   "why": "The card is like the pink \"My magic move\" box: you write the move once and use its name many times. Changing the card changes every place it is used. Real coders use routines (functions) in the same way."
+  }
+ }
+}
