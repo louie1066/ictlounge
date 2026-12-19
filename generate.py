@@ -649,12 +649,13 @@ SPLIT_ARROW = ('<svg class="nav-split-arrow" viewBox="0 0 24 24" width="16" heig
                'stroke-linejoin="round"/></svg>')
 
 
-def split_panel(panel_id, panel_class, items, list_class="", foot="", hrefs=None):
+def split_panel(panel_id, panel_class, items, list_class="", foot="", hrefs=None, grouped=()):
     """A header panel with two columns on desktop: a row (tab) for each item on the left, with an arrow, and the
     selected item's links on the right. items: (id, label, active, body_html). The first item is selected when none is
     active. Tablets and browsers without JavaScript show every item's links in the columns, as before (css nav-split).
     hrefs: optional {item id: address}. A row with an address is a link (hover or focus still shows its list on the
-    right; a click follows the link); a row without one is a button."""
+    right; a click follows the link); a row without one is a button.
+    grouped: ids of rows whose right side shows a heading for each group of cards (like the PDF Tools row) instead of one grid."""
     if items and not any(active for _, _, active, _ in items):
         items = [(i, l, n == 0, b) for n, (i, l, _, b) in enumerate(items)]
     tabs, lists = [], []
@@ -665,7 +666,7 @@ def split_panel(panel_id, panel_class, items, list_class="", foot="", hrefs=None
         tabs.append(f'{opener} aria-expanded="{"true" if active else "false"}" '
                     f'aria-controls="{item_id}"><span>{esc(label)}</span>{SPLIT_ARROW}</{"a" if href else "button"}>')
         extra = (" " + list_class) if list_class else ""
-        if list_class and item_id == "nav-tools-pdf":
+        if list_class and (item_id == "nav-tools-pdf" or item_id in grouped):
             extra += " nav-split-list--pdf"
         lists.append(f'<div class="nav-split-list{on}{extra}" id="{item_id}">{body}</div>')
     return (f'<div class="nav-group-panel {panel_class}" id="{panel_id}">'
@@ -3372,22 +3373,25 @@ def blog_menu_rows(root):
 def blog_nav_group(root, nav_active):
     """The Blog entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
     On desktop the left column has an "All Blog Posts" row (a link to the Blog page; on the right, a card for the Blog
-    page and every category and timeline landing page) and a row for each group in BLOG_MENU_ROWS. Tablets and browsers
+    page, then every category and timeline landing page under a heading for its group, like PDF Tools) and a row for each group in BLOG_MENU_ROWS. Tablets and browsers
     without JavaScript show every group in columns; the repeated cards in the All Blog Posts group are hidden there."""
     current = " is-current" if nav_active == "blog" else ""
     rows = blog_menu_rows(root)
     group = lambda heading, cards: f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)}</p>{"".join(cards)}</div>'
-    every = [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")]
-    every += [blog_card(href, key, title, blurb).replace('class="nav-chip nav-tool"', 'class="nav-chip nav-tool nav-blog-dup"', 1)
-              for _, links in rows for href, key, title, blurb in links]
-    items = [("nav-blog-all", "All Blog Posts", True, group("All Blog Posts", every))]
+    # All Blog Posts: the Blog page card, then a heading for each group (the same headings as the rows) with its cards.
+    # The headed groups repeat the rows' cards for the desktop panel only, so tablets and no-JavaScript show each link once.
+    every = group("All Blog Posts", [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")])
+    every += "".join(group(heading, [blog_card(*link) for link in links]).replace('class="nav-tool-group"', 'class="nav-tool-group nav-blog-dup"', 1)
+                     for heading, links in rows)
+    items = [("nav-blog-all", "All Blog Posts", True, every)]
     items += [(f"nav-blog-{slug(heading)}", heading, False, group(heading, [blog_card(*link) for link in links]))
               for heading, links in rows]
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
             + split_panel("nav-group-blog", "nav-group-panel--tools nav-group-panel--split", items,
-                          list_class="nav-split-list--tools nav-split-list--stack", hrefs={"nav-blog-all": f"{root}blog/index.html"})
+                          list_class="nav-split-list--tools nav-split-list--stack", hrefs={"nav-blog-all": f"{root}blog/index.html"},
+                          grouped=("nav-blog-all",))
             + '</div>')
 
 
