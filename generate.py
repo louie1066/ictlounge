@@ -2065,20 +2065,9 @@ def home_ico(name, cls="home-ico"):
             f'<path d="{HOME_ICONS[name]}"/></svg>')
 
 
-# Colour category of each home tile (v501): the CSS classes .home-tile--c-NAME set the pastel colours. The category comes from
-# the icon name; the Game Vault shares the "gaming" icon with Gaming News, so it passes cat="vault" itself.
-HOME_TILE_CAT = {
-    "igcse-ict": "lessons", "igcse-cs": "lessons", "ks3-ict": "lessons", "revision": "lessons",
-    "python-course": "coding", "python-course-2": "coding", "html-course": "coding", "html-course-2": "coding",
-    "logo-course": "coding", "logo-course-2": "coding", "blocks-course": "coding", "blocks-course-2": "coding",
-    "tools": "tools", "news": "news", "gaming": "news", "blog": "blog",
-}
-
-
-def home_tile(href, icon, label, title, text, feature=False, cat=None):
+def home_tile(href, icon, label, title, text, feature=False):
     """One section tile: icon, small count label, title, two sentences and an arrow."""
-    cat = cat or HOME_TILE_CAT.get(icon)
-    return (f'<a class="home-tile{" home-tile--feature" if feature else ""}{f" home-tile--c-{cat}" if cat else ""}" href="{href}">'
+    return (f'<a class="home-tile{" home-tile--feature" if feature else ""}" href="{href}">'
             f'<span class="home-tile-icon">{home_ico(icon)}</span>'
             f'<span class="home-tile-label">{esc(label)}</span>'
             f'<h3 class="home-tile-title">{esc(title)}</h3>'
@@ -2202,7 +2191,7 @@ def home_content(lessons=(), news=()):
         home_tile("blog/index.html", "blog", plural(len(BLOG["posts"]), "article"), "Blog",
                   "Longer stories about how computers and video games got to where they are, from early machines to modern consoles."),
     ] + ([home_tile(f"{GAME_VAULT_DIR}/index.html", "gaming", plural(len(GAMES), "game"), GAME_VAULT_NAME,
-                    "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.", cat="vault")]
+                    "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.")]
          if GAMES else []))
 
     audiences = (
