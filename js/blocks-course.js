@@ -428,7 +428,7 @@
 
     g.strip = el("div", "bc-strip");
     g.strip.setAttribute("aria-label", "Pip's code");
-    g.strip.addEventListener("click", function (e) { if (e.target === g.strip) { g.target = null; g.drawStrip(); } });
+    g.strip.addEventListener("click", function (e) { if (e.target === g.strip || e.target.classList.contains("bc-strip-end")) { g.target = null; g.drawStrip(); } });
     g.palette = el("div", "bc-palette");
     g.palette.setAttribute("aria-label", "Blocks");
     g.go = el("button", "bc-go", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Go</span>');
@@ -929,6 +929,8 @@
           body.addEventListener("click", function (e) { e.stopPropagation(); if (!g.running) { g.target = b; g.drawStrip(); } });
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
           draw(b.body, body, path);
+          // Repeats inside repeats (Pip's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
+          if (g.data.nest && b.body.some(function (x) { return x.op === "repeat"; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end", "+")).setAttribute("aria-hidden", "true");
           box.appendChild(head); box.appendChild(body);
           into.appendChild(box);
         } else {
@@ -944,6 +946,8 @@
     }
     if (g.event) g.drawEvents(draw);
     else draw(g.program, g.strip);
+    // Same big "+" at the end of Pip's code, to go back out of every repeat
+    if (g.data.nest && !g.event && g.program.some(function (x) { return x.op === "repeat"; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
     g.drawPeek();
   };
 
