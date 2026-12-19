@@ -747,23 +747,27 @@ def course_groups():
 
 
 def python_nav_group(root, nav_active):
-    """The Coding Courses entry in the tablet and larger header: a button that opens a panel with a heading for each kind of course
-    (Starter Coding, Web Coding, Programming) and a card for each course under it."""
-    current = " is-current" if nav_active in ("python-course", "python-course-2", "html-course", "html-course-2", "logo-course", "logo-course-2", "blocks-course", "blocks-course-2") else ""
+    """The Coding Courses entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
+    On desktop the left column has a row for each kind of course (Starter Coding, Web Coding, Programming); hovering or
+    clicking a row shows its course cards on the right. Tablets and browsers without JavaScript show every group in columns."""
+    keys = [key for _, items in course_groups() for key, _, _, _ in items]
+    current = " is-current" if nav_active in keys else ""
     cur = lambda key: ' aria-current="page"' if nav_active == key else ""
-    panel = "".join(
-        f'<div class="nav-tool-group nav-course-group"><p class="nav-tool-heading">{esc(heading)}</p>'
-        + "".join(
-            f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
-            f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
-            f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
-            for key, label, blurb, icon in items)
-        + '</div>'
-        for heading, items in course_groups())
-    return (f'<div class="nav-group">'
+    items = []
+    for heading, cards in course_groups():
+        body = (f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)}</p>'
+                + "".join(
+                    f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
+                    f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+                    f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
+                    for key, label, blurb, icon in cards)
+                + '</div>')
+        items.append((f"nav-coding-{slug(heading)}", heading, any(nav_active == key for key, _, _, _ in cards), body))
+    return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-python"><span>Coding Courses</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--list nav-group-panel--courses" id="nav-group-python">{panel}</div></div>')
+            + split_panel("nav-group-python", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools")
+            + '</div>')
 
 
 def python_drawer_group(root, nav_active):
@@ -3271,26 +3275,61 @@ def blog_card(href, key, title, blurb):
             f'<span class="nav-tool-blurb">{esc(blurb)}</span></span></a>')
 
 
+# The Blog menu rows (header panel and phone menu). Each row lists blog category keys; "timelines" means every live timeline.
+# A category that does not exist yet, or has no articles, is left out, and a row with nothing in it is left out
+# (Video Game Articles shows once a "video-game-articles" category is added to BLOG_CATEGORIES and has an article).
+BLOG_MENU_ROWS = [
+    ("Computer and Gaming History", ("computing-history", "gaming-history")),
+    ("Historical Timelines", ("timelines",)),
+    ("Video Game Articles", ("video-game-articles",)),
+]
+
+
+def blog_menu_rows(root):
+    """[(row heading, [(href, icon key, title, blurb), ...]), ...] for the Blog menu, leaving out empty rows."""
+    with_posts = {post["category"] for post in BLOG["posts"]}
+    rows = []
+    for heading, keys in BLOG_MENU_ROWS:
+        links = []
+        for key in keys:
+            if key == "timelines":
+                links += [(f"{root}{timeline_url(tl)}", tl["slug"], tl["title"], tl["menu_blurb"]) for tl in live_timelines()]
+            elif key in BLOG_CATEGORIES and key in with_posts:
+                links.append((f"{root}blog/{key}/index.html", key, BLOG_CATEGORIES[key]["label"], BLOG_CATEGORIES[key]["description"]))
+        if links:
+            rows.append((heading, links))
+    return rows
+
+
 def blog_nav_group(root, nav_active):
-    """The Blog entry in the tablet and larger header: a button that opens a panel with a card for each category."""
+    """The Blog entry in the tablet and larger header, in the same split style as the Courses and Tools panels.
+    On desktop the left column has an "All Blog Posts" row (a link to the Blog page; on the right, a card for the Blog
+    page and every category and timeline landing page) and a row for each group in BLOG_MENU_ROWS. Tablets and browsers
+    without JavaScript show every group in columns; the repeated cards in the All Blog Posts group are hidden there."""
     current = " is-current" if nav_active == "blog" else ""
-    panel = [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")]
-    panel += [blog_card(f"{root}blog/{key}/index.html", key, category["label"], category["description"])
-              for key, category in BLOG_CATEGORIES.items()]
-    panel += [blog_card(f"{root}{timeline_url(tl)}", tl["slug"], tl["title"], tl["menu_blurb"]) for tl in live_timelines()]
-    return (f'<div class="nav-group">'
+    rows = blog_menu_rows(root)
+    group = lambda heading, cards: f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)}</p>{"".join(cards)}</div>'
+    every = [blog_card(f"{root}blog/index.html", "all", "All Blog", "Every article, newest first")]
+    every += [blog_card(href, key, title, blurb).replace('class="nav-chip nav-tool"', 'class="nav-chip nav-tool nav-blog-dup"', 1)
+              for _, links in rows for href, key, title, blurb in links]
+    items = [("nav-blog-all", "All Blog Posts", True, group("All Blog Posts", every))]
+    items += [(f"nav-blog-{slug(heading)}", heading, False, group(heading, [blog_card(*link) for link in links]))
+              for heading, links in rows]
+    return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
-            f'<div class="nav-group-panel nav-group-panel--list" id="nav-group-blog">{"".join(panel)}</div></div>')
+            + split_panel("nav-group-blog", "nav-group-panel--tools nav-group-panel--split", items,
+                          list_class="nav-split-list--tools", hrefs={"nav-blog-all": f"{root}blog/index.html"})
+            + '</div>')
 
 
 def blog_drawer_group(root, nav_active):
-    """The Blog entry in the phone menu."""
+    """The Blog entry in the phone menu: All Blog Posts, then a small heading for each group with its links."""
     opened = ""   # every group in the phone menu starts closed
-    inner = [drawer_link(f"{root}blog/index.html", "All Blog", False, " drawer-sub")]
-    inner += [drawer_link(f"{root}blog/{key}/index.html", category["label"], False, " drawer-sub")
-              for key, category in BLOG_CATEGORIES.items()]
-    inner += [drawer_link(f"{root}{timeline_url(tl)}", tl["title"], False, " drawer-sub") for tl in live_timelines()]
+    inner = [drawer_link(f"{root}blog/index.html", "All Blog Posts", False, " drawer-sub")]
+    for heading, links in blog_menu_rows(root):
+        inner.append(f'<p class="drawer-heading">{esc(heading)}</p>')
+        inner += [drawer_link(href, title, False, " drawer-sub") for href, _, title, _ in links]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
 

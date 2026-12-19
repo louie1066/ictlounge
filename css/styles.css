@@ -4599,6 +4599,10 @@ html.js .carousel-btn { display: flex; }
 .nav-split-tabs { display: none; }
 .nav-split-lists { display: contents; }
 .nav-split-tab { display: none; }
+/* Blog menu: the "All Blog Posts" group repeats the category and timeline cards for the desktop split panel. Where every
+   group shows at once (tablets, and browsers without JavaScript), the repeats are hidden so each link shows once. */
+@media (max-width: 1023.98px) { .nav-blog-dup { display: none !important; } }
+html:not(.js) .nav-blog-dup { display: none !important; }
 
 /* PDF tools (tools/*.html, js/pdf-tools.js). */
 .tool-noscript { padding: 10px 14px; border: 1px solid var(--panel-red-border); border-left-width: 4px; border-radius: 4px; background: var(--panel-red-bg); }
