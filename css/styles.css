@@ -6224,6 +6224,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-trace-in.is-right { background: var(--panel-green-bg); border-color: var(--panel-green-border); }
 .pc-trace-in.is-wrong { background: var(--panel-red-bg); border-color: var(--panel-red-border); }
 .pc-trace-in[readonly] { cursor: default; }
+.pc-notes-trace + .pc-notes-trace { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--border); }   /* notes page: several trace tables in a row */
 
 /* Tasks: the list of checks Submit makes, the hint, and the result */
 .pc-checks-title { margin: 16px 0 6px; font-weight: 700; }

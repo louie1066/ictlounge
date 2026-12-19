@@ -4994,6 +4994,11 @@ def load_pycourse(slug):
                 for task in concept.get("practice", []):
                     if not (task.get("starter") and task.get("solution")):
                         sys.exit(f"{where}: every practice task needs a starter and a solution")
+                for tr in concept.get("trace", []):
+                    rows, cols = tr.get("rows"), tr.get("columns")
+                    if not (tr.get("ask") and tr.get("code") and tr.get("explain") and cols and rows
+                            and all(isinstance(r, list) and len(r) == len(cols) for r in rows)):
+                        sys.exit(f"{where}: a notes trace needs ask, code, explain, columns and rows (one value or null per column)")
                 if concept.get("remember") and not (isinstance(concept["remember"], list) and 1 <= len(concept["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
                 for block in [concept.get("example") or {}] + concept.get("practice", []):
@@ -5564,6 +5569,12 @@ def pc_notes_concept(section, concept, number):
         out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
                    else pc_code(ex["code"], tryit=True, files=ex.get("files")))
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
+    if concept.get("trace"):   # trace tables to fill in (engine item F), checked by js/py-course.js as in a lesson trace step
+        out.append('<h3 class="section-divider">Trace it yourself</h3>')
+        for tr in concept["trace"]:
+            out.append(f'<div class="pc-notes-trace" data-pc-notes-trace><p class="pc-ask">{esc(tr["ask"])}</p>\n'
+                       + pc_pair(tr["code"], tr.get("pseudo")) + pc_trace_table(cid, tr)
+                       + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div></div>')
     if concept.get("mistakes"):
         rows = "".join(
             '<li class="pc-mistake">'
