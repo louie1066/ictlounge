@@ -14,6 +14,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "logo-course/section-1-meet-turtle.svg", "width": 480, "height": 340,
+                 "alt": "The turtle moves forward in a straight line with FD 150 and leaves a line behind it; the commands FD, BK, CS and HOME are listed"},
    "title": "Meet the Turtle",
    "file": "section-1.json",
    "summary": "Meet the turtle and the drawing area. Move the turtle forward and back with FD and BK, start again with CS, go home with HOME, and run commands one after another.",
@@ -21,42 +23,56 @@
   },
   {
    "number": 2,
+     "picture": {"src": "logo-course/section-2-turning.svg", "width": 480, "height": 340,
+                 "alt": "A square drawn by going forward 150 and turning right 90 degrees at each corner, with the 90 degree turn marked at one corner"},
    "title": "Turning",
    "summary": "Turn the turtle with RT and LT. Learn about degrees and full, half and quarter turns, then draw squares, rectangles, triangles and a house.",
    "file": "section-2.json"
   },
   {
    "number": 3,
+     "picture": {"src": "logo-course/section-3-pen.svg", "width": 480, "height": 340,
+                 "alt": "A line with a gap in it: the pen is down and draws, then lifted with PU so the turtle moves without drawing, then put down again with PD; three pen colours are shown"},
    "title": "The Pen",
    "summary": "Lift the pen to move without drawing, choose pen colours and sizes, hide the turtle, and fill shapes with colour.",
    "file": "section-3.json"
   },
   {
    "number": 4,
+     "picture": {"src": "logo-course/section-4-repeat.svg", "width": 480, "height": 340,
+                 "alt": "A five-sided shape drawn with REPEAT 5 [FD 80 RT 72]: five equal sides and five turns of 72 degrees"},
    "title": "REPEAT",
    "summary": "Save typing with REPEAT. Draw any shape with the same sides, make circles, and put one REPEAT inside another to make patterns.",
    "file": "section-4.json"
   },
   {
    "number": 5,
+     "picture": {"src": "logo-course/section-5-procedures.svg", "width": 480, "height": 340,
+                 "alt": "A procedure called SQUARE with an input called SIZE, used three times to draw squares of size 30, 60 and 90"},
    "title": "Procedures",
    "summary": "Teach the turtle new words with TO and END. Use your own commands again and again, and give them inputs to change their size.",
    "file": "section-5.json"
   },
   {
    "number": 6,
+     "picture": {"src": "logo-course/section-6-screen.svg", "width": 480, "height": 340,
+                 "alt": "The turtle screen with an x axis and a y axis crossing at the middle; the command SETXY 110 90 sends the turtle to the point 110 across and 90 up"},
    "title": "Moving Around the Screen",
    "summary": "Use x and y to jump to any place on the screen, point the turtle any way you like, write words, and colour the background.",
    "file": "section-6.json"
   },
   {
    "number": 7,
+     "picture": {"src": "logo-course/section-7-numbers-random.svg", "width": 480, "height": 340,
+                 "alt": "A frame of shapes scattered at random places in random colours, with the commands MAKE SIZE 50, FD SIZE and SETPC RANDOM 15"},
    "title": "Numbers, Variables and Random",
    "summary": "Do maths in your commands, keep numbers in variables, count with REPCOUNT, and let RANDOM choose colours and places for you.",
    "file": "section-7.json"
   },
   {
    "number": 8,
+     "picture": {"src": "logo-course/section-8-fancy-shapes.svg", "width": 480, "height": 340,
+                 "alt": "Fancy shapes drawn with Logo: a five-pointed star and a flower made of eight overlapping circles"},
    "title": "Fancy Shapes Studio",
    "summary": "Use everything you have learned to draw stars, flowers, spirals, spirograph patterns, snowflakes and a fractal tree, then make your own art.",
    "file": "section-8.json"

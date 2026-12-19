@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>The turtle moves forward in a straight line with FD 150 and leaves a line behind it; the commands FD, BK, CS and HOME are listed</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="40" width="130" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="85" y="73" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">FD 100</text>
+  <rect x="20" y="106" width="130" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="85" y="139" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">BK 50</text>
+  <rect x="20" y="172" width="130" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="85" y="205" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">CS</text>
+  <rect x="20" y="238" width="130" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="85" y="271" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">HOME</text>
+  <path d="M320 280V130" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="320" cy="280" r="6" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <g transform="translate(320.0 116.0) rotate(0.0)" fill="#86efac" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"><circle cx="-12.4" cy="-10.0" r="4.8"/><circle cx="-12.4" cy="10.0" r="4.8"/><circle cx="12.4" cy="-10.0" r="4.8"/><circle cx="12.4" cy="10.0" r="4.8"/><path d="M-3.6 16.0L0 23.0L3.6 16.0Z"/><circle cx="0" cy="-17.0" r="6.0"/><ellipse cx="0" cy="0" rx="12.0" ry="16.0"/><path d="M0 -10.0V10.0M-7.6 0H7.6" fill="none" stroke-width="1.8"/></g>
+  <text x="342" y="210" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">FD 150</text>
+  <text x="320" y="312" font-size="18" text-anchor="middle" fill="#475569">home</text>
+</svg>

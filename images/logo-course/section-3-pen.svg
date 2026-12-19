@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A line with a gap in it: the pen is down and draws, then lifted with PU so the turtle moves without drawing, then put down again with PD; three pen colours are shown</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M50 140H170" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M170 140H310" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 10"/>
+  <path d="M310 140H410" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(428.0 140.0) rotate(90.0)" fill="#86efac" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"><circle cx="-8.7" cy="-7.0" r="3.4"/><circle cx="-8.7" cy="7.0" r="3.4"/><circle cx="8.7" cy="-7.0" r="3.4"/><circle cx="8.7" cy="7.0" r="3.4"/><path d="M-2.5 11.2L0 16.1L2.5 11.2Z"/><circle cx="0" cy="-11.9" r="4.2"/><ellipse cx="0" cy="0" rx="8.4" ry="11.2"/><path d="M0 -7.0V7.0M-5.3 0H5.3" fill="none" stroke-width="1.8"/></g>
+  <text x="110" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">PD</text>
+  <text x="110" y="182" font-size="18" text-anchor="middle" fill="#475569">draws</text>
+  <text x="240" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">PU</text>
+  <text x="240" y="182" font-size="18" text-anchor="middle" fill="#475569">moves</text>
+  <text x="360" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">PD</text>
+  <text x="360" y="182" font-size="18" text-anchor="middle" fill="#475569">draws</text>
+  <circle cx="150" cy="246" r="22" fill="#ef4444" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="240" cy="246" r="22" fill="#3b82f6" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="330" cy="246" r="22" fill="#22c55e" stroke="#1e293b" stroke-width="3"/>
+  <text x="240" y="306" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">SETPC picks the pen colour</text>
+</svg>
