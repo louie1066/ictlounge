@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A loop that repeats three times with i counting 0, 1, 2, and the console output Hello 0, Hello 1, Hello 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M170.0 80.7A80 80 0 1 1 96.2 77.5" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="130" y="144" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">repeat</text>
+  <text x="130" y="172" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">3 times</text>
+  <path d="M222 150H280" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="284" y="80" width="184" height="110" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <text x="296" y="111" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hello 0</text>
+  <text x="296" y="141" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hello 1</text>
+  <text x="296" y="171" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hello 2</text>
+  <rect x="20" y="268" width="330" height="39" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="32" y="293" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for (let i = 0; i &lt; 3; i++)</text>
+</svg>
