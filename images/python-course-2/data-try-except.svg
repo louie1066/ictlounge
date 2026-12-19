@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" font-family="Arial, Helvetica, sans-serif">
+  <title>A flow of try and except. The program tries t = int(p[1]). If it works, it uses the number and adds it to the lists. If it gives a ValueError, the except part skips the row. Then the loop carries on with the next row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="430" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">try and except</text>
+  <rect x="150" y="60" width="340" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="101.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">try:  t = int(p[1])</text>
+  <path d="M250 126L130 188" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M390 126L510 188" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="130" y="160" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">it works</text>
+  <text x="510" y="160" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">ValueError</text>
+  <rect x="20" y="192" width="220" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="130" y="228" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">use the number,</text>
+  <text x="130" y="253" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">add it to the lists</text>
+  <rect x="400" y="192" width="220" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="510" y="228" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">except ValueError:</text>
+  <text x="510" y="253" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">skip the row</text>
+  <path d="M130 296V330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M510 296V330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="334" width="600" height="70" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="378" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Then the loop carries on with the next row</text>
+</svg>

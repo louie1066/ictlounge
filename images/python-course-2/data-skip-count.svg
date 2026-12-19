@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" font-family="Arial, Helvetica, sans-serif">
+  <title>Of the five rows, Mon,18 and Thu,24 and Fri,18 are good and go into the days and temps lists. The bad rows Tue, and Wed,abc are skipped, and the program adds 1 to a skipped counter each time, so skipped is 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="440" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Skip the bad rows, count them</text>
+  <rect x="20" y="62" width="170" height="48" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="94.05" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Mon,18</text>
+  <path d="M194 86H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="124" width="170" height="48" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="156.05" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Thu,24</text>
+  <path d="M194 148H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="186" width="170" height="48" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="105.0" y="218.05" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Fri,18</text>
+  <path d="M194 210H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="248" width="170" height="48" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="105.0" y="280.05" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Tue,</text>
+  <path d="M194 272H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="310" width="170" height="48" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="105.0" y="342.05" font-size="23" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Wed,abc</text>
+  <path d="M194 334H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="304" y="54" width="300" height="192" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="454" y="124" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">good rows</text>
+  <text x="454" y="160" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">go in the</text>
+  <text x="454" y="188" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">days and temps lists</text>
+  <rect x="344" y="252" width="260" height="130" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="474" y="296" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">skipped = skipped + 1</text>
+  <text x="474" y="348" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">skipped is 2</text>
+  <text x="320" y="418" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Say how many rows you skipped</text>
+</svg>

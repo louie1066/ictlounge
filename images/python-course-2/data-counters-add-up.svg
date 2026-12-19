@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>The cold counter is 0, the mild counter is 2 and the hot counter is 1. They add up to 3, which equals the number of good readings, len(temps). If the counters do not add up to the number of good readings, there is a bug</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The counters add up</text>
+  <rect x="20" y="70" width="112" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="76" y="108" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">cold</text>
+  <text x="76" y="160" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="150" y="70" width="112" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="206" y="108" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">mild</text>
+  <text x="206" y="160" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="280" y="70" width="112" height="110" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="336" y="108" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">hot</text>
+  <text x="336" y="160" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="430" y="140" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="470" y="70" width="140" height="110" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="540" y="108" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">good</text>
+  <text x="540" y="160" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="40" y="220" width="560" height="70" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="264" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0 + 2 + 1 = 3 = len(temps)</text>
+  <rect x="40" y="316" width="560" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="360" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If they do not match, there is a bug</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="Arial, Helvetica, sans-serif">
+  <title>The analysis pipeline: 1 Load the file, 2 Clean by skipping bad rows, 3 Analyse with totals and groups, 4 Report the results. The result of each stage feeds the next</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="380" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The analysis pipeline</text>
+  <rect x="12" y="70" width="126" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="75" y="118" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 Load</text>
+  <text x="75" y="146" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">read</text>
+  <text x="75" y="169" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the file</text>
+  <path d="M140 125H166" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="168" y="70" width="126" height="110" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="231" y="118" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 Clean</text>
+  <text x="231" y="146" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">skip</text>
+  <text x="231" y="169" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">bad rows</text>
+  <path d="M296 125H322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="324" y="70" width="126" height="110" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="387" y="118" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 Analyse</text>
+  <text x="387" y="146" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">totals,</text>
+  <text x="387" y="169" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">groups</text>
+  <path d="M452 125H478" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="480" y="70" width="126" height="110" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="543" y="118" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4 Report</text>
+  <text x="543" y="146" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">show</text>
+  <text x="543" y="169" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the results</text>
+  <rect x="20" y="230" width="600" height="120" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="276" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each stage has one job.</text>
+  <text x="320" y="316" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">The result of one stage feeds the next stage.</text>
+</svg>
