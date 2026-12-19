@@ -7040,10 +7040,14 @@ body.ppf-viewing { overflow: hidden; }
 .gm-box:fullscreen .gm-stage { flex: 0 0 auto; }   /* keeps its full height; the box scrolls if the cards are taller than the screen */
 .gm-box:fullscreen .gm-box-buttons { justify-content: center; }
 .gm-box:fullscreen .gm-status { font-size: clamp(1.2rem, 2.4vw, 2rem); }
-.gm-box:fullscreen .gm-cards { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
-.gm-box:fullscreen .gm-card-title { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
-.gm-box:fullscreen .gm-slot { font-size: clamp(1rem, 1.5vw, 1.4rem); padding-top: 5px; padding-bottom: 5px; }
-.gm-box:fullscreen .gm-spinner { top: 5px; }
+/* Full screen: the cards are big and centred, rows of cards wrap and stay centred (a part row sits in the middle). */
+.gm-box:fullscreen .gm-cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(14px, 1.6vw, 28px); }
+.gm-box:fullscreen .gm-card { flex: 0 1 clamp(14rem, 21vw, 30rem); border-radius: 16px; }
+.gm-box:fullscreen .gm-card-title { justify-content: center; position: relative; padding: 0.4em 2.6em; font-size: clamp(1.3rem, 2.2vw, 2.4rem); }
+.gm-box:fullscreen .gm-card-count { position: absolute; right: 0.6em; font-size: 0.6em; }
+.gm-box:fullscreen .gm-names { padding: 0.4em 0; }
+.gm-box:fullscreen .gm-slot { text-align: center; font-size: clamp(1.2rem, 1.9vw, 2.1rem); padding: 0.18em 0.6em; }
+.gm-box:fullscreen .gm-spinner { top: 0.18em; left: 0.6em; right: 0.6em; text-align: center; }
 
 /* The stage holds the status line, the 4 second progress bar and the cards. */
 .gm-stage { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }
