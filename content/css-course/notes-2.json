@@ -1,0 +1,1583 @@
+{
+ "title": "Section 2 Notes: Selectors",
+ "summary": "Detailed notes for Section 2 of CSS Basic: tag selectors, grouping with commas, classes, ids, selectors for elements inside other elements, the star, and which rule wins, with diagrams, worked examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "tag-selectors",
+   "lesson": "tag-selectors",
+   "title": "Tag selectors",
+   "intro": "<p>The <strong>selector</strong> is the part of a rule before the curly brackets. It picks which elements to style. The simplest selector is a tag name. A <strong>tag selector</strong> picks every element of that kind on the page, so <code>p { color: blue; }</code> styles every paragraph, however many there are.</p>",
+   "terms": [
+    {
+     "term": "Tag selector",
+     "say": "Picks every element of one kind, using its tag name."
+    }
+   ],
+   "steps": [
+    "Look at the HTML and find the tag you want to style, such as <code>p</code>.",
+    "Write the tag name with no angle brackets.",
+    "Add the curly brackets and a declaration: <code>p { color: blue; }</code>.",
+    "Press <strong>Run</strong>. Every element with that tag changes. Other tags stay the same."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-tag-selector.svg",
+     "alt": "The rule p { color: blue; } in styles.css, and the page it makes: a black heading Pets and three paragraphs, Dogs bark, Cats purr and Fish swim, all in blue. A tag selector picks every element of that kind. The h1 is a different tag, so it is not changed."
+    }
+   ],
+   "example": {
+    "title": "a colour for each tag",
+    "intro": "<p>Click <strong>Try it</strong>, then change <code>green</code> to <code>orange</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Farm</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Farm</h1>",
+     "    <p>Cows moo.</p>",
+     "    <p>Pigs oink.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1 { color: navy; }",
+      "p { color: green; }"
+     ]
+    },
+    "explain": [
+     "The h1 rule only styles the heading.",
+     "The p rule styles both paragraphs at once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p> { color: green; }",
+     "why": "A tag selector has no angle brackets. The browser cannot find a tag called &lt;p&gt;.",
+     "right": "p { color: green; }"
+    },
+    {
+     "wrong": "paragraph { color: green; }",
+     "why": "The selector must be the real tag name. There is no tag called paragraph.",
+     "right": "p { color: green; }"
+    }
+   ],
+   "remember": [
+    "A tag selector is just the tag name, with no angle brackets.",
+    "It styles every element of that kind on the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Green paragraphs",
+     "task": "<p>Make both paragraphs green.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <p>Cows moo.</p>",
+      "    <p>Pigs oink.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <p>Cows moo.</p>",
+      "    <p>Pigs oink.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The selector is p, the tag name.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two tags",
+     "task": "<p>Make the heading navy and every list item purple.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <ul>",
+      "      <li>Milk</li>",
+      "      <li>Eggs</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <ul>",
+      "      <li>Milk</li>",
+      "      <li>Eggs</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: navy; }",
+       "li { color: purple; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Write one rule for each tag.</li><li>The li rule styles both list items.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the selectors",
+     "task": "<p>The heading should be red and the paragraphs blue. Fix both rules.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <p>Cows moo.</p>",
+      "    <p>Pigs oink.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "<h1> { color: red; }",
+       "paragraph { color: blue; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Farm</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Farm</h1>",
+      "    <p>Cows moo.</p>",
+      "    <p>Pigs oink.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1 { color: red; }",
+       "p { color: blue; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tag selectors use the real tag name, with no angle brackets.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "grouping-selectors",
+   "lesson": "grouping-selectors",
+   "title": "Grouping selectors",
+   "intro": "<p>When two tags need the same style, write one rule for both. Put a comma between the selectors. This is a <strong>selector list</strong>. Every selector in the list gets all the declarations. You can still write a second rule for one tag to add something extra.</p>",
+   "terms": [
+    {
+     "term": "Selector list",
+     "say": "Several selectors with commas between them. They share one rule."
+    }
+   ],
+   "steps": [
+    "Decide which tags share the style, such as <code>h1</code> and <code>h2</code>.",
+    "Write the selectors with a comma between them: <code>h1, h2</code>.",
+    "Add the curly brackets and the shared declarations.",
+    "If one tag needs something extra, write a second rule for just that tag, below the first.",
+    "Press Run and check every tag in the list."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-grouping.svg",
+     "alt": "Two ways to style h1 and h2 the same. On the left, two rules: h1 color navy and h2 color navy. On the right, one rule with a comma between the selectors: h1, h2 color navy. Both give navy headings. A comma lets selectors share one rule, so you write it once."
+    }
+   ],
+   "example": {
+    "title": "shared and extra style",
+    "intro": "<p>Click <strong>Try it</strong>. Add <code>, h3</code> after <code>h2</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Space Club</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Space Club</h1>",
+     "    <h2>When</h2>",
+     "    <h3>Where</h3>",
+     "    <p>Fridays at 4.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "h1, h2 {",
+      "  color: white;",
+      "  background-color: teal;",
+      "}",
+      "h1 {",
+      "  text-align: center;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The first rule styles the h1 and the h2.",
+     "The second rule adds centred text to the h1 only."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "h1 h2 {\n  color: teal;\n}",
+     "why": "A space means \"inside\", not \"and\". This only picks an h2 inside an h1.",
+     "right": "h1, h2 {\n  color: teal;\n}"
+    },
+    {
+     "wrong": "h1, h2, {\n  color: teal;\n}",
+     "why": "A comma after the last selector leaves a gap. The browser skips the whole rule.",
+     "right": "h1, h2 {\n  color: teal;\n}"
+    }
+   ],
+   "remember": [
+    "Put commas between selectors to share one rule.",
+    "Grouping saves you from writing the same declarations twice."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Share a colour",
+     "task": "<p>Give the h1 and the h2 the same colour in one rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1, h2 { color: teal; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The comma makes a selector list.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add one more",
+     "task": "<p>Add the h3 to the list, so all three headings are navy.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "h1, h2 { color: navy; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1, h2, h3 { color: navy; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Add a comma and the new selector to the list.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Shared and extra",
+     "task": "<p>Write one rule that makes the h1 and h2 white on green. Then write a second rule that centres only the h1.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Space Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Space Club</h1>",
+      "    <h2>When</h2>",
+      "    <h3>Where</h3>",
+      "    <p>Fridays at 4.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "h1, h2 {",
+       "  color: white;",
+       "  background-color: green;",
+       "}",
+       "h1 {",
+       "  text-align: center;",
+       "}"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The shared rule comes first.</li><li>The extra rule only names the h1.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "classes",
+   "lesson": "classes",
+   "title": "Classes",
+   "intro": "<p>A <strong>class</strong> is a name you give to some elements in the HTML, such as <code>class=\"note\"</code>. A <strong>class selector</strong> is a dot and the class name, such as <code>.note</code>. It picks every element with that class, whatever the tag. An element can have more than one class: write them with a space between.</p>",
+   "terms": [
+    {
+     "term": "Class",
+     "say": "A name you give to some elements in the HTML."
+    },
+    {
+     "term": "Class selector",
+     "say": "A dot and the class name. Picks every element with that class."
+    }
+   ],
+   "steps": [
+    "In the HTML, add <code>class=\"note\"</code> to each element you want to style. Choose any name you like.",
+    "In styles.css, write a dot and the class name: <code>.note</code>.",
+    "Add the curly brackets and a declaration.",
+    "Press Run. Only the elements with that class change."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-class-selector.svg",
+     "alt": "A class selector. The HTML has three paragraphs: Milk and Eggs have class=note, and Bread has no class. The rule .note color red, with a dot before the class name, makes Milk and Eggs red and leaves Bread black. Many elements can share one class."
+    }
+   ],
+   "example": {
+    "title": "two notes",
+    "intro": "<p>Click <strong>Try it</strong>, then click the index.html tab to see where the class is. Change <code>red</code> to <code>teal</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Shopping</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Shopping</h1>",
+     "    <p class=\"note\">Milk</p>",
+     "    <p>Bread</p>",
+     "    <p class=\"note\">Eggs</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      ".note { color: red; }"
+     ]
+    },
+    "explain": [
+     "Milk and Eggs have the class note, so they are red.",
+     "Bread has no class, so it stays black."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "note { color: red; }",
+     "why": "Without a dot, the browser looks for a tag called note. There is none.",
+     "right": ".note { color: red; }"
+    },
+    {
+     "wrong": "<p class=\".note\">",
+     "why": "The dot belongs in the CSS only. In the HTML the class name has no dot.",
+     "right": "<p class=\"note\">"
+    }
+   ],
+   "remember": [
+    "Add <code>class=\"name\"</code> in the HTML. In CSS, write a dot and the name: <code>.name</code>.",
+    "Many elements can share one class, and one element can have several classes."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Colour the notes",
+     "task": "<p>Milk and Eggs have the class note. Make them red.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p>Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p>Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note { color: red; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The class selector starts with a dot.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the dot",
+     "task": "<p>The notes should be green, but nothing changes. Fix the selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p>Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "note { color: green; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p>Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Add a dot before the class name.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add a class",
+     "task": "<p>The index.html tab is unlocked. Give Bread the class <code>note</code> too, then make all the notes blue.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p>Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shopping</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shopping</h1>",
+      "    <p class=\"note\">Milk</p>",
+      "    <p class=\"note\">Bread</p>",
+      "    <p class=\"note\">Eggs</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note { color: blue; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>In the HTML, write the class with no dot.</li><li>One class rule now styles all three paragraphs.</li></ul>",
+     "unlock": true
+    }
+   ]
+  },
+  {
+   "id": "ids",
+   "lesson": "ids",
+   "title": "ids",
+   "intro": "<p>An <strong>id</strong> is a name for one element, such as <code>id=\"title\"</code>. Each id must be used once on a page. An <strong>id selector</strong> is a hash sign and the id, such as <code>#title</code>. Use a class when many elements share a style, and an id for one special element.</p>",
+   "terms": [
+    {
+     "term": "id",
+     "say": "A name for one element. Use each id once on a page."
+    },
+    {
+     "term": "id selector",
+     "say": "A hash sign and the id. Picks that one element."
+    }
+   ],
+   "steps": [
+    "In the HTML, give the element an id: <code>id=\"title\"</code>. Do not use the same id twice.",
+    "In styles.css, write a hash sign and the id: <code>#title</code>.",
+    "Add the curly brackets and your declarations.",
+    "Press Run. Only that one element changes."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-id-selector.svg",
+     "alt": "An id selector. The HTML has a heading with id=top and a paragraph. The rule #top color red, with a hash sign before the id, makes only the heading red. An id names one element only, so use each id once on a page."
+    }
+   ],
+   "example": {
+    "title": "style two ids",
+    "intro": "<p>Click <strong>Try it</strong>. Change <code>navy</code> to <code>crimson</code> and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Zoo</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1 id=\"title\">",
+     "      City Zoo",
+     "    </h1>",
+     "    <p>Open every day.</p>",
+     "    <p id=\"price\">",
+     "      Free for kids!",
+     "    </p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "#title {",
+      "  color: navy;",
+      "  text-align: center;",
+      "}",
+      "#price { color: green; }"
+     ]
+    },
+    "explain": [
+     "#title picks the heading with that id.",
+     "#price picks the last paragraph. The other paragraph is not styled."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": ".title { color: navy; }\n(HTML has id=\"title\")",
+     "why": "A dot picks a class. This element has an id, so it needs a hash sign.",
+     "right": "#title { color: navy; }"
+    },
+    {
+     "wrong": "<h1 id=\"top\">\n<p id=\"top\">",
+     "why": "Two elements share one id. An id must be used once, so use a class instead.",
+     "right": "<h1 id=\"top\">\n<p class=\"top\">"
+    }
+   ],
+   "remember": [
+    "Write <code>#name</code> in CSS to pick the element with <code>id=\"name\"</code>.",
+    "An id belongs to one element only, so use each id once on a page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Style the title",
+     "task": "<p>Make the heading with the id title navy.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "#title { color: navy; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>An id selector starts with a hash sign.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hash or dot",
+     "task": "<p>The price should be green, but it is black. Fix the selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".price { color: green; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "#price { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The HTML uses an id, so the selector needs a hash sign.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two ids",
+     "task": "<p>Centre the title and give it a colour. Give the price a different colour.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Zoo</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1 id=\"title\">",
+      "      City Zoo",
+      "    </h1>",
+      "    <p>Open every day.</p>",
+      "    <p id=\"price\">",
+      "      Free for kids!",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "#title {",
+       "  color: navy;",
+       "  text-align: center;",
+       "}",
+       "#price { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Write one rule for each id.</li><li>Your colours can be different.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "inside-another-element",
+   "lesson": "inside-another-element",
+   "title": "Inside another element",
+   "intro": "<p>A <strong>descendant selector</strong> has two selectors with a space between them, such as <code>nav a</code>. It picks the second one only when it sits inside the first. So <code>nav a</code> styles the links inside a nav, but not other links on the page. The first part can be a tag, a class or an id.</p>",
+   "terms": [
+    {
+     "term": "Descendant selector",
+     "say": "Two selectors with a space between. Picks elements inside another element."
+    }
+   ],
+   "steps": [
+    "Find the outside element in the HTML, such as the <code>nav</code>.",
+    "Find the inside element you want to style, such as an <code>a</code>.",
+    "Write the outside selector, a space, then the inside selector: <code>nav a</code>.",
+    "Add the curly brackets and a declaration.",
+    "Press Run. Check that elements outside the nav did not change."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-descendant-selector.svg",
+     "alt": "A descendant selector. The rule nav a color red has a space between nav and a, which means a inside nav. The links Home and About are inside the nav, so they are red. The link Contact is outside the nav, so it is not changed."
+    }
+   ],
+   "example": {
+    "title": "only the nav links",
+    "intro": "<p>Click <strong>Try it</strong>. Change <code>nav a</code> to <code>p a</code> and press Run to see the other link change instead.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Club</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <nav>",
+     "      <a href=\"#\">Home</a>",
+     "      <a href=\"#\">About</a>",
+     "    </nav>",
+     "    <p>",
+     "      Questions?",
+     "      <a href=\"#\">Contact</a>",
+     "    </p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "nav a { color: red; }"
+     ]
+    },
+    "explain": [
+     "Home and About are inside the nav, so they are red.",
+     "Contact is inside a paragraph, so it is not styled."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "a nav { color: red; }",
+     "why": "The order is wrong. This picks a nav inside an a, and there is none.",
+     "right": "nav a { color: red; }"
+    },
+    {
+     "wrong": "nav, a { color: red; }",
+     "why": "A comma means \"and\". This styles every nav and every a on the page.",
+     "right": "nav a { color: red; }"
+    }
+   ],
+   "remember": [
+    "A space between two selectors means \"inside\".",
+    "<code>nav a</code> styles only the links inside the nav, not every link on the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Menu links",
+     "task": "<p>Make the links inside the nav red.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">About</a>",
+      "    </nav>",
+      "    <p>",
+      "      Questions?",
+      "      <a href=\"#\">Contact</a>",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">About</a>",
+      "    </nav>",
+      "    <p>",
+      "      Questions?",
+      "      <a href=\"#\">Contact</a>",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "nav a { color: red; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>Outside element, space, inside element.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the order",
+     "task": "<p>The nav links should be green, but nothing changes. Fix the selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">About</a>",
+      "    </nav>",
+      "    <p>",
+      "      Questions?",
+      "      <a href=\"#\">Contact</a>",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "a nav { color: green; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <nav>",
+      "      <a href=\"#\">Home</a>",
+      "      <a href=\"#\">About</a>",
+      "    </nav>",
+      "    <p>",
+      "      Questions?",
+      "      <a href=\"#\">Contact</a>",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "nav a { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The outside element comes first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Narrow it down",
+     "task": "<p>Make only the list items in the class menu green. The Contact us item must stay black.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shop</h1>",
+      "    <ul class=\"menu\">",
+      "      <li>Hats</li>",
+      "      <li>Shoes</li>",
+      "    </ul>",
+      "    <ul>",
+      "      <li>Contact us</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Shop</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Shop</h1>",
+      "    <ul class=\"menu\">",
+      "      <li>Hats</li>",
+      "      <li>Shoes</li>",
+      "    </ul>",
+      "    <ul>",
+      "      <li>Contact us</li>",
+      "    </ul>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".menu li { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The first part is a class selector.</li><li>li on its own would style both lists.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-star-selector",
+   "lesson": "the-star-selector",
+   "title": "The star selector",
+   "intro": "<p>The <strong>universal selector</strong> is a star, <code>*</code>. It picks every element on the page, so <code>* { color: navy; }</code> gives all the text one colour. It is not very exact, so a rule with a more exact selector, such as <code>h1</code>, still beats it. Use the star for the style you want everywhere, then change it for special elements.</p>",
+   "terms": [
+    {
+     "term": "Universal selector",
+     "say": "A star. Picks every element on the page."
+    }
+   ],
+   "steps": [
+    "Write the star, then the curly brackets: <code>*</code>.",
+    "Add the style you want everywhere, such as <code>color: darkslategray;</code>.",
+    "Add rules below it for the elements that should look different.",
+    "Press Run. Everything uses the star style except the elements with their own rules."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-universal-selector.svg",
+     "alt": "The universal selector. The rule * color navy picks every element on the page, so the heading, the paragraphs, the link and the list item are all navy. Use it for something you want everywhere. A rule that is more exact still wins."
+    }
+   ],
+   "example": {
+    "title": "star and exception",
+    "intro": "<p>Click <strong>Try it</strong>. Delete the h1 rule and press Run to see the heading join the others.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Rain</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <h1>Rainy Day</h1>",
+     "    <p>It is wet.</p>",
+     "    <p>Take a coat.</p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "* { color: darkslategray; }",
+      "h1 { color: crimson; }"
+     ]
+    },
+    "explain": [
+     "The star makes every element dark grey.",
+     "The h1 rule is more exact, so the heading is crimson."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "all { color: green; }",
+     "why": "all is not a selector for everything. The browser looks for a tag called all.",
+     "right": "* { color: green; }"
+    },
+    {
+     "wrong": "* { color: red; }\nh1 { color: blue; }\n(wanted a red heading)",
+     "why": "The h1 rule is more exact than the star, so the heading is blue.",
+     "right": "* { color: red; }"
+    }
+   ],
+   "remember": [
+    "<code>*</code> picks every element, so use it for things you want everywhere.",
+    "A more exact selector can still beat <code>*</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Everything green",
+     "task": "<p>Make all the text on the page green with one rule.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "* { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The star picks every element.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Star and exception",
+     "task": "<p>Make all the text purple, but make the heading red.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ""
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "* { color: purple; }",
+       "h1 { color: crimson; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The h1 rule is more exact than the star, so it wins.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the selector",
+     "task": "<p>All the text should be teal, but it is black. Fix the selector.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "all { color: teal; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Rain</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Rainy Day</h1>",
+      "    <p>It is wet.</p>",
+      "    <p>Take a coat.</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "* { color: teal; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The star is the selector for everything.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "which-rule-wins",
+   "lesson": "which-rule-wins",
+   "title": "Which rule wins",
+   "intro": "<p>A <strong>conflict</strong> happens when two rules give one element different values for the same property. The browser looks at the <strong>specificity</strong> of each selector, which is how exactly it picks the element. A tag is the least exact, a class is more exact, and an id is the most exact. If two selectors are equally exact, the later rule wins.</p>",
+   "terms": [
+    {
+     "term": "Conflict",
+     "say": "Two rules that give one element different values for the same property."
+    },
+    {
+     "term": "Specificity",
+     "say": "How exactly a selector picks an element. The more exact rule wins."
+    }
+   ],
+   "steps": [
+    "Find every rule that picks the element. Look at tags, classes and ids.",
+    "Find the most exact selector: an id beats a class, and a class beats a tag.",
+    "If two selectors are equally exact, find the one written later in the file.",
+    "That rule wins. If it is the wrong colour, change it or write a more exact rule."
+   ],
+   "images": [
+    {
+     "src": "css-course/css-specificity-ladder.svg",
+     "alt": "The specificity ladder, from weaker to stronger: a tag selector such as p is weakest, a class selector such as .note is stronger, and an id selector such as #top is strongest. If two rules are equally strong, the later rule wins."
+    }
+   ],
+   "example": {
+    "title": "tag, class and id",
+    "intro": "<p>Click <strong>Try it</strong>. Delete the #top rule and press Run, then delete the .note rule and press Run.</p>",
+    "code": [
+     "<!DOCTYPE html>",
+     "<html>",
+     "  <head>",
+     "    <title>Hello</title>",
+     "    <link rel=\"stylesheet\"",
+     "      href=\"styles.css\">",
+     "  </head>",
+     "  <body>",
+     "    <p id=\"top\" class=\"note\">",
+     "      Hello",
+     "    </p>",
+     "  </body>",
+     "</html>"
+    ],
+    "files": {
+     "styles.css": [
+      "p { color: blue; }",
+      ".note { color: red; }",
+      "#top { color: purple; }"
+     ]
+    },
+    "explain": [
+     "All three rules pick the paragraph.",
+     "The id rule is the most exact, so purple wins.",
+     "Without it, the class wins. Without both, the tag rule is used."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": ".note { color: red; }\np { color: blue; }\n(wanted red)",
+     "why": "Moving the p rule down does not help. A class is more exact than a tag, so red already wins.",
+     "right": ".note { color: red; }"
+    },
+    {
+     "wrong": "p { color: red; }\np { color: green; }\n(wanted red)",
+     "why": "The selectors are equally exact, so the later rule wins and the text is green.",
+     "right": "p { color: green; }\np { color: red; }"
+    }
+   ],
+   "remember": [
+    "The more exact selector wins: a tag loses to a class, and a class loses to an id.",
+    "If two rules are equally exact, the later one wins."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A class beats a tag",
+     "task": "<p>The p rule says blue. Add a rule so the paragraph is red.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"note\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "p { color: blue; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"note\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       "p { color: blue; }",
+       ".note { color: red; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The class selector is more exact than the tag, so red wins.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "An id beats a class",
+     "task": "<p>The class says red. Add a rule so the paragraph is green. It has the id top.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p id=\"top\" class=\"note\">",
+      "      Hello",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".note { color: red; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p id=\"top\" class=\"note\">",
+      "      Hello",
+      "    </p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note { color: red; }",
+       "#top { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>An id is more exact than a class.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Later wins",
+     "task": "<p>The paragraph should be green, but it is red. Both rules are equally exact. Fix it by moving one line.</p>",
+     "starter": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"note\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       ".note { color: green; }",
+       ".note { color: red; }"
+      ]
+     },
+     "solution": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Hello</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <p class=\"note\">Hello</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "solution_files": {
+      "styles.css": [
+       ".note { color: red; }",
+       ".note { color: green; }"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The later rule wins when selectors are equally exact.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

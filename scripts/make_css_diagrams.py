@@ -142,5 +142,120 @@ def section_1():
     write("css-comment.svg", svg("CSS comments. The comment Main heading, between slash star and star slash, is a note for people: the browser skips it. Putting a whole rule such as p color red inside a comment switches it off while you test. HTML comments do not work in CSS", parts))
 
 
+def section_2():
+    page_ink = "#000000"
+
+    # 1. A tag selector picks every element of that kind
+    b, top = browser(352, 80, 268, 290, tab="Pets")
+    parts = [text(320, 40, "A tag selector picks every p", size=26, bold=True),
+             text(170, 96, "styles.css", size=22, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 112, 300, 70, [css_line("p", "color", "blue")], size=22),
+             arrow("M326 147H346", width=5),
+             *b, text(372, top + 46, "Pets", size=30, anchor="start", bold=True, fill=page_ink),
+             text(372, top + 92, "Dogs bark.", size=21, anchor="start", fill="#2563eb"),
+             text(372, top + 126, "Cats purr.", size=21, anchor="start", fill="#2563eb"),
+             text(372, top + 160, "Fish swim.", size=21, anchor="start", fill="#2563eb"),
+             box(20, 210, 300, 130, AMBER, rx=10), text(170, 252, "The selector is p.", size=22, bold=True),
+             text(170, 292, "All three paragraphs", size=21), text(170, 320, "turn blue.", size=21),
+             box(20, 388, 600, 76, PURPLE, rx=10), text(320, 420, "The h1 is a different tag,", size=22, bold=True),
+             text(320, 449, "so it is not changed.", size=22, bold=True)]
+    write("css-tag-selector.svg", svg("The rule p { color: blue; } in styles.css, and the page it makes: a black heading Pets and three paragraphs, Dogs bark, Cats purr and Fish swim, all in blue. A tag selector picks every element of that kind. The h1 is a different tag, so it is not changed", parts))
+
+    # 2. Grouping with a comma
+    parts = [text(320, 40, "Group selectors with a comma", size=26, bold=True),
+             text(165, 84, "Two rules", size=22, bold=True, fill=RED[1]),
+             *code_panel(20, 98, 290, 100, [css_line("h1", "color", "navy"), css_line("h2", "color", "navy")], size=20),
+             text(475, 84, "One rule", size=22, bold=True, fill=GREEN[1]),
+             *code_panel(330, 98, 290, 100, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="374" cy="126" r="11" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 238, "Both give the same result", size=22, bold=True),
+             box(120, 256, 400, 110, WHITE, rx=10),
+             text(320, 304, "Big heading", size=34, bold=True, fill="#1e3a8a"),
+             text(320, 346, "Smaller heading", size=24, bold=True, fill="#1e3a8a"),
+             box(20, 384, 600, 70, GREEN, rx=10), text(320, 428, "Share one rule, write it once.", size=22, bold=True)]
+    write("css-grouping.svg", svg("Two ways to style h1 and h2 the same. On the left, two rules: h1 color navy and h2 color navy. On the right, one rule with a comma between the selectors: h1, h2 color navy. Both give navy headings. A comma lets selectors share one rule, so you write it once", parts))
+
+    # 3. A class selector starts with a dot
+    parts = [text(320, 40, "A class selector starts with a dot", size=26, bold=True),
+             text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 96, 340, 116, [[("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Milk</p>", C_TAG)],
+                                            [("<p>", C_TAG), ("Bread</p>", C_TAG)],
+                                            [("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Eggs</p>", C_TAG)]], size=18),
+             text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
+             *code_panel(386, 96, 234, 116, [[(".note", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 254, "The page", size=22, bold=True),
+             box(20, 268, 180, 70, WHITE, rx=10), text(110, 314, "Milk", size=28, bold=True, fill="#dc2626"),
+             box(230, 268, 180, 70, WHITE, rx=10), text(320, 314, "Bread", size=28, bold=True, fill=page_ink),
+             box(440, 268, 180, 70, WHITE, rx=10), text(530, 314, "Eggs", size=28, bold=True, fill="#dc2626"),
+             box(20, 362, 600, 94, AMBER, rx=10), text(320, 402, "Many elements can share one class.", size=22, bold=True),
+             text(320, 436, "You choose the name. The dot goes in CSS only.", size=20)]
+    write("css-class-selector.svg", svg("A class selector. The HTML has three paragraphs: Milk and Eggs have class=note, and Bread has no class. The rule .note color red, with a dot before the class name, makes Milk and Eggs red and leaves Bread black. Many elements can share one class", parts))
+
+    # 4. An id selector starts with a hash sign
+    parts = [text(320, 40, "An id selector starts with #", size=26, bold=True),
+             text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
+             *code_panel(20, 96, 340, 110, [[("<h1 ", C_TAG), ("id", PROP), ("=", C_TEXT), ('"top"', VAL), (">Pets</h1>", C_TAG)],
+                                           [("<p>", C_TAG), ("Dogs bark.", C_TEXT), ("</p>", C_TAG)]], size=18),
+             text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
+             *code_panel(386, 96, 234, 110, [[("#top", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
+             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             text(320, 236, "The page", size=22, bold=True),
+             box(120, 252, 400, 108, WHITE, rx=10),
+             text(140, 302, "Pets", size=36, anchor="start", bold=True, fill="#dc2626"),
+             text(140, 342, "Dogs bark.", size=24, anchor="start", fill=page_ink),
+             box(20, 380, 600, 78, RED, rx=10), text(320, 414, "An id names one element only.", size=22, bold=True),
+             text(320, 442, "Use each id once on a page.", size=21)]
+    write("css-id-selector.svg", svg("An id selector. The HTML has a heading with id=top and a paragraph. The rule #top color red, with a hash sign before the id, makes only the heading red. An id names one element only, so use each id once on a page", parts))
+
+    # 5. A descendant selector: a space means inside
+    parts = [text(320, 40, "A space means inside", size=26, bold=True),
+             *code_panel(20, 64, 600, 64, [css_line("nav a", "color", "red")], size=26),
+             box(20, 150, 290, 130, ("#e2e8f0", "#475569"), rx=10),
+             text(165, 180, "nav", size=20, bold=True, mono=True, fill=LINE),
+             text(85, 232, "Home", size=26, bold=True, fill="#dc2626"),
+             text(240, 232, "About", size=26, bold=True, fill="#dc2626"),
+             text(165, 266, "links inside the nav", size=19, fill=LINE),
+             box(20, 296, 290, 62, WHITE, rx=10), text(165, 336, "Contact", size=26, bold=True, fill=page_ink),
+             box(330, 150, 290, 130, GREEN, rx=10), text(475, 192, "Home and About", size=22, bold=True),
+             text(475, 226, "are inside the nav,", size=20), text(475, 254, "so they are red.", size=20),
+             box(330, 296, 290, 62, AMBER, rx=10), text(475, 335, "Contact is outside.", size=21, bold=True),
+             box(20, 380, 600, 76, PURPLE, rx=10), text(320, 414, "nav a means an a inside a nav.", size=22, bold=True),
+             text(320, 442, "Only those links are styled.", size=20)]
+    write("css-descendant-selector.svg", svg("A descendant selector. The rule nav a color red has a space between nav and a, which means a inside nav. The links Home and About are inside the nav, so they are red. The link Contact is outside the nav, so it is not changed", parts))
+
+    # 6. The universal selector
+    parts = [text(320, 40, "The * picks everything", size=26, bold=True),
+             *code_panel(20, 64, 290, 120, [[("*", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=22),
+             f'<circle cx="43" cy="95" r="16" fill="none" stroke="#86efac" stroke-width="3"/>',
+             arrow("M316 124H346", width=5),
+             box(352, 64, 268, 270, WHITE, rx=10),
+             text(372, 118, "Heading", size=32, anchor="start", bold=True, fill="#1e3a8a"),
+             text(372, 164, "A paragraph", size=22, anchor="start", fill="#1e3a8a"),
+             text(372, 204, "Another one", size=22, anchor="start", fill="#1e3a8a"),
+             text(372, 250, "A link", size=22, anchor="start", bold=True, fill="#1e3a8a"),
+             text(372, 296, "A list item", size=22, anchor="start", fill="#1e3a8a"),
+             box(20, 204, 290, 130, AMBER, rx=10), text(165, 244, "* matches every", size=22, bold=True),
+             text(165, 278, "element on the page,", size=21), text(165, 308, "so all the text is navy.", size=21),
+             box(20, 356, 600, 100, PURPLE, rx=10), text(320, 396, "Use it for something you want", size=22, bold=True),
+             text(320, 430, "everywhere. A rule that is more exact still wins.", size=19)]
+    write("css-universal-selector.svg", svg("The universal selector. The rule * color navy picks every element on the page, so the heading, the paragraphs, the link and the list item are all navy. Use it for something you want everywhere. A rule that is more exact still wins", parts))
+
+    # 7. The specificity ladder
+    base = 316
+    parts = [text(320, 40, "Which rule wins?", size=26, bold=True)]
+    steps = [(20, 90, BLUE, "Tag", "p"), (226, 160, AMBER, "Class", ".note"), (432, 230, GREEN, "id", "#top")]
+    for x, h, colr, name, ex in steps:
+        parts += [box(x, base - h, 188, h, colr, rx=10), text(x + 94, base - h + 38, name, size=26, bold=True),
+                  text(x + 94, base - h + 74, ex, size=28, bold=True, mono=True, fill=colr[1])]
+    parts += [arrow("M40 346H600", width=4),
+              text(40, 378, "weaker", size=21, anchor="start", bold=True, fill=LINE),
+              text(600, 378, "stronger", size=21, anchor="end", bold=True, fill=LINE),
+              box(20, 396, 600, 62, PURPLE, rx=10),
+              text(320, 434, "Same strength? The later rule wins.", size=23, bold=True)]
+    write("css-specificity-ladder.svg", svg("The specificity ladder, from weaker to stronger: a tag selector such as p is weakest, a class selector such as .note is stronger, and an id selector such as #top is strongest. If two rules are equally strong, the later rule wins", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
