@@ -8183,3 +8183,19 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .card-unit,
 .course-card--tiles .card-static { min-height: var(--unit-card-h, 0); }
 .course-card--tiles .card-toggle { min-height: calc(var(--unit-card-h, 0px) - 2px); }
+
+/* v503 (19 Dec 2026): course landing pages, desktop (1024px+). Unit titles were wrapping onto up to 5 lines in the narrow
+   3-column cards, so the title text is smaller and the icon square, gaps and padding are tighter: 3 lines at most. */
+@media (min-width: 1024px) {
+  .course-card--tiles .card-title { font-size: 0.92rem; line-height: 1.25; }
+  .course-card--tiles .card-label { font-size: 0.7rem; }
+  .course-card--tiles .card-toggle,
+  .course-card--tiles .card-static { gap: 10px; padding: 14px 12px; }
+  .course-card--tiles .unit-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .course-card--tiles .unit-icon-svg { width: 30px; height: 30px; }
+  .course-card--tiles ul.unit-lessons { padding-left: 62px; }   /* 12px gutter + 40px icon + 10px gap */
+}
+@media (min-width: 1024px) and (max-width: 1119px) {
+  /* The columns are narrowest here (the right-hand card takes a share), so the cards go to 2 columns instead of shrinking the text further. */
+  .course-card--tiles .grid { grid-template-columns: repeat(2, 1fr); }
+}
