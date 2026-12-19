@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three labelled boxes: age holds the integer 12, name holds the string Sam, and PI holds the real number 3.14 as a constant</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="83" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">age</text>
+  <rect x="28" y="104" width="110" height="70" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="83" y="148" font-size="27" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">12</text>
+  <text x="83" y="204" font-size="19" text-anchor="middle" fill="#1e293b">integer</text>
+  <text x="229" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">name</text>
+  <rect x="174" y="104" width="110" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="229" y="148" font-size="27" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"Sam"</text>
+  <text x="229" y="204" font-size="19" text-anchor="middle" fill="#1e293b">string</text>
+  <text x="375" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">PI</text>
+  <rect x="320" y="104" width="110" height="70" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="375" y="148" font-size="27" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">3.14</text>
+  <text x="375" y="204" font-size="19" text-anchor="middle" fill="#1e293b">real</text>
+  <rect x="320" y="222" width="110" height="34" rx="17" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="375" y="246" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">constant</text>
+  <text x="240" y="306" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">age = age + 1</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A grid of dots in four rows of five. The outer loop goes down the rows and the inner loop goes along one row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="160" cy="66" r="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="210" cy="66" r="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="260" cy="66" r="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="310" cy="66" r="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="360" cy="66" r="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <circle cx="160" cy="114" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="210" cy="114" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="260" cy="114" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="310" cy="114" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="360" cy="114" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="160" cy="162" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="210" cy="162" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="260" cy="162" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="310" cy="162" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="360" cy="162" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="160" cy="210" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="210" cy="210" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="260" cy="210" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="310" cy="210" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="360" cy="210" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <path d="M126 48H116V216H126" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="62" y="128" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">outer</text>
+  <text x="62" y="152" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">loop</text>
+  <path d="M394 48H404V84H394" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="440" y="64" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">inner</text>
+  <text x="440" y="88" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">loop</text>
+  <rect x="100" y="250" width="280" height="63" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="112" y="275" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for row in range(4):</text>
+  <text x="112" y="299" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    for col in range(5):</text>
+</svg>
