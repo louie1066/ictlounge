@@ -1,0 +1,599 @@
+{
+ "puzzles": [
+  {
+   "id": "count-1",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "count": "gift",
+   "blocks": [
+    "right",
+    "gift",
+    "count"
+   ],
+   "solution": [
+    "right",
+    "right",
+    "gift",
+    "count",
+    "right",
+    "right",
+    "gift",
+    "count",
+    "right",
+    "gift",
+    "count"
+   ],
+   "start": [
+    "right",
+    "right",
+    "gift",
+    "right",
+    "right",
+    "gift",
+    "right",
+    "gift"
+   ],
+   "say": "New block! The add one block makes the counter go up by one. Each time Pip picks up a {gift}, add one. Then the counter shows how many Pip has.",
+   "win": "Well counted! The counter says 3, and Pip has 3."
+  },
+  {
+   "id": "count-2",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "count": "gift",
+   "blocks": [
+    "right",
+    "gift",
+    "repeat",
+    "count"
+   ],
+   "solution": [
+    {
+     "repeat": 5,
+     "do": [
+      "right",
+      "gift",
+      "count"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 5,
+     "do": [
+      "right",
+      "gift"
+     ]
+    }
+   ],
+   "say": "Pip picks up a {gift} 5 times. Put an add one block inside the repeat, so the counter counts each one.",
+   "win": "Super! The repeat counted to 5 for you."
+  },
+  {
+   "id": "count-3",
+   "cols": 7,
+   "rows": 5,
+   "pip": [
+    0,
+    4
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       2,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "tree": [
+      6,
+      2
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "tree": [
+      6,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-gift",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      {
+       "if": "right",
+       "see": "gift",
+       "do": [
+        "count"
+       ]
+      },
+      "right"
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 6,
+     "do": [
+      {
+       "if": "right",
+       "see": "gift",
+       "do": [
+        "count"
+       ]
+      },
+      "right"
+     ]
+    }
+   ],
+   "say": "New block! The repeat counter block repeats as many times as the counter says. Pip counts each {gift}. Put an up arrow in a repeat counter block to go up to the {home}.",
+   "win": "Brilliant! Pip went up as many squares as the counter said, on both maps."
+  },
+  {
+   "id": "count-4",
+   "cols": 7,
+   "rows": 6,
+   "pip": [
+    0,
+    4
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       2,
+       5
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "tree": [
+      6,
+      2
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "tree": [
+      6,
+      0
+     ]
+    },
+    {
+     "presents": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "tree": [
+      6,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "count",
+        "up"
+       ]
+      }
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "say": "Pip picks up each {gift} below. Add one each time. Then use the repeat counter block to go up to the {home}. Make it work on all 3 maps.",
+   "win": "Great counting! The counter told Pip how far to go."
+  },
+  {
+   "id": "count-5",
+   "cols": 7,
+   "rows": 5,
+   "pip": [
+    0,
+    4
+   ],
+   "boards": [
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        3
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      3
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        4,
+        3
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      1
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        3,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        4,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        5,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        3
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "right",
+    "up",
+    "repeat",
+    "if-snowman",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "snowman",
+       "do": [
+        "count"
+       ]
+      }
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Now count the snowmen! Pip walks to the right. If a snowman is above Pip, add one. Then go up as many squares as the counter says.",
+   "win": "Snow-tastic! A counter can count anything, even snowmen."
+  },
+  {
+   "id": "count-6",
+   "cols": 7,
+   "rows": 5,
+   "pip": [
+    0,
+    3
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       3,
+       4
+      ]
+     ],
+     "tree": [
+      5,
+      2
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "tree": [
+      3,
+      0
+     ]
+    },
+    {
+     "presents": [
+      [
+       2,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "tree": [
+      4,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "left",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift",
+    "count",
+    "repeat-counter"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "count",
+        "up"
+       ]
+      }
+     ]
+    },
+    {
+     "repeat": "counter",
+     "do": [
+      "up",
+      "left"
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Big finish! Pick up each {gift} below and count it. Then go up and left, as many times as the counter says, to get to the {home}.",
+   "win": "You did it! One code, 3 maps. You are a counting coder!"
+  }
+ ],
+ "grownups": {
+  "learn": "Now your child's code can count. The counter is a box with a number in it. The add one block makes the number go up by one, so Pip can count each present (or snowman) Pip finds. The repeat counter block then uses that number: it repeats as many times as the counter says. Each map has a different number of things, so the same code walks a different distance on each map. Coders call a box that keeps a number a variable.",
+  "words": [
+   [
+    "Variable",
+    "a named box that keeps a value, such as a number, so the code can use it later."
+   ],
+   [
+    "Counter",
+    "a variable that counts. Here it starts at 0 on every Go."
+   ],
+   [
+    "Add one",
+    "making the counter one bigger. Coders write counter = counter + 1."
+   ],
+   [
+    "Use the number",
+    "code that reads the variable, like repeat counter times."
+   ]
+  ],
+  "help": [
+   "Before pressing Go, count the presents on each map together, then guess what the counter will say.",
+   "Watch the counter box above the snow. It goes up by one and Pip says the number.",
+   "When the repeat counter block starts, the counter box glows and Pip says how many times it will repeat.",
+   "If the counter is wrong, ask: did Pip add one after every present? Did Pip add one when there was no present?",
+   "Stop after 15 to 20 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Tally Hunt",
+   "need": "Paper, a pencil and a few small toys hidden around the room.",
+   "steps": [
+    "Draw a box on the paper and write Counter on it.",
+    "Your child walks around the room. Each time they find a toy, they draw one line in the box (add one).",
+    "When the hunt is over, count the lines together and write the number big.",
+    "Now use the number: your child hops that many times, or claps that many times.",
+    "Hide the toys again, in a different number, and play again with the same rules."
+   ],
+   "why": "The box with the lines is like Pip's counter, a variable. The rules stay the same every time, but the number changes, and the hops change with it. Real coders keep numbers in variables in the same way."
+  }
+ }
+}

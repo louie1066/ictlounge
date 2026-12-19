@@ -7991,3 +7991,29 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* Pip's Coding Quest: press and drag a block to move it. The bar shows where it will land (fixed, so nothing shifts while dragging). */
 .bc-drop-mark { position: fixed; z-index: 61; width: 8px; margin-left: -4px; border-radius: 4px; pointer-events: none; background: #f59e0b; box-shadow: 0 0 0 2px #fff; }
 .bc-reorder .bc-block--placed { cursor: grab; }
+
+/* ---------- Pip's Coding Quest Section 5: the counter (js/blocks-course.js setCounter) ----------
+   Add one is a purple block with a bead and +1; repeat counter is the orange repeat with a bead in the middle and the word
+   "counter" where the number goes. The counter box sits above the board; it pops when it goes up and glows when a repeat reads it. */
+.bc-page { --bc-count: #6d28d9; --bc-count-edge: #4c1d95; }
+.bc-block--count { background: var(--bc-count); box-shadow: 0 5px 0 var(--bc-count-edge); color: #fff; border-radius: 30px; }
+.bc-block--count:active { box-shadow: 0 2px 0 var(--bc-count-edge); }
+.bc-block--repeat-counter { background: var(--bc-repeat); box-shadow: 0 5px 0 var(--bc-repeat-edge); color: #3b1d00; border-radius: 16px 16px 16px 4px; }
+.bc-block--repeat-counter:active { box-shadow: 0 2px 0 var(--bc-repeat-edge); }
+.bc-loop-count--counter { justify-content: center; min-height: 56px; border-color: var(--bc-count); }
+.bc-loop-bead { display: block; width: 28px; height: 28px; color: var(--bc-count); }
+.bc-loop-bead svg { display: block; width: 100%; height: 100%; }
+.bc-loop-word { font-size: .85rem; font-weight: 700; }
+:root:not([data-theme="light"]) .bc-loop-bead { color: #c4b5fd; }
+.bc-stage--counter { flex-direction: column; align-items: center; gap: 8px; }
+.bc-counter { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 4px 16px 4px 8px; border: 3px solid var(--bc-count);
+  border-radius: 16px; background: var(--surface); color: var(--text); transition: transform .2s, box-shadow .2s; }
+.bc-counter[hidden] { display: none; }
+.bc-counter-bead { width: 40px; height: 40px; color: var(--bc-count); }
+.bc-counter-bead svg { display: block; width: 100%; height: 100%; }
+:root:not([data-theme="light"]) .bc-counter-bead { color: #c4b5fd; }
+.bc-counter-label { font-size: 1.1rem; font-weight: 700; }
+.bc-counter-num { min-width: 1.4em; font-size: 2rem; font-weight: 800; line-height: 1; text-align: center; }
+.bc-counter.is-pop { transform: scale(1.12); }
+.bc-counter.is-lit { box-shadow: 0 0 0 5px rgba(109, 40, 217, .4); }
+@media (prefers-reduced-motion: reduce) { .bc-counter { transition: none; } .bc-counter.is-pop { transform: none; } }
