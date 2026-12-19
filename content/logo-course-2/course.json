@@ -15,6 +15,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "logo-course-2/section-1-plan.svg", "width": 480, "height": 340,
+                 "alt": "A picture of a house broken into parts to plan the drawing: a square for the walls, a triangle for the roof and a door"},
    "title": "Plan Before You Draw",
    "file": "section-1.json",
    "notes": "notes-1.json",
@@ -22,6 +24,8 @@
   },
   {
    "number": 2,
+     "picture": {"src": "logo-course-2/section-2-functions.svg", "width": 480, "height": 340,
+                 "alt": "A procedure called double takes 4 and gives back 8 using OUTPUT, and the answer is then used in the command FD 8"},
    "title": "Functions That Give Answers",
    "file": "section-2.json",
    "notes": "notes-2.json",
@@ -29,6 +33,8 @@
   },
   {
    "number": 3,
+     "picture": {"src": "logo-course-2/section-3-decisions.svg", "width": 480, "height": 340,
+                 "alt": "The turtle screen with a red edge zone on the right: the turtle walks to the edge, the program tests its position with IF, and it turns back"},
    "title": "Decisions and Logic",
    "file": "section-3.json",
    "notes": "notes-3.json",
@@ -36,6 +42,8 @@
   },
   {
    "number": 4,
+     "picture": {"src": "logo-course-2/section-4-guess-game.svg", "width": 480, "height": 340,
+                 "alt": "A guess my number game as a chat: the player guesses 50 and is told too high, guesses 25 and is told too low, then guesses 37 and is told correct"},
    "title": "Loops That Stop When You Say",
    "file": "section-4.json",
    "notes": "notes-4.json",
@@ -43,6 +51,8 @@
   },
   {
    "number": 5,
+     "picture": {"src": "logo-course-2/section-5-lists-data.svg", "width": 480, "height": 340,
+                 "alt": "The list 5, 8, 3, 6 turned into a bar chart with four horizontal bars of matching lengths"},
    "title": "Lists and Data",
    "file": "section-5.json",
    "notes": "notes-5.json",
@@ -50,6 +60,8 @@
   },
   {
    "number": 6,
+     "picture": {"src": "logo-course-2/section-6-geometry.svg", "width": 480, "height": 340,
+                 "alt": "A circle with a point on it at 40 degrees; the distance across from the centre is found with COS and the distance up with SIN"},
    "title": "Turtle Geometry and Maths",
    "file": "section-6.json",
    "notes": "notes-6.json",
@@ -57,6 +69,8 @@
   },
   {
    "number": 7,
+     "picture": {"src": "logo-course-2/section-7-fractals.svg", "width": 480, "height": 340,
+                 "alt": "A fractal tree: each branch splits into two smaller branches, the same pattern repeated, with the code of a procedure that calls itself"},
    "title": "Recursion and Fractals",
    "summary": "Write procedures that use themselves, give back answers with recursion, and draw Koch snowflakes, Sierpinski triangles and fractal trees.",
    "file": "section-7.json",
@@ -64,6 +78,8 @@
   },
   {
    "number": 8,
+     "picture": {"src": "logo-course-2/section-8-algorithms.svg", "width": 480, "height": 340,
+                 "alt": "Seven bars of different heights being sorted: two neighbouring bars are compared and swapped, and the sorted bars end up in order from short to tall"},
    "title": "Algorithms You Can See",
    "summary": "Watch linear search, binary search and bubble sort work on bars, animate them, steer the turtle with the arrow keys, and finish with a project of your own.",
    "file": "section-8.json",

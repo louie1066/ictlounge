@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Seven bars of different heights being sorted: two neighbouring bars are compared and swapped, and the sorted bars end up in order from short to tall</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="40" y="112" width="38" height="60" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="92" y="67" width="38" height="105" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="144" y="142" width="38" height="30" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="196" y="82" width="38" height="90" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="248" y="127" width="38" height="45" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="300" y="97" width="38" height="75" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="352" y="157" width="38" height="15" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M130 44H182" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="156" y="28" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">swap?</text>
+  <rect x="40" y="307" width="38" height="15" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="92" y="292" width="38" height="30" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="144" y="277" width="38" height="45" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="196" y="262" width="38" height="60" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="248" y="247" width="38" height="75" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="300" y="232" width="38" height="90" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="352" y="217" width="38" height="105" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M440 120V230" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="440" y="106" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">sort</text>
+  <text x="40" y="196" font-size="17" text-anchor="start" fill="#475569" font-weight="700">before</text>
+  <text x="40" y="338" font-size="1" text-anchor="middle" fill="#1e293b"></text>
+</svg>
