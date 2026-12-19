@@ -8141,3 +8141,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (min-width: 768px) { .course-side > .explore-box { display: block; } }
 /* A unit link in the right-hand menu stops the card below the fixed header. */
 .course-card--tiles .card-unit[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
+
+/* v501 (19 Dec 2026): course landing pages. The longer introduction, and the Explore the Site list that stops at 16 links and scrolls the rest. */
+.course-card--tiles .course-intro { max-width: 78ch; margin: 0 0 12px; line-height: 1.65; }
+.course-card--tiles .intro .lead + .course-intro { margin-top: 12px; }
+/* js/main.js adds is-capped and sets --rows-h (the height of 16 links) only when the list has more than 16 links. The viewport cap keeps the sticky card on screen. */
+.course-side .unit-list.is-capped {
+  max-height: min(var(--rows-h), calc(100vh - var(--brand-h, 64px) - var(--nav-h, 48px) - 120px));
+  max-height: min(var(--rows-h), calc(100dvh - var(--brand-h, 64px) - var(--nav-h, 48px) - 120px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
