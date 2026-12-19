@@ -2,7 +2,8 @@
    Section pages hold their puzzles as JSON in <script data-bc-data>. The child taps picture blocks to build Pip's code,
    then presses Go; Pip walks the grid one block at a time. Every instruction is spoken (the browser's own voice), sounds
    are made with Web Audio (no sound files) and Pip, the presents and the stickers are drawn here as SVG.
-   Progress (stars, stickers, settings) is kept in localStorage; grown-ups can save and load it as a file.
+   Progress (stars, stickers, settings, where the child got to and the code in each puzzle) is saved in localStorage as the
+   child plays, like the other courses; grown-ups can also save and load it as a file.
    simulate() is the rule book: generate.py has the same rules (bc_simulate) and checks every puzzle at build time.
    Styles: "Code with Pip" block at the end of css/styles.css. */
 (function () {
@@ -174,7 +175,7 @@
   var STORE = "computelounge-blockscourse-v1";
   var state = load();
 
-  function blank() { return { v: 1, puzzles: {}, stickers: {}, xmas: "auto", voice: true, sound: true, peek: false }; }
+  function blank() { return { v: 1, puzzles: {}, stickers: {}, code: {}, last: null, xmas: "auto", voice: true, sound: true, peek: false }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -420,7 +421,7 @@
         Object.keys(g.scripts).forEach(function (src) { g.scripts[src] = []; });
         g.program = g.scripts[g.current];
       } else g.program = [];
-      g.target = null; g.drawStrip(); g.placePip(g.puzzle().pip, true);
+      g.target = null; g.keep(); g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
     var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
@@ -468,9 +469,40 @@
     g.root.appendChild(g.overlay);
 
     // First screen: one big button, so the voice and sounds may start (browsers need a tap first).
-    var first = 0;
-    for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
+    var first = 0, last = state.last;
+    if (last && last.page === pageName() && last.index < g.data.puzzles.length) first = last.index;   // carry on where the child was
+    else for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
     g.splash(first);
+  };
+
+  // ---------- Autosave (like the other courses) ----------
+  // The page name is the section, e.g. "step-by-step.html". state.last is where the child got to.
+  function pageName() { return location.pathname.split("/").pop() || "index.html"; }
+
+  // Saves the code in the puzzle on screen, so the child can carry on later. Called after every change to the code.
+  // Event puzzles keep one script per card; build puzzles keep the presents and snowmen, and the grown-up's code once Ready.
+  Game.prototype.keep = function () {
+    var p = this.data.puzzles[this.index];
+    if (p.kind === "build") state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
+    else if (this.event) state.code[p.id] = this.scripts;
+    else if (p.kind !== "hello") state.code[p.id] = this.program;
+    state.last = { page: pageName(), index: this.index };
+    save();
+  };
+
+  // Puts back what keep() saved for this puzzle (called by load, before anything is drawn).
+  Game.prototype.restore = function (saved) {
+    var p = this.data.puzzles[this.index], g = this;
+    if (p.kind === "build") {
+      this.custom.presents = saved.presents || [];
+      this.custom.things = saved.things || [];
+      if (saved.ready) { this.making = false; this.program = saved.program || []; }
+      return;
+    }
+    if (this.event) {
+      p.events.forEach(function (src) { if (Array.isArray(saved[src])) g.scripts[src] = saved[src]; });
+      this.program = this.scripts[this.current];
+    } else if (Array.isArray(saved)) this.program = saved;
   };
 
   // A build-your-own puzzle plays the child's own copy (this.custom), with their present and snowmen.
@@ -518,7 +550,7 @@
     p = g.puzzle();
     g.path = p.kind === "path";
     g.making = p.kind === "build";
-    if (g.making) g.custom = Object.assign({}, p, { presents: [], things: [] });
+    if (p.kind === "build") g.custom = Object.assign({}, p, { presents: [], things: [] });
     g.tool = "gift";
     g.program = fromJSON(p.start);
     g.target = null;
@@ -529,6 +561,10 @@
       g.current = p.events[0];             // the card that new blocks go into
       g.program = g.scripts[g.current];
     }
+    var saved = state.code[p.id];           // the code the child left in this puzzle
+    if (saved) g.restore(saved);
+    state.last = { page: pageName(), index: i };
+    save();
     g.root.classList.toggle("bc-app--event", g.event);
     g.code.querySelector(".bc-code-label").textContent = g.event ? "My code" : "Pip's code";
     g.go.hidden = g.event;
@@ -670,6 +706,7 @@
       else p.things.push({ type: "snowman", at: [x, y] });
     }
     SOUND.tap();
+    g.keep();
     g.drawBoard();
     var again = g.cells[key(x, y)];
     if (again) again.focus({ preventScroll: true });
@@ -689,6 +726,7 @@
     g.maker.hidden = true;
     g.code.hidden = false;
     g.remake.hidden = false;
+    g.keep();
     g.drawBoard(); g.drawStrip();
     g.tell(p.solve);
   };
@@ -700,6 +738,7 @@
     g.code.hidden = true;
     g.maker.hidden = false;
     g.remake.hidden = true;
+    g.keep();
     g.drawTools(); g.drawBoard();
     g.tell(g.puzzle().say);
   };
@@ -744,6 +783,7 @@
     (g.target ? g.target.body : g.program).push(block);
     if (op === "repeat") g.target = block;
     g.placePip(g.puzzle().pip, true);
+    g.keep();
     g.drawStrip();
   };
 
@@ -754,6 +794,7 @@
     var gone = list.splice(i, 1)[0];
     if (gone === g.target || (gone.op === "repeat" && g.inside(gone, g.target))) g.target = null;
     g.placePip(g.puzzle().pip, true);
+    g.keep();
     g.drawStrip();
   };
 
@@ -836,7 +877,7 @@
           count.addEventListener("click", function (e) {
             e.stopPropagation();
             if (g.running) return;
-            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.drawStrip();
+            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.keep(); g.drawStrip();
           });
           head.appendChild(rm); head.appendChild(count);
           var body = el("div", "bc-loop-body");
@@ -1085,6 +1126,7 @@
     var g = this, p = g.puzzle(), build = p.kind === "build";
     state.puzzles[p.id] = Math.max(stars, state.puzzles[p.id] || 0);
     if (p.kind === "path") state.myCode = codeLines(g.program);   // the child's own code, for the certificate
+    delete state.code[p.id];                    // finished: the next visit starts from the starter again
     var all = g.data.puzzles.every(function (q) { return state.puzzles[q.id]; });
     var newSticker = all && !state.stickers[g.data.section];
     if (all) state.stickers[g.data.section] = true;
@@ -1236,6 +1278,11 @@
 
   function drawHome() {
     drawCert();
+    var start = document.querySelector("[data-bc-start-link]");
+    if (start && state.last && /\.html$/.test(state.last.page) && state.last.page !== "index.html") {
+      start.setAttribute("href", state.last.page);
+      start.textContent = "Carry on";
+    }
     document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
     document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
       var earned = !!state.stickers[slot.getAttribute("data-bc-section")];

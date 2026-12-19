@@ -3608,7 +3608,7 @@ def blocks_index_content(course):
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         '<section class="bc-hero"><div class="bc-hero-text">'
         f'<h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
-        + (f'<p class="quiz-buttons"><a class="bc-big-button" href="{first}.html">Start playing</a></p>' if first else "")
+        + (f'<p class="quiz-buttons"><a class="bc-big-button" data-bc-start-link href="{first}.html">Start playing</a></p>' if first else "")
         + '</div><div class="bc-hero-pip" data-bc-pip aria-hidden="true"></div></section>'
         '<h2 class="section-title">Sticker book</h2>'
         '<p>Finish every puzzle in a section to win its sticker.</p>'
@@ -3617,7 +3617,7 @@ def blocks_index_content(course):
         f'<ol class="bc-sections">{"".join(cards)}</ol>'
         '<h2 class="section-title">For grown-ups</h2>'
         f'<ul class="pc-how">{how}</ul>'
-        '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars and stickers are saved only in this web browser, on this device. '
+        '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars, stickers and where your child got to are saved automatically in this web browser, on this device. '
         'Use <strong>Save progress</strong> below to keep a copy, and <strong>Load progress</strong> to carry on using another device.</p></aside>'
         f'{bc_grownups_menu()}'
         '</div>\n</div>\n'
