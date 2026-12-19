@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450" font-family="Arial, Helvetica, sans-serif">
+  <title>A grid holding 4, 7 in row 0 and 5, 2 in row 1. The 7 is found at row 0, column 1, and the program saves row = 0 and col = 1. The loops keep going to the last cell, so after the loops r = 1 and c = 1, which is the 2, not the 7</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="450" fill="#ffffff"/>
+  <text x="320" y="38" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save the position when you find it</text>
+  <rect x="50" y="90" width="110" height="76" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="138.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="160" y="90" width="110" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="215.0" y="138.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="50" y="166" width="110" height="76" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="105.0" y="214.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <rect x="160" y="166" width="110" height="76" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="215.0" y="214.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M276 128.0H320" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="320" y="94" width="300" height="68" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="124" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">found the 7: saved</text>
+  <text x="470" y="150" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">row = 0   col = 1</text>
+  <path d="M276 204.0H320" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="320" y="170" width="300" height="68" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="470" y="200" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the loops end here</text>
+  <text x="470" y="226" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">r = 1   c = 1</text>
+  <rect x="20" y="290" width="600" height="110" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="330" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the loops, r and c are the last cell,</text>
+  <text x="320" y="366" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">not the match. Copy them when you find it.</text>
+</svg>
