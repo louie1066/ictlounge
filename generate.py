@@ -2152,13 +2152,13 @@ def home_content(lessons=(), news=()):
         f'<ul class="home-stats" aria-label="What the site holds">{stat_html}</ul>'
         f'</div>{HOME_HERO_ART}</section>')
 
-    courses = "".join([
+    courses = ([
         home_tile("igcse-ict/index.html", "igcse-ict", course_label(by_course["igcse-ict"]), "IGCSE ICT",
                   "All ten theory units of the Cambridge 0417 syllabus, from types of computers right through to networks and online safety. Each unit finishes with a summary page and two sets of questions.", feature=True),
         home_tile("igcse-cs/index.html", "igcse-cs", course_label(by_course["igcse-cs"]), "IGCSE Computer Science",
                   "Starts with binary and hexadecimal, then moves on to how computers store text, sound and pictures. There are interactive tables along the way, so you can see the numbers change as you click.", feature=True),
         home_tile("ks3-ict/index.html", "ks3-ict", course_label(by_course["ks3-ict"]), "Key Stage 3 ICT",
-                  "Years 7 to 9 projects like spreadsheet modelling, web design and databases. They are a good warm-up for IGCSE and most of the skills carry straight over."),
+                  "Years 7 to 9 projects like spreadsheet modelling, web design and databases. They are a good warm-up for IGCSE and most of the skills carry straight over.", feature=True),
         home_tile("python-course/index.html", "python-course", plural(py1, "lesson") if py1 else "Coming soon", "Python Basic",
                   "For anyone starting from nothing, aged 12 and up. You learn by drawing with the Python turtle, and each lesson ends with a quick quiz and a small coding task."),
         home_tile("python-course-2/index.html", "python-course-2", plural(py2, "lesson") if py2 else "Coming soon", "Python Intermediate",
@@ -2176,7 +2176,7 @@ def home_content(lessons=(), news=()):
          if HTMLCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
                     "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
          if HTMLCOURSE2 else []))
-    more = "".join([
+    more = ([
         home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
                   "Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.",
                   feature=True),
@@ -2193,6 +2193,17 @@ def home_content(lessons=(), news=()):
     ] + ([home_tile(f"{GAME_VAULT_DIR}/index.html", "gaming", plural(len(GAMES), "game"), GAME_VAULT_NAME,
                     "Classic open source games that you can play right here in the page. Each one comes with its story, how to win and who made it.")]
          if GAMES else []))
+
+    # v501: tiles grouped by purpose and ordered for a first-time visitor (see home_group).
+    def home_group(tiles, titles):
+        out = []
+        for t in titles:
+            out += [x for x in tiles if f'<h3 class="home-tile-title">{esc(t)}</h3>' in x]
+        return "".join(out)
+    lessons_tiles = home_group(courses + more, ["Key Stage 3 ICT", "IGCSE ICT", "IGCSE Computer Science", "Revision and unit tests"])
+    coding_tiles = home_group(courses, ["Code with Pip", "Pip's Coding Quest", "Logo Basic", "Logo Intermediate", "HTML Basic",
+                                        "HTML and CSS Advanced", "Python Basic", "Python Intermediate"])
+    explore_tiles = home_group(more, ["Tech News", "Gaming News", "Blog", GAME_VAULT_NAME])
 
     audiences = (
         ("student", "For students",
@@ -2233,14 +2244,21 @@ def home_content(lessons=(), news=()):
     return (
         '<div class="home">'
         f'{hero}'
-        f'<section class="home-section" aria-labelledby="home-courses"><div class="home-head"><p class="home-kicker">Courses</p><h2 id="home-courses">Pick where you are starting</h2><p>Most students begin with Key Stage 3, move on to an IGCSE, and pick up programming along the way. Every course is split into units, and every unit into short lessons you can get through in one sitting.</p></div>'
-        f'<div class="home-tiles">{courses}</div></section><section class="home-section" aria-labelledby="home-more"><div class="home-head"><p class="home-kicker">Practise and explore</p><h2 id="home-more">Tools, revision and reading</h2><p>Check what you have learned, use free tools for schoolwork, and keep up with the world of technology and games.</p></div>'
-        f'<div class="home-tiles">{more}</div></section><section class="home-section home-band" aria-labelledby="home-who"><div class="home-head"><p class="home-kicker">Who it is for</p><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
-        f'<div class="home-auds">{audience_html}</div></section><section class="home-section" aria-labelledby="home-how"><div class="home-head"><p class="home-kicker">Our approach</p><h2 id="home-how">How every lesson is made</h2><p>Good revision notes should be accurate, easy to read and focused on the exam. Here is roughly how I make each page.</p></div>'
-        f'<ol class="home-steps">{step_html}</ol></section><section class="home-section" aria-labelledby="home-tools"><div class="home-head home-head--row"><div><p class="home-kicker">Popular tools</p><h2 id="home-tools">Try a tool in your browser</h2></div>'
+        f'<section class="home-section" aria-labelledby="home-lessons"><div class="home-head"><p class="home-kicker">Lessons</p><h2 id="home-lessons">School lessons: Key Stage 3 to IGCSE</h2><p>Most students start with Key Stage 3 and then move on to IGCSE ICT or Computer Science. Every course is split into units, and every unit into short lessons you can get through in one sitting. Each IGCSE unit has a summary page and tests.</p></div>'
+        f'<div class="home-tiles">{lessons_tiles}</div></section>'
+        f'<section class="home-section" aria-labelledby="home-coding"><div class="home-head"><p class="home-kicker">Coding courses</p><h2 id="home-coding">Learn to code, step by step</h2><p>Pick the course that suits your age and goal. Picture blocks and Logo are the gentlest start, HTML builds web pages, and Python leads towards IGCSE Computer Science. Every course runs in your browser.</p></div>'
+        f'<div class="home-tiles home-tiles--four">{coding_tiles}</div></section>'
+        f'<section class="home-section" aria-labelledby="home-tools"><div class="home-head home-head--row"><div><p class="home-kicker">Tools</p><h2 id="home-tools">Free online tools</h2><p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p></div>'
         f'<a class="home-link" href="tools/index.html">See all {tool_count} tools{home_ico("arrow", "home-ico home-ico--sm")}</a></div>'
-        f'<div class="home-toolrow">{tool_html}</div></section><section class="home-section home-latest" aria-labelledby="home-latest"><div class="home-head"><p class="home-kicker">Latest</p><h2 id="home-latest">New on Compute Lounge</h2></div>'
-        f'<div class="home-latest-grid"><div>{home_news(news)}</div><div>{home_blog()}</div></div></section><section class="home-section home-about" aria-labelledby="home-about"><div class="home-about-text"><p class="home-kicker">About</p><h2 id="home-about">Written by a teacher, for the classroom</h2><p>Compute Lounge started as ICT Lounge, a teaching site that plenty of students and teachers used over the years. I have rebuilt it from the ground up. The lessons now follow the current Cambridge syllabuses, and there are new courses, tests and tools too. I still teach these topics, so the lessons get tried out in real lessons before they go online.</p><p>What I want is simple: resources that help people understand computing rather than just cram for it. New lessons, news pages and tools keep appearing. If you spot a mistake or have an idea for something useful, I would like to hear about it.</p><p class="home-about-links"><a href="about.html">About Compute Lounge</a><a href="contact.html">Contact us</a><a href="licence.html">Licence</a><a href="privacy.html">Privacy policy</a></p></div><div class="home-faq"><h2 class="home-faq-title">Common questions</h2>'
+        f'<div class="home-toolrow">{tool_html}</div></section>'
+        f'<section class="home-section" aria-labelledby="home-more"><div class="home-head"><p class="home-kicker">News, blog and games</p><h2 id="home-more">Read and play</h2><p>Weekly tech and gaming news, longer stories about how computers and video games began, and classic open source games you can play in the page.</p></div>'
+        f'<div class="home-tiles home-tiles--four">{explore_tiles}</div></section>'
+        f'<section class="home-section home-latest" aria-labelledby="home-latest"><div class="home-head"><p class="home-kicker">Latest</p><h2 id="home-latest">New on Compute Lounge</h2></div>'
+        f'<div class="home-latest-grid"><div>{home_news(news)}</div><div>{home_blog()}</div></div></section>'
+        f'<section class="home-section home-band" aria-labelledby="home-who"><div class="home-head"><p class="home-kicker">Who it is for</p><h2 id="home-who">Built for the classroom, useful at home</h2></div>'
+        f'<div class="home-auds">{audience_html}</div></section><section class="home-section" aria-labelledby="home-how"><div class="home-head"><p class="home-kicker">Our approach</p><h2 id="home-how">How every lesson is made</h2><p>Good revision notes should be accurate, easy to read and focused on the exam. Here is roughly how I make each page.</p></div>'
+        f'<ol class="home-steps">{step_html}</ol></section>'
+        f'<section class="home-section home-about" aria-labelledby="home-about"><div class="home-about-text"><p class="home-kicker">About</p><h2 id="home-about">Written by a teacher, for the classroom</h2><p>Compute Lounge started as ICT Lounge, a teaching site that plenty of students and teachers used over the years. I have rebuilt it from the ground up. The lessons now follow the current Cambridge syllabuses, and there are new courses, tests and tools too. I still teach these topics, so the lessons get tried out in real lessons before they go online.</p><p>What I want is simple: resources that help people understand computing rather than just cram for it. New lessons, news pages and tools keep appearing. If you spot a mistake or have an idea for something useful, I would like to hear about it.</p><p class="home-about-links"><a href="about.html">About Compute Lounge</a><a href="contact.html">Contact us</a><a href="licence.html">Licence</a><a href="privacy.html">Privacy policy</a></p></div><div class="home-faq"><h2 class="home-faq-title">Common questions</h2>'
         f'{faq_html}</div></section><section class="home-final" aria-labelledby="home-final"><h2 id="home-final">Ready to start learning?</h2><p>Pick a course and open the first lesson. Take it slowly and see how far you get.</p><div class="home-cta home-cta--center"><a class="home-btn home-btn--primary" href="igcse-ict/index.html">IGCSE ICT</a><a class="home-btn" href="igcse-cs/index.html">IGCSE Computer Science</a><a class="home-btn" href="python-course/index.html">Python Course</a></div></section></div>'
     )
 

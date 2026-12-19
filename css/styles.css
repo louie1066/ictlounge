@@ -8254,3 +8254,14 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .course-card--tiles .unit-icon-svg { width: 28px; height: 28px; }
   .course-card--tiles ul.unit-lessons { padding: 0 12px 10px 58px; }   /* 12px gutter + 36px icon + 10px gap */
 }
+
+/* ---------- v501 (19 Dec 2026): home page sections grouped by purpose ---------- */
+/* .home-tiles--four holds 4 or 8 tiles (coding courses, news/blog/games): 2 columns from tablet, 4 from 1200px, so no row is left half empty. */
+@media (min-width: 1024px) {
+  .home-tiles.home-tiles--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-tiles.home-tiles--four > .home-tile,
+  .home-tiles.home-tiles--four > .home-tile:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (min-width: 1200px) {
+  .home-tiles.home-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
