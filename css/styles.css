@@ -8414,7 +8414,5 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .blog-body--mag .vga-head .lesson-figure { flex: 0 0 34%; max-width: 280px; }
   .blog-body--mag .vga-story { column-width: 17rem; column-count: 2; column-gap: 28px; column-rule: 1px solid var(--border); }
   .blog-body--mag .vga-facts { grid-template-columns: 1fr 1fr; }
-  .blog-body--mag .blog-facts { column-count: 2; column-gap: 28px; }
-  .blog-body--mag .blog-facts li { break-inside: avoid; }
 }
 @media (max-width: 767.98px) { .blog-body--mag .vga-rank { display: none; } }   /* phones: the heading already starts with the number */
