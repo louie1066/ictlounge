@@ -7043,6 +7043,7 @@ body.ppf-viewing { overflow: hidden; }
 .gm-box:fullscreen .gm-cards { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
 .gm-box:fullscreen .gm-card-title { font-size: clamp(1.1rem, 1.8vw, 1.6rem); }
 .gm-box:fullscreen .gm-slot { font-size: clamp(1rem, 1.5vw, 1.4rem); padding-top: 5px; padding-bottom: 5px; }
+.gm-box:fullscreen .gm-spinner { top: 5px; }
 
 /* The stage holds the status line, the 4 second progress bar and the cards. */
 .gm-stage { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 12px; border: 2px solid var(--border); border-radius: 14px; }
@@ -7070,13 +7071,10 @@ body.ppf-viewing { overflow: hidden; }
 :root[data-theme="light"] .gm-card { border-color: hsl(var(--gm-h) 25% 72%); background: hsl(var(--gm-h) 45% 93%); color: #1b2a3a; }
 :root[data-theme="light"] .gm-card-title { background: hsl(var(--gm-h) 34% 36%); }
 
-/* While the cards spin, a striped cover in the card's colour hides the names; it fades when the card stops face-on.
-   --gm-turns and --gm-spin-ms are set per card by js/group-maker.js (later cards spin longer and open later). */
-.gm-card::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease-out;
-  background: repeating-linear-gradient(45deg, hsl(var(--gm-h) 30% 33%) 0 14px, hsl(var(--gm-h) 30% 39%) 14px 28px);
-}
-.gm-card--spin::after { opacity: 1; transition: none; }
+/* While the cards spin, the final name is in each slot but hidden (it keeps the card's size) and a changing name sits on top.
+   --gm-turns and --gm-spin-ms are set by js/group-maker.js: every card gets the same, so they all stop together. */
+.gm-slot--spin .gm-final { visibility: hidden; }
+.gm-spinner { position: absolute; left: 12px; right: 12px; top: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .gm-card--spin { animation: gm-spin var(--gm-spin-ms, 2000ms) cubic-bezier(0.45, 0, 0.25, 1) both; }
 @keyframes gm-spin { from { transform: perspective(900px) rotateY(0deg); } to { transform: perspective(900px) rotateY(var(--gm-turns, 1080deg)); } }
 .gm-card--open { animation: gm-card-pop 0.5s ease-out both; }
