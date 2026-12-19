@@ -7693,11 +7693,11 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
   border: 2px dashed var(--bc-repeat); border-radius: 12px; cursor: pointer; }
 .bc-loop-hint { width: 60px; text-align: center; font-size: 2rem; color: var(--bc-repeat-edge); }
 
-.bc-go { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 110px; min-height: 110px;
+.bc-go, .bc-ready { flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 110px; min-height: 110px;
   border: 0; border-radius: 22px; background: var(--bc-go); color: #fff; font: inherit; font-size: 1.4rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 6px 0 var(--bc-go-edge); touch-action: manipulation; }
-.bc-go svg { width: 44px; height: 44px; }
-.bc-go:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--bc-go-edge); }
+.bc-go svg, .bc-ready svg { width: 44px; height: 44px; }
+.bc-go:active, .bc-ready:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--bc-go-edge); }
 .bc-app.is-running .bc-go, .bc-app.is-running .bc-palette, .bc-app.is-running .bc-clear { opacity: .55; }
 .bc-app :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 
@@ -7778,7 +7778,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (max-width: 420px) {
   .bc-block { width: 60px; height: 60px; }
   .bc-block--placed { width: 52px; height: 52px; }
-  .bc-go { width: 92px; min-height: 92px; }
+  .bc-go, .bc-ready { width: 92px; min-height: 92px; }
   .bc-app { padding: 10px 8px; }
   .bc-dots { gap: 6px; }
   .bc-dot { min-width: 44px; padding: 4px 3px; }
@@ -7856,3 +7856,39 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-ghost { position: fixed; z-index: 60; margin: 0; pointer-events: none; transform: translate(-50%, -50%) scale(1.15);
   box-shadow: 0 10px 18px rgba(0, 30, 60, .35); transition: none; }
 .bc-ghost.is-leaving { outline: 4px dashed #ef4444; outline-offset: 3px; opacity: .8; transform: translate(-50%, -50%) scale(.85); }
+
+/* Code with Pip Section 6: free path footprints, build-your-own puzzle, real code reveal, certificate */
+.bc-maker { background: var(--bg); border-radius: 14px; padding: 10px; }
+.bc-maker[hidden], .bc-remake[hidden], .bc-cert [hidden] { display: none; }
+.bc-tools { flex: 1; display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
+.bc-tool { width: 78px; height: 78px; padding: 8px; border: 3px solid var(--border); border-radius: 16px; background: #eaf5ff; cursor: pointer; touch-action: manipulation; }
+.bc-tool svg { width: 100%; height: 100%; display: block; }
+.bc-tool.is-picked { border-color: var(--bc-go); box-shadow: 0 0 0 4px rgba(43, 138, 69, .35); }
+.bc-board--making .bc-cell { cursor: pointer; }
+.bc-board--making .bc-cell:hover { background: #cfe6fb; }
+.bc-board--making .bc-cell:focus-visible { outline-offset: -5px; }
+.bc-remake { min-height: 44px; padding: 6px 12px; font-size: .9rem; margin-left: auto; margin-right: 8px; white-space: nowrap; }
+.bc-code-label { white-space: nowrap; }
+.bc-foot { position: absolute; inset: 16%; pointer-events: none; animation: bc-pop .3s ease-out; }
+.bc-foot svg { width: 100%; height: 100%; display: block; }
+.bc-foot--right { transform: rotate(90deg); }
+.bc-foot--down { transform: rotate(180deg); }
+.bc-foot--left { transform: rotate(-90deg); }
+.bc-realcode { display: inline-block; max-width: 100%; margin: 2px auto 0; padding: 10px 18px; overflow-x: auto; text-align: left; white-space: pre;
+  border-radius: 12px; background: #0f2a44; color: #e6f4ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.15rem; line-height: 1.45; }
+.bc-overlay-card .bc-realcode { max-height: 220px; overflow-y: auto; }
+.bc-cert-paper { margin: 12px 0; padding: 20px 16px; text-align: center; border: 6px double #d97706; border-radius: 18px; background: #fffdf5; color: #0f2a44; }
+.bc-cert-pip { width: 130px; margin: 0 auto; }
+.bc-cert-pip svg { width: 100%; height: auto; display: block; }
+.bc-cert-big { margin: 6px 0; font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; line-height: 1.1; color: #9a3412; }
+.bc-cert-paper p { margin: 6px 0; }
+.bc-cert-name input { width: min(100%, 320px); padding: 4px 8px; border: 0; border-bottom: 3px dashed #93c5fd; background: transparent;
+  color: #0f2a44; font: inherit; font-size: 1.4rem; font-weight: 700; text-align: center; }
+.bc-cert-code-title { font-weight: 700; }
+.bc-cert-locked { font-size: 1.05rem; }
+@media print {
+  html.bc-printing-cert body * { visibility: hidden; }
+  html.bc-printing-cert [data-bc-cert-paper], html.bc-printing-cert [data-bc-cert-paper] * { visibility: visible; }
+  html.bc-printing-cert [data-bc-cert-paper] { position: absolute; top: 0; left: 0; right: 0; font-size: 16pt; }
+  html.bc-printing-cert .bc-realcode { background: #fff; color: #000; border: 2px solid #0f2a44; }
+}
