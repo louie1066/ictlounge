@@ -17,6 +17,10 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "css-course/section-1-meet-css.svg", "width": 480, "height": 340,
+                 "alt": "A CSS rule, h1 { color: blue; }, with the selector h1, the property color and the value blue each marked, and the blue heading it makes"},
+     "picture": {"src": "css-course/section-1-meet-css.svg", "width": 480, "height": 340,
+                 "alt": "A CSS rule, h1 { color: blue; }, with the selector h1, the property color and the value blue each marked, and the blue heading it makes"},
    "title": "Meet CSS",
    "summary": "Find out what CSS does, write your first rule, learn the parts of a rule, see the three places CSS can live, and add comments.",
    "file": "section-1.json",
@@ -24,6 +28,8 @@
   },
   {
    "number": 2,
+     "picture": {"src": "css-course/section-2-selectors.svg", "width": 480, "height": 340,
+                 "alt": "Three selectors and what they pick out: p picks every paragraph, .note picks the element with that class, and #logo picks the one element with that id"},
    "title": "Selectors",
    "summary": "Choose what to style: every tag of a kind, groups, classes, ids, elements inside other elements, and find out which rule wins.",
    "file": "section-2.json",
@@ -31,6 +37,8 @@
   },
   {
    "number": 3,
+     "picture": {"src": "css-course/section-3-colours.svg", "width": 480, "height": 340,
+                 "alt": "The same tomato-red colour written four ways: the name tomato, a hex code, rgb and hsl, and a see-through version using rgba over a checkered background"},
    "title": "Colours",
    "summary": "Use colour names, hex codes, rgb and hsl, make things see-through, and pick text and background colours that are easy to read.",
    "file": "section-3.json",
@@ -38,31 +46,43 @@
   },
   {
    "number": 4,
+     "picture": {"src": "css-course/section-4-text-fonts.svg", "width": 480, "height": 340,
+                 "alt": "Three kinds of font, serif, sans-serif and monospace, shown as the letters Aa, and the letter A at three font sizes: 16, 28 and 44 pixels"},
    "title": "Text and Fonts",
    "summary": "Change fonts and sizes with px, em, rem and %, make text bold or italic, line it up and space it out, and add shadows."
   },
   {
    "number": 5,
+     "picture": {"src": "css-course/section-5-box-model.svg", "width": 480, "height": 340,
+                 "alt": "The CSS box model: a content box inside padding, then a border, then margin"},
    "title": "The Box Model",
    "summary": "Every element is a box. Add borders, padding and margins, set widths, centre a box, and round the corners."
   },
   {
    "number": 6,
+     "picture": {"src": "css-course/section-6-backgrounds.svg", "width": 480, "height": 340,
+                 "alt": "A box with a blue to green gradient background and the words Text on top in white on a dark band, with the code background linear-gradient"},
    "title": "Backgrounds",
    "summary": "Add background pictures, size and place them, make colour gradients, and keep text on top of a picture easy to read."
   },
   {
    "number": 7,
+     "picture": {"src": "css-course/section-7-hover.svg", "width": 480, "height": 340,
+                 "alt": "A button in its normal state and the same button when the mouse is over it, darker with a shadow and a pointer on top, with the code button:hover"},
    "title": "Hover and Simple Effects",
    "summary": "Change a button when the mouse is over it, help keyboard users with focus, stripe a list, and add smooth transitions and transforms."
   },
   {
    "number": 8,
+     "picture": {"src": "css-course/section-8-layout.svg", "width": 480, "height": 340,
+                 "alt": "Three boxes in a row with display flex, and the same boxes wrapping onto a second row on a narrow screen with flex-wrap"},
    "title": "Simple Layout",
    "summary": "Use display, centre things, put boxes in a row with flexbox, let them wrap on a phone, and pin a badge with position."
   },
   {
    "number": 9,
+     "picture": {"src": "css-course/section-9-makeover.svg", "width": 480, "height": 340,
+                 "alt": "The same web page twice: on the left plain and unstyled, on the right with a blue header and coloured cards after the CSS makeover"},
    "title": "Final Project: Page Makeover",
    "summary": "Plan a style, give the same page two complete makeovers using only CSS, check them, and print your certificate."
   }
