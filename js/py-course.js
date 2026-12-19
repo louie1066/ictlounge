@@ -1898,6 +1898,7 @@
   var notesEl = document.querySelector("[data-pc-notes]");
   if (notesEl) {
     notesEl.querySelectorAll("[data-pc-try]").forEach(initTry);
+    notesEl.querySelectorAll("[data-pc-notes-trace]").forEach(function (t) { initTrace(t, function () {}); });   // trace tables to fill in
     var printBtn = notesEl.querySelector("[data-pc-print]");
     var opened = [];
     var reclose = function () { opened.forEach(function (d) { d.open = false; }); opened = []; };

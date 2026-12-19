@@ -1,0 +1,1631 @@
+{
+ "title": "Section 6 Notes: Linear Search, Bubble Sort and Trace Tables",
+ "summary": "Detailed notes for Section 6 of Python for Real Projects: linear search, found flags and stopping early, trace tables and dry runs, swapping, one pass, bubble sort and the sports leaderboard, with Python beside Cambridge pseudocode, trace tables to fill in and practice tasks.",
+ "concepts": [
+  {
+   "id": "linear-search",
+   "lesson": "linear-search",
+   "title": "Linear search",
+   "intro": "<p>A <strong>linear search</strong> looks for a value by checking each element in turn, starting with the first. It works on any list, sorted or not.</p>",
+   "terms": [
+    {
+     "term": "Linear search",
+     "say": "A search that checks each element in order, from the first, until it finds the value or reaches the end.",
+     "eg": "if items[i] == want:",
+     "mark": "=="
+    },
+    {
+     "term": "in",
+     "say": "Checks if a value is somewhere in a list. It gives True or False.",
+     "eg": "\"bag\" in box",
+     "mark": "in"
+    },
+    {
+     "term": "index()",
+     "say": "Gives the position of the first match in a list. Python only: it gives an error if the value is not there.",
+     "eg": "box.index(\"bag\")",
+     "mark": "index"
+    }
+   ],
+   "steps": [
+    "Store the list, and the value you want: <code>want = \"bag\"</code>.",
+    "Loop over every index with <code>for i in range(len(box)):</code>.",
+    "Compare each element with the value: <code>if box[i] == want:</code>.",
+    "When they match, show the index or a message.",
+    "A <code>for</code> loop checks every element, so it finds every match, not just the first.",
+    "Pseudocode compares with one <code>=</code>. Python compares with <code>==</code>.",
+    "Python's <code>in</code> and <code>index()</code> search for you, but exam answers usually need the loop."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/search-linear-walk.svg",
+     "alt": "A list of five items: hat, glove, scarf, bag and cap, with indexes 0 to 4. A linear search for scarf starts at index 0 and checks each item in turn. Hat and glove do not match. Scarf, the third item checked, matches, so the search finds it at index 2. Bag and cap are never checked",
+     "width": 640,
+     "height": 460,
+     "caption": "Check each item in turn, from the start."
+    }
+   ],
+   "example": {
+    "title": "the lost property box",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>want</code> to <code>\"coat\"</code> and run it again.</p>",
+    "code": [
+     "box = [\"hat\", \"scarf\", \"bag\"]",
+     "want = \"bag\"",
+     "for i in range(len(box)):",
+     "    if box[i] == want:",
+     "        print(\"Found at\", i)",
+     "print(want in box)"
+    ],
+    "pseudo": [
+     "// Box holds hat, scarf, bag",
+     "Want ← \"bag\"",
+     "FOR I ← 1 TO 3",
+     "  IF Box[I] = Want",
+     "    THEN",
+     "      OUTPUT \"Found at \", I",
+     "  ENDIF",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>Found at 2</code>, because Python counts from 0.",
+     "The pseudocode would output <code>Found at 3</code>, because its array starts at 1.",
+     "<code>want in box</code> shows <code>True</code>. With <code>\"coat\"</code> nothing is found and it shows <code>False</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if box[i] = want:",
+     "why": "One = stores a value. To compare two values, Python needs ==.",
+     "right": "if box[i] == want:"
+    },
+    {
+     "wrong": "if box == want:",
+     "why": "This compares the whole list with one word, so it is always False. Compare one element at a time.",
+     "right": "if box[i] == want:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the colour",
+     "task": "<p>Turn this pseudocode into Python with a list and a <code>for</code> loop. It should output <code>Found it</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "cols = [\"red\", \"blue\", \"tan\"]",
+      "want = \"tan\"",
+      "for i in range(len(cols)):",
+      "    if cols[i] == want:",
+      "        print(\"Found it\")"
+     ],
+     "pseudo": [
+      "// Cols holds red, blue, tan",
+      "Want ← \"tan\"",
+      "FOR I ← 1 TO 3",
+      "  IF Cols[I] = Want",
+      "    THEN",
+      "      OUTPUT \"Found it\"",
+      "  ENDIF",
+      "NEXT I"
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "Count the matches",
+     "task": "<p>A list holds dice rolls: <code>[3, 6, 1, 6, 6, 2]</code>. Ask for a number and output how many times it was rolled. Test it: 6 gives <code>Count: 3</code> and 4 gives <code>Count: 0</code>.</p>",
+     "starter": [
+      "rolls = [3, 6, 1, 6, 6, 2]",
+      ""
+     ],
+     "solution": [
+      "rolls = [3, 6, 1, 6, 6, 2]",
+      "want = int(input(\"Number: \"))",
+      "count = 0",
+      "for r in rolls:",
+      "    if r == want:",
+      "        count = count + 1",
+      "print(\"Count:\", count)"
+     ],
+     "solution_pseudo": [
+      "INPUT Want",
+      "Count ← 0",
+      "FOR I ← 1 TO 6",
+      "  IF Rolls[I] = Want",
+      "    THEN",
+      "      Count ← Count + 1",
+      "  ENDIF",
+      "NEXT I",
+      "OUTPUT \"Count: \", Count"
+     ],
+     "explain": "<p>A search that counts is a linear search plus a counter. It must check every element, so a <code>for</code> loop is right here.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Every seat",
+     "task": "<p>The list <code>seats</code> holds who sits in each seat: Amy, Ben, Amy, Cal. Ask for a name and output every seat number they sit in. Seat 1 is the first one. Test it: Amy gives <code>Seat 1</code> and <code>Seat 3</code>.</p>",
+     "starter": [
+      "seats = [\"Amy\", \"Ben\",",
+      "         \"Amy\", \"Cal\"]",
+      ""
+     ],
+     "solution": [
+      "seats = [\"Amy\", \"Ben\",",
+      "         \"Amy\", \"Cal\"]",
+      "name = input(\"Name: \")",
+      "for i in range(len(seats)):",
+      "    if seats[i] == name:",
+      "        print(\"Seat\", i + 1)"
+     ],
+     "explain": "<p>People count seats from 1 but Python counts from 0, so the seat number is <code>i + 1</code>.</p>"
+    }
+   ],
+   "remember": [
+    "A linear search checks every element, one at a time, from the start.",
+    "Compare the element with the value you want.",
+    "The list does not need to be sorted."
+   ]
+  },
+  {
+   "id": "found-or-not-found",
+   "lesson": "found-or-not-found",
+   "title": "Found or not found",
+   "intro": "<p>A search must say something when the value is not there. A <strong>flag</strong> remembers whether a match was found. A <code>while</code> loop can stop as soon as it finds one.</p>",
+   "terms": [
+    {
+     "term": "Flag",
+     "say": "A True or False variable that records whether something has happened.",
+     "eg": "found = False",
+     "mark": "found"
+    },
+    {
+     "term": "NOT",
+     "say": "Turns True into False and False into True. Python writes it as not.",
+     "eg": "while not found:",
+     "mark": "not"
+    },
+    {
+     "term": "Position",
+     "say": "The index where the search found the item. Start it at -1, which means not found yet.",
+     "eg": "pos = -1",
+     "mark": "-1"
+    }
+   ],
+   "steps": [
+    "Before the loop, set the flag: <code>found = False</code>.",
+    "When an element matches, set <code>found = True</code> and keep its index in <code>pos</code>.",
+    "After the loop, <code>if found:</code> shows one message and <code>else:</code> shows the other.",
+    "To stop early, store the length first (<code>n = len(names)</code>), then loop <code>while i &lt; n and not found:</code>.",
+    "Add 1 to <code>i</code> each time round, or the loop never ends.",
+    "Start <code>pos</code> at -1. It can never be a real index, so -1 means not found.",
+    "With parallel arrays, the same <code>pos</code> gives the matching item in the other list."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/search-found-flag.svg",
+     "alt": "Before the loop, found = False. When the search finds a match, it sets found = True. After the loop, if found is True the program says Locker in use; otherwise it says Free locker. A flag is True or False, like a light switch",
+     "width": 640,
+     "height": 460,
+     "caption": "A flag is a True or False switch."
+    },
+    {
+     "src": "python-course-2/search-stop-early.svg",
+     "alt": "Searching for 8 in the list 6, 2, 8, 2, 5, 9. A for loop checks all 6 items. A while loop with the condition i < n and not found, where n is the length of the list, stops after 3 checks, as soon as it finds the 8 at index 2. The last three items are not checked",
+     "width": 640,
+     "height": 470,
+     "caption": "A while loop can stop as soon as it finds the value."
+    },
+    {
+     "src": "python-course-2/search-parallel.svg",
+     "alt": "Two parallel arrays: names holds Ivy, Max and Noor, and lockers holds 14, 9 and 27, with indexes 0 to 2. Searching names for Max gives pos = 1. The same index in lockers gives 9. If there is no match, pos stays -1, which means not found",
+     "width": 640,
+     "height": 450,
+     "caption": "Find the index in one list, then use it in the other."
+    }
+   ],
+   "example": {
+    "title": "find a locker",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>want</code> to <code>\"Zara\"</code> and run it again.</p>",
+    "code": [
+     "names = [\"Ivy\", \"Max\", \"Noor\"]",
+     "lockers = [14, 9, 27]",
+     "want = \"Max\"",
+     "n = len(names)",
+     "found = False",
+     "pos = -1",
+     "i = 0",
+     "while i < n and not found:",
+     "    if names[i] == want:",
+     "        found = True",
+     "        pos = i",
+     "    i = i + 1",
+     "if found:",
+     "    num = lockers[pos]",
+     "    print(\"Locker\", num)",
+     "else:",
+     "    print(\"Not found\")"
+    ],
+    "pseudo": [
+     "Found ← FALSE",
+     "Pos ← -1",
+     "I ← 1",
+     "WHILE I <= 3 AND NOT Found DO",
+     "  IF Names[I] = Want",
+     "    THEN",
+     "      Found ← TRUE",
+     "      Pos ← I",
+     "  ENDIF",
+     "  I ← I + 1",
+     "ENDWHILE",
+     "IF Found",
+     "  THEN",
+     "    OUTPUT Lockers[Pos]",
+     "  ELSE",
+     "    OUTPUT \"Not found\"",
+     "ENDIF"
+    ],
+    "explain": [
+     "The program shows <code>Locker 9</code>. Max is at index 1, and <code>lockers[1]</code> is 9.",
+     "The loop stops after 2 checks. Noor is never checked.",
+     "With <code>\"Zara\"</code>, <code>found</code> stays False and the program shows <code>Not found</code>."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace this search for 8. The first row is done for you.",
+     "code": [
+      "nums = [6, 2, 8, 5]",
+      "n = len(nums)",
+      "found = False",
+      "i = 0",
+      "while i < n and not found:",
+      "    if nums[i] == 8:",
+      "        found = True",
+      "    i = i + 1",
+      "print(i)"
+     ],
+     "columns": [
+      "i",
+      "found",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "False",
+       ""
+      ],
+      [
+       "1",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       ""
+      ],
+      [
+       "",
+       "True",
+       ""
+      ],
+      [
+       "3",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "3"
+      ]
+     ],
+     "given": 1,
+     "explain": "i goes 0, 1, 2. At index 2 the 8 is found, so found becomes True. i still goes up to 3, then the loop test is False and the program prints 3."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "while i < n and found:",
+     "why": "found starts as False, so this loop never runs at all.",
+     "right": "while i < n and not found:"
+    },
+    {
+     "wrong": "pos = 0",
+     "why": "0 is a real index (the first element), so you cannot tell found at 0 from not found.",
+     "right": "pos = -1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Any 15s?",
+     "task": "<p>Turn this pseudocode into Python with a flag. It should output <code>No</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "ages = [12, 14, 13]",
+      "found = False",
+      "for a in ages:",
+      "    if a == 15:",
+      "        found = True",
+      "if found:",
+      "    print(\"Yes\")",
+      "else:",
+      "    print(\"No\")"
+     ],
+     "pseudo": [
+      "// Ages holds 12, 14, 13",
+      "Found ← FALSE",
+      "FOR I ← 1 TO 3",
+      "  IF Ages[I] = 15",
+      "    THEN",
+      "      Found ← TRUE",
+      "  ENDIF",
+      "NEXT I",
+      "IF Found",
+      "  THEN",
+      "    OUTPUT \"Yes\"",
+      "  ELSE",
+      "    OUTPUT \"No\"",
+      "ENDIF"
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "Stop early",
+     "task": "<p>Ask for a book title. Search <code>books</code> with a <code>while</code> loop that stops when the book is found. Output <code>On shelf</code> or <code>Not here</code>, then how many books were checked. Test it: Holes gives <code>On shelf</code> and <code>Checks: 2</code>; Dune gives <code>Not here</code> and <code>Checks: 3</code>.</p>",
+     "starter": [
+      "books = [\"Wonder\", \"Holes\",",
+      "         \"Matilda\"]",
+      ""
+     ],
+     "solution": [
+      "books = [\"Wonder\", \"Holes\",",
+      "         \"Matilda\"]",
+      "want = input(\"Book: \")",
+      "n = len(books)",
+      "found = False",
+      "i = 0",
+      "while i < n and not found:",
+      "    if books[i] == want:",
+      "        found = True",
+      "    i = i + 1",
+      "if found:",
+      "    print(\"On shelf\")",
+      "else:",
+      "    print(\"Not here\")",
+      "print(\"Checks:\", i)"
+     ],
+     "solution_pseudo": [
+      "INPUT Want",
+      "Found ← FALSE",
+      "I ← 0",
+      "WHILE I < 3 AND NOT Found DO",
+      "  I ← I + 1",
+      "  IF Books[I] = Want",
+      "    THEN",
+      "      Found ← TRUE",
+      "  ENDIF",
+      "ENDWHILE",
+      "IF Found",
+      "  THEN",
+      "    OUTPUT \"On shelf\"",
+      "  ELSE",
+      "    OUTPUT \"Not here\"",
+      "ENDIF",
+      "OUTPUT \"Checks: \", I"
+     ],
+     "explain": "<p><code>i</code> goes up once for each book checked, so after the loop it is the number of checks.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Price check",
+     "task": "<p>A shop keeps parallel arrays: <code>items</code> (pen, ruler, glue) and <code>price</code> (0.5, 1.2, 0.8). Ask for an item and output its price, or <code>Not sold here</code>. Use <code>pos = -1</code>. Test it: ruler gives <code>Price: 1.2</code> and tape gives <code>Not sold here</code>.</p>",
+     "starter": [
+      "items = [\"pen\", \"ruler\",",
+      "         \"glue\"]",
+      "price = [0.5, 1.2, 0.8]",
+      ""
+     ],
+     "solution": [
+      "items = [\"pen\", \"ruler\",",
+      "         \"glue\"]",
+      "price = [0.5, 1.2, 0.8]",
+      "want = input(\"Item: \")",
+      "pos = -1",
+      "for i in range(len(items)):",
+      "    if items[i] == want:",
+      "        pos = i",
+      "if pos == -1:",
+      "    print(\"Not sold here\")",
+      "else:",
+      "    cost = price[pos]",
+      "    print(\"Price:\", cost)"
+     ],
+     "explain": "<p>If no item matches, <code>pos</code> is still -1 after the loop. Otherwise it is the index, and <code>price[pos]</code> is that item's price.</p>"
+    }
+   ],
+   "remember": [
+    "Set <code>found = False</code> before the loop.",
+    "Stop when the item is found or the list ends.",
+    "Keep the index so you know where it was found."
+   ]
+  },
+  {
+   "id": "trace-tables",
+   "lesson": "trace-tables",
+   "title": "Trace tables",
+   "intro": "<p>A <strong>dry run</strong> means working through code by hand, with no computer. You record each value in a <strong>trace table</strong>. Exam questions often ask you to complete one.</p>",
+   "terms": [
+    {
+     "term": "Dry run",
+     "say": "Working through a program by hand, one line at a time, without a computer.",
+     "eg": "total = total + n",
+     "mark": "total + n"
+    },
+    {
+     "term": "Trace table",
+     "say": "A table that records the value of each variable, and the output, during a dry run.",
+     "eg": "n | total | OUTPUT",
+     "mark": "OUTPUT"
+    },
+    {
+     "term": "Iteration",
+     "say": "One time round a loop.",
+     "eg": "for n in nums:",
+     "mark": "for"
+    },
+    {
+     "term": "OUTPUT column",
+     "say": "The trace table column for anything the program prints.",
+     "eg": "print(total)",
+     "mark": "print"
+    }
+   ],
+   "steps": [
+    "Make one column for each variable, and an OUTPUT column.",
+    "Read the code one line at a time, from the top.",
+    "When a variable gets a new value, write it in its column on a new row.",
+    "Only write a value when it changes. Leave the other boxes empty.",
+    "Check the loop test on every iteration. When it is False, the loop stops.",
+    "When the program prints, write what it prints in the OUTPUT column.",
+    "Last, run the code and check your OUTPUT column against what it shows."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/trace-table-parts.svg",
+     "alt": "A program that adds 4, 7 and 2 to a total beside its trace table. The table has a column for n, a column for total and an OUTPUT column. The rows read: total 0; n 4, total 4; n 7, total 11; n 2, total 13; output 13. One column for each variable, an OUTPUT column for what is printed, and a new row each time a value changes",
+     "width": 640,
+     "height": 460,
+     "caption": "One column per variable, plus OUTPUT."
+    },
+    {
+     "src": "python-course-2/trace-only-changes.svg",
+     "alt": "A loop that starts with x = 10 and takes 3 away while x is more than 4, printing x each time. Its trace table has the rows: x 10; x 7, output 7; x 4, output 4. Then 4 > 4 is False, so the loop stops. An empty box means nothing changed in that column; do not copy the old value down",
+     "width": 640,
+     "height": 450,
+     "caption": "Write a value only when it changes."
+    }
+   ],
+   "example": {
+    "title": "a running total",
+    "intro": "<p>Here is a short program and its finished trace table. Click <strong>Try it</strong> and check the output matches the table.</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">total</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td></td><td>0</td><td></td></tr><tr><td>4</td><td>4</td><td></td></tr><tr><td>7</td><td>11</td><td></td></tr><tr><td>2</td><td>13</td><td></td></tr><tr><td></td><td></td><td>13</td></tr></tbody></table></div>",
+    "code": [
+     "nums = [4, 7, 2]",
+     "total = 0",
+     "for n in nums:",
+     "    total = total + n",
+     "print(total)"
+    ],
+    "pseudo": [
+     "Total ← 0",
+     "FOR I ← 1 TO 3",
+     "  Total ← Total + Nums[I]",
+     "NEXT I",
+     "OUTPUT Total"
+    ],
+    "explain": [
+     "The loop has 3 iterations, one for each number.",
+     "<code>total</code> goes 0, 4, 11, 13.",
+     "<code>print</code> is after the loop, so 13 is the only output."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace this loop. Leave a box empty when nothing changes there.",
+     "code": [
+      "x = 1",
+      "while x < 20:",
+      "    x = x * 3",
+      "    print(x)"
+     ],
+     "columns": [
+      "x",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "1",
+       ""
+      ],
+      [
+       "3",
+       ""
+      ],
+      [
+       "",
+       "3"
+      ],
+      [
+       "9",
+       ""
+      ],
+      [
+       "",
+       "9"
+      ],
+      [
+       "27",
+       ""
+      ],
+      [
+       "",
+       "27"
+      ]
+     ],
+     "given": 1,
+     "explain": "x goes 1, 3, 9, 27, and each new value is printed. Then 27 < 20 is False, so the loop stops."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "x: 10, 10, 7, 7, 4",
+     "why": "Only write a value when it changes. An empty box means nothing changed.",
+     "right": "x: 10, 7, 4"
+    },
+    {
+     "wrong": "OUTPUT: 4, 11, 13",
+     "why": "print(total) is after the loop, so it runs once, at the end.",
+     "right": "OUTPUT: 13"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count down by 4",
+     "task": "<p>Dry run this program on paper with a trace table (columns <code>x</code> and <code>OUTPUT</code>). Then open it in the Python Editor to check your OUTPUT column.</p>",
+     "starter": [
+      "x = 12",
+      "while x > 3:",
+      "    x = x - 4",
+      "    print(x)"
+     ],
+     "solution": [
+      "x = 12",
+      "while x > 3:",
+      "    x = x - 4",
+      "    print(x)"
+     ],
+     "solution_pseudo": [
+      "X ← 12",
+      "WHILE X > 3 DO",
+      "  X ← X - 4",
+      "  OUTPUT X",
+      "ENDWHILE"
+     ],
+     "explain": "<p>The trace table:</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">x</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td>12</td><td></td></tr><tr><td>8</td><td></td></tr><tr><td></td><td>8</td></tr><tr><td>4</td><td></td></tr><tr><td></td><td>4</td></tr><tr><td>0</td><td></td></tr><tr><td></td><td>0</td></tr></tbody></table></div><p>4 &gt; 3 is True, so the loop runs once more and x becomes 0. Then 0 &gt; 3 is False.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Code from a trace",
+     "task": "<p>Write a program that makes this trace table. It starts <code>total</code> at 1 and doubles it in a <code>for</code> loop.</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">i</th><th scope=\"col\">total</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td></td><td>1</td><td></td></tr><tr><td>0</td><td>2</td><td></td></tr><tr><td>1</td><td>4</td><td></td></tr><tr><td>2</td><td>8</td><td></td></tr><tr><td>3</td><td>16</td><td></td></tr><tr><td></td><td></td><td>16</td></tr></tbody></table></div>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "total = 1",
+      "for i in range(4):",
+      "    total = total * 2",
+      "print(total)"
+     ],
+     "solution_pseudo": [
+      "Total ← 1",
+      "FOR I ← 0 TO 3",
+      "  Total ← Total * 2",
+      "NEXT I",
+      "OUTPUT Total"
+     ],
+     "explain": "<p><code>i</code> goes 0 to 3, so the loop runs 4 times. There is only one output, so <code>print</code> is after the loop.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Trace to find the bug",
+     "task": "<p>This program should print 24, the total of the list, but it prints 10. Trace it with columns <code>n</code> and <code>total</code> to see why, then fix it.</p>",
+     "starter": [
+      "nums = [6, 8, 10]",
+      "for n in nums:",
+      "    total = 0",
+      "    total = total + n",
+      "print(total)"
+     ],
+     "solution": [
+      "nums = [6, 8, 10]",
+      "total = 0",
+      "for n in nums:",
+      "    total = total + n",
+      "print(total)"
+     ],
+     "explain": "<p>The trace shows <code>total</code> going 0, 6, 0, 8, 0, 10. It is set back to 0 on every iteration. Move <code>total = 0</code> above the loop.</p>"
+    }
+   ],
+   "remember": [
+    "Add a new row each time a value changes.",
+    "Only write a value when it changes.",
+    "Put printed values in the OUTPUT column."
+   ]
+  },
+  {
+   "id": "swapping-and-one-pass",
+   "lesson": "swapping-and-one-pass",
+   "title": "Swapping and one pass",
+   "intro": "<p>To sort a list you need to <strong>swap</strong> two values. A <strong>temporary variable</strong> stops one of them being lost. Comparing every pair of neighbours once is one <strong>pass</strong>.</p>",
+   "terms": [
+    {
+     "term": "Swap",
+     "say": "Two values change places.",
+     "eg": "a, b = b, a",
+     "mark": "b, a"
+    },
+    {
+     "term": "Temporary variable",
+     "say": "A variable that holds a value for a short time, so it is not lost during a swap.",
+     "eg": "temp = a",
+     "mark": "temp"
+    },
+    {
+     "term": "Pass",
+     "say": "One trip through the list, comparing each pair of neighbours.",
+     "eg": "for i in range(len(t) - 1):",
+     "mark": "len(t) - 1"
+    },
+    {
+     "term": "Adjacent",
+     "say": "Next to each other. In a list, x[i] and x[i + 1] are adjacent.",
+     "eg": "x[i] > x[i + 1]",
+     "mark": "x[i + 1]"
+    },
+    {
+     "term": "a, b = b, a",
+     "say": "Python's one-line swap. It does not need a temporary variable. Pseudocode has no shortcut like this.",
+     "eg": "a, b = b, a",
+     "mark": "b, a"
+    }
+   ],
+   "steps": [
+    "Copy the first value into a temporary variable: <code>temp = a</code>.",
+    "Put the second value in the first: <code>a = b</code>.",
+    "Put the saved value in the second: <code>b = temp</code>. They have swapped.",
+    "Without <code>temp</code>, <code>a = b</code> then <code>b = a</code> makes both the same. The first value is lost.",
+    "In a list, compare adjacent elements: <code>x[i]</code> and <code>x[i + 1]</code>.",
+    "One pass loops <code>for i in range(len(x) - 1):</code>, so <code>i + 1</code> never goes past the end.",
+    "After one pass, the largest value has moved to the end."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/swap-temp.svg",
+     "alt": "Swapping a = 12 and b = 9 in three steps. temp = a copies 12 into temp. a = b puts 9 in a. b = temp puts 12 in b. Now a is 9 and b is 12: they have changed places",
+     "width": 640,
+     "height": 470,
+     "caption": "A swap with temp takes three lines."
+    },
+    {
+     "src": "python-course-2/swap-wrong.svg",
+     "alt": "Trying to swap a = 12 and b = 9 without a temporary variable. a = b makes a 9. b = a then copies that 9 into b, so both are 9. The 12 was overwritten before it was copied. The Python shortcut a, b = b, a does swap them",
+     "width": 640,
+     "height": 460,
+     "caption": "Without temp, one value is lost."
+    },
+    {
+     "src": "python-course-2/bubble-one-pass.svg",
+     "alt": "One pass of a bubble sort on the race times 58, 52, 61, 49. At i = 0, 58 and 52 are compared and swapped. At i = 1, 58 and 61 are already in order. At i = 2, 61 and 49 are swapped. After the pass the list is 52, 58, 49, 61: the largest value has bubbled to the end",
+     "width": 640,
+     "height": 450,
+     "caption": "After one pass, the largest value is at the end."
+    }
+   ],
+   "example": {
+    "title": "one pass on race times",
+    "intro": "<p>Click <strong>Try it</strong>. Look where the largest time ends up.</p>",
+    "code": [
+     "t = [58, 52, 61, 49]",
+     "for i in range(len(t) - 1):",
+     "    if t[i] > t[i + 1]:",
+     "        temp = t[i]",
+     "        t[i] = t[i + 1]",
+     "        t[i + 1] = temp",
+     "print(t)"
+    ],
+    "pseudo": [
+     "FOR I ← 1 TO 3",
+     "  IF T[I] > T[I + 1]",
+     "    THEN",
+     "      Temp ← T[I]",
+     "      T[I] ← T[I + 1]",
+     "      T[I + 1] ← Temp",
+     "  ENDIF",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>[52, 58, 49, 61]</code>.",
+     "There are 4 elements, so there are 3 adjacent pairs to compare.",
+     "61 moved to the end. The list is not sorted yet: that needs more passes."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace one pass on this list. Fill in i, temp and each element that changes.",
+     "code": [
+      "x = [6, 2, 4]",
+      "for i in range(len(x) - 1):",
+      "    if x[i] > x[i + 1]:",
+      "        temp = x[i]",
+      "        x[i] = x[i + 1]",
+      "        x[i + 1] = temp"
+     ],
+     "columns": [
+      "i",
+      "temp",
+      "x[0]",
+      "x[1]",
+      "x[2]"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "6",
+       "2",
+       "4"
+      ],
+      [
+       "0",
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "2",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "6",
+       ""
+      ],
+      [
+       "1",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "4",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "6"
+      ]
+     ],
+     "given": 1,
+     "explain": "At i = 0, 6 > 2, so temp holds 6, x[0] becomes 2 and x[1] becomes 6. At i = 1, 6 > 4, so temp is 6 again (no change), x[1] becomes 4 and x[2] becomes 6. The list is now 2, 4, 6."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "for i in range(len(t)):",
+     "why": "On the last i, t[i + 1] is past the end of the list, which gives an IndexError.",
+     "right": "for i in range(len(t) - 1):"
+    },
+    {
+     "wrong": "a = b then b = a",
+     "why": "a = b overwrites a first, so both end up with the same value.",
+     "right": "temp = a, a = b, b = temp"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Swap two pets",
+     "task": "<p>Turn this pseudocode into Python. It should output <code>dog cat</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "left = \"cat\"",
+      "right = \"dog\"",
+      "temp = left",
+      "left = right",
+      "right = temp",
+      "print(left, right)"
+     ],
+     "pseudo": [
+      "Left ← \"cat\"",
+      "Right ← \"dog\"",
+      "Temp ← Left",
+      "Left ← Right",
+      "Right ← Temp",
+      "OUTPUT Left, \" \", Right"
+     ]
+    },
+    {
+     "level": "Medium",
+     "title": "First and last",
+     "task": "<p>Swap the first and last elements of <code>[5, 8, 2, 9]</code> with a temporary variable. It should output <code>[9, 8, 2, 5]</code>.</p>",
+     "starter": [
+      "x = [5, 8, 2, 9]",
+      ""
+     ],
+     "solution": [
+      "x = [5, 8, 2, 9]",
+      "last = len(x) - 1",
+      "temp = x[0]",
+      "x[0] = x[last]",
+      "x[last] = temp",
+      "print(x)"
+     ],
+     "solution_pseudo": [
+      "Temp ← X[1]",
+      "X[1] ← X[4]",
+      "X[4] ← Temp"
+     ],
+     "explain": "<p>The last index is the length minus 1. Storing it in <code>last</code> keeps the lines short.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Smallest to the end",
+     "task": "<p>Do one pass on <code>[4, 7, 1, 9]</code> that moves the smallest value to the end. Count the swaps. It should output <code>[7, 4, 9, 1]</code> and <code>Swaps: 2</code>.</p>",
+     "starter": [
+      "x = [4, 7, 1, 9]",
+      ""
+     ],
+     "solution": [
+      "x = [4, 7, 1, 9]",
+      "swaps = 0",
+      "for i in range(len(x) - 1):",
+      "    if x[i] < x[i + 1]:",
+      "        temp = x[i]",
+      "        x[i] = x[i + 1]",
+      "        x[i + 1] = temp",
+      "        swaps = swaps + 1",
+      "print(x)",
+      "print(\"Swaps:\", swaps)"
+     ],
+     "explain": "<p>Changing <code>&gt;</code> to <code>&lt;</code> swaps when the left value is smaller, so the smallest value moves right.</p>"
+    }
+   ],
+   "remember": [
+    "A swap needs a temp variable, or Python's <code>a, b = b, a</code>.",
+    "Compare neighbours: <code>x[i]</code> and <code>x[i + 1]</code>.",
+    "After one pass, the largest value is at the end."
+   ]
+  },
+  {
+   "id": "bubble-sort",
+   "lesson": "bubble-sort",
+   "title": "Bubble sort",
+   "intro": "<p>A <strong>bubble sort</strong> does pass after pass. When a whole pass makes no swaps, the list is in order and the sort stops.</p>",
+   "terms": [
+    {
+     "term": "Bubble sort",
+     "say": "A sort that swaps neighbours in the wrong order, pass after pass, until a pass makes no swaps.",
+     "eg": "while swapped:",
+     "mark": "swapped"
+    },
+    {
+     "term": "Ascending",
+     "say": "In order from smallest to largest (or A to Z).",
+     "eg": "[56, 73, 81]",
+     "mark": "56"
+    },
+    {
+     "term": "Descending",
+     "say": "In order from largest to smallest (or Z to A).",
+     "eg": "[81, 73, 56]",
+     "mark": "81"
+    },
+    {
+     "term": "sort()",
+     "say": "Python's built-in way to put a list in order. Exam answers usually need your own bubble sort.",
+     "eg": "nums.sort()",
+     "mark": "sort"
+    },
+    {
+     "term": "REPEAT … UNTIL",
+     "say": "A pseudocode loop that always runs at least once, and stops when its condition is True.",
+     "eg": "UNTIL NOT Swapped",
+     "mark": "UNTIL"
+    }
+   ],
+   "steps": [
+    "Set <code>swapped = True</code>, so the loop starts.",
+    "<code>while swapped:</code> keeps doing passes.",
+    "At the start of each pass, set <code>swapped = False</code>.",
+    "In the pass, swap any adjacent pair in the wrong order, and set <code>swapped = True</code>.",
+    "When a pass makes no swaps, <code>swapped</code> stays False and the loop stops.",
+    "Use <code>&gt;</code> for ascending order and <code>&lt;</code> for descending order.",
+    "Pseudocode often writes the outer loop as <code>REPEAT</code> … <code>UNTIL NOT Swapped</code>."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/bubble-passes.svg",
+     "alt": "A bubble sort on 7, 3, 9, 2. Pass 1 makes 2 swaps and gives 3, 7, 2, 9. Pass 2 makes 1 swap and gives 3, 2, 7, 9. Pass 3 makes 1 swap and gives 2, 3, 7, 9. Pass 4 makes no swaps, so the sort stops. swapped is set to False at the start of each pass",
+     "width": 640,
+     "height": 470,
+     "caption": "Passes go on until one makes no swaps."
+    },
+    {
+     "src": "python-course-2/bubble-asc-desc.svg",
+     "alt": "Ascending order is smallest first: 56, 73, 81, made by swapping when s[i] > s[i + 1]. Descending order is largest first: 81, 73, 56, made by swapping when s[i] < s[i + 1]. Only the comparison sign changes",
+     "width": 640,
+     "height": 470,
+     "caption": "Only the sign changes."
+    }
+   ],
+   "example": {
+    "title": "sort the marks",
+    "intro": "<p>Click <strong>Try it</strong>. Then change <code>&gt;</code> to <code>&lt;</code> and run it again.</p>",
+    "code": [
+     "m = [7, 3, 9, 2]",
+     "n = len(m) - 1",
+     "swapped = True",
+     "while swapped:",
+     "    swapped = False",
+     "    for i in range(n):",
+     "        if m[i] > m[i + 1]:",
+     "            temp = m[i]",
+     "            m[i] = m[i + 1]",
+     "            m[i + 1] = temp",
+     "            swapped = True",
+     "print(m)"
+    ],
+    "pseudo": [
+     "REPEAT",
+     "  Swapped ← FALSE",
+     "  FOR I ← 1 TO 3",
+     "    IF M[I] > M[I + 1]",
+     "      THEN",
+     "        Temp ← M[I]",
+     "        M[I] ← M[I + 1]",
+     "        M[I + 1] ← Temp",
+     "        Swapped ← TRUE",
+     "    ENDIF",
+     "  NEXT I",
+     "UNTIL NOT Swapped"
+    ],
+    "explain": [
+     "The program shows <code>[2, 3, 7, 9]</code>, in ascending order.",
+     "<code>n = len(m) - 1</code> is the number of pairs. Storing it keeps the <code>for</code> line short.",
+     "With <code>&lt;</code> it shows <code>[9, 7, 3, 2]</code>, in descending order."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the whole bubble sort. Leave a box empty when that value does not change.",
+     "code": [
+      "x = [3, 1, 2]",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(2):",
+      "        if x[i] > x[i + 1]:",
+      "            temp = x[i]",
+      "            x[i] = x[i + 1]",
+      "            x[i + 1] = temp",
+      "            swapped = True"
+     ],
+     "columns": [
+      "swapped",
+      "i",
+      "x[0]",
+      "x[1]",
+      "x[2]"
+     ],
+     "rows": [
+      [
+       "True",
+       "",
+       "3",
+       "1",
+       "2"
+      ],
+      [
+       "False",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "1",
+       "3",
+       ""
+      ],
+      [
+       "True",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "2",
+       "3"
+      ],
+      [
+       "False",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "given": 1,
+     "explain": "Pass 1 swaps twice and gives 1, 2, 3. swapped is already True after the first swap, so it is not written again. Pass 2 makes no swaps, so swapped stays False and the sort stops."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "swapped = False",
+     "why": "If swapped is False before while swapped:, the loop never starts, so nothing is sorted.",
+     "right": "swapped = True"
+    },
+    {
+     "wrong": "if m[i] < m[i + 1]:",
+     "why": "< puts the largest first (descending). For smallest first, use >.",
+     "right": "if m[i] > m[i + 1]:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A to Z",
+     "task": "<p>Turn this pseudocode into Python. Strings compare in A to Z order, so it should output <code>['Ali', 'Max', 'Zoe']</code>.</p>",
+     "starter": [
+      "s = [\"Zoe\", \"Ali\", \"Max\"]",
+      ""
+     ],
+     "solution": [
+      "s = [\"Zoe\", \"Ali\", \"Max\"]",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(2):",
+      "        if s[i] > s[i + 1]:",
+      "            temp = s[i]",
+      "            s[i] = s[i + 1]",
+      "            s[i + 1] = temp",
+      "            swapped = True",
+      "print(s)"
+     ],
+     "pseudo": [
+      "REPEAT",
+      "  Swapped ← FALSE",
+      "  FOR I ← 1 TO 2",
+      "    IF S[I] > S[I + 1]",
+      "      THEN",
+      "        Temp ← S[I]",
+      "        S[I] ← S[I + 1]",
+      "        S[I + 1] ← Temp",
+      "        Swapped ← TRUE",
+      "    ENDIF",
+      "  NEXT I",
+      "UNTIL NOT Swapped"
+     ],
+     "explain": "<p>Python has no <code>REPEAT</code>. Setting <code>swapped = True</code> first makes <code>while swapped:</code> run at least once, just like <code>REPEAT</code>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Largest first",
+     "task": "<p>Sort <code>[12, 45, 7, 30]</code> into descending order with a bubble sort. It should output <code>[45, 30, 12, 7]</code>.</p>",
+     "starter": [
+      "x = [12, 45, 7, 30]",
+      ""
+     ],
+     "solution": [
+      "x = [12, 45, 7, 30]",
+      "n = len(x) - 1",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(n):",
+      "        if x[i] < x[i + 1]:",
+      "            temp = x[i]",
+      "            x[i] = x[i + 1]",
+      "            x[i + 1] = temp",
+      "            swapped = True",
+      "print(x)"
+     ],
+     "explain": "<p>The only change from an ascending sort is <code>&lt;</code> in the <code>if</code>.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the passes",
+     "task": "<p>Sort <code>[4, 3, 2, 1]</code> into ascending order and count the passes, including the last pass with no swaps. It should output <code>[1, 2, 3, 4]</code> and <code>Passes: 4</code>.</p>",
+     "starter": [
+      "x = [4, 3, 2, 1]",
+      ""
+     ],
+     "solution": [
+      "x = [4, 3, 2, 1]",
+      "n = len(x) - 1",
+      "passes = 0",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    passes = passes + 1",
+      "    for i in range(n):",
+      "        if x[i] > x[i + 1]:",
+      "            temp = x[i]",
+      "            x[i] = x[i + 1]",
+      "            x[i + 1] = temp",
+      "            swapped = True",
+      "print(x)",
+      "print(\"Passes:\", passes)"
+     ],
+     "explain": "<p>Add 1 to <code>passes</code> at the start of every pass. A list in reverse order is the worst case: it needs the most passes.</p>"
+    }
+   ],
+   "remember": [
+    "Keep doing passes while swaps happen.",
+    "Set <code>swapped = False</code> at the start of each pass.",
+    "Use <code>&gt;</code> for ascending and <code>&lt;</code> for descending."
+   ]
+  },
+  {
+   "id": "tracing-search-and-sort",
+   "lesson": "tracing-search-and-sort",
+   "title": "Tracing search and sort",
+   "intro": "<p>Exam questions often give you a search or a sort and a half-empty trace table. Work one line at a time and never skip ahead.</p>",
+   "steps": [
+    "Read the whole program first, and find the loop.",
+    "Fill in the first row with the starting values.",
+    "On each iteration, check the loop test first, then the <code>if</code>.",
+    "Write only the values that change, on a new row.",
+    "In a sort trace, write the elements that change after each swap.",
+    "In a search trace, stop when <code>found</code> becomes True or the list ends.",
+    "Run the program and check your last rows against its output."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/trace-sort-example.svg",
+     "alt": "One pass of a bubble sort on 5, 1, 3 traced in a table with columns i, s[0], s[1] and s[2]. The first row holds 5, 1, 3. When i is 0, s[0] becomes 1 and s[1] becomes 5. When i is 1, s[1] becomes 3 and s[2] becomes 5. Write the elements that change after each swap. The result is 1, 3, 5",
+     "width": 640,
+     "height": 470,
+     "caption": "A sort trace has a column for each element."
+    }
+   ],
+   "example": {
+    "title": "a search that stops early",
+    "intro": "<p>Here is a search and its finished trace table. Click <strong>Try it</strong> to check the output.</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">i</th><th scope=\"col\">found</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td>0</td><td>False</td><td></td></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td></td><td>True</td><td></td></tr><tr><td></td><td></td><td>2</td></tr></tbody></table></div>",
+    "code": [
+     "s = [17, 4, 35, 17]",
+     "n = len(s)",
+     "found = False",
+     "i = 0",
+     "while i < n and not found:",
+     "    if s[i] == 35:",
+     "        found = True",
+     "    else:",
+     "        i = i + 1",
+     "print(i)"
+    ],
+    "pseudo": [
+     "Found ← FALSE",
+     "I ← 1",
+     "WHILE I <= 4 AND NOT Found DO",
+     "  IF S[I] = 35",
+     "    THEN",
+     "      Found ← TRUE",
+     "    ELSE",
+     "      I ← I + 1",
+     "  ENDIF",
+     "ENDWHILE",
+     "OUTPUT I"
+    ],
+    "explain": [
+     "The program shows <code>2</code>, the index where 35 is.",
+     "When 35 is found, the <code>else</code> does not run, so <code>i</code> stays 2.",
+     "The pseudocode would output 3, because its array starts at 1. The second 17 is never checked."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace this search that counts the 3s. The first row is done for you.",
+     "code": [
+      "v = [3, 8, 3, 5]",
+      "count = 0",
+      "for i in range(len(v)):",
+      "    if v[i] == 3:",
+      "        count = count + 1",
+      "print(count)"
+     ],
+     "columns": [
+      "i",
+      "count",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "1",
+       ""
+      ],
+      [
+       "1",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "2",
+       ""
+      ],
+      [
+       "3",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "2"
+      ]
+     ],
+     "given": 1,
+     "explain": "There are 3s at index 0 and index 2, so count becomes 1, then 2. A for loop checks every element, so i goes all the way to 3."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "i: 0, 1, 2, 3",
+     "why": "In the example, when found becomes True the else does not run, so i stays at 2.",
+     "right": "i: 0, 1, 2"
+    },
+    {
+     "wrong": "s[0]: 5, 1, 1, 1",
+     "why": "Only write an element when it changes, after a swap.",
+     "right": "s[0]: 5, 1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trace a search",
+     "task": "<p>Dry run this program on paper with a trace table (columns <code>i</code>, <code>pos</code> and <code>OUTPUT</code>). Then open it in the Python Editor to check the output.</p>",
+     "starter": [
+      "names = [\"Al\", \"Mo\", \"Jo\"]",
+      "pos = -1",
+      "for i in range(len(names)):",
+      "    if names[i] == \"Mo\":",
+      "        pos = i",
+      "print(pos)"
+     ],
+     "solution": [
+      "names = [\"Al\", \"Mo\", \"Jo\"]",
+      "pos = -1",
+      "for i in range(len(names)):",
+      "    if names[i] == \"Mo\":",
+      "        pos = i",
+      "print(pos)"
+     ],
+     "explain": "<p>The trace table:</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">i</th><th scope=\"col\">pos</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td></td><td>-1</td><td></td></tr><tr><td>0</td><td></td><td></td></tr><tr><td>1</td><td>1</td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td></td><td></td><td>1</td></tr></tbody></table></div>"
+    },
+    {
+     "level": "Medium",
+     "title": "Trace a pass",
+     "task": "<p>Dry run one pass on <code>[9, 4, 7]</code> with columns <code>i</code>, <code>x[0]</code>, <code>x[1]</code> and <code>x[2]</code>. Then run it to check the final list.</p>",
+     "starter": [
+      "x = [9, 4, 7]",
+      "for i in range(len(x) - 1):",
+      "    if x[i] > x[i + 1]:",
+      "        temp = x[i]",
+      "        x[i] = x[i + 1]",
+      "        x[i + 1] = temp",
+      "print(x)"
+     ],
+     "solution": [
+      "x = [9, 4, 7]",
+      "for i in range(len(x) - 1):",
+      "    if x[i] > x[i + 1]:",
+      "        temp = x[i]",
+      "        x[i] = x[i + 1]",
+      "        x[i + 1] = temp",
+      "print(x)"
+     ],
+     "explain": "<p>The trace table:</p><div class=\"table-wrap\"><table class=\"lesson-table pc-trace-table\"><thead><tr><th scope=\"col\">i</th><th scope=\"col\">x[0]</th><th scope=\"col\">x[1]</th><th scope=\"col\">x[2]</th></tr></thead><tbody><tr><td></td><td>9</td><td>4</td><td>7</td></tr><tr><td>0</td><td>4</td><td>9</td><td></td></tr><tr><td>1</td><td></td><td>7</td><td>9</td></tr></tbody></table></div><p>The program shows <code>[4, 7, 9]</code>.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Print the trace",
+     "task": "<p>Write a bubble sort for <code>[8, 5, 6]</code> that prints the list after every swap. Your output should match a trace: <code>[5, 8, 6]</code>, then <code>[5, 6, 8]</code>.</p>",
+     "starter": [
+      "x = [8, 5, 6]",
+      ""
+     ],
+     "solution": [
+      "x = [8, 5, 6]",
+      "n = len(x) - 1",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(n):",
+      "        if x[i] > x[i + 1]:",
+      "            temp = x[i]",
+      "            x[i] = x[i + 1]",
+      "            x[i + 1] = temp",
+      "            swapped = True",
+      "            print(x)"
+     ],
+     "explain": "<p>A <code>print</code> inside the <code>if</code>, after the swap, shows the list each time it changes. This is a good way to check a trace table you wrote by hand.</p>"
+    }
+   ],
+   "remember": [
+    "Trace one line at a time and never skip ahead.",
+    "In a sort trace, write the list after each swap.",
+    "Check the final row against the program's output."
+   ]
+  },
+  {
+   "id": "search-sort-quiz-and-project",
+   "lesson": "search-sort-quiz-and-project",
+   "title": "Putting it together: the leaderboard",
+   "intro": "<p>The section project sorts a sports league, then searches it. It uses parallel arrays, a bubble sort and a linear search.</p>",
+   "steps": [
+    "Store the team names and their points as parallel arrays.",
+    "Sort with a bubble sort. Use <code>&lt;</code> so the most points come first.",
+    "When you swap two points, swap the two team names too.",
+    "<code>j = i + 1</code> is the index of the next element. It keeps the lines short.",
+    "After the sort, index 0 is first place, so the place is <code>i + 1</code>.",
+    "Ask for a team, search the team list, and show <code>Not found</code> if <code>pos</code> is still -1.",
+    "Test with normal data, extreme data (the top team) and abnormal data (a team not in the league)."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/leaderboard-plan.svg",
+     "alt": "A structure diagram for the sports leaderboard. It splits into three parts: sort (most points first, swapping the team names too), show (each place, such as 1 Comets 15) and search (ask for a team and show its place). Team and points are parallel arrays. The program uses a bubble sort, then a linear search",
+     "width": 640,
+     "height": 450,
+     "caption": "Sort, show, then search."
+    },
+    {
+     "src": "python-course-2/parallel-swap.svg",
+     "alt": "Parallel arrays team (Lions, Comets, Owls, Foxes) and pts (9, 15, 4, 12). For a descending sort, 9 is less than 15, so index 0 and index 1 are swapped in both lists, giving Comets 15 then Lions 9. If only pts were swapped, Lions would get Comets' points",
+     "width": 640,
+     "height": 470,
+     "caption": "Swap both lists together."
+    }
+   ],
+   "example": {
+    "title": "a small league table",
+    "intro": "<p>Click <strong>Try it</strong>. Each team keeps its own points after the sort.</p>",
+    "code": [
+     "team = [\"Owl\", \"Ant\", \"Bee\"]",
+     "pts = [4, 9, 6]",
+     "n = len(pts) - 1",
+     "swapped = True",
+     "while swapped:",
+     "    swapped = False",
+     "    for i in range(n):",
+     "        j = i + 1",
+     "        if pts[i] < pts[j]:",
+     "            temp = pts[i]",
+     "            pts[i] = pts[j]",
+     "            pts[j] = temp",
+     "            temp = team[i]",
+     "            team[i] = team[j]",
+     "            team[j] = temp",
+     "            swapped = True",
+     "for i in range(len(team)):",
+     "    t = team[i]",
+     "    print(i + 1, t, pts[i])"
+    ],
+    "pseudo": [
+     "REPEAT",
+     "  Swapped ← FALSE",
+     "  FOR I ← 1 TO 2",
+     "    IF Pts[I] < Pts[I + 1]",
+     "      THEN",
+     "        // swap 2 Pts",
+     "        // swap 2 Team names",
+     "        Swapped ← TRUE",
+     "    ENDIF",
+     "  NEXT I",
+     "UNTIL NOT Swapped",
+     "FOR I ← 1 TO 3",
+     "  OUTPUT I, Team[I], Pts[I]",
+     "NEXT I"
+    ],
+    "explain": [
+     "The program shows <code>1 Ant 9</code>, <code>2 Bee 6</code> and <code>3 Owl 4</code>.",
+     "Every swap of <code>pts</code> is matched by a swap of <code>team</code>, so the lists stay parallel.",
+     "Each swap comment in the pseudocode stands for the three swap lines with Temp."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "print(i, t, pts[i])",
+     "why": "i starts at 0, so the winner would show as place 0.",
+     "right": "print(i + 1, t, pts[i])"
+    },
+    {
+     "wrong": "if pts[i] > pts[j]:",
+     "why": "> puts the fewest points first. A leaderboard needs the most points first.",
+     "right": "if pts[i] < pts[j]:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the places",
+     "task": "<p>The lists are already sorted. Turn this pseudocode into Python. It should output <code>1 Ant 9</code>, <code>2 Bee 6</code> and <code>3 Owl 4</code>.</p>",
+     "starter": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      "pts = [9, 6, 4]",
+      ""
+     ],
+     "solution": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      "pts = [9, 6, 4]",
+      "for i in range(3):",
+      "    t = team[i]",
+      "    print(i + 1, t, pts[i])"
+     ],
+     "pseudo": [
+      "FOR I ← 1 TO 3",
+      "  OUTPUT I, Team[I], Pts[I]",
+      "NEXT I"
+     ],
+     "explain": "<p>Pseudocode arrays start at 1, so <code>I</code> is already the place. Python needs <code>i + 1</code>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Find the place",
+     "task": "<p>The league is sorted. Ask for a team and output its place with a linear search, or <code>Not found</code>. Test it: Bee gives <code>Place 2</code> and Elk gives <code>Not found</code>.</p>",
+     "starter": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      ""
+     ],
+     "solution": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      "want = input(\"Team: \")",
+      "pos = -1",
+      "for i in range(len(team)):",
+      "    if team[i] == want:",
+      "        pos = i",
+      "if pos == -1:",
+      "    print(\"Not found\")",
+      "else:",
+      "    print(\"Place\", pos + 1)"
+     ],
+     "solution_pseudo": [
+      "INPUT Want",
+      "Pos ← -1",
+      "FOR I ← 1 TO 3",
+      "  IF Team[I] = Want",
+      "    THEN",
+      "      Pos ← I",
+      "  ENDIF",
+      "NEXT I",
+      "IF Pos = -1",
+      "  THEN",
+      "    OUTPUT \"Not found\"",
+      "  ELSE",
+      "    OUTPUT \"Place \", Pos",
+      "ENDIF"
+     ],
+     "explain": "<p>The list is sorted, so the index plus 1 is the place.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A new result",
+     "task": "<p>Ask for a new team and its points. Add them to the end of both lists, sort the league again and show every place. Test it: Elk with 7 points gives <code>1 Ant 9</code>, <code>2 Elk 7</code>, <code>3 Bee 6</code> and <code>4 Owl 4</code>.</p>",
+     "starter": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      "pts = [9, 6, 4]",
+      ""
+     ],
+     "solution": [
+      "team = [\"Ant\", \"Bee\", \"Owl\"]",
+      "pts = [9, 6, 4]",
+      "nm = input(\"Team: \")",
+      "team.append(nm)",
+      "p = int(input(\"Points: \"))",
+      "pts.append(p)",
+      "n = len(pts) - 1",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(n):",
+      "        j = i + 1",
+      "        if pts[i] < pts[j]:",
+      "            temp = pts[i]",
+      "            pts[i] = pts[j]",
+      "            pts[j] = temp",
+      "            temp = team[i]",
+      "            team[i] = team[j]",
+      "            team[j] = temp",
+      "            swapped = True",
+      "for i in range(len(team)):",
+      "    t = team[i]",
+      "    print(i + 1, t, pts[i])"
+     ],
+     "explain": "<p>Append to both lists so they stay parallel. The sort then moves the new team up to its place, swapping both lists together.</p>"
+    }
+   ],
+   "remember": [
+    "When sorting parallel arrays, swap both lists together.",
+    "Sort first, then the index shows the place.",
+    "Plan the parts, then build and test one at a time."
+   ]
+  }
+ ]
+}
