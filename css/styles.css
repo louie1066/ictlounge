@@ -7083,6 +7083,8 @@ body.ppf-viewing { overflow: hidden; }
 .gm-card--spin { animation: gm-spin var(--gm-spin-ms, 2000ms) cubic-bezier(0.45, 0, 0.25, 1) both; }
 @keyframes gm-spin { from { transform: perspective(900px) rotateY(0deg); } to { transform: perspective(900px) rotateY(var(--gm-turns, 1080deg)); } }
 .gm-card--open { animation: gm-card-pop 0.5s ease-out both; }
+.gm-card--open .gm-final { animation: gm-name-in 0.7s ease-out both; }   /* the final names fade in when the cards stop */
+@keyframes gm-name-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes gm-card-pop { 0% { transform: scale(0.96); } 60% { transform: scale(1.04); } 100% { transform: none; } }
 
 /* Confetti: soft paper bits that fall from the top of the stage. */
@@ -7094,7 +7096,7 @@ body.ppf-viewing { overflow: hidden; }
   .gm-cards { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gm-stage--busy .gm-status, .gm-card--spin, .gm-card--open, .gm-bit { animation: none; }
+  .gm-stage--busy .gm-status, .gm-card--spin, .gm-card--open, .gm-card--open .gm-final, .gm-bit { animation: none; }
 }
 
 /* ---------- Computing History Timeline (blog/computing-history-timeline). Intro page: a sideways-scrolling timeline,

@@ -20,7 +20,7 @@
   var MAX_FILE_BYTES = 5 * 1024 * 1024;
   var ANIMATION_MS = 4000;   // the whole reveal, from the button press to the finished groups
   var STOP_MS = 3800;        // every card stops spinning and shows its final names at this time
-  var TURNS = 6;             // full turns each card makes (fast in the middle, slowing down at the end)
+  var TURNS = 16;            // full turns each card makes (fast in the middle, slowing down at the end)
   var SWAP_MS = 70;          // the names on a spinning card change this often (less often as the cards slow down)
   // Card colours: one hue each. The CSS turns a hue into soft card colours for light and dark mode.
   var HUES = [210, 345, 150, 35, 270, 180, 15, 85, 300, 55, 235, 0];
