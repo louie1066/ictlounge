@@ -636,6 +636,12 @@
       g.target = null; g.keep(); g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
+    // Restart: puts this puzzle back to how it began (the starter code, Pip and the board). Stars and the other puzzles stay.
+    g.restart = el("button", "bc-icon-btn bc-restart", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    g.restart.type = "button";
+    g.restart.setAttribute("aria-label", "Start this puzzle again");
+    g.restart.addEventListener("click", function () { g.restartPuzzle(); });
+
     var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
     // Build-your-own puzzle: go back and move the present or the snowmen.
     g.remake = el("button", "bc-small-button bc-remake", "Change my puzzle");
@@ -649,6 +655,7 @@
       g.hintBtn.addEventListener("click", function () { g.hint(); });
       codeHead.appendChild(g.hintBtn);
     }
+    codeHead.appendChild(g.restart);
     codeHead.appendChild(g.clear);
     g.code = el("div", "bc-code");
     g.code.appendChild(codeHead);
@@ -824,6 +831,7 @@
     g.setCounter(0);
     var hello = p.kind === "hello";
     g.code.hidden = hello || g.making;
+    g.restart.hidden = g.reveal || p.kind === "build";      // not on the real code step (nothing to redo) or the build-your-own puzzle (it has "Change my puzzle")
     g.maker.hidden = !g.making;
     g.remake.hidden = !g.custom || g.making;
     g.root.classList.toggle("bc-app--hello", hello);
@@ -1577,6 +1585,16 @@
     g.drawMaps();
     g.tell("Stopped! Change Pip's code, then tap Go.");
     g.go.focus({ preventScroll: true });
+  };
+
+  // Restart: forget the saved code for this puzzle and load it again from its starter (Pip's Coding Quest stops a run first).
+  Game.prototype.restartPuzzle = function () {
+    var g = this;
+    if (g.running) { if (g.data.help) g.stop(); else return; }
+    SOUND.tap();
+    delete state.code[g.puzzle().id];
+    g.load(g.index, true);
+    g.tell("Let's start again. " + g.puzzle().say);
   };
 
   // Menu (the Back button): the course page, where the sections are. The code is already saved after every change.
