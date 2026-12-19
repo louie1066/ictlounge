@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" width="640" height="470" font-family="Arial, Helvetica, sans-serif">
+  <title>Four steps. times starts as an empty list. times.append(8) gives a list holding 8. append(15) adds 15 on the end, and append(22) adds 22 on the end, so the list grows by one each time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="470" fill="#ffffff"/>
+  <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">append adds to the end</text>
+  <rect x="20" y="70" width="270" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="109" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">times = []</text>
+  <path d="M292 100H330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="70" width="90" height="60" rx="6" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="450" y="108" font-size="20" text-anchor="start" fill="#475569" xml:space="preserve">empty</text>
+  <rect x="20" y="162" width="270" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="201" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">times.append(8)</text>
+  <path d="M292 192H330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="162" width="90" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="385.0" y="201.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="20" y="254" width="270" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="293" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">times.append(15)</text>
+  <path d="M292 284H330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="254" width="90" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="385.0" y="293.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="430" y="254" width="90" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475.0" y="293.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="20" y="346" width="270" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="385" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">times.append(22)</text>
+  <path d="M292 376H330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="346" width="90" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="385.0" y="385.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="430" y="346" width="90" height="60" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="475.0" y="385.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="520" y="346" width="90" height="60" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="565.0" y="385.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">22</text>
+  <text x="320" y="446" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The list grows by one each time.</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>Night temperatures -3, -7, -1 and -5. Starting highest at 0 gives the wrong answer 0, because every value is below 0 and 0 is not in the list. Starting at night[0] gives the right answer, -1</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Night temperatures: why start from [0]?</text>
+  <rect x="100" y="62" width="110" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="155.0" y="104.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-3</text>
+  <rect x="210" y="62" width="110" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="265.0" y="104.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-7</text>
+  <rect x="320" y="62" width="110" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="375.0" y="104.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-1</text>
+  <rect x="430" y="62" width="110" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="485.0" y="104.08" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">-5</text>
+  <rect x="20" y="152" width="290" height="200" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="190" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">highest = 0</text>
+  <text x="165" y="232" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">No value beats 0,</text>
+  <text x="165" y="258" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">so the answer is 0.</text>
+  <text x="160" y="316" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">0 is not in the list!</text>
+  <path d="M274 298L298 322M298 298L274 322" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="330" y="152" width="290" height="200" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="190" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">highest = night[0]</text>
+  <text x="475" y="232" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Starts at -3, then</text>
+  <text x="475" y="258" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">-1 beats it.</text>
+  <text x="460" y="316" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Answer: -1</text>
+  <path d="M572 310L581.8 321.2L600 298.8" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="400" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start from the first element, not from 0.</text>
+</svg>
