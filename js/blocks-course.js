@@ -495,6 +495,7 @@
   function Game(root, data) {
     this.root = root;
     this.data = data;
+    if (data.reorder) root.classList.add("bc-reorder");     // grab cursor on placed blocks (desktop)
     this.index = 0;
     this.program = [];
     this.target = null;      // the repeat block that new blocks go into, or null for the main code
@@ -1003,7 +1004,7 @@
     var g = this;
     node.addEventListener("pointerdown", function (e) {
       if (g.running || (e.pointerType === "mouse" && e.button !== 0)) return;
-      var id = e.pointerId, sx = e.clientX, sy = e.clientY, ghost = null, out = false;
+      var id = e.pointerId, sx = e.clientX, sy = e.clientY, ghost = null, out = false, drop = null;
       function leaving(x, y) {                      // outside the code area, with a little room so a wobble does not count
         var r = g.strip.getBoundingClientRect(), m = 12;
         return x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m;
@@ -1025,6 +1026,8 @@
         ghost.style.top = ev.clientY + "px";
         out = leaving(ev.clientX, ev.clientY);
         ghost.classList.toggle("is-leaving", out);
+        drop = g.data.reorder && !out ? g.dropAt(list, list[i], ev.clientX, ev.clientY) : null;     // where it would land (courses with "reorder")
+        g.showDrop(drop);
       }
       function end(ev) {
         if (ev.pointerId !== id) return;
@@ -1033,15 +1036,74 @@
         document.removeEventListener("pointercancel", end);
         if (!ghost) return;                         // it was a tap: the click handler takes the block away
         ghost.remove();
+        g.showDrop(null);
         node.classList.remove("is-dragging");
         g.justDragged = true;                       // the click that follows a drag must not remove it a second time
         setTimeout(function () { g.justDragged = false; }, 80);
         if (out && ev.type === "pointerup" && !g.running) g.remove(list, i);
+        else if (drop && ev.type === "pointerup" && !g.running) g.moveBlock(list, i, drop);
       }
       document.addEventListener("pointermove", move, { passive: false });
       document.addEventListener("pointerup", end);
       document.addEventListener("pointercancel", end);
     });
+  };
+
+  // Reorder (a course with "reorder": true in its course.json). Every list of blocks on the screen is a "zone": Pip's code,
+  // the inside of each repeat or if box, each card. A block can be dropped in any zone of its own code, never inside itself.
+  function height(b) { return b.body ? 1 + Math.max.apply(null, [0].concat(b.body.map(height))) : 0; }     // boxes inside boxes: a lone repeat is 1
+
+  Game.prototype.fits = function (block, zone, src) {
+    var g = this;
+    if (zone.root !== src.root) return false;                                                   // another card's code
+    if (block.body && zone.owner && (zone.owner === block || g.inside(block, zone.owner))) return false;     // not inside itself
+    if (block.body && g.data.nest) {                                                            // the course's limit on boxes inside boxes
+      var d = zone.owner ? depthOf(zone.root, zone.owner, 1) : 0;
+      if (d + height(block) > g.data.nest) return false;
+    }
+    return true;
+  };
+
+  // Which zone is under the finger, and the place in it where the block would land: {zone, index, x, y, h} or null.
+  Game.prototype.dropAt = function (list, block, x, y) {
+    var g = this, src = g.zones.filter(function (z) { return z.list === list; })[0];
+    if (!src) return null;
+    for (var k = g.zones.length - 1; k >= 0; k--) {          // inner zones come later in the list, so the deepest one wins
+      var z = g.zones[k], r = z.el.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom || !g.fits(block, z, src)) continue;
+      var items = [].slice.call(z.el.children).filter(function (c) { return c.classList.contains("bc-loop") || c.classList.contains("bc-block--placed"); });
+      var at = items.length;
+      for (var n = 0; n < items.length; n++) {               // before the first block that is below, or whose middle is to the right
+        var b = items[n].getBoundingClientRect();
+        if (y < b.top || (y <= b.bottom && x < b.left + b.width / 2)) { at = n; break; }
+      }
+      var prev = items[at - 1] ? items[at - 1].getBoundingClientRect() : null, next = items[at] ? items[at].getBoundingClientRect() : null;
+      var after = prev && (!next || (next.top >= prev.bottom - 2 && y <= prev.bottom));     // the end of a row, when the next block wraps to the row below
+      var h = after ? prev.height : next ? next.height : Math.min(r.height, 60);
+      return { zone: z, index: at, h: h, x: after ? prev.right + 4 : next ? next.left - 4 : r.left + 12,
+               y: after ? prev.top : next ? next.top : r.top + (r.height - h) / 2 };
+    }
+    return null;
+  };
+
+  // The coloured bar that shows where the block will land (position: fixed, so nothing moves while dragging).
+  Game.prototype.showDrop = function (d) {
+    var g = this;
+    if (!d) { if (g.dropMark) { g.dropMark.remove(); g.dropMark = null; } return; }
+    if (!g.dropMark) { g.dropMark = el("div", "bc-drop-mark"); g.dropMark.setAttribute("aria-hidden", "true"); g.root.appendChild(g.dropMark); }
+    g.dropMark.style.left = d.x + "px"; g.dropMark.style.top = d.y + "px"; g.dropMark.style.height = d.h + "px";
+  };
+
+  Game.prototype.moveBlock = function (list, i, drop) {
+    var g = this, block = list[i], to = drop.zone.list;
+    var at = to === list && drop.index > i ? drop.index - 1 : drop.index;      // taking the block out first shifts the places after it
+    if (to === list && at === i) return;                                        // dropped where it was
+    list.splice(i, 1);
+    to.splice(at, 0, block);
+    SOUND.tap();
+    g.placePip(g.puzzle().pip, true);
+    g.keep();
+    g.drawStrip();
   };
 
   Game.prototype.inside = function (block, wanted) {
@@ -1058,7 +1120,10 @@
       g.strip.appendChild(el("span", "bc-strip-empty", "Tap the blocks below"));
       g.strip.firstChild.setAttribute("aria-hidden", "true");
     }
-    function draw(list, into, prefix) {
+    g.zones = [];                                  // every list of blocks on screen, for dropping a dragged block (reorder)
+    function draw(list, into, prefix, owner, root) {
+      root = root || list;
+      g.zones.push({ el: into, list: list, owner: owner || null, root: root });
       list.forEach(function (b, i) {
         var path = prefix === undefined ? String(i) : prefix + "." + i;
         if (b.op === "repeat" || b.op === "if") {
@@ -1105,7 +1170,7 @@
             if (!g.running) { g.target = b; g.into = path.charAt(0) === "m" ? "routine" : "main"; g.drawStrip(); }
           });
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
-          draw(b.body, body, path);
+          draw(b.body, body, path, b, root);
           // Repeats inside repeats (Pip's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
           if (g.data.nest && b.body.some(function (x) { return x.body; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end", "+")).setAttribute("aria-hidden", "true");
           box.appendChild(head); box.appendChild(body);
