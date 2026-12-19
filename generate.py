@@ -3175,6 +3175,7 @@ BLOG_CATEGORIES = {
     "computing-history": {
         "label": "Computing History",
         "description": "How computers, networks and software developed, told as clear stories with their sources.",
+        "menu_blurb": "How computers, networks and software developed",   # header menu card (2 lines at most)
         "intro": "How computers, networks and software developed, told as clear stories. Every article lists its sources and the credit for every picture.",
         "body": [
             "Computing history is the story of machines that began as room-sized calculators and became the phones, laptops and servers we use every day. The articles here follow the people, companies and inventions behind that change, from early electronic computers and the first commercial machines to the networks and software that connect them today.",
@@ -3188,6 +3189,7 @@ BLOG_CATEGORIES = {
     "gaming-history": {
         "label": "Gaming History",
         "description": "The companies, consoles and games that shaped video gaming, including the retro classics.",
+        "menu_blurb": "The companies, consoles and games that shaped gaming",   # header menu card (2 lines at most)
         "intro": "The companies, consoles and games that shaped video gaming, from the first arcade machines to retro classics. Every article lists its sources and the credit for every picture.",
         "body": [
             "Video games grew from simple experiments into a major entertainment industry. The articles here look at the companies, consoles and games that shaped that story, from the first arcade machines and home consoles to the retro classics that many players still remember.",
@@ -3295,7 +3297,8 @@ def blog_menu_rows(root):
             if key == "timelines":
                 links += [(f"{root}{timeline_url(tl)}", tl["slug"], tl["title"], tl["menu_blurb"]) for tl in live_timelines()]
             elif key in BLOG_CATEGORIES and key in with_posts:
-                links.append((f"{root}blog/{key}/index.html", key, BLOG_CATEGORIES[key]["label"], BLOG_CATEGORIES[key]["description"]))
+                links.append((f"{root}blog/{key}/index.html", key, BLOG_CATEGORIES[key]["label"],
+                              BLOG_CATEGORIES[key].get("menu_blurb", BLOG_CATEGORIES[key]["description"])))
         if links:
             rows.append((heading, links))
     return rows
