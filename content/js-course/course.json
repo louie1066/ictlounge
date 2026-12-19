@@ -16,6 +16,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "js-course/section-1-meet-js.svg", "width": 480, "height": 340,
+                 "alt": "A console where the line console.log(Hello) prints Hello, and 2 + 3 gives 5, with chips for text, a number and a comment"},
    "title": "Meet JavaScript",
    "summary": "Find out what JavaScript does, write your first line with console.log, use text and numbers, do simple maths, add comments and read an error message.",
    "file": "section-1.json",
@@ -23,41 +25,57 @@
   },
   {
    "number": 2,
+     "picture": {"src": "js-course/section-2-variables.svg", "width": 480, "height": 340,
+                 "alt": "A variable called score holds 10; after score equals score plus 1 it holds 11. Below, const PI equals 3.14 never changes"},
    "title": "Variables",
    "summary": "Store values in labelled boxes with let and const, name them well, join text, use template strings and do maths with variables."
   },
   {
    "number": 3,
+     "picture": {"src": "js-course/section-3-decisions.svg", "width": 480, "height": 340,
+                 "alt": "A decision: if age is 18 or more, the program says Welcome; otherwise it says Sorry"},
    "title": "Making Decisions",
    "summary": "Compare values, choose what to do with if, else and else if, combine tests with and, or and not, and roll random numbers."
   },
   {
    "number": 4,
+     "picture": {"src": "js-course/section-4-loops.svg", "width": 480, "height": 340,
+                 "alt": "A loop that repeats three times with i counting 0, 1, 2, and the console output Hello 0, Hello 1, Hello 2"},
    "title": "Loops",
    "summary": "Repeat a job with for and while loops, count up and down, keep a running total, and stop a loop that never ends."
   },
   {
    "number": 5,
+     "picture": {"src": "js-course/section-5-functions.svg", "width": 480, "height": 340,
+                 "alt": "A function called greet takes the input Ada and gives back Hello, Ada!"},
    "title": "Functions",
    "summary": "Make your own named recipes of code, give them information with parameters, get answers back with return, and use built-in functions."
   },
   {
    "number": 6,
+     "picture": {"src": "js-course/section-6-arrays.svg", "width": 480, "height": 340,
+                 "alt": "An array called fruits holding apple, pear and plum in boxes numbered 0, 1 and 2, with fruits[1] pointing at pear"},
    "title": "Arrays",
    "summary": "Keep a list of values in an array, read and change its items, loop through it, find things and work out the highest, lowest and average."
   },
   {
    "number": 7,
+     "picture": {"src": "js-course/section-7-page-tree.svg", "width": 480, "height": 340,
+                 "alt": "The page seen as a tree: html at the top, body below it, and h1, p and button inside the body; querySelector picks the p element"},
    "title": "Talking to the Page",
    "summary": "See the page as a tree, find elements with querySelector, change their text, style and classes, and add new elements."
   },
   {
    "number": 8,
+     "picture": {"src": "js-course/section-8-events.svg", "width": 480, "height": 340,
+                 "alt": "A button that adds one to a counter each time it is clicked, and a text box whose typed value is read by the program"},
    "title": "Events and Input",
    "summary": "Run code when something happens: clicks, typing and timers. Make a counter, read input boxes and check what visitors type."
   },
   {
    "number": 9,
+     "picture": {"src": "js-course/section-9-quiz-game.svg", "width": 480, "height": 340,
+                 "alt": "A quiz game screen: the question 2 + 3, three answer buttons with 5 marked correct in green, and a score of 1"},
    "title": "Final Project: Quiz Game",
    "summary": "Plan, build and test a quiz game with questions, a score and an end screen, then print your certificate."
   }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A button that adds one to a counter each time it is clicked, and a text box whose typed value is read by the program</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="44" width="120" height="56" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="74" y="80" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700">Click me</text>
+  <path d="M136 72H176" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="156" y="58" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700">click</text>
+  <rect x="178" y="44" width="124" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="80" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">count++</text>
+  <path d="M304 72H340" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="342" y="34" width="124" height="76" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="404" y="62" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Clicks:</text>
+  <text x="404" y="98" font-size="30" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">3</text>
+  <rect x="14" y="190" width="180" height="46" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+  <text x="26" y="221" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ada</text>
+  <rect x="80" y="200" width="2" height="26" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="104" y="266" font-size="18" text-anchor="middle" fill="#475569">text box</text>
+  <path d="M196 213H246" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="222" y="200" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700">type</text>
+  <rect x="248" y="188" width="220" height="50" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="358" y="221" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">value = "Ada"</text>
+</svg>

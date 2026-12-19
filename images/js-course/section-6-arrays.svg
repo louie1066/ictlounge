@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>An array called fruits holding apple, pear and plum in boxes numbered 0, 1 and 2, with fruits[1] pointing at pear</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="50" y="130" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="110" y="170" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"apple"</text>
+  <text x="110" y="222" font-size="21" text-anchor="middle" fill="#475569" font-weight="700">0</text>
+  <rect x="190" y="130" width="120" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="250" y="170" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"pear"</text>
+  <text x="250" y="222" font-size="21" text-anchor="middle" fill="#475569" font-weight="700">1</text>
+  <rect x="330" y="130" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="390" y="170" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">"plum"</text>
+  <text x="390" y="222" font-size="21" text-anchor="middle" fill="#475569" font-weight="700">2</text>
+  <text x="240" y="56" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">fruits[1]</text>
+  <path d="M240 66V126" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="240" y="292" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">fruits.length is 3</text>
+</svg>

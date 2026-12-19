@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A decision: if age is 18 or more, the program says Welcome; otherwise it says Sorry</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <polygon points="240,38 350,90 240,142 130,90" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="98" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">age &gt;= 18 ?</text>
+  <path d="M130 90H90V180" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="112" y="78" font-size="18" text-anchor="end" fill="#1e293b" font-weight="700">true</text>
+  <path d="M350 90H390V180" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="368" y="78" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">false</text>
+  <rect x="20" y="182" width="140" height="50" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="90" y="215" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Welcome</text>
+  <rect x="320" y="182" width="140" height="50" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="390" y="215" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Sorry</text>
+  <rect x="90" y="264" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="102" y="290" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">if (age &gt;= 18) { ... }</text>
+</svg>
