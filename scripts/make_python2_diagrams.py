@@ -1549,6 +1549,242 @@ def search_sort_diagrams():
     save("leaderboard-plan.svg", "A structure diagram for the sports leaderboard. It splits into three parts: sort (most points first, swapping the team names too), show (each place, such as 1 Comets 15) and search (ask for a team and show its place). Team and points are parallel arrays. The program uses a bubble sort, then a linear search", b, h=450)
 
 
+def grid_cells(x, y, data, cw, ch, fills=None, size=22, mono=False):
+    """A 2D grid of boxes. data: list of rows. fills: {(r, c): colour pair}."""
+    out = []
+    for r, row in enumerate(data):
+        for c, v in enumerate(row):
+            col = (fills or {}).get((r, c), WHITE)
+            out.append(box(x + c * cw, y + r * ch, cw, ch, col, rx=4, sw=2))
+            if v != "":
+                out.append(text(x + c * cw + cw / 2, y + r * ch + ch / 2 + size * 0.36, str(v), size, bold=True, mono=mono))
+    return out
+
+
+def grid_diagrams():
+    # --- Section 7: 2D Arrays ------------------------------------------------------------------------------
+    G, R, A, P = "#15803d", "#b91c1c", "#b45309", "#6d28d9"
+    seats = [["Ava", "Ben", "Cal"], ["Dev", "Eli", "Fay"], ["Gus", "Hal", "Ivy"]]
+
+    # 1 Rows and columns
+    cw, ch, x0, y0 = 130, 70, 170, 96
+    f = {(1, c): BLUE for c in range(3)}
+    f.update({(r, 2): PURPLE for r in range(3)})
+    f[(1, 2)] = GREEN
+    b = [text(320, 38, "A 2D array: rows and columns", 28, bold=True)]
+    b += [text(x0 + c * cw + cw / 2, 84, f"column {c}", 19, bold=True, fill=P) for c in range(3)]
+    b += [text(x0 - 14, y0 + r * ch + ch / 2 + 7, f"row {r}", 20, anchor="end", bold=True, fill=BLUE[1]) for r in range(3)]
+    b += grid_cells(x0, y0, seats, cw, ch, f, size=24)
+    b += [box(20, 330, 600, 60, GREY), text(320, 369, "seats[1][2]  is  Fay", 24, mono=True, bold=True)]
+    b += [text(320, 430, "Row 1 goes across. Column 2 goes down. Fay is where they cross.", 19, fill=LINE)]
+    save("grid-rows-columns.svg", "The seating plan drawn as a grid of 3 rows and 3 columns: Ava, Ben, Cal in row 0; Dev, Eli, Fay in row 1; Gus, Hal, Ivy in row 2. Row 1 is shaded across the grid. Column 2 is shaded down the grid. Fay is where they cross: seats[1][2]", b, h=470)
+
+    # 2 Row first, then column
+    cw, ch, x0, y0 = 120, 60, 260, 76
+    f = {(2, c): AMBER for c in range(3)}
+    f[(2, 0)] = GREEN
+    b = [text(320, 38, "seats[2][0]: row first, then column", 27, bold=True)]
+    b += [text(x0 - 14, y0 + r * ch + ch / 2 + 7, f"row {r}", 20, anchor="end", bold=True, fill=LINE) for r in range(3)]
+    b += grid_cells(x0, y0, seats, cw, ch, f, size=22)
+    b += [arrow(f"M{x0 - 120} {y0 + 10}V{y0 + 2.5 * ch}H{x0 - 80}", color=A)]
+    b += [text(x0 - 150, y0 + 30, "1", 30, bold=True, fill=A), text(x0 + cw / 2, y0 + 3 * ch + 34, "2", 30, bold=True, fill=G)]
+    b += [box(20, 300, 600, 56, AMBER), text(40, 336, "1.  [2] goes down to row 2", 22, anchor="start", bold=True)]
+    b += [box(20, 366, 600, 56, GREEN), text(40, 402, "2.  [0] goes along to column 0: Gus", 22, anchor="start", bold=True)]
+    save("grid-lookup.svg", "Finding seats[2][0] in two steps. Step 1: the row index 2 goes down to the bottom row, Gus, Hal, Ivy. Step 2: the column index 0 goes along that row to the first cell, Gus", b, h=450)
+
+    # 3 Index 0 in Python, 1 in pseudocode
+    cw, ch = 64, 50
+    b = [text(320, 38, "Two ways to number the same grid", 27, bold=True)]
+    for k, (gx, start, label, code, col) in enumerate([(90, 0, "Python", "seats[0][0]", GREEN), (390, 1, "Pseudocode", "Seats[1, 1]", PURPLE)]):
+        b += [text(gx + 1.5 * cw, 84, label, 24, bold=True, fill=col[1])]
+        b += [text(gx + c * cw + cw / 2, 116, str(start + c), 20, bold=True, fill=col[1]) for c in range(3)]
+        b += [text(gx - 12, 128 + r * ch + ch / 2 + 7, str(start + r), 20, anchor="end", bold=True, fill=col[1]) for r in range(3)]
+        b += grid_cells(gx, 128, [["Ava", "", ""], ["", "", ""], ["", "", ""]], cw, ch, {(0, 0): col}, size=18)
+        b += [box(gx - 40, 300, 272, 56, col), text(gx + 96, 336, code, 23, mono=True, bold=True)]
+    b += [text(320, 410, "The same cell: top left, row first, then column", 21, bold=True)]
+    b += [text(320, 444, "Pseudocode puts both numbers in one pair of brackets", 19, fill=LINE)]
+    save("grid-index-0-1.svg", "The same 3 by 3 grid numbered two ways. Python numbers the rows and columns 0, 1, 2, and the top left cell is seats[0][0]. Pseudocode numbers them 1, 2, 3, and the same cell is Seats[1, 1]", b, h=460)
+
+    # 4 Change one cell
+    cw, ch = 64, 50
+    free = [["-"] * 4 for _ in range(3)]
+    after = [row[:] for row in free]
+    after[1][2] = "X"
+    b = [text(320, 38, "Book one seat", 28, bold=True)]
+    b += [text(32, 84, "Before", 22, anchor="start", bold=True, fill=LINE), text(352, 84, "After", 22, anchor="start", bold=True, fill=LINE)]
+    b += grid_cells(32, 98, free, cw, ch, size=24, mono=True)
+    b += grid_cells(352, 98, after, cw, ch, {(1, 2): GREEN}, size=24, mono=True)
+    b += [arrow("M300 173H344")]
+    b += [box(140, 290, 360, 60, BLUE), text(320, 329, "cinema[1][2] = \"X\"", 24, mono=True, bold=True)]
+    b += [text(320, 400, "Only row 1, seat 2 changes.", 22, bold=True), text(320, 436, "Every other seat stays free.", 20, fill=LINE)]
+    save("grid-change.svg", "Before: a cinema of 3 rows and 4 seats, all free, shown as dashes. The line cinema[1][2] = \"X\" changes one cell. After: row 1, seat 2 holds X and every other seat is still free", b, h=470)
+
+    # 5 len of rows and columns
+    cw, ch, x0, y0 = 80, 56, 250, 120
+    b = [text(320, 38, "How big is the grid?", 28, bold=True)]
+    b += [arrow(f"M{x0} 100H{x0 + 4 * cw}", color=P), text(x0 + 2 * cw, 86, "len(grid[0]) = 4 columns", 21, mono=True, bold=True, fill=P)]
+    b += [arrow(f"M{x0 - 20} {y0}V{y0 + 3 * ch}", color=G)]
+    b += [text(x0 - 34, y0 + 70, "len(grid)", 21, anchor="end", mono=True, bold=True, fill=G), text(x0 - 34, y0 + 100, "= 3 rows", 21, anchor="end", bold=True, fill=G)]
+    b += grid_cells(x0, y0, free, cw, ch, size=24, mono=True)
+    b += [box(20, 330, 600, 80, GREY), text(320, 362, "The big list holds the rows.", 21, bold=True), text(320, 394, "Each row holds the columns.", 21, bold=True)]
+    save("grid-len.svg", "A grid of 3 rows and 4 columns. An arrow down the side is labelled len(grid) = 3, the number of rows. An arrow along the top row is labelled len(grid[0]) = 4, the number of columns", b, h=440)
+
+    # 6 The order the loops visit the cells
+    cw, ch, x0, y0 = 120, 80, 200, 110
+    b = [text(320, 38, "The order the loops visit the cells", 27, bold=True)]
+    b += [text(x0 + c * cw + cw / 2, 96, f"c = {c}", 20, bold=True, fill=P, mono=True) for c in range(3)]
+    b += [text(x0 - 16, y0 + r * ch + ch / 2 + 7, f"r = {r}", 20, anchor="end", bold=True, fill=BLUE[1], mono=True) for r in range(2)]
+    b += grid_cells(x0, y0, [[1, 2, 3], [4, 5, 6]], cw, ch, {(0, c): BLUE for c in range(3)}, size=26)
+    b += [arrow(f"M{x0 + 30} {y0 + 62}H{x0 + 3 * cw - 24}", color=A)]
+    b += [arrow(f"M{x0 + 3 * cw - 24} {y0 + 62}L{x0 + 30} {y0 + ch + 20}", color=LINE)]
+    b += [arrow(f"M{x0 + 30} {y0 + ch + 62}H{x0 + 3 * cw - 24}", color=A)]
+    b += [box(20, 300, 600, 60, BLUE), text(320, 338, "Outer loop: picks the row (r)", 22, bold=True)]
+    b += [box(20, 370, 600, 60, PURPLE), text(320, 408, "Inner loop: goes along it (c = 0, 1, 2)", 22, bold=True)]
+    save("grid-loop-order.svg", "A grid of 2 rows and 3 columns holding 1 to 6. Numbered arrows show the order the loops visit the cells: along row 0 from left to right, then back to the start of row 1 and along it. The outer loop picks the row, r = 0 then r = 1. The inner loop goes along it, c = 0, 1, 2", b, h=460)
+
+    # 7 Printing a grid row by row
+    lines = ["for r in range(len(g)):", "    for c in range(len(g[0])):", "        print(g[r][c], end=\" \")", "    print()"]
+    b = [text(320, 38, "Print a grid row by row", 28, bold=True)]
+    b += code_panel(20, 66, 420, 170, lines, size=19, bands={2: "#fbbf24", 3: "#4ade80"})
+    b += [box(460, 66, 160, 170, WHITE), text(540, 100, "Output", 20, bold=True, fill=LINE), text(540, 150, "1 2 3", 28, mono=True, bold=True), text(540, 200, "4 5 6", 28, mono=True, bold=True)]
+    b += [box(20, 262, 600, 72, AMBER), text(320, 292, "end=\" \"  puts a space, not a new line", 21, bold=True), text(320, 320, "so the values in a row stay together", 19)]
+    b += [box(20, 346, 600, 72, GREEN), text(320, 376, "print()  lines up with the inner for", 21, bold=True), text(320, 404, "so it runs once after each row: a new line", 19)]
+    save("grid-print-rows.svg", "The code that prints a grid. print(g[r][c], end=\" \") runs inside the inner loop and keeps the values on one line with spaces. print() lines up with the inner loop, so it runs after each row and starts a new line. The output is 1 2 3, then 4 5 6 on the next line", b, h=460)
+
+    # 8 / 10 Step counter grid helpers
+    steps = [[4, 6, 5, 7, 3], [5, 2, 6, 4, 5], [7, 5, 8, 6, 4]]
+    names = ["Zoe", "Raj", "Mia"]
+    nw, cw, ch, x0 = 84, 70, 52, 50
+
+    def step_grid(y0, fills=None):
+        out = [text(x0 + nw + c * cw + cw / 2, y0 - 12, f"Day {c + 1}", 17, bold=True, fill=LINE) for c in range(5)]
+        for r in range(3):
+            out += [box(x0, y0 + r * ch, nw, ch, GREY, rx=4, sw=2), text(x0 + nw / 2, y0 + r * ch + ch / 2 + 8, names[r], 21, bold=True)]
+        out += grid_cells(x0 + nw, y0, steps, cw, ch, fills, size=22)
+        return out
+
+    # 8 Row totals
+    y0 = 90
+    b = [text(320, 38, "Row totals: add along each row", 27, bold=True)]
+    b += step_grid(y0, {(r, c): BLUE for r in range(3) for c in range(5)})
+    tx = x0 + nw + 5 * cw
+    for r in range(3):
+        cy = y0 + r * ch + ch / 2
+        b += [arrow(f"M{tx + 4} {cy}H{tx + 40}", color=A), box(tx + 44, y0 + r * ch + 4, 80, ch - 8, AMBER, rx=6), text(tx + 84, cy + 8, str(sum(steps[r])), 22, bold=True)]
+    b += [text(tx + 84, y0 - 12, "Total", 17, bold=True, fill=A)]
+    b += [box(20, 280, 600, 60, GREY), text(320, 318, "total = total + x", 23, mono=True, bold=True)]
+    b += [text(320, 384, "One total for each friend: Zoe 25, Raj 22, Mia 30", 20, bold=True)]
+    b += [text(320, 420, "The numbers are thousands of steps", 18, fill=LINE)]
+    save("grid-row-totals.svg", "The step counter grid: Zoe 4, 6, 5, 7, 3; Raj 5, 2, 6, 4, 5; Mia 7, 5, 8, 6, 4. An arrow runs along each row to its total at the end: Zoe 25, Raj 22, Mia 30", b, h=450)
+
+    # 9 Where total = 0 goes
+    good = ["for r in range(3):", "    total = 0", "    for x in steps[r]:", "        total = total + x", "    print(names[r], total)"]
+    bad = ["total = 0", "for r in range(3):", "    for x in steps[r]:", "        total = total + x", "    print(names[r], total)"]
+    b = [text(320, 38, "Where does total = 0 go?", 28, bold=True)]
+    b += [text(165, 82, "Inside the outer loop", 21, bold=True, fill=G), text(475, 82, "Before both loops", 21, bold=True, fill=R)]
+    b += code_panel(14, 96, 302, 170, good, size=16, bands={1: "#4ade80"})
+    b += code_panel(324, 96, 302, 170, bad, size=16, bands={0: "#f87171"})
+    for k, (nm, gv, bv) in enumerate(zip(names, [25, 22, 30], [25, 47, 77])):
+        y = 314 + k * 42
+        b += [text(140, y, f"{nm} {gv}", 23, anchor="end", mono=True, bold=True), tick(170, y - 8)]
+        b += [text(450, y, f"{nm} {bv}", 23, anchor="end", mono=True, bold=True), (tick(480, y - 8) if k == 0 else cross(480, y - 8))]
+    b += [text(165, 448, "Each row starts at 0", 19, fill=G, bold=True), text(475, 448, "The total keeps growing", 19, fill=R, bold=True)]
+    save("grid-reset-total.svg", "Where total = 0 goes. On the left, inside the outer loop: each row starts at 0, giving Zoe 25, Raj 22, Mia 30. On the right, before both loops: the total never goes back to 0 and keeps growing, giving Zoe 25, Raj 47, Mia 77", b, h=470)
+
+    # 10 Column totals
+    y0 = 90
+    b = [text(320, 38, "Column totals: add down each column", 27, bold=True)]
+    b += step_grid(y0, {(r, c): PURPLE for r in range(3) for c in range(5)})
+    by = y0 + 3 * ch
+    for c in range(5):
+        cx = x0 + nw + c * cw + cw / 2
+        b += [arrow(f"M{cx} {by + 4}V{by + 30}", color=A), box(cx - 30, by + 34, 60, 46, AMBER, rx=6), text(cx, by + 65, str(sum(r[c] for r in steps)), 22, bold=True)]
+    b += [text(x0 + nw / 2, by + 65, "Total", 18, bold=True, fill=A)]
+    b += [box(20, 340, 600, 60, GREY), text(320, 378, "total = total + row[c]", 23, mono=True, bold=True)]
+    b += [text(320, 430, "The column loop goes on the outside", 20, bold=True)]
+    save("grid-column-totals.svg", "The same step counter grid with an arrow down each column to a total underneath: Day 1 16, Day 2 13, Day 3 19, Day 4 17, Day 5 12. For column totals, the column loop is on the outside and the inner loop goes down the rows", b, h=450)
+
+    # 11 Build a grid row by row
+    b = [text(320, 38, "Build a grid one row at a time", 27, bold=True)]
+    b += chip(20, 66, 280, 50, "row.append(\"-\")", BLUE, 22, mono=True)
+    b += [text(320, 98, "four times: one row", 20, anchor="start", bold=True, fill=LINE)]
+    b += grid_cells(20, 130, [["-"] * 4], 70, 50, {(0, c): BLUE for c in range(4)}, size=24, mono=True)
+    b += [arrow("M310 155H360")]
+    b += chip(370, 130, 250, 50, "board.append(row)", GREEN, 20, mono=True)
+    b += [text(20, 236, "After three times round the outer loop:", 21, anchor="start", bold=True)]
+    b += [text(30 + 4 * 70 + 16, 260 + k * 50 + 32, f"row {k}", 20, anchor="start", bold=True, fill=G) for k in range(3)]
+    b += grid_cells(30, 260, [["-"] * 4 for _ in range(3)], 70, 50, {(2, c): GREEN for c in range(4)}, size=24, mono=True)
+    b += [box(420, 270, 200, 120, GREY), text(520, 312, "board holds", 20, bold=True), text(520, 344, "3 rows of", 20, bold=True), text(520, 376, "4 dashes", 20, bold=True)]
+    b += [text(320, 446, "row = [] is inside the outer loop, so each row is new", 19, fill=LINE)]
+    save("grid-build.svg", "Building a grid row by row. The inner loop appends a dash four times to make one row. The outer loop then appends that row to board. After three times round the outer loop, board holds 3 rows of 4 dashes", b, h=470)
+
+    # 12 Search a grid
+    cw, ch, x0, y0 = 130, 62, 125, 70
+    f = {(r, c): GREY for r in range(3) for c in range(3)}
+    f[(2, 1)] = GREEN
+    b = [text(320, 38, "Search the grid for Hal", 28, bold=True)]
+    b += grid_cells(x0, y0, seats, cw, ch, f, size=22)
+    for k in range(9):
+        r, c = divmod(k, 3)
+        b += [text(x0 + c * cw + 14, y0 + r * ch + 20, str(k + 1), 15, anchor="start", bold=True, fill=LINE)]
+    b += [tick(x0 + cw * 1.5 + 44, y0 + 2.5 * ch, 12)]
+    b += [text(320, 286, "The loops check the cells in order, row by row.", 19, fill=LINE)]
+    b += [box(20, 306, 600, 60, GREEN), text(320, 344, "found = True   row = 2   col = 1", 22, mono=True, bold=True)]
+    b += [box(20, 380, 600, 60, GREY), text(320, 418, "People count from 1: Row 3, Seat 2", 22, bold=True)]
+    save("grid-search.svg", "Searching the seating plan for Hal. The loops check the cells in order, row by row: Ava, Ben, Cal, Dev, Eli, Fay, Gus, then Hal. At Hal, found becomes True and the program saves row = 2 and col = 1. People count from 1, so it shows Row 3, Seat 2", b, h=470)
+
+    # 13 Save the position
+    cw, ch, x0, y0 = 110, 76, 50, 90
+    b = [text(320, 38, "Save the position when you find it", 27, bold=True)]
+    b += grid_cells(x0, y0, [[4, 7], [5, 2]], cw, ch, {(0, 1): GREEN, (1, 1): AMBER}, size=28)
+    b += [arrow(f"M{x0 + 2 * cw + 6} {y0 + ch / 2}H{x0 + 2 * cw + 50}", color=G)]
+    b += [box(320, y0 + 4, 300, ch - 8, GREEN), text(470, y0 + 34, "found the 7: saved", 19, bold=True), text(470, y0 + 60, "row = 0   col = 1", 19, mono=True, bold=True)]
+    b += [arrow(f"M{x0 + 2 * cw + 6} {y0 + 1.5 * ch}H{x0 + 2 * cw + 50}", color=A)]
+    b += [box(320, y0 + ch + 4, 300, ch - 8, AMBER), text(470, y0 + ch + 34, "the loops end here", 19, bold=True), text(470, y0 + ch + 60, "r = 1   c = 1", 19, mono=True, bold=True)]
+    b += [box(20, 290, 600, 110, GREY), text(320, 330, "After the loops, r and c are the last cell,", 21, bold=True), text(320, 366, "not the match. Copy them when you find it.", 21, bold=True)]
+    save("grid-save-position.svg", "A grid holding 4, 7 in row 0 and 5, 2 in row 1. The 7 is found at row 0, column 1, and the program saves row = 0 and col = 1. The loops keep going to the last cell, so after the loops r = 1 and c = 1, which is the 2, not the 7", b, h=450)
+
+    # 14 Trace a nested loop
+    b = [text(320, 38, "A trace table for nested loops", 27, bold=True)]
+    b += [text(110, 86, "g", 22, mono=True, bold=True)]
+    b += grid_cells(40, 100, [[2, 4], [1, 3]], 70, 60, size=26)
+    b += mini_table(240, 70, ["r", "c", "total", "OUTPUT"], [["", "", "0", ""], ["0", "0", "2", ""], ["", "1", "6", ""], ["1", "0", "7", ""], ["", "1", "10", ""], ["", "", "", "10"]], [70, 70, 100, 130], rh=40, size=20, hi_rows={1, 3})
+    b += [box(20, 362, 600, 44, PURPLE), text(320, 391, "c, the inner variable, changes on every row", 20, bold=True)]
+    b += [box(20, 414, 600, 44, BLUE), text(320, 443, "r, the outer variable, changes when a row ends", 20, bold=True)]
+    save("trace-nested.svg", "A trace table for adding up a 2 by 2 grid holding 2, 4 in row 0 and 1, 3 in row 1. Columns r, c, total and OUTPUT. Rows: total 0; r 0, c 0, total 2; c 1, total 6; r 1, c 0, total 7; c 1, total 10; output 10. The inner variable c changes on every row; the outer variable r changes only when a row of the grid ends", b, h=470)
+
+    # 15 The 8 winning lines
+    s3, bx = 50, [40, 245, 450]
+    b = [text(320, 38, "8 ways to win", 28, bold=True)]
+    for k, gx in enumerate(bx):
+        b += grid_cells(gx, 80, [[""] * 3 for _ in range(3)], s3, s3)
+    for i in range(3):
+        y = 80 + i * s3 + s3 / 2
+        b += [f'<path d="M{bx[0] + 10} {y}H{bx[0] + 140}" stroke="{BLUE[1]}" stroke-width="7" stroke-linecap="round"/>']
+        x = bx[1] + i * s3 + s3 / 2
+        b += [f'<path d="M{x} 90V220" stroke="{P}" stroke-width="7" stroke-linecap="round"/>']
+    b += [f'<path d="M{bx[2] + 12} 92L{bx[2] + 138} 218" stroke="{G}" stroke-width="7" stroke-linecap="round"/>',
+          f'<path d="M{bx[2] + 138} 92L{bx[2] + 12} 218" stroke="{A}" stroke-width="7" stroke-linecap="round"/>']
+    for gx, title, code1, code2, col in [(bx[0], "3 rows", "b[i][0]", "to b[i][2]", BLUE[1]), (bx[1], "3 columns", "b[0][i]", "to b[2][i]", P), (bx[2], "2 diagonals", "b[i][i]", "b[i][2 - i]", G)]:
+        b += [text(gx + 75, 266, title, 22, bold=True, fill=col), text(gx + 75, 302, code1, 20, mono=True, bold=True), text(gx + 75, 332, code2, 20, mono=True, bold=True)]
+    b += [box(20, 364, 600, 64, GREY), text(320, 404, "Count the player's marks on a line: 3 is a win", 21, bold=True)]
+    save("ttt-win-lines.svg", "Three noughts and crosses boards showing the 8 winning lines. The first board shows the 3 rows, b[i][0] to b[i][2]. The second shows the 3 columns, b[0][i] to b[2][i]. The third shows the 2 diagonals: b[i][i] from top left to bottom right, and b[i][2 - i] from top right to bottom left", b, h=450)
+
+    # 16 Project plan
+    b = [text(320, 38, "Plan: noughts and crosses", 28, bold=True)]
+    b += [box(190, 62, 260, 56, BLUE), text(320, 98, "The game", 24, bold=True)]
+    parts = [("Show", ["print each", "row of the", "board"], GREY), ("Move", ["ask row and", "column; on the", "board and free?"], AMBER),
+             ("Win?", ["3 rows,", "3 columns,", "2 diagonals"], GREEN), ("End", ["a win, or a", "draw after", "9 moves"], PURPLE)]
+    for k, (title, lines, col) in enumerate(parts):
+        x = 15 + k * 155
+        b += [arrow(f"M320 120L{x + 72} 166")]
+        b += [box(x, 170, 145, 190, col), text(x + 72, 204, title, 22, bold=True)]
+        b += [text(x + 72, 244 + n * 30, line, 17) for n, line in enumerate(lines)]
+    b += [text(320, 400, "board is a 3 by 3 2D array of \"-\", \"X\" and \"O\"", 19, bold=True)]
+    b += [text(320, 436, "Build and test one part at a time", 19, fill=LINE)]
+    save("ttt-plan.svg", "A structure diagram for noughts and crosses. The game splits into four parts: show the board (print each row), take a move (ask for a row and column, check it is on the board and free), check for a win (3 rows, 3 columns, 2 diagonals) and end the game (a win, or a draw after 9 moves). The board is a 3 by 3 2D array", b, h=470)
+
+
 if __name__ == "__main__":
     diagrams()
     more_diagrams()
@@ -1565,4 +1801,5 @@ if __name__ == "__main__":
     proc_diagrams()
     array_diagrams()
     search_sort_diagrams()
+    grid_diagrams()
     print("drew", len(list(OUT.glob("*.svg"))), "diagrams in", OUT)

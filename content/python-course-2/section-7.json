@@ -1,0 +1,2321 @@
+{
+ "lessons": [
+  {
+   "id": "rows-and-columns",
+   "title": "Rows and Columns",
+   "summary": "Store values in a grid with a 2D array, and pick one value with a row index and a column index.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A grid of values",
+     "html": "<p>A class has three rows of desks, with three desks in each row. A 1D array can hold one row. To hold the whole room, put each row inside one big list.</p><!--term--><!--term--><!--term--><p>Each row is written on its own line, so the code looks like the room.</p>",
+     "terms": [
+      {
+       "word": "2D array",
+       "say": "A list that holds other lists, set out in rows and columns.",
+       "eg": "grid = [[1, 2], [3, 4]]",
+       "mark": "[[1, 2], [3, 4]]"
+      },
+      {
+       "word": "Row",
+       "say": "One line of cells going across.",
+       "eg": "grid[1]",
+       "mark": "[1]"
+      },
+      {
+       "word": "Column",
+       "say": "One line of cells going down.",
+       "eg": "grid[0][2], grid[1][2]",
+       "mark": "[2]"
+      }
+     ],
+     "code": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[1][2])"
+     ],
+     "pseudo": [
+      "DECLARE Seats :",
+      "  ARRAY[1:3, 1:3] OF STRING",
+      "OUTPUT Seats[2, 3]"
+     ],
+     "after": "<ul><li>The program shows <code>Fay</code>.</li><li><code>seats[1]</code> is the middle row. <code>[2]</code> then picks the last desk in that row.</li><li>The square brackets on the outside hold the whole grid.</li></ul>",
+     "cheat": [
+      {
+       "code": "grid = [[1, 2], [3, 4]]",
+       "say": "A 2D array: a list of rows."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-rows-columns.svg",
+      "alt": "The seating plan drawn as a grid of 3 rows and 3 columns: Ava, Ben, Cal in row 0; Dev, Eli, Fay in row 1; Gus, Hal, Ivy in row 2. Row 1 is shaded across the grid. Column 2 is shaded down the grid. Fay is where they cross: seats[1][2]",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Using the seating plan, what does seats[0][1] give?",
+     "options": [
+      "Ben",
+      "Dev",
+      "Ava",
+      "Eli"
+     ],
+     "answer": 0,
+     "explain": "[0] picks the first row: Ava, Ben, Cal. [1] picks the second name in that row: Ben."
+    },
+    {
+     "type": "learn",
+     "title": "Row first, then column",
+     "html": "<p>A 2D array needs two numbers to find one cell. Read them from left to right.</p><!--term--><!--term--><p>With only one number, you get a whole row back.</p>",
+     "terms": [
+      {
+       "word": "Row index",
+       "say": "The first number. It picks the row.",
+       "eg": "grid[2][0]",
+       "mark": "[2]"
+      },
+      {
+       "word": "Column index",
+       "say": "The second number. It picks the cell in that row.",
+       "eg": "grid[2][0]",
+       "mark": "[0]"
+      }
+     ],
+     "code": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[0])",
+      "print(seats[2][0])"
+     ],
+     "pseudo": [
+      "OUTPUT Seats[3, 1]"
+     ],
+     "after": "<ul><li>The first line shows the whole first row: <code>['Ava', 'Ben', 'Cal']</code>.</li><li><code>seats[2][0]</code> goes to row 2, then column 0, so it shows <code>Gus</code>.</li><li>Think: go down to the row, then along to the cell.</li></ul>",
+     "cheat": [
+      {
+       "code": "grid[r][c]",
+       "say": "One cell: row index first, then column index."
+      },
+      {
+       "code": "grid[r]",
+       "say": "One whole row."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-lookup.svg",
+      "alt": "Finding seats[2][0] in two steps. Step 1: the row index 2 goes down to the bottom row, Gus, Hal, Ivy. Step 2: the column index 0 goes along that row to the first cell, Gus",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Counting from 0 or from 1",
+     "html": "<p>Python starts both indexes at 0. Exam pseudocode usually starts both at 1, and puts them in one pair of brackets with a comma.</p><p>So the top left cell is <code>seats[0][0]</code> in Python and <code>Seats[1, 1]</code> in pseudocode.</p>",
+     "remember": [
+      "A 2D array is a list of lists.",
+      "Write the row first, then the column.",
+      "Python starts at 0, but pseudocode often starts at 1."
+     ],
+     "code": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[0][0])"
+     ],
+     "pseudo": [
+      "DECLARE Seats :",
+      "  ARRAY[1:3, 1:3] OF STRING",
+      "OUTPUT Seats[1, 1]"
+     ],
+     "after": "<ul><li>The program shows <code>Ava</code>.</li><li><code>ARRAY[1:3, 1:3]</code> means rows 1 to 3 and columns 1 to 3.</li><li>In an exam answer, take 1 away from each pseudocode index to get the Python index.</li></ul>",
+     "image": {
+      "src": "python-course-2/grid-index-0-1.svg",
+      "alt": "The same 3 by 3 grid numbered two ways. Python numbers the rows and columns 0, 1, 2, and the top left cell is seats[0][0]. Pseudocode numbers them 1, 2, 3, and the same cell is Seats[1, 1]",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "g = [",
+      "    [3, 8],",
+      "    [5, 1]",
+      "]",
+      "print(g[1][0] + g[0][1])"
+     ],
+     "pseudo": [
+      "OUTPUT G[2, 1] + G[1, 2]"
+     ],
+     "options": [
+      "13",
+      "4",
+      "9",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "g[1][0] is row 1, column 0: 5. g[0][1] is row 0, column 1: 8. 5 + 8 = 13."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: In seats[1][2], the 1 picks the row.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The first index always picks the row. The second picks the cell in that row."
+    },
+    {
+     "type": "fill",
+     "ask": "Show Eli, who sits in the middle of the room.",
+     "code": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[[1]][[1]])"
+     ],
+     "extra": [
+      "0",
+      "2",
+      "3"
+     ],
+     "explain": "Eli is in the middle row (index 1) and the middle column (index 1), so the answer is seats[1][1]."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the row that is not there",
+     "html": "<p>This program should show <code>Gus</code>, the first desk in the last row. Instead it crashes with an error. Find the bug and fix it.</p>",
+     "starter": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[3][0])"
+     ],
+     "hint": "There are 3 rows. Python counts them 0, 1, 2. What is the index of the last row?",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Gus",
+       "label": "Shows Gus",
+       "fail": "The program should show Gus."
+      }
+     ],
+     "solution": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "print(seats[2][0])"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the kit cupboard",
+     "html": "<p>A sports cupboard has 2 shelves with 3 boxes on each.</p><ul><li>Make a 2D array called <code>kit</code>.</li><li>Top shelf: <code>ball</code>, <code>bat</code>, <code>net</code>.</li><li>Bottom shelf: <code>cone</code>, <code>bib</code>, <code>hoop</code>.</li><li>Show the item in the middle box of the bottom shelf.</li></ul><p>Submit looks for <code>bib</code>.</p>",
+     "starter": [
+      "# Make the kit grid",
+      "",
+      "# Show the middle box of",
+      "# the bottom shelf",
+      ""
+     ],
+     "hint": "Write kit = [ and put each shelf on its own line, like the seating plan. The bottom shelf is row 1. The middle box is column 1.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "bib",
+       "label": "Shows bib",
+       "fail": "The program should show bib."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\[\\s*\\[",
+       "label": "Makes a 2D array",
+       "fail": "Make kit a list of lists: kit = [[...], [...]]."
+      },
+      {
+       "type": "code_has",
+       "pattern": "kit\\[1\\]\\[1\\]",
+       "label": "Uses kit[1][1]",
+       "fail": "Show the item with kit[1][1]."
+      }
+     ],
+     "solution": [
+      "kit = [",
+      "    [\"ball\", \"bat\", \"net\"],",
+      "    [\"cone\", \"bib\", \"hoop\"]",
+      "]",
+      "print(kit[1][1])"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reading-and-changing-cells",
+   "title": "Reading and Changing Cells",
+   "summary": "Change one cell in a grid, count its rows and columns with len, and check a cell before you change it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Book a seat",
+     "html": "<p>A small cinema has 3 rows of 4 seats. Each seat is <code>\"-\"</code> when it is free.</p><p>To book a seat, put <code>\"X\"</code> in that one cell. It works just like changing one element of a 1D array, but with two indexes.</p>",
+     "code": [
+      "cinema = [",
+      "    [\"-\", \"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\", \"-\"]",
+      "]",
+      "cinema[1][2] = \"X\"",
+      "print(cinema[0])",
+      "print(cinema[1])",
+      "print(cinema[2])"
+     ],
+     "pseudo": [
+      "Cinema[2, 3] ← \"X\""
+     ],
+     "after": "<ul><li>Only row 1 changes: <code>['-', '-', 'X', '-']</code>.</li><li>The other rows stay free.</li><li>Each <code>print</code> shows one whole row.</li></ul>",
+     "cheat": [
+      {
+       "code": "grid[r][c] = \"X\"",
+       "say": "Change one cell."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-change.svg",
+      "alt": "Before: a cinema of 3 rows and 4 seats, all free, shown as dashes. The line cinema[1][2] = \"X\" changes one cell. After: row 1, seat 2 holds X and every other seat is still free",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line books the last seat in the first row of the cinema?",
+     "options": [
+      "cinema[0][3] = \"X\"",
+      "cinema[3][0] = \"X\"",
+      "cinema[1][4] = \"X\"",
+      "cinema[0][4] = \"X\""
+     ],
+     "answer": 0,
+     "explain": "The first row is index 0. It has 4 seats, 0 to 3, so the last seat is column 3."
+    },
+    {
+     "type": "learn",
+     "title": "How many rows and columns?",
+     "html": "<p><code>len</code> works on a 2D array too.</p><ul><li><code>len(cinema)</code> counts the rows, because the big list holds rows.</li><li><code>len(cinema[0])</code> counts the cells in the first row: the number of columns.</li></ul>",
+     "code": [
+      "cinema = [",
+      "    [\"-\", \"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\", \"-\"]",
+      "]",
+      "print(len(cinema))",
+      "print(len(cinema[0]))"
+     ],
+     "after": "<ul><li>The program shows <code>3</code>, then <code>4</code>.</li><li>Every row has the same length, so row 0 is fine to count the columns.</li></ul>",
+     "cheat": [
+      {
+       "code": "len(grid)",
+       "say": "The number of rows."
+      },
+      {
+       "code": "len(grid[0])",
+       "say": "The number of columns."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-len.svg",
+      "alt": "A grid of 3 rows and 4 columns. An arrow down the side is labelled len(grid) = 3, the number of rows. An arrow along the top row is labelled len(grid[0]) = 4, the number of columns",
+      "width": 640,
+      "height": 440
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "print(len(g), len(g[0]))"
+     ],
+     "options": [
+      "2 3",
+      "3 2",
+      "6 6",
+      "2 6"
+     ],
+     "answer": 0,
+     "explain": "g holds 2 rows, so len(g) is 2. The first row holds 3 numbers, so len(g[0]) is 3."
+    },
+    {
+     "type": "learn",
+     "title": "Check before you book",
+     "html": "<p>A seat that is already taken must not be booked again. Read the cell first. Only change it if it is free.</p><p>Here <code>r</code> and <code>c</code> hold the row and column to book.</p>",
+     "remember": [
+      "<code>len(grid)</code> gives the number of rows.",
+      "<code>len(grid[0])</code> gives the number of columns.",
+      "Use an index that is too big and the program crashes."
+     ],
+     "code": [
+      "cinema = [",
+      "    [\"-\", \"X\", \"-\"],",
+      "    [\"-\", \"-\", \"X\"]",
+      "]",
+      "r = 1",
+      "c = 2",
+      "if cinema[r][c] == \"-\":",
+      "    cinema[r][c] = \"X\"",
+      "    print(\"Booked\")",
+      "else:",
+      "    print(\"Taken\")"
+     ],
+     "pseudo": [
+      "IF Cinema[R, C] = \"-\"",
+      "  THEN",
+      "    Cinema[R, C] ← \"X\"",
+      "    OUTPUT \"Booked\"",
+      "  ELSE",
+      "    OUTPUT \"Taken\"",
+      "ENDIF"
+     ],
+     "after": "<ul><li>The program shows <code>Taken</code>, because row 1, seat 2 already holds X.</li><li>Change <code>c</code> to 0 and run it again: it shows <code>Booked</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "if grid[r][c] == \"-\":",
+       "say": "Read a cell before you change it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: len(grid[0]) gives the number of rows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "len(grid[0]) counts the cells in the first row, which is the number of columns. len(grid) gives the rows."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the booking check.",
+     "code": [
+      "[[if]] cinema[r][c] [[==]] \"-\":",
+      "    cinema[r][c] = \"X\"",
+      "[[else]]:",
+      "    print(\"Taken\")"
+     ],
+     "extra": [
+      "=",
+      "elif",
+      "while"
+     ],
+     "explain": "if reads the cell and compares it with == . else runs when the seat is not free."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the swapped indexes",
+     "html": "<p>This program should book row 1, seat 2, then show <code>['-', '-', 'X']</code>. Instead it crashes. Find the bug and fix it.</p>",
+     "starter": [
+      "cinema = [",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "r = 1",
+      "c = 2",
+      "cinema[c][r] = \"X\"",
+      "print(cinema[1])"
+     ],
+     "hint": "Which index should come first: the row or the column? There is no row 2 in this cinema.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "['-', '-', 'X']",
+       "label": "Shows ['-', '-', 'X']",
+       "fail": "The program should show ['-', '-', 'X']."
+      }
+     ],
+     "solution": [
+      "cinema = [",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "r = 1",
+      "c = 2",
+      "cinema[r][c] = \"X\"",
+      "print(cinema[1])"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plant a seed",
+     "html": "<p>A garden has 2 rows of 4 beds. Each bed holds the number of seeds planted, starting at 0.</p><ul><li>Put <code>5</code> seeds in the last bed of row 1.</li><li>Show row 1.</li><li>Show <code>Rows: </code> and the number of rows.</li><li>Show <code>Columns: </code> and the number of columns.</li></ul><p>Use <code>len</code> for the rows and columns.</p>",
+     "starter": [
+      "plot = [",
+      "    [0, 0, 0, 0],",
+      "    [0, 0, 0, 0]",
+      "]",
+      "# Plant 5 seeds, then show",
+      ""
+     ],
+     "hint": "The last bed of row 1 is plot[1][3]. Then print(plot[1]). Use len(plot) and len(plot[0]).",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "[0, 0, 0, 5]",
+       "label": "Shows [0, 0, 0, 5]",
+       "fail": "The program should show [0, 0, 0, 5]."
+      },
+      {
+       "type": "output_has",
+       "text": "Rows 2",
+       "label": "Shows Rows 2",
+       "fail": "The program should show Rows 2."
+      },
+      {
+       "type": "output_has",
+       "text": "Columns 4",
+       "label": "Shows Columns 4",
+       "fail": "The program should show Columns 4."
+      },
+      {
+       "type": "code_has",
+       "pattern": "len\\(plot\\)",
+       "label": "Uses len(plot)",
+       "fail": "Count the rows with len(plot)."
+      },
+      {
+       "type": "code_has",
+       "pattern": "len\\(plot\\[0\\]\\)",
+       "label": "Uses len(plot[0])",
+       "fail": "Count the columns with len(plot[0])."
+      }
+     ],
+     "solution": [
+      "plot = [",
+      "    [0, 0, 0, 0],",
+      "    [0, 0, 0, 0]",
+      "]",
+      "plot[1][3] = 5",
+      "print(plot[1])",
+      "print(\"Rows:\", len(plot))",
+      "print(\"Columns:\", len(plot[0]))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "looping-through-a-grid",
+   "title": "Looping Through a Grid",
+   "summary": "Visit every cell with one loop inside another: the rows on the outside and the columns on the inside.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Visit every cell",
+     "html": "<p>To do something to every cell, you need two loops, one inside the other.</p><!--term--><!--term--><p>So the program visits row 0 from left to right, then row 1 from left to right.</p>",
+     "terms": [
+      {
+       "word": "Outer loop",
+       "say": "The loop on the outside. It runs once for each row.",
+       "eg": "for r in range(rows):",
+       "mark": "r"
+      },
+      {
+       "word": "Inner loop",
+       "say": "The loop inside. It runs through every column for each row.",
+       "eg": "for c in range(cols):",
+       "mark": "c"
+      }
+     ],
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "for r in range(len(g)):",
+      "    for c in range(len(g[0])):",
+      "        print(g[r][c])"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 3",
+      "    OUTPUT G[R, C]",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "after": "<ul><li>The program shows 1 to 6, one number on each line.</li><li>The inner loop is indented inside the outer loop.</li><li><code>print</code> is indented again, inside the inner loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "for r in range(len(g)):",
+       "say": "Outer loop: once for each row."
+      },
+      {
+       "code": "for c in range(len(g[0])):",
+       "say": "Inner loop: every column in that row."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-loop-order.svg",
+      "alt": "A grid of 2 rows and 3 columns holding 1 to 6. Numbered arrows show the order the loops visit the cells: along row 0 from left to right, then back to the start of row 1 and along it. The outer loop picks the row, r = 0 then r = 1. The inner loop goes along it, c = 0, 1, 2",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Print it as a grid",
+     "html": "<p>One number per line does not look like a grid. Two small changes fix it.</p><ul><li><code>end=\" \"</code> puts a space after each value instead of a new line.</li><li>An empty <code>print()</code> after the inner loop starts the next row on a new line.</li></ul>",
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "for r in range(len(g)):",
+      "    for c in range(len(g[0])):",
+      "        print(g[r][c], end=\" \")",
+      "    print()"
+     ],
+     "after": "<ul><li>The program shows <code>1 2 3</code> on one line and <code>4 5 6</code> on the next.</li><li><code>print()</code> lines up with the inner <code>for</code>, so it runs once for each row.</li></ul>",
+     "cheat": [
+      {
+       "code": "print(x, end=\" \")",
+       "say": "Stay on the same line."
+      },
+      {
+       "code": "print()",
+       "say": "After the inner loop: start a new line."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-print-rows.svg",
+      "alt": "The code that prints a grid. print(g[r][c], end=\" \") runs inside the inner loop and keeps the values on one line with spaces. print() lines up with the inner loop, so it runs after each row and starts a new line. The output is 1 2 3, then 4 5 6 on the next line",
+      "width": 640,
+      "height": 460
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A grid has 3 rows and 4 columns. How many times does the code inside the inner loop run?",
+     "options": [
+      "12",
+      "7",
+      "4",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "The inner loop runs 4 times for each row, and there are 3 rows: 3 × 4 = 12."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        print(r, c)"
+     ],
+     "options": [
+      "0 0, then 0 1, then 1 0, then 1 1",
+      "0 0, then 1 0, then 0 1, then 1 1",
+      "0 0, then 1 1",
+      "0 1, then 1 0"
+     ],
+     "answer": 0,
+     "explain": "r stays 0 while c goes 0, 1. Then r becomes 1 and c goes 0, 1 again. The inner loop finishes before r changes."
+    },
+    {
+     "type": "learn",
+     "title": "Loop over the rows themselves",
+     "html": "<p>When you only need to read each value, you can loop over the rows and then over the values in each row. There are no indexes to get wrong.</p><p>Use <code>range</code> with <code>r</code> and <code>c</code> when you need the position, for example to change a cell.</p>",
+     "remember": [
+      "The outer loop goes through the rows.",
+      "The inner loop goes through the columns.",
+      "The inner loop finishes before the outer loop moves on."
+     ],
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "for row in g:",
+      "    for x in row:",
+      "        print(x, end=\" \")",
+      "    print()"
+     ],
+     "after": "<ul><li>The output is the same: <code>1 2 3</code>, then <code>4 5 6</code>.</li><li><code>row</code> is a whole row. <code>x</code> is one value in it.</li></ul>",
+     "cheat": [
+      {
+       "code": "for row in g:",
+       "say": "Take each row in turn."
+      },
+      {
+       "code": "for x in row:",
+       "say": "Take each value in that row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: The inner loop goes through all its columns before the outer loop moves to the next row.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "That is why the cells are visited along row 0 first, then along row 1."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loops so every cell is shown.",
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "rows = [[len]](g)",
+      "cols = len(g[0])",
+      "for r in range(rows):",
+      "    [[for]] c in range(cols):",
+      "        print(g[r][c])"
+     ],
+     "extra": [
+      "1",
+      "while",
+      "int"
+     ],
+     "explain": "len(g) counts the rows. len(g[0]) counts the columns. The inner loop is another for loop, inside the outer one."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing column",
+     "html": "<p>This program should show <code>1 2 3</code> and then <code>4 5 6</code>. But the 3 and the 6 are missing. Find the bug and fix it.</p>",
+     "starter": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "for r in range(len(g)):",
+      "    for c in range(len(g)):",
+      "        x = g[r][c]",
+      "        print(x, end=\" \")",
+      "    print()"
+     ],
+     "hint": "len(g) is the number of rows: 2. How many columns are there, and how do you count them?",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "1 2 3",
+       "label": "Shows 1 2 3",
+       "fail": "The program should show 1 2 3."
+      },
+      {
+       "type": "output_has",
+       "text": "4 5 6",
+       "label": "Shows 4 5 6",
+       "fail": "The program should show 4 5 6."
+      }
+     ],
+     "solution": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6]",
+      "]",
+      "for r in range(len(g)):",
+      "    for c in range(len(g[0])):",
+      "        x = g[r][c]",
+      "        print(x, end=\" \")",
+      "    print()"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: count the bookings",
+     "html": "<p>Some cinema seats are booked with <code>X</code>. Write a program that:</p><ul><li>uses two loops to visit every seat</li><li>adds 1 to a counter for every <code>X</code></li><li>shows <code>Booked: </code> and the count</li></ul><p>Submit looks for <code>Booked: 4</code>.</p>",
+     "starter": [
+      "cinema = [",
+      "    [\"X\", \"-\", \"X\", \"-\"],",
+      "    [\"-\", \"-\", \"X\", \"-\"],",
+      "    [\"X\", \"-\", \"-\", \"-\"]",
+      "]",
+      "# Count the X seats",
+      ""
+     ],
+     "hint": "Set booked = 0 before the loops. Inside the inner loop, if the seat == \"X\", add 1. Print after both loops.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Booked 4",
+       "label": "Shows Booked 4",
+       "fail": "The program should show Booked 4."
+      },
+      {
+       "type": "code_has",
+       "pattern": "for\\s+\\w+\\s+in",
+       "label": "Uses two loops",
+       "fail": "Use one loop inside another: rows outside, columns inside.",
+       "min": 2
+      }
+     ],
+     "solution": [
+      "cinema = [",
+      "    [\"X\", \"-\", \"X\", \"-\"],",
+      "    [\"-\", \"-\", \"X\", \"-\"],",
+      "    [\"X\", \"-\", \"-\", \"-\"]",
+      "]",
+      "booked = 0",
+      "for row in cinema:",
+      "    for seat in row:",
+      "        if seat == \"X\":",
+      "            booked = booked + 1",
+      "print(\"Booked:\", booked)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "row-and-column-totals",
+   "title": "Row and Column Totals",
+   "summary": "Add up each row and each column of a grid, and put the total back to 0 in the right place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Total one row",
+     "html": "<p>Three friends wear step counters for 5 days. Each row is one friend. Each column is one day. The numbers are thousands of steps.</p><!--term--><p>The names are in a parallel array, so <code>names[0]</code> goes with <code>steps[0]</code>.</p>",
+     "terms": [
+      {
+       "word": "Row total",
+       "say": "Everything in one row added up.",
+       "eg": "total = total + grid[r][c]",
+       "mark": "grid[r][c]"
+      }
+     ],
+     "code": [
+      "names = [\"Zoe\", \"Raj\", \"Mia\"]",
+      "steps = [",
+      "    [4, 6, 5, 7, 3],",
+      "    [5, 2, 6, 4, 5],",
+      "    [7, 5, 8, 6, 4]",
+      "]",
+      "total = 0",
+      "for x in steps[0]:",
+      "    total = total + x",
+      "print(names[0], total)"
+     ],
+     "pseudo": [
+      "Total ← 0",
+      "FOR C ← 1 TO 5",
+      "  Total ← Total +",
+      "    Steps[1, C]",
+      "NEXT C"
+     ],
+     "after": "<ul><li>The program shows <code>Zoe 25</code>: 4 + 6 + 5 + 7 + 3.</li><li>It uses one loop, because it only adds up one row.</li></ul>",
+     "cheat": [
+      {
+       "code": "for x in steps[0]:",
+       "say": "Loop along one row."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-row-totals.svg",
+      "alt": "The step counter grid: Zoe 4, 6, 5, 7, 3; Raj 5, 2, 6, 4, 5; Mia 7, 5, 8, 6, 4. An arrow runs along each row to its total at the end: Zoe 25, Raj 22, Mia 30",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A total for every row",
+     "html": "<p>Put the row total inside an outer loop to get every friend's total.</p><p>The key line is <code>total = 0</code>. It goes inside the outer loop, before the inner loop, so each friend starts again from 0.</p>",
+     "code": [
+      "names = [\"Zoe\", \"Raj\", \"Mia\"]",
+      "steps = [",
+      "    [4, 6, 5, 7, 3],",
+      "    [5, 2, 6, 4, 5],",
+      "    [7, 5, 8, 6, 4]",
+      "]",
+      "for r in range(3):",
+      "    total = 0",
+      "    for x in steps[r]:",
+      "        total = total + x",
+      "    print(names[r], total)"
+     ],
+     "after": "<ul><li>The program shows <code>Zoe 25</code>, <code>Raj 22</code> and <code>Mia 30</code>.</li><li>The total is printed after the inner loop, once per row.</li></ul>",
+     "cheat": [
+      {
+       "code": "total = 0",
+       "say": "Row totals: reset inside the outer loop."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-reset-total.svg",
+      "alt": "Where total = 0 goes. On the left, inside the outer loop: each row starts at 0, giving Zoe 25, Raj 22, Mia 30. On the right, before both loops: the total never goes back to 0 and keeps growing, giving Zoe 25, Raj 47, Mia 77",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is total = 0 inside the outer loop, not before it?",
+     "options": [
+      "So each row's total starts again from 0",
+      "Because Python needs it there",
+      "So the inner loop runs faster",
+      "So the last row is skipped"
+     ],
+     "answer": 0,
+     "explain": "Each time the outer loop moves to a new row, the total goes back to 0. Otherwise each row would add on to the last one."
+    },
+    {
+     "type": "learn",
+     "title": "Column totals",
+     "html": "<p>How many steps did all three friends do on each day? That is a column total.</p><!--term--><p>Now the column loop goes on the outside. The inner loop goes down through the rows and takes the same column from each one.</p>",
+     "terms": [
+      {
+       "word": "Column total",
+       "say": "Everything in one column added up. You swap the loops for this.",
+       "eg": "total = total + row[c]",
+       "mark": "row[c]"
+      }
+     ],
+     "remember": [
+      "Set the total back to 0 inside the outer loop, before the inner loop.",
+      "For column totals, put the column loop on the outside."
+     ],
+     "code": [
+      "steps = [",
+      "    [4, 6, 5, 7, 3],",
+      "    [5, 2, 6, 4, 5],",
+      "    [7, 5, 8, 6, 4]",
+      "]",
+      "for c in range(5):",
+      "    total = 0",
+      "    for row in steps:",
+      "        total = total + row[c]",
+      "    print(\"Day\", c + 1, total)"
+     ],
+     "pseudo": [
+      "FOR C ← 1 TO 5",
+      "  Total ← 0",
+      "  FOR R ← 1 TO 3",
+      "    Total ← Total +",
+      "      Steps[R, C]",
+      "  NEXT R",
+      "  OUTPUT Total",
+      "NEXT C"
+     ],
+     "after": "<ul><li>The program shows <code>Day 1 16</code> up to <code>Day 5 12</code>.</li><li><code>row[c]</code> takes column <code>c</code> from each row in turn.</li><li>Day numbers start at 1 for people, so the program shows <code>c + 1</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "for c in range(5):",
+       "say": "Column totals: columns on the outside."
+      },
+      {
+       "code": "total = total + row[c]",
+       "say": "Take column c from each row."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-column-totals.svg",
+      "alt": "The same step counter grid with an arrow down each column to a total underneath: Day 1 16, Day 2 13, Day 3 19, Day 4 17, Day 5 12. For column totals, the column loop is on the outside and the inner loop goes down the rows",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "g = [[1, 2], [3, 4]]",
+      "for c in range(2):",
+      "    total = 0",
+      "    for row in g:",
+      "        total = total + row[c]",
+      "    print(total)"
+     ],
+     "options": [
+      "4, then 6",
+      "3, then 7",
+      "10",
+      "1, then 2"
+     ],
+     "answer": 0,
+     "explain": "The outer loop is the column. Column 0 holds 1 and 3, so 4. Column 1 holds 2 and 4, so 6."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the column totals.",
+     "code": [
+      "for c in range(5):",
+      "    total = [[0]]",
+      "    for row in [[steps]]:",
+      "        total = total + [[row]][c]"
+     ],
+     "extra": [
+      "1",
+      "names",
+      "x"
+     ],
+     "explain": "Each column starts at 0. The inner loop takes every row of steps, and row[c] picks this column from it."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: For column totals, the column loop goes on the outside.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The outer loop picks a column. The inner loop goes down every row and adds that column's value."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the totals that keep growing",
+     "html": "<p>This program should show <code>Zoe 25</code>, <code>Raj 22</code> and <code>Mia 30</code>. But Raj and Mia get far too many steps. Find the bug and fix it.</p>",
+     "starter": [
+      "names = [\"Zoe\", \"Raj\", \"Mia\"]",
+      "steps = [",
+      "    [4, 6, 5, 7, 3],",
+      "    [5, 2, 6, 4, 5],",
+      "    [7, 5, 8, 6, 4]",
+      "]",
+      "total = 0",
+      "for r in range(3):",
+      "    for x in steps[r]:",
+      "        total = total + x",
+      "    print(names[r], total)"
+     ],
+     "hint": "Where does the total go back to 0? It needs to happen once for every row.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Zoe 25",
+       "label": "Shows Zoe 25",
+       "fail": "The program should show Zoe 25."
+      },
+      {
+       "type": "output_has",
+       "text": "Raj 22",
+       "label": "Shows Raj 22",
+       "fail": "The program should show Raj 22."
+      },
+      {
+       "type": "output_has",
+       "text": "Mia 30",
+       "label": "Shows Mia 30",
+       "fail": "The program should show Mia 30."
+      }
+     ],
+     "solution": [
+      "names = [\"Zoe\", \"Raj\", \"Mia\"]",
+      "steps = [",
+      "    [4, 6, 5, 7, 3],",
+      "    [5, 2, 6, 4, 5],",
+      "    [7, 5, 8, 6, 4]",
+      "]",
+      "for r in range(3):",
+      "    total = 0",
+      "    for x in steps[r]:",
+      "        total = total + x",
+      "    print(names[r], total)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: quiz marks",
+     "html": "<p>Three students did a quiz with 4 questions. Each row holds one student's marks. Write a program that:</p><ul><li>shows each student's name and total, for example <code>Ana 8</code></li><li>adds every mark into a class total</li><li>shows <code>Class: </code> and the class total at the end</li></ul>",
+     "starter": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "marks = [",
+      "    [2, 1, 3, 2],",
+      "    [3, 3, 2, 1],",
+      "    [1, 2, 2, 3]",
+      "]",
+      "# Row totals, then class total",
+      ""
+     ],
+     "hint": "Set whole = 0 before both loops. Inside the outer loop, set total = 0. Add each mark to both. Print total after the inner loop, and whole at the end.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Ana 8",
+       "label": "Shows Ana 8",
+       "fail": "The program should show Ana 8."
+      },
+      {
+       "type": "output_has",
+       "text": "Ben 9",
+       "label": "Shows Ben 9",
+       "fail": "The program should show Ben 9."
+      },
+      {
+       "type": "output_has",
+       "text": "Cy 8",
+       "label": "Shows Cy 8",
+       "fail": "The program should show Cy 8."
+      },
+      {
+       "type": "output_has",
+       "text": "Class 25",
+       "label": "Shows Class 25",
+       "fail": "The program should show Class 25."
+      },
+      {
+       "type": "code_has",
+       "pattern": "for\\s+\\w+\\s+in",
+       "label": "Uses two loops",
+       "fail": "Use one loop inside another: rows outside, columns inside.",
+       "min": 2
+      }
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "marks = [",
+      "    [2, 1, 3, 2],",
+      "    [3, 3, 2, 1],",
+      "    [1, 2, 2, 3]",
+      "]",
+      "whole = 0",
+      "for r in range(3):",
+      "    total = 0",
+      "    for x in marks[r]:",
+      "        total = total + x",
+      "    print(names[r], total)",
+      "    whole = whole + total",
+      "print(\"Class:\", whole)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-and-search-a-grid",
+   "title": "Build and Search a Grid",
+   "summary": "Build an empty grid one row at a time, then search it and save the row and column of what you find.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Build a grid with loops",
+     "html": "<p>Typing out a big grid takes a long time. Loops can build it for you.</p><ul><li>The inner loop builds one row with <code>append</code>.</li><li>The outer loop adds each finished row to the grid.</li></ul>",
+     "code": [
+      "board = []",
+      "for r in range(3):",
+      "    row = []",
+      "    for c in range(4):",
+      "        row.append(\"-\")",
+      "    board.append(row)",
+      "print(board[0])",
+      "print(len(board))"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 4",
+      "    Board[R, C] ← \"-\"",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "after": "<ul><li>The program shows <code>['-', '-', '-', '-']</code>, then <code>3</code>.</li><li><code>row = []</code> is inside the outer loop, so every row is a new list.</li><li>In pseudocode the array is declared first, so the loops just fill in each cell.</li></ul>",
+     "cheat": [
+      {
+       "code": "row.append(\"-\")",
+       "say": "Build one row, cell by cell."
+      },
+      {
+       "code": "board.append(row)",
+       "say": "Add the finished row to the grid."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-build.svg",
+      "alt": "Building a grid row by row. The inner loop appends a dash four times to make one row. The outer loop then appends that row to board. After three times round the outer loop, board holds 3 rows of 4 dashes",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This code builds a grid with for r in range(2) on the outside and for c in range(5) on the inside. How many cells does it make?",
+     "options": [
+      "10",
+      "7",
+      "5",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "2 rows with 5 cells in each: 2 × 5 = 10."
+    },
+    {
+     "type": "learn",
+     "title": "Search a grid",
+     "html": "<p>Where does Hal sit? A search in a grid works like a linear search, but it needs two loops.</p><p>When it finds a match, it sets the flag and saves both the row and the column.</p>",
+     "code": [
+      "seats = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "who = \"Hal\"",
+      "found = False",
+      "for r in range(3):",
+      "    for c in range(3):",
+      "        if seats[r][c] == who:",
+      "            found = True",
+      "            row = r",
+      "            col = c",
+      "if found:",
+      "    print(\"Row\", row + 1)",
+      "    print(\"Seat\", col + 1)",
+      "else:",
+      "    print(\"Not here\")"
+     ],
+     "pseudo": [
+      "Found ← FALSE",
+      "FOR R ← 1 TO 3",
+      "  FOR C ← 1 TO 3",
+      "    IF Seats[R, C] = Who",
+      "      THEN",
+      "        Found ← TRUE",
+      "        Row ← R",
+      "        Col ← C",
+      "    ENDIF",
+      "  NEXT C",
+      "NEXT R"
+     ],
+     "after": "<ul><li>The program shows <code>Row 3</code> and <code>Seat 2</code>.</li><li>Hal is at index [2][1], but people count from 1, so the program adds 1 to each.</li><li>Change <code>who</code> to <code>Zak</code> and it shows <code>Not here</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "row = r",
+       "say": "Save the row of the match."
+      },
+      {
+       "code": "col = c",
+       "say": "Save the column of the match."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/grid-search.svg",
+      "alt": "Searching the seating plan for Hal. The loops check the cells in order, row by row: Ava, Ben, Cal, Dev, Eli, Fay, Gus, then Hal. At Hal, found becomes True and the program saves row = 2 and col = 1. People count from 1, so it shows Row 3, Seat 2",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "g = [[4, 7], [7, 2]]",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        if g[r][c] == 7:",
+      "            print(r, c)"
+     ],
+     "options": [
+      "0 1, then 1 0",
+      "0 1",
+      "1 0",
+      "1 0, then 0 1"
+     ],
+     "answer": 0,
+     "explain": "The loops go along row 0 first, so they find the 7 at 0 1. Then they go along row 1 and find the 7 at 1 0."
+    },
+    {
+     "type": "learn",
+     "title": "Why save the row and column?",
+     "html": "<p>After the loops end, <code>r</code> and <code>c</code> hold the last cell visited, not the match. That is why the search copies them into <code>row</code> and <code>col</code> at the moment it finds the value.</p>",
+     "remember": [
+      "Build a grid one row at a time with <code>append</code>.",
+      "Save both the row and the column when you find something."
+     ],
+     "code": [
+      "g = [[4, 7], [5, 2]]",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        if g[r][c] == 7:",
+      "            row = r",
+      "            col = c",
+      "print(row, col)",
+      "print(r, c)"
+     ],
+     "after": "<ul><li>The first line shows <code>0 1</code>: where the 7 is.</li><li>The second line shows <code>1 1</code>: the last cell the loops visited.</li></ul>",
+     "image": {
+      "src": "python-course-2/grid-save-position.svg",
+      "alt": "A grid holding 4, 7 in row 0 and 5, 2 in row 1. The 7 is found at row 0, column 1, and the program saves row = 0 and col = 1. The loops keep going to the last cell, so after the loops r = 1 and c = 1, which is the 2, not the 7",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: After the loops end, r and c still point at the match.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The loops keep going after the match, so r and c end on the last cell. Save the position in other variables when you find it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code that builds a 2 by 3 grid of zeros.",
+     "code": [
+      "grid = []",
+      "for r in range(2):",
+      "    [[row]] = []",
+      "    for c in range([[3]]):",
+      "        row.[[append]](0)",
+      "    grid.append([[row]])"
+     ],
+     "extra": [
+      "2",
+      "add",
+      "grid"
+     ],
+     "explain": "Each row starts as an empty list. The inner loop runs 3 times and appends a 0 each time. Then the finished row is appended to grid."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the flag that forgets",
+     "html": "<p>Cal is in the room, so this program should show <code>In the room</code>. It shows <code>Not here</code>. Find the bug and fix it.</p>",
+     "starter": [
+      "room = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "who = \"Cal\"",
+      "for r in range(3):",
+      "    found = False",
+      "    for c in range(3):",
+      "        if room[r][c] == who:",
+      "            found = True",
+      "if found:",
+      "    print(\"In the room\")",
+      "else:",
+      "    print(\"Not here\")"
+     ],
+     "hint": "Where is found set to False? Trace it: what happens to found when the outer loop moves on to row 1?",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "In the room",
+       "label": "Shows In the room",
+       "fail": "The program should show In the room."
+      },
+      {
+       "type": "output_lacks",
+       "text": "Not here",
+       "label": "Does not show Not here",
+       "fail": "The program should not show Not here here."
+      }
+     ],
+     "solution": [
+      "room = [",
+      "    [\"Ava\", \"Ben\", \"Cal\"],",
+      "    [\"Dev\", \"Eli\", \"Fay\"],",
+      "    [\"Gus\", \"Hal\", \"Ivy\"]",
+      "]",
+      "who = \"Cal\"",
+      "found = False",
+      "for r in range(3):",
+      "    for c in range(3):",
+      "        if room[r][c] == who:",
+      "            found = True",
+      "if found:",
+      "    print(\"In the room\")",
+      "else:",
+      "    print(\"Not here\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: treasure map",
+     "html": "<p>A treasure map is stored as a grid. Write a program that:</p><ul><li>asks <code>Find: </code> and stores the answer</li><li>searches the grid with two loops</li><li>shows <code>Row </code> and <code>Column </code> with the position, counting from 1</li><li>shows <code>Not on the map</code> if it is not there</li></ul><p>Submit runs two tests: <code>gold</code>, and something that is not on the map.</p>",
+     "starter": [
+      "grid = [",
+      "    [\"sand\", \"palm\", \"rock\"],",
+      "    [\"crab\", \"gold\", \"sand\"],",
+      "    [\"rock\", \"shell\", \"palm\"]",
+      "]",
+      "# Ask, search, show",
+      ""
+     ],
+     "hint": "Set found = False before the loops. When grid[r][c] == want, save row = r and col = c. After the loops, print row + 1 and col + 1.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "for\\s+\\w+\\s+in",
+       "label": "Uses two loops",
+       "fail": "Use one loop inside another: rows outside, columns inside.",
+       "min": 2
+      }
+     ],
+     "tests": [
+      {
+       "name": "Something on the map",
+       "inputs": [
+        "gold"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Row 2",
+         "label": "Shows Row 2",
+         "fail": "The program should show Row 2."
+        },
+        {
+         "type": "output_has",
+         "text": "Column 2",
+         "label": "Shows Column 2",
+         "fail": "The program should show Column 2."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Not on the map",
+         "label": "Does not show Not on the map",
+         "fail": "The program should not show Not on the map here."
+        }
+       ]
+      },
+      {
+       "name": "Something not on the map",
+       "inputs": [
+        "boat"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Not on the map",
+         "label": "Shows Not on the map",
+         "fail": "The program should show Not on the map."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Row",
+         "label": "Does not show Row",
+         "fail": "The program should not show Row here."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "grid = [",
+      "    [\"sand\", \"palm\", \"rock\"],",
+      "    [\"crab\", \"gold\", \"sand\"],",
+      "    [\"rock\", \"shell\", \"palm\"]",
+      "]",
+      "want = input(\"Find: \")",
+      "found = False",
+      "for r in range(3):",
+      "    for c in range(3):",
+      "        if grid[r][c] == want:",
+      "            found = True",
+      "            row = r",
+      "            col = c",
+      "if found:",
+      "    print(\"Row\", row + 1)",
+      "    print(\"Column\", col + 1)",
+      "else:",
+      "    print(\"Not on the map\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tracing-2d-arrays",
+   "title": "Tracing 2D Arrays",
+   "summary": "Dry run nested loops on a grid in a trace table, the way exam questions ask.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Trace a nested loop",
+     "html": "<p>Exam questions often give a grid and nested loops, then ask for a trace table. Give the outer variable, the inner variable and the total a column each.</p><p>Work slowly. The inner variable changes on every row of the table. The outer one changes only when a row of the grid is finished.</p>",
+     "remember": [
+      "In a trace table, the inner loop's variable changes on every line.",
+      "The outer loop's variable only changes when a row ends."
+     ],
+     "code": [
+      "g = [[2, 4], [1, 3]]",
+      "total = 0",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        total = total + g[r][c]",
+      "print(total)"
+     ],
+     "pseudo": [
+      "Total ← 0",
+      "FOR R ← 1 TO 2",
+      "  FOR C ← 1 TO 2",
+      "    Total ← Total +",
+      "      G[R, C]",
+      "  NEXT C",
+      "NEXT R",
+      "OUTPUT Total"
+     ],
+     "after": "<ul><li>The program shows <code>10</code>: 2 + 4 + 1 + 3.</li><li>In the trace, <code>c</code> goes 0, 1, 0, 1. <code>r</code> goes 0, then 1.</li></ul>",
+     "image": {
+      "src": "python-course-2/trace-nested.svg",
+      "alt": "A trace table for adding up a 2 by 2 grid holding 2, 4 in row 0 and 1, 3 in row 1. Columns r, c, total and OUTPUT. Rows: total 0; r 0, c 0, total 2; c 1, total 6; r 1, c 0, total 7; c 1, total 10; output 10. The inner variable c changes on every row; the outer variable r changes only when a row of the grid ends",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "trace",
+     "ask": "Fill in the trace table for this program. The first row is done for you.",
+     "html": "<p>Type a value in each box. Leave a box empty when nothing changes there.</p>",
+     "code": [
+      "g = [[2, 4], [1, 3]]",
+      "total = 0",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        total = total + g[r][c]",
+      "print(total)"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "total",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "0",
+       "2",
+       null
+      ],
+      [
+       "",
+       "1",
+       "6",
+       null
+      ],
+      [
+       "1",
+       "0",
+       "7",
+       null
+      ],
+      [
+       "",
+       "1",
+       "10",
+       null
+      ],
+      [
+       null,
+       null,
+       null,
+       "10"
+      ]
+     ],
+     "given": 1,
+     "explain": "r stays 0 while c goes 0, 1, adding 2 then 4. Then r becomes 1 and c starts again at 0, adding 1 then 3. The total ends at 10."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a trace table for nested loops, which variable changes on almost every row?",
+     "options": [
+      "The inner loop's variable",
+      "The outer loop's variable",
+      "The name of the grid",
+      "The OUTPUT column"
+     ],
+     "answer": 0,
+     "explain": "The inner loop runs all the way through for each row of the grid, so its variable changes every time round."
+    },
+    {
+     "type": "trace",
+     "ask": "Trace these row totals. Watch where total goes back to 0.",
+     "code": [
+      "g = [[5, 1], [2, 6]]",
+      "for r in range(2):",
+      "    total = 0",
+      "    for c in range(2):",
+      "        total = total + g[r][c]",
+      "    print(total)"
+     ],
+     "pseudo": [
+      "FOR R ← 1 TO 2",
+      "  Total ← 0",
+      "  FOR C ← 1 TO 2",
+      "    Total ← Total +",
+      "      G[R, C]",
+      "  NEXT C",
+      "  OUTPUT Total",
+      "NEXT R"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "total",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "5",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "6",
+       "6"
+      ],
+      [
+       "1",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "2",
+       ""
+      ],
+      [
+       "",
+       "1",
+       "8",
+       "8"
+      ]
+     ],
+     "given": 1,
+     "explain": "Row 0: total starts at 0, then 5, then 6, and 6 is printed. Row 1: total goes back to 0, then 2, then 8, and 8 is printed."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "g = [[3, 1], [2, 5]]",
+      "big = g[0][0]",
+      "for row in g:",
+      "    for x in row:",
+      "        if x > big:",
+      "            big = x",
+      "print(big)"
+     ],
+     "options": [
+      "5",
+      "3",
+      "1",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "big starts as the first value, 3. Only 5 is bigger, so big ends as 5."
+    },
+    {
+     "type": "trace",
+     "ask": "Trace this count. It only adds 1 for values over 5.",
+     "code": [
+      "g = [[7, 2], [6, 9]]",
+      "count = 0",
+      "for r in range(2):",
+      "    for c in range(2):",
+      "        if g[r][c] > 5:",
+      "            count = count + 1",
+      "print(count)"
+     ],
+     "columns": [
+      "r",
+      "c",
+      "count",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "0",
+       "1",
+       null
+      ],
+      [
+       "",
+       "1",
+       "",
+       null
+      ],
+      [
+       "1",
+       "0",
+       "2",
+       null
+      ],
+      [
+       "",
+       "1",
+       "3",
+       null
+      ],
+      [
+       null,
+       null,
+       null,
+       "3"
+      ]
+     ],
+     "given": 1,
+     "explain": "7 is over 5, so count is 1. 2 is not, so count does not change. 6 and 9 are both over 5, so count becomes 2, then 3."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: In a trace table, the outer loop's variable changes on every line.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The outer variable only changes when the inner loop has finished a whole row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the warm winter",
+     "html": "<p>This program finds the warmest temperature in a grid of winter readings. It should show <code>Warmest: -2</code>, but it shows <code>Warmest: 0</code>. Trace it to find the bug, then fix it.</p>",
+     "starter": [
+      "temps = [",
+      "    [-4, -2, -7],",
+      "    [-5, -3, -6]",
+      "]",
+      "warm = 0",
+      "for row in temps:",
+      "    for t in row:",
+      "        if t > warm:",
+      "            warm = t",
+      "print(\"Warmest:\", warm)"
+     ],
+     "hint": "Every reading is below 0. Is any of them bigger than the starting value of warm? Start warm at the first value in the grid instead.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Warmest -2",
+       "label": "Shows Warmest -2",
+       "fail": "The program should show Warmest -2."
+      },
+      {
+       "type": "output_lacks",
+       "text": "Warmest 0",
+       "label": "Does not show Warmest 0",
+       "fail": "The program should not show Warmest 0 here."
+      }
+     ],
+     "solution": [
+      "temps = [",
+      "    [-4, -2, -7],",
+      "    [-5, -3, -6]",
+      "]",
+      "warm = temps[0][0]",
+      "for row in temps:",
+      "    for t in row:",
+      "        if t > warm:",
+      "            warm = t",
+      "print(\"Warmest:\", warm)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the coldest reading",
+     "html": "<p>Use the same winter readings. Write a program that finds the <strong>coldest</strong> temperature and where it is.</p><ul><li>Show <code>Coldest: </code> and the temperature.</li><li>Show <code>Row </code> and <code>Column </code> with its position, counting from 1.</li></ul><p>Trace it on paper first if you like. Submit looks for <code>Coldest: -7</code>, <code>Row 1</code> and <code>Column 3</code>.</p>",
+     "starter": [
+      "temps = [",
+      "    [-4, -2, -7],",
+      "    [-5, -3, -6]",
+      "]",
+      "# Find the coldest and where",
+      ""
+     ],
+     "hint": "Start cold = temps[0][0], row = 0 and col = 0. Use range loops so you have r and c. When temps[r][c] < cold, save the value, r and c.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Coldest -7",
+       "label": "Shows Coldest -7",
+       "fail": "The program should show Coldest -7."
+      },
+      {
+       "type": "output_has",
+       "text": "Row 1",
+       "label": "Shows Row 1",
+       "fail": "The program should show Row 1."
+      },
+      {
+       "type": "output_has",
+       "text": "Column 3",
+       "label": "Shows Column 3",
+       "fail": "The program should show Column 3."
+      },
+      {
+       "type": "code_has",
+       "pattern": "for\\s+\\w+\\s+in",
+       "label": "Uses two loops",
+       "fail": "Use one loop inside another: rows outside, columns inside.",
+       "min": 2
+      }
+     ],
+     "solution": [
+      "temps = [",
+      "    [-4, -2, -7],",
+      "    [-5, -3, -6]",
+      "]",
+      "cold = temps[0][0]",
+      "row = 0",
+      "col = 0",
+      "for r in range(2):",
+      "    for c in range(3):",
+      "        if temps[r][c] < cold:",
+      "            cold = temps[r][c]",
+      "            row = r",
+      "            col = c",
+      "print(\"Coldest:\", cold)",
+      "print(\"Row\", row + 1)",
+      "print(\"Column\", col + 1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2d-arrays-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know about 2D arrays, nested loops and grid totals. Then build two-player noughts and crosses.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 review",
+     "html": "<p>Time to check what you have learned in Section 7.</p><ol><li>Answer three quiz questions.</li><li>Complete a trace table.</li><li>See how to check for a winner.</li><li>Complete a program with gaps and find a bug.</li><li>Build the section project: noughts and crosses.</li></ol><p>If you get stuck, go back to the lesson and read it again.</p>",
+     "cheat": [
+      {
+       "code": "grid[r][c]  rows  columns  totals",
+       "say": "The skills from Section 7."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A grid has 4 rows and 6 columns. What is len(grid[0])?",
+     "options": [
+      "6",
+      "4",
+      "24",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "grid[0] is the first row, and each row holds 6 values, one for each column."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or False: grid[2][0] is the first cell in the third row.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Row index 2 is the third row, because Python counts from 0. Column index 0 is its first cell."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict what this program shows. Choose your answer, then run it to check.",
+     "code": [
+      "b = [",
+      "    [\"X\", \"O\", \"X\"],",
+      "    [\"O\", \"X\", \"O\"],",
+      "    [\"-\", \"-\", \"X\"]",
+      "]",
+      "print(b[0][0], b[1][1], b[2][2])"
+     ],
+     "options": [
+      "X X X",
+      "X O X",
+      "X X -",
+      "X O -"
+     ],
+     "answer": 0,
+     "explain": "[0][0], [1][1] and [2][2] run from the top left corner to the bottom right corner. All three hold X."
+    },
+    {
+     "type": "trace",
+     "ask": "Trace this program. It adds up one line of the grid.",
+     "code": [
+      "g = [",
+      "    [1, 2, 3],",
+      "    [4, 5, 6],",
+      "    [7, 8, 9]",
+      "]",
+      "d = 0",
+      "for i in range(3):",
+      "    d = d + g[i][i]",
+      "print(d)"
+     ],
+     "columns": [
+      "i",
+      "d",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "1",
+       null
+      ],
+      [
+       "1",
+       "6",
+       null
+      ],
+      [
+       "2",
+       "15",
+       null
+      ],
+      [
+       null,
+       null,
+       "15"
+      ]
+     ],
+     "given": 1,
+     "explain": "g[i][i] uses the same number for the row and the column: g[0][0] is 1, g[1][1] is 5, g[2][2] is 9. 1 + 5 + 9 = 15."
+    },
+    {
+     "type": "learn",
+     "title": "Lines that win",
+     "html": "<p>In noughts and crosses, a player wins with 3 in a row: across, down or corner to corner.</p><!--term--><p>For the first diagonal, the row and column are the same: <code>b[i][i]</code>. For the other one, the column counts down: <code>b[i][2 - i]</code>.</p>",
+     "terms": [
+      {
+       "word": "Diagonal",
+       "say": "A line from corner to corner.",
+       "eg": "board[0][0], board[1][1], board[2][2]",
+       "mark": "[1][1]"
+      }
+     ],
+     "remember": [
+      "Check all 8 lines: 3 rows, 3 columns and 2 diagonals.",
+      "Count the player's marks on a line. 3 means a win.",
+      "Build and test one part of the game at a time."
+     ],
+     "code": [
+      "b = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"O\", \"X\", \"-\"],",
+      "    [\"-\", \"O\", \"X\"]",
+      "]",
+      "d = 0",
+      "for i in range(3):",
+      "    if b[i][i] == \"X\":",
+      "        d = d + 1",
+      "if d == 3:",
+      "    print(\"X wins\")"
+     ],
+     "pseudo": [
+      "D ← 0",
+      "FOR I ← 1 TO 3",
+      "  IF B[I, I] = \"X\"",
+      "    THEN",
+      "      D ← D + 1",
+      "  ENDIF",
+      "NEXT I"
+     ],
+     "after": "<ul><li>The program shows <code>X wins</code>: X is on all three cells of the diagonal.</li><li>The same counting idea works for rows and columns.</li></ul>",
+     "cheat": [
+      {
+       "code": "b[i][i]",
+       "say": "Diagonal from top left to bottom right."
+      },
+      {
+       "code": "b[i][2 - i]",
+       "say": "Diagonal from top right to bottom left."
+      }
+     ],
+     "image": {
+      "src": "python-course-2/ttt-win-lines.svg",
+      "alt": "Three noughts and crosses boards showing the 8 winning lines. The first board shows the 3 rows, b[i][0] to b[i][2]. The second shows the 3 columns, b[0][i] to b[2][i]. The third shows the 2 diagonals: b[i][i] from top left to bottom right, and b[i][2 - i] from top right to bottom left",
+      "width": 640,
+      "height": 450
+     }
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check for the other diagonal, from top right to bottom left.",
+     "code": [
+      "d = 0",
+      "for i in range(3):",
+      "    if b[i][2 - i] [[==]] p:",
+      "        d = [[d + 1]]",
+      "if d == [[3]]:",
+      "    print(p, \"wins\")"
+     ],
+     "extra": [
+      "=",
+      "d - 1",
+      "2"
+     ],
+     "explain": "== compares each cell with the player p. d counts the matches, and 3 matches means the whole diagonal belongs to p."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missed winner",
+     "html": "<p>X has three in a column, so this program should show <code>X wins</code>. It shows <code>No winner</code>, because it only checks the rows. Add a column check and fix it.</p>",
+     "starter": [
+      "b = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"X\", \"-\", \"O\"]",
+      "]",
+      "won = False",
+      "for i in range(3):",
+      "    n = 0",
+      "    for j in range(3):",
+      "        if b[i][j] == \"X\":",
+      "            n = n + 1",
+      "    if n == 3:",
+      "        won = True",
+      "if won:",
+      "    print(\"X wins\")",
+      "else:",
+      "    print(\"No winner\")"
+     ],
+     "hint": "Add a second counter, m = 0, next to n. Inside the inner loop, b[j][i] goes down column i. Then check if n == 3 or m == 3.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "X wins",
+       "label": "Shows X wins",
+       "fail": "The program should show X wins."
+      },
+      {
+       "type": "output_lacks",
+       "text": "No winner",
+       "label": "Does not show No winner",
+       "fail": "The program should not show No winner here."
+      }
+     ],
+     "solution": [
+      "b = [",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"X\", \"O\", \"-\"],",
+      "    [\"X\", \"-\", \"O\"]",
+      "]",
+      "won = False",
+      "for i in range(3):",
+      "    n = 0",
+      "    m = 0",
+      "    for j in range(3):",
+      "        if b[i][j] == \"X\":",
+      "            n = n + 1",
+      "        if b[j][i] == \"X\":",
+      "            m = m + 1",
+      "    if n == 3 or m == 3:",
+      "        won = True",
+      "if won:",
+      "    print(\"X wins\")",
+      "else:",
+      "    print(\"No winner\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: noughts and crosses",
+     "html": "<p>Build a two-player game of noughts and crosses. The board is made for you.</p><ul><li>Write <code>show()</code> to print the board, one row per line, for example <code>['X', '-', 'O']</code>.</li><li>X goes first. Show whose turn it is, for example <code>X to play</code>.</li><li>Ask <code>Row: </code> and <code>Col: </code>, numbers 1 to 3, and take 1 away from each.</li><li>If the square is off the board or taken, show <code>Try again</code> and ask the same player again.</li><li>After each move, check all 8 lines. Show <code>X wins!</code> or <code>O wins!</code></li><li>After 9 moves with no winner, show <code>Draw</code>.</li></ul><p>Submit plays four games: X wins, O wins, a draw, and one with bad moves.</p>",
+     "project": true,
+     "image": {
+      "src": "python-course-2/ttt-plan.svg",
+      "alt": "A structure diagram for noughts and crosses. The game splits into four parts: show the board (print each row), take a move (ask for a row and column, check it is on the board and free), check for a win (3 rows, 3 columns, 2 diagonals) and end the game (a win, or a draw after 9 moves). The board is a 3 by 3 2D array",
+      "width": 640,
+      "height": 470
+     },
+     "starter": [
+      "board = [",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "",
+      "# show(): print the board",
+      "# valid(r, c): on the board",
+      "#   and free?",
+      "# wins(p): check 8 lines",
+      "# The game loop",
+      ""
+     ],
+     "hint": "Build one function at a time and test it. valid needs r and c from 0 to 2 and a \"-\" in the square. wins(p) counts p along each row, column and diagonal. The game loop runs while moves < 9 and not won, and only swaps player after a good move.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\[\\s*\\w+\\s*\\]\\s*\\[\\s*\\w+\\s*\\]",
+       "label": "Uses board[r][c]",
+       "fail": "Read and change the board with two indexes, like board[r][c]."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\[\\s*2\\s*-\\s*\\w+\\s*\\]",
+       "label": "Checks the second diagonal",
+       "fail": "Check the diagonal from top right to bottom left, with b[i][2 - i]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "X wins along the top row",
+       "kind": "normal",
+       "inputs": [
+        "1",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "1",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "X to play",
+         "label": "Shows X to play",
+         "fail": "The program should show X to play."
+        },
+        {
+         "type": "output_has",
+         "text": "X wins",
+         "label": "Shows X wins",
+         "fail": "The program should show X wins."
+        },
+        {
+         "type": "output_lacks",
+         "text": "O wins",
+         "label": "Does not show O wins",
+         "fail": "The program should not show O wins here."
+        },
+        {
+         "type": "output_lacks",
+         "text": "Draw",
+         "label": "Does not show Draw",
+         "fail": "The program should not show Draw here."
+        }
+       ]
+      },
+      {
+       "name": "O wins down a column",
+       "kind": "normal",
+       "inputs": [
+        "1",
+        "1",
+        "1",
+        "3",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "2",
+        "3",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "O wins",
+         "label": "Shows O wins",
+         "fail": "The program should show O wins."
+        },
+        {
+         "type": "output_lacks",
+         "text": "X wins",
+         "label": "Does not show X wins",
+         "fail": "The program should not show X wins here."
+        }
+       ]
+      },
+      {
+       "name": "All 9 squares, no winner",
+       "kind": "extreme",
+       "inputs": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "1",
+        "3",
+        "3",
+        "1",
+        "2",
+        "1",
+        "2",
+        "3",
+        "3",
+        "2",
+        "1",
+        "2"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Draw",
+         "label": "Shows Draw",
+         "fail": "The program should show Draw."
+        },
+        {
+         "type": "output_lacks",
+         "text": "wins",
+         "label": "Does not show wins",
+         "fail": "The program should not show wins here."
+        }
+       ]
+      },
+      {
+       "name": "A taken square and one off the board",
+       "kind": "abnormal",
+       "inputs": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "4",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "1",
+        "3"
+       ],
+       "checks": [
+        {
+         "type": "output_has",
+         "text": "Try again",
+         "label": "Shows Try again",
+         "fail": "The program should show Try again."
+        },
+        {
+         "type": "output_has",
+         "text": "X wins",
+         "label": "Shows X wins",
+         "fail": "The program should show X wins."
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "board = [",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"],",
+      "    [\"-\", \"-\", \"-\"]",
+      "]",
+      "",
+      "def show():",
+      "    for row in board:",
+      "        print(row)",
+      "",
+      "def valid(r, c):",
+      "    if r < 0 or r > 2:",
+      "        return False",
+      "    if c < 0 or c > 2:",
+      "        return False",
+      "    return board[r][c] == \"-\"",
+      "",
+      "def wins(p):",
+      "    b = board",
+      "    for i in range(3):",
+      "        rw = 0",
+      "        cl = 0",
+      "        for j in range(3):",
+      "            if b[i][j] == p:",
+      "                rw = rw + 1",
+      "            if b[j][i] == p:",
+      "                cl = cl + 1",
+      "        if rw == 3 or cl == 3:",
+      "            return True",
+      "    d1 = 0",
+      "    d2 = 0",
+      "    for i in range(3):",
+      "        if b[i][i] == p:",
+      "            d1 = d1 + 1",
+      "        if b[i][2 - i] == p:",
+      "            d2 = d2 + 1",
+      "    return d1 == 3 or d2 == 3",
+      "",
+      "player = \"X\"",
+      "moves = 0",
+      "won = False",
+      "while moves < 9 and not won:",
+      "    show()",
+      "    print(player, \"to play\")",
+      "    row = input(\"Row: \")",
+      "    col = input(\"Col: \")",
+      "    r = int(row) - 1",
+      "    c = int(col) - 1",
+      "    if valid(r, c):",
+      "        board[r][c] = player",
+      "        moves = moves + 1",
+      "        won = wins(player)",
+      "        if not won:",
+      "            if player == \"X\":",
+      "                player = \"O\"",
+      "            else:",
+      "                player = \"X\"",
+      "    else:",
+      "        print(\"Try again\")",
+      "show()",
+      "if won:",
+      "    print(player, \"wins!\")",
+      "else:",
+      "    print(\"Draw\")"
+     ]
+    }
+   ]
+  }
+ ]
+}
