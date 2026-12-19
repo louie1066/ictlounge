@@ -1472,11 +1472,13 @@ def load_summaries(lessons):
 
 def summary_body(data):
     """Lesson-style body for a summary page: one h2 section per lesson topic, then the key words table.
-    The h2 sections become white cards in lesson_content, the same as on a lesson page."""
+    All the topic sections share one white card, split by the h2 dividing line (Mark, 19 Dec 2026): every topic heading
+    after the first is marked summary-joined, so wrap_cards() does not start a new card there. Key words keep their own card."""
     parts = []
-    for sec in data["sections"]:
+    for n, sec in enumerate(data["sections"]):
         items = "".join(f"<li>{p}</li>\n" for p in sec["points"])
-        parts.append(f'<h2>{esc(sec["heading"])}</h2>\n<ul>\n{items}</ul>\n')
+        joined = ' class="summary-joined"' if n else ""
+        parts.append(f'<h2{joined}>{esc(sec["heading"])}</h2>\n<ul>\n{items}</ul>\n')
     rows = "".join(f'<tr><td><strong>{esc(term)}</strong></td><td>{esc(meaning)}</td></tr>\n'
                    for term, meaning in sorted(data["keywords"], key=lambda k: k[0].lower()))
     parts.append('<h2>Key words</h2>\n<div class="table-wrap"><table class="lesson-table lesson-table--kw">\n'
@@ -2619,7 +2621,7 @@ def lift_leads(html):
 def wrap_cards(html):
     """Desktop: each part of the lesson body goes in its own white card. A part is the text before the first
     h2, or an h2 with everything up to the next h2 (styles.css, .lesson-card). Phones ignore the card class."""
-    parts = re.split(r'(?=<h2[\s>])', html)
+    parts = re.split(r'(?=<h2[\s>])(?!<h2 class="summary-joined")', html)   # summary-joined: same card as the heading before it
     carry = ""
     cards = []
     for i, p in enumerate(parts):
