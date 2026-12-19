@@ -6868,7 +6868,7 @@ body.ppf-viewing { overflow: hidden; }
   background: var(--home-tint);
 }
 .home-tile-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
-.home-tile-title { margin: 4px 0 8px; font-size: 1.2rem; font-weight: 800; color: var(--title); }
+.home-tile-title { margin: 4px 0 4px; font-size: 1.2rem; font-weight: 800; color: var(--accent-yellow); }  /* v506: title first, in the amber accent (light and dark) */
 .home-tile-text { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.6; color: var(--text); flex: 1; }
 .home-tile-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.9rem; color: var(--home-accent); }
 .home-tile:hover .home-tile-more .home-ico { transform: translateX(4px); }

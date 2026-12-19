@@ -2069,11 +2069,11 @@ def home_ico(name, cls="home-ico"):
 
 
 def home_tile(href, icon, label, title, text, feature=False):
-    """One section tile: icon, small count label, title, two sentences and an arrow."""
+    """One section tile: icon, title, small count label, two sentences and an arrow."""
     return (f'<a class="home-tile{" home-tile--feature" if feature else ""}" href="{href}">'
             f'<span class="home-tile-icon">{home_ico(icon)}</span>'
-            f'<span class="home-tile-label">{esc(label)}</span>'
             f'<h3 class="home-tile-title">{esc(title)}</h3>'
+            f'<span class="home-tile-label">{esc(label)}</span>'
             f'<p class="home-tile-text">{esc(text)}</p>'
             f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></a>')
 
