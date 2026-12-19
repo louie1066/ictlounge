@@ -4869,6 +4869,12 @@ def load_pycourse(slug):
                 for task in concept.get("practice", []):
                     if not (task.get("starter") and task.get("solution")):
                         sys.exit(f"{where}: every practice task needs a starter and a solution")
+                if concept.get("remember") and not (isinstance(concept["remember"], list) and 1 <= len(concept["remember"]) <= 4):
+                    sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
+                for block in [concept.get("example") or {}] + concept.get("practice", []):
+                    for key in ("pseudo", "solution_pseudo"):
+                        if key in block and not (isinstance(block[key], list) and block[key] and all(isinstance(l, str) for l in block[key])):
+                            sys.exit(f"{where}: \"{key}\" must be a list of lines (strings)")
             section["notes_data"] = notes
     return course
 
@@ -5382,18 +5388,20 @@ def pc_notes_concept(section, concept, number):
     cid = concept["id"]
     out = [f'<section class="lesson-card pc-notes-card" id="{cid}" aria-labelledby="{cid}-title">',
            f'<h2 id="{cid}-title">{number}. {esc(concept["title"])}</h2>', concept["intro"]]
-    out += [pc_key_term({"word": html.unescape(t["term"]), "say": t["say"]}) for t in concept.get("terms", [])]   # key word cards, as in the lessons
+    out += [pc_key_term({"word": html.unescape(t["term"]), "say": t["say"], "eg": t.get("eg"), "mark": t.get("mark")})
+            for t in concept.get("terms", [])]   # key word cards, as in the lessons (eg and mark optional)
     if concept.get("steps"):
         out.append('<h3 class="section-divider">Step by step</h3><ol class="pc-notes-steps">'
                    + "".join(f"<li>{s}</li>" for s in concept["steps"]) + "</ol>")
     for img in concept.get("images", []):
         cap = f'<figcaption>{img["caption"]}</figcaption>' if img.get("caption") else ""
         out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
-                   f'width="640" height="480" loading="lazy">{cap}</figure>')
+                   f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy">{cap}</figure>')
     ex = concept.get("example")
     if ex:
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
-        out.append(pc_code(ex["code"], tryit=True, files=ex.get("files")))
+        out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
+                   else pc_code(ex["code"], tryit=True, files=ex.get("files")))
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
     if concept.get("mistakes"):
         rows = "".join(
@@ -5425,13 +5433,16 @@ def pc_notes_concept(section, concept, number):
             tasks.append(
                 f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
                 f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
+                + (pc_pseudo(task["pseudo"]) if task.get("pseudo") else "") +   # the pseudocode to turn into Python (Python Course 2)
                 f'<p class="pc-practice-actions"><a class="quiz-button pc-open-editor" href="{pc_editor_link(task["starter"], name)}" '
                 f'target="_blank" rel="noopener">Open in Python Editor<span class="visually-hidden"> (opens in a new tab)</span></a></p>'
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-                f'{pc_code(task["solution"], tryit=True)}{task.get("explain", "")}</details></div>')
+                f'{pc_pair(task["solution"], task.get("solution_pseudo"), tryit=True)}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
                    '<p class="pc-practice-intro">Click <strong>Open in Python Editor</strong> to start a task with its starter code. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
+    if concept.get("remember"):   # a Remember box at the end of the card, as at the end of a lesson
+        out.append(pc_remember(concept["remember"]))
     if concept.get("lesson"):
         les = next((l for l in section["lessons"] if l["id"] == concept["lesson"]), None)
         if les:
