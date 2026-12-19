@@ -8199,3 +8199,19 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   /* The columns are narrowest here (the right-hand card takes a share), so the cards go to 2 columns instead of shrinking the text further. */
   .course-card--tiles .grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* v504 (19 Dec 2026): course landing pages. The unit cards were too big, so the padding, icon square and gaps between cards are
+   tighter at every width (this builds on v500-v503; the card height still comes from the tallest title via --unit-card-h). */
+.course-card--tiles .grid { gap: 12px; }
+.course-card--tiles .card-toggle,
+.course-card--tiles .card-static { padding: 10px 14px; gap: 12px; }
+.course-card--tiles .unit-icon { width: 44px; height: 44px; border-radius: 10px; }
+.course-card--tiles .unit-icon-svg { width: 34px; height: 34px; }
+.course-card--tiles ul.unit-lessons { padding: 0 14px 10px 70px; }   /* 14px gutter + 44px icon + 12px gap */
+@media (min-width: 1024px) {
+  .course-card--tiles .card-toggle,
+  .course-card--tiles .card-static { padding: 8px 12px; gap: 10px; }
+  .course-card--tiles .unit-icon { width: 36px; height: 36px; }
+  .course-card--tiles .unit-icon-svg { width: 28px; height: 28px; }
+  .course-card--tiles ul.unit-lessons { padding: 0 12px 10px 58px; }   /* 12px gutter + 36px icon + 10px gap */
+}
