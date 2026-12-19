@@ -2,7 +2,8 @@
    Section pages hold their puzzles as JSON in <script data-bc-data>. The child taps picture blocks to build Pip's code,
    then presses Go; Pip walks the grid one block at a time. Every instruction is spoken (the browser's own voice), sounds
    are made with Web Audio (no sound files) and Pip, the presents and the stickers are drawn here as SVG.
-   Progress (stars, stickers, settings) is kept in localStorage; grown-ups can save and load it as a file.
+   Progress (stars, stickers, settings, where the child got to and the code in each puzzle) is saved in localStorage as the
+   child plays, like the other courses; grown-ups can also save and load it as a file.
    simulate() is the rule book: generate.py has the same rules (bc_simulate) and checks every puzzle at build time.
    Styles: "Code with Pip" block at the end of css/styles.css. */
 (function () {
@@ -128,8 +129,44 @@
     return used <= best ? 3 : used <= best + 2 ? 2 : 1;
   }
 
+  // ---------- Section 6: free path, build your own puzzle, real code ----------
+  // "kind": "path": any arrows win, as long as Pip stays on the snow (simulate() with no presents does exactly that).
+  // "kind": "build": the child puts one present and some snowmen on the snow, then a grown-up writes the code.
+  // canReach() checks that Pip can walk to every present (and the tree, if there is one) before the grown-up starts.
+  function canReach(puzzle) {
+    var blocked = {}, seen = {}, queue = [puzzle.pip];
+    (puzzle.things || []).forEach(function (t) { if (t.type === "snowman" || t.type === "ice") blocked[key(t.at[0], t.at[1])] = true; });
+    seen[key(puzzle.pip[0], puzzle.pip[1])] = true;
+    while (queue.length) {
+      var at = queue.shift();
+      Object.keys(MOVES).forEach(function (m) {
+        var nx = at[0] + MOVES[m][0], ny = at[1] + MOVES[m][1], k = key(nx, ny);
+        if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows || blocked[k] || seen[k]) return;
+        seen[k] = true; queue.push([nx, ny]);
+      });
+    }
+    var goals = (puzzle.presents || []).concat(puzzle.tree ? [puzzle.tree] : []);
+    return goals.every(function (a) { return seen[key(a[0], a[1])]; });
+  }
+
+  // Blocks written as real code words. codeWords: one line (Grown-up peek). codeLines: one block per line (the reveal).
+  var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow" };
+  function codeWords(list) {
+    return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }" : CODE_WORD[b.op] || b.op; }).join(", ");
+  }
+  function codeLines(list, pad) {
+    var out = [];
+    pad = pad || "";
+    list.forEach(function (b) {
+      if (b.op === "repeat") out = out.concat([pad + "repeat " + b.n + " times {"], codeLines(b.body, pad + "  "), [pad + "}"]);
+      else out.push(pad + (CODE_WORD[b.op] || b.op));
+    });
+    return out;
+  }
+
   var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor,
-    simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION };
+    simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION,
+    canReach: canReach, codeWords: codeWords, codeLines: codeLines };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof document === "undefined") return;
   window.BlocksCourse = API;
@@ -138,7 +175,7 @@
   var STORE = "computelounge-blockscourse-v1";
   var state = load();
 
-  function blank() { return { v: 1, puzzles: {}, stickers: {}, xmas: "auto", voice: true, sound: true, peek: false }; }
+  function blank() { return { v: 1, puzzles: {}, stickers: {}, code: {}, last: null, xmas: "auto", voice: true, sound: true, peek: false }; }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -246,7 +283,9 @@
     '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
   var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat",
     jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow" };
-  var PEEK_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow" };
+  // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
+  var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
+    '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
   var SRC_NAME = { pip: "Pip", bell: "the bell", tree: "the {home}", snowman: "the snowman" };
   function blockIcon(op) {
     return '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[op] + '</g></svg>';
@@ -320,6 +359,12 @@
     return e;
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
+  function realCode(lines) {
+    var pre = el("pre", "bc-realcode");
+    pre.textContent = lines.join("\n");
+    return pre.outerHTML;
+  }
+  var CERT_SAY = "You wrote real code! You are a coder!";
   function starsHTML(n, size) {
     var out = "";
     for (var i = 1; i <= 3; i++) out += '<span class="bc-star' + (i <= n ? " is-on" : "") + (size ? " bc-star--" + size : "") + '" aria-hidden="true">&#9733;</span>';
@@ -349,7 +394,7 @@
     g.hear = el("button", "bc-icon-btn bc-hear", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     g.hear.type = "button";
     g.hear.setAttribute("aria-label", "Hear it again");
-    g.hear.addEventListener("click", function () { speak(g.puzzle().say); });
+    g.hear.addEventListener("click", function () { speak(g.instruction()); });
     g.top.appendChild(g.say);
     g.top.appendChild(g.hear);
 
@@ -376,10 +421,16 @@
         Object.keys(g.scripts).forEach(function (src) { g.scripts[src] = []; });
         g.program = g.scripts[g.current];
       } else g.program = [];
-      g.target = null; g.drawStrip(); g.placePip(g.puzzle().pip, true);
+      g.target = null; g.keep(); g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
     var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
+    // Build-your-own puzzle: go back and move the present or the snowmen.
+    g.remake = el("button", "bc-small-button bc-remake", "Change my puzzle");
+    g.remake.type = "button";
+    g.remake.hidden = true;
+    g.remake.addEventListener("click", function () { if (!g.running) { SOUND.tap(); g.startMaking(); } });
+    codeHead.appendChild(g.remake);
     codeHead.appendChild(g.clear);
     g.code = el("div", "bc-code");
     g.code.appendChild(codeHead);
@@ -391,7 +442,22 @@
     row.appendChild(g.go);
     g.code.appendChild(row);
 
+    // Build-your-own puzzle: the child picks the present or the snowman, taps the snow, then taps Ready.
+    g.maker = el("div", "bc-maker");
+    g.maker.hidden = true;
+    g.tools = el("div", "bc-tools");
+    g.tools.setAttribute("aria-label", "Things to put on the snow");
+    g.readyBtn = el("button", "bc-ready", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ready</span>');
+    g.readyBtn.type = "button";
+    g.readyBtn.addEventListener("click", function () { g.ready(); });
+    var makerRow = el("div", "bc-controls");
+    makerRow.appendChild(g.tools);
+    makerRow.appendChild(g.readyBtn);
+    g.maker.appendChild(el("p", "bc-code-label", "Make a puzzle"));
+    g.maker.appendChild(makerRow);
+
     g.play.appendChild(g.stage);
+    g.play.appendChild(g.maker);
     g.play.appendChild(g.code);
 
     g.overlay = el("div", "bc-overlay");
@@ -403,12 +469,45 @@
     g.root.appendChild(g.overlay);
 
     // First screen: one big button, so the voice and sounds may start (browsers need a tap first).
-    var first = 0;
-    for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
+    var first = 0, last = state.last;
+    if (last && last.page === pageName() && last.index < g.data.puzzles.length) first = last.index;   // carry on where the child was
+    else for (var i = 0; i < g.data.puzzles.length; i++) { if (!state.puzzles[g.data.puzzles[i].id]) { first = i; break; } }
     g.splash(first);
   };
 
-  Game.prototype.puzzle = function () { return this.data.puzzles[this.index]; };
+  // ---------- Autosave (like the other courses) ----------
+  // The page name is the section, e.g. "step-by-step.html". state.last is where the child got to.
+  function pageName() { return location.pathname.split("/").pop() || "index.html"; }
+
+  // Saves the code in the puzzle on screen, so the child can carry on later. Called after every change to the code.
+  // Event puzzles keep one script per card; build puzzles keep the presents and snowmen, and the grown-up's code once Ready.
+  Game.prototype.keep = function () {
+    var p = this.data.puzzles[this.index];
+    if (p.kind === "build") state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
+    else if (this.event) state.code[p.id] = this.scripts;
+    else if (p.kind !== "hello") state.code[p.id] = this.program;
+    state.last = { page: pageName(), index: this.index };
+    save();
+  };
+
+  // Puts back what keep() saved for this puzzle (called by load, before anything is drawn).
+  Game.prototype.restore = function (saved) {
+    var p = this.data.puzzles[this.index], g = this;
+    if (p.kind === "build") {
+      this.custom.presents = saved.presents || [];
+      this.custom.things = saved.things || [];
+      if (saved.ready) { this.making = false; this.program = saved.program || []; }
+      return;
+    }
+    if (this.event) {
+      p.events.forEach(function (src) { if (Array.isArray(saved[src])) g.scripts[src] = saved[src]; });
+      this.program = this.scripts[this.current];
+    } else if (Array.isArray(saved)) this.program = saved;
+  };
+
+  // A build-your-own puzzle plays the child's own copy (this.custom), with their present and snowmen.
+  Game.prototype.puzzle = function () { return this.custom || this.data.puzzles[this.index]; };
+  Game.prototype.instruction = function () { return this.custom && !this.making ? this.puzzle().solve : this.puzzle().say; };
 
   Game.prototype.splash = function (first) {
     var g = this;
@@ -447,7 +546,12 @@
   Game.prototype.load = function (i, quiet) {
     var g = this, p;
     g.index = i;
+    g.custom = null;
     p = g.puzzle();
+    g.path = p.kind === "path";
+    g.making = p.kind === "build";
+    if (p.kind === "build") g.custom = Object.assign({}, p, { presents: [], things: [] });
+    g.tool = "gift";
     g.program = fromJSON(p.start);
     g.target = null;
     g.event = p.kind === "event";
@@ -457,6 +561,10 @@
       g.current = p.events[0];             // the card that new blocks go into
       g.program = g.scripts[g.current];
     }
+    var saved = state.code[p.id];           // the code the child left in this puzzle
+    if (saved) g.restore(saved);
+    state.last = { page: pageName(), index: i };
+    save();
     g.root.classList.toggle("bc-app--event", g.event);
     g.code.querySelector(".bc-code-label").textContent = g.event ? "My code" : "Pip's code";
     g.go.hidden = g.event;
@@ -464,8 +572,12 @@
     g.drawDots();
     g.drawBoard();
     var hello = p.kind === "hello";
-    g.code.hidden = hello;
+    g.code.hidden = hello || g.making;
+    g.maker.hidden = !g.making;
+    g.remake.hidden = !g.custom || g.making;
     g.root.classList.toggle("bc-app--hello", hello);
+    g.root.classList.toggle("bc-app--making", g.making);
+    if (g.making) g.drawTools();
     if (!hello) { g.drawPalette(); g.drawStrip(); }
     if (!quiet) g.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
@@ -473,15 +585,17 @@
   Game.prototype.drawBoard = function () {
     var g = this, p = g.puzzle(), x = xmasOn();
     g.board.innerHTML = "";
+    g.board.classList.toggle("bc-board--making", !!g.making);
     g.board.style.setProperty("--cols", p.cols);
     g.board.style.setProperty("--rows", p.rows);
-    g.board.setAttribute("role", "img");
+    if (g.making) g.board.removeAttribute("role"); else g.board.setAttribute("role", "img");
     g.board.setAttribute("aria-label", g.describe());
     g.cells = {};
     for (var y = 0; y < p.rows; y++) {
       for (var c = 0; c < p.cols; c++) {
         var cell = el("div", "bc-cell" + ((c + y) % 2 ? " bc-cell--alt" : ""));
         g.cells[key(c, y)] = cell;
+        if (g.making) g.makeTappable(cell, c, y);
         g.board.appendChild(cell);
       }
     }
@@ -542,14 +656,98 @@
       Object.keys(g.cells).forEach(function (k) {
         var t = g.cells[k].querySelector(".bc-thing--gift");
         if (t) t.classList.remove("is-taken");
+        g.cells[k].querySelectorAll(".bc-foot").forEach(function (f) { f.remove(); });
       });
     }
+  };
+
+  // ---------- Build your own puzzle (Section 6) ----------
+  Game.prototype.drawTools = function () {
+    var g = this, x = xmasOn();
+    g.tools.innerHTML = "";
+    [["gift", x ? ART.present : ART.fish, "the {gift}"], ["snowman", ART.snowman, "a snowman"]].forEach(function (t) {
+      var b = el("button", "bc-tool" + (g.tool === t[0] ? " is-picked" : ""), t[1]);
+      b.type = "button";
+      b.dataset.tool = t[0];
+      b.setAttribute("aria-pressed", g.tool === t[0] ? "true" : "false");
+      b.setAttribute("aria-label", words("Put " + t[2] + " on the snow"));
+      b.addEventListener("click", function () {
+        if (g.running) return;
+        SOUND.tap(); g.tool = t[0]; g.drawTools();
+        g.tell(t[0] === "gift" ? "Now tap the snow to put the {gift} there." : "Now tap the snow to put a snowman there.");
+      });
+      g.tools.appendChild(b);
+    });
+  };
+
+  Game.prototype.makeTappable = function (cell, c, y) {
+    var g = this;
+    cell.setAttribute("role", "button");
+    cell.tabIndex = 0;
+    cell.dataset.at = c + "," + y;
+    cell.setAttribute("aria-label", "Row " + (y + 1) + ", square " + (c + 1));
+    cell.addEventListener("click", function () { g.place(c, y); });
+    cell.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.place(c, y); } });
+  };
+
+  // Tap an empty square to put the chosen thing there; tap a full square to take its thing away. One present only.
+  Game.prototype.place = function (x, y) {
+    var g = this, p = g.custom, most = p.snowmen || 3;
+    if (!g.making || g.running) return;
+    unlockAudio();
+    function here(a) { return a[0] === x && a[1] === y; }
+    if (here(p.pip)) { SOUND.oops(); g.tell("That is Pip's square. Tap another square."); return; }
+    var had = p.presents.some(here) || p.things.some(function (t) { return here(t.at); });
+    p.presents = p.presents.filter(function (a) { return !here(a); });
+    p.things = p.things.filter(function (t) { return !here(t.at); });
+    if (!had) {
+      if (g.tool === "gift") p.presents = [[x, y]];
+      else if (p.things.length >= most) { SOUND.oops(); g.tell("That is lots of snowmen! Tap a snowman to take it away."); return; }
+      else p.things.push({ type: "snowman", at: [x, y] });
+    }
+    SOUND.tap();
+    g.keep();
+    g.drawBoard();
+    var again = g.cells[key(x, y)];
+    if (again) again.focus({ preventScroll: true });
+  };
+
+  Game.prototype.ready = function () {
+    var g = this, p = g.custom;
+    if (!g.making || g.running) return;
+    unlockAudio();
+    if (!p.presents.length) { SOUND.oops(); g.tell("First put a {gift} on the snow."); return; }
+    if (!canReach(p)) { SOUND.oops(); g.tell("Oops! Pip can't get to the {gift}. Move a snowman."); return; }
+    SOUND.pick();
+    g.making = false;
+    g.program = [];
+    g.target = null;
+    g.root.classList.remove("bc-app--making");
+    g.maker.hidden = true;
+    g.code.hidden = false;
+    g.remake.hidden = false;
+    g.keep();
+    g.drawBoard(); g.drawStrip();
+    g.tell(p.solve);
+  };
+
+  Game.prototype.startMaking = function () {
+    var g = this;
+    g.making = true;
+    g.root.classList.add("bc-app--making");
+    g.code.hidden = true;
+    g.maker.hidden = false;
+    g.remake.hidden = true;
+    g.keep();
+    g.drawTools(); g.drawBoard();
+    g.tell(g.puzzle().say);
   };
 
   Game.prototype.tapPip = function () {
     var g = this, p = g.puzzle();
     unlockAudio();
     if (g.event) { g.fire("pip"); return; }
+    if (g.making) { g.place(p.pip[0], p.pip[1]); return; }    // build your own puzzle: Pip's square stays empty
     if (p.kind !== "hello" || g.running) return;
     g.running = true;
     g.pip.classList.add("bc-wave");
@@ -585,6 +783,7 @@
     (g.target ? g.target.body : g.program).push(block);
     if (op === "repeat") g.target = block;
     g.placePip(g.puzzle().pip, true);
+    g.keep();
     g.drawStrip();
   };
 
@@ -595,6 +794,7 @@
     var gone = list.splice(i, 1)[0];
     if (gone === g.target || (gone.op === "repeat" && g.inside(gone, g.target))) g.target = null;
     g.placePip(g.puzzle().pip, true);
+    g.keep();
     g.drawStrip();
   };
 
@@ -677,7 +877,7 @@
           count.addEventListener("click", function (e) {
             e.stopPropagation();
             if (g.running) return;
-            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.drawStrip();
+            SOUND.tap(); b.n = b.n >= 5 ? 2 : b.n + 1; g.keep(); g.drawStrip();
           });
           head.appendChild(rm); head.appendChild(count);
           var body = el("div", "bc-loop-body");
@@ -739,9 +939,7 @@
     var g = this;
     g.peek.hidden = !state.peek;
     if (!state.peek) return;
-    function asWords(list) {
-      return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + asWords(b.body) + " }" : PEEK_WORD[b.op] || b.op; }).join(", ");
-    }
+    var asWords = codeWords;
     if (g.event) {
       g.peek.textContent = "Grown-up peek: " + g.puzzle().events.map(function (src) {
         return words("when " + SRC_NAME[src] + " is tapped { ") + (g.scripts[src].length ? asWords(g.scripts[src]) : "") + " }";
@@ -782,7 +980,7 @@
     g.running = true;
     g.root.classList.add("is-running");
     g.placePip(p.pip, true);
-    var chain = wait(250);
+    var chain = wait(250), from = p.pip;
     result.steps.forEach(function (step) {
       chain = chain.then(function () {
         g.light(step);
@@ -791,7 +989,14 @@
           g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
           return wait(260);
         }
-        if (MOVES[step.op]) { g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); SOUND.step(); }
+        if (MOVES[step.op]) {
+          if (g.path) {                            // free path: Pip leaves footprints in the snow behind it
+            var foot = el("span", "bc-foot bc-foot--" + step.op, FOOT);
+            g.cells[key(from[0], from[1])].appendChild(foot);
+            from = [step.x, step.y];
+          }
+          g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); SOUND.step();
+        }
         if (step.pick) {
           var t = g.cells[key(step.x, step.y)].querySelector(".bc-thing--gift");
           if (t) t.classList.add("is-taken");
@@ -808,7 +1013,9 @@
         g.pip.classList.add("bc-happy");
         SOUND.win();
         speak(p.win);
-        return wait(1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(starsFor(p, g.program)); });
+        var free = g.path || p.kind === "build";   // free path and build-your-own: any working code gets 3 stars
+        // A free path waits longer, so the child can look at the footprint picture first.
+        return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program)); });
       }
       SOUND.oops();
       var msg = OOPS[result.reason];
@@ -916,8 +1123,10 @@
   };
 
   Game.prototype.solved = function (stars) {
-    var g = this, p = g.puzzle();
+    var g = this, p = g.puzzle(), build = p.kind === "build";
     state.puzzles[p.id] = Math.max(stars, state.puzzles[p.id] || 0);
+    if (p.kind === "path") state.myCode = codeLines(g.program);   // the child's own code, for the certificate
+    delete state.code[p.id];                    // finished: the next visit starts from the starter again
     var all = g.data.puzzles.every(function (q) { return state.puzzles[q.id]; });
     var newSticker = all && !state.stickers[g.data.section];
     if (all) state.stickers[g.data.section] = true;
@@ -927,12 +1136,15 @@
     var html = '<div class="bc-stars-big">' + starsHTML(stars, "lg") + '</div>' +
       '<p class="bc-overlay-title">' + (stars === 3 ? "Super!" : stars === 2 ? "Well done!" : "You did it!") + '</p>' +
       (stars < 3 && p.kind !== "hello" ? '<p class="bc-overlay-note">For 3 stars, try with fewer blocks.</p>' : "") +
+      (build ? '<p class="bc-overlay-note">This is real code:</p>' + realCode(codeLines(g.program)) : "") +
       '<p class="bc-overlay-buttons">' +
       (stars < 3 && p.kind !== "hello" ? '<button type="button" class="bc-small-button" data-bc-again>Try again</button>' : "") +
+      (build ? '<button type="button" class="bc-small-button" data-bc-again>Make another</button>' : "") +
       '<button type="button" class="bc-big-button" data-bc-next>' + (last ? "Finish" : "Next") + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>';
     g.showOverlay(html);
+    if (build) speak("You wrote real code!");
     var again = g.overlay.querySelector("[data-bc-again]");
-    if (again) again.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(g.index, true); speak(p.say); });
+    if (again) again.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(g.index, true); speak(g.puzzle().say); });
     g.overlay.querySelector("[data-bc-next]").addEventListener("click", function () {
       SOUND.tap();
       g.hideOverlay();
@@ -950,12 +1162,22 @@
 
   Game.prototype.sticker = function () {
     var g = this, d = g.data;
+    drawHome();                              // the certificate (last section) unlocks now, behind the sticker
     SOUND.win();
     speak("Hooray! You finished " + d.title + ". Here is your sticker!");
     g.showOverlay('<div class="bc-sticker-big">' + stickerSVG(d.sticker) + '</div>' +
       '<p class="bc-overlay-title">You won a sticker!</p>' +
       '<p class="bc-overlay-buttons"><a class="bc-small-button" href="' + d.home + '">Sticker book</a>' +
-      (d.next ? '<a class="bc-big-button" href="' + d.next + '">Next section</a>' : '<button type="button" class="bc-big-button" data-bc-replay>Play again</button>') + '</p>');
+      (d.next ? '<a class="bc-big-button" href="' + d.next + '">Next section</a>'
+        : d.certificate ? '<button type="button" class="bc-big-button" data-bc-cert-go>My certificate</button>'
+        : '<button type="button" class="bc-big-button" data-bc-replay>Play again</button>') + '</p>');
+    var cert = g.overlay.querySelector("[data-bc-cert-go]");
+    if (cert) cert.addEventListener("click", function () {
+      SOUND.tap(); g.hideOverlay(); drawHome();
+      var box = document.querySelector("[data-bc-cert]");
+      if (box) box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      speak(CERT_SAY);
+    });
     var replay = g.overlay.querySelector("[data-bc-replay]");
     if (replay) replay.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(0); speak(g.puzzle().say); });
   };
@@ -1041,7 +1263,26 @@
   }
 
   // ---------- Landing page: Pip, the sticker book and progress per section ----------
+  // Section 6 certificate: locked until the section's sticker is won; shows the child's own snow path as real code.
+  function drawCert() {
+    document.querySelectorAll("[data-bc-cert]").forEach(function (box) {
+      var won = !!state.stickers[box.getAttribute("data-bc-section")], code = state.myCode || [];
+      box.querySelector("[data-bc-cert-locked]").hidden = won;
+      box.querySelector("[data-bc-cert-paper]").hidden = !won;
+      box.querySelector("[data-bc-cert-buttons]").hidden = !won;
+      box.querySelector("[data-bc-cert-code-box]").hidden = !code.length;
+      box.querySelector("[data-bc-cert-code]").textContent = code.join("\n");
+      box.querySelector("[data-bc-cert-date]").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    });
+  }
+
   function drawHome() {
+    drawCert();
+    var start = document.querySelector("[data-bc-start-link]");
+    if (start && state.last && /\.html$/.test(state.last.page) && state.last.page !== "index.html") {
+      start.setAttribute("href", state.last.page);
+      start.textContent = "Carry on";
+    }
     document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
     document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
       var earned = !!state.stickers[slot.getAttribute("data-bc-section")];
@@ -1058,13 +1299,15 @@
 
   // ---------- Printing the activity ----------
   document.addEventListener("click", function (e) {
-    var btn = e.target.closest && e.target.closest("[data-bc-print]");
+    if (e.target.closest && e.target.closest("[data-bc-cert-hear]")) { speak(CERT_SAY); return; }
+    var btn = e.target.closest && e.target.closest("[data-bc-print], [data-bc-print-cert]");
     if (!btn) return;
-    document.documentElement.classList.add("bc-printing");
+    var cls = btn.hasAttribute("data-bc-print-cert") ? "bc-printing-cert" : "bc-printing";
+    document.documentElement.classList.add(cls);
     window.print();
-    setTimeout(function () { document.documentElement.classList.remove("bc-printing"); }, 500);
+    setTimeout(function () { document.documentElement.classList.remove(cls); }, 500);
   });
-  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("bc-printing"); });
+  window.addEventListener("afterprint", function () { document.documentElement.classList.remove("bc-printing", "bc-printing-cert"); });
 
   // ---------- Start ----------
   function start() {

@@ -3477,16 +3477,39 @@ def bc_check_event_puzzle(puzzle, where):
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
-def bc_check_puzzle(puzzle, where):
+def bc_check_free_puzzle(puzzle, kind, where):
+    """Section 6. "path": Pip walks anywhere on the snow (any arrows win if Pip stays on the snow).
+    "build": the child puts one present and up to "snowmen" snowmen on the snow, then a grown-up writes the code.
+    A build puzzle has an "example" (presents and things) that its solution must solve, so the rules are still checked."""
+    if puzzle.get("presents") or puzzle.get("tree") or puzzle.get("things"):
+        raise SystemExit(f"{where}: a {kind} puzzle starts with only Pip on the snow")
+    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"}:
+        raise SystemExit(f"{where}: a {kind} puzzle uses only arrows and repeat")
+    if kind == "path":
+        bc_check_puzzle({**puzzle, "kind": "code"}, where, need_present=False)
+        return
+    if not puzzle.get("solve"):
+        raise SystemExit(f"{where}: missing \"solve\" (what to say when the grown-up's turn starts)")
+    most, ex = puzzle.get("snowmen", 3), puzzle.get("example") or {}
+    if not 1 <= most <= 4:
+        raise SystemExit(f"{where}: \"snowmen\" is 1 to 4")
+    if len(ex.get("presents", [])) != 1 or any(t["type"] != "snowman" for t in ex.get("things", [])) or len(ex.get("things", [])) > most:
+        raise SystemExit(f"{where}: the example has one present and up to {most} snowmen")
+    bc_check_puzzle({**puzzle, "kind": "code", "presents": ex["presents"], "things": ex.get("things", [])}, where)
+
+
+def bc_check_puzzle(puzzle, where, need_present=True):
     """Stop the build if a puzzle cannot be played as written."""
     for key in ("id", "say"):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: missing \"{key}\"")
     kind = puzzle.get("kind", "code")
-    if kind not in ("code", "hello", "event"):
-        raise SystemExit(f"{where}: kind is code, hello or event")
+    if kind not in ("code", "hello", "event", "path", "build"):
+        raise SystemExit(f"{where}: kind is code, hello, event, path or build")
     if kind == "hello":
         return
+    if kind in ("path", "build"):
+        return bc_check_free_puzzle(puzzle, kind, where)
     cols, rows = puzzle["cols"], puzzle["rows"]
     if not (1 <= cols <= 6 and 1 <= rows <= 6):
         raise SystemExit(f"{where}: the grid is 1 to 6 squares each way")
@@ -3500,7 +3523,7 @@ def bc_check_puzzle(puzzle, where):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
     if kind == "event":
         return bc_check_event_puzzle(puzzle, where)
-    if not puzzle.get("presents"):
+    if need_present and not puzzle.get("presents"):
         raise SystemExit(f"{where}: every puzzle needs at least one present")
     if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
@@ -3539,6 +3562,8 @@ def load_blocks_course():
             seen.add(puzzle.get("id"))
             bc_check_puzzle(puzzle, where)
         section["puzzles"], section["grownups"] = data["puzzles"], data["grownups"]
+        if data.get("certificate"):
+            section["certificate"] = data["certificate"]
     return course
 
 
@@ -3583,7 +3608,7 @@ def blocks_index_content(course):
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         '<section class="bc-hero"><div class="bc-hero-text">'
         f'<h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
-        + (f'<p class="quiz-buttons"><a class="bc-big-button" href="{first}.html">Start playing</a></p>' if first else "")
+        + (f'<p class="quiz-buttons"><a class="bc-big-button" data-bc-start-link href="{first}.html">Start playing</a></p>' if first else "")
         + '</div><div class="bc-hero-pip" data-bc-pip aria-hidden="true"></div></section>'
         '<h2 class="section-title">Sticker book</h2>'
         '<p>Finish every puzzle in a section to win its sticker.</p>'
@@ -3592,7 +3617,7 @@ def blocks_index_content(course):
         f'<ol class="bc-sections">{"".join(cards)}</ol>'
         '<h2 class="section-title">For grown-ups</h2>'
         f'<ul class="pc-how">{how}</ul>'
-        '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars and stickers are saved only in this web browser, on this device. '
+        '<aside class="callout callout-red pc-progress-warning"><p><strong>Progress:</strong> stars, stickers and where your child got to are saved automatically in this web browser, on this device. '
         'Use <strong>Save progress</strong> below to keep a copy, and <strong>Load progress</strong> to carry on using another device.</p></aside>'
         f'{bc_grownups_menu()}'
         '</div>\n</div>\n'
@@ -3627,7 +3652,8 @@ def blocks_section_content(course, section):
     built = bc_built(course)
     later = [s for s in built if s["number"] > section["number"]]
     data = {"course": course["slug"], "section": section["number"], "title": section["title"], "sticker": section["sticker"],
-            "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"]}
+            "next": f'{later[0]["id"]}.html' if later else "", "home": "index.html", "puzzles": section["puzzles"],
+            "certificate": bool(section.get("certificate"))}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return (
         '<div class="bc-page">\n'
@@ -3637,10 +3663,34 @@ def blocks_section_content(course, section):
         f'<p class="lead">{esc(section["summary"])}</p></div>\n'
         f'<div class="bc-app" data-bc-app><script type="application/json" data-bc-data>{payload}</script>'
         '<noscript><p>This game needs JavaScript. Please turn it on in your browser.</p></noscript></div>\n'
+        f'{bc_certificate(section)}'
         f'{bc_grownups_menu()}\n'
         f'{bc_grownup_corner(section)}\n'
         '</div>\n'
         f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
+
+
+def bc_certificate(section):
+    """Last section only: the "I am a coder!" certificate, locked until the section sticker is won. js/blocks-course.js
+    shows it and fills in Pip, the date and the child's own snow path as real code; it prints on its own."""
+    cert = section.get("certificate")
+    if not cert:
+        return ""
+    return (
+        f'<section class="bc-card bc-cert" data-bc-cert data-bc-section="{section["number"]}" aria-labelledby="bc-cert-title">'
+        '<h2 id="bc-cert-title">Certificate</h2>'
+        '<p class="bc-cert-locked" data-bc-cert-locked>Finish all the puzzles in this section to win the certificate.</p>'
+        '<div class="bc-cert-paper" data-bc-cert-paper hidden>'
+        '<div class="bc-cert-pip" data-bc-pip aria-hidden="true"></div>'
+        '<p class="bc-cert-big">I am a coder!</p>'
+        '<p class="bc-cert-name"><input type="text" maxlength="30" autocomplete="off" aria-label="Your child\'s name (not saved)" placeholder="Name"></p>'
+        f'<p>{esc(cert["text"])}</p>'
+        '<div data-bc-cert-code-box><p class="bc-cert-code-title">My real code:</p><pre class="bc-realcode" data-bc-cert-code></pre></div>'
+        '<p data-bc-cert-date></p></div>'
+        '<p class="quiz-buttons bc-no-print" data-bc-cert-buttons hidden>'
+        '<button type="button" class="quiz-button" data-bc-print-cert>Print the certificate</button>'
+        '<button type="button" class="quiz-button pdf-secondary" data-bc-cert-hear>Hear it</button></p>'
+        f'<p>{esc(cert["next"])} <a href="{cert["link"]}">{esc(cert["link_text"])}</a>.</p></section>\n')
 
 
 def blocks_json_ld(course):
