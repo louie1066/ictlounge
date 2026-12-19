@@ -7885,7 +7885,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-pip-big { position: relative; }
 .bc-pip-big .bc-snowdrift { inset: -14% -22%; }
 .bc-snowdrift--front { z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .bc-snowdrift span { animation: none; top: var(--top, 30%); } }
+/* Reduced motion (many phones switch it on with battery saver or "remove animations"): the snow still falls, but slowly and straight down, with no sideways sway */
+@media (prefers-reduced-motion: reduce) { .bc-snowdrift span { animation-name: bc-drift-calm; animation-duration: 18s !important; } }
+@keyframes bc-drift-calm { from { top: -6%; } to { top: 104%; } }
 
 /* Pip's Coding Quest Section 3: the magic move block (pink) and its card above Pip's code */
 .bc-page { --bc-magic: #be185d; --bc-magic-edge: #831843; }
@@ -7985,3 +7987,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bc-if-look { width: 52px; min-height: 52px; }
   .bc-map { min-width: 76px; padding: 6px 10px; }
 }
+
+/* Pip's Coding Quest: press and drag a block to move it. The bar shows where it will land (fixed, so nothing shifts while dragging). */
+.bc-drop-mark { position: fixed; z-index: 61; width: 8px; margin-left: -4px; border-radius: 4px; pointer-events: none; background: #f59e0b; box-shadow: 0 0 0 2px #fff; }
+.bc-reorder .bc-block--placed { cursor: grab; }
