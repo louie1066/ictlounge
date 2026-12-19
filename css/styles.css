@@ -7930,7 +7930,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* ---------- Pip's Coding Quest (/blocks-course-2/): repeat numbers up to 10 ----------
    A minus and a plus button under the repeat number (js/blocks-course.js setRepeat); dots come in rows of five. */
 .bc-loop-steps { display: flex; gap: 4px; }
-.bc-loop-step { width: 40px; height: 40px; padding: 0; border: 2px solid var(--bc-repeat); border-radius: 10px; background: var(--surface);
+.bc-loop-step { width: 44px; height: 44px; padding: 0; border: 2px solid var(--bc-repeat); border-radius: 10px; background: var(--surface);
   color: var(--text); font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1; cursor: pointer; }
 .bc-loop-step:disabled { opacity: .35; cursor: default; }
 .bc-loop-step:focus-visible { outline: 3px solid var(--bc-repeat-edge); outline-offset: 2px; }
