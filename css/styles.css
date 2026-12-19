@@ -7872,6 +7872,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-hero-pip { position: relative; }
 .bc-hero-pip .bc-snowdrift { inset: -14% -22%; z-index: 0; overflow: hidden; }
 .bc-hero-pip svg { position: relative; z-index: 1; }
+.bc-pip-big { position: relative; }
+.bc-pip-big .bc-snowdrift { inset: -14% -22%; }
+.bc-snowdrift--front { z-index: 2; }
 @media (prefers-reduced-motion: reduce) { .bc-snowdrift span { animation: none; top: var(--top, 30%); } }
 
 /* Pip's Coding Quest Section 3: the magic move block (pink) and its card above Pip's code */

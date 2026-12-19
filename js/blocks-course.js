@@ -217,9 +217,9 @@
   // ---------- Pictures (SVG drawn in code) ----------
   function pipSVG() {
     var hat = xmasOn()
-      ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff"/>' +
+      ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="1"/>' +
         '<rect x="26" y="26" width="52" height="10" rx="5" fill="#fff"/></g>'
-      : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff"/>' +
+      : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff" stroke="#111" stroke-width="1"/>' +
         '<rect x="29" y="29" width="46" height="8" rx="4" fill="#fff"/></g>';
     return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
       '<ellipse cx="52" cy="104" rx="30" ry="5" fill="rgba(0,40,80,.15)"/>' +
@@ -396,10 +396,10 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
   // A soft, endless snowfall for the first screen and the course page: little flakes drifting down around Pip.
   // Pure decoration (aria-hidden, no clicks); the CSS stops the movement when reduced motion is on.
-  function snowLayer() {
-    var layer = el("div", "bc-snowdrift");
+  function snowLayer(front) {
+    var layer = el("div", "bc-snowdrift" + (front ? " bc-snowdrift--front" : ""));
     layer.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 26; i++) {
+    for (var i = front ? 100 : 0; i < (front ? 114 : 26); i++) {     // the front layer uses other numbers, so its flakes sit in other places
       var f = el("span");
       f.style.left = ((i * 37) % 96 + 2) + "%";
       f.style.setProperty("--size", (5 + (i * 5) % 7) + "px");
@@ -573,6 +573,7 @@
     g.showOverlay('<div class="bc-pip-big">' + pipSVG() + '</div>' +
       '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Pip!") + '</p>' +
       '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>');
+    g.overlay.querySelector(".bc-pip-big").appendChild(snowLayer(true));     // some flakes fall in front of Pip
     g.overlay.insertBefore(snowLayer(), g.overlay.firstChild);     // snow around Pip on the first screen and "Welcome back"
     g.overlay.querySelector("[data-bc-start]").addEventListener("click", function () {
       unlockAudio(); SOUND.tap();
@@ -1431,7 +1432,7 @@
       start.textContent = "Carry on";
     }
     document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
-    document.querySelectorAll(".bc-hero-pip").forEach(function (n) { if (!n.querySelector(".bc-snowdrift")) n.appendChild(snowLayer()); });
+    document.querySelectorAll(".bc-hero-pip").forEach(function (n) { if (!n.querySelector(".bc-snowdrift")) { n.appendChild(snowLayer()); n.appendChild(snowLayer(true)); } });
     document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
       var earned = !!state.stickers[slot.getAttribute("data-bc-section")];
       slot.classList.toggle("is-earned", earned);
