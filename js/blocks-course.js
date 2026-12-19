@@ -320,10 +320,10 @@
   // ---------- Pictures (SVG drawn in code) ----------
   function pipSVG() {
     var hat = xmasOn()
-      ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="1"/>' +
-        '<rect x="26" y="26" width="52" height="10" rx="5" fill="#fff"/></g>'
-      : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff" stroke="#111" stroke-width="1"/>' +
-        '<rect x="29" y="29" width="46" height="8" rx="4" fill="#fff"/></g>';
+      ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
+        '<rect x="26" y="26" width="52" height="10" rx="5" fill="#fff" stroke="#111" stroke-width="1.6"/></g>'
+      : '<g class="bc-pip-hat"><path d="M32 32 Q52 6 72 32 Z" fill="#2f7fd8"/><circle cx="52" cy="10" r="6" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
+        '<rect x="29" y="29" width="46" height="8" rx="4" fill="#fff" stroke="#111" stroke-width="1.6"/></g>';
     return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
       '<ellipse cx="52" cy="104" rx="30" ry="5" fill="rgba(0,40,80,.15)"/>' +
       '<g class="bc-pip-body">' +
@@ -585,11 +585,11 @@
     g.hear.type = "button";
     g.hear.setAttribute("aria-label", "Hear it again");
     g.hear.addEventListener("click", function () { speak(g.instruction()); });
-    if (g.data.help) {      // Pip's Coding Quest: a Back button to the puzzle before (the course page from puzzle 1)
-      g.back = el("button", "bc-icon-btn bc-back", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    if (g.data.help) {      // Pip's Coding Quest: a Menu button (back to the course page), above the puzzle numbers
+      g.back = el("button", "bc-small-button bc-back", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span>');
       g.back.type = "button";
+      g.back.setAttribute("aria-label", "Back to the menu");
       g.back.addEventListener("click", function () { g.goBack(); });
-      g.top.appendChild(g.back);
     }
     g.top.appendChild(g.say);
     g.top.appendChild(g.hear);
@@ -687,6 +687,7 @@
     g.overlay = el("div", "bc-overlay");
     g.overlay.hidden = true;
 
+    if (g.back) g.root.appendChild(g.back);
     g.root.appendChild(g.dots);
     g.root.appendChild(g.top);
     g.root.appendChild(g.play);
@@ -793,7 +794,6 @@
     g.hintLevel = 0; g.shown = false;
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
     if (g.hintBtn) g.hintBtn.hidden = !(p.solution && !p.kind);       // only puzzles with a worked answer (not the hello, free path and build puzzles)
-    if (g.back) g.back.setAttribute("aria-label", i === 0 ? "Back to the course page" : "Back to puzzle " + i);
     g.program = fromJSON(p.start);
     g.target = null;
     // a puzzle with a magic move of the child's own (Pip's Coding Quest Section 6: the free path and build-your-own too)
@@ -1579,13 +1579,12 @@
     g.go.focus({ preventScroll: true });
   };
 
-  // Back: the puzzle before this one, or the course page from puzzle 1. The code is already saved after every change.
+  // Menu (the Back button): the course page, where the sections are. The code is already saved after every change.
   Game.prototype.goBack = function () {
     var g = this;
     if (g.running) g.stop();
     SOUND.tap();
-    if (g.index > 0) { g.load(g.index - 1); speak(g.puzzle().say); }
-    else location.href = g.data.home;
+    location.href = g.data.home;
   };
 
   // The block in the palette that matches a block of the answer.
@@ -1655,6 +1654,17 @@
       g.tell("Here is the plan: " + plan);
     }
     g.hintBox.hidden = false;
+    g.showHint();
+  };
+
+  // Smooth scroll to the hint box, just under the header (nothing happens if it is already in view).
+  Game.prototype.showHint = function () {
+    var g = this;
+    var css = getComputedStyle(document.documentElement);
+    var head = (parseFloat(css.getPropertyValue("--brand-h")) || 0) + (parseFloat(css.getPropertyValue("--nav-h")) || 0);
+    var r = g.hintBox.getBoundingClientRect(), top = head + 8;
+    if (r.top >= top && r.bottom <= window.innerHeight) return;
+    window.scrollTo({ top: window.pageYOffset + r.top - top, behavior: reduce ? "auto" : "smooth" });
   };
 
   Game.prototype.showAnswer = function () {
