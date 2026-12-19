@@ -1416,7 +1416,7 @@
       if (pair) { pair.classList.add("has-editor"); }
       var vfiles = box.getAttribute("data-vfiles") ? JSON.parse(box.getAttribute("data-vfiles")) : null;   // Python: the example's starting files
       if (vfiles) { box.querySelectorAll(".pc-vfile").forEach(function (b) { b.hidden = true; }); }   // the editor's Files panel shows them instead
-      var editor = new Editor(box, files ? { code: code, files: files } : vfiles ? { code: code, vfiles: vfiles } : { code: code });
+      var editor = new Editor(box, files ? { code: code, files: files, unlock: box.hasAttribute("data-unlock") } : vfiles ? { code: code, vfiles: vfiles } : { code: code });
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });

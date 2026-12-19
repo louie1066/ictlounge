@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three places to write CSS. 1, an inline style: a style attribute on one tag, which styles only that tag. 2, a style tag in the head, which styles one page. 3, a stylesheet file called styles.css, which every page of a website can share. This course uses styles.css</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three places for CSS</text>
+  <rect x="20" y="56" width="600" height="82" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="86" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Inline style</text>
+  <text x="604" y="86" font-size="21" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">One tag only</text>
+  <rect x="36" y="96" width="568" height="34" rx="8" fill="#0b1220"/>
+  <text x="40" y="120.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;p </tspan><tspan fill="#fcd34d">style</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"color: red;"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <rect x="20" y="152" width="600" height="142" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="182" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. style tag</text>
+  <text x="604" y="182" font-size="21" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">One page</text>
+  <rect x="36" y="192" width="568" height="94" rx="8" fill="#0b1220"/>
+  <text x="40" y="216.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;style&gt;</tspan></text>
+  <text x="40" y="245.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  p</tspan><tspan fill="#e2e8f0"> { </tspan><tspan fill="#fcd34d">color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">red</tspan><tspan fill="#e2e8f0">; }</tspan></text>
+  <text x="40" y="274.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/style&gt;</tspan></text>
+  <rect x="20" y="308" width="600" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="338" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Stylesheet</text>
+  <text x="604" y="338" font-size="21" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">Every page</text>
+  <rect x="36" y="348" width="568" height="64" rx="8" fill="#0b1220"/>
+  <text x="40" y="372.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">styles.css</tspan></text>
+  <text x="40" y="401.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">p</tspan><tspan fill="#e2e8f0"> { </tspan><tspan fill="#fcd34d">color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">red</tspan><tspan fill="#e2e8f0">; }</tspan></text>
+  <text x="320" y="452" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">This course uses styles.css.</text>
+</svg>

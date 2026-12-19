@@ -5080,13 +5080,13 @@ def pc_vfiles_text(vfiles):
 PC_CSS_FIRST = [False]   # set while a "css_first" course (CSS Basic) is written, so pc_code shows styles.css first
 
 
-def pc_code(lines, tryit=False, later=False, files=None, vfiles=None):
+def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False):
     """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
     With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen.
     files (HTML Course 2): the other files of a website, {"styles.css": [lines]}. Each is shown under its name, and Try it opens
     them all in one editor with file tabs."""
     code = "\n".join(lines)
-    attrs = ' data-pc-try' if tryit else (' data-pc-try-later' if later else "")
+    attrs = (' data-pc-try' if tryit else (' data-pc-try-later' if later else "")) + (' data-unlock' if unlock else "")   # unlock: CSS Basic, index.html can be changed
     if vfiles:   # Python Course 2: the example's starting files, shown under the code (Try it puts them in the editor's Files panel)
         data = pc_vfiles_text(vfiles)
         blocks = "".join(f'<div class="pc-vfile"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code pc-vfile-text"><code>{esc(text)}</code></pre></div>'
@@ -5100,7 +5100,8 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None):
         css = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
                       f'{" data-css" if name.lower().endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items())
         return (f'<div class="ce pc-example pc-example--files pc-example--cssfirst"{attrs} data-files="{esc(json.dumps(data))}">{css}'
-                f'<details class="pc-given-html"><summary>index.html (given: you do not need to change this)</summary>'
+                f'<details class="pc-given-html"{" open" if unlock else ""}><summary>index.html '
+                f'{"(you change this file too)" if unlock else "(given: you do not need to change this)"}</summary>'
                 f'<pre class="pc-code"><code>{esc(code)}</code></pre></details></div>\n')
     blocks = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
                      f'{" data-css" if name.lower().endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items())
@@ -5681,7 +5682,7 @@ def pc_notes_concept(section, concept, number):
             tasks.append(
                 f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
                 f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
-                f'<p class="pc-tiles-label">Starter code:</p>{pc_code(task["starter"], tryit=True, files=task.get("files"))}'
+                f'<p class="pc-tiles-label">Starter code:</p>{pc_code(task["starter"], tryit=True, files=task.get("files"), unlock=task.get("unlock"))}'
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"))}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'

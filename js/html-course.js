@@ -994,7 +994,7 @@
     var locked = {};   // CSS Basic: file name -> true for a file that is shown but cannot be changed
     if (CSSC && files && has(files, "styles.css")) {
       cur = "styles.css";
-      if (!(opts.task && opts.task.unlock)) { locked[mainName] = true; }
+      if (!(opts.task && opts.task.unlock) && !opts.unlock) { locked[mainName] = true; }
     }
     function isCss(name) { return /\.css$/i.test(name); }
     function storeKey(name) { return name === mainName ? opts.taskId : opts.taskId + "|" + name; }
