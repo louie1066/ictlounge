@@ -1879,7 +1879,7 @@ def unit_card(key, topic, lessons, preview):
     tip = f' title="{esc(topic)}"' if short != topic else ""   # the full name shows as a tooltip when the card name is shorter
     if not built and not unit_has_overview(unit):
         head = (f'<div class="card-head"><span class="unit-icon">{unit_icon(unit)}</span>'
-                f'<div><p class="card-label">{label}</p><h3 class="card-title">{esc(short)}</h3></div></div>')
+                f'<div><h3 class="card-title">{esc(short)}</h3><p class="card-label">{label}</p></div></div>')
         return f'<div class="card card-static" id="{unit}"{tip}>{head}</div>'
     links = "".join(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
     if unit_has_overview(unit):
@@ -1888,8 +1888,8 @@ def unit_card(key, topic, lessons, preview):
         f'<div class="card card-unit" id="{unit}"{tip}>'
         f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" '
         f'aria-controls="{unit}-lessons"><span class="unit-icon">{unit_icon(unit)}</span>'
-        f'<span class="unit-text"><span class="card-label">{label}</span>'
-        f'<span class="card-title">{esc(short)}</span></span>'
+        f'<span class="unit-text"><span class="card-title">{esc(short)}</span>'
+        f'<span class="card-label">{label}</span></span>'
         f'<span class="unit-toggle" aria-hidden="true"></span></button></h3>'
         f'<div class="unit-panel" id="{unit}-lessons"><ul class="unit-lessons">{links}</ul></div>'
         f'</div>'

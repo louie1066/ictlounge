@@ -8354,3 +8354,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .card-head,
 .course-card--tiles .card-toggle,
 .course-card--tiles .card-static { align-items: flex-start; }
+
+/* v507 (20 Dec 2026): KS3, IGCSE ICT and IGCSE CS unit cards: the title sits above the label and uses the amber accent.
+   Only unit cards are changed here (.unit-text and the static card head), not the Tools cards. */
+.course-card--tiles .unit-text .card-title,
+.course-card--tiles .card-static .card-title { color: var(--accent-yellow); }
