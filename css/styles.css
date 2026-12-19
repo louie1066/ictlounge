@@ -6571,6 +6571,13 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   .pc-notes-top { flex-direction: column; align-items: flex-start; }
   .pc-practice { padding: 10px 12px; }
 }
+/* Phones: thinner practice cards and code boxes on notes pages, so a 32-character line fits without scrolling at 390px */
+.pc-notes .pc-practice .pc-pair { grid-template-columns: 1fr; }   /* a practice solution: Python above its pseudocode, never squeezed side by side */
+@media (max-width: 480px) {
+  .pc-notes .pc-practice { padding: 10px 8px; border-left-width: 4px; }
+  .pc-notes .pc-code { padding-left: 10px; padding-right: 10px; }
+  .pc-notes .pc-practice .pc-code { font-size: 15px; }
+}
 @media print {
   .pc-notes-buttons, .pc-practice-actions, .pc-try-bar, .pc-side, .share-bar, .share, .calc-fab { display: none !important; }
   .pc-notes-card, .pc-practice, .pc-mistake, .pc-notes-figure { break-inside: avoid; }
