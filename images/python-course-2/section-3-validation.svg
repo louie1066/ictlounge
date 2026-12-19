@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A validation check: the input is tested; valid input is accepted, invalid input is rejected and the user tries again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <polygon points="22,118 120,118 108,162 10,162" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="65" y="147" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Input</text>
+  <path d="M122 140H183" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <polygon points="240,90 296,140 240,190 184,140" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="147" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Valid?</text>
+  <path d="M240 90V60H338" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="252" y="80" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">Yes</text>
+  <path d="M240 190V224H338" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="252" y="212" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">No</text>
+  <rect x="340" y="38" width="130" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="405" y="68" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Accept</text>
+  <rect x="340" y="202" width="130" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="405" y="232" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Reject</text>
+  <path d="M405 248V296H65V164" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="235" y="322" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Try again</text>
+</svg>

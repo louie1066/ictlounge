@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>The word PYTHON in six boxes numbered 0 to 5, with the slice word[1:4] picking out the letters Y, T and H</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="240" y="34" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">word = "PYTHON"</text>
+  <rect x="57" y="56" width="56" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="85" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">P</text>
+  <text x="85" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">0</text>
+  <rect x="119" y="56" width="56" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="147" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">Y</text>
+  <text x="147" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">1</text>
+  <rect x="181" y="56" width="56" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="209" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">T</text>
+  <text x="209" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">2</text>
+  <rect x="243" y="56" width="56" height="56" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="271" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">H</text>
+  <text x="271" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">3</text>
+  <rect x="305" y="56" width="56" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="333" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">O</text>
+  <text x="333" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">4</text>
+  <rect x="367" y="56" width="56" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="395" y="94" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">N</text>
+  <text x="395" y="140" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">5</text>
+  <path d="M122 154V166H302V154" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <text x="212" y="196" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">word[1:4]</text>
+  <path d="M212 206V232" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="152" y="236" width="120" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="212" y="268" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">"YTH"</text>
+  <text x="212" y="316" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">len(word) is 6</text>
+</svg>

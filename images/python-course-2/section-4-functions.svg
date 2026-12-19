@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A function called area takes the inputs 3 and 4, works them out inside and returns 12, which is stored in result</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="240" y="34" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">result = area(3, 4)</text>
+  <rect x="170" y="78" width="150" height="110" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="245" y="128" font-size="26" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">area()</text>
+  <text x="245" y="160" font-size="19" text-anchor="middle" fill="#1e293b">function</text>
+  <path d="M30 108H166" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="98" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">3</text>
+  <path d="M30 160H166" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="98" y="150" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">4</text>
+  <text x="98" y="214" font-size="19" text-anchor="middle" fill="#475569">inputs</text>
+  <path d="M322 133H400V248" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="362" y="123" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">return</text>
+  <rect x="330" y="250" width="140" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="400" y="281" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-weight="700">result = 12</text>
+</svg>
