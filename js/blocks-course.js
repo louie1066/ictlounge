@@ -13,9 +13,12 @@
   var MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
   // Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; the game uses {op: "repeat", n: 3, body: [...]}.
+  // Pip's Coding Quest Section 4: {"if": "right", "see": "snowman", "do": [...]} becomes {op: "if", dir, see, body}.
   function fromJSON(list) {
     return (list || []).map(function (b) {
-      return typeof b === "string" ? { op: b } : { op: "repeat", n: b.repeat, body: fromJSON(b["do"]) };
+      if (typeof b === "string") return { op: b };
+      if (b["if"]) return { op: "if", dir: b["if"], see: b.see, body: fromJSON(b["do"]) };
+      return { op: "repeat", n: b.repeat, body: fromJSON(b["do"]) };
     });
   }
 
@@ -40,11 +43,30 @@
   }
 
   function countBlocks(program) {
-    return program.reduce(function (n, b) { return n + 1 + (b.op === "repeat" ? countBlocks(b.body) : 0); }, 0);
+    return program.reduce(function (n, b) { return n + 1 + (b.body ? countBlocks(b.body) : 0); }, 0);   // a repeat or an if counts its inside too
   }
 
   function usesMagic(program) {
     return program.some(function (b) { return b.op === "magic" || (b.op === "repeat" && usesMagic(b.body)); });
+  }
+
+  function usesIf(program) {
+    return program.some(function (b) { return b.op === "if" || (b.body && usesIf(b.body)); });
+  }
+
+  // Section 4: a puzzle with "boards" (2 or 3 maps) is played on each map: the shared fields plus the map's own presents,
+  // snowmen and tree. One program must win on every map. Same as bc_boards() in generate.py.
+  function boardOf(puzzle, m) {
+    if (!puzzle.boards) return puzzle;
+    return Object.assign({}, puzzle, { presents: [], things: [], tree: null }, puzzle.boards[m]);
+  }
+  function simulateAll(puzzle, program, routine) {
+    var n = puzzle.boards ? puzzle.boards.length : 1;
+    for (var m = 0; m < n; m++) {
+      var r = simulate(boardOf(puzzle, m), program, routine);
+      if (!r.ok) { r.map = m; return r; }
+    }
+    return { ok: true, reason: "", steps: [], failAt: -1 };
   }
 
   function key(x, y) { return x + "," + y; }
@@ -59,30 +81,61 @@
     });
     var autopick = puzzle.blocks.indexOf("gift") < 0;
     if (usesMagic(program) && !(routine && routine.length)) return { ok: false, reason: "nomagic", steps: [], failAt: -1 };
-    var taken = {}, steps = [], run = flatten(program, undefined, routine);
-    if (!run.length) return { ok: false, reason: "empty", steps: steps, failAt: -1 };
-    for (var i = 0; i < run.length; i++) {
-      var s = run[i], step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
+    var taken = {}, steps = [];
+    // One block: returns "" when it worked, else why Pip stopped (the failing step is the last one in steps).
+    function doStep(s) {
+      var step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
       if (MOVES[s.op]) {
         var nx = x + MOVES[s.op][0], ny = y + MOVES[s.op][1];
         if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows) {
           step.fail = "edge"; step.tx = nx; step.ty = ny; steps.push(step);
-          return { ok: false, reason: "edge", steps: steps, failAt: i };
+          return "edge";
         }
         if (blocked[key(nx, ny)]) {
           step.fail = "bump"; step.tx = nx; step.ty = ny; steps.push(step);
-          return { ok: false, reason: "bump", steps: steps, failAt: i };
+          return "bump";
         }
         x = nx; y = ny; step.x = x; step.y = y;
         if (autopick && presents[key(x, y)] && !taken[key(x, y)]) { taken[key(x, y)] = true; got++; step.pick = true; }
       } else if (s.op === "gift") {
         if (!presents[key(x, y)] || taken[key(x, y)]) {
           step.fail = "nogift"; steps.push(step);
-          return { ok: false, reason: "nogift", steps: steps, failAt: i };
+          return "nogift";
         }
         taken[key(x, y)] = true; got++; step.pick = true;
       }
       steps.push(step);
+      return "";
+    }
+    // Section 4: programs with an if block run block by block, because the answer depends on where Pip is then.
+    // The if block is a step too (op "if", yes = what Pip saw), so it lights up and the board shows where Pip looked.
+    function walk(list, prefix, outer, call) {
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i], path = prefix === undefined ? String(i) : prefix + "." + i, why = "";
+        if (b.op === "repeat") {
+          for (var k = 0; k < b.n && !why; k++) why = walk(b.body, path, outer || path, call);
+        } else if (b.op === "if") {
+          var lx = x + MOVES[b.dir][0], ly = y + MOVES[b.dir][1], look = key(lx, ly);
+          var yes = b.see === "snowman" ? blocked[look] === "snowman" : !!presents[look] && !taken[look];
+          steps.push({ op: "if", path: path, outer: outer, call: call, x: x, y: y, lx: lx, ly: ly, yes: yes, pick: false });
+          if (yes) why = walk(b.body, path, outer || path, call);
+        } else if (b.op === "magic") {
+          why = walk(routine || [], "m", undefined, path);
+        } else why = doStep({ op: b.op, path: path, outer: outer, call: call });
+        if (why) return why;
+      }
+      return "";
+    }
+    if (usesIf(program)) {
+      var stop = walk(program);
+      if (stop) return { ok: false, reason: stop, steps: steps, failAt: steps.length - 1 };
+    } else {
+      var run = flatten(program, undefined, routine);
+      if (!run.length) return { ok: false, reason: "empty", steps: steps, failAt: -1 };
+      for (var i = 0; i < run.length; i++) {
+        var why = doStep(run[i]);
+        if (why) return { ok: false, reason: why, steps: steps, failAt: i };
+      }
     }
     if (got < total) return { ok: false, reason: "notyet", steps: steps, failAt: -1 };
     if (puzzle.tree && (x !== puzzle.tree[0] || y !== puzzle.tree[1])) return { ok: false, reason: "notree", steps: steps, failAt: -1 };
@@ -160,20 +213,29 @@
 
   // Blocks written as real code words. codeWords: one line (Grown-up peek). codeLines: one block per line (the reveal).
   var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow", magic: "my move" };
+  // Section 4: where an if block looks, and the question Pip asks ("Is there a snowman to the right?").
+  var WAY = { right: "to the right", left: "to the left", up: "above", down: "below" };
+  var SEE_WORD = { snowman: "snowman", gift: "{gift}" };
+  function ifWords(b) { return "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
   function codeWords(list) {
-    return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }" : CODE_WORD[b.op] || b.op; }).join(", ");
+    return list.map(function (b) {
+      return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }"
+        : b.op === "if" ? ifWords(b) + " { " + codeWords(b.body) + " }" : CODE_WORD[b.op] || b.op;
+    }).join(", ");
   }
   function codeLines(list, pad) {
     var out = [];
     pad = pad || "";
     list.forEach(function (b) {
       if (b.op === "repeat") out = out.concat([pad + "repeat " + b.n + " times {"], codeLines(b.body, pad + "  "), [pad + "}"]);
+      else if (b.op === "if") out = out.concat([pad + ifWords(b) + " {"], codeLines(b.body, pad + "  "), [pad + "}"]);
       else out.push(pad + (CODE_WORD[b.op] || b.op));
     });
     return out;
   }
 
   var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor, usesMagic: usesMagic,
+    usesIf: usesIf, boardOf: boardOf, simulateAll: simulateAll,
     simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION,
     canReach: canReach, codeWords: codeWords, codeLines: codeLines };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
@@ -314,10 +376,15 @@
   // Pip's Coding Quest Section 3: the magic move block (a wand with a star) runs the child's own move.
   BLOCK_ICON.magic = '<path d="M8 52 L34 26" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>' +
     '<path d="M42 4 L46 15 L57 18 L46 22 L42 33 L38 22 L27 18 L38 15Z"/><circle cx="20" cy="16" r="3.5"/><circle cx="52" cy="44" r="3.5"/>';
+  // Pip's Coding Quest Section 4: the if blocks (a question mark and the thing Pip looks for).
+  var ASK = '<path d="M7 19 Q7 6 18 6 Q29 6 29 16 Q29 23 20 27 L20 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="45" r="4.5"/>';
+  BLOCK_ICON["if-snowman"] = ASK + '<circle cx="44" cy="44" r="11"/><circle cx="44" cy="24" r="8"/>';
+  BLOCK_ICON["if-gift"] = ASK + '<rect x="33" y="30" width="22" height="20" rx="2"/><rect x="31" y="24" width="26" height="7" rx="2"/><path d="M44 24 Q36 14 35 20 Q35 24 44 24 Q53 24 53 20 Q52 14 44 24Z"/>';
   var TAP_ICON = '<svg class="bc-tap-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="9" fill="currentColor"/>' +
     '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
   var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat",
-    jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow", magic: "Magic move" };
+    jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow", magic: "Magic move",
+    "if-snowman": "If snowman", "if-gift": "If {gift}" };
   // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
@@ -382,6 +449,8 @@
     ring: function () { [0, 0.3].forEach(function (t) { tone(1319, t, 0.6, "sine", 0.12); tone(2637, t, 0.35, "sine", 0.05); }); },
     lights: function () { [1568, 2093, 2637, 3136, 2637].forEach(function (f, i) { tone(f, i * 0.1, 0.15, "sine", 0.06); }); },
     snow: function () { [1047, 880, 784, 659].forEach(function (f, i) { tone(f, i * 0.28, 0.4, "sine", 0.06); }); },
+    yes: function () { tone(784, 0, 0.1, "sine", 0.1); tone(1175, 0.08, 0.14, "sine", 0.1); },
+    no: function () { tone(392, 0, 0.12, "triangle", 0.06); },
     win: function () { [784, 988, 1175, 1568, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.12, 0.4, "sine", 0.12); }); }
   };
 
@@ -431,6 +500,8 @@
     this.target = null;      // the repeat block that new blocks go into, or null for the main code
     this.routine = [];       // magic move puzzles: the blocks of the child's own move
     this.into = "main";      // magic move puzzles: the card new blocks go into ("main" or "routine")
+    this.map = 0;            // puzzles with several maps (Section 4): the map on screen
+    this.mapsDone = {};      // ... and the maps the last run got right (a tick on the map button)
     this.running = false;
     this.started = false;
     this.build();
@@ -454,6 +525,10 @@
     g.board = el("div", "bc-board");
     g.play = el("div", "bc-play");
     g.stage = el("div", "bc-stage");
+    g.maps = el("div", "bc-maps");           // Section 4: Map 1, Map 2, Map 3 buttons (hidden on other puzzles)
+    g.maps.setAttribute("aria-label", "Maps");
+    g.maps.hidden = true;
+    g.stage.appendChild(g.maps);
     g.stage.appendChild(g.board);
 
     g.strip = el("div", "bc-strip");
@@ -543,6 +618,7 @@
     else if (p.kind !== "hello") state.code[p.id] = this.program;
     state.last = { page: pageName(), index: this.index };
     save();
+    if (Object.keys(this.mapsDone).length) { this.mapsDone = {}; this.drawMaps(); }   // the code changed: run it again
   };
 
   // Puts back what keep() saved for this puzzle (called by load, before anything is drawn).
@@ -564,7 +640,7 @@
   };
 
   // A build-your-own puzzle plays the child's own copy (this.custom), with their present and snowmen.
-  Game.prototype.puzzle = function () { return this.custom || this.data.puzzles[this.index]; };
+  Game.prototype.puzzle = function () { return this.custom || boardOf(this.data.puzzles[this.index], this.map); };
   Game.prototype.instruction = function () { return this.custom && !this.making ? this.puzzle().solve : this.puzzle().say; };
 
   Game.prototype.splash = function (first) {
@@ -607,6 +683,7 @@
     var g = this, p;
     g.index = i;
     g.custom = null;
+    g.map = 0; g.mapsDone = {};
     p = g.puzzle();
     g.path = p.kind === "path";
     g.making = p.kind === "build";
@@ -634,6 +711,7 @@
     g.say.textContent = words(p.say);
     g.drawDots();
     g.drawBoard();
+    g.drawMaps();
     var hello = p.kind === "hello";
     g.code.hidden = hello || g.making;
     g.maker.hidden = !g.making;
@@ -702,11 +780,49 @@
   Game.prototype.describe = function () {
     var p = this.puzzle();
     var at = function (a) { return "row " + (a[1] + 1) + ", square " + (a[0] + 1); };
-    var parts = ["A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + "."];
+    var parts = [(p.boards ? "Map " + (this.map + 1) + " of " + p.boards.length + ". " : "") + "A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + "."];
     (p.presents || []).forEach(function (a) { parts.push(words("A {gift} is at ") + at(a) + "."); });
     if (p.tree) parts.push(words("The {home} is at ") + at(p.tree) + ".");
     (p.things || []).forEach(function (t) { parts.push("A " + (t.type === "ice" ? "hole in the ice" : t.type) + " is at " + at(t.at) + "."); });
     return parts.join(" ");
+  };
+
+  // Section 4: one button per map. Tap one to look at that map; Go runs every map, one after the other.
+  Game.prototype.mapCount = function () {
+    var p = this.data.puzzles[this.index];
+    return p.boards && !this.custom ? p.boards.length : 1;
+  };
+  Game.prototype.drawMaps = function () {
+    var g = this, n = g.mapCount();
+    g.maps.innerHTML = "";
+    g.maps.hidden = n < 2;
+    g.stage.classList.toggle("bc-stage--maps", n > 1);
+    if (n < 2) return;
+    for (var m = 0; m < n; m++) {
+      (function (m) {
+        var b = el("button", "bc-map" + (m === g.map ? " is-current" : "") + (g.mapsDone[m] ? " is-done" : ""),
+          '<span>Map ' + (m + 1) + '</span><span class="bc-map-tick" aria-hidden="true">&#10003;</span>');
+        b.type = "button";
+        b.setAttribute("aria-pressed", m === g.map ? "true" : "false");
+        b.setAttribute("aria-label", "Map " + (m + 1) + (g.mapsDone[m] ? ", it works" : "") + ". Tap to look at it.");
+        b.addEventListener("click", function () { if (!g.running) { SOUND.tap(); g.showMap(m); } });
+        g.maps.appendChild(b);
+      })(m);
+    }
+  };
+  Game.prototype.showMap = function (m) { this.map = m; this.drawBoard(); this.drawMaps(); };
+
+  // Section 4: show the square an if block looked at (a green ring with a tick if the thing is there, else a grey ring).
+  Game.prototype.look = function (step) {
+    var g = this;
+    g.board.querySelectorAll(".bc-look").forEach(function (n) { n.remove(); });
+    if (!step) return;
+    (step.yes ? SOUND.yes : SOUND.no)();
+    var cell = g.cells[key(step.lx, step.ly)];
+    if (!cell) return;                       // Pip looked past the edge of the snow: nothing there
+    var ring = el("span", "bc-look" + (step.yes ? " is-yes" : ""), step.yes ? '<span class="bc-look-tick">&#10003;</span>' : "");
+    ring.setAttribute("aria-hidden", "true");
+    cell.appendChild(ring);
   };
 
   Game.prototype.placePip = function (at, instant) {
@@ -829,7 +945,7 @@
     p.blocks.forEach(function (op) {
       var b = el("button", "bc-block bc-block--" + op, blockIcon(op));
       b.type = "button";
-      b.setAttribute("aria-label", "Add " + BLOCK_NAME[op]);
+      b.setAttribute("aria-label", words("Add " + BLOCK_NAME[op]));
       b.addEventListener("click", function () { g.add(op); });
       g.palette.appendChild(b);
     });
@@ -841,7 +957,7 @@
   function depthOf(list, block, d) {
     for (var i = 0; i < list.length; i++) {
       if (list[i] === block) return d;
-      if (list[i].op === "repeat") { var k = depthOf(list[i].body, block, d + 1); if (k) return k; }
+      if (list[i].body) { var k = depthOf(list[i].body, block, d + 1); if (k) return k; }
     }
     return 0;
   }
@@ -854,14 +970,17 @@
     if (op === "magic" && g.into === "routine") {
       SOUND.oops(); g.tell("The magic move can't go inside itself. Tap Pip's code first."); return;
     }
-    // "nest" (a course setting): how many repeats may sit inside each other. Code with Pip has no limit.
-    if (op === "repeat" && g.data.nest && g.target && depthOf(card, g.target, 1) >= g.data.nest) {
-      SOUND.oops(); g.tell("Only two repeats can go inside each other. Tap outside this repeat first."); return;
+    // "nest" (a course setting): how many repeats (and if blocks) may sit inside each other. Code with Pip has no limit.
+    var isIf = op.indexOf("if-") === 0;      // Section 4: "if-snowman" or "if-gift" makes an if block that looks to the right
+    if ((op === "repeat" || isIf) && g.data.nest && g.target && depthOf(card, g.target, 1) >= g.data.nest) {
+      SOUND.oops();
+      g.tell(isIf || usesIf(card) ? "Only two boxes can go inside each other. Tap outside first." : "Only two repeats can go inside each other. Tap outside this repeat first.");
+      return;
     }
     SOUND.tap();
-    var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : { op: op };
+    var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : isIf ? { op: "if", see: op.slice(3), dir: "right", body: [] } : { op: op };
     (g.target ? g.target.body : card).push(block);
-    if (op === "repeat") g.target = block;
+    if (op === "repeat" || isIf) g.target = block;
     g.placePip(g.puzzle().pip, true);
     g.keep();
     g.drawStrip();
@@ -872,7 +991,7 @@
     if (g.running) return;
     SOUND.tap();
     var gone = list.splice(i, 1)[0];
-    if (gone === g.target || (gone.op === "repeat" && g.inside(gone, g.target))) g.target = null;
+    if (gone === g.target || (gone.body && g.inside(gone, g.target))) g.target = null;
     g.placePip(g.puzzle().pip, true);
     g.keep();
     g.drawStrip();
@@ -927,7 +1046,7 @@
 
   Game.prototype.inside = function (block, wanted) {
     var g = this;
-    return block.body.some(function (b) { return b === wanted || (b.op === "repeat" && g.inside(b, wanted)); });
+    return block.body.some(function (b) { return b === wanted || (b.body && g.inside(b, wanted)); });
   };
 
   Game.prototype.drawStrip = function () {
@@ -942,22 +1061,33 @@
     function draw(list, into, prefix) {
       list.forEach(function (b, i) {
         var path = prefix === undefined ? String(i) : prefix + "." + i;
-        if (b.op === "repeat") {
-          var box = el("div", "bc-loop" + (b === g.target ? " is-target" : ""));
+        if (b.op === "repeat" || b.op === "if") {
+          var isIf = b.op === "if";
+          var box = el("div", "bc-loop" + (isIf ? " bc-if" : "") + (b === g.target ? " is-target" : ""));
           box.dataset.path = path;
           var head = el("div", "bc-loop-head");
-          var rm = el("button", "bc-block bc-block--repeat bc-block--placed", blockIcon("repeat"));
+          var rm = el("button", "bc-block bc-block--" + (isIf ? "if" : "repeat") + " bc-block--placed", blockIcon(isIf ? "if-" + b.see : "repeat"));
           rm.type = "button";
-          rm.setAttribute("aria-label", "Take away the repeat block");
+          rm.setAttribute("aria-label", isIf ? "Take away the if block" : "Take away the repeat block");
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
           g.dragOut(rm, list, i);
+          head.appendChild(rm);
+          if (isIf) {                              // the thing Pip looks for and the way Pip looks: tap to turn the arrow
+            var pic = b.see === "snowman" ? ART.snowman : xmasOn() ? ART.present : ART.fish;
+            var look = el("button", "bc-if-look", '<span class="bc-if-pic">' + pic + '</span>' +
+              '<svg class="bc-if-way" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[b.dir] + '</g></svg>');
+            look.type = "button";
+            look.setAttribute("aria-label", words("If there is a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ". Tap to change the way."));
+            look.addEventListener("click", function (e) { e.stopPropagation(); g.turnIf(b, path); });
+            head.appendChild(look);
+          }
           var most = g.data.repeat_max || 5;      // Pip's Coding Quest goes up to 10
           var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + loopDots(b.n) + '</span><span class="bc-loop-num">' + b.n + '</span>');
           count.type = "button";
           count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
           count.addEventListener("click", function (e) { e.stopPropagation(); g.setRepeat(b, b.n >= most ? 2 : b.n + 1); });
-          head.appendChild(rm); head.appendChild(count);
-          if (most > 5) {                          // big numbers: a minus and a plus button, so 9 is not 7 taps away
+          if (!isIf) head.appendChild(count);
+          if (most > 5 && !isIf) {                          // big numbers: a minus and a plus button, so 9 is not 7 taps away
             var steps = el("span", "bc-loop-steps");
             [["-", "Fewer times", -1], ["+", "More times", 1]].forEach(function (s) {
               var sb = el("button", "bc-loop-step", s[0] === "-" ? "&minus;" : "+");
@@ -977,7 +1107,7 @@
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
           draw(b.body, body, path);
           // Repeats inside repeats (Pip's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
-          if (g.data.nest && b.body.some(function (x) { return x.op === "repeat"; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end", "+")).setAttribute("aria-hidden", "true");
+          if (g.data.nest && b.body.some(function (x) { return x.body; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end", "+")).setAttribute("aria-hidden", "true");
           box.appendChild(head); box.appendChild(body);
           into.appendChild(box);
         } else {
@@ -995,7 +1125,7 @@
     else if (g.magic) g.drawMagic(draw);
     else draw(g.program, g.strip);
     // Same big "+" at the end of Pip's code, to go back out of every repeat
-    if (g.data.nest && !g.event && !g.magic && g.program.some(function (x) { return x.op === "repeat"; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
+    if (g.data.nest && !g.event && !g.magic && g.program.some(function (x) { return x.body; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
     g.drawPeek();
   };
 
@@ -1012,6 +1142,17 @@
     if (g.running || n < 2 || n > most) return;
     SOUND.tap(); b.n = n; g.keep(); g.drawStrip();
     if (most > 5) speak(String(n));
+  };
+
+  // Section 4: tap the arrow in an if block to turn it (right, down, left, up). Pip asks the new question out loud.
+  var TURN = { right: "down", down: "left", left: "up", up: "right" };
+  Game.prototype.turnIf = function (b, path) {
+    var g = this;
+    if (g.running) return;
+    SOUND.tap(); b.dir = TURN[b.dir]; g.keep(); g.drawStrip();
+    g.tell("Is there a " + SEE_WORD[b.see] + " " + WAY[b.dir] + "?");
+    var again = g.strip.querySelector('[data-path="' + path + '"] > .bc-loop-head > .bc-if-look');
+    if (again) again.focus({ preventScroll: true });
   };
 
   // Event puzzles: one card per thing to tap ("When I tap [picture]"), each holding that thing's own blocks.
@@ -1056,7 +1197,7 @@
       if (!c[1].length) body.appendChild(el("span", "bc-loop-hint", "+"));
       draw(c[1], body, c[2]);
       // a big "+" after a repeat, to go back out of it into this card (the gap around a repeat is too small for a finger)
-      if (c[1].some(function (x) { return x.op === "repeat"; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-card-end", "+")).setAttribute("aria-hidden", "true");
+      if (c[1].some(function (x) { return x.body; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-card-end", "+")).setAttribute("aria-hidden", "true");
       card.appendChild(head);
       card.appendChild(body);
       g.strip.appendChild(card);
@@ -1087,7 +1228,7 @@
       g.peek.textContent = "Grown-up peek: my move = { " + asWords(g.routine) + " }; Pip's code: " + (g.program.length ? asWords(g.program) : "no blocks yet");
       return;
     }
-    g.peek.textContent = "Grown-up peek: " + (g.program.length ? asWords(g.program) : "no blocks yet");
+    g.peek.textContent = words("Grown-up peek: " + (g.program.length ? asWords(g.program) : "no blocks yet"));
   };
 
   Game.prototype.light = function (step) {
@@ -1117,21 +1258,48 @@
   };
 
   Game.prototype.run = function () {
-    var g = this, p = g.puzzle();
+    var g = this;
     if (g.running || g.event) return;
     unlockAudio();
-    var result = simulate(p, g.program, g.routine);
+    var maps = g.mapCount(), m = 0;          // Section 4: Go runs map 1, then map 2 (and map 3); all must work
+    if (maps > 1 && g.map !== 0) g.showMap(0);
+    var p = g.puzzle(), result = simulate(p, g.program, g.routine);
     if (result.reason === "empty" || result.reason === "nomagic") {
       var why = result.reason === "nomagic" ? OOPS.nomagic : g.magic ? "Put some blocks in Pip's code first." : OOPS.empty;
       SOUND.oops(); speak(why); g.say.textContent = words(why); return;
     }
     g.running = true;
     g.root.classList.add("is-running");
+    if (maps > 1) { g.mapsDone = {}; g.drawMaps(); }
+    function next() {
+      return g.animate(p, result).then(function () {
+        if (!result.ok) return g.failed(p, result, maps > 1 ? m : -1);
+        if (maps > 1) { g.mapsDone[m] = true; g.drawMaps(); }
+        if (m === maps - 1) return g.won(p);
+        SOUND.pick();
+        g.tell("Map " + (m + 1) + " works! Now map " + (m + 2) + ".");
+        return wait(1500).then(function () {
+          m++; g.showMap(m);
+          p = g.puzzle(); result = simulate(p, g.program, g.routine);
+          return next();
+        });
+      });
+    }
+    next();
+  };
+
+  // Pip walks the steps of one run on the board on screen. The promise ends when the last step is done.
+  Game.prototype.animate = function (p, result) {
+    var g = this;
     g.placePip(p.pip, true);
     var chain = wait(250), from = p.pip;
     result.steps.forEach(function (step) {
       chain = chain.then(function () {
         g.light(step);
+        if (step.op === "if") {                  // Section 4: show where Pip looks, and what Pip sees
+          g.look(step);
+          return wait(700).then(function () { g.look(null); });
+        }
         if (step.fail === "edge" || step.fail === "bump") {
           g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
           g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
@@ -1153,33 +1321,39 @@
         return wait(600);
       });
     });
-    chain.then(function () {
-      if (result.ok) {
-        g.light(null);
-        g.running = false;
-        g.root.classList.remove("is-running");
-        g.pip.classList.add("bc-happy");
-        SOUND.win();
-        speak(p.win);
-        var free = g.path || p.kind === "build";   // free path and build-your-own: any working code gets 3 stars
-        // A free path waits longer, so the child can look at the footprint picture first.
-        return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program, g.routine)); });
-      }
-      SOUND.oops();
-      var msg = OOPS[result.reason];
-      speak(msg);
-      g.say.textContent = words(msg);
-      g.pip.classList.add("bc-oops");
-      var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
-      if (bad) bad.classList.add("bc-wiggle");
-      return wait(1600).then(function () {
-        g.pip.classList.remove("bc-oops");
-        if (bad) bad.classList.remove("bc-wiggle");
-        g.light(null);
-        g.placePip(p.pip, true);
-        g.running = false;
-        g.root.classList.remove("is-running");
-      });
+    return chain;
+  };
+
+  Game.prototype.won = function (p) {
+    var g = this;
+    g.light(null);
+    g.running = false;
+    g.root.classList.remove("is-running");
+    g.pip.classList.add("bc-happy");
+    SOUND.win();
+    speak(p.win);
+    var free = g.path || p.kind === "build";   // free path and build-your-own: any working code gets 3 stars
+    // A free path waits longer, so the child can look at the footprint picture first.
+    return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program, g.routine)); });
+  };
+
+  // map: the map that went wrong (Section 4), or -1. Pip stays on that map, so the child can see what happened.
+  Game.prototype.failed = function (p, result, map) {
+    var g = this;
+    SOUND.oops();
+    var msg = (map >= 0 ? "Map " + (map + 1) + ": " : "") + OOPS[result.reason];
+    speak(msg);
+    g.say.textContent = words(msg);
+    g.pip.classList.add("bc-oops");
+    var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
+    if (bad) bad.classList.add("bc-wiggle");
+    return wait(1600).then(function () {
+      g.pip.classList.remove("bc-oops");
+      if (bad) bad.classList.remove("bc-wiggle");
+      g.light(null);
+      g.placePip(p.pip, true);
+      g.running = false;
+      g.root.classList.remove("is-running");
     });
   };
 

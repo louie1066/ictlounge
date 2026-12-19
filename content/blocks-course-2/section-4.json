@@ -1,0 +1,685 @@
+{
+ "puzzles": [
+  {
+   "id": "if-1",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "tree": [
+      6,
+      1
+     ]
+    },
+    {
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        3,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": []
+      }
+     ]
+    }
+   ],
+   "say": "New block! The if block asks: is there a snowman to the right? If yes, Pip does what is inside it. Put an up arrow in the if block. It must work on both maps.",
+   "win": "Super! Pip only went up when a snowman was in the way."
+  },
+  {
+   "id": "if-2",
+   "cols": 7,
+   "rows": 3,
+   "pip": [
+    0,
+    2
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       3,
+       2
+      ]
+     ],
+     "tree": [
+      6,
+      2
+     ]
+    },
+    {
+     "presents": [
+      [
+       4,
+       1
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      1
+     ]
+    },
+    {
+     "presents": [
+      [
+       5,
+       0
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        2
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        4,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      6,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up"
+       ]
+      },
+      "right"
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Now you make all the code. Pip walks to the right. If a snowman is in the way, Pip goes up. Get to the {home} on all 3 maps.",
+   "win": "One code, 3 maps! Pip got to the {home} every time."
+  },
+  {
+   "id": "if-3",
+   "cols": 3,
+   "rows": 6,
+   "pip": [
+    0,
+    5
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       1,
+       1
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        0,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      1,
+      0
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       2
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        0,
+        3
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      2,
+      0
+     ]
+    },
+    {
+     "presents": [
+      [
+       0,
+       2
+      ]
+     ],
+     "tree": [
+      0,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 5,
+     "do": [
+      {
+       "if": "up",
+       "see": "snowman",
+       "do": [
+        "right"
+       ]
+      },
+      "up"
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Pip walks up this time. If a snowman is above Pip, Pip goes right. Tap the arrow in the if block to turn it.",
+   "win": "Well done! You turned the if block to look up."
+  },
+  {
+   "id": "if-4",
+   "cols": 7,
+   "rows": 2,
+   "pip": [
+    0,
+    0
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       2,
+       1
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ]
+    },
+    {
+     "presents": [
+      [
+       4,
+       1
+      ]
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [
+    {
+     "repeat": 6,
+     "do": [
+      "right"
+     ]
+    }
+   ],
+   "say": "New block! This if block looks for a {gift}. Pip walks along the top. If there is a {gift} below, go down, pick it up and come back up.",
+   "win": "Super! Pip picked up every {gift} on every map."
+  },
+  {
+   "id": "if-5",
+   "cols": 7,
+   "rows": 3,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "presents": [
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       6,
+       2
+      ]
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-gift"
+   ],
+   "solution": [
+    {
+     "repeat": 6,
+     "do": [
+      "right",
+      {
+       "if": "up",
+       "see": "gift",
+       "do": [
+        "up",
+        "gift",
+        "down"
+       ]
+      },
+      {
+       "if": "down",
+       "see": "gift",
+       "do": [
+        "down",
+        "gift",
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Pip walks along the middle. A {gift} can be above Pip or below Pip. Use two if blocks: one looks up and one looks down.",
+   "win": "Brilliant! Two questions, and Pip got it all."
+  },
+  {
+   "id": "if-6",
+   "cols": 8,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       6,
+       1
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        1
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        5,
+        0
+       ]
+      }
+     ],
+     "tree": [
+      7,
+      1
+     ]
+    },
+    {
+     "presents": [
+      [
+       4,
+       0
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        4,
+        1
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        1,
+        0
+       ]
+      }
+     ],
+     "tree": [
+      7,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "repeat",
+    "if-snowman"
+   ],
+   "solution": [
+    {
+     "repeat": 5,
+     "do": [
+      "right",
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up",
+        "right",
+        "right",
+        "down"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Hop over! If there is a snowman to the right, Pip hops over it: up, right, right, down. Get to the {home} on both maps.",
+   "win": "What a hop! Pip jumped over the snowman on both maps."
+  },
+  {
+   "id": "if-7",
+   "cols": 8,
+   "rows": 3,
+   "pip": [
+    0,
+    2
+   ],
+   "boards": [
+    {
+     "presents": [
+      [
+       1,
+       1
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        3,
+        2
+       ]
+      }
+     ],
+     "tree": [
+      7,
+      1
+     ]
+    },
+    {
+     "presents": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "things": [
+      {
+       "type": "snowman",
+       "at": [
+        2,
+        2
+       ]
+      },
+      {
+       "type": "snowman",
+       "at": [
+        5,
+        1
+       ]
+      }
+     ],
+     "tree": [
+      7,
+      0
+     ]
+    },
+    {
+     "presents": [
+      [
+       3,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "tree": [
+      7,
+      2
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "repeat",
+    "if-snowman",
+    "if-gift"
+   ],
+   "solution": [
+    {
+     "repeat": 7,
+     "do": [
+      {
+       "if": "right",
+       "see": "snowman",
+       "do": [
+        "up"
+       ]
+      },
+      "right",
+      {
+       "if": "up",
+       "see": "gift",
+       "do": [
+        "up",
+        "gift",
+        "down"
+       ]
+      }
+     ]
+    }
+   ],
+   "start": [],
+   "say": "Big finish! Use two if blocks. If a snowman is to the right, go up. If a {gift} is above, go up, pick it up and come back down.",
+   "win": "You did it! One code for 3 maps. You are an if block star!"
+  }
+ ],
+ "grownups": {
+  "learn": "Now your child's code makes choices. The if block asks a question about the square next to Pip, such as \"Is there a snowman to the right?\". If the answer is yes, Pip does the blocks inside the if block. If the answer is no, Pip skips them. Each puzzle has 2 or 3 maps, and one code must work on all of them. That is why the code has to ask a question, not just follow one path. Coders call this selection, or an if statement.",
+  "words": [
+   [
+    "If (selection)",
+    "a block that asks a question and only does its blocks when the answer is yes."
+   ],
+   [
+    "Condition",
+    "the question an if block asks, for example \"Is there a snowman to the right?\"."
+   ],
+   [
+    "True and false",
+    "yes and no. Coders say a condition is true (yes) or false (no)."
+   ],
+   [
+    "Test",
+    "to try the same code on different maps, to check that it always works."
+   ]
+  ],
+  "help": [
+   "Before building, look at every map together. Tap Map 1, Map 2 and Map 3 above the snow. Ask: what is different? What is the same?",
+   "Tap the arrow in the if block to change where Pip looks. Pip says the question out loud.",
+   "When Pip runs, watch the snow: a ring shows the square Pip looks at. A green ring with a tick means yes.",
+   "If a map goes wrong, Pip stays on that map. Ask: did Pip ask the right question at the right time?",
+   "Stop after 15 to 20 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Yes or No Walk",
+   "need": "A few cushions or soft toys, and a clear path across the room.",
+   "steps": [
+    "Make a path across the room. Put a cushion on the path here and there.",
+    "Say the rule out loud: take one step. If there is a cushion in front of you, step to the side.",
+    "Your child walks the path using only the rule. Before each step they ask: is there a cushion in front of me?",
+    "Move the cushions to new places. Walk the path again with the same rule.",
+    "Add a second rule, for example: if there is a toy next to you, pick it up."
+   ],
+   "why": "The rule is like Pip's code with an if block. It works on any path, because it asks a question each time instead of remembering one path. Real coders use if statements (selection) in the same way."
+  }
+ }
+}

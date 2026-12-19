@@ -3370,6 +3370,10 @@ BC_DEFAULTS = {"max_grid": 6, "repeat_max": 9, "nest": 0, "max_blocks": 14}
 BC_RULES = dict(BC_DEFAULTS)        # the limits of the course being loaded (set by load_blocks_course)
 BC_MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat", "magic"}   # "magic": run the puzzle's own move (routine), Pip's Coding Quest Section 3
+# Pip's Coding Quest Section 4: "if" blocks. Puzzle JSON {"if": "right", "see": "snowman", "do": [...]}: when the next
+# square that way holds the thing, Pip does the blocks inside. The palette block is "if-snowman" or "if-gift".
+BC_IF_SEE = {"snowman", "gift"}
+BC_CODE_BLOCKS |= {"if-" + s for s in BC_IF_SEE}
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
@@ -3383,7 +3387,9 @@ def bc_flatten(program, routine=None):
     """The blocks in the order they run: a repeat block runs its inside n times; a magic block runs the routine."""
     out = []
     for block in program:
-        if isinstance(block, dict):
+        if isinstance(block, dict) and "if" in block:    # static view (blocks used): the if block, then its inside once
+            out += ["if-" + block["see"]] + bc_flatten(block["do"], routine)
+        elif isinstance(block, dict):
             for _ in range(block["repeat"]):
                 out += bc_flatten(block["do"], routine)
         elif block == "magic":
@@ -3395,6 +3401,30 @@ def bc_flatten(program, routine=None):
 
 def bc_uses_magic(program):
     return any(bc_uses_magic(b["do"]) if isinstance(b, dict) else b == "magic" for b in program)
+
+
+def bc_uses_if(program):
+    return any(isinstance(b, dict) and ("if" in b or bc_uses_if(b["do"])) for b in program)
+
+
+def bc_used(program):
+    """Every palette block a program needs: block names, "repeat" for a repeat, "if-snowman" / "if-gift" for an if."""
+    out = set()
+    for b in program:
+        if isinstance(b, dict):
+            out |= {"if-" + b["see"] if "if" in b else "repeat"} | bc_used(b["do"])
+        else:
+            out.add(b)
+    return out
+
+
+def bc_boards(puzzle):
+    """Section 4: a puzzle with "boards" (2 or 3 maps) is played on each map: the shared fields plus the map's own
+    presents, things and tree. Same as boardOf() in js/blocks-course.js. A puzzle without boards is one map."""
+    if not puzzle.get("boards"):
+        return [puzzle]
+    base = {k: v for k, v in puzzle.items() if k != "boards"}
+    return [{**base, "presents": [], "things": [], "tree": None, **board} for board in puzzle["boards"]]
 
 
 def bc_count(program):
@@ -3413,23 +3443,55 @@ def bc_simulate(puzzle, program, routine=None):
     got = set()
     if bc_uses_magic(program) and not routine:
         return False, "nomagic"
-    steps = bc_flatten(program, routine)
-    if not steps:
-        return False, "empty"
-    for op in steps:
+
+    def step(op):
+        """Do one block; "" when it worked, else why Pip stopped."""
+        nonlocal x, y
         if op in BC_MOVES:
             nx, ny = x + BC_MOVES[op][0], y + BC_MOVES[op][1]
             if not (0 <= nx < cols and 0 <= ny < rows):
-                return False, "edge"
+                return "edge"
             if (nx, ny) in blocked:
-                return False, "bump"
+                return "bump"
             x, y = nx, ny
             if autopick and (x, y) in presents:
                 got.add((x, y))
         elif op == "gift":
             if (x, y) not in presents or (x, y) in got:
-                return False, "nogift"
+                return "nogift"
             got.add((x, y))
+        return ""
+
+    snowmen = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] == "snowman"}
+
+    def walk(prog):
+        """Programs with "if" run block by block, because the answer depends on where Pip is at that moment."""
+        for b in prog:
+            if isinstance(b, dict) and "if" in b:
+                look = (x + BC_MOVES[b["if"]][0], y + BC_MOVES[b["if"]][1])
+                seen = look in snowmen if b["see"] == "snowman" else look in presents and look not in got
+                why = walk(b["do"]) if seen else ""
+            elif isinstance(b, dict):
+                why = next((w for _ in range(b["repeat"]) for w in [walk(b["do"])] if w), "")
+            elif b == "magic":
+                why = walk(routine or [])
+            else:
+                why = step(b)
+            if why:
+                return why
+        return ""
+    if bc_uses_if(program):
+        why = walk(program)
+        if why:
+            return False, why
+    else:
+        steps = bc_flatten(program, routine)
+        if not steps:
+            return False, "empty"
+        for op in steps:
+            why = step(op)
+            if why:
+                return False, why
     if len(got) < len(presents):
         return False, "notyet"
     if puzzle.get("tree") and (x, y) != tuple(puzzle["tree"]):
@@ -3442,7 +3504,13 @@ def bc_program(raw, where, depth=1, routine=False):
     repeats go inside each other (the course's "nest"; 0 = no limit). A routine cannot hold a magic block (no loops)."""
     out, most, nest = [], BC_RULES["repeat_max"], BC_RULES["nest"]
     for block in raw:
-        if isinstance(block, dict):
+        if isinstance(block, dict) and "if" in block:     # an if block sits inside others like a repeat (same nest limit)
+            if set(block) != {"if", "see", "do"} or block["if"] not in BC_MOVES or block["see"] not in BC_IF_SEE:
+                raise SystemExit(f"{where}: an if block needs \"if\" (up, down, left or right), \"see\" ({sorted(BC_IF_SEE)}) and \"do\"")
+            if nest and depth > nest:
+                raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
+            out.append({"if": block["if"], "see": block["see"], "do": bc_program(block["do"], where, depth + 1, routine)})
+        elif isinstance(block, dict):
             if set(block) != {"repeat", "do"} or not 2 <= block["repeat"] <= most:
                 raise SystemExit(f"{where}: a repeat block needs \"repeat\" (2 to {most}) and \"do\"")
             if nest and depth > nest:
@@ -3450,7 +3518,7 @@ def bc_program(raw, where, depth=1, routine=False):
             out.append({"repeat": block["repeat"], "do": bc_program(block["do"], where, depth + 1, routine)})
         elif routine and block == "magic":
             raise SystemExit(f"{where}: the magic move cannot use itself")
-        elif block in BC_BLOCKS - {"repeat"}:
+        elif block in BC_BLOCKS - {"repeat"} - {"if-" + s for s in BC_IF_SEE}:
             out.append(block)
         else:
             raise SystemExit(f"{where}: unknown block {block!r}")
@@ -3543,16 +3611,29 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if not (1 <= cols <= big and 1 <= rows <= big):
         raise SystemExit(f"{where}: the grid is 1 to {big} squares each way")
     inside = lambda p: 0 <= p[0] < cols and 0 <= p[1] < rows
-    places = [puzzle["pip"]] + puzzle.get("presents", []) + ([puzzle["tree"]] if puzzle.get("tree") else []) + [t["at"] for t in puzzle.get("things", [])]
-    if not all(inside(p) for p in places):
-        raise SystemExit(f"{where}: something is outside the grid")
-    if len({tuple(p) for p in places}) != len(places):
-        raise SystemExit(f"{where}: two things are on the same square")
-    if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
-        raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
+    # Section 4: "boards" holds 2 or 3 maps (each with its own presents, things and tree); everything else is shared
+    if "boards" in puzzle:
+        if kind != "code" or not 2 <= len(puzzle["boards"]) <= 3 or any(k in puzzle for k in ("presents", "things", "tree")):
+            raise SystemExit(f"{where}: \"boards\" holds 2 or 3 maps, and the maps hold the presents, things and tree")
+        if any(not set(b) <= {"presents", "things", "tree"} for b in puzzle["boards"]):
+            raise SystemExit(f"{where}: a map can only have presents, things and a tree")
+    elif any(b.startswith("if-") for b in puzzle.get("blocks", [])):
+        raise SystemExit(f"{where}: an if block puzzle needs \"boards\" (one program for 2 or 3 maps)")
+    maps = bc_boards(puzzle)
+    for n, board in enumerate(maps, 1):
+        at = f"{where}{f' map {n}' if len(maps) > 1 else ''}"
+        places = [board["pip"]] + board.get("presents", []) + ([board["tree"]] if board.get("tree") else []) + [t["at"] for t in board.get("things", [])]
+        if not all(inside(p) for p in places):
+            raise SystemExit(f"{at}: something is outside the grid")
+        if len({tuple(p) for p in places}) != len(places):
+            raise SystemExit(f"{at}: two things are on the same square")
+        if any(t["type"] not in BC_THINGS for t in board.get("things", [])):
+            raise SystemExit(f"{at}: things can be {sorted(BC_THINGS)}")
+        if len(maps) > 1 and not board.get("presents") and not board.get("tree"):
+            raise SystemExit(f"{at}: every map needs a present or a tree to go to")
     if kind == "event":
         return bc_check_event_puzzle(puzzle, where)
-    if need_present and not puzzle.get("presents"):
+    if need_present and len(maps) == 1 and not puzzle.get("presents"):
         raise SystemExit(f"{where}: every puzzle needs at least one present")
     if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
@@ -3569,17 +3650,16 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if magic and (not routine or bc_flatten(solution, ["*"]).count("*") < 2):
         raise SystemExit(f"{where}: a magic move puzzle needs a \"routine\" that the solution uses at least twice")
 
-    def blocks_in(prog):
-        return {b for b in bc_flatten(prog, ["magic"])} | ({"repeat"} if any(isinstance(b, dict) for b in prog) else set())
-    used = blocks_in(solution) | blocks_in(routine)
+    used = bc_used(solution) | bc_used(routine)
     if not used <= set(puzzle["blocks"]):
         raise SystemExit(f"{where}: the solution uses a block the child does not have")
     if max(bc_count(solution) + bc_count(routine), bc_count(start) + bc_count(start_routine)) > BC_RULES["max_blocks"]:
         raise SystemExit(f"{where}: more than {BC_RULES['max_blocks']} blocks (the most a child can place)")
-    ok, why = bc_simulate(puzzle, solution, routine)
-    if not ok:
-        raise SystemExit(f"{where}: the solution does not work ({why})")
-    if bc_simulate(puzzle, start, start_routine)[0]:
+    for n, board in enumerate(maps, 1):          # the solution wins on every map; the starter must fail on one
+        ok, why = bc_simulate(board, solution, routine)
+        if not ok:
+            raise SystemExit(f"{where}: the solution does not work{f' on map {n}' if len(maps) > 1 else ''} ({why})")
+    if all(bc_simulate(board, start, start_routine)[0] for board in maps):
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
 
 
