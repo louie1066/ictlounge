@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three kinds of font, serif, sans-serif and monospace, shown as the letters Aa, and the letter A at three font sizes: 16, 28 and 44 pixels</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="16" y="28" width="140" height="112" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="86" y="102" font-size="56" text-anchor="middle" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif">Aa</text>
+  <text x="86" y="168" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">serif</text>
+  <rect x="172" y="28" width="140" height="112" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="242" y="102" font-size="56" text-anchor="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif">Aa</text>
+  <text x="242" y="168" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">sans-serif</text>
+  <rect x="328" y="28" width="140" height="112" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="398" y="102" font-size="56" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace">Aa</text>
+  <text x="398" y="168" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">monospace</text>
+  <text x="110" y="282" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700">A</text>
+  <text x="110" y="316" font-size="18" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">16px</text>
+  <text x="240" y="282" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">A</text>
+  <text x="240" y="316" font-size="18" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">28px</text>
+  <text x="372" y="282" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700">A</text>
+  <text x="372" y="316" font-size="18" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">44px</text>
+  <text x="240" y="210" font-size="18" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">font-family</text>
+  <text x="240" y="236" font-size="18" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">font-size</text>
+</svg>

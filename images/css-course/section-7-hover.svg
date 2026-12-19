@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A button in its normal state and the same button when the mouse is over it, darker with a shadow and a pointer on top, with the code button:hover</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="30" y="80" width="160" height="60" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="110" y="118" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700">Hover me</text>
+  <rect x="300" y="88" width="160" height="60" rx="6" fill="#1e3a8a" stroke="#172554" stroke-width="3"/>
+  <rect x="304" y="152" width="160" height="6" rx="3" fill="#0f172a" fill-opacity="0.25"/>
+  <text x="380" y="126" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700">Hover me</text>
+  <polygon points="402,126 402,168 412,158 420,176 428,172 420,155 434,155" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M194 110H294" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="110" y="176" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">normal</text>
+  <text x="380" y="206" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">hover</text>
+  <rect x="40" y="252" width="400" height="39" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="277" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">button:hover { background: navy; }</text>
+</svg>

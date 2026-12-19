@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>The CSS box model: a content box inside padding, then a border, then margin</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="70" y="14" width="340" height="312" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="112" y="54" width="256" height="232" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="7"/>
+  <rect x="136" y="78" width="208" height="184" rx="0" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="178" y="122" width="124" height="96" rx="0" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="240" y="177" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">content</text>
+  <text x="240" y="104" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">padding</text>
+  <text x="240" y="40" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">margin</text>
+  <text x="416" y="173" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700">border</text>
+  <path d="M412 166H370" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+</svg>

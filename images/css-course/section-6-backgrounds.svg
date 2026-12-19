@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A box with a blue to green gradient background and the words Text on top in white on a dark band, with the code background linear-gradient</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
+  <rect x="30" y="30" width="420" height="170" rx="10" fill="url(#g)" stroke="#1e293b" stroke-width="3"/>
+  <rect x="31.5" y="92" width="417" height="48" fill="#0f172a" fill-opacity="0.72"/>
+  <text x="240" y="126" font-size="28" text-anchor="middle" fill="#ffffff" font-weight="700">Text on top</text>
+  <rect x="40" y="236" width="400" height="60" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="260" font-size="16" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">background: linear-gradient(</text>
+  <text x="52" y="282" font-size="16" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    blue, green);</text>
+</svg>
