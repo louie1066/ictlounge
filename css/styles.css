@@ -6585,8 +6585,9 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 /* A new lesson step starts with its progress bar at the top of the screen, under the header (py-course.js). */
 .pc-progress { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 @media (max-width: 767.98px) { .pc-progress { scroll-margin-top: 16px; } }
-/* The section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away) */
-@media (min-width: 1024px) { .page-side.pc-side--home > .unit-box:first-child { position: sticky; } }
+/* The section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away).
+   2026-12-19: .pc-side covers the course home page and every lesson and Section notes page (HTML, Python, Logo). */
+@media (min-width: 1024px) { .page-side.pc-side > .unit-box:first-child { position: sticky; } }
 @media (max-width: 767.98px) {
   .pc-section[id] { scroll-margin-top: 16px; }
   .pc-side--home { display: none; }
