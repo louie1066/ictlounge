@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>The program runs line by line. Line 1 shows Start. Line 2 makes the list 4, 8, 2 with indexes 0 to 2. Line 3 asks for index 3, which does not exist, so the program crashes with an IndexError. Line 4 never runs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="38" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Runtime error: it crashes part way</text>
+  <rect x="30" y="70" width="300" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="46" y="106" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print("Start")</text>
+  <path d="M334 98H384" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="396" y="106" font-size="22" text-anchor="start" fill="#15803d" xml:space="preserve">Start</text>
+  <path d="M588 98L596.4 107.6L612 88.4" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="144" width="300" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="46" y="180" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">nums = [4, 8, 2]</text>
+  <path d="M334 172H384" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="396" y="180" font-size="22" text-anchor="start" fill="#15803d" xml:space="preserve">list made</text>
+  <path d="M588 172L596.4 181.6L612 162.4" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="218" width="300" height="56" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="46" y="254" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print(nums[3])</text>
+  <path d="M334 246H384" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="396" y="254" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">IndexError</text>
+  <path d="M589 235L611 257M611 235L589 257" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="30" y="292" width="300" height="56" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="46" y="328" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">print("End")</text>
+  <path d="M334 320H384" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="396" y="328" font-size="22" text-anchor="start" fill="#64748b" xml:space="preserve">never runs</text>
+  <rect x="30" y="372" width="580" height="40" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="399" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">nums has indexes 0, 1 and 2 only</text>
+</svg>

@@ -6127,6 +6127,11 @@ html.js .share { display: block; }
 .lesson ul.pc-points { margin: 14px 0 0; padding-left: 1.3em; }
 .lesson ul.pc-points > li + li { margin-top: 0.5em; }
 .pc-code code { font: inherit; background: none; padding: 0; color: inherit; }
+/* Line numbers (Python Course 2 steps with "lines": true): a narrow column left of the code, not copied or read aloud */
+.pc-code--lines { display: flex; padding-left: 0; }
+.pc-code--lines .pc-ln { flex: none; padding: 0 0.6em 0 0.5em; margin-right: 0.7em; border-right: 1px solid var(--border); color: var(--text-muted);
+  text-align: right; user-select: none; -webkit-user-select: none; }
+.pc-code--lines code { display: block; }
 /* Code words inside lesson sentences (variable names, commands) stand out: bold, heading colour, a soft chip behind them */
 .pc-step :not(pre) > code, .pc-done :not(pre) > code {
   font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95em; font-weight: 700; color: var(--title);

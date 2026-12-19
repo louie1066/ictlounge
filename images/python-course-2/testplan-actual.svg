@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460" font-family="Arial, Helvetica, sans-serif">
+  <title>A test plan for marks from 0 to 100 with columns Data, Kind, Expected and Actual. 55 normal, expected Accepted, actual Accepted. -20 abnormal, expected Rejected, actual Rejected. 0 extreme, expected Accepted, actual Rejected, marked in red because they do not match. 101 boundary, expected Rejected, actual Rejected</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="460" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Expected and actual results</text>
+  <rect x="25" y="62" width="110" height="44" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="80.0" y="91" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Data</text>
+  <rect x="135" y="62" width="150" height="44" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="210.0" y="91" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kind</text>
+  <rect x="285" y="62" width="165" height="44" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="367.5" y="91" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Expected</text>
+  <rect x="450" y="62" width="165" height="44" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="532.5" y="91" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Actual</text>
+  <rect x="25" y="106" width="110" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="80.0" y="139" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">55</text>
+  <rect x="135" y="106" width="150" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210.0" y="139" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">normal</text>
+  <rect x="285" y="106" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="367.5" y="139" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Accepted</text>
+  <rect x="450" y="106" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="532.5" y="139" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Accepted</text>
+  <rect x="25" y="156" width="110" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="80.0" y="189" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-20</text>
+  <rect x="135" y="156" width="150" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210.0" y="189" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">abnormal</text>
+  <rect x="285" y="156" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="367.5" y="189" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rejected</text>
+  <rect x="450" y="156" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="532.5" y="189" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rejected</text>
+  <rect x="25" y="206" width="110" height="50" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+  <text x="80.0" y="239" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="135" y="206" width="150" height="50" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+  <text x="210.0" y="239" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">extreme</text>
+  <rect x="285" y="206" width="165" height="50" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+  <text x="367.5" y="239" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Accepted</text>
+  <rect x="450" y="206" width="165" height="50" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+  <text x="532.5" y="239" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Rejected</text>
+  <rect x="25" y="256" width="110" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="80.0" y="289" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">101</text>
+  <rect x="135" y="256" width="150" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="210.0" y="289" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">boundary</text>
+  <rect x="285" y="256" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="367.5" y="289" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rejected</text>
+  <rect x="450" y="256" width="165" height="50" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="532.5" y="289" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rejected</text>
+  <rect x="25" y="324" width="590" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="358" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0: expected Accepted, actual Rejected</text>
+  <text x="320" y="383" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">They do not match, so there is a bug</text>
+</svg>
