@@ -8359,3 +8359,11 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    Only unit cards are changed here (.unit-text and the static card head), not the Tools cards. */
 .course-card--tiles .unit-text .card-title,
 .course-card--tiles .card-static .card-title { color: var(--accent-yellow); }
+
+/* v508 (20 Dec 2026): one card style for the landing and home cards (home tiles, KS3 / IGCSE ICT / IGCSE CS unit cards, Tools cards):
+   the title sits at the top of the card, above the label, and uses the theme's blue-teal accent (--accent-cyan: blue on white in
+   light mode, teal on dark in dark mode). Amber was too faint on white. */
+.home-tile .home-tile-title,
+.course-card--tiles .unit-text .card-title,
+.course-card--tiles .card-static .card-title,
+.course-card--tiles .card-link .card-title { color: var(--accent-cyan); }
