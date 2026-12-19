@@ -8163,6 +8163,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .course-card--tiles .course-section > .section-title { border-top: 0; padding-top: 0; margin-top: 0; }
 /* Mark asked for the site links (Explore) as the sticky card on these pages, so it shows on tablets and desktop too. */
 @media (min-width: 768px) { .course-side > .explore-box { display: block; } }
+/* 2026-12-19: Explore is now the only (first) card here, so the footer-page rule ".page-side > .unit-box:first-child { static }"
+   matched it and it scrolled away whenever the menu row came back (scrolling up). Keep it sticky on these pages. */
+@media (min-width: 1024px) { .page-side.course-side > .explore-box:first-child { position: sticky; } }
 /* A unit link in the right-hand menu stops the card below the fixed header. */
 .course-card--tiles .card-unit[id] { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
 
