@@ -492,16 +492,23 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
   // A soft, endless snowfall for the first screen and the course page: little flakes drifting down around Pip.
   // Pure decoration (aria-hidden, no clicks); the CSS stops the movement when reduced motion is on.
-  function snowLayer(front) {
-    var layer = el("div", "bc-snowdrift" + (front ? " bc-snowdrift--front" : ""));
+  function snowLayer(front, calm) {
+    var layer = el("div", "bc-snowdrift" + (front ? " bc-snowdrift--front" : "") + (calm ? " bc-snowdrift--calm" : ""));
     layer.setAttribute("aria-hidden", "true");
     for (var i = front ? 100 : 0; i < (front ? 114 : 26); i++) {     // the front layer uses other numbers, so its flakes sit in other places
       var f = el("span");
       f.style.left = ((i * 37) % 96 + 2) + "%";
       f.style.setProperty("--size", (5 + (i * 5) % 7) + "px");
       f.style.setProperty("--top", ((i * 53) % 90 + 4) + "%");       // where a flake rests when motion is reduced
-      f.style.animationDuration = (5 + (i * 3) % 5) + "s";
-      f.style.animationDelay = "-" + ((i * 7) % 10) + "s";      // start part-way down, so the snow is already falling
+      if (calm) {                                  // Pip's Coding Quest: all flakes fall at nearly the same speed, and every one sways (8 to 10 seconds)
+        f.style.setProperty("--fall", (8 + (i * 3) % 3) + "s");
+        f.style.setProperty("--sway", (6 + (i * 5) % 7) + "px");
+        f.style.setProperty("--sway-time", (2.5 + (i * 7) % 5 / 4) + "s");
+        f.style.animationDelay = "-" + ((i * 7) % 10) + "s, -" + ((i * 3) % 5) + "s";
+      } else {
+        f.style.animationDuration = (5 + (i * 3) % 5) + "s";
+        f.style.animationDelay = "-" + ((i * 7) % 10) + "s";      // start part-way down, so the snow is already falling
+      }
       layer.appendChild(f);
     }
     return layer;
@@ -532,6 +539,11 @@
     this.mapsDone = {};      // ... and the maps the last run got right (a tick on the map button)
     this.running = false;
     this.started = false;
+    this.runId = 0;          // Stop (Pip's Coding Quest): a run that is not the latest one has been stopped and must do nothing more
+    this.sleepers = [];      // the pauses of the run on screen, so Stop can end them at once
+    this.hintLevel = 0;      // 0 none, 1 first block, 2 the whole plan
+    this.shown = false;      // the child tapped "Show me the answer": that puzzle gives 1 star
+    if (data.help) root.classList.add("bc-app--help");
     this.build();
   }
 
@@ -547,6 +559,12 @@
     g.hear.type = "button";
     g.hear.setAttribute("aria-label", "Hear it again");
     g.hear.addEventListener("click", function () { speak(g.instruction()); });
+    if (g.data.help) {      // Pip's Coding Quest: a Back button to the puzzle before (the course page from puzzle 1)
+      g.back = el("button", "bc-icon-btn bc-back", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      g.back.type = "button";
+      g.back.addEventListener("click", function () { g.goBack(); });
+      g.top.appendChild(g.back);
+    }
     g.top.appendChild(g.say);
     g.top.appendChild(g.hear);
 
@@ -572,7 +590,12 @@
     g.palette.setAttribute("aria-label", "Blocks");
     g.go = el("button", "bc-go", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Go</span>');
     g.go.type = "button";
-    g.go.addEventListener("click", function () { g.run(); });
+    if (g.data.help) {      // while Pip runs, the Go button becomes a Stop button (the code can then be fixed)
+      g.go.classList.add("bc-go--help");
+      g.go.innerHTML = '<svg class="bc-go-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span class="bc-go-play">Go</span>' +
+        '<svg class="bc-go-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg><span class="bc-go-stop">Stop</span>';
+    }
+    g.go.addEventListener("click", function () { if (g.running && g.data.help) g.stop(); else g.run(); });
     g.clear = el("button", "bc-icon-btn bc-clear", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     g.clear.type = "button";
     g.clear.setAttribute("aria-label", "Clear Pip's code");
@@ -594,12 +617,21 @@
     g.remake.hidden = true;
     g.remake.addEventListener("click", function () { if (!g.running) { SOUND.tap(); g.startMaking(); } });
     codeHead.appendChild(g.remake);
+    if (g.data.help) {      // hints: first block, then the plan, then "Show me the answer" (1 star)
+      g.hintBtn = el("button", "bc-small-button bc-hint-btn", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hint</span>');
+      g.hintBtn.type = "button";
+      g.hintBtn.addEventListener("click", function () { g.hint(); });
+      codeHead.appendChild(g.hintBtn);
+    }
     codeHead.appendChild(g.clear);
     g.code = el("div", "bc-code");
     g.code.appendChild(codeHead);
     g.code.appendChild(g.strip);
     g.peek = el("p", "bc-peek");
     g.code.appendChild(g.peek);
+    g.hintBox = el("div", "bc-hintbox");
+    g.hintBox.hidden = true;
+    if (g.data.help) g.code.appendChild(g.hintBox);
     var row = el("div", "bc-controls");
     row.appendChild(g.palette);
     row.appendChild(g.go);
@@ -682,9 +714,10 @@
     g.load(first, true);
     g.showOverlay('<div class="bc-pip-big">' + pipSVG() + '</div>' +
       '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Pip!") + '</p>' +
-      '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>');
-    g.overlay.querySelector(".bc-pip-big").appendChild(snowLayer(true));     // some flakes fall in front of Pip
-    g.overlay.insertBefore(snowLayer(), g.overlay.firstChild);     // snow around Pip on the first screen and "Welcome back"
+      '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>' +
+      (g.data.help ? '<p class="bc-overlay-buttons"><a class="bc-small-button" href="' + g.data.home + '">Back</a></p>' : ''));
+    g.overlay.querySelector(".bc-pip-big").appendChild(snowLayer(true, g.data.calm_snow));     // some flakes fall in front of Pip
+    g.overlay.insertBefore(snowLayer(false, g.data.calm_snow), g.overlay.firstChild);     // snow around Pip on the first screen and "Welcome back"
     g.overlay.querySelector("[data-bc-start]").addEventListener("click", function () {
       unlockAudio(); SOUND.tap();
       g.started = true;
@@ -723,6 +756,10 @@
     g.making = p.kind === "build";
     if (p.kind === "build") g.custom = Object.assign({}, p, { presents: [], things: [] });
     g.tool = "gift";
+    g.hintLevel = 0; g.shown = false;
+    g.hintBox.hidden = true; g.hintBox.innerHTML = "";
+    if (g.hintBtn) g.hintBtn.hidden = !(p.solution && !p.kind);       // only puzzles with a worked answer (not the hello, free path and build puzzles)
+    if (g.back) g.back.setAttribute("aria-label", i === 0 ? "Back to the course page" : "Back to puzzle " + i);
     g.program = fromJSON(p.start);
     g.target = null;
     g.magic = !p.kind && (p.blocks || []).indexOf("magic") >= 0;     // a puzzle with a magic move of the child's own
@@ -1382,6 +1419,129 @@
 
   // Pip's Coding Quest ("scroll_to_board" in its course.json): pressing Go scrolls smoothly up to the snow, because on a phone the
   // Go button is below the board and Pip would walk out of sight. Does nothing when the whole stage is already on screen.
+  // ---------- Stop, Back and hints (Pip's Coding Quest: "help" in its course.json) ----------
+  // A pause that Stop can end early.
+  Game.prototype.pause = function (ms) {
+    var g = this;
+    return new Promise(function (resolve) {
+      var t = setTimeout(done, reduce ? Math.min(ms, 250) : ms);
+      function done() { clearTimeout(t); var i = g.sleepers.indexOf(done); if (i >= 0) g.sleepers.splice(i, 1); resolve(); }
+      g.sleepers.push(done);
+    });
+  };
+
+  // Stop: ends the run on screen, puts Pip and the presents back, and leaves the code as it was, ready to be fixed.
+  Game.prototype.stop = function () {
+    var g = this;
+    if (!g.running) return;
+    g.runId++;
+    g.sleepers.slice().forEach(function (wake) { wake(); });
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    g.pip.classList.remove("bc-oops", "bc-happy");
+    g.counter.classList.remove("is-pop");
+    g.light(null);
+    g.look(null);
+    g.running = false;
+    g.root.classList.remove("is-running");
+    g.mapsDone = {};
+    if (g.mapCount() > 1) g.showMap(0); else { g.placePip(g.puzzle().pip, true); g.setCounter(0); }
+    g.drawMaps();
+    g.tell("Stopped! Change Pip's code, then tap Go.");
+    g.go.focus({ preventScroll: true });
+  };
+
+  // Back: the puzzle before this one, or the course page from puzzle 1. The code is already saved after every change.
+  Game.prototype.goBack = function () {
+    var g = this;
+    if (g.running) g.stop();
+    SOUND.tap();
+    if (g.index > 0) { g.load(g.index - 1); speak(g.puzzle().say); }
+    else location.href = g.data.home;
+  };
+
+  // The block in the palette that matches a block of the answer.
+  function paletteOp(b) { return b.op === "if" ? "if-" + b.see : b.op === "repeat" && b.n === "counter" ? "repeat-counter" : b.op; }
+  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : true); }     // a repeat counts even when its number is different
+
+  // Pictures of the answer, small and not tappable.
+  function hintChips(list) {
+    var wrap = el("span", "bc-chips");
+    list.forEach(function (b) {
+      if (b.body) {
+        var box = el("span", "bc-chip-loop" + (b.op === "if" ? " bc-chip-loop--if" : ""));
+        box.appendChild(el("span", "bc-block bc-block--mini bc-block--" + paletteOp(b), blockIcon(paletteOp(b))));
+        box.appendChild(el("span", "bc-chip-note", b.op === "if" ? WAY[b.dir] : b.n === "counter" ? "counter" : "&times;" + b.n));
+        box.appendChild(hintChips(b.body));
+        wrap.appendChild(box);
+      } else wrap.appendChild(el("span", "bc-block bc-block--mini bc-block--" + b.op, blockIcon(b.op)));
+    });
+    return wrap;
+  }
+
+  // The answer in short spoken words, e.g. "Repeat 3 times: right, up. Then pick up."
+  function planWords(list) {
+    return list.map(function (b) {
+      if (b.op === "repeat") return "repeat " + (b.n === "counter" ? "as many times as the counter says" : b.n + " times") + ": " + planWords(b.body);
+      if (b.op === "if") return "if Pip sees a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ": " + planWords(b.body);
+      return (BLOCK_NAME[b.op] || b.op).toLowerCase();
+    }).join(", then ");
+  }
+
+  // Hint 1: the next block to use (and that block in the palette wiggles). Hint 2: the whole plan in pictures and words.
+  // Then the box offers "Show me the answer", which puts the answer in Pip's code for 1 star.
+  Game.prototype.hint = function () {
+    var g = this, p = g.puzzle(), answer = fromJSON(p.solution), mine = fromJSON(p.routine);
+    var own = g.magic && !g.routine.length;                                  // a magic move puzzle: the move comes first
+    var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
+    SOUND.tap();
+    if (g.running) return;
+    g.hintLevel = Math.min(g.hintLevel + 1, 2);
+    g.hintBox.innerHTML = "";
+    if (g.hintLevel === 1) {
+      var wrong = null;
+      while (k < have.length && k < list.length && sameKind(have[k], list[k])) {
+        if (have[k].op === "repeat" && have[k].n !== list[k].n && list[k].n !== "counter") { wrong = list[k]; break; }
+        k++;
+      }
+      var next = list[Math.min(k, list.length - 1)], msg;
+      if (wrong) { msg = "Good start! Change the Repeat number to " + wrong.n + "."; next = wrong; }
+      else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
+      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" ? "If" : BLOCK_NAME[next.op] || next.op) + " block." +
+        (next.op === "repeat" && next.n !== "counter" ? " Make it " + next.n + "." : "") + (next.op === "if" ? " Pip looks " + WAY[next.dir] + "." : "");
+      if (own) msg = "First make your own move. " + msg;
+      g.hintBox.appendChild(el("p", "bc-hint-text", msg));
+      g.tell(msg);
+      var btn = wrong || k >= list.length ? null : g.palette.querySelector(".bc-block--" + paletteOp(next));
+      if (btn) { btn.classList.add("bc-hint-pulse"); setTimeout(function () { btn.classList.remove("bc-hint-pulse"); }, 3500); }
+    } else {
+      var plan = (g.magic ? "My move: " + planWords(mine) + ". Then Pip: " : "") + planWords(answer) + ".";
+      g.hintBox.appendChild(el("p", "bc-hint-text", "Here is the plan:"));
+      if (g.magic) { g.hintBox.appendChild(el("p", "bc-hint-small", "My move")); g.hintBox.appendChild(hintChips(mine)); g.hintBox.appendChild(el("p", "bc-hint-small", "Pip's code")); }
+      g.hintBox.appendChild(hintChips(answer));
+      var show = el("button", "bc-small-button bc-show-me", "Show me the answer");
+      show.type = "button";
+      show.addEventListener("click", function () { g.showAnswer(); });
+      g.hintBox.appendChild(el("p", "bc-hint-small", "If I show you the answer, you get 1 star."));
+      g.hintBox.appendChild(show);
+      g.tell("Here is the plan: " + plan);
+    }
+    g.hintBox.hidden = false;
+  };
+
+  Game.prototype.showAnswer = function () {
+    var g = this, p = g.puzzle();
+    if (g.running) return;
+    SOUND.tap();
+    g.shown = true;
+    g.program = fromJSON(p.solution);
+    g.routine = fromJSON(p.routine);
+    g.target = null; g.into = "main";
+    g.keep(); g.drawStrip();
+    g.placePip(p.pip, true);
+    g.hintBox.hidden = true; g.hintBox.innerHTML = "";
+    g.tell("Here is one way. Tap Go to watch Pip.");
+  };
+
   Game.prototype.showBoard = function () {
     var g = this;
     if (!g.data.scroll_to_board) return;
@@ -1404,17 +1564,20 @@
       SOUND.oops(); speak(why); g.say.textContent = words(why); return;
     }
     g.running = true;
+    var id = ++g.runId;                        // Stop makes this number old, and the run then does nothing more
     g.root.classList.add("is-running");
     g.showBoard();
     if (maps > 1) { g.mapsDone = {}; g.drawMaps(); }
     function next() {
       return g.animate(p, result).then(function () {
+        if (id !== g.runId) return;
         if (!result.ok) return g.failed(p, result, maps > 1 ? m : -1);
         if (maps > 1) { g.mapsDone[m] = true; g.drawMaps(); }
         if (m === maps - 1) return g.won(p);
         SOUND.pick();
         g.tell("Map " + (m + 1) + " works! Now map " + (m + 2) + ".");
-        return wait(1500).then(function () {
+        return g.pause(1500).then(function () {
+          if (id !== g.runId) return;
           m++; g.showMap(m);
           p = g.puzzle(); result = simulate(p, g.program, g.routine);
           return next();
@@ -1426,30 +1589,31 @@
 
   // Pip walks the steps of one run on the board on screen. The promise ends when the last step is done.
   Game.prototype.animate = function (p, result) {
-    var g = this;
+    var g = this, id = g.runId;
     g.placePip(p.pip, true);
     g.setCounter(0);
-    var chain = wait(250), from = p.pip;
+    var chain = g.pause(250), from = p.pip;
     result.steps.forEach(function (step) {
       chain = chain.then(function () {
+        if (id !== g.runId) return;              // stopped
         g.light(step);
         if (step.op === "count") {               // Section 5: the counter goes up and Pip says the number
           g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
-          return wait(700).then(function () { g.counter.classList.remove("is-pop"); });
+          return g.pause(700).then(function () { g.counter.classList.remove("is-pop"); });
         }
         if (step.op === "counter") {             // a repeat counter block starts: it reads the counter
           g.setCounter(step.n, true);
           g.tell("The counter says " + step.n + ". Repeat " + step.n + (step.n === 1 ? " time." : " times."));
-          return wait(2200).then(function () { g.setCounter(step.n); });
+          return g.pause(2200).then(function () { g.setCounter(step.n); });
         }
         if (step.op === "if") {                  // Section 4: show where Pip looks, and what Pip sees
           g.look(step);
-          return wait(700).then(function () { g.look(null); });
+          return g.pause(700).then(function () { g.look(null); });
         }
         if (step.fail === "edge" || step.fail === "bump") {
           g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
           g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
-          return wait(260);
+          return g.pause(260);
         }
         if (MOVES[step.op]) {
           if (g.path) {                            // free path: Pip leaves footprints in the snow behind it
@@ -1464,14 +1628,14 @@
           if (t) t.classList.add("is-taken");
           setTimeout(SOUND.pick, 250);
         }
-        return wait(600);
+        return g.pause(600);
       });
     });
     return chain;
   };
 
   Game.prototype.won = function (p) {
-    var g = this;
+    var g = this, id = g.runId;
     g.light(null);
     g.running = false;
     g.root.classList.remove("is-running");
@@ -1480,12 +1644,15 @@
     speak(p.win);
     var free = g.path || p.kind === "build";   // free path and build-your-own: any working code gets 3 stars
     // A free path waits longer, so the child can look at the footprint picture first.
-    return wait(g.path ? 2600 : 1400).then(function () { g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : starsFor(p, g.program, g.routine)); });
+    return wait(g.path ? 2600 : 1400).then(function () {
+      if (id !== g.runId) return;              // the child tapped Back or started again meanwhile
+      g.pip.classList.remove("bc-happy"); g.solved(free ? 3 : g.shown ? 1 : starsFor(p, g.program, g.routine));
+    });
   };
 
   // map: the map that went wrong (Section 4), or -1. Pip stays on that map, so the child can see what happened.
   Game.prototype.failed = function (p, result, map) {
-    var g = this;
+    var g = this, id = g.runId;
     SOUND.oops();
     var msg = (map >= 0 ? "Map " + (map + 1) + ": " : "") + (result.reason === "miscount" ? miscount(result) : OOPS[result.reason]);
     speak(msg);
@@ -1493,7 +1660,8 @@
     g.pip.classList.add("bc-oops");
     var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
     if (bad) bad.classList.add("bc-wiggle");
-    return wait(1600).then(function () {
+    return g.pause(1600).then(function () {
+      if (id !== g.runId) return;              // Stop was tapped while Pip was saying oops
       g.pip.classList.remove("bc-oops");
       if (bad) bad.classList.remove("bc-wiggle");
       g.light(null);
@@ -1603,7 +1771,7 @@
     var last = g.index === g.data.puzzles.length - 1;
     var html = '<div class="bc-stars-big">' + starsHTML(stars, "lg") + '</div>' +
       '<p class="bc-overlay-title">' + (stars === 3 ? "Super!" : stars === 2 ? "Well done!" : "You did it!") + '</p>' +
-      (stars < 3 && p.kind !== "hello" ? '<p class="bc-overlay-note">For 3 stars, try with fewer blocks.</p>' : "") +
+      (stars < 3 && p.kind !== "hello" ? '<p class="bc-overlay-note">' + (g.shown ? "You looked at the answer, so this is 1 star. Try again for more!" : "For 3 stars, try with fewer blocks.") + '</p>' : "") +
       (build ? '<p class="bc-overlay-note">This is real code:</p>' + realCode(codeLines(g.program)) : "") +
       '<p class="bc-overlay-buttons">' +
       (stars < 3 && p.kind !== "hello" ? '<button type="button" class="bc-small-button" data-bc-again>Try again</button>' : "") +
@@ -1655,6 +1823,7 @@
     this.overlay.hidden = false;
     this.play.setAttribute("inert", "");
     this.dots.setAttribute("inert", "");
+    if (this.back) this.back.setAttribute("inert", "");
     var focus = this.overlay.querySelector(".bc-big-button");
     if (focus) focus.focus({ preventScroll: true });
     if (this.started) this.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });   // the card sits near the top of the game
@@ -1664,6 +1833,7 @@
     this.overlay.innerHTML = "";
     this.play.removeAttribute("inert");
     this.dots.removeAttribute("inert");
+    if (this.back) this.back.removeAttribute("inert");
   };
 
   // ---------- Grown-ups menu (landing page and section pages) ----------
@@ -1752,7 +1922,7 @@
       start.textContent = "Carry on";
     }
     document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
-    document.querySelectorAll(".bc-hero-pip").forEach(function (n) { if (!n.querySelector(".bc-snowdrift")) { n.appendChild(snowLayer()); n.appendChild(snowLayer(true)); } });
+    document.querySelectorAll(".bc-hero-pip").forEach(function (n) { if (!n.querySelector(".bc-snowdrift")) { var calm = n.hasAttribute("data-bc-calm"); n.appendChild(snowLayer(false, calm)); n.appendChild(snowLayer(true, calm)); } });
     document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
       var earned = !!state.stickers[slot.getAttribute("data-bc-section")];
       slot.classList.toggle("is-earned", earned);
