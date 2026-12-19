@@ -1,0 +1,61 @@
+{
+ "puzzles": [
+  {"id": "when-1", "kind": "event", "cols": 3, "rows": 1, "pip": [1, 0],
+   "events": ["pip"], "blocks": ["jump"], "solution": {"pip": ["jump"]},
+   "say": "This card says: when I tap Pip. Tap the jump block. Then tap Pip!",
+   "win": "Boing! You tapped Pip, and Pip jumped!"},
+  {"id": "when-2", "kind": "event", "cols": 3, "rows": 1, "pip": [0, 0],
+   "things": [{"type": "bell", "at": [2, 0]}],
+   "events": ["bell"], "blocks": ["jump", "dance"], "solution": {"bell": ["dance"]},
+   "say": "Here is a bell. When you tap the bell, Pip will dance. Find the dance block. Then tap the bell!",
+   "win": "Pip is dancing! Tapping the bell made it happen."},
+  {"id": "when-3", "kind": "event", "cols": 3, "rows": 1, "pip": [1, 0],
+   "events": ["pip"], "blocks": ["jump", "dance", "sing"], "solution": {"pip": ["jump", "sing"]},
+   "say": "When you tap Pip, Pip jumps, then sings. Jump first, then sing. Then tap Pip!",
+   "win": "Jump, then sing! You got the order right."},
+  {"id": "when-4", "kind": "event", "cols": 3, "rows": 2, "pip": [0, 1],
+   "things": [{"type": "bell", "at": [2, 0]}],
+   "events": ["pip", "bell"], "blocks": ["jump", "dance", "ring"], "solution": {"pip": ["jump"], "bell": ["ring"]},
+   "say": "Two cards! When you tap Pip, Pip jumps. When you tap the bell, the bell rings. Tap a card, then a block.",
+   "win": "Pip jumped and the bell rang! Two things, two codes!"},
+  {"id": "when-5", "kind": "event", "cols": 3, "rows": 1, "pip": [0, 0],
+   "things": [{"type": "bell", "at": [2, 0]}],
+   "events": ["bell"], "blocks": ["dance", "ring", "repeat"], "solution": {"bell": [{"repeat": 3, "do": ["ring"]}]},
+   "say": "Ding, ding, ding! Make the bell ring three times. Use the repeat block. Then tap the bell!",
+   "win": "Three rings with one repeat block. Clever!"},
+  {"id": "when-6", "kind": "event", "free": true, "cols": 4, "rows": 2, "pip": [1, 1], "tree": [0, 0],
+   "things": [{"type": "bell", "at": [3, 0]}, {"type": "snowman", "at": [3, 1]}],
+   "events": ["pip", "tree", "bell", "snowman"], "blocks": ["jump", "dance", "sing", "ring", "lights", "snow"],
+   "solution": {"pip": ["dance"], "tree": ["lights"], "bell": ["ring"], "snowman": ["snow"]},
+   "say": "It's a party! Give every card a block you like. Then tap Pip, the {home}, the bell and the snowman!",
+   "win": "What a party! Everything does something when you tap it!"}
+ ],
+ "grownups": {
+  "learn": "Apps and games are full of events: something happens, and the computer runs some code. In this section your child learns the rule \"when this happens, do that\". Each thing on the screen has its own code, and that code only runs when your child taps that thing. Buttons, games and smart speakers all work like this.",
+  "words": [
+    ["Event", "something that happens, like a tap or a click."],
+    ["When", "the start of an event rule: \"when I tap the bell, ...\"."],
+    ["Trigger", "the thing that makes the code start, like a tap."]
+  ],
+  "help": [
+    "Before tapping, ask \"What will happen when you tap the bell?\"",
+    "Point at a card, then at its picture on the snow: \"This code is for the bell.\"",
+    "If the wrong thing happens, ask \"Which block is not right?\" and let your child change it.",
+    "In the party puzzle there is no wrong answer. Ask your child to tell you what each thing will do.",
+    "Spot events at home: \"When I press the switch, the light comes on.\"",
+    "Stop after 10 to 15 minutes, while it is still fun."
+  ],
+  "activity": {
+   "title": "Traffic Light Game",
+   "need": "Three pieces of paper (red, yellow and green) or three toys, and a bit of space.",
+   "steps": [
+    "Agree the rules together: when I hold up green, walk. When I hold up red, stop. When I hold up yellow, jump.",
+    "Hold up one colour at a time. Your child does the matching action.",
+    "Swap over: your child holds up the colours and you follow the rules.",
+    "Add a new rule together, like \"when I clap, spin round\".",
+    "Change one rule, then play again. Talk about what changed."
+   ],
+   "why": "This shows events: nothing happens until the signal comes (the event), and each signal starts its own instructions."
+  }
+ }
+}

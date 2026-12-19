@@ -3355,8 +3355,12 @@ def game_scripts(game):
 BLOCKSCOURSE = {}
 BC_DIR = ROOT / "content" / "blocks-course"
 BC_MOVES = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
-BC_BLOCKS = set(BC_MOVES) | {"gift", "repeat"}
-BC_THINGS = {"snowman", "ice", "star"}       # snowman and ice block the way; a star is a bonus to pick up
+BC_CODE_BLOCKS = set(BC_MOVES) | {"gift", "repeat"}
+# Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
+BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
+BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
+BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS)
+BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal"}
 
 
@@ -3424,12 +3428,64 @@ def bc_program(raw, where):
     return out
 
 
+def bc_simulate_event(puzzle, src, script):
+    """(True, "") when tapping src runs the right actions. Same rules as simulateEvent() in js/blocks-course.js."""
+    run = bc_flatten(script)
+    if not run:
+        return False, "empty"
+    if puzzle.get("free"):
+        return True, ""
+    want = bc_flatten(puzzle["solution"].get(src, []))
+    if run[:len(want)] != want[:len(run)] or len(run) > len(want):
+        return False, "wrong"
+    if len(run) < len(want):
+        return False, "missing"
+    return True, ""
+
+
+def bc_check_event_puzzle(puzzle, where):
+    """Event puzzles: every thing to tap is on the grid, every action's picture is there, the solution works, the starter does not."""
+    events = puzzle.get("events") or []
+    if not events or not set(events) <= BC_EVENTS or len(set(events)) != len(events):
+        raise SystemExit(f"{where}: \"events\" lists things to tap, from {sorted(BC_EVENTS)}")
+    types = {t["type"] for t in puzzle.get("things", [])}
+    on_grid = {"pip"} | types | ({"tree"} if puzzle.get("tree") else set()) | {"sky"}
+    missing = [e for e in events if e not in on_grid]
+    if missing:
+        raise SystemExit(f"{where}: {missing} can be tapped but is not on the grid")
+    if any(b not in set(BC_ACTIONS) | {"repeat"} for b in puzzle["blocks"]):
+        raise SystemExit(f"{where}: event puzzles use action blocks {sorted(BC_ACTIONS)} and repeat")
+    for b in puzzle["blocks"]:
+        if b in BC_ACTIONS and BC_ACTIONS[b] not in on_grid:
+            raise SystemExit(f"{where}: the {b} block needs a {BC_ACTIONS[b]} on the grid")
+    raw = puzzle.get("solution")
+    if not isinstance(raw, dict) or set(raw) != set(events):
+        raise SystemExit(f"{where}: \"solution\" needs one list of blocks for each thing in \"events\"")
+    solution = {src: bc_program(raw[src], where) for src in events}
+    start = {src: bc_program((puzzle.get("start") or {}).get(src, []), where) for src in events}
+    used = set()
+    for prog in solution.values():
+        used |= set(bc_flatten(prog)) | ({"repeat"} if any(isinstance(b, dict) for b in prog) else set())
+    if not used <= set(puzzle["blocks"]):
+        raise SystemExit(f"{where}: the solution uses a block the child does not have")
+    checked = dict(puzzle, solution=solution)
+    for src in events:
+        ok, why = bc_simulate_event(checked, src, solution[src])
+        if not ok:
+            raise SystemExit(f"{where}: the solution for {src} does not work ({why})")
+    if all(bc_simulate_event(checked, src, start[src])[0] for src in events):
+        raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
+
+
 def bc_check_puzzle(puzzle, where):
     """Stop the build if a puzzle cannot be played as written."""
     for key in ("id", "say"):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: missing \"{key}\"")
-    if puzzle.get("kind", "code") == "hello":
+    kind = puzzle.get("kind", "code")
+    if kind not in ("code", "hello", "event"):
+        raise SystemExit(f"{where}: kind is code, hello or event")
+    if kind == "hello":
         return
     cols, rows = puzzle["cols"], puzzle["rows"]
     if not (1 <= cols <= 6 and 1 <= rows <= 6):
@@ -3440,12 +3496,16 @@ def bc_check_puzzle(puzzle, where):
         raise SystemExit(f"{where}: something is outside the grid")
     if len({tuple(p) for p in places}) != len(places):
         raise SystemExit(f"{where}: two things are on the same square")
+    if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
+        raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
+    if kind == "event":
+        return bc_check_event_puzzle(puzzle, where)
     if not puzzle.get("presents"):
         raise SystemExit(f"{where}: every puzzle needs at least one present")
     if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):
         raise SystemExit(f"{where}: things can be {sorted(BC_THINGS)}")
-    if any(b not in BC_BLOCKS for b in puzzle["blocks"]):
-        raise SystemExit(f"{where}: unknown block in \"blocks\"")
+    if any(b not in BC_CODE_BLOCKS for b in puzzle["blocks"]):
+        raise SystemExit(f"{where}: unknown block in \"blocks\" (action blocks are only for event puzzles)")
     solution = bc_program(puzzle["solution"], where)
     start = bc_program(puzzle.get("start", []), where)
     used = set(bc_flatten(solution)) | ({"repeat"} if any(isinstance(b, dict) for b in solution) else set())

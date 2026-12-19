@@ -24,8 +24,8 @@
   {"id": "fix-6", "cols": 3, "rows": 3, "pip": [0, 0], "presents": [[2, 0]], "tree": [2, 2],
    "blocks": ["right", "down", "gift"], "start": ["right", "right", "gift", "down"],
    "solution": ["right", "right", "gift", "down", "down"],
-   "say": "Pip has the {gift} but is not {home} yet. Fix the code!",
-   "win": "Pip is {home}! You are a super fixer!"}
+   "say": "Pip has the {gift} but is not at the {home} yet. Fix the code!",
+   "win": "Pip is at the {home}! You are a super fixer!"}
  ],
  "grownups": {
   "learn": "Every coder makes mistakes, and fixing them is part of coding. In this section your child learns that Pip only follows the blocks, so when something goes wrong the mistake is in the code. They find the wrong or missing block and fix it. Coders call this debugging.",

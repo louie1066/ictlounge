@@ -86,7 +86,50 @@
     return used <= best ? 3 : used <= best + 2 ? 2 : 1;
   }
 
-  var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor };
+  // ---------- Event puzzles (Section 5: "when I tap this, do that") ----------
+  // An event puzzle has "kind": "event" and "events": the things the child can tap ("pip", "bell", "tree", "snowman").
+  // Each one has its own code. "solution" is {"pip": [...], "bell": [...]}: tapping a thing must run exactly the
+  // actions of its solution, in that order (a repeat may be used or not). With "free": true any blocks will do,
+  // as long as every thing has at least one. ACTION says which picture does each action ("sky" = the whole board).
+  var ACTION = { jump: "pip", dance: "pip", sing: "pip", ring: "bell", lights: "tree", snow: "sky" };
+
+  function scriptsFromJSON(obj, events) {
+    var out = {};
+    events.forEach(function (src) { out[src] = fromJSON((obj || {})[src]); });
+    return out;
+  }
+
+  // Returns {ok, reason, steps, failAt} for one tap: steps are the blocks that run before it stops.
+  function simulateEvent(puzzle, src, script) {
+    var run = flatten(script, src);
+    if (!run.length) return { ok: false, reason: "empty", steps: [], failAt: -1 };
+    if (puzzle.free) return { ok: true, reason: "", steps: run, failAt: -1 };
+    var want = flatten(fromJSON((puzzle.solution || {})[src]));
+    for (var i = 0; i < run.length; i++) {
+      if (i >= want.length || run[i].op !== want[i].op) {
+        return { ok: false, reason: "wrong", steps: run.slice(0, i + 1), failAt: i };
+      }
+    }
+    if (run.length < want.length) return { ok: false, reason: "missing", steps: run, failAt: -1 };
+    return { ok: true, reason: "", steps: run, failAt: -1 };
+  }
+
+  function simulateEvents(puzzle, scripts) {
+    return puzzle.events.every(function (src) { return simulateEvent(puzzle, src, scripts[src] || []).ok; });
+  }
+
+  function eventStars(puzzle, scripts) {
+    if (puzzle.free) return 3;
+    var best = 0, used = 0;
+    puzzle.events.forEach(function (src) {
+      best += countBlocks(fromJSON(puzzle.solution[src]));
+      used += countBlocks(scripts[src] || []);
+    });
+    return used <= best ? 3 : used <= best + 2 ? 2 : 1;
+  }
+
+  var API = { simulate: simulate, flatten: flatten, fromJSON: fromJSON, countBlocks: countBlocks, starsFor: starsFor,
+    simulateEvent: simulateEvent, simulateEvents: simulateEvents, scriptsFromJSON: scriptsFromJSON, eventStars: eventStars, ACTION: ACTION };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof document === "undefined") return;
   window.BlocksCourse = API;
@@ -158,6 +201,8 @@
       '<rect x="19" y="28" width="22" height="4" rx="2" fill="#d93636"/></svg>',
     ice: '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="32" rx="24" ry="16" fill="#1e6fb8"/>' +
       '<ellipse cx="30" cy="30" rx="18" ry="10" fill="#3b8fd9"/><path d="M18 28 q6 -4 12 0 q6 4 12 0" stroke="#bfdbfe" stroke-width="2" fill="none"/></svg>',
+    bell: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 9 Q46 11 46 32 L51 44 H9 L14 32 Q14 11 30 9Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>' +
+      '<circle cx="30" cy="50" r="5" fill="#b45309"/><path d="M22 9 Q30 1 38 9" stroke="#d93636" stroke-width="4" fill="none"/></svg>',
     star: '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 L37 22 L54 23 L41 34 L45 51 L30 42 L15 51 L19 34 L6 23 L23 22Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/></svg>'
   };
 
@@ -187,7 +232,22 @@
       '<path d="M30 17 Q18 5 16 13 Q16 18 30 17 Q42 18 44 13 Q42 5 30 17Z"/>',
     repeat: '<path d="M14 26 A16 16 0 0 1 44 20 L50 14 V32 H32 L38 26 A9 9 0 0 0 21 28Z"/><path d="M46 34 A16 16 0 0 1 16 40 L10 46 V28 H28 L22 34 A9 9 0 0 0 39 32Z"/>'
   };
-  var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat" };
+  // Section 5 action blocks: purple ones are things Pip does, teal ones are things the world does.
+  BLOCK_ICON.jump = '<rect x="12" y="50" width="36" height="5" rx="2.5"/><circle cx="30" cy="19" r="10"/>' +
+    '<rect x="19" y="34" width="4" height="9" rx="2"/><rect x="28" y="33" width="4" height="12" rx="2"/><rect x="37" y="34" width="4" height="9" rx="2"/>';
+  BLOCK_ICON.dance = '<circle cx="30" cy="12" r="7"/><ellipse cx="30" cy="32" rx="9" ry="12"/>' +
+    '<path d="M23 27 L11 14 M37 27 L49 38 M26 42 L18 55 M34 42 L42 55" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>';
+  BLOCK_ICON.sing = '<ellipse cx="21" cy="46" rx="10" ry="7.5"/><rect x="27" y="9" width="5" height="38"/><path d="M32 9 Q48 13 47 30 Q41 20 32 22Z"/>';
+  BLOCK_ICON.ring = '<path d="M30 7 Q46 9 46 31 L51 43 H9 L14 31 Q14 9 30 7Z"/><circle cx="30" cy="50" r="5"/>';
+  BLOCK_ICON.lights = '<path d="M25 5 L30 21 L46 26 L30 31 L25 47 L20 31 L4 26 L20 21Z"/><path d="M46 37 L48.5 45.5 L57 48 L48.5 50.5 L46 59 L43.5 50.5 L35 48 L43.5 45.5Z"/>';
+  BLOCK_ICON.snow = '<path d="M14 31 Q7 31 7 24 Q7 16 16 17 Q18 8 28 9 Q37 9 40 17 Q51 15 52 24 Q53 31 45 31Z"/>' +
+    '<circle cx="17" cy="41" r="3.5"/><circle cx="31" cy="45" r="3.5"/><circle cx="45" cy="40" r="3.5"/><circle cx="23" cy="54" r="3.5"/><circle cx="39" cy="54" r="3.5"/>';
+  var TAP_ICON = '<svg class="bc-tap-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="9" fill="currentColor"/>' +
+    '<circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="30" r="25" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/></svg>';
+  var BLOCK_NAME = { up: "Up", down: "Down", left: "Left", right: "Right", gift: "Pick up", repeat: "Repeat",
+    jump: "Jump", dance: "Dance", sing: "Sing", ring: "Ring the bell", lights: "Lights on", snow: "Make it snow" };
+  var PEEK_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow" };
+  var SRC_NAME = { pip: "Pip", bell: "the bell", tree: "the {home}", snowman: "the snowman" };
   function blockIcon(op) {
     return '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[op] + '</g></svg>';
   }
@@ -242,6 +302,12 @@
     step: function () { tone(523, 0, 0.09, "triangle", 0.1); tone(659, 0.05, 0.08, "triangle", 0.07); },
     pick: function () { tone(1047, 0, 0.12, "sine", 0.12); tone(1319, 0.08, 0.15, "sine", 0.1); },
     oops: function () { tone(220, 0, 0.18, "square", 0.05); tone(165, 0.15, 0.25, "square", 0.05); },
+    jump: function () { tone(392, 0, 0.12, "triangle", 0.12); tone(784, 0.1, 0.18, "triangle", 0.12); },
+    dance: function () { [523, 659, 784, 659, 523, 659].forEach(function (f, i) { tone(f, i * 0.15, 0.12, "triangle", 0.1); }); },
+    sing: function () { [659, 659, 659, 0, 659, 659, 659].forEach(function (f, i) { if (f) tone(f, i * 0.17, i === 2 || i === 6 ? 0.3 : 0.14, "sine", 0.13); }); },
+    ring: function () { [0, 0.3].forEach(function (t) { tone(1319, t, 0.6, "sine", 0.12); tone(2637, t, 0.35, "sine", 0.05); }); },
+    lights: function () { [1568, 2093, 2637, 3136, 2637].forEach(function (f, i) { tone(f, i * 0.1, 0.15, "sine", 0.06); }); },
+    snow: function () { [1047, 880, 784, 659].forEach(function (f, i) { tone(f, i * 0.28, 0.4, "sine", 0.06); }); },
     win: function () { [784, 988, 1175, 1568, 1175, 1568].forEach(function (f, i) { tone(f, i * 0.12, 0.4, "sine", 0.12); }); }
   };
 
@@ -306,7 +372,11 @@
     g.clear.addEventListener("click", function () {
       if (g.running) return;
       SOUND.tap();
-      g.program = []; g.target = null; g.drawStrip(); g.placePip(g.puzzle().pip, true);
+      if (g.event) {
+        Object.keys(g.scripts).forEach(function (src) { g.scripts[src] = []; });
+        g.program = g.scripts[g.current];
+      } else g.program = [];
+      g.target = null; g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
     var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
@@ -380,6 +450,16 @@
     p = g.puzzle();
     g.program = fromJSON(p.start);
     g.target = null;
+    g.event = p.kind === "event";
+    g.done = {}; g.ranAs = {};             // event puzzles: which things already did the right thing, and with which code
+    if (g.event) {
+      g.scripts = scriptsFromJSON(p.start, p.events);
+      g.current = p.events[0];             // the card that new blocks go into
+      g.program = g.scripts[g.current];
+    }
+    g.root.classList.toggle("bc-app--event", g.event);
+    g.code.querySelector(".bc-code-label").textContent = g.event ? "My code" : "Pip's code";
+    g.go.hidden = g.event;
     g.say.textContent = words(p.say);
     g.drawDots();
     g.drawBoard();
@@ -407,15 +487,36 @@
     }
     function put(at, html, cls) {
       var cell = g.cells[key(at[0], at[1])];
-      if (cell) { var t = el("div", "bc-thing " + cls, html); cell.appendChild(t); }
+      if (cell) { var t = el("div", "bc-thing " + cls, html); cell.appendChild(t); return t; }
+      return null;
     }
+    g.srcEl = {};
     (p.presents || []).forEach(function (at) { put(at, x ? ART.present : ART.fish, "bc-thing--gift"); });
-    if (p.tree) put(p.tree, x ? ART.tree : ART.igloo, "bc-thing--home");
-    (p.things || []).forEach(function (t) { put(t.at, ART[t.type], "bc-thing--" + t.type); });
+    if (p.tree) g.srcEl.tree = put(p.tree, x ? ART.tree : ART.igloo, "bc-thing--home");
+    (p.things || []).forEach(function (t) {
+      var made = put(t.at, ART[t.type], "bc-thing--" + t.type);
+      if (!g.srcEl[t.type]) g.srcEl[t.type] = made;
+    });
+    if (g.event) {
+      p.events.forEach(function (src) {
+        var t = g.srcEl[src];
+        if (src === "pip" || !t) return;
+        t.classList.add("bc-tappable");
+        t.setAttribute("role", "button");
+        t.tabIndex = 0;
+        t.setAttribute("aria-label", words(SRC_NAME[src].replace(/^the /, "The ")) + ". Tap to run its code.");
+        t.addEventListener("click", function () { g.fire(src); });
+        t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.fire(src); } });
+      });
+    }
     g.pip = el("button", "bc-pip", pipSVG());
     g.pip.type = "button";
     g.pip.setAttribute("aria-label", "Pip the Penguin");
-    g.pip.tabIndex = p.kind === "hello" ? 0 : -1;
+    g.srcEl.pip = g.pip;
+    var tapPip = p.kind === "hello" || (g.event && p.events.indexOf("pip") >= 0);
+    g.pip.tabIndex = tapPip ? 0 : -1;
+    g.pip.classList.toggle("bc-tappable", g.event && tapPip);
+    if (g.event && tapPip) g.pip.setAttribute("aria-label", "Pip the Penguin. Tap to run Pip's code.");
     g.pip.addEventListener("click", function () { g.tapPip(); });
     g.board.appendChild(g.pip);
     g.placePip(p.pip, true);
@@ -448,6 +549,7 @@
   Game.prototype.tapPip = function () {
     var g = this, p = g.puzzle();
     unlockAudio();
+    if (g.event) { g.fire("pip"); return; }
     if (p.kind !== "hello" || g.running) return;
     g.running = true;
     g.pip.classList.add("bc-wave");
@@ -496,6 +598,53 @@
     g.drawStrip();
   };
 
+  // Drag a placed block out of Pip's code to take it away. Let go inside the code area and it stays where it was.
+  // A tap (no drag) still takes the block away, so both ways work. Works with finger, pen and mouse.
+  Game.prototype.dragOut = function (node, list, i) {
+    var g = this;
+    node.addEventListener("pointerdown", function (e) {
+      if (g.running || (e.pointerType === "mouse" && e.button !== 0)) return;
+      var id = e.pointerId, sx = e.clientX, sy = e.clientY, ghost = null, out = false;
+      function leaving(x, y) {                      // outside the code area, with a little room so a wobble does not count
+        var r = g.strip.getBoundingClientRect(), m = 12;
+        return x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m;
+      }
+      function move(ev) {
+        if (ev.pointerId !== id) return;
+        if (!ghost) {
+          if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 10) return;   // small movement is still a tap
+          ghost = node.cloneNode(true);
+          ["aria-label", "data-path", "id"].forEach(function (a) { ghost.removeAttribute(a); });
+          ghost.setAttribute("aria-hidden", "true");
+          ghost.tabIndex = -1;
+          ghost.className += " bc-ghost";
+          g.root.appendChild(ghost);
+          node.classList.add("is-dragging");
+        }
+        ev.preventDefault();
+        ghost.style.left = ev.clientX + "px";
+        ghost.style.top = ev.clientY + "px";
+        out = leaving(ev.clientX, ev.clientY);
+        ghost.classList.toggle("is-leaving", out);
+      }
+      function end(ev) {
+        if (ev.pointerId !== id) return;
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", end);
+        document.removeEventListener("pointercancel", end);
+        if (!ghost) return;                         // it was a tap: the click handler takes the block away
+        ghost.remove();
+        node.classList.remove("is-dragging");
+        g.justDragged = true;                       // the click that follows a drag must not remove it a second time
+        setTimeout(function () { g.justDragged = false; }, 80);
+        if (out && ev.type === "pointerup" && !g.running) g.remove(list, i);
+      }
+      document.addEventListener("pointermove", move, { passive: false });
+      document.addEventListener("pointerup", end);
+      document.addEventListener("pointercancel", end);
+    });
+  };
+
   Game.prototype.inside = function (block, wanted) {
     var g = this;
     return block.body.some(function (b) { return b === wanted || (b.op === "repeat" && g.inside(b, wanted)); });
@@ -504,8 +653,9 @@
   Game.prototype.drawStrip = function () {
     var g = this;
     g.strip.innerHTML = "";
-    g.strip.classList.toggle("is-target", !g.target);
-    if (!g.program.length) {
+    g.strip.classList.toggle("is-target", !g.target && !g.event);
+    g.strip.classList.toggle("bc-strip--events", !!g.event);
+    if (!g.event && !g.program.length) {
       g.strip.appendChild(el("span", "bc-strip-empty", "Tap the blocks below"));
       g.strip.firstChild.setAttribute("aria-hidden", "true");
     }
@@ -519,7 +669,8 @@
           var rm = el("button", "bc-block bc-block--repeat bc-block--placed", blockIcon("repeat"));
           rm.type = "button";
           rm.setAttribute("aria-label", "Take away the repeat block");
-          rm.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
+          g.dragOut(rm, list, i);
           var count = el("button", "bc-loop-count", '<span class="bc-loop-dots">' + new Array(b.n + 1).join("&#9679;") + '</span><span class="bc-loop-num">' + b.n + '</span>');
           count.type = "button";
           count.setAttribute("aria-label", "Repeat " + b.n + " times. Tap to change.");
@@ -540,13 +691,47 @@
           btn.type = "button";
           btn.dataset.path = path;
           btn.setAttribute("aria-label", BLOCK_NAME[b.op] + ". Tap to take it away.");
-          btn.addEventListener("click", function (e) { e.stopPropagation(); g.remove(list, i); });
+          btn.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
+          g.dragOut(btn, list, i);
           into.appendChild(btn);
         }
       });
     }
-    draw(g.program, g.strip);
+    if (g.event) g.drawEvents(draw);
+    else draw(g.program, g.strip);
     g.drawPeek();
+  };
+
+  // Event puzzles: one card per thing to tap ("When I tap [picture]"), each holding that thing's own blocks.
+  Game.prototype.drawEvents = function (draw) {
+    var g = this, p = g.puzzle(), x = xmasOn();
+    p.events.forEach(function (src) {
+      var script = g.scripts[src];
+      if (g.done[src] && JSON.stringify(script) !== g.ranAs[src]) delete g.done[src];   // code changed: tap it again
+      var card = el("div", "bc-event" + (src === g.current && !g.target ? " is-target" : "") + (g.done[src] ? " is-done" : ""));
+      card.dataset.src = src;
+      var pic = src === "pip" ? pipSVG() : src === "tree" ? (x ? ART.tree : ART.igloo) : ART[src];
+      var head = el("button", "bc-event-head", TAP_ICON + '<span class="bc-event-pic">' + pic + '</span>' +
+        '<span class="bc-event-when">When I tap</span><span class="bc-event-tick" aria-hidden="true">&#10003;</span>');
+      head.type = "button";
+      head.setAttribute("aria-label", words("When I tap " + SRC_NAME[src]) + (g.done[src] ? ". Done" : "") + ". Tap to put blocks here.");
+      head.addEventListener("click", function (e) { e.stopPropagation(); g.pick(src); });
+      var body = el("div", "bc-event-body");
+      body.addEventListener("click", function (e) { e.stopPropagation(); g.pick(src); });
+      if (!script.length) body.appendChild(el("span", "bc-loop-hint", "+"));
+      draw(script, body, src);
+      card.appendChild(head);
+      card.appendChild(body);
+      g.strip.appendChild(card);
+    });
+  };
+
+  Game.prototype.pick = function (src) {
+    var g = this;
+    if (g.running) return;
+    SOUND.tap();
+    g.current = src; g.program = g.scripts[src]; g.target = null;
+    g.drawStrip();
   };
 
   // Grown-up peek: Pip's blocks written as words. Shown only when the grown-ups menu switches it on.
@@ -554,10 +739,16 @@
     var g = this;
     g.peek.hidden = !state.peek;
     if (!state.peek) return;
-    function words(list) {
-      return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + words(b.body) + " }" : b.op === "gift" ? "pick up" : b.op; }).join(", ");
+    function asWords(list) {
+      return list.map(function (b) { return b.op === "repeat" ? "repeat " + b.n + " times { " + asWords(b.body) + " }" : PEEK_WORD[b.op] || b.op; }).join(", ");
     }
-    g.peek.textContent = "Grown-up peek: " + (g.program.length ? words(g.program) : "no blocks yet");
+    if (g.event) {
+      g.peek.textContent = "Grown-up peek: " + g.puzzle().events.map(function (src) {
+        return words("when " + SRC_NAME[src] + " is tapped { ") + (g.scripts[src].length ? asWords(g.scripts[src]) : "") + " }";
+      }).join("; ");
+      return;
+    }
+    g.peek.textContent = "Grown-up peek: " + (g.program.length ? asWords(g.program) : "no blocks yet");
   };
 
   Game.prototype.light = function (step) {
@@ -584,7 +775,7 @@
 
   Game.prototype.run = function () {
     var g = this, p = g.puzzle();
-    if (g.running) return;
+    if (g.running || g.event) return;
     unlockAudio();
     var result = simulate(p, g.program);
     if (result.reason === "empty") { SOUND.oops(); speak(OOPS.empty); g.say.textContent = words(OOPS.empty); return; }
@@ -634,6 +825,93 @@
         g.running = false;
         g.root.classList.remove("is-running");
       });
+    });
+  };
+
+  var EVENT_OOPS = {
+    wrong: "Oops! That block is not right. Let's try again.",
+    missing: "Good start! Something is missing. Add another block."
+  };
+
+  Game.prototype.tell = function (msg) { speak(msg); this.say.textContent = words(msg); };
+
+  // Event puzzles: the child tapped a thing on the board, so run that thing's code.
+  Game.prototype.fire = function (src) {
+    var g = this, p = g.puzzle();
+    unlockAudio();
+    if (g.running || !g.event || p.events.indexOf(src) < 0) return;
+    if (g.current !== src || g.target) { g.current = src; g.program = g.scripts[src]; g.target = null; g.drawStrip(); }
+    var script = g.scripts[src], result = simulateEvent(p, src, script);
+    if (result.reason === "empty") { SOUND.oops(); g.tell("Put some blocks next to " + SRC_NAME[src] + " first."); return; }
+    g.running = true;
+    g.root.classList.add("is-running");
+    var chain = wait(200);
+    result.steps.forEach(function (step, i) {
+      chain = chain.then(function () { g.light(step); return i === result.failAt ? null : g.act(step.op); });
+    });
+    chain.then(function () {
+      if (result.ok) {
+        g.light(null);
+        g.done[src] = true;
+        g.ranAs[src] = JSON.stringify(script);
+        g.drawStrip();
+        var left = p.events.filter(function (s) { return !g.done[s]; });
+        if (left.length) {
+          g.running = false;
+          g.root.classList.remove("is-running");
+          SOUND.pick();
+          g.tell("Yes! Now tap " + SRC_NAME[left[0]] + ".");
+          return;
+        }
+        g.root.classList.remove("is-running");
+        g.pip.classList.add("bc-happy");
+        SOUND.win();
+        g.tell(p.win);
+        return wait(1600).then(function () { g.pip.classList.remove("bc-happy"); g.running = false; g.solved(eventStars(p, g.scripts)); });
+      }
+      SOUND.oops();
+      g.tell(EVENT_OOPS[result.reason]);
+      g.pip.classList.add("bc-oops");
+      var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
+      if (bad) bad.classList.add("bc-wiggle");
+      return wait(1600).then(function () {
+        g.pip.classList.remove("bc-oops");
+        if (bad) bad.classList.remove("bc-wiggle");
+        g.light(null);
+        g.running = false;
+        g.root.classList.remove("is-running");
+      });
+    });
+  };
+
+  // One action block: the right picture moves (or glows when motion is reduced), with its own sound.
+  Game.prototype.act = function (op) {
+    var g = this, who = ACTION[op], target = who === "sky" ? g.board : g.srcEl[who], extra = null;
+    if (!target) return wait(300);
+    if (SOUND[op]) SOUND[op]();
+    if (op === "snow") {
+      extra = el("div", "bc-snowfall");
+      extra.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 18; i++) {
+        var f = el("span");
+        f.style.left = ((i * 37) % 96 + 2) + "%";
+        f.style.top = ((i * 53) % 90 + 4) + "%";
+        f.style.animationDelay = ((i * 7) % 10) / 10 + "s";
+        extra.appendChild(f);
+      }
+      g.board.appendChild(extra);
+    } else if (op === "sing") {
+      extra = el("span", "bc-notes", "<span>&#9834;</span><span>&#9835;</span><span>&#9834;</span>");
+      extra.setAttribute("aria-hidden", "true");
+      g.pip.appendChild(extra);
+    }
+    target.classList.add("bc-act-" + op, "bc-acting");
+    var hold = op === "snow" ? 1600 : op === "sing" || op === "dance" ? 1300 : 1000;
+    // Full time even with reduced motion: then the picture glows instead of moving, and a child needs time to see it.
+    return new Promise(function (r) { setTimeout(r, hold); }).then(function () {
+      target.classList.remove("bc-act-" + op, "bc-acting");
+      if (extra) extra.remove();
+      return wait(150);                    // a short gap, so the same action twice looks like two
     });
   };
 
