@@ -394,6 +394,22 @@
     return e;
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
+  // A soft, endless snowfall for the first screen and the course page: little flakes drifting down around Pip.
+  // Pure decoration (aria-hidden, no clicks); the CSS stops the movement when reduced motion is on.
+  function snowLayer() {
+    var layer = el("div", "bc-snowdrift");
+    layer.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 26; i++) {
+      var f = el("span");
+      f.style.left = ((i * 37) % 96 + 2) + "%";
+      f.style.setProperty("--size", (5 + (i * 5) % 7) + "px");
+      f.style.setProperty("--top", ((i * 53) % 90 + 4) + "%");       // where a flake rests when motion is reduced
+      f.style.animationDuration = (5 + (i * 3) % 5) + "s";
+      f.style.animationDelay = "-" + ((i * 7) % 10) + "s";      // start part-way down, so the snow is already falling
+      layer.appendChild(f);
+    }
+    return layer;
+  }
   function realCode(lines) {
     var pre = el("pre", "bc-realcode");
     pre.textContent = lines.join("\n");
@@ -557,6 +573,7 @@
     g.showOverlay('<div class="bc-pip-big">' + pipSVG() + '</div>' +
       '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Pip!") + '</p>' +
       '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>');
+    g.overlay.insertBefore(snowLayer(), g.overlay.firstChild);     // snow around Pip on the first screen and "Welcome back"
     g.overlay.querySelector("[data-bc-start]").addEventListener("click", function () {
       unlockAudio(); SOUND.tap();
       g.started = true;
@@ -1414,6 +1431,7 @@
       start.textContent = "Carry on";
     }
     document.querySelectorAll("[data-bc-pip]").forEach(function (n) { n.innerHTML = pipSVG(); });
+    document.querySelectorAll(".bc-hero-pip").forEach(function (n) { if (!n.querySelector(".bc-snowdrift")) n.appendChild(snowLayer()); });
     document.querySelectorAll("[data-bc-sticker]").forEach(function (slot) {
       var earned = !!state.stickers[slot.getAttribute("data-bc-section")];
       slot.classList.toggle("is-earned", earned);
