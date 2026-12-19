@@ -4300,8 +4300,10 @@ def magazine_games(body):
         # the copies on their own line under the name. The words are the same as the source heading.
         hm = re.match(r'(<h2[^>]*>)\d+\. (.*?)</h2>', heading, re.S)
         name, _, copies = hm.group(2).rpartition(": ")
-        heading = (f'{hm.group(1)}<span class="vga-num">{rank}</span> <span class="vga-name">{name}</span> '
-                   f'<span class="vga-copies">{copies}</span></h2>')
+        if not name:   # a heading with no ": " (such as "4. Fantasy Zone") is all name, with no copies line
+            name, copies = copies, ""
+        heading = (f'{hm.group(1)}<span class="vga-num">{rank}</span> <span class="vga-name">{name}</span>'
+                   + (f' <span class="vga-copies">{copies}</span>' if copies else "") + '</h2>')
         parts = re.split(r"(?=<h3>)", rest)
         lead = parts[0]   # anything before the first h3 (normally empty)
         story, did, facts = [], "", []
