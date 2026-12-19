@@ -7627,7 +7627,7 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
   border: 2px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
 .bc-icon-btn svg { width: 30px; height: 30px; }
 
-.bc-play { display: grid; gap: 14px; }
+.bc-play { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 @media (min-width: 900px) { .bc-play { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
 .bc-app--hello .bc-play { grid-template-columns: 1fr; }
 .bc-app--hello .bc-board { --cell: min(220px, 56vw, 34vh); }
@@ -7691,6 +7691,16 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-loop-num { font-weight: 700; font-size: 1.1rem; }
 .bc-loop-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 72px; min-height: 68px; padding: 4px;
   border: 2px dashed var(--bc-repeat); border-radius: 12px; cursor: pointer; }
+/* Narrow phones: a repeat inside a repeat must shrink and let its blocks wrap, not push past the edge */
+.bc-loop { min-width: 0; max-width: 100%; }
+.bc-loop-body { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 400px) {
+  .bc-loop { gap: 4px; padding: 4px; }
+  .bc-loop-body { min-width: 56px; }
+  /* a repeat inside a repeat has no room beside its controls: controls go above its blocks */
+  .bc-loop-body .bc-loop { flex-direction: column; align-items: stretch; }
+  .bc-loop-body .bc-loop > .bc-loop-head { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
 .bc-loop-hint { width: 60px; text-align: center; font-size: 2rem; color: var(--bc-repeat-edge); }
 .bc-loop-hint--end { flex: 1 1 60px; width: auto; min-height: 48px; display: flex; align-items: center; justify-content: center;
   border: 3px dashed var(--bc-repeat); border-radius: 12px; line-height: 1; cursor: pointer; }
