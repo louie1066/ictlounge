@@ -4785,7 +4785,10 @@ PC_COURSE_SETUP = {
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
 }
-PC_STEP_TYPES = {"learn", "quiz", "fill", "code"}
+PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace"}
+# "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
+# "rows" holds the right value for every cell: "" for a cell that must be left empty, null for a cell shown blank with no box,
+# and the first "given" rows (default 0) are shown filled in as a start. Check marks each box green or red (see initTrace in js/py-course.js).
 PC_CHECK_TYPES = {"output_lines", "output_has", "output_lacks", "code_has", "code_lacks", "call", "file_has",
                   "length", "shape", "colours", "used", "segments"}
 # HTML tasks (js/html-course.js): code_has / code_lacks look at the code as typed; "has" counts the elements that match a CSS
@@ -4838,6 +4841,13 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: unknown step type {step.get('type')!r}")
                 if step["type"] == "quiz" and not (0 <= step["answer"] < len(step["options"]) and len(step["options"]) in (2, 4)):
                     sys.exit(f"{where}: a quiz needs 4 options (or True/False) and an answer number inside them")
+                if step["type"] == "trace":
+                    cols, rows = step.get("columns"), step.get("rows")
+                    if not (isinstance(cols, list) and cols and isinstance(rows, list) and rows and
+                            all(isinstance(r, list) and len(r) == len(cols) and all(c is None or isinstance(c, str) for c in r) for r in rows)):
+                        sys.exit(f"{where}: a trace step needs columns and rows, each row one string (or null) per column")
+                    if not 0 <= step.get("given", 0) < len(rows):
+                        sys.exit(f"{where}: \"given\" must leave at least one row to fill in")
                 if step["type"] == "fill" and "[[" not in "".join(step["code"]):
                     sys.exit(f"{where}: a fill step needs at least one [[gap]] in its code")
                 allowed = PC_CHECK_TYPES_BY_LANG.get(course["lang"], PC_CHECK_TYPES)
@@ -5074,6 +5084,37 @@ def pc_tests_table(tests):
             f'<tbody>{rows}</tbody></table></div>')
 
 
+def pc_trace_numeric(value):
+    """True for a value typed with the number keypad on phones (whole or decimal numbers, maybe negative)."""
+    return bool(re.fullmatch(r"-?\d+(\.\d+)?", value))
+
+
+def pc_trace_table(sid, step):
+    """A trace step's table (engine item F). The first "given" rows are printed; every other cell with a string is a text box
+    (the right answer goes in data-answers, in reading order, for js/py-course.js); null cells stay blank with no box.
+    A column whose answers are all numbers opens the number keypad on phones. Wide tables scroll sideways in .table-wrap."""
+    cols, rows, given = step["columns"], step["rows"], step.get("given", 0)
+    numeric = [all(pc_trace_numeric(r[c]) for r in rows[given:] if r[c]) for c in range(len(cols))]
+    answers, body = [], ""
+    for r, row in enumerate(rows):
+        cells = ""
+        for c, value in enumerate(row):
+            if r < given or value is None:
+                cells += f'<td>{esc(value or "")}</td>'
+                continue
+            label = f'Row {r + 1}, {cols[c]}'
+            mode = ' inputmode="decimal"' if numeric[c] else ""
+            cells += (f'<td class="pc-trace-cell"><input class="pc-trace-in" type="text" data-pc-cell="{len(answers)}"{mode} '
+                      f'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="{esc(label)}"></td>')
+            answers.append(value)
+        body += f"<tr>{cells}</tr>"
+    head = "".join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+    return (f'<div class="pc-trace" data-pc-trace data-answers="{esc(json.dumps(answers))}">'
+            '<p class="pc-trace-note">Write a value only when it changes. Leave a box empty if nothing changes there.</p>'
+            f'<div class="table-wrap"><table class="lesson-table pc-trace-table"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{body}</tbody></table></div></div>\n')
+
+
 def pc_key_term(t):
     """A key word card: {word, say (HTML), eg (code, optional), mark (the part of eg to highlight, optional)}."""
     eg = ""
@@ -5120,7 +5161,7 @@ def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
-    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps"}
+    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table"}
     if kind == "quiz" and step.get("predict"):
         titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
@@ -5163,6 +5204,11 @@ def pc_step_html(lesson, number, step):
                  f'<pre class="pc-code pc-fillcode"><code>{code}</code></pre>'
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
+    elif kind == "trace":
+        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
+        body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"))
+        body += pc_trace_table(sid, step)
+        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "code":
         step_checks = step.get("checks", [])
         tests = step.get("tests")
