@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Comments are skipped. The code has a // comment, a line that shows One, the line console.log Two switched off with // in front, a line that shows Three, and a /* */ comment over two lines. The console shows only One and Three. // makes a note to the end of the line, /* */ makes a note over many lines, and // in front of a line switches it off for now</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Comments are skipped</text>
+  <rect x="16" y="64" width="376" height="250" rx="8" fill="#0b1220"/>
+  <text x="32" y="100.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">// Say hello</tspan></text>
+  <text x="32" y="129.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">console.log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#86efac">"One"</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <text x="32" y="158.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">// console.log("Two");</tspan></text>
+  <text x="32" y="187.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">console.log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#86efac">"Three"</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <text x="32" y="216.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">/* A note over</tspan></text>
+  <text x="32" y="245.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">   two lines */</tspan></text>
+  <path d="M398 150H426" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="432" y="92" width="192" height="120.0" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="434" y="94" width="188" height="36" rx="8" fill="#f1f5f9"/>
+  <text x="446" y="119" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Console</text>
+  <text x="446" y="158.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">One</text>
+  <text x="446" y="188.0" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Three</text>
+  <rect x="20" y="336" width="186" height="124" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="113" y="372" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">//</text>
+  <text x="113" y="404" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">a note to the</text>
+  <text x="113" y="428" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">end of the line</text>
+  <rect x="227" y="336" width="186" height="124" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="372" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">/*  */</text>
+  <text x="320" y="404" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">a note over</text>
+  <text x="320" y="428" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">many lines</text>
+  <rect x="434" y="336" width="186" height="124" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="527" y="372" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">// in front</text>
+  <text x="527" y="404" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">switches a line</text>
+  <text x="527" y="428" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">off for now</text>
+</svg>

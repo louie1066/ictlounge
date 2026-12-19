@@ -1,0 +1,73 @@
+{
+ "title": "JavaScript Basic: Make Web Pages Do Things",
+ "page_title": "Learn JavaScript: Free Beginner Course to Make Web Pages Do Things",
+ "intro": "Your first real programming, right in the browser. Learn the core ideas of coding with JavaScript in a console: values, variables, decisions, loops, functions and arrays. Then use them to make a web page react: change its text and colours, respond to clicks and read what visitors type. The course ends with a quiz game you build yourself.",
+ "description": "A free beginner JavaScript course for ages 12 and up. Learn variables, decisions, loops, functions and arrays in a safe console, then make web pages react to clicks and typing, and build a quiz game.",
+ "level": "Beginner",
+ "teaches": "JavaScript: console.log, strings and numbers, variables with let and const, template strings, if and else, loops, functions, arrays, the DOM, querySelector, textContent, classList, events, input boxes and timers",
+ "before": "You should know a little HTML first. New to HTML? Start with <a href=\"../html-course/index.html\">HTML Basic</a>. <a href=\"../css-course/index.html\">CSS Basic</a> helps for Sections 7 to 9.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what code will show, spot the bug and fill in the gaps in code as you go.",
+  "<strong>Code:</strong> in Sections 1 to 6 your code writes its results in the <strong>Console</strong> under the editor. From Section 7, your code changes a real web page: <strong>script.js</strong> opens first, and the page's HTML and CSS are given in their own tabs.",
+  "<strong>Run safely:</strong> press <strong>Run</strong> to run your code, and <strong>Stop</strong> to end it. A loop that never ends is stopped for you after 2 seconds, with the line it is on. <strong>Submit</strong> checks your code, and the yellow box explains any error in plain words.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your code as a .js file, and <strong>Reset code</strong> brings back the starter code."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet JavaScript",
+   "summary": "Find out what JavaScript does, write your first line with console.log, use text and numbers, do simple maths, add comments and read an error message.",
+   "file": "section-1.json",
+   "notes": "notes-1.json"
+  },
+  {
+   "number": 2,
+   "title": "Variables",
+   "summary": "Store values in labelled boxes with let and const, name them well, join text, use template strings and do maths with variables."
+  },
+  {
+   "number": 3,
+   "title": "Making Decisions",
+   "summary": "Compare values, choose what to do with if, else and else if, combine tests with and, or and not, and roll random numbers."
+  },
+  {
+   "number": 4,
+   "title": "Loops",
+   "summary": "Repeat a job with for and while loops, count up and down, keep a running total, and stop a loop that never ends."
+  },
+  {
+   "number": 5,
+   "title": "Functions",
+   "summary": "Make your own named recipes of code, give them information with parameters, get answers back with return, and use built-in functions."
+  },
+  {
+   "number": 6,
+   "title": "Arrays",
+   "summary": "Keep a list of values in an array, read and change its items, loop through it, find things and work out the highest, lowest and average."
+  },
+  {
+   "number": 7,
+   "title": "Talking to the Page",
+   "summary": "See the page as a tree, find elements with querySelector, change their text, style and classes, and add new elements."
+  },
+  {
+   "number": 8,
+   "title": "Events and Input",
+   "summary": "Run code when something happens: clicks, typing and timers. Make a counter, read input boxes and check what visitors type."
+  },
+  {
+   "number": 9,
+   "title": "Final Project: Quiz Game",
+   "summary": "Plan, build and test a quiz game with questions, a score and an end screen, then print your certificate."
+  }
+ ],
+ "next_course": {
+  "href": "../python-course/index.html",
+  "label": "Next: Python Basic",
+  "also": {
+   "href": "../tools/html-css-js-editor.html",
+   "label": "Or build in the Code Editor tool"
+  }
+ }
+}

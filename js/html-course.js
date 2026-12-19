@@ -981,10 +981,16 @@
     // (a task with "unlock" can change it), a Goal preview of the finished page, colour swatches and the hover hint.
     var CSSC = kit.course === "css-course";
     var C2 = kit.course === "html-course-2" || CSSC;   // HTML Course 2: file tabs, width buttons, the form catcher and Download ZIP
-    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : ""));
+    // JavaScript Basic (data-course="js-course", run by js/js-run.js). Console mode (no "files"): the code is script.js and its
+    // output shows in a Console panel, run in a Web Worker. Page mode ("files" holds styles.css and script.js, the code is index.html):
+    // script.js opens first, index.html and styles.css are locked, and the page runs in a preview that allows scripts but is not
+    // the site's origin. A Stop button ends a run.
+    var JSC = kit.course === "js-course" && !!window.JsRun, JR = window.JsRun;
+    var PAGEJS = JSC && !!(opts.files && Object.keys(opts.files).length);
+    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
-    var mainName = opts.main || "index.html";
+    var mainName = opts.main || (JSC && !PAGEJS ? "script.js" : "index.html");
     var files = null, cur = mainName, previewPage = mainName;
     if (opts.files && Object.keys(opts.files).length) {
       files = {};
@@ -996,15 +1002,28 @@
       cur = "styles.css";
       if (!(opts.task && opts.task.unlock) && !opts.unlock) { locked[mainName] = true; }
     }
+    if (PAGEJS && files && has(files, "script.js")) {
+      cur = "script.js";
+      if (!(opts.task && opts.task.unlock) && !opts.unlock) { locked[mainName] = true; if (has(files, "styles.css")) { locked["styles.css"] = true; } }
+    }
     function isCss(name) { return /\.css$/i.test(name); }
+    function isJs(name) { return /\.js$/i.test(name); }
     function storeKey(name) { return name === mainName ? opts.taskId : opts.taskId + "|" + name; }
 
     // Buttons
     var bar = el("div", "pc-toolbar");
     var runBtn = el("button", "quiz-button py-run", "▶ Run");
     runBtn.type = "button";
-    runBtn.title = "Show your page in the preview";
+    runBtn.title = JSC && !PAGEJS ? "Run your code and show its output in the console" : "Show your page in the preview";
     bar.appendChild(runBtn);
+    var stopBtn = null;
+    if (JSC) {
+      stopBtn = el("button", "quiz-button pdf-secondary hc-stopbtn", "■ Stop");
+      stopBtn.type = "button";
+      stopBtn.hidden = true;
+      stopBtn.title = "Stop the code that is running";
+      bar.appendChild(stopBtn);
+    }
     // Add picture: shown when the code uses an img tag (or the task is about pictures). The picture is kept in memory under its file name.
     var pictures = {};
     var picInput = el("input", "visually-hidden py-fileinput");
@@ -1015,7 +1034,7 @@
     var picLabel = el("label", "quiz-button pdf-secondary hc-addpic", "Add picture");
     picLabel.htmlFor = picInput.id;
     picLabel.title = "Choose a picture from this device to use in your page";
-    var wantsPictures = !!(opts.task && opts.task.pictures) || /<img\b/i.test(opts.code || "");
+    var wantsPictures = !!(opts.task && opts.task.pictures) || (!JSC && /<img\b/i.test(opts.code || ""));
     picLabel.hidden = !wantsPictures;
     bar.appendChild(picInput);
     bar.appendChild(picLabel);
@@ -1026,14 +1045,14 @@
       submitBtn.type = "button";
       saveBtn = el("button", "quiz-button pdf-secondary", "Save");
       saveBtn.type = "button";
-      saveBtn.title = "Save your page as an .html file on this device";
+      saveBtn.title = JSC ? "Save your code as a .js file on this device" : "Save your page as an .html file on this device";
       fileInput = el("input", "visually-hidden py-fileinput");
       fileInput.type = "file";
       fileInput.id = "hc-file-" + n;
-      fileInput.accept = ".html,.htm,.txt,text/html,text/plain";
+      fileInput.accept = JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
       var upLabel = el("label", "quiz-button pdf-secondary py-open", "Upload");
       upLabel.htmlFor = fileInput.id;
-      upLabel.title = "Open an .html file from this device";
+      upLabel.title = JSC ? "Open a .js file from this device" : "Open an .html file from this device";
       bar.appendChild(submitBtn);
       bar.appendChild(saveBtn);
       bar.appendChild(fileInput);
@@ -1068,8 +1087,9 @@
       tabBar.setAttribute("aria-label", "Files of your website");
       var order = Object.keys(files);
       if (CSSC) { order.sort(function (a, b) { return isCss(b) - isCss(a); }); }   // CSS Basic: the stylesheet tab first
+      if (PAGEJS) { order.sort(function (a, b) { return isJs(b) - isJs(a); }); }   // JavaScript Basic: script.js first
       order.forEach(function (name) {
-        var t = el("button", "hc-filetab" + (isCss(name) ? " hc-filetab--css" : "") + (locked[name] ? " hc-filetab--locked" : ""), (locked[name] ? "🔒 " : "") + name);
+        var t = el("button", "hc-filetab" + (isCss(name) ? " hc-filetab--css" : "") + (isJs(name) ? " hc-filetab--js" : "") + (locked[name] ? " hc-filetab--locked" : ""), (locked[name] ? "🔒 " : "") + name);
         if (locked[name]) { t.title = name + " is given. You do not need to change it."; }
         t.type = "button";
         t.setAttribute("role", "tab");
@@ -1089,7 +1109,7 @@
     var pre = el("pre", "ce-highlight");
     pre.setAttribute("aria-hidden", "true");
     var area = el("textarea", "ce-area");
-    area.setAttribute("aria-label", isTask ? "Your HTML code" : "Example HTML code");
+    area.setAttribute("aria-label", JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
     function labelArea() { if (files) { area.setAttribute("aria-label", (isTask ? "Your code: " : "Example code: ") + cur); } }
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     area.setAttribute("wrap", "off");
@@ -1100,10 +1120,12 @@
     root.appendChild(panel);
     // CSS Basic: a line under the code box while a locked file is open, and the colour swatch row (click a colour in the code)
     var lockNote = null, swatch = null;
-    if (CSSC) {
+    if (CSSC || PAGEJS) {
       lockNote = el("p", "hc-locknote");
       lockNote.hidden = true;
       root.appendChild(lockNote);
+    }
+    if (CSSC) {
       swatch = el("p", "hc-swatch");
       swatch.hidden = true;
       swatch.setAttribute("aria-live", "polite");
@@ -1111,7 +1133,7 @@
     }
     root.appendChild(bar);      // the buttons sit under the code box, where the eyes are after typing
     root.appendChild(status);
-    if (!kit.COARSE) { root.appendChild(el("p", "ce-keynote pc-keynote", "Tab adds two spaces. To move to the next button instead, press Esc, then Tab.")); }
+    if (!kit.COARSE) { root.appendChild(el("p", "ce-keynote pc-keynote", "Tab adds two spaces. To move to the next button instead, press Esc, then Tab." + (JSC ? " Ctrl+Enter runs your code." : ""))); }
     var resetRow = null, resetBtn = null, undoBtn = null, beforeReset = null;
     if (isTask) {
       resetRow = el("p", "pc-reset-row");
@@ -1279,8 +1301,38 @@
       formBox.setAttribute("role", "status");
       previewBox.appendChild(formBox);
     }
-    previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. Press ▶ Run to see your latest code."));
-    outWrap.appendChild(previewBox);
+    // JavaScript Basic: the Console panel. Console mode shows it instead of the preview; page mode shows it under the preview.
+    var conBlock = null, conBox = null;
+    if (JSC) {
+      conBlock = el("div", "hc-conblock");
+      var conHead = el("div", "hc-colhead");
+      var conLabel = el("h3", "pc-label", "Console");
+      conLabel.id = "hc-con-" + n;
+      conHead.appendChild(conLabel);
+      conBlock.appendChild(conHead);
+      var conWrap = el("div", "hc-conwrap");
+      conBox = el("div", "py-console pc-console hc-console");
+      conBox.setAttribute("role", "log");
+      conBox.setAttribute("aria-labelledby", conLabel.id);
+      conBox.tabIndex = 0;
+      conWrap.appendChild(conBox);
+      conBlock.appendChild(conWrap);
+      if (!PAGEJS) {
+        cover = el("p", "hc-cover hc-concover");   // "Press Run" and "Loading..." sit over the console instead of a preview
+        conWrap.appendChild(cover);
+        conBlock.appendChild(el("p", "hc-preview-note", "The console shows what your code writes with console.log. Press ▶ Run to run your latest code."));
+      } else {
+        conBlock.appendChild(el("p", "hc-preview-note", "Messages from console.log in script.js show here."));
+      }
+    }
+    if (!JSC || PAGEJS) {
+      previewBox.appendChild(el("p", "hc-preview-note", "This is how a browser shows your page. Press ▶ Run to see your latest code."));
+      if (conBlock) { previewBox.appendChild(conBlock); }
+      outWrap.appendChild(previewBox);
+    } else {
+      outWrap.appendChild(conBlock);
+    }
+    var PRESS = JSC && !PAGEJS ? "Press ▶ Run to run your code." : "Press ▶ Run to see your page.";
     root.appendChild(outWrap);
 
     var result = null;
@@ -1294,7 +1346,7 @@
 
     var errorLines = [];
     function paint() {
-      pre.innerHTML = (isCss(cur) ? colourCss(area.value) : colourHtml(area.value)) + "\n";
+      pre.innerHTML = (isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
       var count = area.value.split("\n").length, nums = [];
       for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); }
       gutter.innerHTML = nums.join("\n");
@@ -1340,6 +1392,7 @@
         var before = area.value.slice(lineStart, area.selectionStart);
         var indent = /^[ \t]*/.exec(before)[0];
         var open = /<([a-z][a-z0-9]*)\b[^>]*>\s*$/i.exec(before);
+        if (isJs(cur) || isCss(cur)) { open = null; if (/[{([]\s*$/.test(before)) { indent += "  "; } }
         if (open && VOID.indexOf(open[1].toLowerCase()) === -1 && !/\/>\s*$/.test(before) &&
             !new RegExp("</" + open[1] + "\\s*>", "i").test(before)) { indent += "  "; }
         e.preventDefault();
@@ -1391,7 +1444,7 @@
       errorLines = [];
       area.scrollTop = 0;
       paint();
-      if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.hidden = false; }
+      if (!hasRun) { cover.textContent = PRESS; cover.hidden = false; }
       runNext(true);
       if (isTask) { kit.progress.code[storeKey(cur)] = code; kit.saveProgress(); }
     }
@@ -1460,7 +1513,7 @@
       area.scrollTop = 0;
       labelArea();
       tabBar.querySelectorAll(".hc-filetab").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-file") === cur ? "true" : "false"); });
-      if (fileInput) { fileInput.accept = isCss(cur) ? ".css,text/css,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
+      if (fileInput) { fileInput.accept = isCss(cur) ? ".css,text/css,text/plain" : isJs(cur) ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
       applyLock();
       paint();
     }
@@ -1471,7 +1524,8 @@
       root.classList.toggle("hc-is-locked", lk);
       if (lockNote) {
         lockNote.hidden = !lk;
-        lockNote.textContent = "🔒 " + cur + " holds the page's HTML. You do not need to change this. Write your CSS in the styles.css tab.";
+        lockNote.textContent = PAGEJS ? "🔒 " + cur + " is given. You do not need to change it. Write your code in the script.js tab."
+          : "🔒 " + cur + " holds the page's HTML. You do not need to change this. Write your CSS in the styles.css tab.";
       }
       if (swatch && lk) { swatch.hidden = true; }
       [saveBtn, upLabel].forEach(function (b) { if (b) { b.hidden = lk; } });
@@ -1488,7 +1542,7 @@
       area.value = files[keep];
       errorLines = [];
       paint();
-      if (!hasRun) { cover.textContent = "Press ▶ Run to see your page."; cover.hidden = false; }
+      if (!hasRun) { cover.textContent = PRESS; cover.hidden = false; }
       runNext(true);
       if (isTask) { kit.saveProgress(); }
     }
@@ -1552,6 +1606,7 @@
 
     // Shows the Check your code box (at most 4 problems, the first gets "Show me line N"). Returns the number of problems.
     function showHelp() {
+      if (JSC) { return showJsHelp(); }
       var problems = C2 ? siteProblems(mainCode(), files, mainName) : checkCode(area.value);
       problems.forEach(function (p) { p.file = p.file || mainName; });
       helpList.textContent = "";
@@ -1573,10 +1628,123 @@
       return problems.length;
     }
 
+    /* ---------- JavaScript Basic: running script.js (js/js-run.js) ---------- */
+    var jsRun = null, jsLines = [], jsErr = null;
+    function jsCode() { syncFiles(); return files ? files["script.js"] || "" : area.value; }
+    function conLine(level, text) {
+      var line = el("div", "hc-conline hc-con-" + level, text);
+      conBox.appendChild(line);
+      conBox.scrollTop = conBox.scrollHeight;
+    }
+    function buildPage(html) { return buildPreview(html, files, pictures); }
+    function stopJs(quiet) {
+      if (jsRun) { jsRun.stop(); jsRun = null; }
+      stopBtn.hidden = true;
+      if (!quiet && PAGEJS) { frame.srcdoc = "<p style=\"font:16px sans-serif;color:#555\">Stopped. Press ▶ Run to start the page again.</p>"; }
+    }
+    // Runs the code; done() is called once a console program has finished (page mode: a moment after the page has loaded)
+    function startJs(done) {
+      stopJs(true);
+      clearTimeout(runTimer);
+      hasRun = true;
+      cover.hidden = true;
+      cover.classList.remove("is-loading");
+      runNext(false);
+      conBox.textContent = "";
+      jsLines = [];
+      jsErr = null;
+      var finished = false;
+      function finish() {
+        if (finished) { return; }
+        finished = true;
+        if (!PAGEJS) {
+          stopBtn.hidden = true;
+          jsRun = null;
+          if (!jsLines.length && !jsErr) { conLine("note", "Your code ran, but it did not show anything. Use console.log to show a message."); }
+        }
+        if (done) { done(); }
+      }
+      var on = {
+        log: function (level, text) { if (level !== "note") { jsLines.push(text); } conLine(level, text); },
+        clear: function () { conBox.textContent = ""; },
+        error: function (err) {
+          if (!jsErr) { jsErr = err; }
+          conLine("err", JR.consoleText(err));
+          if (PAGEJS && finished && err.name !== "Stopped") { showHelp(); }
+        },
+        done: finish
+      };
+      stopBtn.hidden = false;
+      if (PAGEJS) {
+        var page = files[mainName];
+        jsRun = JR.runPage(frame, page, jsCode(), buildPage, on);
+        var t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(stripComments(page));
+        tabText.textContent = t ? t[1].replace(/\s+/g, " ").trim() : "";
+        tab.hidden = !tabText.textContent;
+        setTimeout(finish, 500);
+      } else {
+        jsRun = JR.runConsole(jsCode(), on);
+      }
+    }
+    // The yellow box for JavaScript: the error from the run first, then mistakes found by reading the code. Returns the number of
+    // things to fix (tips, such as var instead of let, are shown but not counted).
+    function showJsHelp() {
+      var code = jsCode(), list = [];
+      if (jsErr && jsErr.name !== "Stopped") { var x = JR.explain(jsErr, code); list.push({ line: x.line, html: x.html }); }
+      JR.problems(code).forEach(function (p) {
+        if (list.some(function (q) { return q.line === p.line; })) { return; }   // the run's own error already explains this line
+        list.push({ line: p.line, html: (p.tip ? "Tip: " : "") + p.html, tip: !!p.tip });
+      });
+      helpList.textContent = "";
+      var fixes = list.filter(function (p) { return !p.tip; });
+      errorLines = cur === "script.js" || !files ? fixes.map(function (p) { return p.line; }).filter(Boolean) : [];
+      paint();
+      if (!list.length) { help.hidden = true; gotoBtn.hidden = true; return 0; }
+      list.slice(0, 4).forEach(function (p) {
+        var li = el("li");
+        li.innerHTML = (p.line ? "<strong>" + escapeHtml((files ? "script.js, line " : "Line ") + p.line) + ":</strong> " : "") + p.html;
+        helpList.appendChild(li);
+      });
+      if (list.length > 4) { helpList.appendChild(el("li", null, "…and " + (list.length - 4) + " more. Fix these first, then click Run again.")); }
+      var first = list.filter(function (p) { return p.line; })[0];
+      gotoBtn.hidden = !first;
+      if (first) {
+        gotoBtn.textContent = "Show me " + (files ? "script.js, line " : "line ") + first.line;
+        gotoBtn.setAttribute("data-line", first.line);
+        gotoBtn.setAttribute("data-file", files ? "script.js" : "");
+      }
+      help.hidden = false;
+      return fixes.length;
+    }
+    if (stopBtn) {
+      stopBtn.addEventListener("click", function () {
+        stopJs(false);
+        say("Stopped.");
+      });
+    }
+
     var RUN_WAIT = 700;   // ms of "Loading..." before the page shows and the screen glides to it
     function run() {
       var typing = kit.keyboardOpen();
       typing = kit.closeKeyboard() || typing;
+      if (JSC) {
+        stopJs(true);
+        clearTimeout(runTimer);
+        cover.textContent = "";
+        cover.appendChild(el("span", "hc-dots", "Loading"));
+        cover.classList.add("is-loading");
+        cover.hidden = false;
+        say("");
+        runTimer = setTimeout(function () {
+          startJs(function () {
+            var count = showHelp();
+            say(count ? "Your code ran, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix. Read the yellow box."
+              : PAGEJS ? "Your page is showing in the preview." : "Your code ran. Its output is in the console.", !!count);
+            kit.reveal(count ? help : PAGEJS ? previewBox : conBlock, typing);
+          });
+        }, RUN_WAIT);
+        return;
+      }
       clearTimeout(runTimer);
       cover.textContent = "";
       cover.appendChild(el("span", "hc-dots", "Loading"));
@@ -1600,29 +1768,42 @@
         var typing = kit.keyboardOpen();
         typing = kit.closeKeyboard() || typing;
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
+        submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
+        if (JSC) {   // run the code (shown as for Run), then mark: console checks from that run, page checks on hidden copies of the page
+          startJs(function () {
+            var jsCount = showHelp(), checks = opts.task.checks || [];
+            if (PAGEJS) { JR.markPage(checks, files[mainName], jsCode(), buildPage, function (marks) { showMarks(marks, jsCount, typing); }); }
+            else { showMarks(JR.markConsole(checks, jsCode(), jsLines, jsErr && jsErr.name !== "Stopped" ? jsErr : null), jsCount, typing); }
+          });
+          return;
+        }
         render();
         var count = showHelp();
-        submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
-        runChecks(opts.task.checks || [], mainCode(), function (marks) {
+        runChecks(opts.task.checks || [], mainCode(), function (marks) { showMarks(marks, count, typing); }, C2 ? getSite() : undefined);
+      });
+      function showMarks(marks, count, typing) {
         submitBtn.disabled = false;
         var passed = marks.every(function (m) { return m.ok; });
         marks.forEach(function (m, k) {
           var li = checkItems[k];
           if (!li) { return; }
           li.classList.add(m.ok ? "is-pass" : "is-fail");
-          if (!m.ok) { li.appendChild(el("span", "pc-check-msg", m.message)); }
+          if (!m.ok) {   // a fail note may mark code with <code> tags (the course files do this); every other < is shown as text
+            var msg = el("span", "pc-check-msg");
+            msg.innerHTML = escapeHtml(m.message || "").replace(/&lt;(\/?)code&gt;/g, "<$1code>");
+            li.appendChild(msg);
+          }
         });
         result.hidden = false;
         result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
         result.innerHTML = passed
-          ? "<p><strong>Great work!</strong> Your page passed every check." + (count ? " The yellow box still has tips to make your code tidier." : "") + "</p>"
+          ? "<p><strong>Great work!</strong> Your " + (JSC && !PAGEJS ? "code" : "page") + " passed every check." + (count ? " The yellow box still has tips to make your code tidier." : "") + "</p>"
           : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (count ? " and the yellow box" : "") + ", change your code, then click Submit again.</p>";
         say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
         if (passed && opts.onPass) { opts.onPass(); }
-        if (passed && kit.PHONE.matches) { kit.revealFinish(previewBox); }
+        if (passed && kit.PHONE.matches) { kit.revealFinish(JSC && !PAGEJS ? conBlock : previewBox); }
         else { kit.reveal(result, typing); }
-        }, C2 ? getSite() : undefined);
-      });
+      }
       resetBtn.addEventListener("click", function () {
         if (files) {
           beforeReset = getSite();
@@ -1652,7 +1833,7 @@
       area.addEventListener("input", function () { if (!undoBtn.hidden) { undoBtn.hidden = true; beforeReset = null; } });
       saveBtn.addEventListener("click", function () {
         var saveName = files ? cur : opts.fileName;
-        var url = URL.createObjectURL(new Blob([area.value], { type: isCss(cur) ? "text/css" : "text/html" }));
+        var url = URL.createObjectURL(new Blob([area.value], { type: isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
         var a = document.createElement("a");
         a.href = url;
         a.download = saveName;
@@ -1661,13 +1842,14 @@
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
         say(files ? "Saved " + saveName + " in your downloads. Download ZIP saves every file of your website at once."
-          : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
+          : JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
+            : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
       });
       fileInput.addEventListener("change", function () {
         var file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) { return; }
-        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (isCss(cur) ? " .css" : "n .html") + " file smaller than 500 KB.", true); return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
         var reader = new FileReader();
         reader.onload = function () {
           setCode(String(reader.result).replace(/\r\n?/g, "\n"));
@@ -1874,6 +2056,6 @@
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
 
-  window.HtmlCourse = { colour: colourHtml, colourCss: colourCss, editor: makeEditor, checkCode: checkCode, checkCss: checkCss, siteProblems: siteProblems,
+  window.HtmlCourse = { colour: colourHtml, colourCss: colourCss, colourJs: colourJs, editor: makeEditor, checkCode: checkCode, checkCss: checkCss, siteProblems: siteProblems,
     runChecks: runChecks, withPictures: withPictures, buildPreview: buildPreview, cssRules: cssRules };
 }());
