@@ -8324,6 +8324,27 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .home-tiles.home-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* JavaScript Basic (js/html-course.js with js/js-run.js, .hc-js): the Console panel. Console mode (.hc-js-console) shows it where the
+   preview would be, as tall as the code box on laptops; page mode (.hc-js-page) shows a smaller one under the preview.
+   Errors are red, warnings amber and the editor's own notes grey. The Stop button shows only while code is running. */
+.hc-conblock { min-width: 0; }
+.hc-js-page .hc-conblock { margin-top: 14px; }
+.hc-conwrap { position: relative; }
+.hc-js .hc-console { box-sizing: border-box; height: auto; min-height: 7.5em; max-height: 18rem; }
+.hc-js-console .hc-console { min-height: 9em; }
+@media (min-width: 1024px) {
+  .hc-js-console .hc-console { height: var(--ce-h); max-height: none; }
+  .pc-editor--html.hc-js-console .hc-conblock .hc-colhead { min-height: 2.6rem; }
+  .hc-js-page .hc-console { min-height: 6em; max-height: 12rem; }
+}
+.hc-js .hc-concover { background: var(--ce-bg); color: var(--ce-text); }
+.hc-conline { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hc-con-err { color: var(--ce-err); font-weight: 700; }
+.hc-con-warn { color: var(--ce-warn); }
+.hc-con-note { color: var(--muted, var(--ce-text)); font-style: italic; }
+.hc-stopbtn[hidden] { display: none; }
+.hc-full .hc-js-console .hc-console, .hc-full.hc-js-console .hc-console { height: var(--ce-h); max-height: none; }
+
 /* v504 (19 Dec 2026): Tools landing cards show the tool name first, then its one-line description underneath. */
 .tools-cat .card-title + .card-label { margin-top: 4px; }
 

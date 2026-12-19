@@ -1,0 +1,654 @@
+{
+ "title": "Section 1 notes: Meet JavaScript",
+ "summary": "Step-by-step notes for Section 1: what JavaScript is, console.log, strings and numbers, maths, comments and error messages, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-javascript-is",
+   "lesson": "what-javascript-is",
+   "title": "What JavaScript is",
+   "intro": "<p>A web page is built from three languages. <strong>HTML</strong> holds the content, <strong>CSS</strong> sets the looks, and <strong>JavaScript</strong> adds the actions: it makes the page do things, like react to a click. Programmers test their JavaScript in the <strong>console</strong>, a panel where code can write messages. In Sections 1 to 6 of this course, your code writes in the console under the editor.</p>",
+   "terms": [
+    {
+     "term": "HTML",
+     "say": "Holds the content of a page: the words and pictures."
+    },
+    {
+     "term": "CSS",
+     "say": "Sets how a page looks: colours, sizes and layout."
+    },
+    {
+     "term": "JavaScript",
+     "say": "The language that makes web pages do things, like react to a click."
+    },
+    {
+     "term": "Console",
+     "say": "A panel that shows messages from your code. Coders use it to test ideas."
+    }
+   ],
+   "steps": [
+    "Click <strong>Try it</strong> to open the code in an editor.",
+    "Press <strong>Run</strong>. JavaScript runs your lines from the top.",
+    "Read the output in the <strong>Console</strong> panel.",
+    "Change something in the code and press Run again."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-three-layers.svg",
+     "alt": "Three layers of a web page. HTML is the content: words, pictures and buttons, such as a button tag. CSS is the looks: colours, sizes and layout, such as making the button red. JavaScript is the actions: what happens when someone clicks, such as running go when the button is clicked."
+    },
+    {
+     "src": "js-course/js-console.svg",
+     "alt": "The console shows your output. Three lines of code, console.log Hello!, console.log I can count:, and console.log 1 + 2 + 3, write Hello!, I can count: and 6 in the console. In Sections 1 to 6 your code writes in the console. In Sections 7 to 9 your code changes a real web page."
+    }
+   ],
+   "example": {
+    "title": "your first program",
+    "intro": "<p>Click <strong>Try it</strong>, press Run, then change the text inside the quote marks and run it again.</p>",
+    "code": [
+     "console.log(\"Hi!\");",
+     "console.log(\"I am code!\");",
+     "console.log(1 + 2 + 3);"
+    ],
+    "explain": [
+     "Each console.log writes one line in the console.",
+     "Text in quote marks is shown as it is.",
+     "1 + 2 + 3 has no quote marks, so JavaScript works it out: 6."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Console.log(\"Hi\");",
+     "why": "JavaScript cares about capital letters. Console with a capital C is a name it does not know.",
+     "right": "console.log(\"Hi\");"
+    },
+    {
+     "wrong": "console.log(\"Hi\")\n(nothing shows)",
+     "why": "Code only runs when you press Run. Typing it is not enough.",
+     "right": "Type the code, then press ▶ Run."
+    }
+   ],
+   "remember": [
+    "HTML is the content, CSS is the looks, JavaScript is the actions.",
+    "JavaScript runs in every web browser.",
+    "In Sections 1 to 6, your code shows its results in the console."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say hi",
+     "task": "<p>Show the message <code>Hi, world!</code> in the console.</p>",
+     "starter": [
+      "// Show Hi, world!"
+     ],
+     "solution": [
+      "console.log(\"Hi, world!\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>console.log shows what is inside its brackets.</li><li>The text goes in quote marks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three lines",
+     "task": "<p>Show three lines: your name, your age, and the name of your school or town.</p>",
+     "starter": [
+      "// Three lines about you"
+     ],
+     "solution": [
+      "console.log(\"Sam\");",
+      "console.log(\"I am 12.\");",
+      "console.log(\"Leeds\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each console.log makes a new line.</li><li>Your words will be different. That is fine.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Quick sum",
+     "task": "<p>Show the text <code>Total:</code> on one line, then let JavaScript add up 15, 27 and 8 on the next line.</p>",
+     "starter": [
+      "// Total of 15, 27 and 8"
+     ],
+     "solution": [
+      "console.log(\"Total:\");",
+      "console.log(15 + 27 + 8);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The sum has no quote marks, so JavaScript works it out: 50.</li><li>Do not type the answer yourself.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-first-line",
+   "lesson": "your-first-line",
+   "title": "Your first line",
+   "intro": "<p><strong>console.log</strong> shows a message in the console. What you put inside its brackets is what it shows: this is the <strong>output</strong> of your code. A line like <code>console.log(\"Hi\");</code> is a <strong>statement</strong>, one instruction for the computer. It ends with a <strong>semicolon</strong>, like a full stop ends a sentence. JavaScript runs your statements one at a time, from top to bottom.</p>",
+   "terms": [
+    {
+     "term": "console.log",
+     "say": "Shows a message in the console."
+    },
+    {
+     "term": "Statement",
+     "say": "One instruction for the computer."
+    },
+    {
+     "term": "Semicolon",
+     "say": "The ; at the end of a statement, like a full stop at the end of a sentence."
+    },
+    {
+     "term": "Output",
+     "say": "What your code shows when it runs."
+    }
+   ],
+   "steps": [
+    "Type <code>console.log</code> in small letters.",
+    "Add round brackets <code>( )</code>.",
+    "Inside the brackets, put what to show, such as text in quote marks.",
+    "End the statement with a semicolon <code>;</code>.",
+    "Put the next statement on a new line."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-first-line.svg",
+     "alt": "The parts of console.log(\"Hi\");. console.log writes a line in the console. \"Hi\" is text in quote marks. The brackets hold what to show. The semicolon ends the statement. The console shows Hi."
+    }
+   ],
+   "example": {
+    "title": "lines in order",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then move the Go! line to the top and run it again.</p>",
+    "code": [
+     "console.log(\"Ready\");",
+     "console.log(\"Steady\");",
+     "console.log(\"Go!\");"
+    ],
+    "explain": [
+     "The lines are shown in the same order as the code.",
+     "Moving a line changes when it runs."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"Hi\";",
+     "why": "Every ( needs a ). Without it JavaScript cannot read the line, so nothing runs.",
+     "right": "console.log(\"Hi\");"
+    },
+    {
+     "wrong": "console.log{\"Hi\"};",
+     "why": "console.log uses round brackets, not curly ones.",
+     "right": "console.log(\"Hi\");"
+    }
+   ],
+   "remember": [
+    "<code>console.log( )</code> shows what is inside its brackets.",
+    "Text goes inside quote marks.",
+    "End each statement with a semicolon.",
+    "JavaScript runs your lines from top to bottom."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hello",
+     "task": "<p>Show <code>Hello!</code> in the console.</p>",
+     "starter": [
+      "// Show Hello!"
+     ],
+     "solution": [
+      "console.log(\"Hello!\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Round brackets, quote marks, then a semicolon.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Traffic lights",
+     "task": "<p>Show <code>Red</code>, <code>Amber</code> and <code>Green</code> on three lines, in that order.</p>",
+     "starter": [
+      "console.log(\"Red\");"
+     ],
+     "solution": [
+      "console.log(\"Red\");",
+      "console.log(\"Amber\");",
+      "console.log(\"Green\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One statement for each line of output.</li><li>JavaScript runs them from top to bottom.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the order",
+     "task": "<p>The days are in the wrong order. Move the lines so the console shows Monday, Tuesday, Wednesday.</p>",
+     "starter": [
+      "console.log(\"Wednesday\");",
+      "console.log(\"Monday\");",
+      "console.log(\"Tuesday\");"
+     ],
+     "solution": [
+      "console.log(\"Monday\");",
+      "console.log(\"Tuesday\");",
+      "console.log(\"Wednesday\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The order of the lines in the code is the order of the output.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-and-numbers",
+   "lesson": "text-and-numbers",
+   "title": "Text and numbers",
+   "intro": "<p>Each piece of data in a program is a <strong>value</strong>. Text is a <strong>string</strong>: it goes inside quote marks, and JavaScript shows it exactly as written. A <strong>number</strong> has no quote marks, so JavaScript can do maths with it. <code>\"5\"</code> is a string and <code>5</code> is a number. They look the same in the console, but they act differently.</p>",
+   "terms": [
+    {
+     "term": "Value",
+     "say": "One piece of data, such as a word or a number."
+    },
+    {
+     "term": "String",
+     "say": "Text inside quote marks. JavaScript shows it exactly as written."
+    },
+    {
+     "term": "Number",
+     "say": "A value with no quote marks, so JavaScript can do maths with it."
+    }
+   ],
+   "steps": [
+    "For text, use quote marks at both ends: <code>\"Hello\"</code> or <code>'Hello'</code>.",
+    "Use the same kind of quote mark at both ends.",
+    "For a number, use no quote marks: <code>42</code> or <code>3.5</code>.",
+    "Do not put commas in numbers: write <code>1000</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-string-number.svg",
+     "alt": "Text or number? A string is text in quote marks, such as \"5\". \"5\" + \"5\" joins the text to make 55. A number has no quote marks, such as 5. 5 + 5 adds up to 10. Quote marks make a value text."
+    }
+   ],
+   "example": {
+    "title": "string or number?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The first two lines look the same. The last two do not.</p>",
+    "code": [
+     "console.log(5);",
+     "console.log(\"5\");",
+     "console.log(5 + 5);",
+     "console.log(\"5\" + \"5\");"
+    ],
+    "explain": [
+     "5 and \"5\" both show 5.",
+     "5 + 5 adds the numbers: 10.",
+     "\"5\" + \"5\" joins the strings: 55."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(\"Hi');",
+     "why": "The string starts with \" but ends with '. JavaScript cannot see where it ends.",
+     "right": "console.log(\"Hi\");"
+    },
+    {
+     "wrong": "console.log(Hello);",
+     "why": "Without quote marks, Hello is treated as a name, not text. JavaScript does not know it.",
+     "right": "console.log(\"Hello\");"
+    }
+   ],
+   "remember": [
+    "Strings go in quote marks; numbers do not.",
+    "<code>\"5\"</code> is a string, <code>5</code> is a number.",
+    "Use the same kind of quote mark at both ends."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A string",
+     "task": "<p>Show the word <code>banana</code> as a string.</p>",
+     "starter": [
+      "// Show banana"
+     ],
+     "solution": [
+      "console.log(\"banana\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text goes in quote marks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A string and a number",
+     "task": "<p>Show <code>Spider legs:</code> as a string, then the number <code>8</code> as a number, on the next line.</p>",
+     "starter": [
+      "// Spider legs"
+     ],
+     "solution": [
+      "console.log(\"Spider legs:\");",
+      "console.log(8);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The label is a string.</li><li>8 has no quote marks, so it is a number.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the quotes",
+     "task": "<p>The code has two quote mistakes. Fix them so it shows <code>Apple</code> and then <code>Pear</code>.</p>",
+     "starter": [
+      "console.log(\"Apple');",
+      "console.log(Pear);"
+     ],
+     "solution": [
+      "console.log(\"Apple\");",
+      "console.log(\"Pear\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 1 starts with \" and ends with ', so both ends need the same mark.</li><li>Line 2 needs quote marks round Pear.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "simple-maths",
+   "lesson": "simple-maths",
+   "title": "Simple maths",
+   "intro": "<p>JavaScript can do maths with an <strong>operator</strong>: <code>+</code> adds, <code>-</code> takes away, <code>*</code> multiplies and <code>/</code> divides. Values joined by operators make an <strong>expression</strong>, which JavaScript works out to one answer. It works out <code>*</code> and <code>/</code> before <code>+</code> and <code>-</code>, and brackets first of all. With strings, <code>+</code> joins the text instead of adding.</p>",
+   "terms": [
+    {
+     "term": "Operator",
+     "say": "A symbol that does a job, like + to add or * to multiply."
+    },
+    {
+     "term": "Expression",
+     "say": "Values and operators that JavaScript works out to one answer."
+    }
+   ],
+   "steps": [
+    "Put the sum inside console.log, with no quote marks.",
+    "Use <code>*</code> to multiply, not the letter x.",
+    "Work out the order: brackets, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>.",
+    "Press Run and check the answer."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-maths.svg",
+     "alt": "Maths in JavaScript. + adds: 5 + 3 = 8. - takes away: 10 - 4 = 6. * multiplies: 6 * 7 = 42. / divides: 20 / 4 = 5. In 2 + 3 * 4, the * is worked out first, 3 * 4 = 12, then 2 + 12 = 14. In (2 + 3) * 4, the brackets come first, 5, then 5 * 4 = 20."
+    }
+   ],
+   "example": {
+    "title": "the order of a sum",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add brackets round <code>2 + 3</code> on the first line and run it again.</p>",
+    "code": [
+     "console.log(2 + 3 * 4);",
+     "console.log(20 / 4 - 1);",
+     "console.log(7 / 2);"
+    ],
+    "explain": [
+     "2 + 3 * 4 is 14: the * comes first.",
+     "20 / 4 - 1 is 4: the / comes first.",
+     "7 / 2 is 3.5: division can give a decimal."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "console.log(3 x 4);",
+     "why": "x is a letter, not an operator. JavaScript gives a SyntaxError.",
+     "right": "console.log(3 * 4);"
+    },
+    {
+     "wrong": "console.log(\"3\" + 4);",
+     "why": "\"3\" is a string, so + joins it to 4 and shows 34.",
+     "right": "console.log(3 + 4);"
+    }
+   ],
+   "remember": [
+    "<code>+</code> adds, <code>-</code> takes away, <code>*</code> multiplies, <code>/</code> divides.",
+    "<code>*</code> and <code>/</code> are worked out before <code>+</code> and <code>-</code>.",
+    "Brackets are worked out first.",
+    "<code>\"2\" + \"2\"</code> joins the text to make <code>\"22\"</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add up",
+     "task": "<p>Let JavaScript add 125 and 75.</p>",
+     "starter": [
+      "// 125 + 75"
+     ],
+     "solution": [
+      "console.log(125 + 75);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answer is 200.</li><li>No quote marks round the sum.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share the sweets",
+     "task": "<p>36 sweets are shared between 4 friends. Show how many each friend gets.</p>",
+     "starter": [
+      "// 36 sweets, 4 friends"
+     ],
+     "solution": [
+      "console.log(36 / 4);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>/ divides: 36 / 4 is 9.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Ticket money",
+     "task": "<p>2 adult tickets cost 10 each, and 3 child tickets cost 4 each. Show the total cost in one expression.</p>",
+     "starter": [
+      "// 2 adults at 10",
+      "// 3 children at 4"
+     ],
+     "solution": [
+      "console.log(2 * 10 + 3 * 4);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The two * are worked out first: 20 and 12.</li><li>Then 20 + 12 = 32.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "comments",
+   "lesson": "comments",
+   "title": "Comments",
+   "intro": "<p>A <strong>comment</strong> is a note for people. JavaScript skips it. <code>//</code> makes the rest of the line a comment. A <strong>block comment</strong> covers several lines, from <code>/*</code> to <code>*/</code>. Coders also put <code>//</code> in front of a line to switch it off for a while without deleting it. This is called commenting out.</p>",
+   "terms": [
+    {
+     "term": "Comment",
+     "say": "A note for people. JavaScript skips it."
+    },
+    {
+     "term": "Block comment",
+     "say": "A comment over several lines, between /* and */."
+    }
+   ],
+   "steps": [
+    "To explain a line, write <code>//</code> and a short note above it.",
+    "For a longer note, start with <code>/*</code> and end with <code>*/</code>.",
+    "To switch a line off, put <code>//</code> at its start.",
+    "To switch it back on, delete the <code>//</code>."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-comments.svg",
+     "alt": "Comments are skipped. The code has a // comment, a line that shows One, the line console.log Two switched off with // in front, a line that shows Three, and a comment between /* and */ over two lines. The console shows only One and Three."
+    }
+   ],
+   "example": {
+    "title": "notes and a switched-off line",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then delete the <code>//</code> in front of the Two line and run it again.</p>",
+    "code": [
+     "/* Counting",
+     "   by Ana */",
+     "console.log(\"One\");",
+     "// console.log(\"Two\");",
+     "console.log(\"Three\"); // end"
+    ],
+    "explain": [
+     "The block comment and the end-of-line comment are skipped.",
+     "The Two line is commented out, so it does not run."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<!-- a note -->",
+     "why": "That is an HTML comment. In JavaScript use // or /* */.",
+     "right": "// a note"
+    },
+    {
+     "wrong": "/* a note",
+     "why": "A block comment needs */ at its end. Without it, the rest of the code is skipped too.",
+     "right": "/* a note */"
+    }
+   ],
+   "remember": [
+    "<code>//</code> makes the rest of the line a comment.",
+    "<code>/*</code> and <code>*/</code> wrap a comment over many lines.",
+    "Put <code>//</code> in front of a line to switch it off without deleting it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a note",
+     "task": "<p>Add a comment above the line that says what it does.</p>",
+     "starter": [
+      "console.log(\"Hi!\");"
+     ],
+     "solution": [
+      "// Say hi",
+      "console.log(\"Hi!\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>// starts a comment.</li><li>The output does not change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Switch a line off",
+     "task": "<p>Comment out the line that shows <code>Oops</code>, so the console shows only <code>Yes</code> and <code>No</code>.</p>",
+     "starter": [
+      "console.log(\"Yes\");",
+      "console.log(\"Oops\");",
+      "console.log(\"No\");"
+     ],
+     "solution": [
+      "console.log(\"Yes\");",
+      "// console.log(\"Oops\");",
+      "console.log(\"No\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>// in front of the line switches it off.</li><li>The line is still there for later.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A header",
+     "task": "<p>Add a block comment at the top over two lines: the program's name on one, and your name on the other.</p>",
+     "starter": [
+      "console.log(\"Game on!\");"
+     ],
+     "solution": [
+      "/* Game starter",
+      "   by Sam */",
+      "console.log(\"Game on!\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A block comment starts with /* and ends with */.</li><li>It can cover as many lines as you like.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reading-errors",
+   "lesson": "reading-errors",
+   "title": "Reading an error message",
+   "intro": "<p>A mistake that makes code go wrong is a <strong>bug</strong>. When JavaScript cannot carry on, it shows an <strong>error message</strong> in red, with the type of error and the line. A <strong>SyntaxError</strong> means the code is written wrongly, like a missing bracket, so no line runs at all. A <strong>ReferenceError</strong> means a name is unknown, often a spelling mistake, so the lines before it do run. Finding and fixing bugs is called <strong>debugging</strong>.</p>",
+   "terms": [
+    {
+     "term": "Bug",
+     "say": "A mistake in code that makes it go wrong."
+    },
+    {
+     "term": "Error message",
+     "say": "A message that says why JavaScript could not run your code, and on which line."
+    },
+    {
+     "term": "SyntaxError",
+     "say": "The code is not written in a way JavaScript understands, like a missing bracket."
+    },
+    {
+     "term": "ReferenceError",
+     "say": "JavaScript does not know a name you used. It is often a spelling mistake."
+    },
+    {
+     "term": "Debugging",
+     "say": "Finding and fixing bugs."
+    }
+   ],
+   "steps": [
+    "Read the line number in the error message.",
+    "Read the type: SyntaxError or ReferenceError.",
+    "Look at that line, and the line just before it, for the mistake.",
+    "Fix it and press Run again.",
+    "If there is another error, fix that one next."
+   ],
+   "images": [
+    {
+     "src": "js-course/js-error-message.svg",
+     "alt": "Reading an error message. The console shows Uncaught ReferenceError: consol is not defined (line 2). ReferenceError is the type of error, consol is not defined says what is wrong, and line 2 says where. The steps: 1 read the line, 2 read the type, 3 fix the line, 4 run again."
+    }
+   ],
+   "example": {
+    "title": "an error stops the program",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Read the red message and the yellow box. Then fix line 2 and run it again.</p>",
+    "code": [
+     "console.log(\"Start\");",
+     "consol.log(\"Middle\");",
+     "console.log(\"End\");"
+    ],
+    "explain": [
+     "Line 1 runs and shows Start.",
+     "Line 2 has a ReferenceError: consol is not defined.",
+     "Line 3 never runs, because the program stopped."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Fixing the last error first",
+     "why": "One mistake can cause more errors further down. Fix the first one, then run again.",
+     "right": "Fix the first error, then press Run."
+    },
+    {
+     "wrong": "console.log(\"Hi\")\n// line 1: works, but no ;",
+     "why": "JavaScript can often add a missing semicolon itself, so this is not an error. It is still good to end every statement with one.",
+     "right": "console.log(\"Hi\");"
+    }
+   ],
+   "remember": [
+    "Read the line number first.",
+    "SyntaxError means the code is written wrongly.",
+    "ReferenceError means a name is unknown, often misspelt.",
+    "Fix the first error, then run again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One bug",
+     "task": "<p>Fix the bug so the console shows <code>Fixed</code>.</p>",
+     "starter": [
+      "consol.log(\"Fixed\");"
+     ],
+     "solution": [
+      "console.log(\"Fixed\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>consol is misspelt: it is a ReferenceError.</li><li>Add the e: console.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A SyntaxError",
+     "task": "<p>Fix the bug so the console shows <code>Bracket</code>.</p>",
+     "starter": [
+      "console.log(\"Bracket\";"
+     ],
+     "solution": [
+      "console.log(\"Bracket\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The ) is missing: it is a SyntaxError.</li><li>Nothing ran until it was fixed.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three bugs",
+     "task": "<p>Fix all three bugs so the console shows <code>A</code>, <code>B</code> and <code>C</code>.</p>",
+     "starter": [
+      "Console.log(\"A\");",
+      "console.log(\"B\";",
+      "console.log(C);"
+     ],
+     "solution": [
+      "console.log(\"A\");",
+      "console.log(\"B\");",
+      "console.log(\"C\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 1: console needs a small c.</li><li>Line 2: add the missing ).</li><li>Line 3: C needs quote marks to be text.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

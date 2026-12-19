@@ -393,7 +393,7 @@ lessons.append({"id": "three-layers", "title": "Three Layers and a Peek at JavaS
    "after": "<ul><li>Try it. The button tag is the content. The style block is the presentation.</li><li>Change <code>navy</code> to <code>green</code>. Only the look changes.</li><li>Clicking the button does nothing yet. That is the job of the third layer.</li></ul>",
    "cheat": [{"code": "<button>Say hello</button>", "say": "Content: HTML."}, {"code": "button { background: navy; }", "say": "Presentation: CSS."}]},
   {"type": "learn", "title": "A peek at JavaScript",
-   "html": "<p>JavaScript is a programming language that runs in the browser. This course only gives you a peek. You read the code, and you build the page that it needs.</p>"
+   "html": "<p>JavaScript is a programming language that runs in the browser. This course only gives you a peek. You read the code, and you build the page that it needs.</p><p>Want more? Try <a href=\"../js-course/index.html\">JavaScript Basic</a>, where you write and run your own scripts.</p>"
            "<p>JavaScript goes in a <strong>script tag</strong>. This script finds the button and waits for a click.</p><!--term-->"
            "<p>A click is an <strong>event</strong>: something that happens on the page. When the event happens, the script puts a message in the paragraph.</p><!--term-->"
            "<p><strong>Note:</strong> this editor does not run JavaScript, to keep your computer safe. You will see the button, but clicking it does nothing here. On a real website, a click shows <em>Hello, Sam!</em></p>",

@@ -720,6 +720,8 @@ PYTHON_CARDS = [
      "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"),
     ("html-course-2", "HTML and CSS Advanced", "Style a whole website with CSS",
      "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4"),
+    ("js-course", "JavaScript Basic", "Make web pages do things",
+     "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1"),
     ("python-course", "Python Basic", "Learn Python by drawing with the turtle",
      "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
     ("python-course-2", "Python Intermediate", "Real projects and Cambridge pseudocode",
@@ -728,7 +730,7 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "logo-course": LOGOCOURSE,
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
@@ -736,7 +738,7 @@ def python_courses():
 # The Coding Courses menu is split into three headings, each with its two courses.
 COURSE_GROUPS = [
     ("Starter Coding", ("blocks-course", "blocks-course-2", "logo-course", "logo-course-2")),
-    ("Web Coding", ("html-course", "css-course", "html-course-2")),
+    ("Web Coding", ("html-course", "css-course", "html-course-2", "js-course")),
     ("Programming", ("python-course", "python-course-2")),
 ]
 
@@ -2046,6 +2048,7 @@ HOME_ICONS = {
     "html-course": "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
     "css-course": "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0",
     "html-course-2": "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4",
+    "js-course": "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1",
     "logo-course": "M12 3c-3 0-5 3-5 6.5S9 16 12 16s5-3 5-6.5S15 3 12 3zM7 9H4M20 9h-3M8 15l-2 3M16 15l2 3M12 16v5",
     "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
     "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
@@ -2142,13 +2145,14 @@ def home_content(lessons=(), news=()):
     web1 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE.get("sections", []))
     web2 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE2.get("sections", []))
     css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
+    js1 = sum(len(s.get("lessons", [])) for s in JSCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2181,7 +2185,9 @@ def home_content(lessons=(), news=()):
                     "The gentle next step after HTML Basic. The HTML is already written, so you only write CSS: colours, fonts, boxes, backgrounds, hover effects and simple layouts, and see the page change every time.")]
          if CSSCOURSE else []) + ([home_tile("html-course-2/index.html", "html-course-2", plural(web2, "lesson"), "HTML and CSS Advanced",
                     "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
-         if HTMLCOURSE2 else []))
+         if HTMLCOURSE2 else []) + ([home_tile("js-course/index.html", "js-course", plural(js1, "lesson"), "JavaScript Basic",
+                    "Your first real programming, right in the browser. Learn variables, decisions, loops, functions and lists in the console, then make web pages react to clicks and typing.")]
+         if JSCOURSE else []))
     more = ([
         home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
                   "Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.",
@@ -2312,6 +2318,7 @@ FOOTER_EXPLORE = [
     ("HTML Basic", "html-course/index.html"),
     ("CSS Basic", "css-course/index.html"),
     ("HTML and CSS Advanced", "html-course-2/index.html"),
+    ("JavaScript Basic", "js-course/index.html"),
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
     ("Blog", "blog/index.html"),
@@ -2533,7 +2540,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -4882,13 +4889,18 @@ HTMLCOURSE2 = {}
 # CSS Basic "Style Your Web Pages" (/css-course/): the HTML Course 2 editor with "css_first" (course.json): styles.css opens first
 # and index.html is locked, a Goal preview shows the finished page, colour values show a swatch, and hover_rule checks :hover rules.
 CSSCOURSE = {}
+# JavaScript Basic "Make Web Pages Do Things" (/js-course/): the same editor (js/html-course.js) running JavaScript with js/js-run.js.
+# Its "lang" is "js". A code step with no "files" is console mode: the code is script.js, run in a Web Worker, its console.log
+# lines shown in a Console panel. A step with "files" (styles.css and script.js) is page mode: the code is index.html (given and
+# locked, like styles.css), script.js opens first, and the page runs in a preview that allows scripts but is not the site's origin.
+JSCOURSE = {}
 # The Logo Course "Draw with Logo" (/logo-course/) also uses the same lesson player. Its "lang" is "logo": example code and task
 # editors draw with a turtle on a canvas (js/logo-course.js), and its code tasks use the LOGO_CHECK_TYPES below.
 LOGOCOURSE = {}
 # Logo Course 2 "Think Like a Programmer with Logo" (/logo-course-2/): the same editor and checks, plus text output, typed answers,
 # key presses and the Logo Course 2 check types below. Cambridge pseudocode can sit beside the Logo ("pseudo"), as in Python Course 2.
 LOGOCOURSE2 = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, PYCOURSE, PYCOURSE2]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, PYCOURSE, PYCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -4900,6 +4912,8 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-html-course-2", "script_course": "html-course-2", "lang": "html"},
     "css-course": {"nav": "css-course", "crumb": "CSS Basic", "store": "computelounge-csscourse-v1",
                    "app": "computelounge-css-course", "script_course": "css-course", "lang": "html"},
+    "js-course": {"nav": "js-course", "crumb": "JavaScript Basic", "store": "computelounge-jscourse-v1",
+                  "app": "computelounge-js-course", "script_course": "js-course", "lang": "js"},
     "logo-course": {"nav": "logo-course", "crumb": "Logo Basic", "store": "computelounge-logocourse-v1",
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
@@ -4934,9 +4948,19 @@ HTML_CHECK_TYPES = {"code_has", "code_lacks", "has", "valid", "style",
 LOGO_CHECK_TYPES = {"code_has", "code_lacks", "valid", "lines", "shape", "ends_at", "closed", "colours", "pen_size", "fills",
                     "label", "bg", "proc", "output", "reports", "uses_loop", "list_used", "with_input"}
 LOGO_LOOPS = {"WHILE", "UNTIL", "FOR", "FOREACH", "FOREVER"}
-PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES}
-PC_TASK_NOUN = {"html": "page", "logo": "drawing"}
-PC_LANG_LABEL = {"html": "HTML", "logo": "Logo"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
+# JavaScript Basic tasks (js/js-run.js): output (console lines: "lines" in order, "has" or "lacks"; capitals, spaces and most
+# punctuation do not matter), uses (the code uses a "word" such as let, for, if, function, Math.random, or one of "any"; min),
+# no_var, runs (no error), code_has / code_lacks (comments left out), and in page mode dom_text (selector: "is" or "has" text),
+# dom_style (selector, prop: "is" or "contains"), dom_count (selector, min, max, text), dom_class (selector: "has" or "lacks" a class),
+# click_then (clicks "click", "times" times, waits "wait" ms, then needs every check in "checks"), input_then (types each of
+# "inputs" [{selector, value}], then clicks "click" if given or presses "key", then "checks"). Each click_then and input_then
+# runs on its own fresh copy of the page.
+JS_CHECK_TYPES = {"output", "uses", "no_var", "runs", "code_has", "code_lacks", "dom_text", "dom_style", "dom_count", "dom_class",
+                  "click_then", "input_then"}
+JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_class"}
+PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES}
+PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code"}
+PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -4977,8 +5001,23 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
-                    if course["lang"] in ("html", "logo") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "logo", "js") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
+                    if course["lang"] == "js":
+                        if check["type"] == "uses" and not (check.get("word") or check.get("any")):
+                            sys.exit(f"{where}: a \"uses\" check needs a word (such as let or for) or any: [words]")
+                        if check["type"] in ("dom_text", "dom_style", "dom_count", "dom_class", "click_then", "input_then") and not step.get("files"):
+                            sys.exit(f"{where}: a {check['type']} check needs a page: give the step \"files\" (styles.css and script.js)")
+                        if check["type"] == "dom_style" and not (check.get("selector") and check.get("prop") and ("is" in check) != ("contains" in check)):
+                            sys.exit(f"{where}: a dom_style check needs a selector, a prop and one of is or contains")
+                        if check["type"] in ("dom_text", "dom_count", "dom_class") and not check.get("selector"):
+                            sys.exit(f"{where}: a {check['type']} check needs a selector")
+                        if check["type"] == "click_then" and not check.get("click"):
+                            sys.exit(f"{where}: a click_then check needs \"click\" (the selector of the thing to click)")
+                        if check["type"] == "input_then" and not check.get("inputs"):
+                            sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
+                        if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
+                            sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
                     if check["type"] == "output" and sum(k in check for k in ("lines", "has", "lacks")) > 1:
                         sys.exit(f"{where}: an \"output\" check takes one of lines, has or lacks")
                     if check["type"] == "reports" and not (check.get("name") and check.get("cases") and
@@ -5018,7 +5057,7 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: \"trace\" (the dotted target drawing) must be a list of Logo code lines")
                 for key in ("files", "solution_files"):   # HTML Course 2: {"styles.css": [lines], "about.html": [lines]}
                     if key in step and not (isinstance(step[key], dict) and step[key] and all(
-                            re.fullmatch(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*\.(html|css)", k) and k != "index.html" and isinstance(v, list)
+                            re.fullmatch(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*\.(html|css|js)", k) and k != "index.html" and isinstance(v, list)
                             for k, v in step[key].items())):
                         sys.exit(f"{where}: \"{key}\" maps file names in small letters (such as styles.css, about.html; not index.html) to lists of lines")
                 if "vfiles" in step and not (isinstance(step["vfiles"], dict) and step["vfiles"] and all(
@@ -5100,6 +5139,7 @@ def pc_vfiles_text(vfiles):
 
 
 PC_CSS_FIRST = [False]   # set while a "css_first" course (CSS Basic) is written, so pc_code shows styles.css first
+PC_JS_FIRST = [False]    # set while JavaScript Basic is written: a page-mode example shows script.js first, the given files folded
 
 
 def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False):
@@ -5118,6 +5158,13 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=Fal
     if not files:
         return (f'<div class="ce pc-example"{attrs}><pre class="pc-code"><code>{esc(code)}</code></pre></div>\n')
     data = {name: "\n".join(body) for name, body in files.items()}
+    if PC_JS_FIRST[0] and "script.js" in data:   # JavaScript Basic: script.js first; index.html and styles.css under it, folded away
+        given = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
+                        f'{" data-css" if name.endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items() if name != "script.js")
+        return (f'<div class="ce pc-example pc-example--files pc-example--cssfirst"{attrs} data-files="{esc(json.dumps(data))}">'
+                f'<div class="pc-file-block"><p class="pc-file-label">script.js</p><pre class="pc-code"><code>{esc(data["script.js"])}</code></pre></div>'
+                f'<details class="pc-given-html"><summary>index.html and styles.css (given: you do not need to change these)</summary>'
+                f'<p class="pc-file-label">index.html</p><pre class="pc-code"><code data-html>{esc(code)}</code></pre>{given}</details></div>\n')
     if PC_CSS_FIRST[0] and "styles.css" in data:   # CSS Basic: the CSS first; the given HTML under it, folded away
         css = "".join(f'<div class="pc-file-block"><p class="pc-file-label">{esc(name)}</p><pre class="pc-code"><code'
                       f'{" data-css" if name.lower().endswith(".css") else ""}>{esc(text)}</code></pre></div>' for name, text in data.items())
@@ -5702,7 +5749,7 @@ def pc_notes_concept(section, concept, number):
             f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--good">Right</span><code>{esc(m["right"])}</code></p></li>'
             for m in concept["mistakes"])
         out.append(f'<h3 class="section-divider">Common mistakes</h3><ul class="pc-mistakes">{rows}</ul>')
-    if concept.get("practice") and section["course"]["lang"] in ("html", "logo"):
+    if concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js"):
         # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
         tasks = []
         for task in concept["practice"]:
@@ -5714,7 +5761,7 @@ def pc_notes_concept(section, concept, number):
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"))}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
-                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a live preview"}. '
+                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a console" if section["course"]["lang"] == "js" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     elif concept.get("practice"):
         tasks = []
@@ -5763,8 +5810,10 @@ def pycourse_notes_content(section):
         '<p class="pc-notes-how">Each part explains one idea step by step, with a diagram, a worked example and common mistakes. '
         + (('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logo" else
+            'Click <strong>Try it</strong> to open an example in an editor and run it. Each practice task has starter code to open the same way, '
+            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "js" else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
-            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo") else
+            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo", "js") else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
@@ -5808,8 +5857,9 @@ def pycourse_json_ld(course):
 def pc_scripts(course):
     """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "logo": "logo-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
-    return f'<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
+    helper = {"html": "html-course.js", "js": "html-course.js", "logo": "logo-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    runner = '<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else ""   # JavaScript Basic: runs the code safely
+    return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
 
 
 
@@ -5860,7 +5910,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -5910,6 +5960,7 @@ def main():
     HTMLCOURSE.update(load_pycourse("html-course"))
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
     CSSCOURSE.update(load_pycourse("css-course"))
+    JSCOURSE.update(load_pycourse("js-course"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
@@ -6128,6 +6179,7 @@ def main():
             continue
         slug, scripts = course["slug"], pc_scripts(course)
         PC_CSS_FIRST[0] = bool(course.get("css_first"))
+        PC_JS_FIRST[0] = course["lang"] == "js"
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",

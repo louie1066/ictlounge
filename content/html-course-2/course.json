@@ -92,7 +92,11 @@
   }
  ],
  "next_course": {
-  "href": "../python-course/index.html",
-  "label": "Next: Python Basic"
+  "href": "../js-course/index.html",
+  "label": "Next: JavaScript Basic",
+  "also": {
+   "href": "../python-course/index.html",
+   "label": "Or go to Python Basic"
+  }
  }
 }
