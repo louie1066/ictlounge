@@ -1,0 +1,60 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="nt vc" data-videoconv hidden>
+<div class="nt-controls">
+<div class="nt-wide"><label for="vc-file">Choose one or more videos (AVI, MPEG, MP4, MOV, WMV, FLV, MKV and more)</label>
+<input type="file" id="vc-file" class="pdf-text" data-file multiple accept="video/*,.avi,.mpg,.mpeg,.vob,.wmv,.asf,.flv,.f4v,.3gp,.divx,.mkv,.mov,.m4v,.ts,.mts,.m2ts,.rm,.rmvb,.ogv,.dv,.webm"></div>
+<div><label for="vc-codec">Convert to</label>
+<select id="vc-codec" class="pdf-text" data-codec><option value="h264" selected>H.264 MP4 (plays almost everywhere)</option><option value="h265">H.265 MP4 (smaller file, slower)</option></select></div>
+<div><label for="vc-quality">Quality</label>
+<select id="vc-quality" class="pdf-text" data-quality><option value="small">Smaller file</option><option value="balanced" selected>Balanced</option><option value="high">Better picture</option></select></div>
+<div><label for="vc-size">Picture size</label>
+<select id="vc-size" class="pdf-text" data-size><option value="0" selected>Keep the same size</option><option value="1080">No bigger than 1080p</option><option value="720">No bigger than 720p</option><option value="480">No bigger than 480p</option></select></div>
+<div><label for="vc-speed">Speed</label>
+<select id="vc-speed" class="pdf-text" data-speed><option value="fast" selected>Faster</option><option value="small">Slower, usually a smaller file</option></select></div>
+</div>
+<div class="nt-buttons vc-buttons">
+<button type="button" class="quiz-button" data-start disabled>Convert</button>
+<button type="button" class="quiz-button pdf-secondary" data-stop hidden>Stop</button>
+<button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button>
+</div>
+<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
+<div class="pdf-progress" data-progress data-kind="video" hidden><svg class="pdf-anim pdf-anim--video" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="vc-reel"><circle cx="32" cy="45" r="24"/><circle class="vc-hole" cx="32" cy="33" r="5"/><circle class="vc-hole" cx="42" cy="51" r="5"/><circle class="vc-hole" cx="22" cy="51" r="5"/></g><g class="vc-strip"><rect x="56" y="34" width="84" height="22" rx="2"/><path d="M60 38h6M72 38h6M84 38h6M96 38h6M108 38h6M120 38h6M132 38h6M60 52h6M72 52h6M84 52h6M96 52h6M108 52h6M120 52h6M132 52h6"/></g><g class="vc-file"><rect x="150" y="26" width="34" height="40" rx="4"/><path d="M162 38v16l12-8z"/></g></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text aria-hidden="true"></p></div>
+<div class="table-wrap" data-list-wrap hidden><table class="lesson-table nt-table vc-table">
+<thead><tr><th scope="col">Video</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Result</th></tr></thead>
+<tbody data-list></tbody>
+</table></div>
+<details class="vc-details" data-details hidden><summary>Show the technical details</summary><pre class="vc-log" data-log></pre></details>
+</div>
+
+<h2>How to convert a video</h2>
+<ol>
+<li>Click <strong>Choose one or more videos</strong> and pick the files from your device.</li>
+<li>Choose <strong>H.264</strong> or <strong>H.265</strong>. If you are not sure, choose H.264.</li>
+<li>Choose the quality, the picture size and the speed, or leave them as they are.</li>
+<li>Click <strong>Convert</strong>. The first time, the tool downloads its converter (about 10 MB). After that it starts straight away.</li>
+<li>When a video is ready, click <strong>Download</strong> next to it.</li>
+</ol>
+<p>Your videos are converted inside your own browser. They are never uploaded.</p>
+
+<h2>H.264 or H.265?</h2>
+<p>A <strong>codec</strong> is the method a computer uses to squeeze a video into a smaller file. Old videos often use codecs such as DivX, Xvid, MPEG-2 or Windows Media Video, which many new phones and TVs cannot play.</p>
+<div class="table-wrap"><table class="lesson-table">
+<thead><tr><th scope="col">H.264 (also called AVC or x264)</th><th scope="col">H.265 (also called HEVC or x265)</th></tr></thead>
+<tbody>
+<tr><td>Plays on almost every phone, computer, TV and website.</td><td>Plays on most phones, TVs and computers made in the last few years.</td></tr>
+<tr><td>Converts faster.</td><td>Converts more slowly.</td></tr>
+<tr><td>Bigger files.</td><td>Smaller files, often close to half the size, for the same picture quality.</td></tr>
+</tbody>
+</table></div>
+<p>x264 and x265 are the free programs that make H.264 and H.265 videos. This tool uses them.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>Converting a video is hard work for a computer. A browser is slower than a desktop program, so a long video can take a long time. Keep this page open until it finishes.</li>
+<li>To make it faster, choose <strong>H.264</strong>, <strong>Faster</strong> and a smaller picture size.</li>
+<li>It works best on a laptop or desktop computer. Phones may run out of memory with big videos.</li>
+<li>Videos bigger than 2 GB are too big for a browser. Use a desktop program such as HandBrake for those.</li>
+<li>Old interlaced video (from DVDs, TV recordings and camcorders) has thin stripes when things move. The tool removes them for you.</li>
+<li>Sound is kept. If it is not AAC sound, it is changed to AAC so it plays everywhere.</li>
+<li>Your original files are not changed. Each new video gets <em>_h264</em> or <em>_h265</em> added to its name.</li>
+</ul>

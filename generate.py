@@ -4760,6 +4760,7 @@ TOOL_ICONS = {
     "truth-table": "M3 4h18v16H3zM3 9h18M9 4v16M5 6.5h2M11 6.5h2M5 12.5h2M5 16.5h2M14 11v3M14 15.5v3M17 11v3M17 15.5v3",
     "file-size-calculator": "M5 3h10l4 4v14H5zM15 3v4h4M8 17v-3M11.5 17v-6M15 17v-4",
     "image-converter": "M3 4h12v10H3zM3 12l3.5-3.5L10 12l2-2 3 3M10 18h11M18 15l3 3-3 3",
+    "video-converter": "M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4M10.5 9.5v5l4-2.5z",
     "qr-code-generator": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM19 14h2M14 19h2M18 18h3v3h-3z",
 }
 
@@ -6283,6 +6284,9 @@ def main():
     for folder in ("css", "js", "images", "files"):  # copy static files if the folder exists (files: downloads such as the Excel practice files)
         if (ROOT / folder).exists():
             shutil.copytree(ROOT / folder, OUT_DIR / folder)
+    # The Video Converter's service worker must sit in /tools/ so its scope covers the tool page (see js/coi-sw.js)
+    (OUT_DIR / "tools").mkdir(exist_ok=True)
+    shutil.copy(ROOT / "js" / "coi-sw.js", OUT_DIR / "tools" / "coi-sw.js")
 
     paths = [""]  # sitemap entries, relative to SITE_URL
     page_images = {}  # page path -> image files on that page, for the image sitemap
