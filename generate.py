@@ -3326,6 +3326,7 @@ BLOG_CATEGORIES = {
         ],
         "image": "images/blog/vga-landing-sega-cartridges.webp",
         "image_size": (720, 720),   # square photo: width and height attributes must match the file
+        "image_third": True,   # picture takes one third of the card from 768px (Mark, 20 Dec 2026)
         "image_alt": "Several Sega Mega Drive cartridges standing in a row, with the Sonic the Hedgehog 2 cartridge in front, showing Sonic and Tails on its label",
         "image_caption": 'Photo: <a href="https://unsplash.com/@mills_digital_imaging" target="_blank" rel="noopener noreferrer">Adam Mills<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://unsplash.com/photos/blue-and-black-labeled-box-SgYayrin5HY" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
@@ -4237,7 +4238,7 @@ def blog_category_content(key):
     link = (f'<p class="tl-more blog-timeline-link"><a href="../{timeline["slug"]}/index.html">See the {timeline["title"]}</a>: '
             f'{esc(timeline["menu_blurb"].lower())}.</p>\n') if timeline else ""
     if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
-        picture = (f'<figure class="lesson-figure"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
+        picture = (f'<figure class="lesson-figure{" lesson-figure--third" if category.get("image_third") else ""}"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
                    f'width="{category.get("image_size", (1200, 900))[0]}" height="{category.get("image_size", (1200, 900))[1]}"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
