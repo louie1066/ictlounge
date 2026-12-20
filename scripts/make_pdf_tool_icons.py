@@ -471,6 +471,28 @@ def _(i):
     art(i, ["".join(r) for r in rows])
 
 
+@tool("video-converter")              # a strip of film with sprocket holes and a green play button in the middle frame
+def _(i):
+    art(i, [
+        "................",
+        "................",
+        "..KKKKKKKKKKKK..",
+        "..KWKWKWKWKWKK..",
+        "..KKKKKKKKKKKK..",
+        "..KBBBBBBBBBBK..",
+        "..KBBBBNBBBBBK..",
+        "..KBBBBNNBBBBK..",
+        "..KBBBBNNNBBBK..",
+        "..KBBBBNNBBBBK..",
+        "..KBBBBNBBBBBK..",
+        "..KBBBBBBBBBBK..",
+        "..KKKKKKKKKKKK..",
+        "..KWKWKWKWKWKK..",
+        "..KKKKKKKKKKKK..",
+        "................",
+    ])
+
+
 @tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
 def _(i):
     art(i, [

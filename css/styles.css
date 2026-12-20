@@ -4665,6 +4665,7 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-progress[data-kind="img"] .pdf-anim--img,
 .pdf-progress[data-kind="toimg"] .pdf-anim--toimg,
 .pdf-progress[data-kind="booklet"] .pdf-anim--booklet,
+.pdf-progress[data-kind="video"] .pdf-anim--video,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -8537,3 +8538,27 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }
 .drawer-soon { display: block; color: var(--text-muted); font-style: italic; cursor: default; }
+
+/* Video Converter (tools/video-converter.html): a film reel turns while its film strip runs into a green MP4 file.
+   The still picture (reduced motion) shows the reel, the strip and the file. */
+.pdf-anim .vc-reel circle { fill: var(--surface); stroke: var(--title); stroke-width: 3; }
+.pdf-anim .vc-reel .vc-hole { fill: var(--border); stroke-width: 2; }
+.pdf-anim .vc-reel { transform-box: view-box; transform-origin: 32px 45px; animation: vc-spin 2.4s linear infinite; }
+.pdf-anim .vc-strip rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
+.pdf-anim .vc-strip path { fill: none; stroke: var(--text-muted); stroke-width: 2.5; stroke-dasharray: 6 6; animation: vc-run 0.8s linear infinite; }
+.pdf-anim .vc-file rect { fill: var(--panel-green-bg); stroke: #16a34a; stroke-width: 2; }
+.pdf-anim .vc-file path { fill: #16a34a; }
+.pdf-anim .vc-file { transform-box: fill-box; transform-origin: center; animation: vc-pulse 2.4s ease-in-out infinite; }
+@keyframes vc-spin { to { transform: rotate(360deg); } }
+@keyframes vc-run { to { stroke-dashoffset: -12; } }
+@keyframes vc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .pdf-anim .vc-reel, .pdf-anim .vc-strip path, .pdf-anim .vc-file { animation: none; } }
+.vc-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.vc-table { width: 100%; }
+.vc-table td:first-child { overflow-wrap: anywhere; }
+.vc-table td:last-child { white-space: nowrap; }
+.vc-download { padding: 4px 12px; margin-right: 4px; }
+.vc-details { margin: 12px 0 0; }
+.vc-details summary { cursor: pointer; font-weight: 700; }
+.vc-log { max-height: 16rem; overflow: auto; margin: 8px 0 0; padding: 8px 10px; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+@media (max-width: 600px) { .vc-table td:last-child { white-space: normal; } }
