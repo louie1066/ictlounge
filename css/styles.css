@@ -1486,7 +1486,6 @@ html.js .print-btn {
 
   .drawer-link[aria-current="page"] {
     color: var(--accent-yellow);
-    font-weight: 700;
   }
 
   /* Groups in the phone menu: a <details> block whose title is a row with a + / minus sign, and
@@ -5882,7 +5881,6 @@ html.js .share { display: block; }
     border: 0;
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
-    font-weight: 700;
   }
   .nav-row > .nav-chip:focus-visible,
   .nav-row > .nav-group > .nav-group-btn:focus-visible {
@@ -5951,7 +5949,7 @@ html.js .share { display: block; }
     color: var(--menu-accent);
   }
   html.js .nav-group-panel .nav-chip:focus-visible { outline: 2px solid var(--menu-accent); outline-offset: -2px; }
-  html.js .nav-group-panel .nav-chip[aria-current="page"] { border: 0; color: var(--menu-accent); font-weight: 700; }
+  html.js .nav-group-panel .nav-chip[aria-current="page"] { border: 0; color: var(--menu-accent); }
 
   /* Section and group headings: a coloured dot, small capitals and a thin line. */
   html.js .nav-panel-label,
