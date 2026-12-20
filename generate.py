@@ -4459,8 +4459,9 @@ def blog_post_content(post):
         f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
         '<p class="view-count" data-view-count hidden></p>\n</header>\n'
         f'<div class="blog-body{" blog-body--mag" if magazine else ""}">\n{body}\n</div>\n'
-        f'<footer class="lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</footer>\n'
         f'</section>\n'
+        # the pager and breadcrumb sit in their own card, as on news articles (Mark, 20 Dec 2026)
+        f'<section class="lesson-card lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         f'</article>\n{side}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
