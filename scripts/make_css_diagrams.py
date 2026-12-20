@@ -35,6 +35,32 @@ def css_line(sel=None, prop=None, val=None, indent=""):
     return [(indent + prop, PROP), (": ", PUN), (val, VAL), (";", PUN)]
 
 
+PINK = ("#fce7f3", "#be185d")
+TEAL = ("#ccfbf1", "#0f766e")
+CW = 0.6   # width of one letter of monospace code, as a fraction of the font size
+
+
+def fcode(x, y, w, h, lines, size=20, padx=14, pady=14):
+    """Like code_panel, but every letter is placed at its own x (centred in its cell), so the letters and the
+    highlight circles and boxes line up in every font. Returns (parts, centre); centre(line, i) is the middle of letter i of that line."""
+    cwid, lh = size * CW, size * 1.45
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>']
+    for n, line in enumerate(lines):
+        ty = y + pady + size + n * lh
+        spans, i = "", 0
+        for t, c in line:
+            for ch in t:
+                if ch != " ":
+                    spans += f'<tspan x="{x + padx + (i + 0.5) * cwid:.1f}" fill="{c}">{ch.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")}</tspan>'
+                i += 1
+        out.append(f'<text y="{ty:.1f}" font-size="{size}" font-family="Consolas, \'DejaVu Sans Mono\', monospace" text-anchor="middle">{spans}</text>')
+    return out, lambda n, i: (x + padx + (i + 0.5) * cwid, y + pady + size + n * lh - size * 0.32)
+
+
+def ring(cx, cy, r):
+    return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="none" stroke="#86efac" stroke-width="3"/>'
+
+
 def section_1():
     # 1. The same HTML, plain and styled
     b1, t1 = browser(20, 70, 290, 290, tab="Pet Club")
@@ -69,30 +95,27 @@ def section_1():
              text(320, 424, "then says how to style it.", size=22, bold=True)]
     write("css-first-rule.svg", svg("The rule h1 { color: red; } in styles.css, and the page it makes: the heading Hello is red and the plain paragraph is not changed. Every h1 turns red. A rule picks what to style, then says how to style it", parts))
 
-    # 3. The parts of a rule. The code is 36px monospace, about 21.7px a letter, centred on 320 (18 letters).
-    cw, x0 = 21.7, 320 - 9 * 21.7
+    # 3. The parts of a rule. 36px code, every letter placed at its own x (see fcode), 18 letters centred on 320.
+    cw = 36 * CW
+    x0 = 320 - 9 * cw
     cx = lambda i: x0 + (i + 0.5) * cw   # centre of letter i of "h1 { color: red; }"
-    parts = [text(320, 40, "The parts of a rule", size=26, bold=True),
-             f'<rect x="40" y="150" width="560" height="96" rx="12" fill="#0b1220"/>',
-             f'<rect x="{cx(3) - 13:.0f}" y="168" width="26" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>',
-             f'<rect x="{cx(17) - 13:.0f}" y="168" width="26" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>',
-             f'<text x="320" y="212" font-size="36" font-family="Consolas, \'DejaVu Sans Mono\', monospace" text-anchor="middle" xml:space="preserve">'
-             f'<tspan fill="{SEL}">h1</tspan><tspan fill="{PUN}"> {{ </tspan><tspan fill="{PROP}">color</tspan><tspan fill="{PUN}">: </tspan>'
-             f'<tspan fill="{VAL}">red</tspan><tspan fill="{PUN}">; }}</tspan></text>',
-             f'<path d="M{cx(5):.0f} 232H{cx(15):.0f}" stroke="#c4b5fd" stroke-width="4" fill="none"/>',
-             box(20, 64, 150, 56, BLUE, rx=10), text(95, 100, "Selector", size=22, bold=True),
-             arrow(f"M95 120V134H{x0 + cw:.0f}V160", color=BLUE[1], width=3),
-             box(222, 64, 150, 56, AMBER, rx=10), text(297, 100, "Property", size=22, bold=True),
-             arrow(f"M297 120V134H{cx(7):.0f}V160", color=AMBER[1], width=3),
-             box(440, 64, 150, 56, RED, rx=10), text(515, 100, "Value", size=22, bold=True),
-             arrow(f"M515 120V134H{cx(13):.0f}V160", color=RED[1], width=3),
-             box(170, 290, 210, 56, PURPLE, rx=10), text(275, 326, "Declaration", size=22, bold=True),
-             arrow(f"M275 290V270H{cx(10):.0f}V240", color=PURPLE[1], width=3),
-             box(410, 290, 210, 56, GREEN, rx=10), text(515, 326, "Curly brackets", size=22, bold=True),
-             arrow(f"M{cx(17):.0f} 290V228", color=GREEN[1], width=3),
-             text(320, 404, "selector { property: value; }", size=24, bold=True, mono=True),
-             text(320, 444, "A declaration ends with a semicolon ;", size=21, fill=LINE)]
-    write("css-rule-parts.svg", svg("The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change. The value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows selector { property: value; }", parts))
+    code, _ = fcode(40, 150, 560, 96, [[("h1", SEL), (" { ", PUN), ("color", PROP), (": ", PUN), ("red", VAL), ("; }", PUN)]], size=36, padx=x0 - 40, pady=26)
+    hl = lambda i, col: f'<rect x="{cx(i) - 14:.0f}" y="170" width="28" height="54" rx="5" fill="none" stroke="{col}" stroke-width="3"/>'
+    parts = [text(320, 40, "The parts of a rule", size=26, bold=True), *code,
+             hl(3, "#86efac"), hl(17, "#86efac"), hl(10, "#f9a8d4"), hl(15, "#5eead4"),
+             f'<path d="M{cx(5) - 12:.0f} 234H{cx(15) + 12:.0f}" stroke="#c4b5fd" stroke-width="4" fill="none"/>']
+    for x, col, name, tx in [(20, BLUE, "Selector", cx(1)), (142, AMBER, "Property", cx(7)), (264, PINK, "Colon", cx(10)),
+                             (386, RED, "Value", cx(13)), (508, TEAL, "Semicolon", cx(15))]:
+        parts += [box(x, 64, 112, 50, col, rx=10), text(x + 56, 97, name, size=20 if len(name) > 8 else 21, bold=True),
+                  arrow(f"M{x + 56} 114V132H{tx:.0f}V164", color=col[1], width=3)]
+    parts += [box(20, 290, 210, 56, PURPLE, rx=10), text(125, 326, "Declaration", size=22, bold=True),
+              arrow(f"M125 290V270H{cx(6):.0f}V240", color=PURPLE[1], width=3),
+              box(410, 290, 210, 56, GREEN, rx=10), text(515, 326, "Curly brackets", size=22, bold=True),
+              arrow(f"M{cx(17):.0f} 290V228", color=GREEN[1], width=3),
+              text(320, 392, "selector { property: value; }", size=24, bold=True, mono=True),
+              text(320, 428, "The colon : joins a property to its value.", size=21, fill=LINE),
+              text(320, 458, "The semicolon ; ends the declaration.", size=21, fill=LINE)]
+    write("css-rule-parts.svg", svg("The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The property color is the thing to change. The colon joins the property to its value. The value red is its setting. The semicolon ends the declaration. color: red; is a declaration: a property, a colon, a value and a semicolon. The curly brackets hold the declarations. Every rule follows selector { property: value; }", parts))
 
     # 4. Three places for CSS
     rows = [(BLUE, "1. Inline style", [[("<p ", C_TAG), ("style", PROP), ("=", C_TEXT), ('"color: red;"', VAL), (">", C_TAG)]], "One tag only"),
@@ -162,12 +185,12 @@ def section_2():
     write("css-tag-selector.svg", svg("The rule p { color: blue; } in styles.css, and the page it makes: a black heading Pets and three paragraphs, Dogs bark, Cats purr and Fish swim, all in blue. A tag selector picks every element of that kind. The h1 is a different tag, so it is not changed", parts))
 
     # 2. Grouping with a comma
+    gp, g_at = fcode(330, 98, 290, 100, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20)
     parts = [text(320, 40, "Group selectors with a comma", size=26, bold=True),
              text(165, 84, "Two rules", size=22, bold=True, fill=RED[1]),
              *code_panel(20, 98, 290, 100, [css_line("h1", "color", "navy"), css_line("h2", "color", "navy")], size=20),
              text(475, 84, "One rule", size=22, bold=True, fill=GREEN[1]),
-             *code_panel(330, 98, 290, 100, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20),
-             f'<circle cx="374" cy="126" r="11" fill="none" stroke="#86efac" stroke-width="3"/>',
+             *gp, ring(g_at(0, 2)[0], g_at(0, 2)[1] + 5, 9),
              text(320, 238, "Both give the same result", size=22, bold=True),
              box(120, 256, 400, 110, WHITE, rx=10),
              text(320, 304, "Big heading", size=34, bold=True, fill="#1e3a8a"),
@@ -176,14 +199,14 @@ def section_2():
     write("css-grouping.svg", svg("Two ways to style h1 and h2 the same. On the left, two rules: h1 color navy and h2 color navy. On the right, one rule with a comma between the selectors: h1, h2 color navy. Both give navy headings. A comma lets selectors share one rule, so you write it once", parts))
 
     # 3. A class selector starts with a dot
+    cp, c_at = fcode(386, 96, 234, 116, [[(".note", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20)
     parts = [text(320, 40, "A class selector starts with a dot", size=26, bold=True),
              text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
              *code_panel(20, 96, 340, 116, [[("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Milk</p>", C_TAG)],
                                             [("<p>", C_TAG), ("Bread</p>", C_TAG)],
                                             [("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Eggs</p>", C_TAG)]], size=18),
              text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
-             *code_panel(386, 96, 234, 116, [[(".note", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
-             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             *cp, ring(*c_at(0, 0), 9),
              text(320, 254, "The page", size=22, bold=True),
              box(20, 268, 180, 70, WHITE, rx=10), text(110, 314, "Milk", size=28, bold=True, fill="#dc2626"),
              box(230, 268, 180, 70, WHITE, rx=10), text(320, 314, "Bread", size=28, bold=True, fill=page_ink),
@@ -193,13 +216,13 @@ def section_2():
     write("css-class-selector.svg", svg("A class selector. The HTML has three paragraphs: Milk and Eggs have class=note, and Bread has no class. The rule .note color red, with a dot before the class name, makes Milk and Eggs red and leaves Bread black. Many elements can share one class", parts))
 
     # 4. An id selector starts with a hash sign
+    ip, i_at = fcode(386, 96, 234, 110, [[("#top", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20)
     parts = [text(320, 40, "An id selector starts with #", size=26, bold=True),
              text(190, 82, "index.html", size=21, bold=True, fill=BLUE[1], mono=True),
              *code_panel(20, 96, 340, 110, [[("<h1 ", C_TAG), ("id", PROP), ("=", C_TEXT), ('"top"', VAL), (">Pets</h1>", C_TAG)],
                                            [("<p>", C_TAG), ("Dogs bark.", C_TEXT), ("</p>", C_TAG)]], size=18),
              text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
-             *code_panel(386, 96, 234, 110, [[("#top", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("red", VAL), (";", PUN)], [("}", PUN)]], size=20),
-             f'<circle cx="406" cy="124" r="12" fill="none" stroke="#86efac" stroke-width="3"/>',
+             *ip, ring(*i_at(0, 0), 9),
              text(320, 236, "The page", size=22, bold=True),
              box(120, 252, 400, 108, WHITE, rx=10),
              text(140, 302, "Pets", size=36, anchor="start", bold=True, fill="#dc2626"),
@@ -225,9 +248,9 @@ def section_2():
     write("css-descendant-selector.svg", svg("A descendant selector. The rule nav a color red has a space between nav and a, which means a inside nav. The links Home and About are inside the nav, so they are red. The link Contact is outside the nav, so it is not changed", parts))
 
     # 6. The universal selector
+    up, u_at = fcode(20, 64, 290, 120, [[("*", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=22)
     parts = [text(320, 40, "The * picks everything", size=26, bold=True),
-             *code_panel(20, 64, 290, 120, [[("*", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=22),
-             f'<circle cx="43" cy="95" r="16" fill="none" stroke="#86efac" stroke-width="3"/>',
+             *up, ring(*u_at(0, 0), 16),
              arrow("M316 124H346", width=5),
              box(352, 64, 268, 270, WHITE, rx=10),
              text(372, 118, "Heading", size=32, anchor="start", bold=True, fill="#1e3a8a"),
@@ -271,12 +294,12 @@ def section_3():
              text(497, 141, "Book Club", size=26, bold=True, fill="#ffffff"),
              box(20, 214, 290, 92, AMBER, rx=10), text(165, 250, "color", size=24, bold=True, mono=True), text(165, 284, "colours the text", size=20),
              box(330, 214, 290, 92, BLUE, rx=10), text(475, 250, "background-color", size=21, bold=True, mono=True), text(475, 284, "colours the space behind", size=20),
-             text(320, 340, "Some of the 140 colour names", size=22, bold=True)]
+             text(320, 340, "Some of the 148 colour names", size=22, bold=True)]
     for i, name in enumerate(["crimson", "navy", "teal", "gold", "darkgreen"]):
         x = 20 + i * 122
         parts += [chip(x, 356, 112, 52, name), text(x + 56, 436, name, size=18, mono=True)]
     parts.append(text(320, 468, "Each name is one word, with no spaces.", size=20))
-    write("css-color-vs-background.svg", svg("Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the about 140 colour names: crimson, navy, teal, gold and darkgreen", parts))
+    write("css-color-vs-background.svg", svg("Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the 148 colour names: crimson, navy, teal, gold and darkgreen", parts))
 
     # 2. A hex code in three pairs
     parts = [text(320, 40, "A hex code has three pairs", size=26, bold=True),
@@ -396,8 +419,30 @@ def web_layers():
     write("css-web-layers.svg", svg("Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer", parts))
 
 
+NAMED = ["red", "orange", "gold", "yellow", "lime", "green", "darkgreen", "teal", "aqua", "turquoise", "skyblue", "blue",
+         "navy", "indigo", "purple", "violet", "orchid", "pink", "hotpink", "crimson", "coral", "salmon", "maroon", "brown",
+         "saddlebrown", "tan", "beige", "ivory", "honeydew", "lavender", "white", "silver", "darkgray", "gray", "darkslategray", "black"]
+
+
+def colour_names():
+    """36 common colour names, each with a swatch, its name and its hex code (new file css-named-colours.svg). Hex from matplotlib's CSS4 table."""
+    import matplotlib.colors as mc
+    cols, rh, y0 = 3, 52, 64
+    parts = [text(320, 40, "36 colour names and their hex codes", size=26, bold=True)]
+    for i, n in enumerate(NAMED):
+        x, y = 20 + (i % cols) * 204, y0 + (i // cols) * rh
+        hx = mc.CSS4_COLORS[n].lower()
+        parts += [f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="{hx}" stroke="#334155" stroke-width="2"/>',
+                  text(x + 50, y + 18, n, size=19, anchor="start", bold=True),
+                  text(x + 50, y + 38, hx, size=17, anchor="start", mono=True, fill=LINE)]
+    h = y0 + (len(NAMED) // cols) * rh + 10
+    parts[0:0] = []
+    write("css-named-colours.svg", svg("Thirty-six CSS colour names, each beside a square of its colour and its hex code", parts, h=h))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     web_layers()
+    colour_names()

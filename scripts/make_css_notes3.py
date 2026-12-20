@@ -25,7 +25,7 @@ TIPS = page(["<h1>Tips</h1>", '<p class="tip">Drink water.</p>', '<p class="tip"
 
 concepts = [
  {"id": "colour-names", "lesson": "colour-names", "title": "Colour names",
-  "intro": "<p>Two properties set colours. <code>color</code> sets the colour of the <strong>text</strong>. <code>background-color</code> sets the colour of the space <strong>behind</strong> an element. Put background-color on the <code>body</code> to colour the whole page. The easiest values are <strong>colour names</strong>: CSS knows about 140 of them, such as <code>navy</code>, <code>crimson</code> and <code>darkgreen</code>.</p>",
+  "intro": "<p>Two properties set colours. <code>color</code> sets the colour of the <strong>text</strong>. <code>background-color</code> sets the colour of the space <strong>behind</strong> an element. Put background-color on the <code>body</code> to colour the whole page. The easiest values are <strong>colour names</strong>: CSS knows 148 of them, such as <code>navy</code>, <code>crimson</code> and <code>darkgreen</code>.</p>",
   "terms": terms("background-color", "Colour name"),
   "steps": ["Decide what to colour: the text, or the space behind it.",
             "For the text, write <code>color</code>. For the space behind, write <code>background-color</code>.",

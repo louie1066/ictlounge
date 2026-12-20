@@ -63,7 +63,7 @@ def comment_check():
 ALT = {
     "plain": "The same HTML page twice. On the left, HTML only: a black heading Pet Club and black text on white. On the right, the same HTML with CSS: a white heading on a teal band and centred teal text on a pale blue page. HTML says what is on the page, and CSS says how it looks.",
     "first": "The rule h1 { color: red; } in the file styles.css, and the page it makes: the heading Hello is red, and the plain paragraph under it is not changed. A rule picks what to style, then says how to style it.",
-    "parts": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change, and the value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows the pattern selector { property: value; }.",
+    "parts": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The property color is the thing to change. The colon joins the property to its value. The value red is its setting. The semicolon ends the declaration. color: red; is a declaration. The curly brackets hold the declarations. Every rule follows the pattern selector { property: value; }.",
     "places": "Three places to write CSS. 1, an inline style: a style attribute on one tag, which styles only that tag. 2, a style tag in the head, which styles one page. 3, a stylesheet file called styles.css, which every page of a website can share. This course uses styles.css.",
     "link": "The head of index.html with a link tag: link rel equals stylesheet, href equals styles.css. An arrow joins it to the file styles.css, which holds a rule that makes h1 teal. href is the stylesheet's file name. The link goes in the head, and one stylesheet can style every page.",
     "layers": "Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer.",
@@ -82,6 +82,8 @@ T = {
     "Property": {"word": "Property", "say": "The thing you want to change, like colour or size.", "eg": "color: red;", "mark": "color"},
     "Value": {"word": "Value", "say": "The setting you give the property.", "eg": "color: red;", "mark": "red"},
     "Declaration": {"word": "Declaration", "say": "One property and its value. It ends with a semicolon.", "eg": "h1 { color: red; }", "mark": "color: red;"},
+    "Colon": {"word": "Colon", "say": "Joins a property to its value. Read it as \"is set to\".", "eg": "color: red;", "mark": ":"},
+    "Semicolon": {"word": "Semicolon", "say": "Ends a declaration. Never leave it out.", "eg": "color: red;", "mark": ";"},
     "Curly brackets": {"word": "Curly brackets", "say": "Hold the declarations for one selector.", "eg": "h1 { color: red; }", "mark": "{ color: red; }"},
     "Inline style": {"word": "Inline style", "say": "A style attribute on one tag. It styles only that tag.", "eg": "<p style=\"color: red;\">", "mark": "style=\"color: red;\""},
     "style tag": {"word": "style tag", "say": "Holds rules in the head of one page.", "eg": "<style> ... </style>", "mark": "<style>"},
@@ -218,7 +220,7 @@ lessons.append({"id": "your-first-rule", "title": "Your First Rule",
    "image": img("css-first-rule", ALT["first"]),
    "code": HELLO,
    "files": css("h1 { color: red; }"),
-   "after": "<ul><li>Try it. The heading is red. The paragraph is not changed, because the rule only picks h1.</li><li>Change <code>red</code> to <code>blue</code> and press Run.</li><li>Try <code>darkorange</code> too. CSS knows about 140 colour names.</li></ul>",
+   "after": "<ul><li>Try it. The heading is red. The paragraph is not changed, because the rule only picks h1.</li><li>Change <code>red</code> to <code>blue</code> and press Run.</li><li>Try <code>darkorange</code> too. CSS knows 148 colour names.</li></ul>",
    "cheat": [{"code": "h1 { color: red; }", "say": "A rule that makes every h1 red."}]},
   {"type": "quiz", "ask": "Which word does CSS use for the colour of text?",
    "options": ["color", "colour", "text-color", "font-colour"], "answer": 0,
@@ -261,24 +263,35 @@ lessons.append({"id": "your-first-rule", "title": "Your First Rule",
 # ---------- Lesson 3 ----------
 CAFE = page(["<h1>Cafe Menu</h1>", "<p>Soup of the day:", "  tomato.</p>"], "Cafe")
 lessons.append({"id": "parts-of-a-rule", "title": "The Parts of a Rule",
- "summary": "Name the selector, property, value, declaration and curly brackets of a rule, and write a rule with several declarations.",
+ "summary": "Name the selector, property, colon, value, semicolon, declaration and curly brackets of a rule, and write a rule with several declarations.",
  "steps": [
-  {"type": "learn", "title": "Five parts",
+  {"type": "learn", "title": "Seven parts",
    "html": "<p>Every rule is made of the same parts. Look at <code>h1 { color: red; }</code>.</p>"
            "<p>The <strong>selector</strong> comes first. It picks which elements to style.</p><!--term-->"
            "<p>The <strong>property</strong> is what you want to change.</p><!--term-->"
+           "<p>The <strong>colon</strong> joins the property to its value. Read it as \"is set to\".</p><!--term-->"
            "<p>The <strong>value</strong> is the new setting for the property.</p><!--term-->"
+           "<p>The <strong>semicolon</strong> ends the declaration.</p><!--term-->"
            "<p>A property, a colon, a value and a semicolon make a <strong>declaration</strong>.</p><!--term-->"
            "<p>The <strong>curly brackets</strong> hold the declarations.</p><!--term-->",
-   "terms": [T["Selector"], T["Property"], T["Value"], T["Declaration"], T["Curly brackets"]],
+   "terms": [T["Selector"], T["Property"], T["Colon"], T["Value"], T["Semicolon"], T["Declaration"], T["Curly brackets"]],
    "image": img("css-rule-parts", ALT["parts"]),
    "code": CAFE,
    "files": css("h1 { color: brown; }"),
    "after": "<ul><li>Try it. The selector is <code>h1</code>, the property is <code>color</code> and the value is <code>brown</code>.</li><li>Change the selector to <code>p</code> and press Run. Now the paragraph is brown instead.</li></ul>",
-   "cheat": [{"code": "selector { property: value; }", "say": "The parts of every rule."}]},
+   "cheat": [{"code": "selector { property: value; }", "say": "The parts of every rule."},
+            {"code": "h1", "say": "selector: what to style."},
+            {"code": "{ }", "say": "curly brackets: hold the declarations."},
+            {"code": "color", "say": "property: what to change."},
+            {"code": ":", "say": "colon: joins the property to its value."},
+            {"code": "red", "say": "value: the setting."},
+            {"code": ";", "say": "semicolon: ends the declaration."}]},
   {"type": "quiz", "ask": "In the rule <code>p { color: green; }</code>, which part is the value?",
    "options": ["green", "p", "color", "{ }"], "answer": 0,
    "explain": "The value is the setting after the colon. p is the selector, color is the property, and { } are the curly brackets."},
+  {"type": "quiz", "ask": "What does the colon do in <code>color: red;</code>?",
+   "options": ["It ends the declaration", "It joins the property to its value", "It starts the rule", "It marks a comment"], "answer": 1,
+   "explain": "The colon joins the property to its value, so color: red; reads as color is set to red. The semicolon is what ends the declaration."},
   {"type": "learn", "title": "Many declarations",
    "html": "<p>One rule can hold many declarations. Put each one on its own line and indent it with two spaces. It is easier to read.</p>"
            "<p>Every declaration ends with a <strong>semicolon</strong>. The browser uses it to see where one declaration stops and the next one starts.</p>",
@@ -332,9 +345,9 @@ lessons.append({"id": "where-css-lives", "title": "Where CSS Lives",
    "after": "<ul><li>Try it. The style tag makes the h1 navy. The inline style makes only the first paragraph red.</li><li>An inline style styles one tag. A style tag styles one page.</li></ul>",
    "cheat": [{"code": "<p style=\"color: red;\">", "say": "An inline style: one tag only."},
              {"code": "<style>\n  h1 { color: navy; }\n</style>", "say": "A style tag in the head: one page."}]},
-  {"type": "quiz", "ask": "Which place for CSS styles only one tag?",
+  {"type": "quiz", "ask": "Which method writes CSS directly inside one HTML tag?",
    "options": ["An inline style", "A style tag", "A stylesheet", "A link tag"], "answer": 0,
-   "explain": "An inline style is written on one tag, so it only styles that tag. A style tag styles one page, and a stylesheet can style many pages."},
+   "explain": "An inline style is the style attribute written inside one tag, so it only styles that tag. A style tag styles one page, and a stylesheet can style many pages."},
   {"type": "learn", "title": "A stylesheet file",
    "html": "<p>The third place is a separate file of rules called a <strong>stylesheet</strong>. Its name ends in .css. In this course it is always <code>styles.css</code>.</p><!--term-->"
            "<p>A <strong>link tag</strong> in the head of the page joins the stylesheet to the page. <code>href</code> holds the file name.</p><!--term-->"
@@ -468,13 +481,13 @@ lessons.append({"id": "section-1-quiz-and-project", "title": "Section 1 Quiz and
    "extra": ["<!--", "html", "color"],
    "explain": "A CSS comment is between /* and */. The body rule with background-color colours the whole page."},
   {"type": "code", "title": "Project: colour my page", "project": True,
-   "html": "<p>Style the Fun Run page in styles.css. Look at the Goal for one idea. Your colours can be different.</p><ul>"
+   "html": "<p>Style the Fun Run page in styles.css. Make your page look like the Goal. Use these exact colours.</p><ol>"
            "<li>Start with a <strong>comment</strong> that says what the file is for.</li>"
-           "<li>Give the <strong>body</strong> a background colour.</li>"
-           "<li>Give the <strong>h1</strong> a text colour, a background colour and <code>text-align: center</code>.</li>"
-           "<li>Give the <strong>h2</strong> headings a text colour.</li>"
-           "<li>Give the <strong>p</strong> paragraphs a text colour.</li></ul>"
-           "<p>All the text must be easy to read. <strong>Extra challenge:</strong> add a second declaration to the p rule, such as <code>font-size: 20px;</code>.</p>",
+           "<li><strong>body</strong>: background colour <code>honeydew</code>.</li>"
+           "<li><strong>h1</strong>: text <code>white</code>, background colour <code>darkgreen</code> and <code>text-align: center</code>.</li>"
+           "<li><strong>h2</strong> headings: text colour <code>darkgreen</code>.</li>"
+           "<li><strong>p</strong> paragraphs: text colour <code>darkslategray</code>.</li></ol>"
+           "<p>Tick off each item as you go. <strong>Extra challenge:</strong> add a second declaration to the p rule, such as <code>font-size: 20px;</code>.</p>",
    "starter": RUN,
    "files": css(""),
    "hint": "Write a comment, then four rules: body, h1, h2 and p. The h1 rule has three declarations. Check the Goal, then press Run and compare.",
