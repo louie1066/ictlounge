@@ -1972,14 +1972,19 @@ def course_content(key, lessons, preview=False):
         cards = "".join(unit_card(key, topic, lessons, preview) for topic in topics)
         sections.append(f'<section class="course-section"><h2 class="section-title">{esc(heading)}</h2>'
                         f'<div class="grid">{cards}</div></section>')
-    body = "".join(sections) or '<p class="lead">No lessons yet. Check back soon.</p>'
+    bottom = f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+    if sections:
+        # The bottom breadcrumb sits inside the last section card (Mark, 20 Dec 2026).
+        sections[-1] = sections[-1][:-len("</section>")] + bottom + "</section>"
+        body = "".join(sections)
+    else:
+        body = f'<p class="lead">No lessons yet. Check back soon.</p>{bottom}'
     return (
         '<div class="lesson-layout course-layout">\n<article class="lesson">\n'
         f'<div class="course-card course-card--tiles{" course-card--numbered" if key == "igcse-ict" else ""}">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
         f'<section class="intro"><h1>{esc(name)}</h1>{home_carousel("../")}<p class="lead">{esc(description)}</p>{course_intro(key)}</section>'
         f'{body}'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
         f'</div>\n</article>\n{course_side(key)}</div>\n'
     )
 
@@ -6041,6 +6046,10 @@ def pycourse_index_content(course):
             f'<div><h2 class="pc-section-title">Section {section["number"]}: {esc(section["title"])}</h2>'
             f'<p class="pc-section-summary">{esc(section["summary"])}</p>{badge}'
             f'{pc_notes_button(section, " pc-notes-link--home")}{pc_practice_files(section, intro=False) if section["lessons"] else ""}</div></div>{body}</section>')
+    # The bottom breadcrumb sits inside the last section card (Mark, 20 Dec 2026).
+    bottom = f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+    if sections:
+        sections[-1] = sections[-1][:-len("</section>")] + bottom + "</section>"
     # Right-hand card: a link to each section on this page (as the lesson pages have their section menu)
     side_rows = "".join(
         f'<li><a href="#section-{sec["number"]}">{sec["number"]}. {esc(sec["title"])}</a></li>' if sec["lessons"]
@@ -6079,7 +6088,7 @@ def pycourse_index_content(course):
         '</div>'
         f'<div class="pc-sections">{"".join(sections)}</div>\n'
         f'</article>\n{side}</div>\n'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>{pc_trademark(course)}'
+        f'{pc_trademark(course)}'
     )
 
 

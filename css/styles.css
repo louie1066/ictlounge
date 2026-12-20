@@ -6403,8 +6403,12 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   .pc-home { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 20px; }
   .pc-sections { margin: 0 0 28px; }
   .pc-sections .pc-section { margin: 0; padding: 20px 0 0; border: 0; border-radius: 0; background: none; }
-  .pc-sections .pc-section + .pc-section { margin-top: 20px; border-top: 1px solid #d0d1d5; }
+  .pc-sections .pc-section + .pc-section { margin-top: 16px; border-top: 1px solid #d0d1d5; }
   :root[data-theme="dark"] .pc-sections .pc-section + .pc-section { border-top-color: var(--border); }
+}
+/* 20 Dec 2026 (Mark): coding course section cards sit 16px apart on tablet and up, the same distance as the ICT and CS course sections. */
+@media (min-width: 768px) { .pc-sections .pc-section { margin-bottom: 16px; } }
+@media (max-width: 767.98px) {
   .pc-progress { gap: 10px; }
 }
 @media print { .pc-nav, .pc-progress, .pc-toolbar { display: none !important; } .pc-js .pc-step { display: block; } }
