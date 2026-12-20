@@ -4390,6 +4390,9 @@ def magazine_games(body):
             if name == "Did you know?":
                 did = f'<div class="vga-did">{part.strip()}</div>'
             elif name in VGA_FACTS:
+                plain = re.sub(r"<[^>]+>", "", part)
+                if name == "Price at launch" and "no reliable record" in plain and len(plain) < 120:
+                    continue   # a tile that only says no price is known is left out (Mark, 20 Dec 2026); tiles with other facts stay
                 facts.append(f'<div class="vga-fact vga-fact--{VGA_FACT_CLASS[name]}">{part.strip()}</div>')
             else:
                 story.append(f'<div class="vga-part">{part.strip()}</div>')
