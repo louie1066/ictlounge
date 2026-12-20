@@ -5171,8 +5171,11 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Excel Basic tasks (js/excel-course.js, runChecks): value (the cell's result "is" a number, text or true/false; "tol"; "formula": true
 # if it must be a formula), uses_function (the cell's formula uses "name", such as SUM), uses_refs (a formula with at least "min"
 # cell references and no typed numbers, except those in "allow"), absolute_ref (the formula uses "ref" as $E$1, never as E1),
-# text (the cell holds this text: "is", "" for empty, or "has"). A "sheet" with "fill": true shows Copy, Paste, Fill down and Fill right buttons.
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text"}
+# text (the cell holds this text: "is", "" for empty, or "has"), format (every cell in "cell", such as B2 or A1:D1, has the formats in
+# "is": see SHEET_FORMAT_KEYS). A "sheet" with "fill": true shows Copy, Paste, Fill down and Fill right buttons; "ribbon": true shows the
+# mini ribbon (Font, Alignment, Number); "fmt" gives starting formats; solution lines like "Format A1:D1: Bold, Centre" apply formats.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format"}
+SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
 PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -5241,8 +5244,11 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    if course["lang"] == "sheet" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("cell", ""))):
-                        sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters)")
+                    cell_re = r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] == "format" else r"[A-Z]{1,2}[1-9]\d?"
+                    if course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
+                        sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
+                    if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
+                        sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
                     if check["type"] == "absolute_ref" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("ref", ""))):
                         sys.exit(f"{where}: an absolute_ref check needs \"ref\", such as E1 (written without $ signs)")
                     if check["type"] == "value" and "is" not in check or check["type"] == "uses_function" and not check.get("name") or check["type"] == "text" and ("is" in check) == ("has" in check):
@@ -5629,6 +5635,14 @@ def pc_sheet_table(sheet, caption=""):
     right and text on the left, as in Excel. Used for "Predict" questions, and inside examples for when scripts are off."""
     cols, rows = xl_cols(sheet)
     cells, target, bold = sheet.get("cells", {}), set(sheet.get("target", [])), set(sheet.get("bold", []))
+    fmt = sheet.get("fmt", {})
+    covered, spans = set(), {}
+    for anchor, f in fmt.items():   # merged cells
+        if f.get("mg"):
+            a, z = (re.fullmatch(r"([A-Z]+)(\d+)", x).groups() for x in f["mg"].split(":"))
+            c1, c2, r1, r2 = ord(a[0][-1]) - 64, ord(z[0][-1]) - 64, int(a[1]), int(z[1])
+            spans[anchor] = (c2 - c1 + 1, r2 - r1 + 1)
+            covered |= {f"{chr(64 + c)}{r}" for c in range(c1, c2 + 1) for r in range(r1, r2 + 1)} - {anchor}
     head = '<th class="xl-corner" aria-hidden="true"></th>' + "".join(f'<th scope="col" class="xl-colhead">{chr(64 + c)}</th>' for c in range(1, cols + 1))
     body = ""
     for r in range(1, rows + 1):
@@ -5637,12 +5651,22 @@ def pc_sheet_table(sheet, caption=""):
             key = f"{chr(64 + c)}{r}"
             raw = cells.get(key, "")
             kind = "raw" if raw.startswith("=") else "number" if raw and XL_NUMBER.match(raw) and re.search(r"\d", raw) else "text" if raw else "empty"
-            cls = f"xl-cell xl-k-{kind}" + (" is-target" if key in target else "") + (" is-bold" if key in bold else "")
+            if key in covered:
+                continue
+            f = fmt.get(key, {})
+            cls = (f"xl-cell xl-k-{kind}" + (" is-target" if key in target else "") + (" is-bold" if key in bold or f.get("b") else "")
+                   + (" is-italic" if f.get("i") else "") + (" is-wrap" if f.get("wr") else ""))
             shown = raw[1:] if raw.startswith("'") else raw
-            tds += f'<td class="{cls}"><span class="xl-v">{esc(shown)}</span></td>'
+            style = ";".join(x for x in (f"background-color:{f['bg']}" if f.get("bg") else "", f"color:{f['fc']}" if f.get("fc") else "",
+                                         f"font-size:{0.95 * f['sz'] / 11:.3f}rem" if f.get("sz") else "") if x)
+            span = spans.get(key, (1, 1))
+            attrs = (f' style="{style}"' if style else "") + (f' colspan="{span[0]}"' if span[0] > 1 else "") + (f' rowspan="{span[1]}"' if span[1] > 1 else "")
+            align = f' style="text-align:{f["al"]}"' if f.get("al") else ""
+            tds += f'<td class="{cls}"{attrs}><span class="xl-v"{align}>{esc(shown)}</span></td>'
         body += f'<tr><th scope="row" class="xl-rowhead">{r}</th>{tds}</tr>'
     cap = f'<caption class="visually-hidden">{esc(caption)}</caption>' if caption else ""
-    return (f'<div class="xl-static"><div class="xl-scroll"><table class="xl-grid">{cap}<thead><tr>{head}</tr></thead>'
+    paper = " xl--paper" if fmt or sheet.get("ribbon") else ""
+    return (f'<div class="xl-static{paper}"><div class="xl-scroll"><table class="xl-grid">{cap}<thead><tr>{head}</tr></thead>'
             f'<tbody>{body}</tbody></table></div></div>')
 
 
@@ -5650,6 +5674,14 @@ def pc_sheet(sheet):
     """An example spreadsheet in a lesson or notes page: js/excel-course.js turns it into a sheet to try (nothing is saved)."""
     return (f'<div class="xl-example" data-xl-sheet="{esc(json.dumps(sheet))}">{pc_sheet_table(sheet, "Example spreadsheet")}'
             '<noscript><p class="tool-noscript">The practice spreadsheet needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
+
+
+def pc_sheet_solution(sheet):
+    """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
+    formats, such as $4.50 and 15%, as Excel would."""
+    if sheet.get("fmt"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False})
+    return pc_sheet_table(sheet, "Solution")
 
 
 XL_ICON = ('<svg class="xl-inexcel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
@@ -6099,7 +6131,7 @@ def pc_notes_concept(section, concept, number):
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
             f'<p class="pc-tiles-label">Try it here:</p>{pc_sheet(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{pc_sheet_table(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+            f'{pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small spreadsheet. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js"):

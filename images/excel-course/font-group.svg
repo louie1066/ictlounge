@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four ways to change text. Bold makes the word Total thicker. Italic slants the word Note. Font size 16 makes the title bigger than size 11. Font colour Dark blue changes the colour of the letters but not the cell</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four ways to change text</text>
+  <rect x="30" y="62" width="220" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140" y="103" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bold</text>
+  <path d="M258 94H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="310" y="66" width="300" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="318" y="102.4" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <rect x="30" y="144" width="220" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140" y="185" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Italic</text>
+  <path d="M258 176H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="310" y="148" width="300" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="318" y="184.4" font-size="24" text-anchor="start" fill="#1e293b" font-style="italic" xml:space="preserve">Note</text>
+  <rect x="30" y="226" width="220" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140" y="267" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Font size 16</text>
+  <path d="M258 258H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="310" y="230" width="300" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="318" y="268.5" font-size="30" text-anchor="start" fill="#1e293b" xml:space="preserve">Club fees</text>
+  <rect x="30" y="308" width="220" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140" y="349" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Font colour</text>
+  <path d="M258 340H300" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="310" y="312" width="300" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="318" y="348.4" font-size="24" text-anchor="start" fill="#1F3864" font-weight="700" xml:space="preserve">Club fees</text>
+  <rect x="30" y="400" width="580" height="66" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="432" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The words stay the same.</text>
+  <text x="320" y="457" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Only how they look changes</text>
+</svg>

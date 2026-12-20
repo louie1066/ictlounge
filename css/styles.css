@@ -8558,6 +8558,42 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-trademark { max-width: var(--page-max); margin: 8px auto 0; padding: 0 var(--pad); font-size: 0.82rem; color: var(--text-muted); text-align: center; }
 .xl-c-ref { color: var(--xl-green); font-weight: 700; }
 .xl-c-cell { color: var(--text-muted); }
+/* Excel Basic Section 5: formats. A sheet that can be formatted is drawn as white "paper" in both themes, as in Excel, so cell
+   colours look the same as they will in Excel. Given and target cells lose their tint there (a tint would look like a fill colour). */
+.xl--paper .xl-scroll { --surface: #ffffff; --text: #1f1f1f; --title: #1f1f1f; --table-head: #f0f0f0; --xl-grid: #d4d4d4; --xl-given: #ffffff;
+  --xl-target: #ffffff; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-green: #107c41; color-scheme: light; }
+.xl--paper .xl-cell.is-target { outline: 1px dashed #8a8a8a; outline-offset: -4px; }
+.xl--paper .xl-k-error { color: #c00000; }
+.xl-cell.is-italic { font-style: italic; }
+.xl-cell.is-wrap, .xl-cell.is-wrap .xl-v { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.xl-cell.is-wrap { height: auto; padding-top: 4px; padding-bottom: 4px; vertical-align: bottom; }
+.xl-cell.has-bg.is-sel, .xl-cell.has-bg.is-inrange { background-image: linear-gradient(rgba(16, 124, 65, 0.16), rgba(16, 124, 65, 0.16)); }
+.xl-static.xl--paper .xl-scroll { background: #fff; }
+.xl-ribbon { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 6px; border: 1px solid var(--xl-grid); border-radius: 6px; background: var(--table-head); }
+.xl-rgroup { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0 6px; border-right: 1px solid var(--xl-grid); }
+.xl-rgroup:last-child { border-right: 0; }
+.xl-rrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+.xl-rlabel { font-size: 0.75rem; color: var(--text-muted); }
+.xl-rb { display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 36px; min-height: 36px; padding: 2px 8px; font: inherit; font-size: 0.9rem;
+  color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; cursor: pointer; }
+.xl-rb:hover { border-color: var(--xl-green); }
+.xl-rb:focus-visible, .xl-rsel:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.xl-rb[aria-pressed="true"] { background: var(--xl-head-sel); border-color: var(--xl-green); box-shadow: inset 0 0 0 1px var(--xl-green); }
+.xl-rb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.xl-rb-b, .xl-rb-i { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
+.xl-rb-arrow { font-size: 0.8rem; font-weight: 700; }
+.xl-rselwrap { position: relative; display: inline-flex; align-items: center; gap: 3px; }
+.xl-rsel { min-height: 36px; max-width: 9.5rem; padding: 2px 4px; font: inherit; font-size: 0.88rem; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-rs-size .xl-rsel { width: 3.6rem; }
+.xl-swatch { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; box-sizing: border-box; font-weight: 700; font-family: Georgia, serif; }
+.xl-swatch-fc { border-bottom: 4px solid #000; line-height: 1; color: #1f1f1f; background: #ffffff; border-radius: 3px 3px 0 0; }
+.xl-swatch-bg { border: 1px solid var(--xl-grid); border-radius: 3px; background-image: none; }
+@media (max-width: 767.98px) {
+  .xl-ribbon { gap: 4px; padding: 4px; }
+  .xl-rgroup { width: 100%; border-right: 0; border-bottom: 1px solid var(--xl-grid); padding: 0 0 4px; }
+  .xl-rgroup:last-child { border-bottom: 0; }
+  .xl-rb, .xl-rsel { min-height: 40px; }
+}
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }

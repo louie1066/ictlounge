@@ -572,8 +572,224 @@ def section_4():
     write("exchange-rate.svg", svg("A book costs 10 dollars. The exchange rate in E2 is 0.8, so the formula =B2*$E$2 shows 8 pounds. Every row uses the same rate in E2", parts))
 
 
+def section_5():
+    def cellbox(x, y, w, h, s, fill="#ffffff", color=INK, size=21, bold=False, italic=False, align="left", stroke=GRIDL, sw=1.5):
+        tx = x + 8 if align == "left" else x + w - 8 if align == "right" else x + w / 2
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+                + text(tx, y + h / 2 + size * 0.35, s, size=size, bold=bold, italic=italic, fill=color, anchor={"left": "start", "right": "end"}.get(align, "middle")))
+
+    def rbtn(x, y, w, label, size=20, bold=False, italic=False, pressed=False):
+        return (box(x, y, w, 38, ("#d3ecdc" if pressed else "#ffffff", XL if pressed else LINE), rx=5, sw=2)
+                + text(x + w / 2, y + 26, label, size=size, bold=bold, italic=italic))
+
+    # Course page picture: a small formatted table (bold header with a fill, money format, a border)
+    parts = [text(240, 44, "Making it look good", size=26, bold=True)]
+    x0, y0 = 40, 70
+    for k, (a, b) in enumerate([("Item", "Price"), ("Pen", "$1.50"), ("Book", "$7.99"), ("Bag", "$24.00")]):
+        yy = y0 + k * 56
+        head = k == 0
+        parts += [cellbox(x0, yy, 220, 56, a, fill="#DDEBF7" if head else "#ffffff", bold=head, size=24, stroke=INK if True else GRIDL, sw=2),
+                  cellbox(x0 + 220, yy, 180, 56, b, fill="#DDEBF7" if head else "#ffffff", bold=head, size=24, align="right" if not head else "center", stroke=INK, sw=2)]
+    parts += [text(240, 318, "Bold, colour, borders and money", size=20, fill=LINE)]
+    write("section-5-making-it-look-good.svg", svg("A small table with a bold header row in light blue, prices shown as money such as $1.50, and black borders round every cell", parts, h=340, w=480))
+
+    # 1. Home tab groups
+    parts = [text(320, 36, "The Home tab: three groups", size=26, bold=True),
+             box(20, 56, 600, 200, ("#f3f4f6", LINE), rx=8, sw=2)]
+    parts += [rbtn(34, 74, 40, "B", bold=True), rbtn(80, 74, 40, "I", italic=True), box(126, 74, 60, 38, ("#ffffff", LINE), rx=5, sw=2), text(156, 100, "11", size=20),
+              rbtn(34, 122, 46, "A"), f'<rect x="40" y="152" width="34" height="5" fill="#C00000"/>',
+              box(86, 122, 46, 38, ("#ffffff", LINE), rx=5, sw=2), f'<rect x="96" y="130" width="26" height="22" fill="#FFF2CC" stroke="{LINE}" stroke-width="1.5"/>',
+              box(138, 122, 48, 38, ("#ffffff", LINE), rx=5, sw=2), f'<rect x="148" y="130" width="28" height="22" fill="none" stroke="{INK}" stroke-width="2.5"/>',
+              text(110, 244, "Font", size=22, bold=True), f'<path d="M206 66V246" stroke="{GRIDL}" stroke-width="2"/>']
+    for k, (y1, w1) in enumerate([(84, 26), (84, 18), (84, 26)]):
+        bx = 222 + k * 48
+        lines = {0: [(0, 26), (0, 16), (0, 26)], 1: [(0, 26), (5, 16), (0, 26)], 2: [(0, 26), (10, 16), (0, 26)]}[k]
+        parts.append(box(bx, 74, 42, 38, ("#ffffff", LINE), rx=5, sw=2))
+        for j, (off, ln) in enumerate(lines):
+            parts.append(f'<path d="M{bx + 8 + off} {84 + j * 9}h{ln}" stroke="{INK}" stroke-width="2.5"/>')
+    parts += [rbtn(222, 122, 138, "Wrap Text", size=18), rbtn(222, 168, 168, "Merge & Center", size=18),
+              text(306, 244, "Alignment", size=22, bold=True), f'<path d="M402 66V246" stroke="{GRIDL}" stroke-width="2"/>',
+              box(416, 74, 190, 38, ("#ffffff", LINE), rx=5, sw=2), text(428, 100, "General", size=20, anchor="start"), text(592, 99, "\u25be", size=18, anchor="end"),
+              rbtn(416, 122, 44, "%"), rbtn(466, 122, 66, ".0\u2192.00", size=16), rbtn(538, 122, 66, ".00\u2192.0", size=16),
+              text(511, 244, "Number", size=22, bold=True),
+              box(20, 274, 600, 190, AMBER, rx=12),
+              text(320, 306, "Font: letters, colours and borders", size=21, bold=True),
+              text(320, 342, "Alignment: where things sit in a cell", size=21, bold=True),
+              text(320, 380, "Number: how numbers look", size=21, bold=True),
+              text(320, 428, "Select the cells first, then click a button", size=21)]
+    write("home-tab-groups.svg", svg("The Home tab of the Excel ribbon with three groups labelled: Font, with Bold, Italic, font size, font colour, fill colour and borders; Alignment, with left, centre, right, Wrap Text and Merge and Center; and Number, with the Number Format box, Percent Style and the decimal buttons", parts))
+
+    # 2. Font group: bold, italic, size, colour
+    parts = [text(320, 36, "Four ways to change text", size=26, bold=True)]
+    rows = [("Bold", "Total", dict(bold=True)), ("Italic", "Note", dict(italic=True)), ("Font size 16", "Club fees", dict(size=30)), ("Font colour", "Club fees", dict(color="#1F3864", bold=True))]
+    for k, (lab, word, kw) in enumerate(rows):
+        yy = 62 + k * 82
+        parts += [box(30, yy, 220, 64, BLUE, rx=10), text(140, yy + 41, lab, size=22, bold=True),
+                  arrow(f"M258 {yy + 32}H300", width=4),
+                  cellbox(310, yy + 4, 300, 56, word, size=kw.get("size", 24), bold=kw.get("bold", False), italic=kw.get("italic", False), color=kw.get("color", INK), stroke=LINE, sw=2)]
+    parts += [box(30, 400, 580, 66, AMBER, rx=12), text(320, 432, "The words stay the same.", size=21, bold=True), text(320, 457, "Only how they look changes", size=19)]
+    write("font-group.svg", svg("Four ways to change text. Bold makes the word Total thicker. Italic slants the word Note. Font size 16 makes the title bigger than size 11. Font colour Dark blue changes the colour of the letters but not the cell", parts))
+
+    # 3. Fill colour vs font colour
+    parts = [text(320, 36, "Font colour or fill colour?", size=26, bold=True),
+             text(170, 84, "Font colour: red", size=22, bold=True), cellbox(60, 104, 220, 80, "Total", color="#C00000", size=32, bold=True, align="center", stroke=LINE, sw=2),
+             text(170, 222, "The letters change", size=20), text(170, 248, "colour", size=20),
+             text(470, 84, "Fill colour: light yellow", size=22, bold=True), cellbox(360, 104, 220, 80, "Total", fill="#FFF2CC", size=32, bold=True, align="center", stroke=LINE, sw=2),
+             text(470, 222, "The cell behind", size=20), text(470, 248, "changes colour", size=20),
+             box(40, 300, 560, 160, ("#f1f5f9", LINE), rx=12),
+             text(320, 338, "On the Home tab, both are in the Font group:", size=20, bold=True),
+             text(320, 376, "the red A is font colour,", size=21), text(320, 408, "the paint pot is fill colour", size=21),
+             text(320, 442, "Use light fills, so dark text stays easy to read", size=18, fill=LINE)]
+    write("fill-and-font-colour.svg", svg("Two cells side by side. In the first, the font colour is red: the letters are red and the cell is white. In the second, the fill colour is light yellow: the cell is yellow behind black letters", parts))
+
+    # 4. Borders and gridlines
+    def table(x, y, grid_col, border):
+        out = []
+        for r, (a, b) in enumerate([("Team", "Won"), ("Red", "4"), ("Blue", "3")]):
+            for c, s_ in enumerate((a, b)):
+                out.append(f'<rect x="{x + c * 110}" y="{y + r * 46}" width="110" height="46" fill="#ffffff" stroke="{grid_col}" stroke-width="{2.5 if border else 1.5}"/>')
+                out.append(text(x + c * 110 + (10 if c == 0 else 100), y + r * 46 + 31, s_, size=21, bold=r == 0, anchor="start" if c == 0 else "end"))
+        return out
+    parts = [text(320, 36, "Gridlines do not print. Borders do", size=26, bold=True),
+             text(160, 82, "On screen", size=22, bold=True), *table(50, 98, "#c9ced6", False), text(160, 268, "pale gridlines", size=19, fill=LINE),
+             text(480, 82, "Printed", size=22, bold=True), box(370, 92, 220, 160, ("#ffffff", LINE), rx=4, sw=1.5)]
+    for r, (a, b) in enumerate([("Team", "Won"), ("Red", "4"), ("Blue", "3")]):
+        parts += [text(390, 130 + r * 46, a, size=21, bold=r == 0, anchor="start"), text(570, 130 + r * 46, b, size=21, bold=r == 0, anchor="end")]
+    parts += [text(480, 268, "no lines at all", size=19, fill=LINE),
+              text(160, 318, "With borders", size=22, bold=True), *table(50, 334, INK, True),
+              box(330, 330, 280, 130, AMBER, rx=12), text(470, 368, "Borders show on", size=21, bold=True), text(470, 398, "screen and on paper.", size=21, bold=True),
+              text(470, 436, "Home > Font > Borders", size=19)]
+    write("borders-and-gridlines.svg", svg("The same table twice. On screen it has pale grey gridlines. When printed, the gridlines are gone, but black borders added round the table still show", parts))
+
+    # 5. Alignment
+    parts = [text(320, 36, "Left, centre and right", size=26, bold=True)]
+    for k, (al, lab) in enumerate([("left", "Align left"), ("center", "Centre"), ("right", "Align right")]):
+        xx = 30 + k * 200
+        parts += [text(xx + 90, 82, lab, size=21, bold=True), cellbox(xx, 96, 180, 50, "Maths", align=al, bold=True, size=22, stroke=LINE, sw=2)]
+        for j, n in enumerate(["72", "58", "90"]):
+            parts.append(cellbox(xx, 146 + j * 44, 180, 44, n, align="right", size=21, stroke=GRIDL))
+    parts += [box(30, 304, 580, 158, ("#f1f5f9", LINE), rx=12),
+              text(320, 340, "Text starts on the left. Numbers sit on the right.", size=20, bold=True),
+              text(320, 378, "Align a heading right (or centre it)", size=20), text(320, 408, "so it sits over its numbers", size=20),
+              text(320, 444, "Home > Alignment", size=19, fill=LINE)]
+    write("cell-alignment.svg", svg("Three cells showing the word Maths aligned left, centred and aligned right. Under them, a column of numbers lines up on the right, so the heading aligned right sits over the numbers", parts))
+
+    # 6. Wrap text and merge and centre
+    parts = [text(320, 34, "Wrap Text and Merge & Center", size=26, bold=True),
+             text(30, 78, "Without Wrap Text", size=20, bold=True, anchor="start"),
+             f'<rect x="30" y="92" width="150" height="44" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>',
+             f'<clipPath id="cw"><rect x="30" y="92" width="150" height="44"/></clipPath>',
+             f'<g clip-path="url(#cw)">{text(38, 121, "Total cost for the trip", size=20, anchor="start")}</g>',
+             text(30, 162, "cut off", size=18, fill=RED[1], anchor="start"),
+             text(350, 78, "With Wrap Text", size=20, bold=True, anchor="start"),
+             f'<rect x="350" y="92" width="150" height="70" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>',
+             text(358, 120, "Total cost for", size=20, anchor="start"), text(358, 148, "the trip", size=20, anchor="start"),
+             text(350, 186, "two lines, taller row", size=18, fill=GREEN[1], anchor="start"),
+             arrow("M200 114H330", width=4),
+             f'<path d="M20 210H620" stroke="{GRIDL}" stroke-width="2" stroke-dasharray="6 6"/>',
+             text(30, 246, "Merge & Center over A1 to D1", size=20, bold=True, anchor="start")]
+    for c, L in enumerate("ABCD"):
+        parts.append(text(80 + c * 140, 284, L, size=19, bold=True, fill=LINE))
+    parts += [cellbox(10, 292, 560, 50, "Snack shop sales", align="center", bold=True, size=24, stroke=INK, sw=2.5)]
+    for c, s_ in enumerate(["Item", "Mon", "Tue", "Wed"]):
+        parts.append(cellbox(10 + c * 140, 342, 140, 44, s_, bold=True, size=20, align="left" if c == 0 else "right"))
+    parts += [box(30, 404, 580, 62, AMBER, rx=12), text(320, 432, "One wide cell, named A1. Use it for titles only", size=20, bold=True),
+              text(320, 456, "Alt + Enter starts a new line yourself", size=18)]
+    write("wrap-and-merge.svg", svg("Top: the heading Total cost for the trip is cut off in its cell; with Wrap Text it shows on two lines and the row is taller. Bottom: four cells A1 to D1 are merged into one, and the title Snack shop sales is centred over the table", parts))
+
+    # 7. Number formats: same number, different look
+    parts = [text(320, 36, "Same number, different look", size=26, bold=True),
+             box(30, 60, 580, 50, ("#ffffff", LINE), rx=4, sw=2), text(50, 93, "fx", size=20, italic=True, fill=LINE, anchor="start"),
+             text(90, 93, "0.15", size=24, mono=True, bold=True, anchor="start"), text(590, 93, "what the cell holds", size=18, fill=LINE, anchor="end")]
+    for k, (fmtname, shown) in enumerate([("General", "0.15"), ("Percentage", "15%"), ("Number, 1 place", "0.2")]):
+        xx = 30 + k * 200
+        parts += [text(xx + 90, 150, fmtname, size=20, bold=True), cellbox(xx, 164, 180, 56, shown, align="right", size=28, bold=True, stroke=LINE, sw=2)]
+    parts += [box(30, 252, 580, 92, BLUE, rx=12), text(130, 290, "4.5", size=30, mono=True, bold=True), arrow("M190 282H300", width=4),
+              text(245, 270, "Currency", size=18, fill=LINE), text(420, 290, "$4.50", size=30, bold=True),
+              text(320, 330, "a money sign and 2 decimal places", size=19),
+              box(30, 368, 580, 96, AMBER, rx=12), text(320, 404, "The number does not change.", size=22, bold=True),
+              text(320, 438, "Only what the cell shows changes", size=21)]
+    write("number-formats-look.svg", svg("One number, three looks. The cell holds 0.15. With the General format it shows 0.15, with the Percentage format it shows 15%, and the formula bar still shows 0.15. Below, 4.5 with the Currency format shows $4.50", parts))
+
+    # 8. Decimal places
+    parts = [text(320, 36, "Decrease and Increase Decimal", size=26, bold=True),
+             box(30, 58, 580, 50, ("#ffffff", LINE), rx=4, sw=2), text(50, 91, "fx", size=20, italic=True, fill=LINE, anchor="start"),
+             text(90, 91, "=B2/3", size=24, mono=True, bold=True, anchor="start"), text(590, 91, "same every time", size=18, fill=LINE, anchor="end")]
+    for k, (shown, lab) in enumerate([("3.333333333", "General"), ("3.33", "2 places"), ("3.3", "1 place"), ("3", "0 places")]):
+        yy = 130 + k * 66
+        parts += [cellbox(60, yy, 240, 52, shown, align="right", size=26, bold=True, stroke=LINE, sw=2), text(330, yy + 34, lab, size=21, anchor="start")]
+        if k < 3:
+            parts.append(arrow(f"M180 {yy + 54}V{yy + 64}", width=3))
+    parts += [box(440, 140, 160, 76, ("#ffffff", LINE), rx=8, sw=2), text(520, 176, ".00\u2192.0", size=22, bold=True), text(520, 204, "Decrease", size=18),
+              box(440, 236, 160, 76, ("#ffffff", LINE), rx=8, sw=2), text(520, 272, ".0\u2192.00", size=22, bold=True), text(520, 300, "Increase", size=18),
+              box(30, 404, 580, 62, AMBER, rx=12), text(320, 432, "Formulas still use the full number", size=21, bold=True),
+              text(320, 456, "Home > Number", size=18)]
+    write("decimal-places.svg", svg("The number 3.333333333 in a cell. Decrease Decimal shows it as 3.33, then 3.3, then 3. Increase Decimal adds the places back. The formula bar shows the same number every time", parts))
+
+    # 9. Dates are numbers
+    parts = [text(320, 36, "A date is a number of days", size=26, bold=True),
+             text(150, 82, "Short date", size=21, bold=True), cellbox(40, 96, 220, 56, "25/12/2026", align="right", size=26, bold=True, stroke=LINE, sw=2),
+             arrow("M276 124H362", width=4), text(320, 110, "General", size=18, fill=LINE),
+             text(490, 82, "General", size=21, bold=True), cellbox(380, 96, 220, 56, "46381", align="right", size=26, bold=True, stroke=LINE, sw=2),
+             text(320, 190, "46381 days after the start of 1900", size=20),
+             box(30, 224, 580, 150, BLUE, rx=12), text(320, 258, "So you can subtract dates", size=22, bold=True),
+             text(320, 302, "01/01/2027 \u2212 25/12/2026", size=26, mono=True, bold=True), text(320, 346, "= 7 days", size=26, bold=True),
+             box(30, 396, 580, 70, AMBER, rx=12), text(320, 426, "Day first or month first?", size=21, bold=True),
+             text(320, 454, "It depends on your computer's region settings", size=18)]
+    write("dates-are-numbers.svg", svg("The date 25/12/2026 in a cell. With the General format the same cell shows 46381, the number of days since the start of 1900. Below, 01/01/2027 minus 25/12/2026 equals 7 days", parts))
+
+    # 10. Readable table: before and after
+    data = [("Month", "Income", "Spent"), ("Jan", "120", "85"), ("Feb", "120", "110"), ("Mar", "150", "90")]
+    money = [("Month", "Income", "Spent"), ("Jan", "$120.00", "$85.00"), ("Feb", "$120.00", "$110.00"), ("Mar", "$150.00", "$90.00")]
+    parts = [text(320, 36, "Before and after", size=26, bold=True), text(160, 76, "Before", size=22, bold=True), text(480, 76, "After", size=22, bold=True)]
+    for r in range(4):
+        for c in range(3):
+            w = [88, 92, 90][c]
+            x = 14 + sum([88, 92, 90][:c])
+            parts.append(cellbox(x, 92 + r * 46, w, 46, data[r][c], size=19, align="left" if c == 0 or r == 0 else "right"))
+            w2 = [80, 110, 110][c]
+            x2 = 326 + sum([80, 110, 110][:c])
+            head = r == 0
+            parts.append(cellbox(x2, 92 + r * 46, w2, 46, money[r][c], size=19, bold=head, fill="#DDEBF7" if head else "#ffffff",
+                                 align="left" if c == 0 else "right" if not head else "center", stroke=INK if head else GRIDL, sw=2.5 if head else 1.5))
+    parts += [box(30, 302, 580, 164, ("#f1f5f9", LINE), rx=12),
+              text(320, 338, "A bold header row with a light fill", size=21, bold=True),
+              text(320, 372, "A line under the headings", size=21, bold=True),
+              text(320, 406, "Money in the Currency format, every row", size=21, bold=True),
+              text(320, 444, "One colour, used for a reason", size=19, fill=LINE)]
+    write("readable-table.svg", svg("The same table twice. Before: no formatting, plain numbers. After: a bold header row with a light blue fill and a line under it, and every money column in the Currency format, so it is much quicker to read", parts))
+
+    # 11. The finished invoice
+    cw = [220, 110, 70, 130]
+    xs = [55]
+    for w in cw:
+        xs.append(xs[-1] + w)
+    rows_ = [("Item", "Price", "Qty", "Total"), ("Paintbrushes, set of 10", "$4.50", "2", "$9.00"), ("Glue", "$1.25", "4", "$5.00"),
+             ("Card", "$0.60", "10", "$6.00"), ("Scissors", "$3.00", "1", "$3.00")]
+    parts = [cellbox(xs[0], 16, xs[-1] - xs[0], 52, "Invoice", align="center", bold=True, size=28, stroke=LINE, sw=2)]
+    y = 68
+    for r, row in enumerate(rows_):
+        h = 62 if r == 1 else 42
+        for c, s_ in enumerate(row):
+            head = r == 0
+            if r == 1 and c == 0:
+                parts.append(f'<rect x="{xs[c]}" y="{y}" width="{cw[c]}" height="{h}" fill="#ffffff" stroke="{INK}" stroke-width="2.2"/>')
+                parts += [text(xs[c] + 8, y + 26, "Paintbrushes,", size=19, anchor="start"), text(xs[c] + 8, y + 50, "set of 10", size=19, anchor="start")]
+                continue
+            parts.append(cellbox(xs[c], y, cw[c], h, s_, size=19, bold=head, fill="#E2EFDA" if head else "#ffffff",
+                                 align="left" if c == 0 else "center" if head else "right", stroke=INK, sw=2.2))
+        y += h
+    for lab, b, d in [("Subtotal", "", "$23.00"), ("Tax rate", "10%", "$2.30"), ("Total to pay", "", "$25.30")]:
+        parts += [cellbox(xs[0], y, cw[0], 42, lab, size=19, bold=lab == "Total to pay", stroke=GRIDL), cellbox(xs[1], y, cw[1], 42, b, size=19, align="right", stroke=GRIDL),
+                  cellbox(xs[2], y, cw[2], 42, "", stroke=GRIDL), cellbox(xs[3], y, cw[3], 42, d, size=19, align="right", bold=lab == "Total to pay", stroke=GRIDL)]
+        y += 42
+    parts += [text(320, y + 28, "Merged title, header fill, wrapped text, Currency and %", size=18, fill=LINE)]
+    write("invoice-layout.svg", svg("A finished invoice: the title Invoice merged and centred over four columns, a bold header row with a light fill, prices and totals in the Currency format, a long item name wrapped on two lines, a tax rate of 10%, and the total to pay, $25.30", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()
