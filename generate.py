@@ -21,6 +21,7 @@ import random
 import math
 import re
 import shutil
+import subprocess
 import sys
 from datetime import date, datetime
 from functools import lru_cache
@@ -2749,6 +2750,73 @@ def iso_date(value):
         except ValueError:
             continue
     return None
+
+
+def git_file_dates():
+    """The date of the last commit that changed each file under content/, read from git ({file: "YYYY-MM-DD"}).
+    Returns {} when git is missing or the history is shallow, because a shallow copy gives every file the same date."""
+    try:
+        run = lambda *args: subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        if run("rev-parse", "--is-shallow-repository").strip() != "false":
+            return {}
+        log = run("log", "--no-renames", "--format=@%cs", "--name-only", "--", "content")
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, day = {}, ""
+    for line in log.splitlines():   # newest commit first, so the first date seen for a file is its latest
+        if line.startswith("@"):
+            day = line[1:]
+        elif line and line not in dates:
+            dates[line] = day
+    return dates
+
+
+def add_git_lastmod(paths):
+    """Give pages that have no date yet a <lastmod> from git: tool and game pages from their own file, course lesson
+    pages from the section or notes file that holds them, course home pages from the newest file in the course.
+    A page that cannot be matched to a file is left without a date (a wrong date would be ignored)."""
+    dates = git_file_dates()
+    if not dates:
+        return
+    def ids_in(node, found):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("id", "slug") and isinstance(value, str):
+                    found.add(value)
+                ids_in(value, found)
+        elif isinstance(node, list):
+            for item in node:
+                ids_in(item, found)
+    sources = {}   # course folder -> {page name without .html: content file}
+    def course_sources(top):
+        if top not in sources:
+            sources[top] = {}
+            for path in sorted((ROOT / "content" / top).glob("*.json")):
+                found = set()
+                try:
+                    ids_in(json.loads(path.read_text(encoding="utf-8")), found)
+                except ValueError:
+                    continue
+                for name in found:
+                    sources[top].setdefault(name, f"content/{top}/{path.name}")
+        return sources[top]
+    for page in paths:
+        if LASTMOD.get(page) or "/" not in page:
+            continue
+        top, _, rest = page.partition("/")
+        stem = rest[:-5] if rest.endswith(".html") else rest
+        if top in ("tools", "games") and stem and stem != "index":
+            source = f"content/{top}/{stem}.html"
+        elif stem in ("", "index"):
+            source = max((f for f in dates if f.startswith(f"content/{top}/")), key=lambda f: dates[f], default="")
+        else:
+            notes = re.fullmatch(r"section-(\d+)-notes", stem)
+            quiz = re.fullmatch(r"section-(\d+)-quiz-and-project", stem)
+            source = (f"content/{top}/notes-{notes.group(1)}.json" if notes
+                      else f"content/{top}/section-{quiz.group(1)}.json" if quiz
+                      else course_sources(top).get(stem, ""))
+        if dates.get(source):
+            LASTMOD[page] = dates[source]
 
 
 def sitemap_xml(paths, page_images=None):
@@ -6675,6 +6743,7 @@ def main():
         nav_active="", content=not_found_content(), path=None,
         extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
     ))
+    add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
     write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
