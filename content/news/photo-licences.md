@@ -17,3 +17,5 @@ images/news/2026-12-13-ram-modules.webp | https://commons.wikimedia.org/wiki/Fil
 images/news/2026-12-13-tess-spacecraft.webp | https://commons.wikimedia.org/wiki/File:TESS_alone_high_res.jpg | Orbital ATK / NASA | Public domain | 2026-12-13
 images/news/2026-12-13-quantum-chip.webp | https://commons.wikimedia.org/wiki/File:Google_Sycamore_Chip_001.png | Google | CC BY 3.0 | 2026-12-13
 images/news/2026-12-13-exchange-no-patch.svg, 2026-12-13-google-school-defaults.svg, 2026-12-13-study-ads-rules.svg, 2026-12-13-f5-timeline.svg | drawn by us (SVG diagrams, no photo needed or usable) | ComputeLounge | own work | 2026-12-13
+images/news/2026-12-20-micron-ssd.webp | https://commons.wikimedia.org/wiki/File:Crucial_CT256M4SSD2_rear_20120123.jpg | Djsumdog | CC BY-SA 3.0 | 2026-12-20
+images/news/2026-12-20-google-web-setting.svg, 2026-12-20-states-lawsuit.svg, 2026-12-20-akira-takedown.svg, 2026-12-20-vcenter-dates.svg, 2026-12-20-titanium-access.svg, 2026-12-20-palit-specs.svg | drawn by us (SVG diagrams; no usable story-specific photo found on Wikimedia Commons) | ComputeLounge | own work | 2026-12-20
