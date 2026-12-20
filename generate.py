@@ -3324,9 +3324,10 @@ BLOG_CATEGORIES = {
             "The first articles in this category are top-10 lists for four classic consoles: the Nintendo Entertainment System, the Super Nintendo, the Sega Mega Drive and the Sega Master System. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
             "Sales figures for games from the 1980s and 1990s are not always exact. Some count copies sold to shops rather than to players, and some include copies packed in the box with the console. Each article explains how its figures were counted and says where sources disagree.",
         ],
-        "image": "images/blog/gaming-tl-super-famicom.webp",
-        "image_alt": "A grey Super Famicom console with its four-colour-button controller, photographed on a white background",
-        "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
+        "image": "images/blog/vga-landing-sega-cartridges.webp",
+        "image_size": (720, 720),   # square photo: width and height attributes must match the file
+        "image_alt": "Several Sega Mega Drive cartridges standing in a row, with the Sonic the Hedgehog 2 cartridge in front, showing Sonic and Tails on its label",
+        "image_caption": 'Photo: <a href="https://unsplash.com/@mills_digital_imaging" target="_blank" rel="noopener noreferrer">Adam Mills<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://unsplash.com/photos/blue-and-black-labeled-box-SgYayrin5HY" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
 GENRE_ART_CATEGORIES = set()   # no category may use drawn SVG genre scenes any more (Mark, 20 Dec 2026: photos only)
@@ -4237,7 +4238,7 @@ def blog_category_content(key):
             f'{esc(timeline["menu_blurb"].lower())}.</p>\n') if timeline else ""
     if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
         picture = (f'<figure class="lesson-figure"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
-                   f'width="1200" height="900"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
+                   f'width="{category.get("image_size", (1200, 900))[0]}" height="{category.get("image_size", (1200, 900))[1]}"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
