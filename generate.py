@@ -967,12 +967,16 @@ def lesson_json_ld(lesson, description):
 
 
 def site_json_ld():
-    """schema.org WebSite and Organization markup for the home page."""
-    data = [
-        {"@context": "https://schema.org", "@type": "WebSite", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/", "inLanguage": "en"},
-        {"@context": "https://schema.org", "@type": "Organization", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/",
-         "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
-    ]
+    """schema.org WebSite and Organization markup for the home page, as one @graph. The @ids let other markup point at them."""
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/", "inLanguage": "en",
+             "publisher": {"@id": f"{SITE_URL}/#organization"}},
+            {"@type": "Organization", "@id": f"{SITE_URL}/#organization", "name": "Compute Lounge", "alternateName": "ComputeLounge", "url": f"{SITE_URL}/",
+             "logo": f"{SITE_URL}/images/brand/computelounge-logo.svg"},
+        ],
+    }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
@@ -2744,7 +2748,8 @@ def sitemap_xml(paths, page_images=None):
             for name in page_images.get(path, [])
         )
         # Dates before 2026 are the old site's dates on migrated lessons, not changes to these pages, so they are left out.
-        stamp = f"<lastmod>{LASTMOD[path]}</lastmod>" if LASTMOD.get(path, "") >= "2026-01-01" else ""
+        # A date in the future is capped at today, since Google ignores a sitemap whose dates it cannot trust.
+        stamp = f"<lastmod>{min(LASTMOD[path], date.today().isoformat())}</lastmod>" if LASTMOD.get(path, "") >= "2026-01-01" else ""
         rows += f"  <url><loc>{SITE_URL}/{path}</loc>{stamp}{pics}</url>\n"
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
