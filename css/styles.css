@@ -8394,20 +8394,42 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .blog-body--mag .vga-game { clear: both; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border); } /* no box: games sit on the article card, a line between them like the other sections */
 .blog-body--mag .vga-head { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; border-bottom: 3px solid var(--accent-cyan); }
 .blog-body--mag .vga-title h2, .blog-body--mag .vga-game h2 { margin: 0; padding: 0; border: 0; clear: none; font-size: 1.5rem; line-height: 1.25; }
-.blog-body--mag .vga-head .lesson-figure { float: none; width: 100%; max-width: 300px; margin: 0; }
+.blog-body--mag .vga-head .lesson-figure { float: none; width: calc(100% + 2 * var(--pad)); max-width: none; margin: 0 calc(-1 * var(--pad)); }
+.blog-body--mag .vga-head .lesson-figure img { width: 100%; height: auto; border-radius: 0; border: 0; }   /* phones: edge to edge (Mark, 20 Dec 2026) */
+.blog-body--mag .vga-head .lesson-figure figcaption { padding: 0 var(--pad); }
 .blog-body--mag .vga-part { break-inside: avoid; margin: 0 0 14px; }
 .blog-body--mag .vga-part h3, .blog-body--mag .vga-fact h3, .blog-body--mag .vga-did h3 {
-  margin: 0 0 4px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-cyan); }
+  margin: 0 0 4px; font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--accent-cyan); }
 .blog-body--mag .vga-game p { margin: 0 0 8px; }
 .blog-body--mag .vga-story { margin-top: 16px; }
-.blog-body--mag .vga-did { margin-top: 6px; padding: 12px 14px; background: color-mix(in srgb, var(--accent-yellow) 18%, transparent); border-left: 5px solid var(--accent-yellow); border-radius: 6px; }
+.blog-body--mag .vga-did { margin-top: 6px; padding: 14px 16px; background: var(--vga-did-bg); border-left: 6px solid var(--vga-did-line); border-radius: 8px; }
+.blog-body--mag .vga-did h3 { color: var(--vga-did-label); }
 .blog-body--mag .vga-facts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
-.blog-body--mag .vga-fact { padding: 10px 12px; background: var(--current-row); border-radius: 6px; }
+.blog-body--mag .vga-fact { padding: 12px 14px; background: var(--vf-bg, var(--current-row)); border-top: 5px solid var(--vf-line, var(--border)); border-radius: 8px; }
+.blog-body--mag .vga-fact h3 { color: var(--vf-label, var(--accent-cyan)); }
+.blog-body--mag .vga-fact--play { --vf-bg: var(--vga-play-bg); --vf-line: var(--vga-play-line); --vf-label: var(--vga-play-label); }
+.blog-body--mag .vga-fact--price { --vf-bg: var(--vga-price-bg); --vf-line: var(--vga-price-line); --vf-label: var(--vga-price-label); }
+.blog-body--mag .vga-fact--music { --vf-bg: var(--vga-music-bg); --vf-line: var(--vga-music-line); --vf-label: var(--vga-music-label); }
+.blog-body--mag .vga-fact--speed { --vf-bg: var(--vga-speed-bg); --vf-line: var(--vga-speed-line); --vf-label: var(--vga-speed-label); }
+/* Box colours (Mark, 20 Dec 2026): amber for "Did you know?", green, blue, purple and orange for the four fast facts; light and dark sets */
+:root { --vga-did-bg: #4a3608; --vga-did-line: #fbbf24; --vga-did-label: #fcd34d;
+  --vga-play-bg: #123a2e; --vga-play-line: #34d399; --vga-play-label: #6ee7b7;
+  --vga-price-bg: #15335a; --vga-price-line: #60a5fa; --vga-price-label: #93c5fd;
+  --vga-music-bg: #2d2457; --vga-music-line: #a78bfa; --vga-music-label: #c4b5fd;
+  --vga-speed-bg: #46270f; --vga-speed-line: #fb923c; --vga-speed-label: #fdba74; }
+:root[data-theme="light"] { --vga-did-bg: #fff3c4; --vga-did-line: #e0a100; --vga-did-label: #7a4d00;
+  --vga-play-bg: #e2f5ec; --vga-play-line: #1f9d6b; --vga-play-label: #0d6b45;
+  --vga-price-bg: #e4f0fd; --vga-price-line: #2a7de1; --vga-price-label: #1750a0;
+  --vga-music-bg: #eee8fd; --vga-music-line: #7c55e0; --vga-music-label: #5232b0;
+  --vga-speed-bg: #fdebdd; --vga-speed-line: #d9622b; --vga-speed-label: #9a3b0c; }
 .blog-body--mag .vga-fact p:last-child, .blog-body--mag .vga-did p:last-child, .blog-body--mag .vga-part p:last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
   .blog-body--mag .vga-head { flex-direction: row; align-items: center; gap: 18px; }
   .blog-body--mag .vga-title { flex: 1 1 auto; min-width: 0; }
-  .blog-body--mag .vga-head .lesson-figure { flex: 0 0 34%; max-width: 280px; }
+  .blog-body--mag .vga-head .lesson-figure { flex: 0 0 42%; width: auto; max-width: 400px; margin: 0; }
+  .blog-body--mag .vga-head .lesson-figure img { border-radius: 6px; border: 1px solid var(--border); }
+  .blog-body--mag .vga-head .lesson-figure figcaption { padding: 0; }
+  .blog-body--mag .vga-part h3, .blog-body--mag .vga-fact h3, .blog-body--mag .vga-did h3 { font-size: 1.35rem; }
   .blog-body--mag .vga-story { column-width: 17rem; column-count: 2; column-gap: 28px; column-rule: 1px solid var(--border); }
   .blog-body--mag .vga-facts { grid-template-columns: 1fr 1fr; }
 }
@@ -8421,6 +8443,17 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .blog-body--mag .vga-num { font-size: 5.5rem; }
   .blog-body--mag .vga-name { font-size: 2.2rem; }
   .blog-body--mag .vga-copies { font-size: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  .blog-body--mag .vga-head .lesson-figure { flex-basis: 44%; max-width: 440px; }
+  .blog-body--mag .vga-num { font-size: 6.5rem; }
+  .blog-body--mag .vga-name { font-size: 2.6rem; }
+  .blog-body--mag .vga-copies { font-size: 1.5rem; margin-top: 6px; }
+}
+@media (min-width: 1280px) {
+  .blog-body--mag .vga-num { font-size: 8rem; }
+  .blog-body--mag .vga-name { font-size: 3.1rem; }
+  .blog-body--mag .vga-copies { font-size: 1.75rem; }
 }
 
 /* ---------- Excel Basic (20 Dec 2026): the practice spreadsheet (js/excel-course.js), "In Excel" boxes, practice files ---------- */
