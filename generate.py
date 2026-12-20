@@ -575,8 +575,20 @@ def search_title(title):
     """The <title> text. Search results show about 60 characters, so a long title loses its " | Compute Lounge" ending
     (the page's own title is the part people search for). Short titles keep it."""
     if len(title) > 62 and title.endswith(TITLE_SUFFIX):
-        return title[:-len(TITLE_SUFFIX)]
+        title = title[:-len(TITLE_SUFFIX)]
+    # Still too long: drop the course or series label at the end, one rule at a time, until it fits in 65 characters.
+    for rule in TITLE_TRIMS:
+        if len(title) <= 65:
+            break
+        title = rule.sub("", title)
     return title
+
+TITLE_TRIMS = [re.compile(p) for p in (
+    r",\s*Coding for Ages \d+ to \d+$",                                      # ", Coding for Ages 6 to 7" (Pip courses)
+    r"\s\|\s(?:Computing|Gaming) History Timeline$",                           # " | Computing History Timeline"
+    r"\s\|\s(?:HTML and CSS Advanced|Python Intermediate|Logo Intermediate)$",  # " | Python Intermediate" (notes pages)
+    r":\s[^:|]+? Section \d+$",                                                # ": HTML and CSS Advanced Section 8"
+)]
 
 def nav_chip(href, label, active):
     current = ' aria-current="page"' if active else ""
@@ -1105,6 +1117,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
     path is the page's address relative to SITE_URL, used for the canonical link.
     extra_head is any additional markup for the <head>, such as structured data."""
     description = meta_description(description)
+    if len(description) < 70:   # a very short summary is padded, as search results favour a full line
+        description += " A free, step-by-step lesson on Compute Lounge."
     image = image or share_image()
     head = extra_head
     if path is not None:
@@ -2757,6 +2771,18 @@ def sitemap_xml(paths, page_images=None):
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"{rows}</urlset>\n"
     )
+
+
+def not_found_content():
+    """Body of the 404 page: a short message and links to the main parts of the site."""
+    links = [("IGCSE ICT lessons", "igcse-ict/index.html"), ("IGCSE Computer Science lessons", "igcse-cs/index.html"),
+             ("Key Stage 3 ICT", "ks3-ict/index.html"), ("Python Basic course", "python-course/index.html"),
+             ("Free online tools", "tools/index.html"), ("Site map", "sitemap.html")]
+    items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links)
+    return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n<h1>Page not found</h1>\n'
+            '<p class="lead">Sorry, that page does not exist. It may have moved, or the address may have a typo.</p>\n'
+            f'<h2 class="section-title">Try one of these</h2>\n<ul>{items}</ul>\n'
+            '<p><a href="index.html">Go to the home page</a></p>\n</section>\n</article>\n</div>')
 
 
 # ---------- Build ----------
@@ -6641,6 +6667,14 @@ def main():
     # Search index, loaded by js/search.js. Written as a script file so it also works when opened from disk.
     write(OUT_DIR / "js" / "search-index.js",
           "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides, lessons, preview, news), ensure_ascii=False, separators=(",", ":")) + ";\n")
+    # 404 page (GitHub Pages shows it for any missing address). noindex keeps it out of search; <base> makes the
+    # relative links and styles work from any folder depth. It is not in the sitemap.
+    write(OUT_DIR / "404.html", render_page(
+        template, root="", title="Page not found | Compute Lounge",
+        description="This page could not be found. Use the menu or the links on this page to find a lesson, course or tool on Compute Lounge.",
+        nav_active="", content=not_found_content(), path=None,
+        extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
+    ))
     write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
