@@ -4436,7 +4436,7 @@ def blog_post_content(post):
     rows = "".join(
         f'<li><span class="unit-current" aria-current="page">{esc(p["title"])}</span></li>' if p is post
         else f'<li><a href="{p["id"]}.html">{esc(p["title"])}</a></li>' for p in same)
-    contents = article_contents_html([f'<li><a href="#{hid}">{h}</a></li>' for hid, h in BLOG_H2.findall(post["body"])])
+    contents = article_contents_html([f'<li><a href="#{hid}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for hid, h in BLOG_H2.findall(post["body"])])   # tags removed: a heading's own link would nest inside this one
     side = ('<aside class="lesson-side" aria-label="Article menus">\n'
             f'<div class="unit-box news-box">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
             f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n'
