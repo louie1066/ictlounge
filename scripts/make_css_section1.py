@@ -66,10 +66,14 @@ ALT = {
     "parts": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change, and the value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows the pattern selector { property: value; }.",
     "places": "Three places to write CSS. 1, an inline style: a style attribute on one tag, which styles only that tag. 2, a style tag in the head, which styles one page. 3, a stylesheet file called styles.css, which every page of a website can share. This course uses styles.css.",
     "link": "The head of index.html with a link tag: link rel equals stylesheet, href equals styles.css. An arrow joins it to the file styles.css, which holds a rule that makes h1 teal. href is the stylesheet's file name. The link goes in the head, and one stylesheet can style every page.",
+    "layers": "Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer.",
     "comment": "CSS comments. A comment between slash star and star slash, such as Main heading, is a note for people: the browser skips it. Putting a whole rule inside a comment switches it off while you test, so the paragraph is not red. HTML comments do not work in CSS.",
 }
 
 T = {
+    "Layer": {"word": "Layer", "say": "One job in a web page. The layers are structure (HTML), look (CSS) and behaviour (JavaScript).", "eg": "HTML, then CSS, then JavaScript", "mark": "CSS"},
+    "HTML": {"word": "HTML", "say": "The language for the structure of a page: what is on it.", "eg": "<h1>Pet Club</h1>", "mark": "<h1>"},
+    "JavaScript": {"word": "JavaScript", "say": "The language that makes a page do things when you click or type.", "eg": "alert(\"Hi!\");", "mark": "alert"},
     "CSS": {"word": "CSS", "say": "The language that says how a web page looks: colours, sizes and spacing.", "eg": "h1 { color: red; }", "mark": "color: red;"},
     "Style": {"word": "Style", "say": "How something looks: its colour, size, font and the space around it.", "eg": "color: blue;", "mark": "blue"},
     "Rule": {"word": "Rule", "say": "One CSS instruction. It picks what to style and says how to style it.", "eg": "h1 { color: red; }", "mark": "h1 { color: red; }"},
@@ -87,6 +91,9 @@ T = {
 }
 
 REM = {
+    0: ["A web page has three layers: HTML, CSS and JavaScript.",
+        "HTML is the structure, CSS is the look and JavaScript is the behaviour.",
+        "CSS sits on top of HTML. It changes only how the page looks."],
     1: ["HTML says what is on the page. CSS says how it looks.",
         "The same HTML can look very different with different CSS."],
     2: ["A rule starts with what to style, then the style inside curly brackets.",
@@ -108,6 +115,41 @@ REM = {
 PET = page(["<h1>Pet Club</h1>", "<p>We meet on Mondays.</p>", "<p>Bring a photo of", "  your pet!</p>"], "Pet Club")
 
 lessons = []
+
+# ---------- Lesson 0: the layers of a web page ----------
+lessons.append({"id": "web-layers", "title": "The Layers of a Web Page",
+ "summary": "See the three layers of a web page, HTML, CSS and JavaScript, and where CSS fits.",
+ "steps": [
+  {"type": "learn", "title": "A page is built in layers",
+   "html": "<p>A web page is built in <strong>layers</strong>. Each layer has one job.</p><!--term-->"
+           "<p><strong>HTML</strong> is the bottom layer. It is the <strong>structure</strong>: the headings, text, pictures and links.</p><!--term-->"
+           "<p><strong>JavaScript</strong> is the top layer. It is the <strong>behaviour</strong>: what the page does when you click or type.</p><!--term-->"
+           "<p>In the middle is <strong>CSS</strong>. It is the <strong>presentation</strong>: how the page looks. CSS is the layer you learn in this course.</p>",
+   "terms": [T["Layer"], T["HTML"], T["JavaScript"]],
+   "image": img("css-web-layers", ALT["layers"]),
+   "cheat": [{"code": "<h1>Hello</h1>", "say": "HTML layer: what is on the page."},
+             {"code": "h1 { color: red; }", "say": "CSS layer: how the page looks."},
+             {"code": "alert(\"Hi!\");", "say": "JavaScript layer: what the page does."}]},
+  {"type": "quiz", "ask": "Which layer says how a web page looks?",
+   "options": ["HTML", "CSS", "JavaScript", "The web browser"], "answer": 1,
+   "explain": "CSS is the look layer: colours, fonts, sizes and spacing. HTML holds what is on the page, and JavaScript makes it do things."},
+  {"type": "learn", "title": "Where CSS fits",
+   "html": "<p>The browser reads the <strong>HTML</strong> first, because the page needs its content before anything else. Then <strong>CSS</strong> styles that content. <strong>JavaScript</strong> adds actions last.</p>"
+           "<p>CSS never adds words or pictures to the page, and it does not make things happen. It only changes how the HTML looks.</p>",
+   "code": PET,
+   "files": css("body {", "  background-color: azure;", "}", "h1 {", "  color: teal;", "}"),
+   "after": "<ul><li>Try it. The HTML is the same on the index.html tab. The look comes from styles.css.</li>"
+            "<li>In styles.css, delete everything and press Run. The words are still there, because that is the HTML layer, but the look is gone.</li>"
+            "<li>Press <strong>Reset code</strong> to bring the CSS back.</li></ul>",
+   "cheat": [{"code": "body { background-color: azure; }", "say": "CSS changes the look. The HTML stays the same."}],
+   "remember": REM[0]},
+  {"type": "quiz", "ask": "A page has a button that adds 1 to a score each time you click it. Which layer makes the button work?",
+   "options": ["HTML", "CSS", "JavaScript", "None of them"], "answer": 2,
+   "explain": "JavaScript is the behaviour layer. HTML can show the button and CSS can colour it, but JavaScript makes the score change."},
+  {"type": "quiz", "ask": "All the CSS is taken away from a web page. What happens?",
+   "options": ["The words and pictures stay, but the page looks plain", "The page disappears", "The HTML changes to match", "The page shows an error message"], "answer": 0,
+   "explain": "The content comes from the HTML, so it stays. Without CSS the browser uses plain default styles."},
+ ]})
 
 # ---------- Lesson 1 ----------
 lessons.append({"id": "what-css-is", "title": "What CSS Is",

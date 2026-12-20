@@ -1,6 +1,137 @@
 {
  "lessons": [
   {
+   "id": "web-layers",
+   "title": "The Layers of a Web Page",
+   "summary": "See the three layers of a web page, HTML, CSS and JavaScript, and where CSS fits.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page is built in layers",
+     "html": "<p>A web page is built in <strong>layers</strong>. Each layer has one job.</p><!--term--><p><strong>HTML</strong> is the bottom layer. It is the <strong>structure</strong>: the headings, text, pictures and links.</p><!--term--><p><strong>JavaScript</strong> is the top layer. It is the <strong>behaviour</strong>: what the page does when you click or type.</p><!--term--><p>In the middle is <strong>CSS</strong>. It is the <strong>presentation</strong>: how the page looks. CSS is the layer you learn in this course.</p>",
+     "terms": [
+      {
+       "word": "Layer",
+       "say": "One job in a web page. The layers are structure (HTML), look (CSS) and behaviour (JavaScript).",
+       "eg": "HTML, then CSS, then JavaScript",
+       "mark": "CSS"
+      },
+      {
+       "word": "HTML",
+       "say": "The language for the structure of a page: what is on it.",
+       "eg": "<h1>Pet Club</h1>",
+       "mark": "<h1>"
+      },
+      {
+       "word": "JavaScript",
+       "say": "The language that makes a page do things when you click or type.",
+       "eg": "alert(\"Hi!\");",
+       "mark": "alert"
+      }
+     ],
+     "image": {
+      "src": "css-course/css-web-layers.svg",
+      "alt": "Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "<h1>Hello</h1>",
+       "say": "HTML layer: what is on the page."
+      },
+      {
+       "code": "h1 { color: red; }",
+       "say": "CSS layer: how the page looks."
+      },
+      {
+       "code": "alert(\"Hi!\");",
+       "say": "JavaScript layer: what the page does."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which layer says how a web page looks?",
+     "options": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "The web browser"
+     ],
+     "answer": 1,
+     "explain": "CSS is the look layer: colours, fonts, sizes and spacing. HTML holds what is on the page, and JavaScript makes it do things."
+    },
+    {
+     "type": "learn",
+     "title": "Where CSS fits",
+     "html": "<p>The browser reads the <strong>HTML</strong> first, because the page needs its content before anything else. Then <strong>CSS</strong> styles that content. <strong>JavaScript</strong> adds actions last.</p><p>CSS never adds words or pictures to the page, and it does not make things happen. It only changes how the HTML looks.</p>",
+     "code": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "  <head>",
+      "    <title>Pet Club</title>",
+      "    <link rel=\"stylesheet\"",
+      "      href=\"styles.css\">",
+      "  </head>",
+      "  <body>",
+      "    <h1>Pet Club</h1>",
+      "    <p>We meet on Mondays.</p>",
+      "    <p>Bring a photo of",
+      "      your pet!</p>",
+      "  </body>",
+      "</html>"
+     ],
+     "files": {
+      "styles.css": [
+       "body {",
+       "  background-color: azure;",
+       "}",
+       "h1 {",
+       "  color: teal;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it. The HTML is the same on the index.html tab. The look comes from styles.css.</li><li>In styles.css, delete everything and press Run. The words are still there, because that is the HTML layer, but the look is gone.</li><li>Press <strong>Reset code</strong> to bring the CSS back.</li></ul>",
+     "cheat": [
+      {
+       "code": "body { background-color: azure; }",
+       "say": "CSS changes the look. The HTML stays the same."
+      }
+     ],
+     "remember": [
+      "A web page has three layers: HTML, CSS and JavaScript.",
+      "HTML is the structure, CSS is the look and JavaScript is the behaviour.",
+      "CSS sits on top of HTML. It changes only how the page looks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A page has a button that adds 1 to a score each time you click it. Which layer makes the button work?",
+     "options": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "None of them"
+     ],
+     "answer": 2,
+     "explain": "JavaScript is the behaviour layer. HTML can show the button and CSS can colour it, but JavaScript makes the score change."
+    },
+    {
+     "type": "quiz",
+     "ask": "All the CSS is taken away from a web page. What happens?",
+     "options": [
+      "The words and pictures stay, but the page looks plain",
+      "The page disappears",
+      "The HTML changes to match",
+      "The page shows an error message"
+     ],
+     "answer": 0,
+     "explain": "The content comes from the HTML, so it stays. Without CSS the browser uses plain default styles."
+    }
+   ]
+  },
+  {
    "id": "what-css-is",
    "title": "What CSS Is",
    "summary": "See how CSS changes the look of a page that is already written in HTML, and make your first change.",

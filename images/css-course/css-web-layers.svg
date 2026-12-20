@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The layers of a web page</text>
+  <rect x="20" y="70" width="600" height="100" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="40" y="112" font-size="30" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">JavaScript</text>
+  <text x="40" y="142" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">behaviour: what the page does</text>
+  <text x="600" y="112" font-size="19" text-anchor="end" fill="#475569" xml:space="preserve">A button that adds to a score</text>
+  <rect x="20" y="190" width="600" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="6"/>
+  <text x="40" y="232" font-size="30" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">CSS</text>
+  <text x="40" y="262" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">presentation: how it looks</text>
+  <text x="600" y="232" font-size="19" text-anchor="end" fill="#475569" xml:space="preserve">Colours, fonts and spacing</text>
+  <rect x="20" y="310" width="600" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="352" font-size="30" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">HTML</text>
+  <text x="40" y="382" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">structure: what is on the page</text>
+  <text x="600" y="352" font-size="19" text-anchor="end" fill="#475569" xml:space="preserve">Headings, text, pictures, links</text>
+  <rect x="440" y="240" width="160" height="38" rx="19" fill="#15803d"/>
+  <text x="520" y="266" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">This course</text>
+  <path d="M320 305V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M320 185V172" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="440" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each layer sits on the one below it.</text>
+  <text x="320" y="468" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">A page needs HTML first. CSS and JavaScript are added on top.</text>
+</svg>

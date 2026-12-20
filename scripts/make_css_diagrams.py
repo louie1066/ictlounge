@@ -376,7 +376,28 @@ def section_3():
     write("css-colour-themes.svg", svg("Three colour themes for the same card. Day: dark blue text on pale yellow. Night: gold and white text on dark navy. Sea: dark teal text on light aqua. A colour theme is a small set of colours that work well together, and every text colour must be easy to read on its background", parts))
 
 
+def web_layers():
+    """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
+    rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
+            (190, GREEN, "CSS", "presentation: how it looks", "Colours, fonts and spacing"),
+            (310, BLUE, "HTML", "structure: what is on the page", "Headings, text, pictures, links")]
+    parts = [text(320, 40, "The layers of a web page", size=26, bold=True)]
+    for y, col, name, role, eg in rows:
+        thick = 6 if name == "CSS" else 3
+        parts += [box(20, y, 600, 100, col, rx=12, sw=thick),
+                  text(40, y + 42, name, size=30, anchor="start", bold=True, fill=col[1]),
+                  text(40, y + 72, role, size=21, anchor="start", bold=True),
+                  text(600, y + 42, eg, size=19, anchor="end", fill=LINE)]
+    parts += [f'<rect x="440" y="240" width="160" height="38" rx="19" fill="{GREEN[1]}"/>',
+              text(520, 266, "This course", size=21, bold=True, fill="#ffffff"),
+              arrow("M320 305V292", width=4), arrow("M320 185V172", width=4),
+              text(320, 440, "Each layer sits on the one below it.", size=22, bold=True),
+              text(320, 468, "A page needs HTML first. CSS and JavaScript are added on top.", size=19, fill=LINE)]
+    write("css-web-layers.svg", svg("Three layers of a web page. At the bottom, HTML is the structure: what is on the page. In the middle, CSS is the presentation: how it looks. On top, JavaScript is the behaviour: what the page does. This course teaches the CSS layer", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    web_layers()
