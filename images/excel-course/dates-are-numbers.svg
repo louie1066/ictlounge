@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The date 25/12/2026 in a cell. With the General format the same cell shows 46381, the number of days since the start of 1900. Below, 01/01/2027 minus 25/12/2026 equals 7 days</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A date is a number of days</text>
+  <text x="150" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Short date</text>
+  <rect x="40" y="96" width="220" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="252" y="133.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">25/12/2026</text>
+  <path d="M276 124H362" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="110" font-size="18" text-anchor="middle" fill="#475569" xml:space="preserve">General</text>
+  <text x="490" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">General</text>
+  <rect x="380" y="96" width="220" height="56" fill="#ffffff" stroke="#475569" stroke-width="2"/><text x="592" y="133.1" font-size="26" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">46381</text>
+  <text x="320" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">46381 days after the start of 1900</text>
+  <rect x="30" y="224" width="580" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="258" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">So you can subtract dates</text>
+  <text x="320" y="302" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">01/01/2027 − 25/12/2026</text>
+  <text x="320" y="346" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">= 7 days</text>
+  <rect x="30" y="396" width="580" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="426" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Day first or month first?</text>
+  <text x="320" y="454" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">It depends on your computer's region settings</text>
+</svg>

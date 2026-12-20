@@ -3,7 +3,7 @@ Run: python3 scripts/make_excel_practice.py   (needs openpyxl: pip install openp
 Each practice file has the same task as the section project, so learners can try it in Excel itself."""
 from pathlib import Path
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "excel-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -186,8 +186,70 @@ def section_4():
         print("wrote", OUT / name)
 
 
+def section_5():
+    steps = ["Invoice: what to do",
+             "1. Type the formulas: D7 =SUM(D3:D6), D8 =D7*B8, D9 =D7+D8.",
+             "2. Select A1 to D1 and click Home > Merge & Center.",
+             "   Make the title bold and pick size 14 in the Font Size box.",
+             "3. Select A2 to D2. Press Ctrl + B and pick a light Fill Color.",
+             "4. Click A3 and click Home > Wrap Text.",
+             "5. Select B3 to B6, hold Ctrl and select D3 to D9 as well.",
+             "   Press Ctrl + Shift + $ for Currency (Mac: Control + Shift + $).",
+             "6. Click B8 and click % (Percent Style). It shows 10%.",
+             "7. Select A2 to D6 and pick All Borders from the Borders button.",
+             "8. You should see $23.00, $2.30 and $25.30 in D7 to D9.",
+             "9. Press Ctrl + P to see the print preview: borders print, gridlines do not.",
+             "10. Save your work: Ctrl + S (Mac: Command + S)."]
+    items = [("Paintbrushes, set of 10", 4.5, 2), ("Glue", 1.25, 4), ("Card", 0.6, 10), ("Scissors", 3, 1)]
+    money = '"$"#,##0.00'
+    thin = Side(style="thin", color="000000")
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        ws["A1"] = "Invoice"
+        for c, head in zip("ABCD", ("Item", "Price", "Qty", "Total")):
+            ws[f"{c}2"] = head
+        for r, (name, price, qty) in enumerate(items, 3):
+            ws.cell(row=r, column=1, value=name)
+            ws.cell(row=r, column=2, value=price)
+            ws.cell(row=r, column=3, value=qty)
+            ws[f"D{r}"] = f"=B{r}*C{r}"
+        ws["A7"], ws["A8"], ws["B8"], ws["A9"] = "Subtotal", "Tax rate", 0.1, "Total to pay"
+        if answer:
+            ws["D7"], ws["D8"], ws["D9"] = "=SUM(D3:D6)", "=D7*B8", "=D7+D8"
+            ws.merge_cells("A1:D1")
+            ws["A1"].font = Font(bold=True, size=14)
+            ws["A1"].alignment = Alignment(horizontal="center")
+            for c in "ABCD":
+                ws[f"{c}2"].font = BOLD
+                ws[f"{c}2"].fill = PatternFill("solid", fgColor="E2EFDA")
+            ws["A3"].alignment = Alignment(wrap_text=True)
+            for r in range(3, 7):
+                ws[f"B{r}"].number_format = money
+            for r in range(3, 10):
+                ws[f"D{r}"].number_format = money
+            ws["B8"].number_format = "0%"
+            for r in range(2, 7):
+                for c in "ABCD":
+                    ws[f"{c}{r}"].border = Border(left=thin, right=thin, top=thin, bottom=thin)
+            ws["F1"] = "Model answer: compare it with your own work."
+            ws["F1"].font = NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=6, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["D"].width = 11
+        ws.column_dimensions["F"].width = 75
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-5-model-answer.xlsx" if answer else "section-5-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

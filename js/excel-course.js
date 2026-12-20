@@ -7,7 +7,8 @@
    2. Typed values: what Excel does with what you type (numbers, text, TRUE/FALSE, 'text, 50%, 1,200)
    3. Formula engine: tokens, a parser (Excel's order of operators), functions and Excel error codes
    4. A sheet: works out every cell, finds circular references
-   5. Checks for Submit: value, uses_function, uses_refs, text
+   4b. Cell formats: number formats (Currency, Percentage, dates), fonts, colours, borders, alignment, merged cells
+   5. Checks for Submit: value, uses_function, uses_refs, absolute_ref, text, format
    6. Colours for formulas in code boxes and the cheat sheet
    7. The spreadsheet on the page: Name Box, formula bar, grid, typing in cells, Show formulas, column widths,
       selecting a range, copy and paste, the fill handle, Fill down and Fill right (references change as in Excel)
@@ -17,7 +18,9 @@
      "sheet": { "cells": {"A1": "Item", "B2": "3"}, "cols": 5, "rows": 8, "open": ["B4"], "target": ["B6"],
                 "bold": ["A1", "B1"], "widths": {"A": 120} }
    Cells in "cells" are locked (part of the task) unless listed in "open". Empty cells can always be typed in.
-   "target" cells are tinted, to show where to type. "fill": true adds Copy, Paste, Fill down and Fill right buttons (for phones). A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
+   "target" cells are tinted, to show where to type. "fill": true adds Copy, Paste, Fill down and Fill right buttons (for phones).
+   "ribbon": true adds the mini ribbon (Font, Alignment and Number buttons), and "fmt": {"A1": {"b": true, "bg": "#FFF2CC"}} gives
+   starting formats (see 4b). Solution lines like "Format A1:D1: Bold, Fill colour Light yellow" apply formats. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
   "use strict";
 
@@ -65,7 +68,33 @@
       var n = parseFloat(t.replace(/[$£€,%]/g, ""));
       if (!isNaN(n)) { return pct ? n / 100 : n; }
     }
+    var ds = parseDate(t);
+    if (ds !== null) { return ds; }
     return s;
+  }
+
+  /* Dates: Excel stores a date as a whole number, the days since the start of 1900 (25/12/2026 is 46381). This page reads dates
+     day first (25/12/2026, 25-12-26, 25 Dec 2026) or as 2026-12-25, as Excel does with UK region settings. Returns null if t is not a date. */
+  var MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  var DAY0 = Date.UTC(1899, 11, 30), DAYMS = 864e5;
+  function dateSerial(y, m, d) {
+    if (y < 100) { y += y < 30 ? 2000 : 1900; }
+    if (m < 1 || m > 12 || d < 1 || y > 9999) { return null; }
+    var t = Date.UTC(y, m - 1, d), dt = new Date(t);
+    if (dt.getUTCDate() !== d || dt.getUTCMonth() !== m - 1) { return null; }
+    var n = Math.round((t - DAY0) / DAYMS);
+    return n >= 61 ? n : null;   // before 1 March 1900 Excel's numbering is a day out, so those stay as text here
+  }
+  function parseDate(t) {
+    var m;
+    if ((m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$/.exec(t))) { return dateSerial(+m[3], +m[2], +m[1]); }
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { return dateSerial(+m[1], +m[2], +m[3]); }
+    if ((m = /^(\d{1,2})[ -]([A-Za-z]{3,9})\.?,?[ -](\d{2}|\d{4})$/.exec(t))) {
+      var name = m[2].toLowerCase(), mo = -1;
+      MONTHS.forEach(function (full, k) { if (full === name || (name.length === 3 && full.slice(0, 3) === name) || (name === "sept" && k === 8)) { mo = k; } });
+      return mo < 0 ? null : dateSerial(+m[3], mo + 1, +m[1]);
+    }
+    return null;
   }
   function isFormula(raw) { return typeof raw === "string" && raw.charAt(0) === "=" && raw.length > 1; }
 
@@ -445,6 +474,233 @@
   }
   function kindOf(v) { return v === null ? "empty" : isErr(v) ? "error" : typeof v === "boolean" ? "bool" : typeof v === "number" ? "number" : "text"; }
 
+  /* ---------- 4b. Cell formats (Section 5) ----------
+     A sheet's formats: { "A1": { b: true, i: true, sz: 14, fc: "#C00000", bg: "#FFF2CC", bd: "tblr", al: "left"|"center"|"right",
+     wr: true, mg: "A1:D1" (on the top-left cell of merged cells), nf: "general"|"number"|"currency"|"percent"|"shortdate"|"longdate",
+     dp: 2 } }. A cell with no entry looks like a new Excel cell. Formats change how a cell looks, never its value. */
+  var COLOURS = [   // [name, hex, for font colour, for fill colour]
+    ["Automatic", "", 1, 0], ["No fill", "", 0, 1], ["Black", "#000000", 1, 0], ["White", "#FFFFFF", 1, 0], ["Dark red", "#C00000", 1, 0],
+    ["Red", "#FF0000", 1, 1], ["Orange", "#ED7D31", 1, 0], ["Yellow", "#FFFF00", 0, 1], ["Green", "#00B050", 1, 1], ["Blue", "#0070C0", 1, 1],
+    ["Dark blue", "#1F3864", 1, 1], ["Purple", "#7030A0", 1, 0], ["Light yellow", "#FFF2CC", 0, 1], ["Light green", "#E2EFDA", 0, 1],
+    ["Light blue", "#DDEBF7", 0, 1], ["Light orange", "#FCE4D6", 0, 1], ["Light grey", "#EDEDED", 0, 1]];
+  var SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24];
+  // The three alignment buttons of the mini ribbon
+  var ICON = {
+    left: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 8h9M3 12h14M3 16h9"/></svg>',
+    center: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M5.5 8h9M3 12h14M5.5 16h9"/></svg>',
+    right: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M8 8h9M3 12h14M8 16h9"/></svg>'
+  };
+  var NUMFMTS = [["general", "General"], ["number", "Number"], ["currency", "Currency"], ["percent", "Percentage"], ["shortdate", "Short date"], ["longdate", "Long date"]];
+  var DEFAULT_DP = { number: 2, currency: 2, percent: 0 };
+  function colourHex(name) {
+    var low = String(name).toLowerCase().replace(/gray/g, "grey").trim(), out = null;
+    COLOURS.forEach(function (c) { if (c[0].toLowerCase() === low) { out = c[1]; } });
+    return out;
+  }
+  function colourName(hex) {
+    var out = hex || "";
+    COLOURS.forEach(function (c) { if (c[1] && hex && c[1].toLowerCase() === hex.toLowerCase()) { out = c[0]; } });
+    return out;
+  }
+  function decimalsOf(text) { var m = /\.(\d+)/.exec(text); return m ? m[1].length : 0; }
+  // The format Excel picks by itself from what was typed: 15% (Percentage), $4.50 (Currency), 1,200 (Number with commas), a date (Short date)
+  function autoFmt(raw) {
+    if (typeof raw !== "string" || raw === "" || isFormula(raw) || raw.charAt(0) === "'") { return null; }
+    var t = raw.trim();
+    if (NUMBER.test(t) && /\d/.test(t)) {
+      if (/%$/.test(t)) { return { nf: "percent", dp: decimalsOf(t) }; }
+      var sym = /[$£€]/.exec(t);
+      if (sym) { return { nf: "currency", dp: decimalsOf(t), sym: sym[0] }; }
+      if (/,/.test(t)) { return { nf: "number", dp: decimalsOf(t), sep: true }; }
+      return null;
+    }
+    return parseDate(t) !== null ? { nf: "shortdate" } : null;
+  }
+  // The number format a cell really has: { nf, dp, sym, sep }
+  function effFmt(f, raw) {
+    f = f || {};
+    if (f.nf && f.nf !== "general") { return { nf: f.nf, dp: f.dp != null ? f.dp : DEFAULT_DP[f.nf], sym: f.sym || "$", sep: f.nf === "currency" || !!f.sep }; }
+    if (f.nf === "general") { return { nf: "general" }; }
+    var a = autoFmt(raw);
+    if (!a) { return { nf: "general" }; }
+    return { nf: a.nf, dp: f.dp != null ? f.dp : a.dp, sym: a.sym || "$", sep: a.nf === "currency" || !!a.sep };
+  }
+  function grouped(s) { var p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
+  function fixed(n, dp) { var r = roundHalfAway(n, dp); return (Object.is(r, -0) ? 0 : r).toFixed(dp); }
+  function fmtDate(serial, long) {
+    if (serial < 1 || serial >= 2958466) { return "#######"; }   // Excel fills the cell with # when a number is not a date it can show
+    var dt = new Date(DAY0 + Math.floor(serial) * DAYMS + (serial < 61 ? DAYMS : 0));
+    var d = dt.getUTCDate(), m = dt.getUTCMonth(), y = dt.getUTCFullYear();
+    if (long) { return d + " " + MONTHS[m].charAt(0).toUpperCase() + MONTHS[m].slice(1) + " " + y; }
+    return (d < 10 ? "0" : "") + d + "/" + (m < 9 ? "0" : "") + (m + 1) + "/" + y;
+  }
+  // What a cell shows: its value in its number format (f: the cell's formats, raw: what was typed)
+  function fmtValue(v, f, raw) {
+    if (typeof v !== "number") { return display(v); }
+    var e = effFmt(f, raw);
+    switch (e.nf) {
+      case "number": var s = fixed(v, e.dp); return e.sep ? grouped(s) : s;
+      case "currency": return (v < 0 && fixed(-v, e.dp) !== fixed(0, e.dp) ? "-" : "") + e.sym + grouped(fixed(Math.abs(v), e.dp));
+      case "percent": return fixed(v * 100, e.dp) + "%";
+      case "shortdate": return fmtDate(v, false);
+      case "longdate": return fmtDate(v, true);
+      default: return fmtNumber(v);
+    }
+  }
+  // How many decimal places a number shows now (for Increase and Decrease Decimal)
+  function shownDecimals(v, f, raw) {
+    var e = effFmt(f, raw);
+    if (e.dp != null) { return e.dp; }
+    return typeof v === "number" ? decimalsOf(fmtNumber(v).replace(/E.*/, "")) : 0;
+  }
+  function boxOf(text) {   // "A1:D1" or "B2" -> {c1, c2, r1, r2}
+    var parts = String(text).split(":"), a = parseRef(parts[0]), z = parts[1] ? parseRef(parts[1]) : a;
+    if (!a || !z) { return null; }
+    return { c1: Math.min(a.col, z.col), c2: Math.max(a.col, z.col), r1: Math.min(a.row, z.row), r2: Math.max(a.row, z.row) };
+  }
+  function boxKeys(b) { var out = []; for (var r = b.r1; r <= b.r2; r++) { for (var c = b.c1; c <= b.c2; c++) { out.push(refKey(c, r)); } } return out; }
+  function boxText(b) { var a = refKey(b.c1, b.r1), z = refKey(b.c2, b.r2); return a === z ? a : a + ":" + z; }
+  function fmtPatch(fmts, key, patch) {
+    var f = Object.assign({}, fmts[key] || {}, patch);
+    Object.keys(f).forEach(function (k) { if (f[k] === null || f[k] === undefined || f[k] === false || f[k] === "") { delete f[k]; } });
+    if (Object.keys(f).length) { fmts[key] = f; } else { delete fmts[key]; }
+  }
+  function mergeAt(fmts, key) {   // the merged area a cell belongs to: {anchor, box} or null
+    var out = null;
+    Object.keys(fmts).forEach(function (a) {
+      var mg = fmts[a].mg, b = mg && boxOf(mg), r = parseRef(key);
+      if (b && r.col >= b.c1 && r.col <= b.c2 && r.row >= b.r1 && r.row <= b.r2) { out = { anchor: a, box: b }; }
+    });
+    return out;
+  }
+  // Whether one side of a cell has a border line: its own, or the cell next to it on that side
+  function edgeOn(fmts, key, side) {
+    var r = parseRef(key), own = (fmts[key] || {}).bd || "";
+    if (own.indexOf(side) !== -1) { return true; }
+    var nb = side === "t" ? [r.col, r.row - 1, "b"] : side === "b" ? [r.col, r.row + 1, "t"] : side === "l" ? [r.col - 1, r.row, "r"] : [r.col + 1, r.row, "l"];
+    if (nb[0] < 1 || nb[1] < 1) { return false; }
+    return ((fmts[refKey(nb[0], nb[1])] || {}).bd || "").indexOf(nb[2]) !== -1;
+  }
+  /* Applies one formatting action to the cells in box b. op: {set: "b", value: true} (any format above), {border: "all" | "outside" |
+     "bottom" | "none"}, {merge: true}, {unmerge: true}, {dp: 1 or -1, from: the active cell's decimals, cells: raw text}. Changes fmts.
+     Returns the cells that a merge covers (Excel keeps only the top-left cell's value). */
+  function applyOp(fmts, b, op) {
+    var keys = boxKeys(b), covered = [];
+    if (op.set) {
+      var patch = {};
+      patch[op.set] = op.value;
+      if (op.set === "nf") { patch.dp = null; patch.sep = null; patch.sym = null; }
+      keys.forEach(function (k) { fmtPatch(fmts, k, patch); });
+    } else if (op.border) {
+      keys.forEach(function (k) {
+        var r = parseRef(k), bd = op.border === "none" ? "" : (fmts[k] || {}).bd || "";
+        var add = op.border === "all" ? "tblr" : op.border === "bottom" ? (r.row === b.r2 ? "b" : "")
+          : op.border === "outside" ? (r.row === b.r1 ? "t" : "") + (r.row === b.r2 ? "b" : "") + (r.col === b.c1 ? "l" : "") + (r.col === b.c2 ? "r" : "") : "";
+        add.split("").forEach(function (s) { if (bd.indexOf(s) === -1) { bd += s; } });
+        fmtPatch(fmts, k, { bd: "tblr".split("").filter(function (s) { return bd.indexOf(s) !== -1; }).join("") });
+        if (op.border === "none") {   // the cells round the edge lose the lines they draw on this box too
+          [["t", 0, -1, "b"], ["b", 0, 1, "t"], ["l", -1, 0, "r"], ["r", 1, 0, "l"]].forEach(function (s) {
+            var nc = r.col + s[1], nr = r.row + s[2];
+            if (nc < 1 || nr < 1) { return; }
+            var nk = refKey(nc, nr), nbd = (fmts[nk] || {}).bd || "";
+            if (nbd.indexOf(s[3]) !== -1) { fmtPatch(fmts, nk, { bd: nbd.replace(s[3], "") }); }
+          });
+        }
+      });
+    } else if (op.merge || op.unmerge) {
+      keys.forEach(function (k) { var m = mergeAt(fmts, k); if (m) { fmtPatch(fmts, m.anchor, { mg: null }); } });
+      if (op.merge && keys.length > 1) {
+        fmtPatch(fmts, keys[0], { mg: boxText(b), al: "center" });
+        covered = keys.slice(1);
+      }
+    } else if (op.dp) {
+      var n = Math.max(0, Math.min(10, (op.from || 0) + op.dp));
+      keys.forEach(function (k) {
+        var f = fmts[k] || {}, e = effFmt(f, (op.cells || {})[k] || "");
+        fmtPatch(fmts, k, { dp: n, nf: e.nf !== "general" ? e.nf : "number", sym: e.nf === "currency" ? e.sym : null, sep: e.nf === "number" ? e.sep : null });
+      });
+    }
+    return covered;
+  }
+  // Solution lines such as "Format A1:D1: Bold, Fill colour Light yellow, Centre" (the words are the ribbon's own names)
+  function phraseOp(phrase) {
+    var p = String(phrase).toLowerCase().replace(/\s+/g, " ").trim(), m;
+    var plain = { "bold": { set: "b", value: true }, "not bold": { set: "b", value: false }, "italic": { set: "i", value: true }, "not italic": { set: "i", value: false },
+      "all borders": { border: "all" }, "outside borders": { border: "outside" }, "bottom border": { border: "bottom" }, "no border": { border: "none" },
+      "align left": { set: "al", value: "left" }, "centre": { set: "al", value: "center" }, "align centre": { set: "al", value: "center" },
+      "align right": { set: "al", value: "right" }, "wrap text": { set: "wr", value: true }, "merge and centre": { merge: true }, "merge & centre": { merge: true },
+      "unmerge": { unmerge: true }, "no fill": { set: "bg", value: null } };
+    if (plain[p]) { return plain[p]; }
+    for (var k = 0; k < NUMFMTS.length; k++) { if (NUMFMTS[k][1].toLowerCase() === p) { return { set: "nf", value: NUMFMTS[k][0] }; } }
+    if ((m = /^size (\d+)$/.exec(p))) { return { set: "sz", value: +m[1] }; }
+    if ((m = /^(\d+) decimal places?$/.exec(p))) { return { set: "dp", value: +m[1] }; }
+    if ((m = /^(font|fill) colou?r (.+)$/.exec(p))) {
+      var hex = colourHex(m[2]);
+      if (hex === null) { return null; }
+      return { set: m[1] === "font" ? "fc" : "bg", value: hex || null };
+    }
+    return null;
+  }
+  function parseFormatOps(lines) {   // -> [{range, ops: [op]}] (an op is null if its words are not known)
+    var out = [];
+    String(lines || "").split("\n").forEach(function (line) {
+      var m = /^\s*Format\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s*:\s*(.+)$/i.exec(line);
+      if (m) { out.push({ range: m[1].toUpperCase(), ops: m[2].split(/\s*,\s*/).map(phraseOp) }); }
+    });
+    return out;
+  }
+  function applyFormatOps(fmts, list) {
+    (list || []).forEach(function (x) { var b = boxOf(x.range); if (b) { x.ops.forEach(function (op) { if (op) { applyOp(fmts, b, op); } }); } });
+    return fmts;
+  }
+  // The starting formats of a sheet: "fmt" ({"A1": {"b": true}}) and the older "bold" list
+  function startFmts(sheet) {
+    var out = {};
+    Object.keys((sheet && sheet.fmt) || {}).forEach(function (k) { var n = normKey(k); if (n) { out[n] = Object.assign({}, sheet.fmt[k]); } });
+    ((sheet && sheet.bold) || []).forEach(function (k) { var n = normKey(k); if (n) { out[n] = Object.assign(out[n] || {}, { b: true }); } });
+    return out;
+  }
+  /* The format check. is: { bold, italic, size (or {min}), font_colour, fill ("any", "none" or a colour name), align ("left",
+     "center", "right"), wrap, merge (true: the box is one merged cell), number ("general", "number", "currency", "percent",
+     "shortdate", "longdate", or "date" for either date), decimals, border ("all", "outside", "bottom", "any") }. Every cell in
+     the box must match. Returns {ok, got}: got describes the first cell that does not match. */
+  var NF_WORD = { general: "General", number: "Number", currency: "Currency", percent: "Percentage", shortdate: "Short date", longdate: "Long date" };
+  function checkFormat(fmts, cells, b, is) {
+    var keys = boxKeys(b), bad = null;
+    var colourOk = function (have, want) { return want === "any" ? !!have : want === "none" ? !have : !!have && have.toLowerCase() === String(colourHex(want) || want).toLowerCase(); };
+    if ("merge" in is) {
+      var m = mergeAt(fmts, keys[0]);
+      var whole = !!m && m.anchor === keys[0] && boxText(m.box) === boxText(b);
+      if (whole !== !!is.merge) { return { ok: false, got: whole ? "the cells are merged" : m ? "the merged cell is " + boxText(m.box) : "the cells are not merged" }; }
+    }
+    if (is.border) {
+      var side = function (k, s) { return edgeOn(fmts, k, s); };
+      var ok = is.border === "any" ? keys.some(function (k) { return "tblr".split("").some(function (s) { return side(k, s); }); })
+        : keys.every(function (k) {
+          var r = parseRef(k);
+          if (is.border === "all") { return "tblr".split("").every(function (s) { return side(k, s); }); }
+          if (is.border === "bottom") { return r.row !== b.r2 || side(k, "b"); }
+          return (r.row !== b.r1 || side(k, "t")) && (r.row !== b.r2 || side(k, "b")) && (r.col !== b.c1 || side(k, "l")) && (r.col !== b.c2 || side(k, "r"));
+        });
+      if (!ok) { return { ok: false, got: keys.some(function (k) { return (fmts[k] || {}).bd; }) ? "some of the lines are missing" : "there is no border" }; }
+    }
+    keys.some(function (k) {
+      var f = fmts[k] || {}, e = effFmt(f, cells[k] || ""), why = [];
+      if ("bold" in is && !!f.b !== !!is.bold) { why.push(f.b ? "is bold" : "is not bold"); }
+      if ("italic" in is && !!f.i !== !!is.italic) { why.push(f.i ? "is italic" : "is not italic"); }
+      if ("size" in is) { var sz = f.sz || 11; if (typeof is.size === "object" ? sz < is.size.min : sz !== is.size) { why.push("is size " + sz); } }
+      if ("font_colour" in is && !colourOk(f.fc, is.font_colour)) { why.push(f.fc ? "has the font colour " + colourName(f.fc) : "has the Automatic font colour"); }
+      if ("fill" in is && !colourOk(f.bg, is.fill)) { why.push(f.bg ? "has the fill colour " + colourName(f.bg) : "has no fill colour"); }
+      if ("align" in is && (f.al || "") !== is.align) { why.push(f.al ? "is aligned " + (f.al === "center" ? "centre" : f.al) : "uses the normal alignment"); }
+      if ("wrap" in is && !!f.wr !== !!is.wrap) { why.push(f.wr ? "has Wrap text on" : "has Wrap text off"); }
+      if ("number" in is && !(is.number === "date" ? /date$/.test(e.nf) : e.nf === is.number)) { why.push("has the " + NF_WORD[e.nf] + " format"); }
+      if ("decimals" in is && (e.dp == null ? -1 : e.dp) !== is.decimals) { why.push(e.dp == null ? "has no set number of decimal places" : "shows " + e.dp + " decimal place" + (e.dp === 1 ? "" : "s")); }
+      if (why.length) { bad = k + " " + why.join(" and "); return true; }
+      return false;
+    });
+    return bad ? { ok: false, got: bad } : { ok: true, got: "" };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -460,10 +716,16 @@
      uses_function: the cell's formula uses the function "name" (such as SUM).
      uses_refs: the cell holds a formula with at least "min" (1) cell references and no typed numbers ("allow": numbers that may be typed).
      absolute_ref: the cell's formula uses the reference "ref" with both $ signs, such as $E$1 (and never the same cell without them).
-     text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter. */
-  function runChecks(checks, cells) {
+     text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
+     format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats. */
+  function runChecks(checks, cells, fmts) {
     var sheet = makeSheet(cells);
+    fmts = fmts || {};
     return (checks || []).map(function (c) {
+      if (c.type === "format") {
+        var fb = boxOf(c.cell), res = fb ? checkFormat(fmts, cells, fb, c.is || {}) : { ok: false, got: "" };
+        return { ok: res.ok, message: res.ok ? "" : String(c.fail || "Not yet.").replace("{got}", res.got) };
+      }
       var key = normKey(c.cell) || String(c.cell).toUpperCase();
       var raw = cells[key] == null ? "" : String(cells[key]);
       var v = sheet.value(key), ok = false;
@@ -559,7 +821,8 @@
     Object.keys(cells).concat(sheet.target || []).forEach(function (k) { var r = parseRef(k); if (r) { maxC = Math.max(maxC, r.col); maxR = Math.max(maxR, r.row); } });
     var up = function (list) { return (list || []).map(normKey).filter(Boolean); };
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
-             bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill };
+             bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
+             fmt: startFmts(sheet), ribbon: !!sheet.ribbon };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -567,6 +830,7 @@
   function buildSheet(mount, o) {
     var n = ++count, cfg = normSheet(o.sheet), kit = o.kit || {};
     var cells = {};      // every cell's raw text, as now
+    var fmts = {};       // every cell's formats, as now (see 4b); cfg.fmt holds the starting formats
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
     var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
@@ -581,6 +845,9 @@
       cells = {};
       Object.keys(cfg.cells).forEach(function (k) { cells[k] = cfg.cells[k]; });
       Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && !locked(nk)) { cells[nk] = String(edits[k]); } });
+      fmts = JSON.parse(JSON.stringify(cfg.fmt));
+      var ef = (edits && edits._fmt) || {};
+      Object.keys(ef).forEach(function (k) { var nk = normKey(k); if (!nk) { return; } if (ef[k] && Object.keys(ef[k]).length) { fmts[nk] = Object.assign({}, ef[k]); } else { delete fmts[nk]; } });
       undo = [];
     }
     function edits() {   // the cells that differ from the start
@@ -588,15 +855,19 @@
       var keys = {};
       Object.keys(cells).concat(Object.keys(cfg.cells)).forEach(function (k) { keys[k] = 1; });
       Object.keys(keys).forEach(function (k) { var a = cells[k] || "", b = cfg.cells[k] || ""; if (a !== b) { out[k] = a; } });
+      var fk = {}, fd = {}, any = false;   // formats that differ from the start are saved as "_fmt" (a whole cell's formats, {} for none)
+      Object.keys(fmts).concat(Object.keys(cfg.fmt)).forEach(function (k) { fk[k] = 1; });
+      Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
+      if (any) { out._fmt = fd; }
       return out;
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
-    nameBox.setAttribute("aria-label", "Name Box: the selected cell. Type a cell reference such as B3 and press Enter to go there.");
+    nameBox.setAttribute("aria-label", "Name Box: the selected cell. Type a cell reference such as B3, or a range such as A1:D1, and press Enter to select it.");
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { nameBox.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     var fx = elx("span", "xl-fx", "fx");
     fx.setAttribute("aria-hidden", "true");
@@ -660,7 +931,6 @@
         td.setAttribute("role", "gridcell");
         td.setAttribute("data-key", key);
         if (cfg.target.indexOf(key) !== -1) { td.classList.add("is-target"); }
-        if (cfg.bold.indexOf(key) !== -1) { td.classList.add("is-bold"); }
         if (locked(key)) { td.classList.add("is-given"); }
         td.appendChild(elx("span", "xl-v"));
         tds[key] = td;
@@ -707,11 +977,17 @@
     help.textContent = coarse
       ? "Tap a cell to pick it. Tap it again, or use the formula bar, to type. Press Done or Enter to finish."
       : "Click a cell, type, then press Enter. F2 or a double-click edits a cell. Esc cancels. Delete clears a cell. Ctrl + Z undoes. Ctrl + ` shows formulas. Tab moves right: to leave the sheet, press Esc, then Tab.";
+    if (cfg.ribbon) {
+      help.textContent += coarse ? " The buttons above the sheet format the selected cells. To select several cells, type a range such as A1:D1 in the Name Box and press Enter."
+        : " The buttons above the sheet format the selected cells. Shift + arrows or a drag selects several cells. Ctrl + B is bold and Ctrl + I is italic.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
+    var ribbon = cfg.ribbon ? makeRibbon() : null;
+    if (ribbon) { root.appendChild(ribbon.el); }
     root.appendChild(top);
     root.appendChild(scroll);
     if (fillbar) { root.appendChild(fillbar); }
@@ -723,6 +999,141 @@
 
     function say(text, bad) { status.textContent = text || ""; status.classList.toggle("ce-bad", !!bad); }
 
+    // --- Formatting: the mini ribbon (Home tab) and its shortcuts ---
+    /* Applies op (see applyOp) to the selected cells as one action that Ctrl + Z can undo. what: words for the status line. */
+    function format(op, what) {
+      if (editing && !commit()) { return; }
+      var b = box(), before = JSON.parse(JSON.stringify(fmts)), cleared = [];
+      if (op.merge) {
+        var m0 = mergeAt(fmts, selKey());
+        if (b.c1 === b.c2 && b.r1 === b.r2) {
+          if (!m0) { say("Select two or more cells next to each other first, such as A1:D1, then click Merge & Centre.", true); return; }
+          op = { unmerge: true }; what = "unmerged";
+          b = m0.box;
+        } else {
+          var rest = boxKeys(b).slice(1);
+          var given = rest.filter(function (k) { return locked(k) && (cells[k] || "") !== ""; });
+          if (given.length) { say("Merging keeps only the top-left cell's value, and " + given[0] + " is part of the task, so these cells cannot be merged.", true); return; }
+          cleared = rest.filter(function (k) { return (cells[k] || "") !== ""; });
+        }
+      }
+      if (op.dp) { op.from = shownDecimals(makeSheet(cells).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
+      applyOp(fmts, b, op);
+      var group = [], all = {};
+      Object.keys(before).concat(Object.keys(fmts)).forEach(function (k) { all[k] = 1; });
+      Object.keys(all).forEach(function (k) { if (JSON.stringify(before[k] || null) !== JSON.stringify(fmts[k] || null)) { group.push({ fkey: k, fbefore: before[k] || null }); } });
+      cleared.forEach(function (k) { group.push({ key: k, before: cells[k] }); delete cells[k]; });
+      if (op.merge || op.unmerge) { select(b.c1, b.r1, true); if (op.merge) { ext.col = b.c1; ext.row = b.r1; } }
+      if (!group.length) { markSel(); say(boxText(b) + ": already " + what + "."); return; }
+      undo.push(group);
+      if (undo.length > 100) { undo.shift(); }
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      say(boxText(b) + ": " + what + "." + (cleared.length ? " Merging keeps only the top-left value, so " + cleared.join(", ") + (cleared.length > 1 ? " were" : " was") + " cleared." : ""));
+    }
+    function toggle(prop, word) { var on = !(fmts[selKey()] || {})[prop]; format({ set: prop, value: on }, word + (on ? " on" : " off")); }
+    function makeRibbon() {
+      var el = elx("div", "xl-ribbon"), ctl = {};
+      el.setAttribute("role", "toolbar");
+      el.setAttribute("aria-label", "Home tab. These buttons format the selected cells.");
+      function group(name) {
+        var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
+        g.setAttribute("role", "group");
+        g.setAttribute("aria-label", name);
+        g.appendChild(row);
+        g.appendChild(elx("span", "xl-rlabel", name));
+        el.appendChild(g);
+        return row;
+      }
+      function btn(row, cls, html, title, fn, pressed) {
+        var b = elx("button", "xl-rb " + cls);
+        b.type = "button";
+        b.innerHTML = html;
+        b.title = title;
+        if (!/[a-z]{3}/i.test(b.textContent)) { b.setAttribute("aria-label", title); }
+        if (pressed) { b.setAttribute("aria-pressed", "false"); }
+        b.addEventListener("click", function () { fn(); });
+        row.appendChild(b);
+        return b;
+      }
+      function pick(row, cls, label, options, fn, swatch) {
+        var wrap = elx("label", "xl-rselwrap " + cls), s = elx("select", "xl-rsel");
+        wrap.appendChild(elx("span", "visually-hidden", label));
+        if (swatch) { wrap.appendChild(swatch); }
+        options.forEach(function (o2) { var op = elx("option", null, o2[1]); op.value = o2[0]; s.appendChild(op); });
+        s.title = label;
+        s.addEventListener("change", function () { fn(s.value); refresh(); });
+        wrap.appendChild(s);
+        row.appendChild(wrap);
+        return s;
+      }
+      var font = group("Font");
+      ctl.b = btn(font, "xl-rb-b", "<b>B</b>", "Bold (Ctrl + B)", function () { toggle("b", "bold"); }, true);
+      ctl.i = btn(font, "xl-rb-i", "<i>I</i>", "Italic (Ctrl + I)", function () { toggle("i", "italic"); }, true);
+      ctl.sz = pick(font, "xl-rs-size", "Font size", SIZES.map(function (z) { return [String(z), String(z)]; }), function (v) {
+        format({ set: "sz", value: Number(v) === 11 ? null : Number(v) }, "font size " + v);
+      });
+      ctl.fcSw = elx("span", "xl-swatch xl-swatch-fc", "A");
+      ctl.fc = pick(font, "xl-rs-fc", "Font colour", COLOURS.filter(function (c) { return c[2]; }).map(function (c) { return [c[1], c[0]]; }), function (v) {
+        format({ set: "fc", value: v || null }, "font colour " + (colourName(v) || "Automatic"));
+      }, ctl.fcSw);
+      ctl.bgSw = elx("span", "xl-swatch xl-swatch-bg");
+      ctl.bg = pick(font, "xl-rs-bg", "Fill colour", COLOURS.filter(function (c) { return c[3]; }).map(function (c) { return [c[1], c[0]]; }), function (v) {
+        format({ set: "bg", value: v || null }, v ? "fill colour " + colourName(v) : "no fill");
+      }, ctl.bgSw);
+      ctl.bd = pick(font, "xl-rs-bd", "Borders", [["", "Borders"], ["all", "All borders"], ["outside", "Outside borders"], ["bottom", "Bottom border"], ["none", "No border"]], function (v) {
+        if (v) { format({ border: v }, { all: "all borders", outside: "outside borders", bottom: "bottom border", none: "no border" }[v]); }
+      });
+      var al = group("Alignment");
+      ["left", "center", "right"].forEach(function (a) {
+        var word = a === "center" ? "Centre" : "Align " + a;
+        ctl["al-" + a] = btn(al, "xl-rb-al", ICON[a], word, function () {
+          var on = (fmts[selKey()] || {}).al !== a;
+          format({ set: "al", value: on ? a : null }, on ? (a === "center" ? "centred" : "aligned " + a) : "alignment back to normal");
+        }, true);
+      });
+      ctl.wr = btn(al, "xl-rb-wrap", "Wrap text", "Wrap text: show long text on more than one line in the cell", function () { toggle("wr", "wrap text"); }, true);
+      ctl.mg = btn(al, "xl-rb-merge", "Merge &amp; Centre", "Merge & Centre: join the selected cells into one and centre what is in it", function () { format({ merge: true }, "merged and centred"); }, true);
+      var num = group("Number");
+      ctl.nf = pick(num, "xl-rs-nf", "Number format", NUMFMTS, function (v) { format({ set: "nf", value: v === "general" ? "general" : v }, NUMFMTS.filter(function (x) { return x[0] === v; })[0][1] + " format"); });
+      btn(num, "xl-rb-pct", "%", "Percent Style (Ctrl + Shift + %)", function () { format({ set: "nf", value: "percent" }, "Percentage format"); });
+      btn(num, "xl-rb-dec", '<span aria-hidden="true">.0</span><span class="xl-rb-arrow" aria-hidden="true">+</span>', "Increase Decimal: show one more decimal place", function () { format({ dp: 1 }, "one more decimal place"); });
+      btn(num, "xl-rb-dec", '<span aria-hidden="true">.0</span><span class="xl-rb-arrow" aria-hidden="true">−</span>', "Decrease Decimal: show one fewer decimal place", function () { format({ dp: -1 }, "one fewer decimal place"); });
+      function refresh() {
+        var k = selKey(), f = fmts[k] || {};
+        var press = function (b, on) { b.setAttribute("aria-pressed", on ? "true" : "false"); };
+        press(ctl.b, f.b); press(ctl.i, f.i); press(ctl.wr, f.wr);
+        ["left", "center", "right"].forEach(function (a) { press(ctl["al-" + a], f.al === a); });
+        var m = mergeAt(fmts, k);
+        press(ctl.mg, !!m);
+        ctl.sz.value = String(f.sz || 11);
+        ctl.fc.value = f.fc || "";
+        ctl.bg.value = f.bg || "";
+        ctl.bd.value = "";
+        ctl.nf.value = effFmt(f, cells[k] || "").nf;
+        ctl.fcSw.style.borderBottomColor = f.fc || "#000";
+        ctl.bgSw.style.backgroundColor = f.bg || "transparent";
+      }
+      return { el: el, refresh: refresh };
+    }
+    function todayText() { var d = new Date(), dd = d.getDate(), mm = d.getMonth() + 1; return (dd < 10 ? "0" : "") + dd + "/" + (mm < 10 ? "0" : "") + mm + "/" + d.getFullYear(); }
+    // Ctrl + B, Ctrl + I, Ctrl + Shift + $ % # ! ~ & _ (as in Excel). Returns true if the key was used.
+    function formatKey(e) {
+      var k = e.key, code = e.code, sh = e.shiftKey;
+      if (!sh && (k === "b" || k === "B")) { toggle("b", "bold"); return true; }
+      if (!sh && (k === "i" || k === "I")) { toggle("i", "italic"); return true; }
+      if (!sh) { return false; }
+      var by = function (ch, c2) { return k === ch || code === c2; };
+      if (by("$", "Digit4")) { format({ set: "nf", value: "currency" }, "Currency format"); return true; }
+      if (by("%", "Digit5")) { format({ set: "nf", value: "percent" }, "Percentage format"); return true; }
+      if (by("#", "Digit3")) { format({ set: "nf", value: "shortdate" }, "Short date format"); return true; }
+      if (by("!", "Digit1")) { format({ set: "nf", value: "number" }, "Number format"); return true; }
+      if (by("~", "Backquote")) { format({ set: "nf", value: "general" }, "General format"); return true; }
+      if (by("&", "Digit7")) { format({ border: "outside" }, "outside borders"); return true; }
+      if (by("_", "Minus")) { format({ border: "none" }, "no border"); return true; }
+      return false;
+    }
+
     // --- Drawing ---
     function selKey() { return refKey(sel.col, sel.row); }
     function paint() {
@@ -733,13 +1144,24 @@
         var v = raw === "" ? null : sh.value(key);
         var info = raw === "" ? {} : sh.info(key);
         if (info.circular) { anyCirc = true; }
-        var k = kindOf(v);
-        var text = showF ? raw : display(v);
+        var k = kindOf(v), f = fmts[key] || {};
+        var text = showF ? raw : fmtValue(v, f, raw);
         td.className = td.className.replace(/\s?xl-k-\w+/g, "") + (showF ? " xl-k-raw" : " xl-k-" + k);
         td.firstChild.textContent = text;
+        td.classList.toggle("is-bold", !!f.b);
+        td.classList.toggle("is-italic", !!f.i);
+        td.classList.toggle("is-wrap", !!f.wr);
+        td.classList.toggle("has-bg", !!f.bg);
+        td.style.backgroundColor = f.bg || "";
+        td.style.color = f.fc || "";
+        td.style.fontSize = f.sz && f.sz !== 11 ? (0.95 * f.sz / 11).toFixed(3) + "rem" : "";
+        td.firstChild.style.textAlign = f.al && !showF ? f.al : "";
+        td.style.display = ""; td.colSpan = 1; td.rowSpan = 1;
+        td.style.borderBottomColor = ""; td.style.borderRightColor = "";
         td.title = raw && raw !== text ? raw : "";
         td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (locked(key) ? ", locked" : ""));
       });
+      paintMergesAndBorders();
       for (var L in widths) {
         var w = showF ? Math.max(widths[L], 130) : widths[L];
         cols.forEach(function (col) { if (col.getAttribute("data-col") === L) { col.style.width = w + "px"; } });
@@ -752,6 +1174,29 @@
       if (editing) { placeInput(); }
     }
     var circSaid = false;
+    // Merged cells span the columns and rows they cover; border lines are drawn on the grid line they sit on
+    function paintMergesAndBorders() {
+      Object.keys(fmts).forEach(function (a) {
+        var b = fmts[a].mg && boxOf(fmts[a].mg);
+        if (!b || !tds[a]) { return; }
+        var c2 = Math.min(b.c2, cfg.cols), r2 = Math.min(b.r2, cfg.rows);
+        tds[a].colSpan = c2 - b.c1 + 1;
+        tds[a].rowSpan = r2 - b.r1 + 1;
+        boxKeys({ c1: b.c1, c2: c2, r1: b.r1, r2: r2 }).forEach(function (k) { if (k !== a && tds[k]) { tds[k].style.display = "none"; } });
+      });
+      Object.keys(colHeads).forEach(function (L) { colHeads[L].style.borderBottomColor = ""; });
+      Object.keys(rowHeads).forEach(function (r) { rowHeads[r].style.borderRightColor = ""; });
+      Object.keys(fmts).forEach(function (key) {
+        var bd = fmts[key].bd, r = parseRef(key);
+        if (!bd || !tds[key]) { return; }
+        bd.split("").forEach(function (side) {
+          var el = side === "t" ? (r.row > 1 ? tds[refKey(r.col, r.row - 1)] : colHeads[numToCol(r.col)])
+            : side === "l" ? (r.col > 1 ? tds[refKey(r.col - 1, r.row)] : rowHeads[r.row]) : tds[key];
+          if (!el) { return; }
+          if (side === "t" || side === "b") { el.style.borderBottomColor = "#000"; } else { el.style.borderRightColor = "#000"; }
+        });
+      });
+    }
     function box() { return { c1: Math.min(sel.col, ext.col), c2: Math.max(sel.col, ext.col), r1: Math.min(sel.row, ext.row), r2: Math.max(sel.row, ext.row) }; }
     function inBox(b, key) { var r = parseRef(key); return r.col >= b.c1 && r.col <= b.c2 && r.row >= b.r1 && r.row <= b.r2; }
     function boxName(b) { var a = refKey(b.c1, b.r1), z = refKey(b.c2, b.r2); return a === z ? a : a + ":" + z; }
@@ -777,6 +1222,7 @@
       if (DOC.activeElement !== nameBox) { nameBox.value = key; }
       if (!editing || editing.from !== "bar") { if (!editing) { bar.value = cells[key] || ""; } }
       bar.readOnly = locked(key);
+      if (ribbon) { ribbon.refresh(); }
     }
     function keepInView(key) {
       var td = tds[key];
@@ -799,6 +1245,8 @@
     function select(col, row, quiet) {
       sel.col = Math.max(1, Math.min(cfg.cols, col));
       sel.row = Math.max(1, Math.min(cfg.rows, row));
+      var mg = mergeAt(fmts, selKey());
+      if (mg) { var a = parseRef(mg.anchor); sel.col = a.col; sel.row = a.row; }
       ext.col = sel.col; ext.row = sel.row;
       markSel();
       keepInView(selKey());
@@ -816,27 +1264,38 @@
       if (o.onChange) { o.onChange(edits()); }
       return true;
     }
-    // Changes many cells as one action (one Ctrl+Z undoes it). changes: [[key, raw]]. Returns how many locked cells were skipped.
+    // Changes many cells as one action (one Ctrl+Z undoes it). changes: [[key, raw]] or [[key, raw, formats]] (paste and fill copy
+    // formats too, as in Excel). Returns how many locked cells were skipped.
     function setMany(changes) {
       var group = [], skipped = 0;
       changes.forEach(function (ch) {
         if (locked(ch[0])) { skipped++; return; }
         var before = cells[ch[0]] || "";
-        if (before === ch[1]) { return; }
-        group.push({ key: ch[0], before: before });
-        if (ch[1] === "") { delete cells[ch[0]]; } else { cells[ch[0]] = ch[1]; }
+        if (before !== ch[1]) {
+          group.push({ key: ch[0], before: before });
+          if (ch[1] === "") { delete cells[ch[0]]; } else { cells[ch[0]] = ch[1]; }
+        }
+        if (ch.length > 2 && JSON.stringify(fmts[ch[0]] || {}) !== JSON.stringify(ch[2] || {})) {
+          group.push({ fkey: ch[0], fbefore: fmts[ch[0]] || null });
+          if (ch[2] && Object.keys(ch[2]).length) { fmts[ch[0]] = Object.assign({}, ch[2]); } else { delete fmts[ch[0]]; }
+        }
       });
       if (group.length) { undo.push(group); if (undo.length > 100) { undo.shift(); } paint(); if (o.onChange) { o.onChange(edits()); } }
       return skipped;
     }
 
     // --- Copy, paste and fill: each copied formula is moved by the distance from its old cell, as in Excel ---
+    function fmtCopy(k) { var f = Object.assign({}, fmts[k] || {}); delete f.mg; return f; }   // a cell's formats, without a merge
     function shiftedNote(list) { return list.length === 1 && isFormula(list[0][1]) ? " " + list[0][0] + " holds " + list[0][1] + "." : ""; }
     function doCopy() {
       if (editing && !commit()) { return; }
-      var b = box(), raws = [];
-      for (var r = b.r1; r <= b.r2; r++) { var line = []; for (var c = b.c1; c <= b.c2; c++) { line.push(cells[refKey(c, r)] || ""); } raws.push(line); }
-      clip = { c1: b.c1, r1: b.r1, w: b.c2 - b.c1 + 1, h: b.r2 - b.r1 + 1, raws: raws };
+      var b = box(), raws = [], fms = [];
+      for (var r = b.r1; r <= b.r2; r++) {
+        var line = [], fl = [];
+        for (var c = b.c1; c <= b.c2; c++) { line.push(cells[refKey(c, r)] || ""); fl.push(fmtCopy(refKey(c, r))); }
+        raws.push(line); fms.push(fl);
+      }
+      clip = { c1: b.c1, r1: b.r1, w: b.c2 - b.c1 + 1, h: b.r2 - b.r1 + 1, raws: raws, fmts: fms };
       markSel();
       say("Copied " + boxName(b) + ". Pick where it goes, then press " + (coarse ? "Paste" : "Ctrl + V") + ".");
     }
@@ -851,7 +1310,7 @@
           var tc = b.c1 + c, tr = b.r1 + r;
           if (tc > cfg.cols || tr > cfg.rows) { continue; }
           var sr = r % clip.h, sc = c % clip.w;
-          list.push([refKey(tc, tr), shiftFormula(clip.raws[sr][sc], tc - (clip.c1 + sc), tr - (clip.r1 + sr))]);
+          list.push([refKey(tc, tr), shiftFormula(clip.raws[sr][sc], tc - (clip.c1 + sc), tr - (clip.r1 + sr)), clip.fmts[sr][sc]]);
         }
       }
       var skipped = setMany(list);
@@ -870,7 +1329,7 @@
           var src = dir === "down" ? refKey(c, b.r1) : dir === "up" ? refKey(c, b.r2) : dir === "right" ? refKey(b.c1, r) : refKey(b.c2, r);
           var s0 = parseRef(src);
           if (s0.col === c && s0.row === r) { continue; }
-          list.push([refKey(c, r), shiftFormula(cells[src] || "", c - s0.col, r - s0.row)]);
+          list.push([refKey(c, r), shiftFormula(cells[src] || "", c - s0.col, r - s0.row), fmtCopy(src)]);
         }
       }
       if (!list.length) { return false; }
@@ -979,7 +1438,11 @@
       placeHandle();
       say("Cancelled. The cell is as it was.");
     }
-    function move(dc, dr) { select(sel.col + dc, sel.row + dr); }
+    function move(dc, dr) {
+      var mg = mergeAt(fmts, selKey()), c = sel.col + dc, r = sel.row + dr;
+      if (mg) { if (dc > 0) { c = mg.box.c2 + 1; } if (dc < 0) { c = mg.box.c1 - 1; } if (dr > 0) { r = mg.box.r2 + 1; } if (dr < 0) { r = mg.box.r1 - 1; } }
+      select(c, r);
+    }
     function focusGrid() { scroll.focus({ preventScroll: true }); }
 
     // A cell reference is put into a formula when you click a cell while typing it, as in Excel
@@ -1080,7 +1543,7 @@
         for (var c = p.b.c1; c <= p.b.c2; c++) {
           if (inBox(b0, refKey(c, r))) { continue; }
           var sr = b0.r1 + ((r - b0.r1) % h + h) % h, sc = b0.c1 + ((c - b0.c1) % w + w) % w;
-          list.push([refKey(c, r), shiftFormula(cells[refKey(sc, sr)] || "", c - sc, r - sr)]);
+          list.push([refKey(c, r), shiftFormula(cells[refKey(sc, sr)] || "", c - sc, r - sr), fmtCopy(refKey(sc, sr))]);
         }
       }
       var skipped = setMany(list);
@@ -1102,6 +1565,12 @@
     scroll.addEventListener("keydown", function (e) {
       if (e.target !== scroll) { return; }
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
+      if (ctrl && !e.altKey && cfg.ribbon && formatKey(e)) { e.preventDefault(); return; }
+      if (ctrl && !e.shiftKey && k === ";") {   // Ctrl + ; types today's date
+        e.preventDefault();
+        if (locked(selKey())) { lockedMsg(selKey()); } else { setCell(selKey(), todayText()); say(selKey() + " now holds today's date."); }
+        return;
+      }
       if (ctrl && (k === "`" || e.code === "Backquote")) { e.preventDefault(); toggleShow(); return; }
       if (ctrl && (k === "z" || k === "Z")) { e.preventDefault(); doUndo(); return; }
       if (ctrl && !e.altKey && /^[cvdr]$/i.test(k)) {
@@ -1188,12 +1657,12 @@
     nameBox.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
-        var r = parseRef(nameBox.value);
-        if (!r) { say("Type a cell reference such as B3, then press Enter.", true); return; }
-        if (r.col > cfg.cols || r.row > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); return; }
+        var nb = boxOf(nameBox.value.trim());
+        if (!nb) { say("Type a cell reference such as B3, or a range such as A1:D1, then press Enter.", true); return; }
+        if (nb.c2 > cfg.cols || nb.r2 > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); return; }
         if (editing && !commit()) { return; }
-        select(r.col, r.row);
-        say("Moved to " + selKey() + ".");
+        select(nb.c1, nb.r1);
+        if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); nameBox.value = boxText(nb); } else { say("Moved to " + selKey() + "."); }
         focusGrid();
       } else if (e.key === "Escape") { nameBox.value = selKey(); focusGrid(); }
     });
@@ -1212,7 +1681,7 @@
       for (var rr = 1; rr <= cfg.rows; rr++) {
         var key = L + rr;
         var text = tds[key].firstChild.textContent;
-        if (text) { w = Math.max(w, textWidth(text, tds[key].classList.contains("is-bold"))); }
+        if (text) { w = Math.max(w, textWidth(text, !!(fmts[key] || {}).b)); }
       }
       widths[L] = Math.max(MIN_W, Math.min(MAX_W, Math.ceil(w + 18)));
       paint();
@@ -1256,12 +1725,22 @@
     function doUndo() {
       var u = undo.pop();
       if (!u) { say("Nothing to undo."); return; }
-      u.forEach(function (x) { if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; } });
+      u.slice().reverse().forEach(function (x) {
+        if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
+        if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
+      });
       paint();
       if (o.onChange) { o.onChange(edits()); }
-      var r = parseRef(u[0].key);
-      select(r.col, r.row, true);
-      say(u.length > 1 ? "Undone: " + u.length + " cells are back as they were." : "Undone: " + u[0].key + " is back as it was.");
+      var first = u[0].key || u[0].fkey, n = {}, ub = null;
+      u.forEach(function (x) {   // select the cells that changed back, as Excel does
+        var k = x.key || x.fkey, rr = parseRef(k);
+        n[k] = 1;
+        ub = ub ? { c1: Math.min(ub.c1, rr.col), c2: Math.max(ub.c2, rr.col), r1: Math.min(ub.r1, rr.row), r2: Math.max(ub.r2, rr.row) } : { c1: rr.col, c2: rr.col, r1: rr.row, r2: rr.row };
+      });
+      select(ub.c1, ub.r1, true);
+      if (ub.c2 > ub.c1 || ub.r2 > ub.r1) { ext.col = Math.min(ub.c2, cfg.cols); ext.row = Math.min(ub.r2, cfg.rows); markSel(); }
+      var cnt = Object.keys(n).length;
+      say(cnt > 1 ? "Undone: " + cnt + " cells are back as they were." : "Undone: " + first + " is back as it was.");
     }
 
     reset(o.edits);
@@ -1271,6 +1750,8 @@
     return {
       root: root, tools: tools, say: say,
       cells: function () { var out = {}; Object.keys(cells).forEach(function (k) { out[k] = cells[k]; }); return out; },
+      fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
+      applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -1331,7 +1812,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells());
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts());
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -1373,10 +1854,11 @@
     if (box) {
       box.xlSheet = {
         get: function () { return sh.edits(); },
-        set: function (v) {
+        set: function (v) {   // v: solution text (cell lines and "Format A1:D1: Bold" lines) or saved edits
           var e = typeof v === "string" ? parseSolution(v) : v;
           if (typeof v === "string") { var cur = sh.edits(); Object.keys(e).forEach(function (k) { cur[k] = e[k]; }); e = cur; }
           sh.setEdits(e);
+          if (typeof v === "string" && parseFormatOps(v).length) { sh.applyOps(parseFormatOps(v)); e = sh.edits(); }
           kit.progress.code[opts.taskId] = Object.keys(e).length ? JSON.stringify(e) : "";
           kit.saveProgress();
         }
@@ -1426,7 +1908,7 @@
   }
 
   var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
-    parseSolution: parseSolution, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    parseSolution: parseSolution, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
