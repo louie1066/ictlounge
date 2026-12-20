@@ -49,5 +49,46 @@ def section_1():
         print("wrote", OUT / name)
 
 
+def section_2():
+    steps = ["Party budget: what to do",
+             "1. The inputs are typed in for you in B1 to B5.",
+             "2. Click B6 and type =(B2+B3)*B1 (food and drinks for everyone).",
+             "   Try clicking the cells instead of typing the references.",
+             "3. In B7 add the cake and balloons: =B6+B4",
+             "4. In B8 take the total cost away from the budget: =B5-B7",
+             "5. You should see 60, 75 and 25.",
+             "6. Ask what if: change the guests in B1 to 12.",
+             "   The money left becomes 13. Put B1 back to 10 afterwards.",
+             "7. Save your work: Ctrl + S (Mac: Command + S)."]
+    inputs = [("Guests", 10), ("Food each", 4), ("Drinks each", 2), ("Cake and balloons", 15), ("Budget", 100)]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for r, (label, n) in enumerate(inputs, 1):
+            ws.cell(row=r, column=1, value=label)
+            ws.cell(row=r, column=2, value=n)
+        for r, label in enumerate(("Food and drinks", "Total cost", "Money left"), 6):
+            ws.cell(row=r, column=1, value=label).font = BOLD
+        if answer:
+            ws["B6"], ws["B7"], ws["B8"] = "=(B2+B3)*B1", "=B6+B4", "=B5-B7"
+            for cell in ("B6", "B7", "B8"):
+                ws[cell].font = BOLD
+            ws["D1"] = "Model answer: compare it with your own work."
+            ws["D1"].font = NOTE
+        else:
+            for cell in ("B6", "B7", "B8"):
+                ws[cell].fill = TINT
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=4, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 20
+        ws.column_dimensions["D"].width = 60
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-2-model-answer.xlsx" if answer else "section-2-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

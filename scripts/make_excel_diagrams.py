@@ -168,5 +168,89 @@ def section_1():
     write("column-width.svg", svg("The top of a sheet with column letters A and B. A pointer with two arrows sits on the line between A and B, showing where to drag or double-click to make column A wider", parts))
 
 
+PURPLE = ("#f3e8ff", "#7e22ce")
+
+
+def section_2():
+    # Course page picture: a total worked out by a formula, B4 selected
+    g, cb = grid(40, 120, 3, 4, cw=120, rh=44, hw=46, hh=34, size=22,
+                 cells={"A1": t("Item", bold=True), "B1": t("Cost", bold=True), "A2": t("Pens"), "B2": t("2", "right"),
+                        "A3": t("Ruler"), "B3": t("5", "right"), "A4": t("Total", bold=True), "B4": t("7", "right", True)}, sel="B4")
+    parts = [box(40, 52, 96, 46, ("#ffffff", LINE), rx=4, sw=2), text(88, 84, "B4", size=24, bold=True),
+             text(156, 84, "fx", size=22, italic=True, fill=LINE),
+             box(184, 52, 262, 46, ("#ffffff", LINE), rx=4, sw=2), text(196, 84, "=B2+B3", size=22, anchor="start", mono=True), *g]
+    write("section-2-your-first-formulas.svg", svg("A small spreadsheet where the formula bar shows =B2+B3 and the selected cell B4 shows the result, 7", parts, h=340, w=480))
+
+    # 1. A formula and its result
+    g, cb = grid(120, 214, 3, 3, cw=100, rh=44, hw=44, hh=30, size=22, cells={"B2": t("5", "right", True)}, sel="B2")
+    parts = [text(320, 36, "A formula and its result", size=26, bold=True),
+             box(40, 52, 250, 64, BLUE, rx=10), text(165, 82, "The formula bar shows", size=19, bold=True), text(165, 106, "what you typed", size=19),
+             arrow("M165 118V138", width=3),
+             box(40, 140, 80, 40, ("#ffffff", LINE), rx=4, sw=2), text(80, 168, "B2", size=22, bold=True), text(142, 168, "fx", size=20, italic=True, fill=LINE),
+             box(170, 140, 300, 40, ("#ffffff", LINE), rx=4, sw=2), text(184, 169, "=2+3", size=24, anchor="start", mono=True, bold=True),
+             *g,
+             box(472, 262, 150, 76, GREEN, rx=10), text(547, 293, "The cell shows", size=19, bold=True), text(547, 319, "the result", size=19),
+             arrow("M470 306H368", width=3),
+             box(60, 400, 520, 56, AMBER, rx=10), text(320, 435, "A formula always starts with =", size=23, bold=True)]
+    write("formula-and-result.svg", svg("A cell showing the result 5 with the formula bar above it showing =2+3, and an arrow from the formula bar to the cell labelled Excel works it out", parts))
+
+    # 2. Four operators
+    def op(x, y, col, sign, name, eg, res, big=58, dy=0):
+        return [box(x, y, 280, 150, col, rx=12), text(x + 62, y + 92 + dy, sign, size=big, bold=True),
+                text(x + 180, y + 52, name, size=22, bold=True), text(x + 180, y + 92, eg, size=26, mono=True, bold=True), text(x + 180, y + 126, res, size=20)]
+    parts = [text(320, 38, "Four signs for four jobs", size=26, bold=True),
+             *op(30, 60, BLUE, "+", "Add", "=8+2", "shows 10"), *op(330, 60, AMBER, "-", "Take away", "=8-2", "shows 6"),
+             *op(30, 230, GREEN, "*", "Multiply", "=8*2", "shows 16", big=96, dy=26), *op(330, 230, PURPLE, "/", "Divide", "=8/2", "shows 4"),
+             box(60, 404, 520, 56, RED, rx=10), text(320, 439, "Use * and /, not \u00d7 and \u00f7", size=23, bold=True)]
+    write("four-operators.svg", svg("Four boxes, one for each sign. The plus sign adds and =8+2 shows 10. The minus sign takes away and =8-2 shows 6. The asterisk multiplies and =8*2 shows 16. The forward slash divides and =8/2 shows 4", parts))
+
+    # 3. Typed numbers or cell references
+    def panel(x, col, head, formula, now, result, cap, capcol):
+        return [box(x, 60, 280, 330, col, rx=12), text(x + 140, 100, head, size=24, bold=True), text(x + 140, 156, formula, size=34, mono=True, bold=True),
+                text(x + 140, 214, "The bus fare changes", size=20), text(x + 140, 240, "from 3 to 5", size=20),
+                box(x + 70, 266, 140, 64, ("#ffffff", LINE), rx=6, sw=2), text(x + 140, 312, result, size=40, bold=True, fill=capcol),
+                text(x + 140, 366, cap, size=21, bold=True, fill=capcol)]
+    parts = [text(320, 38, "Typed numbers or cell references?", size=26, bold=True),
+             *panel(30, RED, "Typed numbers", "=3+4", 3, "7", "Stuck at 7", RED[1]),
+             *panel(330, GREEN, "Cell references", "=B2+B3", 3, "9", "Updates to 9", GREEN[1]),
+             text(320, 436, "B2 holds the bus fare and B3 holds the lunch price", size=20, fill=LINE)]
+    write("typed-vs-reference.svg", svg("Two formulas side by side. =3+4 uses typed numbers, so when the bus fare changes from 3 to 5 the answer stays 7. =B2+B3 uses cell references, so the answer changes to 9", parts))
+
+    # 4. Order of operations
+    def row(y, n, col, name, signs):
+        return [box(60, y, 520, 76, col, rx=12), f'<circle cx="104" cy="{y + 38}" r="24" fill="{col[1]}"/>', text(104, y + 47, str(n), size=26, bold=True, fill="#ffffff"),
+                text(150, y + 47, name, size=25, anchor="start", bold=True), text(556, y + 49, signs, size=30, anchor="end", mono=True, bold=True)]
+    parts = [text(320, 38, "The order Excel works in", size=26, bold=True),
+             *row(58, 1, BLUE, "Brackets", "( )"), *row(148, 2, GREEN, "Powers", "^"), *row(238, 3, AMBER, "Multiply and divide", "* /"), *row(328, 4, PURPLE, "Add and take away", "+ -"),
+             box(60, 420, 520, 48, ("#ffffff", LINE), rx=10), text(320, 452, "Signs on the same step go from left to right", size=21, bold=True)]
+    write("order-of-operations.svg", svg("Four numbered steps showing the order Excel works in: 1 brackets, 2 powers with the ^ sign, 3 multiply and divide with * and /, 4 add and subtract with + and -. Signs on the same step go left to right", parts))
+
+    # 5. Inputs, formulas and results
+    def col3(x, colr, head, lines):
+        out = [box(x, 70, 160, 250, colr, rx=12), text(x + 80, 106, head, size=23, bold=True)]
+        for k, (s, mono) in enumerate(lines):
+            out.append(text(x + 80, 160 + k * 46, s, size=20 if not mono else 22, mono=mono, bold=mono))
+        return out
+    parts = [text(320, 36, "Inputs, formulas and results", size=26, bold=True),
+             *col3(24, BLUE, "Inputs", [("Per week", False), ("6", True), ("Weeks", False), ("10", True)]),
+             *col3(240, AMBER, "Formulas", [("Total saved", False), ("=B1*B2", True), ("Still needed", False), ("=B4-B3", True)]),
+             *col3(456, GREEN, "Results", [("Total saved", False), ("60", True), ("Still needed", False), ("140", True)]),
+             arrow("M186 195H238", width=4), arrow("M402 195H454", width=4),
+             box(60, 352, 520, 100, ("#ffffff", LINE), rx=12), text(320, 392, "Change an input and Excel", size=23, bold=True), text(320, 424, "recalculates the results", size=23, bold=True)]
+    write("inputs-and-answers.svg", svg("Three boxes in a row joined by arrows: inputs you type (saved each week and weeks), formulas that work out the answers, and results (total saved and still needed). A note says change an input and the results change", parts))
+
+    # 6. Error values
+    def err(x, code, formula, note, cap):
+        return [box(x, 60, 280, 280, RED, rx=12), text(x + 140, 98, note, size=21), box(x + 50, 118, 180, 64, ("#ffffff", LINE), rx=6, sw=2),
+                text(x + 140, 162, code, size=32, bold=True, fill=RED[1]), text(x + 140, 226, formula, size=30, mono=True, bold=True),
+                text(x + 140, 278, cap, size=22, bold=True)]
+    parts = [text(320, 38, "Two common error values", size=26, bold=True),
+             *err(30, "#DIV/0!", "=10/0", "Dividing by zero", "Nothing to share out"),
+             *err(330, "#VALUE!", "=A1*2", "A1 says apples", "Maths with text"),
+             box(60, 372, 520, 90, AMBER, rx=12), text(320, 410, "An error is Excel telling you", size=23, bold=True), text(320, 442, "where to look", size=23, bold=True)]
+    write("error-values.svg", svg("Two cells that show errors. The first holds =10/0 and shows #DIV/0! because it divides by zero. The second holds =A1*2 where A1 says apples, and shows #VALUE! because it does maths with text", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
