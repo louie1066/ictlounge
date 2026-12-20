@@ -980,7 +980,7 @@
     // CSS Basic (data-course="css-course") uses every HTML Course 2 extra, plus: styles.css opens first and index.html is locked
     // (a task with "unlock" can change it), a Goal preview of the finished page, colour swatches and the hover hint.
     var CSSC = kit.course === "css-course";
-    var C2 = kit.course === "html-course-2" || CSSC;   // HTML Course 2: file tabs, width buttons, the form catcher and Download ZIP
+    var C2 = kit.course === "html-course-2" || CSSC;   // HTML Course 2: file tabs, width buttons, the form catcher and a Save that makes a ZIP
     // JavaScript Basic (data-course="js-course", run by js/js-run.js). Console mode (no "files"): the code is script.js and its
     // output shows in a Console panel, run in a Web Worker. Page mode ("files" holds styles.css and script.js, the code is index.html):
     // script.js opens first, index.html and styles.css are locked, and the page runs in a preview that allows scripts but is not
@@ -1059,12 +1059,14 @@
       bar.appendChild(upLabel);
     }
     var zipBtn = null;
-    if (files) {   // a website of several files: download them all, with the pictures, as one ZIP
-      zipBtn = el("button", "quiz-button pdf-secondary hc-zipbtn", "Download ZIP");
-      zipBtn.type = "button";
-      zipBtn.title = "Download every file of your website, and its pictures, as one ZIP file";
-      bar.appendChild(zipBtn);
-      if (saveBtn) { saveBtn.title = "Save the file that is open as a file on this device"; }
+    if (files) {   // a website of several files: Save makes one ZIP folder of every file, with the pictures (no separate Download ZIP button)
+      zipBtn = saveBtn;
+      if (!zipBtn) {
+        zipBtn = el("button", "quiz-button pdf-secondary hc-zipbtn", "Save");
+        zipBtn.type = "button";
+        bar.appendChild(zipBtn);
+      }
+      zipBtn.title = "Save every file of your website, and its pictures, together in one ZIP folder";
     }
     // Full screen (tablets and larger): the editor, the preview and (in a task) the list of checks fill the window
     var fullBtn = el("button", "quiz-button pdf-secondary hc-fullbtn", "⛶ Full screen");
@@ -1229,6 +1231,13 @@
     var tabText = el("span", "hc-tab-text");
     tab.appendChild(tabText);
     previewHead.appendChild(tab);
+    // Side by side (1024px and up): the preview's heading row is made as tall as the code's (file tabs can wrap onto a second line),
+    // so the code box and the preview start and end on the same line.
+    if (window.ResizeObserver) {
+      var syncHeads = function () { previewHead.style.minHeight = window.matchMedia("(min-width: 1024px)").matches ? codeHead.offsetHeight + "px" : ""; };
+      new ResizeObserver(syncHeads).observe(codeHead);
+      window.addEventListener("resize", syncHeads);
+    }
     var frameWrap = el("div", "hc-framewrap");
     frameWrap.appendChild(frame);
     var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
@@ -1832,6 +1841,7 @@
       });
       area.addEventListener("input", function () { if (!undoBtn.hidden) { undoBtn.hidden = true; beforeReset = null; } });
       saveBtn.addEventListener("click", function () {
+        if (files && Object.keys(getSite()).length > 1) { downloadZip(); return; }   // two or more files: one ZIP folder
         var saveName = files ? cur : opts.fileName;
         var url = URL.createObjectURL(new Blob([area.value], { type: isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
         var a = document.createElement("a");
@@ -1841,8 +1851,7 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say(files ? "Saved " + saveName + " in your downloads. Download ZIP saves every file of your website at once."
-          : JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
+        say(JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
             : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
       });
       fileInput.addEventListener("change", function () {
@@ -1932,7 +1941,7 @@
           showForm(e.target, e.submitter);
         });
       });
-      if (zipBtn) { zipBtn.addEventListener("click", downloadZip); }
+      if (zipBtn && zipBtn !== saveBtn) { zipBtn.addEventListener("click", downloadZip); }   // a task editor's Save button already calls downloadZip
     }
     var setWidth = function () {};
 
@@ -2008,7 +2017,7 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say("Saved my-website.zip in your downloads, with " + entries.length + " files. Unzip it and double-click " + mainName + " to open your website.");
+        say("Saved my-website.zip in your downloads, with " + entries.length + " files in one folder. Unzip it and double-click " + mainName + " to open your website.");
       });
     }
 

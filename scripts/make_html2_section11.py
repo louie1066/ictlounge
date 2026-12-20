@@ -419,7 +419,7 @@ lessons.append({"id": "section-11-quiz-and-project", "title": "Final Quiz and Pr
            "<li><strong>Events:</strong> a <strong>table</strong> with a caption, <code>th</code> headings and at least two rows.</li>"
            "<li><strong>Join:</strong> a <strong>form</strong> with two labelled, required boxes, a <code>select</code> and a button.</li>"
            "<li><strong>styles.css:</strong> a body font, a flex nav, <code>img { max-width: 100% }</code>, and a media query that puts the nav in a column on a phone.</li></ul>"
-           "<p>Press <strong>Phone</strong> to test it. When every check passes, press <strong>Download ZIP</strong> to keep your website.</p>",
+           "<p>Press <strong>Phone</strong> to test it. When every check passes, press <strong>Save</strong> to keep your website in one ZIP folder.</p>",
    "starter": P_HOME0, "files": {"events.html": P_EVENTS0, "join.html": P_JOIN0, "styles.css": EMPTY_CSS},
    "hint": "Start from the page template: copy the head and the nav onto every page. Build styles.css first. Home: header, nav, main (h2, ul, img), footer. Events: a table. Join: a form with labels.",
    "checks": FINAL_CHECKS, "solution": HOME, "solution_files": {"events.html": EVENTS, "join.html": JOIN, "styles.css": CSS_FULL}},

@@ -1890,7 +1890,7 @@
       say("Progress saved: " + n + (n === 1 ? " lesson" : " lessons") + " finished. Keep the file somewhere safe.");
     });
 
-    fileIn.addEventListener("change", function () {
+    if (fileIn) fileIn.addEventListener("change", function () {
       var file = fileIn.files && fileIn.files[0];
       fileIn.value = "";   // the same file can be chosen again
       if (!file) { return; }
