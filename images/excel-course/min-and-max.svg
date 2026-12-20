@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list of five numbers in B2 to B6: 12, 9, 15, 7 and 11. The biggest, 15, is marked green and =MAX(B2:B6) shows it. The smallest, 7, is marked amber and =MIN(B2:B6) shows it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The biggest and the smallest</text>
+  <rect x="40" y="62" width="170" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="58" y="96" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">B2</text>
+  <text x="196" y="99" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="40" y="124" width="170" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="58" y="158" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">B3</text>
+  <text x="196" y="161" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="40" y="186" width="170" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="58" y="220" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">B4</text>
+  <text x="196" y="223" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="40" y="248" width="170" height="52" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="58" y="282" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">B5</text>
+  <text x="196" y="285" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">7</text>
+  <rect x="40" y="310" width="170" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="58" y="344" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">B6</text>
+  <text x="196" y="347" font-size="28" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <rect x="330" y="62" width="280" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MAX: the biggest</text>
+  <text x="470" y="132" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=MAX(B2:B6)</text>
+  <text x="470" y="160" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows 15</text>
+  <path d="M326 118L216 172" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="330" y="262" width="280" height="112" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="470" y="300" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MIN: the smallest</text>
+  <text x="470" y="332" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=MIN(B2:B6)</text>
+  <text x="470" y="360" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows 7</text>
+  <path d="M326 318L216 304" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="60" y="408" width="520" height="56" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="443" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">They skip empty cells and words</text>
+</svg>

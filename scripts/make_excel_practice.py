@@ -89,6 +89,50 @@ def section_2():
         print("wrote", OUT / name)
 
 
+def section_3():
+    steps = ["Sports day results: what to do",
+             "1. The names and points are typed in for you in A1 to B6.",
+             "2. Click B7. Click AutoSum on the Home tab (or press Alt + =).",
+             "   Check that the dotted line goes round B2 to B6, then press Enter.",
+             "3. In B8 type =AVERAGE( then drag across B2 to B6, type ) and press Enter.",
+             "4. Do the same in B9 with MAX, in B10 with MIN and in B11 with COUNT.",
+             "5. You should see 55, 11, 15, 7 and 5.",
+             "6. Ask what if: change Dev's points in B5 to 17.",
+             "   The answers become 65, 13, 17, 9 and 5. Put B5 back to 7 afterwards.",
+             "7. Save your work: Ctrl + S (Mac: Command + S)."]
+    people = [("Ana", 12), ("Ben", 9), ("Cara", 15), ("Dev", 7), ("Eva", 12)]
+    labels = ["Total points", "Average", "Highest", "Lowest", "Pupils scored"]
+    formulas = ["=SUM(B2:B6)", "=AVERAGE(B2:B6)", "=MAX(B2:B6)", "=MIN(B2:B6)", "=COUNT(B2:B6)"]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        ws["A1"], ws["B1"] = "Name", "Points"
+        ws["A1"].font = ws["B1"].font = BOLD
+        for r, (name, pts) in enumerate(people, 2):
+            ws.cell(row=r, column=1, value=name)
+            ws.cell(row=r, column=2, value=pts)
+        for r, label in enumerate(labels, 7):
+            ws.cell(row=r, column=1, value=label).font = BOLD
+        if answer:
+            for r, f in enumerate(formulas, 7):
+                ws.cell(row=r, column=2, value=f).font = BOLD
+            ws["D1"] = "Model answer: compare it with your own work."
+            ws["D1"].font = NOTE
+        else:
+            for r in range(7, 12):
+                ws.cell(row=r, column=2).fill = TINT
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=4, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["D"].width = 66
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-3-model-answer.xlsx" if answer else "section-3-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

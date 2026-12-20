@@ -15,6 +15,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 XL = "#107c41"          # Excel green (selected cell)
 HEAD = "#e5e7eb"        # column letters and row numbers
 GRIDL = "#94a3b8"
+GREY_BOX = ("#e2e8f0", "#475569")
+WHITE_BOX = ("#ffffff", "#475569")
 
 
 def write(name, content):
@@ -251,6 +253,153 @@ def section_2():
     write("error-values.svg", svg("Two cells that show errors. The first holds =10/0 and shows #DIV/0! because it divides by zero. The second holds =A1*2 where A1 says apples, and shows #VALUE! because it does maths with text", parts))
 
 
+def section_3():
+    # Course page picture: a total worked out by SUM, B4 selected, B1:B3 shaded
+    g, cb = grid(40, 120, 3, 4, cw=120, rh=44, hw=46, hh=34, size=22,
+                 cells={"A1": t("Pens"), "B1": t("2", "right"), "A2": t("Ruler"), "B2": t("5", "right"),
+                        "A3": t("Glue"), "B3": t("3", "right"), "A4": t("Total", bold=True), "B4": t("10", "right", True)}, sel="B4")
+    x0, y0, w0, h0 = cb("B1")
+    x1, y1, w1, h1 = cb("B3")
+    parts = [box(40, 52, 96, 46, ("#ffffff", LINE), rx=4, sw=2), text(88, 84, "B4", size=24, bold=True),
+             text(156, 84, "fx", size=22, italic=True, fill=LINE),
+             box(184, 52, 280, 46, ("#ffffff", LINE), rx=4, sw=2), text(196, 84, "=SUM(B1:B3)", size=22, anchor="start", mono=True), *g,
+             f'<rect x="{x0}" y="{y0}" width="{w0}" height="{y1 + h1 - y0}" fill="#bfdbfe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="7 5"/>']
+    write("section-3-functions.svg", svg("A small spreadsheet where the formula bar shows =SUM(B1:B3), the cells B1 to B3 are outlined, and the selected cell B4 shows the total, 10", parts, h=340, w=480))
+
+    # 1. The long way or a function
+    parts = [text(320, 38, "Same answer, shorter formula", size=26, bold=True),
+             box(30, 60, 580, 140, RED, rx=12), text(320, 96, "The long way", size=23, bold=True),
+             text(320, 144, "=B2+B3+B4+B5+B6+B7+B8+B9", size=26, mono=True, bold=True), text(320, 180, "Long to type, easy to get wrong", size=20),
+             text(320, 236, "Both show the same total", size=21, bold=True),
+             box(30, 254, 580, 140, GREEN, rx=12), text(320, 290, "With the SUM function", size=23, bold=True),
+             text(320, 338, "=SUM(B2:B9)", size=38, mono=True, bold=True), text(320, 374, "Short and clear", size=20),
+             box(60, 414, 520, 56, AMBER, rx=10), text(320, 449, "A function is a ready-made formula", size=23, bold=True)]
+    write("long-formula-vs-function.svg", svg("Two formulas that give the same total. The long way is =B2+B3+B4+B5+B6+B7+B8+B9. With the SUM function it is just =SUM(B2:B9), which is shorter and clearer", parts))
+
+    # 2. Parts of a function
+    cw, pad, gap = 29, 12, 6
+    pieces = [("=", AMBER), ("SUM", BLUE), ("(", GREY_BOX), ("B2:B5", GREEN), (")", GREY_BOX)]
+    total = sum(cw * len(s_) + 2 * pad for s_, _ in pieces) + gap * 4
+    x = (640 - total) / 2
+    parts = [text(320, 38, "The parts of a function", size=26, bold=True)]
+    xs = []
+    for s_, col in pieces:
+        w = cw * len(s_) + 2 * pad
+        parts += [box(x, 110, w, 84, col, rx=8, sw=3), text(x + w / 2, 166, s_, size=48, mono=True, bold=True)]
+        xs.append((x, w))
+        x += w + gap
+    cx = [a + b / 2 for a, b in xs]
+    parts += [text(cx[0], 86, "Equals", size=20, bold=True), text(cx[2] - 20, 86, "Open", size=20, bold=True), text(cx[4] + 20, 86, "Close", size=20, bold=True),
+              arrow(f"M{cx[0]} 92V106", width=3), arrow(f"M{cx[2]} 92V106", width=3), arrow(f"M{cx[4]} 92V106", width=3),
+              arrow(f"M{cx[1]} 262V200", width=3), text(cx[1], 292, "Name", size=23, bold=True), text(cx[1], 318, "of the function", size=19),
+              arrow(f"M{cx[3]} 262V200", width=3), text(cx[3], 292, "Argument", size=23, bold=True), text(cx[3], 318, "what it works on", size=19),
+              box(60, 372, 520, 84, AMBER, rx=12), text(320, 408, "=SUM(B2:B5) adds up the numbers", size=22, bold=True), text(320, 438, "in B2, B3, B4 and B5", size=22, bold=True)]
+    write("parts-of-a-function.svg", svg("The function =SUM(B2:B5) split into parts: the equals sign, the name SUM, an opening bracket, the argument B2:B5 that says what it works on, and a closing bracket", parts))
+
+    # 3. SUM adds up a range
+    g, cb = grid(30, 70, 3, 6, cw=100, rh=40, hw=44, hh=32, size=22,
+                 cells={"A1": t("Day", bold=True), "B1": t("Cakes", "right", True), "A2": t("Mon"), "B2": t("12", "right"), "A3": t("Tue"), "B3": t("9", "right"),
+                        "A4": t("Wed"), "B4": t("15", "right"), "A5": t("Thu"), "B5": t("11", "right"), "A6": t("Total", bold=True), "B6": t("47", "right", True)}, sel="B6")
+    bx, by, bw, bh = cb("B2")
+    ex, ey, ew, eh = cb("B5")
+    parts = [text(320, 36, "SUM adds up the cells in the range", size=26, bold=True), *g,
+             f'<rect x="{bx}" y="{by}" width="{bw}" height="{ey + eh - by}" fill="#bfdbfe" fill-opacity="0.5" stroke="#1d4ed8" stroke-width="3"/>',
+             box(396, 80, 220, 66, ("#ffffff", LINE), rx=6, sw=2), text(506, 124, "=SUM(B2:B5)", size=26, mono=True, bold=True),
+             arrow("M404 214H284", width=3), text(510, 208, "The range B2:B5", size=20, bold=True), text(510, 234, "the cells to add up", size=19),
+             arrow("M404 322H284", width=3), text(510, 316, "The total goes", size=20, bold=True), text(510, 342, "in B6", size=20, bold=True),
+             box(60, 396, 520, 64, AMBER, rx=10), text(320, 436, "12 + 9 + 15 + 11 = 47", size=26, bold=True)]
+    write("sum-a-range.svg", svg("A column of cake sales in B2 to B5 is outlined in blue. The formula =SUM(B2:B5) in B6 adds them up: 12 plus 9 plus 15 plus 11 makes 47", parts))
+
+    # 4. AutoSum steps
+    g, cb = grid(40, 196, 2, 5, cw=130, rh=38, hw=44, hh=30, size=22, widths={"A": 100, "B": 160},
+                 cells={"B1": t("6", "right"), "B2": t("4", "right"), "B3": t("9", "right"), "B4": t("5", "right"), "B5": t("=SUM(B1:B4)", "right", True)}, sel="B5")
+    dx, dy, dw, dh = cb("B1")
+    ex, ey, ew, eh = cb("B4")
+    parts = [text(320, 34, "AutoSum types SUM for you", size=26, bold=True),
+             box(30, 50, 580, 124, ("#f1f5f9", LINE), rx=8, sw=2),
+             text(70, 78, "File", size=20), box(104, 58, 70, 30, ("#ffffff", XL), rx=4, sw=3), text(139, 80, "Home", size=20, bold=True), text(212, 78, "Insert", size=20), text(300, 78, "Formulas", size=20),
+             f'<path d="M30 92H610" stroke="{GRIDL}" stroke-width="2"/>',
+             box(398, 100, 190, 52, GREEN, rx=8), text(430, 138, "\u03a3", size=34, bold=True), text(506, 134, "AutoSum", size=22, bold=True),
+             text(493, 168, "Editing", size=16, fill=LINE), *g,
+             f'<rect x="{dx}" y="{dy}" width="{dw}" height="{ey + eh - dy}" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 5"/>',
+             f'<circle cx="372" cy="126" r="16" fill="{XL}"/>', text(372, 133, "2", size=20, bold=True, fill="#ffffff"),
+             f'<circle cx="392" cy="270" r="16" fill="{XL}"/>', text(392, 277, "1", size=20, bold=True, fill="#ffffff"),
+             text(418, 268, "Click the cell under", size=19, anchor="start", bold=True), text(418, 292, "the numbers first", size=19, anchor="start", bold=True),
+             f'<circle cx="392" cy="352" r="16" fill="{XL}"/>', text(392, 359, "3", size=20, bold=True, fill="#ffffff"),
+             text(418, 350, "Check the dotted", size=19, anchor="start", bold=True), text(418, 374, "line, press Enter", size=19, anchor="start", bold=True),
+             box(60, 430, 520, 42, AMBER, rx=10), text(320, 459, "Shortcut: Alt + =   (Mac: Command + Shift + T)", size=20, bold=True)]
+    write("autosum-steps.svg", svg("The Home tab of the ribbon with the AutoSum button, then a column of numbers with a dotted line round them and =SUM(B1:B4) in the cell below. Click the cell under the numbers, click AutoSum, check the dotted line and press Enter. The shortcut is Alt plus equals", parts))
+
+    # 5. #NAME? error
+    def nm(x, col, head, formula, shows, cap, capcol):
+        return [box(x, 60, 280, 280, col, rx=12), text(x + 140, 98, head, size=22, bold=True), text(x + 140, 156, formula, size=25, mono=True, bold=True),
+                box(x + 50, 182, 180, 64, ("#ffffff", LINE), rx=6, sw=2), text(x + 140, 226, shows, size=30, bold=True, fill=capcol),
+                text(x + 140, 286, cap, size=21, bold=True), ]
+    parts = [text(320, 38, "Spell the function name correctly", size=26, bold=True),
+             *nm(30, RED, "A spelling mistake", "=SUMM(B2:B5)", "#NAME?", "One M too many", RED[1]),
+             *nm(330, GREEN, "The right name", "=SUM(B2:B5)", "47", "Excel knows SUM", GREEN[1]),
+             box(60, 372, 520, 90, AMBER, rx=12), text(320, 410, "#NAME? means Excel does not", size=23, bold=True), text(320, 442, "know the name you typed", size=23, bold=True)]
+    write("name-error.svg", svg("Two formulas side by side. =SUMM(B2:B5) has one M too many, so Excel shows #NAME?. =SUM(B2:B5) has the right name and shows the total, 47", parts))
+
+    # 6. Ranges
+    g1, cb1 = grid(30, 70, 3, 5, cw=70, rh=36, hw=40, hh=30, size=20, cells={"B2": t("", "right")}, sel=None)
+    bx, by, bw, bh = cb1("B2")
+    ex, ey, ew, eh = cb1("B5")
+    g2, cb2 = grid(330, 120, 5, 2, cw=48, rh=36, hw=36, hh=30, size=20, cells={}, sel=None)
+    cx_, cy_, cw_, ch_ = cb2("B2")
+    dx, dy, dw, dh = cb2("D2")
+    parts = [text(320, 36, "A range is a group of cells", size=26, bold=True), *g1,
+             f'<rect x="{bx}" y="{by}" width="{bw}" height="{ey + eh - by}" fill="#bfdbfe" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="3"/>',
+             *g2, f'<rect x="{cx_}" y="{cy_}" width="{dx + dw - cx_}" height="{ch_}" fill="#bbf7d0" fill-opacity="0.6" stroke="#15803d" stroke-width="3"/>',
+             text(120, 304, "B2:B5", size=34, mono=True, bold=True, fill=BLUE[1]), text(120, 338, "down a column", size=21), text(120, 364, "B2, B3, B4, B5", size=20, mono=True),
+             text(470, 304, "B2:D2", size=34, mono=True, bold=True, fill=GREEN[1]), text(470, 338, "along a row", size=21), text(470, 364, "B2, C2, D2", size=20, mono=True),
+             box(60, 398, 520, 66, AMBER, rx=12), text(320, 425, "First cell, a colon, last cell", size=23, bold=True), text(320, 452, "The colon means \u201cto\u201d", size=21)]
+    write("ranges.svg", svg("Two ranges. B2:B5 is shaded down column B and covers B2, B3, B4 and B5. B2:D2 is shaded along row 2 and covers B2, C2 and D2. A range is written as the first cell, a colon, then the last cell", parts))
+
+    # 7. Average
+    base, scale = 360, 28
+    vals = [("B2", 8), ("B3", 6), ("B4", 9), ("B5", 5)]
+    parts = [text(320, 36, "The average is the typical number", size=26, bold=True),
+             f'<path d="M60 {base}H600" stroke="{LINE}" stroke-width="3"/>']
+    for k, (ref, v) in enumerate(vals):
+        bx_ = 90 + k * 130
+        parts += [box(bx_, base - v * scale, 90, v * scale, BLUE, rx=6, sw=3), text(bx_ + 45, base - 16, str(v), size=28, bold=True), text(bx_ + 45, base + 28, ref, size=20)]
+    ya = base - 7 * scale
+    parts += [f'<path d="M60 {ya}H600" stroke="{RED[1]}" stroke-width="4" stroke-dasharray="12 8"/>', text(596, ya - 12, "Average = 7", size=24, bold=True, fill=RED[1], anchor="end"),
+              box(60, 404, 520, 62, AMBER, rx=12), text(320, 442, "=AVERAGE(B2:B5)    28 \u00f7 4 = 7", size=24, mono=True, bold=True)]
+    write("average.svg", svg("Four bars for the scores 8, 6, 9 and 5 with a dashed line across at 7, the average. =AVERAGE(B2:B5) adds the scores to make 28 and divides by 4 to get 7", parts))
+
+    # 8. MIN and MAX
+    rows = [("B2", 12), ("B3", 9), ("B4", 15), ("B5", 7), ("B6", 11)]
+    parts = [text(320, 36, "The biggest and the smallest", size=26, bold=True)]
+    for k, (ref, v) in enumerate(rows):
+        col = GREEN if v == 15 else AMBER if v == 7 else WHITE_BOX
+        yy = 62 + k * 62
+        parts += [box(40, yy, 170, 52, col, rx=6, sw=3), text(58, yy + 34, ref, size=19, anchor="start", fill=LINE), text(196, yy + 37, str(v), size=28, anchor="end", bold=True)]
+    parts += [box(330, 62, 280, 112, GREEN, rx=12), text(470, 100, "MAX: the biggest", size=22, bold=True), text(470, 132, "=MAX(B2:B6)", size=26, mono=True, bold=True), text(470, 160, "shows 15", size=20),
+              arrow("M326 118L216 172", width=3),
+              box(330, 262, 280, 112, AMBER, rx=12), text(470, 300, "MIN: the smallest", size=22, bold=True), text(470, 332, "=MIN(B2:B6)", size=26, mono=True, bold=True), text(470, 360, "shows 7", size=20),
+              arrow("M326 318L216 304", width=3),
+              box(60, 408, 520, 56, ("#ffffff", LINE), rx=10), text(320, 443, "They skip empty cells and words", size=22, bold=True)]
+    write("min-and-max.svg", svg("A list of five numbers in B2 to B6: 12, 9, 15, 7 and 11. The biggest, 15, is marked green and =MAX(B2:B6) shows it. The smallest, 7, is marked amber and =MIN(B2:B6) shows it", parts))
+
+    # 9. COUNT and COUNTA
+    items = [("B2", "12", BLUE, "number"), ("B3", "absent", AMBER, "word"), ("B4", "15", BLUE, "number"), ("B5", "", None, "empty")]
+    parts = [text(320, 36, "COUNT and COUNTA", size=26, bold=True)]
+    for k, (ref, v, col, kind) in enumerate(items):
+        yy = 64 + k * 66
+        if col:
+            parts += [box(40, yy, 170, 54, col, rx=6, sw=3), text(58, yy + 36, ref, size=19, anchor="start", fill=LINE), text(196, yy + 38, v, size=26, anchor="end", bold=True)]
+        else:
+            parts += [f'<rect x="40" y="{yy}" width="170" height="54" rx="6" fill="#ffffff" stroke="{LINE}" stroke-width="3" stroke-dasharray="8 6"/>', text(58, yy + 36, ref, size=19, anchor="start", fill=LINE)]
+        parts += [text(232, yy + 36, kind, size=20, anchor="start", fill=LINE)]
+    parts += [box(340, 64, 270, 120, BLUE, rx=12), text(475, 100, "COUNT: numbers", size=22, bold=True), text(475, 134, "=COUNT(B2:B5)", size=24, mono=True, bold=True), text(475, 166, "shows 2", size=21),
+              box(340, 206, 270, 120, GREEN, rx=12), text(475, 242, "COUNTA: not empty", size=22, bold=True), text(475, 276, "=COUNTA(B2:B5)", size=24, mono=True, bold=True), text(475, 308, "shows 3", size=21),
+              box(60, 372, 520, 90, AMBER, rx=12), text(320, 410, "COUNT counts numbers only", size=22, bold=True), text(320, 442, "COUNTA counts anything that is there", size=22, bold=True)]
+    write("count-and-counta.svg", svg("A list of four cells in B2 to B5: the number 12, the word absent, the number 15 and an empty cell. =COUNT(B2:B5) counts only the two numbers and shows 2. =COUNTA(B2:B5) counts every cell that is not empty and shows 3", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

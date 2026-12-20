@@ -1,0 +1,1339 @@
+{
+ "title": "Section 3 Notes: Functions",
+ "summary": "Detailed notes for Excel Basic Section 3: what a function is, SUM and AutoSum, ranges, AVERAGE, MIN and MAX, and COUNT and COUNTA, with diagrams, examples to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-function-is",
+   "lesson": "what-a-function-is",
+   "title": "What a function is",
+   "intro": "<p>A <strong>function</strong> is a ready-made formula with a name. Instead of typing every cell, you give the function a group of cells and it does the work.</p><p>Every function is written the same way: the name, an opening bracket, the <strong>argument</strong> (what it works on) and a closing bracket.</p>",
+   "terms": [
+    {
+     "term": "Function",
+     "say": "A ready-made formula with a name, such as SUM."
+    },
+    {
+     "term": "Argument",
+     "say": "The part inside the brackets that the function works on."
+    }
+   ],
+   "steps": [
+    "Start with =, as in every formula.",
+    "Type the name of the function, such as SUM.",
+    "Type an opening bracket.",
+    "Type what it works on, such as B2:B5.",
+    "Type a closing bracket and press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-course/long-formula-vs-function.svg",
+     "alt": "Two formulas that give the same total. The long way is =B2+B3+B4+B5+B6+B7+B8+B9. With the SUM function it is just =SUM(B2:B9), which is shorter and clearer",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/parts-of-a-function.svg",
+     "alt": "The function =SUM(B2:B5) split into parts: the equals sign, the name SUM, an opening bracket, the argument B2:B5 that says what it works on, and a closing bracket",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "mouse": "type <strong>=SU</strong> and look at the list of names that pops up. Use the arrow keys to pick <strong>SUM</strong> and press <kbd>Tab</kbd>, or double-click it. Then type the range and a closing bracket.",
+     "note": "Excel suggests the names as you type, which helps you avoid spelling mistakes. A tip appears with the shape of the function."
+    },
+    "title": "The long way and SUM",
+    "intro": "<p>Click B6 and B7 and compare the two formulas.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Cost",
+      "A2": "Pens",
+      "B2": "2",
+      "A3": "Ruler",
+      "B3": "1",
+      "A4": "Paper",
+      "B4": "3",
+      "A5": "Glue",
+      "B5": "4",
+      "A6": "Long way",
+      "B6": "=B2+B3+B4+B5",
+      "A7": "With SUM",
+      "B7": "=SUM(B2:B5)"
+     },
+     "cols": 3,
+     "rows": 7,
+     "lock_all": true,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "widths": {
+      "A": 90
+     }
+    },
+    "explain": [
+     "Both formulas show 10.",
+     "=SUM(B2:B5) has a name (SUM), brackets and an argument (B2:B5).",
+     "A long list would need a very long formula the long way."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SUM(B2:B5)",
+     "why": "There is no equals sign, so Excel shows it as text.",
+     "right": "=SUM(B2:B5)"
+    },
+    {
+     "wrong": "=SUM(B2:B5",
+     "why": "A bracket is not closed. Every ( needs a ).",
+     "right": "=SUM(B2:B5)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add three colours",
+     "task": "<p>In <strong>B4</strong>, add up the numbers in B1 to B3 with the SUM function.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Red",
+       "B1": "4",
+       "A2": "Blue",
+       "B2": "6",
+       "A3": "Green",
+       "B3": "5",
+       "A4": "Total"
+      },
+      "cols": 3,
+      "rows": 4
+     },
+     "solution": {
+      "cells": {
+       "A1": "Red",
+       "B1": "4",
+       "A2": "Blue",
+       "B2": "6",
+       "A3": "Green",
+       "B3": "5",
+       "A4": "Total",
+       "B4": "=SUM(B1:B3)"
+      },
+      "cols": 3,
+      "rows": 4
+     },
+     "explain": "<p>=SUM(B1:B3) shows 15.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the equals sign",
+     "task": "<p>B4 shows the words SUM(B1:B3) instead of <strong>10</strong>. Fix it.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pens",
+       "B1": "3",
+       "A2": "Rulers",
+       "B2": "5",
+       "A3": "Glue",
+       "B3": "2",
+       "A4": "Total",
+       "B4": "SUM(B1:B3)"
+      },
+      "cols": 3,
+      "rows": 4,
+      "open": [
+       "B4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pens",
+       "B1": "3",
+       "A2": "Rulers",
+       "B2": "5",
+       "A3": "Glue",
+       "B3": "2",
+       "A4": "Total",
+       "B4": "=SUM(B1:B3)"
+      },
+      "cols": 3,
+      "rows": 4
+     },
+     "explain": "<p>A function is part of a formula, so it needs the = at the start.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Make the formula shorter",
+     "task": "<p>B6 adds five cells the long way. Replace it with a formula that uses SUM. It should still show <strong>30</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "A",
+       "B1": "2",
+       "A2": "B",
+       "B2": "4",
+       "A3": "C",
+       "B3": "6",
+       "A4": "D",
+       "B4": "8",
+       "A5": "E",
+       "B5": "10",
+       "A6": "Total",
+       "B6": "=B1+B2+B3+B4+B5"
+      },
+      "cols": 3,
+      "rows": 6,
+      "open": [
+       "B6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "A",
+       "B1": "2",
+       "A2": "B",
+       "B2": "4",
+       "A3": "C",
+       "B3": "6",
+       "A4": "D",
+       "B4": "8",
+       "A5": "E",
+       "B5": "10",
+       "A6": "Total",
+       "B6": "=SUM(B1:B5)"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "explain": "<p>=SUM(B1:B5) also shows 30. It is shorter, and easier to check.</p>"
+    }
+   ],
+   "remember": [
+    "A function is a ready-made formula with a name.",
+    "Write it as the name, then brackets with what to work on, like =SUM(B2:B5).",
+    "A function starts with =, like every formula."
+   ]
+  },
+  {
+   "id": "sum-and-autosum",
+   "lesson": "sum-and-autosum",
+   "title": "SUM and AutoSum",
+   "intro": "<p>The function <strong>SUM</strong> adds up all the numbers in the cells you give it. The <strong>AutoSum</strong> button types it for you.</p><p>If you spell the name wrongly, Excel does not know it and shows <strong>#NAME?</strong>.</p>",
+   "terms": [
+    {
+     "term": "SUM",
+     "say": "Adds up the numbers in the cells you give it."
+    },
+    {
+     "term": "AutoSum",
+     "say": "A button that types SUM for you."
+    },
+    {
+     "term": "#NAME?",
+     "say": "Excel does not know the name you typed, often because of a spelling mistake."
+    }
+   ],
+   "steps": [
+    "Click the empty cell under the numbers.",
+    "Click AutoSum (or press Alt + =).",
+    "Check that the moving dotted line goes round the right cells.",
+    "Press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-course/sum-a-range.svg",
+     "alt": "A column of cake sales in B2 to B5 is outlined in blue. The formula =SUM(B2:B5) in B6 adds them up: 12 plus 9 plus 15 plus 11 makes 47",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/autosum-steps.svg",
+     "alt": "The Home tab of the ribbon with the AutoSum button, then a column of numbers with a dotted line round them and =SUM(B1:B4) in the cell below. Click the cell under the numbers, click AutoSum, check the dotted line and press Enter. The shortcut is Alt plus equals",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/name-error.svg",
+     "alt": "Two formulas side by side. =SUMM(B2:B5) has one M too many, so Excel shows #NAME?. =SUM(B2:B5) has the right name and shows the total, 47",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Editing > AutoSum",
+     "win": "Alt + =",
+     "mac": "Shift + Command + T",
+     "note": "Click the empty cell under the numbers (or to the right of a row of numbers), use AutoSum, check the moving dotted line, then press <kbd>Enter</kbd>. AutoSum is also on the Formulas tab."
+    },
+    "title": "A bake sale total",
+    "intro": "<p>Change the number of cakes on a day and watch the total.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Cakes",
+      "A2": "Mon",
+      "B2": "12",
+      "A3": "Tue",
+      "B3": "9",
+      "A4": "Wed",
+      "B4": "15",
+      "A5": "Thu",
+      "B5": "11",
+      "A6": "Total",
+      "B6": "=SUM(B2:B5)"
+     },
+     "cols": 3,
+     "rows": 6,
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "A6"
+     ],
+     "target": [
+      "B6"
+     ]
+    },
+    "explain": [
+     "B6 holds =SUM(B2:B5).",
+     "It shows 47, which is 12 + 9 + 15 + 11.",
+     "The total follows the numbers when they change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUMM(B2:B5)",
+     "why": "The function name has a spelling mistake, so Excel shows #NAME?.",
+     "right": "=SUM(B2:B5)"
+    },
+    {
+     "wrong": "=SUM(B2:B4) for a list that goes down to B5",
+     "why": "The range stops too soon, so the last number is left out.",
+     "right": "=SUM(B2:B5)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Total the tickets",
+     "task": "<p>In <strong>B5</strong>, add up the tickets sold in B2 to B4 with SUM.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Tickets",
+       "A2": "Mon",
+       "B2": "6",
+       "A3": "Tue",
+       "B3": "4",
+       "A4": "Wed",
+       "B4": "9",
+       "A5": "Total"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Tickets",
+       "A2": "Mon",
+       "B2": "6",
+       "A3": "Tue",
+       "B3": "4",
+       "A4": "Wed",
+       "B4": "9",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "explain": "<p>=SUM(B2:B4) shows 19.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the spelling",
+     "task": "<p>B5 shows <strong>#NAME?</strong>. Fix the formula so that it shows <strong>24</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Books",
+       "A2": "Mon",
+       "B2": "7",
+       "A3": "Tue",
+       "B3": "9",
+       "A4": "Wed",
+       "B4": "8",
+       "A5": "Total",
+       "B5": "=SUN(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 5,
+      "open": [
+       "B5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Books",
+       "A2": "Mon",
+       "B2": "7",
+       "A3": "Tue",
+       "B3": "9",
+       "A4": "Wed",
+       "B4": "8",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "explain": "<p>SUN is not a function name. SUM is.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two totals",
+     "task": "<p>In <strong>B5</strong>, add up the apples. In <strong>C5</strong>, add up the pears.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Apples",
+       "C1": "Pears",
+       "A2": "Mon",
+       "B2": "4",
+       "C2": "3",
+       "A3": "Tue",
+       "B3": "6",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "5",
+       "C4": "2",
+       "A5": "Total"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Apples",
+       "C1": "Pears",
+       "A2": "Mon",
+       "B2": "4",
+       "C2": "3",
+       "A3": "Tue",
+       "B3": "6",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "5",
+       "C4": "2",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)",
+       "C5": "=SUM(C2:C4)"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "explain": "<p>B5 shows 15 and C5 shows 10. Each total uses its own column.</p>"
+    }
+   ],
+   "remember": [
+    "SUM adds up the numbers in the cells you give it.",
+    "AutoSum types SUM for you: Home > Editing > AutoSum, or Alt + =.",
+    "#NAME? usually means a spelling mistake in the function name."
+   ]
+  },
+  {
+   "id": "ranges",
+   "lesson": "ranges",
+   "title": "Ranges like B2:B8",
+   "intro": "<p>A <strong>range</strong> is a group of cells next to each other. You write it as the first cell, a colon and the last cell. The colon means “to”.</p><p>A range can go down a column, like B2:B8, or along a row, like B2:E2.</p>",
+   "terms": [
+    {
+     "term": "Range",
+     "say": "A group of cells next to each other, written first cell, colon, last cell."
+    }
+   ],
+   "steps": [
+    "Find the first cell of the group.",
+    "Find the last cell of the group.",
+    "Write them with a colon between, such as B2:B8.",
+    "Check that the range covers every number you want."
+   ],
+   "images": [
+    {
+     "src": "excel-course/ranges.svg",
+     "alt": "Two ranges. B2:B5 is shaded down column B and covers B2, B3, B4 and B5. B2:D2 is shaded along row 2 and covers B2, C2 and D2. A range is written as the first cell, a colon, then the last cell",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "mouse": "click the first cell, hold down the mouse button, drag to the last cell, then let go. Or click the first cell, hold <kbd>Shift</kbd> and click the last cell.",
+     "note": "While you type a formula such as <strong>=SUM(</strong> you can drag across the cells instead of typing the range. Excel writes the range for you."
+    },
+    "title": "Ranges along a row",
+    "intro": "<p>Click E2 and E3 to see the ranges.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Mon",
+      "C1": "Tue",
+      "D1": "Wed",
+      "E1": "Total",
+      "A2": "Steps",
+      "B2": "6",
+      "C2": "8",
+      "D2": "7",
+      "E2": "=SUM(B2:D2)",
+      "A3": "Minutes",
+      "B3": "20",
+      "C3": "30",
+      "D3": "25",
+      "E3": "=SUM(B3:D3)"
+     },
+     "cols": 5,
+     "rows": 3,
+     "lock_all": true,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "widths": {
+      "A": 80,
+      "B": 56,
+      "C": 56,
+      "D": 56,
+      "E": 64
+     }
+    },
+    "explain": [
+     "B2:D2 is B2, C2 and D2.",
+     "E2 shows 21 and E3 shows 75.",
+     "B2:B8 would cover 7 cells, in rows 2 to 8."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUM(B2-B5)",
+     "why": "A minus sign takes away. A range uses a colon.",
+     "right": "=SUM(B2:B5)"
+    },
+    {
+     "wrong": "=SUM(B2:B4) for a list down to B5",
+     "why": "The range stops too soon, so B5 is missed.",
+     "right": "=SUM(B2:B5)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Books read",
+     "task": "<p>In <strong>B6</strong>, add up the books read in B2 to B5.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Books",
+       "A2": "Jan",
+       "B2": "3",
+       "A3": "Feb",
+       "B3": "5",
+       "A4": "Mar",
+       "B4": "4",
+       "A5": "Apr",
+       "B5": "6",
+       "A6": "Total"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Books",
+       "A2": "Jan",
+       "B2": "3",
+       "A3": "Feb",
+       "B3": "5",
+       "A4": "Mar",
+       "B4": "4",
+       "A5": "Apr",
+       "B5": "6",
+       "A6": "Total",
+       "B6": "=SUM(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "explain": "<p>=SUM(B2:B5) shows 18.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Along the row",
+     "task": "<p>In <strong>E1</strong>, add up the numbers in B1 to D1.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Steps",
+       "B1": "4",
+       "C1": "9",
+       "D1": "6"
+      },
+      "cols": 5,
+      "rows": 2,
+      "widths": {
+       "A": 70,
+       "B": 52,
+       "C": 52,
+       "D": 52,
+       "E": 60
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Steps",
+       "B1": "4",
+       "C1": "9",
+       "D1": "6",
+       "E1": "=SUM(B1:D1)"
+      },
+      "cols": 5,
+      "rows": 2,
+      "widths": {
+       "A": 70,
+       "B": 52,
+       "C": 52,
+       "D": 52,
+       "E": 60
+      }
+     },
+     "explain": "<p>=SUM(B1:D1) shows 19. The range runs along row 1.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Stretch the range",
+     "task": "<p>B7 should add all five numbers, <strong>35</strong>. The range stops too soon. Fix it.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Game",
+       "B1": "Goals",
+       "A2": "1",
+       "B2": "3",
+       "A3": "2",
+       "B3": "5",
+       "A4": "3",
+       "B4": "7",
+       "A5": "4",
+       "B5": "9",
+       "A6": "5",
+       "B6": "11",
+       "A7": "Total",
+       "B7": "=SUM(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "open": [
+       "B7"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Game",
+       "B1": "Goals",
+       "A2": "1",
+       "B2": "3",
+       "A3": "2",
+       "B3": "5",
+       "A4": "3",
+       "B4": "7",
+       "A5": "4",
+       "B5": "9",
+       "A6": "5",
+       "B6": "11",
+       "A7": "Total",
+       "B7": "=SUM(B2:B6)"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "explain": "<p>B2:B6 covers all five games. The old range ended at B5, so it left out the 11.</p>"
+    }
+   ],
+   "remember": [
+    "A range is a group of cells next to each other: first cell, colon, last cell.",
+    "B2:B8 means B2 down to B8, and B2:E2 runs along a row."
+   ]
+  },
+  {
+   "id": "average",
+   "lesson": "average",
+   "title": "AVERAGE",
+   "intro": "<p>The <strong>average</strong> is the total divided by how many numbers there are. The function AVERAGE does both steps for you.</p><p>AVERAGE skips empty cells and words, but it counts a typed 0.</p>",
+   "terms": [
+    {
+     "term": "Average",
+     "say": "The total divided by how many numbers there are."
+    }
+   ],
+   "steps": [
+    "Click the cell for the answer.",
+    "Type =AVERAGE( and drag across the numbers, or type the range.",
+    "Type a closing bracket and press Enter.",
+    "Check the answer is between your smallest and biggest number."
+   ],
+   "images": [
+    {
+     "src": "excel-course/average.svg",
+     "alt": "Four bars for the scores 8, 6, 9 and 5 with a dashed line across at 7, the average. =AVERAGE(B2:B5) adds the scores to make 28 and divides by 4 to get 7",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Editing > AutoSum (the small arrow) > Average",
+     "note": "The same arrow also lists Count Numbers, Max and Min. Check the moving dotted line before you press <kbd>Enter</kbd>."
+    },
+    "title": "Empty or zero?",
+    "intro": "<p>Type a number in B4 and watch the first average.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Test",
+      "B1": "Empty",
+      "C1": "Zero",
+      "A2": "Test 1",
+      "B2": "8",
+      "C2": "8",
+      "A3": "Test 2",
+      "B3": "6",
+      "C3": "6",
+      "A4": "Test 3",
+      "C4": "0",
+      "A5": "Test 4",
+      "B5": "10",
+      "C5": "10",
+      "A6": "Average",
+      "B6": "=AVERAGE(B2:B5)",
+      "C6": "=AVERAGE(C2:C5)"
+     },
+     "cols": 3,
+     "rows": 6,
+     "open": [
+      "B4",
+      "C4"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "A6",
+      "B6",
+      "C6"
+     ],
+     "target": [
+      "B6",
+      "C6"
+     ],
+     "widths": {
+      "A": 80,
+      "B": 80,
+      "C": 80
+     }
+    },
+    "explain": [
+     "The empty cell is skipped: 24 ÷ 3 = 8.",
+     "The typed 0 is counted: 24 ÷ 4 = 6.",
+     "Leave a cell empty if a score is missing."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=B2+B3+B4+B5/4",
+     "why": "Only B5 is divided by 4, because dividing comes before adding.",
+     "right": "=AVERAGE(B2:B5)"
+    },
+    {
+     "wrong": "Typing 0 for a missing score",
+     "why": "AVERAGE counts the 0, so the average comes out too low.",
+     "right": "Leave the cell empty"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Goals in three matches",
+     "task": "<p>In <strong>B5</strong>, find the average number of goals.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Match",
+       "B1": "Goals",
+       "A2": "1",
+       "B2": "2",
+       "A3": "2",
+       "B3": "4",
+       "A4": "3",
+       "B4": "3",
+       "A5": "Average"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "solution": {
+      "cells": {
+       "A1": "Match",
+       "B1": "Goals",
+       "A2": "1",
+       "B2": "2",
+       "A3": "2",
+       "B3": "4",
+       "A4": "3",
+       "B4": "3",
+       "A5": "Average",
+       "B5": "=AVERAGE(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "explain": "<p>=AVERAGE(B2:B4) shows 3, because 9 ÷ 3 = 3.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Total or average?",
+     "task": "<p>B6 should show the average temperature, but it shows the total. Fix it so that it shows <strong>12</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Temp",
+       "A2": "Mon",
+       "B2": "10",
+       "A3": "Tue",
+       "B3": "12",
+       "A4": "Wed",
+       "B4": "14",
+       "A5": "Thu",
+       "B5": "12",
+       "A6": "Average",
+       "B6": "=SUM(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 6,
+      "open": [
+       "B6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Temp",
+       "A2": "Mon",
+       "B2": "10",
+       "A3": "Tue",
+       "B3": "12",
+       "A4": "Wed",
+       "B4": "14",
+       "A5": "Thu",
+       "B5": "12",
+       "A6": "Average",
+       "B6": "=AVERAGE(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "explain": "<p>SUM gives 48. AVERAGE gives 48 ÷ 4 = 12.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The missing score",
+     "task": "<p>Ben missed the third test, so his cell is empty. In <strong>B6</strong>, find the average of the scores that exist.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Test",
+       "B1": "Score",
+       "A2": "Test 1",
+       "B2": "9",
+       "A3": "Test 2",
+       "B3": "7",
+       "A4": "Test 3",
+       "A5": "Test 4",
+       "B5": "8",
+       "A6": "Average"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "solution": {
+      "cells": {
+       "A1": "Test",
+       "B1": "Score",
+       "A2": "Test 1",
+       "B2": "9",
+       "A3": "Test 2",
+       "B3": "7",
+       "A4": "Test 3",
+       "A5": "Test 4",
+       "B5": "8",
+       "A6": "Average",
+       "B6": "=AVERAGE(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "explain": "<p>AVERAGE skips the empty cell: 24 ÷ 3 = 8.</p>"
+    }
+   ],
+   "remember": [
+    "AVERAGE adds the numbers and divides by how many there are.",
+    "It ignores empty cells and text."
+   ]
+  },
+  {
+   "id": "min-and-max",
+   "lesson": "min-and-max",
+   "title": "MIN and MAX",
+   "intro": "<p><strong>MIN</strong> finds the smallest number in a group. That is the <strong>minimum</strong>. <strong>MAX</strong> finds the biggest. That is the <strong>maximum</strong>.</p><p>Give them a range. Like AVERAGE, they skip empty cells and words.</p>",
+   "terms": [
+    {
+     "term": "Minimum",
+     "say": "The smallest number in a group."
+    },
+    {
+     "term": "Maximum",
+     "say": "The biggest number in a group."
+    }
+   ],
+   "steps": [
+    "Click the cell for the answer.",
+    "Type =MAX( or =MIN(.",
+    "Drag across the numbers, or type the range.",
+    "Type a closing bracket and press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-course/min-and-max.svg",
+     "alt": "A list of five numbers in B2 to B6: 12, 9, 15, 7 and 11. The biggest, 15, is marked green and =MAX(B2:B6) shows it. The smallest, 7, is marked amber and =MIN(B2:B6) shows it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Editing > AutoSum (the small arrow) > Max (or Min)",
+     "note": "Click the cell under the numbers first. Check the moving dotted line, then press <kbd>Enter</kbd>."
+    },
+    "title": "Highest and lowest",
+    "intro": "<p>Click B7 and B8 to see the formulas.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Player",
+      "B1": "Points",
+      "A2": "Ali",
+      "B2": "12",
+      "A3": "Bea",
+      "B3": "9",
+      "A4": "Cai",
+      "B4": "15",
+      "A5": "Dee",
+      "B5": "7",
+      "A6": "Eli",
+      "B6": "11",
+      "A7": "Highest",
+      "B7": "=MAX(B2:B6)",
+      "A8": "Lowest",
+      "B8": "=MIN(B2:B6)"
+     },
+     "cols": 3,
+     "rows": 8,
+     "lock_all": true,
+     "bold": [
+      "A1",
+      "B1",
+      "A7",
+      "B7",
+      "A8",
+      "B8"
+     ]
+    },
+    "explain": [
+     "MAX shows 15, the biggest number.",
+     "MIN shows 7, the smallest number.",
+     "Change a number in your own sheet and both answers can change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=MAX(B2:B6) for the lowest score",
+     "why": "MAX finds the biggest. Use MIN for the smallest.",
+     "right": "=MIN(B2:B6)"
+    },
+    {
+     "wrong": "=MIN(B2)",
+     "why": "With one cell, MIN just gives back that cell. Give it the whole range.",
+     "right": "=MIN(B2:B6)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The tallest",
+     "task": "<p>In <strong>B5</strong>, find the tallest height.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Child",
+       "B1": "Height",
+       "A2": "Ali",
+       "B2": "140",
+       "A3": "Bea",
+       "B3": "152",
+       "A4": "Cai",
+       "B4": "148",
+       "A5": "Tallest"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "solution": {
+      "cells": {
+       "A1": "Child",
+       "B1": "Height",
+       "A2": "Ali",
+       "B2": "140",
+       "A3": "Bea",
+       "B3": "152",
+       "A4": "Cai",
+       "B4": "148",
+       "A5": "Tallest",
+       "B5": "=MAX(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 5
+     },
+     "explain": "<p>=MAX(B2:B4) shows 152.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Cheapest and dearest",
+     "task": "<p>In <strong>B6</strong>, find the cheapest price. In <strong>B7</strong>, find the dearest.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "A2": "Pen",
+       "B2": "3",
+       "A3": "Book",
+       "B3": "9",
+       "A4": "Bag",
+       "B4": "15",
+       "A5": "Cap",
+       "B5": "6",
+       "A6": "Cheapest",
+       "A7": "Dearest"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "solution": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "A2": "Pen",
+       "B2": "3",
+       "A3": "Book",
+       "B3": "9",
+       "A4": "Bag",
+       "B4": "15",
+       "A5": "Cap",
+       "B5": "6",
+       "A6": "Cheapest",
+       "B6": "=MIN(B2:B5)",
+       "A7": "Dearest",
+       "B7": "=MAX(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "explain": "<p>MIN shows 3 and MAX shows 15.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The temperature gap",
+     "task": "<p>In <strong>B7</strong>, work out how far the highest temperature is above the lowest. Use MAX and MIN in one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Temp",
+       "A2": "Mon",
+       "B2": "9",
+       "A3": "Tue",
+       "B3": "14",
+       "A4": "Wed",
+       "B4": "11",
+       "A5": "Thu",
+       "B5": "6",
+       "A6": "Fri",
+       "B6": "12",
+       "A7": "Gap"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Temp",
+       "A2": "Mon",
+       "B2": "9",
+       "A3": "Tue",
+       "B3": "14",
+       "A4": "Wed",
+       "B4": "11",
+       "A5": "Thu",
+       "B5": "6",
+       "A6": "Fri",
+       "B6": "12",
+       "A7": "Gap",
+       "B7": "=MAX(B2:B6)-MIN(B2:B6)"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "explain": "<p>=MAX(B2:B6)-MIN(B2:B6) shows 8, because 14 - 6 = 8. A function can be part of a longer formula.</p>"
+    }
+   ],
+   "remember": [
+    "MIN finds the smallest number and MAX finds the biggest.",
+    "Give them a range, like =MAX(B2:B8)."
+   ]
+  },
+  {
+   "id": "count-and-counta",
+   "lesson": "count-and-counta",
+   "title": "COUNT and COUNTA",
+   "intro": "<p>Use <strong>COUNT</strong> to count the cells that hold numbers, and <strong>COUNTA</strong> to count every cell that is not empty.</p><p>A word is not a number, so COUNT skips it and COUNTA counts it.</p>",
+   "terms": [
+    {
+     "term": "COUNT",
+     "say": "Counts the cells that hold numbers."
+    },
+    {
+     "term": "COUNTA",
+     "say": "Counts the cells that are not empty."
+    }
+   ],
+   "steps": [
+    "Decide what you are counting: numbers, or anything that is there.",
+    "Use COUNT for numbers and COUNTA for anything.",
+    "Give the function the range.",
+    "Press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-course/count-and-counta.svg",
+     "alt": "A list of four cells in B2 to B5: the number 12, the word absent, the number 15 and an empty cell. =COUNT(B2:B5) counts only the two numbers and shows 2. =COUNTA(B2:B5) counts every cell that is not empty and shows 3",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Editing > AutoSum (the small arrow) > Count Numbers",
+     "note": "That types COUNT. For COUNTA, go to <strong>Formulas</strong> > <strong>More Functions</strong> > <strong>Statistical</strong> > <strong>COUNTA</strong>, or just type it."
+    },
+    "title": "Scores and names",
+    "intro": "<p>Type a number in B3 or B5 and watch the counts.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Score",
+      "A2": "Ana",
+      "B2": "12",
+      "A3": "Ben",
+      "B3": "absent",
+      "A4": "Cara",
+      "B4": "15",
+      "A5": "Dev",
+      "A7": "Scores",
+      "B7": "=COUNT(B2:B5)",
+      "A8": "Not empty",
+      "B8": "=COUNTA(B2:B5)",
+      "A9": "Names",
+      "B9": "=COUNTA(A2:A5)"
+     },
+     "cols": 3,
+     "rows": 9,
+     "open": [
+      "B3",
+      "B5"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "A7",
+      "A8",
+      "A9"
+     ],
+     "target": [
+      "B7",
+      "B8",
+      "B9"
+     ],
+     "widths": {
+      "A": 90
+     }
+    },
+    "explain": [
+     "COUNT shows 2: only 12 and 15 are numbers.",
+     "COUNTA shows 3 for the scores: 12, absent and 15.",
+     "COUNTA shows 4 for the names."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=COUNT(A2:A5) for names",
+     "why": "COUNT only counts numbers, so a list of words gives 0.",
+     "right": "=COUNTA(A2:A5)"
+    },
+    {
+     "wrong": "=COUNTA(B2:B5) for how many scores, when one says absent",
+     "why": "COUNTA also counts the word absent.",
+     "right": "=COUNT(B2:B5)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many marks?",
+     "task": "<p>One pupil has no mark yet. In <strong>B6</strong>, count how many marks there are.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Mark",
+       "A2": "Ali",
+       "B2": "6",
+       "A3": "Bea",
+       "B3": "8",
+       "A4": "Cai",
+       "A5": "Dee",
+       "B5": "9",
+       "A6": "Marks"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Mark",
+       "A2": "Ali",
+       "B2": "6",
+       "A3": "Bea",
+       "B3": "8",
+       "A4": "Cai",
+       "A5": "Dee",
+       "B5": "9",
+       "A6": "Marks",
+       "B6": "=COUNT(B2:B5)"
+      },
+      "cols": 3,
+      "rows": 6
+     },
+     "explain": "<p>=COUNT(B2:B5) shows 3. The empty cell is not counted.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "How many names?",
+     "task": "<p>In <strong>B7</strong>, count how many names are in the list.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Cara",
+       "A5": "Dev",
+       "A6": "Eva",
+       "A7": "Names"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "A2": "Ana",
+       "A3": "Ben",
+       "A4": "Cara",
+       "A5": "Dev",
+       "A6": "Eva",
+       "A7": "Names",
+       "B7": "=COUNTA(A2:A6)"
+      },
+      "cols": 3,
+      "rows": 7
+     },
+     "explain": "<p>Names are words, so use COUNTA. It shows 5.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who took the test?",
+     "task": "<p>Two pupils were away, and their cells say <strong>absent</strong>. In <strong>B8</strong>, count how many scores there are. In <strong>B9</strong>, count how many pupils are on the list.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Score",
+       "A2": "Ali",
+       "B2": "7",
+       "A3": "Bea",
+       "B3": "absent",
+       "A4": "Cai",
+       "B4": "9",
+       "A5": "Dee",
+       "B5": "absent",
+       "A6": "Eli",
+       "B6": "8",
+       "A8": "Scores",
+       "A9": "Pupils"
+      },
+      "cols": 3,
+      "rows": 9
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pupil",
+       "B1": "Score",
+       "A2": "Ali",
+       "B2": "7",
+       "A3": "Bea",
+       "B3": "absent",
+       "A4": "Cai",
+       "B4": "9",
+       "A5": "Dee",
+       "B5": "absent",
+       "A6": "Eli",
+       "B6": "8",
+       "A8": "Scores",
+       "B8": "=COUNT(B2:B6)",
+       "A9": "Pupils",
+       "B9": "=COUNTA(A2:A6)"
+      },
+      "cols": 3,
+      "rows": 9
+     },
+     "explain": "<p>COUNT shows 3 because only three cells are numbers. COUNTA shows 5 names.</p>"
+    }
+   ],
+   "remember": [
+    "COUNT counts cells that hold numbers. COUNTA counts every cell that is not empty.",
+    "Use COUNT for how many scores and COUNTA for how many names."
+   ]
+  }
+ ]
+}
