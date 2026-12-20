@@ -8423,3 +8423,84 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .blog-body--mag .vga-name { font-size: 2.2rem; }
   .blog-body--mag .vga-copies { font-size: 1.25rem; }
 }
+
+/* ---------- Excel Basic (20 Dec 2026): the practice spreadsheet (js/excel-course.js), "In Excel" boxes, practice files ---------- */
+:root { --xl-green: #4ade80; --xl-sel-bg: rgba(74, 222, 128, 0.14); --xl-head-sel: #1f4d33; --xl-target: #3a3410; --xl-given: #243247; --xl-grid: #3b4a60; }
+:root[data-theme="light"] { --xl-green: #107c41; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-target: #fff6cc; --xl-given: #f1f3f6; --xl-grid: #c9ced6; }
+.xl { margin: 12px 0 0; }
+.xl-bar { display: flex; align-items: stretch; gap: 6px; margin: 0 0 6px; }
+.xl-namebox, .xl-formulabar { font: inherit; font-size: 0.95rem; min-height: 40px; padding: 4px 8px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--xl-grid); border-radius: 4px; box-sizing: border-box; }
+.xl-namebox { flex: 0 0 4.6rem; width: 4.6rem; text-align: center; font-weight: 700; }
+.xl-fx { display: flex; align-items: center; padding: 0 2px; font-style: italic; font-weight: 700; color: var(--text-muted); font-family: Georgia, "Times New Roman", serif; }
+.xl-formulabar { flex: 1 1 auto; min-width: 0; font-family: ui-monospace, Consolas, "Liberation Mono", monospace; }
+.xl-formulabar[readonly] { color: var(--text-muted); }
+.xl-namebox:focus-visible, .xl-formulabar:focus-visible, .xl-cellinput:focus-visible { outline: 2px solid var(--xl-green); outline-offset: 0; }
+.xl-scroll { position: relative; overflow: auto; max-height: 26rem; border: 1px solid var(--xl-grid); border-radius: 4px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+.xl-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lesson .lesson-card table.xl-grid, table.xl-grid { border-collapse: separate; border-spacing: 0; table-layout: fixed; margin: 0; font-size: 0.95rem; width: auto; min-width: 0; }
+.xl-grid th, .xl-grid td { box-sizing: border-box; height: 34px; padding: 0 6px; border: 0; border-right: 1px solid var(--xl-grid); border-bottom: 1px solid var(--xl-grid); }
+.xl-grid thead th { position: sticky; top: 0; z-index: 2; background: var(--table-head); color: var(--text); font-weight: 600; text-align: center; font-size: 0.85rem; height: 26px; }
+.xl-grid .xl-rowhead { position: sticky; left: 0; z-index: 1; width: 44px; min-width: 44px; background: var(--table-head); color: var(--text); font-weight: 600; text-align: center; font-size: 0.85rem; }
+.xl-grid .xl-corner { position: sticky; left: 0; top: 0; z-index: 3; width: 44px; background: var(--table-head); }
+.xl-col-head { width: 44px; }
+.xl-colhead { position: relative; min-width: 36px; }
+.xl-colhead.is-sel, .xl-rowhead.is-sel { background: var(--xl-head-sel); color: var(--title); box-shadow: inset 0 -3px 0 var(--xl-green); }
+.xl-rowhead.is-sel { box-shadow: inset -3px 0 0 var(--xl-green); }
+.xl-grip { position: absolute; top: 0; right: -7px; width: 14px; height: 100%; cursor: col-resize; z-index: 4; touch-action: none; }
+.xl-grip::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: 6px; width: 2px; background: transparent; }
+.xl-grip:hover::after { background: var(--xl-green); }
+.xl-cell { position: relative; overflow: hidden; white-space: nowrap; text-overflow: clip; color: var(--text); background: var(--surface); cursor: cell; }
+.xl-cell .xl-v { display: block; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.xl-k-number .xl-v { text-align: right; font-variant-numeric: tabular-nums; }
+.xl-k-bool .xl-v, .xl-k-error .xl-v { text-align: center; }
+.xl-k-error { color: #dc2626; font-weight: 700; }
+:root:not([data-theme="light"]) .xl-k-error { color: #fca5a5; }
+.xl-k-raw .xl-v { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.88rem; }
+.xl-cell.is-bold { font-weight: 700; }
+.xl-cell.is-given { background: var(--xl-given); }
+.xl-cell.is-target { background: var(--xl-target); }
+.xl-cell.is-sel { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 2px var(--xl-green); }
+.xl-cellinput { position: absolute; z-index: 5; box-sizing: border-box; margin: 0; padding: 0 5px; font: inherit; font-size: 0.95rem; color: var(--text);
+  background: var(--surface); border: 2px solid var(--xl-green); border-radius: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.xl-cellinput[hidden] { display: none; }
+.xl-tools { margin-top: 10px; }
+.xl-status { margin: 6px 0 4px; }
+.xl-keynote { margin-top: 2px; }
+@media (max-width: 767.98px) { .xl-keynote { display: block; } }   /* the touch version of the hint is useful on phones too */
+.xl-static .xl-scroll { max-height: none; }
+.xl-static { margin: 12px 0; }
+.xl-static .xl-cell { cursor: default; }
+.xl-static .xl-grid td { min-width: 84px; }
+.xl-example { margin: 14px 0; }
+.xl-example.is-live .xl-static { display: none; }
+.xl--formulas .xl-cell .xl-v { text-align: left; }
+@media (max-width: 767.98px) {
+  .xl-grid th, .xl-grid td { height: 40px; }   /* bigger cells to tap */
+  .xl-scroll { max-height: 22rem; }
+  .xl-namebox { flex-basis: 3.8rem; width: 3.8rem; }
+}
+.hc-full.xl-full .xl-scroll { max-height: calc(100dvh - 15rem); }
+.hc-full.xl-full .xl-grid { font-size: 1.1rem; }
+/* "In Excel" box: the same job in the real program */
+.xl-inexcel { margin: 16px 0; padding: 12px 16px; border: 2px solid var(--xl-green); border-left-width: 6px; border-radius: 8px; background: color-mix(in srgb, var(--xl-green) 8%, var(--surface)); }
+.xl-inexcel-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 700; color: var(--title); }
+.xl-inexcel-icon { width: 22px; height: 22px; color: var(--xl-green); flex: 0 0 auto; }
+.lesson .lesson-card .xl-inexcel ul, .xl-inexcel ul { margin: 0; padding: 0; list-style: none; }
+.xl-inexcel li { margin: 0 0 4px; }
+.xl-inexcel-label { display: inline-block; min-width: 5.2rem; font-weight: 700; color: var(--text-muted); }
+.xl-inexcel-note { margin: 6px 0 0; font-size: 0.95rem; }
+.xl-inexcel kbd, .pc-step kbd, .pc-notes kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; font: inherit; font-size: 0.88rem; font-weight: 700; text-align: center;
+  color: var(--title); background: var(--bg); border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 5px; }
+.xl-files { margin: 14px 0; }
+.xl-files-buttons { margin: 8px 0 0; }
+.pc-section-head .xl-files { margin: 8px 0 0; }
+.xl-device-note { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 4px; padding: 6px 12px; font-size: 0.95rem; color: var(--text);
+  background: var(--panel-blue-bg); border-left: 4px solid var(--panel-blue-border); border-radius: 0 6px 6px 0; }
+.xl-trademark { max-width: var(--page-max); margin: 8px auto 0; padding: 0 var(--pad); font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+.xl-c-ref { color: var(--xl-green); font-weight: 700; }
+.xl-c-cell { color: var(--text-muted); }
+/* Computer Skills menu: a course that is not built yet */
+.nav-tool--soon { opacity: 0.7; cursor: default; }
+.nav-tool--soon:hover { background: none; }
+.drawer-soon { display: block; color: var(--text-muted); font-style: italic; cursor: default; }

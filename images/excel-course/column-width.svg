@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The top of a sheet with column letters A and B. A pointer with two arrows sits on the line between A and B, showing where to drag or double-click to make column A wider</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make a column wider</text>
+  <rect x="80" y="90" width="350" height="200" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80" y="90" width="350" height="44" fill="#e5e7eb"/>
+  <rect x="80" y="90" width="50" height="200" fill="#e5e7eb"/>
+  <path d="M130 90V290" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M280 90V290" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M430 90V290" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M80 134H430" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M80 186H430" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M80 238H430" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M80 290H430" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="205.0" y="125" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="355.0" y="125" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="105.0" y="167.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="105.0" y="219.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="105.0" y="271.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="138" y="167.0" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Planet</text>
+  <text x="288" y="167.0" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Moons</text>
+  <text x="138" y="219.0" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Mercury</text>
+  <text x="422" y="219.0" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="138" y="271.0" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Jupiter (the b</text>
+  <text x="422" y="271.0" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">95</text>
+  <path d="M280 84V140" stroke="#b91c1c" stroke-width="5"/>
+  <path d="M250 112H310M250 112l10 -8M250 112l10 8M310 112l-10 -8M310 112l-10 8" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <text x="470" y="100" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="40" y="318" width="270" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="175" y="356" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drag the line</text>
+  <text x="175" y="386" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">to any width</text>
+  <rect x="330" y="318" width="270" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="465" y="352" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Double-click it</text>
+  <text x="465" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">to fit the</text>
+  <text x="465" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">longest entry</text>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">The line is on the right of the column letter</text>
+</svg>

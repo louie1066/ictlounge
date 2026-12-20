@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A grid with columns A to E across the top and rows 1 to 5 down the side. Column C is shaded and labelled column, row 2 is shaded and labelled row, and the cell where they meet is labelled C2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Columns, rows and cells</text>
+  <rect x="120" y="92" width="458" height="274" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="120" y="92" width="458" height="34" fill="#e5e7eb"/>
+  <rect x="120" y="92" width="48" height="274" fill="#e5e7eb"/>
+  <rect x="332" y="126" width="82" height="240" fill="#dbeafe"/>
+  <rect x="168" y="174" width="410" height="48" fill="#fef3c7"/>
+  <path d="M168 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M250 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M332 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M414 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M496 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M578 92V366" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 126H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 174H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 222H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 270H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 318H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M120 366H578" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="209.0" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="291.0" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="373.0" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="455.0" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="537.0" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
+  <text x="144.0" y="157.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="144.0" y="205.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="144.0" y="253.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="144.0" y="301.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="144.0" y="349.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="373.0" y="205.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C2</text>
+  <rect x="332" y="174" width="82" height="48" fill="none" stroke="#107c41" stroke-width="4"/>
+  <text x="325" y="76" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Column C goes down</text>
+  <text x="100" y="128" font-size="20" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">Row 2</text>
+  <text x="100" y="152" font-size="20" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">goes</text>
+  <text x="100" y="176" font-size="20" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">across</text>
+  <path d="M102 150H116" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="110" y="398" width="420" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="428" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column letter + row number</text>
+  <text x="320" y="452" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">C2 is column C, row 2</text>
+</svg>

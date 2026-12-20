@@ -1,0 +1,77 @@
+{
+ "title": "Excel Basic: Spreadsheets for Beginners",
+ "page_title": "Learn Excel: Free Spreadsheet Course for Beginners",
+ "intro": "Never used a spreadsheet? Start here. You practise in a small spreadsheet right on the page, with instant checks, and each section ends with a practice file to try in Microsoft Excel. Learn cells and references, formulas and functions, copying formulas, formatting, sorting and filtering, charts and simple decisions, then plan a monthly budget.",
+ "description": "A free beginner Excel course for ages 12 and up and adults. Practise in a spreadsheet on the page with instant checks, then try each section in Excel with a practice file and model answer.",
+ "level": "Beginner",
+ "teaches": "Microsoft Excel: cells and cell references, formulas, functions such as SUM and AVERAGE, copying formulas, formatting, sorting and filtering, charts, IF and COUNTIF, and planning a budget",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
+ "before": "No experience needed. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Excel.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a small spreadsheet to try: click a cell, type, and press <strong>Enter</strong>.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a sheet will show and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you a spreadsheet with a <strong>Name Box</strong> and a <strong>formula bar</strong>, like Excel. <strong>Submit</strong> checks your cells and tells you what to fix. <strong>Show formulas</strong> shows what is typed in every cell.",
+  "<strong>In Excel:</strong> green <strong>In Excel</strong> boxes show where to click on the ribbon and which keys to press. Each section has a practice file and a model answer to try in Excel itself.",
+  "<strong>Save:</strong> your progress and your cells are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset sheet</strong> brings back the starting cells."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet the Spreadsheet",
+   "summary": "Find out what a spreadsheet is, name cells like B3, find your way around the Excel window, type text and numbers, and edit cells.",
+   "picture": {
+    "src": "excel-course/section-1-meet-the-spreadsheet.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A small spreadsheet grid with columns A to C and rows 1 to 4. The cell B3 is selected, and the Name Box above the grid shows B3"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "excel-course/section-1-practice.xlsx",
+    "answer": "excel-course/section-1-model-answer.xlsx"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Your First Formulas",
+   "summary": "Start every formula with =, add, subtract, multiply and divide, use cell references, brackets, and fix common errors."
+  },
+  {
+   "number": 3,
+   "title": "Functions",
+   "summary": "Use SUM and AutoSum, ranges like B2:B8, AVERAGE, MIN, MAX, COUNT and COUNTA."
+  },
+  {
+   "number": 4,
+   "title": "Copying Formulas",
+   "summary": "Copy formulas with the fill handle, see how references change, and fix them in place with $."
+  },
+  {
+   "number": 5,
+   "title": "Making It Look Good",
+   "summary": "Bold, colours, borders, alignment, money and percentage formats, dates and tables that are easy to read."
+  },
+  {
+   "number": 6,
+   "title": "Sorting and Filtering",
+   "summary": "Sort text and numbers, keep rows together, and filter to show only the rows you need."
+  },
+  {
+   "number": 7,
+   "title": "Charts",
+   "summary": "Make column, bar, line and pie charts, choose the right one, and add titles and labels."
+  },
+  {
+   "number": 8,
+   "title": "Simple Decisions",
+   "summary": "Compare values, use IF, COUNTIF and SUMIF, and colour the cells that need attention."
+  },
+  {
+   "number": 9,
+   "title": "Final Project: Monthly Budget",
+   "summary": "Plan and build a monthly budget with totals, formats, a chart and a warning, then save and print it."
+  }
+ ]
+}
