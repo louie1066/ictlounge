@@ -4490,6 +4490,10 @@ def blog_post_content(post):
                 f'{contents}</div>\n'
                 f'<div class="unit-box news-box news-box--sticky">\n<h2 class="unit-box-title" id="unit-box-title">{esc(category["label"])}</h2>\n'
                 f'<ul class="unit-list">{rows}</ul>\n<p class="unit-back"><a href="index.html">All {esc(category["label"])}</a></p>\n</div>\n</aside>\n')
+    intro_html, games_html = body, ""
+    if magazine and '<section class="vga-game">' in body:
+        cut = body.index('<section class="vga-game">')
+        intro_html, games_html = body[:cut], body[cut:]
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card blog-article">\n'
@@ -4498,8 +4502,11 @@ def blog_post_content(post):
         f'<p class="lead no-clamp">{esc(post["summary"])}</p>\n'
         f'<p class="blog-meta">{esc(category["label"])} &middot; Published {esc(long_date(post["published"]))}{updated} &middot; <strong class="blog-read">{post["minutes"]} min read</strong></p>\n'
         '<p class="view-count" data-view-count hidden></p>\n</header>\n'
-        f'<div class="blog-body{" blog-body--mag" if magazine else ""}">\n{body}\n</div>\n'
+        f'<div class="blog-body{" blog-body--mag" if magazine else ""}">\n{intro_html}\n</div>\n'
         f'</section>\n'
+        # Video Game Articles (Mark, 20 Dec 2026): the ten games are their own card between the intro card and the links card
+        + (f'<section class="lesson-card blog-article blog-article--games">\n<div class="blog-body blog-body--mag">\n{games_html}\n</div>\n</section>\n' if games_html else "")
+        +
         # the pager and breadcrumb sit in their own card, as on news articles (Mark, 20 Dec 2026)
         f'<section class="lesson-card lesson-foot">\n{pager}\n<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
         f'</article>\n{side}</div>\n'
