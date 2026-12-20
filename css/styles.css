@@ -6298,7 +6298,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-ladder-summary[hidden] { display: none; }
 .pc-solutions-note { margin: 10px 0 0; color: var(--text-muted); }
 @media (max-width: 767.98px) { .pc-ladder-buttons .quiz-button { flex: 1 1 100%; } }
-.pc-result { margin: 16px 0 0; padding: 12px 16px; border-left: 5px solid var(--panel-green-border); background: var(--panel-green-bg); border-radius: 0 6px 6px 0; }
+.pc-result { margin: 16px 0 14px; padding: 12px 16px; border-left: 5px solid var(--panel-green-border); background: var(--panel-green-bg); border-radius: 0 6px 6px 0; }
 .pc-result.is-fail { border-left-color: var(--panel-red-border); background: var(--panel-red-bg); }
 .pc-result p { margin: 0; }
 .pc-result:focus { outline: none; }
@@ -6451,7 +6451,8 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .pc-cheat-list > li + li { border-top: 1px dashed var(--border); }
 .pc-cheat-code { display: block; padding: 4px 8px; overflow-x: auto; white-space: pre; border-radius: 4px; background: var(--ce-bg); color: var(--ce-text);
   border: 1px solid var(--border); font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
-.pc-cheat-say { display: block; margin-top: 3px; font-size: 0.92rem; line-height: 1.4; }
+.pc-cheat-say { display: block; margin-top: 3px; font-size: 0.92rem; line-height: 1.4; color: #0f766e; }   /* teal, so the description stands out from the code above it (AA on white) */
+:root[data-theme="dark"] .pc-cheat-say { color: #5eead4; }   /* AA on the dark panel */
 .pc-cheat-new { display: inline-block; margin-right: 6px; padding: 0 6px; font-size: 0.75rem; font-weight: 700; line-height: 1.5;
   border-radius: 999px; background: #22c55e; color: #fff; vertical-align: 1px; }
 :root[data-theme="dark"] .pc-cheat-new { background: #15803d; }
@@ -6474,7 +6475,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
    It sits above the header (50) and the page, below the Cheat sheet button and panel (60). */
 @keyframes cheat-shade-in { from { opacity: 0; } to { opacity: 1; } }
 .pc-cheat-shade { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, 0.7); animation: cheat-shade-in 0.22s ease-out; }
-@media (min-width: 1024px) { .pc-cheat-shade { background: rgba(0, 0, 0, 0.3); } }   /* laptops and desktops: a light shade only */
+@media (min-width: 1024px) { .pc-cheat-shade { background: rgba(0, 0, 0, 0.45); } }   /* laptops and desktops: a lighter shade than phones (0.7) */
 .pc-cheat-shade[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .pc-cheat-shade { animation: none; } }
 @media print { .pc-cheat-shade { display: none !important; } }
@@ -7301,7 +7302,7 @@ body.ppf-viewing { overflow: hidden; }
    Both boxes have a heading row of the same height ("Your code" and "Preview" with the page's tab), so they start and end on the same line.
    The yellow Check your code box goes under the preview, so it never pushes the preview down. */
 @media (min-width: 1024px) {
-  .py.pc-editor.pc-editor--html { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .py.pc-editor.pc-editor--html { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; grid-template-rows: repeat(7, auto) 1fr; }   /* the last row takes the extra height of the preview column, so it does not push the code box down */
   .pc-editor--html > * { grid-column: 1 / -1; }
   .pc-editor--html > .hc-codehead { grid-column: 1; grid-row: 3; }
   .pc-editor--html > .ce-panel { grid-column: 1; grid-row: 4; }
