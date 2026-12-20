@@ -4535,7 +4535,8 @@ def vga_game_nav(rank, names, table_id):
 
 
 SERIES_ORDER = {"video-game-articles": ["best-selling-nes-games", "biggest-master-system-games", "best-selling-mega-drive-games",
-                                         "best-selling-snes-games", "best-selling-game-boy-games", "best-selling-nintendo-64-games"]}   # fixed reading order for the pager (Mark, 20 Dec 2026)
+                                         "best-selling-snes-games", "best-selling-game-boy-games", "best-selling-nintendo-64-games",
+                                         "best-selling-playstation-1-games"]}   # fixed reading order for the pager (Mark, 20 Dec 2026)
 STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
 
 
