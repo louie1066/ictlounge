@@ -8428,6 +8428,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   --vga-speed-bg: #fdebdd; --vga-speed-line: #d9622b; --vga-speed-label: #9a3b0c; }
 .blog-body--mag .vga-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--border); font-weight: 600; }
 .blog-body--mag .vga-nav a:hover { color: var(--link-hover); text-decoration: none; }
+@media (min-width: 1024px) { .blog-body--mag .vga-nav { display: none; } }   /* desktop has the side list, so no game links (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-nav-prev { margin-right: auto; }
 .blog-body--mag .vga-nav-next { margin-left: auto; text-align: right; }
 .blog-body--mag .vga-fact p:last-child, .blog-body--mag .vga-did p:last-child, .blog-body--mag .vga-part p:last-child { margin-bottom: 0; }
