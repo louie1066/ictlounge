@@ -785,6 +785,61 @@ def python_drawer_group(root, nav_active):
     return (f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Coding Courses</summary>{inner}</details>')
 
 
+# The Computer Skills entry in the header (Excel Basic, 20 Dec 2026): office courses, one heading per program. A course with
+# content is a link; a course not built yet is shown as "Coming soon" (not a link), so visitors can see what is planned.
+SKILLS_CARDS = {
+    "excel-course": ("Excel Basic", "Spreadsheets for beginners",
+                     "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"),
+}
+SKILLS_GROUPS = [
+    ("Spreadsheets", ("excel-course",), "Excel"),
+    ("Word Processing", (), "Word"),
+    ("Presentations", (), "PowerPoint"),
+    ("Databases", (), "Access"),
+]
+SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
+
+
+def skills_groups():
+    """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
+    built = {"excel-course": EXCELCOURSE}
+    out = []
+    for heading, keys, program in SKILLS_GROUPS:
+        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys]
+        out.append((heading, program, cards or [("", f"{program} Basic", "Coming soon", SOON_ICON, False)]))
+    return out
+
+
+def skills_nav_group(root, nav_active):
+    """The Computer Skills entry in the tablet and larger header, in the same split style as the Coding Courses panel."""
+    current = " is-current" if nav_active in SKILLS_CARDS else ""
+    items = []
+    for heading, program, cards in skills_groups():
+        body = f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)} ({esc(program)})</p>'
+        for key, label, blurb, icon, live in cards:
+            inner = (f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+                     f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb if live else "Coming soon")}</span></span>')
+            body += (f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{" aria-current=" + chr(34) + "page" + chr(34) if nav_active == key else ""}>{inner}</a>'
+                     if live else f'<span class="nav-chip nav-tool nav-tool--soon">{inner}</span>')
+        items.append((f"nav-skills-{slug(heading)}", heading, any(nav_active == c[0] for c in cards), body + '</div>'))
+    return (f'<div class="nav-group nav-group--wide">'
+            f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
+            f'aria-controls="nav-group-skills"><span>Computer Skills</span>{CHEVRON}</button>'
+            + split_panel("nav-group-skills", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools nav-split-list--stack")
+            + '</div>')
+
+
+def skills_drawer_group(root, nav_active):
+    """The Computer Skills entry in the phone menu: a small heading for each program, then its course (or "coming soon")."""
+    inner = "".join(
+        f'<p class="drawer-heading">{esc(heading)} ({esc(program)})</p>'
+        + "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
+                  else f'<span class="drawer-link drawer-sub drawer-soon">{esc(label)}: coming soon</span>'
+                  for key, label, _, _, live in cards)
+        for heading, program, cards in skills_groups())
+    return f'<details class="drawer-group"><summary class="drawer-link drawer-group-summary">Computer Skills</summary>{inner}</details>'
+
+
 def drawer_group(root, key, nav_active):
     """One course in the phone menu, nested inside the Courses group. Each section is a nested <details>, so it opens and closes with no JavaScript.
     The course itself is a drawer-section (not drawer-group), so main.js does not animate it; the .drawer-course rules in styles.css indent it."""
@@ -1058,6 +1113,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
+    nav += [skills_nav_group(root, nav_active)] if EXCELCOURSE else []
     nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
@@ -1065,6 +1121,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
+    drawer += [skills_drawer_group(root, nav_active)] if EXCELCOURSE else []
     drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
@@ -2055,6 +2112,7 @@ HOME_ICONS = {
     "logo-course-2": "M4 5h7v5H4zM13 14h7v5h-7zM7.5 10v6.5H13M16.5 14V8.5H11",
     "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
     "blocks-course-2": "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z",
+    "excel-course": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
     "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
@@ -2148,13 +2206,14 @@ def home_content(lessons=(), news=()):
     web2 = sum(len(s.get("lessons", [])) for s in HTMLCOURSE2.get("sections", []))
     css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
     js1 = sum(len(s.get("lessons", [])) for s in JSCOURSE.get("sections", []))
+    xl1 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2189,7 +2248,9 @@ def home_content(lessons=(), news=()):
                     "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
          if HTMLCOURSE2 else []) + ([home_tile("js-course/index.html", "js-course", plural(js1, "lesson"), "JavaScript Basic",
                     "Your first real programming, right in the browser. Learn variables, decisions, loops, functions and lists in the console, then make web pages react to clicks and typing.")]
-         if JSCOURSE else []))
+         if JSCOURSE else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
+                    "Never used a spreadsheet? Start here. Practise in a spreadsheet right on the page, with instant checks, then try each section in Excel with a practice file.")]
+         if EXCELCOURSE else []))
     more = ([
         home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
                   "Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.",
@@ -2323,6 +2384,7 @@ FOOTER_EXPLORE = [
     ("JavaScript Basic", "js-course/index.html"),
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
+    ("Excel Basic", "excel-course/index.html"),
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
@@ -2542,7 +2604,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -4982,7 +5044,11 @@ LOGOCOURSE = {}
 # Logo Course 2 "Think Like a Programmer with Logo" (/logo-course-2/): the same editor and checks, plus text output, typed answers,
 # key presses and the Logo Course 2 check types below. Cambridge pseudocode can sit beside the Logo ("pseudo"), as in Python Course 2.
 LOGOCOURSE2 = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, PYCOURSE, PYCOURSE2]
+# Excel Basic "Spreadsheets for Beginners" (/excel-course/): the same lesson player with "lang" "sheet". Code steps are spreadsheet
+# tasks (js/excel-course.js): "sheet" gives the starting cells, "solution" lines like "B6: =SUM(B2:B5)", and checks are the
+# SHEET_CHECK_TYPES below. Learn steps can show a "sheet" to try, and any step can have an "excel" box (ribbon path and shortcuts).
+EXCELCOURSE = {}
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -5000,6 +5066,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
+    "excel-course": {"nav": "excel-course", "crumb": "Excel Basic", "store": "computelounge-excelcourse-v1",
+                     "app": "computelounge-excel-course", "script_course": "excel-course", "lang": "sheet"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace"}
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
@@ -5040,8 +5108,12 @@ LOGO_LOOPS = {"WHILE", "UNTIL", "FOR", "FOREACH", "FOREVER"}
 JS_CHECK_TYPES = {"output", "uses", "no_var", "runs", "code_has", "code_lacks", "dom_text", "dom_style", "dom_count", "dom_class",
                   "click_then", "input_then"}
 JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_class"}
-PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES}
-PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code"}
+# Excel Basic tasks (js/excel-course.js, runChecks): value (the cell's result "is" a number, text or true/false; "tol"; "formula": true
+# if it must be a formula), uses_function (the cell's formula uses "name", such as SUM), uses_refs (a formula with at least "min"
+# cell references and no typed numbers, except those in "allow"), text (the cell holds this text: "is", "" for empty, or "has").
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "text"}
+PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
+PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
 PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
@@ -5064,6 +5136,14 @@ def load_pycourse(slug):
             section["lessons"] = data["lessons"]
         for lesson in section["lessons"]:
             lesson["lang"] = course["lang"]   # pc_step_html words code tasks for a program or for a web page
+            for step in lesson["steps"]:   # Excel Basic: "practice": true on a step shows the section's practice file links there
+                if step.get("practice") is True:
+                    if not section.get("practice"):
+                        sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": true but section {section['number']} has no \"practice\" files")
+                    for name in (section["practice"]["file"], section["practice"]["answer"]):
+                        if not (ROOT / "files" / name).exists():
+                            sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
+                    step["practice"] = section["practice"]
             for n, step in enumerate(lesson["steps"], 1):
                 where = f"{slug} {lesson['id']} step {n}"
                 if step.get("type") not in PC_STEP_TYPES:
@@ -5083,7 +5163,7 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
-                    if course["lang"] in ("html", "logo", "js") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "logo", "js", "sheet") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
                     if course["lang"] == "js":
                         if check["type"] == "uses" and not (check.get("word") or check.get("any")):
@@ -5100,6 +5180,10 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
+                    if course["lang"] == "sheet" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("cell", ""))):
+                        sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters)")
+                    if check["type"] == "value" and "is" not in check or check["type"] == "uses_function" and not check.get("name") or check["type"] == "text" and ("is" in check) == ("has" in check):
+                        sys.exit(f"{where}: value needs \"is\", uses_function needs \"name\", text needs one of \"is\" or \"has\"")
                     if check["type"] == "output" and sum(k in check for k in ("lines", "has", "lacks")) > 1:
                         sys.exit(f"{where}: an \"output\" check takes one of lines, has or lacks")
                     if check["type"] == "reports" and not (check.get("name") and check.get("cases") and
@@ -5175,6 +5259,15 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: every key word needs \"word\" and \"say\", and \"mark\" must be part of \"eg\"")
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
+                if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
+                    for key in ("sheet",):
+                        if key in step and not (isinstance(step[key], dict) and isinstance(step[key].get("cells", {}), dict)
+                                                and all(re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", k) and isinstance(v, str) for k, v in step[key].get("cells", {}).items())):
+                            sys.exit(f"{where}: \"sheet\" needs \"cells\" like {{\"A1\": \"Item\"}} (capital cell names, text values)")
+                    if step["type"] == "code" and not (step.get("sheet") and step.get("checks") and step.get("solution")):
+                        sys.exit(f"{where}: a sheet task needs \"sheet\", \"checks\" and \"solution\" (lines like \"B6: =SUM(B2:B5)\")")
+                    if step.get("excel") and not (isinstance(step["excel"], dict) and (step["excel"].get("path") or step["excel"].get("win") or step["excel"].get("mouse"))):
+                        sys.exit(f"{where}: an \"excel\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line")
                 if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
                     sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
         # Section notes (optional): one long page of explanations, diagrams and practice tasks for the whole section
@@ -5455,6 +5548,99 @@ def pc_remember(points):
     return f'<aside class="remember"><p class="remember-title">{REMEMBER_ICON}Remember</p><ul>{items}</ul></aside>'
 
 
+# ---------- Excel Basic: spreadsheets, "In Excel" boxes and practice files (js/excel-course.js makes the sheets work) ----------
+XL_NUMBER = re.compile(r"^\s*[+-]?[$£€]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?%?\s*$")
+
+
+def xl_cols(sheet):
+    """The number of columns and rows a sheet shows: at least "cols" and "rows" (5 and 8), and enough for every cell used."""
+    cols, rows = sheet.get("cols", 5), sheet.get("rows", 8)
+    for key in list(sheet.get("cells", {})) + sheet.get("target", []):
+        m = re.fullmatch(r"([A-Z]+)(\d+)", key)
+        cols, rows = max(cols, ord(m.group(1)[-1]) - 64), max(rows, int(m.group(2)))
+    return cols, rows
+
+
+def pc_sheet_table(sheet, caption=""):
+    """A plain table of a sheet: column letters, row numbers and what is typed in each cell (formulas as typed). Numbers line up on the
+    right and text on the left, as in Excel. Used for "Predict" questions, and inside examples for when scripts are off."""
+    cols, rows = xl_cols(sheet)
+    cells, target, bold = sheet.get("cells", {}), set(sheet.get("target", [])), set(sheet.get("bold", []))
+    head = '<th class="xl-corner" aria-hidden="true"></th>' + "".join(f'<th scope="col" class="xl-colhead">{chr(64 + c)}</th>' for c in range(1, cols + 1))
+    body = ""
+    for r in range(1, rows + 1):
+        tds = ""
+        for c in range(1, cols + 1):
+            key = f"{chr(64 + c)}{r}"
+            raw = cells.get(key, "")
+            kind = "raw" if raw.startswith("=") else "number" if raw and XL_NUMBER.match(raw) and re.search(r"\d", raw) else "text" if raw else "empty"
+            cls = f"xl-cell xl-k-{kind}" + (" is-target" if key in target else "") + (" is-bold" if key in bold else "")
+            shown = raw[1:] if raw.startswith("'") else raw
+            tds += f'<td class="{cls}"><span class="xl-v">{esc(shown)}</span></td>'
+        body += f'<tr><th scope="row" class="xl-rowhead">{r}</th>{tds}</tr>'
+    cap = f'<caption class="visually-hidden">{esc(caption)}</caption>' if caption else ""
+    return (f'<div class="xl-static"><div class="xl-scroll"><table class="xl-grid">{cap}<thead><tr>{head}</tr></thead>'
+            f'<tbody>{body}</tbody></table></div></div>')
+
+
+def pc_sheet(sheet):
+    """An example spreadsheet in a lesson or notes page: js/excel-course.js turns it into a sheet to try (nothing is saved)."""
+    return (f'<div class="xl-example" data-xl-sheet="{esc(json.dumps(sheet))}">{pc_sheet_table(sheet, "Example spreadsheet")}'
+            '<noscript><p class="tool-noscript">The practice spreadsheet needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
+
+
+XL_ICON = ('<svg class="xl-inexcel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+           'stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"/></svg>')
+
+
+def pc_in_excel(box):
+    """The "In Excel" box: how to do the same thing in Microsoft 365 Excel for Windows (ribbon path, shortcut), with a Mac note."""
+    if not box:
+        return ""
+    rows = ""
+    if box.get("path"):
+        rows += f'<li><span class="xl-inexcel-label">Ribbon:</span> {" &gt; ".join(f"<strong>{esc(p.strip())}</strong>" for p in box["path"].split(">"))}</li>'
+    if box.get("win"):
+        rows += f'<li><span class="xl-inexcel-label">Windows:</span> {xl_keys(box["win"])}</li>'
+    if box.get("mac"):
+        rows += f'<li><span class="xl-inexcel-label">Mac:</span> {xl_keys(box["mac"])}</li>'
+    if box.get("mouse"):
+        rows += f'<li><span class="xl-inexcel-label">Mouse:</span> {box["mouse"]}</li>'
+    note = f'<p class="xl-inexcel-note">{box["note"]}</p>' if box.get("note") else ""
+    return (f'<aside class="xl-inexcel"><p class="xl-inexcel-title">{XL_ICON}{esc(box.get("title", "In Excel"))}</p>'
+            f'<ul>{rows}</ul>{note}</aside>\n')
+
+
+def xl_keys(text):
+    """"Ctrl + Z" -> <kbd>Ctrl</kbd> + <kbd>Z</kbd>. Words in brackets stay as plain text: "F2 (or double-click the cell)"."""
+    main, _, extra = text.partition(" (")
+    keys = " + ".join(f"<kbd>{esc(k.strip())}</kbd>" for k in main.split(" + "))
+    return keys + (f" ({esc(extra)}" if extra else "")
+
+
+def pc_practice_files(section, intro=True):
+    """Download links for a section's practice file and model answer (course.json "practice": {"file", "answer"}, in files/)."""
+    pr = section.get("practice")
+    if not pr:
+        return ""
+    text = (f'<p>Download the practice file and open it in Excel. It has the same task as the project, so you can try it in the real program. '
+            f'Then compare your work with the model answer.</p>' if intro else "")
+    return (f'<div class="xl-files">{text}<p class="quiz-buttons xl-files-buttons">'
+            f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.xlsx)</a>'
+            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.xlsx)</a></p></div>\n')
+
+
+def pc_device_note(course):
+    """"Best on a tablet or computer" (course.json "device_note"): the lessons work on a phone, but a bigger screen is easier."""
+    note = course.get("device_note")
+    return f'<p class="xl-device-note">{note}</p>\n' if note else ""
+
+
+def pc_trademark(course):
+    """A small line at the foot of every page of a course (course.json "trademark"), such as the Microsoft trademark notice."""
+    return f'<p class="xl-trademark">{esc(course["trademark"])}</p>\n' if course.get("trademark") else ""
+
+
 def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
@@ -5469,14 +5655,18 @@ def pc_step_html(lesson, number, step):
         in_after = "<!--term-->" in step.get("after", "") and "<!--term-->" not in step.get("html", "")
         body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
+        body += pc_sheet(step["sheet"]) if step.get("sheet") else ""   # Excel Basic: a spreadsheet to try
         body += (pc_code(step["code"], tryit=True, files=step["files"]) if step.get("files") else
                  pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
+        body += pc_in_excel(step.get("excel"))
+        body += pc_practice_files({"practice": step["practice"]}) if isinstance(step.get("practice"), dict) else ""   # Excel Basic: "Now try it in Excel"
         body += pc_remember(step.get("remember", []))
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
+        body += pc_sheet_table(step["sheet"], "Spreadsheet for this question") if step.get("sheet") else ""   # Excel Basic: the sheet the question is about
         body += (pc_code(step["code"], later=bool(step.get("predict")), files=step["files"]) if step.get("files") and step.get("code") else   # HTML Course 2: a website of several files
                  pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
@@ -5547,6 +5737,8 @@ def pc_step_html(lesson, number, step):
                 task["solutionFiles"] = {name: "\n".join(body) for name, body in step["solution_files"].items()}
         if step.get("vfiles"):   # Python Course 2: the starting virtual files (the editor's Files panel)
             task["vfiles"] = pc_vfiles_text(step["vfiles"])
+        if step.get("sheet"):   # Excel Basic: the starting cells; the learner's changes are saved as JSON (js/excel-course.js)
+            task["sheet"], task["starter"] = step["sheet"], ""
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
             task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
@@ -5561,7 +5753,7 @@ def pc_step_html(lesson, number, step):
                     t["vfiles"] = pc_vfiles_text(t["vfiles"]) if t["vfiles"] and isinstance(next(iter(t["vfiles"].values())), list) else t["vfiles"]
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
-        body += (f'{step.get("html", "")}{pc_figure(step)}'
+        body += (f'{step.get("html", "")}{pc_figure(step)}{pc_in_excel(step.get("excel"))}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
                  f'{test_box}'
@@ -5570,7 +5762,7 @@ def pc_step_html(lesson, number, step):
                  + (pc_tests_table(tests) if tests else "") +
                  f'{loose}'
                  f'{hint}<div data-pc-editor></div>'
-                 '<noscript><p class="tool-noscript">The code editor needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
+                 f'<noscript><p class="tool-noscript">The {"practice spreadsheet" if lesson.get("lang") == "sheet" else "code editor"} needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
     project = " pc-step--project" if step.get("project") else ""
     return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}" aria-labelledby="pc-step-{sid}">\n'
@@ -5650,7 +5842,7 @@ def pc_cheat_sheet(section, lesson):
         '<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">Cheat sheet</h2>'
         '<button type="button" class="calc-close" aria-label="Close the cheat sheet">×</button></div>\n'
         '<div class="pc-cheat-body ce">\n'
-        '<p class="pc-cheat-note">The code you have learned so far, up to this screen.</p>\n'
+        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The code"} you have learned so far, up to this screen.</p>\n'
         + (f'<p class="pc-cheat-notes">{pc_notes_button(section)}<span>Explanations, diagrams and extra practice</span></p>\n'
            if section.get("notes_data") else "") +
         '<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New code appears here as you learn it.</p>\n'
@@ -5693,6 +5885,7 @@ def pycourse_lesson_content(section, lesson):
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Lesson {number} of {len(section["lessons"])}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n<p class="lead no-clamp">{esc(lesson["summary"])}</p>\n'
+        + pc_device_note(course)
         + (f'<p class="pc-notes-top">{pc_notes_button(section)}<span>Stuck, or want more practice? Read the detailed notes for this section.</span></p>\n'
            if section.get("notes_data") else "") +
         f'<div class="pc-steps" data-pc-steps>\n{steps}</div>\n'
@@ -5716,7 +5909,7 @@ def pycourse_lesson_content(section, lesson):
         '</section>\n</article>\n'
         f'{pc_side(section, lesson["id"])}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
-        f'{pc_cheat_sheet(section, lesson)}'
+        f'{pc_trademark(course)}{pc_cheat_sheet(section, lesson)}'
     )
 
 
@@ -5748,7 +5941,7 @@ def pycourse_index_content(course):
             f'<div class="pc-section-head"><span class="pc-section-num" aria-hidden="true">{section["number"]}</span>'
             f'<div><h2 class="pc-section-title">Section {section["number"]}: {esc(section["title"])}</h2>'
             f'<p class="pc-section-summary">{esc(section["summary"])}</p>{badge}'
-            f'{pc_notes_button(section, " pc-notes-link--home")}</div></div>{body}</section>')
+            f'{pc_notes_button(section, " pc-notes-link--home")}{pc_practice_files(section, intro=False) if section["lessons"] else ""}</div></div>{body}</section>')
     # Right-hand card: a link to each section on this page (as the lesson pages have their section menu)
     side_rows = "".join(
         f'<li><a href="#section-{sec["number"]}">{sec["number"]}. {esc(sec["title"])}</a></li>' if sec["lessons"]
@@ -5763,7 +5956,7 @@ def pycourse_index_content(course):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>'
+        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>{pc_device_note(course)}'
         + (f'<p class="pc-before">{course["before"]}</p>' if course.get("before") else "") +   # what to know first (Logo Course 2)
         f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         '<h2 class="section-title">How the course works</h2>'
@@ -5787,7 +5980,7 @@ def pycourse_index_content(course):
         '</div>'
         f'<div class="pc-sections">{"".join(sections)}</div>\n'
         f'</article>\n{side}</div>\n'
-        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>'
+        f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>{pc_trademark(course)}'
     )
 
 
@@ -5816,6 +6009,10 @@ def pc_notes_concept(section, concept, number):
         out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
                    f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy">{cap}</figure>')
     ex = concept.get("example")
+    if ex and section["course"]["lang"] == "sheet":   # Excel Basic: the worked example is a spreadsheet to try
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
+        out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
+        ex = None
     if ex:
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
         out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True, vfiles=ex.get("vfiles")) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
@@ -5835,7 +6032,16 @@ def pc_notes_concept(section, concept, number):
             f'<p class="pc-mistake-row"><span class="pc-mistake-tag pc-mistake-tag--good">Right</span><code>{esc(m["right"])}</code></p></li>'
             for m in concept["mistakes"])
         out.append(f'<h3 class="section-divider">Common mistakes</h3><ul class="pc-mistakes">{rows}</ul>')
-    if concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js"):
+    if concept.get("practice") and section["course"]["lang"] == "sheet":   # Excel Basic: each task starts in a sheet; the solution is a sheet too
+        tasks = "".join(
+            f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
+            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
+            f'<p class="pc-tiles-label">Try it here:</p>{pc_sheet(t["starter"])}'
+            f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
+            f'{pc_sheet_table(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small spreadsheet. '
+                   'Try it yourself before you look at the solution.</p>' + tasks)
+    elif concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js"):
         # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
         tasks = []
         for task in concept["practice"]:
@@ -5900,16 +6106,20 @@ def pycourse_notes_content(section):
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "js" else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo", "js") else
+           'Each example is a small spreadsheet you can type in. Each practice task starts in a spreadsheet here on the page, '
+           'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "sheet" else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
         + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
+        + pc_practice_files(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
         f'{concepts}\n'
         '</article>\n'
         f'{pc_side(section, "notes")}</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>\n'
+        f'{pc_trademark(section["course"])}'
     )
 
 
@@ -5943,7 +6153,7 @@ def pycourse_json_ld(course):
 def pc_scripts(course):
     """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "js": "html-course.js", "logo": "logo-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    helper = {"html": "html-course.js", "js": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
     runner = '<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else ""   # JavaScript Basic: runs the code safely
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
 
@@ -5996,7 +6206,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -6047,6 +6257,7 @@ def main():
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
     CSSCOURSE.update(load_pycourse("css-course"))
     JSCOURSE.update(load_pycourse("js-course"))
+    EXCELCOURSE.update(load_pycourse("excel-course"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
@@ -6062,7 +6273,7 @@ def main():
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir()
-    for folder in ("css", "js", "images"):  # copy static files if the folder exists
+    for folder in ("css", "js", "images", "files"):  # copy static files if the folder exists (files: downloads such as the Excel practice files)
         if (ROOT / folder).exists():
             shutil.copytree(ROOT / folder, OUT_DIR / folder)
 

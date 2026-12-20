@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two columns of cells. In the first, the words Cat, Dog and Rabbit line up on the left. In the second, the numbers 4, 12 and 2 line up on the right, except 12 kg, which lines up on the left because it is text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text left, numbers right</text>
+  <rect x="70" y="96" width="450" height="260" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="70" y="96" width="450" height="36" fill="#e5e7eb"/>
+  <rect x="70" y="96" width="50" height="260" fill="#e5e7eb"/>
+  <path d="M120 96V356" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M320 96V356" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M520 96V356" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M70 132H520" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M70 188H520" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M70 244H520" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M70 300H520" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M70 356H520" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="220.0" y="123" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="420.0" y="123" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="95.0" y="167.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="95.0" y="223.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="95.0" y="279.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="95.0" y="335.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="128" y="167.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pet</text>
+  <text x="328" y="167.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Weight</text>
+  <text x="128" y="223.0" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <text x="512" y="223.0" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="128" y="279.0" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="328" y="279.0" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">12 kg</text>
+  <text x="128" y="335.0" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Rabbit</text>
+  <text x="512" y="335.0" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="323" y="247" width="194" height="50" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 5"/>
+  <rect x="40" y="366" width="270" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="175" y="398" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text: on the left</text>
+  <text x="175" y="428" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cat, Dog, Rabbit</text>
+  <rect x="330" y="366" width="270" height="92" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="465" y="398" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12 kg is text!</text>
+  <text x="465" y="428" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It cannot be added</text>
+</svg>

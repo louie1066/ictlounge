@@ -23,8 +23,10 @@
   // them Logo colours and an editor where a turtle draws the code. EDITOR_COURSE is true for all of these, as they bring their own editor.
   var LOGO_COURSE = document.currentScript && /^logo-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
   var LOGO2 = LOGO_COURSE && document.currentScript.getAttribute("data-course") === "logo-course-2";
-  var EDITOR_COURSE = HTML_COURSE || LOGO_COURSE;
-  var H = LOGO_COURSE ? window.LogoCourse : HTML_COURSE ? window.HtmlCourse : window.PyHelp;
+  // Excel Basic (data-course="excel-course"): js/excel-course.js (window.ExcelCourse) gives it a spreadsheet in place of a code editor.
+  var EXCEL = document.currentScript && document.currentScript.getAttribute("data-course") === "excel-course";
+  var EDITOR_COURSE = HTML_COURSE || LOGO_COURSE || EXCEL;
+  var H = EXCEL ? window.ExcelCourse : LOGO_COURSE ? window.LogoCourse : HTML_COURSE ? window.HtmlCourse : window.PyHelp;
   if (!H) { return; }
 
   var SCRIPT_BASE = (function () {
@@ -38,7 +40,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = EXCEL ? "computelounge-excelcourse-v1" : LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1756,6 +1758,13 @@
     }
 
     function copyIn() {
+      if (box.xlSheet) {   // Excel Basic: the solution's cells go into the spreadsheet
+        undoText = box.xlSheet.get();
+        box.xlSheet.set(solution);
+        message = "The solution is in your spreadsheet. Click Submit to check it. Undo copy brings your own cells back.";
+        render("undo");
+        return;
+      }
       if (box.hcSite && task.solutionFiles) {   // HTML Course 2: a website of several files gets every file of the solution
         undoText = box.hcSite.getSite();
         var all = {};
@@ -1775,6 +1784,13 @@
       render("undo");
     }
     function undoCopy() {
+      if (box.xlSheet && undoText !== null) {
+        box.xlSheet.set(undoText);
+        undoText = null;
+        message = "Your own cells are back.";
+        render("copy");
+        return;
+      }
       if (box.hcSite && undoText !== null && typeof undoText === "object") {
         box.hcSite.setSite(undoText);
         undoText = null;
@@ -1840,8 +1856,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
+  var PROGRESS_APP = EXCEL ? "computelounge-excel-course" : LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = EXCEL ? "Excel Basic" : LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1865,7 +1881,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (EXCEL ? "excel-course-progress-" : LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1885,7 +1901,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Intermediate pages." : HTML2 ? " on the HTML and CSS Advanced pages." : CSSC ? " on the CSS Basic pages." : JSC ? " on the JavaScript Basic pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (COURSE2 ? " on the Python Intermediate pages." : EXCEL ? " on the Excel Basic pages." : HTML2 ? " on the HTML and CSS Advanced pages." : CSSC ? " on the CSS Basic pages." : JSC ? " on the JavaScript Basic pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
