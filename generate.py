@@ -738,11 +738,13 @@ def python_courses():
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
-COURSE_GROUPS = [
-    ("Starter Coding", ("blocks-course", "blocks-course-2", "logo-course", "logo-course-2")),
-    ("Web Coding", ("html-course", "css-course", "html-course-2", "js-course")),
-    ("Programming", ("python-course", "python-course-2")),
+# Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
+COURSE_SUBGROUPS = [
+    ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2")), ("Logo", ("logo-course", "logo-course-2"))]),
+    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",))]),
+    ("Programming", [("Python", ("python-course", "python-course-2"))]),
 ]
+COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
 
 
 def course_groups():
@@ -760,19 +762,25 @@ def python_nav_group(root, nav_active):
     current = " is-current" if nav_active in keys else ""
     cur = lambda key: ' aria-current="page"' if nav_active == key else ""
     items = []
+    built = {card[0]: card for card in python_courses()}
     for heading, cards in course_groups():
-        body = (f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(heading)}</p>'
-                + "".join(
-                    f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
-                    f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
-                    f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
-                    for key, label, blurb, icon in cards)
-                + '</div>')
+        body = ""
+        for sub, sub_keys in dict(COURSE_SUBGROUPS)[heading]:
+            sub_cards = [built[key] for key in sub_keys if key in built]
+            if sub_cards:
+                body += (f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(sub)}</p>'
+                         + "".join(
+                             f'<a class="nav-chip nav-tool" href="{root}{key}/index.html"{cur(key)}>'
+                             f'<svg class="tool-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
+                             f'<span class="nav-tool-text"><span class="nav-tool-name">{esc(label)}</span><span class="nav-tool-blurb">{esc(blurb)}</span></span></a>'
+                             for key, label, blurb, icon in sub_cards)
+                         + '</div>')
         items.append((f"nav-coding-{slug(heading)}", heading, any(nav_active == key for key, _, _, _ in cards), body))
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-python"><span>Coding Courses</span>{CHEVRON}</button>'
-            + split_panel("nav-group-python", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools nav-split-list--stack")
+            + split_panel("nav-group-python", "nav-group-panel--tools nav-group-panel--split", items, list_class="nav-split-list--tools",
+                          grouped=tuple(item[0] for item in items))
             + '</div>')
 
 
