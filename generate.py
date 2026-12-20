@@ -4470,6 +4470,9 @@ def magazine_games(body):
     - story: the five main parts (release, kind of game, sales, reception, why it matters) in two columns;
     - "Did you know?": a highlighted box; "Play it today", "Price at launch", "Music", "Speedrun record": a Fast facts box.
     css/styles.css ("Video Game Articles") sets the look; phones keep one column. Runs after arrange_blog_figures."""
+    table_wrap = '<div class="table-wrap">' in body
+    if table_wrap:   # "Top 10 table" links land on the table itself, not the heading under the page header (Mark, 20 Dec 2026)
+        body = body.replace('<div class="table-wrap">', '<div class="table-wrap" id="top-10-table">', 1)
     pieces = re.split(r"(?=<h2\b)", body)
     out = []
     # names for the "Previous game / Next game" links (Mark, 20 Dec 2026); tags removed so no link nests in another
@@ -4477,6 +4480,8 @@ def magazine_games(body):
                   for n, t in re.findall(r"<h2[^>]*>(\d+)\. (.*?)</h2>", body, re.S)}
     first_h2 = re.search(r'<h2 id="([^"]+)"', body)
     table_id = first_h2.group(1) if first_h2 else ""
+    if table_wrap:
+        table_id = "top-10-table"
     for piece in pieces:
         # arrange_blog_figures puts neighbouring pictures in a side-by-side row; here each picture is placed by the game layout instead
         piece = re.sub(r'<div class="blog-figure-row">(.*?)</div>', r"\1", piece, flags=re.S).replace(" lesson-figure--row", "")
@@ -4523,9 +4528,7 @@ def magazine_games(body):
 
 def vga_game_nav(rank, names, table_id):
     """Links at the end of each game: previous game and back to the top 10 table (no link to the next game, Mark, 20 Dec 2026)."""
-    links = []
-    if rank - 1 in names:
-        links.append(f'<a class="vga-nav-prev" href="#game-{rank - 1}" rel="prev"><span aria-hidden="true">&larr;</span> {rank - 1}. {esc(names[rank - 1])}</a>')
+    links = []   # only the Top 10 table link, on the left: no previous or next game links (Mark, 20 Dec 2026)
     if table_id:
         links.append(f'<a class="vga-nav-top" href="#{table_id}"><span aria-hidden="true">&uarr;</span> Top 10 table</a>')
     return f'<nav class="vga-nav" aria-label="Game {rank} navigation">{"".join(links)}</nav>\n' if links else ""

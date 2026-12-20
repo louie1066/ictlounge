@@ -8410,6 +8410,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .blog-body--mag .vga-game { clear: both; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border); }   /* a dividing line between games, no card (Mark, 20 Dec 2026) */
 .blog-article--games .blog-body { border-top: 0; padding-top: 0; margin-top: 0; }   /* the games card has no header, so no line above its text */
 .blog-body--mag .vga-game:first-child { margin-top: 0; padding-top: 0; border-top: 0; }   /* the first game starts the games card, no line above it */
+@media (max-width: 767.98px) { .blog-body--mag .vga-game:first-child { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); } }   /* phones: a line and space between the intro text and game 1 (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-head { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; padding-bottom: 14px; border-bottom: 3px solid var(--accent-cyan); }   /* phones: title, then the picture across the full width under it (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-title h2, .blog-body--mag .vga-game h2 { margin: 0; padding: 0; border: 0; clear: none; font-size: 1.5rem; line-height: 1.25; }
 .blog-body--mag .vga-head .lesson-figure { display: contents; }   /* the picture goes in column 2, the credit line spans the row below */
@@ -8424,7 +8425,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   margin: 0 0 4px; font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--accent-cyan); }
 .blog-body--mag .vga-game p { margin: 0 0 8px; }
 .blog-body--mag .vga-story { margin-top: 16px; }
-.blog-body--mag .vga-did { margin-top: 6px; padding: 14px 16px; background: var(--vga-did-bg); border-left: 6px solid var(--vga-did-line); border-radius: 8px; }
+.blog-body--mag .vga-did { margin-top: 6px; padding: 12px 14px; background: var(--vga-did-bg); border-top: 5px solid var(--vga-did-line); border-radius: 8px; }   /* the darker line is on top, like the other coloured cards (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-did h3 { color: var(--vga-did-label); }
 .blog-body--mag .vga-facts { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
 .blog-body--mag .vga-fact { padding: 12px 14px; background: var(--vf-bg, var(--current-row)); border-top: 5px solid var(--vf-line, var(--border)); border-radius: 8px; }
@@ -8444,11 +8445,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   --vga-price-bg: #e4f0fd; --vga-price-line: #2a7de1; --vga-price-label: #1750a0;
   --vga-music-bg: #eee8fd; --vga-music-line: #7c55e0; --vga-music-label: #5232b0;
   --vga-speed-bg: #fdebdd; --vga-speed-line: #d9622b; --vga-speed-label: #9a3b0c; }
-.blog-body--mag .vga-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--border); font-weight: 600; }
+.blog-body--mag .vga-nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 16px; margin-top: 18px; font-weight: 600; }   /* no line above the Top 10 table link, just a line space (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-nav a:hover { color: var(--link-hover); text-decoration: none; }
 @media (min-width: 1024px) { .blog-body--mag .vga-nav { display: none; } }   /* desktop has the side list, so no game links (Mark, 20 Dec 2026) */
-.blog-body--mag .vga-nav-prev { margin-right: auto; }
-.blog-body--mag .vga-nav-next { margin-left: auto; text-align: right; }
 .blog-body--mag .vga-fact p:last-child, .blog-body--mag .vga-did p:last-child, .blog-body--mag .vga-part p:last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
   .blog-body--mag .vga-head { display: flex; flex-direction: row; align-items: flex-start; gap: 18px; }
