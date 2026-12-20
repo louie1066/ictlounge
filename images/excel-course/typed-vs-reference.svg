@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two formulas side by side. =3+4 uses typed numbers, so when the bus fare changes from 3 to 5 the answer stays 7. =B2+B3 uses cell references, so the answer changes to 9</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Typed numbers or cell references?</text>
+  <rect x="30" y="60" width="280" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="170" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Typed numbers</text>
+  <text x="170" y="156" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=3+4</text>
+  <text x="170" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The bus fare changes</text>
+  <text x="170" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from 3 to 5</text>
+  <rect x="100" y="266" width="140" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="170" y="312" font-size="40" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">7</text>
+  <text x="170" y="366" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Stuck at 7</text>
+  <rect x="330" y="60" width="280" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cell references</text>
+  <text x="470" y="156" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2+B3</text>
+  <text x="470" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The bus fare changes</text>
+  <text x="470" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from 3 to 5</text>
+  <rect x="400" y="266" width="140" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="312" font-size="40" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">9</text>
+  <text x="470" y="366" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Updates to 9</text>
+  <text x="320" y="436" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">B2 holds the bus fare and B3 holds the lunch price</text>
+</svg>

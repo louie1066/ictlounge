@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three boxes in a row joined by arrows: inputs you type (saved each week and weeks), formulas that work out the answers, and results (total saved and still needed). A note says change an input and the results change</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs, formulas and results</text>
+  <rect x="24" y="70" width="160" height="250" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="104" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs</text>
+  <text x="104" y="160" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Per week</text>
+  <text x="104" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <text x="104" y="252" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Weeks</text>
+  <text x="104" y="298" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <rect x="240" y="70" width="160" height="250" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Formulas</text>
+  <text x="320" y="160" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Total saved</text>
+  <text x="320" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B1*B2</text>
+  <text x="320" y="252" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Still needed</text>
+  <text x="320" y="298" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4-B3</text>
+  <rect x="456" y="70" width="160" height="250" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Results</text>
+  <text x="536" y="160" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Total saved</text>
+  <text x="536" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">60</text>
+  <text x="536" y="252" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Still needed</text>
+  <text x="536" y="298" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">140</text>
+  <path d="M186 195H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M402 195H454" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="352" width="520" height="100" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="392" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change an input and Excel</text>
+  <text x="320" y="424" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">recalculates the results</text>
+</svg>
