@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =B2*C2 in D2 is copied and pasted into D3. In D3 it has changed to =B3*C3, so it works out the total for row 3</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Paste moves the references</text>
+  <rect x="98" y="60" width="444" height="164" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="98" y="60" width="444" height="32" fill="#e5e7eb"/>
+  <rect x="98" y="60" width="44" height="164" fill="#e5e7eb"/>
+  <path d="M142 60V224" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M242 60V224" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M342 60V224" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M442 60V224" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M542 60V224" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M98 92H542" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M98 136H542" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M98 180H542" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M98 224H542" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="192.0" y="83" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="292.0" y="83" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="392.0" y="83" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="492.0" y="83" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="120.0" y="121.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="120.0" y="165.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="120.0" y="209.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="150" y="121.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Item</text>
+  <text x="250" y="121.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <text x="350" y="121.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Qty</text>
+  <text x="450" y="121.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <text x="150" y="165.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Pens</text>
+  <text x="334" y="165.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="434" y="165.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="534" y="165.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <text x="150" y="209.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ruler</text>
+  <text x="334" y="209.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="434" y="209.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="534" y="209.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="442" y="180" width="100" height="44" fill="none" stroke="#107c41" stroke-width="4"/>
+  <rect x="446" y="140" width="92" height="36" fill="none" stroke="#107c41" stroke-width="3" stroke-dasharray="7 5"/>
+  <rect x="40" y="250" width="250" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="282" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D2 (copied)</text>
+  <text x="165" y="324" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2*C2</text>
+  <path d="M298 298H342" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="276" font-size="18" text-anchor="middle" fill="#475569" xml:space="preserve">paste</text>
+  <rect x="350" y="250" width="250" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="282" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D3 (pasted)</text>
+  <text x="475" y="324" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B3*C3</text>
+  <rect x="40" y="372" width="560" height="88" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The formula moved down 1 row,</text>
+  <text x="320" y="440" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">so B2 became B3 and C2 became C3</text>
+</svg>

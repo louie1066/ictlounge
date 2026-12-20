@@ -399,7 +399,181 @@ def section_3():
     write("count-and-counta.svg", svg("A list of four cells in B2 to B5: the number 12, the word absent, the number 15 and an empty cell. =COUNT(B2:B5) counts only the two numbers and shows 2. =COUNTA(B2:B5) counts every cell that is not empty and shows 3", parts))
 
 
+def mono_x(cx, s, size):
+    """Left edge of a monospace string of font size `size` centred on cx (character width about 0.6 of the size)."""
+    return cx - len(s) * size * 0.6 / 2
+
+
+def section_4():
+    cw6 = 0.6   # monospace character width, as a share of the font size
+
+    def fixed(x, y, s_, size_):
+        """Bold monospace text with each character placed on its own 0.6-of-the-size slot, so highlights behind it line up in any font."""
+        w = size_ * cw6
+        return "".join(text(round(x + (i + 0.5) * w, 1), y, ch, size=size_, mono=True, bold=True) for i, ch in enumerate(s_))
+    # Course page picture: C2 selected with its fill handle, dashed C3:C4 being filled
+    g, cb = grid(40, 120, 3, 4, cw=120, rh=44, hw=46, hh=34, size=22,
+                 cells={"A1": t("Price", bold=True), "B1": t("Qty", bold=True), "C1": t("Total", bold=True), "A2": t("2", "right"), "B2": t("5", "right"), "C2": t("10", "right", True),
+                        "A3": t("1", "right"), "B3": t("3", "right"), "A4": t("3", "right"), "B4": t("4", "right")}, sel="C2")
+    x2, y2, w2, h2 = cb("C2")
+    x4, y4, w4, h4 = cb("C4")
+    parts = [box(40, 52, 96, 46, ("#ffffff", LINE), rx=4, sw=2), text(88, 84, "C2", size=24, bold=True),
+             text(156, 84, "fx", size=22, italic=True, fill=LINE),
+             box(184, 52, 280, 46, ("#ffffff", LINE), rx=4, sw=2), text(196, 84, "=A2*B2", size=22, anchor="start", mono=True), *g,
+             f'<rect x="{x2}" y="{y2 + h2}" width="{w2}" height="{y4 + h4 - y2 - h2}" fill="#dcfce7" fill-opacity="0.6" stroke="{XL}" stroke-width="3" stroke-dasharray="7 5"/>',
+             f'<rect x="{x2 + w2 - 7}" y="{y2 + h2 - 7}" width="14" height="14" fill="{XL}" stroke="#ffffff" stroke-width="2"/>',
+             arrow(f"M{x2 + w2 + 22} {y2 + h2}V{y4 + h4 - 6}", color=XL, width=4)]
+    write("section-4-copying-formulas.svg", svg("A small spreadsheet where C2 holds =A2*B2 and shows 10. The small square at the corner of C2 is the fill handle, and the cells C3 and C4 below it are outlined, ready to be filled", parts, h=340, w=480))
+
+    # 1. Copy and paste a formula
+    g, cb = grid(98, 60, 4, 3, cw=100, rh=44, hw=44, hh=32, size=21,
+                 cells={"A1": t("Item", bold=True), "B1": t("Price", bold=True), "C1": t("Qty", bold=True), "D1": t("Total", bold=True),
+                        "A2": t("Pens"), "B2": t("2", "right"), "C2": t("5", "right"), "D2": t("10", "right"),
+                        "A3": t("Ruler"), "B3": t("1", "right"), "C3": t("3", "right"), "D3": t("3", "right")}, sel="D3")
+    dx, dy, dw, dh = cb("D2")
+    parts = [text(320, 38, "Paste moves the references", size=26, bold=True), *g,
+             f'<rect x="{dx + 4}" y="{dy + 4}" width="{dw - 8}" height="{dh - 8}" fill="none" stroke="{XL}" stroke-width="3" stroke-dasharray="7 5"/>',
+             box(40, 250, 250, 96, BLUE, rx=10), text(165, 282, "D2 (copied)", size=20, bold=True), text(165, 324, "=B2*C2", size=30, mono=True, bold=True),
+             arrow("M298 298H342", width=4), text(320, 276, "paste", size=18, fill=LINE),
+             box(350, 250, 250, 96, GREEN, rx=10), text(475, 282, "D3 (pasted)", size=20, bold=True), text(475, 324, "=B3*C3", size=30, mono=True, bold=True),
+             box(40, 372, 560, 88, AMBER, rx=12), text(320, 408, "The formula moved down 1 row,", size=22, bold=True), text(320, 440, "so B2 became B3 and C2 became C3", size=22, bold=True)]
+    write("copy-paste-formula.svg", svg("The formula =B2*C2 in D2 is copied and pasted into D3. In D3 it has changed to =B3*C3, so it works out the total for row 3", parts))
+
+    # 2. The fill handle
+    g, cb = grid(30, 60, 4, 5, cw=78, rh=42, hw=44, hh=32, size=21, widths={"A": 86, "D": 100},
+                 cells={"A1": t("Drink", bold=True), "B1": t("Price", bold=True), "C1": t("Sold", bold=True), "D1": t("Takings", bold=True),
+                        "A2": t("Tea"), "B2": t("2", "right"), "C2": t("12", "right"), "D2": t("24", "right"),
+                        "A3": t("Juice"), "B3": t("3", "right"), "C3": t("9", "right"), "A4": t("Milk"), "B4": t("1", "right"), "C4": t("15", "right"),
+                        "A5": t("Water"), "B5": t("1", "right"), "C5": t("20", "right")}, sel="D2")
+    x2, y2, w2, h2 = cb("D2")
+    x5, y5, w5, h5 = cb("D5")
+    hx, hy = x2 + w2, y2 + h2
+    parts = [text(320, 38, "Drag the fill handle to copy", size=26, bold=True), *g,
+             f'<rect x="{x2 + 3}" y="{hy + 3}" width="{w2 - 6}" height="{y5 + h5 - hy - 6}" fill="#dcfce7" fill-opacity="0.6" stroke="{XL}" stroke-width="3" stroke-dasharray="7 5"/>',
+             f'<rect x="{hx - 7}" y="{hy - 7}" width="14" height="14" fill="{XL}" stroke="#ffffff" stroke-width="2"/>',
+             f'<path d="M{hx + 14} {hy + 4}h18M{hx + 23} {hy - 5}v18" stroke="{INK}" stroke-width="4"/>',
+             arrow(f"M{hx + 44} {hy + 20}V{y5 + h5 - 8}", color=XL, width=4),
+             text(548, 136, "Fill handle:", size=21, bold=True), text(548, 162, "the small square", size=18), text(548, 184, "at the corner", size=18),
+             text(548, 262, "Drag it down", size=21, bold=True), text(548, 288, "to D5", size=18),
+             box(40, 384, 560, 80, AMBER, rx=12), text(320, 416, "The formula is copied into D3, D4 and D5,", size=21, bold=True),
+             text(320, 446, "and each copy works out its own row", size=21, bold=True)]
+    write("fill-handle.svg", svg("The selected cell D2 has a small green square at its bottom-right corner. The mouse pointer is a plus sign on the square, and it is dragged down to D5. The formula is copied into D3, D4 and D5", parts))
+
+    # 3. Fill down and fill right
+    parts = [text(320, 36, "Fill down and fill right", size=26, bold=True),
+             box(30, 52, 580, 196, BLUE, rx=12), text(50, 84, "Fill down  (Ctrl + D)", size=22, bold=True, anchor="start")]
+    for k, f in enumerate(["=B2*C2", "=B3*C3", "=B4*C4", "=B5*C5"]):
+        yy = 98 + k * 36
+        fillc = "#ffffff" if k == 0 else "#dcfce7"
+        parts += [f'<rect x="60" y="{yy}" width="170" height="36" fill="{fillc}" stroke="{LINE}" stroke-width="2"/>', text(145, yy + 25, f, size=21, mono=True, bold=k == 0)]
+    parts += [arrow("M252 104V236", color=XL, width=4),
+              text(290, 140, "Copies the top cell", size=20, anchor="start"), text(290, 166, "into the cells below.", size=20, anchor="start"),
+              text(290, 206, "Use it for a total", size=20, anchor="start"), text(290, 232, "on every row.", size=20, anchor="start"),
+              box(30, 264, 580, 150, GREEN, rx=12), text(50, 296, "Fill right  (Ctrl + R)", size=22, bold=True, anchor="start")]
+    for k, f in enumerate(["=SUM(B2:B3)", "=SUM(C2:C3)", "=SUM(D2:D3)"]):
+        xx = 50 + k * 180
+        fillc = "#ffffff" if k == 0 else "#dcfce7"
+        parts += [f'<rect x="{xx}" y="{354}" width="180" height="40" fill="{fillc}" stroke="{LINE}" stroke-width="2"/>', text(xx + 90, 382, f, size=20, mono=True, bold=k == 0)]
+    parts += [arrow("M60 330H580", color=XL, width=4),
+              box(60, 426, 520, 46, AMBER, rx=10), text(320, 457, "The first cell is copied, the references move", size=20, bold=True)]
+    write("fill-down-and-right.svg", svg("Two small sheets. On the left, a formula in D2 is filled down to D5. On the right, the total =SUM(B2:B3) in B4 is filled right to C4 and D4, where it becomes =SUM(C2:C3) and =SUM(D2:D3)", parts))
+
+    # 4. Relative references
+    parts = [text(320, 38, "Relative references move with the formula", size=25, bold=True)]
+    for k in range(4):
+        yy = 66 + k * 76
+        r = k + 2
+        parts += [text(110, yy + 37, f"D{r}", size=22, bold=True, anchor="end", fill=LINE),
+                  box(124, yy, 230, 54, WHITE_BOX if k == 0 else GREEN, rx=8, sw=3), text(239, yy + 37, f"=B{r}*C{r}", size=28, mono=True, bold=True)]
+        if k < 3:
+            parts += [arrow(f"M239 {yy + 56}V{yy + 74}", width=3)]
+    parts += [text(390, 120, "One row down:", size=21, bold=True, anchor="start"), text(390, 148, "every row number", size=20, anchor="start"),
+              text(390, 174, "goes up by 1", size=20, anchor="start"),
+              text(390, 238, "Each formula uses", size=20, anchor="start"), text(390, 264, "the cells on its", size=20, anchor="start"), text(390, 290, "own row", size=20, anchor="start"),
+              box(60, 380, 520, 84, AMBER, rx=12), text(320, 414, "A normal reference like B2 is relative.", size=21, bold=True),
+              text(320, 444, "Copy it right and the letter moves: C2", size=21, bold=True)]
+    write("relative-references.svg", svg("The formula =B2*C2 in D2 is filled down. Arrows show it becoming =B3*C3 in D3, =B4*C4 in D4 and =B5*C5 in D5. Each row number goes up by one, the same as the row the formula is in", parts))
+
+    # 5. Copy without $
+    g, cb = grid(83, 60, 5, 3, cw=80, rh=48, hw=44, hh=32, size=21, widths={"D": 80, "E": 110},
+                 cells={"A1": t("Item", bold=True), "B1": t("Price", bold=True), "C1": t("Tax", bold=True), "E1": t("Tax rate", bold=True),
+                        "A2": t("Book"), "B2": t("8", "right"), "C2": t("0.8", "right"), "E2": t("10%", "right"),
+                        "A3": t("Cap"), "B3": t("12", "right"), "C3": t("0", "right", True)}, sel="C3")
+    cx2, cy2, cw2, ch2 = cb("C2")
+    ex2, ey2, ew2, eh2 = cb("E2")
+    cx3, cy3, cw3, ch3 = cb("C3")
+    ex3, ey3, ew3, eh3 = cb("E3")
+    parts = [text(320, 38, "Copied down, E2 became E3", size=26, bold=True), *g,
+             arrow(f"M{cx2 + cw2 + 8} {cy2 + ch2 / 2}H{ex2 - 8}", color=GREEN[1], width=4),
+             arrow(f"M{cx3 + cw3 + 8} {cy3 + ch3 / 2}H{ex3 - 8}", color=RED[1], width=4),
+             f'<rect x="{ex3 + 3}" y="{ey3 + 3}" width="{ew3 - 6}" height="{eh3 - 6}" fill="none" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="6 5"/>',
+             box(40, 254, 270, 100, GREEN, rx=10), text(175, 288, "C2  =B2*E2", size=24, mono=True, bold=True), text(175, 326, "uses E2: shows 0.8", size=20),
+             box(330, 254, 270, 100, RED, rx=10), text(465, 288, "C3  =B3*E3", size=24, mono=True, bold=True), text(465, 326, "uses E3: shows 0", size=20),
+             box(40, 378, 560, 84, AMBER, rx=12), text(320, 412, "E3 is empty, and an empty cell counts as 0.", size=21, bold=True),
+             text(320, 442, "The tax rate reference should not move.", size=21, bold=True)]
+    write("copy-without-dollar.svg", svg("C2 holds =B2*E2 and shows the right tax. When it is filled down, C3 becomes =B3*E3. E3 is empty, so C3 shows 0. The reference to the tax rate moved when it should have stayed on E2", parts))
+
+    # 6. Absolute reference
+    parts = [text(320, 38, "$E$2 stays the same in every row", size=26, bold=True)]
+    for k in range(4):
+        yy = 64 + k * 70
+        r = k + 2
+        parts += [text(70, yy + 35, f"C{r}", size=21, bold=True, anchor="end", fill=LINE),
+                  box(80, yy, 250, 52, WHITE_BOX if k == 0 else GREEN, rx=8, sw=3), text(205, yy + 35, f"=B{r}*$E$2", size=26, mono=True, bold=True),
+                  arrow(f"M334 {yy + 26}L436 {176 + k * 8}", width=3)]
+    parts += [box(440, 132, 160, 104, BLUE, rx=10), text(520, 172, "E2", size=22, bold=True, fill=LINE), text(520, 214, "10%", size=32, bold=True),
+              text(520, 264, "tax rate", size=19),
+              box(40, 350, 560, 116, AMBER, rx=12), text(320, 384, "The price moves: B2, B3, B4, B5.", size=21, bold=True),
+              text(320, 416, "$E$2 is absolute, so every row", size=21, bold=True), text(320, 448, "uses the tax rate in E2.", size=21, bold=True)]
+    write("absolute-reference.svg", svg("C2 holds =B2*$E$2. It is filled down to C5. In every row the price reference moves (B3, B4, B5) but $E$2 stays the same, so every row uses the tax rate in E2", parts))
+
+    # 7. F4 adds the $ signs
+    size = 40
+    a, b = "=B2*E2", "=B2*$E$2"
+    xa, xb = mono_x(320, a, size), mono_x(320, b, size)
+    cwp = size * cw6
+    parts = [text(320, 38, "F4 adds the $ signs", size=26, bold=True),
+             box(110, 62, 420, 86, WHITE_BOX, rx=8, sw=3),
+             f'<rect x="{xa + 4 * cwp - 3}" y="78" width="{2 * cwp + 6}" height="54" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>',
+             fixed(xa, 120, a, size),
+             text(320, 176, "Click on E2 in the formula bar", size=19, fill=LINE),
+             arrow("M320 188V214", width=4),
+             box(270, 218, 100, 64, ("#f1f5f9", INK), rx=10, sw=3), text(320, 262, "F4", size=30, bold=True),
+             arrow("M320 286V312", width=4),
+             box(110, 318, 420, 86, GREEN, rx=8, sw=3),
+             f'<rect x="{xb + 4 * cwp - 3}" y="334" width="{4 * cwp + 6}" height="54" fill="#bbf7d0" stroke="{XL}" stroke-width="2"/>',
+             fixed(xb, 376, b, size),
+             box(40, 418, 560, 50, AMBER, rx=10), text(320, 450, "Press F4 once. Mac: Command + T", size=21, bold=True)]
+    write("f4-key.svg", svg("In the formula =B2*E2 the reference E2 is selected. Pressing the F4 key once changes it to $E$2. Pressing F4 again gives other choices, so stop at $E$2", parts))
+
+    # 8. Input cell
+    parts = [text(320, 38, "Change one input cell, every answer updates", size=24, bold=True)]
+    for k, (item, tax) in enumerate([("Book", "0.8"), ("Cap", "1.2"), ("Mug", "0.5"), ("Pen", "0.2")]):
+        yy = 66 + k * 70
+        parts += [box(40, yy, 250, 52, GREEN, rx=8, sw=3), text(58, yy + 34, f"C{k + 2}", size=20, bold=True, anchor="start", fill=LINE),
+                  text(110, yy + 34, item, size=21, anchor="start"), text(272, yy + 35, tax, size=26, bold=True, anchor="end"),
+                  arrow(f"M438 {170 + k * 10}L296 {yy + 26}", width=3)]
+    parts += [box(440, 120, 160, 110, BLUE, rx=10), text(520, 154, "E2", size=22, bold=True, fill=LINE), text(520, 196, "10%", size=32, bold=True),
+              text(520, 260, "Input cell", size=21, bold=True), text(520, 286, "typed once", size=19),
+              box(40, 350, 560, 116, AMBER, rx=12), text(320, 384, "Each tax formula uses $E$2.", size=21, bold=True),
+              text(320, 416, "Type 20% in E2 and all four", size=21, bold=True), text(320, 448, "answers change by themselves.", size=21, bold=True)]
+    write("input-cell.svg", svg("The tax rate 10% is in E2, the input cell. Arrows go from E2 to the four tax formulas in C2 to C5, which all use $E$2. Change E2 once and all four answers change", parts))
+
+    # 9. Exchange rate
+    parts = [text(320, 38, "Dollars to pounds with an exchange rate", size=25, bold=True),
+             box(30, 80, 170, 120, BLUE, rx=12), text(115, 120, "B2", size=20, fill=LINE, bold=True), text(115, 162, "10", size=36, bold=True), text(115, 190, "dollars", size=19),
+             text(232, 158, "\u00d7", size=40, bold=True),
+             box(265, 80, 150, 120, AMBER, rx=12), text(340, 120, "E2 rate", size=20, fill=LINE, bold=True), text(340, 162, "0.8", size=36, bold=True), text(340, 190, "input cell", size=19),
+             text(447, 158, "=", size=40, bold=True),
+             box(470, 80, 140, 120, GREEN, rx=12), text(540, 120, "C2", size=20, fill=LINE, bold=True), text(540, 162, "8", size=36, bold=True), text(540, 190, "pounds", size=19),
+             box(150, 236, 340, 70, WHITE_BOX, rx=8, sw=3), text(320, 282, "=B2*$E$2", size=34, mono=True, bold=True),
+             box(40, 340, 560, 120, ("#f1f5f9", LINE), rx=12), text(320, 378, "Rates change every day.", size=22, bold=True),
+             text(320, 410, "Keep the rate in one input cell", size=21), text(320, 438, "and use $E$2 in every formula.", size=21)]
+    write("exchange-rate.svg", svg("A book costs 10 dollars. The exchange rate in E2 is 0.8, so the formula =B2*$E$2 shows 8 pounds. Every row uses the same rate in E2", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

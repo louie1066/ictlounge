@@ -5163,8 +5163,9 @@ JS_CHECK_TYPES = {"output", "uses", "no_var", "runs", "code_has", "code_lacks", 
 JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_class"}
 # Excel Basic tasks (js/excel-course.js, runChecks): value (the cell's result "is" a number, text or true/false; "tol"; "formula": true
 # if it must be a formula), uses_function (the cell's formula uses "name", such as SUM), uses_refs (a formula with at least "min"
-# cell references and no typed numbers, except those in "allow"), text (the cell holds this text: "is", "" for empty, or "has").
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "text"}
+# cell references and no typed numbers, except those in "allow"), absolute_ref (the formula uses "ref" as $E$1, never as E1),
+# text (the cell holds this text: "is", "" for empty, or "has"). A "sheet" with "fill": true shows Copy, Paste, Fill down and Fill right buttons.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
 PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -5235,6 +5236,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
                     if course["lang"] == "sheet" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters)")
+                    if check["type"] == "absolute_ref" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("ref", ""))):
+                        sys.exit(f"{where}: an absolute_ref check needs \"ref\", such as E1 (written without $ signs)")
                     if check["type"] == "value" and "is" not in check or check["type"] == "uses_function" and not check.get("name") or check["type"] == "text" and ("is" in check) == ("has" in check):
                         sys.exit(f"{where}: value needs \"is\", uses_function needs \"name\", text needs one of \"is\" or \"has\"")
                     if check["type"] == "output" and sum(k in check for k in ("lines", "has", "lacks")) > 1:

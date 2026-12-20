@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two small sheets. On the left, a formula in D2 is filled down to D5. On the right, the total =SUM(B2:B3) in B4 is filled right to C4 and D4, where it becomes =SUM(C2:C3) and =SUM(D2:D3)</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill down and fill right</text>
+  <rect x="30" y="52" width="580" height="196" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="50" y="84" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Fill down  (Ctrl + D)</text>
+  <rect x="60" y="98" width="170" height="36" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="145" y="123" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2*C2</text>
+  <rect x="60" y="134" width="170" height="36" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="145" y="159" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B3*C3</text>
+  <rect x="60" y="170" width="170" height="36" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="145" y="195" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4*C4</text>
+  <rect x="60" y="206" width="170" height="36" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="145" y="231" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B5*C5</text>
+  <path d="M252 104V236" fill="none" stroke="#107c41" stroke-width="4" marker-end="url(#a)"/>
+  <text x="290" y="140" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Copies the top cell</text>
+  <text x="290" y="166" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">into the cells below.</text>
+  <text x="290" y="206" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Use it for a total</text>
+  <text x="290" y="232" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">on every row.</text>
+  <rect x="30" y="264" width="580" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="50" y="296" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Fill right  (Ctrl + R)</text>
+  <rect x="50" y="354" width="180" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="140" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B3)</text>
+  <rect x="230" y="354" width="180" height="40" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(C2:C3)</text>
+  <rect x="410" y="354" width="180" height="40" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="500" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(D2:D3)</text>
+  <path d="M60 330H580" fill="none" stroke="#107c41" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="426" width="520" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="457" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The first cell is copied, the references move</text>
+</svg>

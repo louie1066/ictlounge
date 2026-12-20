@@ -8513,6 +8513,13 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cellinput { position: absolute; z-index: 5; box-sizing: border-box; margin: 0; padding: 0 5px; font: inherit; font-size: 0.95rem; color: var(--text);
   background: var(--surface); border: 2px solid var(--xl-green); border-radius: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
 .xl-cellinput[hidden] { display: none; }
+/* Section 4: selected range, copied cells (dashed, like Excel's moving border), fill preview and the fill handle */
+.xl-cell.is-inrange { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xl-green) 45%, transparent); }
+.xl-cell.is-copied { outline: 2px dashed var(--xl-green); outline-offset: -3px; }
+.xl-cell.is-fillprev { outline: 2px dashed var(--text-muted); outline-offset: -3px; }
+.xl-fill { position: absolute; z-index: 4; width: 8px; height: 8px; background: var(--xl-green); border: 1px solid var(--surface); cursor: crosshair; touch-action: none; }
+.xl-fill[hidden] { display: none; }
+.xl-fillbar { margin-top: 10px; }
 .xl-tools { margin-top: 10px; }
 .xl-status { margin: 6px 0 4px; }
 .xl-keynote { margin-top: 2px; }
