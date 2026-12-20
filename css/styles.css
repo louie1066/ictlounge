@@ -179,6 +179,7 @@ main li a {
 main p a:hover,
 main li a:hover,
 main figcaption a:hover,
+main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
 .news-item h2 a:hover {
   color: var(--link-hover);
   text-decoration: none;
