@@ -4363,6 +4363,11 @@ def magazine_games(body):
     css/styles.css ("Video Game Articles") sets the look; phones keep one column. Runs after arrange_blog_figures."""
     pieces = re.split(r"(?=<h2\b)", body)
     out = []
+    # names for the "Previous game / Next game" links (Mark, 20 Dec 2026); tags removed so no link nests in another
+    game_names = {int(n): re.sub(r"<[^>]+>", "", t).rpartition(": ")[0] or re.sub(r"<[^>]+>", "", t)
+                  for n, t in re.findall(r"<h2[^>]*>(\d+)\. (.*?)</h2>", body, re.S)}
+    first_h2 = re.search(r'<h2 id="([^"]+)"', body)
+    table_id = first_h2.group(1) if first_h2 else ""
     for piece in pieces:
         m = re.match(r'(<h2[^>]*>(\d+)\. .*?</h2>)\s*(<figure\b.*?</figure>)?\s*(.*)$', piece, re.S)
         if not m:
@@ -4393,8 +4398,21 @@ def magazine_games(body):
             f'<div class="vga-title">{heading}</div>{figure}</div>\n{lead}'
             f'<div class="vga-story">{"".join(story)}</div>\n{did}\n'
             + (f'<div class="vga-facts" role="group" aria-label="Fast facts">{"".join(facts)}</div>\n' if facts else "")
+            + vga_game_nav(int(rank), game_names, table_id)
             + '</section>\n')
     return "".join(out)
+
+
+def vga_game_nav(rank, names, table_id):
+    """Links at the end of each game: previous game, back to the top 10 table, next game."""
+    links = []
+    if rank - 1 in names:
+        links.append(f'<a class="vga-nav-prev" href="#game-{rank - 1}" rel="prev"><span aria-hidden="true">&larr;</span> {rank - 1}. {esc(names[rank - 1])}</a>')
+    if table_id:
+        links.append(f'<a class="vga-nav-top" href="#{table_id}"><span aria-hidden="true">&uarr;</span> Top 10 table</a>')
+    if rank + 1 in names:
+        links.append(f'<a class="vga-nav-next" href="#game-{rank + 1}" rel="next">{rank + 1}. {esc(names[rank + 1])} <span aria-hidden="true">&rarr;</span></a>')
+    return f'<nav class="vga-nav" aria-label="Game {rank} navigation">{"".join(links)}</nav>\n' if links else ""
 
 
 STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
