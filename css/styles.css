@@ -4400,6 +4400,13 @@ html.js .carousel-btn { display: flex; }
   .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); }
   :root.nav-row-hidden .page-side > .explore-box { position: sticky; top: calc(var(--brand-h) + 6px); }   /* the news-box rule above sets static when the nav row is hidden; this keeps Explore sticky */
 }
+/* 20 Dec 2026 (Mark): on the footer pages (About us, Contact, Privacy, Licence, Terms, Site map) the whole right-hand menu
+   (Compute Lounge and Explore cards) is sticky together. align-self: start stops the column stretching to the row height. */
+@media (min-width: 1024px) {
+  .page-side.static-side { position: sticky; top: calc(var(--brand-h) + var(--nav-h) + 6px); align-self: start; }
+  :root.nav-row-hidden .page-side.static-side { top: calc(var(--brand-h) + 6px); }
+  .page-side.static-side > .unit-box { position: static; }
+}
 
 /* Unit summary pages: the key words table gives the word a narrower column than the meaning (30% / 70%) instead
    of the equal two-column split that every two-column lesson table gets. Phones keep the same split. */
