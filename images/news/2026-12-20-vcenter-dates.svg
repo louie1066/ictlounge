@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">vCenter flaw: key dates</title>
+<desc id="d">A vertical timeline: 29 November a researcher reports an attack, 15 December CISA lists the flaw as exploited, 18 December is the deadline for US federal agencies to fix it.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif;text-anchor:middle}</style>
+<rect width="400" height="300" fill="#f1f5f9"/>
+<path d="M60 40 V250" stroke="#475569" stroke-width="6"/>
+<circle cx="60" cy="40" r="16" fill="#EF5D15"/><circle cx="60" cy="150" r="16" fill="#1d5f8a"/><circle cx="60" cy="250" r="16" fill="#0f766e"/>
+<g style="text-anchor:start" fill="#1e293b">
+<text x="96" y="38" font-size="19" font-weight="700" style="text-anchor:start">29 November</text>
+<text x="96" y="62" font-size="17" fill="#475569" style="text-anchor:start">attack reported in Japan</text>
+<text x="96" y="148" font-size="19" font-weight="700" style="text-anchor:start">15 December</text>
+<text x="96" y="172" font-size="17" fill="#475569" style="text-anchor:start">CISA lists the flaw</text>
+<text x="96" y="248" font-size="19" font-weight="700" style="text-anchor:start">18 December</text>
+<text x="96" y="272" font-size="17" fill="#475569" style="text-anchor:start">US federal deadline</text>
+</g>
+</svg>
