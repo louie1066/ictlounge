@@ -4341,6 +4341,7 @@ def blog_picture_warnings(posts):
 
 MAGAZINE_CATEGORIES = {"video-game-articles"}   # blog categories whose numbered game sections get the magazine layout
 VGA_FACTS = ("Play it today", "Price at launch", "Music", "Speedrun record")   # the "Fast facts" box (2 x 2)
+VGA_FACT_CLASS = {"Play it today": "play", "Price at launch": "price", "Music": "music", "Speedrun record": "speed"}   # one colour each
 
 
 def magazine_games(body):
@@ -4374,7 +4375,7 @@ def magazine_games(body):
             if name == "Did you know?":
                 did = f'<div class="vga-did">{part.strip()}</div>'
             elif name in VGA_FACTS:
-                facts.append(f'<div class="vga-fact">{part.strip()}</div>')
+                facts.append(f'<div class="vga-fact vga-fact--{VGA_FACT_CLASS[name]}">{part.strip()}</div>')
             else:
                 story.append(f'<div class="vga-part">{part.strip()}</div>')
         out.append(
