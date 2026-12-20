@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d" font-family="Verdana, Geneva, sans-serif">
+<title id="t">Bar chart: the Rust test version of the Xbox PC app uses 70 percent less memory</title>
+<desc id="d">Two horizontal bars. The old app is a full-length bar labelled 100. The Rust test version is a bar 30 percent as long, labelled 30, because Microsoft says it uses 70 percent less memory. Figures are Microsoft's claim.</desc>
+<rect width="400" height="300" fill="#f1f5f9"/>
+<text x="200" y="36" font-size="19" font-weight="bold" fill="#1e293b" text-anchor="middle">Memory use (old app = 100)</text>
+<text x="24" y="86" font-size="17" fill="#1e293b">Old app</text>
+<rect x="24" y="96" width="352" height="42" rx="6" fill="#1d5f8a"/>
+<text x="364" y="124" font-size="19" font-weight="bold" fill="#ffffff" text-anchor="end">100</text>
+<text x="24" y="182" font-size="17" fill="#1e293b">Rust test version</text>
+<rect x="24" y="192" width="106" height="42" rx="6" fill="#EF5D15"/>
+<text x="118" y="220" font-size="19" font-weight="bold" fill="#1e293b" text-anchor="end">30</text>
+<text x="200" y="272" font-size="17" fill="#1e293b" text-anchor="middle">Microsoft's claim: 70% less</text>
+</svg>
