@@ -4369,11 +4369,17 @@ def magazine_games(body):
     first_h2 = re.search(r'<h2 id="([^"]+)"', body)
     table_id = first_h2.group(1) if first_h2 else ""
     for piece in pieces:
-        m = re.match(r'(<h2[^>]*>(\d+)\. .*?</h2>)\s*(<figure\b.*?</figure>)?\s*(.*)$', piece, re.S)
+        # arrange_blog_figures puts neighbouring pictures in a side-by-side row; here each picture is placed by the game layout instead
+        piece = re.sub(r'<div class="blog-figure-row">(.*?)</div>', r"\1", piece, flags=re.S).replace(" lesson-figure--row", "")
+        m = re.match(r'(<h2[^>]*>(\d+)\. .*?</h2>)\s*((?:<figure\b.*?</figure>\s*)*)(.*)$', piece, re.S)
         if not m:
             out.append(piece)
             continue
-        heading, rank, figure, rest = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        heading, rank, figures, rest = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        # a game can have more than one picture (Mark, 20 Dec 2026): the first sits in the header, the others follow it in their own box
+        pics = re.findall(r"<figure\b.*?</figure>", figures, re.S)
+        figure = pics[0] if pics else ""
+        extra = f'<div class="vga-extra">{"".join(pics[1:])}</div>' if len(pics) > 1 else ""
         # One number only (Mark, 20 Dec 2026): the number, the name and the copies sold are three parts of the h2,
         # the copies on their own line under the name. The words are the same as the source heading.
         hm = re.match(r'(<h2[^>]*>)\d+\. (.*?)</h2>', heading, re.S)
@@ -4398,7 +4404,7 @@ def magazine_games(body):
                 story.append(f'<div class="vga-part">{part.strip()}</div>')
         out.append(
             f'<section class="vga-game">\n<div class="vga-head">'
-            f'<div class="vga-title">{heading}</div>{figure}</div>\n{lead}'
+            f'<div class="vga-title">{heading}</div>{figure}</div>{extra}\n{lead}'
             f'<div class="vga-story">{"".join(story)}</div>\n{did}\n'
             + (f'<div class="vga-facts" role="group" aria-label="Fast facts">{"".join(facts)}</div>\n' if facts else "")
             + vga_game_nav(int(rank), game_names, table_id)
