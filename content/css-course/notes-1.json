@@ -436,7 +436,7 @@
    "id": "parts-of-a-rule",
    "lesson": "parts-of-a-rule",
    "title": "The parts of a rule",
-   "intro": "<p>Every rule has the same parts: <code>selector { property: value; }</code>. The <strong>selector</strong> picks what to style. The <strong>property</strong> is what to change, and the <strong>value</strong> is its setting. A property, a colon, a value and a semicolon make a <strong>declaration</strong>. The <strong>curly brackets</strong> hold the declarations, and one rule can hold many of them.</p>",
+   "intro": "<p>Every rule has the same parts: <code>selector { property: value; }</code>. The <strong>selector</strong> picks what to style. The <strong>property</strong> is what to change. The <strong>colon</strong> joins it to its <strong>value</strong>, which is its setting, and the <strong>semicolon</strong> ends the declaration. A property, a colon, a value and a semicolon make a <strong>declaration</strong>. The <strong>curly brackets</strong> hold the declarations, and one rule can hold many of them.</p>",
    "terms": [
     {
      "term": "Selector",
@@ -447,8 +447,16 @@
      "say": "The thing you want to change, like colour or size."
     },
     {
+     "term": "Colon",
+     "say": "Joins a property to its value. Read it as \"is set to\"."
+    },
+    {
      "term": "Value",
      "say": "The setting you give the property."
+    },
+    {
+     "term": "Semicolon",
+     "say": "Ends a declaration. Never leave it out."
     },
     {
      "term": "Declaration",
@@ -469,7 +477,7 @@
    "images": [
     {
      "src": "css-course/css-rule-parts.svg",
-     "alt": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change, and the value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows the pattern selector { property: value; }."
+     "alt": "The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The property color is the thing to change. The colon joins the property to its value. The value red is its setting. The semicolon ends the declaration. color: red; is a declaration. The curly brackets hold the declarations. Every rule follows the pattern selector { property: value; }."
     }
    ],
    "example": {

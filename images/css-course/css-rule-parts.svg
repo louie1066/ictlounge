@@ -1,28 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The curly brackets hold the declarations. The property color is the thing to change. The value red is its setting. color: red; is a declaration: a property and its value, ending with a semicolon. Every rule follows selector { property: value; }</title>
+  <title>The parts of the rule h1 { color: red; }. The selector h1 picks what to style. The property color is the thing to change. The colon joins the property to its value. The value red is its setting. The semicolon ends the declaration. color: red; is a declaration: a property, a colon, a value and a semicolon. The curly brackets hold the declarations. Every rule follows selector { property: value; }</title>
   <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a rule</text>
-  <rect x="40" y="150" width="560" height="96" rx="12" fill="#0b1220"/>
-  <rect x="188" y="168" width="26" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>
-  <rect x="491" y="168" width="26" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>
-  <text x="320" y="212" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" text-anchor="middle" xml:space="preserve"><tspan fill="#93c5fd">h1</tspan><tspan fill="#e2e8f0"> { </tspan><tspan fill="#fcd34d">color</tspan><tspan fill="#e2e8f0">: </tspan><tspan fill="#fca5a5">red</tspan><tspan fill="#e2e8f0">; }</tspan></text>
-  <path d="M244 232H461" stroke="#c4b5fd" stroke-width="4" fill="none"/>
-  <rect x="20" y="64" width="150" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-  <text x="95" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Selector</text>
-  <path d="M95 120V134H146V160" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
-  <rect x="222" y="64" width="150" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-  <text x="297" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Property</text>
-  <path d="M297 120V134H287V160" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
-  <rect x="440" y="64" width="150" height="56" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
-  <text x="515" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Value</text>
-  <path d="M515 120V134H418V160" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
-  <rect x="170" y="290" width="210" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
-  <text x="275" y="326" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Declaration</text>
-  <path d="M275 290V270H353V240" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="40" y="150" width="560" height="96" rx="8" fill="#0b1220"/>
+  <text y="212.0" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" text-anchor="middle"><tspan x="136.4" fill="#93c5fd">h</tspan><tspan x="158.0" fill="#93c5fd">1</tspan><tspan x="201.2" fill="#e2e8f0">{</tspan><tspan x="244.4" fill="#fcd34d">c</tspan><tspan x="266.0" fill="#fcd34d">o</tspan><tspan x="287.6" fill="#fcd34d">l</tspan><tspan x="309.2" fill="#fcd34d">o</tspan><tspan x="330.8" fill="#fcd34d">r</tspan><tspan x="352.4" fill="#e2e8f0">:</tspan><tspan x="395.6" fill="#fca5a5">r</tspan><tspan x="417.2" fill="#fca5a5">e</tspan><tspan x="438.8" fill="#fca5a5">d</tspan><tspan x="460.4" fill="#e2e8f0">;</tspan><tspan x="503.6" fill="#e2e8f0">}</tspan></text>
+  <rect x="187" y="170" width="28" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>
+  <rect x="490" y="170" width="28" height="54" rx="5" fill="none" stroke="#86efac" stroke-width="3"/>
+  <rect x="338" y="170" width="28" height="54" rx="5" fill="none" stroke="#f9a8d4" stroke-width="3"/>
+  <rect x="446" y="170" width="28" height="54" rx="5" fill="none" stroke="#5eead4" stroke-width="3"/>
+  <path d="M232 234H472" stroke="#c4b5fd" stroke-width="4" fill="none"/>
+  <rect x="20" y="64" width="112" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="76" y="97" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Selector</text>
+  <path d="M76 114V132H158V164" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="142" y="64" width="112" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="198" y="97" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Property</text>
+  <path d="M198 114V132H288V164" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="264" y="64" width="112" height="50" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="3"/>
+  <text x="320" y="97" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Colon</text>
+  <path d="M320 114V132H352V164" fill="none" stroke="#be185d" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="386" y="64" width="112" height="50" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="442" y="97" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Value</text>
+  <path d="M442 114V132H417V164" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="64" width="112" height="50" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="564" y="97" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Semicolon</text>
+  <path d="M564 114V132H460V164" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="20" y="290" width="210" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="125" y="326" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Declaration</text>
+  <path d="M125 290V270H266V240" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
   <rect x="410" y="290" width="210" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="515" y="326" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Curly brackets</text>
   <path d="M504 290V228" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
-  <text x="320" y="404" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">selector { property: value; }</text>
-  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">A declaration ends with a semicolon ;</text>
+  <text x="320" y="392" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">selector { property: value; }</text>
+  <text x="320" y="428" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">The colon : joins a property to its value.</text>
+  <text x="320" y="458" font-size="21" text-anchor="middle" fill="#475569" xml:space="preserve">The semicolon ; ends the declaration.</text>
 </svg>

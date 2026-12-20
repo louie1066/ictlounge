@@ -31,7 +31,7 @@ def uses(pat, n, label, fail):
 
 
 ALT3 = {
-    "names": "Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the about 140 colour names CSS knows: crimson, navy, teal, gold and darkgreen, each written as one word.",
+    "names": "Two colour properties. The rule h1 with color white and background-color navy makes a heading with white letters on a navy band. color sets the colour of the text. background-color sets the colour behind it. Below, a few of the 148 colour names CSS knows: crimson, navy, teal, gold and darkgreen, each written as one word.",
     "hex": "The hex code #ff8000 split into three pairs. The first pair, ff, is red at full strength. The second pair, 80, is green at about half. The third pair, 00, is blue at none. Together they make orange. Each pair goes from 00, none, to ff, all. #000000 is black and #ffffff is white.",
     "rgb": "Mixing light with rgb. Three circles of red, green and blue light overlap. Red and green make yellow, green and blue make cyan, red and blue make magenta, and all three make white. Below, rgb(255, 255, 0) is yellow: full red, full green and no blue. Each number goes from 0 to 255.",
     "hsl": "The hsl colour wheel. Hue is a place on the wheel from 0 to 360: 0 is red, 60 yellow, 120 green, 180 cyan, 240 blue and 300 magenta. Below, a strip for saturation goes from grey at 0% to strong colour at 100%, and a strip for lightness goes from black at 0%, through the full colour at 50%, to white at 100%.",
@@ -41,7 +41,7 @@ ALT3 = {
 }
 
 T3 = {
-    "Colour name": {"word": "Colour name", "say": "A word CSS knows as a colour. There are about 140.", "eg": "color: crimson;", "mark": "crimson"},
+    "Colour name": {"word": "Colour name", "say": "A word CSS knows as a colour. There are 148.", "eg": "color: crimson;", "mark": "crimson"},
     "background-color": {"word": "background-color", "say": "The property for the colour behind an element.", "eg": "background-color: ivory;", "mark": "background-color"},
     "Hex code": {"word": "Hex code", "say": "A hash sign and six digits or letters that make a colour.", "eg": "color: #ff0000;", "mark": "#ff0000"},
     "Hexadecimal": {"word": "Hexadecimal", "say": "Counting in 16s. It uses 0 to 9, then a to f.", "eg": "ff = 255", "mark": "ff"},
@@ -89,7 +89,7 @@ lessons.append({"id": "colour-names", "title": "Colour Names",
   {"type": "learn", "title": "Text colour and background colour",
    "html": "<p>You already know <code>color</code>. It sets the colour of the <strong>text</strong>.</p>"
            "<p>To colour the space <strong>behind</strong> the text, use <code>background-color</code>. Both are spelled the US way, with no u.</p><!--term-->"
-           "<p>The values here are <strong>colour names</strong>, like <code>navy</code> and <code>crimson</code>. CSS knows about 140 of them.</p><!--term-->",
+           "<p>The values here are <strong>colour names</strong>, like <code>navy</code> and <code>crimson</code>. CSS knows 148 of them.</p><!--term-->",
    "terms": [T3["background-color"], T3["Colour name"]],
    "image": img("css-color-vs-background", ALT3["names"]),
    "code": CLUB,
@@ -112,6 +112,13 @@ lessons.append({"id": "colour-names", "title": "Colour Names",
             "<li>Change <code>ivory</code> to <code>lavender</code> and press Run.</li></ul>",
    "cheat": [{"code": "body { background-color: ivory; }", "say": "Colours the whole page."}],
    "remember": REM3[1]},
+  {"type": "learn", "title": "Common colour names",
+   "html": "<p>Here are 36 colour names that are easy to use. Each has a swatch, its name and its hex code. You will learn hex codes soon, so just look at them for now.</p>"
+           "<p>CSS knows 148 colour names. See them all on the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/named-color\" target=\"_blank\" rel=\"noopener\">MDN list of CSS colour names</a>.</p>",
+   "image": img("css-named-colours", "Thirty-six CSS colour names, each beside a square of its colour and its hex code. They are red, orange, gold, yellow, lime, green, darkgreen, teal, aqua, turquoise, skyblue, blue, navy, indigo, purple, violet, orchid, pink, hotpink, crimson, coral, salmon, maroon, brown, saddlebrown, tan, beige, ivory, honeydew, lavender, white, silver, darkgray, gray, darkslategray and black."),
+   "code": page(["<h1>Garden</h1>", "<p>Roses are out.</p>"], "Garden"),
+   "files": css("h1 { color: coral; }", "p { color: indigo; }"),
+   "after": "<ul><li>Try it. Change <code>coral</code> to <code>hotpink</code> and press Run.</li><li>Pick any name from the picture.</li></ul>"},
   {"type": "quiz", "predict": True, "ask": "Predict what this page shows. Choose your answer, then run it to check.",
    "code": page(["<h1>Beach</h1>", "<p>Bring a hat.</p>"], "Beach"),
    "files": css("h1 {", "  background-color: gold;", "}", "p { color: navy; }"),
@@ -150,7 +157,7 @@ lessons.append({"id": "hex-codes", "title": "Hex Codes",
  "summary": "Make any colour with a hex code: a hash sign and three pairs for red, green and blue.",
  "steps": [
   {"type": "learn", "title": "Three pairs: red, green, blue",
-   "html": "<p>About 140 names is not many. A <strong>hex code</strong> can make over 16 million colours. You met hex codes in HTML Basic.</p><!--term-->"
+   "html": "<p>148 names is not many. A <strong>hex code</strong> can make over 16 million colours. You met hex codes in HTML Basic.</p><!--term-->"
            "<p>A hex code is a <code>#</code> and six digits or letters. They are in three pairs: the first pair is <strong>red</strong>, the second is <strong>green</strong> and the third is <strong>blue</strong>.</p>"
            "<p>Each pair is written in <strong>hexadecimal</strong>, which counts in 16s. It goes from <code>00</code> (none) to <code>ff</code> (all).</p><!--term-->",
    "terms": [T3["Hex code"], T3["Hexadecimal"]],
