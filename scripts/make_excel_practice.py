@@ -132,7 +132,62 @@ def section_3():
         print("wrote", OUT / name)
 
 
+def section_4():
+    steps = ["Price list with sales tax: what to do",
+             "1. The tax rate, 10%, is in the input cell E2.",
+             "2. Click C2 and type =B2*E2. Before you press Enter, click on E2",
+             "   in the formula bar and press F4 (Mac: Command + T) to make it $E$2.",
+             "3. Click C2 again and double-click its fill handle (the small square",
+             "   at the bottom-right corner). Excel fills down to C6.",
+             "4. In D2 type =B2+C2, press Enter, then double-click its fill handle.",
+             "5. In B7 use AutoSum (Alt + =), then drag its fill handle right to D7.",
+             "6. You should see 45, 4.5 and 49.5 in row 7.",
+             "7. Click C3 to C6: the price moves, but $E$2 stays the same.",
+             "8. Ask what if: change E2 to 20%. The tax becomes 9 and the total 54.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    items = [("Pen", 2), ("Notebook", 4), ("Ruler", 1.5), ("Bag", 25), ("Calculator", 12.5)]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for c, head in zip("ABCD", ("Item", "Price", "Tax", "Total")):
+            ws[f"{c}1"] = head
+            ws[f"{c}1"].font = BOLD
+        ws["E1"], ws["E2"] = "Tax rate", 0.1
+        ws["E1"].font = BOLD
+        ws["E2"].number_format = "0%"
+        for r, (name, price) in enumerate(items, 2):
+            ws.cell(row=r, column=1, value=name)
+            ws.cell(row=r, column=2, value=price)
+        ws["A7"] = "Total"
+        ws["A7"].font = BOLD
+        if answer:
+            for r in range(2, 7):
+                ws[f"C{r}"] = f"=B{r}*$E$2"
+                ws[f"D{r}"] = f"=B{r}+C{r}"
+            for c in "BCD":
+                ws[f"{c}7"] = f"=SUM({c}2:{c}6)"
+                ws[f"{c}7"].font = BOLD
+            ws["G1"] = "Model answer: compare it with your own work."
+            ws["G1"].font = NOTE
+        else:
+            for r in range(2, 7):
+                ws[f"C{r}"].fill = ws[f"D{r}"].fill = TINT
+            for c in "BCD":
+                ws[f"{c}7"].fill = TINT
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=7, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 12
+        ws.column_dimensions["E"].width = 10
+        ws.column_dimensions["G"].width = 70
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-4-model-answer.xlsx" if answer else "section-4-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

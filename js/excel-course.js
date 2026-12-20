@@ -9,14 +9,15 @@
    4. A sheet: works out every cell, finds circular references
    5. Checks for Submit: value, uses_function, uses_refs, text
    6. Colours for formulas in code boxes and the cheat sheet
-   7. The spreadsheet on the page: Name Box, formula bar, grid, typing in cells, Show formulas, column widths
+   7. The spreadsheet on the page: Name Box, formula bar, grid, typing in cells, Show formulas, column widths,
+      selecting a range, copy and paste, the fill handle, Fill down and Fill right (references change as in Excel)
    8. Task editor (Submit, Reset, Undo reset) and examples on the page ([data-xl-sheet])
 
    Content format (content/excel-course/section-N.json), for a code step or an example:
      "sheet": { "cells": {"A1": "Item", "B2": "3"}, "cols": 5, "rows": 8, "open": ["B4"], "target": ["B6"],
                 "bold": ["A1", "B1"], "widths": {"A": 120} }
    Cells in "cells" are locked (part of the task) unless listed in "open". Empty cells can always be typed in.
-   "target" cells are tinted, to show where to type. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
+   "target" cells are tinted, to show where to type. "fill": true adds Copy, Paste, Fill down and Fill right buttons (for phones). A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
   "use strict";
 
@@ -78,7 +79,8 @@
     while (i < src.length) {
       var ch = src.charAt(i), rest = src.slice(i);
       if (/\s/.test(ch)) { i++; continue; }
-      if ((m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))) { tokens.push({ t: "num", v: parseFloat(m[0]), s: m[0] }); }
+      if (/^#REF!/i.test(rest)) { tokens.push({ t: "err", v: "#REF!" }); m = ["#REF!"]; }
+      else if ((m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))) { tokens.push({ t: "num", v: parseFloat(m[0]), s: m[0] }); }
       else if (ch === '"') {
         var j = i + 1, str = "";
         for (;;) {
@@ -135,6 +137,7 @@
     if (!t) { throw new SyntaxErr("The formula ends too soon. Something is missing after the last sign."); }
     if (t.t === "num") { p.pos++; return { type: "num", v: t.v }; }
     if (t.t === "str") { p.pos++; return { type: "str", v: t.v }; }
+    if (t.t === "err") { p.pos++; return { type: "err", v: t.v }; }   // a reference that was copied off the sheet
     if (t.t === "(") { p.pos++; var inner = cmp(p); take(p, ")"); return inner; }
     if (t.t === "ref") {
       p.pos++;
@@ -245,6 +248,7 @@
     switch (node.type) {
       case "num": case "str": case "bool": return node.v;
       case "blank": return null;
+      case "err": throw new XlError(node.v);
       case "name": throw new XlError("#NAME?");
       case "ref": return get(refKey(node.ref.col, node.ref.row));
       case "range": throw new XlError("#VALUE!");   // a range on its own, outside a function
@@ -401,6 +405,25 @@
     try { parseFormula(raw.slice(1)); return ""; } catch (e) { if (e instanceof SyntaxErr) { return e.msg; } throw e; }
   }
 
+  /* A formula copied dc columns right and dr rows down, as Excel does: relative parts of each reference move, parts after a $ stay.
+     A reference pushed off the sheet (above row 1 or left of column A) becomes #REF!. Text in quotes is never changed.
+     Anything that is not a formula is copied as it is. Example: shiftFormula("=B2*$E$1", 0, 1) is "=B3*$E$1". */
+  function shiftFormula(raw, dc, dr) {
+    if (!isFormula(raw)) { return raw; }
+    var out = "", parts = raw.split(/("(?:[^"]|"")*")/);   // odd parts are text in quotes
+    parts.forEach(function (part, i) {
+      if (i % 2) { out += part; return; }
+      out += part.replace(/(^|[^A-Za-z0-9_$.])(\$?)([A-Za-z]{1,3})(\$?)(\d{1,7})(?![A-Za-z0-9_(])/g, function (all, pre, dC, letters, dR, digits) {
+        var col = colToNum(letters.toUpperCase()), row = parseInt(digits, 10);
+        if (col > MAX_COL) { return all; }   // not a cell reference
+        var nc = dC ? col : col + dc, nr = dR ? row : row + dr;
+        if (nc < 1 || nr < 1 || nc > MAX_COL || nr > MAX_ROW) { return pre + "#REF!"; }
+        return pre + dC + numToCol(nc) + dR + nr;
+      });
+    });
+    return out.replace(/#REF!:#REF!|#REF!:\$?[A-Z]{1,3}\$?\d+|\$?[A-Z]{1,3}\$?\d+:#REF!/g, "#REF!");
+  }
+
   // How Excel's General format shows a number: up to about 10 significant figures, no noise from binary maths (0.1 + 0.2)
   function fmtNumber(n) {
     if (!isFinite(n)) { return "#NUM!"; }
@@ -436,6 +459,7 @@
      value: the cell's result is "is" (a number, text or true/false; "tol" for numbers), with "formula": true if it must be a formula.
      uses_function: the cell's formula uses the function "name" (such as SUM).
      uses_refs: the cell holds a formula with at least "min" (1) cell references and no typed numbers ("allow": numbers that may be typed).
+     absolute_ref: the cell's formula uses the reference "ref" with both $ signs, such as $E$1 (and never the same cell without them).
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter. */
   function runChecks(checks, cells) {
     var sheet = makeSheet(cells);
@@ -459,6 +483,18 @@
               var allow = c.allow || [];
               var typed = toks.filter(function (t) { return t.t === "num" && allow.indexOf(t.v) === -1; }).length;
               ok = refs >= (c.min || 1) && typed === 0;
+            } catch (e) { ok = false; }
+          }
+          break;
+        case "absolute_ref":
+          if (isFormula(raw)) {
+            try {
+              var want = normKey(c.ref), abs = false, loose1 = false;
+              tokenize(raw.slice(1)).forEach(function (t) {
+                if (t.t !== "ref" || normKey(t.v) !== want) { return; }
+                if (/^\$[A-Z]+\$\d+$/.test(t.v)) { abs = true; } else { loose1 = true; }
+              });
+              ok = abs && !loose1;
             } catch (e) { ok = false; }
           }
           break;
@@ -523,7 +559,7 @@
     Object.keys(cells).concat(sheet.target || []).forEach(function (k) { var r = parseRef(k); if (r) { maxC = Math.max(maxC, r.col); maxR = Math.max(maxR, r.row); } });
     var up = function (list) { return (list || []).map(normKey).filter(Boolean); };
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
-             bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all };
+             bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -531,8 +567,10 @@
   function buildSheet(mount, o) {
     var n = ++count, cfg = normSheet(o.sheet), kit = o.kit || {};
     var cells = {};      // every cell's raw text, as now
-    var undo = [];       // [{key, before}] for Ctrl+Z
-    var sel = { col: 1, row: 1 };
+    var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
+    var sel = { col: 1, row: 1 };   // the active cell
+    var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
+    var clip = null;                // what Copy took: { c1, r1, w, h, raws: [[raw]] }
     var showF = false, editing = null;   // editing: { key, mode: "enter" | "edit", from: "cell" | "bar", before }
     var widths = {};
     for (var c = 1; c <= cfg.cols; c++) { var L = numToCol(c); widths[L] = Number(cfg.widths[L]) || COL_W; }
@@ -645,6 +683,22 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
+    var fillBtns = {};
+    if (cfg.fill) {   // buttons for copy and fill, for touch screens (a mouse can use the fill handle and shortcuts too)
+      var fillbar = elx("div", "pc-toolbar xl-fillbar");
+      [["copy", "Copy", "Copy the selected cells (Ctrl + C)"], ["paste", "Paste", "Paste into the selected cell (Ctrl + V)"],
+       ["down", "Fill down ↓", "Copy the top cell down (Ctrl + D)"], ["right", "Fill right →", "Copy the left cell to the right (Ctrl + R)"]].forEach(function (b) {
+        var btn = elx("button", "quiz-button pdf-secondary xl-fb-" + b[0], b[1]);
+        btn.type = "button";
+        btn.title = b[2];
+        fillbar.appendChild(btn);
+        fillBtns[b[0]] = btn;
+      });
+    }
+    var handle = elx("span", "xl-fill");   // the fill handle: the small square at the bottom-right corner of the selection
+    handle.setAttribute("aria-hidden", "true");
+    handle.title = "Fill handle: drag down or across to copy. Double-click to fill down to the end of the table.";
+    scroll.appendChild(handle);
     var status = elx("p", "pc-status xl-status");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
@@ -653,9 +707,14 @@
     help.textContent = coarse
       ? "Tap a cell to pick it. Tap it again, or use the formula bar, to type. Press Done or Enter to finish."
       : "Click a cell, type, then press Enter. F2 or a double-click edits a cell. Esc cancels. Delete clears a cell. Ctrl + Z undoes. Ctrl + ` shows formulas. Tab moves right: to leave the sheet, press Esc, then Tab.";
+    if (cfg.fill) {
+      help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
+        : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
+    }
 
     root.appendChild(top);
     root.appendChild(scroll);
+    if (fillbar) { root.appendChild(fillbar); }
     root.appendChild(tools);
     root.appendChild(status);
     root.appendChild(help);
@@ -693,11 +752,27 @@
       if (editing) { placeInput(); }
     }
     var circSaid = false;
+    function box() { return { c1: Math.min(sel.col, ext.col), c2: Math.max(sel.col, ext.col), r1: Math.min(sel.row, ext.row), r2: Math.max(sel.row, ext.row) }; }
+    function inBox(b, key) { var r = parseRef(key); return r.col >= b.c1 && r.col <= b.c2 && r.row >= b.r1 && r.row <= b.r2; }
+    function boxName(b) { var a = refKey(b.c1, b.r1), z = refKey(b.c2, b.r2); return a === z ? a : a + ":" + z; }
+    function placeHandle() {
+      var b = box(), td = tds[refKey(b.c2, b.r2)];
+      handle.hidden = !!editing || coarse;
+      if (td && !handle.hidden) { handle.style.left = (td.offsetLeft + td.offsetWidth - 4) + "px"; handle.style.top = (td.offsetTop + td.offsetHeight - 4) + "px"; }
+    }
     function markSel() {
-      var key = selKey();
-      Object.keys(tds).forEach(function (k) { tds[k].classList.toggle("is-sel", k === key); tds[k].setAttribute("aria-selected", k === key ? "true" : "false"); });
-      Object.keys(colHeads).forEach(function (L) { colHeads[L].classList.toggle("is-sel", L === numToCol(sel.col)); });
-      Object.keys(rowHeads).forEach(function (rr) { rowHeads[rr].classList.toggle("is-sel", Number(rr) === sel.row); });
+      var key = selKey(), b = box();
+      var cb = clip ? { c1: clip.c1, c2: clip.c1 + clip.w - 1, r1: clip.r1, r2: clip.r1 + clip.h - 1 } : null;
+      Object.keys(tds).forEach(function (k) {
+        var on = inBox(b, k);
+        tds[k].classList.toggle("is-sel", k === key);
+        tds[k].classList.toggle("is-inrange", on && k !== key);
+        tds[k].classList.toggle("is-copied", !!cb && inBox(cb, k));
+        tds[k].setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Object.keys(colHeads).forEach(function (L) { var c = colToNum(L); colHeads[L].classList.toggle("is-sel", c >= b.c1 && c <= b.c2); });
+      Object.keys(rowHeads).forEach(function (rr) { rowHeads[rr].classList.toggle("is-sel", Number(rr) >= b.r1 && Number(rr) <= b.r2); });
+      placeHandle();
       scroll.setAttribute("aria-activedescendant", tds[key].id);
       if (DOC.activeElement !== nameBox) { nameBox.value = key; }
       if (!editing || editing.from !== "bar") { if (!editing) { bar.value = cells[key] || ""; } }
@@ -713,9 +788,18 @@
       if (l - left < scroll.scrollLeft) { scroll.scrollLeft = l - left; }
       else if (rr > scroll.scrollLeft + scroll.clientWidth) { scroll.scrollLeft = rr - scroll.clientWidth; }
     }
+    function extendTo(col, row) {
+      ext.col = Math.max(1, Math.min(cfg.cols, col));
+      ext.row = Math.max(1, Math.min(cfg.rows, row));
+      markSel();
+      keepInView(refKey(ext.col, ext.row));
+      var b = box();
+      say(boxName(b) + " selected (" + (b.r2 - b.r1 + 1) + " rows, " + (b.c2 - b.c1 + 1) + " columns).");
+    }
     function select(col, row, quiet) {
       sel.col = Math.max(1, Math.min(cfg.cols, col));
       sel.row = Math.max(1, Math.min(cfg.rows, row));
+      ext.col = sel.col; ext.row = sel.row;
       markSel();
       keepInView(selKey());
       if (!quiet) { say(""); }
@@ -726,12 +810,119 @@
       if (locked(key)) { return false; }
       var before = cells[key] || "";
       if (before === raw) { return true; }
-      if (!noUndo) { undo.push({ key: key, before: before }); if (undo.length > 100) { undo.shift(); } }
+      if (!noUndo) { undo.push([{ key: key, before: before }]); if (undo.length > 100) { undo.shift(); } }
       if (raw === "") { delete cells[key]; } else { cells[key] = raw; }
       paint();
       if (o.onChange) { o.onChange(edits()); }
       return true;
     }
+    // Changes many cells as one action (one Ctrl+Z undoes it). changes: [[key, raw]]. Returns how many locked cells were skipped.
+    function setMany(changes) {
+      var group = [], skipped = 0;
+      changes.forEach(function (ch) {
+        if (locked(ch[0])) { skipped++; return; }
+        var before = cells[ch[0]] || "";
+        if (before === ch[1]) { return; }
+        group.push({ key: ch[0], before: before });
+        if (ch[1] === "") { delete cells[ch[0]]; } else { cells[ch[0]] = ch[1]; }
+      });
+      if (group.length) { undo.push(group); if (undo.length > 100) { undo.shift(); } paint(); if (o.onChange) { o.onChange(edits()); } }
+      return skipped;
+    }
+
+    // --- Copy, paste and fill: each copied formula is moved by the distance from its old cell, as in Excel ---
+    function shiftedNote(list) { return list.length === 1 && isFormula(list[0][1]) ? " " + list[0][0] + " holds " + list[0][1] + "." : ""; }
+    function doCopy() {
+      if (editing && !commit()) { return; }
+      var b = box(), raws = [];
+      for (var r = b.r1; r <= b.r2; r++) { var line = []; for (var c = b.c1; c <= b.c2; c++) { line.push(cells[refKey(c, r)] || ""); } raws.push(line); }
+      clip = { c1: b.c1, r1: b.r1, w: b.c2 - b.c1 + 1, h: b.r2 - b.r1 + 1, raws: raws };
+      markSel();
+      say("Copied " + boxName(b) + ". Pick where it goes, then press " + (coarse ? "Paste" : "Ctrl + V") + ".");
+    }
+    function doPaste() {
+      if (!clip) { say("Copy a cell first" + (coarse ? " with the Copy button." : " with Ctrl + C."), true); return; }
+      if (editing && !commit()) { return; }
+      var b = box(), list = [];
+      var w = clip.w, h = clip.h;
+      if (w === 1 && h === 1) { w = b.c2 - b.c1 + 1; h = b.r2 - b.r1 + 1; }   // one cell pasted into every selected cell
+      for (var r = 0; r < h; r++) {
+        for (var c = 0; c < w; c++) {
+          var tc = b.c1 + c, tr = b.r1 + r;
+          if (tc > cfg.cols || tr > cfg.rows) { continue; }
+          var sr = r % clip.h, sc = c % clip.w;
+          list.push([refKey(tc, tr), shiftFormula(clip.raws[sr][sc], tc - (clip.c1 + sc), tr - (clip.r1 + sr))]);
+        }
+      }
+      var skipped = setMany(list);
+      var last = list.length ? parseRef(list[list.length - 1][0]) : sel;
+      ext.col = last.col; ext.row = last.row;
+      markSel();
+      var where = boxName(box());
+      say(skipped ? "Pasted, but " + skipped + " locked cell" + (skipped > 1 ? "s were" : " was") + " skipped." : "Pasted into " + where + "." + shiftedNote(list), !!skipped);
+    }
+    /* Copies the first row (dir "down") or first column (dir "right") of the range c1..c2, r1..r2 into the rest of it.
+       Formulas move by the distance copied. */
+    function fillBox(b, dir) {
+      var list = [];
+      for (var r = b.r1; r <= b.r2; r++) {
+        for (var c = b.c1; c <= b.c2; c++) {
+          var src = dir === "down" ? refKey(c, b.r1) : dir === "up" ? refKey(c, b.r2) : dir === "right" ? refKey(b.c1, r) : refKey(b.c2, r);
+          var s0 = parseRef(src);
+          if (s0.col === c && s0.row === r) { continue; }
+          list.push([refKey(c, r), shiftFormula(cells[src] || "", c - s0.col, r - s0.row)]);
+        }
+      }
+      if (!list.length) { return false; }
+      var skipped = setMany(list);
+      sel.col = b.c1; sel.row = b.r1; ext.col = b.c2; ext.row = b.r2;
+      if (dir === "up") { sel.row = b.r2; ext.row = b.r1; }
+      if (dir === "left") { sel.col = b.c2; ext.col = b.c1; }
+      markSel();
+      var from = dir === "down" ? refKey(b.c1, b.r1) : dir === "right" ? refKey(b.c1, b.r1) : dir === "up" ? refKey(b.c1, b.r2) : refKey(b.c2, b.r1);
+      var newCells = list.map(function (x) { return x[0]; });
+      say(skipped ? "Filled, but " + skipped + " locked cell" + (skipped > 1 ? "s were" : " was") + " skipped."
+        : "Filled " + newCells[0] + (newCells.length > 1 ? " to " + newCells[newCells.length - 1] : "") + " from " + from + "." + shiftedNote(list.slice(-1)), !!skipped);
+      return true;
+    }
+    function hasValue(c, r) { return c >= 1 && c <= cfg.cols && r >= 1 && r <= cfg.rows && (cells[refKey(c, r)] || "") !== ""; }
+    // How far a fill goes on its own: down to the last row of data in the next column, or right to the last heading in the row above
+    function autoEnd(dir) {
+      var c = sel.col, r = sel.row, n = 0;
+      if (dir === "down") {
+        var side = hasValue(c - 1, r + 1) ? c - 1 : c + 1;
+        while (r + n + 1 <= cfg.rows && hasValue(side, r + n + 1) && !locked(refKey(c, r + n + 1))) { n++; }
+      } else {
+        while (c + n + 1 <= cfg.cols && hasValue(c + n + 1, r - 1) && !locked(refKey(c + n + 1, r))) { n++; }
+      }
+      return n;
+    }
+    // Ctrl + D, Ctrl + R and the Fill buttons. One cell picked: Ctrl + D copies the cell above (as in Excel); the buttons fill to the end of the table.
+    function fillCmd(dir, fromButton) {
+      if (editing && !commit()) { return; }
+      var b = box();
+      var many = dir === "down" ? b.r2 > b.r1 : b.c2 > b.c1;
+      if (many) { fillBox(b, dir); return; }
+      if (fromButton) {
+        var n = autoEnd(dir);
+        if (!n) {
+          say(dir === "down" ? "There is nothing to fill below. Fill down copies to the last row of the table next to it." : "There is nothing to fill to the right. Fill right copies along to the last heading above.", true);
+          return;
+        }
+        fillBox(dir === "down" ? { c1: b.c1, c2: b.c2, r1: b.r1, r2: b.r1 + n } : { c1: b.c1, c2: b.c1 + n, r1: b.r1, r2: b.r2 }, dir);
+        return;
+      }
+      if (dir === "down" ? b.r1 === 1 : b.c1 === 1) { say("There is no cell " + (dir === "down" ? "above" : "to the left") + " to copy.", true); return; }
+      var big = dir === "down" ? { c1: b.c1, c2: b.c2, r1: b.r1 - 1, r2: b.r2 } : { c1: b.c1 - 1, c2: b.c2, r1: b.r1, r2: b.r2 };
+      fillBox(big, dir);
+      sel.col = b.c1; sel.row = b.r1; ext.col = b.c2; ext.row = b.r2;
+      markSel();
+    }
+    Object.keys(fillBtns).forEach(function (k) {
+      fillBtns[k].addEventListener("click", function () {
+        if (k === "copy") { doCopy(); } else if (k === "paste") { doPaste(); } else { fillCmd(k, true); }
+      });
+    });
     function lockedMsg(key) { say(key + " is part of the task, so it is locked. Pick another cell.", true); }
 
     function placeInput() {
@@ -744,6 +935,8 @@
     function startEdit(mode, first, from) {
       var key = selKey();
       if (locked(key)) { lockedMsg(key); return false; }
+      if (clip) { clip = null; }
+      ext.col = sel.col; ext.row = sel.row;
       editing = { key: key, mode: mode, from: from || "cell", before: cells[key] || "" };
       var text = first != null ? first : (cells[key] || "");
       bar.value = text;
@@ -756,6 +949,7 @@
         try { cellIn.setSelectionRange(end, end); } catch (e) { /* some inputs do not allow it */ }
       }
       root.classList.add("is-editing");
+      placeHandle();
       say(mode === "edit" ? "Editing " + key + ". Press Enter to keep the change or Esc to cancel." : "");
       return true;
     }
@@ -782,6 +976,7 @@
       cellIn.hidden = true;
       root.classList.remove("is-editing");
       bar.value = cells[selKey()] || "";
+      placeHandle();
       say("Cancelled. The cell is as it was.");
     }
     function move(dc, dr) { select(sel.col + dc, sel.row + dr); }
@@ -815,6 +1010,8 @@
       if (editing && pointing() && key !== editing.key) { insertRef(key); return; }
       if (editing && !commit()) { return; }
       var r = parseRef(key);
+      if (dragged) { dragged = false; focusGrid(); return; }
+      if (e.shiftKey && !coarse) { extendTo(r.col, r.row); focusGrid(); return; }
       var again = key === selKey();
       select(r.col, r.row);
       var now = Date.now();
@@ -822,6 +1019,76 @@
       else if (!coarse) { focusGrid(); }
       lastTap = { key: key, t: now };
     });
+    // A mouse drag across cells selects a range
+    var dragged = false;
+    function cellAt(x, y) { var el = DOC.elementFromPoint(x, y); var td = el && el.closest && el.closest("td.xl-cell"); return td && tds[td.getAttribute("data-key")] === td ? parseRef(td.getAttribute("data-key")) : null; }
+    scroll.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || editing || e.shiftKey || e.target === handle) { return; }
+      var start = cellAt(e.clientX, e.clientY);
+      if (!start) { return; }
+      dragged = false;
+      function mv(ev) {
+        var at = cellAt(ev.clientX, ev.clientY);
+        if (!at || (at.col === ext.col && at.row === ext.row)) { return; }
+        if (!dragged) { dragged = true; select(start.col, start.row, true); }
+        extendTo(at.col, at.row);
+      }
+      function up() { DOC.removeEventListener("pointermove", mv); DOC.removeEventListener("pointerup", up); if (dragged) { focusGrid(); } }
+      DOC.addEventListener("pointermove", mv);
+      DOC.addEventListener("pointerup", up);
+    });
+    // Dragging the fill handle copies the selection down, up, left or right; a double-click fills down to the end of the table
+    handle.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var b0 = box(), plan = null;
+      handle.setPointerCapture(e.pointerId);
+      function preview() { Object.keys(tds).forEach(function (k) { tds[k].classList.toggle("is-fillprev", !!plan && inBox(plan.b, k) && !inBox(b0, k)); }); }
+      function mv(ev) {
+        var at = cellAt(ev.clientX, ev.clientY);
+        if (!at) { return; }
+        var down = at.row - b0.r2, up2 = b0.r1 - at.row, right = at.col - b0.c2, left = b0.c1 - at.col;
+        var best = Math.max(down, up2, right, left);
+        plan = null;
+        if (best > 0) {
+          if (best === down) { plan = { dir: "down", b: { c1: b0.c1, c2: b0.c2, r1: b0.r1, r2: at.row } }; }
+          else if (best === right) { plan = { dir: "right", b: { c1: b0.c1, c2: at.col, r1: b0.r1, r2: b0.r2 } }; }
+          else if (best === up2) { plan = { dir: "up", b: { c1: b0.c1, c2: b0.c2, r1: at.row, r2: b0.r2 } }; }
+          else { plan = { dir: "left", b: { c1: at.col, c2: b0.c2, r1: b0.r1, r2: b0.r2 } }; }
+        }
+        preview();
+        keepInView(refKey(at.col, at.row));
+      }
+      function up() {
+        handle.removeEventListener("pointermove", mv);
+        handle.removeEventListener("pointerup", up);
+        handle.removeEventListener("pointercancel", up);
+        var p = plan; plan = null; preview();
+        if (p) { fillMulti(b0, p); }
+        focusGrid();
+      }
+      handle.addEventListener("pointermove", mv);
+      handle.addEventListener("pointerup", up);
+      handle.addEventListener("pointercancel", up);
+    });
+    // A selection of several rows filled down repeats them as a block (the top row is not the only source)
+    function fillMulti(b0, p) {
+      var h = b0.r2 - b0.r1 + 1, w = b0.c2 - b0.c1 + 1;
+      if ((p.dir === "down" || p.dir === "up") && h === 1 || (p.dir === "right" || p.dir === "left") && w === 1) { fillBox(p.b, p.dir); return; }
+      var list = [];
+      for (var r = p.b.r1; r <= p.b.r2; r++) {
+        for (var c = p.b.c1; c <= p.b.c2; c++) {
+          if (inBox(b0, refKey(c, r))) { continue; }
+          var sr = b0.r1 + ((r - b0.r1) % h + h) % h, sc = b0.c1 + ((c - b0.c1) % w + w) % w;
+          list.push([refKey(c, r), shiftFormula(cells[refKey(sc, sr)] || "", c - sc, r - sr)]);
+        }
+      }
+      var skipped = setMany(list);
+      sel.col = p.b.c1; sel.row = p.b.r1; ext.col = p.b.c2; ext.row = p.b.r2;
+      markSel();
+      say(skipped ? "Filled, but " + skipped + " locked cell" + (skipped > 1 ? "s were" : " was") + " skipped." : "Filled " + boxName(p.b) + ".", !!skipped);
+    }
+    handle.addEventListener("dblclick", function (e) { e.stopPropagation(); fillCmd("down", true); });
     scroll.addEventListener("dblclick", function (e) {
       var td = e.target.closest && e.target.closest("td.xl-cell");
       if (!td || coarse) { return; }
@@ -837,7 +1104,22 @@
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
       if (ctrl && (k === "`" || e.code === "Backquote")) { e.preventDefault(); toggleShow(); return; }
       if (ctrl && (k === "z" || k === "Z")) { e.preventDefault(); doUndo(); return; }
-      if (k === "Escape") { escaped = true; say("Press Tab to move to the buttons under the sheet."); return; }
+      if (ctrl && !e.altKey && /^[cvdr]$/i.test(k)) {
+        e.preventDefault();
+        var low = k.toLowerCase();
+        if (low === "c") { doCopy(); } else if (low === "v") { doPaste(); } else { fillCmd(low === "d" ? "down" : "right", false); }
+        return;
+      }
+      if (e.shiftKey && /^Arrow/.test(k)) {
+        e.preventDefault();
+        extendTo(ext.col + (k === "ArrowLeft" ? -1 : k === "ArrowRight" ? 1 : 0), ext.row + (k === "ArrowUp" ? -1 : k === "ArrowDown" ? 1 : 0));
+        return;
+      }
+      if (k === "Escape") {
+        escaped = true;
+        if (clip) { clip = null; markSel(); say("Copy cancelled. Press Tab to move to the buttons under the sheet."); return; }
+        say("Press Tab to move to the buttons under the sheet."); return;
+      }
       if (k === "Tab") {
         if (escaped) { escaped = false; return; }
         e.preventDefault(); move(e.shiftKey ? -1 : 1, 0); return;
@@ -974,10 +1256,12 @@
     function doUndo() {
       var u = undo.pop();
       if (!u) { say("Nothing to undo."); return; }
-      setCell(u.key, u.before, true);
-      var r = parseRef(u.key);
+      u.forEach(function (x) { if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; } });
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      var r = parseRef(u[0].key);
       select(r.col, r.row, true);
-      say("Undone: " + u.key + " is back as it was.");
+      say(u.length > 1 ? "Undone: " + u.length + " cells are back as they were." : "Undone: " + u[0].key + " is back as it was.");
     }
 
     reset(o.edits);
@@ -988,7 +1272,7 @@
       root: root, tools: tools, say: say,
       cells: function () { var out = {}; Object.keys(cells).forEach(function (k) { out[k] = cells[k]; }); return out; },
       edits: edits,
-      setEdits: function (e) { if (editing) { cancel(); } reset(e); paint(); markSel(); },
+      setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
       select: function (key) { var r = parseRef(key); if (r) { select(r.col, r.row, true); } },
       focus: function (quiet) { scroll.focus(quiet ? { preventScroll: true } : undefined); }
@@ -1142,7 +1426,7 @@
   }
 
   var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
-    parseSolution: parseSolution, syntaxProblem: syntaxProblem, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    parseSolution: parseSolution, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

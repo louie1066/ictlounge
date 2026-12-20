@@ -70,7 +70,19 @@
   {
    "number": 4,
    "title": "Copying Formulas",
-   "summary": "Copy formulas with the fill handle, see how references change, and fix them in place with $."
+   "summary": "Copy formulas with the fill handle, see how references change, and fix them in place with $.",
+   "picture": {
+    "src": "excel-course/section-4-copying-formulas.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A small spreadsheet where C2 holds =A2*B2 and shows 10. The small square at the corner of C2 is the fill handle, and the cells C3 and C4 below it are outlined, ready to be filled"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "excel-course/section-4-practice.xlsx",
+    "answer": "excel-course/section-4-model-answer.xlsx"
+   }
   },
   {
    "number": 5,

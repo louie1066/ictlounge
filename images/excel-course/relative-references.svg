@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =B2*C2 in D2 is filled down. Arrows show it becoming =B3*C3 in D3, =B4*C4 in D4 and =B5*C5 in D5. Each row number goes up by one, the same as the row the formula is in</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Relative references move with the formula</text>
+  <text x="110" y="103" font-size="22" text-anchor="end" fill="#475569" font-weight="700" xml:space="preserve">D2</text>
+  <rect x="124" y="66" width="230" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="239" y="103" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2*C2</text>
+  <path d="M239 122V140" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="110" y="179" font-size="22" text-anchor="end" fill="#475569" font-weight="700" xml:space="preserve">D3</text>
+  <rect x="124" y="142" width="230" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="239" y="179" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B3*C3</text>
+  <path d="M239 198V216" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="110" y="255" font-size="22" text-anchor="end" fill="#475569" font-weight="700" xml:space="preserve">D4</text>
+  <rect x="124" y="218" width="230" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="239" y="255" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4*C4</text>
+  <path d="M239 274V292" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="110" y="331" font-size="22" text-anchor="end" fill="#475569" font-weight="700" xml:space="preserve">D5</text>
+  <rect x="124" y="294" width="230" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="239" y="331" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B5*C5</text>
+  <text x="390" y="120" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">One row down:</text>
+  <text x="390" y="148" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">every row number</text>
+  <text x="390" y="174" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">goes up by 1</text>
+  <text x="390" y="238" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Each formula uses</text>
+  <text x="390" y="264" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the cells on its</text>
+  <text x="390" y="290" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">own row</text>
+  <rect x="60" y="380" width="520" height="84" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="414" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A normal reference like B2 is relative.</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy it right and the letter moves: C2</text>
+</svg>

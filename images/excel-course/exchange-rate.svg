@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A book costs 10 dollars. The exchange rate in E2 is 0.8, so the formula =B2*$E$2 shows 8 pounds. Every row uses the same rate in E2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dollars to pounds with an exchange rate</text>
+  <rect x="30" y="80" width="170" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115" y="120" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">B2</text>
+  <text x="115" y="162" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="115" y="190" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">dollars</text>
+  <text x="232" y="158" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <rect x="265" y="80" width="150" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="340" y="120" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">E2 rate</text>
+  <text x="340" y="162" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0.8</text>
+  <text x="340" y="190" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">input cell</text>
+  <text x="447" y="158" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="470" y="80" width="140" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="540" y="120" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">C2</text>
+  <text x="540" y="162" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <text x="540" y="190" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">pounds</text>
+  <rect x="150" y="236" width="340" height="70" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="282" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2*$E$2</text>
+  <rect x="40" y="340" width="560" height="120" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="378" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rates change every day.</text>
+  <text x="320" y="410" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Keep the rate in one input cell</text>
+  <text x="320" y="438" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and use $E$2 in every formula.</text>
+</svg>
