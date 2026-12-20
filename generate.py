@@ -4397,6 +4397,8 @@ def magazine_games(body):
     return "".join(out)
 
 
+SERIES_ORDER = {"video-game-articles": ["best-selling-nes-games", "biggest-master-system-games", "best-selling-mega-drive-games",
+                                         "best-selling-snes-games", "best-selling-game-boy-games", "best-selling-nintendo-64-games"]}   # fixed reading order for the pager (Mark, 20 Dec 2026)
 STICKY_CATEGORY_CARD = {"video-game-articles"}   # blog categories whose article list is the sticky right-hand card
 
 
@@ -4420,6 +4422,23 @@ def blog_post_content(post):
                      f'<span class="guide-nav-text"><span class="guide-nav-label">Newer article</span>'
                      f'<span class="guide-nav-title">{esc(newer["title"])}</span></span>{ARROW_RIGHT}</a>')
     pager = f'<nav class="guide-nav" aria-label="Older and newer articles">{"".join(links)}</nav>' if links else ""
+    series = SERIES_ORDER.get(post["category"])
+    if series and post["id"] in series:
+        # Mark's request (20 Dec 2026): the top 10 pages go through the consoles in a fixed order, not by date
+        by_id = {p["id"]: p for p in same}
+        k = series.index(post["id"])
+        prev_post = by_id.get(series[k - 1]) if k > 0 else None
+        next_post = by_id.get(series[k + 1]) if k < len(series) - 1 else None
+        links = []
+        if prev_post:
+            links.append(f'<a class="guide-nav-link guide-nav-prev" href="{prev_post["id"]}.html" rel="prev">{ARROW_LEFT}'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Previous console</span>'
+                         f'<span class="guide-nav-title">{esc(prev_post["title"])}</span></span></a>')
+        if next_post:
+            links.append(f'<a class="guide-nav-link guide-nav-next" href="{next_post["id"]}.html" rel="next">'
+                         f'<span class="guide-nav-text"><span class="guide-nav-label">Next console</span>'
+                         f'<span class="guide-nav-title">{esc(next_post["title"])}</span></span>{ARROW_RIGHT}</a>')
+        pager = f'<nav class="guide-nav" aria-label="Previous and next console">{"".join(links)}</nav>' if links else ""
     body = arrange_blog_figures(post["body"].replace("{{root}}", "../../"))
     magazine = post["category"] in MAGAZINE_CATEGORIES
     if magazine:
