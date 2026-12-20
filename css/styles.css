@@ -6355,7 +6355,8 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
   font-size: 1.2rem; font-weight: 700; color: #ffffff; background: #1d6fa5;
 }
-.course-card--split .pc-section-title { margin: 4px 0 4px; font-size: 1.2rem; }
+/* 20 Dec 2026 (Mark): section titles on the coding course pages a bit bigger (was 1.2rem). */
+.course-card--split .pc-section-title { margin: 4px 0 4px; font-size: 1.45rem; }
 /* Desktop and tablet (cards): no section number, no dividing line above each section heading (the line is for phones),
    and a 3px blue top edge on each section card to tell the sections apart. */
 @media (min-width: 768px) {
