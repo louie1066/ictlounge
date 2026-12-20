@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The function =SUM(B2:B5) split into parts: the equals sign, the name SUM, an opening bracket, the argument B2:B5 that says what it works on, and a closing bracket</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a function</text>
+  <rect x="88.5" y="110" width="53" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="115.0" y="166" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=</text>
+  <rect x="147.5" y="110" width="111" height="84" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="203.0" y="166" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SUM</text>
+  <rect x="264.5" y="110" width="53" height="84" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="291.0" y="166" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <rect x="323.5" y="110" width="169" height="84" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="408.0" y="166" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B2:B5</text>
+  <rect x="498.5" y="110" width="53" height="84" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="525.0" y="166" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="115.0" y="86" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Equals</text>
+  <text x="271.0" y="86" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Open</text>
+  <text x="545.0" y="86" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Close</text>
+  <path d="M115.0 92V106" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M291.0 92V106" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M525.0 92V106" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M203.0 262V200" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="203.0" y="292" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <text x="203.0" y="318" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">of the function</text>
+  <path d="M408.0 262V200" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="408.0" y="292" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Argument</text>
+  <text x="408.0" y="318" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">what it works on</text>
+  <rect x="60" y="372" width="520" height="84" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=SUM(B2:B5) adds up the numbers</text>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">in B2, B3, B4 and B5</text>
+</svg>
