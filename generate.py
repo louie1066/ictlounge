@@ -2368,6 +2368,16 @@ def with_breadcrumbs(title, body):
             f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>')
 
 
+def static_card(title, inner, side):
+    """Footer page (About, Contact, Privacy, Licence, Terms, Site map): the top and bottom breadcrumbs sit
+    inside the white lesson card, as the bottom breadcrumb does on course pages. `side` is the links column."""
+    crumb = f'<a href="index.html">Home</a> / <span aria-current="page">{esc(title)}</span>'
+    return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
+            f'<p class="breadcrumb breadcrumb--top">{crumb}</p>\n{inner}\n'
+            f'<p class="breadcrumb breadcrumb--bottom">{crumb}</p>\n'
+            '</section>\n</article>\n' + side + '</div>')
+
+
 # The Game Vault section (see the Game Vault block further down). The name, address and introduction are set here, so renaming the section means changing this one place.
 GAME_VAULT_NAME = "Game Vault"
 GAME_VAULT_DIR = "games"          # folder of the section on the site: games/index.html, games/<id>.html
@@ -2422,10 +2432,7 @@ def static_pages():
     for slug, title, description in PAGES:
         text = (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
         body = text.replace("{{email}}", esc(CONTACT_EMAIL))
-        layout = ('<div class="lesson-layout">\n<article class="lesson">\n'
-                  '<section class="lesson-card">\n' + body + '\n</section>\n</article>\n'
-                  + static_side(slug) + '</div>')
-        yield slug, title, description, with_breadcrumbs(title, layout)
+        yield slug, title, description, static_card(title, body, static_side(slug))
 
 
 def sitemap_content(guides, lessons=(), preview=False, news=()):
@@ -2489,16 +2496,14 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
         items = "".join(f'<li><a href="{GAME_VAULT_DIR}/{g["id"]}.html">{esc(g["title"])}</a></li>' for g in GAMES)
         sections.append(f'<li><a href="{GAME_VAULT_DIR}/index.html">{esc(GAME_VAULT_NAME)}</a><ul>{items}</ul></li>')
     # Same as the About us and licence pages: one white lesson card holding the whole page.
-    return with_breadcrumbs("Site map", (
-        '<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n'
+    return static_card("Site map", (
         '<h1>Site map</h1><p class="lead">Every page on Compute Lounge.</p>'
         '<h2 class="section-title">Pages</h2>'
         '<ul class="sitemap"><li><a href="index.html">Home</a></li>'
         f'{page_links}<li><a href="sitemap.html">Site map</a></li></ul>'
         '<h2 class="section-title">Courses and lessons</h2>'
         f'<ul class="sitemap">{"".join(sections)}</ul>\n'
-        '</section>\n</article>\n' + static_side(None) + '</div>'
-    ))
+    ), static_side(None))
 
 
 # ---------- Index and sitemap ----------
