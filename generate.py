@@ -3329,7 +3329,7 @@ BLOG_CATEGORIES = {
         "image_caption": 'Photo: Evan-Amos, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
-GENRE_ART_CATEGORIES = {"video-game-articles"}   # categories allowed original SVG genre scenes (see load_blog)
+GENRE_ART_CATEGORIES = set()   # no category may use drawn SVG genre scenes any more (Mark, 20 Dec 2026: photos only)
 BLOG = {"posts": []}   # filled by main(): every article, newest first. The menus, home page, site map and search read it.
 
 
@@ -3374,7 +3374,7 @@ def load_blog():
                     if not re.search(r'alt="[^"]{25,}"', figure) or "Illustration:" not in figure or not re.search(r'src="[^"]*images/blog/genre/[a-z0-9-]+\.svg"', figure):
                         sys.exit(f"Build stopped. {name}: a genre illustration needs alt text of 25+ characters, an 'Illustration:' caption and an SVG from images/blog/genre/")
                     continue
-                if not re.search(r'alt="[^"]{25,}"', figure) or "Photo:" not in figure or "https://" not in figure:
+                if not re.search(r'alt="[^"]{25,}"', figure) or not re.search(r"(Photo|Image):", figure) or "https://" not in figure:
                     sys.exit(f"Build stopped. {name}: every picture needs alt text of at least 25 characters and a caption crediting the photo (Photo: Name, licence, via Wikimedia Commons) with links")
             if 'id="sources"' not in body or body.count("<li id=\"src-") < 3:
                 sys.exit(f'Build stopped. {name}: the article needs a Sources list: <h2 id="sources">Sources</h2> and an <ol> of <li id="src-1"> ... items')
