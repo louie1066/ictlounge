@@ -4243,7 +4243,7 @@ html.js .carousel-btn { display: flex; }
 .lesson-head > .lesson-figure img { display: block; max-height: 45vh; width: auto; max-width: 100%; margin: 0 auto; }
 @media (min-width: 768px) {
   .lesson-head > .lesson-figure { float: right; width: 42%; margin: 0 0 16px 24px; }
-  .lesson-head > .lesson-figure--third { width: 33.333%; }   /* one third of the card (Mark, 20 Dec 2026) */
+  .lesson-head > .lesson-figure--third { width: 25%; }   /* one quarter of the card (Mark, 20 Dec 2026) */
   .lesson-head > .lesson-figure img { width: 100%; height: auto; max-height: none; margin: 0; }
   .lesson-head::after { content: ""; display: block; clear: both; }   /* keeps the floated picture inside the card */
 }
@@ -8430,7 +8430,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 @media (min-width: 768px) {
   .blog-body--mag .vga-head { flex-direction: row; align-items: center; gap: 18px; }
   .blog-body--mag .vga-title { flex: 1 1 auto; min-width: 0; }
-  .blog-body--mag .vga-head .lesson-figure { flex: 0 0 33.333%; width: auto; max-width: none; margin: 0; }   /* one third of the card (Mark, 20 Dec 2026) */
+  .blog-body--mag .vga-head .lesson-figure { flex: 0 0 25%; width: auto; max-width: none; margin: 0; }   /* one quarter of the card (Mark, 20 Dec 2026) */
   .blog-body--mag .vga-head .lesson-figure img { border-radius: 6px; border: 1px solid var(--border); }
   .blog-body--mag .vga-head .lesson-figure figcaption { padding: 0; }
   .blog-body--mag .vga-part h3, .blog-body--mag .vga-fact h3, .blog-body--mag .vga-did h3 { font-size: 1.35rem; }
@@ -8449,7 +8449,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .blog-body--mag .vga-copies { font-size: 1.25rem; }
 }
 @media (min-width: 1024px) {
-  .blog-body--mag .vga-head .lesson-figure { flex-basis: 33.333%; max-width: none; }   /* one third of the card */
+  .blog-body--mag .vga-head .lesson-figure { flex-basis: 25%; max-width: none; }   /* one quarter of the card */
   .blog-body--mag .vga-num { font-size: 6.5rem; }
   .blog-body--mag .vga-name { font-size: 2.6rem; }
   .blog-body--mag .vga-copies { font-size: 1.5rem; margin-top: 6px; }
