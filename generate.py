@@ -4423,14 +4423,12 @@ def magazine_games(body):
 
 
 def vga_game_nav(rank, names, table_id):
-    """Links at the end of each game: previous game, back to the top 10 table, next game."""
+    """Links at the end of each game: previous game and back to the top 10 table (no link to the next game, Mark, 20 Dec 2026)."""
     links = []
     if rank - 1 in names:
         links.append(f'<a class="vga-nav-prev" href="#game-{rank - 1}" rel="prev"><span aria-hidden="true">&larr;</span> {rank - 1}. {esc(names[rank - 1])}</a>')
     if table_id:
         links.append(f'<a class="vga-nav-top" href="#{table_id}"><span aria-hidden="true">&uarr;</span> Top 10 table</a>')
-    if rank + 1 in names:
-        links.append(f'<a class="vga-nav-next" href="#game-{rank + 1}" rel="next">{rank + 1}. {esc(names[rank + 1])} <span aria-hidden="true">&rarr;</span></a>')
     return f'<nav class="vga-nav" aria-label="Game {rank} navigation">{"".join(links)}</nav>\n' if links else ""
 
 

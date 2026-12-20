@@ -8410,11 +8410,11 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .blog-body--mag .vga-game { clear: both; margin: 28px 0 0; padding: 24px 0 0; border-top: 1px solid var(--border); }   /* a dividing line between games, no card (Mark, 20 Dec 2026) */
 .blog-article--games .blog-body { border-top: 0; padding-top: 0; margin-top: 0; }   /* the games card has no header, so no line above its text */
 .blog-body--mag .vga-game:first-child { margin-top: 0; padding-top: 0; border-top: 0; }   /* the first game starts the games card, no line above it */
-.blog-body--mag .vga-head { display: grid; grid-template-columns: 1fr 112px; gap: 6px 12px; align-items: center; padding-bottom: 14px; border-bottom: 3px solid var(--accent-cyan); }   /* phones: title with a small picture beside it (Mark, 20 Dec 2026) */
+.blog-body--mag .vga-head { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; padding-bottom: 14px; border-bottom: 3px solid var(--accent-cyan); }   /* phones: title, then the picture across the full width under it (Mark, 20 Dec 2026) */
 .blog-body--mag .vga-title h2, .blog-body--mag .vga-game h2 { margin: 0; padding: 0; border: 0; clear: none; font-size: 1.5rem; line-height: 1.25; }
 .blog-body--mag .vga-head .lesson-figure { display: contents; }   /* the picture goes in column 2, the credit line spans the row below */
-.blog-body--mag .vga-head .lesson-figure img { grid-column: 2; grid-row: 1; width: 112px; height: 112px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
-.blog-body--mag .vga-head .lesson-figure figcaption { grid-column: 1 / -1; grid-row: 2; font-size: 0.8rem; line-height: 1.35; }
+.blog-body--mag .vga-head .lesson-figure img { grid-column: 1; grid-row: 2; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
+.blog-body--mag .vga-head .lesson-figure figcaption { grid-column: 1; grid-row: 3; font-size: 0.8rem; line-height: 1.35; }
 .blog-body--mag .vga-extra { margin: 14px 0 0; }   /* phones: the second picture sits under the title, at a modest size */
 .blog-body--mag .vga-extra .lesson-figure { margin: 0; max-width: 280px; }
 .blog-body--mag .vga-extra .lesson-figure img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
