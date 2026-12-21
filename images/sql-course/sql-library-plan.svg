@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for a school library. Three tables. The members table has member_id, name and form. The books table has book_id, title and author. The loans table has loan_id, member_id, book_id and loan_date. Arrows go from member_id in loans to member_id in members, and from book_id in loans to book_id in books. Members and books are parent tables, and loans is the child table.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="28" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: three tables, two links</text>
+  <rect x="30" y="44" width="270" height="152" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165.0" y="74" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">members</text>
+  <text x="165.0" y="98" font-size="18" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">parent table</text>
+  <text x="46" y="130" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">member_id</text>
+  <text x="286" y="130" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve">key</text>
+  <text x="46" y="158" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="286" y="158" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve"></text>
+  <text x="46" y="186" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">form</text>
+  <text x="286" y="186" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve"></text>
+  <rect x="340" y="44" width="270" height="152" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475.0" y="74" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">books</text>
+  <text x="475.0" y="98" font-size="18" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">parent table</text>
+  <text x="356" y="130" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">book_id</text>
+  <text x="596" y="130" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve">key</text>
+  <text x="356" y="158" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="596" y="158" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve"></text>
+  <text x="356" y="186" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">author</text>
+  <text x="596" y="186" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve"></text>
+  <rect x="150" y="246" width="340" height="192" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="276" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">loans</text>
+  <text x="320.0" y="300" font-size="18" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">child table</text>
+  <text x="166" y="332" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">loan_id</text>
+  <text x="476" y="332" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve">key</text>
+  <text x="166" y="360" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">member_id</text>
+  <text x="476" y="360" font-size="17" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">foreign key</text>
+  <text x="166" y="388" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">book_id</text>
+  <text x="476" y="388" font-size="17" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">foreign key</text>
+  <text x="166" y="416" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">loan_date</text>
+  <text x="476" y="416" font-size="17" text-anchor="end" fill="#475569" xml:space="preserve"></text>
+  <path d="M220 244L170 200" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M420 244L470 200" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="446" width="580" height="30" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="468" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">loans links members to books</text>
+</svg>

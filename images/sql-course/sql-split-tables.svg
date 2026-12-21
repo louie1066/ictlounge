@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two small tables instead of one big one. The customers table has one row for Quinn Taylor, customer_id 1, with the city Stonehaven written once. The orders table has four rows, and each one holds only customer_id 1, not the name or the city. If Quinn moves, one cell changes.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Store each fact once</text>
+  <text x="30" y="70" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customers</text>
+  <rect x="30" y="82" width="440" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="31" y="83" width="438" height="37" fill="#f1f5f9"/>
+  <text x="38" y="107.84" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="168" y="107.84" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first_name</text>
+  <text x="298" y="107.84" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city</text>
+  <rect x="32" y="122" width="126" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="38" y="145.84" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="168" y="145.84" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Quinn</text>
+  <rect x="292" y="122" width="176" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="298" y="145.84" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Stonehaven</text>
+  <path d="M160 82V158" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M290 82V158" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 120H470" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M200 232V168" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="30" y="224" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <rect x="30" y="238" width="240" height="190" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="31" y="239" width="238" height="37" fill="#f1f5f9"/>
+  <text x="38" y="263.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="148" y="263.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="38" y="301.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="142" y="278" width="126" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="301.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="38" y="339.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="142" y="316" width="126" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="339.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="38" y="377.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">27</text>
+  <rect x="142" y="354" width="126" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="377.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="38" y="415.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">49</text>
+  <rect x="142" y="392" width="126" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="148" y="415.84000000000003" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M140 238V428" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 276H270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 314H270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 352H270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 390H270" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="330" y="244" width="290" height="92" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="280" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The city is written</text>
+  <text x="475" y="310" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">once.</text>
+  <rect x="330" y="350" width="290" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="475" y="384" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Orders hold only</text>
+  <text x="475" y="410" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">customer_id 1.</text>
+  <rect x="30" y="440" width="580" height="34" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="464" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If Quinn moves, one cell changes.</text>
+</svg>
