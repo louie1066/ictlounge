@@ -8780,10 +8780,10 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 :root:not([data-theme="light"]) .vga-card:hover,
 :root:not([data-theme="light"]) .vga-card:focus-visible { background-color: #2b2744; border-color: #8b7bd8; }
 @media (prefers-reduced-motion: reduce) { .vga-card { transition: none; } }
-.vga-card-img { flex: none; width: 88px; height: 66px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
+.vga-card-img { flex: none; width: 80px; height: 60px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
 .vga-card-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .vga-card .home-tile-title { margin-top: 0; font-size: 1.1rem; }
 @media (min-width: 768px) {
   .vga-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vga-card-img { width: 112px; height: 84px; }
+  .vga-card-img { width: 100px; height: 75px; }
 }
