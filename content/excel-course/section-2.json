@@ -52,7 +52,7 @@
      ],
      "answer": 0,
      "explain": "Every formula starts with =. That tells Excel to work out a sum instead of just showing what you typed.",
-     "pos": 1
+     "pos": 2
     },
     {
      "type": "learn",
@@ -282,7 +282,8 @@
       "The sign ÷"
      ],
      "answer": 0,
-     "explain": "Excel multiplies with the asterisk *. The letter x and the sign × are not understood in a formula."
+     "explain": "Excel multiplies with the asterisk *. The letter x and the sign × are not understood in a formula.",
+     "pos": 3
     },
     {
      "type": "learn",
@@ -520,7 +521,8 @@
       "Excel will not accept =3+4"
      ],
      "answer": 0,
-     "explain": "=B2+B3 uses whatever is in the cells, so the answer is always up to date. =3+4 always shows 7."
+     "explain": "=B2+B3 uses whatever is in the cells, so the answer is always up to date. =3+4 always shows 7.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -780,7 +782,8 @@
       "The minus sign"
      ],
      "answer": 0,
-     "explain": "Multiplying comes before taking away, so Excel works out 2*3 = 6 first. Then 10 - 6 = 4."
+     "explain": "Multiplying comes before taking away, so Excel works out 2*3 = 6 first. Then 10 - 6 = 4.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -1030,7 +1033,8 @@
       "Removes the formula"
      ],
      "answer": 0,
-     "explain": "Excel recalculates the formula as soon as you change a number it uses, so the answer is always up to date."
+     "explain": "Excel recalculates the formula as soon as you change a number it uses, so the answer is always up to date.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -1304,7 +1308,8 @@
       "The cell is protected"
      ],
      "answer": 0,
-     "explain": "#DIV/0! means a formula divided by zero or by an empty cell. A column that is too narrow shows ### instead."
+     "explain": "#DIV/0! means a formula divided by zero or by an empty cell. A column that is too narrow shows ### instead.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -1555,7 +1560,8 @@
       "A1B1"
      ],
      "answer": 0,
-     "explain": "A formula starts with =. The others have no equals sign, so Excel treats them as text."
+     "explain": "A formula starts with =. The others have no equals sign, so Excel treats them as text.",
+     "pos": 0
     },
     {
      "type": "quiz",

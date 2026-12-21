@@ -588,6 +588,10 @@ def lessons():
 
 def main():
     data = {"lessons": lessons()}
+    import sys
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+    from make_excel_section1 import balance_first
+    balance_first(data["lessons"], 7)
     XC.mkdir(parents=True, exist_ok=True)
     (XC / "section-7.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("wrote", XC / "section-7.json", sum(len(les["steps"]) for les in data["lessons"]), "steps")
