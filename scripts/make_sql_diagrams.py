@@ -425,7 +425,85 @@ def section_3():
     write("sql-brackets.svg", svg("Brackets in conditions. Without brackets, AND works first, so genre = 'Racing' OR genre = 'Sport' AND price < 10 finds every Racing game and only cheap Sport games, 234 rows. With brackets round the OR part, it finds only cheap Racing and Sport games, 78 rows", parts))
 
 
+def section_4():
+    """Section 4 Sorting and Counting. Numbers are real values from files/sql-course/shop-large.db.gz."""
+    # 1. ORDER BY
+    stored, asc, desc = ["29.99", "99.99", "19.99", "39.99"], ["19.99", "29.99", "39.99", "99.99"], ["99.99", "39.99", "29.99", "19.99"]
+    parts = [text(320, 38, "ORDER BY puts rows in order", size=26, bold=True)]
+    for x, head, vals, col in ((20, "no ORDER BY", stored, FADE), (230, "ASC", asc, GRN2), (440, "DESC", desc, PURPLE)):
+        parts += [text(x + 90, 78, head, size=21, bold=True, mono=True, fill=col[1] if col is not FADE else LINE),
+                  *grid(x, 96, ["price"], [[v] for v in vals], [180], size=22, rh=48, hl={(r, 0): col for r in range(4)})]
+    parts += [text(110, 372, "any order", size=19), text(320, 372, "smallest first", size=19, bold=True), text(530, 372, "biggest first", size=19, bold=True),
+              box(20, 396, 600, 70, AMBER, rx=10), text(320, 426, "ASC is the default. DESC is on purpose.", size=21, bold=True),
+              text(320, 452, "ORDER BY price DESC", size=19, mono=True)]
+    write("sql-order-by.svg", svg("ORDER BY puts rows in order. With no ORDER BY the prices 29.99, 99.99, 19.99 and 39.99 come in any order. ORDER BY price ASC puts the smallest first: 19.99, 29.99, 39.99, 99.99. ORDER BY price DESC puts the biggest first", parts))
+
+    # 2. Two columns
+    rows = [["Adventure", "99.99"], ["Adventure", "59.99"], ["Adventure", "4.99"], ["Music", "29.99"], ["Racing", "59.99"], ["Racing", "4.99"]]
+    parts = [text(320, 38, "Sort by two columns", size=26, bold=True),
+             panel(120, 56, 400, 40), *code_lines(136, 82, [[("ORDER BY ", KW), ("genre", NAME), (", ", PUN), ("price ", NAME), ("DESC", KW)]], size=20),
+             *grid(120, 116, ["genre", "price"], rows, [240, 160], size=21, rh=44, hl={**{(r, 0): BLUE for r in range(6)}, **{(r, 1): PURPLE for r in range(6)}}),
+             text(320, 450, "1st column first. The 2nd column sorts each tie.", size=19, bold=True),
+             text(320, 474, "Adventure appears 3 times: a tie.", size=18)]
+    write("sql-order-two.svg", svg("Sorting by two columns. ORDER BY genre, price DESC sorts by genre first. Rows with the same genre are a tie, so price puts them in order, biggest first: Adventure 99.99, 59.99, 4.99, then Music 29.99, then Racing 59.99 and 4.99", parts))
+
+    # 3. Top 10
+    top = [["1st", "Golden Comet Quest", "99.99"], ["2nd", "Atomic Island", "59.99"], ["3rd", "Bubble Island 2", "59.99"]]
+    parts = [text(320, 38, "A top 10 list", size=26, bold=True),
+             box(20, 60, 250, 70, BLUE, rx=10), text(145, 92, "games", size=21, mono=True, bold=True), text(145, 118, "1,000 rows", size=19),
+             arrow("M145 134V166"),
+             box(20, 170, 250, 70, GRN2, rx=10), text(145, 200, "ORDER BY", size=21, mono=True, bold=True), text(145, 226, "price DESC, title", size=19, mono=True),
+             arrow("M145 244V276"),
+             box(20, 280, 250, 70, PURPLE, rx=10), text(145, 310, "LIMIT 10", size=21, mono=True, bold=True), text(145, 336, "keep the first 10", size=19),
+             *grid(300, 100, ["rank", "title", "price"], top, [64, 196, 60], size=17, rh=44, hl={(0, 0): AMBER, (1, 0): AMBER, (2, 0): AMBER}),
+             text(460, 296, "...and 7 more rows", size=18, fill=LINE),
+             box(20, 378, 600, 88, AMBER, rx=10), text(320, 412, "Sort first, then LIMIT.", size=21, bold=True),
+             text(320, 442, "The title breaks the tie at 59.99.", size=19)]
+    write("sql-top10.svg", svg("A top 10 list. The games table has 1,000 rows. ORDER BY price DESC, title sorts them with the dearest first and the title breaking ties. LIMIT 10 keeps the first 10 rows. The top three are Golden Comet Quest 99.99, Atomic Island 59.99 and Bubble Island 2 59.99", parts))
+
+    # 4. COUNT(*)
+    parts = [text(320, 38, "COUNT(*) counts the rows", size=26, bold=True),
+             box(20, 60, 270, 120, BLUE, rx=12), text(155, 96, "orders", size=22, mono=True, bold=True), text(155, 128, "100,000 rows", size=22), text(155, 158, "too many to count by eye", size=17)]
+    for k in range(10):
+        parts.append(f'<rect x="{50 + k * 22}" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>')
+    parts += [arrow("M300 120H356"),
+              panel(364, 60, 256, 120), *code_lines(378, 100, [[("SELECT ", KW), ("COUNT", KW), ("(*)", PUN)], [("FROM ", KW), ("orders;", NAME)]], size=20, lh=34),
+              arrow("M492 184V230"),
+              *grid(180, 238, ["COUNT(*)"], [["100000"]], [280], size=26, rh=56, hl={(0, 0): GRN2}),
+              text(320, 388, "One row, one number.", size=22, bold=True),
+              box(20, 410, 600, 56, AMBER, rx=10), text(320, 446, "COUNT(*) counts every row.", size=21, bold=True)]
+    write("sql-count.svg", svg("COUNT(*) counts the rows. The orders table has 100,000 rows. SELECT COUNT(*) FROM orders gives a result table with one column, COUNT(*), and one row holding the number 100000", parts))
+
+    # 5. COUNT with WHERE
+    parts = [text(320, 38, "COUNT with WHERE", size=26, bold=True),
+             box(120, 56, 400, 64, BLUE, rx=10), text(320, 86, "orders: 100,000 rows", size=22, bold=True), text(320, 110, "every day from 2023 to 2026", size=17),
+             arrow("M320 124V160"),
+             panel(60, 164, 520, 40), *code_lines(76, 190, [[("WHERE ", KW), ("order_date ", NAME), ("= ", PUN), ("'2025-12-25'", STR)]], size=19),
+             arrow("M320 208V244"),
+             box(120, 248, 400, 64, GRN2, rx=10), text(320, 278, "75 matching rows", size=22, bold=True), text(320, 302, "the other 99,925 are left out", size=17),
+             arrow("M320 316V352"),
+             panel(60, 356, 520, 40), *code_lines(76, 382, [[("SELECT ", KW), ("COUNT", KW), ("(*)", PUN), (" FROM ", KW), ("orders", NAME)]], size=19),
+             box(20, 412, 600, 56, PURPLE, rx=10), text(320, 438, "Result: 75", size=22, bold=True),
+             text(320, 460, "orders on Christmas Day 2025", size=17)]
+    write("sql-count-where.svg", svg("COUNT with WHERE. Of the 100,000 orders, the condition order_date = '2025-12-25' keeps 75 matching rows and leaves out the other 99,925. COUNT(*) then counts the matching rows, so the result is 75", parts))
+
+    # 6. COUNT(column) and COUNT(DISTINCT)
+    cities = [["Seaview"], ["Seaview"], ["NULL"], ["Oakport"], ["Seaview"]]
+    parts = [text(320, 38, "Three ways to count", size=26, bold=True),
+             *grid(20, 58, ["city"], cities, [190], size=21, rh=44, hl={(2, 0): AMBER}),
+             text(115, 340, "an empty city", size=17, fill=AMBER[1], bold=True),
+             panel(240, 58, 380, 40), *code_lines(254, 84, [[("COUNT", KW), ("(*)", PUN)]], size=20), text(560, 84, "5", size=24, bold=True, fill="#ffffff"),
+             text(430, 122, "every row", size=17),
+             panel(240, 142, 380, 40), *code_lines(254, 168, [[("COUNT", KW), ("(city)", NAME)]], size=20), text(560, 168, "4", size=24, bold=True, fill="#ffffff"),
+             text(430, 206, "skips the empty city", size=17),
+             panel(240, 226, 380, 40), *code_lines(254, 252, [[("COUNT", KW), ("(", PUN), ("DISTINCT ", KW), ("city)", NAME)]], size=20), text(560, 252, "2", size=24, bold=True, fill="#ffffff"),
+             text(430, 290, "Seaview and Oakport", size=17),
+             box(20, 372, 600, 94, BLUE, rx=10), text(320, 406, "In the shop: 20,000 customers,", size=20), text(320, 432, "19,721 with a city, 8 different cities.", size=20, bold=True)]
+    write("sql-count-distinct.svg", svg("Three ways to count a column of five cities: Seaview, Seaview, empty, Oakport, Seaview. COUNT(*) counts every row and gives 5. COUNT(city) skips the empty city and gives 4. COUNT(DISTINCT city) counts each different city once and gives 2", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

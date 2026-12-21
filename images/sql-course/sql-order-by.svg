@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>ORDER BY puts rows in order. With no ORDER BY the prices 29.99, 99.99, 19.99 and 39.99 come in any order. ORDER BY price ASC puts the smallest first: 19.99, 29.99, 39.99, 99.99. ORDER BY price DESC puts the biggest first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ORDER BY puts rows in order</text>
+  <text x="110" y="78" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">no ORDER BY</text>
+  <rect x="20" y="96" width="180" height="240" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="21" y="97" width="178" height="47" fill="#f1f5f9"/>
+  <text x="28" y="128.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="22" y="146" width="176" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="176.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="22" y="194" width="176" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="224.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">99.99</text>
+  <rect x="22" y="242" width="176" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="272.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <rect x="22" y="290" width="176" height="44" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="320.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">39.99</text>
+  <path d="M20 144H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 192H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 240H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 288H200" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="78" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ASC</text>
+  <rect x="230" y="96" width="180" height="240" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="231" y="97" width="178" height="47" fill="#f1f5f9"/>
+  <text x="238" y="128.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="232" y="146" width="176" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="238" y="176.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <rect x="232" y="194" width="176" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="238" y="224.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="232" y="242" width="176" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="238" y="272.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">39.99</text>
+  <rect x="232" y="290" width="176" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="238" y="320.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">99.99</text>
+  <path d="M230 144H410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M230 192H410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M230 240H410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M230 288H410" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="530" y="78" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DESC</text>
+  <rect x="440" y="96" width="180" height="240" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="441" y="97" width="178" height="47" fill="#f1f5f9"/>
+  <text x="448" y="128.64" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="442" y="146" width="176" height="44" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="448" y="176.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">99.99</text>
+  <rect x="442" y="194" width="176" height="44" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="448" y="224.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">39.99</text>
+  <rect x="442" y="242" width="176" height="44" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="448" y="272.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <rect x="442" y="290" width="176" height="44" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="448" y="320.64" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <path d="M440 144H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 192H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 240H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 288H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="110" y="372" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">any order</text>
+  <text x="320" y="372" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">smallest first</text>
+  <text x="530" y="372" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">biggest first</text>
+  <rect x="20" y="396" width="600" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="426" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ASC is the default. DESC is on purpose.</text>
+  <text x="320" y="452" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY price DESC</text>
+</svg>
