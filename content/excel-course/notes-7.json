@@ -1,0 +1,1428 @@
+{
+ "title": "Section 7 Notes: Charts",
+ "summary": "Detailed notes for Excel Basic Section 7: making a chart from a data range, series and categories, column, bar, line and pie charts, choosing the right chart, and chart titles, axis titles and legends, with diagrams, examples to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "making-a-chart",
+   "lesson": "why-charts-help",
+   "title": "Making a chart from a data range",
+   "intro": "<p>A <strong>chart</strong> is a picture of the numbers in a table. It is drawn from a <strong>data range</strong>: select the numbers and their headings. Each column of numbers is a <strong>series</strong>, and the first column gives the <strong>categories</strong>, the labels.</p>",
+   "terms": [
+    {
+     "term": "Chart",
+     "say": "A picture of the numbers in a table."
+    },
+    {
+     "term": "Data range",
+     "say": "The cells a chart is drawn from, headings included."
+    },
+    {
+     "term": "Series",
+     "say": "One set of numbers drawn in a chart, usually one column."
+    },
+    {
+     "term": "Category",
+     "say": "The label for each bar or point, usually from the first column."
+    }
+   ],
+   "steps": [
+    "Select the data, headings included: drag across it, or click one cell inside the table.",
+    "Click Insert > Charts and choose a chart, or press Alt + F1 for a quick column chart.",
+    "Check that every row of the table is in the chart, and that the labels are right.",
+    "Change a number in the table: the chart changes too."
+   ],
+   "images": [
+    {
+     "src": "excel-course/why-charts-help.svg",
+     "alt": "The same five numbers shown two ways. On the left, a table of how many books five pupils read: Ana 4, Ben 7, Cai 2, Dee 5 and Eli 6. On the right, a column chart of the same numbers, where Ben's tall column and Cai's short column stand out at once",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/series-and-categories.svg",
+     "alt": "A data range A1:B6 with its parts labelled. Column A holds the categories, the names Ana to Eli, which become the labels under the columns. Column B holds the series Books, which becomes the height of each column. The heading Books becomes the chart title",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Insert > Charts > Insert Column or Bar Chart",
+     "win": "Alt + F1 makes a quick chart of the selected data",
+     "note": "Select the data first, headings included. <strong>Alt + F1</strong> makes Excel's default chart, usually a column chart. On a Mac, use the same buttons on the <strong>Insert</strong> tab."
+    },
+    "title": "Books read",
+    "intro": "<p>Click A2 and click Column. Then change Cai's 2 in B4 to 9 and watch the chart.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Books",
+      "A2": "Ana",
+      "B2": "4",
+      "A3": "Ben",
+      "B3": "7",
+      "A4": "Cai",
+      "B4": "2",
+      "A5": "Dee",
+      "B5": "5",
+      "A6": "Eli",
+      "B6": "6"
+     },
+     "cols": 2,
+     "rows": 6,
+     "charts": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 96
+     }
+    },
+    "explain": [
+     "Excel finds the whole table, A1:B6, from one cell.",
+     "Books, the heading of the series, becomes the chart title.",
+     "The chart changes as soon as a number changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Leaving the headings out of the range",
+     "why": "Excel calls the series Series1 and the title says Chart Title.",
+     "right": "Select the headings too, such as A1:B6"
+    },
+    {
+     "wrong": "Missing the last row",
+     "why": "The chart leaves out that row's data.",
+     "right": "Check the range, or click one cell and let Excel find the table"
+    },
+    {
+     "wrong": "Selecting the total row too",
+     "why": "The total is drawn as one more, very tall column.",
+     "right": "Select only the rows you want to draw"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fruit sold",
+     "task": "<p>Make a <strong>column</strong> chart of <strong>A1:B5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Sold",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Click A2 and click Column. Banana's column is the tallest, and the title is the heading Sold.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Headings left out",
+     "task": "<p>This chart was made from <strong>A2:B5</strong>, so its title says Chart Title. Make it again from <strong>A1:B5</strong>, headings included.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A2:B5",
+       "title": "Chart Title",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Sold",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Type A1:B5 in the Name Box, press Enter and click Column. With the headings in the range, Excel uses Sold as the title.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two series",
+     "task": "<p>Make one <strong>column</strong> chart of the cakes and the pies, <strong>A1:C4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Cakes",
+       "C1": "Pies",
+       "A2": "Jan",
+       "B2": "14",
+       "C2": "9",
+       "A3": "Feb",
+       "B3": "11",
+       "C3": "12",
+       "A4": "Mar",
+       "B4": "16",
+       "C4": "8"
+      },
+      "cols": 3,
+      "rows": 4,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 70
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Cakes",
+       "C1": "Pies",
+       "A2": "Jan",
+       "B2": "14",
+       "C2": "9",
+       "A3": "Feb",
+       "B3": "11",
+       "C3": "12",
+       "A4": "Mar",
+       "B4": "16",
+       "C4": "8"
+      },
+      "cols": 3,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:C4",
+       "title": "Chart Title",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      },
+      "widths": {
+       "A": 76,
+       "B": 76,
+       "C": 70
+      }
+     },
+     "explain": "<p>Click A2 and click Column. Each month gets two columns, and Excel adds a legend to say which colour is cakes and which is pies.</p>"
+    }
+   ],
+   "remember": [
+    "A chart shows the pattern, the highest and the lowest at a glance.",
+    "Select the data and its headings before you make a chart.",
+    "Change a number in the table and the chart changes too."
+   ]
+  },
+  {
+   "id": "column-bar-and-line",
+   "lesson": "line-charts",
+   "title": "Column, bar and line charts",
+   "intro": "<p>A <strong>column chart</strong> has upright bars and a <strong>bar chart</strong> has sideways bars: both compare amounts, and bars suit long labels. The <strong>axes</strong> hold the labels and the scale. A <strong>line chart</strong> joins <strong>data points</strong> to show the <strong>trend</strong> over time.</p>",
+   "terms": [
+    {
+     "term": "Column chart",
+     "say": "Upright bars that compare amounts."
+    },
+    {
+     "term": "Bar chart",
+     "say": "Sideways bars, good for long labels."
+    },
+    {
+     "term": "Axis",
+     "say": "The line along the side or the bottom, with a scale or labels."
+    },
+    {
+     "term": "Line chart",
+     "say": "Points joined by a line to show change over time."
+    },
+    {
+     "term": "Trend",
+     "say": "The way numbers move over time: up, down or level."
+    },
+    {
+     "term": "Data point",
+     "say": "One value on a chart, shown as a dot, bar or slice."
+    }
+   ],
+   "steps": [
+    "To compare separate things, use a column chart, or a bar chart when the labels are long.",
+    "For change over time, check that the times are in order in the table, then use a line chart.",
+    "Insert > Charts: Insert Column or Bar Chart, or Insert Line or Area Chart.",
+    "In a bar chart, the first row of the table is at the bottom."
+   ],
+   "images": [
+    {
+     "src": "excel-course/column-vs-bar.svg",
+     "alt": "The same club numbers drawn twice. In the column chart the long club names under the columns are squashed and hard to read. In the bar chart the names Chess club, Football club, Art and craft club, Coding club and School choir sit at the left in full, with a sideways bar for each",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/line-chart-trend.svg",
+     "alt": "A line chart of a bean plant's height over six weeks: 2, 4, 7, 9, 12 and 14 centimetres. Each value is a dot, the dots are joined by a line, and an arrow along the line is labelled trend: going up",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Insert > Charts > Insert Line or Area Chart > Line",
+     "note": "<strong>Line with Markers</strong> puts a dot on every data point, as the charts on this page do."
+    },
+    "title": "Website visitors",
+    "intro": "<p>Click A2 and click Line. Then click Column, and Bar, to compare the same numbers.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Month",
+      "B1": "Visitors",
+      "A2": "Jan",
+      "B2": "120",
+      "A3": "Feb",
+      "B3": "150",
+      "A4": "Mar",
+      "B4": "140",
+      "A5": "Apr",
+      "B5": "190",
+      "A6": "May",
+      "B6": "230",
+      "A7": "Jun",
+      "B7": "260"
+     },
+     "cols": 2,
+     "rows": 7,
+     "charts": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 96
+     }
+    },
+    "explain": [
+     "The line shows the trend: up, with a dip in March.",
+     "The columns compare each month, but the trend is harder to see.",
+     "The bar chart puts Jan at the bottom."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A line chart of separate things, like favourite colours",
+     "why": "The line suggests a change over time that is not there.",
+     "right": "Use a column or bar chart"
+    },
+    {
+     "wrong": "Times out of order in the table",
+     "why": "The line jumps about, because points are drawn in row order.",
+     "right": "Sort the times into order first"
+    },
+    {
+     "wrong": "A column chart with long labels",
+     "why": "The labels are cut short or squashed.",
+     "right": "Change it to a bar chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Long sport names",
+     "task": "<p>The sport names are long. Make a <strong>bar</strong> chart of <strong>A1:B5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Sport",
+       "B1": "Pupils",
+       "A2": "Table tennis",
+       "B2": "14",
+       "A3": "Basketball",
+       "B3": "22",
+       "A4": "Swimming",
+       "B4": "18",
+       "A5": "Gymnastics",
+       "B5": "9"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 120,
+       "B": 84
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Sport",
+       "B1": "Pupils",
+       "A2": "Table tennis",
+       "B2": "14",
+       "A3": "Basketball",
+       "B3": "22",
+       "A4": "Swimming",
+       "B4": "18",
+       "A5": "Gymnastics",
+       "B5": "9"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "bar",
+       "range": "A1:B5",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 120,
+       "B": 84
+      }
+     },
+     "explain": "<p>Click A2 and click Bar. The names sit at the left in full, and Table tennis, the first row, is at the bottom.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Steps each day",
+     "task": "<p>Show how the number of steps changed from Monday to Friday: a <strong>line</strong> chart of <strong>A1:B6</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Steps",
+       "A2": "Mon",
+       "B2": "6200",
+       "A3": "Tue",
+       "B3": "8100",
+       "A4": "Wed",
+       "B4": "5400",
+       "A5": "Thu",
+       "B5": "9000",
+       "A6": "Fri",
+       "B6": "7300"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Steps",
+       "A2": "Mon",
+       "B2": "6200",
+       "A3": "Tue",
+       "B3": "8100",
+       "A4": "Wed",
+       "B4": "5400",
+       "A5": "Thu",
+       "B5": "9000",
+       "A6": "Fri",
+       "B6": "7300"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Steps",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Click A2 and click Line. The line dips on Wednesday and peaks on Thursday.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Wrong chart for the months",
+     "task": "<p>This column chart shows the temperature each month. Change it to the chart that shows <strong>change over time</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Temp (°C)",
+       "A2": "Mar",
+       "B2": "9",
+       "A3": "Apr",
+       "B3": "12",
+       "A4": "May",
+       "B4": "15",
+       "A5": "Jun",
+       "B5": "18",
+       "A6": "Jul",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Temp (°C)",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Temp (°C)",
+       "A2": "Mar",
+       "B2": "9",
+       "A3": "Apr",
+       "B3": "12",
+       "A4": "May",
+       "B4": "15",
+       "A5": "Jun",
+       "B5": "18",
+       "A6": "Jul",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Temp (°C)",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 110
+      }
+     },
+     "explain": "<p>Use Change Chart Type and choose Line. The months are times in order, so the line shows the warming trend.</p>"
+    }
+   ],
+   "remember": [
+    "Column and bar charts compare separate things.",
+    "To make one, go to Insert > Charts > Insert Column or Bar Chart. Alt + F1 makes a quick column chart.",
+    "Choose a bar chart when the labels are long.",
+    "Use a line chart when the labels are times in order, such as days, months or years."
+   ]
+  },
+  {
+   "id": "pie-and-choosing",
+   "lesson": "choosing-the-right-chart",
+   "title": "Pie charts, and choosing the right chart",
+   "intro": "<p>A <strong>pie chart</strong> shows parts of a whole: each row is a <strong>slice</strong>, and <strong>data labels</strong> write the values on it. Choose the <strong>chart type</strong> by what the data shows. <strong>Recommended Charts</strong> suggests some, and <strong>Change Chart Type</strong> switches later.</p>",
+   "terms": [
+    {
+     "term": "Pie chart",
+     "say": "A circle cut into slices that show parts of a whole."
+    },
+    {
+     "term": "Slice",
+     "say": "One part of a pie. A bigger value gets a bigger slice."
+    },
+    {
+     "term": "Data labels",
+     "say": "Numbers or percentages written on the chart."
+    },
+    {
+     "term": "Chart type",
+     "say": "The kind of chart: column, bar, line or pie."
+    },
+    {
+     "term": "Recommended Charts",
+     "say": "Charts Excel suggests for your data."
+    },
+    {
+     "term": "Change Chart Type",
+     "say": "Switches a chart to another kind without starting again."
+    }
+   ],
+   "steps": [
+    "Ask what the numbers show: comparing things, change over time, or parts of a whole.",
+    "Compare: column or bar. Over time: line. Parts of a whole: pie, with about 6 slices or fewer.",
+    "Insert > Recommended Charts shows charts that suit your data.",
+    "To switch, click the chart and use Chart Design > Change Chart Type."
+   ],
+   "images": [
+    {
+     "src": "excel-course/pie-chart-day.svg",
+     "alt": "A pie chart of the 24 hours in a school day: Sleep 9 hours is the biggest slice, then School 7, Play 3, Homework 2, Meals 2 and Other 1. A legend under the pie says which colour is which activity",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/choose-a-chart.svg",
+     "alt": "A decision diagram for choosing a chart. Comparing separate things leads to a column or bar chart. Change over time leads to a line chart. Parts of a whole leads to a pie chart. A small picture of each chart is beside its answer",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Insert > Charts > Insert Pie or Doughnut Chart > Pie",
+     "note": "Select one column of labels and one column of numbers. If you select more number columns, a pie shows only the first one."
+    },
+    "title": "A school day",
+    "intro": "<p>Click A2 and click Pie. Then click the + on the chart and tick Data Labels.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Activity",
+      "B1": "Hours",
+      "A2": "Sleep",
+      "B2": "9",
+      "A3": "School",
+      "B3": "7",
+      "A4": "Homework",
+      "B4": "2",
+      "A5": "Play",
+      "B5": "3",
+      "A6": "Meals",
+      "B6": "2",
+      "A7": "Other",
+      "B7": "1"
+     },
+     "cols": 2,
+     "rows": 7,
+     "charts": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 96
+     }
+    },
+    "explain": [
+     "The six slices make the whole day: 24 hours.",
+     "The legend names each slice.",
+     "Data labels write the hours on the slices."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A pie of numbers that are not parts of a whole",
+     "why": "The slices suggest a whole that does not exist, like test scores.",
+     "right": "Use a column or bar chart"
+    },
+    {
+     "wrong": "A pie with two columns of numbers",
+     "why": "A pie shows the first series only, so the second is lost.",
+     "right": "Make one pie for each series, or use a column chart"
+    },
+    {
+     "wrong": "Too many slices",
+     "why": "Thin slices are hard to tell apart.",
+     "right": "Keep to about 6 slices, or use a bar chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lunch choices",
+     "task": "<p>Make a <strong>pie</strong> chart of the lunch choices, <strong>A1:B5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Lunch",
+       "B1": "Pupils",
+       "A2": "Pasta",
+       "B2": "11",
+       "A3": "Salad",
+       "B3": "4",
+       "A4": "Curry",
+       "B4": "8",
+       "A5": "Soup",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Lunch",
+       "B1": "Pupils",
+       "A2": "Pasta",
+       "B2": "11",
+       "A3": "Salad",
+       "B3": "4",
+       "A4": "Curry",
+       "B4": "8",
+       "A5": "Soup",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "pie",
+       "range": "A1:B5",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Click A2 and click Pie. Pasta is the biggest slice, and the legend names each lunch.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Show the numbers",
+     "task": "<p>Turn on the <strong>data labels</strong> on this pie.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Lunch",
+       "B1": "Pupils",
+       "A2": "Pasta",
+       "B2": "11",
+       "A3": "Salad",
+       "B3": "4",
+       "A4": "Curry",
+       "B4": "8",
+       "A5": "Soup",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "pie",
+       "range": "A1:B5",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Lunch",
+       "B1": "Pupils",
+       "A2": "Pasta",
+       "B2": "11",
+       "A3": "Salad",
+       "B3": "4",
+       "A4": "Curry",
+       "B4": "8",
+       "A5": "Soup",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "pie",
+       "range": "A1:B5",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": true
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Click the + on the chart and tick Data Labels. Each slice now shows its number of pupils.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Pick the chart",
+     "task": "<p>The table shows how many members a club had each term. Choose the right chart type and make it from <strong>A1:B4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Term",
+       "B1": "Members",
+       "A2": "Autumn",
+       "B2": "18",
+       "A3": "Spring",
+       "B3": "24",
+       "A4": "Summer",
+       "B4": "31"
+      },
+      "cols": 2,
+      "rows": 4,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Term",
+       "B1": "Members",
+       "A2": "Autumn",
+       "B2": "18",
+       "A3": "Spring",
+       "B3": "24",
+       "A4": "Summer",
+       "B4": "31"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B4",
+       "title": "Members",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>The terms are times in order, so a line chart shows how the club grew. A column chart would work too, but a pie would not: the terms are not parts of a whole.</p>"
+    }
+   ],
+   "remember": [
+    "A pie chart shows one series only.",
+    "Use a pie when the parts add up to a whole that means something.",
+    "To compare things, use a column or bar chart. For change over time, use a line chart. For parts of a whole, use a pie chart."
+   ]
+  },
+  {
+   "id": "titles-and-legends",
+   "lesson": "titles-axis-labels-and-legends",
+   "title": "Titles, axis titles and legends",
+   "intro": "<p>A <strong>chart title</strong> says what a chart shows, and an <strong>axis title</strong> says what an axis means, with its units. The <strong>legend</strong> is the key to the colours. Add them all with <strong>Chart Elements</strong>, the + beside a chart.</p>",
+   "terms": [
+    {
+     "term": "Chart title",
+     "say": "The heading that says what the chart shows."
+    },
+    {
+     "term": "Axis title",
+     "say": "A label that says what an axis means."
+    },
+    {
+     "term": "Legend",
+     "say": "The key that says which colour is which series."
+    },
+    {
+     "term": "Chart Elements",
+     "say": "The + button beside a chart, used to add titles and the legend."
+    }
+   ],
+   "steps": [
+    "Click the chart, then click the + beside it (Chart Elements).",
+    "Tick Chart Title and Axis Titles, then click each title and type your own words.",
+    "Put the units in the axis titles, such as Rain (mm).",
+    "Keep the legend when there is more than one series or on a pie, and remove it for one series."
+   ],
+   "images": [
+    {
+     "src": "excel-course/chart-elements.svg",
+     "alt": "A column chart of monthly rain with its parts labelled: the chart title Rain each month at the top, the vertical axis title Rain (mm) up the side, the horizontal axis title Month under the chart, and the plus button, Chart Elements, at the top right with a menu of tick boxes for Chart Title, Axis Titles, Legend and Data Labels",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/chart-legend.svg",
+     "alt": "Two column charts. The first has two series, Goals in blue and Assists in orange, and a legend under it that names the colours. The second has one series and no legend, because its title already says what the columns are",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Chart Design > Add Chart Element > Chart Title",
+     "mouse": "Click the chart, then click the <strong>+</strong> button (Chart Elements) at its top right. Tick <strong>Chart Title</strong>, <strong>Axis Titles</strong> or <strong>Legend</strong>.",
+     "note": "Then click a title on the chart and type your own words in place of “Chart Title” or “Axis Title”."
+    },
+    "title": "Rain each month",
+    "intro": "<p>Click the + on the chart. Type a chart title, and tick the axis titles: Month and Rain (mm).</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Month",
+      "B1": "Rain (mm)",
+      "A2": "Jan",
+      "B2": "78",
+      "A3": "Feb",
+      "B3": "55",
+      "A4": "Mar",
+      "B4": "61",
+      "A5": "Apr",
+      "B5": "42",
+      "A6": "May",
+      "B6": "48"
+     },
+     "cols": 2,
+     "rows": 6,
+     "charts": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 96
+     },
+     "chart": {
+      "type": "column",
+      "range": "A1:B6",
+      "title": "Rain (mm)",
+      "x": null,
+      "y": null,
+      "legend": false,
+      "labels": false
+     }
+    },
+    "explain": [
+     "The title says what the chart shows.",
+     "The vertical axis title gives the units, mm.",
+     "One series needs no legend."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Leaving the title as “Chart Title”",
+     "why": "Nobody can tell what the chart shows.",
+     "right": "Type a title that says what and when, such as Rain each month"
+    },
+    {
+     "wrong": "Axis titles with no units",
+     "why": "15 could be °C, mm or pupils.",
+     "right": "Put the units in brackets, such as Temperature (°C)"
+    },
+    {
+     "wrong": "Removing the legend from a chart with two series",
+     "why": "Nobody knows which colour is which.",
+     "right": "Keep the legend whenever there is more than one series"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A better title",
+     "task": "<p>Change the chart title to <strong>Fruit sold this week</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Sold",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Sold",
+       "A2": "Apple",
+       "B2": "12",
+       "A3": "Pear",
+       "B3": "7",
+       "A4": "Banana",
+       "B4": "15",
+       "A5": "Plum",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Fruit sold this week",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Click the + on the chart, type Fruit sold this week in the Chart Title box and click OK.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Units on the axis",
+     "task": "<p>Add the vertical axis title <strong>Temperature (°C)</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Temp (°C)",
+       "A2": "Mar",
+       "B2": "9",
+       "A3": "Apr",
+       "B3": "12",
+       "A4": "May",
+       "B4": "15",
+       "A5": "Jun",
+       "B5": "18",
+       "A6": "Jul",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Temp (°C)",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Temp (°C)",
+       "A2": "Mar",
+       "B2": "9",
+       "A3": "Apr",
+       "B3": "12",
+       "A4": "May",
+       "B4": "15",
+       "A5": "Jun",
+       "B5": "18",
+       "A6": "Jul",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Temp (°C)",
+       "x": null,
+       "y": "Temperature (°C)",
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 110
+      }
+     },
+     "explain": "<p>Click the +, tick Vertical axis title, type Temperature (°C) and click OK.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One series, no legend",
+     "task": "<p>This chart has one series. Give it the title <strong>Books read</strong> and turn the <strong>legend</strong> off.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Chart Title",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Books read",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "explain": "<p>Type the title in Chart Elements and untick Legend. With one series, the legend only repeated the title.</p>"
+    }
+   ],
+   "remember": [
+    "Every chart needs a title that says what it shows.",
+    "Put units in the axis titles, like °C or mm.",
+    "A legend matters when there is more than one series, or on a pie chart."
+   ]
+  }
+ ]
+}

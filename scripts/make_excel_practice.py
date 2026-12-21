@@ -298,6 +298,67 @@ def section_6():
         print("wrote", OUT / name)
 
 
+def section_7():
+    """Weather chart: a line chart of the temperature and a column chart of the rain, each with a title and axis titles. The weather is
+    made up. The steps go in column E, after an empty column D. The model answer holds two real Excel charts (openpyxl).
+    Run only this one: python3 -c "import make_excel_practice as m; m.section_7()" in scripts/."""
+    from openpyxl.chart import BarChart, LineChart, Reference
+    steps = ["Weather chart: what to do",
+             "1. Select A1:B8 (the days and the temperatures).",
+             "2. Click Insert > Charts > Insert Line or Area Chart > Line with Markers.",
+             "3. Click the chart title and type Temperature this week.",
+             "4. Click the + beside the chart and tick Axis Titles.",
+             "   Click each Axis Title and type Day and Temperature (\u00b0C).",
+             "5. Now the rain: select A1:A8, hold Ctrl (Mac: Command) and select C1:C8.",
+             "6. Click Insert > Charts > Insert Column or Bar Chart > Clustered Column.",
+             "7. Title it Rain this week, with the axis titles Day and Rain (mm).",
+             "8. Drag each chart by its edge so it does not cover the table.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    week = [("Mon", 14, 2), ("Tue", 16, 0), ("Wed", 15, 5), ("Thu", 11, 12), ("Fri", 12, 8), ("Sat", 17, 1), ("Sun", 19, 0)]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for c, head in zip("ABC", ("Day", "Max temp (\u00b0C)", "Rain (mm)")):
+            ws[f"{c}1"] = head
+            ws[f"{c}1"].font = BOLD
+        for r, day in enumerate(week, 2):
+            for c, v in enumerate(day, 1):
+                ws.cell(row=r, column=c, value=v)
+        days = Reference(ws, min_col=1, min_row=2, max_row=8)
+        if answer:
+            line = LineChart()
+            line.title, line.x_axis.title, line.y_axis.title = "Temperature this week", "Day", "Temperature (\u00b0C)"
+            line.add_data(Reference(ws, min_col=2, min_row=1, max_row=8), titles_from_data=True)
+            line.set_categories(days)
+            line.series[0].marker.symbol = "circle"
+            line.series[0].smooth = False   # straight lines between the points, as Excel draws Line with Markers
+            line.legend = None
+            line.x_axis.delete = line.y_axis.delete = False   # show both axes (newer Excel hides them unless this is set)
+            line.width, line.height = 15, 7.5
+            ws.add_chart(line, "E2")
+            col = BarChart()
+            col.type = "col"
+            col.title, col.x_axis.title, col.y_axis.title = "Rain this week", "Day", "Rain (mm)"
+            col.add_data(Reference(ws, min_col=3, min_row=1, max_row=8), titles_from_data=True)
+            col.set_categories(days)
+            col.legend = None
+            col.x_axis.delete = col.y_axis.delete = False
+            col.width, col.height = 15, 7.5
+            ws.add_chart(col, "E18")
+            ws["E1"] = "Model answer: a line chart of the temperature and a column chart of the rain, each with a title and axis titles."
+            ws["E1"].font = NOTE
+        else:
+            for r, line_text in enumerate(steps, 1):
+                ws.cell(row=r, column=5, value=line_text).font = BOLD if r == 1 else NOTE
+            ws.column_dimensions["E"].width = 72
+        ws.column_dimensions["B"].width = 15
+        ws.column_dimensions["C"].width = 11
+        name = "section-7-model-answer.xlsx" if answer else "section-7-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -305,3 +366,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
