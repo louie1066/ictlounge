@@ -3475,7 +3475,8 @@ VGA_LANDING = {
 VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-selling-mega-drive-games", "Sega Mega Drive"),
                 ("best-selling-nes-games", "Nintendo NES"), ("best-selling-snes-games", "Super Nintendo"),
                 ("best-selling-game-boy-games", "Game Boy"), ("best-selling-nintendo-64-games", "Nintendo 64"),
-                ("best-selling-playstation-1-games", "PlayStation 1")]
+                ("best-selling-playstation-1-games", "PlayStation 1"),
+                ("best-selling-playstation-2-games", "PlayStation 2")]
 # Card photo used instead of the article's own top picture (file, alt text). Mark, 21 Dec 2026.
 VGA_CARD_IMAGES = {
     "best-selling-mega-drive-games": ("images/blog/vga-card-mega-drive.webp",
