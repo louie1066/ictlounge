@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>COUNT(*) counts the rows. The orders table has 100,000 rows. SELECT COUNT(*) FROM orders gives a result table with one column, COUNT(*), and one row holding the number 100000</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">COUNT(*) counts the rows</text>
+  <rect x="20" y="60" width="270" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="155" y="128" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">100,000 rows</text>
+  <text x="155" y="158" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">too many to count by eye</text>
+  <rect x="50" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="72" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="94" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="116" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="138" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="160" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="182" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="204" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="226" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <rect x="248" y="168" width="16" height="6" rx="2" fill="#93c5fd"/>
+  <path d="M300 120H356" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="364" y="60" width="256" height="120" rx="10" fill="#0b1220"/>
+  <text x="378" y="100" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="462.0" y="100" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT</text>
+  <text x="522.0" y="100" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(*)</text>
+  <text x="378" y="134" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="438.0" y="134" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders;</text>
+  <path d="M492 184V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="180" y="238" width="280" height="112" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="181" y="239" width="278" height="55" fill="#f1f5f9"/>
+  <text x="188" y="276.08" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <rect x="182" y="296" width="276" height="52" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="188" y="332.08" font-size="26" text-anchor="start" fill="#1e293b" xml:space="preserve">100000</text>
+  <path d="M180 294H460" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="388" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One row, one number.</text>
+  <rect x="20" y="410" width="600" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">COUNT(*) counts every row.</text>
+</svg>

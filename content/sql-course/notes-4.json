@@ -1,0 +1,643 @@
+{
+ "title": "Section 4 notes: Sorting and Counting",
+ "summary": "Step-by-step notes for Section 4: ORDER BY with ASC and DESC, sorting by two columns, top 10 lists, COUNT(*), COUNT with WHERE, COUNT(column) and COUNT(DISTINCT), with diagrams, examples, common mistakes and practice tasks on the big data set.",
+ "concepts": [
+  {
+   "id": "order-by",
+   "lesson": "order-by",
+   "title": "ORDER BY: putting rows in order",
+   "intro": "<p>Rows come out in the order they were stored. <strong>ORDER BY</strong> puts the rows of the result in order, which is called to <strong>sort</strong> them. <strong>ASC</strong> puts the smallest first, or A to Z, and it is the default. <strong>DESC</strong> puts the biggest first, or Z to A. ORDER BY goes on its own line, after FROM and WHERE.</p>",
+   "terms": [
+    {
+     "term": "ORDER BY",
+     "say": "Puts the result rows in order."
+    },
+    {
+     "term": "Sort",
+     "say": "To put rows in order, such as smallest to biggest."
+    },
+    {
+     "term": "ASC",
+     "say": "Ascending: smallest first, or A to Z. This is the default."
+    },
+    {
+     "term": "DESC",
+     "say": "Descending: biggest first, or Z to A."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT</code> and the columns you want.",
+    "On the next lines, write <code>FROM</code> and the table, and <code>WHERE</code> if you need it.",
+    "Write <code>ORDER BY</code> and the column to sort by.",
+    "Add <code>DESC</code> if you want the biggest first. Then press Run."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-order-by.svg",
+     "alt": "ORDER BY puts rows in order. With no ORDER BY the prices 29.99, 99.99, 19.99 and 39.99 come in any order. ORDER BY price ASC puts the smallest first: 19.99, 29.99, 39.99, 99.99. ORDER BY price DESC puts the biggest first: 99.99, 39.99, 29.99, 19.99. ASC is the default."
+    }
+   ],
+   "example": {
+    "title": "games, dearest first",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take DESC away and run it again.</p>",
+    "code": [
+     "SELECT title, price",
+     "FROM games",
+     "ORDER BY price DESC;"
+    ],
+    "explain": [
+     "Golden Comet Quest is first, at 99.99.",
+     "Without DESC, the cheapest games come first."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT title, price\nORDER BY price\nFROM games;",
+     "why": "ORDER BY must come after FROM, so SQL stops with an error.",
+     "right": "SELECT title, price\nFROM games\nORDER BY price;"
+    },
+    {
+     "wrong": "ORDER BY changes the table",
+     "why": "ORDER BY only changes the order of the result. The table keeps its rows as they were.",
+     "right": "ORDER BY only sorts rows."
+    }
+   ],
+   "remember": [
+    "ORDER BY puts the rows in order. It goes after FROM and WHERE.",
+    "ASC is smallest first, and it is the default. DESC is biggest first.",
+    "Text sorts A to Z. Dates written year, month, day sort oldest first.",
+    "Empty values (NULL) come first with ASC in SQLite."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cheapest first",
+     "task": "<p>Show the title and price of every game, with the cheapest first.</p>",
+     "starter": [
+      "-- Cheapest first"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "ORDER BY price;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ASC is the default, so you can leave it out.</li><li>1,000 rows: the page shows the first 100.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Games from Z to A",
+     "task": "<p>Show the title of every game in Z to A order.</p>",
+     "starter": [
+      "-- Z to A"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "ORDER BY title DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>DESC works for text too.</li><li>Wizard Tower is first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the order",
+     "task": "<p>This query stops with an error. Fix it so it shows the games with the biggest stock first.</p>",
+     "starter": [
+      "SELECT title, stock",
+      "ORDER BY stock DESC",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, stock",
+      "FROM games",
+      "ORDER BY stock DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ORDER BY goes after FROM.</li><li>The biggest stock is 59.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "order-by-two",
+   "lesson": "order-by-two",
+   "title": "Sorting by two columns",
+   "intro": "<p>When two rows have the same value in the sort column, that is a <strong>tie</strong>. Add a comma and a second column, a <strong>tie-breaker</strong>, to put the tied rows in order. SQL sorts by the first column, and uses the second only for ties. Each column has its own ASC or DESC.</p>",
+   "terms": [
+    {
+     "term": "Tie",
+     "say": "Two rows with the same value in the sort column."
+    },
+    {
+     "term": "Tie-breaker",
+     "say": "A second column that puts tied rows in order."
+    }
+   ],
+   "steps": [
+    "Choose the main column to sort by, such as <code>genre</code>.",
+    "Choose a second column for the ties, such as <code>price</code>.",
+    "Write them after ORDER BY with a comma between: <code>ORDER BY genre, price DESC</code>.",
+    "Add ASC or DESC after each column if you need it. Then press Run."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-order-two.svg",
+     "alt": "Sorting by two columns. ORDER BY genre, price DESC sorts by genre first. Rows with the same genre are a tie, so price puts them in order, biggest first: Adventure 99.99, 59.99, 4.99, then Music 29.99, then Racing 59.99 and 4.99."
+    }
+   ],
+   "example": {
+    "title": "genre, then dearest first",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then swap the two columns and run it again.</p>",
+    "code": [
+     "SELECT title, genre, price",
+     "FROM games",
+     "ORDER BY genre, price DESC;"
+    ],
+    "explain": [
+     "Genres go A to Z.",
+     "Inside each genre, the dearest game is first."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ORDER BY genre price DESC",
+     "why": "The two columns need a comma between them, so this is an error.",
+     "right": "ORDER BY genre, price DESC"
+    },
+    {
+     "wrong": "ORDER BY price DESC, genre",
+     "why": "SQL sorts by price first. Genre only sorts the games with the same price.",
+     "right": "ORDER BY genre, price DESC"
+    }
+   ],
+   "remember": [
+    "Sort by two columns with a comma: <code>ORDER BY genre, price DESC</code>.",
+    "The second column only matters when the first one is tied.",
+    "ASC or DESC belongs to the column just before it. Write it for each column."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Platform, then price",
+     "task": "<p>Show the title, platform and price of every game, sorted by platform and then by price.</p>",
+     "starter": [
+      "-- Platform, then price"
+     ],
+     "solution": [
+      "SELECT title, platform, price",
+      "FROM games",
+      "ORDER BY platform, price;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Console games come first.</li><li>Inside each platform, the cheapest are first.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Genre, then newest",
+     "task": "<p>Show the title, genre and release_date of every game. Sort by genre, and put the newest first inside each genre.</p>",
+     "starter": [
+      "-- Genre, then newest"
+     ],
+     "solution": [
+      "SELECT title, genre,",
+      "  release_date",
+      "FROM games",
+      "ORDER BY genre,",
+      "  release_date DESC;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>DESC only belongs to release_date.</li><li>Pirate Rescue 3 is the first Adventure game.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add the comma",
+     "task": "<p>This query stops with an error. Fix it so it sorts by platform, then by title.</p>",
+     "starter": [
+      "SELECT title, platform",
+      "FROM games",
+      "ORDER BY platform title;"
+     ],
+     "solution": [
+      "SELECT title, platform",
+      "FROM games",
+      "ORDER BY platform, title;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A comma goes between sort columns.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "top-10",
+   "lesson": "top-10",
+   "title": "Top 10 lists",
+   "intro": "<p>A <strong>top 10 list</strong> is the first 10 rows of a sorted result. Sort the rows with ORDER BY, then keep 10 with <code>LIMIT 10</code> on the last line. Each row has a <strong>rank</strong>: its place in the list. When rows tie, add a tie-breaker so the list is the same every time.</p>",
+   "terms": [
+    {
+     "term": "Top 10 list",
+     "say": "The first 10 rows of a sorted result."
+    },
+    {
+     "term": "Rank",
+     "say": "A row's place in a sorted list."
+    }
+   ],
+   "steps": [
+    "Write the SELECT and FROM lines.",
+    "Add <code>ORDER BY</code> with the column to rank by. Use <code>DESC</code> for the biggest first.",
+    "Add a tie-breaker, such as <code>, title</code>.",
+    "Last of all, add <code>LIMIT 10</code> to keep the first 10 rows."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-top10.svg",
+     "alt": "A top 10 list. The games table has 1,000 rows. ORDER BY price DESC, title sorts them with the dearest first and the title breaking ties. LIMIT 10 keeps the first 10 rows. The top three are Golden Comet Quest 99.99, Atomic Island 59.99 and Bubble Island 2 59.99."
+    }
+   ],
+   "example": {
+    "title": "the 10 dearest games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change DESC to ASC.</p>",
+    "code": [
+     "SELECT title, price",
+     "FROM games",
+     "ORDER BY price DESC, title",
+     "LIMIT 10;"
+    ],
+    "explain": [
+     "Golden Comet Quest is 1st, at 99.99.",
+     "The other nine all cost 59.99, in A to Z order."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT title, price\nFROM games\nLIMIT 10\nORDER BY price DESC;",
+     "why": "LIMIT must come after ORDER BY, so SQL stops with an error.",
+     "right": "SELECT title, price\nFROM games\nORDER BY price DESC\nLIMIT 10;"
+    },
+    {
+     "wrong": "ORDER BY price DESC\nLIMIT 10",
+     "why": "90 games tie at 59.99, so places 2 to 10 can change. Add a tie-breaker.",
+     "right": "ORDER BY price DESC, title\nLIMIT 10"
+    }
+   ],
+   "remember": [
+    "A top 10 list is ORDER BY, then <code>LIMIT 10</code>.",
+    "LIMIT goes last, after ORDER BY.",
+    "LIMIT alone gives the first rows stored, not the biggest or best.",
+    "Add a tie-breaker so the top 10 is the same every time."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The 3 cheapest games",
+     "task": "<p>Show the title and price of the 3 cheapest games. Use the title as a tie-breaker.</p>",
+     "starter": [
+      "-- 3 cheapest games"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "ORDER BY price, title",
+      "LIMIT 3;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>81 games cost 4.99, so the title decides.</li><li>Atomic Explorers is first.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The 5 newest orders",
+     "task": "<p>Show the order_id and order_date of the 5 newest orders. Use order_id as a tie-breaker, with the biggest first.</p>",
+     "starter": [
+      "-- 5 newest orders"
+     ],
+     "solution": [
+      "SELECT order_id, order_date",
+      "FROM orders",
+      "ORDER BY order_date DESC,",
+      "  order_id DESC",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Many orders share one date.</li><li>Order 100000 is the newest.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "LIMIT last",
+     "task": "<p>This query stops with an error. Fix it so it shows the 5 games with the most stock.</p>",
+     "starter": [
+      "SELECT title, stock",
+      "FROM games",
+      "LIMIT 5",
+      "ORDER BY stock DESC, title;"
+     ],
+     "solution": [
+      "SELECT title, stock",
+      "FROM games",
+      "ORDER BY stock DESC, title",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LIMIT goes last.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "count-star",
+   "lesson": "count-star",
+   "title": "COUNT(*): how many?",
+   "intro": "<p>A <strong>function</strong> is a built-in tool that works something out for you: you write its name, then brackets. <strong>COUNT(*)</strong> counts the rows in the result and gives one number. It counts every row, so it works on the 100,000 orders in a moment. Use <code>AS</code> to give the number a clear name.</p>",
+   "terms": [
+    {
+     "term": "Function",
+     "say": "A built-in tool that works something out for you."
+    },
+    {
+     "term": "COUNT(*)",
+     "say": "Counts the rows in the result."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT COUNT(*)</code>.",
+    "On the next line, write <code>FROM</code> and the table.",
+    "Add <code>AS</code> and a name if you want a clear column name.",
+    "Press Run. You get one row with one number."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-count.svg",
+     "alt": "COUNT(*) counts the rows. The orders table has 100,000 rows, too many to count by eye. SELECT COUNT(*) FROM orders gives a result table with one column, COUNT(*), and one row holding the number 100000."
+    }
+   ],
+   "example": {
+    "title": "how many orders",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT COUNT(*) AS total",
+     "FROM orders;"
+    ],
+    "explain": [
+     "100000 orders.",
+     "The page shows 100 rows at most, but COUNT counts every row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT COUNT *\nFROM orders;",
+     "why": "A function needs brackets, so this is an error.",
+     "right": "SELECT COUNT(*)\nFROM orders;"
+    },
+    {
+     "wrong": "SELECT COUNT(*)\nFROM orders\nLIMIT 10;",
+     "why": "COUNT gives one row, so LIMIT 10 changes nothing. It does not count only 10 orders.",
+     "right": "SELECT COUNT(*)\nFROM orders;"
+    }
+   ],
+   "remember": [
+    "<code>COUNT(*)</code> counts the rows and gives one number.",
+    "It counts every row, even rows with empty values.",
+    "Use AS to give the number a clear name."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the games",
+     "task": "<p>Count the rows of the games table.</p>",
+     "starter": [
+      "-- Count the games"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>1000 games.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the order lines",
+     "task": "<p>Count the rows of the order_items table, and call the column lines.</p>",
+     "starter": [
+      "-- Count the order lines"
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS lines",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>199985 rows.</li><li>AS gives the column a clear name.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Close the bracket",
+     "task": "<p>This query stops with an error. Fix it so it counts the customers.</p>",
+     "starter": [
+      "SELECT COUNT(*",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every ( needs a ).</li><li>20000 customers.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "count-where",
+   "lesson": "count-where",
+   "title": "COUNT with WHERE",
+   "intro": "<p>Add WHERE to a COUNT query. SQL keeps the <strong>matching rows</strong>, the rows where the condition is true, and COUNT counts only those. Every WHERE test from Section 3 works here: AND, OR, BETWEEN, IN, LIKE and IS NULL. The number is always exact, even when the result would be thousands of rows.</p>",
+   "terms": [
+    {
+     "term": "Matching rows",
+     "say": "The rows where the condition is true."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT COUNT(*)</code>.",
+    "On the next line, write <code>FROM</code> and the table.",
+    "On the next line, write <code>WHERE</code> and the condition.",
+    "Press Run. The number is how many rows match."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-count-where.svg",
+     "alt": "COUNT with WHERE. Of the 100,000 orders, the condition order_date = '2025-12-25' keeps 75 matching rows and leaves out the other 99,925. COUNT(*) then counts the matching rows, so the result is 75."
+    }
+   ],
+   "example": {
+    "title": "cheap Racing games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then try <code>genre = 'Sport'</code>.</p>",
+    "code": [
+     "SELECT COUNT(*)",
+     "FROM games",
+     "WHERE genre = 'Racing'",
+     "  AND price < 10;"
+    ],
+    "explain": [
+     "53 Racing games cost less than 10.",
+     "AND needs both tests to be true."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT COUNT(*)\nWHERE genre = 'Racing'\nFROM games;",
+     "why": "WHERE must come after FROM, so SQL stops with an error.",
+     "right": "SELECT COUNT(*)\nFROM games\nWHERE genre = 'Racing';"
+    },
+    {
+     "wrong": "SELECT COUNT(*)\nFROM customers\nWHERE city = 'seaview';",
+     "why": "With = the capital letters must match, so this counts 0.",
+     "right": "SELECT COUNT(*)\nFROM customers\nWHERE city = 'Seaview';"
+    }
+   ],
+   "remember": [
+    "With WHERE, COUNT counts only the matching rows.",
+    "The result table shows 100 rows at most, but COUNT always counts every row.",
+    "\"How many...?\" on a big table is a job for COUNT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Console games",
+     "task": "<p>How many games are for Console?</p>",
+     "starter": [
+      "-- Console games"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>277 games.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Orders in November 2026",
+     "task": "<p>How many orders were placed from 1 November 2026 to 30 November 2026?</p>",
+     "starter": [
+      "-- Orders in November 2026"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE order_date BETWEEN",
+      "  '2026-11-01'",
+      "  AND '2026-11-30';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2174 orders.</li><li>BETWEEN includes both days.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Quote the text",
+     "task": "<p>This query stops with an error. Fix it so it counts the Console games.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE platform = Console;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text goes in single quotes.</li><li>277 games.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "count-distinct",
+   "lesson": "count-distinct",
+   "title": "COUNT(column) and COUNT(DISTINCT)",
+   "intro": "<p><strong>COUNT(column)</strong> counts the rows where that column is not empty, so it skips NULL. <code>COUNT(*)</code> counts every row. <strong>COUNT(DISTINCT)</strong> counts each different value once: <code>COUNT(DISTINCT genre)</code> tells you how many genres there are, not how many games.</p>",
+   "terms": [
+    {
+     "term": "COUNT(column)",
+     "say": "Counts the rows where that column is not empty."
+    },
+    {
+     "term": "COUNT(DISTINCT)",
+     "say": "Counts each different value once."
+    }
+   ],
+   "steps": [
+    "Decide what to count: every row, the rows with a value, or the different values.",
+    "Use <code>COUNT(*)</code> for every row.",
+    "Use <code>COUNT(column)</code> for the rows where that column is not empty.",
+    "Use <code>COUNT(DISTINCT column)</code> for the different values. DISTINCT goes inside the brackets."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-count-distinct.svg",
+     "alt": "Three ways to count a column of five cities: Seaview, Seaview, empty, Oakport, Seaview. COUNT(*) counts every row and gives 5. COUNT(city) skips the empty city and gives 4. COUNT(DISTINCT city) counts each different city once and gives 2. In the shop there are 20,000 customers, 19,721 with a city, and 8 different cities."
+    }
+   ],
+   "example": {
+    "title": "customers and cities",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add <code>COUNT(DISTINCT city)</code> as a third column.</p>",
+    "code": [
+     "SELECT COUNT(*),",
+     "  COUNT(city)",
+     "FROM customers;"
+    ],
+    "explain": [
+     "20000 customers, 19721 with a city.",
+     "The 279 other rows have a NULL city."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT DISTINCT COUNT(genre)\nFROM games;",
+     "why": "This counts all 1000 games, then removes repeats from a single number. DISTINCT must go inside the brackets.",
+     "right": "SELECT COUNT(DISTINCT genre)\nFROM games;"
+    },
+    {
+     "wrong": "COUNT(city) counts them all",
+     "why": "COUNT(city) skips empty cities: 19721, not 20000. Use COUNT(*) to count every row.",
+     "right": "COUNT(*) counts every row."
+    }
+   ],
+   "remember": [
+    "<code>COUNT(*)</code> counts all rows. <code>COUNT(city)</code> skips rows where city is empty.",
+    "<code>COUNT(DISTINCT genre)</code> counts each different value once.",
+    "DISTINCT goes inside the brackets."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Different platforms",
+     "task": "<p>How many different platforms do the games have?</p>",
+     "starter": [
+      "-- Different platforms"
+     ],
+     "solution": [
+      "SELECT COUNT(DISTINCT",
+      "  platform)",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>4 platforms: PC, Console, Phone and Handheld.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Customers who ordered in 2025",
+     "task": "<p>How many different customers placed an order in 2025?</p>",
+     "starter": [
+      "-- Ordered in 2025"
+     ],
+     "solution": [
+      "SELECT COUNT(DISTINCT",
+      "  customer_id)",
+      "FROM orders",
+      "WHERE order_date BETWEEN",
+      "  '2025-01-01'",
+      "  AND '2025-12-31';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>13282 customers.</li><li>DISTINCT stops a customer who ordered twice from counting twice.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fill the brackets",
+     "task": "<p>This query stops with an error. Fix it so it counts the different genres.</p>",
+     "starter": [
+      "SELECT COUNT(DISTINCT)",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT COUNT(DISTINCT genre)",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>COUNT(DISTINCT) needs a column name.</li><li>7 genres.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
