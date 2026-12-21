@@ -3487,19 +3487,23 @@ def vga_crumb_mid(key):
     return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
 
 
+def vga_tile(href, title, label):
+    """One tile in the home page tile style (icon in a tinted square, title, one-line label), as on the Tools and course pages."""
+    icon = BLOG_ICONS["video-game-articles"]
+    return (f'<a class="card card-link" href="{href}"><div class="card-head"><span class="unit-icon">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg></span>'
+            f'<div><h3 class="card-title">{esc(title)}</h3><p class="card-label">{esc(label)}</p></div></div></a>')
+
+
 def vga_console_cards(posts):
-    """One card per console on the Top 10 Bestselling Games page, with the article's own picture (cards as on the home page)."""
+    """One card per console on the Top 10 Bestselling Games page, (cards as on the home page)."""
     by_id = {p["id"]: p for p in posts}
     order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
     cards = []
     for pid, name in order:
         p = by_id[pid]
-        cards.append(
-            f'<a class="card card-link vga-card" href="{pid}.html">'
-            f'<img class="vga-card-img" src="../../{p["image"]}" alt="" width="1200" height="900" loading="lazy" decoding="async">'
-            f'<div class="card-head"><div><p class="card-label">Top 10</p><h3 class="card-title">{esc(name)}</h3></div></div>'
-            f'<p class="card-text">{esc(p["summary"])}</p></a>')
-    return f'<div class="grid vga-cards">{"".join(cards)}</div>'
+        cards.append(vga_tile(f"{pid}.html", name, "Top 10 best-selling games"))
+    return f'<div class="course-card--tiles"><div class="grid vga-cards">{"".join(cards)}</div></div>'
 
 
 def vga_landing_content():
@@ -3508,9 +3512,9 @@ def vga_landing_content():
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
     picture = (f'<figure class="lesson-figure lesson-figure--third"><img src="../../{VGA_LANDING["image"]}" alt="{esc(VGA_LANDING["image_alt"])}" '
                f'width="{VGA_LANDING["image_size"][0]}" height="{VGA_LANDING["image_size"][1]}"><figcaption>{VGA_LANDING["image_caption"]}</figcaption></figure>\n')
-    card = (f'<div class="grid vga-cards"><a class="card card-link" href="../{VGA_LANDING["category"]}/index.html">'
-            f'<div class="card-head"><div><p class="card-label">{len(posts)} article{"" if len(posts) == 1 else "s"}</p>'
-            f'<h3 class="card-title">{esc(category["label"])}</h3></div></div><p class="card-text">{esc(category["description"])}</p></a></div>')
+    card = ('<div class="course-card--tiles"><div class="grid vga-cards">'
+            + vga_tile(f'../{VGA_LANDING["category"]}/index.html', category["label"], f'{len(posts)} article{"" if len(posts) == 1 else "s"}')
+            + '</div></div>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
