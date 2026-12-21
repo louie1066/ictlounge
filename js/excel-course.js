@@ -25,6 +25,9 @@
    "insdel": true adds the Cells group (Insert Row, Insert Column, Delete Row, Delete Column) and an Undo button; every cell can then be
    changed, and formulas follow their cells. Solution lines like "Insert row 3" or "Delete column B" are applied in order with the cell lines.
    "csv": "SALES.CSV" shows the sheet as a CSV file just opened, with a Save As .xlsx button (check file_type "xlsx"; solution line "Save as xlsx").
+   "names": true adds the Formulas group (Define Name, Name Manager) and an Undo button, and lets the Name Box name the selected cells: type
+   Sold and press Enter. "named": {"Sold": "B2:B9"} starts with names (see 3b). Names work in formulas, such as =SUM(Sold). Solution lines like
+   "Name B2:B9 as Sold" and "Delete name Sold" are applied in order with the cell lines (check named_range, uses_name).
    "sort": true adds the Sort & Filter group (A to Z, Z to A, Sort, Filter, Clear) and an Undo button, and "filter": {"box": "A1:D9",
    "crit": {}} starts with filter arrows (see 4c). Solution lines like "Sort A2:D9 by C: Smallest to Largest" sort and filter. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
@@ -404,8 +407,9 @@
 
   /* cells: { "B2": "raw text as typed" }. Returns { value(key), info(key) }: value is null, a number, text, true/false or an
      XlError; info(key).syntax holds a message when a formula cannot be read; info(key).circular is true for a loop. */
-  function makeSheet(cells) {
+  function makeSheet(cells, names) {
     var cache = {}, busy = {}, notes = {};
+    var hasNames = !!names && Object.keys(names).length > 0;
     function value(key) {
       key = normKey(key) || key;
       if (Object.prototype.hasOwnProperty.call(cache, key)) { return cache[key]; }
@@ -419,7 +423,7 @@
       } else {
         busy[key] = true;
         try {
-          v = evalNode(parseFormula(raw.slice(1)), value);
+          v = evalNode(hasNames ? resolveNames(parseFormula(raw.slice(1)), names) : parseFormula(raw.slice(1)), value);
           if (v === null) { v = 0; }   // =B5 where B5 is empty shows 0, as in Excel
         } catch (e) {
           if (e instanceof XlError) { v = e; }
@@ -510,6 +514,58 @@
     Object.keys(nf).forEach(function (k) { st.fmts[k] = nf[k]; });
     return st;
   }
+
+  /* ---------- 3b. Named cells and ranges (Excel for IGCSE ICT, Section 2) ---------- */
+
+  /* names: { "Sold": "B2:B9", "Rate": "B1" } (the name as typed, and what it refers to; "#REF!" when its cells were deleted).
+     Excel ignores capitals in a name, so Sold, SOLD and sold are the same name. Names always point at the same cells, like $B$2:$B$9. */
+  function findName(names, text) {
+    var u = String(text == null ? "" : text).toUpperCase();
+    var keys = Object.keys(names || {});
+    for (var i = 0; i < keys.length; i++) { if (keys[i].toUpperCase() === u) { return keys[i]; } }
+    return null;
+  }
+  // "" if text can be used as a new name, or a sentence that says why not (Excel's rules)
+  function nameProblem(text, names) {
+    var t = String(text == null ? "" : text);
+    if (t === "") { return "Type a name first, such as Sold or Tax_rate."; }
+    if (/\s/.test(t)) { return "A name cannot have a space in it. Use an underscore instead, such as Tax_rate."; }
+    if (!/^[A-Za-z_]/.test(t)) { return "A name must start with a letter or an underscore, not a number or a sign."; }
+    if (/[^A-Za-z0-9_.]/.test(t)) { return "A name can only use letters, numbers, underscores and full stops."; }
+    if (t.length > 255) { return "A name can be at most 255 characters long."; }
+    if (/^(true|false)$/i.test(t)) { return "TRUE and FALSE are words Excel already uses, so they cannot be names."; }
+    if (parseRef(t) || /^[rc]$/i.test(t) || /^r\d*c\d*$/i.test(t)) { return t.toUpperCase() + " cannot be a name because it looks like a cell reference. Add a word to it, such as " + t + "_total."; }
+    if (findName(names, t)) { return "The name " + findName(names, t) + " is already used. Every name must be different."; }
+    return "";
+  }
+  // Puts the cells a name refers to in place of the name in a parsed formula (a name for one cell becomes a reference, for more a range)
+  function resolveNames(node, names) {
+    if (!node) { return node; }
+    switch (node.type) {
+      case "name":
+        var k = findName(names, node.v);
+        if (k === null) { return node; }
+        var b = boxOf(names[k]);
+        if (!b) { return { type: "err", v: "#REF!" }; }
+        return b.c1 === b.c2 && b.r1 === b.r2 ? { type: "ref", ref: { col: b.c1, row: b.r1 } }
+          : { type: "range", from: { col: b.c1, row: b.r1 }, to: { col: b.c2, row: b.r2 } };
+      case "bin": return { type: "bin", op: node.op, l: resolveNames(node.l, names), r: resolveNames(node.r, names) };
+      case "neg": case "pct": return { type: node.type, a: resolveNames(node.a, names) };
+      case "call": return { type: "call", name: node.name, args: node.args.map(function (a) { return resolveNames(a, names); }) };
+    }
+    return node;
+  }
+  // The names after a row or column is inserted or deleted: what they refer to moves with the cells (a deleted cell leaves #REF!)
+  function adjustNames(names, axis, at, kind) {
+    var out = {};
+    Object.keys(names || {}).forEach(function (k) {
+      var b = names[k];
+      out[k] = b === "#REF!" ? b : adjustRefs("=" + b, axis, at, kind).slice(1).replace(/^#REF!.*$/, "#REF!");
+    });
+    return out;
+  }
+  // What the Name Manager shows in "Refers to": B2:B9 as =Sheet1!$B$2:$B$9 (the sheet is always Sheet1 here)
+  function referText(box) { return box === "#REF!" ? "=Sheet1!#REF!" : "=Sheet1!" + String(box).split(":").map(function (r) { var p = parseRef(r); return "$" + numToCol(p.col) + "$" + p.row; }).join(":"); }
 
   // How Excel's General format shows a number: up to about 10 significant figures, no noise from binary maths (0.1 + 0.2)
   function fmtNumber(n) {
@@ -872,6 +928,12 @@
         return;
       }
       if (/^\s*Save as\s+xlsx\s*$/i.test(line)) { out.push({ file: "xlsx" }); return; }
+      // Section 2 (Excel for IGCSE ICT): "Name B2:B9 as Sold" (a name for those cells) and "Delete name Sold"
+      if ((m = /^\s*Name\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s+as\s+(\S+)\s*$/i.exec(line))) {
+        out.push(boxOf(m[1]) && !nameProblem(m[2], {}) ? { name: { box: boxText(boxOf(m[1])), name: m[2] } } : null);
+        return;
+      }
+      if ((m = /^\s*Delete\s+name\s+(\S+)\s*$/i.exec(line))) { out.push({ delname: m[1] }); return; }
       if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
       // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
       // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
@@ -926,13 +988,19 @@
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
-  /* Applies data ops to st = {cells, fmts, flt, chart} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
+  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  /* Applies data ops to st = {cells, fmts, flt, chart, names} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
       if (!op) { return; }
       if (op.nofilter) { st.flt = null; return; }
-      if (op.insdel) { insDelCells(st, op.insdel.axis, op.insdel.at, op.insdel.kind, st.maxC || 26, st.maxR || 60); return; }
+      if (op.insdel) {
+        insDelCells(st, op.insdel.axis, op.insdel.at, op.insdel.kind, st.maxC || 26, st.maxR || 60);
+        if (st.names) { st.names = adjustNames(st.names, op.insdel.axis, op.insdel.at, op.insdel.kind); }
+        return;
+      }
+      if (op.name) { st.names = st.names || {}; var old = findName(st.names, op.name.name); if (old !== null) { delete st.names[old]; } st.names[op.name.name] = op.name.box; return; }
+      if (op.delname) { var gone = findName(st.names, op.delname); if (gone !== null) { delete st.names[gone]; } return; }
       if (op.file) { st.file = op.file; return; }
       if (op.nochart) { st.chart = null; return; }
       if (op.cf) { st.cf = [Object.assign({}, op.cf)].concat(st.cf || []); return; }
@@ -1310,6 +1378,16 @@
     return { ok: true, got: "" };
   }
 
+  // The named_range check: what the names are now, in words, for {got}
+  function checkNamed(c, names) {
+    var keys = Object.keys(names), k = findName(names, c.name), want = boxOf(c.refers);
+    if (!keys.length) { return { ok: false, got: "no cells have a name yet" }; }
+    if (k === null) { return { ok: false, got: "there is no name " + c.name + " yet. The names so far: " + keys.join(", ") }; }
+    var have = boxOf(names[k]);
+    if (!want || !have || boxText(have) !== boxText(want)) { return { ok: false, got: k + " refers to " + (have ? boxText(have) : "cells that were deleted") }; }
+    return { ok: true, got: "" };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -1329,12 +1407,17 @@
      format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
      sorted and filtered (Section 6): see checkSorted and checkFiltered. chart (Section 7): see checkChart.
      cond_format (Section 8): see checkCond.
+     named_range (Excel for IGCSE ICT): the name "name" refers to exactly "refers" (such as B2:B9). uses_name: the cell's formula uses the name "name".
      ex: { start: {cells, fmts} (the starting sheet), filter, chart, cf (the conditional formatting rules) }. */
   function runChecks(checks, cells, fmts, ex) {
-    var sheet = makeSheet(cells);
-    fmts = fmts || {};
     ex = ex || {};
+    var sheet = makeSheet(cells, ex.names);
+    fmts = fmts || {};
     return (checks || []).map(function (c) {
+      if (c.type === "named_range") {   // the name "name" exists and refers to exactly the cells in "refers" (B2:B9, or B1 for one cell)
+        var nr = checkNamed(c, ex.names || {});
+        return { ok: nr.ok, message: nr.ok ? "" : String(c.fail || "Not yet.").replace("{got}", nr.got) };
+      }
       if (c.type === "file_type") {   // the sheet was saved as this kind of file ("xlsx"): the Save As .xlsx button on a "csv" sheet
         var okf = (ex.file || "csv") === String(c.is || "xlsx");
         return { ok: okf, message: okf ? "" : String(c.fail || "Not yet.").replace("{got}", ex.file === "xlsx" ? ".xlsx" : ".csv") };
@@ -1374,6 +1457,14 @@
             } catch (e) { ok = false; }
           }
           break;
+        case "uses_name":   // the cell's formula uses the name "name" (such as Sold) instead of cell references
+          if (isFormula(raw)) {
+            try {
+              var nt = tokenize(raw.slice(1)), want2 = String(c.name).toUpperCase();
+              ok = nt.some(function (t, i) { return t.t === "id" && t.v === want2 && !(nt[i + 1] && nt[i + 1].t === "("); });
+            } catch (e) { ok = false; }
+          }
+          break;
         case "absolute_ref":
           if (isFormula(raw)) {
             try {
@@ -1407,11 +1498,12 @@
       var m = /^(\s*[A-Z]{1,3}\d+:\s*)?(=.*)$/.exec(line);
       if (!m) { return escHtml(line); }
       var head = m[1] ? '<span class="xl-c-cell">' + escHtml(m[1]) + "</span>" : "";
-      var out = "", re = /("(?:[^"]|"")*"?)|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?(?![A-Za-z(]))|([A-Za-z]+(?=\s*\())|(\d+\.?\d*)/g, pos = 0, k;
+      var out = "", re = /("(?:[^"]|"")*"?)|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?(?![A-Za-z(]))|([A-Za-z]+(?=\s*\())|([A-Za-z_][A-Za-z0-9_.]*)|(\d+\.?\d*)/g, pos = 0, k;
       var f = m[2];
       while ((k = re.exec(f))) {
         out += escHtml(f.slice(pos, k.index));
-        var cls = k[1] ? "ce-str" : k[2] ? "xl-c-ref" : k[3] ? "ce-kw" : "ce-num";
+        if (k[4] && /^(true|false)$/i.test(k[4])) { out += escHtml(k[0]); pos = re.lastIndex; continue; }   // TRUE and FALSE stay plain; any other word is a name (Section 2 of Excel for IGCSE ICT)
+        var cls = k[1] ? "ce-str" : k[2] ? "xl-c-ref" : k[3] ? "ce-kw" : k[4] ? "xl-c-ref" : "ce-num";
         out += '<span class="' + cls + '">' + escHtml(k[0]) + "</span>";
         pos = re.lastIndex;
       }
@@ -1450,7 +1542,13 @@
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
              charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet),
-             insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "" };
+             insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "", names: !!sheet.names, named: startNames(sheet) };
+  }
+  // The starting names of a sheet: "named": {"Sold": "B2:B9"} -> {Sold: "B2:B9"}
+  function startNames(sheet) {
+    var out = {};
+    Object.keys((sheet && sheet.named) || {}).forEach(function (k) { var b = boxOf(String(sheet.named[k]).replace(/\$/g, "")); if (b && !nameProblem(k, out)) { out[k] = boxText(b); } });
+    return out;
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -1463,6 +1561,7 @@
     var hidden = {};     // the rows the filter hides now: {row: true}
     var chart = null;    // the chart, as now (see 4d), or null; cfg.chart holds the starting chart
     var cf = [];         // the conditional formatting rules, newest first (see 4e); cfg.cf holds the starting rules
+    var names = {};      // the names of cells and ranges, {Sold: "B2:B9"} (see 3b); cfg.named holds the starting names
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
     var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
@@ -1483,6 +1582,7 @@
       flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
       chart = edits && Object.prototype.hasOwnProperty.call(edits, "_chart") ? normChart(edits._chart) : (cfg.chart ? Object.assign({}, cfg.chart) : null);
       cf = edits && Object.prototype.hasOwnProperty.call(edits, "_cf") ? normCf(edits._cf) : JSON.parse(JSON.stringify(cfg.cf));
+      names = JSON.parse(JSON.stringify(edits && edits._names && typeof edits._names === "object" ? edits._names : cfg.named));
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
       Object.keys(ef).forEach(function (k) { var nk = normKey(k); if (!nk) { return; } if (ef[k] && Object.keys(ef[k]).length) { fmts[nk] = Object.assign({}, ef[k]); } else { delete fmts[nk]; } });
@@ -1498,6 +1598,7 @@
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
       if (JSON.stringify(cf) !== JSON.stringify(cfg.cf)) { out._cf = JSON.parse(JSON.stringify(cf)); }   // saved conditional formatting rules
+      if (JSON.stringify(names) !== JSON.stringify(cfg.named)) { out._names = JSON.parse(JSON.stringify(names)); }   // saved names
       if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
       if (cfg.csv && fileType === "xlsx") { out._file = "xlsx"; }   // saved as an .xlsx workbook
       if (JSON.stringify(flt) !== JSON.stringify(cfg.flt)) { out._flt = flt ? JSON.parse(JSON.stringify(flt)) : null; }   // saved filter arrows and choices
@@ -1505,7 +1606,7 @@
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.insdel || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.insdel || cfg.names || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -1520,6 +1621,15 @@
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { bar.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     bar.setAttribute("enterkeyhint", "done");
     top.appendChild(nameBox);
+    var nameList = null;   // the small arrow beside the Name Box that lists the names (Excel has one too), on a sheet that can name cells
+    if (cfg.names) {
+      nameBox.setAttribute("aria-label", "Name Box: the selected cell. Type a cell reference such as B3 or a range such as A1:D1 and press Enter to select it. Select cells and type a name such as Sold, then press Enter, to give them that name. Type a name that exists to select its cells.");
+      nameList = elx("button", "xl-namelist", "\u25be");
+      nameList.type = "button";
+      nameList.title = "Names: choose a name to select its cells";
+      nameList.setAttribute("aria-label", "Names: choose a name to select its cells");
+      top.appendChild(nameList);
+    }
     top.appendChild(fx);
     top.appendChild(bar);
 
@@ -1595,7 +1705,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort || cfg.charts || cfg.cond || cfg.insdel) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert or delete needs undoing
+    if (cfg.sort || cfg.charts || cfg.cond || cfg.insdel || cfg.names) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert, delete or name needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -1647,6 +1757,10 @@
       help.textContent += coarse ? " Cells: tap a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. Undo brings the sheet back."
         : " Cells: click a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. A new row goes above the selected cell and a new column to its left. Ctrl + Z undoes.";
     }
+    if (cfg.names) {
+      help.textContent += coarse ? " Names: select the cells, type a name in the Name Box and press Enter. Define Name, Name Manager and Undo are above the sheet."
+        : " Names: select the cells, type a name with no spaces in the Name Box and press Enter. Typing a name that exists selects its cells. Define Name and Name Manager are above the sheet. Ctrl + Z undoes.";
+    }
     if (cfg.csv) {
       help.textContent += " This sheet is a CSV file that has just been opened. Click Save As .xlsx above the sheet to save it as an Excel workbook.";
     }
@@ -1655,7 +1769,7 @@
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.insdel ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.insdel || cfg.names ? makeRibbon() : null;
     // A "csv" sheet starts as a CSV file that has just been opened. Save As .xlsx makes it a workbook (File > Save As in Excel).
     var fileBar = null, fileName = null, fileNote = null, fileBtn = null;
     if (cfg.csv) {
@@ -1738,7 +1852,7 @@
           cleared = rest.filter(function (k) { return (cells[k] || "") !== ""; });
         }
       }
-      if (op.dp) { op.from = shownDecimals(makeSheet(cells).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
+      if (op.dp) { op.from = shownDecimals(makeSheet(cells, names).value(selKey()), fmts[selKey()], cells[selKey()] || ""); op.cells = cells; }
       applyOp(fmts, b, op);
       var group = [], all = {};
       Object.keys(before).concat(Object.keys(fmts)).forEach(function (k) { all[k] = 1; });
@@ -1756,7 +1870,7 @@
     function makeRibbon() {
       var el = elx("div", "xl-ribbon"), ctl = {};
       el.setAttribute("role", "toolbar");
-      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.cond ? "Home tab, Conditional Formatting. These buttons colour the cells that meet a rule." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : cfg.insdel ? "Home tab, Cells group. These buttons insert and delete a row or column." : "Data tab. These buttons sort and filter the table.");
+      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.cond ? "Home tab, Conditional Formatting. These buttons colour the cells that meet a rule." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : cfg.insdel ? "Home tab, Cells group. These buttons insert and delete a row or column." : cfg.names ? "Formulas tab, Defined Names group. These buttons name cells and list the names." : "Data tab. These buttons sort and filter the table.");
       function group(name) {
         var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
         g.setAttribute("role", "group");
@@ -1794,6 +1908,11 @@
         ctl.inscol = btn(cg, "xl-rb-ins", "Insert Column", "Insert Column: add a blank column to the left of the selected cell. The columns on the right move over.", function () { doInsDel("col", "ins"); });
         ctl.delrow = btn(cg, "xl-rb-del", "Delete Row", "Delete Row: remove the whole row of the selected cell. The rows below move up.", function () { doInsDel("row", "del"); });
         ctl.delcol = btn(cg, "xl-rb-del", "Delete Column", "Delete Column: remove the whole column of the selected cell. The columns on the right move left.", function () { doInsDel("col", "del"); });
+      }
+      if (cfg.names) {   // Excel's Formulas tab > Defined Names group: Define Name and Name Manager
+        var dn = group("Defined Names");
+        ctl.defname = btn(dn, "xl-rb-defname", "Define Name", "Define Name: give the selected cells a name, such as Sold", function () { openDefineName(); });
+        ctl.nameman = btn(dn, "xl-rb-nameman", "Name Manager", "Name Manager: see every name and what it refers to, and delete a name", function () { openNameManager(); });
       }
       if (cfg.sort) {   // Excel's Data tab > Sort & Filter group
         var sf = group("Sort & Filter");
@@ -2033,7 +2152,7 @@
         var t = inp.value.trim();
         if (t === "") { say("Type a value in the box first, such as 5.", true); inp.focus(); return; }
         if (t.charAt(0) === "=") { say("Type a number or a word in the box. This page does not take a formula or a cell reference there.", true); inp.focus(); return; }
-        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells), hits = 0;
+        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells, names), hits = 0;
         boxKeys(b).forEach(function (k) { if (cfPass(rule, (cells[k] || "") === "" ? null : sh.value(k))) { hits++; } });
         closePanel();
         setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". " + (hits === 1 ? "1 cell meets" : hits + " cells meet") + " the rule now.");
@@ -2052,6 +2171,126 @@
       var gone = cf.length - left.length;
       setCf(left, "Cleared " + (gone === 1 ? "1 rule" : gone + " rules") + (all ? " from the entire sheet." : " from " + boxText(b) + ".") + " " + (coarse ? "Undo" : "Ctrl + Z") + " brings " + (gone === 1 ? "it" : "them") + " back.");
     }
+
+    // --- Named cells and ranges: the Name Box, Formulas > Define Name and the Name Manager (see 3b) ---
+    function namesLocked() { if (cfg.lockAll) { say("This sheet is a solution to look at. Try the names in the practice sheet."); return true; } return false; }
+    function setNames(next, msg, bad) {
+      undo.push([{ names: true, before: JSON.parse(JSON.stringify(names)) }]);
+      if (undo.length > 100) { undo.shift(); }
+      names = next;
+      paint();
+      markSel();
+      if (o.onChange) { o.onChange(edits()); }
+      say(msg, bad);
+    }
+    // Names text (typed in the Name Box or in the Define Name box) for the cells in b. Returns true when the name was made.
+    function defineName(text, b) {
+      if (namesLocked()) { return false; }
+      var problem = nameProblem(text, names);
+      if (problem) { say(problem, true); return false; }
+      var next = JSON.parse(JSON.stringify(names));
+      next[text] = boxText(b);
+      setNames(next, "Named " + boxText(b) + " as " + text + ". You can now type " + text + " in a formula instead of " + boxText(b) + ". " + (coarse ? "Undo" : "Ctrl + Z") + " takes the name away again.");
+      return true;
+    }
+    function goBox(nb) {
+      select(nb.c1, nb.r1);
+      if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); }
+    }
+    function goName(k) {
+      var nb = boxOf(names[k]);
+      if (!nb) { say("The name " + k + " refers to cells that were deleted, so it shows #REF!. Delete the name in the Name Manager.", true); return; }
+      if (nb.c2 > cfg.cols || nb.r2 > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); return; }
+      goBox(nb);
+      say(k + " is " + boxText(nb) + ".");
+    }
+    function sortedNames() { return Object.keys(names).sort(function (a, b) { return a.toUpperCase() < b.toUpperCase() ? -1 : 1; }); }
+    function openNameList() {   // the arrow beside the Name Box
+      if (editing && !commit()) { return; }
+      var keys = sortedNames();
+      panelOpen("Names in this workbook", "xl-namelistbox");
+      if (!keys.length) { panel.appendChild(elx("p", "xl-ce-note", "There are no names yet. Select cells, type a name in the Name Box and press Enter.")); }
+      var list = elx("div", "xl-nl-list");
+      keys.forEach(function (k) {
+        var bt = elx("button", "quiz-button pdf-secondary xl-nl-item");
+        bt.type = "button";
+        bt.appendChild(elx("strong", null, k));
+        bt.appendChild(elx("span", null, " " + (names[k] === "#REF!" ? "#REF!" : names[k])));
+        bt.addEventListener("click", function () { closePanel(false); goName(k); focusGrid(); });
+        list.appendChild(bt);
+      });
+      panel.appendChild(list);
+      var row = elx("div", "xl-panel-buttons"), cl = elx("button", "quiz-button pdf-secondary xl-panel-cancel", "Close");
+      cl.type = "button";
+      cl.addEventListener("click", function () { closePanel(); });
+      row.appendChild(cl);
+      panel.appendChild(row);
+      (list.firstChild || cl).focus();
+    }
+    function openDefineName() {   // Formulas > Define Name
+      if (namesLocked() || editing && !commit()) { return; }
+      var b = box();
+      panelOpen("New Name", "xl-defname");
+      var l1 = elx("label", "xl-cf-lead", "Name:"), i1 = elx("input", "xl-cf-value xl-dn-name");
+      i1.type = "text"; i1.id = "xl-dnn-" + n; l1.setAttribute("for", i1.id);
+      var l2 = elx("label", "xl-cf-lead", "Refers to:"), i2 = elx("input", "xl-cf-value xl-dn-refers");
+      i2.type = "text"; i2.id = "xl-dnr-" + n; l2.setAttribute("for", i2.id);
+      i2.value = referText(boxText(b));
+      [i1, i2].forEach(function (i) { i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.setAttribute("spellcheck", "false"); });
+      panel.appendChild(l1); panel.appendChild(i1); panel.appendChild(l2); panel.appendChild(i2);
+      panel.appendChild(elx("p", "xl-ce-note", "A name starts with a letter or an underscore and has no spaces, such as Sold or Tax_rate. Refers to shows the selected cells and can be changed."));
+      function ok() {
+        var nb = boxOf(i2.value.trim().replace(/^=/, "").replace(/^'?Sheet1'?!/i, "").replace(/\$/g, ""));
+        if (!nb) { say("Refers to needs cells such as =Sheet1!$B$2:$B$9.", true); i2.focus(); return; }
+        if (nb.c2 > cfg.cols || nb.r2 > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); i2.focus(); return; }
+        var nm = i1.value.trim();
+        var problem = nameProblem(nm, names);
+        if (problem) { say(problem, true); i1.focus(); return; }
+        closePanel();
+        defineName(nm, nb);
+      }
+      [i1, i2].forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } }); });
+      panelButtons("OK", ok);
+      i1.focus();
+      say("Define Name: type the name, check Refers to, then click OK.");
+    }
+    function openNameManager() {   // Formulas > Name Manager
+      if (editing && !commit()) { return; }
+      var keys = sortedNames();
+      panelOpen("Name Manager", "xl-namemgr");
+      if (!keys.length) { panel.appendChild(elx("p", "xl-ce-note", "There are no names yet. Select cells, type a name in the Name Box and press Enter.")); }
+      else {
+        var wrap = elx("div", "xl-nm-wrap"), tb = elx("table", "xl-nm-table"), hd = elx("tr");
+        ["Name", "Refers to", ""].forEach(function (h) { var th = elx("th", null, h); th.scope = "col"; hd.appendChild(th); });
+        var thead = elx("thead"); thead.appendChild(hd); tb.appendChild(thead);
+        var tbody = elx("tbody");
+        keys.forEach(function (k) {
+          var tr = elx("tr"), tdn = elx("td", "xl-nm-name", k), tdr = elx("td", "xl-nm-refers", referText(names[k])), tdb = elx("td");
+          var del = elx("button", "quiz-button pdf-secondary xl-nm-del", "Delete");
+          del.type = "button";
+          del.setAttribute("aria-label", "Delete the name " + k);
+          del.addEventListener("click", function () {
+            var next = JSON.parse(JSON.stringify(names));
+            delete next[k];
+            setNames(next, "Deleted the name " + k + ". A formula that used it now shows #NAME?. " + (coarse ? "Undo" : "Ctrl + Z") + " brings it back.");
+            openNameManager();
+          });
+          tdb.appendChild(del);
+          tr.appendChild(tdn); tr.appendChild(tdr); tr.appendChild(tdb);
+          tbody.appendChild(tr);
+        });
+        tb.appendChild(tbody);
+        wrap.appendChild(tb);
+        panel.appendChild(wrap);
+      }
+      var row = elx("div", "xl-panel-buttons"), cl = elx("button", "quiz-button xl-panel-ok", "Close");
+      cl.type = "button";
+      cl.addEventListener("click", function () { closePanel(); });
+      row.appendChild(cl);
+      panel.appendChild(row);
+      cl.focus();
+    }
+    if (nameList) { nameList.addEventListener("click", function () { openNameList(); }); }
 
     // --- Sort & Filter (Data tab): sort buttons, the Sort box, the Sort Warning, filter arrows and their menus (see 4c) ---
     function closePanel(back) { panel.hidden = true; panel.textContent = ""; if (back !== false) { focusGrid(); } }
@@ -2076,7 +2315,7 @@
     }
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closePanel(); say("Cancelled. Nothing changed."); } });
     function colType(col, r1, r2) {   // "date", "number" or "text": what most of the column holds (for the words on the sort buttons)
-      var sh = makeSheet(cells), nums = 0, dates = 0, texts = 0;
+      var sh = makeSheet(cells, names), nums = 0, dates = 0, texts = 0;
       for (var r = r1; r <= r2; r++) {
         var k = refKey(col, r), raw = cells[k] || "";
         if (raw === "") { continue; }
@@ -2086,7 +2325,7 @@
       return nums > texts ? (dates > nums / 2 ? "date" : "number") : "text";
     }
     var ORDER = { text: ["A to Z", "Z to A"], number: ["Smallest to Largest", "Largest to Smallest"], date: ["Oldest to Newest", "Newest to Oldest"] };
-    function headName(col, row) { var t = display(makeSheet(cells).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
+    function headName(col, row) { var t = display(makeSheet(cells, names).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
     function visibleRows(b) { return rowsOf(b).filter(function (r) { return !hidden[r]; }); }
     /* Sorts box b by column col. header: the top row stays where it is. Every row moves as a whole, with its formats. */
     function sortIn(b, col, desc, header) {
@@ -2217,7 +2456,7 @@
       if (!flt) { return; }
       if (cfg.lockAll) { say("This sheet is a solution to look at. Try the filter in the practice sheet."); return; }
       var fb = boxOf(flt.box), L = numToCol(col), name = headName(col, fb.r1), crit = flt.crit[L] || null;
-      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells);
+      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells, names);
       panelOpen("Filter arrow: column " + L + " (" + name + ")", "xl-panel--filter");
       var sorts = elx("div", "xl-panel-row");
       ORDER[type].forEach(function (w, i) {
@@ -2299,9 +2538,15 @@
 
     // --- Drawing ---
     function selKey() { return refKey(sel.col, sel.row); }
+    // What the Name Box shows: the name of the selected cells if they have one, as in Excel, otherwise the active cell
+    function boxLabel() {
+      if (!cfg.names) { return selKey(); }
+      var here = boxText(box()), hit = sortedNames().filter(function (k) { return names[k] === here; })[0];
+      return hit !== undefined ? hit : selKey();
+    }
     function paint() {
       paintFile();
-      var sh = makeSheet(cells);
+      var sh = makeSheet(cells, names);
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
         var td = tds[key], raw = cells[key] || "";
@@ -2409,7 +2654,7 @@
       Object.keys(rowHeads).forEach(function (rr) { rowHeads[rr].classList.toggle("is-sel", Number(rr) >= b.r1 && Number(rr) <= b.r2); });
       placeHandle();
       scroll.setAttribute("aria-activedescendant", tds[key].id);
-      if (DOC.activeElement !== nameBox) { nameBox.value = key; }
+      if (DOC.activeElement !== nameBox) { nameBox.value = boxLabel(); }
       if (!editing || editing.from !== "bar") { if (!editing) { bar.value = cells[key] || ""; } }
       bar.readOnly = locked(key);
       if (ribbon) { ribbon.refresh(); }
@@ -2615,7 +2860,7 @@
       root.classList.remove("is-editing");
       setCell(key, raw);
       bar.value = cells[selKey()] || "";
-      var v = makeSheet(cells).value(key);
+      var v = makeSheet(cells, names).value(key);
       if (raw !== "") { say(key + " now shows " + (display(v) || "nothing") + (isFormula(raw) ? " (formula " + raw + ")" : "") + "."); }
       return true;
     }
@@ -2860,16 +3105,23 @@
     nameBox.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
-        var nb = boxOf(nameBox.value.trim());
+        var typed = nameBox.value.trim(), nb = boxOf(typed);
+        if (!nb && cfg.names) {   // not a cell reference: a name that exists goes to its cells, a new name names the selected cells
+          if (editing && !commit()) { return; }
+          var known = findName(names, typed);
+          if (known !== null) { goName(known); focusGrid(); }
+          else if (defineName(typed, box())) { focusGrid(); }
+          return;
+        }
         if (!nb) { say("Type a cell reference such as B3, or a range such as A1:D1, then press Enter.", true); return; }
         if (nb.c2 > cfg.cols || nb.r2 > cfg.rows) { say("This practice sheet only goes up to " + refKey(cfg.cols, cfg.rows) + ".", true); return; }
         if (editing && !commit()) { return; }
         select(nb.c1, nb.r1);
         if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); nameBox.value = boxText(nb); } else { say("Moved to " + selKey() + "."); }
         focusGrid();
-      } else if (e.key === "Escape") { nameBox.value = selKey(); focusGrid(); }
+      } else if (e.key === "Escape") { nameBox.value = boxLabel(); focusGrid(); }
     });
-    nameBox.addEventListener("blur", function () { nameBox.value = selKey(); });
+    nameBox.addEventListener("blur", function () { nameBox.value = boxLabel(); });
 
     // --- Column widths: drag the line at the right of a column letter, or double-click it to fit ---
     var measure = null;
@@ -2929,9 +3181,10 @@
     function doInsDel(axis, kind) {
       if (editing) { cancel(); }
       var at = axis === "row" ? sel.row : sel.col;
-      undo.push([{ snap: true, cells: JSON.parse(JSON.stringify(cells)), fmts: JSON.parse(JSON.stringify(fmts)) }]);
+      undo.push([{ snap: true, cells: JSON.parse(JSON.stringify(cells)), fmts: JSON.parse(JSON.stringify(fmts)), names0: JSON.parse(JSON.stringify(names)) }]);
       if (undo.length > 100) { undo.shift(); }
       insDelCells({ cells: cells, fmts: fmts }, axis, at, kind, cfg.cols, cfg.rows);
+      names = adjustNames(names, axis, at, kind);
       paint();
       if (o.onChange) { o.onChange(edits()); }
       var nm = axis === "row" ? "row " + at : "column " + numToCol(at), dir = axis === "row" ? (kind === "ins" ? "down" : "up") : (kind === "ins" ? "right" : "left");
@@ -2947,6 +3200,7 @@
         Object.keys(fmts).forEach(function (k) { delete fmts[k]; });
         Object.keys(u[0].cells).forEach(function (k) { cells[k] = u[0].cells[k]; });
         Object.keys(u[0].fmts).forEach(function (k) { fmts[k] = u[0].fmts[k]; });
+        names = JSON.parse(JSON.stringify(u[0].names0 || {}));
         paint();
         if (o.onChange) { o.onChange(edits()); }
         say("Undone: the rows and columns are back as they were.");
@@ -2956,6 +3210,7 @@
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
         if (x.cf) { cf = JSON.parse(JSON.stringify(x.before)); return; }
+        if (x.names) { names = JSON.parse(JSON.stringify(x.before)); return; }
         if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
         if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
       });
@@ -2963,6 +3218,7 @@
       if (o.onChange) { o.onChange(edits()); }
       if (u[0].chart) { markSel(); say("Undone: the chart is back as it was."); return; }
       if (u[0].cf) { markSel(); say("Undone: the conditional formatting is back as it was."); return; }
+      if (u[0].names) { markSel(); say("Undone: the names are back as they were."); return; }
       if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
       u.forEach(function (x) {   // select the cells that changed back, as Excel does
@@ -2986,7 +3242,8 @@
       fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
+      names: function () { return JSON.parse(JSON.stringify(names)); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, names: names, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; names = st.names; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
       setCell: function (key, raw) { var nk = normKey(key); if (!nk) { return; } if (raw === "" || raw == null) { delete cells[nk]; } else { cells[nk] = String(raw); } paint(); },
       file: function () { return cfg.csv ? fileType : ""; },
       chart: function () { return chart ? Object.assign({}, chart) : null; },
@@ -3051,7 +3308,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file() });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file(), names: sh.names() });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -3094,7 +3351,7 @@
       box.xlSheet = {
         get: function () { return sh.edits(); },
         set: function (v) {   // v: solution text (cell lines and "Format A1:D1: Bold" lines) or saved edits
-          if (typeof v === "string" && /^\s*(Insert|Delete)\s+(row|column)\s/im.test(v)) {   // insert and delete: the lines are applied in order
+          if (typeof v === "string" && /^\s*((Insert|Delete)\s+(row|column)\s|Delete\s+name\s|Name\s+[A-Za-z]{1,3}\d+(:[A-Za-z]{1,3}\d+)?\s+as\s)/im.test(v)) {   // insert, delete and names: the lines are applied in order
             sh.setEdits({});
             v.split("\n").forEach(function (line) {
               var ops = parseDataOps(line), m, fo = parseFormatOps(line);
@@ -3237,7 +3494,7 @@
   var api = { adjustRefs: adjustRefs, insDelCells: insDelCells, colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
     parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
-    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, nameProblem: nameProblem, findName: findName, adjustNames: adjustNames, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

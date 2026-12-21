@@ -60,5 +60,50 @@ def section_1():
         print("wrote", OUT / name)
 
 
+def section_2():
+    from openpyxl.workbook.defined_name import DefinedName
+    days = [("Mon", 18), ("Tue", 25), ("Wed", 12), ("Thu", 30), ("Fri", 21)]
+    steps = ["Exam task: The Book Fair",
+             "1. Name cell B1 as Price (click B1, type Price in the Name Box, press Enter).",
+             "2. Name the range B4:B8 as Sold.",
+             "3. In C4 to C8 type formulas for the income: =Price*B4 and so on.",
+             "4. In B10 use SUM with the name Sold.",
+             "5. In B11 use MAX with the name Sold.",
+             "6. In B12 use AVERAGE with the name Sold.",
+             "7. Check your names in Formulas > Name Manager, then save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        ws["A1"], ws["B1"] = "Price per book", 4
+        ws["A1"].font = BOLD
+        for c, h in enumerate(("Day", "Books sold", "Income"), 1):
+            ws.cell(row=3, column=c, value=h).font = BOLD
+        for r, (d, n) in enumerate(days, 4):
+            ws.cell(row=r, column=1, value=d)
+            ws.cell(row=r, column=2, value=n)
+            if answer:
+                ws.cell(row=r, column=3, value=f"=Price*B{r}")
+        for r, h in ((10, "Total sold"), (11, "Most sold"), (12, "Average sold")):
+            ws.cell(row=r, column=1, value=h).font = BOLD
+        if answer:
+            wb.defined_names["Price"] = DefinedName("Price", attr_text="Sheet1!$B$1")
+            wb.defined_names["Sold"] = DefinedName("Sold", attr_text="Sheet1!$B$4:$B$8")
+            ws["B10"], ws["B11"], ws["B12"] = "=SUM(Sold)", "=MAX(Sold)", "=AVERAGE(Sold)"
+            ws["F1"] = "Model answer: compare it with your own work."
+            ws["F1"].font = NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=6, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["B"].width = 12
+        ws.column_dimensions["F"].width = 76
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-2-model-answer.xlsx" if answer else "section-2-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

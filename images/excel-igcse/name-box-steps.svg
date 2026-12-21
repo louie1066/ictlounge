@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps: click the cell B1, click the Name Box and type Price, then press Enter. Afterwards the Name Box shows Price whenever B1 is selected</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name a cell with the Name Box</text>
+  <rect x="24" y="66" width="184" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="116" y="102" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="116" y="140" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Select the cell</text>
+  <text x="116" y="172" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Click B1</text>
+  <path d="M210 140H226" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="228" y="66" width="184" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="102" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="320" y="140" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type the name</text>
+  <text x="320" y="172" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Price, in Name Box</text>
+  <path d="M414 140H430" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="432" y="66" width="184" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="524" y="102" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="524" y="140" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Press Enter</text>
+  <text x="524" y="172" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">The name is made</text>
+  <rect x="24" y="250" width="592" height="56" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="36" y="260" width="110" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="91" y="286" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <text x="170" y="286" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">=</text>
+  <text x="200" y="286" font-size="20" text-anchor="start" fill="#1e293b" font-style="italic" xml:space="preserve">fx</text>
+  <text x="250" y="286" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="24" y="330" width="592" height="124" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="366" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Now the Name Box shows Price whenever B1 is selected.</text>
+  <text x="320" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Type Price in the Name Box later,</text>
+  <text x="320" y="428" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">and Excel takes you back to B1.</text>
+</svg>
