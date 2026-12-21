@@ -687,6 +687,96 @@ def section_6():
     write("sql-check-change.svg", svg(ALT6["check"], parts))
 
 
+def section_7():
+    """Section 7 Making Your Own Tables. The shop's own tables (games, customers) appear by name only."""
+    from make_sql_section7 import ALT7
+
+    # 1. CREATE TABLE anatomy
+    parts = [text(320, 34, "CREATE TABLE makes a new table", size=26, bold=True),
+             panel(100, 52, 440, 150), *code_lines(120, 84, [[("CREATE TABLE ", KW), ("pets", NAME), (" (", PUN)], [("  pet_id ", NAME), ("INTEGER", KW), (",", PUN)],
+                                                          [("  name ", NAME), ("TEXT", KW), (",", PUN)], [("  age ", NAME), ("INTEGER", KW)], [(");", PUN)]], size=20, lh=28),
+             arrow("M320 210V240"),
+             *grid(60, 250, ["pet_id", "name", "age"], [], [140, 160, 110], size=19, rh=40),
+             text(550, 277, "0 rows", size=22, bold=True, fill=LINE),
+             box(40, 316, 270, 70, BLUE, rx=10), text(175, 346, "name, then type", size=21, bold=True), text(175, 372, "for each column", size=21, bold=True),
+             box(330, 316, 270, 70, GREEN, rx=10), text(465, 346, "commas between", size=21, bold=True), text(465, 372, "the columns", size=21, bold=True),
+             box(40, 404, 560, 60, AMBER, rx=10), text(320, 440, "A new table is empty: columns, no rows.", size=22, bold=True)]
+    write("sql-create-table.svg", svg(ALT7["create"], parts))
+
+    # 2. Four data types
+    def card(x, y, col, word, what, eg):
+        return [box(x, y, 280, 170, col, rx=12), text(x + 140, y + 44, word, size=28, bold=True, mono=True), text(x + 140, y + 86, what, size=20),
+                text(x + 140, y + 120, eg, size=21, mono=True, bold=True, fill=col[1])]
+    parts = [text(320, 34, "Four data types", size=26, bold=True),
+             *card(30, 52, BLUE, "INTEGER", "whole numbers", "2024   12"), *card(330, 52, GREEN, "TEXT", "words and letters", "'Rex'  '0712345'"),
+             *card(30, 238, AMBER, "REAL", "has a decimal point", "6.99   12.5"), *card(330, 238, PURPLE, "DATE", "text, year first", "'2026-12-21'"),
+             box(40, 426, 560, 44, GREY, rx=10), text(320, 456, "Pick the type that fits the facts.", size=21, bold=True)]
+    write("sql-column-types.svg", svg(ALT7["types"], parts))
+
+    # 3. AUTOINCREMENT counts for you
+    parts = [text(320, 32, "SQL counts for you", size=26, bold=True),
+             *grid(40, 52, ["pet_id", "name"], [[1, "Rex"], [2, "Mia"], [3, "Sam"]], [110, 150], size=19, rh=36, hl={(0, 0): GRN2, (1, 0): GRN2, (2, 0): GRN2}),
+             box(330, 60, 270, 120, GRN2, rx=10), text(465, 98, "You gave only", size=20, bold=True), text(465, 124, "the names.", size=20, bold=True), text(465, 158, "SQL gave 1, 2, 3.", size=20, bold=True),
+             text(320, 228, "Delete Sam (3), then add Zed", size=21, bold=True, fill=LINE),
+             arrow("M320 236V254"),
+             *grid(40, 264, ["pet_id", "name"], [[1, "Rex"], [2, "Mia"], [4, "Zed"]], [110, 150], size=19, rh=36, hl={(2, 0): AMBER}),
+             box(330, 272, 270, 120, AMBER, rx=10), text(465, 310, "Zed gets 4,", size=21, bold=True), text(465, 338, "not 3.", size=21, bold=True), text(465, 372, "3 is never reused.", size=19),
+             box(40, 424, 560, 48, BLUE, rx=10), text(320, 455, "INTEGER PRIMARY KEY AUTOINCREMENT", size=20, bold=True, mono=True)]
+    write("sql-primary-auto.svg", svg(ALT7["primary"], parts))
+
+    # 4. NOT NULL and DEFAULT
+    parts = [text(320, 32, "Two rules for a column", size=26, bold=True),
+             panel(60, 48, 520, 78), *code_lines(80, 82, [[("name ", NAME), ("TEXT NOT NULL", KW), (",", PUN)], [("city ", NAME), ("TEXT DEFAULT ", KW), ("'Unknown'", STR)]], size=20, lh=30),
+             box(30, 150, 285, 130, RED, rx=10), text(172, 184, "Only a city given", size=21, bold=True), text(172, 216, "Refused: name", size=20), text(172, 244, "must have a value.", size=20),
+             box(325, 150, 285, 130, GREEN, rx=10), text(467, 184, "Only a name given", size=21, bold=True), text(467, 216, "SQL fills in the", size=20), text(467, 244, "city for you.", size=20),
+             text(172, 330, "No row is added.", size=22, bold=True, fill=RED[1]),
+             *grid(340, 300, ["name", "city"], [["Mia", "Unknown"]], [100, 170], size=19, rh=38, hl={(0, 1): AMBER}),
+             box(40, 410, 560, 56, BLUE, rx=10), text(320, 446, "NOT NULL: always needed.  DEFAULT: filled in.", size=21, bold=True)]
+    write("sql-not-null-default.svg", svg(ALT7["notnull"], parts))
+
+    # 5. A new table fills up
+    def stage(y, n, lines, rows, note):
+        out = [f'<circle cx="26" cy="{y + 45}" r="18" fill="{AMBER[1]}"/>', text(26, y + 52, str(n), size=21, bold=True, fill="#ffffff"),
+               panel(52, y, 270, 98), *code_lines(66, y + 32, lines, size=18, lh=26),
+               *grid(345, y + 6, ["book_id", "title"], rows, [95, 190], size=18, rh=36, hl={(len(rows) - 1, c): GRN2 for c in range(2)} if rows else None)]
+        out.append(text(345 + 142, y + 6 + 36 * (len(rows) + 1) + 24, note, size=19, bold=True, fill=LINE))
+        return out
+    parts = [text(320, 32, "A new table fills up", size=26, bold=True),
+             *stage(44, 1, [[("CREATE TABLE ", KW), ("books", NAME)], [("  (book_id, title...);", NAME)]], [], "0 rows"),
+             *stage(148, 2, [[("INSERT INTO ", KW), ("books", NAME)], [("VALUES ", KW), ("('Moon Pirates'", STR)], [("  ...);", NAME)]], [[1, "Moon Pirates"]], "1 row"),
+             *stage(262, 3, [[("INSERT INTO ", KW), ("books", NAME)], [("VALUES ", KW), ("('Cake Wars'", STR)], [("  ...);", NAME)]], [[1, "Moon Pirates"], [2, "Cake Wars"]], "2 rows"),
+             box(40, 424, 560, 48, AMBER, rx=10), text(320, 455, "Each INSERT adds a row. SQL numbers it.", size=21, bold=True)]
+    write("sql-new-rows.svg", svg(ALT7["newrows"], parts))
+
+    # 6. ADD COLUMN
+    parts = [text(320, 32, "ADD COLUMN on a table with rows", size=26, bold=True),
+             panel(100, 46, 440, 66), *code_lines(120, 76, [[("ALTER TABLE ", KW), ("pets", NAME)], [("ADD COLUMN ", KW), ("colour TEXT", NAME), (";", PUN)]], size=20, lh=28),
+             text(150, 148, "Before", size=22, bold=True), text(470, 148, "After", size=22, bold=True),
+             *grid(30, 160, ["pet_id", "name"], [[1, "Rex"], [2, "Mia"]], [100, 130], size=18, rh=36),
+             arrow("M270 214H300"),
+             *grid(320, 160, ["pet_id", "name", "colour"], [[1, "Rex", "NULL"], [2, "Mia", "NULL"]], [90, 100, 110], size=18, rh=36, hl={(0, 2): AMBER, (1, 2): AMBER}),
+             text(320, 296, "With a DEFAULT, old rows get it instead:", size=20, bold=True),
+             panel(30, 318, 250, 66), *code_lines(44, 346, [[("ADD COLUMN ", KW), ("colour TEXT", NAME)], [("  DEFAULT ", KW), ("'brown'", STR)]], size=18, lh=26),
+             arrow("M285 352H312"),
+             *grid(320, 308, ["pet_id", "name", "colour"], [[1, "Rex", "brown"], [2, "Mia", "brown"]], [90, 100, 110], size=18, rh=36, hl={(0, 2): GRN2, (1, 2): GRN2}),
+             box(40, 428, 560, 44, AMBER, rx=10), text(320, 457, "NULL means empty. The old rows were first.", size=21, bold=True)]
+    write("sql-alter-add.svg", svg(ALT7["alter"], parts))
+
+    # 7. DROP TABLE
+    def tab(x, y, name, col, dash=False):
+        if dash:
+            return [f'<rect x="{x}" y="{y}" width="240" height="46" rx="10" fill="#ffffff" stroke="{col}" stroke-width="3" stroke-dasharray="8 6"/>', text(x + 120, y + 31, name, size=22, bold=True, fill=col)]
+        return [box(x, y, 240, 46, col, rx=10), text(x + 120, y + 31, name, size=22, bold=True, mono=True)]
+    parts = [text(320, 32, "DROP TABLE deletes a table", size=26, bold=True),
+             panel(150, 46, 340, 56), *code_lines(172, 82, [[("DROP TABLE ", KW), ("scrap", NAME), (";", PUN)]], size=22),
+             text(150, 148, "Before", size=22, bold=True), text(490, 148, "After", size=22, bold=True),
+             *tab(30, 162, "games", BLUE), *tab(30, 220, "customers", BLUE), *tab(30, 278, "scrap", RED),
+             arrow("M284 300H340"),
+             *tab(370, 162, "games", BLUE), *tab(370, 220, "customers", BLUE), *tab(370, 278, "scrap is gone", RED[1], dash=True),
+             box(40, 360, 560, 106, AMBER, rx=10), text(320, 400, "There is no undo.", size=24, bold=True), text(320, 432, "Only drop tables you made yourself.", size=21, bold=True)]
+    write("sql-drop-table.svg", svg(ALT7["drop"], parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -694,3 +784,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()

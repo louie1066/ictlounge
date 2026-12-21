@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four data types. INTEGER holds whole numbers, such as 2024 or 12. TEXT holds words and letters, such as 'Rex' or '0712345'. REAL holds numbers with a decimal point, such as 6.99. DATE holds a date, which SQLite keeps as text with the year first, such as '2026-12-21'.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four data types</text>
+  <rect x="30" y="52" width="280" height="170" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="170" y="96" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INTEGER</text>
+  <text x="170" y="138" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">whole numbers</text>
+  <text x="170" y="172" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2024   12</text>
+  <rect x="330" y="52" width="280" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="96" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TEXT</text>
+  <text x="470" y="138" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">words and letters</text>
+  <text x="470" y="172" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Rex'  '0712345'</text>
+  <rect x="30" y="238" width="280" height="170" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="170" y="282" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">REAL</text>
+  <text x="170" y="324" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">has a decimal point</text>
+  <text x="170" y="358" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6.99   12.5</text>
+  <rect x="330" y="238" width="280" height="170" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="470" y="282" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DATE</text>
+  <text x="470" y="324" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">text, year first</text>
+  <text x="470" y="358" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'2026-12-21'</text>
+  <rect x="40" y="426" width="560" height="44" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pick the type that fits the facts.</text>
+</svg>
