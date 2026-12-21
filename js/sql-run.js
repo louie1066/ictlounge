@@ -171,9 +171,15 @@
     if ((m = /near "([^"]*)": syntax error/i.exec(msg))) {
       var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
       var line = lineOfWord(sql, word, at) || stmtLine;
+      var pre = blank(sql).slice(0, lineOfIndex(sql, word, at));
+      if (word === "-") { return { line: line, html: "A comment starts with two dashes, " + code("--") + ". One dash is a minus sign, so SQL got stuck at it." }; }
+      if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
+      if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
+      if (/^DISTINCT$/i.test(word) && !/\bSELECT\s*$/i.test(pre)) { return { line: line, html: code("DISTINCT") + " goes straight after " + code("SELECT") + ", before the column names." }; }
       if (kw) { return { line: line, html: "SQL got stuck at " + code(word) + ". Did you mean " + code(kw) + "?" }; }
       if (/^\s*$/.test(blank(sql).slice(at, Math.max(at, lineOfIndex(sql, word, at)))) && /^[A-Za-z]+$/.test(word)) {
-        return { line: line, html: "SQL got stuck at the first word, " + code(word) + ". A query that reads data starts with " + code("SELECT") + ", then " + code("FROM") + "." };
+        return { line: line, html: "SQL got stuck at the first word, " + code(word) + ". A query that reads data starts with " + code("SELECT") + ", then " + code("FROM") + "." +
+          (/^[ \t]*--.*\bSELECT\b/im.test(sql) ? " A line that starts with " + code("--") + " is a comment, so SQL ignores it. Is your SELECT line one?" : "") };
       }
       var prevWord = /(\w+)\s*$/.exec(blank(sql).slice(0, lineOfIndex(sql, word, at)));
       if (KW_SET[word.toUpperCase()] && prevWord && /^(FROM|INTO|UPDATE|TABLE|JOIN)$/i.test(prevWord[1])) {

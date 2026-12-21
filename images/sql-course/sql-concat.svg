@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Joining text. first_name || ' ' || last_name joins Quinn, a space in single quotes and Taylor into one piece of text, Quinn Taylor. Use two bars, not a plus sign, to join text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">|| joins text together</text>
+  <text x="115" y="80" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first_name</text>
+  <text x="320" y="80" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">a space</text>
+  <text x="525" y="80" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">last_name</text>
+  <rect x="30" y="96" width="170" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115" y="138" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Quinn</text>
+  <rect x="235" y="96" width="170" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="138" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">' '</text>
+  <rect x="440" y="96" width="170" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="525" y="138" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Taylor</text>
+  <text x="217" y="138" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">||</text>
+  <text x="422" y="138" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">||</text>
+  <path d="M320 170V228" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="170" y="238" width="300" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="288" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Quinn Taylor</text>
+  <rect x="60" y="350" width="520" height="54" rx="10" fill="#0b1220"/>
+  <text x="80" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first_name </text>
+  <text x="225.2" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">|| </text>
+  <text x="264.79999999999995" y="385.0" font-size="22" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">' '</text>
+  <text x="304.4" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> || </text>
+  <text x="357.2" y="385.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">last_name</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Text you type goes in single quotes.</text>
+  <text x="320" y="468" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Use ||, not +, to join text.</text>
+</svg>

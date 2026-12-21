@@ -194,5 +194,115 @@ def section_1():
     write("sql-error-reading.svg", svg("Reading an error message. The query SELECT star FROM game gives the help: Line 2, there is no table called game. Did you mean games? The steps: 1 read the line number, 2 read what is wrong, 3 fix that line, 4 run again. Most errors are spelling mistakes in a name", parts))
 
 
+CMT = "#94a3b8"    # comments
+GRN2 = ("#dcfce7", "#15803d")
+FADE = ("#f1f5f9", "#cbd5e1")
+
+
+def code_lines(x, y, lines, size=20, lh=None):
+    """Coloured code on a dark panel: lines is a list of lists of (text, colour). Mono width is about 0.6 of the size."""
+    lh = lh or size * 1.5
+    w = size * 0.6
+    out = []
+    for i, segs in enumerate(lines):
+        cx = x
+        for t, col in segs:
+            out.append(text(cx, y + i * lh, t, size=size, mono=True, fill=col, anchor="start"))
+            cx += len(t) * w
+    return out
+
+
+def panel(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#0b1220"/>'
+
+
+def section_2():
+    games = [[1, "Space Racer", "Racing", 19.99], [2, "Drum Planet", "Music", 29.99], [3, "Frost Dash", "Racing", 12.99]]
+    # 1. Choosing columns
+    hl = {(r, c): BLUE for r in range(-1, 3) for c in (1, 3)}
+    parts = [text(320, 36, "Choose the columns you want", size=26, bold=True),
+             panel(170, 48, 300, 70), *code_lines(190, 78, [[("SELECT ", KW), ("title", NAME), (",", PUN), (" price", NAME)], [("FROM ", KW), ("games", NAME), (";", PUN)]]),
+             *grid(60, 130, ["game_id", "title", "genre", "price"], games, [100, 190, 130, 100], size=18, rh=30, hl=hl),
+             text(320, 278, "keep the blue columns", size=20, fill=BLUE[1], bold=True), arrow("M320 286V312"),
+             *grid(180, 320, ["title", "price"], [[g[1], g[3]] for g in games], [190, 100], size=18, rh=30, hl={(-1, 0): BLUE, (-1, 1): BLUE}),
+             text(320, 466, "All 40 games, only 2 columns", size=20, fill=LINE)]
+    write("sql-choose-columns.svg", svg("The query SELECT title, price FROM games keeps the title and price columns of the games table and drops the others. All 40 games are still shown", parts))
+
+    # 2. AS
+    parts = [text(320, 36, "AS gives a column a new name", size=26, bold=True),
+             panel(170, 52, 300, 74), *code_lines(190, 84, [[("SELECT ", KW), ("price ", NAME), ("AS ", KW), ("cost", NAME)], [("FROM ", KW), ("games", NAME), (";", PUN)]]),
+             text(130, 168, "In the table", size=21, bold=True, fill=LINE),
+             *grid(60, 186, ["price"], [[g[3]] for g in games], [140], size=19, rh=40, hl={(-1, 0): AMBER}),
+             arrow("M230 262H410"), text(320, 250, "AS cost", size=21, mono=True, bold=True, fill=AMBER[1]),
+             text(510, 168, "In the result", size=21, bold=True, fill=LINE),
+             *grid(440, 186, ["cost"], [[g[3]] for g in games], [140], size=19, rh=40, hl={(-1, 0): GRN2}),
+             box(60, 384, 520, 70, BLUE, rx=10),
+             text(320, 414, "Only the heading changes.", size=22, bold=True),
+             text(320, 442, "The table keeps the name price.", size=20)]
+    write("sql-alias.svg", svg("AS renames a column in the result. The price column of the games table, with 19.99, 29.99 and 12.99, is shown in the result under the heading cost. The numbers are the same and the table is unchanged", parts))
+
+    # 3. DISTINCT
+    left = ["Racing", "Music", "Racing", "Sport", "Adventure", "Platform"]
+    right = ["Racing", "Music", "Sport", "Adventure", "Platform"]
+    hl = {(0, 0): RED, (2, 0): RED}
+    parts = [text(320, 36, "DISTINCT: each value once", size=26, bold=True),
+             panel(20, 56, 280, 40), *code_lines(34, 82, [[("SELECT ", KW), ("genre", NAME)]], size=20),
+             panel(340, 56, 280, 40), *code_lines(354, 82, [[("SELECT ", KW), ("DISTINCT ", KW), ("genre", NAME)]], size=20),
+             *grid(40, 112, ["genre"], [[v] for v in left], [240], size=19, rh=36, hl=hl),
+             *grid(360, 112, ["genre"], [[v] for v in right], [240], size=19, rh=36, hl={(r, 0): GRN2 for r in range(5)}),
+             arrow("M312 230H340"),
+             text(160, 398, "Racing shows twice", size=20, fill=RED[1], bold=True),
+             text(480, 398, "No repeats", size=20, fill=GRN2[1], bold=True),
+             box(40, 418, 560, 44, AMBER, rx=10), text(320, 447, "All 40 games: 7 genres, shown once each.", size=20)]
+    write("sql-distinct.svg", svg("DISTINCT removes repeats. SELECT genre shows Racing twice among the first six games. SELECT DISTINCT genre shows each genre once. For all 40 games there are 7 different genres", parts))
+
+    # 4. LIMIT
+    rows8 = [[1, "Space Racer"], [2, "Drum Planet"], [3, "Frost Dash"], [4, "Garden Club"], [5, "Tiny Quest"], [6, "Frost Jump"], [7, "Bubble Tower"], [8, "Rocket Maze"]]
+    hl = {(r, c): (GRN2 if r < 5 else FADE) for r in range(8) for c in (0, 1)}
+    parts = [text(320, 36, "LIMIT: only the first rows", size=26, bold=True),
+             panel(316, 70, 304, 112), *code_lines(334, 104, [[("SELECT ", KW), ("*", PUN)], [("FROM ", KW), ("games", NAME)], [("LIMIT ", KW), ("5", NUM), (";", PUN)]]),
+             *grid(30, 66, ["game_id", "title"], rows8, [100, 160], size=18, rh=38, hl=hl),
+             text(160, 440, "rows 6 to 40 are left out", size=19, fill=LINE),
+             text(468, 250, "Shows rows 1 to 5", size=22, bold=True, fill=GRN2[1]),
+             text(468, 284, "The other 35 rows", size=20, fill=LINE), text(468, 310, "stay in the table.", size=20, fill=LINE),
+             box(316, 350, 304, 70, AMBER, rx=10), text(468, 380, "LIMIT is the last line.", size=21), text(468, 406, "End it with a semicolon.", size=19)]
+    write("sql-limit.svg", svg("LIMIT 5 shows only the first 5 rows of the games table. The other 35 of the 40 rows are left out of the result", parts))
+
+    # 5. Calculation
+    parts = [text(320, 36, "A calculation for every row", size=26, bold=True),
+             panel(150, 52, 340, 74), *code_lines(170, 84, [[("SELECT ", KW), ("title", NAME), (",", PUN)], [("  price ", NAME), ("* ", PUN), ("2", NUM)]], size=20),
+             *grid(20, 160, ["title", "price"], [[g[1], g[3]] for g in games], [150, 90], size=18, rh=44, hl={(r, 1): BLUE for r in range(-1, 3)}),
+             arrow("M270 250H350"), text(310, 236, "* 2", size=24, bold=True, fill=PURPLE[1]),
+             *grid(360, 160, ["title", "price * 2"], [[g[1], round(g[3] * 2, 2)] for g in games], [150, 120], size=18, rh=44, hl={(r, 1): PURPLE for r in range(-1, 3)}),
+             box(40, 370, 560, 90, AMBER, rx=10),
+             text(320, 404, "+  -  *  /", size=28, mono=True, bold=True),
+             text(320, 440, "add, take away, times, divide", size=20)]
+    write("sql-calculation.svg", svg("A calculation in a query. SELECT title, price * 2 FROM games works out the price times 2 for every row: 19.99 becomes 39.98, 29.99 becomes 59.98 and 12.99 becomes 25.98. The price column in the table does not change", parts))
+
+    # 6. Joining text
+    parts = [text(320, 36, "|| joins text together", size=26, bold=True),
+             text(115, 80, "first_name", size=20, mono=True, fill=BLUE[1], bold=True), text(320, 80, "a space", size=20, fill=AMBER[1], bold=True), text(525, 80, "last_name", size=20, mono=True, fill=BLUE[1], bold=True),
+             box(30, 96, 170, 64, BLUE, rx=10), text(115, 138, "Quinn", size=26, bold=True),
+             box(235, 96, 170, 64, AMBER, rx=10), text(320, 138, "' '", size=26, mono=True, bold=True),
+             box(440, 96, 170, 64, BLUE, rx=10), text(525, 138, "Taylor", size=26, bold=True),
+             text(217, 138, "||", size=26, mono=True, bold=True, fill=PURPLE[1]), text(422, 138, "||", size=26, mono=True, bold=True, fill=PURPLE[1]),
+             arrow("M320 170V228"),
+             box(170, 238, 300, 76, GRN2, rx=12), text(320, 288, "Quinn Taylor", size=30, bold=True),
+             panel(60, 350, 520, 54), *code_lines(80, 385, [[("first_name ", NAME), ("|| ", PUN), ("' '", STR), (" || ", PUN), ("last_name", NAME)]], size=22),
+             text(320, 440, "Text you type goes in single quotes.", size=21),
+             text(320, 468, "Use ||, not +, to join text.", size=21, fill=RED[1], bold=True)]
+    write("sql-concat.svg", svg("Joining text. first_name || ' ' || last_name joins Quinn, a space in single quotes and Taylor into one piece of text, Quinn Taylor. Use two bars, not a plus sign, to join text", parts))
+
+    # 7. Comments and layout
+    parts = [text(320, 36, "Comments and tidy layout", size=26, bold=True),
+             text(160, 80, "Hard to read", size=22, bold=True, fill=RED[1]), text(480, 80, "Easy to read", size=22, bold=True, fill=GRN2[1]),
+             panel(16, 96, 296, 100), *code_lines(30, 140, [[("SELECT ", KW), ("title,genre,price", NAME)], [("FROM ", KW), ("games", NAME), (";", PUN)]], size=17),
+             panel(330, 96, 296, 270), *code_lines(344, 132, [[("-- Titles and prices", CMT)], [("SELECT", KW)], [("  title,", NAME)], [("  genre,", NAME)], [("  price", NAME)], [("FROM ", KW), ("games", NAME), (";", PUN)]], size=19, lh=38),
+             box(330, 384, 296, 76, AMBER, rx=10), text(478, 414, "-- is a comment:", size=20, bold=True), text(478, 442, "SQL ignores it.", size=20),
+             box(16, 216, 296, 76, BLUE, rx=10), text(164, 246, "One clause per line.", size=20, bold=True), text(164, 274, "One column per line.", size=20)]
+    write("sql-layout.svg", svg("Comments and layout. On the left, a squashed query is hard to read. On the right, the same query has a comment on top that starts with two dashes, which SQL ignores, and each clause and each column on its own line", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

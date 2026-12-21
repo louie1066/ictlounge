@@ -1,0 +1,746 @@
+{
+ "title": "Section 2 notes: Choosing What to See",
+ "summary": "Step-by-step notes for Section 2: choosing columns, renaming with AS, DISTINCT, LIMIT, calculations, joining text, and comments and layout, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "choosing-columns",
+   "lesson": "choosing-columns",
+   "title": "Choosing columns",
+   "intro": "<p>Instead of the star, name the columns you want after SELECT. This is a <strong>column list</strong>, with a <strong>comma</strong> between the names and none after the last. The result shows the columns in the order you list them. A query is made of <strong>clauses</strong>: SELECT is one, FROM is another. Put each clause on its own line.</p>",
+   "terms": [
+    {
+     "term": "Column list",
+     "say": "The columns to show, with a comma between each name."
+    },
+    {
+     "term": "Comma",
+     "say": "The , that separates one column name from the next."
+    },
+    {
+     "term": "Clause",
+     "say": "One part of a query that starts with a keyword, such as SELECT or FROM."
+    }
+   ],
+   "steps": [
+    "Type <code>SELECT</code>.",
+    "List the columns you want, with a comma between them.",
+    "On the next line, type <code>FROM</code> and the table name, then <code>;</code>.",
+    "Press Run. The columns are in the order you listed them."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-choose-columns.svg",
+     "alt": "Choosing columns. The games table has the columns game_id, title, genre, platform, price, stock and release_date. The query SELECT title, price FROM games; keeps only the title and price columns, with a comma between them, and the result table shows just those two columns for all 40 games."
+    }
+   ],
+   "example": {
+    "title": "the title and genre of every game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then swap the two names and run it again.</p>",
+    "code": [
+     "SELECT title, genre",
+     "FROM games;"
+    ],
+    "explain": [
+     "The result has two columns, in the order you listed them.",
+     "All 40 games are still there."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT title, price,\nFROM games;",
+     "why": "A comma after the last column makes SQL get stuck at FROM.",
+     "right": "SELECT title, price\nFROM games;"
+    },
+    {
+     "wrong": "SELECT title price\nFROM games;",
+     "why": "With no comma there is no error, but SQL reads price as a new name for title. You only get one column.",
+     "right": "SELECT title, price\nFROM games;"
+    }
+   ],
+   "remember": [
+    "SELECT can name the columns you want, instead of the star.",
+    "Put a comma between column names, but not after the last one.",
+    "The result shows the columns in the order you list them.",
+    "FROM says which table the columns come from."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Titles and platforms",
+     "task": "<p>Show the title and the platform of every game.</p>",
+     "starter": [
+      "-- Title and platform"
+     ],
+     "solution": [
+      "SELECT title, platform",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two names after SELECT, with a comma between them.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Emails and cities",
+     "task": "<p>Show each customer's email, then their city.</p>",
+     "starter": [
+      "-- Email and city"
+     ],
+     "solution": [
+      "SELECT email, city",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Table: customers.</li><li>The email comes first, because you listed it first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three columns, not two",
+     "task": "<p>Fix the query so that the result has three columns: title, price and genre.</p>",
+     "starter": [
+      "SELECT title price,",
+      "  genre",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title, price,",
+      "  genre",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The missing comma made price a new name for title.</li><li>Now the list has three names with commas between them.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "renaming-with-as",
+   "lesson": "renaming-with-as",
+   "title": "Renaming a column with AS",
+   "intro": "<p><strong>AS</strong> gives a column a new name in the result. The new name is an <strong>alias</strong>, and it goes after AS. An alias only changes the heading of the result: the table keeps its own column names. Use one word for an alias, and an underscore for a gap, like <code>game_name</code>.</p>",
+   "terms": [
+    {
+     "term": "AS",
+     "say": "Gives a column a new name in the result."
+    },
+    {
+     "term": "Alias",
+     "say": "The new name you give a column. It only changes the heading in the result."
+    }
+   ],
+   "steps": [
+    "Write the column name.",
+    "Type <code>AS</code>, then the new name (one word).",
+    "Put a comma after it, unless it is the last column.",
+    "Run it and read the new headings."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-alias.svg",
+     "alt": "Renaming a column with AS. The query SELECT price AS cost FROM games; shows the price column under a new heading, cost. The values 19.99, 29.99 and 12.99 stay the same. Only the heading in the result changes: the table is not changed."
+    }
+   ],
+   "example": {
+    "title": "friendly headings",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then open the Tables panel: the names there have not changed.</p>",
+    "code": [
+     "SELECT title AS game,",
+     "  price AS cost",
+     "FROM games;"
+    ],
+    "explain": [
+     "The headings are game and cost.",
+     "The table still calls them title and price."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "title AS game name",
+     "why": "An alias is one word, so SQL gets stuck at name.",
+     "right": "title AS game_name"
+    },
+    {
+     "wrong": "AS changes the table",
+     "why": "A query only changes what the result shows. The table stays the same.",
+     "right": "AS changes the heading of the result only."
+    }
+   ],
+   "remember": [
+    "AS gives a column a new name in the result.",
+    "The new name is an alias. It changes the heading only, not the table.",
+    "Use one word for an alias, with an underscore for a gap, like <code>game_name</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A contact column",
+     "task": "<p>Show each customer's email with the heading contact.</p>",
+     "starter": [
+      "-- Email as contact"
+     ],
+     "solution": [
+      "SELECT email AS contact",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>email AS contact renames the column in the result.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three new names",
+     "task": "<p>Show first_name as name, city as town and joined as since.</p>",
+     "starter": [
+      "-- Rename three columns"
+     ],
+     "solution": [
+      "SELECT first_name AS name,",
+      "  city AS town,",
+      "  joined AS since",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Commas after the first two, none after the last.</li><li>Each alias is one word.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the alias",
+     "task": "<p>Fix the bug so that the title column has the heading game_name.</p>",
+     "starter": [
+      "SELECT title AS game name",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title AS game_name",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An alias is one word.</li><li>An underscore makes a gap.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "distinct",
+   "lesson": "distinct",
+   "title": "DISTINCT: no repeats",
+   "intro": "<p>A row that is exactly the same as another is a <strong>duplicate</strong>. <strong>DISTINCT</strong> removes duplicates from the result: put it straight after SELECT. With two columns, DISTINCT looks at the pair, so only exact repeats of a pair go. The table itself does not change.</p>",
+   "terms": [
+    {
+     "term": "Duplicate",
+     "say": "A repeat: a row that is exactly the same as another."
+    },
+    {
+     "term": "DISTINCT",
+     "say": "Removes repeated rows from the result."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT DISTINCT</code>.",
+    "Add the column, or columns, you want.",
+    "Add FROM and the table name.",
+    "Run it: every different value shows once."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-distinct.svg",
+     "alt": "Removing repeats with DISTINCT. The genre column has 40 values, and Racing appears nine times. SELECT genre FROM games; shows all 40. SELECT DISTINCT genre FROM games; shows each different genre once: 7 rows."
+    }
+   ],
+   "example": {
+    "title": "every genre once",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take DISTINCT away and run it again.</p>",
+    "code": [
+     "SELECT DISTINCT genre",
+     "FROM games;"
+    ],
+    "explain": [
+     "With DISTINCT there are 7 rows.",
+     "Without it there are 40, one for each game."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT genre DISTINCT",
+     "why": "DISTINCT must come straight after SELECT, before the column.",
+     "right": "SELECT DISTINCT genre"
+    },
+    {
+     "wrong": "DISTINCT only fixes the first column",
+     "why": "With two columns it looks at the pair. Racing on PC and Racing on Console are different pairs.",
+     "right": "SELECT DISTINCT genre, platform keeps each different pair once."
+    }
+   ],
+   "remember": [
+    "DISTINCT removes repeated rows from the result.",
+    "Put DISTINCT straight after SELECT.",
+    "With two columns, DISTINCT keeps each different pair once.",
+    "The table itself does not change."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The platforms",
+     "task": "<p>Show each platform once.</p>",
+     "starter": [
+      "-- Each platform once"
+     ],
+     "solution": [
+      "SELECT DISTINCT platform",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are 4 platforms.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The cities",
+     "task": "<p>Show each city of the customers once.</p>",
+     "starter": [
+      "-- Each city once"
+     ],
+     "solution": [
+      "SELECT DISTINCT city",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are 8 rows: 7 cities and one NULL for customers with no city.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Genre and platform pairs",
+     "task": "<p>Change the query so each different pair of genre and platform shows once.</p>",
+     "starter": [
+      "SELECT genre, platform",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT DISTINCT genre,",
+      "  platform",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>19 different pairs.</li><li>DISTINCT goes straight after SELECT and works on both columns.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "lesson": "limit",
+   "title": "LIMIT: only the first rows",
+   "intro": "<p><strong>LIMIT</strong> sets the most rows the result will show. It is the last clause, on its own line, and the semicolon goes after it. With no sorting you get the first rows stored in the table. If the table has fewer rows than the limit, you get them all.</p>",
+   "terms": [
+    {
+     "term": "LIMIT",
+     "say": "Sets the most rows the result will show."
+    }
+   ],
+   "steps": [
+    "Write your SELECT and FROM lines.",
+    "On the last line, type <code>LIMIT</code> and a number.",
+    "End the line with a semicolon.",
+    "Run it and count the rows."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-limit.svg",
+     "alt": "LIMIT shows only the first rows. The games table has 40 rows. SELECT * FROM games LIMIT 5; shows only rows 1 to 5, and the other 35 rows are left out."
+    }
+   ],
+   "example": {
+    "title": "a quick peek",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 3 to 100.</p>",
+    "code": [
+     "SELECT title, price",
+     "FROM games",
+     "LIMIT 3;"
+    ],
+    "explain": [
+     "Only 3 rows show.",
+     "With 100 you would get all 40."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT *\nLIMIT 5\nFROM games;",
+     "why": "LIMIT must come after FROM. It is the last clause.",
+     "right": "SELECT *\nFROM games\nLIMIT 5;"
+    },
+    {
+     "wrong": "LIMIT 1 finds the cheapest game",
+     "why": "With no sorting, LIMIT gives the first stored row, not the cheapest. In Section 4 you will sort first.",
+     "right": "LIMIT only cuts the number of rows."
+    }
+   ],
+   "remember": [
+    "LIMIT sets the most rows the result will show.",
+    "LIMIT is the last line of the query, just before the semicolon.",
+    "With no sorting, you get the first rows stored in the table.",
+    "If the table has fewer rows than the limit, you get them all."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five customers",
+     "task": "<p>Show the first 5 customers, with every column.</p>",
+     "starter": [
+      "-- First 5 customers"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LIMIT 5 shows 5 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two orders",
+     "task": "<p>Show the order_id and order_date of the first 2 orders.</p>",
+     "starter": [
+      "-- First 2 orders"
+     ],
+     "solution": [
+      "SELECT order_id, order_date",
+      "FROM orders",
+      "LIMIT 2;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Choose the columns, then limit the rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the order",
+     "task": "<p>Fix the bug so that the query shows the first 3 orders.</p>",
+     "starter": [
+      "SELECT *",
+      "LIMIT 3",
+      "FROM orders;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders",
+      "LIMIT 3;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>FROM comes before LIMIT.</li><li>LIMIT is the last line.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "calculations",
+   "lesson": "calculations",
+   "title": "Calculations in a query",
+   "intro": "<p>A calculation in a query is an <strong>expression</strong>, and SQL works it out for every row. The symbols are <strong>operators</strong>: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Use AS to name the answer. Brackets work first. The table never changes, only the result. When you divide a whole number by a whole number the answer is a whole number: <code>5 / 2</code> is 2. Divide by <code>2.0</code> to keep the decimals.</p>",
+   "terms": [
+    {
+     "term": "Expression",
+     "say": "A calculation inside a query. SQL works it out for every row."
+    },
+    {
+     "term": "Operator",
+     "say": "A symbol that does a calculation: + - * /"
+    }
+   ],
+   "steps": [
+    "Pick the column to calculate with.",
+    "Add the operator and the number, such as <code>* 2</code>.",
+    "Name the answer with AS.",
+    "Run it. The new column holds the answer for every row."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-calculation.svg",
+     "alt": "A calculation in a query. SELECT title, price * 2 FROM games; works out price times 2 for every row. Space Racer, 19.99, becomes 39.98; Drum Planet, 29.99, becomes 59.98. The price column in the table does not change."
+    }
+   ],
+   "example": {
+    "title": "double every price",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>* 2</code> to <code>* 3</code>.</p>",
+    "code": [
+     "SELECT title,",
+     "  price * 2 AS double_price",
+     "FROM games;"
+    ],
+    "explain": [
+     "Space Racer: 19.99 * 2 = 39.98.",
+     "The price column in the table has not changed."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "stock / 2 for 5 in stock gives 2.5",
+     "why": "Whole number divided by whole number gives a whole number, so it gives 2.",
+     "right": "stock / 2.0 gives 2.5"
+    },
+    {
+     "wrong": "price * 2 changes the price in the table",
+     "why": "A query only works out an answer for the result. The table stays the same.",
+     "right": "The result has the new numbers. The table has the old ones."
+    }
+   ],
+   "remember": [
+    "<code>+ - * /</code> do sums on every row.",
+    "The table does not change, only the result.",
+    "Brackets work first, as in maths.",
+    "Dividing whole numbers gives a whole number: <code>5 / 2</code> is 2. Use <code>5 / 2.0</code> for 2.5."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "More stock",
+     "task": "<p>Show each title, and a column new_stock that is the stock plus 10.</p>",
+     "starter": [
+      "-- Title and new_stock"
+     ],
+     "solution": [
+      "SELECT title,",
+      "  stock + 10 AS new_stock",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>+ adds.</li><li>AS names the new column.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A sale",
+     "task": "<p>Show each title, and a column sale that is the price take away 2, then times 2. Use brackets.</p>",
+     "starter": [
+      "-- Title and sale"
+     ],
+     "solution": [
+      "SELECT title,",
+      "  (price - 2) * 2 AS sale",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Brackets work first: take away 2, then times 2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Half the stock",
+     "task": "<p>Fix the query so half the stock keeps its decimals (Drum Planet shows 2.5).</p>",
+     "starter": [
+      "SELECT title,",
+      "  stock / 2 AS half",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title,",
+      "  stock / 2.0 AS half",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2.0 has a decimal point, so the answer keeps its decimals.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "joining-text",
+   "lesson": "joining-text",
+   "title": "Joining text",
+   "intro": "<p>To <strong>concatenate</strong> is to join pieces of text into one piece. In SQL, <strong>||</strong> (two bars) does it. Text you type goes in <strong>single quotes</strong>, so a space is <code>' '</code>. Do not use <code>+</code>: it is for numbers. If one part is missing (NULL), the whole joined text is missing.</p>",
+   "terms": [
+    {
+     "term": "Concatenate",
+     "say": "To join pieces of text into one piece of text."
+    },
+    {
+     "term": "||",
+     "say": "The two bars that join text together."
+    },
+    {
+     "term": "Single quotes",
+     "say": "The ' ' round text that you type into a query."
+    }
+   ],
+   "steps": [
+    "Write the first piece, a column name or text in single quotes.",
+    "Type <code>||</code>, then the next piece.",
+    "Add <code>' '</code> between pieces when you need a space.",
+    "Name the joined column with AS."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-concat.svg",
+     "alt": "Joining text with two bars. first_name || ' ' || last_name joins Quinn, a space and Taylor into one piece of text: Quinn Taylor. The space is typed in single quotes."
+    }
+   ],
+   "example": {
+    "title": "full names",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>' '</code> to <code>', '</code>.</p>",
+    "code": [
+     "SELECT first_name || ' ' ||",
+     "  last_name AS full_name",
+     "FROM customers;"
+    ],
+    "explain": [
+     "Quinn, a space and Taylor make Quinn Taylor.",
+     "AS full_name names the column."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "first_name + ' ' + last_name",
+     "why": "+ is for numbers. SQL gives 0 for every row.",
+     "right": "first_name || ' ' || last_name"
+    },
+    {
+     "wrong": "first_name || last_name",
+     "why": "There is no space, so the names run together: QuinnTaylor.",
+     "right": "first_name || ' ' || last_name"
+    }
+   ],
+   "remember": [
+    "<code>||</code> joins text together.",
+    "Text you type goes in single quotes, such as <code>' '</code> for a space.",
+    "Do not use <code>+</code> to join text.",
+    "If one part is missing, the whole joined text is missing."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name and email",
+     "task": "<p>Show one column called contact that reads like <code>Quinn: quinn.taylor@example.com</code>.</p>",
+     "starter": [
+      "-- Name and email"
+     ],
+     "solution": [
+      "SELECT first_name || ': ' ||",
+      "  email AS contact",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The text ': ' goes in single quotes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Genre and title",
+     "task": "<p>Show one column called label that reads like <code>Racing: Space Racer</code>.</p>",
+     "starter": [
+      "-- Genre and title"
+     ],
+     "solution": [
+      "SELECT genre || ': ' ||",
+      "  title AS label",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Join the genre, the text ': ' and the title.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Plus is not for text",
+     "task": "<p>Run the query: every row shows 0. Fix it so it shows each customer's full name.</p>",
+     "starter": [
+      "SELECT first_name + ' ' +",
+      "  last_name AS full_name",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT first_name || ' ' ||",
+      "  last_name AS full_name",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use || to join text.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "comments-and-tidy-layout",
+   "lesson": "comments-and-tidy-layout",
+   "title": "Comments and tidy layout",
+   "intro": "<p>A <strong>comment</strong> is a note for people. It starts with <code>--</code>, and SQL ignores it. <strong>Layout</strong> is how you arrange your code: put each clause on its own line, and with a long column list put each column on its own line too, pushed in by two spaces. SQL does not mind, but people do.</p>",
+   "terms": [
+    {
+     "term": "Comment",
+     "say": "A note for people that SQL ignores. It starts with --."
+    },
+    {
+     "term": "Layout",
+     "say": "How you arrange code with new lines and spaces so it is easy to read."
+    }
+   ],
+   "steps": [
+    "Start a comment line with <code>--</code> and say what the query is for.",
+    "Put SELECT, FROM and the other clauses each on their own line.",
+    "For a long list of columns, put one column on each line.",
+    "Use <code>--</code> in front of a line to switch it off for a moment."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-layout.svg",
+     "alt": "Comments and layout. A comment starts with two dashes and SQL ignores it. On the left, a query squashed onto one line is hard to read. On the right, the same query has a comment on top, SELECT, each column and FROM on their own lines, with the columns pushed in two spaces."
+    }
+   ],
+   "example": {
+    "title": "a tidy query",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then put <code>--</code> in front of <code>genre,</code> and run it again.</p>",
+    "code": [
+     "-- Titles, genres, prices",
+     "SELECT",
+     "  title,",
+     "  genre,",
+     "  price",
+     "FROM games;"
+    ],
+    "explain": [
+     "The comment is ignored.",
+     "Each column is on its own line, so it is easy to switch one off."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "-- SELECT title, price\nFROM games;",
+     "why": "The -- turned the SELECT line into a comment, so the query starts at FROM.",
+     "right": "SELECT title, price\nFROM games;"
+    },
+    {
+     "wrong": "- Every game\nSELECT title\nFROM games;",
+     "why": "A comment needs two dashes. One dash is a minus sign, which gives an error.",
+     "right": "-- Every game"
+    }
+   ],
+   "remember": [
+    "A comment starts with <code>--</code>, and SQL ignores it.",
+    "Comments explain a query to people.",
+    "Put each clause on its own line.",
+    "With a long column list, put each column on its own line."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a comment",
+     "task": "<p>Add a comment line on top that says what the query shows, then run it.</p>",
+     "starter": [
+      "SELECT title, price",
+      "FROM games;"
+     ],
+     "solution": [
+      "-- Titles and prices",
+      "SELECT title, price",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The comment starts with -- and SQL ignores it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Switch a column off",
+     "task": "<p>Put -- in front of one line so that the genre column is left out.</p>",
+     "starter": [
+      "SELECT",
+      "  title,",
+      "  genre,",
+      "  price",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT",
+      "  title,",
+      "  -- genre,",
+      "  price",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line with -- is ignored.</li><li>The result has title and price.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Tidy it up",
+     "task": "<p>Rewrite the query with each clause and each column on its own line.</p>",
+     "starter": [
+      "SELECT title,genre,price",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT",
+      "  title,",
+      "  genre,",
+      "  price",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The result is the same.</li><li>The layout is easier to read.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
