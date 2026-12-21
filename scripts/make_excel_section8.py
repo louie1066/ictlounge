@@ -53,7 +53,12 @@ def cond(cell, rule, val, label, fail, style=None, only=False):
 T = {
     "Comparison": ("A test that checks two values and gives TRUE or FALSE.", "=B2>10", ">"),
     "TRUE and FALSE": ("The only two answers a comparison can give.", "=5>3 gives TRUE", "TRUE"),
-    "Not equal to (<>)": ("Checks that two values are different.", '=A2<>"Art"', "<>"),
+    "Equal to (=)": ("Checks that two values are the same. 5=5 is TRUE and 5=6 is FALSE.", "=B2=50", "="),
+    "Greater than (>)": ("Checks that the left value is bigger than the right. 6&gt;5 is TRUE and 5&gt;5 is FALSE.", "=B2>50", ">"),
+    "Less than (<)": ("Checks that the left value is smaller than the right. 4&lt;5 is TRUE and 5&lt;5 is FALSE.", "=B2<50", "<"),
+    "Greater than or equal to (>=)": ("Checks that the left value is bigger than the right, or the same. 5&gt;=5 is TRUE.", "=B2>=50", ">="),
+    "Less than or equal to (<=)": ("Checks that the left value is smaller than the right, or the same. 5&lt;=5 is TRUE.", "=B2<=50", "<="),
+    "Not equal to (<>)": ("Checks that two values are different. 5&lt;&gt;6 is TRUE and 5&lt;&gt;5 is FALSE.", '=A2<>"Art"', "<>"),
     "IF function": ("Shows one of two answers, depending on a test.", '=IF(B2>=50,"Pass","Try again")', "IF"),
     "Logical test": ("The comparison inside IF.", "B2>=50", None),
     "Value if true / Value if false": ("What IF shows when the test is TRUE, or when it is FALSE.", '"Pass" / "Try again"', None),

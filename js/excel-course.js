@@ -2899,6 +2899,7 @@
     }
     Object.keys(fillBtns).forEach(function (k) {
       fillBtns[k].addEventListener("click", function () {
+        if (editing && !commit()) { return; }
         if (k === "copy") { doCopy(); } else if (k === "paste") { doPaste(); } else { fillCmd(k, true); }
       });
     });
@@ -2924,6 +2925,7 @@
         cellIn.value = text;
         placeInput();
         cellIn.focus({ preventScroll: true });
+        liftAboveKeyboard();
         var end = cellIn.value.length;
         try { cellIn.setSelectionRange(end, end); } catch (e) { /* some inputs do not allow it */ }
       }
@@ -3016,6 +3018,29 @@
       ["input", "keyup", "click", "focus"].forEach(function (ev) { box.addEventListener(ev, syncRef); });
     });
 
+    /* Phones and tablets: once the keyboard is up, the page scrolls smoothly so the formula bar sits under the header. A cell low in a
+       tall sheet scrolls further, until it has two rows of space between it and the keyboard. */
+    function liftAboveKeyboard() {
+      if (!coarse || !kit.waitForSettle) { return; }
+      kit.waitForSettle(function () {
+        var box = DOC.activeElement;
+        if (box !== cellIn && box !== bar) { return; }
+        var vv = window.visualViewport, head = DOC.querySelector(".site-header");
+        var top = Math.max(vv ? vv.offsetTop : 0, head ? head.getBoundingClientRect().bottom : 0) + 12;
+        var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        var move = bar.getBoundingClientRect().top - top;
+        if (box === cellIn) {
+          var c = cellIn.getBoundingClientRect();
+          move = Math.max(move, c.bottom + 2 * c.height - bottom);
+          move = Math.min(move, c.top - top);   // never so far that the cell goes under the header
+        }
+        if (Math.abs(move) > 8) { window.scrollBy({ top: move, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+      });
+    }
+    [cellIn, bar].forEach(function (box) {
+      box.addEventListener("pointerup", liftAboveKeyboard);   // a tap in the box, also when the keyboard was closed with the box still picked
+    });
+
     // --- Mouse and touch on the grid ---
     var lastTap = { key: "", t: 0 };
     scroll.addEventListener("click", function (e) {
@@ -3046,6 +3071,9 @@
     // While a formula is typed, pressing on a cell must not take the focus away: losing it would finish the entry in the middle of a drag
     scroll.addEventListener("mousedown", function (e) {
       if (e.button === 0 && e.target !== cellIn && refSpot() && e.target.closest("td.xl-cell")) { e.preventDefault(); }
+    });
+    scroll.addEventListener("contextmenu", function (e) {   // phones: a press and hold before a drag must not open a menu
+      if (coarse && refSpot() && e.target.closest("td.xl-cell")) { e.preventDefault(); }
     });
     // Dragging across cells while a formula is typed puts the range in, as in Excel: =SUM( then a drag from B2 to B7 gives =SUM(B2:B7
     var refDragged = false;
@@ -3161,6 +3189,11 @@
     scroll.addEventListener("keydown", function (e) {
       if (e.target !== scroll) { return; }
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
+      if (editing) {   // an unfinished entry is still open: Esc cancels it, any other key goes back to its box
+        if (k === "Escape") { e.preventDefault(); cancel(); }
+        else if (k !== "Tab") { (editing.from === "bar" ? bar : cellIn).focus({ preventScroll: true }); }
+        return;
+      }
       if (ctrl && e.shiftKey && (k === "L" || k === "l") && cfg.sort) { e.preventDefault(); toggleFilter(); return; }
       if (e.altKey && k === "F1" && cfg.charts) { e.preventDefault(); insertChart("column"); return; }
       if (e.altKey && k === "ArrowDown" && tds[selKey()].classList.contains("has-farrow")) { e.preventDefault(); openFilterMenu(sel.col); return; }
@@ -3226,7 +3259,7 @@
     });
     cellIn.addEventListener("blur", function () {
       setTimeout(function () {   // tapping elsewhere finishes the entry (but not a click on a cell while pointing, handled above)
-        if (editing && editing.from === "cell" && DOC.activeElement !== cellIn && DOC.activeElement !== bar) { if (!commit()) { cancel(); } }
+        if (editing && editing.from === "cell" && DOC.activeElement !== cellIn && DOC.activeElement !== bar) { commit(); }   // an unfinished formula stays in the box, with the reason why
       }, 150);
     });
 
@@ -3248,7 +3281,7 @@
       else if (e.key === "Tab" && editing) { e.preventDefault(); if (commit()) { move(e.shiftKey ? -1 : 1, 0); focusGrid(); } }
     });
     bar.addEventListener("blur", function () {
-      setTimeout(function () { if (editing && editing.from === "bar" && DOC.activeElement !== bar) { if (!commit()) { cancel(); } } }, 150);
+      setTimeout(function () { if (editing && editing.from === "bar" && DOC.activeElement !== bar) { commit(); } }, 150);
     });
 
     // --- The Name Box: type B3 and press Enter to go there ---

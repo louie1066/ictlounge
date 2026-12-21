@@ -17,8 +17,28 @@
      "say": "The only two answers a comparison can give."
     },
     {
+     "term": "Equal to (=)",
+     "say": "Checks that two values are the same. 5=5 is TRUE and 5=6 is FALSE."
+    },
+    {
+     "term": "Greater than (>)",
+     "say": "Checks that the left value is bigger than the right. 6&gt;5 is TRUE and 5&gt;5 is FALSE."
+    },
+    {
+     "term": "Less than (<)",
+     "say": "Checks that the left value is smaller than the right. 4&lt;5 is TRUE and 5&lt;5 is FALSE."
+    },
+    {
+     "term": "Greater than or equal to (>=)",
+     "say": "Checks that the left value is bigger than the right, or the same. 5&gt;=5 is TRUE."
+    },
+    {
+     "term": "Less than or equal to (<=)",
+     "say": "Checks that the left value is smaller than the right, or the same. 5&lt;=5 is TRUE."
+    },
+    {
      "term": "Not equal to (<>)",
-     "say": "Checks that two values are different."
+     "say": "Checks that two values are different. 5&lt;&gt;6 is TRUE and 5&lt;&gt;5 is FALSE."
     },
     {
      "term": "IF function",
