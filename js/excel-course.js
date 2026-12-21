@@ -3106,23 +3106,36 @@
       DOC.addEventListener("pointerup", up);
       DOC.addEventListener("pointercancel", up);
     });
-    // A mouse drag across cells selects a range
+    // A mouse drag across cells selects a range. On a touch screen, press and hold a cell (about 0.4 seconds), then drag to select;
+    // a quick swipe still scrolls the sheet, because the hold must come before any movement
     var dragged = false;
     function cellAt(x, y) { var el = DOC.elementFromPoint(x, y); var td = el && el.closest && el.closest("td.xl-cell"); return td && tds[td.getAttribute("data-key")] === td ? parseRef(td.getAttribute("data-key")) : null; }
     scroll.addEventListener("pointerdown", function (e) {
-      if (e.pointerType !== "mouse" || e.button !== 0 || editing || e.shiftKey || e.target === handle) { return; }
+      if (e.button !== 0 || editing || e.shiftKey || e.target === handle) { return; }
+      var touch = e.pointerType !== "mouse";
+      if (touch && !coarse) { return; }
       var start = cellAt(e.clientX, e.clientY);
       if (!start) { return; }
       dragged = false;
+      var pid = e.pointerId, x0 = e.clientX, y0 = e.clientY, timer = null;
+      function begin() { dragged = true; select(start.col, start.row, true); scroll.style.touchAction = "none"; }
+      function done() {
+        clearTimeout(timer); scroll.style.touchAction = "";
+        DOC.removeEventListener("pointermove", mv); DOC.removeEventListener("pointerup", up); DOC.removeEventListener("pointercancel", up);
+      }
       function mv(ev) {
+        if (ev.pointerId !== pid) { return; }
+        if (touch && !dragged) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { done(); } return; }   // moved before the hold: a scroll
         var at = cellAt(ev.clientX, ev.clientY);
         if (!at || (at.col === ext.col && at.row === ext.row)) { return; }
-        if (!dragged) { dragged = true; select(start.col, start.row, true); }
+        if (!dragged) { begin(); }
         extendTo(at.col, at.row);
       }
-      function up() { DOC.removeEventListener("pointermove", mv); DOC.removeEventListener("pointerup", up); if (dragged) { focusGrid(); } }
+      function up(ev) { if (ev.pointerId !== pid) { return; } done(); if (dragged) { focusGrid(); } }
+      if (touch) { timer = setTimeout(begin, 400); }
       DOC.addEventListener("pointermove", mv);
       DOC.addEventListener("pointerup", up);
+      DOC.addEventListener("pointercancel", up);
     });
     // Dragging the fill handle copies the selection down, up, left or right; a double-click fills down to the end of the table
     handle.addEventListener("pointerdown", function (e) {
