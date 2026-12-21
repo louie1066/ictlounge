@@ -3487,23 +3487,27 @@ def vga_crumb_mid(key):
     return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
 
 
-def vga_tile(href, title, label):
-    """One tile in the home page tile style (icon in a tinted square, title, one-line label), as on the Tools and course pages."""
-    icon = BLOG_ICONS["video-game-articles"]
-    return (f'<a class="card card-link" href="{href}"><div class="card-head"><span class="unit-icon">'
-            f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg></span>'
-            f'<div><h3 class="card-title">{esc(title)}</h3><p class="card-label">{esc(label)}</p></div></div></a>')
+def vga_card(href, image, alt, title, label, text):
+    """One card in the home page tile style (same classes as the home page tiles): a small photo on the left, then the title,
+    a one-line label, a short paragraph and an "Explore" link. Used on the Top 10 Bestselling Games page and the landing page,
+    which both sit at blog/<folder>/ so the image path starts ../../ (Mark, 21 Dec 2026)."""
+    return (f'<a class="home-tile vga-card" href="{href}">'
+            f'<img class="vga-card-img" src="../../{image}" alt="{esc(alt)}" width="128" height="96" loading="lazy">'
+            f'<div class="vga-card-body"><h3 class="home-tile-title">{esc(title)}</h3>'
+            f'<span class="home-tile-label">{esc(label)}</span>'
+            f'<p class="home-tile-text">{esc(text)}</p>'
+            f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></div></a>')
 
 
 def vga_console_cards(posts):
-    """One card per console on the Top 10 Bestselling Games page, (cards as on the home page)."""
+    """One card per console on the Top 10 Bestselling Games page, in the VGA_CONSOLES order."""
     by_id = {p["id"]: p for p in posts}
     order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
     cards = []
     for pid, name in order:
         p = by_id[pid]
-        cards.append(vga_tile(f"{pid}.html", name, "Top 10 best-selling games"))
-    return f'<div class="course-card--tiles"><div class="grid vga-cards">{"".join(cards)}</div></div>'
+        cards.append(vga_card(f"{pid}.html", p["image"], p["image_alt"], name, "Top 10 best-selling games", p["summary"]))
+    return f'<div class="course-card--tiles"><div class="vga-cards">{"".join(cards)}</div></div>'
 
 
 def vga_landing_content():
@@ -3512,8 +3516,9 @@ def vga_landing_content():
     crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
     picture = (f'<figure class="lesson-figure lesson-figure--third"><img src="../../{VGA_LANDING["image"]}" alt="{esc(VGA_LANDING["image_alt"])}" '
                f'width="{VGA_LANDING["image_size"][0]}" height="{VGA_LANDING["image_size"][1]}"><figcaption>{VGA_LANDING["image_caption"]}</figcaption></figure>\n')
-    card = ('<div class="course-card--tiles"><div class="grid vga-cards">'
-            + vga_tile(f'../{VGA_LANDING["category"]}/index.html', category["label"], f'{len(posts)} article{"" if len(posts) == 1 else "s"}')
+    card = ('<div class="course-card--tiles"><div class="vga-cards">'
+            + vga_card(f'../{VGA_LANDING["category"]}/index.html', category["image"], category["image_alt"], category["label"],
+                       f'{len(posts)} article{"" if len(posts) == 1 else "s"}', category["description"])
             + '</div></div>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'

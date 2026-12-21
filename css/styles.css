@@ -8770,6 +8770,15 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .hc-dbreset[hidden] { display: none; }
 @media (max-width: 767.98px) { .py.pc-editor.hc-sql > .hc-schema { order: 5; } }   /* phones and tablets: the Tables panel under the buttons, before the Result */
 
-/* ---------- Video Game Articles: console cards (Mark, 21 Dec 2026) ---------- */
-.vga-cards { margin-top: 12px; }
-.vga-cards .unit-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--home-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ---------- Video Game Articles: console cards (Mark, 21 Dec 2026) ----------
+   Home page tile look (.home-tile) with a small photo on the left. One column on phones, two from 768px. */
+.vga-cards { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 12px; }
+.vga-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px; }
+.vga-card-img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
+.vga-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.vga-card .home-tile-title { margin-top: 0; font-size: 1.1rem; }
+.vga-card .home-tile-text { margin: 6px 0 10px; font-size: 0.9rem; }
+@media (min-width: 768px) {
+  .vga-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vga-card-img { width: 128px; height: 96px; }
+}
