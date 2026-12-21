@@ -8806,7 +8806,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bk-page::marker { content: none; }
 .bk-page img { display: block; width: 100%; height: auto; }
 .bk-locked { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #3a3a3a;
-  background: #fff url("../images/brand/computelounge-logo-faded-light.svg") center 90% / 62% auto no-repeat; }
+  background: #fff url("../images/brand/computelounge-logo-faded-current.svg") center 90% / 62% auto no-repeat; }
 .bk-lock { padding: 0 24px 22%; }
 .bk-lock p { margin: 6px 0 0; }
 .bk-lock-title { font-weight: 700; font-size: 1.1rem; }
@@ -8843,7 +8843,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bk-viewer:fullscreen { background: #1f2937; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
 .bk-viewer:fullscreen .bk-page { flex: 0 0 100%; display: flex; justify-content: center; background: transparent; border: 0; box-shadow: none; aspect-ratio: auto; }
 .bk-viewer:fullscreen .bk-page img { width: auto; max-width: 100%; height: calc(100vh - 130px); background: #fff; }
-.bk-viewer:fullscreen .bk-locked { background: #fff url("../images/brand/computelounge-logo-faded-light.svg") center / 40% auto no-repeat; margin: 0 auto; height: calc(100vh - 130px); aspect-ratio: 900 / 1273; flex: 0 0 auto; }
+.bk-viewer:fullscreen .bk-locked { background: #fff url("../images/brand/computelounge-logo-faded-current.svg") center / 40% auto no-repeat; margin: 0 auto; height: calc(100vh - 130px); aspect-ratio: 900 / 1273; flex: 0 0 auto; }
 .bk-viewer:fullscreen .bk-strip { gap: 0; }
 .bk-viewer:fullscreen .bk-count { color: #e5e7eb; }
 @media (min-width: 768px) {

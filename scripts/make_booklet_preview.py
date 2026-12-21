@@ -10,7 +10,7 @@ import subprocess, sys, tempfile, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LOGO = ROOT / "images" / "brand" / "computelounge-logo-faded-light.svg"
+LOGO = ROOT / "images" / "brand" / "computelounge-logo-faded-current.svg"
 
 
 def main():
@@ -22,7 +22,7 @@ def main():
         subprocess.run(["pdftoppm", "-r", "150", "-f", "1", "-l", str(n), "-png", str(pdf), f"{tmp}/p"], check=True)
         mark = None
         if watermark:
-            subprocess.run(["rsvg-convert", "-w", "330", str(LOGO), "-o", f"{tmp}/mark.png"], check=True)
+            subprocess.run(["rsvg-convert", "-w", "520", str(LOGO), "-o", f"{tmp}/mark.png"], check=True)
             mark = Image.open(f"{tmp}/mark.png").convert("RGBA")
         for i in range(1, n + 1):
             src = sorted(pathlib.Path(tmp).glob("p-*.png"))[i - 1]
@@ -30,7 +30,7 @@ def main():
             page = page.resize((900, round(page.height * 900 / page.width)), Image.LANCZOS)
             if mark:
                 m = mark.copy()
-                m.putalpha(m.getchannel("A").point(lambda a: int(a * 0.5)))
+                m.putalpha(m.getchannel("A").point(lambda a: int(a * 1.0)))
                 page = page.convert("RGBA")
                 page.alpha_composite(m, ((page.width - m.width) // 2, (page.height - m.height) // 2))
                 page = page.convert("RGB")
