@@ -3446,7 +3446,7 @@ BLOG_CATEGORIES = {
             "Sales figures for games from the 1980s and 1990s are not always exact. Some count copies sold to shops rather than to players, and some include copies packed in the box with the console. Each article explains how its figures were counted and says where sources disagree.",
         ],
         "image": "images/blog/vga-landing-ps2-games.webp",
-        "image_size": (720, 720),   # square photo: width and height attributes must match the file
+        "image_size": (720, 540),   # 4:3 photo: width and height attributes must match the file
         "image_third": True,   # picture takes one third of the card from 768px (Mark, 20 Dec 2026)
         "image_alt": "Several PlayStation 2 game cases lying on a table, with Ace Combat The Belkan War and Burnout 2 Point of Impact in the middle",
         "image_caption": 'Photo: <a href="https://unsplash.com/@dmjdenise" target="_blank" rel="noopener noreferrer">Denise Jans<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://unsplash.com/photos/a-pile-of-video-games-sitting-on-top-of-a-table-zvRgcCx8Nvs" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
@@ -3466,7 +3466,7 @@ VGA_LANDING = {
         "More articles about the games themselves will be added here over time.",
     ],
     "image": "images/blog/vga-landing-nintendo-power.webp",
-    "image_size": (720, 720),
+    "image_size": (720, 540),
     "image_third": True,
     "image_alt": "Rows of Nintendo Power magazines in plastic wrap lying on a table, with a yellow cover showing Mario in front",
     "image_caption": 'Photo: <a href="https://unsplash.com/@diggdomino" target="_blank" rel="noopener noreferrer">Aaron Douglas<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://unsplash.com/photos/many-vintage-nintendo-power-magazines-displayed-on-a-table-q-IBGOMoNpQ" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
