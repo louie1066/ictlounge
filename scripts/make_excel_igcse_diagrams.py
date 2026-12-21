@@ -470,8 +470,61 @@ def section_4():
     write("empty-vs-zero.svg", svg("A column of five Amount cells: 20, 0, an empty cell, 20 and another empty cell. COUNTBLANK counts the two empty cells and does not count the 0. COUNTIF with 0 counts only the one cell that holds 0", parts))
 
 
+def section_5():
+    def cbox(x, y, w, h, col, lines, size=21):
+        out = [box(x, y, w, h, col, rx=12, sw=3)]
+        step = size + 9
+        y0 = y + h / 2 - step * (len(lines) - 1) / 2 + size / 3
+        return out + [text(x + w / 2, y0 + k * step, ln, size=size, bold=k == 0) for k, ln in enumerate(lines)]
+
+    # Course page picture (480 x 340)
+    parts = [text(240, 38, "Make the sheet decide", size=24, bold=True), *cbox(130, 60, 220, 62, AMBER, ["B2 >= 10 ?"], 24),
+             arrow("M180 124L120 168", color=GREEN[1], width=4), arrow("M300 124L360 168", color=RED[1], width=4),
+             text(122, 142, "true", size=19, bold=True, fill=GREEN[1]), text(362, 142, "false", size=19, bold=True, fill=RED[1]),
+             *cbox(30, 172, 180, 62, GREEN, ["Award"], 24), *cbox(270, 172, 180, 62, RED, ["Keep going"], 24),
+             *cbox(30, 262, 420, 56, BLUE, ['=IF(B2>=10,"Award","Keep going")'], 19)]
+    write("section-5-decisions.svg", svg("IF asks whether B2 is 10 or more. True leads to Award and false leads to Keep going", parts, h=340, w=480))
+
+    # 1. The three parts of IF
+    parts = [text(320, 40, "IF has three parts", size=26, bold=True), *cbox(24, 68, 592, 66, GREY_BOX, ['=IF(B2>=10,"Award","Keep going")'], 25)]
+    for k, (col, name, eg, note) in enumerate([(AMBER, "Logical test", "B2>=10", "the question"), (GREEN, "Value if true", '"Award"', "shown when yes"), (RED, "Value if false", '"Keep going"', "shown when no")]):
+        parts += cbox(24, 164 + k * 98, 592, 82, col, [f"{k + 1}. {name}: {eg}", note], 22)
+    write("if-three-parts.svg", svg("The formula IF B2 is 10 or more, Award, Keep going, split into three parts: the logical test, the value if true and the value if false", parts))
+
+    def flow(title, q1, a1, q2, a2, a3):
+        return [text(320, 36, title, size=26, bold=True),
+                *cbox(40, 58, 300, 70, AMBER, [q1], 23), arrow("M344 93H416", color=LINE, width=4), text(378, 82, "yes", size=19, bold=True), *cbox(420, 58, 196, 70, GREEN, [a1], 23),
+                arrow("M190 132V196", color=LINE, width=4), text(214, 170, "no", size=19, bold=True),
+                *cbox(40, 200, 300, 70, AMBER, [q2], 23), arrow("M344 235H416", color=LINE, width=4), text(378, 224, "yes", size=19, bold=True), *cbox(420, 200, 196, 70, GREEN, [a2], 23),
+                arrow("M190 274V338", color=LINE, width=4), text(214, 312, "no", size=19, bold=True), *cbox(40, 342, 300, 70, BLUE, [a3], 23)]
+
+    write("nested-if-flow.svg", svg("A flow diagram. Is B2 20 or more? Yes gives Gold. No leads to a second question: is B2 10 or more? Yes gives Silver, no gives Keep going",
+                                    flow("Excel stops at the first yes", "B2 >= 20 ?", "Gold", "B2 >= 10 ?", "Silver", "Keep going")))
+    write("blank-test-first.svg", svg("A flow diagram. Is B2 empty? Yes shows nothing. No leads to the question: is B2 10 or more? Yes gives Award, no gives Keep going",
+                                      flow("Test for blank first", 'B2 = "" ?', "(nothing)", "B2 >= 10 ?", "Award", "Keep going")))
+
+    # 3. AND
+    parts = [text(320, 40, "AND: every test must be true", size=26, bold=True)]
+    for k, (a, b, out) in enumerate([("true", "true", "Prize"), ("true", "false", "No prize"), ("false", "true", "No prize")]):
+        y = 118 + k * 82
+        col = GREEN if out == "Prize" else RED
+        parts += [*cbox(24, y, 170, 66, GREY_BOX, [a], 23), *cbox(214, y, 170, 66, GREY_BOX, [b], 23), arrow(f"M390 {y + 33}H430", color=LINE, width=4), *cbox(436, y, 180, 66, col, [out], 23)]
+    parts += [text(109, 98, "10+ books?", size=21, bold=True), text(299, 98, "Form back?", size=21, bold=True), *cbox(24, 376, 592, 70, AMBER, ['=IF(AND(B2>=10,C2="Yes"),"Prize","No prize")'], 20)]
+    write("and-both-true.svg", svg("Two tests, 10 books or more and form returned. Only when both are true does AND give true and the pupil gets a prize. One false test is enough to give no prize", parts))
+
+    # 4. OR and NOT
+    parts = [text(320, 40, "AND, OR and NOT", size=26, bold=True), text(96, 92, "Test 1", size=21, bold=True), text(236, 92, "Test 2", size=21, bold=True), text(392, 92, "AND", size=22, bold=True), text(536, 92, "OR", size=22, bold=True)]
+    for k, (a, b) in enumerate([(True, True), (True, False), (False, True), (False, False)]):
+        y = 106 + k * 58
+        for x, w, v, col in ((34, 124, a, GREY_BOX), (174, 124, b, GREY_BOX), (328, 128, a and b, GREEN if a and b else RED), (472, 128, a or b, GREEN if a or b else RED)):
+            parts += cbox(x, y, w, 46, col, ["true" if v else "false"], 21)
+    parts += cbox(34, 364, 566, 82, AMBER, ["NOT turns it round", "NOT(true) is false. NOT(false) is true."], 21)
+    write("or-and-not.svg", svg("A table of two tests. AND is true only when both are true. OR is true when at least one is true. NOT turns true into false and false into true", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

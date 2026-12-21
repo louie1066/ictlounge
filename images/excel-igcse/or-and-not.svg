@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of two tests. AND is true only when both are true. OR is true when at least one is true. NOT turns true into false and false into true</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND, OR and NOT</text>
+  <text x="96" y="92" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test 1</text>
+  <text x="236" y="92" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test 2</text>
+  <text x="392" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="536" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <rect x="34" y="106" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="96.0" y="136.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="174" y="106" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="236.0" y="136.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="328" y="106" width="128" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="392.0" y="136.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="472" y="106" width="128" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536.0" y="136.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="34" y="164" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="96.0" y="194.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="174" y="164" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="236.0" y="194.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="328" y="164" width="128" height="46" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="392.0" y="194.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="472" y="164" width="128" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536.0" y="194.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="34" y="222" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="96.0" y="252.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="174" y="222" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="236.0" y="252.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="328" y="222" width="128" height="46" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="392.0" y="252.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="472" y="222" width="128" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="536.0" y="252.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="34" y="280" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="96.0" y="310.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="174" y="280" width="124" height="46" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="236.0" y="310.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="328" y="280" width="128" height="46" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="392.0" y="310.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="472" y="280" width="128" height="46" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="536.0" y="310.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="34" y="364" width="566" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="317.0" y="397.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT turns it round</text>
+  <text x="317.0" y="427.0" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">NOT(true) is false. NOT(false) is true.</text>
+</svg>

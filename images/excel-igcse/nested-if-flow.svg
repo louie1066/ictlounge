@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A flow diagram. Is B2 20 or more? Yes gives Gold. No leads to a second question: is B2 10 or more? Yes gives Silver, no gives Keep going</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Excel stops at the first yes</text>
+  <rect x="40" y="58" width="300" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="190.0" y="100.66666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B2 &gt;= 20 ?</text>
+  <path d="M344 93H416" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="378" y="82" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="420" y="58" width="196" height="70" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="518.0" y="100.66666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Gold</text>
+  <path d="M190 132V196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="214" y="170" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no</text>
+  <rect x="40" y="200" width="300" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="190.0" y="242.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B2 &gt;= 10 ?</text>
+  <path d="M344 235H416" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="378" y="224" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="420" y="200" width="196" height="70" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="518.0" y="242.66666666666666" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Silver</text>
+  <path d="M190 274V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="214" y="312" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no</text>
+  <rect x="40" y="342" width="300" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="190.0" y="384.6666666666667" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep going</text>
+</svg>

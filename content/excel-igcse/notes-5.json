@@ -1,0 +1,1053 @@
+{
+ "title": "Section 5 Notes: Decisions",
+ "summary": "Detailed notes for Excel for IGCSE ICT Section 5: IF, nested IF, AND, OR, NOT and empty cells, with diagrams, examples to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "if-recap-two-answers",
+   "lesson": "if-recap-two-answers",
+   "title": "IF: two answers",
+   "intro": "<p>IF asks a question and shows one of two answers.</p><p>=IF(logical test, value if true, value if false)</p>",
+   "terms": [
+    {
+     "term": "IF function",
+     "say": "Shows one of two answers, depending on a test.",
+     "eg": "=IF(B2>=10,\"Award\",\"Keep going\")",
+     "mark": "IF"
+    },
+    {
+     "term": "Logical test",
+     "say": "The question IF asks.",
+     "eg": "B2>=10"
+    },
+    {
+     "term": "Value if true",
+     "say": "What shows when the test is true.",
+     "eg": "\"Award\""
+    },
+    {
+     "term": "Value if false",
+     "say": "What shows when the test is false.",
+     "eg": "\"Keep going\""
+    }
+   ],
+   "steps": [
+    "Click the answer cell and type =IF(.",
+    "Type the test, such as B2>=10, then a comma.",
+    "Type the answer for true in quotes, then a comma.",
+    "Type the answer for false, close the bracket and press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/if-three-parts.svg",
+     "alt": "The formula IF B2 is 10 or more, Award, Keep going, split into three parts: the logical test, the value if true and the value if false",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Logical > IF",
+    "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+   },
+   "example": {
+    "title": "Heavy or light",
+    "intro": "<p>A parcel of 10 kilos or more is Heavy.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Parcel",
+      "B1": "Kilos",
+      "C1": "Express",
+      "D1": "Result",
+      "A2": "P1",
+      "B2": "2",
+      "C2": "No",
+      "A3": "P2",
+      "B3": "12",
+      "C3": "Yes",
+      "A4": "P3",
+      "B4": "6",
+      "C4": "Yes",
+      "A5": "P4",
+      "C5": "No",
+      "D2": "=IF(B2>=10,\"Heavy\",\"Light\")",
+      "D3": "=IF(B3>=10,\"Heavy\",\"Light\")",
+      "D4": "=IF(B4>=10,\"Heavy\",\"Light\")",
+      "D5": "=IF(B5>=10,\"Heavy\",\"Light\")"
+     },
+     "cols": 4,
+     "rows": 6,
+     "open": [
+      "B2"
+     ],
+     "target": [
+      "D2"
+     ]
+    },
+    "explain": [
+     "D3 shows Heavy because 12 is 10 or more.",
+     "D5 shows Light because the empty cell counts as 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(B2>=10,Heavy,Light)",
+     "why": "Text needs quote marks, or Excel shows #NAME?.",
+     "right": "=IF(B2>=10,\"Heavy\",\"Light\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big or small",
+     "task": "<p>Show <strong>Big</strong> for 5 kilos or more, else <strong>Small</strong>, in D2 to D5.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(B2>=5,\"Big\",\"Small\")",
+       "D3": "=IF(B3>=5,\"Big\",\"Small\")",
+       "D4": "=IF(B4>=5,\"Big\",\"Small\")",
+       "D5": "=IF(B5>=5,\"Big\",\"Small\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>The test is B2>=5.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Express charge",
+     "task": "<p>Show <strong>20</strong> if Express is Yes, else <strong>5</strong>, in D2 to D5.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(C2=\"Yes\",20,5)",
+       "D3": "=IF(C3=\"Yes\",20,5)",
+       "D4": "=IF(C4=\"Yes\",20,5)",
+       "D5": "=IF(C5=\"Yes\",20,5)"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>Numbers need no quotes. Text in the test does.</p>"
+    }
+   ],
+   "remember": [
+    "IF has three parts: test, value if true, value if false.",
+    "Text answers go in quotes. Numbers do not."
+   ]
+  },
+  {
+   "id": "nested-if-three-answers",
+   "lesson": "nested-if-three-answers",
+   "title": "Nested IF: three answers",
+   "intro": "<p>Put a second IF where the value if false goes. Excel stops at the first true test.</p>",
+   "terms": [
+    {
+     "term": "Nested IF",
+     "say": "An IF inside another IF, for three or more answers.",
+     "eg": "=IF(B2>=20,\"Gold\",IF(B2>=10,\"Silver\",\"Keep going\"))"
+    },
+    {
+     "term": "Order of tests",
+     "say": "Excel stops at the first test that is true.",
+     "eg": ">=20 before >=10"
+    }
+   ],
+   "steps": [
+    "Start with the biggest limit: =IF(B2>=10,\"Large\",",
+    "Add the second IF for the next limit.",
+    "Give the last answer, then close both brackets."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/nested-if-flow.svg",
+     "alt": "A flow diagram. Is B2 20 or more? Yes gives Gold. No leads to a second question: is B2 10 or more? Yes gives Silver, no gives Keep going",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Logical > IF",
+    "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+   },
+   "example": {
+    "title": "Three sizes",
+    "intro": "<p>Sort the parcels into Large, Medium and Small.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Parcel",
+      "B1": "Kilos",
+      "C1": "Express",
+      "D1": "Result",
+      "A2": "P1",
+      "B2": "2",
+      "C2": "No",
+      "A3": "P2",
+      "B3": "12",
+      "C3": "Yes",
+      "A4": "P3",
+      "B4": "6",
+      "C4": "Yes",
+      "A5": "P4",
+      "C5": "No",
+      "D2": "=IF(B2>=10,\"Large\",IF(B2>=5,\"Medium\",\"Small\"))",
+      "D3": "=IF(B3>=10,\"Large\",IF(B3>=5,\"Medium\",\"Small\"))",
+      "D4": "=IF(B4>=10,\"Large\",IF(B4>=5,\"Medium\",\"Small\"))",
+      "D5": "=IF(B5>=10,\"Large\",IF(B5>=5,\"Medium\",\"Small\"))"
+     },
+     "cols": 4,
+     "rows": 6,
+     "open": [
+      "B2"
+     ],
+     "target": [
+      "D2"
+     ]
+    },
+    "explain": [
+     "D3 is Large (12).",
+     "D4 is Medium (6).",
+     "D2 is Small (2)."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(B2>=5,\"Medium\",IF(B2>=10,\"Large\",\"Small\"))",
+     "why": "The smaller limit is tested first, so Large can never show.",
+     "right": "=IF(B2>=10,\"Large\",IF(B2>=5,\"Medium\",\"Small\"))"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Price bands",
+     "task": "<p>Show <strong>30</strong> for 10 kilos or more, <strong>20</strong> for 5 or more, else <strong>10</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(B2>=10,30,IF(B2>=5,20,10))",
+       "D3": "=IF(B3>=10,30,IF(B3>=5,20,10))",
+       "D4": "=IF(B4>=10,30,IF(B4>=5,20,10))",
+       "D5": "=IF(B5>=10,30,IF(B5>=5,20,10))"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>Test 10 first.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which van",
+     "task": "<p>Show <strong>Van C</strong> for 12 or more, <strong>Van B</strong> for 6 or more, else <strong>Van A</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(B2>=12,\"Van C\",IF(B2>=6,\"Van B\",\"Van A\"))",
+       "D3": "=IF(B3>=12,\"Van C\",IF(B3>=6,\"Van B\",\"Van A\"))",
+       "D4": "=IF(B4>=12,\"Van C\",IF(B4>=6,\"Van B\",\"Van A\"))",
+       "D5": "=IF(B5>=12,\"Van C\",IF(B5>=6,\"Van B\",\"Van A\"))"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>Biggest limit first: 12, then 6.</p>"
+    }
+   ],
+   "remember": [
+    "With &gt;=, test the biggest number first.",
+    "Three answers need two IFs.",
+    "Every IF needs its own closing bracket."
+   ]
+  },
+  {
+   "id": "and-inside-if",
+   "lesson": "and-inside-if",
+   "title": "AND inside IF",
+   "intro": "<p>AND is true only when every test is true. Use it for two conditions, or for a number between two limits.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "True only when every test is true.",
+     "eg": "=AND(B2>=10,C2=\"Yes\")",
+     "mark": "AND"
+    },
+    {
+     "term": "Between two numbers",
+     "say": "Two tests joined with AND.",
+     "eg": "AND(B2>=10,B2<=19)",
+     "mark": "AND"
+    }
+   ],
+   "steps": [
+    "Type =IF(AND(.",
+    "Type the first test, a comma, then the second test.",
+    "Close the AND bracket, then give the two answers."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/and-both-true.svg",
+     "alt": "Two tests, 10 books or more and form returned. Only when both are true does AND give true and the pupil gets a prize. One false test is enough to give no prize",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Logical",
+    "note": "<strong>AND</strong>, <strong>OR</strong> and <strong>NOT</strong> are in this list. You can also type them inside IF."
+   },
+   "example": {
+    "title": "Which way to send",
+    "intro": "<p>A parcel goes by Van if it is 5 kilos or more and Express.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Parcel",
+      "B1": "Kilos",
+      "C1": "Express",
+      "D1": "Result",
+      "A2": "P1",
+      "B2": "2",
+      "C2": "No",
+      "A3": "P2",
+      "B3": "12",
+      "C3": "Yes",
+      "A4": "P3",
+      "B4": "6",
+      "C4": "Yes",
+      "A5": "P4",
+      "C5": "No",
+      "D2": "=IF(AND(B2>=5,C2=\"Yes\"),\"Van\",\"Post\")",
+      "D3": "=IF(AND(B3>=5,C3=\"Yes\"),\"Van\",\"Post\")",
+      "D4": "=IF(AND(B4>=5,C4=\"Yes\"),\"Van\",\"Post\")",
+      "D5": "=IF(AND(B5>=5,C5=\"Yes\"),\"Van\",\"Post\")"
+     },
+     "cols": 4,
+     "rows": 6,
+     "open": [
+      "B2"
+     ],
+     "target": [
+      "D2"
+     ]
+    },
+    "explain": [
+     "D3 and D4 show Van.",
+     "D2 shows Post: both tests are false."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(5<=B2<=10,\"Yes\",\"No\")",
+     "why": "Excel does not read this as between 5 and 10.",
+     "right": "=IF(AND(B2>=5,B2<=10),\"Yes\",\"No\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Small and not urgent",
+     "task": "<p>Show <strong>Cheap</strong> if Kilos is under 5 and Express is No, else <strong>Normal</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(AND(B2<5,C2=\"No\"),\"Cheap\",\"Normal\")",
+       "D3": "=IF(AND(B3<5,C3=\"No\"),\"Cheap\",\"Normal\")",
+       "D4": "=IF(AND(B4<5,C4=\"No\"),\"Cheap\",\"Normal\")",
+       "D5": "=IF(AND(B5<5,C5=\"No\"),\"Cheap\",\"Normal\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>Both tests must be true.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Middle parcels",
+     "task": "<p>Show <strong>Mid</strong> for 5 to 10 kilos, else <strong>Other</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(AND(B2>=5,B2<=10),\"Mid\",\"Other\")",
+       "D3": "=IF(AND(B3>=5,B3<=10),\"Mid\",\"Other\")",
+       "D4": "=IF(AND(B4>=5,B4<=10),\"Mid\",\"Other\")",
+       "D5": "=IF(AND(B5>=5,B5<=10),\"Mid\",\"Other\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>Two tests on the same cell.</p>"
+    }
+   ],
+   "remember": [
+    "AND goes inside IF as the logical test.",
+    "Separate the tests with commas.",
+    "To test \"between\", use AND. 10&lt;=B2&lt;=19 does not work."
+   ]
+  },
+  {
+   "id": "or-and-not-inside-if",
+   "lesson": "or-and-not-inside-if",
+   "title": "OR and NOT inside IF",
+   "intro": "<p>OR is true when at least one test is true. NOT turns a test round.</p>",
+   "terms": [
+    {
+     "term": "OR",
+     "say": "True when at least one test is true.",
+     "eg": "=OR(B2>=20,C2=\"Yes\")",
+     "mark": "OR"
+    },
+    {
+     "term": "NOT",
+     "say": "Turns true into false, and false into true.",
+     "eg": "=NOT(C2=\"Yes\")",
+     "mark": "NOT"
+    }
+   ],
+   "steps": [
+    "Type =IF(OR(.",
+    "Type the tests with a comma between them.",
+    "Close the OR bracket, then give the two answers.",
+    "For NOT, put one test inside NOT( )."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/or-and-not.svg",
+     "alt": "A table of two tests. AND is true only when both are true. OR is true when at least one is true. NOT turns true into false and false into true",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Logical",
+    "note": "<strong>AND</strong>, <strong>OR</strong> and <strong>NOT</strong> are in this list. You can also type them inside IF."
+   },
+   "example": {
+    "title": "Which to check",
+    "intro": "<p>Check a parcel that is 10 kilos or more, or Express.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Parcel",
+      "B1": "Kilos",
+      "C1": "Express",
+      "D1": "Result",
+      "A2": "P1",
+      "B2": "2",
+      "C2": "No",
+      "A3": "P2",
+      "B3": "12",
+      "C3": "Yes",
+      "A4": "P3",
+      "B4": "6",
+      "C4": "Yes",
+      "A5": "P4",
+      "C5": "No",
+      "D2": "=IF(OR(B2>=10,C2=\"Yes\"),\"Check\",\"OK\")",
+      "D3": "=IF(OR(B3>=10,C3=\"Yes\"),\"Check\",\"OK\")",
+      "D4": "=IF(OR(B4>=10,C4=\"Yes\"),\"Check\",\"OK\")",
+      "D5": "=IF(OR(B5>=10,C5=\"Yes\"),\"Check\",\"OK\")"
+     },
+     "cols": 4,
+     "rows": 6,
+     "open": [
+      "B2"
+     ],
+     "target": [
+      "D2"
+     ]
+    },
+    "explain": [
+     "D3 and D4 show Check.",
+     "D2 and D5 show OK."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(OR(C2=\"Yes\",\"Maybe\"),\"Check\",\"OK\")",
+     "why": "Each part of OR needs a full test.",
+     "right": "=IF(OR(C2=\"Yes\",C2=\"Maybe\"),\"Check\",\"OK\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Heavy or urgent",
+     "task": "<p>Show <strong>Fast</strong> if Kilos is over 8 or Express is Yes, else <strong>Slow</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(OR(B2>8,C2=\"Yes\"),\"Fast\",\"Slow\")",
+       "D3": "=IF(OR(B3>8,C3=\"Yes\"),\"Fast\",\"Slow\")",
+       "D4": "=IF(OR(B4>8,C4=\"Yes\"),\"Fast\",\"Slow\")",
+       "D5": "=IF(OR(B5>8,C5=\"Yes\"),\"Fast\",\"Slow\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>One true test is enough.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not express",
+     "task": "<p>Use NOT. Show <strong>Standard</strong> if the parcel is not Express, else nothing.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(NOT(C2=\"Yes\"),\"Standard\",\"\")",
+       "D3": "=IF(NOT(C3=\"Yes\"),\"Standard\",\"\")",
+       "D4": "=IF(NOT(C4=\"Yes\"),\"Standard\",\"\")",
+       "D5": "=IF(NOT(C5=\"Yes\"),\"Standard\",\"\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>\"\" shows nothing.</p>"
+    }
+   ],
+   "remember": [
+    "AND needs all the tests. OR needs only one.",
+    "NOT(C2=\"Yes\") gives the same result as C2&lt;&gt;\"Yes\"."
+   ]
+  },
+  {
+   "id": "empty-cells-in-if",
+   "lesson": "empty-cells-in-if",
+   "title": "Empty cells in IF",
+   "intro": "<p>An empty cell counts as 0 in a number test. Test for blank first.</p>",
+   "terms": [
+    {
+     "term": "Blank test",
+     "say": "Checks if a cell is empty.",
+     "eg": "B2=\"\""
+    },
+    {
+     "term": "Blank answer",
+     "say": "\"\" makes IF show nothing.",
+     "eg": "=IF(B2=\"\",\"\",IF(B2>=10,\"Award\",\"Keep going\"))",
+     "mark": "\"\""
+    }
+   ],
+   "steps": [
+    "Start with =IF(B2=\"\",\"\",.",
+    "Put your normal IF after it.",
+    "Close both brackets and fill down."
+   ],
+   "images": [
+    {
+     "src": "excel-igcse/blank-test-first.svg",
+     "alt": "A flow diagram. Is B2 empty? Yes shows nothing. No leads to the question: is B2 10 or more? Yes gives Award, no gives Keep going",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Logical > IF",
+    "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+   },
+   "example": {
+    "title": "No weight, no answer",
+    "intro": "<p>P4 has not been weighed, so it should show nothing.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Parcel",
+      "B1": "Kilos",
+      "C1": "Express",
+      "D1": "Result",
+      "A2": "P1",
+      "B2": "2",
+      "C2": "No",
+      "A3": "P2",
+      "B3": "12",
+      "C3": "Yes",
+      "A4": "P3",
+      "B4": "6",
+      "C4": "Yes",
+      "A5": "P4",
+      "C5": "No",
+      "D2": "=IF(B2=\"\",\"\",IF(B2>=10,\"Heavy\",\"Light\"))",
+      "D3": "=IF(B3=\"\",\"\",IF(B3>=10,\"Heavy\",\"Light\"))",
+      "D4": "=IF(B4=\"\",\"\",IF(B4>=10,\"Heavy\",\"Light\"))",
+      "D5": "=IF(B5=\"\",\"\",IF(B5>=10,\"Heavy\",\"Light\"))"
+     },
+     "cols": 4,
+     "rows": 6,
+     "open": [
+      "B2"
+     ],
+     "target": [
+      "D2"
+     ]
+    },
+    "explain": [
+     "D5 shows nothing.",
+     "Type 3 in B5 and D5 shows Light."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(B5>=10,\"Heavy\",\"Light\") for an empty cell",
+     "why": "The empty cell counts as 0, so it shows Light.",
+     "right": "=IF(B5=\"\",\"\",IF(B5>=10,\"Heavy\",\"Light\"))"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Double the weight",
+     "task": "<p>Show nothing for a blank, else Kilos times 2.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(B2=\"\",\"\",B2*2)",
+       "D3": "=IF(B3=\"\",\"\",B3*2)",
+       "D4": "=IF(B4=\"\",\"\",B4*2)",
+       "D5": "=IF(B5=\"\",\"\",B5*2)"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>The blank test comes first.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Weigh me",
+     "task": "<p>Show <strong>Weigh</strong> for a blank, else <strong>Ready</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No"
+      },
+      "cols": 4,
+      "rows": 6,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Parcel",
+       "B1": "Kilos",
+       "C1": "Express",
+       "D1": "Result",
+       "A2": "P1",
+       "B2": "2",
+       "C2": "No",
+       "A3": "P2",
+       "B3": "12",
+       "C3": "Yes",
+       "A4": "P3",
+       "B4": "6",
+       "C4": "Yes",
+       "A5": "P4",
+       "C5": "No",
+       "D2": "=IF(B2=\"\",\"Weigh\",\"Ready\")",
+       "D3": "=IF(B3=\"\",\"Weigh\",\"Ready\")",
+       "D4": "=IF(B4=\"\",\"Weigh\",\"Ready\")",
+       "D5": "=IF(B5=\"\",\"Weigh\",\"Ready\")"
+      },
+      "cols": 4,
+      "rows": 6
+     },
+     "explain": "<p>The value if true can be any text.</p>"
+    }
+   ],
+   "remember": [
+    "An empty cell counts as 0 in a number test, so it can get the wrong answer.",
+    "Test for blank first.",
+    "A formula that shows \"\" holds text, and Excel treats text as bigger than any number."
+   ]
+  }
+ ]
+}

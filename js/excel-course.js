@@ -110,7 +110,7 @@
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
-  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK"];
+  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK", "AND", "OR", "NOT"];
 
   function tokenize(src) {
     var tokens = [], i = 0, m;
@@ -408,6 +408,22 @@
         if (toBool(evalNode(args[0], get))) { return args[1].type === "blank" ? 0 : evalNode(args[1], get); }
         if (args.length < 3) { return false; }
         return args[2].type === "blank" ? 0 : evalNode(args[2], get);
+      case "AND":
+      case "OR":
+        needArgs(node, 1, 255);
+        var tests = [];   // in a range or cell, text and empty cells are left out; typed straight in, they count
+        args.forEach(function (arg) {
+          var a = argValues(arg, get);
+          a.values.forEach(function (v) {
+            if (isErr(v)) { throw v; }
+            if (!a.range || typeof v === "boolean" || typeof v === "number") { tests.push(toBool(v)); }
+          });
+        });
+        if (!tests.length) { throw new XlError("#VALUE!"); }
+        return name === "AND" ? tests.every(Boolean) : tests.some(Boolean);
+      case "NOT":
+        needArgs(node, 1, 1);
+        return !toBool(evalNode(args[0], get));
       case "COUNTBLANK":
         needArgs(node, 1, 1);
         return rangeKeysOf(args[0]).filter(function (k) { var v = get(k); return v === null || v === ""; }).length;
