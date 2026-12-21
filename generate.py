@@ -1902,7 +1902,7 @@ def booklet_card(unit):
         '<li>Column, pie and line charts, second series and second axis</li>'
         '<li>Labels, axis scales, currency, decimal places, colours and patterns</li></ul>\n'
         f'<p class="bk-price"><span class="bk-price-amount">{esc(b["price"])}</span> <span class="bk-price-note">one-off, PDF download</span></p>\n'
-        f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary")}</p>\n'
+        f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b.get("etsy_url") else ""}</p>\n'
         '</div>\n'
         '</div>\n'
         '<div class="bk-files">\n'
