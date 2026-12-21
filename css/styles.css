@@ -3814,10 +3814,10 @@ main ul:not([class]) > li + li {
   .unit-booklet .bk-layout, .unit-booklet .bk-info { display: contents; }
   .unit-booklet .bk-viewer { order: 1; }
   .unit-booklet .bk-info > .bk-intro { order: 2; }
-  .unit-booklet .bk-info > .bk-price { order: 2.1; }
-  .unit-booklet .bk-info > .bk-buttons { order: 2.2; }
-  .unit-booklet .bk-info > :is(.bk-preview-note, .bk-points) { order: 2.5; }
-  .unit-booklet .bk-files { order: 3; }
+  .unit-booklet .bk-info > .bk-price { order: 3; }
+  .unit-booklet .bk-info > .bk-buttons { order: 4; }
+  .unit-booklet .bk-info > :is(.bk-preview-note, .bk-points) { order: 5; }
+  .unit-booklet .bk-files { order: 6; }
   /* Inside the heading card: breadcrumb, title and lead text first, then the unit picture. */
   .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
