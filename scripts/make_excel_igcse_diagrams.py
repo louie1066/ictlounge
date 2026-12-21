@@ -355,7 +355,123 @@ def section_3():
     write("countif-lock-range.svg", svg("Two columns of formulas copied down. Without dollar signs the range slides down from A2:A9 to A3:A10 and A4:A11 and misses cells. With dollar signs the range stays A2:A9 in every row while the criteria cell moves down from D2 to D4", parts))
 
 
+def section_4():
+    # Course page picture (480 x 340): conditional totals
+    g, cb = grid(30, 70, 2, 3, cw=110, rh=44, hw=44, hh=32, size=21,
+                 cells={"A1": t("Drink"), "B1": t("30", "right"), "A2": t("Food"), "B2": t("18", "right"), "A3": t("Drink", bold=True), "B3": t("22.5", "right", True)}, sel=None)
+    parts = [text(240, 38, "Add only what passes", size=24, bold=True), *g]
+    for c in ("A1", "B1", "A3", "B3"):
+        bx, by, bw, bh = cb(c)
+        parts.append(f'<rect x="{bx + 2}" y="{by + 2}" width="{bw - 4}" height="{bh - 4}" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>')
+    parts += [box(352, 90, 112, 60, GREEN, rx=10, sw=2), text(408, 116, "SUMIF", size=20, bold=True), text(408, 140, "Drink only", size=18),
+              arrow("M350 130L304 130", color=XL, width=4),
+              box(352, 176, 112, 60, BLUE, rx=10, sw=2), text(408, 202, "AVERAGEIF", size=18, bold=True), text(408, 226, "Drink only", size=18),
+              arrow("M350 210L304 190", color=XL, width=4),
+              box(30, 262, 434, 58, AMBER, rx=10, sw=2), text(247, 288, '=SUMIF(A1:A3,"Drink",B1:B3)', size=21, bold=True, mono=True), text(247, 312, "30 + 22.5 = 52.5", size=18)]
+    write("section-4-conditional-totals.svg", svg("A small sheet with two Drink rows worth 30 and 22.5 and one Food row worth 18. SUMIF adds only the Drink rows to give 52.5, and AVERAGEIF averages only the Drink rows", parts, h=340, w=480))
+
+    # 1. SUMIF: the range and the sum range
+    cells = {"A1": t("Type", bold=True), "B1": t("Income", "right", True)}
+    data = [("Food", "18"), ("Drink", "30"), ("Food", "10"), ("Drink", "22.5"), ("Food", "15"), ("Drink", "37.5")]
+    for k, (a, b) in enumerate(data, 2):
+        cells[f"A{k}"] = t(a)
+        cells[f"B{k}"] = t(b, "right")
+    g, cb = grid(24, 60, 2, 7, cw=130, rh=42, hw=36, hh=30, size=21, cells=cells, sel=None)
+    parts = [text(320, 36, "Check one column. Add the other.", size=26, bold=True), *g]
+    for k, (a, b) in enumerate(data, 2):
+        if a == "Drink":
+            for col in ("A", "B"):
+                bx, by, bw, bh = cb(f"{col}{k}")
+                parts.append(f'<rect x="{bx + 2}" y="{by + 2}" width="{bw - 4}" height="{bh - 4}" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>')
+    parts += [box(340, 66, 276, 100, BLUE, rx=12, sw=3), text(478, 100, "Range (Type)", size=23, bold=True), text(478, 130, "SUMIF looks here", size=19), text(478, 154, 'for "Drink"', size=19),
+              box(340, 180, 276, 100, GREEN, rx=12, sw=3), text(478, 214, "Sum range (Income)", size=22, bold=True), text(478, 244, "SUMIF adds these", size=19), text(478, 268, "for the Drink rows", size=19),
+              box(340, 294, 276, 66, AMBER, rx=12, sw=3), text(478, 320, "30 + 22.5 + 37.5", size=22, bold=True, mono=True), text(478, 346, "= 90", size=22, bold=True, mono=True),
+              box(24, 392, 592, 66, GREY_BOX, rx=10, sw=2), text(320, 420, "Both ranges are the same size: 6 rows.", size=21, bold=True), text(320, 446, '=SUMIF(A2:A7,"Drink",B2:B7)', size=19, mono=True)]
+    write("sumif-ranges.svg", svg("A small table with a Type column and an Income column. SUMIF checks the Type column, the range, for Drink, and adds the Income column, the sum range, for those rows: 30 plus 22.5 plus 37.5 makes 90. Both ranges have six rows", parts))
+
+    # 2. SUMIFS: both tests must be true
+    rows = [("Wed", "Food", "17.5", False), ("Wed", "Drink", "13.5", True), ("Wed", "Food", "24", False), ("Wed", "Drink", "33", True), ("Mon", "Drink", "30", False)]
+    parts = [text(320, 36, "Both conditions must be true", size=26, bold=True),
+             box(24, 56, 184, 40, BLUE, rx=8, sw=2), text(116, 83, "Day is Wed", size=21, bold=True),
+             box(224, 56, 196, 40, BLUE, rx=8, sw=2), text(322, 83, "Type is Drink", size=21, bold=True),
+             text(536, 83, "Income", size=21, bold=True)]
+    for k, (d, ty, inc, ok) in enumerate(rows):
+        y = 112 + k * 56
+        col = GREEN if ok else GREY_BOX
+        parts += [box(24, y, 592, 48, col, rx=8, sw=3 if ok else 2),
+                  text(116, y + 33, d, size=22, bold=ok), text(322, y + 33, ty, size=22, bold=ok), text(556, y + 33, inc, size=22, bold=ok, anchor="end"),
+                  text(600, y + 33, "yes" if ok else "no", size=19, bold=True, anchor="end", fill=GREEN[1] if ok else RED[1])]
+    parts += [box(24, 400, 592, 62, AMBER, rx=12, sw=2), text(320, 428, "Only the green rows are added: 13.5 + 33 = 46.5", size=21, bold=True),
+              text(320, 452, "A row that passes only one test is left out.", size=19)]
+    write("sumifs-both-true.svg", svg("Five rows of the tuck shop table with two conditions: Day is Wed and Type is Drink. Only the two rows that pass both, with incomes of 13.5 and 33, are added to give 46.5. A Wed Food row and a Mon Drink row each pass only one test and are left out", parts))
+
+    # 3. COUNTIFS between two numbers
+    nums = [8, 9, 10, 12, 14, 15, 16, 20, 22, 25]
+    parts = [text(320, 36, "Count the numbers from 10 to 15", size=26, bold=True),
+             f'<rect x="130" y="82" width="232" height="104" rx="10" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="4"/>']
+    for k, n in enumerate(nums):
+        x = 48 + k * 56
+        inside = 10 <= n <= 15
+        parts += [box(x - 22, 110, 48, 48, GREEN if inside else GREY_BOX, rx=8, sw=3 if inside else 2), text(x + 2, 144, str(n), size=22, bold=inside, mono=True)]
+    parts += [text(246, 74, "inside the window", size=19, bold=True, fill=GREEN[1]),
+              box(24, 210, 592, 74, BLUE, rx=12, sw=2), text(320, 242, '=COUNTIFS(D2:D11,">=10",D2:D11,"<=15")', size=22, bold=True, mono=True),
+              text(320, 270, "The same column is used twice.", size=19),
+              box(24, 300, 288, 94, AMBER, rx=12, sw=2), text(168, 332, "First pair", size=21, bold=True), text(168, 362, '">=10": 10 or more', size=19),
+              box(328, 300, 288, 94, AMBER, rx=12, sw=2), text(472, 332, "Second pair", size=21, bold=True), text(472, 362, '"<=15": 15 or less', size=19),
+              box(24, 410, 592, 52, GREEN, rx=12, sw=2), text(320, 444, "Passes both: 10, 12, 14 and 15. The answer is 4.", size=21, bold=True)]
+    write("countifs-between.svg", svg("Ten Sold numbers in a row: 8, 9, 10, 12, 14, 15, 16, 20, 22 and 25. A window from 10 to 15 holds 10, 12, 14 and 15, so COUNTIFS with greater than or equal to 10 and less than or equal to 15 on the same column gives 4", parts))
+
+    # 4. Order of the parts in the *IF and *IFS functions
+    rows = [("SUMIF", [("range", BLUE), ("criteria", AMBER), ("sum range", GREEN)]),
+            ("AVERAGEIF", [("range", BLUE), ("criteria", AMBER), ("average range", GREEN)]),
+            ("SUMIFS", [("sum range", GREEN), ("range 1", BLUE), ("criteria 1", AMBER), ("range 2, criteria 2...", GREY_BOX)]),
+            ("AVERAGEIFS", [("average range", GREEN), ("range 1", BLUE), ("criteria 1", AMBER), ("range 2, criteria 2...", GREY_BOX)]),
+            ("COUNTIFS", [("range 1", BLUE), ("criteria 1", AMBER), ("range 2, criteria 2...", GREY_BOX)])]
+    parts = [text(320, 34, "The order of the parts", size=26, bold=True)]
+    widths = {"range": 92, "criteria": 100, "sum range": 112, "average range": 136, "range 1": 86, "criteria 1": 104, "range 2, criteria 2...": 100}
+    for k, (name, items) in enumerate(rows):
+        y = 52 + k * 78
+        parts.append(text(24, y + 38, name, size=19, bold=True, mono=True, anchor="start"))
+        x = 168
+        for label, col in items:
+            lab = "more pairs" if label.startswith("range 2") else label
+            w = widths[label]
+            parts += [box(x, y + 6, w, 50, col, rx=8, sw=2), text(x + w / 2, y + 38, lab, size=18, bold=True)]
+            x += w + 8
+    parts += [box(24, 444, 592, 24, GREY_BOX, rx=6, sw=0), text(320, 463, "In SUMIFS and AVERAGEIFS the cells to add or average come first", size=17, bold=True)]
+    write("ifs-argument-order.svg", svg("The order of the parts in five functions. SUMIF and AVERAGEIF: range, criteria, then the cells to add or average last. SUMIFS and AVERAGEIFS: the cells to add or average first, then pairs of range and criteria. COUNTIFS: only pairs of range and criteria", parts))
+
+    # 5. A not test counts blanks (the twelve Paid answers of the Class Trip list)
+    cells = ["Yes", "No", "Yes", "", "Yes", "No", "Yes", "", "Yes", "No", "Yes", "Yes"]
+    parts = [text(320, 36, "A blank is not No", size=26, bold=True)]
+    for k, v in enumerate(cells):
+        x = 22 + k * 50
+        col = GREY_BOX if v == "" else (RED if v == "No" else GREEN)
+        parts += [box(x, 62, 46, 64, col, rx=8, sw=3), text(x + 23, 102, v if v else "-", size=18 if v else 22, bold=bool(v))]
+    parts += [box(24, 150, 592, 124, AMBER, rx=12, sw=3), text(320, 184, 'COUNTIF(range,"<>No")', size=24, bold=True, mono=True),
+              text(320, 216, "counts every cell that is not No:", size=20), text(320, 248, "7 Yes + 2 empty = 9", size=26, bold=True),
+              box(24, 292, 592, 124, GREEN, rx=12, sw=3), text(320, 326, 'COUNTIFS(range,"<>No",range,"<>")', size=22, bold=True, mono=True),
+              text(320, 358, "not No AND not empty:", size=20), text(320, 392, "7 Yes = 7", size=26, bold=True),
+              box(24, 430, 592, 34, BLUE, rx=8, sw=2), text(320, 454, 'The test "<>" on its own means not empty. A dash is an empty cell.', size=17, bold=True)]
+    write("not-criteria-blank.svg", svg("Twelve Paid cells: seven Yes, three No and two empty, shown as dashes. COUNTIF with not No counts the seven Yes and the two empty cells, which is nine. COUNTIFS with not No and not empty counts only the seven Yes cells", parts))
+
+    # 6. Empty is not zero
+    vals = ["20", "0", "", "20", ""]
+    parts = [text(320, 36, "Empty is not zero", size=26, bold=True)]
+    for k, v in enumerate(vals):
+        x = 40 + k * 112
+        col = GREY_BOX if v == "" else (AMBER if v == "0" else BLUE)
+        parts += [box(x, 62, 100, 70, col, rx=8, sw=3), text(x + 50, 108, v if v else "empty", size=28 if v else 19, bold=bool(v))]
+    parts += [box(24, 160, 592, 116, GREY_BOX, rx=12, sw=3), text(320, 194, "COUNTBLANK(range)", size=24, bold=True, mono=True),
+              text(320, 226, "counts the empty cells (grey)", size=20), text(320, 260, "= 2", size=28, bold=True),
+              box(24, 296, 592, 116, AMBER, rx=12, sw=3), text(320, 330, "COUNTIF(range,0)", size=24, bold=True, mono=True),
+              text(320, 362, "counts the cells that hold 0 (amber)", size=20), text(320, 396, "= 1", size=28, bold=True),
+              box(24, 428, 592, 36, BLUE, rx=8, sw=2), text(320, 454, "A cell with a space typed in it is not empty.", size=19, bold=True)]
+    write("empty-vs-zero.svg", svg("A column of five Amount cells: 20, 0, an empty cell, 20 and another empty cell. COUNTBLANK counts the two empty cells and does not count the 0. COUNTIF with 0 counts only the one cell that holds 0", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
