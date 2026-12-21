@@ -8774,6 +8774,12 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    Home page tile look (.home-tile) with a small photo on the left. One column on phones, two from 768px. */
 .vga-cards { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 12px; }
 .vga-card { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px; }
+/* Hover and keyboard focus: soft lavender pastel (light) or deep muted violet (dark). Text contrast stays above 4.5:1 in both modes. */
+.vga-card { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+.vga-card:hover, .vga-card:focus-visible { background-color: #f3eeff; border-color: #b9a7f5; }
+:root:not([data-theme="light"]) .vga-card:hover,
+:root:not([data-theme="light"]) .vga-card:focus-visible { background-color: #2b2744; border-color: #8b7bd8; }
+@media (prefers-reduced-motion: reduce) { .vga-card { transition: none; } }
 .vga-card-img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
 .vga-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .vga-card .home-tile-title { margin-top: 0; font-size: 1.1rem; }
