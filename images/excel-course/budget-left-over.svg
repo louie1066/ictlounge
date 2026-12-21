@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A balance with Income $150 on one side and Spending $90 on the other. The difference, 60, is labelled Left over, with the formula =B4-B8. A second picture shows Fun at 100: spending of 160 is more than income, and Left over is -10</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What is left over?</text>
+  <rect x="20" y="60" width="290" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="96" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Fun is 30</text>
+  <text x="40" y="150" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Income</text>
+  <rect x="40" y="160" width="210" height="34" fill="#15803d"/>
+  <text x="44" y="184" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">150</text>
+  <text x="40" y="236" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Spending</text>
+  <rect x="40" y="246" width="126" height="34" fill="#b45309"/>
+  <text x="44" y="270" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">90</text>
+  <text x="165" y="332" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4-B8</text>
+  <text x="165" y="372" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Left over: $60</text>
+  <rect x="330" y="60" width="290" height="340" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="96" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Fun is 100</text>
+  <text x="350" y="150" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Income</text>
+  <rect x="350" y="160" width="210" height="34" fill="#15803d"/>
+  <text x="354" y="184" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">150</text>
+  <text x="350" y="236" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Spending</text>
+  <rect x="350" y="246" width="224" height="34" fill="#b45309"/>
+  <text x="354" y="270" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">160</text>
+  <text x="475" y="332" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4-B8</text>
+  <text x="475" y="372" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Left over: -$10</text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">A minus sign: you spend more than you get</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The IF warning in B10. With Fun at 30, spending of 90 is not more than income of 150, so B10 shows On budget. With Fun at 100, spending of 160 is more than 150, so B10 shows Over budget and Left over is -$10.00</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The IF warning</text>
+  <rect x="20" y="60" width="290" height="360" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="96" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Fun is 30</text>
+  <text x="40" y="140" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Total income B4: 150</text>
+  <text x="40" y="170" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Total spending B8: 90</text>
+  <rect x="32" y="196" width="266" height="52" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="165" y="228" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=IF(B8&gt;B4,...)</text>
+  <text x="165" y="280" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">90 &gt; 150 is FALSE</text>
+  <rect x="60" y="304" width="210" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="338" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">On budget</text>
+  <text x="165" y="392" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Left over $60.00</text>
+  <rect x="330" y="60" width="290" height="360" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="96" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Fun is 100</text>
+  <text x="350" y="140" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Total income B4: 150</text>
+  <text x="350" y="170" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Total spending B8: 160</text>
+  <rect x="342" y="196" width="266" height="52" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="475" y="228" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=IF(B8&gt;B4,...)</text>
+  <text x="475" y="280" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">160 &gt; 150 is TRUE</text>
+  <rect x="370" y="304" width="210" height="50" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="475" y="338" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Over budget</text>
+  <text x="475" y="392" font-size="21" text-anchor="middle" fill="#9C0006" font-weight="700" xml:space="preserve">Left over -$10.00</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=IF(B8&gt;B4,"Over budget","On budget")</text>
+</svg>

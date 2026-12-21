@@ -1453,6 +1453,202 @@ def section_8():
     write("stock-checker.svg", svg("The finished stock checker: a table of six items with their type, stock and status. Rulers, Glue sticks and Crisps show Reorder, and their stock numbers 3, 0 and 4 are coloured light red. Under the table, To reorder shows 3 and Snacks in stock shows 27", parts))
 
 
+def section_9():
+    """Section 9 Final Project: Monthly Budget (21 Dec 2026). Run on its own: python3 -c "import make_excel_diagrams as m; m.section_9()" in scripts/.
+    The numbers are made up, as in the lessons (scripts/make_excel_section9.py)."""
+    from make_html_diagrams import MONO
+    INC, SPD = ("#dcfce7", "#15803d"), ("#fef3c7", "#b45309")
+
+    def cell(x, y, w, h, s, fill="#ffffff", size=19, bold=False, align="left", color=INK, stroke=GRIDL, sw=1.5, mono=False):
+        out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>']
+        if s != "":
+            tx = x + 8 if align == "left" else x + w - 8 if align == "right" else x + w / 2
+            out.append(text(tx, y + h / 2 + size * 0.35, s, size=size, anchor={"left": "start", "right": "end"}.get(align, "middle"), bold=bold, fill=color, mono=mono))
+        return out
+
+    BUD = [("Item", "Amount", "% of income"), ("Allowance", "$60.00", ""), ("Job", "$90.00", ""), ("Total income", "$150.00", ""),
+           ("Food", "$45.00", "30%"), ("Phone", "$15.00", "10%"), ("Fun", "$30.00", "20%"), ("Total spending", "$90.00", ""),
+           ("Left over", "$60.00", ""), ("Check", "On budget", "")]
+
+    def budget(x, y, rh=34, size=18, widths=(150, 100, 110), rows=BUD, tint=True, heads=True, bolds=(3, 7, 8), fills=None):
+        out = []
+        for r, line in enumerate(rows):
+            cx = x
+            for c, v in enumerate(line):
+                fill = "#ffffff"
+                if r == 0 and heads:
+                    fill = "#C6EFCE"
+                elif tint and r in (1, 2):
+                    fill = INC[0]
+                elif tint and r in (4, 5, 6):
+                    fill = SPD[0]
+                if fills and (r, c) in fills:
+                    fill = fills[(r, c)]
+                out += cell(cx, y + r * rh, widths[c], rh, v, fill=fill, size=size, bold=(r == 0 and heads) or r in bolds, align="right" if c else "left")
+                cx += widths[c]
+        return out
+
+    # Course page picture
+    parts = [text(240, 34, "Monthly Budget", size=26, bold=True)]
+    parts += budget(20, 52, rh=30, size=17, widths=(130, 90, 0), rows=[("Total income", "$150.00"), ("Total spending", "$90.00"), ("Left over", "$60.00")], tint=False, heads=False, bolds=(0, 1, 2))
+    parts += [box(20, 152, 220, 44, GREEN, rx=8, sw=2), text(130, 182, "On budget", size=22, bold=True, fill=GREEN[1])]
+    parts += mchart(256, 52, 210, 200, "pie", ["Food", "Phone", "Fun"], [("Amount", [45, 15, 30])], size=17, labels=True, legend=True, title="Where my money goes")
+    parts += [box(20, 232, 220, 70, AMBER, rx=8, sw=2), text(130, 262, "=B4-B8", size=24, mono=True, bold=True),
+              text(130, 290, "income minus spending", size=17)]
+    write("section-9-monthly-budget.svg", svg("A small monthly budget with Total income $150.00, Total spending $90.00 and Left over $60.00, beside a pie chart of the spending and a green On budget message", parts, h=340, w=480))
+
+    # 1. Paper sketch
+    parts = [text(320, 36, "A sketch on paper", size=26, bold=True)]
+    parts += budget(40, 56, rh=36, size=19, widths=(210, 160, 170))
+    parts += [box(40, 432, 270, 34, INC, rx=6, sw=1.5), text(175, 456, "Income: money in", size=18, bold=True, fill=INC[1]),
+              box(330, 432, 270, 34, SPD, rx=6, sw=1.5), text(465, 456, "Spending: money out", size=18, bold=True, fill=SPD[1])]
+    write("budget-sketch.svg", svg("A paper sketch of a monthly budget table with three columns: Item, Amount and % of income. The rows are Allowance, Job, Total income, Food, Phone, Fun, Total spending, Left over and Check. Income rows are marked in green and spending rows in orange", parts))
+
+    # 2. Inputs, calculations, outputs
+    parts = [text(320, 36, "Inputs, calculations, outputs", size=26, bold=True)]
+    cols3 = [(20, BLUE, "Inputs", "you type them", ["Allowance 60", "Job 90", "Food 45", "Phone 15", "Fun 30"], False),
+             (230, AMBER, "Calculations", "formulas work out", ["=SUM(B2:B3)", "=SUM(B5:B7)", "=B4-B8", "=B5/$B$4"], True),
+             (440, GREEN, "Outputs", "you read them", ["Left over $60", "On budget", "30%, 10%, 20%"], False)]
+    for x, colr, head, sub, items, mono_ in cols3:
+        parts += [box(x, 64, 180, 330, colr, rx=12), text(x + 90, 100, head, size=24, bold=True, fill=colr[1]), text(x + 90, 128, sub, size=17)]
+        for k, it in enumerate(items):
+            parts += [box(x + 10, 150 + k * 46, 160, 38, ("#ffffff", colr[1]), rx=6, sw=1.5), text(x + 90, 176 + k * 46, it, size=17 if mono_ else 18, mono=mono_, bold=False)]
+    parts += [arrow("M202 230H228"), arrow("M412 230H438"),
+              box(20, 414, 600, 52, AMBER, rx=12), text(320, 446, "Change one input and every output updates", size=21, bold=True)]
+    write("budget-plan.svg", svg("A plan in three boxes joined by arrows. Inputs: allowance 60, job 90, food 45, phone 15 and fun 30. Calculations: total income =SUM(B2:B3), total spending =SUM(B5:B7) and left over =B4-B8. Outputs: left over $60 and the warning On budget", parts))
+
+    # 3. The formulas
+    parts = [text(320, 36, "The budget formulas", size=26, bold=True)]
+    parts += budget(20, 56, rh=34, size=16, widths=(140, 84, 0), rows=[(a, b) for a, b, _ in BUD[:9]], tint=True, heads=True, bolds=(3, 7, 8))
+    for r, (formula, ans, colr) in {3: ("=SUM(B2:B3)", "150", INC), 7: ("=SUM(B5:B7)", "90", SPD), 8: ("=B4-B8", "60", AMBER)}.items():
+        y = 56 + r * 34
+        parts += [arrow(f"M250 {y + 17}H300", width=3), box(304, y + 1, 316, 32, colr, rx=8, sw=2), text(314, y + 24, formula, size=20, anchor="start", mono=True, bold=True), text(610, y + 24, "= " + ans, size=20, anchor="end", bold=True)]
+    parts += [box(304, 380, 316, 56, BLUE, rx=8, sw=2), text(462, 405, "SUM adds the cells you give it.", size=18), text(462, 427, "Totals are not typed.", size=18)]
+    write("budget-formulas.svg", svg("The monthly budget with its formulas shown beside each answer: B4 =SUM(B2:B3) gives 150, B8 =SUM(B5:B7) gives 90 and B9 =B4-B8 gives 60. The income cells and the spending cells are outlined in different colours", parts))
+
+    # 4. Left over
+    def bars(x, spend, label, good):
+        out = [box(x, 60, 290, 340, GREEN if good else RED, rx=12), text(x + 145, 96, label, size=23, bold=True, fill=(GREEN if good else RED)[1])]
+        unit = 1.4
+        out += [text(x + 20, 150, "Income", size=18, anchor="start", bold=True), f'<rect x="{x + 20}" y="160" width="{150 * unit:.0f}" height="34" fill="#15803d"/>', text(x + 24, 184, "150", size=18, anchor="start", fill="#ffffff", bold=True),
+                text(x + 20, 236, "Spending", size=18, anchor="start", bold=True), f'<rect x="{x + 20}" y="246" width="{spend * unit:.0f}" height="34" fill="#b45309"/>', text(x + 24, 270, str(spend), size=18, anchor="start", fill="#ffffff", bold=True)]
+        left = 150 - spend
+        out += [mono(x + 145, 332, "=B4-B8", size=22), text(x + 145, 372, f"Left over: {'-' if left < 0 else ''}${abs(left)}", size=24, bold=True, fill=(GREEN if good else RED)[1])]
+        return out
+
+    def mono(x, y, s, size=20, anchor="middle", fill=INK, bold=False):
+        return text(x, y, s, size=size, anchor=anchor, fill=fill, bold=bold, mono=True)
+
+    parts = [text(320, 36, "What is left over?", size=26, bold=True)] + bars(20, 90, "Fun is 30", True) + bars(330, 160, "Fun is 100", False)
+    parts += [text(320, 436, "A minus sign: you spend more than you get", size=21, bold=True, fill=RED[1])]
+    write("budget-left-over.svg", svg("A balance with Income $150 on one side and Spending $90 on the other. The difference, 60, is labelled Left over, with the formula =B4-B8. A second picture shows Fun at 100: spending of 160 is more than income, and Left over is -10", parts))
+
+    # 5. Locked total
+    def fillcol(x, head, rows, colr, verdict):
+        out = [box(x, 60, 290, 340, colr, rx=12), text(x + 145, 96, head, size=23, bold=True, fill=colr[1])]
+        for k, (cellname, f, ans) in enumerate(rows):
+            y = 126 + k * 74
+            out += [box(x + 12, y, 266, 62, ("#ffffff", colr[1]), rx=8, sw=1.5), text(x + 24, y + 24, cellname, size=17, anchor="start", bold=True), mono(x + 24, y + 51, f, size=21, anchor="start", bold=True),
+                    text(x + 268, y + 51, ans, size=19, anchor="end", bold=True, fill=colr[1])]
+        out += [text(x + 145, 372, verdict, size=19, bold=True)]
+        return out
+
+    parts = [text(320, 36, "Lock the total with $", size=26, bold=True)]
+    parts += fillcol(20, "Without $", [("C5", "=B5/B4", "0.3"), ("C6", "=B6/B5", "0.33"), ("C7", "=B7/B6", "2")], RED, "B4 slips down: wrong")
+    parts += fillcol(330, "With $B$4", [("C5", "=B5/$B$4", "0.3"), ("C6", "=B6/$B$4", "0.1"), ("C7", "=B7/$B$4", "0.2")], GREEN, "$B$4 stays put: right")
+    parts += [box(20, 420, 600, 48, AMBER, rx=12), text(320, 451, "$ locks a reference when you fill down", size=21, bold=True)]
+    write("budget-lock.svg", svg("Two ways to fill down the percentage column. Wrong: =B5/B4 in C5 becomes =B6/B5 in C6, which divides by the wrong cell. Right: =B5/$B$4 in C5 stays =B6/$B$4 in C6, because $B$4 is locked, and shows 0.1", parts))
+
+    # 6. Formats before and after
+    plain = [("Item", "Amount", "% of income"), ("Allowance", "60", ""), ("Job", "90", ""), ("Total income", "150", ""), ("Food", "45", "0.3"), ("Phone", "15", "0.1"), ("Fun", "30", "0.2")]
+    nice_ = [("Item", "Amount", "% of income"), ("Allowance", "$60.00", ""), ("Job", "$90.00", ""), ("Total income", "$150.00", ""), ("Food", "$45.00", "30%"), ("Phone", "$15.00", "10%"), ("Fun", "$30.00", "20%")]
+    parts = [text(160, 36, "Before", size=24, bold=True), text(480, 36, "After", size=24, bold=True)]
+    parts += budget(4, 56, rh=36, size=16, widths=(116, 76, 108), rows=plain, tint=False, heads=False, bolds=(), fills=None)
+    parts += budget(334, 56, rh=36, size=16, widths=(116, 76, 108), rows=nice_, tint=False, heads=True, bolds=(3,))
+    parts += [arrow("M310 150H330", width=4), box(20, 340, 296, 100, RED, rx=10, sw=2), text(168, 372, "Plain numbers:", size=19, bold=True), text(168, 400, "hard to read", size=19), text(168, 426, "at a glance", size=19),
+              box(330, 340, 296, 100, GREEN, rx=10, sw=2), text(478, 372, "Currency, Percentage,", size=19, bold=True), text(478, 400, "bold headings and totals:", size=19), text(478, 426, "clear at a glance", size=19)]
+    write("budget-formats.svg", svg("The budget before and after formatting. Before: plain numbers such as 60, 0.3 and 0.1. After: a bold green heading row, bold totals, money as $60.00 and $150.00, and the shares as 30%, 10% and 20%", parts))
+
+    # 7. IF warning
+    def warn(x, fun, good):
+        spend = 45 + 15 + fun
+        out = [box(x, 60, 290, 360, GREEN if good else RED, rx=12), text(x + 145, 96, f"Fun is {fun}", size=23, bold=True, fill=(GREEN if good else RED)[1]),
+               text(x + 20, 140, f"Total income B4: 150", size=18, anchor="start"), text(x + 20, 170, f"Total spending B8: {spend}", size=18, anchor="start"),
+               box(x + 12, 196, 266, 52, ("#ffffff", (GREEN if good else RED)[1]), rx=8, sw=1.5), mono(x + 145, 228, "=IF(B8>B4,...)", size=21, bold=True),
+               text(x + 145, 280, f"{spend} > 150 is {'FALSE' if good else 'TRUE'}", size=21, bold=True)]
+        out += [box(x + 40, 304, 210, 50, ("#ffffff", (GREEN if good else RED)[1]), rx=8, sw=3), text(x + 145, 338, "On budget" if good else "Over budget", size=26, bold=True, fill=(GREEN if good else RED)[1])]
+        left = 150 - spend
+        out += [text(x + 145, 392, f"Left over {'-' if left < 0 else ''}${abs(left)}.00", size=21, bold=True, fill="#9C0006" if left < 0 else INK)]
+        return out
+
+    parts = [text(320, 36, "The IF warning", size=26, bold=True)] + warn(20, 30, True) + warn(330, 100, False)
+    parts += [text(320, 452, '=IF(B8>B4,"Over budget","On budget")', size=21, mono=True, bold=True)]
+    write("budget-over-budget.svg", svg("The IF warning in B10. With Fun at 30, spending of 90 is not more than income of 150, so B10 shows On budget. With Fun at 100, spending of 160 is more than 150, so B10 shows Over budget and Left over is -$10.00", parts))
+
+    # 8. Pie chart
+    parts = [text(320, 36, "Where my money goes", size=26, bold=True)]
+    parts += mchart(20, 56, 360, 360, "pie", ["Food", "Phone", "Fun"], [("Amount", [45, 15, 30])], size=19, labels=True, legend=True)
+    parts += budget(396, 70, rh=34, size=16, widths=(86, 74, 0), rows=[("Food", "$45"), ("Phone", "$15"), ("Fun", "$30")], tint=False, heads=False, bolds=(), fills={(0, 0): SPD[0], (1, 0): SPD[0], (2, 0): SPD[0]})
+    parts += [f'<rect x="388" y="64" width="180" height="112" rx="6" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>', text(476, 196, "A5:B7", size=21, mono=True, bold=True, fill=GREEN[1])]
+    parts += cell(396, 220, 116, 34, "Total spending", fill=RED[0], size=14, stroke=RED[1], sw=2) + cell(512, 220, 56, 34, "$90", fill=RED[0], size=16, align="right", stroke=RED[1], sw=2)
+    parts += [box(388, 272, 232, 100, RED, rx=10, sw=2), text(504, 304, "Not in the pie:", size=19, bold=True), text(504, 332, "the total would be", size=18), text(504, 356, "as big as all the rest", size=18),
+              box(20, 428, 600, 40, AMBER, rx=10), text(320, 456, "Chart the items, not the totals", size=21, bold=True)]
+    write("budget-pie.svg", svg("A pie chart titled Where my money goes, made from A5:B7. Food is half of the pie at 45, Fun a third at 30 and Phone a sixth at 15. A note says to leave out the Total spending row, because the total would be as big as all the other slices together", parts))
+
+    # 9. File types
+    parts = [text(160, 36, ".xlsx", size=26, bold=True), text(480, 36, "CSV", size=26, bold=True)]
+    parts += [box(20, 56, 290, 330, GREEN, rx=12)]
+    parts += budget(34, 72, rh=28, size=14, widths=(100, 70, 104), rows=[BUD[0], BUD[1], BUD[3], BUD[4], BUD[8]], tint=False, heads=True, bolds=(2, 4))
+    parts += mchart(60, 226, 200, 150, "pie", ["Food", "Phone", "Fun"], [("Amount", [45, 15, 30])], size=14, labels=False, legend=False)
+    parts += [box(330, 56, 290, 330, GREY_BOX, rx=12)]
+    csv = ["Item,Amount,% of income", "Allowance,60,", "Job,90,", "Total income,150,", "Food,45,0.3", "Phone,15,0.1", "Fun,30,0.2"]
+    for k, line in enumerate(csv):
+        parts += [mono(344, 100 + k * 36, line, size=17, anchor="start")]
+    parts += [box(20, 400, 290, 70, GREEN, rx=10, sw=2), text(165, 428, "Keeps formulas, formats", size=19, bold=True), text(165, 454, "and charts", size=19, bold=True),
+              box(330, 400, 290, 70, RED, rx=10, sw=2), text(475, 428, "Keeps only the values of", size=19, bold=True), text(475, 454, "one sheet. No formats", size=19, bold=True)]
+    write("file-types.svg", svg("The same budget saved two ways. As .xlsx it keeps the bold headings, the money formats, the formulas and the pie chart. As CSV it is plain text with one line per row: Item,Amount,% of income then Allowance,60 then Job,90, and the formulas, formats and chart are gone", parts))
+
+    # 10. Page Layout tab
+    def btn(x, y, w, h, label, size=16, on=False):
+        return [box(x, y, w, h, (AMBER if on else ("#ffffff", GRIDL)), rx=6, sw=2 if on else 1.5), text(x + w / 2, y + h / 2 + size * 0.35, label, size=size, bold=on)]
+
+    parts = [box(10, 20, 620, 44, ("#f3f4f6", GRIDL), rx=6, sw=1.5)]
+    for k, (nm, on) in enumerate([("File", False), ("Home", False), ("Insert", False), ("Page Layout", True), ("Formulas", False), ("Data", False)]):
+        parts += [box(18 + [0, 56, 130, 210, 340, 430][k], 26, [46, 66, 70, 120, 84, 60][k], 36, AMBER if on else ("#f3f4f6", "#f3f4f6"), rx=6, sw=2 if on else 0), text(18 + [0, 56, 130, 210, 340, 430][k] + [46, 66, 70, 120, 84, 60][k] / 2, 51, nm, size=17, bold=on)]
+    parts += [box(10, 76, 620, 128, ("#ffffff", GRIDL), rx=6, sw=1.5)]
+    for k, nm in enumerate(["Margins", "Orientation", "Size", "Print Area", "Print Titles"]):
+        parts += btn(18 + k * 92, 90, 88, 60, nm, size=15, on=nm in ("Orientation", "Print Area"))
+    parts += [text(240, 196, "Page Setup", size=17, bold=True, fill=LINE)]
+    parts += [f'<path d="M484 84V196" stroke="{GRIDL}" stroke-width="2"/>']
+    for k, nm in enumerate(["Width", "Height", "Scale"]):
+        parts += [text(492, 106 + k * 30, nm + ":", size=15, anchor="start"), box(550, 88 + k * 30, 74, 26, ("#ffffff", GRIDL), rx=4, sw=1.5), text(587, 107 + k * 30, ["1 page", "Automatic", "100%"][k], size=14)]
+    parts += [text(556, 196, "Scale to Fit", size=17, bold=True, fill=LINE)]
+    # portrait and landscape pages
+    parts += [box(60, 236, 100, 140, ("#ffffff", LINE), rx=4, sw=3), text(110, 316, "A4", size=24, bold=True), text(110, 404, "Portrait: tall", size=19, bold=True),
+              box(220, 266, 140, 100, ("#ffffff", LINE), rx=4, sw=3), text(290, 326, "A4", size=24, bold=True), text(290, 404, "Landscape: wide", size=19, bold=True),
+              box(400, 236, 220, 140, AMBER, rx=10, sw=2), text(510, 270, "Too wide?", size=20, bold=True), text(510, 300, "Try Landscape,", size=18), text(510, 326, "or Width: 1 page", size=18), text(510, 352, "in Scale to Fit", size=18),
+              box(20, 424, 600, 44, BLUE, rx=10, sw=2), text(320, 454, "Print Area > Set Print Area prints only the cells you select", size=19, bold=True)]
+    write("page-layout-tab.svg", svg("The Page Layout tab of the ribbon with two groups. Page Setup has Margins, Orientation, Size, Print Area and Print Titles. Scale to Fit has Width, Height and Scale. Orientation shows a tall portrait page and a wide landscape page", parts))
+
+    # 11. Print preview
+    parts = [box(10, 14, 250, 452, ("#f3f4f6", GRIDL), rx=8, sw=2), box(30, 30, 210, 48, GREEN, rx=8, sw=2), text(135, 62, "Print", size=24, bold=True, fill=GREEN[1])]
+    for k, (a, b) in enumerate([("Printer", "Your printer"), ("Settings", "Print Active Sheets"), ("Orientation", "Landscape Orientation"), ("Scaling", "Fit Sheet on One Page")]):
+        parts += [text(30, 112 + k * 80, a, size=17, anchor="start", bold=True), box(30, 120 + k * 80, 210, 38, ("#ffffff", GRIDL), rx=6, sw=1.5), text(135, 145 + k * 80, b, size=15 if len(b) > 18 else 17)]
+    parts += [box(280, 14, 350, 452, ("#9ca3af", "#6b7280"), rx=8, sw=2), box(300, 34, 310, 400, ("#ffffff", "#6b7280"), rx=2, sw=2)]
+    parts += budget(308, 46, rh=26, size=14, widths=(112, 80, 108), rows=BUD[:9], tint=False, heads=False, bolds=(0, 3, 7, 8))
+    parts += mchart(340, 290, 240, 136, "pie", ["Food", "Phone", "Fun"], [("Amount", [45, 15, 30])], size=14, labels=False, legend=False)
+    parts += [text(455, 456, "1 of 1", size=17, fill="#ffffff", bold=True), text(135, 456, "Ctrl + P", size=20, mono=True, bold=True)]
+    write("print-preview.svg", svg("The print preview in Excel: a page showing the budget table with the pie chart under it, a note that this is page 1 of 1, and on the left the Print heading with the Orientation list and the scaling list, which says Fit Sheet on One Page", parts))
+
+    # 12. Finished budget
+    parts = [text(320, 34, "Sam's monthly budget", size=26, bold=True)]
+    parts += budget(14, 52, rh=34, size=16, widths=(124, 84, 106), rows=BUD, tint=False, heads=True, bolds=(3, 7, 8))
+    parts += mchart(334, 52, 290, 270, "pie", ["Food", "Phone", "Fun"], [("Amount", [45, 15, 30])], size=17, labels=True, legend=True, title="Where my money goes")
+    parts += [box(334, 340, 290, 52, GREEN, rx=10, sw=2), text(479, 374, "On budget", size=26, bold=True, fill=GREEN[1]),
+              box(14, 408, 610, 62, AMBER, rx=12), text(319, 434, "SUM, a $ reference, formats, IF and a pie chart", size=21, bold=True), text(319, 458, "all in one sheet", size=18)]
+    write("budget-finished.svg", svg("The finished monthly budget: a green bold heading row, money in Currency, the shares 30%, 10% and 20%, Total income $150.00, Total spending $90.00, Left over $60.00 and On budget. Beside it, the pie chart Where my money goes", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -1462,3 +1658,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()
