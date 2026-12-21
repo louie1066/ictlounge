@@ -5425,7 +5425,8 @@ LOGOCOURSE2 = {}
 EXCELCOURSE = {}
 # Excel for IGCSE ICT "Exam-style spreadsheets" (/excel-igcse/, 22 Dec 2026): the same lesson player and spreadsheet engine as Excel Basic
 # ("lang" "sheet"), with original data and tasks in the style of the IGCSE ICT (0417) spreadsheet exam. A sheet can also have "insdel": true
-# (Insert and Delete Row and Column buttons) or "csv": "NAME.CSV" (a CSV file just opened, with Save As .xlsx; check file_type).
+# (Insert and Delete Row and Column buttons), "csv": "NAME.CSV" (a CSV file just opened, with Save As .xlsx; check file_type) or
+# "names": true (named cells and ranges, see SHEET_CHECK_TYPES).
 EXCELCOURSE2 = {}
 # SQL Basic "Ask Questions of Data" (/sql-course/): the HTML course editor (js/html-course.js) in SQL mode, with "lang" "sql".
 # Queries run in SQLite (sql.js, js/vendor/sqljs) inside a Web Worker (js/sql-worker.js, js/sql-run.js), on a copy of a shop
@@ -5513,8 +5514,12 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Section 8: cond_format (the range "cell", such as C2:C7, has a Highlight Cells Rule: "rule" gt, lt or eq, "value" a number or text,
 # "style" red, yellow or green if it matters, "only": true when the range must have no other rule). A "sheet" with "cond": true shows the
 # Conditional Formatting group, "cf" starts with rules, and lines like "Highlight C2:C7: less than 5 (red)" or "Clear rules" make them.
-# Excel for IGCSE ICT: file_type ("is": "xlsx": a "csv" sheet was saved with Save As .xlsx).
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type"}
+# Excel for IGCSE ICT: file_type ("is": "xlsx": a "csv" sheet was saved with Save As .xlsx); named_range (the name "name" refers to exactly
+# the cells in "refers", such as B2:B9) and uses_name (the formula in "cell" uses the name "name"). A sheet with "names": true shows Define Name,
+# Name Manager and Undo and lets the Name Box name cells, "named": {"Sold": "B2:B9"} starts with names, and solution lines like
+# "Name B2:B9 as Sold" or "Delete name Sold" make them.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type",
+                     "named_range", "uses_name"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
@@ -6066,7 +6071,7 @@ def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
     if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "insdel": False, "csv": ""})
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "insdel": False, "names": False, "csv": ""})
     return pc_sheet_table(sheet, "Solution")
 
 

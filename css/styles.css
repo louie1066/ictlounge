@@ -8872,3 +8872,24 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .bk-layout { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
 }
 @media (prefers-reduced-motion: reduce) { .bk-strip { scroll-behavior: auto; } }
+
+/* Excel for IGCSE ICT Section 2: named cells and ranges (the arrow beside the Name Box, Define Name, Name Manager) */
+.xl-namelist { flex: 0 0 30px; margin-left: -6px; min-height: 40px; padding: 0; font: inherit; font-size: 0.9rem; line-height: 1; color: var(--text); background: var(--surface);
+  border: 1px solid var(--xl-grid); border-radius: 0 4px 4px 0; cursor: pointer; }
+.xl-namelist:hover { border-color: var(--xl-green); }
+.xl-namelist:focus-visible { outline: 2px solid var(--xl-green); outline-offset: 0; }
+.xl-bar .xl-namebox:has(+ .xl-namelist) { border-radius: 4px 0 0 4px; }
+.xl-dn-name, .xl-dn-refers { display: block; width: 100%; max-width: 24rem; min-height: 36px; margin: 0 0 8px; padding: 2px 6px; box-sizing: border-box; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-dn-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; }
+.xl-nl-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.xl-nl-item { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; }
+.xl-nl-item span { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; }
+.xl-nm-wrap { overflow-x: auto; margin: 0 0 8px; }
+.xl-panel .xl-nm-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95rem; }
+.xl-panel .xl-nm-table th, .xl-panel .xl-nm-table td { padding: 4px 8px; text-align: left; vertical-align: middle; border: 0; border-bottom: 1px solid var(--xl-grid); background: transparent; }
+.xl-panel .xl-nm-table th { font-size: 0.85rem; color: var(--text-muted); }
+.xl-nm-name { font-weight: 700; }
+.xl-nm-refers { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 0.9rem; white-space: nowrap; }
+.xl-nm-del { min-height: 36px; padding: 2px 10px; }
+.xl-nm-del:hover { border-color: #c00000; }
