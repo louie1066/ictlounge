@@ -1803,8 +1803,8 @@
     var help = elx("p", "ce-keynote pc-keynote xl-keynote");
     help.id = "xl-help-" + n;
     help.textContent = coarse
-      ? "Tap a cell to pick it. Tap it again, or use the formula bar, to type. Press Done or Enter to finish."
-      : "Click a cell, type, then press Enter. F2 or a double-click edits a cell. Esc cancels. Delete clears a cell. Ctrl + Z undoes. Ctrl + ` shows formulas. Tab moves right: to leave the sheet, press Esc, then Tab.";
+      ? "Tap a cell to pick it. Tap it again, or use the formula bar, to type. Press Done or Enter to finish. In a formula, after ( or a sign such as +, tap a cell or drag across cells to put them in."
+      : "Click a cell, type, then press Enter. F2 or a double-click edits a cell. Esc cancels. Delete clears a cell. Ctrl + Z undoes. Ctrl + ` shows formulas. Tab moves right: to leave the sheet, press Esc, then Tab. In a formula, after ( or a sign such as +, click a cell or drag across cells to put them in.";
     if (cfg.ribbon) {
       help.textContent += coarse ? " The buttons above the sheet format the selected cells. To select several cells, type a range such as A1:D1 in the Name Box and press Enter."
         : " The buttons above the sheet format the selected cells. Shift + arrows or a drag selects several cells. Ctrl + B is bold and Ctrl + I is italic.";
@@ -2927,6 +2927,7 @@
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
+      syncRef();
       setCell(key, raw);
       bar.value = cells[selKey()] || "";
       var v = makeSheet(cells, names).value(key);
@@ -2938,6 +2939,7 @@
       editing = null;
       cellIn.hidden = true;
       root.classList.remove("is-editing");
+      syncRef();
       bar.value = cells[selKey()] || "";
       placeHandle();
       say("Cancelled. The cell is as it was.");
@@ -2960,20 +2962,49 @@
       var at = box.selectionStart == null ? t.length : box.selectionStart;
       return /[=+\-*/^&(,:<>]\s*$/.test(t.slice(0, at));
     }
-    function insertRef(key) {
-      var box = editing.from === "bar" ? bar : cellIn;
-      var t = box.value, a = box.selectionStart == null ? t.length : box.selectionStart, b = box.selectionEnd == null ? a : box.selectionEnd;
-      box.value = t.slice(0, a) + key + t.slice(b);
-      var p = a + key.length;
+    /* Where the next reference goes: at the caret after ( , + and so on, or over the reference that was just put in (so a wrong drag can
+       be done again). null means the caret is not at a place for a reference. */
+    var lastRef = null;   // the reference just put in: { a, p } is its place in the text and value is the whole text
+    function refSpot() {
+      if (!editing) { return null; }
+      var box = editing.from === "bar" ? bar : cellIn, t = box.value;
+      var a = box.selectionStart == null ? t.length : box.selectionStart, b = box.selectionEnd == null ? a : box.selectionEnd;
+      if (lastRef && lastRef.value === t && a === lastRef.p && b === a) { return { a: lastRef.a, b: lastRef.p }; }
+      return pointing() ? { a: a, b: b } : null;
+    }
+    // Puts text (B2 or B2:B7) at the spot in the box being typed in, and marks the cells of range b
+    function putRef(text, spot, b) {
+      var box = editing.from === "bar" ? bar : cellIn, t = box.value, p = spot.a + text.length;
+      box.value = t.slice(0, spot.a) + text + t.slice(spot.b);
       box.focus({ preventScroll: true });
       try { box.setSelectionRange(p, p); } catch (e) { /* ignore */ }
       if (box === cellIn) { bar.value = box.value; } else if (!cellIn.hidden) { cellIn.value = box.value; }
+      lastRef = { a: spot.a, p: p, value: box.value };
+      Object.keys(tds).forEach(function (k) { tds[k].classList.toggle("is-refsel", inBox(b, k)); });
+      syncRef();
     }
+    // Keeps the marked cells and the "is-pointing" class (a finger drags a range instead of scrolling) in step with the typing
+    function syncRef() {
+      var spot = refSpot();
+      if (lastRef && (!editing || current() !== lastRef.value)) {
+        lastRef = null;
+        Object.keys(tds).forEach(function (k) { tds[k].classList.remove("is-refsel"); });
+      }
+      root.classList.toggle("is-pointing", !!spot);
+    }
+    function insertRef(key) {
+      var at = parseRef(key);
+      putRef(key, refSpot(), { c1: at.col, c2: at.col, r1: at.row, r2: at.row });
+    }
+    [cellIn, bar].forEach(function (box) {
+      ["input", "keyup", "click", "focus"].forEach(function (ev) { box.addEventListener(ev, syncRef); });
+    });
 
     // --- Mouse and touch on the grid ---
     var lastTap = { key: "", t: 0 };
     scroll.addEventListener("click", function (e) {
       var td = e.target.closest && e.target.closest("td.xl-cell");
+      if (refDragged) { refDragged = false; return; }   // the end of a drag that put a range in a formula
       if (!td || e.target === cellIn) { return; }
       var key = td.getAttribute("data-key");
       if (editing && pointing() && key !== editing.key) { insertRef(key); return; }
@@ -2995,6 +3026,41 @@
       if (coarse && again && now - lastTap.t > 350) { startEdit("edit"); }   // phones and tablets: tap the picked cell again to type
       else if (!coarse) { focusGrid(); }
       lastTap = { key: key, t: now };
+    });
+    // While a formula is typed, pressing on a cell must not take the focus away: losing it would finish the entry in the middle of a drag
+    scroll.addEventListener("mousedown", function (e) {
+      if (e.button === 0 && e.target !== cellIn && refSpot() && e.target.closest("td.xl-cell")) { e.preventDefault(); }
+    });
+    // Dragging across cells while a formula is typed puts the range in, as in Excel: =SUM( then a drag from B2 to B7 gives =SUM(B2:B7
+    var refDragged = false;
+    scroll.addEventListener("pointerdown", function (e) {
+      refDragged = false;
+      var spot = e.button === 0 && e.isPrimary !== false && e.target !== cellIn ? refSpot() : null;
+      var start = spot ? cellAt(e.clientX, e.clientY) : null;
+      if (!start || refKey(start.col, start.row) === editing.key || current().charAt(spot.a - 1) === ":") { return; }
+      var last = start;
+      function mv(ev) {
+        if (ev.pointerId !== e.pointerId) { return; }
+        var at = editing ? cellAt(ev.clientX, ev.clientY) : null;
+        if (!at || (at.col === last.col && at.row === last.row)) { return; }
+        last = at;
+        refDragged = true;
+        var b = { c1: Math.min(start.col, at.col), c2: Math.max(start.col, at.col), r1: Math.min(start.row, at.row), r2: Math.max(start.row, at.row) };
+        putRef(boxName(b), spot, b);
+        spot = { a: lastRef.a, b: lastRef.p };   // the next move replaces this range
+        keepInView(refKey(at.col, at.row));
+        var h = b.r2 - b.r1 + 1, w = b.c2 - b.c1 + 1;
+        say(boxName(b) + " is in the formula (" + h + (h === 1 ? " row, " : " rows, ") + w + (w === 1 ? " column)." : " columns)."));
+      }
+      function up(ev) {
+        if (ev.pointerId !== e.pointerId) { return; }
+        DOC.removeEventListener("pointermove", mv);
+        DOC.removeEventListener("pointerup", up);
+        DOC.removeEventListener("pointercancel", up);
+      }
+      DOC.addEventListener("pointermove", mv);
+      DOC.addEventListener("pointerup", up);
+      DOC.addEventListener("pointercancel", up);
     });
     // A mouse drag across cells selects a range
     var dragged = false;
