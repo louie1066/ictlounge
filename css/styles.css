@@ -7455,6 +7455,7 @@ html.hc-full-open .pc-cheat-fab, html.hc-full-open .calc-fab { display: none; }
 .remember-title svg { width: 20px; height: 20px; flex: none; }
 .remember ul { margin: 0; padding-left: 1.3em; }
 .remember li + li { margin-top: 0.35em; }
+.remember li { overflow-wrap: anywhere; }   /* long formulas with no spaces must wrap on a phone */
 
 /* ---------- Course buttons (HTML and Python courses, their notes and home pages, and the HTML, CSS and JavaScript Editor and Python Editor tools) ----------
    Three kinds, so a pupil can see at a glance what to press:

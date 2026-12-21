@@ -110,7 +110,7 @@
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
-  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF"];
+  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF", "SUMIFS", "COUNTIFS", "AVERAGEIF", "AVERAGEIFS", "COUNTBLANK"];
 
   function tokenize(src) {
     var tokens = [], i = 0, m;
@@ -275,7 +275,7 @@
     return function (v) {
       if (rhs === "" && op === "=") { return v === null || v === ""; }
       if (rhs === "" && op === "<>") { return v !== null && v !== ""; }
-      if (v === null) { return false; }
+      if (v === null) { return op === "<>"; }   // an empty cell is not equal to anything, so "<>No" counts it, as in Excel
       if (op !== "=" && op !== "<>" && (typeof v === "number") !== (typeof target === "number")) { return false; }
       var c = compare(v, target);
       return op === "=" ? c === 0 : op === "<>" ? c !== 0 : op === "<" ? c < 0 : op === ">" ? c > 0 : op === "<=" ? c <= 0 : c >= 0;
@@ -336,6 +336,38 @@
   function needArgs(node, min, max) {
     if (node.args.length < min || node.args.length > max) { throw new XlError("#N/A"); }
   }
+  // Ranges for the *IF and *IFS functions: the cell keys of a range or single cell, and its top-left corner
+  function rangeKeysOf(arg) {
+    if (arg.type === "range") { return rangeCells(arg); }
+    if (arg.type === "ref") { return [refKey(arg.ref.col, arg.ref.row)]; }
+    throw new XlError("#VALUE!");
+  }
+  function cornerOf(arg) {
+    return arg.type === "range" ? { col: Math.min(arg.from.col, arg.to.col), row: Math.min(arg.from.row, arg.to.row) } : arg.ref;
+  }
+  // The cells of `other` that sit at the same place as each of `keys`, which start at the corner of `base`
+  function alignedKeys(keys, base, other) {
+    var b = cornerOf(base), o = cornerOf(other);
+    return keys.map(function (k) { var r = parseRef(k); return refKey(o.col + r.col - b.col, o.row + r.row - b.row); });
+  }
+  // SUMIFS, COUNTIFS, AVERAGEIFS: every pair of range and criteria must be true. Each range is the same size as the first.
+  function ifsRows(first, pairArgs, get) {
+    var base = rangeKeysOf(first), tests = [];
+    if (!pairArgs.length || pairArgs.length % 2) { throw new XlError("#N/A"); }
+    for (var i = 0; i < pairArgs.length; i += 2) {
+      var ks = rangeKeysOf(pairArgs[i]);
+      if (ks.length !== base.length) { throw new XlError("#VALUE!"); }
+      var crit = evalNode(pairArgs[i + 1], get);
+      if (isErr(crit)) { throw crit; }
+      tests.push({ keys: ks, test: matcher(crit) });
+    }
+    var rows = [];
+    base.forEach(function (k, idx) {
+      var ok = tests.every(function (t) { var v = get(t.keys[idx]); return !isErr(v) && t.test(v); });
+      if (ok) { rows.push(idx); }
+    });
+    return { base: base, rows: rows };
+  }
   function callFn(node, get) {
     var name = node.name, args = node.args;
     if (FUNCS.indexOf(name) === -1) { throw new XlError("#NAME?"); }
@@ -376,6 +408,40 @@
         if (toBool(evalNode(args[0], get))) { return args[1].type === "blank" ? 0 : evalNode(args[1], get); }
         if (args.length < 3) { return false; }
         return args[2].type === "blank" ? 0 : evalNode(args[2], get);
+      case "COUNTBLANK":
+        needArgs(node, 1, 1);
+        return rangeKeysOf(args[0]).filter(function (k) { var v = get(k); return v === null || v === ""; }).length;
+      case "COUNTIFS":
+        needArgs(node, 2, 254);
+        return ifsRows(args[0], args, get).rows.length;
+      case "SUMIFS":
+      case "AVERAGEIFS":
+        needArgs(node, 3, 255);
+        var ifs = ifsRows(args[0], args.slice(1), get);
+        var vals = ifs.rows.map(function (i) { var v = get(ifs.base[i]); if (isErr(v)) { throw v; } return v; })
+          .filter(function (v) { return typeof v === "number"; });
+        total = vals.reduce(function (s, x) { return s + x; }, 0);
+        if (name === "SUMIFS") { return total; }
+        if (!vals.length) { throw new XlError("#DIV/0!"); }
+        return total / vals.length;
+      case "AVERAGEIF":
+        needArgs(node, 2, 3);
+        var akeys = rangeKeysOf(args[0]);
+        var acrit = evalNode(args[1], get);
+        if (isErr(acrit)) { throw acrit; }
+        var atest = matcher(acrit);
+        var avgKeys = args[2] ? alignedKeys(akeys, args[0], args[2]) : akeys;
+        if (args[2]) { rangeKeysOf(args[2]); }
+        var avals = [];
+        akeys.forEach(function (k, i) {
+          var v = get(k);
+          if (isErr(v) || !atest(v)) { return; }
+          var a = get(avgKeys[i]);
+          if (isErr(a)) { throw a; }
+          if (typeof a === "number") { avals.push(a); }
+        });
+        if (!avals.length) { throw new XlError("#DIV/0!"); }
+        return avals.reduce(function (s, x) { return s + x; }, 0) / avals.length;
       case "COUNTIF":
       case "SUMIF":
         needArgs(node, 2, name === "COUNTIF" ? 2 : 3);

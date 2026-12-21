@@ -155,7 +155,62 @@ def section_3():
         print("wrote", OUT / name)
 
 
+def section_4():
+    from openpyxl.workbook.defined_name import DefinedName
+    rows = [("Basil", "Herb", 1, 18, 54), ("Mint", "Herb", 1, 25, 75), ("Rose", "Flower", 1, 6, 48), ("Tulip", "Flower", 2, 30, 60),
+            ("Lavender", "Shrub", 2, 9, 72), ("Basil", "Herb", 2, 22, 66), ("Daisy", "Flower", 2, None, None), ("Rose", "Flower", 3, 11, 88),
+            ("Mint", "Herb", 3, 15, 45), ("Lavender", "Shrub", 3, 7, 56)]
+    steps = ["Exam task: Plant Sale",
+             "1. Name B4:B13 as Type, C4:C13 as Week, D4:D13 as Sold and E4:E13 as Income (Name Box, then Enter).",
+             "2. B16: SUMIF for the income of Herb. B17: SUMIFS for the income of Flower in week 2 or later.",
+             "3. B18: COUNTIF for the plants that are not Herb. B19: COUNTIFS for week 2 rows with 20 or more sold.",
+             "4. B20: AVERAGEIF for the average sold of Herb. B21: AVERAGEIFS for Herb in weeks 1 and 2, ROUND to 1 place.",
+             "5. B22: COUNTBLANK of Sold. B23: SUMIF for the income of everything not Flower.",
+             "6. B26: SUMIF for the income of the type in B25 (use the cell B25).",
+             "7. Check your names in Formulas > Name Manager, then save: Ctrl + S (Mac: Command + S)."]
+    labels = {15: "Answers", 16: "Herb income", 17: "Flower income, week 2 or later", 18: "Plants that are not Herb", 19: "Week 2 rows with 20 or more sold",
+              20: "Average sold, Herb", 21: "Average sold, Herb, weeks 1 and 2 (1 place)", 22: "Empty Sold cells", 23: "Income of everything not Flower",
+              25: "Type to total", 26: "Income of that type"}
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        ws["A1"] = "Plant Sale"
+        ws["A1"].font = BOLD
+        for c, h in enumerate(("Plant", "Type", "Week", "Sold", "Income"), 1):
+            ws.cell(row=3, column=c, value=h).font = BOLD
+        for r, row in enumerate(rows, 4):
+            for c, v in enumerate(row, 1):
+                if v is not None:
+                    ws.cell(row=r, column=c, value=v)
+        for r, t in labels.items():
+            ws.cell(row=r, column=1, value=t).font = BOLD
+        ws["B25"] = "Shrub"
+        if answer:
+            for nm, ref in (("Type", "$B$4:$B$13"), ("Week", "$C$4:$C$13"), ("Sold", "$D$4:$D$13"), ("Income", "$E$4:$E$13")):
+                wb.defined_names[nm] = DefinedName(nm, attr_text="Sheet1!" + ref)
+            f = {"B16": '=SUMIF(Type,"Herb",Income)', "B17": '=SUMIFS(Income,Type,"Flower",Week,">=2")', "B18": '=COUNTIF(Type,"<>Herb")',
+                 "B19": '=COUNTIFS(Week,2,Sold,">=20")', "B20": '=AVERAGEIF(Type,"Herb",Sold)', "B21": '=ROUND(AVERAGEIFS(Sold,Type,"Herb",Week,"<3"),1)',
+                 "B22": "=COUNTBLANK(Sold)", "B23": '=SUMIF(Type,"<>Flower",Income)', "B26": "=SUMIF(Type,B25,Income)"}
+            for k, v in f.items():
+                ws[k] = v
+            ws["G1"] = "Model answer: compare it with your own work."
+            ws["G1"].font = NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=7, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 44
+        for col in "BCDE":
+            ws.column_dimensions[col].width = 11
+        ws.column_dimensions["G"].width = 96
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-4-model-answer.xlsx" if answer else "section-4-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
