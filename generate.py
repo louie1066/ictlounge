@@ -3635,9 +3635,6 @@ def blog_menu_rows(root):
             if key == "timelines":
                 links += [(f"{root}{timeline_url(tl)}", tl["slug"], tl["title"], tl["menu_blurb"]) for tl in live_timelines()]
             elif key in BLOG_CATEGORIES and key in with_posts:
-                if key == VGA_LANDING["category"]:   # the menu goes to the Video Game Articles page (Mark, 21 Dec 2026)
-                    links.append((vga_landing_url(root), key, VGA_LANDING["label"], VGA_LANDING["menu_blurb"]))
-                    continue
                 links.append((f"{root}blog/{key}/index.html", key, BLOG_CATEGORIES[key]["label"],
                               BLOG_CATEGORIES[key].get("menu_blurb", BLOG_CATEGORIES[key]["description"])))
         if links:
@@ -3665,6 +3662,8 @@ def blog_nav_group(root, nav_active):
     hrefs = {"nav-blog-all": f"{root}blog/index.html"}
     for heading, links in rows:
         hrefs[f"nav-blog-{slug(heading)}"] = links[0][0] if len(links) == 1 else f"{root}blog/index.html#categories"
+        if heading == VGA_LANDING["label"]:   # the row on the left goes to the Video Game Articles page, its card (Top 10 Bestselling Games) to that page (Mark, 21 Dec 2026)
+            hrefs[f"nav-blog-{slug(heading)}"] = vga_landing_url(root)
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-blog"><span>Blog</span>{CHEVRON}</button>'
@@ -3679,6 +3678,8 @@ def blog_drawer_group(root, nav_active):
     inner = [drawer_link(f"{root}blog/index.html", "All Blog Posts", False, " drawer-sub")]
     for heading, links in blog_menu_rows(root):
         inner.append(f'<p class="drawer-heading">{esc(heading)}</p>')
+        if heading == VGA_LANDING["label"]:   # phone menu: the Video Game Articles page first, then its card
+            inner.append(drawer_link(vga_landing_url(root), VGA_LANDING["label"], False, " drawer-sub"))
         inner += [drawer_link(href, title, False, " drawer-sub") for href, _, title, _ in links]
     return (f'<details class="drawer-group"{opened}><summary class="drawer-link drawer-group-summary">Blog</summary>'
             f'{"".join(inner)}</details>')
