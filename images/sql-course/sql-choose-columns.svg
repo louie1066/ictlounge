@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The query SELECT title, price FROM games keeps the title and price columns of the games table and drops the others. All 40 games are still shown</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choose the columns you want</text>
+  <rect x="170" y="48" width="300" height="70" rx="10" fill="#0b1220"/>
+  <text x="190" y="78.0" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="274.0" y="78.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="334.0" y="78.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">,</text>
+  <text x="346.0" y="78.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> price</text>
+  <text x="190" y="108.0" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="250.0" y="108.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="310.0" y="108.0" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="60" y="130" width="520" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="61" y="131" width="518" height="29" fill="#f1f5f9"/>
+  <text x="68" y="150.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <rect x="162" y="132" width="186" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="168" y="150.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="358" y="150.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <rect x="482" y="132" width="96" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="488" y="150.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="68" y="180.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="162" y="162" width="186" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="168" y="180.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Space Racer</text>
+  <text x="358" y="180.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="482" y="162" width="96" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="488" y="180.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <text x="68" y="210.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="162" y="192" width="186" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="168" y="210.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <text x="358" y="210.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Music</text>
+  <rect x="482" y="192" width="96" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="488" y="210.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <text x="68" y="240.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="162" y="222" width="186" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="168" y="240.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Frost Dash</text>
+  <text x="358" y="240.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="482" y="222" width="96" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="488" y="240.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">12.99</text>
+  <path d="M160 130V250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M350 130V250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M480 130V250" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M60 160H580" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M60 190H580" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M60 220H580" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="278" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">keep the blue columns</text>
+  <path d="M320 286V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="180" y="320" width="290" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="181" y="321" width="288" height="29" fill="#f1f5f9"/>
+  <rect x="182" y="322" width="186" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="188" y="340.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <rect x="372" y="322" width="96" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="378" y="340.4" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="188" y="370.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Space Racer</text>
+  <text x="378" y="370.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <text x="188" y="400.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <text x="378" y="400.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <text x="188" y="430.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Frost Dash</text>
+  <text x="378" y="430.4" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">12.99</text>
+  <path d="M370 320V440" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M180 350H470" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M180 380H470" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M180 410H470" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#475569" xml:space="preserve">All 40 games, only 2 columns</text>
+</svg>
