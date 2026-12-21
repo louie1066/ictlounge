@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A table called games with three columns, game_id, title and price, and two rows. The game_id column is marked as the primary key, one column is marked, and one row is marked</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="210" y="40" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">games</text>
+  <rect x="30" y="56" width="80" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="70.0" y="84.0" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">game_id</text>
+  <rect x="110" y="56" width="170" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="195.0" y="84.0" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">title</text>
+  <rect x="280" y="56" width="110" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="335.0" y="84.0" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">price</text>
+  <rect x="30" y="96" width="80" height="40" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="70.0" y="124.0" font-size="19" text-anchor="middle" fill="#1e293b">1</text>
+  <rect x="110" y="96" width="170" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="195.0" y="124.0" font-size="19" text-anchor="middle" fill="#1e293b">Space Racer</text>
+  <rect x="280" y="96" width="110" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="335.0" y="124.0" font-size="19" text-anchor="middle" fill="#1e293b">19.99</text>
+  <rect x="30" y="136" width="80" height="40" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="70.0" y="164.0" font-size="19" text-anchor="middle" fill="#1e293b">2</text>
+  <rect x="110" y="136" width="170" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="195.0" y="164.0" font-size="19" text-anchor="middle" fill="#1e293b">Drum Planet</text>
+  <rect x="280" y="136" width="110" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="335.0" y="164.0" font-size="19" text-anchor="middle" fill="#1e293b">29.99</text>
+  <path d="M70 196V182" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="70" y="220" font-size="18" text-anchor="middle" fill="#b45309" font-weight="700">primary key</text>
+  <path d="M225 196V182" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="225" y="220" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700">column</text>
+  <path d="M418 136H396" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="440" y="142" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700">row</text>
+  <rect x="14" y="276" width="452" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="308" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">A database holds tables</text>
+</svg>

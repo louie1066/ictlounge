@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three small tables: INSERT adds a new green row, UPDATE changes one amber cell, and DELETE removes a red row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <text x="86" y="34" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">INSERT</text>
+  <rect x="14" y="50" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="14" y="90" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="14" y="130" width="144" height="40" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="86" y="148" font-size="18" text-anchor="middle" fill="#15803d" font-weight="700">+ new row</text>
+  <text x="240" y="34" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">UPDATE</text>
+  <rect x="168" y="50" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="168" y="90" width="144" height="40" rx="0" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="168" y="130" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="240" y="148" font-size="18" text-anchor="middle" fill="#b45309" font-weight="700">new value</text>
+  <text x="394" y="34" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">DELETE</text>
+  <rect x="322" y="50" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="322" y="90" width="144" height="40" rx="0" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="322" y="130" width="144" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="394" y="148" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700">row gone</text>
+  <path d="M332 94L456 118" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="30" y="220" width="420" height="70" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="240" y="262" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">Always check with SELECT</text>
+</svg>

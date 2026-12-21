@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Find the mistake, then fix it. The games table has a row with game_id 41, Star Tiles, and the price 5999, far more than the other prices: an odd value. The orders table has orders 61 and 62, both for customer 3 on 2026-12-01: a duplicate row. Three steps: 1 Find with ORDER BY price DESC, 2 Fix with UPDATE games SET price, 3 Check with a SELECT that has the same WHERE.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="14" y="30" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="14" y="40" width="266" height="136" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="15" y="41" width="264" height="33" fill="#f1f5f9"/>
+  <text x="22" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="102" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="212" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="22" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">39</text>
+  <text x="102" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">Ocean Dash</text>
+  <text x="212" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <text x="22" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="102" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">Bubble Dash</text>
+  <text x="212" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">14.99</text>
+  <text x="22" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">41</text>
+  <text x="102" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Tiles</text>
+  <rect x="206" y="144" width="72" height="30" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="212" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">5999</text>
+  <path d="M94 40V176" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M204 40V176" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M14 74H280" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M14 108H280" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M14 142H280" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="240" y="204" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">odd value</text>
+  <text x="300" y="30" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <rect x="300" y="40" width="304" height="136" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="301" y="41" width="302" height="33" fill="#f1f5f9"/>
+  <text x="308" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="392" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="502" y="63.120000000000005" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_date</text>
+  <text x="308" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">60</text>
+  <text x="392" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="502" y="97.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-11-28</text>
+  <rect x="302" y="110" width="80" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="308" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">61</text>
+  <rect x="386" y="110" width="106" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="392" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="496" y="110" width="106" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="502" y="131.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-12-01</text>
+  <rect x="302" y="144" width="80" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="308" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">62</text>
+  <rect x="386" y="144" width="106" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="392" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="496" y="144" width="106" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="502" y="165.12" font-size="15" text-anchor="start" fill="#1e293b" xml:space="preserve">2026-12-01</text>
+  <path d="M384 40V176" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M494 40V176" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M300 74H604" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M300 108H604" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M300 142H604" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="452" y="204" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">duplicate row</text>
+  <rect x="30" y="226" width="580" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="46" y="254" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1  Find</text>
+  <text x="46" y="280" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY price DESC</text>
+  <rect x="30" y="302" width="580" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="46" y="330" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2  Fix</text>
+  <text x="46" y="356" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">UPDATE games SET price</text>
+  <rect x="30" y="378" width="580" height="66" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="46" y="406" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3  Check</text>
+  <text x="46" y="432" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT with the same WHERE</text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Look, fix, then look again.</text>
+</svg>

@@ -879,6 +879,71 @@ def section_8():
     write("sql-library-plan.svg", svg(ALT8["library"], parts))
 
 
+def section_9():
+    """Section 9 Final Project: Shop Detective. Alt text comes from make_sql_section9.py (ALT9). Rows are real rows of shop-small.db."""
+    import sqlite3
+    from make_sql_section9 import ALT9
+    db = sqlite3.connect(str(Path(__file__).resolve().parent.parent / "files" / "sql-course" / "shop-small.db"))
+    q = lambda sql: [list(r) for r in db.execute(sql).fetchall()]   # noqa: E731
+
+    # 1. From question to query
+    rows = [("how many copies", "SUM(stock)"), ("only Sport games", "WHERE genre = 'Sport'"), ("the games table", "FROM games")]
+    parts = [box(30, 18, 580, 60, BLUE, rx=10), text(320, 44, "How many Sport copies", size=22, bold=True), text(320, 68, "are in stock in all?", size=22, bold=True)]
+    for i, (clue, clause) in enumerate(rows):
+        y = 104 + i * 66
+        parts += [box(30, y, 250, 50, AMBER, rx=10), text(155, y + 33, clue, size=20, bold=True),
+                  arrow(f"M284 {y + 25}H336", color=LINE),
+                  box(340, y, 270, 50, GRN2, rx=10), text(475, y + 33, clause, size=19, bold=True, mono=True)]
+    parts += [text(155, 98, "clue", size=17, fill=AMBER[1], bold=True), text(475, 98, "clause", size=17, fill=GRN2[1], bold=True),
+              arrow("M320 308V334"),
+              panel(110, 340, 420, 120), *code_lines(134, 376, [[("SELECT ", KW), ("SUM", NAME), ("(stock)", PUN)], [("FROM ", KW), ("games", NAME)], [("WHERE ", KW), ("genre ", NAME), ("= ", PUN), ("'Sport'", STR), (";", PUN)]], size=22, lh=34)]
+    write("sql-detective-plan.svg", svg(ALT9["plan"], parts))
+
+    # 2. Sense check
+    parts = [text(320, 36, "Does the answer make sense?", size=26, bold=True),
+             box(30, 60, 580, 56, GREY, rx=8), text(320, 96, "all customers: 20,000", size=22, bold=True),
+             box(30, 60, 9, 56, AMBER, rx=2),
+             arrow("M34 122V160", color=AMBER[1]), text(46, 184, "279 customers have no city", size=21, bold=True, anchor="start", fill=AMBER[1]),
+             box(30, 214, 280, 150, GRN2, rx=12), text(170, 250, "279", size=34, bold=True), text(170, 286, "smaller than 20,000", size=19, bold=True),
+             text(170, 314, "A small share.", size=19), text(170, 342, "Believable.", size=19, bold=True, fill=GRN2[1]),
+             box(330, 214, 280, 150, RED, rx=12), text(470, 250, "25,000", size=34, bold=True), text(470, 286, "more than all customers", size=19, bold=True),
+             text(470, 314, "Impossible.", size=19), text(470, 342, "Look for a mistake.", size=19, bold=True, fill=RED[1]),
+             box(30, 394, 580, 62, BLUE, rx=10), text(320, 432, "Sense check: could this answer be right?", size=23, bold=True)]
+    write("sql-sense-check.svg", svg(ALT9["sense"], parts))
+
+    # 3. Find the mistake, then fix it (the mess lesson 4 plants: game 41 with price 5999, order 61 twice)
+    g = q("SELECT game_id, title, price FROM games WHERE game_id IN (39, 40) ORDER BY game_id") + [[41, "Star Tiles", "5999"]]
+    o = q("SELECT order_id, customer_id, order_date FROM orders WHERE order_id = 60") + [[61, 3, "2026-12-01"], [62, 3, "2026-12-01"]]
+    parts = [text(14, 30, "games", size=20, bold=True, mono=True, anchor="start"),
+             *grid(14, 40, ["game_id", "title", "price"], g, [80, 110, 76], size=15, rh=34, hl={(2, 2): RED}),
+             text(240, 204, "odd value", size=20, bold=True, fill=RED[1]),
+             text(300, 30, "orders", size=20, bold=True, mono=True, anchor="start"),
+             *grid(300, 40, ["order_id", "customer_id", "order_date"], o, [84, 110, 110], size=15, rh=34, hl={**{(1, c): AMBER for c in range(3)}, **{(2, c): AMBER for c in range(3)}}),
+             text(452, 204, "duplicate row", size=20, bold=True, fill=AMBER[1])]
+    steps = [("1  Find", "ORDER BY price DESC", BLUE), ("2  Fix", "UPDATE games SET price", GRN2), ("3  Check", "SELECT with the same WHERE", GREY)]
+    for i, (h, c, col) in enumerate(steps):
+        y = 226 + i * 76
+        parts += [box(30, y, 580, 66, col, rx=10), text(46, y + 28, h, size=21, bold=True, anchor="start"), text(46, y + 54, c, size=19, mono=True, anchor="start")]
+    parts += [text(320, 470, "Look, fix, then look again.", size=21, bold=True, fill=LINE)]
+    write("sql-find-fix.svg", svg(ALT9["findfix"], parts))
+
+    # 4. Plan your own database (the example answer: bands and gigs)
+    def tbl(x, y, w, name, tag, col, lines):
+        out = [box(x, y, w, 56 + 30 * len(lines), col, rx=12), text(x + w / 2, y + 28, name, size=23, bold=True, mono=True), text(x + w / 2, y + 48, tag, size=17, italic=True)]
+        for i, (word, note) in enumerate(lines):
+            out.append(text(x + 14, y + 78 + 30 * i, word, size=18, mono=True, anchor="start", bold=bool(note)))
+            out.append(text(x + w - 12, y + 78 + 30 * i, note, size=16, anchor="end", fill=AMBER[1], bold=True))
+        return out
+    parts = [text(320, 30, "Plan your own database", size=25, bold=True),
+             *tbl(24, 48, 270, "bands", "parent table", BLUE, [("band_id", "key"), ("name", ""), ("genre", "")]),
+             *tbl(330, 48, 290, "gigs", "child table", GREEN, [("gig_id", "key"), ("band_id", "foreign key"), ("venue", ""), ("gig_date", "")]),
+             arrow("M330 130H298", color=AMBER[1]),
+             box(24, 238, 596, 38, GREY, rx=8), text(322, 264, "Test data: 3 bands, 3 gigs", size=20, bold=True)]
+    for i, t in enumerate(["1  Choose the things you store (entities)", "2  Give each one columns and a primary key", "3  Make the parent table first", "4  Add test data, then check with a JOIN"]):
+        parts += [box(24, 294 + i * 44, 596, 38, AMBER if i == 0 else GRN2 if i == 3 else BLUE, rx=8), text(40, 320 + i * 44, t, size=20, bold=True, anchor="start")]
+    write("sql-own-plan.svg", svg(ALT9["ownplan"], parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -888,3 +953,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()
