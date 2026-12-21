@@ -6852,7 +6852,7 @@ body.ppf-viewing { overflow: hidden; }
 /* Sections and their headings */
 .home-section { margin-top: clamp(40px, 6vw, 64px); }
 .home-head { max-width: 72ch; margin-bottom: 20px; }
-.home-head h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.25; font-weight: 800; color: var(--title); }
+.home-head h3 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.25; font-weight: 800; color: var(--title); }
 .home-head p:not(.home-kicker) { margin: 0; color: var(--text-muted); font-size: 1rem; line-height: 1.65; }
 .home-head--row { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .home-kicker { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--home-accent); }
@@ -6945,7 +6945,7 @@ body.ppf-viewing { overflow: hidden; }
 
 /* About and questions */
 .home-about { display: grid; gap: 32px; grid-template-columns: 1fr; }
-.home-about-text h2 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 800; color: var(--title); }
+.home-about-text h3 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 800; color: var(--title); }
 .home-about-text p { line-height: 1.7; }
 .home .home-about-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .home .home-about-links a { color: var(--home-accent); font-weight: 700; text-decoration: none; }
