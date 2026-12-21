@@ -132,5 +132,105 @@ def section_1():
     write("check-every-cell.svg", svg("The data from a question paper beside the data a student typed. Sally was typed as Sallly and 15 was typed as 51, both marked in red as mistakes to find by proofreading cell by cell", parts))
 
 
+def section_2():
+    # Course page picture (480 x 340): a name stands for a cell
+    g, cb = grid(30, 78, 2, 3, cw=120, rh=44, hw=44, hh=32, size=21,
+                 cells={"A1": t("Tax rate"), "B1": t("0.2", "right", True), "A2": t("Price"), "B2": t("50", "right"), "A3": t("Tax", bold=True), "B3": t("10", "right", True)}, sel="B1")
+    parts = [text(240, 38, "Give a cell a name", size=24, bold=True), *g,
+             box(344, 84, 110, 60, GREEN, rx=10, sw=2), text(399, 108, "Name Box", size=18, bold=True), text(399, 132, "Rate", size=22, bold=True),
+             arrow("M342 114H300", color=XL, width=4),
+             box(30, 262, 424, 58, BLUE, rx=10, sw=2), text(242, 288, "=B2*Rate", size=26, bold=True, mono=True), text(242, 312, "Easy to read", size=18)]
+    write("section-2-named-cells-and-ranges.svg", svg("A small sheet with a tax rate of 0.2 in B1. The Name Box shows the name Rate, and the formula =B2*Rate is easy to read", parts, h=340, w=480))
+
+    # 1. Why name a cell
+    parts = [text(320, 38, "A name says what the cell holds", size=26, bold=True),
+             box(24, 70, 280, 190, RED, rx=12, sw=3), text(164, 104, "Cell reference", size=22, bold=True),
+             text(164, 160, "=B4*B1", size=32, mono=True, bold=True), text(164, 206, "What is B1?", size=22), text(164, 236, "You have to go and look.", size=18),
+             box(336, 70, 280, 190, GREEN, rx=12, sw=3), text(476, 104, "Name", size=22, bold=True),
+             text(476, 160, "=B4*Rate", size=32, mono=True, bold=True), text(476, 206, "Price times the rate.", size=22), text(476, 236, "The formula explains itself.", size=18),
+             box(24, 286, 592, 168, AMBER, rx=12, sw=2), text(320, 322, "B1 has been given the name Rate.", size=22, bold=True),
+             text(320, 356, "The name works like $B$1: it always points", size=20), text(320, 384, "at the same cell, even when you copy the formula.", size=20),
+             text(320, 424, "Pick a name that says what is inside.", size=20, bold=True)]
+    write("why-name-a-cell.svg", svg("Two versions of the same tax formula. =B4*B1 needs you to look at B1 to find out what it is. =B4*Rate says what the cell holds, because B1 has been given the name Rate", parts))
+
+    # 2. Valid names
+    parts = [text(320, 38, "Which names does Excel accept?", size=26, bold=True)]
+    rows = [("Tax_rate", True, "Starts with a letter, no spaces"), ("Pocket_money", True, "Underscore, no space"),
+            ("Tax rate", False, "A space is not allowed"), ("3Rate", False, "Cannot start with a number"), ("B3", False, "Looks like a cell")]
+    for k, (nm, ok, why) in enumerate(rows):
+        y = 62 + k * 62
+        col = GREEN if ok else RED
+        parts += [box(24, y, 592, 52, col, rx=10, sw=2), text(40, y + 35, nm, size=24, bold=True, mono=True, anchor="start"),
+                  text(250, y + 35, "Valid" if ok else "Not valid", size=21, bold=True, anchor="start"), text(366, y + 35, why, size=17, anchor="start")]
+    parts += [box(24, 382, 592, 74, AMBER, rx=12, sw=2), text(320, 414, "Capitals do not matter: Rate and RATE are the same name.", size=20, bold=True),
+              text(320, 442, "Keep it short, and say what is inside.", size=19)]
+    write("valid-names.svg", svg("A table of names. Tax_rate and Pocket_money are valid. Tax rate is not valid because it has a space, 3Rate is not valid because it starts with a number, and B3 is not valid because it looks like a cell", parts))
+
+    # 3. Name Box steps
+    steps = [("1", "Select the cell", "Click B1"), ("2", "Type the name", "Price, in Name Box"), ("3", "Press Enter", "The name is made")]
+    parts = [text(320, 38, "Name a cell with the Name Box", size=26, bold=True)]
+    for k, (n, a, b) in enumerate(steps):
+        x = 24 + k * 204
+        parts += [box(x, 66, 184, 150, BLUE, rx=12, sw=3), text(x + 92, 102, n, size=28, bold=True), text(x + 92, 140, a, size=21, bold=True), text(x + 92, 172, b, size=18)]
+        if k < 2:
+            parts.append(arrow(f"M{x + 186} 140H{x + 202}", color=LINE))
+    parts += [box(24, 250, 592, 56, WHITE_FILL, rx=8, sw=3) if False else box(24, 250, 592, 56, ("#ffffff", "#475569"), rx=8, sw=3),
+              box(36, 260, 110, 36, ("#f1f5f9", "#94a3b8"), rx=6, sw=2), text(91, 286, "Price", size=22, bold=True),
+              text(170, 286, "=", size=22, anchor="start"), text(200, 286, "fx", size=20, anchor="start", italic=True), text(250, 286, "4", size=22, anchor="start"),
+              box(24, 330, 592, 124, GREEN, rx=12, sw=2), text(320, 366, "Now the Name Box shows Price whenever B1 is selected.", size=21, bold=True),
+              text(320, 400, "Type Price in the Name Box later,", size=20), text(320, 428, "and Excel takes you back to B1.", size=20)]
+    write("name-box-steps.svg", svg("Three steps: click the cell B1, click the Name Box and type Price, then press Enter. Afterwards the Name Box shows Price whenever B1 is selected", parts))
+
+    # 4. Define Name box
+    parts = [text(320, 38, "Formulas > Define Name", size=26, bold=True),
+             box(70, 64, 500, 300, ("#ffffff", "#475569"), rx=10, sw=3), box(70, 64, 500, 44, ("#e2e8f0", "#475569"), rx=10, sw=3), text(100, 94, "New Name", size=22, bold=True, anchor="start"),
+             text(96, 148, "Name:", size=22, anchor="start", bold=True), box(210, 124, 330, 40, ("#f8fafc", "#94a3b8"), rx=6, sw=2), text(224, 152, "Price", size=22, anchor="start"),
+             text(96, 214, "Refers to:", size=22, anchor="start", bold=True), box(210, 190, 330, 40, ("#f8fafc", "#94a3b8"), rx=6, sw=2), text(224, 218, "=Sheet1!$B$1", size=22, anchor="start", mono=True),
+             box(330, 300, 90, 44, GREEN, rx=8, sw=2), text(375, 330, "OK", size=22, bold=True), box(440, 300, 100, 44, GREY_BOX, rx=8, sw=2), text(490, 330, "Cancel", size=22, bold=True),
+             box(24, 386, 592, 70, AMBER, rx=12, sw=2), text(320, 418, "Refers to shows the cells the name stands for.", size=21, bold=True),
+             text(320, 444, "The $ signs mean it always points at B1.", size=19)]
+    write("define-name-box.svg", svg("The Define Name box with Name set to Price and Refers to set to =Sheet1!$B$1. The Refers to line shows the cell the name stands for", parts))
+
+    # 5. Name Manager
+    parts = [text(320, 38, "Formulas > Name Manager", size=26, bold=True),
+             box(24, 64, 592, 250, ("#ffffff", "#475569"), rx=10, sw=3), box(24, 64, 592, 44, ("#e2e8f0", "#475569"), rx=10, sw=3),
+             text(44, 94, "Name", size=21, bold=True, anchor="start"), text(214, 94, "Refers to", size=21, bold=True, anchor="start"),
+             box(34, 120, 572, 46, BLUE, rx=6, sw=2), text(44, 151, "Price", size=22, anchor="start", mono=True), text(214, 151, "=Sheet1!$B$1", size=22, anchor="start", mono=True),
+             text(44, 207, "Sold", size=22, anchor="start", mono=True), text(214, 207, "=Sheet1!$B$4:$B$8", size=22, anchor="start", mono=True),
+             box(300, 262, 90, 40, GREY_BOX, rx=8, sw=2), text(345, 290, "New", size=20, bold=True), box(404, 262, 90, 40, GREY_BOX, rx=8, sw=2), text(449, 290, "Edit", size=20, bold=True),
+             box(508, 262, 98, 40, RED, rx=8, sw=2), text(557, 290, "Delete", size=20, bold=True),
+             box(24, 338, 592, 118, AMBER, rx=12, sw=2), text(320, 374, "Change or delete a name here.", size=22, bold=True),
+             text(320, 408, "The Name Box cannot do this: it can only make", size=19), text(320, 434, "a name or go to one.", size=19)]
+    write("name-manager-list.svg", svg("The Name Manager with two names. Price refers to =Sheet1!$B$1 and Sold refers to =Sheet1!$B$4:$B$8. Buttons beside the list say New, Edit and Delete", parts))
+
+    # 6. Named range
+    g, cb = grid(40, 62, 2, 6, cw=110, rh=40, hw=40, hh=30, size=19,
+                 cells={"A1": t("Day", bold=True), "B1": t("Sold", "right", True), "A2": t("Mon"), "B2": t("6", "right"), "A3": t("Tue"), "B3": t("9", "right"),
+                        "A4": t("Wed"), "B4": t("4", "right"), "A5": t("Thu"), "B5": t("7", "right"), "A6": t("Fri"), "B6": t("5", "right")}, sel=None)
+    bx, by, bw, bh = cb("B2")
+    _, ey, _, eh = cb("B6")
+    parts = [text(320, 36, "A range with one name", size=26, bold=True), *g,
+             f'<rect x="{bx - 3}" y="{by - 3}" width="{bw + 6}" height="{ey + eh - by + 6}" rx="6" fill="none" stroke="{XL}" stroke-width="5"/>',
+             arrow(f"M326 {by + 80}H{bx + bw + 10}", color=XL, width=4),
+             box(330, 100, 286, 120, GREEN, rx=12, sw=3), text(473, 136, "Sold = B2:B6", size=24, bold=True, mono=True),
+             text(473, 172, "=SUM(Sold)", size=26, bold=True, mono=True), text(473, 204, "gives 31", size=21),
+             box(330, 244, 286, 70, AMBER, rx=12, sw=2), text(473, 276, "Leave out the heading", size=19, bold=True), text(473, 300, "and any total", size=19, bold=True),
+             box(24, 372, 592, 82, BLUE, rx=12, sw=2), text(320, 406, "Select the whole range first,", size=21, bold=True), text(320, 436, "then type the name in the Name Box.", size=21, bold=True)]
+    write("named-range.svg", svg("A column of five numbers from B2 to B6 with a bracket around them labelled Sold. The formula =SUM(Sold) is the same as =SUM(B2:B6) and gives 31", parts))
+
+    # 7. Name errors
+    parts = [text(320, 38, "Two errors to know", size=26, bold=True),
+             box(24, 66, 292, 230, AMBER, rx=12, sw=3), text(170, 100, "#NAME?", size=30, bold=True, fill=RED[1], mono=True),
+             text(170, 144, "=B5*Rte", size=26, mono=True, bold=True), text(170, 188, "Excel does not know", size=20), text(170, 214, "the word Rte.", size=20),
+             text(170, 258, "Check the spelling.", size=20, bold=True),
+             box(324, 66, 292, 230, RED, rx=12, sw=3), text(470, 100, "#REF!", size=30, bold=True, fill=RED[1], mono=True),
+             text(470, 144, "=B4*Rate", size=26, mono=True, bold=True), text(470, 188, "The cells Rate stood", size=20), text(470, 214, "for were deleted.", size=20),
+             text(470, 258, "Undo brings them back.", size=20, bold=True),
+             box(24, 322, 592, 132, GREEN, rx=12, sw=2), text(320, 358, "Inserting a row does not break a name.", size=22, bold=True),
+             text(320, 392, "The name moves with its cells, and a range", size=20), text(320, 420, "grows if the new row is inside it.", size=20)]
+    write("name-errors.svg", svg("Two errors. =B5*Rte shows #NAME? because the name is spelt Rate. =B4*Rate shows #REF! after the cells that Rate stood for were deleted", parts))
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

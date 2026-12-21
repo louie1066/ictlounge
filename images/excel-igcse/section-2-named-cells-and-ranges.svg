@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A small sheet with a tax rate of 0.2 in B1. The Name Box shows the name Rate, and the formula =B2*Rate is easy to read</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Give a cell a name</text>
+  <rect x="30" y="78" width="284" height="164" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="30" y="78" width="284" height="32" fill="#e5e7eb"/>
+  <rect x="30" y="78" width="44" height="164" fill="#e5e7eb"/>
+  <path d="M74 78V242" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M194 78V242" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M314 78V242" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 110H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 154H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 198H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 242H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="134.0" y="101" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="254.0" y="101" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="52.0" y="139.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="52.0" y="183.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="52.0" y="227.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="82" y="139.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Tax rate</text>
+  <text x="306" y="139.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">0.2</text>
+  <text x="82" y="183.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Price</text>
+  <text x="306" y="183.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">50</text>
+  <text x="82" y="227.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Tax</text>
+  <text x="306" y="227.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <rect x="194" y="110" width="120" height="44" fill="none" stroke="#107c41" stroke-width="4"/>
+  <rect x="344" y="84" width="110" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="399" y="108" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name Box</text>
+  <text x="399" y="132" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rate</text>
+  <path d="M342 114H300" fill="none" stroke="#107c41" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="262" width="424" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="242" y="288" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2*Rate</text>
+  <text x="242" y="312" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Easy to read</text>
+</svg>

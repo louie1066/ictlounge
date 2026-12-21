@@ -1,6 +1,6 @@
 """Writes content/excel-igcse/course.json (Excel for IGCSE ICT: course page text, the "before you start" box, the self-check quiz and the section list).
 Run: python3 scripts/make_excel_igcse_course.py
-Only Section 1 has lessons so far. The other sections show as "Coming soon" on the course page until their pull requests are merged.
+Sections 1 and 2 have lessons so far. The other sections show as "Coming soon" on the course page until their pull requests are merged.
 The "Check what you know" questions use Excel Basic lessons for their links; the right answer is always listed first (generate.py places it)."""
 import json
 from pathlib import Path
@@ -53,7 +53,11 @@ COURSE = {
                      "alt": "A small spreadsheet with a price of 4, 30 tickets sold and an income of 120, and a note that asking what if the price is 5 gives an income of 150"},
          "file": "section-1.json", "notes": "notes-1.json",
          "practice": {"file": "excel-igcse/section-1-practice.xlsx", "answer": "excel-igcse/section-1-model-answer.xlsx"}},
-        {"number": 2, "title": "Named Cells and Ranges", "summary": "Give a cell or a range a name, and use the name in formulas."},
+        {"number": 2, "title": "Named Cells and Ranges", "summary": "Give a cell or a range a name, and use the name in formulas.",
+         "picture": {"src": "excel-igcse/section-2-named-cells-and-ranges.svg", "width": 480, "height": 340,
+                     "alt": "A small sheet with a tax rate of 0.2 in B1. The Name Box shows the name Rate, and the formula =B2*Rate is easy to read"},
+         "file": "section-2.json", "notes": "notes-2.json",
+         "practice": {"file": "excel-igcse/section-2-practice.xlsx", "answer": "excel-igcse/section-2-model-answer.xlsx"}},
         {"number": 3, "title": "Rounding and Counting", "summary": "Use INT and ROUND, count numbers, text and blanks, and COUNTIF."},
         {"number": 4, "title": "Conditional Totals", "summary": "Add or count only the rows that meet one or more conditions."},
         {"number": 5, "title": "Decisions", "summary": "Use IF, nested IF, AND and OR to make a spreadsheet decide."},
