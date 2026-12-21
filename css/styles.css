@@ -3796,9 +3796,10 @@ main ul:not([class]) > li + li {
   .lesson-layout:has(.unit-syllabus) { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) > .lesson { display: contents; }
   .lesson-layout:has(.unit-syllabus) .lesson-head { order: 1; }
-  .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 2; }
-  .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 3; margin-top: 8px; }
-  .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 4; }
+  .lesson-layout:has(.unit-syllabus) .unit-booklet { order: 2; }   /* v314: the booklet card sits straight under the heading card */
+  .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 3; }
+  .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 4; margin-top: 8px; }
+  .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 5; }
   /* Inside the heading card: breadcrumb, title and lead text first, then the unit picture. */
   .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
@@ -8787,3 +8788,65 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .vga-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vga-card-img { width: 100px; height: 75px; }
 }
+
+
+/* v314 (2026-12-21): unit booklet card (generate.py booklet_card, js/booklet-preview.js). A viewer for the free preview
+   pages (a row of pages that scrolls and snaps, so it works without JavaScript), then white "locked" pages, the price and
+   buy buttons, and a free zip download under a dividing line. Pages stay white in dark mode because they are paper. */
+.unit-booklet h2 { margin-top: 24px; }
+.lesson-card ol.bk-strip { display: flex; }          /* beats the desktop flow-root rule for lists in cards */
+.lesson-card ol.bk-strip > li, .lesson-card ul.bk-thumbs > li { margin: 0; }
+.lesson-card ul.bk-thumbs { display: flex; }
+.lesson-card ul.bk-thumbs[hidden] { display: none; }
+.bk-layout { display: grid; gap: 20px; margin-top: 12px; }
+.bk-viewer { min-width: 0; }
+.bk-strip { list-style: none; margin: 0; padding: 4px 2px 8px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.bk-strip:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.bk-page { flex: 0 0 100%; scroll-snap-align: center; margin: 0; padding: 0; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); aspect-ratio: 900 / 1273; }
+.bk-page::marker { content: none; }
+.bk-page img { display: block; width: 100%; height: auto; }
+.bk-locked { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #3a3a3a;
+  background: #fff url("../images/brand/computelounge-logo-faded-light.svg") center 90% / 62% auto no-repeat; }
+.bk-lock { padding: 0 24px 22%; }
+.bk-lock p { margin: 6px 0 0; }
+.bk-lock-title { font-weight: 700; font-size: 1.1rem; }
+.bk-lock-icon { display: inline-block; color: #5a6470; }
+.bk-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
+.bk-count { order: -1; flex: 1 0 100%; font-size: 0.9rem; color: var(--text-muted); text-align: center; }
+.bk-arrow { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--border);
+  border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; padding: 0; }
+.bk-arrow svg { width: 18px; height: 18px; }
+.bk-arrow:hover:not(:disabled), .bk-arrow:focus-visible { background: var(--current-row); }
+.bk-arrow:focus-visible, .bk-full:focus-visible, .bk-thumb:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.bk-arrow:disabled { opacity: 0.35; cursor: default; }
+.bk-full { border: 2px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.85rem; padding: 6px 10px; cursor: pointer; }
+.bk-full:hover { background: var(--current-row); }
+.bk-thumbs { list-style: none; margin: 10px 0 0; padding: 4px 2px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+.bk-thumbs[hidden] { display: none; }
+.bk-thumbs li { flex: 0 0 auto; margin: 0; padding: 0; }
+.bk-thumbs li::marker { content: none; }
+.bk-thumb { display: block; padding: 0; width: 56px; border: 2px solid var(--border); border-radius: 3px; background: #fff; cursor: pointer; }
+.bk-thumb img { display: block; width: 100%; height: auto; }
+.bk-thumb[aria-current="true"] { border-color: #EF5D15; }
+.bk-info > p:first-child { margin-top: 0; }
+.bk-preview-note { background: var(--help-bg, #edfafe); border-left: 4px solid var(--help-border, #2196f3); padding: 8px 12px; border-radius: 0 4px 4px 0; }
+.bk-price { margin: 16px 0 0; }
+.bk-price-amount { font-size: 2rem; font-weight: 700; color: var(--title); }
+.bk-price-note { color: var(--text-muted); font-size: 0.9rem; margin-left: 6px; }
+.bk-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0 0; }
+.bk-buy { display: inline-block; text-decoration: none; text-align: center; }
+.bk-buy small, .bk-files .quiz-button small { display: block; font-weight: 400; font-size: 0.75rem; }
+.bk-files .quiz-button small { display: inline; margin-left: 4px; }
+.bk-soon { opacity: 0.65; cursor: not-allowed; }
+.bk-files { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+.bk-files h3 { margin-top: 0; }
+.bk-viewer:fullscreen { background: #1f2937; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+.bk-viewer:fullscreen .bk-page { flex: 0 0 100%; display: flex; justify-content: center; background: transparent; border: 0; box-shadow: none; aspect-ratio: auto; }
+.bk-viewer:fullscreen .bk-page img { width: auto; max-width: 100%; height: calc(100vh - 130px); background: #fff; }
+.bk-viewer:fullscreen .bk-locked { background: #fff url("../images/brand/computelounge-logo-faded-light.svg") center / 40% auto no-repeat; margin: 0 auto; height: calc(100vh - 130px); aspect-ratio: 900 / 1273; flex: 0 0 auto; }
+.bk-viewer:fullscreen .bk-strip { gap: 0; }
+.bk-viewer:fullscreen .bk-count { color: #e5e7eb; }
+@media (min-width: 768px) {
+  .bk-layout { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-strip { scroll-behavior: auto; } }
