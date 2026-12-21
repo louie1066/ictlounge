@@ -8,7 +8,7 @@
     {
      "type": "learn",
      "title": "TRUE or FALSE",
-     "html": "<p>A <strong>comparison</strong> asks a question about two values, such as “is B2 50 or more?”. Like every formula, it starts with <strong>=</strong>.</p><!--term--><p>Excel answers with <strong>TRUE</strong> (yes) or <strong>FALSE</strong> (no). These are the signs:</p><ul><li><strong>=</strong> equal to</li><li><strong>&gt;</strong> greater than, <strong>&lt;</strong> less than</li><li><strong>&gt;=</strong> greater than or equal to, <strong>&lt;=</strong> less than or equal to</li></ul><!--term--><p>A pass is 50 or more, so C2 holds <strong>=B2&gt;=50</strong>, and the cells under it test each row.</p><p>Try it: change Ben's score in <strong>B3</strong> from 45 to <strong>55</strong>. Watch C3.</p>",
+     "html": "<p>A <strong>comparison</strong> asks a question about two values, such as “is B2 50 or more?”. Like every formula, it starts with <strong>=</strong>.</p><!--term--><p>Excel answers with <strong>TRUE</strong> (yes) or <strong>FALSE</strong> (no). Each sign asks a different question:</p><ul><li><strong>=</strong> equal to: are both values the same? =B2=50 is TRUE only when B2 is exactly 50.</li><li><strong>&gt;</strong> greater than: is the left value bigger? =B2&gt;50 is TRUE for 51, but not for 50.</li><li><strong>&lt;</strong> less than: is the left value smaller? =B2&lt;50 is TRUE for 49, but not for 50.</li><li><strong>&gt;=</strong> greater than or equal to: is it bigger or the same? =B2&gt;=50 is TRUE for 50 and 51.</li><li><strong>&lt;=</strong> less than or equal to: is it smaller or the same? =B2&lt;=50 is TRUE for 50 and 49.</li></ul><!--term--><p>The first <strong>=</strong> starts the formula. A sign after it asks the question. In <strong>&gt;=</strong> and <strong>&lt;=</strong>, type the <strong>=</strong> second.</p><p>A pass is 50 or more, so C2 holds <strong>=B2&gt;=50</strong>, and the cells under it test each row.</p><p>Try it: change Ben's score in <strong>B3</strong> from 45 to <strong>55</strong>. Watch C3.</p>",
      "terms": [
       {
        "word": "Comparison",
@@ -93,6 +93,76 @@
     },
     {
      "type": "quiz",
+     "title": "What does = mean?",
+     "ask": "In the formula =A2=B2, what does = mean?",
+     "options": [
+      "Is equal to",
+      "Is not equal to",
+      "Is greater than",
+      "Is less than"
+     ],
+     "answer": 0,
+     "explain": "= asks whether the two values are the same.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "What does > mean?",
+     "ask": "In the formula =A2>B2, what does > mean?",
+     "options": [
+      "Is greater than",
+      "Is less than",
+      "Is greater than or equal to",
+      "Is equal to"
+     ],
+     "answer": 0,
+     "explain": "> asks whether the left value is bigger than the right one. If they are the same, the answer is FALSE.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "What does < mean?",
+     "ask": "In the formula =A2<B2, what does < mean?",
+     "options": [
+      "Is less than",
+      "Is greater than",
+      "Is less than or equal to",
+      "Is not equal to"
+     ],
+     "answer": 0,
+     "explain": "< asks whether the left value is smaller than the right one. If they are the same, the answer is FALSE.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "What does >= mean?",
+     "ask": "In the formula =A2>=B2, what does >= mean?",
+     "options": [
+      "Is greater than or equal to",
+      "Is greater than",
+      "Is less than or equal to",
+      "Is not equal to"
+     ],
+     "answer": 0,
+     "explain": ">= is TRUE when the left value is bigger than the right one, or the same.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "What does <= mean?",
+     "ask": "In the formula =A2<=B2, what does <= mean?",
+     "options": [
+      "Is less than or equal to",
+      "Is less than",
+      "Is greater than or equal to",
+      "Is equal to"
+     ],
+     "answer": 0,
+     "explain": "<= is TRUE when the left value is smaller than the right one, or the same.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
      "ask": "What does =12>8 show?",
      "options": [
       "TRUE",
@@ -101,8 +171,7 @@
       "4"
      ],
      "answer": 0,
-     "explain": "12 is greater than 8, so the answer to the question is yes: TRUE.",
-     "pos": 0
+     "explain": "12 is greater than 8, so the answer to the question is yes: TRUE."
     },
     {
      "type": "learn",
@@ -189,6 +258,20 @@
       "&lt;&gt; means “not equal to”.",
       "Put text in quotes: =A2=\"Pens\". Capital letters do not matter."
      ]
+    },
+    {
+     "type": "quiz",
+     "title": "What does <> mean?",
+     "ask": "In the formula =A2<>B2, what does <> mean?",
+     "options": [
+      "Is not equal to",
+      "Is equal to",
+      "Is the same as or bigger than",
+      "Is greater than"
+     ],
+     "answer": 0,
+     "explain": "<> is TRUE when the two values are different, and FALSE when they are the same.",
+     "pos": 1
     },
     {
      "type": "quiz",
