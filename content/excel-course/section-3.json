@@ -64,7 +64,7 @@
      ],
      "answer": 0,
      "explain": "A function is a ready-made formula with a name. SUM, AVERAGE, MIN and MAX are all functions.",
-     "pos": 2
+     "pos": 3
     },
     {
      "type": "learn",
@@ -341,7 +341,8 @@
       "Counts the cells from B2 to B5"
      ],
      "answer": 0,
-     "explain": "SUM adds up every number in the group of cells B2 to B5."
+     "explain": "SUM adds up every number in the group of cells B2 to B5.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -732,7 +733,8 @@
       "Only B5"
      ],
      "answer": 0,
-     "explain": "A range includes the first cell, the last cell and every cell between them. B2:B5 is B2, B3, B4 and B5."
+     "explain": "A range includes the first cell, the last cell and every cell between them. B2:B5 is B2, B3, B4 and B5.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -1038,7 +1040,8 @@
       "=MIDDLE(B2:B5)"
      ],
      "answer": 0,
-     "explain": "AVERAGE with the range B2:B5 adds the numbers and divides by how many there are. SUM only adds them up."
+     "explain": "AVERAGE with the range B2:B5 adds the numbers and divides by how many there are. SUM only adds them up.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -1347,7 +1350,8 @@
       "COUNT"
      ],
      "answer": 0,
-     "explain": "MAX finds the biggest number. MIN finds the smallest."
+     "explain": "MAX finds the biggest number. MIN finds the smallest.",
+     "pos": 3
     },
     {
      "type": "learn",
@@ -1674,7 +1678,8 @@
       "AVERAGE"
      ],
      "answer": 0,
-     "explain": "COUNTA counts every cell that has something in it. COUNT counts only the cells that hold numbers."
+     "explain": "COUNTA counts every cell that has something in it. COUNT counts only the cells that hold numbers.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -1921,7 +1926,8 @@
       "=ADD(B2:B8)"
      ],
      "answer": 0,
-     "explain": "A function needs the equals sign, the right name, and the range inside brackets. SUM adds, and there is no function called ADD."
+     "explain": "A function needs the equals sign, the right name, and the range inside brackets. SUM adds, and there is no function called ADD.",
+     "pos": 1
     },
     {
      "type": "quiz",

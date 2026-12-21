@@ -85,7 +85,8 @@
       "=C2*D2"
      ],
      "answer": 0,
-     "explain": "The formula moved down one row, so both references move down one row too: B2 becomes B3 and C2 becomes C3."
+     "explain": "The formula moved down one row, so both references move down one row too: B2 becomes B3 and C2 becomes C3.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -449,7 +450,8 @@
       "The tab at the bottom of the window"
      ],
      "answer": 0,
-     "explain": "The fill handle is the small square at the bottom-right corner of the selected cell. Drag it to copy the cell."
+     "explain": "The fill handle is the small square at the bottom-right corner of the selected cell. Drag it to copy the cell.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -841,7 +843,8 @@
       "=A2+B1"
      ],
      "answer": 0,
-     "explain": "The formula moved down one row, so A1 becomes A2 and B1 becomes B2."
+     "explain": "The formula moved down one row, so A1 becomes A2 and B1 becomes B2.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -1339,7 +1342,8 @@
       "#E#2"
      ],
      "answer": 0,
-     "explain": "$E$2 has a $ before the column letter and before the row number, so neither part changes when you copy it."
+     "explain": "$E$2 has a $ before the column letter and before the row number, so neither part changes when you copy it.",
+     "pos": 3
     },
     {
      "type": "quiz",
@@ -1726,7 +1730,8 @@
       "Neither of them"
      ],
      "answer": 0,
-     "explain": "E2 must stay the same in every row, so it becomes $E$2. B2 must move to B3, B4 and so on, so it stays relative."
+     "explain": "E2 must stay the same in every row, so it becomes $E$2. B2 must move to B3, B4 and so on, so it stays relative.",
+     "pos": 0
     },
     {
      "type": "quiz",

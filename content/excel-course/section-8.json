@@ -101,7 +101,8 @@
       "4"
      ],
      "answer": 0,
-     "explain": "12 is greater than 8, so the answer to the question is yes: TRUE."
+     "explain": "12 is greater than 8, so the answer to the question is yes: TRUE.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -988,7 +989,8 @@
       "TRUE or FALSE"
      ],
      "answer": 0,
-     "explain": "COUNTIF counts cells. To add up numbers that meet a condition, use SUMIF."
+     "explain": "COUNTIF counts cells. To add up numbers that meet a condition, use SUMIF.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -1409,7 +1411,8 @@
       "IF"
      ],
      "answer": 0,
-     "explain": "SUMIF adds up the numbers that match. COUNTIF only counts how many match, and SUM adds everything."
+     "explain": "SUMIF adds up the numbers that match. COUNTIF only counts how many match, and SUM adds everything.",
+     "pos": 3
     },
     {
      "type": "learn",
@@ -1830,7 +1833,8 @@
       "B5 changes back to 8"
      ],
      "answer": 0,
-     "explain": "The rule checks the cell every time it changes. 2 is less than 5, so B5 turns red at once."
+     "explain": "The rule checks the cell every time it changes. 2 is less than 5, so B5 turns red at once.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -2135,7 +2139,8 @@
       "0"
      ],
      "answer": 0,
-     "explain": "<> asks whether the two values are different. 7 and 7 are the same, so the answer is FALSE."
+     "explain": "<> asks whether the two values are different. 7 and 7 are the same, so the answer is FALSE.",
+     "pos": 1
     },
     {
      "type": "quiz",

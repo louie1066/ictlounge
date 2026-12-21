@@ -399,8 +399,37 @@ def lessons():
     return out
 
 
+def balance_first(lessons_, section):
+    """Spreads the right answer of each lesson's FIRST four-option quiz over A to D (it was A in 39% of lessons).
+    Sets "pos" (0 = A, see generate.py) in turn, starting one letter later in each section, and moves on one letter if that would make three
+    of the same letter in a row inside the lesson. Run by every make_excel_section*.py main()."""
+    import hashlib
+
+    def letter(les, n, st):
+        order = sorted(range(len(st["options"])), key=lambda k: hashlib.md5((f'{les["id"]}-{n}' + st["options"][k]).encode()).hexdigest())
+        if sorted(st["options"]) == ["False", "True"]:
+            order = sorted(range(2), key=lambda k: st["options"][k] != "True")
+        if st.get("pos") is not None and len(st["options"]) == 4:
+            rest = [k for k in order if k != st["answer"]]
+            order = rest[:st["pos"]] + [st["answer"]] + rest[st["pos"]:]
+        return order.index(st["answer"])
+
+    before = []   # the right letters of the earlier lessons, so a run of three across two lessons is avoided too
+    for i, les in enumerate(lessons_):
+        quizzes = [(n, st) for n, st in enumerate(les["steps"], 1) if st["type"] == "quiz"]
+        first = next(((n, st) for n, st in quizzes if len(st["options"]) == 4), None)
+        if first and first[1].get("pos") is None:
+            for shift in range(4):
+                first[1]["pos"] = (i + section + shift) % 4
+                seq = before[-2:] + [letter(les, n, st) for n, st in quizzes]
+                if not any(seq[k] == seq[k + 1] == seq[k + 2] for k in range(len(seq) - 2)):
+                    break
+        before += [letter(les, n, st) for n, st in quizzes]
+
+
 def main():
     data = {"lessons": lessons()}
+    balance_first(data["lessons"], 1)
     XC.mkdir(parents=True, exist_ok=True)
     (XC / "section-1.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("wrote", XC / "section-1.json", sum(len(l["steps"]) for l in data["lessons"]), "steps")

@@ -73,7 +73,8 @@
       "The word Bold"
      ],
      "answer": 0,
-     "explain": "Formatting changes how a cell looks, not what is in it. C2 still holds 5. It is just shown in bold."
+     "explain": "Formatting changes how a cell looks, not what is in it. C2 still holds 5. It is just shown in bold.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -462,7 +463,7 @@
      ],
      "answer": 0,
      "explain": "The font colour changes the letters. The fill colour would colour the whole cell behind them.",
-     "pos": 1
+     "pos": 2
     },
     {
      "type": "learn",
@@ -844,7 +845,8 @@
       "At the top of the cell"
      ],
      "answer": 0,
-     "explain": "Text lines up on the left until you change the alignment. Numbers line up on the right."
+     "explain": "Text lines up on the left until you change the alignment. Numbers line up on the right.",
+     "pos": 3
     },
     {
      "type": "learn",
@@ -1182,7 +1184,8 @@
       "$0.15"
      ],
      "answer": 0,
-     "explain": "The Percentage format shows the number times 100 with a % sign: 0.15 × 100 = 15, so it shows 15%."
+     "explain": "The Percentage format shows the number times 100 with a % sign: 0.15 × 100 = 15, so it shows 15%.",
+     "pos": 0
     },
     {
      "type": "learn",
@@ -1519,7 +1522,8 @@
       "As a time"
      ],
      "answer": 0,
-     "explain": "Excel stores a date as a number: the count of days since the start of 1900. That is why it can add and subtract dates."
+     "explain": "Excel stores a date as a number: the count of days since the start of 1900. That is why it can add and subtract dates.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -1804,7 +1808,8 @@
       "Dark blue text on a black fill"
      ],
      "answer": 0,
-     "explain": "Black on light yellow has strong contrast. The other pairs are both light or both dark, so the text is hard to see."
+     "explain": "Black on light yellow has strong contrast. The other pairs are both light or both dark, so the text is hard to see.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -2152,7 +2157,8 @@
       "Bold $4.50"
      ],
      "answer": 0,
-     "explain": "Formats change how a cell looks, not what it holds. B2 still holds 4.5. It shows $4.50 in bold."
+     "explain": "Formats change how a cell looks, not what it holds. B2 still holds 4.5. It shows $4.50 in bold.",
+     "pos": 3
     },
     {
      "type": "quiz",

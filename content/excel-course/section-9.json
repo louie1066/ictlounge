@@ -49,7 +49,8 @@
       "A birthday gift you receive"
      ],
      "answer": 0,
-     "explain": "Spending is money that goes out, such as a phone plan. An allowance, pay and gifts you receive are income."
+     "explain": "Spending is money that goes out, such as a phone plan. An allowance, pay and gifts you receive are income.",
+     "pos": 1
     },
     {
      "type": "learn",
@@ -476,7 +477,8 @@
       "=SUM(B4:B8)"
      ],
      "answer": 0,
-     "explain": "The spending rows are 5, 6 and 7. SUM(B4:B8) would also add the totals in B4 and B8, so the answer would be wrong."
+     "explain": "The spending rows are 5, 6 and 7. SUM(B4:B8) would also add the totals in B4 and B8, so the answer would be wrong.",
+     "pos": 2
     },
     {
      "type": "learn",
@@ -1024,7 +1026,8 @@
       "Text"
      ],
      "answer": 0,
-     "explain": "Percentage multiplies the number by 100 and adds a % sign. The cell still holds 0.3."
+     "explain": "Percentage multiplies the number by 100 and adds a % sign. The cell still holds 0.3.",
+     "pos": 3
     },
     {
      "type": "learn",
@@ -1577,7 +1580,8 @@
       "Every sheet in the workbook"
      ],
      "answer": 0,
-     "explain": "A CSV file is plain text. It keeps the values of the active sheet and nothing else."
+     "explain": "A CSV file is plain text. It keeps the values of the active sheet and nothing else.",
+     "pos": 0
     },
     {
      "type": "quiz",
@@ -1839,7 +1843,8 @@
       "Job"
      ],
      "answer": 0,
-     "explain": "Left over is worked out by a formula and is the answer you want to read. The others are inputs you type."
+     "explain": "Left over is worked out by a formula and is the answer you want to read. The others are inputs you type.",
+     "pos": 1
     },
     {
      "type": "quiz",
