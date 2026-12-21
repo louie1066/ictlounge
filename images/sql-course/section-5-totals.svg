@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A column holding 4, 8 and 6. SUM gives 18, AVG gives 6, MIN gives 4 and MAX gives 8</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="30" y="40" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="70" y="68" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">4</text>
+  <rect x="30" y="86" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="70" y="114" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">8</text>
+  <rect x="30" y="132" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="70" y="160" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">6</text>
+  <text x="70" y="30" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">price</text>
+  <rect x="170" y="40" width="136" height="84" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="238" y="72" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">SUM</text>
+  <text x="238" y="110" font-size="30" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">18</text>
+  <rect x="320" y="40" width="136" height="84" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="388" y="72" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">AVG</text>
+  <text x="388" y="110" font-size="30" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">6</text>
+  <rect x="170" y="140" width="136" height="84" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="238" y="172" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">MIN</text>
+  <text x="238" y="210" font-size="30" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">4</text>
+  <rect x="320" y="140" width="136" height="84" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="388" y="172" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">MAX</text>
+  <text x="388" y="210" font-size="30" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">8</text>
+  <path d="M114 108H162" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="240" y="280" font-size="21" text-anchor="middle" fill="#475569" font-weight="700">Many rows, one answer</text>
+</svg>

@@ -16,6 +16,8 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "sql-course/section-1-meet-databases.svg", "width": 480, "height": 340,
+                 "alt": "A table called games with three columns, game_id, title and price, and two rows. The game_id column is marked as the primary key, one column is marked, and one row is marked"},
    "title": "Meet Databases",
    "summary": "Find out what a database is: tables, rows, columns and data types. Meet primary keys, write your first SQL query and learn to read an error message.",
    "file": "section-1.json",
@@ -23,6 +25,8 @@
   },
   {
    "number": 2,
+     "picture": {"src": "sql-course/section-2-choose.svg", "width": 480, "height": 340,
+                 "alt": "A query, SELECT title, price FROM games, and the result table that shows only the title and price columns"},
    "title": "Choosing What to See",
    "summary": "Pick the columns you want, rename them with AS, remove repeats with DISTINCT, show only the first few rows, do sums inside a query and join text.",
    "file": "section-2.json",
@@ -30,6 +34,8 @@
   },
   {
    "number": 3,
+     "picture": {"src": "sql-course/section-3-where.svg", "width": 480, "height": 340,
+                 "alt": "A sieve called WHERE: many rows go in at the top, and only the rows that match come out at the bottom"},
    "title": "Searching with WHERE",
    "summary": "Search 20,000 customers in a moment: compare values, combine tests with AND, OR and NOT, and use BETWEEN, IN, LIKE and IS NULL.",
    "file": "section-3.json",
@@ -38,6 +44,8 @@
   },
   {
    "number": 4,
+     "picture": {"src": "sql-course/section-4-sort-count.svg", "width": 480, "height": 340,
+                 "alt": "Three bars sorted from the tallest to the shortest, labelled ORDER BY price DESC, and a COUNT(*) box that shows the number of rows, 3"},
    "title": "Sorting and Counting",
    "summary": "Put rows in order with ORDER BY, make top 10 lists, and count rows with COUNT, on 100,000 real-looking orders.",
    "file": "section-4.json",
@@ -46,6 +54,8 @@
   },
   {
    "number": 5,
+     "picture": {"src": "sql-course/section-5-totals.svg", "width": 480, "height": 340,
+                 "alt": "A column holding 4, 8 and 6. SUM gives 18, AVG gives 6, MIN gives 4 and MAX gives 8"},
    "title": "Totals and Averages",
    "summary": "Add up, average and find the smallest and largest values with SUM, AVG, MIN and MAX, and work with dates.",
    "file": "section-5.json",
@@ -54,6 +64,8 @@
   },
   {
    "number": 6,
+     "picture": {"src": "sql-course/section-6-change-data.svg", "width": 480, "height": 340,
+                 "alt": "Three small tables: INSERT adds a new green row, UPDATE changes one amber cell, and DELETE removes a red row"},
    "title": "Adding, Changing and Deleting",
    "summary": "Add rows with INSERT, change them with UPDATE and remove them with DELETE, and see why WHERE matters so much.",
    "file": "section-6.json",
@@ -61,6 +73,8 @@
   },
   {
    "number": 7,
+     "picture": {"src": "sql-course/section-7-create.svg", "width": 480, "height": 340,
+                 "alt": "A CREATE TABLE statement for a table called pets with the columns pet_id and name, and the new empty table it makes"},
    "title": "Making Your Own Tables",
    "summary": "Design and create your own tables with CREATE TABLE, choose data types, and add primary keys, NOT NULL and DEFAULT.",
    "file": "section-7.json",
@@ -68,6 +82,8 @@
   },
   {
    "number": 8,
+     "picture": {"src": "sql-course/section-8-keys.svg", "width": 480, "height": 340,
+                 "alt": "Two tables joined by a key: the customer_id in the orders table, a foreign key, points at the customer_id in the customers table, the primary key"},
    "title": "Tables That Work Together",
    "summary": "See why data is split into several tables, and how primary keys and foreign keys link them.",
    "file": "section-8.json",
@@ -75,8 +91,12 @@
   },
   {
    "number": 9,
+     "picture": {"src": "sql-course/section-9-detective.svg", "width": 480, "height": 340,
+                 "alt": "A magnifying glass over a table of shop data that shows the odd price 5999, a case card marked Case 8 of 8 with a green tick, and a gold star for the certificate"},
    "title": "Final Project: Shop Detective",
-   "summary": "Answer eight questions about the shop with everything you have learned, fix some shop data, build a small database of your own and print your certificate."
+   "summary": "Answer eight questions about the shop with everything you have learned, fix some shop data, build a small database of your own and print your certificate.",
+   "file": "section-9.json",
+   "notes": "notes-9.json"
   }
  ]
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A query, SELECT title, price FROM games, and the result table that shows only the title and price columns</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="40" y="24" width="400" height="75" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="52" y="54" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT title, price</text>
+  <text x="52" y="85" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM games;</text>
+  <path d="M240 108V138" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="90" y="146" width="170" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="175.0" y="174.0" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">title</text>
+  <rect x="260" y="146" width="130" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="325.0" y="174.0" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">price</text>
+  <rect x="90" y="186" width="170" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="175.0" y="214.0" font-size="19" text-anchor="middle" fill="#1e293b">Space Racer</text>
+  <rect x="260" y="186" width="130" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="325.0" y="214.0" font-size="19" text-anchor="middle" fill="#1e293b">19.99</text>
+  <rect x="90" y="226" width="170" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="175.0" y="254.0" font-size="19" text-anchor="middle" fill="#1e293b">Drum Planet</text>
+  <rect x="260" y="226" width="130" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="325.0" y="254.0" font-size="19" text-anchor="middle" fill="#1e293b">29.99</text>
+  <text x="240" y="306" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">Only the columns you ask for</text>
+</svg>

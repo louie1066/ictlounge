@@ -1,0 +1,772 @@
+{
+ "title": "Section 9 notes: Final Project: Shop Detective",
+ "summary": "Step-by-step notes for Section 9: plan a query from the clues in a question, search and count a big data set, totals and top lists, fix data errors, and plan and build your own two-table database, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-the-investigation",
+   "lesson": "plan-the-investigation",
+   "title": "Plan the investigation",
+   "intro": "<p>A good detective plans before writing SQL. Read the question, find the <strong>clues</strong>, and match each clue to a <strong>clause</strong>. Then write the query one clause at a time and run it often.</p>",
+   "terms": [],
+   "steps": [
+    "Read the question twice, and decide what the answer looks like: one number, one row or a list.",
+    "Underline the clues, such as how many, only PC, newest first.",
+    "Match each clue to a clause: COUNT, WHERE, ORDER BY, LIMIT, SUM.",
+    "Write the plan as comments, then add one clause at a time and run the query after each one."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-detective-plan.svg",
+     "alt": "From a question to a query. The question is: how many Sport copies are in stock in all? Three clues point to three clauses. The clue how many copies points to SUM(stock). The clue only Sport games points to WHERE genre = 'Sport'. The clue the games table points to FROM games. Together they make the query SELECT SUM(stock) FROM games WHERE genre = 'Sport';"
+    }
+   ],
+   "example": {
+    "title": "a plan in comments",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The plan stays in the editor above the query.</p>",
+    "code": [
+     "-- Question: count PC games",
+     "-- Clue: how many -> COUNT",
+     "-- Clue: PC -> WHERE",
+     "SELECT COUNT(*)",
+     "FROM games",
+     "WHERE platform = 'PC';"
+    ],
+    "explain": [
+     "Two clues made two clauses.",
+     "SQL ignores the comments, so the plan does no harm."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT COUNT(*)\nFROM games;",
+     "why": "This counts every game. The clue PC was missed, so there is no WHERE. It runs with no error, so you must check the answer.",
+     "right": "SELECT COUNT(*)\nFROM games\nWHERE platform = 'PC';"
+    },
+    {
+     "wrong": "WHERE platform = PC;",
+     "why": "Text must be in single quotes. Without them SQL looks for a column called PC, and stops with an error.",
+     "right": "WHERE platform = 'PC';"
+    }
+   ],
+   "remember": [
+    "Read the question twice. Decide what the answer looks like: one number, one row or a list.",
+    "Each clue is a clause. <code>WHERE</code> finds rows, <code>ORDER BY</code> sorts, <code>LIMIT</code> cuts, and <code>COUNT</code> and <code>SUM</code> add up.",
+    "Build the query one clause at a time and run it often."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Plan, then count",
+     "task": "<p>Write the plan in comments, then count the <strong>Racing</strong> games that cost <strong>more than 20</strong>.</p>",
+     "starter": [
+      "-- Question:",
+      "-- Clues:",
+      "-- Clauses:"
+     ],
+     "solution": [
+      "-- Question: dear Racing games",
+      "-- Clues: count, Racing, >20",
+      "-- Clauses: COUNT, WHERE, AND",
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE genre = 'Racing'",
+      "  AND price > 20;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two tests in WHERE joined by AND.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The five newest orders",
+     "task": "<p>Show every column of the <strong>5 newest</strong> orders. Many orders share a date, so use order_id as a tie-breaker, biggest first.</p>",
+     "starter": [
+      "-- Show the 5 newest orders"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders",
+      "ORDER BY order_date DESC,",
+      "  order_id DESC",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Newest first needs ORDER BY with DESC.</li><li>LIMIT 5 keeps five rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Quotes are missing",
+     "task": "<p>The query stops with an error. Fix it so that it counts the Sport games.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE genre = Sport;"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM games",
+      "WHERE genre = 'Sport';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text values go in single quotes.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "search-and-count",
+   "lesson": "search-and-count",
+   "db": "shop-large",
+   "title": "Search and count a big data set",
+   "intro": "<p>The big data set has 20,000 customers, 1,000 games and 100,000 orders. You cannot read it by eye, so every answer needs a query. A big answer can be wrong with no error, so do a <strong>sense check</strong>: could this answer be right?</p>",
+   "terms": [
+    {
+     "term": "Sense check",
+     "say": "Asking yourself: could this answer be right?"
+    }
+   ],
+   "steps": [
+    "Find the clue for the rows you want, and pick the right test: <code>=</code>, <code>LIKE</code>, <code>BETWEEN</code> or <code>IS NULL</code>.",
+    "Use <code>COUNT(*)</code> when the question asks how many.",
+    "Add <code>ORDER BY</code> when the answer must be in order.",
+    "Do a sense check: is the answer smaller than the whole table?"
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-sense-check.svg",
+     "alt": "A sense check. A grey bar stands for all 20,000 customers. A thin amber slice at the left end is the 279 customers with no city. The answer 279 is smaller than 20,000, so it is believable. An answer of 25,000 would be more than all the customers, so it is impossible, and you must look for a mistake."
+    }
+   ],
+   "example": {
+    "title": "customers in one city",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The first run loads the big data set.</p>",
+    "code": [
+     "SELECT COUNT(*)",
+     "FROM customers",
+     "WHERE city = 'Seaview';"
+    ],
+    "explain": [
+     "The answer is a small share of all the customers, so it is believable.",
+     "COUNT(*) counts every matching row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE city = NULL",
+     "why": "Nothing is equal to NULL, not even NULL. This shows no rows, with no error.",
+     "right": "WHERE city IS NULL"
+    },
+    {
+     "wrong": "SELECT * FROM orders;",
+     "why": "The page shows only the first 100 of 100,000 rows, so you cannot count them by eye.",
+     "right": "SELECT COUNT(*)\nFROM orders;"
+    }
+   ],
+   "remember": [
+    "On a big table, find rows with <code>WHERE</code>. Never look by eye.",
+    "The page shows only 100 rows, but <code>COUNT(*)</code> counts every row.",
+    "Do a sense check: is the answer the right size?"
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A city count",
+     "task": "<p>How many customers live in <strong>Oakport</strong>?</p>",
+     "starter": [
+      "-- Count Oakport customers"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE city = 'Oakport';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE picks the city, and COUNT(*) counts the rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bakery games",
+     "task": "<p>Show the <strong>title</strong> of the first <strong>5</strong> games with the word <strong>Bakery</strong> in the title, in A to Z order.</p>",
+     "starter": [
+      "-- 5 Bakery titles, A to Z"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE title LIKE '%Bakery%'",
+      "ORDER BY title",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LIKE with % on both sides finds the word anywhere.</li><li>ORDER BY comes before LIMIT.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A comma in BETWEEN",
+     "task": "<p>The query should count the customers who joined in 2024, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE joined BETWEEN",
+      "  '2024-01-01',",
+      "  '2024-12-31';"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE joined BETWEEN",
+      "  '2024-01-01'",
+      "  AND '2024-12-31';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>BETWEEN needs AND between the two dates, not a comma.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "totals-and-a-top-3",
+   "lesson": "totals-and-a-top-3",
+   "db": "shop-large",
+   "title": "Totals, averages and a top list",
+   "intro": "<p>Some questions turn many rows into one answer, with <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> or <code>MAX</code>. A top list uses <code>ORDER BY</code> with <code>DESC</code> and <code>LIMIT</code>, and a tie-breaker so that the list is the same every time.</p>",
+   "terms": [],
+   "steps": [
+    "Pick the function that matches the clue: total is SUM, average is AVG, smallest is MIN.",
+    "Use WHERE to pick the group of rows first.",
+    "Add AS to name the column, and ROUND to tidy a decimal.",
+    "For a top list, sort with DESC, add a tie-breaker, then LIMIT."
+   ],
+   "images": [],
+   "example": {
+    "title": "an average price",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT ROUND(AVG(price), 2)",
+     "  AS avg_price",
+     "FROM games",
+     "WHERE genre = 'Racing';"
+    ],
+    "explain": [
+     "WHERE picks the Racing games.",
+     "ROUND gives 2 decimal places, and AS names the column."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ORDER BY price DESC\nLIMIT 3;",
+     "why": "Many games share a price, so the 3 you get can change. Add a tie-breaker.",
+     "right": "ORDER BY price DESC,\n  title\nLIMIT 3;"
+    },
+    {
+     "wrong": "SELECT AVG(price)\nFROM games;",
+     "why": "The answer can have a long tail of decimals. ROUND tidies it.",
+     "right": "SELECT ROUND(AVG(price), 2)\nFROM games;"
+    }
+   ],
+   "remember": [
+    "<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code> turn many rows into one answer.",
+    "For a top list, use <code>ORDER BY</code> with <code>DESC</code>, then <code>LIMIT</code>, and add a tie-breaker.",
+    "Use <code>AS</code> to name a column and <code>ROUND</code> to tidy a decimal."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cheapest and dearest",
+     "task": "<p>Show the cheapest and the dearest price of the <strong>Console</strong> games. Call the columns <strong>cheapest</strong> and <strong>dearest</strong>.</p>",
+     "starter": [
+      "-- Console: cheapest, dearest"
+     ],
+     "solution": [
+      "SELECT MIN(price) AS cheapest,",
+      "  MAX(price) AS dearest",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>MIN and MAX each give one value.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three cheapest PC games",
+     "task": "<p>Show the <strong>title</strong> and <strong>price</strong> of the 3 cheapest <strong>PC</strong> games. Use the title as a tie-breaker, A to Z.</p>",
+     "starter": [
+      "-- 3 cheapest PC games"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE platform = 'PC'",
+      "ORDER BY price,",
+      "  title",
+      "LIMIT 3;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Cheapest first is the default order, so no DESC.</li><li>The title breaks the ties.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Too many arguments",
+     "task": "<p>The query should show the average price of the <strong>Phone</strong> games with 2 decimal places, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "SELECT ROUND(AVG(price, 2))",
+      "FROM games",
+      "WHERE platform = 'Phone';"
+     ],
+     "solution": [
+      "SELECT ROUND(AVG(price), 2)",
+      "FROM games",
+      "WHERE platform = 'Phone';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The 2 belongs to ROUND, so close the bracket of AVG first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "fix-the-shop-data",
+   "lesson": "fix-the-shop-data",
+   "title": "Fix the shop data",
+   "intro": "<p>Real data has mistakes. A <strong>data error</strong> is a wrong value. An <strong>odd value</strong> is far bigger or smaller than the rest. A <strong>duplicate row</strong> is the same row added twice. Find the mistake with a query, fix it with <code>UPDATE</code> or <code>DELETE</code>, and check again.</p>",
+   "terms": [
+    {
+     "term": "Data error",
+     "say": "A wrong value in the data, often a typing mistake."
+    },
+    {
+     "term": "Odd value",
+     "say": "A value far bigger or smaller than the rest. It may be a mistake."
+    },
+    {
+     "term": "Duplicate row",
+     "say": "The same row added twice by mistake."
+    }
+   ],
+   "steps": [
+    "Sort to find an odd value: <code>ORDER BY price DESC</code>.",
+    "Look at the exact row with a SELECT and the WHERE you will use.",
+    "Fix it with UPDATE or DELETE and the same WHERE.",
+    "Run the SELECT again to check."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-find-fix.svg",
+     "alt": "Find the mistake, then fix it. The games table has a row with game_id 41, Star Tiles, and the price 5999, far more than the other prices: an odd value. The orders table has orders 61 and 62, both for customer 3 on 2026-12-01: a duplicate row. Three steps: 1 Find with ORDER BY price DESC, 2 Fix with UPDATE games SET price, 3 Check with a SELECT that has the same WHERE."
+    }
+   ],
+   "example": {
+    "title": "look, fix, look again",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The first statements add the mistakes to your small shop.</p>",
+    "code": [
+     "INSERT INTO games",
+     "  (title, genre, platform,",
+     "  price, stock,",
+     "  release_date)",
+     "VALUES ('Star Tiles',",
+     "  'Puzzle', 'Phone', 5999,",
+     "  20, '2026-12-01');",
+     "INSERT INTO orders",
+     "  (customer_id, order_date)",
+     "VALUES (3, '2026-12-01'),",
+     "  (3, '2026-12-01');",
+     "SELECT * FROM games",
+     "WHERE game_id = 41;",
+     "UPDATE games",
+     "SET price = 59.99",
+     "WHERE game_id = 41;",
+     "SELECT * FROM games",
+     "WHERE game_id = 41;"
+    ],
+    "explain": [
+     "The same WHERE was used three times.",
+     "The last table shows the new price."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "UPDATE games\nSET price = 59.99;",
+     "why": "There is no WHERE, so every game gets the price 59.99. It runs with no error.",
+     "right": "UPDATE games\nSET price = 59.99\nWHERE game_id = 41;"
+    },
+    {
+     "wrong": "DELETE FROM orders;",
+     "why": "There is no WHERE, so every order is deleted. Reset database brings them back, but it also undoes your other work.",
+     "right": "DELETE FROM orders\nWHERE order_id = 62;"
+    }
+   ],
+   "remember": [
+    "Find odd values by sorting: <code>ORDER BY price DESC</code> shows the biggest first.",
+    "Run a <code>SELECT</code> with the same <code>WHERE</code> before you <code>UPDATE</code> or <code>DELETE</code>.",
+    "There is no undo here. Reset database brings the shop back.",
+    "Check again with <code>SELECT</code> after the change."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the odd price",
+     "task": "<p>The mistakes are added for you. Show the <strong>title</strong> and <strong>price</strong> of the single dearest game.</p>",
+     "starter": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "-- Show the dearest game"
+     ],
+     "solution": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "SELECT title, price",
+      "FROM games",
+      "ORDER BY price DESC",
+      "LIMIT 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Sorting the biggest first puts the odd value on top.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Delete the second copy",
+     "task": "<p>Orders 61 and 62 are the same. Delete order <strong>62</strong>, then show the orders from 2026-12-01.</p>",
+     "starter": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "-- Delete order 62, then look"
+     ],
+     "solution": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "DELETE FROM orders",
+      "WHERE order_id = 62;",
+      "SELECT * FROM orders",
+      "WHERE order_date",
+      "  = '2026-12-01';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Delete one copy and keep the other.</li><li>The last SELECT shows that one order is left.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A missing equals sign",
+     "task": "<p>This should set the price of game 41 to 59.99, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "UPDATE games",
+      "SET price 59.99",
+      "WHERE game_id = 41;"
+     ],
+     "solution": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock,",
+      "  release_date)",
+      "VALUES ('Star Tiles',",
+      "  'Puzzle', 'Phone', 5999,",
+      "  20, '2026-12-01');",
+      "INSERT INTO orders",
+      "  (customer_id, order_date)",
+      "VALUES (3, '2026-12-01'),",
+      "  (3, '2026-12-01');",
+      "UPDATE games",
+      "SET price = 59.99",
+      "WHERE game_id = 41;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SET needs the column, an equals sign and the new value.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "build-your-own-database",
+   "lesson": "build-your-own-database",
+   "title": "Build your own database",
+   "intro": "<p>Plan before you build. An <strong>entity</strong> is a kind of thing you store facts about, and each one gets a table. Give every table a primary key, and link the child table to the parent table with a foreign key. Then add <strong>test data</strong> and check it with a JOIN.</p>",
+   "terms": [
+    {
+     "term": "Entity",
+     "say": "A kind of thing you store facts about."
+    },
+    {
+     "term": "Test data",
+     "say": "Made-up rows used to check that your tables work."
+    }
+   ],
+   "steps": [
+    "Choose the things you store, and give each one a table.",
+    "Give each table columns and a primary key.",
+    "Make the parent table first. Put the foreign key in the child table with REFERENCES.",
+    "Add test data to each table, then check with a SELECT and a JOIN."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-own-plan.svg",
+     "alt": "A plan for your own database. Two tables. The bands table, the parent table, has band_id (the key), name and genre. The gigs table, the child table, has gig_id (the key), band_id (a foreign key that points at bands), venue and gig_date. Test data: 3 bands and 3 gigs. Four steps: 1 choose the things you store, 2 give each one columns and a primary key, 3 make the parent table first, 4 add test data and check with a JOIN."
+    }
+   ],
+   "example": {
+    "title": "bands and gigs",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Two tables are made and filled, then joined.</p>",
+    "code": [
+     "CREATE TABLE bands (",
+     "  band_id INTEGER",
+     "    PRIMARY KEY",
+     "    AUTOINCREMENT,",
+     "  name TEXT NOT NULL,",
+     "  genre TEXT",
+     ");",
+     "CREATE TABLE gigs (",
+     "  gig_id INTEGER",
+     "    PRIMARY KEY",
+     "    AUTOINCREMENT,",
+     "  band_id INTEGER",
+     "    REFERENCES bands",
+     "      (band_id),",
+     "  venue TEXT,",
+     "  gig_date TEXT",
+     ");",
+     "INSERT INTO bands",
+     "  (name, genre)",
+     "VALUES ('Red Foxes', 'Rock'),",
+     "  ('Blue Owls', 'Pop'),",
+     "  ('Mint Drums', 'Jazz');",
+     "INSERT INTO gigs",
+     "  (band_id, venue, gig_date)",
+     "VALUES (1, 'Town Hall',",
+     "  '2027-01-10'),",
+     "  (1, 'Park Stage',",
+     "  '2027-02-14'),",
+     "  (3, 'Blue Room',",
+     "  '2027-03-01');",
+     "SELECT bands.name,",
+     "  gigs.venue",
+     "FROM gigs",
+     "JOIN bands",
+     "ON gigs.band_id",
+     "  = bands.band_id;"
+    ],
+    "explain": [
+     "gigs holds band_id, a foreign key that points at bands.",
+     "The JOIN shows each gig with its band."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "band_id INTEGER\n  REFERENCES bands\n    (band_id,",
+     "why": "The bracket after the key name is never closed, so SQL stops with an error.",
+     "right": "band_id INTEGER\n  REFERENCES bands\n    (band_id),"
+    },
+    {
+     "wrong": "INSERT INTO gigs\n  (band_id, venue)\nVALUES (7, 'Town Hall');",
+     "why": "There is no band 7. SQLite lets this orphan row in, so there is no error to warn you.",
+     "right": "INSERT INTO gigs\n  (band_id, venue)\nVALUES (1, 'Town Hall');"
+    }
+   ],
+   "remember": [
+    "Plan first: the things you store, their columns and each primary key.",
+    "Make the parent table first. The foreign key goes in the child table, with <code>REFERENCES</code>.",
+    "Add test data, then check it with <code>SELECT</code> or <code>JOIN</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a band",
+     "task": "<p>The two tables are made and filled for you. Add a band called <strong>Gold Cats</strong>, genre <strong>Folk</strong>, then show every band.</p>",
+     "starter": [
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT NOT NULL,",
+      "  genre TEXT",
+      ");",
+      "CREATE TABLE gigs (",
+      "  gig_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands",
+      "      (band_id),",
+      "  venue TEXT,",
+      "  gig_date TEXT",
+      ");",
+      "INSERT INTO bands",
+      "  (name, genre)",
+      "VALUES ('Red Foxes', 'Rock'),",
+      "  ('Blue Owls', 'Pop'),",
+      "  ('Mint Drums', 'Jazz');",
+      "INSERT INTO gigs",
+      "  (band_id, venue, gig_date)",
+      "VALUES (1, 'Town Hall',",
+      "  '2027-01-10'),",
+      "  (1, 'Park Stage',",
+      "  '2027-02-14'),",
+      "  (3, 'Blue Room',",
+      "  '2027-03-01');",
+      "-- Add Gold Cats, then look"
+     ],
+     "solution": [
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT NOT NULL,",
+      "  genre TEXT",
+      ");",
+      "CREATE TABLE gigs (",
+      "  gig_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands",
+      "      (band_id),",
+      "  venue TEXT,",
+      "  gig_date TEXT",
+      ");",
+      "INSERT INTO bands",
+      "  (name, genre)",
+      "VALUES ('Red Foxes', 'Rock'),",
+      "  ('Blue Owls', 'Pop'),",
+      "  ('Mint Drums', 'Jazz');",
+      "INSERT INTO gigs",
+      "  (band_id, venue, gig_date)",
+      "VALUES (1, 'Town Hall',",
+      "  '2027-01-10'),",
+      "  (1, 'Park Stage',",
+      "  '2027-02-14'),",
+      "  (3, 'Blue Room',",
+      "  '2027-03-01');",
+      "INSERT INTO bands",
+      "  (name, genre)",
+      "VALUES ('Gold Cats', 'Folk');",
+      "SELECT * FROM bands;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>band_id is made for you, so you do not type it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add a gig",
+     "task": "<p>Add a gig for band <strong>2</strong> at <strong>Sky Dome</strong> on <strong>2027-04-04</strong>, then show every gig.</p>",
+     "starter": [
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT NOT NULL,",
+      "  genre TEXT",
+      ");",
+      "CREATE TABLE gigs (",
+      "  gig_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands",
+      "      (band_id),",
+      "  venue TEXT,",
+      "  gig_date TEXT",
+      ");",
+      "INSERT INTO bands",
+      "  (name, genre)",
+      "VALUES ('Red Foxes', 'Rock'),",
+      "  ('Blue Owls', 'Pop'),",
+      "  ('Mint Drums', 'Jazz');",
+      "INSERT INTO gigs",
+      "  (band_id, venue, gig_date)",
+      "VALUES (1, 'Town Hall',",
+      "  '2027-01-10'),",
+      "  (1, 'Park Stage',",
+      "  '2027-02-14'),",
+      "  (3, 'Blue Room',",
+      "  '2027-03-01');",
+      "-- Add the gig, then look"
+     ],
+     "solution": [
+      "CREATE TABLE bands (",
+      "  band_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT NOT NULL,",
+      "  genre TEXT",
+      ");",
+      "CREATE TABLE gigs (",
+      "  gig_id INTEGER",
+      "    PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  band_id INTEGER",
+      "    REFERENCES bands",
+      "      (band_id),",
+      "  venue TEXT,",
+      "  gig_date TEXT",
+      ");",
+      "INSERT INTO bands",
+      "  (name, genre)",
+      "VALUES ('Red Foxes', 'Rock'),",
+      "  ('Blue Owls', 'Pop'),",
+      "  ('Mint Drums', 'Jazz');",
+      "INSERT INTO gigs",
+      "  (band_id, venue, gig_date)",
+      "VALUES (1, 'Town Hall',",
+      "  '2027-01-10'),",
+      "  (1, 'Park Stage',",
+      "  '2027-02-14'),",
+      "  (3, 'Blue Room',",
+      "  '2027-03-01');",
+      "INSERT INTO gigs",
+      "  (band_id, venue, gig_date)",
+      "VALUES (2, 'Sky Dome',",
+      "  '2027-04-04');",
+      "SELECT * FROM gigs;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>band_id 2 is Blue Owls, so the foreign key matches a real band.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A comma is missing",
+     "task": "<p>This should make a table called <strong>tracks</strong>, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "CREATE TABLE tracks (",
+      "  track_id INTEGER",
+      "    PRIMARY KEY",
+      "  title TEXT",
+      ");"
+     ],
+     "solution": [
+      "CREATE TABLE tracks (",
+      "  track_id INTEGER",
+      "    PRIMARY KEY,",
+      "  title TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every column definition ends with a comma, except the last one.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

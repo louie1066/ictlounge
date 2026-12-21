@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A CREATE TABLE statement for a table called pets with the columns pet_id and name, and the new empty table it makes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="24" y="24" width="250" height="122" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="36" y="51" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">CREATE TABLE pets (</text>
+  <text x="36" y="78" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  pet_id INTEGER,</text>
+  <text x="36" y="105" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  name TEXT</text>
+  <text x="36" y="132" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">);</text>
+  <path d="M276 90H310" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="312" y="52" width="80" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="352.0" y="80.0" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">pet_id</text>
+  <rect x="392" y="52" width="80" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="432.0" y="80.0" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">name</text>
+  <rect x="312" y="92" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="352.0" y="120.0" font-size="17" text-anchor="middle" fill="#1e293b"></text>
+  <rect x="392" y="92" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="432.0" y="120.0" font-size="17" text-anchor="middle" fill="#1e293b"></text>
+  <rect x="312" y="132" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="352.0" y="160.0" font-size="17" text-anchor="middle" fill="#1e293b"></text>
+  <rect x="392" y="132" width="80" height="40" rx="0" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="432.0" y="160.0" font-size="17" text-anchor="middle" fill="#1e293b"></text>
+  <text x="392" y="196" font-size="19" text-anchor="middle" fill="#475569" font-weight="700">pets: empty</text>
+  <rect x="24" y="250" width="432" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="240" y="288" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">You design the columns</text>
+</svg>

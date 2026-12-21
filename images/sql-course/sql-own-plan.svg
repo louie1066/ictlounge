@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan for your own database. Two tables. The bands table, the parent table, has band_id (the key), name and genre. The gigs table, the child table, has gig_id (the key), band_id (a foreign key that points at bands), venue and gig_date. Test data: 3 bands and 3 gigs. Four steps: 1 choose the things you store, 2 give each one columns and a primary key, 3 make the parent table first, 4 add test data and check with a JOIN.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="30" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan your own database</text>
+  <rect x="24" y="48" width="270" height="146" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="159.0" y="76" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bands</text>
+  <text x="159.0" y="96" font-size="17" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">parent table</text>
+  <text x="38" y="126" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">band_id</text>
+  <text x="282" y="126" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">key</text>
+  <text x="38" y="156" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="282" y="156" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve"></text>
+  <text x="38" y="186" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="282" y="186" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve"></text>
+  <rect x="330" y="48" width="290" height="176" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475.0" y="76" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">gigs</text>
+  <text x="475.0" y="96" font-size="17" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">child table</text>
+  <text x="344" y="126" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">gig_id</text>
+  <text x="608" y="126" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">key</text>
+  <text x="344" y="156" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">band_id</text>
+  <text x="608" y="156" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve">foreign key</text>
+  <text x="344" y="186" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">venue</text>
+  <text x="608" y="186" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve"></text>
+  <text x="344" y="216" font-size="18" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">gig_date</text>
+  <text x="608" y="216" font-size="16" text-anchor="end" fill="#b45309" font-weight="700" xml:space="preserve"></text>
+  <path d="M330 130H298" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="238" width="596" height="38" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="322" y="264" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Test data: 3 bands, 3 gigs</text>
+  <rect x="24" y="294" width="596" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="40" y="320" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1  Choose the things you store (entities)</text>
+  <rect x="24" y="338" width="596" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="364" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2  Give each one columns and a primary key</text>
+  <rect x="24" y="382" width="596" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="408" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3  Make the parent table first</text>
+  <rect x="24" y="426" width="596" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="452" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">4  Add test data, then check with a JOIN</text>
+</svg>

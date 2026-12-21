@@ -5512,7 +5512,7 @@ def load_pycourse(slug):
                 if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: an SQL task needs \"checks\" and \"solution\" (the right query: Submit compares the two results)")
-                    if step.get("db", section.get("db", "shop-small")) not in SQL_DBS:
+                    if step.get("db", lesson.get("db", section.get("db", "shop-small"))) not in SQL_DBS:
                         sys.exit(f"{where}: \"db\" must be one of {', '.join(sorted(SQL_DBS))}")
                 if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
                     for key in ("sheet",):
@@ -6284,6 +6284,8 @@ def pc_notes_concept(section, concept, number):
     """One concept on a notes page, as a white card: what it is (with blue key-term cards), step by step, diagrams,
     a worked example (Try it), common mistakes, and practice tasks with an Open in Python Editor button and a hidden solution."""
     cid = concept["id"]
+    if section["course"]["lang"] == "sql":   # SQL Basic: a concept can pick its own database file (Section 9 mixes the big and small sets)
+        PC_SQL_DB[0] = concept.get("db") or section.get("db", "")
     out = [f'<section class="lesson-card pc-notes-card" id="{cid}" aria-labelledby="{cid}-title">',
            f'<h2 id="{cid}-title">{number}. {esc(concept["title"])}</h2>', concept["intro"]]
     out += [pc_key_term({"word": html.unescape(t["term"]), "say": t["say"], "eg": t.get("eg"), "mark": t.get("mark")})
@@ -6777,7 +6779,7 @@ def main():
         paths.append(f"{slug}/")
         page_count += 1
         for section, lesson in pc_lessons(course):
-            PC_SQL_DB[0] = section.get("db", "") if course["lang"] == "sql" else ""
+            PC_SQL_DB[0] = (lesson.get("db") or section.get("db", "")) if course["lang"] == "sql" else ""   # a lesson can pick its own file (Section 9 mixes the big and small sets)
             page = f"{slug}/{lesson['id']}.html"
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{lesson['title']}: {course['crumb']} Section {section['number']} | Compute Lounge",
