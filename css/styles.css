@@ -4243,7 +4243,7 @@ html.js .carousel-btn { display: flex; }
 .lesson-head > .lesson-figure img { display: block; max-height: 45vh; width: auto; max-width: 100%; margin: 0 auto; }
 @media (min-width: 768px) {
   .lesson-head > .lesson-figure { float: right; width: 42%; margin: 0 0 16px 24px; }
-  .lesson-head > .lesson-figure--third { width: 46%; }   /* Video Game Articles and Top 10 pages: bigger 4:3 picture (Mark, 21 Dec 2026) */
+  .lesson-head > .lesson-figure--third { width: 33.333%; }   /* Video Game Articles and Top 10 pages: 4:3 picture, one third of the card width (Mark, 21 Dec 2026) */
   .lesson-head > .lesson-figure img { width: 100%; height: auto; max-height: none; margin: 0; }
   .lesson-head::after { content: ""; display: block; clear: both; }   /* keeps the floated picture inside the card */
 }
