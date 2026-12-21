@@ -73,7 +73,8 @@ CONCEPTS = [
      "intro": "<p>A <strong>comparison</strong> such as =B2&gt;=50 asks a question and gives <strong>TRUE</strong> or <strong>FALSE</strong>. "
               "The <strong>IF function</strong> turns that answer into words or numbers: its <strong>logical test</strong> decides whether it shows the "
               "<strong>value if true</strong> or the <strong>value if false</strong>.</p>",
-     "terms": terms("Comparison", "TRUE and FALSE", "Not equal to (<>)", "IF function", "Logical test", "Value if true / Value if false"),
+     "terms": terms("Comparison", "TRUE and FALSE", "Equal to (=)", "Greater than (>)", "Less than (<)",
+                    "Greater than or equal to (>=)", "Less than or equal to (<=)", "Not equal to (<>)", "IF function", "Logical test", "Value if true / Value if false"),
      "steps": ["Decide the question, such as \u201cis the stock less than 5?\u201d, and write it as a comparison: B2<5.",
                "Type =IF( then the comparison, a comma, the answer for TRUE, a comma, and the answer for FALSE. Close the bracket.",
                "Put text answers in quotes, such as \"Reorder\". Leave numbers without quotes.",
