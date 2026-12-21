@@ -777,6 +777,108 @@ def section_7():
     write("sql-drop-table.svg", svg(ALT7["drop"], parts))
 
 
+def section_8():
+    """Section 8 Tables That Work Together. Rows shown are real rows of shop-small.db (read here), so the pictures match the queries."""
+    import sqlite3
+    from make_sql_section8 import ALT8
+    db = sqlite3.connect(str(Path(__file__).resolve().parent.parent / "files" / "sql-course" / "shop-small.db"))
+    q = lambda sql: [list(r) for r in db.execute(sql).fetchall()]   # noqa: E731
+
+    # 1. One big table repeats facts
+    rows = [[3, "Quinn Taylor", "Stonehaven", "Tiny Dash"], [12, "Quinn Taylor", "Stonehaven", "Robot Tactics"],
+            [27, "Quinn Taylor", "Stonehaven", "Jungle Club"], [49, "Quinn Taylor", "Stonehaven", "Lava Maze"]]
+    parts = [text(320, 32, "One big table repeats facts", size=26, bold=True),
+             *grid(20, 50, ["order_id", "customer", "city", "game"], rows, [92, 160, 140, 188], size=18, rh=38, hl={(r, 2): AMBER for r in range(4)}),
+             text(320, 268, "flat_orders", size=20, bold=True, mono=True, fill=LINE),
+             box(40, 290, 560, 56, AMBER, rx=10), text(320, 326, "Stonehaven is written 4 times", size=24, bold=True),
+             box(40, 360, 560, 100, RED, rx=10), text(320, 396, "If Quinn moves, 4 cells must change.", size=22, bold=True), text(320, 432, "Miss one, and the data is wrong.", size=22, bold=True)]
+    write("sql-repeat-data.svg", svg(ALT8["repeat"], parts))
+
+    # 2. Split into two tables
+    parts = [text(320, 32, "Store each fact once", size=26, bold=True),
+             text(30, 70, "customers", size=22, bold=True, mono=True, anchor="start"),
+             *grid(30, 82, ["customer_id", "first_name", "city"], [[1, "Quinn", "Stonehaven"]], [130, 130, 180], size=18, rh=38, hl={(0, 2): GRN2, (0, 0): GRN2}),
+             arrow("M200 232V168"),
+             text(30, 224, "orders", size=22, bold=True, mono=True, anchor="start"),
+             *grid(30, 238, ["order_id", "customer_id"], [[3, 1], [12, 1], [27, 1], [49, 1]], [110, 130], size=18, rh=38, hl={(r, 1): AMBER for r in range(4)}),
+             box(330, 244, 290, 92, GREEN, rx=10), text(475, 280, "The city is written", size=21, bold=True), text(475, 310, "once.", size=21, bold=True),
+             box(330, 350, 290, 78, BLUE, rx=10), text(475, 384, "Orders hold only", size=20, bold=True), text(475, 410, "customer_id 1.", size=20, bold=True),
+             box(30, 440, 580, 34, GREY, rx=10), text(320, 464, "If Quinn moves, one cell changes.", size=20, bold=True)]
+    write("sql-split-tables.svg", svg(ALT8["split"], parts))
+
+    # 3. Foreign key to primary key (real rows: orders 6-8, customers 20-22)
+    o = q("SELECT order_id, customer_id FROM orders WHERE order_id BETWEEN 6 AND 8 ORDER BY order_id")
+    c = q("SELECT customer_id, first_name, last_name FROM customers WHERE customer_id BETWEEN 20 AND 22 ORDER BY customer_id")
+    assert o[1] == [7, 21] and c[1][0] == 21
+    parts = [text(30, 40, "orders (child table)", size=21, bold=True, anchor="start"),
+             *grid(30, 50, ["order_id", "customer_id"], o, [100, 130], size=17, rh=36, hl={(1, 1): AMBER}),
+             arrow("M260 140H320V358H378", color=LINE),
+             text(274, 128, "foreign key", size=20, bold=True, anchor="start", fill=AMBER[1]),
+             text(30, 256, "customers (parent table)", size=21, bold=True, anchor="start"),
+             *grid(30, 268, ["customer_id", "first_name", "last_name"], c, [124, 114, 104], size=17, rh=36, hl={(1, 0): GRN2, (1, 1): GRN2, (1, 2): GRN2}),
+             text(392, 364, "primary key", size=20, bold=True, anchor="start", fill=GRN2[1]),
+             box(30, 428, 580, 44, BLUE, rx=10), text(320, 458, "The 21 in orders finds row 21 in customers.", size=20, bold=True)]
+    write("sql-fk-link.svg", svg(ALT8["fk"], parts))
+
+    # 4. One customer, many orders (real: customer 22, orders 9, 35, 44, 59, 60)
+    c22 = q("SELECT customer_id, first_name, last_name FROM customers WHERE customer_id = 22")
+    o22 = q("SELECT order_id, customer_id FROM orders WHERE customer_id = 22 ORDER BY order_id")
+    assert len(o22) == 5
+    parts = [text(30, 36, "customers (parent table): 1 row", size=20, bold=True, anchor="start"),
+             *grid(30, 48, ["customer_id", "first_name", "last_name"], c22, [124, 114, 104], size=17, rh=36, hl={(0, 0): GRN2}),
+             text(30, 186, "orders (child table): 5 rows", size=20, bold=True, anchor="start"),
+             *grid(30, 198, ["order_id", "customer_id"], o22, [100, 130], size=17, rh=36, hl={(r, 1): AMBER for r in range(5)}),
+             *[arrow(f"M260 {198 + 36 * (i + 1) + 18}H320", head=False, width=3) for i in range(5)],
+             arrow("M320 " + str(198 + 36 * 5 + 18) + "V126", width=3),
+             box(340, 214, 270, 70, GREEN, rx=10), text(475, 244, "Many orders...", size=22, bold=True), text(475, 270, "one customer", size=22, bold=True),
+             box(340, 300, 270, 96, AMBER, rx=10), text(475, 334, "The foreign key", size=21, bold=True), text(475, 362, "is in the many", size=21, bold=True), text(475, 386, "table.", size=21, bold=True)]
+    write("sql-one-many.svg", svg(ALT8["onemany"], parts))
+
+    # 5. JOIN puts two tables side by side (real: order 7, customer 21)
+    o7 = q("SELECT order_id, customer_id FROM orders WHERE order_id = 7")
+    c21 = q("SELECT customer_id, first_name, last_name FROM customers WHERE customer_id = 21")
+    assert o7 == [[7, 21]] and c21 == [[21, "Omar", "Hughes"]]
+    parts = [text(30, 40, "orders", size=21, bold=True, anchor="start"), text(300, 40, "customers", size=21, bold=True, anchor="start"),
+             *grid(30, 50, ["order_id", "customer_id"], o7, [90, 124], size=17, rh=38, hl={(0, 1): AMBER}),
+             text(265, 122, "=", size=44, bold=True, fill=AMBER[1]),
+             *grid(286, 50, ["customer_id", "first_name", "last_name"], c21, [124, 110, 104], size=17, rh=38, hl={(0, 0): AMBER}),
+             arrow("M100 132V214"), arrow("M526 132V176H430V214"),
+             *grid(60, 220, ["order_id", "first_name", "last_name"], [[7, "Omar", "Hughes"]], [120, 160, 160], size=19, rh=38, hl={(0, c): GRN2 for c in range(3)}),
+             text(320, 316, "one joined row", size=19, bold=True, fill=GRN2[1]),
+             panel(30, 328, 580, 72), *code_lines(48, 358, [[("ON ", KW), ("orders.customer_id", NAME)], [("  = ", PUN), ("customers.customer_id", NAME)]], size=21, lh=30),
+             box(30, 414, 580, 52, GREEN, rx=10), text(320, 448, "JOIN lines up the matching rows.", size=22, bold=True)]
+    write("sql-join-side.svg", svg(ALT8["join"], parts))
+
+    # 6. Orphan row (real: orders 59, 60; the orphan is the lesson's new order, 61)
+    o = q("SELECT order_id, customer_id, order_date FROM orders WHERE order_id IN (59, 60) ORDER BY order_id") + [[61, 999, "2026-12-21"]]
+    parts = [text(30, 40, "orders", size=21, bold=True, anchor="start"),
+             *grid(30, 50, ["order_id", "customer_id", "order_date"], o, [90, 120, 150], size=18, rh=36, hl={(2, 1): RED}),
+             arrow("M170 194V250", color=RED[1]),
+             f'<rect x="60" y="256" width="250" height="62" rx="10" fill="#ffffff" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="8 6"/>',
+             text(185, 284, "customer 999", size=21, bold=True, fill=RED[1]), text(185, 308, "does not exist", size=19, fill=RED[1]),
+             box(410, 50, 200, 76, BLUE, rx=10), text(510, 82, "customers", size=22, bold=True, mono=True), text(510, 110, "ids 1 to 25", size=20),
+             box(410, 150, 200, 50, AMBER, rx=10), text(510, 182, "orders: 61 rows", size=20, bold=True),
+             box(410, 212, 200, 50, GREEN, rx=10), text(510, 244, "join finds: 60", size=20, bold=True),
+             box(30, 340, 580, 56, RED, rx=10), text(320, 376, "An orphan row: its key points at nothing", size=22, bold=True),
+             box(30, 410, 580, 56, AMBER, rx=10), text(320, 446, "SQLite lets it in. You must check.", size=22, bold=True)]
+    write("sql-orphan-row.svg", svg(ALT8["orphan"], parts))
+
+    # 7. A plan for a school library
+    def table(x, y, w, h, name, tag, col, lines):
+        out = [box(x, y, w, h, col, rx=12), text(x + w / 2, y + 30, name, size=24, bold=True, mono=True), text(x + w / 2, y + 54, tag, size=18, italic=True)]
+        for i, (word, note, hot) in enumerate(lines):
+            out.append(text(x + 16, y + 86 + 28 * i, word, size=19, mono=True, anchor="start", bold=hot, fill=AMBER[1] if hot else INK))
+            out.append(text(x + w - 14, y + 86 + 28 * i, note, size=17, anchor="end", fill=AMBER[1] if hot else LINE, bold=hot))
+        return out
+    parts = [text(320, 28, "Plan: three tables, two links", size=24, bold=True),
+             *table(30, 44, 270, 152, "members", "parent table", BLUE, [("member_id", "key", False), ("name", "", False), ("form", "", False)]),
+             *table(340, 44, 270, 152, "books", "parent table", BLUE, [("book_id", "key", False), ("title", "", False), ("author", "", False)]),
+             *table(150, 246, 340, 192, "loans", "child table", GREEN, [("loan_id", "key", False), ("member_id", "foreign key", True), ("book_id", "foreign key", True), ("loan_date", "", False)]),
+             arrow("M220 244L170 200", color=AMBER[1]), arrow("M420 244L470 200", color=AMBER[1]),
+             box(30, 446, 580, 30, AMBER, rx=10), text(320, 468, "loans links members to books", size=20, bold=True)]
+    write("sql-library-plan.svg", svg(ALT8["library"], parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -785,3 +887,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()

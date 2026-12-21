@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One customer, many orders. Ben Hughes is customer 22 in the customers table, in one row. The orders table has five rows with customer_id 22: orders 9, 35, 44, 59 and 60. Five arrows go from those rows back to the one customer. The customers table is the parent table, and the orders table is the child table.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="30" y="36" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">customers (parent table): 1 row</text>
+  <rect x="30" y="48" width="342" height="72" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="31" y="49" width="340" height="35" fill="#f1f5f9"/>
+  <text x="38" y="72.48" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="162" y="72.48" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">first_name</text>
+  <text x="276" y="72.48" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">last_name</text>
+  <rect x="32" y="86" width="120" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="38" y="108.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="162" y="108.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <text x="276" y="108.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Hughes</text>
+  <path d="M154 48V120" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M268 48V120" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 84H372" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="30" y="186" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">orders (child table): 5 rows</text>
+  <rect x="30" y="198" width="230" height="216" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="31" y="199" width="228" height="35" fill="#f1f5f9"/>
+  <text x="38" y="222.48" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_id</text>
+  <text x="138" y="222.48" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="38" y="258.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">9</text>
+  <rect x="132" y="236" width="126" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="138" y="258.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="38" y="294.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <rect x="132" y="272" width="126" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="138" y="294.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="38" y="330.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">44</text>
+  <rect x="132" y="308" width="126" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="138" y="330.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="38" y="366.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">59</text>
+  <rect x="132" y="344" width="126" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="138" y="366.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <text x="38" y="402.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">60</text>
+  <rect x="132" y="380" width="126" height="32" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="138" y="402.48" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">22</text>
+  <path d="M130 198V414" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 234H260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 270H260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 306H260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 342H260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M30 378H260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M260 252H320" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M260 288H320" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M260 324H320" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M260 360H320" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M260 396H320" fill="none" stroke="#475569" stroke-width="3"/>
+  <path d="M320 396V126" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="340" y="214" width="270" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Many orders...</text>
+  <text x="475" y="270" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">one customer</text>
+  <rect x="340" y="300" width="270" height="96" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="475" y="334" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The foreign key</text>
+  <text x="475" y="362" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">is in the many</text>
+  <text x="475" y="386" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">table.</text>
+</svg>

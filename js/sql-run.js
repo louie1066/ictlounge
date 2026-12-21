@@ -180,6 +180,10 @@
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
       if (/^DISTINCT$/i.test(word) && !/\bSELECT\s*$/i.test(pre)) { return { line: line, html: code("DISTINCT") + " goes straight after " + code("SELECT") + ", before the column names." }; }
       if (/^[A-Za-z_]\w*$/.test(word) && /\bCREATE\s+TABLE\s+(IF\s+NOT\s+EXISTS\s+)?\w+\s*$/i.test(pre)) { return { line: line, html: "A table name is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("my_pets") + "." }; }
+      if (word === ";") {
+        var stuckText = blank(sql).slice(at, lineOfIndex(sql, word, at));
+        if ((stuckText.match(/\(/g) || []).length > (stuckText.match(/\)/g) || []).length) { return { line: line, html: "A bracket is not closed. Every opening bracket " + code("(") + " needs a closing bracket " + code(")") + "." }; }
+      }
       if (word === ")" && /,\s*$/.test(pre)) { return { line: line, html: "There is a comma just before the closing bracket. Take out the comma after the last column." }; }
       if (kw) { return { line: line, html: "SQL got stuck at " + code(word) + ". Did you mean " + code(kw) + "?" }; }
       if (/^\s*$/.test(blank(sql).slice(at, Math.max(at, lineOfIndex(sql, word, at)))) && /^[A-Za-z]+$/.test(word)) {
@@ -239,7 +243,13 @@
     }
     if (/ambiguous column name: (\w+)/i.test(msg)) {
       var amb = /ambiguous column name: (\w+)/i.exec(msg)[1];
-      return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code("games." + amb) + "." };
+      var ambTable = "games";
+      (schema && schema.tables || []).some(function (t) {
+        var has = t.columns.some(function (c) { return c.name === amb; });
+        if (has && new RegExp("\\b" + t.name + "\\b", "i").test(sql)) { ambTable = t.name; return true; }
+        return false;
+      });
+      return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code(ambTable + "." + amb) + "." };
     }
     if (/misuse of aggregate/i.test(msg)) {
       return { line: stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. Use it after SELECT instead." };
