@@ -415,6 +415,91 @@ def section_8():
         print("wrote", OUT / name)
 
 
+def section_9():
+    """Monthly budget: SUM totals, Left over, % of income with $B$4, an IF warning, Currency and Percentage formats, a red Less Than 0 rule on
+    B9, a pie chart of A5:B7 and landscape page setup. All the numbers are made up. The steps go in column F, after an empty column E.
+    Run only this one: python3 -c "import make_excel_practice as m; m.section_9()" in scripts/."""
+    from openpyxl.chart import PieChart, Reference
+    from openpyxl.chart.label import DataLabelList
+    from openpyxl.formatting.rule import CellIsRule
+    steps = ["Monthly budget: what to do",
+             "1. In B4 type =SUM(B2:B3). In B8 type =SUM(B5:B7).",
+             "2. In B9 type =B4-B8  (you should see 60).",
+             "3. In C5 type =B5/$B$4 then fill it down to C7.",
+             "4. In B10 type =IF(B8>B4,\"Over budget\",\"On budget\").",
+             "5. Select B2:B9 and press Ctrl + Shift + $. Select C5:C7",
+             "   and press Ctrl + Shift + %. Make A4:B4, A8:B8 and A9:B9",
+             "   bold, and give A1:C1 a fill colour.",
+             "6. Select B9. Click Home > Conditional Formatting >",
+             "   Highlight Cells Rules > Less Than. Type 0 and click OK.",
+             "7. Select A5:B7 (no totals). Click Insert > Charts >",
+             "   Insert Pie or Doughnut Chart > Pie. Title it Where my money goes.",
+             "8. Change Fun in B7 to 100: B10 says Over budget, B9 turns red.",
+             "   Then change it back to 30.",
+             "9. Click Page Layout > Orientation > Landscape, then press",
+             "   Ctrl + P to see the print preview. Press Esc to go back.",
+             "10. Save your work: Ctrl + S (Mac: Command + S). Then try File >",
+             "   Save As > CSV (Comma delimited) and open that copy in Notepad."]
+    rows = [("Item", "Amount", "% of income"), ("Allowance", 60, None), ("Job", 90, None), ("Total income", None, None),
+            ("Food", 45, None), ("Phone", 15, None), ("Fun", 30, None), ("Total spending", None, None), ("Left over", None, None),
+            ("Check", None, None)]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for r, row in enumerate(rows, 1):
+            for c, v in enumerate(row, 1):
+                if v is not None:
+                    ws.cell(row=r, column=c, value=v)
+        for r in (1, 4, 8, 9):
+            ws[f"A{r}"].font = BOLD
+        for c in "ABC":
+            ws[f"{c}1"].font = BOLD
+        if answer:
+            ws["B4"], ws["B8"], ws["B9"] = "=SUM(B2:B3)", "=SUM(B5:B7)", "=B4-B8"
+            for r in (5, 6, 7):
+                ws[f"C{r}"] = f"=B{r}/$B$4"
+                ws[f"C{r}"].number_format = "0%"
+            ws["B10"] = '=IF(B8>B4,"Over budget","On budget")'
+            for r in range(2, 10):
+                ws[f"B{r}"].number_format = '"$"#,##0.00'
+            for cell in ("B4", "B8", "B9"):
+                ws[cell].font = BOLD
+            for c in "ABC":
+                ws[f"{c}1"].fill = PatternFill("solid", start_color="C6EFCE", end_color="C6EFCE")
+            ws.conditional_formatting.add("B9", CellIsRule(operator="lessThan", formula=["0"],
+                                                           fill=PatternFill("solid", start_color="FFC7CE", end_color="FFC7CE"),
+                                                           font=Font(color="9C0006")))
+            pie = PieChart()
+            pie.title = "Where my money goes"
+            pie.add_data(Reference(ws, min_col=2, min_row=5, max_row=7))
+            pie.set_categories(Reference(ws, min_col=1, min_row=5, max_row=7))
+            pie.dataLabels = DataLabelList()
+            pie.dataLabels.showVal = True
+            pie.dataLabels.showSerName = pie.dataLabels.showCatName = pie.dataLabels.showLegendKey = pie.dataLabels.showPercent = False
+            pie.height, pie.width = 7.5, 11
+            ws.add_chart(pie, "E2")
+            ws.page_setup.orientation = "landscape"
+            ws.page_setup.fitToWidth = 1
+            ws.page_setup.fitToHeight = 0
+            ws.sheet_properties.pageSetUpPr.fitToPage = True
+            ws["E17"] = "Model answer: SUM, a $ reference, formats, an IF warning, a Less Than 0 rule and a pie chart of A5:B7."
+            ws["E17"].font = NOTE
+        else:
+            for cell in ["B4", "B8", "B9", "C5", "C6", "C7", "B10"]:
+                ws[cell].fill = TINT
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=6, value=line).font = BOLD if r == 1 else NOTE
+            ws.column_dimensions["F"].width = 62
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["B"].width = 14
+        ws.column_dimensions["C"].width = 13
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-9-model-answer.xlsx" if answer else "section-9-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -424,3 +509,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()

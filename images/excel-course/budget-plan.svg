@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A plan in three boxes joined by arrows. Inputs: allowance 60, job 90, food 45, phone 15 and fun 30. Calculations: total income =SUM(B2:B3), total spending =SUM(B5:B7) and left over =B4-B8. Outputs: left over $60 and the warning On budget</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs, calculations, outputs</text>
+  <rect x="20" y="64" width="180" height="330" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="110" y="100" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Inputs</text>
+  <text x="110" y="128" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">you type them</text>
+  <rect x="30" y="150" width="160" height="38" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="176" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Allowance 60</text>
+  <rect x="30" y="196" width="160" height="38" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Job 90</text>
+  <rect x="30" y="242" width="160" height="38" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="268" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Food 45</text>
+  <rect x="30" y="288" width="160" height="38" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="314" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Phone 15</text>
+  <rect x="30" y="334" width="160" height="38" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="360" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Fun 30</text>
+  <rect x="230" y="64" width="180" height="330" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="100" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Calculations</text>
+  <text x="320" y="128" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">formulas work out</text>
+  <rect x="240" y="150" width="160" height="38" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="320" y="176" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B3)</text>
+  <rect x="240" y="196" width="160" height="38" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="320" y="222" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B5:B7)</text>
+  <rect x="240" y="242" width="160" height="38" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="320" y="268" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4-B8</text>
+  <rect x="240" y="288" width="160" height="38" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="320" y="314" font-size="17" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B5/$B$4</text>
+  <rect x="440" y="64" width="180" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="530" y="100" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Outputs</text>
+  <text x="530" y="128" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">you read them</text>
+  <rect x="450" y="150" width="160" height="38" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="530" y="176" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Left over $60</text>
+  <rect x="450" y="196" width="160" height="38" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="530" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">On budget</text>
+  <rect x="450" y="242" width="160" height="38" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="530" y="268" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">30%, 10%, 20%</text>
+  <path d="M202 230H228" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M412 230H438" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="414" width="600" height="52" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change one input and every output updates</text>
+</svg>
