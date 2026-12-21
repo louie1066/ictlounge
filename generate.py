@@ -3473,23 +3473,13 @@ VGA_LANDING = {
 }
 # The console cards on the Top 10 Bestselling Games page, in this order (Mark, 21 Dec 2026). A new top-10 article not listed here is added at the end.
 VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-selling-mega-drive-games", "Sega Mega Drive"),
-                ("best-selling-nes-games", "Nintendo Entertainment System (NES)"), ("best-selling-snes-games", "Super Nintendo (SNES)"),
-                ("best-selling-game-boy-games", "Game Boy"), ("best-selling-nintendo-64-games", "Nintendo 64 (N64)"),
-                ("best-selling-playstation-1-games", "PlayStation 1 (PS1)")]
-# One-sentence card text (about 80 characters, so it fits 3 lines on a phone). The article's own summary is the search description and stays as it is.
+                ("best-selling-nes-games", "Nintendo NES"), ("best-selling-snes-games", "Super Nintendo"),
+                ("best-selling-game-boy-games", "Game Boy"), ("best-selling-nintendo-64-games", "Nintendo 64"),
+                ("best-selling-playstation-1-games", "PlayStation 1")]
 # Card photo used instead of the article's own top picture (file, alt text). Mark, 21 Dec 2026.
 VGA_CARD_IMAGES = {
     "best-selling-mega-drive-games": ("images/blog/vga-card-mega-drive.webp",
                                       "A black Sega Mega Drive console with 16-BIT in gold letters on top and a black three-button controller beside it"),
-}
-VGA_BLURBS = {
-    "biggest-master-system-games": "Hang-On, Alex Kidd and Sonic, plus why Master System sales are so hard to pin down.",
-    "best-selling-mega-drive-games": "From Sonic the Hedgehog to NBA Jam, the games that sold best on the Mega Drive.",
-    "best-selling-nes-games": "From Super Mario Bros. to Golf, the games that sold the most on the NES.",
-    "best-selling-snes-games": "From Super Mario World to Star Fox, the best sellers on the Super Nintendo.",
-    "best-selling-game-boy-games": "From Tetris and Pokémon to Wario Land, the biggest Game Boy and Game Boy Color hits.",
-    "best-selling-nintendo-64-games": "From Super Mario 64 to GoldenEye 007, the best-selling Nintendo 64 games.",
-    "best-selling-playstation-1-games": "From Gran Turismo and Final Fantasy VII to Crash Bandicoot and Metal Gear Solid.",
 }
 
 
@@ -3502,15 +3492,14 @@ def vga_crumb_mid(key):
     return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
 
 
-def vga_card(href, image, alt, title, label, text):
+def vga_card(href, image, alt, title, label):
     """One card in the home page tile style (same classes as the home page tiles): a small photo on the left, then the title,
-    a one-line label, a short paragraph and an "Explore" link. Used on the Top 10 Bestselling Games page and the landing page,
+    a one-line label and an "Explore" link (no description, Mark 21 Dec 2026). Used on the Top 10 Bestselling Games page and the landing page,
     which both sit at blog/<folder>/ so the image path starts ../../ (Mark, 21 Dec 2026)."""
     return (f'<a class="home-tile vga-card" href="{href}">'
-            f'<img class="vga-card-img" src="../../{image}" alt="{esc(alt)}" width="128" height="96" loading="lazy">'
+            f'<img class="vga-card-img" src="../../{image}" alt="{esc(alt)}" width="112" height="84" loading="lazy">'
             f'<div class="vga-card-body"><h3 class="home-tile-title">{esc(title)}</h3>'
             f'<span class="home-tile-label">{esc(label)}</span>'
-            f'<p class="home-tile-text">{esc(text)}</p>'
             f'<span class="home-tile-more">Explore{home_ico("arrow", "home-ico home-ico--sm")}</span></div></a>')
 
 
@@ -3522,7 +3511,7 @@ def vga_console_cards(posts):
     for pid, name in order:
         p = by_id[pid]
         image, alt = VGA_CARD_IMAGES.get(pid, (p["image"], p["image_alt"]))
-        cards.append(vga_card(f"{pid}.html", image, alt, name, "Top 10 best-selling games", VGA_BLURBS.get(pid, p["summary"])))
+        cards.append(vga_card(f"{pid}.html", image, alt, name, "Top 10 best-selling games"))
     return f'<div class="course-card--tiles"><div class="vga-cards">{"".join(cards)}</div></div>'
 
 
@@ -3549,7 +3538,7 @@ def vga_landing_content():
                f'width="{VGA_LANDING["image_size"][0]}" height="{VGA_LANDING["image_size"][1]}"><figcaption>{VGA_LANDING["image_caption"]}</figcaption></figure>\n')
     card = ('<div class="course-card--tiles"><div class="vga-cards">'
             + vga_card(f'../{VGA_LANDING["category"]}/index.html', category["image"], category["image_alt"], category["label"],
-                       f'{len(posts)} article{"" if len(posts) == 1 else "s"}', "The ten best-selling games on each classic Nintendo, Sega and Sony console.")
+                       f'{len(posts)} article{"" if len(posts) == 1 else "s"}')
             + '</div></div>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
