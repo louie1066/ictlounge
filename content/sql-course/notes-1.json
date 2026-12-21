@@ -1,0 +1,681 @@
+{
+ "title": "Section 1 notes: Meet Databases",
+ "summary": "Step-by-step notes for Section 1: databases, tables, rows and columns, data types, primary keys, the SQL editor, your first query and error messages, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-database-is",
+   "lesson": "what-a-database-is",
+   "title": "What a database is",
+   "intro": "<p>Apps keep their <strong>data</strong>, such as names, prices and dates, in a <strong>database</strong>: an organised store that a computer can search in a moment. A database keeps its data in <strong>tables</strong>, each about one kind of thing. A <strong>row</strong> goes across a table and holds everything about one thing. A <strong>column</strong> goes down and holds one kind of fact for every row.</p>",
+   "terms": [
+    {
+     "term": "Data",
+     "say": "Facts and figures, such as names, prices and dates."
+    },
+    {
+     "term": "Database",
+     "say": "An organised store of data that a computer can search quickly."
+    },
+    {
+     "term": "Table",
+     "say": "Data in rows and columns, all about one kind of thing."
+    },
+    {
+     "term": "Row",
+     "say": "One line across a table: everything about one thing."
+    },
+    {
+     "term": "Column",
+     "say": "One line down a table: the same kind of fact for every row."
+    }
+   ],
+   "steps": [
+    "Click <strong>Try it</strong> to open the query in an editor.",
+    "Press <strong>Run</strong>.",
+    "Read the <strong>Result</strong> table: each row is one thing, each column one kind of fact.",
+    "Change the table name and press Run again."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-database-tables.svg",
+     "alt": "Spreadsheet or database? A spreadsheet is one sheet of boxes that you scroll through and look at. A database holds tables: games with 40 rows, customers with 25, orders with 60 and order_items with 150. You ask, and it finds. A database keeps data in tables and can search millions of rows in a moment."
+    },
+    {
+     "src": "sql-course/sql-table-parts.svg",
+     "alt": "The parts of the games table, with columns game_id, title, genre and price. The price column is one kind of fact. The row for Drum Planet is a row, or record: everything about one game. The box holding 19.99, the price of Space Racer, is a field: one fact."
+    }
+   ],
+   "example": {
+    "title": "every game in the shop",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>games</code> to <code>customers</code> and run it again.</p>",
+    "code": [
+     "SELECT *",
+     "FROM games;"
+    ],
+    "explain": [
+     "The shop sells 40 games, so the result has 40 rows.",
+     "Each row is one game.",
+     "Each column, such as price, is one kind of fact."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A row is one kind of fact.",
+     "why": "That is a column. A row goes across the table and holds everything about one thing.",
+     "right": "Row: one thing. Column: one kind of fact."
+    },
+    {
+     "wrong": "Typing a query, then waiting",
+     "why": "A query only runs when you press Run.",
+     "right": "Type the query, then press ▶ Run."
+    }
+   ],
+   "remember": [
+    "A database stores data in tables.",
+    "Each table is about one kind of thing, such as games or customers.",
+    "A row is one thing; a column is one kind of fact."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The customers",
+     "task": "<p>Show every row of the customers table.</p>",
+     "starter": [
+      "-- Show the customers"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The customers table has 25 rows: one per customer.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count by eye",
+     "task": "<p>Show the orders table. How many rows does it have? (Read the line under the result.)</p>",
+     "starter": [
+      "-- Show the orders"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The orders table has 60 rows.</li><li>The line under the result says 60 rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Biggest table",
+     "task": "<p>Show each of the four tables, one at a time. Which one has the most rows?</p>",
+     "starter": [
+      "SELECT *",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>order_items has 150 rows: the most.</li><li>The Tables panel also shows every table's row count.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "fields-records-and-data-types",
+   "lesson": "fields-records-and-data-types",
+   "title": "Fields, records and data types",
+   "intro": "<p>Each box in a table is a <strong>field</strong>: one fact about one thing. All the fields in a row make a <strong>record</strong>. Every column has a <strong>data type</strong>, the kind of data it holds. This course uses four: <strong>text</strong> for words, <strong>integer</strong> for whole numbers, <strong>real</strong> for numbers with a decimal point, and <strong>dates</strong>, written year-month-day and kept as text. Text and dates go in single quotes in SQL; numbers do not.</p>",
+   "terms": [
+    {
+     "term": "Field",
+     "say": "One box in a table: one fact about one thing."
+    },
+    {
+     "term": "Record",
+     "say": "All the fields in one row. Another name for a row."
+    },
+    {
+     "term": "Data type",
+     "say": "The kind of data a column holds, such as text or a number."
+    },
+    {
+     "term": "Text",
+     "say": "Letters, words or a mix, like a name or an email."
+    },
+    {
+     "term": "Integer",
+     "say": "A whole number, with no decimal point."
+    },
+    {
+     "term": "Real",
+     "say": "SQL's name for a number with a decimal point, like a price."
+    },
+    {
+     "term": "Date",
+     "say": "A day, written year-month-day."
+    }
+   ],
+   "steps": [
+    "Run a query to see a table.",
+    "Pick one row: that is a record.",
+    "Pick one box in it: that is a field.",
+    "Point at a column in the Tables panel to see its data type."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-data-types.svg",
+     "alt": "Every column has a data type. TEXT holds letters and words, such as 'Space Racer'. INTEGER holds whole numbers, such as 12. REAL holds decimal numbers, such as 19.99. A date is stored as text, year-month-day, such as '2024-03-15'. Text and dates go in single quotes; numbers do not."
+    }
+   ],
+   "example": {
+    "title": "the data types of games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Look at each column and decide its data type.</p>",
+    "code": [
+     "SELECT *",
+     "FROM games;"
+    ],
+    "explain": [
+     "title, genre and platform are text.",
+     "game_id and stock are integers.",
+     "price is real.",
+     "release_date is a date, kept as text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "15-03-2024",
+     "why": "The shop writes dates year-month-day, so that they sort into the right order.",
+     "right": "2024-03-15"
+    },
+    {
+     "wrong": "price is an integer",
+     "why": "19.99 has a decimal point, so price is real. Integers are whole numbers only.",
+     "right": "price is REAL"
+    }
+   ],
+   "remember": [
+    "A field is one fact; a record is one row of facts.",
+    "Every column has one data type.",
+    "Dates are written year-month-day, like 2026-12-21."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find a field",
+     "task": "<p>Show the games table. What is in the price field of the record for Frost Dash (game 3)?</p>",
+     "starter": [
+      "-- Show the games"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Frost Dash costs 12.99.</li><li>12.99 is a field; the whole row is the record.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dates",
+     "task": "<p>Show the orders table. What date was order 1 made on? Write it the way the database does.</p>",
+     "starter": [
+      "-- Show the orders"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Read the order_date field in the first row.</li><li>Order 1 was made on 2025-01-09: year, month, day.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Spot the types",
+     "task": "<p>Show the customers table. Which column holds dates, and which holds the primary key's whole numbers?</p>",
+     "starter": [
+      "-- Show the customers"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>joined holds dates.</li><li>customer_id holds integers.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "primary-keys",
+   "lesson": "primary-keys",
+   "title": "Primary keys",
+   "intro": "<p>Two rows can share a name or a price, so each table has a <strong>primary key</strong>: a column whose value is <strong>unique</strong>, never repeated and never empty. Most keys are an <strong>ID</strong> number, such as game_id. The key finds exactly one row: game 3 is always Frost Dash. In the Tables panel, a 🔑 marks each key.</p>",
+   "terms": [
+    {
+     "term": "Primary key",
+     "say": "A column whose value is different in every row, so each row can be found."
+    },
+    {
+     "term": "Unique",
+     "say": "Never repeated: no two rows have the same value."
+    },
+    {
+     "term": "ID",
+     "say": "Short for identity number: the number that names one row."
+    }
+   ],
+   "steps": [
+    "Show a table.",
+    "Look for a column where no value is repeated.",
+    "Check the 🔑 in the Tables panel.",
+    "Ask: could two rows ever share this value? If yes, it is not a key."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-primary-key.svg",
+     "alt": "A primary key is never repeated. In the games table, game_id goes 1, 2, 3, 4 and is never the same twice, so it is the primary key. The genre Racing appears twice, so genre is not a key. The key finds exactly one row: game 3 is always Frost Dash."
+    }
+   ],
+   "example": {
+    "title": "keys in the order items",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Which column is never repeated?</p>",
+    "code": [
+     "SELECT *",
+     "FROM order_items;"
+    ],
+    "explain": [
+     "item_id is never repeated: it is the key.",
+     "order_id repeats: one order can hold several games.",
+     "game_id repeats: a game is bought many times."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "first_name as the key",
+     "why": "Two customers can have the same first name, so it is not unique.",
+     "right": "customer_id as the key"
+    },
+    {
+     "wrong": "genre as the key",
+     "why": "Many games are Racing games, so genre repeats.",
+     "right": "game_id as the key"
+    }
+   ],
+   "remember": [
+    "Every table needs a primary key.",
+    "A primary key is never repeated and never empty.",
+    "Names can repeat, so an ID number makes a better key."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Orders key",
+     "task": "<p>Show the orders table and name its primary key.</p>",
+     "starter": [
+      "-- Show the orders"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>order_id is the key: 1 to 60, never repeated.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix and find",
+     "task": "<p>Fix the bug, then name the key of the table.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM customer;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The table is customers, with an s.</li><li>customer_id is the key.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Not a key",
+     "task": "<p>Show the order_items table. Explain why order_id cannot be its primary key.</p>",
+     "starter": [
+      "-- Show order_items"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>order_id repeats when an order has several games.</li><li>A key is never repeated, so item_id is the key.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "what-sql-is",
+   "lesson": "what-sql-is",
+   "title": "What SQL is",
+   "intro": "<p><strong>SQL</strong> is the language for asking a database questions. Each question is a <strong>query</strong>. SQL is built from <strong>keywords</strong> such as SELECT and FROM, which we write in capitals. When you press Run, the database sends back a <strong>result table</strong>. The Tables panel shows the database's <strong>schema</strong>: every table and column, so you know the names to use.</p>",
+   "terms": [
+    {
+     "term": "SQL",
+     "say": "Structured Query Language: the language for asking a database questions."
+    },
+    {
+     "term": "Query",
+     "say": "A question you ask the database, written in SQL."
+    },
+    {
+     "term": "Keyword",
+     "say": "A word with a special meaning in SQL. We write keywords in capitals."
+    },
+    {
+     "term": "Result table",
+     "say": "The rows and columns the database sends back when you run a query."
+    },
+    {
+     "term": "Schema",
+     "say": "The list of a database's tables and their columns."
+    }
+   ],
+   "steps": [
+    "Type the query in the dark box.",
+    "Click names in the Tables panel to add them.",
+    "Press <strong>▶ Run</strong>.",
+    "Read the result table, and the line under it: how many rows, and how fast."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-editor-tour.svg",
+     "alt": "The SQL editor. 1: type your query in the dark box, such as SELECT * FROM games;. 2: press the orange Run button. Reset database puts the data back. 3: the Tables panel shows each table, its number of rows and its columns. 4: the result table shows the rows found, with a line such as 40 rows in 0.01 s."
+    }
+   ],
+   "example": {
+    "title": "capitals or not",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Both queries do the same: the result shows the last one.</p>",
+    "code": [
+     "select *",
+     "from customers;",
+     "SELECT *",
+     "FROM customers;"
+    ],
+    "explain": [
+     "SQL does not mind capitals.",
+     "Capitals make the keywords stand out from names."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Guessing a table name",
+     "why": "A guess like customer gives an error. The schema has the exact names.",
+     "right": "Check the Tables panel first."
+    },
+    {
+     "wrong": "Expecting every result to show",
+     "why": "With several queries in the box, the Result shows the last one only.",
+     "right": "Put the query you want to see last."
+    }
+   ],
+   "remember": [
+    "SQL is the language for talking to databases.",
+    "A query is a question; the answer is a result table.",
+    "Write SQL keywords in capitals so they stand out.",
+    "The Tables panel lists every table and column you can use."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Click a name",
+     "task": "<p>Finish the query by clicking <strong>games</strong> in the Tables panel, then add <code>;</code>.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM "
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Clicking a name types it exactly right.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Small letters",
+     "task": "<p>Rewrite the query with every keyword in capitals.</p>",
+     "starter": [
+      "select *",
+      "from orders;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both work, but capitals are easier to read.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Last one shows",
+     "task": "<p>Write two queries: one for orders, then one for customers. Which result does the editor show?</p>",
+     "starter": [
+      "-- Two queries"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;",
+      "SELECT *",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The Result shows the last query: customers.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-first-query",
+   "lesson": "your-first-query",
+   "title": "Your first query",
+   "intro": "<p>Every query that reads data starts with <strong>SELECT</strong>, which says which columns to show. The star <strong>*</strong> means every column. <strong>FROM</strong> says which table to look in, and a <strong>semicolon</strong> ends the query. Put SELECT and FROM on their own lines: SQL does not mind new lines, and the query stays easy to read.</p>",
+   "terms": [
+    {
+     "term": "SELECT",
+     "say": "Says which columns to show."
+    },
+    {
+     "term": "*",
+     "say": "Means every column."
+    },
+    {
+     "term": "FROM",
+     "say": "Says which table to look in."
+    },
+    {
+     "term": "Semicolon",
+     "say": "The ; that ends an SQL statement."
+    }
+   ],
+   "steps": [
+    "Type <code>SELECT</code>, a space and <code>*</code>.",
+    "On the next line, type <code>FROM</code> and the table name.",
+    "End with a semicolon <code>;</code>.",
+    "Press Run."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-query-parts.svg",
+     "alt": "The parts of the query SELECT * FROM games;. SELECT means show, the star means every column, FROM means look in, games is the table, and the semicolon is the end. The result is a table with every row of games: 40 rows."
+    }
+   ],
+   "example": {
+    "title": "the whole games table",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then put the query on one line and run it again.</p>",
+    "code": [
+     "SELECT *",
+     "FROM games;"
+    ],
+    "explain": [
+     "SELECT * shows every column.",
+     "FROM games looks in the games table.",
+     "; ends the query."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT * FORM games;",
+     "why": "FORM is a spelling mistake, so SQL gets stuck at it.",
+     "right": "SELECT * FROM games;"
+    },
+    {
+     "wrong": "FROM games SELECT *;",
+     "why": "SELECT always comes first, then FROM.",
+     "right": "SELECT * FROM games;"
+    }
+   ],
+   "remember": [
+    "<code>SELECT * FROM games;</code> shows every column and every row of games.",
+    "SELECT says what to show; FROM says where to look.",
+    "Put each part on its own line.",
+    "End a query with a semicolon."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "All the orders",
+     "task": "<p>Write a query that shows the whole orders table.</p>",
+     "starter": [
+      "-- Your query"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SELECT * then FROM orders;</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Wrong order",
+     "task": "<p>Fix the query: its parts are in the wrong order.</p>",
+     "starter": [
+      "FROM games",
+      "SELECT *;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM games;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SELECT comes first, then FROM.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One line",
+     "task": "<p>Write the query for the customers table on <strong>one</strong> line. Then split it over two lines again. Do both give the same result?</p>",
+     "starter": [
+      "-- One line first"
+     ],
+     "solution": [
+      "SELECT * FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Yes: SQL does not mind new lines.</li><li>Two lines are easier to read.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reading-an-error-message",
+   "lesson": "reading-an-error-message",
+   "title": "Reading an error message",
+   "intro": "<p>When the database cannot run a query, it gives an <strong>error message</strong> saying what is wrong. A <strong>syntax error</strong> means the query is not written in a way SQL understands, such as a misspelt keyword: the message names the word where SQL got stuck. \"no such table\" means a name is wrong. Finding and fixing mistakes is called <strong>debugging</strong>.</p>",
+   "terms": [
+    {
+     "term": "Error message",
+     "say": "Says why the database could not run your query."
+    },
+    {
+     "term": "Syntax error",
+     "say": "The query is not written in a way SQL understands, like a misspelt keyword."
+    },
+    {
+     "term": "Debugging",
+     "say": "Finding and fixing mistakes."
+    }
+   ],
+   "steps": [
+    "Read the line number in the yellow box.",
+    "Read what is wrong.",
+    "Check the word SQL got stuck at, and the word before it.",
+    "Fix it and press Run again.",
+    "If there is another error, fix that one next."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-error-reading.svg",
+     "alt": "Reading an error message. The query SELECT * on line 1 and FROM game; on line 2 gives the help: Line 2: There is no table called game. Did you mean games? The steps: 1 read the line number, 2 read what is wrong, 3 fix that line, 4 run again. Most errors are spelling mistakes in a name."
+    }
+   ],
+   "example": {
+    "title": "two kinds of error",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Read the yellow box, fix line 1, run it, then fix line 2.</p>",
+    "code": [
+     "SELEC *",
+     "FROM gamez;"
+    ],
+    "explain": [
+     "Line 1: SELEC is a syntax error.",
+     "Line 2: there is no table called gamez.",
+     "Fix one, run again, then fix the next."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing many things at once",
+     "why": "You will not know which change fixed it, or which one broke something new.",
+     "right": "Fix one mistake, then run again."
+    },
+    {
+     "wrong": "SELECT *\ngames;",
+     "why": "FROM is missing, so SQL does not know games is a table.",
+     "right": "SELECT *\nFROM games;"
+    }
+   ],
+   "remember": [
+    "Read the error message first: it names the problem.",
+    "\"no such table\" or \"no such column\" usually means a spelling mistake.",
+    "\"syntax error\" names the word where SQL got stuck: check that word and the one before it.",
+    "Fix one mistake, then run again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A missing s",
+     "task": "<p>Fix the bug so the query shows every order.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM order;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM orders;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The table is orders.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Misspelt keyword",
+     "task": "<p>Fix the bug so the query shows every customer.</p>",
+     "starter": [
+      "SELET *",
+      "FROM customers;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SELET is a syntax error: the keyword is SELECT.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three bugs",
+     "task": "<p>Fix all three bugs so the query shows every order item.</p>",
+     "starter": [
+      "SELCT *",
+      "FORM",
+      "order_item;"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM",
+      "order_items;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SELCT should be SELECT.</li><li>FORM should be FROM.</li><li>The table is order_items.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

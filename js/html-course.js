@@ -986,11 +986,16 @@
     // script.js opens first, index.html and styles.css are locked, and the page runs in a preview that allows scripts but is not
     // the site's origin. A Stop button ends a run.
     var JSC = kit.course === "js-course" && !!window.JsRun, JR = window.JsRun;
-    var PAGEJS = JSC && !!(opts.files && Object.keys(opts.files).length);
-    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : ""));
+    // SQL Basic (data-course="sql-course", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
+    // query.sql and a Result panel (a table) in place of the console, a Tables panel and a Reset database button. Each editor has
+    // its own database, made from opts.db or task.db (default shop-small) and kept between runs until Reset database.
+    var SQLC = kit.course === "sql-course" && !!window.SqlRun, SR = window.SqlRun;
+    if (SQLC) { JSC = true; }   // every console-mode part of the editor is shared; the SQL parts below check SQLC first
+    var PAGEJS = JSC && !SQLC && !!(opts.files && Object.keys(opts.files).length);
+    var root = el("div", "ce py pc-editor pc-editor--html" + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
-    var mainName = opts.main || (JSC && !PAGEJS ? "script.js" : "index.html");
+    var mainName = opts.main || (SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
     var files = null, cur = mainName, previewPage = mainName;
     if (opts.files && Object.keys(opts.files).length) {
       files = {};
@@ -1014,15 +1019,22 @@
     var bar = el("div", "pc-toolbar");
     var runBtn = el("button", "quiz-button py-run", "▶ Run");
     runBtn.type = "button";
-    runBtn.title = JSC && !PAGEJS ? "Run your code and show its output in the console" : "Show your page in the preview";
+    runBtn.title = SQLC ? "Run your query and show the result table" : JSC && !PAGEJS ? "Run your code and show its output in the console" : "Show your page in the preview";
     bar.appendChild(runBtn);
     var stopBtn = null;
     if (JSC) {
       stopBtn = el("button", "quiz-button pdf-secondary hc-stopbtn", "■ Stop");
       stopBtn.type = "button";
       stopBtn.hidden = true;
-      stopBtn.title = "Stop the code that is running";
+      stopBtn.title = SQLC ? "Stop the query that is running" : "Stop the code that is running";
       bar.appendChild(stopBtn);
+    }
+    var dbName = SQLC ? String(opts.task && opts.task.db || opts.db || "shop-small") : "", dbKey = "ed" + n, dbBtn = null;
+    if (SQLC) {   // Reset database: puts the shop data back as it was (Section 6 on changes the data)
+      dbBtn = el("button", "quiz-button pdf-secondary hc-dbreset", "↺ Reset database");
+      dbBtn.type = "button";
+      dbBtn.title = "Put the database back as it was at the start";
+      bar.appendChild(dbBtn);
     }
     // Add picture: shown when the code uses an img tag (or the task is about pictures). The picture is kept in memory under its file name.
     var pictures = {};
@@ -1045,14 +1057,14 @@
       submitBtn.type = "button";
       saveBtn = el("button", "quiz-button pdf-secondary", "Save");
       saveBtn.type = "button";
-      saveBtn.title = JSC ? "Save your code as a .js file on this device" : "Save your page as an .html file on this device";
+      saveBtn.title = SQLC ? "Save your query as a .sql file on this device" : JSC ? "Save your code as a .js file on this device" : "Save your page as an .html file on this device";
       fileInput = el("input", "visually-hidden py-fileinput");
       fileInput.type = "file";
       fileInput.id = "hc-file-" + n;
-      fileInput.accept = JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
+      fileInput.accept = SQLC ? ".sql,.txt,text/plain" : JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
       var upLabel = el("label", "quiz-button pdf-secondary py-open", "Upload");
       upLabel.htmlFor = fileInput.id;
-      upLabel.title = JSC ? "Open a .js file from this device" : "Open an .html file from this device";
+      upLabel.title = SQLC ? "Open a .sql file from this device" : JSC ? "Open a .js file from this device" : "Open an .html file from this device";
       bar.appendChild(submitBtn);
       bar.appendChild(saveBtn);
       bar.appendChild(fileInput);
@@ -1072,7 +1084,7 @@
     var fullBtn = el("button", "quiz-button pdf-secondary hc-fullbtn", "⛶ Full screen");
     fullBtn.type = "button";
     fullBtn.setAttribute("aria-pressed", "false");
-    fullBtn.title = "Make the code box and the preview bigger";
+    fullBtn.title = SQLC ? "Make the query box and the result bigger" : "Make the code box and the preview bigger";
     bar.appendChild(fullBtn);
     var status = el("p", "pc-status");
     status.setAttribute("role", "status");
@@ -1111,7 +1123,7 @@
     var pre = el("pre", "ce-highlight");
     pre.setAttribute("aria-hidden", "true");
     var area = el("textarea", "ce-area");
-    area.setAttribute("aria-label", JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
+    area.setAttribute("aria-label", SQLC ? (isTask ? "Your SQL query" : "Example SQL query") : JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
     function labelArea() { if (files) { area.setAttribute("aria-label", (isTask ? "Your code: " : "Example code: ") + cur); } }
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     area.setAttribute("wrap", "off");
@@ -1133,6 +1145,19 @@
       swatch.setAttribute("aria-live", "polite");
       root.appendChild(swatch);
     }
+    // SQL Basic: the Tables panel (the schema) under the code box: each table, its row count and its columns. Click a name to
+    // put it in the query where the cursor is.
+    var schemaBox = null, schemaList = null;
+    if (SQLC) {
+      schemaBox = el("details", "hc-schema");
+      if (!kit.PHONE.matches) { schemaBox.open = true; }
+      var schemaSum = el("summary", "hc-schema-title", "Tables in this database");
+      schemaBox.appendChild(schemaSum);
+      schemaList = el("div", "hc-schema-list");
+      schemaList.appendChild(el("p", "hc-schema-note", "Loading the tables…"));
+      schemaBox.appendChild(schemaList);
+      schemaBox.appendChild(el("p", "hc-schema-note", "Click a name to add it to your query."));
+    }
     root.appendChild(bar);      // the buttons sit under the code box, where the eyes are after typing
     root.appendChild(status);
     if (!kit.COARSE) { root.appendChild(el("p", "ce-keynote pc-keynote", "Tab adds two spaces. To move to the next button instead, press Esc, then Tab." + (JSC ? " Ctrl+Enter runs your code." : ""))); }
@@ -1148,6 +1173,7 @@
       resetRow.appendChild(undoBtn);
       root.appendChild(resetRow);
     }
+    if (schemaBox) { root.appendChild(schemaBox); }   // SQL Basic: the Tables panel under the buttons
 
     // Phones: while the code box is being typed in, the button bar floats just above the keyboard (as in the Python course)
     var floatSpacer = null;
@@ -1315,13 +1341,13 @@
     if (JSC) {
       conBlock = el("div", "hc-conblock");
       var conHead = el("div", "hc-colhead");
-      var conLabel = el("h3", "pc-label", "Console");
+      var conLabel = el("h3", "pc-label", SQLC ? "Result" : "Console");
       conLabel.id = "hc-con-" + n;
       conHead.appendChild(conLabel);
       conBlock.appendChild(conHead);
       var conWrap = el("div", "hc-conwrap");
-      conBox = el("div", "py-console pc-console hc-console");
-      conBox.setAttribute("role", "log");
+      conBox = el("div", SQLC ? "hc-sqlbox" : "py-console pc-console hc-console");
+      conBox.setAttribute("role", SQLC ? "region" : "log");
       conBox.setAttribute("aria-labelledby", conLabel.id);
       conBox.tabIndex = 0;
       conWrap.appendChild(conBox);
@@ -1329,7 +1355,8 @@
       if (!PAGEJS) {
         cover = el("p", "hc-cover hc-concover");   // "Press Run" and "Loading..." sit over the console instead of a preview
         conWrap.appendChild(cover);
-        conBlock.appendChild(el("p", "hc-preview-note", "The console shows what your code writes with console.log. Press ▶ Run to run your latest code."));
+        conBlock.appendChild(el("p", "hc-preview-note", SQLC ? "The result table shows the rows your query finds (the first " + SR.CAP + "). Press ▶ Run to run your latest query."
+          : "The console shows what your code writes with console.log. Press ▶ Run to run your latest code."));
       } else {
         conBlock.appendChild(el("p", "hc-preview-note", "Messages from console.log in script.js show here."));
       }
@@ -1341,7 +1368,7 @@
     } else {
       outWrap.appendChild(conBlock);
     }
-    var PRESS = JSC && !PAGEJS ? "Press ▶ Run to run your code." : "Press ▶ Run to see your page.";
+    var PRESS = SQLC ? "Press ▶ Run to run your query." : JSC && !PAGEJS ? "Press ▶ Run to run your code." : "Press ▶ Run to see your page.";
     root.appendChild(outWrap);
 
     var result = null;
@@ -1355,7 +1382,7 @@
 
     var errorLines = [];
     function paint() {
-      pre.innerHTML = (isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
+      pre.innerHTML = (SQLC ? SR.colour(area.value) : isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
       var count = area.value.split("\n").length, nums = [];
       for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); }
       gutter.innerHTML = nums.join("\n");
@@ -1401,7 +1428,7 @@
         var before = area.value.slice(lineStart, area.selectionStart);
         var indent = /^[ \t]*/.exec(before)[0];
         var open = /<([a-z][a-z0-9]*)\b[^>]*>\s*$/i.exec(before);
-        if (isJs(cur) || isCss(cur)) { open = null; if (/[{([]\s*$/.test(before)) { indent += "  "; } }
+        if (isJs(cur) || isCss(cur) || SQLC) { open = null; if (/[{([]\s*$/.test(before)) { indent += "  "; } }
         if (open && VOID.indexOf(open[1].toLowerCase()) === -1 && !/\/>\s*$/.test(before) &&
             !new RegExp("</" + open[1] + "\\s*>", "i").test(before)) { indent += "  "; }
         e.preventDefault();
@@ -1615,6 +1642,7 @@
 
     // Shows the Check your code box (at most 4 problems, the first gets "Show me line N"). Returns the number of problems.
     function showHelp() {
+      if (SQLC) { return showSqlHelp(); }
       if (JSC) { return showJsHelp(); }
       var problems = C2 ? siteProblems(mainCode(), files, mainName) : checkCode(area.value);
       problems.forEach(function (p) { p.file = p.file || mainName; });
@@ -1647,12 +1675,14 @@
     }
     function buildPage(html) { return buildPreview(html, files, pictures); }
     function stopJs(quiet) {
+      if (SQLC) { if (sqlBusy) { SR.stop(); } stopBtn.hidden = true; return; }
       if (jsRun) { jsRun.stop(); jsRun = null; }
       stopBtn.hidden = true;
       if (!quiet && PAGEJS) { frame.srcdoc = "<p style=\"font:16px sans-serif;color:#555\">Stopped. Press ▶ Run to start the page again.</p>"; }
     }
     // Runs the code; done() is called once a console program has finished (page mode: a moment after the page has loaded)
     function startJs(done) {
+      if (SQLC) { return startSql(done); }
       stopJs(true);
       clearTimeout(runTimer);
       hasRun = true;
@@ -1725,6 +1755,155 @@
       help.hidden = false;
       return fixes.length;
     }
+    /* ---------- SQL Basic: running query.sql (js/sql-run.js, js/sql-worker.js) ---------- */
+    var sqlBusy = false, sqlLast = null;
+    function cellText(v) { return v === null || v === undefined ? "NULL" : v instanceof Uint8Array ? "(data)" : String(v); }
+    function nice(k) { return Number(k).toLocaleString("en-GB"); }
+    // The Tables panel: one row per table (name and row count), then its columns (🔑 marks the primary key)
+    function renderSchema(schema) {
+      if (!schemaList || !schema) { return; }
+      schemaList.textContent = "";
+      if (!schema.tables.length) { schemaList.appendChild(el("p", "hc-schema-note", "This database has no tables yet.")); return; }
+      schema.tables.forEach(function (t) {
+        var row = el("div", "hc-schema-table");
+        var name = el("button", "hc-schema-name", t.name);
+        name.type = "button";
+        name.title = "Add " + t.name + " to your query";
+        name.addEventListener("click", function () { insertName(t.name); });
+        row.appendChild(name);
+        row.appendChild(el("span", "hc-schema-count", nice(t.rows) + (t.rows === 1 ? " row" : " rows")));
+        var cols = el("div", "hc-schema-cols");
+        t.columns.forEach(function (c) {
+          var b = el("button", "hc-schema-col" + (c.pk ? " is-key" : ""), (c.pk ? "🔑 " : "") + c.name);
+          b.type = "button";
+          b.title = c.name + (c.type ? " (" + c.type + ")" : "") + (c.pk ? ", the primary key" : "") + ". Click to add it to your query.";
+          b.addEventListener("click", function () { insertName(c.name); });
+          cols.appendChild(b);
+        });
+        row.appendChild(cols);
+        schemaList.appendChild(row);
+      });
+    }
+    function insertName(name) {
+      if (area.readOnly) { return; }
+      area.focus({ preventScroll: true });
+      var before = area.value.slice(0, area.selectionStart);
+      typeText((/[\w*]$/.test(before) ? " " : "") + name);
+    }
+    function sqlNote(cls, text) { conBox.appendChild(el("p", "hc-sqlnote " + cls, text)); }
+    var sqlFoot = null;   // "40 rows in 0.01 s" under the Result box, so it shows however far the table is scrolled
+    if (SQLC) {
+      sqlFoot = el("p", "hc-sqlnote hc-sqlfoot");
+      sqlFoot.setAttribute("aria-live", "polite");
+      conWrap.parentNode.insertBefore(sqlFoot, conWrap.nextSibling);
+    }
+    // The Result panel: the last result table of the run (first SR.CAP rows), or what happened, and a footer line
+    function renderResult(r) {
+      conBox.textContent = "";
+      sqlFoot.textContent = "";
+      var sets = r.sets || [], last = sets[sets.length - 1];
+      if (r.error && sets.length === 0) { sqlNote("is-err", SR.errorText(r.error)); return; }
+      if (last) {
+        if (sets.length > 1) { sqlNote("is-info", "Your code ran " + sets.length + " queries. This is the result of the last one."); }
+        var wrapT = el("div", "hc-sqltable-wrap");
+        wrapT.tabIndex = 0;
+        wrapT.setAttribute("aria-label", "Result table");
+        var table = el("table", "hc-sqltable"), thead = el("thead"), hr = el("tr");
+        last.columns.forEach(function (c) { hr.appendChild(el("th", null, c)); });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        var tbody = el("tbody");
+        last.rows.forEach(function (row) {
+          var tr = el("tr");
+          row.forEach(function (v) {
+            var td = el("td", v === null ? "is-null" : typeof v === "number" ? "is-num" : null, cellText(v));
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrapT.appendChild(table);
+        conBox.appendChild(wrapT);
+        var time = r.time != null ? " in " + (r.time < 0.01 ? "0.01" : r.time.toFixed(2)) + " s" : "";
+        sqlFoot.textContent = ((last.total > last.rows.length ? "Showing " + nice(last.rows.length) + " of " + nice(last.total) + " rows" : nice(last.total) + (last.total === 1 ? " row" : " rows")) + time);
+        if (!last.total) { sqlNote("is-info", "No rows matched. The query worked, but nothing in the table fits it."); }
+      } else if (!r.error) {
+        sqlNote("is-info", r.changes ? "Done. " + nice(r.changes) + (r.changes === 1 ? " row was changed." : " rows were changed.") + " Use SELECT to see the table."
+          : /\S/.test(SR.blank(area.value).replace(/;/g, "")) ? "Done. Your code ran, but it did not ask for any rows. Use SELECT to see data." : "Type a query first, such as SELECT * FROM games;");
+      }
+      if (r.error) { sqlNote("is-err", SR.errorText(r.error)); }
+    }
+    function startSql(done) {
+      clearTimeout(runTimer);
+      hasRun = true;
+      cover.hidden = true;
+      cover.classList.remove("is-loading");
+      runNext(false);
+      conBox.textContent = "";
+      sqlBusy = true;
+      stopBtn.hidden = false;
+      SR.run(dbKey, dbName, area.value, function (r) {
+        sqlBusy = false;
+        stopBtn.hidden = true;
+        sqlLast = r;
+        if (r.schema) { renderSchema(r.schema); } else if (r.reset) { loadSchema(); }
+        renderResult(r);
+        if (done) { done(); }
+      });
+    }
+    function loadSchema() { SR.schema(dbKey, dbName, function (r) { if (r.schema) { renderSchema(r.schema); } else if (schemaList) { schemaList.textContent = ""; schemaList.appendChild(el("p", "hc-schema-note", SR.errorText(r.error))); } }); }
+    function sqlSaid() {
+      var r = sqlLast || {}, sets = r.sets || [], last = sets[sets.length - 1];
+      if (r.error && (r.error.kind === "stopped" || r.error.kind === "time" || r.error.kind === "load")) { return SR.errorText(r.error); }
+      if (last) { return "Your query ran. " + (last.total === 1 ? "1 row is" : nice(last.total) + " rows are") + " in the result table."; }
+      return "Your code ran.";
+    }
+    // The yellow box for SQL: the error from the run first, then mistakes found by reading the code
+    function showSqlHelp() {
+      var code = area.value, list = [], err = sqlLast && sqlLast.error;
+      if (err && err.kind !== "stopped") {
+        var x = SR.explain(err, code, sqlLast.schema);
+        list.push({ line: x.line, html: x.html });
+      }
+      SR.problems(code).forEach(function (p) {
+        if (list.some(function (q) { return q.line && q.line === p.line && !p.tip; })) { return; }
+        list.push({ line: p.line, html: (p.tip ? "Tip: " : "") + p.html, tip: !!p.tip });
+      });
+      helpList.textContent = "";
+      var fixes = list.filter(function (p) { return !p.tip; });
+      errorLines = fixes.map(function (p) { return p.line; }).filter(Boolean);
+      paint();
+      if (!list.length) { help.hidden = true; gotoBtn.hidden = true; return 0; }
+      list.slice(0, 4).forEach(function (p) {
+        var li = el("li");
+        li.innerHTML = (p.line ? "<strong>Line " + p.line + ":</strong> " : "") + p.html;
+        helpList.appendChild(li);
+      });
+      var first = list.filter(function (p) { return p.line; })[0];
+      gotoBtn.hidden = !first;
+      if (first) { gotoBtn.textContent = "Show me line " + first.line; gotoBtn.setAttribute("data-line", first.line); gotoBtn.setAttribute("data-file", ""); }
+      help.hidden = false;
+      return fixes.length;
+    }
+    // Submit: the learner's query and the solution each run on a fresh copy of the database, then the checks compare them
+    function markSql(checks, cb) {
+      SR.mark(dbName, area.value, opts.task.solution || "", checks, function (r) {
+        if (r.marks) { cb(r.marks); return; }
+        var why = r.error && r.error.kind === "time" ? "Your query took too long to check. Look for a mistake, then try again." : SR.errorText(r.error);
+        cb(checks.map(function () { return { ok: false, message: why }; }));
+      });
+    }
+    if (SQLC) {
+      dbBtn.addEventListener("click", function () {
+        SR.reset(dbKey, dbName, function (r) {
+          if (r.schema) { renderSchema(r.schema); }
+          conBox.textContent = "";
+          sqlFoot.textContent = "";
+          say(r.error ? SR.errorText(r.error) : "The database is back as it was at the start.", !!r.error);
+        });
+      });
+      setTimeout(loadSchema, 200);
+    }
     if (stopBtn) {
       stopBtn.addEventListener("click", function () {
         stopJs(false);
@@ -1748,7 +1927,7 @@
           startJs(function () {
             var count = showHelp();
             say(count ? "Your code ran, but " + (count === 1 ? "there is 1 thing" : "there are " + count + " things") + " to fix. Read the yellow box."
-              : PAGEJS ? "Your page is showing in the preview." : "Your code ran. Its output is in the console.", !!count);
+              : SQLC ? sqlSaid() : PAGEJS ? "Your page is showing in the preview." : "Your code ran. Its output is in the console.", !!count);
             kit.reveal(count ? help : PAGEJS ? previewBox : conBlock, typing);
           });
         }, RUN_WAIT);
@@ -1781,7 +1960,8 @@
         if (JSC) {   // run the code (shown as for Run), then mark: console checks from that run, page checks on hidden copies of the page
           startJs(function () {
             var jsCount = showHelp(), checks = opts.task.checks || [];
-            if (PAGEJS) { JR.markPage(checks, files[mainName], jsCode(), buildPage, function (marks) { showMarks(marks, jsCount, typing); }); }
+            if (SQLC) { markSql(checks, function (marks) { showMarks(marks, jsCount, typing); }); }
+            else if (PAGEJS) { JR.markPage(checks, files[mainName], jsCode(), buildPage, function (marks) { showMarks(marks, jsCount, typing); }); }
             else { showMarks(JR.markConsole(checks, jsCode(), jsLines, jsErr && jsErr.name !== "Stopped" ? jsErr : null), jsCount, typing); }
           });
           return;
@@ -1806,7 +1986,7 @@
         result.hidden = false;
         result.className = "pc-result " + (passed ? "is-pass" : "is-fail");
         result.innerHTML = passed
-          ? "<p><strong>Great work!</strong> Your " + (JSC && !PAGEJS ? "code" : "page") + " passed every check." + (count ? " The yellow box still has tips to make your code tidier." : "") + "</p>"
+          ? "<p><strong>Great work!</strong> Your " + (SQLC ? "query" : JSC && !PAGEJS ? "code" : "page") + " passed every check." + (count ? " The yellow box still has tips to make your code tidier." : "") + "</p>"
           : "<p><strong>Not yet.</strong> Read the red notes in the list above" + (count ? " and the yellow box" : "") + ", change your code, then click Submit again.</p>";
         say(passed ? "Every check passed." : "Some checks did not pass yet.", !passed);
         if (passed && opts.onPass) { opts.onPass(); }
@@ -1843,7 +2023,7 @@
       saveBtn.addEventListener("click", function () {
         if (files && Object.keys(getSite()).length > 1) { downloadZip(); return; }   // two or more files: one ZIP folder
         var saveName = files ? cur : opts.fileName;
-        var url = URL.createObjectURL(new Blob([area.value], { type: isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
+        var url = URL.createObjectURL(new Blob([area.value], { type: SQLC ? "text/plain" : isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
         var a = document.createElement("a");
         a.href = url;
         a.download = saveName;
@@ -1851,14 +2031,15 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say(JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
+        say(SQLC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with a database program such as DB Browser for SQLite."
+            : JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
             : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
       });
       fileInput.addEventListener("change", function () {
         var file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) { return; }
-        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (SQLC ? " .sql" : isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
         var reader = new FileReader();
         reader.onload = function () {
           setCode(String(reader.result).replace(/\r\n?/g, "\n"));

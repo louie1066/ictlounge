@@ -737,6 +737,8 @@ PYTHON_CARDS = [
      "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4"),
     ("js-course", "JavaScript Basic", "Make web pages do things",
      "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1"),
+    ("sql-course", "SQL Basic", "Ask questions of data",
+     "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"),
     ("python-course", "Python Basic", "Learn Python by drawing with the turtle",
      "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"),
     ("python-course-2", "Python Intermediate", "Real projects and Cambridge pseudocode",
@@ -745,7 +747,7 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "logo-course": LOGOCOURSE,
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
@@ -754,7 +756,7 @@ def python_courses():
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
     ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2")), ("Logo", ("logo-course", "logo-course-2"))]),
-    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",))]),
+    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",)), ("Databases", ("sql-course",))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
 ]
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
@@ -2145,6 +2147,7 @@ HOME_ICONS = {
     "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
     "blocks-course-2": "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z",
     "excel-course": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16",
+    "sql-course": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
     "news": "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
@@ -2239,13 +2242,14 @@ def home_content(lessons=(), news=()):
     css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
     js1 = sum(len(s.get("lessons", [])) for s in JSCOURSE.get("sections", []))
     xl1 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE.get("sections", []))
+    sql1 = sum(len(s.get("lessons", [])) for s in SQLCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + sql1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(SQLCOURSE), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2280,7 +2284,9 @@ def home_content(lessons=(), news=()):
                     "The next step after HTML Basic. Lists, CSS style rules, tables, page layout, forms, sound and video, then a website of several pages that works on a phone.")]
          if HTMLCOURSE2 else []) + ([home_tile("js-course/index.html", "js-course", plural(js1, "lesson"), "JavaScript Basic",
                     "Your first real programming, right in the browser. Learn variables, decisions, loops, functions and lists in the console, then make web pages react to clicks and typing.")]
-         if JSCOURSE else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
+         if JSCOURSE else []) + ([home_tile("sql-course/index.html", "sql-course", plural(sql1, "lesson"), "SQL Basic",
+                    "Learn to ask a database questions. Type real SQL in the browser, see the result table at once, and search a games shop's data, from 40 games to 100,000 orders.")]
+         if SQLCOURSE else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
                     "Never used a spreadsheet? Start here. Practise in a spreadsheet right on the page, with instant checks, then try each section in Excel with a practice file.")]
          if EXCELCOURSE else []))
     more = ([
@@ -2424,6 +2430,7 @@ FOOTER_EXPLORE = [
     ("CSS Basic", "css-course/index.html"),
     ("HTML and CSS Advanced", "html-course-2/index.html"),
     ("JavaScript Basic", "js-course/index.html"),
+    ("SQL Basic", "sql-course/index.html"),
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
     ("Excel Basic", "excel-course/index.html"),
@@ -2641,7 +2648,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "sql-course": "SQL Basic, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -5225,7 +5232,12 @@ LOGOCOURSE2 = {}
 # tasks (js/excel-course.js): "sheet" gives the starting cells, "solution" lines like "B6: =SUM(B2:B5)", and checks are the
 # SHEET_CHECK_TYPES below. Learn steps can show a "sheet" to try, and any step can have an "excel" box (ribbon path and shortcuts).
 EXCELCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE]
+# SQL Basic "Ask Questions of Data" (/sql-course/): the HTML course editor (js/html-course.js) in SQL mode, with "lang" "sql".
+# Queries run in SQLite (sql.js, js/vendor/sqljs) inside a Web Worker (js/sql-worker.js, js/sql-run.js), on a copy of a shop
+# database in files/sql-course (made by scripts/make_shop_db.py). A step's "db" picks the file (default shop-small). Code steps
+# have "starter", "solution" and SQL_CHECK_TYPES checks; Submit runs the learner's query and the solution on fresh copies and compares.
+SQLCOURSE = {}
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -5243,6 +5255,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-logo-course", "script_course": "logo-course", "lang": "logo"},
     "logo-course-2": {"nav": "logo-course-2", "crumb": "Logo Intermediate", "store": "computelounge-logocourse2-v1",
                       "app": "computelounge-logo-course-2", "script_course": "logo-course-2", "lang": "logo"},
+    "sql-course": {"nav": "sql-course", "crumb": "SQL Basic", "store": "computelounge-sqlcourse-v1",
+                   "app": "computelounge-sql-course", "script_course": "sql-course", "lang": "sql"},
     "excel-course": {"nav": "excel-course", "crumb": "Excel Basic", "store": "computelounge-excelcourse-v1",
                      "app": "computelounge-excel-course", "script_course": "excel-course", "lang": "sheet"},
 }
@@ -5305,9 +5319,16 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
-PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
-PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
-PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
+# SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
+# unless "order": true, column order kept unless "col_order": false; column names and aliases ignored), columns_are ("columns" in
+# this order, or any order with "order": false; capitals ignored), row_count ("is", "min", "max"), uses (the code uses "word", such
+# as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
+# the code, the hidden "query" gives the same rows as after the solution) and schema_has ("table" exists, with "columns" if given).
+SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "schema_has"}
+SQL_DBS = {"shop-small"}   # files/sql-course/<name>.db (PR 3 adds the large set)
+PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES}
+PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query"}
+PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -5356,8 +5377,19 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
-                    if course["lang"] in ("html", "logo", "js", "sheet") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "logo", "js", "sheet", "sql") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
+                    if course["lang"] == "sql":
+                        if check["type"] == "uses" and not (check.get("word") or check.get("any")):
+                            sys.exit(f"{where}: a \"uses\" check needs a word (such as WHERE or ORDER BY) or any: [words]")
+                        if check["type"] == "columns_are" and not (isinstance(check.get("columns"), list) and check["columns"]):
+                            sys.exit(f"{where}: a columns_are check needs \"columns\": [names]")
+                        if check["type"] == "row_count" and not any(k in check for k in ("is", "min", "max")):
+                            sys.exit(f"{where}: a row_count check needs is, min or max")
+                        if check["type"] == "table_state" and not check.get("query"):
+                            sys.exit(f"{where}: a table_state check needs a hidden \"query\" (such as SELECT * FROM games)")
+                        if check["type"] == "schema_has" and not check.get("table"):
+                            sys.exit(f"{where}: a schema_has check needs \"table\"")
                     if course["lang"] == "js":
                         if check["type"] == "uses" and not (check.get("word") or check.get("any")):
                             sys.exit(f"{where}: a \"uses\" check needs a word (such as let or for) or any: [words]")
@@ -5476,6 +5508,11 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: every key word needs \"word\" and \"say\", and \"mark\" must be part of \"eg\"")
                 if step.get("remember") and not (isinstance(step["remember"], list) and 1 <= len(step["remember"]) <= 4):
                     sys.exit(f"{where}: \"remember\" is a list of 1 to 4 short points")
+                if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
+                    if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
+                        sys.exit(f"{where}: an SQL task needs \"checks\" and \"solution\" (the right query: Submit compares the two results)")
+                    if step.get("db", "shop-small") not in SQL_DBS:
+                        sys.exit(f"{where}: \"db\" must be one of {', '.join(sorted(SQL_DBS))}")
                 if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
                     for key in ("sheet",):
                         if key in step and not (isinstance(step[key], dict) and isinstance(step[key].get("cells", {}), dict)
@@ -5982,6 +6019,8 @@ def pc_step_html(lesson, number, step):
             task["vfiles"] = pc_vfiles_text(step["vfiles"])
         if step.get("sheet"):   # Excel Basic: the starting cells; the learner's changes are saved as JSON (js/excel-course.js)
             task["sheet"], task["starter"] = step["sheet"], ""
+        if step.get("db"):   # SQL Basic: the database the task starts from (default shop-small)
+            task["db"] = step["db"]
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
             task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
@@ -6286,7 +6325,7 @@ def pc_notes_concept(section, concept, number):
             f'{pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small spreadsheet. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
-    elif concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js"):
+    elif concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js", "sql"):
         # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
         tasks = []
         for task in concept["practice"]:
@@ -6298,7 +6337,7 @@ def pc_notes_concept(section, concept, number):
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
                 f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"))}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
-                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a console" if section["course"]["lang"] == "js" else "with a live preview"}. '
+                   f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a console" if section["course"]["lang"] == "js" else "that shows the result table" if section["course"]["lang"] == "sql" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))
     elif concept.get("practice"):
         tasks = []
@@ -6348,9 +6387,9 @@ def pycourse_notes_content(section):
         + (('Click <strong>Try it</strong> to open an example in an editor that shows the turtle\'s drawing. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logo" else
             'Click <strong>Try it</strong> to open an example in an editor and run it. Each practice task has starter code to open the same way, '
-            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "js" else
+            'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql") else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
-            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo", "js") else
+            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo", "js", "sql") else
            'Each example is a small spreadsheet you can type in. Each practice task starts in a spreadsheet here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "sheet" else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
@@ -6398,8 +6437,9 @@ def pycourse_json_ld(course):
 def pc_scripts(course):
     """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "js": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
-    runner = '<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else ""   # JavaScript Basic: runs the code safely
+    helper = {"html": "html-course.js", "js": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
+              '<script src="../js/sql-run.js" defer></script>\n  ' if course["lang"] == "sql" else "")   # SQL Basic: SQLite in a worker
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
 
 
@@ -6451,7 +6491,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('sql-course', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -6502,6 +6542,7 @@ def main():
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
     CSSCOURSE.update(load_pycourse("css-course"))
     JSCOURSE.update(load_pycourse("js-course"))
+    SQLCOURSE.update(load_pycourse("sql-course"))
     EXCELCOURSE.update(load_pycourse("excel-course"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
