@@ -8836,6 +8836,11 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
    pages (a row of pages that scrolls and snaps, so it works without JavaScript), then white "locked" pages, the price and
    buy buttons, and a free zip download under a dividing line. Pages stay white in dark mode because they are paper. */
 .unit-booklet h2 { margin-top: 24px; }
+/* Placeholders for a booklet that is not ready yet: an empty preview box and "coming soon" text (booklet_card). */
+.bk-viewer--empty .bk-placeholder { aspect-ratio: 900 / 1273; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; padding: 24px; border: 2px dashed var(--border); border-radius: 8px; background: var(--surface); }
+.bk-placeholder-title { margin: 0 0 8px; font-weight: 700; color: var(--title); }
+.bk-price-soon { color: var(--text-muted); font-weight: 700; }
 .lesson-card ol.bk-strip { display: flex; }          /* beats the desktop flow-root rule for lists in cards */
 .lesson-card ol.bk-strip > li, .lesson-card ul.bk-thumbs > li { margin: 0; }
 .lesson-card ul.bk-thumbs { display: flex; }
