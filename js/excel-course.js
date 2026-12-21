@@ -1695,6 +1695,7 @@
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
+    nameBox.setAttribute("enterkeyhint", "go");
     nameBox.setAttribute("aria-label", "Name Box: the selected cell. Type a cell reference such as B3, or a range such as A1:D1, and press Enter to select it.");
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { nameBox.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     var fx = elx("span", "xl-fx", "fx");
@@ -3108,7 +3109,10 @@
     });
     // A mouse drag across cells selects a range. On a touch screen, press and hold a cell (about 0.4 seconds), then drag to select;
     // a quick swipe still scrolls the sheet, because the hold must come before any movement
-    var dragged = false;
+    var dragged = false, holding = false;   // holding: a finger has been held on a cell and is now selecting
+    // The browser decides to scroll from touchmove, so it is stopped here, only while selecting (passive: false lets it be stopped)
+    scroll.addEventListener("touchmove", function (e) { if (holding && e.cancelable) { e.preventDefault(); } }, { passive: false });
+    scroll.addEventListener("contextmenu", function (e) { if (holding) { e.preventDefault(); } });   // no press-and-hold menu
     function cellAt(x, y) { var el = DOC.elementFromPoint(x, y); var td = el && el.closest && el.closest("td.xl-cell"); return td && tds[td.getAttribute("data-key")] === td ? parseRef(td.getAttribute("data-key")) : null; }
     scroll.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || editing || e.shiftKey || e.target === handle) { return; }
@@ -3118,9 +3122,9 @@
       if (!start) { return; }
       dragged = false;
       var pid = e.pointerId, x0 = e.clientX, y0 = e.clientY, timer = null;
-      function begin() { dragged = true; select(start.col, start.row, true); scroll.style.touchAction = "none"; }
+      function begin() { dragged = true; holding = touch; select(start.col, start.row, true); }
       function done() {
-        clearTimeout(timer); scroll.style.touchAction = "";
+        clearTimeout(timer); holding = false;
         DOC.removeEventListener("pointermove", mv); DOC.removeEventListener("pointerup", up); DOC.removeEventListener("pointercancel", up);
       }
       function mv(ev) {
@@ -3299,9 +3303,8 @@
 
     // --- The Name Box: type B3 and press Enter to go there ---
     nameBox.addEventListener("focus", function () { nameBox.select(); });
-    nameBox.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
+    // The Name Box is read on Enter (keydown) and on change, because some phone keyboards do not send an Enter key press
+    function goNameBox() {
         var typed = nameBox.value.trim(), nb = boxOf(typed);
         if (!nb && cfg.names) {   // not a cell reference: a name that exists goes to its cells, a new name names the selected cells
           if (editing && !commit()) { return; }
@@ -3316,8 +3319,12 @@
         select(nb.c1, nb.r1);
         if (nb.c2 > nb.c1 || nb.r2 > nb.r1) { extendTo(nb.c2, nb.r2); nameBox.value = boxText(nb); } else { say("Moved to " + selKey() + "."); }
         focusGrid();
-      } else if (e.key === "Escape") { nameBox.value = boxLabel(); focusGrid(); }
+    }
+    nameBox.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); goNameBox(); }
+      else if (e.key === "Escape") { nameBox.value = boxLabel(); focusGrid(); }
     });
+    nameBox.addEventListener("change", function () { if (DOC.activeElement === nameBox) { goNameBox(); } });
     nameBox.addEventListener("blur", function () { nameBox.value = boxLabel(); });
 
     // --- Column widths: drag the line at the right of a column letter, or double-click it to fit ---
