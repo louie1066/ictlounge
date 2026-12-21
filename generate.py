@@ -1907,16 +1907,16 @@ def booklet_card(unit):
         viewer = ('<div class="bk-viewer bk-viewer--empty">\n'
                   '<div class="bk-placeholder"><p class="bk-placeholder-title">Free preview coming soon</p>'
                   '<p>The first pages of the booklet will show here.</p></div>\n</div>\n')
-    info = f'<p>{esc(b["intro"] or "The step by step booklet for this unit is coming soon.")}</p>\n'
-    if has_preview:
-        info += f'<p class="bk-preview-note"><strong>Free preview:</strong> pages 1 to {n}. {esc(b["preview_text"])}</p>\n'
-    if b["points"]:
-        info += '<ul class="bk-points">' + "".join(f"<li>{esc(p)}</li>" for p in b["points"]) + '</ul>\n'
+    info = f'<p class="bk-intro">{esc(b["intro"] or "The step by step booklet for this unit is coming soon.")}</p>\n'
     if b["price"]:
         info += f'<p class="bk-price"><span class="bk-price-amount">{esc(b["price"])}</span> <span class="bk-price-note">one-off, PDF download</span></p>\n'
     else:
         info += '<p class="bk-price"><span class="bk-price-soon">Price coming soon</span></p>\n'
     info += f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b["etsy_url"] else ""}</p>\n'
+    if has_preview:
+        info += f'<p class="bk-preview-note"><strong>Free preview:</strong> pages 1 to {n}. {esc(b["preview_text"])}</p>\n'
+    if b["points"]:
+        info += '<ul class="bk-points">' + "".join(f"<li>{esc(p)}</li>" for p in b["points"]) + '</ul>\n'
     if b["zip"]:
         download = (f'<a class="quiz-button" href="../{esc(b["zip"])}" download="{esc(b["zip_name"])}">'
                     f'Download {esc(b["zip_name"])} <small>({esc(b["zip_size"])})</small></a>')
