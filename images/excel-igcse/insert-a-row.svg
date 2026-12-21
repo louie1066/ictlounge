@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list with Pens, Ruler and Paper and a total of =SUM(B2:B4) in B5. After inserting a row above row 3 there is a blank row 3, Ruler and Paper move down, and the total moves to B6 with the formula =SUM(B2:B5)</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Insert a row above row 3</text>
+  <text x="124" y="62" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="444" y="62" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="24" y="70" width="240" height="230" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="70" width="240" height="30" fill="#e5e7eb"/>
+  <rect x="24" y="70" width="40" height="230" fill="#e5e7eb"/>
+  <rect x="64" y="180" width="200" height="40" fill="#fef3c7"/>
+  <path d="M64 70V300" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M164 70V300" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M264 70V300" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 100H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 140H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 180H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 220H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 260H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M24 300H264" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="114.0" y="91" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="214.0" y="91" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="44.0" y="127.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="44.0" y="167.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="44.0" y="207.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="44.0" y="247.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="44.0" y="287.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="72" y="127.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Item</text>
+  <text x="256" y="127.0" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Qty</text>
+  <text x="72" y="167.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Pens</text>
+  <text x="256" y="167.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="72" y="207.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Ruler</text>
+  <text x="256" y="207.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="72" y="247.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Paper</text>
+  <text x="256" y="247.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="72" y="287.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <text x="256" y="287.0" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <rect x="344" y="70" width="240" height="270" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="344" y="70" width="240" height="30" fill="#e5e7eb"/>
+  <rect x="344" y="70" width="40" height="270" fill="#e5e7eb"/>
+  <rect x="384" y="180" width="200" height="40" fill="#fef3c7"/>
+  <path d="M384 70V340" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M484 70V340" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M584 70V340" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 100H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 140H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 180H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 220H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 260H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 300H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M344 340H584" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="434.0" y="91" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="534.0" y="91" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="364.0" y="127.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="364.0" y="167.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="364.0" y="207.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="364.0" y="247.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="364.0" y="287.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="364.0" y="327.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="392" y="127.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Item</text>
+  <text x="576" y="127.0" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Qty</text>
+  <text x="392" y="167.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Pens</text>
+  <text x="576" y="167.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="392" y="247.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Ruler</text>
+  <text x="576" y="247.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="392" y="287.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Paper</text>
+  <text x="576" y="287.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="392" y="327.0" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <text x="576" y="327.0" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">11</text>
+  <path d="M290 190H330" fill="none" stroke="#107c41" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="354" width="270" height="60" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="159" y="378" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Total in B5:</text>
+  <text x="159" y="404" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B4)</text>
+  <rect x="344" y="354" width="272" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="480" y="378" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Total now in B6:</text>
+  <text x="480" y="404" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B5)</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The new row is blank. Formulas follow their cells.</text>
+  <text x="320" y="470" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The total's range grows to include the new row.</text>
+</svg>

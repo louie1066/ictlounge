@@ -813,9 +813,11 @@ def python_drawer_group(root, nav_active):
 SKILLS_CARDS = {
     "excel-course": ("Excel Basic", "Spreadsheets for beginners",
                      "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16"),
+    "excel-igcse": ("Excel for IGCSE ICT", "Exam-style spreadsheets (Unit 20)",
+                    "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4"),
 }
 SKILLS_GROUPS = [
-    ("Spreadsheets", ("excel-course",), "Excel"),
+    ("Spreadsheets", ("excel-course", "excel-igcse"), "Excel"),
     ("Word Processing", (), "Word"),
     ("Presentations", (), "PowerPoint"),
     ("Databases", (), "Access"),
@@ -825,7 +827,7 @@ SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys]
@@ -1142,7 +1144,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     # No Home chip in the desktop and tablet bar: the logo links to the home page. The phone menu (drawer) keeps Home.
     nav = [courses_nav_group(root, nav_active)]
     nav += [python_nav_group(root, nav_active)] if PYCOURSE else []
-    nav += [skills_nav_group(root, nav_active)] if EXCELCOURSE else []
+    nav += [skills_nav_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2) else []
     nav += [news_nav_group(root, nav_active)] if LIVE_SECTIONS else []
     nav += [blog_nav_group(root, nav_active)] if BLOG["posts"] else []
     nav += [tools_nav_group(root, nav_active)] if TOOLS else []
@@ -1150,7 +1152,7 @@ def render_page(template, *, root, title, description, nav_active, content, path
     drawer = [drawer_link(f"{root}index.html", "Home", nav_active == "home")]
     drawer += [courses_drawer_group(root, nav_active)]
     drawer += [python_drawer_group(root, nav_active)] if PYCOURSE else []
-    drawer += [skills_drawer_group(root, nav_active)] if EXCELCOURSE else []
+    drawer += [skills_drawer_group(root, nav_active)] if (EXCELCOURSE or EXCELCOURSE2) else []
     drawer += [news_drawer_group(root, nav_active)] if LIVE_SECTIONS else []
     drawer += [blog_drawer_group(root, nav_active)] if BLOG["posts"] else []
     drawer += [tools_drawer_group(root, nav_active)] if TOOLS else []
@@ -2209,6 +2211,7 @@ HOME_ICONS = {
     "blocks-course": "M3 6h8v5H3zM13 6h8v5h-8zM3 13h8v5H3zM14 15.5h6M17 12.5v6",
     "blocks-course-2": "M3 4h8v5H3zM6 9v3h9M15 9h6v6h-6zM6 12v4h3M9 15h6v5H9z",
     "excel-course": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16",
+    "excel-igcse": "M4 4h16v16H4zM4 9h16M4 14h16M10 4v16M14 11.5l2 2 3.5-4",
     "sql-course": "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
     "revision": "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
     "tools": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
@@ -2304,14 +2307,15 @@ def home_content(lessons=(), news=()):
     css1 = sum(len(s.get("lessons", [])) for s in CSSCOURSE.get("sections", []))
     js1 = sum(len(s.get("lessons", [])) for s in JSCOURSE.get("sections", []))
     xl1 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE.get("sections", []))
+    xl2 = sum(len(s.get("lessons", [])) for s in EXCELCOURSE2.get("sections", []))
     sql1 = sum(len(s.get("lessons", [])) for s in SQLCOURSE.get("sections", []))
     logo1 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE.get("sections", []))
     logo2 = sum(len(s.get("lessons", [])) for s in LOGOCOURSE2.get("sections", []))
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
-    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + sql1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
-             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(SQLCOURSE), "courses")]
+    stats = [(len(built) + py1 + py2 + web1 + css1 + web2 + js1 + logo1 + logo2 + xl1 + xl2 + sql1, "lessons"), (tests, "unit tests"), (tool_count, "free tools"),
+             (5 + bool(HTMLCOURSE) + bool(CSSCOURSE) + bool(HTMLCOURSE2) + bool(JSCOURSE) + bool(LOGOCOURSE) + bool(LOGOCOURSE2) + bool(BLOCKSCOURSE) + bool(BLOCKSCOURSE2) + bool(EXCELCOURSE) + bool(EXCELCOURSE2) + bool(SQLCOURSE), "courses")]
     stat_html = "".join(f'<li><span class="home-stat-num">{n}</span><span class="home-stat-label">{esc(l)}</span></li>' for n, l in stats)
 
     hero = (
@@ -2350,7 +2354,9 @@ def home_content(lessons=(), news=()):
                     "Learn to ask a database questions. Type real SQL in the browser, see the result table at once, and search a games shop's data, from 40 games to 100,000 orders.")]
          if SQLCOURSE else []) + ([home_tile("excel-course/index.html", "excel-course", plural(xl1, "lesson"), "Excel Basic",
                     "Never used a spreadsheet? Start here. Practise in a spreadsheet right on the page, with instant checks, then try each section in Excel with a practice file.")]
-         if EXCELCOURSE else []))
+         if EXCELCOURSE else []) + ([home_tile("excel-igcse/index.html", "excel-igcse", plural(xl2, "lesson"), "Excel for IGCSE ICT",
+                    "Spreadsheets the exam way. Practise models, insert and delete, CSV files and more in a spreadsheet on the page, with exam tips and tasks in the style of the IGCSE ICT paper.")]
+         if EXCELCOURSE2 else []))
     more = ([
         home_tile("tools/index.html", "tools", plural(tool_count, "tool"), "Free online tools",
                   "Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.",
@@ -2496,6 +2502,7 @@ FOOTER_EXPLORE = [
     ("Python Basic", "python-course/index.html"),
     ("Python Intermediate", "python-course-2/index.html"),
     ("Excel Basic", "excel-course/index.html"),
+    ("Excel for IGCSE ICT", "excel-igcse/index.html"),
     ("Blog", "blog/index.html"),
     ("Tech News", "news/index.html"),
     ("Gaming News", "gaming/index.html"),
@@ -2715,7 +2722,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "sql-course": "SQL Basic, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "sql-course": "SQL Basic, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -5416,12 +5423,16 @@ LOGOCOURSE2 = {}
 # tasks (js/excel-course.js): "sheet" gives the starting cells, "solution" lines like "B6: =SUM(B2:B5)", and checks are the
 # SHEET_CHECK_TYPES below. Learn steps can show a "sheet" to try, and any step can have an "excel" box (ribbon path and shortcuts).
 EXCELCOURSE = {}
+# Excel for IGCSE ICT "Exam-style spreadsheets" (/excel-igcse/, 22 Dec 2026): the same lesson player and spreadsheet engine as Excel Basic
+# ("lang" "sheet"), with original data and tasks in the style of the IGCSE ICT (0417) spreadsheet exam. A sheet can also have "insdel": true
+# (Insert and Delete Row and Column buttons) or "csv": "NAME.CSV" (a CSV file just opened, with Save As .xlsx; check file_type).
+EXCELCOURSE2 = {}
 # SQL Basic "Ask Questions of Data" (/sql-course/): the HTML course editor (js/html-course.js) in SQL mode, with "lang" "sql".
 # Queries run in SQLite (sql.js, js/vendor/sqljs) inside a Web Worker (js/sql-worker.js, js/sql-run.js), on a copy of a shop
 # database in files/sql-course (made by scripts/make_shop_db.py). A step's "db" picks the file (default shop-small). Code steps
 # have "starter", "solution" and SQL_CHECK_TYPES checks; Submit runs the learner's query and the solution on fresh copies and compares.
 SQLCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -5443,6 +5454,8 @@ PC_COURSE_SETUP = {
                    "app": "computelounge-sql-course", "script_course": "sql-course", "lang": "sql"},
     "excel-course": {"nav": "excel-course", "crumb": "Excel Basic", "store": "computelounge-excelcourse-v1",
                      "app": "computelounge-excel-course", "script_course": "excel-course", "lang": "sheet"},
+    "excel-igcse": {"nav": "excel-igcse", "crumb": "Excel for IGCSE ICT", "store": "computelounge-excelcourse2-v1",
+                    "app": "computelounge-excel-igcse", "script_course": "excel-igcse", "lang": "sheet"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace"}
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
@@ -5500,7 +5513,8 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Section 8: cond_format (the range "cell", such as C2:C7, has a Highlight Cells Rule: "rule" gt, lt or eq, "value" a number or text,
 # "style" red, yellow or green if it matters, "only": true when the range must have no other rule). A "sheet" with "cond": true shows the
 # Conditional Formatting group, "cf" starts with rules, and lines like "Highlight C2:C7: less than 5 (red)" or "Clear rules" make them.
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format"}
+# Excel for IGCSE ICT: file_type ("is": "xlsx": a "csv" sheet was saved with Save As .xlsx).
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format", "file_type"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 # SQL Basic tasks (js/sql-run.js mark): result_equals (the last result table has the same rows as the solution's: row order ignored
@@ -5705,8 +5719,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: \"sheet\" needs \"cells\" like {{\"A1\": \"Item\"}} (capital cell names, text values)")
                     if step["type"] == "code" and not (step.get("sheet") and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a sheet task needs \"sheet\", \"checks\" and \"solution\" (lines like \"B6: =SUM(B2:B5)\")")
-                    if step.get("excel") and not (isinstance(step["excel"], dict) and (step["excel"].get("path") or step["excel"].get("win") or step["excel"].get("mouse"))):
-                        sys.exit(f"{where}: an \"excel\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line")
+                    if step.get("excel") and not (isinstance(step["excel"], dict) and (step["excel"].get("path") or step["excel"].get("win") or step["excel"].get("mouse") or (step["excel"].get("exam") and step["excel"].get("note")))):
+                        sys.exit(f"{where}: an \"excel\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line (an \"exam\" tip box needs a \"note\")")
                 if any(not (e.get("code") and e.get("say")) for e in step.get("cheat", [])):
                     sys.exit(f"{where}: every cheat sheet entry needs \"code\" and \"say\"")
         # Section notes (optional): one long page of explanations, diagrams and practice tasks for the whole section
@@ -6052,7 +6066,7 @@ def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
     if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False})
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False, "insdel": False, "csv": ""})
     return pc_sheet_table(sheet, "Solution")
 
 
@@ -6074,6 +6088,9 @@ def pc_in_excel(box):
     if box.get("mouse"):
         rows += f'<li><span class="xl-inexcel-label">Mouse:</span> {box["mouse"]}</li>'
     note = f'<p class="xl-inexcel-note">{box["note"]}</p>' if box.get("note") else ""
+    if box.get("exam"):   # Excel for IGCSE ICT: an amber "Exam tip" box (box "exam": true, "title" optional)
+        return (f'<aside class="xl-inexcel xl-exam"><p class="xl-inexcel-title"><span class="xl-exam-icon" aria-hidden="true">!</span>{esc(box.get("title", "Exam tip"))}</p>'
+                f'<ul>{rows}</ul>{note}</aside>\n')
     return (f'<aside class="xl-inexcel"><p class="xl-inexcel-title">{XL_ICON}{esc(box.get("title", "In Excel"))}</p>'
             f'<ul>{rows}</ul>{note}</aside>\n')
 
@@ -6101,6 +6118,36 @@ def pc_device_note(course):
     """"Best on a tablet or computer" (course.json "device_note"): the lessons work on a phone, but a bigger screen is easier."""
     note = course.get("device_note")
     return f'<p class="xl-device-note">{note}</p>\n' if note else ""
+
+
+SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answer in each "Check what you know" question, so no letter is favoured
+
+
+def pc_before_you_start(course):
+    """Excel for IGCSE ICT landing page: "Before you start" with the skills the course assumes (course.json "should_know": {"intro",
+    "items": [{"text", "link", "href"}]}) and a short "Check what you know" quiz ("selfcheck": {"intro", "questions": [{"ask", "options"
+    (the right one first), "skill", "href"}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/excel-course.js)."""
+    know, check = course.get("should_know"), course.get("selfcheck")
+    if not (know or check):
+        return ""
+    out = '<h2 class="section-title" id="before-you-start">Before you start</h2>'
+    if know:
+        out += f'<p>{know["intro"]}</p><ul class="pc-how xl-know">' + "".join(
+            f'<li>{item["text"]} <a href="{esc(item["href"])}">{esc(item["link"])}</a></li>' for item in know["items"]) + '</ul>'
+    if check:
+        qs = ""
+        for n, q in enumerate(check["questions"]):
+            pos = SELFCHECK_POS[n % len(SELFCHECK_POS)]
+            wrong = list(q["options"][1:])
+            opts = wrong[:pos] + [q["options"][0]] + wrong[pos:]
+            lis = "".join(f'<li><label class="quiz-option"><input type="radio" name="sc-{n}" value="{k}"><span class="quiz-letter">{"ABCD"[k]}</span>'
+                          f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(opts))
+            qs += (f'<li class="xl-sc-q" data-answer="{pos}" data-skill="{esc(q["skill"])}" data-href="{esc(q["href"])}">'
+                   f'<p class="pc-ask">{esc(q["ask"])}</p><ul class="quiz-options">{lis}</ul><p class="xl-sc-fb" hidden></p></li>')
+        out += (f'<div class="xl-selfcheck" data-xl-selfcheck><h3 class="section-divider">Check what you know</h3><p>{check["intro"]}</p>'
+                f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
+                '<div class="xl-sc-result" role="status" aria-live="polite"></div></div>')
+    return out
 
 
 def pc_trademark(course):
@@ -6142,6 +6189,9 @@ def pc_step_html(lesson, number, step):
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
         if sorted(step["options"]) == ["False", "True"]:
             order = sorted(range(2), key=lambda k: step["options"][k] != "True")  # True / False questions: True first
+        if step.get("pos") is not None and len(step["options"]) == 4:   # Excel for IGCSE ICT: "pos" (0 = A) puts the right answer at that letter, so the letters stay balanced
+            rest = [k for k in order if k != step["answer"]]
+            order = rest[:step["pos"]] + [step["answer"]] + rest[step["pos"]:]
         shown = [step["options"][k] for k in order]
         right = order.index(step["answer"])
         opts = "".join(
@@ -6438,6 +6488,7 @@ def pycourse_index_content(course):
         '<li><strong>Code:</strong> write your own programs in the editor. <strong>Submit</strong> checks them for you, and if there is a mistake it explains it in plain English.</li>'
         '<li><strong>Save:</strong> your progress and your code are kept in this browser (see <a href="#your-progress">Your progress</a> below). Use <strong>Save</strong> to keep a copy of a program on your computer, and <strong>Upload</strong> to open it again. <strong>Reset code</strong> brings back the starter code if you want to start again.</li>')
         + '</ul>'
+        + pc_before_you_start(course) +   # Excel for IGCSE ICT: what to know first, and a short self-check
         # Save progress / Load progress: js/py-course.js downloads the progress as a file and reads it back
         '<h2 class="section-title" id="your-progress">Your progress</h2>'
         '<aside class="callout callout-red pc-progress-warning"><p><strong>Warning:</strong> your progress and your code are saved only in this web browser, on this device. '
@@ -6477,6 +6528,7 @@ def pc_notes_concept(section, concept, number):
     if concept.get("steps"):
         out.append('<h3 class="section-divider">Step by step</h3><ol class="pc-notes-steps">'
                    + "".join(f"<li>{s}</li>" for s in concept["steps"]) + "</ol>")
+    out.append(pc_in_excel(concept.get("excel")))   # Excel for IGCSE ICT: an "In Excel" or "Exam tip" box under the steps
     for img in concept.get("images", []):
         cap = f'<figcaption>{img["caption"]}</figcaption>' if img.get("caption") else ""
         out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
@@ -6680,7 +6732,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('sql-course', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('sql-course', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -6733,6 +6785,7 @@ def main():
     JSCOURSE.update(load_pycourse("js-course"))
     SQLCOURSE.update(load_pycourse("sql-course"))
     EXCELCOURSE.update(load_pycourse("excel-course"))
+    EXCELCOURSE2.update(load_pycourse("excel-igcse"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))

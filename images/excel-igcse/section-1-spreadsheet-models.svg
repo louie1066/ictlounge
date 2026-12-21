@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A small spreadsheet with a price of 4, 30 tickets sold and an income of 120, and a note that asking what if the price is 5 gives an income of 150</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="38" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A spreadsheet model</text>
+  <rect x="30" y="70" width="284" height="164" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="30" y="70" width="284" height="32" fill="#e5e7eb"/>
+  <rect x="30" y="70" width="44" height="164" fill="#e5e7eb"/>
+  <path d="M74 70V234" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M194 70V234" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M314 70V234" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 102H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 146H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 190H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 234H314" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="134.0" y="93" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="254.0" y="93" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="52.0" y="131.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="52.0" y="175.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="52.0" y="219.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="82" y="131.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Price</text>
+  <text x="306" y="131.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="82" y="175.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Sold</text>
+  <text x="306" y="175.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <text x="82" y="219.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Income</text>
+  <text x="306" y="219.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">120</text>
+  <rect x="194" y="190" width="120" height="44" fill="none" stroke="#107c41" stroke-width="4"/>
+  <rect x="352" y="84" width="112" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="408" y="108" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What if</text>
+  <text x="408" y="130" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">price is 5?</text>
+  <path d="M350 112H322" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="352" y="176" width="112" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="408" y="200" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Income</text>
+  <text x="408" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">is now 150</text>
+  <path d="M408 142V172" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="270" width="424" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="242" y="302" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change a number. The results change.</text>
+</svg>
