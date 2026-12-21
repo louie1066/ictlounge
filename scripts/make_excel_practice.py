@@ -247,9 +247,61 @@ def section_5():
         print("wrote", OUT / name)
 
 
+def section_6():
+    """Film collection: sort by year, keep Coco's yellow row with it, filter to DVD. The steps go in column F, after an empty column E,
+    so Excel does not count them as part of the table. Run only this one: python3 -c "import make_excel_practice as m; m.section_6()" in scripts/."""
+    steps = ["Film collection: what to do",
+             "1. Click a year, such as B2. Click Data > Sort & Filter > Sort A to Z.",
+             "   The films now go from 1990 to 2017. Coco is still yellow.",
+             "2. Press Ctrl + Z, then sort again with Data > Sort:",
+             "   Sort by Year, Order Smallest to Largest, My data has headers ticked.",
+             "3. Click Data > Filter (Ctrl + Shift + L; Mac: Command + Shift + F).",
+             "4. Click the arrow in C1 (Format). Untick (Select All), tick DVD, click OK.",
+             "5. The bar at the bottom of Excel says 4 of 8 records found.",
+             "   The row numbers are blue and skip the hidden rows.",
+             "6. Try a Number Filter on My rating: Greater Than Or Equal To 9.",
+             "   Then click Data > Clear to show every row again.",
+             "7. Save your work: Ctrl + S (Mac: Command + S)."]
+    films = [("Toy Story", 1995, "DVD", 8), ("Paddington", 2014, "Blu-ray", 9), ("Home Alone", 1990, "DVD", 7), ("Frozen", 2013, "Streaming", 8),
+             ("Finding Nemo", 2003, "DVD", 9), ("Matilda", 1996, "Streaming", 6), ("Coco", 2017, "Blu-ray", 10), ("The Lion King", 1994, "DVD", 9)]
+    yellow = PatternFill("solid", fgColor="FFF2CC")
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for c, head in zip("ABCD", ("Title", "Year", "Format", "My rating")):
+            ws[f"{c}1"] = head
+            ws[f"{c}1"].font = BOLD
+        rows = sorted(films, key=lambda f: f[1]) if answer else films
+        for r, film in enumerate(rows, 2):
+            for c, v in enumerate(film, 1):
+                ws.cell(row=r, column=c, value=v)
+                if film[0] == "Coco":
+                    ws.cell(row=r, column=c).fill = yellow
+        if answer:
+            ws.auto_filter.ref = "A1:D9"
+            ws.auto_filter.add_filter_column(2, ["DVD"])   # column C, counted from 0
+            for r, film in enumerate(rows, 2):
+                if film[2] != "DVD":
+                    ws.row_dimensions[r].hidden = True
+            ws["F1"] = "Model answer: sorted by Year, oldest first, and filtered to DVD (4 of 8 records)."
+            ws["F1"].font = NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=6, value=line).font = BOLD if r == 1 else NOTE
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["C"].width = 11
+        ws.column_dimensions["D"].width = 11
+        ws.column_dimensions["F"].width = 75
+        name = "section-6-model-answer.xlsx" if answer else "section-6-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

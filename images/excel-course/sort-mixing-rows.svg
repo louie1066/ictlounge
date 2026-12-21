@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two results of sorting a table of names and points by points. Wrong: only the Points column was sorted, so Ana now has 18 points, which belong to Ben. Right: the whole table was sorted, so each name kept its own points</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort the whole table</text>
+  <rect x="20" y="56" width="290" height="300" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="165" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Wrong: one column</text>
+  <rect x="55" y="110" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="63" y="139.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="165" y="110" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="173" y="139.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Points</text>
+  <rect x="55" y="154" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="63" y="183.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="165" y="154" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="267" y="183.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">18</text>
+  <rect x="55" y="198" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="63" y="227.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="165" y="198" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="267" y="227.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="55" y="242" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="63" y="271.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cai</text>
+  <rect x="165" y="242" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="267" y="271.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="165" y="316" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Ana has Ben's 18!</text>
+  <text x="165" y="342" font-size="18" text-anchor="middle" fill="#b91c1c" xml:space="preserve">The rows are mixed up</text>
+  <rect x="330" y="56" width="290" height="300" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Right: whole rows</text>
+  <rect x="365" y="110" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="373" y="139.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="475" y="110" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="483" y="139.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Points</text>
+  <rect x="365" y="154" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="373" y="183.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="475" y="154" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="577" y="183.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">18</text>
+  <rect x="365" y="198" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="373" y="227.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="475" y="198" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="577" y="227.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="365" y="242" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="373" y="271.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cai</text>
+  <rect x="475" y="242" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="577" y="271.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="475" y="316" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Ben keeps his 18</text>
+  <text x="475" y="342" font-size="18" text-anchor="middle" fill="#15803d" xml:space="preserve">Each record moved as one</text>
+  <rect x="20" y="376" width="600" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="410" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort Warning? Choose</text>
+  <text x="320" y="442" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">“Expand the selection”</text>
+</svg>

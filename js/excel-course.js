@@ -8,7 +8,8 @@
    3. Formula engine: tokens, a parser (Excel's order of operators), functions and Excel error codes
    4. A sheet: works out every cell, finds circular references
    4b. Cell formats: number formats (Currency, Percentage, dates), fonts, colours, borders, alignment, merged cells
-   5. Checks for Submit: value, uses_function, uses_refs, absolute_ref, text, format
+   4c. Sorting and filtering: Excel's sort order, whole rows move with their formats, filter arrows and hidden rows
+   5. Checks for Submit: value, uses_function, uses_refs, absolute_ref, text, format, sorted, filtered
    6. Colours for formulas in code boxes and the cheat sheet
    7. The spreadsheet on the page: Name Box, formula bar, grid, typing in cells, Show formulas, column widths,
       selecting a range, copy and paste, the fill handle, Fill down and Fill right (references change as in Excel)
@@ -20,7 +21,9 @@
    Cells in "cells" are locked (part of the task) unless listed in "open". Empty cells can always be typed in.
    "target" cells are tinted, to show where to type. "fill": true adds Copy, Paste, Fill down and Fill right buttons (for phones).
    "ribbon": true adds the mini ribbon (Font, Alignment and Number buttons), and "fmt": {"A1": {"b": true, "bg": "#FFF2CC"}} gives
-   starting formats (see 4b). Solution lines like "Format A1:D1: Bold, Fill colour Light yellow" apply formats. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
+   starting formats (see 4b). Solution lines like "Format A1:D1: Bold, Fill colour Light yellow" apply formats.
+   "sort": true adds the Sort & Filter group (A to Z, Z to A, Sort, Filter, Clear) and an Undo button, and "filter": {"box": "A1:D9",
+   "crit": {}} starts with filter arrows (see 4c). Solution lines like "Sort A2:D9 by C: Smallest to Largest" sort and filter. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
   "use strict";
 
@@ -490,6 +493,7 @@
     center: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M5.5 8h9M3 12h14M5.5 16h9"/></svg>',
     right: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M8 8h9M3 12h14M8 16h9"/></svg>'
   };
+  var FUNNEL = '<svg class="xl-funnel" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7z"/></svg>';
   var NUMFMTS = [["general", "General"], ["number", "Number"], ["currency", "Currency"], ["percent", "Percentage"], ["shortdate", "Short date"], ["longdate", "Long date"]];
   var DEFAULT_DP = { number: 2, currency: 2, percent: 0 };
   function colourHex(name) {
@@ -701,6 +705,226 @@
     return bad ? { ok: false, got: bad } : { ok: true, got: "" };
   }
 
+  /* ---------- 4c. Sorting and filtering (Section 6) ----------
+     Sorting moves whole rows (what is typed, formulas and formats) inside a box, as Excel does. A filter is
+     { box: "A1:D9" (its first row is the header row with the filter arrows), crit: { "B": {vals: ["comedy"]}, "D": {op: ">", v: 7} } }:
+     "vals" are the values to show, as the cells show them, in lower case ("" is (Blanks)); "op" and "v" are a Number Filter. */
+  // Excel's order: numbers, text (capitals do not matter), FALSE then TRUE, errors. Empty cells always go last, even Z to A.
+  function sortRank(v) { return v === null || v === "" ? 9 : isErr(v) ? 3 : typeof v === "number" ? 0 : typeof v === "string" ? 1 : 2; }
+  function sortCmp(a, b, desc) {
+    var ra = sortRank(a), rb = sortRank(b), c = 0;
+    if (ra === 9 || rb === 9) { return ra === rb ? 0 : ra === 9 ? 1 : -1; }
+    if (ra !== rb) { c = ra - rb; }
+    else if (ra === 0) { c = a - b; }
+    else if (ra === 1) { var x = a.toLowerCase(), y = b.toLowerCase(); c = x < y ? -1 : x > y ? 1 : 0; }
+    else if (ra === 2) { c = (a ? 1 : 0) - (b ? 1 : 0); }
+    return desc ? -c : c;
+  }
+  function rowsOf(b) { var out = []; for (var r = b.r1; r <= b.r2; r++) { out.push(r); } return out; }
+  /* The changes that sort the rows of box b (data only, no header) by column col: [[key, raw, formats]]. rows: the rows that take part
+     (the rows a filter shows; all of b if left out). Equal values keep their order. Formulas move as if copied to their new row. */
+  function sortChanges(cells, fmts, b, col, desc, rows) {
+    var sh = makeSheet(cells);
+    rows = rows || rowsOf(b);
+    var items = rows.map(function (r, i) { var k = refKey(col, r); return { r: r, i: i, v: (cells[k] || "") === "" ? null : sh.value(k) }; });
+    items.sort(function (x, y) { return sortCmp(x.v, y.v, desc) || x.i - y.i; });
+    var out = [];
+    items.forEach(function (it, n) {
+      var to = rows[n];
+      for (var c = b.c1; c <= b.c2; c++) {
+        var from = refKey(c, it.r);
+        out.push([refKey(c, to), shiftFormula(cells[from] || "", 0, to - it.r), Object.assign({}, fmts[from] || {})]);
+      }
+    });
+    return out;
+  }
+  // The merged cells inside a box (Excel will not sort a range with merged cells of different sizes)
+  function mergesIn(fmts, b) {
+    return Object.keys(fmts).filter(function (a) { var m = fmts[a].mg && boxOf(fmts[a].mg); return m && m.c1 <= b.c2 && m.c2 >= b.c1 && m.r1 <= b.r2 && m.r2 >= b.r1; });
+  }
+  // The table round a cell: every filled cell joined to it, across, down or corner to corner (Excel's "current region")
+  function currentRegion(cells, col, row, maxC, maxR) {
+    var b = { c1: col, c2: col, r1: row, r2: row };
+    var filled = function (c, r) { return c >= 1 && r >= 1 && c <= maxC && r <= maxR && (cells[refKey(c, r)] || "") !== ""; };
+    var any = function (c1, c2, r1, r2) { for (var r = r1; r <= r2; r++) { for (var c = c1; c <= c2; c++) { if (filled(c, r)) { return true; } } } return false; };
+    for (var grew = true; grew;) {
+      grew = false;
+      if (b.r1 > 1 && any(b.c1 - 1, b.c2 + 1, b.r1 - 1, b.r1 - 1)) { b.r1--; grew = true; }
+      if (b.r2 < maxR && any(b.c1 - 1, b.c2 + 1, b.r2 + 1, b.r2 + 1)) { b.r2++; grew = true; }
+      if (b.c1 > 1 && any(b.c1 - 1, b.c1 - 1, b.r1 - 1, b.r2 + 1)) { b.c1--; grew = true; }
+      if (b.c2 < maxC && any(b.c2 + 1, b.c2 + 1, b.r1 - 1, b.r2 + 1)) { b.c2++; grew = true; }
+    }
+    return b;
+  }
+  /* Whether the top row of box b is a header row, as Excel guesses it: every cell holds text, and the row is bold or has a fill colour,
+     or the column being sorted holds a number (or date) under it. Every table in the course has a bold header row. */
+  function guessHeader(cells, fmts, b, col) {
+    if (b.r2 <= b.r1) { return false; }
+    var sh = makeSheet(cells), styled = false;
+    for (var c = b.c1; c <= b.c2; c++) {
+      var k = refKey(c, b.r1);
+      if ((cells[k] || "") === "" || typeof sh.value(k) !== "string") { return false; }
+      if (fmts[k] && (fmts[k].b || fmts[k].bg)) { styled = true; }
+    }
+    return styled || typeof sh.value(refKey(col, b.r1 + 1)) === "number";
+  }
+  var NUM_OPS = [["=", "equals"], ["<>", "does not equal"], [">", "greater than"], [">=", "greater than or equal to"], ["<", "less than"], ["<=", "less than or equal to"]];
+  function opWords(op) { var w = ""; NUM_OPS.forEach(function (x) { if (x[0] === op) { w = x[1]; } }); return w; }
+  function critPass(crit, v, shown) {
+    if (!crit) { return true; }
+    if (crit.vals) { return crit.vals.indexOf(loose(shown)) !== -1; }
+    if (crit.op) {
+      if (typeof v !== "number") { return false; }
+      var t = Number(crit.v), op = crit.op;
+      return op === "=" ? v === t : op === "<>" ? v !== t : op === ">" ? v > t : op === ">=" ? v >= t : op === "<" ? v < t : v <= t;
+    }
+    return true;
+  }
+  // The rows a filter hides: {row: true}
+  function hiddenRows(cells, fmts, flt) {
+    var out = {}, b = flt && boxOf(flt.box);
+    if (!b) { return out; }
+    var sh = makeSheet(cells);
+    Object.keys(flt.crit || {}).forEach(function (L) {
+      for (var r = b.r1 + 1; r <= b.r2; r++) {
+        var k = L + r, raw = cells[k] || "", v = raw === "" ? null : sh.value(k);
+        if (!critPass(flt.crit[L], v, fmtValue(v, (fmts || {})[k], raw))) { out[r] = true; }
+      }
+    });
+    return out;
+  }
+  /* Solution lines for sorting and filtering (the words are Excel's own):
+       "Sort A2:D9 by C: Smallest to Largest" (the rows below the header; A to Z, Z to A, Largest to Smallest, Oldest to Newest, Newest to Oldest)
+       "Filter A1:D9" (filter arrows on the header row A1:D1), "Filter A1:D9 by B: Comedy, Drama" (show only these values),
+       "Filter A1:D9 by D: greater than 7" (a Number Filter), "Clear filter" (every row shows, the arrows stay), "No filter" (arrows off).
+     Returns [{sort: {box, col, desc}} | {filter: {box, col, crit}} | {nofilter: true} | null (words not known)]. */
+  var ORDER_WORDS = { "a to z": false, "smallest to largest": false, "oldest to newest": false, "z to a": true, "largest to smallest": true, "newest to oldest": true };
+  function parseDataOps(lines) {
+    var out = [];
+    String(lines || "").split("\n").forEach(function (line) {
+      var m, R = "([A-Za-z]{1,3}\\d+:[A-Za-z]{1,3}\\d+)";
+      if (/^\s*No filter\s*$/i.test(line)) { out.push({ nofilter: true }); return; }
+      if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
+      if ((m = new RegExp("^\\s*Sort\\s+" + R + "\\s+by\\s+([A-Za-z]{1,3})\\s*:\\s*(.+?)\\s*$", "i").exec(line))) {
+        var o = m[3].toLowerCase().replace(/\s+/g, " ");
+        out.push(o in ORDER_WORDS ? { sort: { box: m[1].toUpperCase(), col: colToNum(m[2].toUpperCase()), desc: ORDER_WORDS[o] } } : null);
+        return;
+      }
+      if ((m = new RegExp("^\\s*Filter\\s+" + R + "(?:\\s+by\\s+([A-Za-z]{1,3})\\s*:\\s*(.+?))?\\s*$", "i").exec(line))) {
+        var f = { box: m[1].toUpperCase() };
+        if (m[2]) {
+          var what = m[3].trim(), op = null, n;
+          NUM_OPS.slice().sort(function (a, b) { return b[1].length - a[1].length; }).forEach(function (x) {
+            if (!op && what.toLowerCase().indexOf(x[1] + " ") === 0) { n = typedValue(what.slice(x[1].length + 1).trim()); op = x[0]; }
+          });
+          if (op && typeof n !== "number") { out.push(null); return; }
+          f.col = m[2].toUpperCase();
+          f.crit = op ? { op: op, v: n } : { vals: what.split(/\s*,\s*/).map(loose) };
+        }
+        out.push({ filter: f });
+      }
+    });
+    return out;
+  }
+  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|(No|Clear) filter\s*$)/i.test(line); }
+  /* Applies data ops to st = {cells, fmts, flt} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
+  function applyDataOps(st, list) {
+    (list || []).forEach(function (op) {
+      if (!op) { return; }
+      if (op.nofilter) { st.flt = null; return; }
+      if (op.clear) { if (st.flt) { st.flt.crit = {}; } return; }
+      if (op.filter) {
+        var fb = boxOf(op.filter.box);
+        if (!st.flt || st.flt.box !== op.filter.box) { st.flt = { box: boxText(fb), crit: {} }; }
+        if (op.filter.col) { st.flt.crit[op.filter.col] = JSON.parse(JSON.stringify(op.filter.crit)); }
+        return;
+      }
+      var b = boxOf(op.sort.box), hid = hiddenRows(st.cells, st.fmts, st.flt);
+      sortChanges(st.cells, st.fmts, b, op.sort.col, op.sort.desc, rowsOf(b).filter(function (r) { return !hid[r]; })).forEach(function (ch) {
+        if (ch[1] === "") { delete st.cells[ch[0]]; } else { st.cells[ch[0]] = ch[1]; }
+        if (Object.keys(ch[2]).length) { st.fmts[ch[0]] = ch[2]; } else { delete st.fmts[ch[0]]; }
+      });
+    });
+    return st;
+  }
+  // The starting filter of a sheet: "filter": {"box": "A1:D9", "crit": {...}}
+  function startFilter(sheet) {
+    var f = sheet && sheet.filter, b = f && boxOf(f.box);
+    return b ? { box: boxText(b), crit: JSON.parse(JSON.stringify(f.crit || {})) } : null;
+  }
+
+  /* The sorted check: the rows of "cell" (the data rows, such as A2:D9, without the header) are in order by column "by" ("order": "asc"
+     or "desc"), and every row is still a whole row of the starting table ("formats": true: with its formats too; "numbers": true:
+     every filled cell in that column holds a number, not a number stored as text). Rows a filter hides
+     are left out of the order, as Excel leaves them where they are. */
+  function checkSorted(c, cells, fmts, ex) {
+    var b = boxOf(c.cell), col = colToNum(String(c.by).toUpperCase()), sh = makeSheet(cells);
+    var st = ex.start || { cells: cells, fmts: {} }, sh0 = makeSheet(st.cells);
+    var sig = function (shx, cl, fm, r, withF) {
+      var parts = [];
+      for (var cc = b.c1; cc <= b.c2; cc++) {
+        var k = refKey(cc, r), raw = cl[k] || "";
+        parts.push(raw === "" ? "" : display(shx.value(k)));
+        if (withF) { var f = Object.assign({}, fm[k] || {}); delete f.mg; parts.push(JSON.stringify(f)); }
+      }
+      return parts.join("\u0001");
+    };
+    var pool = {}, poolV = {};
+    rowsOf(b).forEach(function (r) {
+      var s = sig(sh0, st.cells, st.fmts || {}, r, true), v = sig(sh0, st.cells, {}, r, false);
+      pool[s] = (pool[s] || 0) + 1; poolV[v] = (poolV[v] || 0) + 1;
+    });
+    var bad = null;
+    rowsOf(b).some(function (r) {
+      var v = sig(sh, cells, {}, r, false);
+      if (!poolV[v]) { bad = "row " + r + " has cells from different rows, so the rows are mixed up"; return true; }
+      poolV[v]--;
+      if (c.formats) {
+        var s = sig(sh, cells, fmts, r, true);
+        if (!pool[s]) { bad = "the formats in row " + r + " did not move with the rest of their row"; return true; }
+        pool[s]--;
+      }
+      return false;
+    });
+    if (bad) { return { ok: false, got: bad }; }
+    if (c.numbers) {
+      rowsOf(b).some(function (r) { var k = refKey(col, r); if ((cells[k] || "") !== "" && typeof sh.value(k) !== "number") { bad = k + " (" + display(sh.value(k)) + ") is text, not a number"; return true; } return false; });
+      if (bad) { return { ok: false, got: bad }; }
+    }
+    var hid = hiddenRows(cells, fmts, ex.filter), desc = c.order === "desc", prev = null;
+    var shown = function (v) { return v === null ? "empty" : display(v); };
+    rowsOf(b).filter(function (r) { return !hid[r]; }).some(function (r) {
+      var k = refKey(col, r), v = (cells[k] || "") === "" ? null : sh.value(k);
+      if (prev && sortCmp(prev.v, v, desc) > 0) { bad = prev.k + " (" + shown(prev.v) + ") is above " + k + " (" + shown(v) + ")"; return true; }
+      prev = { k: k, v: v };
+      return false;
+    });
+    return bad ? { ok: false, got: bad } : { ok: true, got: "" };
+  }
+  /* The filtered check: the filter arrows are on the top row of "cell" (such as A1:D9), and, with "where", the rows that show are
+     exactly the rows that match it: {"col": "B", "in": ["Comedy"]}, {"col": "D", "op": ">", "value": 7}, or "all" (every row shows). */
+  function checkFiltered(c, cells, fmts, ex) {
+    var b = boxOf(c.cell), f = ex.filter, fb = f && boxOf(f.box);
+    if (!fb && c.where === "all") { return { ok: true, got: "" }; }   // no filter at all: every row shows too
+    if (!fb) { return { ok: false, got: "there are no filter arrows" }; }
+    if (fb.r1 !== b.r1 || fb.c1 > b.c1 || fb.c2 < b.c2 || fb.r2 < b.r2) { return { ok: false, got: "the filter arrows are on " + boxText({ c1: fb.c1, c2: fb.c2, r1: fb.r1, r2: fb.r1 }) }; }
+    var w = c.where;
+    if (!w) { return { ok: true, got: "" }; }
+    var hid = hiddenRows(cells, fmts, f), sh = makeSheet(cells), bad = null;
+    var label = function (r) { var t = display(sh.value(refKey(b.c1, r))); return "row " + r + (t ? " (" + t + ")" : ""); };
+    rowsOf({ r1: b.r1 + 1, r2: b.r2 }).some(function (r) {
+      var want = true;
+      if (w !== "all") {
+        var k = String(w.col).toUpperCase() + r, raw = cells[k] || "", v = raw === "" ? null : sh.value(k);
+        want = w.in ? w.in.map(loose).indexOf(loose(fmtValue(v, fmts[k], raw))) !== -1 : critPass({ op: w.op, v: w.value }, v, "");
+      }
+      if (want && hid[r]) { bad = label(r) + " is hidden but should show"; return true; }
+      if (!want && !hid[r]) { bad = label(r) + " shows but should be hidden"; return true; }
+      return false;
+    });
+    return bad ? { ok: false, got: bad } : { ok: true, got: "" };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -717,13 +941,16 @@
      uses_refs: the cell holds a formula with at least "min" (1) cell references and no typed numbers ("allow": numbers that may be typed).
      absolute_ref: the cell's formula uses the reference "ref" with both $ signs, such as $E$1 (and never the same cell without them).
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
-     format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats. */
-  function runChecks(checks, cells, fmts) {
+     format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
+     sorted and filtered (Section 6): see checkSorted and checkFiltered. ex: { start: {cells, fmts} (the starting sheet), filter }. */
+  function runChecks(checks, cells, fmts, ex) {
     var sheet = makeSheet(cells);
     fmts = fmts || {};
+    ex = ex || {};
     return (checks || []).map(function (c) {
-      if (c.type === "format") {
-        var fb = boxOf(c.cell), res = fb ? checkFormat(fmts, cells, fb, c.is || {}) : { ok: false, got: "" };
+      if (c.type === "format" || c.type === "sorted" || c.type === "filtered") {
+        var fb = boxOf(c.cell), res = !fb ? { ok: false, got: "" } : c.type === "format" ? checkFormat(fmts, cells, fb, c.is || {})
+          : c.type === "sorted" ? checkSorted(c, cells, fmts, ex) : checkFiltered(c, cells, fmts, ex);
         return { ok: res.ok, message: res.ok ? "" : String(c.fail || "Not yet.").replace("{got}", res.got) };
       }
       var key = normKey(c.cell) || String(c.cell).toUpperCase();
@@ -822,7 +1049,7 @@
     var up = function (list) { return (list || []).map(normKey).filter(Boolean); };
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
-             fmt: startFmts(sheet), ribbon: !!sheet.ribbon };
+             fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet) };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -831,6 +1058,8 @@
     var n = ++count, cfg = normSheet(o.sheet), kit = o.kit || {};
     var cells = {};      // every cell's raw text, as now
     var fmts = {};       // every cell's formats, as now (see 4b); cfg.fmt holds the starting formats
+    var flt = null;      // the filter, as now (see 4c), or null when there are no filter arrows; cfg.flt holds the starting filter
+    var hidden = {};     // the rows the filter hides now: {row: true}
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
     var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
@@ -844,7 +1073,9 @@
     function reset(edits) {
       cells = {};
       Object.keys(cfg.cells).forEach(function (k) { cells[k] = cfg.cells[k]; });
-      Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && !locked(nk)) { cells[nk] = String(edits[k]); } });
+      // On a sheet that can be sorted, a sort moves locked cells too, so their saved places come back (they still cannot be typed in)
+      Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && (!locked(nk) || cfg.sort && !cfg.lockAll)) { if (edits[k] === "") { delete cells[nk]; } else { cells[nk] = String(edits[k]); } } });
+      flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
       Object.keys(ef).forEach(function (k) { var nk = normKey(k); if (!nk) { return; } if (ef[k] && Object.keys(ef[k]).length) { fmts[nk] = Object.assign({}, ef[k]); } else { delete fmts[nk]; } });
@@ -859,11 +1090,12 @@
       Object.keys(fmts).concat(Object.keys(cfg.fmt)).forEach(function (k) { fk[k] = 1; });
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
+      if (JSON.stringify(flt) !== JSON.stringify(cfg.flt)) { out._flt = flt ? JSON.parse(JSON.stringify(flt)) : null; }   // saved filter arrows and choices
       return out;
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -953,6 +1185,13 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
+    if (cfg.sort) {   // phones have no Ctrl + Z, and a wrong sort needs undoing
+      var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
+      undoAll.type = "button";
+      undoAll.title = "Undo the last change (Ctrl + Z)";
+      undoAll.addEventListener("click", function () { doUndo(); });
+      tools.appendChild(undoAll);
+    }
     var fillBtns = {};
     if (cfg.fill) {   // buttons for copy and fill, for touch screens (a mouse can use the fill handle and shortcuts too)
       var fillbar = elx("div", "pc-toolbar xl-fillbar");
@@ -981,14 +1220,22 @@
       help.textContent += coarse ? " The buttons above the sheet format the selected cells. To select several cells, type a range such as A1:D1 in the Name Box and press Enter."
         : " The buttons above the sheet format the selected cells. Shift + arrows or a drag selects several cells. Ctrl + B is bold and Ctrl + I is italic.";
     }
+    if (cfg.sort) {
+      help.textContent += coarse ? " Sort & Filter: tap a cell in the table, then a button above the sheet. Tap a filter arrow (\u25be) in the header row to sort or filter by that column."
+        : " Sort & Filter: click a cell in the table, then a button above the sheet. Ctrl + Shift + L adds or removes filter arrows, and Alt + \u2193 on a header opens its filter menu.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort ? makeRibbon() : null;
     if (ribbon) { root.appendChild(ribbon.el); }
+    var panel = elx("div", "xl-panel");   // the Sort box, the Sort Warning and a filter menu open here, between the formula bar and the grid
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
     root.appendChild(top);
+    root.appendChild(panel);
     root.appendChild(scroll);
     if (fillbar) { root.appendChild(fillbar); }
     root.appendChild(tools);
@@ -1035,7 +1282,7 @@
     function makeRibbon() {
       var el = elx("div", "xl-ribbon"), ctl = {};
       el.setAttribute("role", "toolbar");
-      el.setAttribute("aria-label", "Home tab. These buttons format the selected cells.");
+      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : "Data tab. These buttons sort and filter the table.");
       function group(name) {
         var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
         g.setAttribute("role", "group");
@@ -1066,6 +1313,17 @@
         wrap.appendChild(s);
         row.appendChild(wrap);
         return s;
+      }
+      if (cfg.sort) {   // Excel's Data tab > Sort & Filter group
+        var sf = group("Sort & Filter");
+        ctl.az = btn(sf, "xl-rb-az", '<span aria-hidden="true">A\u2192Z</span>', "Sort A to Z (numbers smallest to largest, dates oldest to newest)", function () { doSort(false); });
+        ctl.za = btn(sf, "xl-rb-za", '<span aria-hidden="true">Z\u2192A</span>', "Sort Z to A (numbers largest to smallest, dates newest to oldest)", function () { doSort(true); });
+        ctl.sortbox = btn(sf, "xl-rb-sort", "Sort", "Sort: open the Sort box to choose the column, the order and whether there is a header row", function () { openSortBox(); });
+        ctl.filter = btn(sf, "xl-rb-filter", FUNNEL + "Filter", "Filter: add or remove the filter arrows on the header row (Ctrl + Shift + L)", function () { toggleFilter(); }, true);
+        ctl.clear = btn(sf, "xl-rb-clear", "Clear", "Clear: show every row again (the filter arrows stay)", function () { clearFilter(null); });
+      }
+      if (!cfg.ribbon) {
+        return { el: el, refresh: function () { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; } };
       }
       var font = group("Font");
       ctl.b = btn(font, "xl-rb-b", "<b>B</b>", "Bold (Ctrl + B)", function () { toggle("b", "bold"); }, true);
@@ -1113,6 +1371,7 @@
         ctl.nf.value = effFmt(f, cells[k] || "").nf;
         ctl.fcSw.style.borderBottomColor = f.fc || "#000";
         ctl.bgSw.style.backgroundColor = f.bg || "transparent";
+        if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
       }
       return { el: el, refresh: refresh };
     }
@@ -1132,6 +1391,250 @@
       if (by("&", "Digit7")) { format({ border: "outside" }, "outside borders"); return true; }
       if (by("_", "Minus")) { format({ border: "none" }, "no border"); return true; }
       return false;
+    }
+
+    // --- Sort & Filter (Data tab): sort buttons, the Sort box, the Sort Warning, filter arrows and their menus (see 4c) ---
+    function closePanel(back) { panel.hidden = true; panel.textContent = ""; if (back !== false) { focusGrid(); } }
+    function panelOpen(title, cls) {
+      panel.textContent = "";
+      panel.className = "xl-panel " + (cls || "");
+      var h = elx("p", "xl-panel-title", title);
+      h.id = "xl-ptitle-" + n;
+      panel.setAttribute("aria-labelledby", h.id);
+      panel.appendChild(h);
+      panel.hidden = false;
+      return panel;
+    }
+    function panelButtons(okText, onOk) {
+      var row = elx("div", "xl-panel-buttons"), ok = elx("button", "quiz-button xl-panel-ok", okText), no = elx("button", "quiz-button pdf-secondary xl-panel-cancel", "Cancel");
+      ok.type = no.type = "button";
+      ok.addEventListener("click", onOk);
+      no.addEventListener("click", function () { closePanel(); say("Cancelled. Nothing changed."); });
+      row.appendChild(ok); row.appendChild(no);
+      panel.appendChild(row);
+      return row;
+    }
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); closePanel(); say("Cancelled. Nothing changed."); } });
+    function colType(col, r1, r2) {   // "date", "number" or "text": what most of the column holds (for the words on the sort buttons)
+      var sh = makeSheet(cells), nums = 0, dates = 0, texts = 0;
+      for (var r = r1; r <= r2; r++) {
+        var k = refKey(col, r), raw = cells[k] || "";
+        if (raw === "") { continue; }
+        var v = sh.value(k);
+        if (typeof v === "number") { nums++; if (/date$/.test(effFmt(fmts[k], raw).nf)) { dates++; } } else { texts++; }
+      }
+      return nums > texts ? (dates > nums / 2 ? "date" : "number") : "text";
+    }
+    var ORDER = { text: ["A to Z", "Z to A"], number: ["Smallest to Largest", "Largest to Smallest"], date: ["Oldest to Newest", "Newest to Oldest"] };
+    function headName(col, row) { var t = display(makeSheet(cells).value(refKey(col, row))); return t ? "\u201c" + t + "\u201d" : "column " + numToCol(col); }
+    function visibleRows(b) { return rowsOf(b).filter(function (r) { return !hidden[r]; }); }
+    /* Sorts box b by column col. header: the top row stays where it is. Every row moves as a whole, with its formats. */
+    function sortIn(b, col, desc, header) {
+      closePanel(false);
+      var data = { c1: b.c1, c2: b.c2, r1: b.r1 + (header ? 1 : 0), r2: b.r2 };
+      if (data.r2 <= data.r1) { say("There is only one row to sort. Select a cell in a table with more rows.", true); return; }
+      if (mergesIn(fmts, data).length) { say("Excel cannot sort these rows because some of the cells are merged. Unmerge them first.", true); return; }
+      var words = ORDER[colType(col, data.r1, data.r2)][desc ? 1 : 0];
+      var changes = sortChanges(cells, fmts, data, col, desc, visibleRows(data));
+      var u0 = undo.length;
+      setMany(changes, true);
+      var head = header ? " Row " + b.r1 + " is the header row, so it stayed at the top." : "";
+      if (undo.length === u0) { say(boxText(data) + " is already in order by column " + numToCol(col) + ", " + words + "." + head); return; }
+      say("Sorted " + boxText(data) + " by column " + numToCol(col) + ", " + words + ". Each row moved as a whole." + head
+        + (Object.keys(hidden).length ? " Rows the filter hides did not move." : ""));
+    }
+    function regionHere() { return currentRegion(cells, sel.col, sel.row, cfg.cols, cfg.rows); }
+    function inFilter() { var fb = flt && boxOf(flt.box); return fb && inBox(fb, selKey()) ? fb : null; }
+    // The A to Z and Z to A buttons: one cell picked sorts its whole table; one column of a table picked asks first, as Excel does
+    function doSort(desc) {
+      if (editing && !commit()) { return; }
+      var b = box(), fb = inFilter();
+      if (fb) { sortIn(fb, sel.col, desc, true); return; }
+      if (b.c1 === b.c2 && b.r1 === b.r2) {
+        var reg = regionHere();
+        if (reg.r1 === reg.r2) { say("Click a cell inside a table first. Excel sorts the table round that cell.", true); return; }
+        sortIn(reg, sel.col, desc, guessHeader(cells, fmts, reg, sel.col));
+        return;
+      }
+      if (b.c1 === b.c2) {
+        var near = currentRegion(cells, b.c1, b.r1, cfg.cols, cfg.rows);
+        if (near.c1 < b.c1 || near.c2 > b.c2) { openWarning(b, near, desc); return; }
+      }
+      sortIn(b, sel.col, desc, guessHeader(cells, fmts, b, sel.col));
+    }
+    function openWarning(b, near, desc) {
+      panelOpen("Sort Warning", "xl-panel--warn");
+      panel.appendChild(elx("p", null, "Excel found data next to your selection. Because you have not selected this data, it will not be sorted. What do you want to do?"));
+      var pick = elx("div", "xl-panel-choices"), first = null;
+      [["expand", "Expand the selection"], ["keep", "Continue with the current selection"]].forEach(function (x, i) {
+        var lab = elx("label", "xl-panel-choice"), rb = elx("input");
+        rb.type = "radio"; rb.name = "xl-warn-" + n; rb.value = x[0]; rb.checked = i === 0;
+        lab.appendChild(rb); lab.appendChild(DOC.createTextNode(" " + x[1]));
+        pick.appendChild(lab);
+        if (!first) { first = rb; }
+      });
+      panel.appendChild(pick);
+      panelButtons("Sort", function () {
+        var keep = panel.querySelector("input[value=keep]").checked;
+        var target = keep ? b : near;
+        sortIn(target, sel.col, desc, guessHeader(cells, fmts, target, sel.col));
+        if (keep && /^Sorted/.test(status.textContent)) { say("Only column " + numToCol(b.c1) + " was sorted, so the rows are now mixed up. " + (coarse ? "Click Undo under the sheet" : "Press Ctrl + Z or click Undo") + " to put them back.", true); }
+        focusGrid();
+      });
+      first.focus();
+      say("Sort Warning: choose Expand the selection to keep each row together.");
+    }
+    // The Sort box (Data > Sort): the column, the order, and My data has headers
+    function openSortBox() {
+      if (editing && !commit()) { return; }
+      var b = box(), fb = inFilter();
+      var reg = fb || (b.c1 === b.c2 && b.r1 === b.r2 ? regionHere() : b);
+      if (reg.r1 === reg.r2) { say("Click a cell inside a table first, then click Sort.", true); return; }
+      panelOpen("Sort");
+      var hasHead = elx("label", "xl-panel-choice"), hb = elx("input");
+      hb.type = "checkbox"; hb.checked = fb ? true : guessHeader(cells, fmts, reg, sel.col); hb.disabled = !!fb;
+      hasHead.appendChild(hb); hasHead.appendChild(DOC.createTextNode(" My data has headers"));
+      var row = elx("div", "xl-panel-row");
+      var l1 = elx("label", "xl-panel-field"), by = elx("select", "xl-rsel"), l2 = elx("label", "xl-panel-field"), ord = elx("select", "xl-rsel");
+      l1.appendChild(elx("span", null, "Sort by")); l1.appendChild(by);
+      l2.appendChild(elx("span", null, "Order")); l2.appendChild(ord);
+      row.appendChild(l1); row.appendChild(l2);
+      function fill() {
+        var keepCol = by.value || String(Math.min(Math.max(sel.col, reg.c1), reg.c2)), keepOrd = ord.selectedIndex < 0 ? 0 : ord.selectedIndex;
+        by.textContent = "";
+        for (var c = reg.c1; c <= reg.c2; c++) {
+          var op = elx("option", null, hb.checked ? headName(c, reg.r1).replace(/[\u201c\u201d]/g, "") + " (column " + numToCol(c) + ")" : "Column " + numToCol(c));
+          op.value = String(c); by.appendChild(op);
+        }
+        by.value = keepCol;
+        ord.textContent = "";
+        ORDER[colType(Number(by.value), reg.r1 + (hb.checked ? 1 : 0), reg.r2)].forEach(function (w) { ord.appendChild(elx("option", null, w)); });
+        ord.selectedIndex = keepOrd;
+      }
+      hb.addEventListener("change", fill);
+      by.addEventListener("change", fill);
+      fill();
+      panel.appendChild(hasHead);
+      panel.appendChild(row);
+      panelButtons("OK", function () { sortIn(reg, Number(by.value), ord.selectedIndex === 1, hb.checked); focusGrid(); });
+      by.focus();
+      say("The Sort box sorts " + boxText(reg) + ". Pick the column and the order, then click OK.");
+    }
+    function setFilter(nf) {
+      var before = flt ? JSON.parse(JSON.stringify(flt)) : null;
+      if (JSON.stringify(before) === JSON.stringify(nf)) { return false; }
+      undo.push([{ flt: true, before: before }]);
+      if (undo.length > 100) { undo.shift(); }
+      flt = nf;
+      paint();
+      if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); }
+      if (o.onChange) { o.onChange(edits()); }
+      return true;
+    }
+    function records() {
+      var fb = boxOf(flt.box), all = fb.r2 - fb.r1, shown = all - Object.keys(hidden).length;
+      return shown + " of " + all + " records found.";
+    }
+    function toggleFilter() {
+      if (editing && !commit()) { return; }
+      closePanel(false);
+      if (flt) { setFilter(null); say("Filter arrows removed. Every row shows again."); return; }
+      var b = box(), reg = b.r2 > b.r1 ? b : regionHere();
+      if (reg.r2 <= reg.r1) { say("Click a cell inside a table with a header row first, then click Filter.", true); return; }
+      setFilter({ box: boxText(reg), crit: {} });
+      say("Filter arrows added to the header row, " + boxText({ c1: reg.c1, c2: reg.c2, r1: reg.r1, r2: reg.r1 }) + ". Click an arrow to sort or filter by that column.");
+    }
+    function clearFilter(L) {
+      if (!flt || !Object.keys(flt.crit).length) { say("No filter is on, so every row already shows."); return; }
+      var nf = JSON.parse(JSON.stringify(flt));
+      if (L) { delete nf.crit[L]; } else { nf.crit = {}; }
+      closePanel(false);
+      setFilter(nf);
+      say((L ? "The filter on column " + L + " is cleared. " : "Every filter is cleared. ") + records());
+    }
+    // The menu under a filter arrow: sort by this column, Clear Filter From, Number Filters, and a tick box for every value
+    function openFilterMenu(col) {
+      if (!flt) { return; }
+      if (cfg.lockAll) { say("This sheet is a solution to look at. Try the filter in the practice sheet."); return; }
+      var fb = boxOf(flt.box), L = numToCol(col), name = headName(col, fb.r1), crit = flt.crit[L] || null;
+      var type = colType(col, fb.r1 + 1, fb.r2), sh = makeSheet(cells);
+      panelOpen("Filter arrow: column " + L + " (" + name + ")", "xl-panel--filter");
+      var sorts = elx("div", "xl-panel-row");
+      ORDER[type].forEach(function (w, i) {
+        var sbtn = elx("button", "quiz-button pdf-secondary xl-fm-sort", "Sort " + w);
+        sbtn.type = "button";
+        sbtn.addEventListener("click", function () { sel.col = col; sortIn(fb, col, i === 1, true); focusGrid(); });
+        sorts.appendChild(sbtn);
+      });
+      panel.appendChild(sorts);
+      var clr = elx("button", "py-linkbtn xl-fm-clear", "Clear Filter From " + name);
+      clr.type = "button"; clr.disabled = !crit;
+      clr.addEventListener("click", function () { clearFilter(L); focusGrid(); });
+      panel.appendChild(clr);
+      var opSel = null, opIn = null;
+      if (type !== "text") {
+        var nfBox = elx("fieldset", "xl-panel-set"), lg = elx("legend", null, "Number Filters");
+        nfBox.appendChild(lg);
+        var nrow = elx("div", "xl-panel-row");
+        var la = elx("label", "xl-panel-field"), lb = elx("label", "xl-panel-field");
+        opSel = elx("select", "xl-rsel xl-fm-op"); opIn = elx("input", "xl-fm-num");
+        opIn.type = "text"; opIn.setAttribute("inputmode", "decimal"); opIn.setAttribute("autocomplete", "off");
+        [["", "(none)"]].concat(NUM_OPS.map(function (x) { return [x[0], x[1].replace(/(^|\s)\w/g, function (s) { return s.toUpperCase(); })]; })).forEach(function (x) {
+          var op = elx("option", null, x[1]); op.value = x[0]; opSel.appendChild(op);
+        });
+        la.appendChild(elx("span", null, "Show rows where the value")); la.appendChild(opSel);
+        lb.appendChild(elx("span", null, "Number")); lb.appendChild(opIn);
+        nrow.appendChild(la); nrow.appendChild(lb);
+        nfBox.appendChild(nrow);
+        if (crit && crit.op) { opSel.value = crit.op; opIn.value = String(crit.v); }
+        opIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); okBtn.click(); } });
+        panel.appendChild(nfBox);
+      }
+      var vals = {}, order = [];
+      for (var r = fb.r1 + 1; r <= fb.r2; r++) {
+        var k = refKey(col, r), raw = cells[k] || "", v = raw === "" ? null : sh.value(k), shown = raw === "" ? "" : fmtValue(v, fmts[k], raw), key = loose(shown);
+        if (!(key in vals)) { vals[key] = shown; order.push({ key: key, v: v }); }
+      }
+      order.sort(function (a, b) { return sortCmp(a.v, b.v, false); });
+      var set = elx("fieldset", "xl-panel-set xl-fm-vals"), lg2 = elx("legend", null, "Show only the rows with these values");
+      set.appendChild(lg2);
+      var all = elx("label", "xl-panel-choice"), allBox = elx("input");
+      allBox.type = "checkbox";
+      all.appendChild(allBox); all.appendChild(DOC.createTextNode(" (Select All)"));
+      set.appendChild(all);
+      var boxes = order.map(function (x) {
+        var lab = elx("label", "xl-panel-choice"), cb = elx("input");
+        cb.type = "checkbox"; cb.value = x.key;
+        cb.checked = !crit || !crit.vals || crit.vals.indexOf(x.key) !== -1;
+        lab.appendChild(cb); lab.appendChild(DOC.createTextNode(" " + (x.key === "" ? "(Blanks)" : vals[x.key])));
+        set.appendChild(lab);
+        cb.addEventListener("change", function () { allBox.checked = boxes.every(function (b2) { return b2.checked; }); });
+        return cb;
+      });
+      allBox.checked = boxes.every(function (b2) { return b2.checked; });
+      allBox.addEventListener("change", function () { boxes.forEach(function (b2) { b2.checked = allBox.checked; }); });
+      panel.appendChild(set);
+      var msg = elx("p", "xl-panel-msg");
+      msg.setAttribute("role", "alert");
+      panel.appendChild(msg);
+      var okBtn = panelButtons("OK", function () {
+        var nf = JSON.parse(JSON.stringify(flt));
+        if (opSel && opSel.value) {
+          var num = typedValue(opIn.value.trim());
+          if (typeof num !== "number") { msg.textContent = "Type a number in the Number box, such as 7."; opIn.focus(); return; }
+          nf.crit[L] = { op: opSel.value, v: num };
+        } else {
+          var picked = boxes.filter(function (b2) { return b2.checked; }).map(function (b2) { return b2.value; });
+          if (!picked.length) { msg.textContent = "Tick at least one value, or click Cancel."; return; }
+          if (picked.length === boxes.length) { delete nf.crit[L]; } else { nf.crit[L] = { vals: picked }; }
+        }
+        closePanel(false);
+        setFilter(nf);
+        focusGrid();
+        say(records() + (Object.keys(hidden).length ? " The other rows are hidden, not deleted." : ""));
+      }).querySelector(".xl-panel-ok");
+      (sorts.firstChild).focus();
+      say("Filter menu for column " + L + ". Sort, or pick the rows to show, then click OK.");
     }
 
     // --- Drawing ---
@@ -1161,6 +1664,7 @@
         td.title = raw && raw !== text ? raw : "";
         td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (locked(key) ? ", locked" : ""));
       });
+      paintFilter();
       paintMergesAndBorders();
       for (var L in widths) {
         var w = showF ? Math.max(widths[L], 130) : widths[L];
@@ -1174,6 +1678,28 @@
       if (editing) { placeInput(); }
     }
     var circSaid = false;
+    // Rows the filter hides are taken out of the grid (their row numbers are skipped); the other row numbers in the table turn blue
+    // while a filter is on, and each header cell gets a filter arrow (a funnel when that column is filtered), as in Excel
+    function paintFilter() {
+      hidden = hiddenRows(cells, fmts, flt);
+      var fb = flt && boxOf(flt.box), active = !!fb && Object.keys(flt.crit).length > 0;
+      for (var r = 1; r <= cfg.rows; r++) {
+        rowHeads[r].parentNode.style.display = hidden[r] ? "none" : "";
+        rowHeads[r].classList.toggle("is-filtered", active && r > fb.r1 && r <= fb.r2);
+      }
+      Object.keys(tds).forEach(function (key) {
+        var td = tds[key], rr = parseRef(key), arrow = td.querySelector(".xl-farrow");
+        var on = !!fb && rr.row === fb.r1 && rr.col >= fb.c1 && rr.col <= fb.c2;
+        td.classList.toggle("has-farrow", on);
+        if (!on) { if (arrow) { arrow.remove(); } return; }
+        if (!arrow) { arrow = elx("span", "xl-farrow"); arrow.setAttribute("aria-hidden", "true"); td.appendChild(arrow); }
+        var L = numToCol(rr.col), used = !!flt.crit[L];
+        arrow.innerHTML = (used ? FUNNEL : "") + '<span class="xl-farrow-v">\u25be</span>';
+        arrow.classList.toggle("is-used", used);
+        arrow.title = "Filter arrow for column " + L + (used ? ": a filter is on" : "") + ". Click to sort or filter.";
+        td.setAttribute("aria-label", td.getAttribute("aria-label") + ", filter arrow" + (used ? " (filtered)" : "") + ": press Alt + Down Arrow");
+      });
+    }
     // Merged cells span the columns and rows they cover; border lines are drawn on the grid line they sit on
     function paintMergesAndBorders() {
       Object.keys(fmts).forEach(function (a) {
@@ -1266,10 +1792,10 @@
     }
     // Changes many cells as one action (one Ctrl+Z undoes it). changes: [[key, raw]] or [[key, raw, formats]] (paste and fill copy
     // formats too, as in Excel). Returns how many locked cells were skipped.
-    function setMany(changes) {
+    function setMany(changes, force) {   // force: a sort, which moves locked cells too
       var group = [], skipped = 0;
       changes.forEach(function (ch) {
-        if (locked(ch[0])) { skipped++; return; }
+        if (locked(ch[0]) && !force) { skipped++; return; }
         var before = cells[ch[0]] || "";
         if (before !== ch[1]) {
           group.push({ key: ch[0], before: before });
@@ -1441,6 +1967,8 @@
     function move(dc, dr) {
       var mg = mergeAt(fmts, selKey()), c = sel.col + dc, r = sel.row + dr;
       if (mg) { if (dc > 0) { c = mg.box.c2 + 1; } if (dc < 0) { c = mg.box.c1 - 1; } if (dr > 0) { r = mg.box.r2 + 1; } if (dr < 0) { r = mg.box.r1 - 1; } }
+      while (dr && hidden[r]) { r += dr > 0 ? 1 : -1; }   // arrow keys and Enter jump over rows a filter hides
+      if (r < 1 || r > cfg.rows) { r = sel.row; }
       select(c, r);
     }
     function focusGrid() { scroll.focus({ preventScroll: true }); }
@@ -1471,6 +1999,14 @@
       if (!td || e.target === cellIn) { return; }
       var key = td.getAttribute("data-key");
       if (editing && pointing() && key !== editing.key) { insertRef(key); return; }
+      if (e.target.closest(".xl-farrow")) {   // a filter arrow opens its menu
+        if (editing && !commit()) { return; }
+        var fr = parseRef(key);
+        dragged = false;
+        select(fr.col, fr.row, true);
+        openFilterMenu(fr.col);
+        return;
+      }
       if (editing && !commit()) { return; }
       var r = parseRef(key);
       if (dragged) { dragged = false; focusGrid(); return; }
@@ -1565,6 +2101,8 @@
     scroll.addEventListener("keydown", function (e) {
       if (e.target !== scroll) { return; }
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
+      if (ctrl && e.shiftKey && (k === "L" || k === "l") && cfg.sort) { e.preventDefault(); toggleFilter(); return; }
+      if (e.altKey && k === "ArrowDown" && tds[selKey()].classList.contains("has-farrow")) { e.preventDefault(); openFilterMenu(sel.col); return; }
       if (ctrl && !e.altKey && cfg.ribbon && formatKey(e)) { e.preventDefault(); return; }
       if (ctrl && !e.shiftKey && k === ";") {   // Ctrl + ; types today's date
         e.preventDefault();
@@ -1726,11 +2264,13 @@
       var u = undo.pop();
       if (!u) { say("Nothing to undo."); return; }
       u.slice().reverse().forEach(function (x) {
+        if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
         if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
       });
       paint();
       if (o.onChange) { o.onChange(edits()); }
+      if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
       u.forEach(function (x) {   // select the cells that changed back, as Excel does
         var k = x.key || x.fkey, rr = parseRef(k);
@@ -1752,6 +2292,8 @@
       cells: function () { var out = {}; Object.keys(cells).forEach(function (k) { out[k] = cells[k]; }); return out; },
       fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
+      filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt }; applyDataOps(st, list); flt = st.flt; paint(); markSel(); },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -1812,7 +2354,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts());
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter() });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -1856,9 +2398,12 @@
         get: function () { return sh.edits(); },
         set: function (v) {   // v: solution text (cell lines and "Format A1:D1: Bold" lines) or saved edits
           var e = typeof v === "string" ? parseSolution(v) : v;
-          if (typeof v === "string") { var cur = sh.edits(); Object.keys(e).forEach(function (k) { cur[k] = e[k]; }); e = cur; }
+          var dops = typeof v === "string" ? parseDataOps(v) : [];
+          // a sort or filter solution starts from the starting sheet (a mixed-up sort cannot be sorted back)
+          if (typeof v === "string" && !dops.length) { var cur = sh.edits(); Object.keys(e).forEach(function (k) { cur[k] = e[k]; }); e = cur; }
           sh.setEdits(e);
           if (typeof v === "string" && parseFormatOps(v).length) { sh.applyOps(parseFormatOps(v)); e = sh.edits(); }
+          if (dops.length) { sh.applyData(dops); e = sh.edits(); }
           kit.progress.code[opts.taskId] = Object.keys(e).length ? JSON.stringify(e) : "";
           kit.saveProgress();
         }
@@ -1908,7 +2453,9 @@
   }
 
   var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
-    parseSolution: parseSolution, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    parseSolution: parseSolution, parseFormatOps: parseFormatOps,
+    parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
+    currentRegion: currentRegion, guessHeader: guessHeader, sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

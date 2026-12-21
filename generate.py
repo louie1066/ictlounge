@@ -5291,7 +5291,12 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # text (the cell holds this text: "is", "" for empty, or "has"), format (every cell in "cell", such as B2 or A1:D1, has the formats in
 # "is": see SHEET_FORMAT_KEYS). A "sheet" with "fill": true shows Copy, Paste, Fill down and Fill right buttons; "ribbon": true shows the
 # mini ribbon (Font, Alignment, Number); "fmt" gives starting formats; solution lines like "Format A1:D1: Bold, Centre" apply formats.
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format"}
+# Section 6: sorted (the data rows in "cell", such as A2:D9, are in order "by" a column letter, "order" "asc" or "desc", and every row
+# is still a whole row of the starting table; "formats": true checks the formats moved too) and filtered (filter arrows on the top row
+# of "cell", such as A1:D9; with "where" the rows that show are exactly {"col", "in": [values]}, {"col", "op", "value"} or "all").
+# A "sheet" with "sort": true shows the Sort & Filter group and an Undo button, "filter" starts with filter arrows, and solution lines
+# like "Sort A2:D9 by C: Smallest to Largest" or "Filter A1:D9 by B: Comedy" sort and filter.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
@@ -5361,11 +5366,19 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] == "format" else r"[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] == "format" else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                               if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
+                    if check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
+                        sys.exit(f"{where}: a sorted check needs \"by\" (a column letter) and \"order\" (\"asc\" or \"desc\")")
+                    if check["type"] == "filtered" and "where" in check and not (check["where"] == "all" or isinstance(check["where"], dict) and re.fullmatch(r"[A-Z]", str(check["where"].get("col", "")))
+                                                                               and (isinstance(check["where"].get("in"), list) or check["where"].get("op") in ("=", "<>", ">", ">=", "<", "<=") and isinstance(check["where"].get("value"), (int, float)))):
+                        sys.exit(f"{where}: a filtered check's \"where\" is \"all\", {{\"col\", \"in\": [values]}} or {{\"col\", \"op\", \"value\"}}")
+                    if check["type"] in ("sorted", "filtered") and not (step.get("sheet") or {}).get("sort"):
+                        sys.exit(f"{where}: a {check['type']} check needs a sheet with \"sort\": true")
                     if check["type"] == "absolute_ref" and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", str(check.get("ref", ""))):
                         sys.exit(f"{where}: an absolute_ref check needs \"ref\", such as E1 (written without $ signs)")
                     if check["type"] == "value" and "is" not in check or check["type"] == "uses_function" and not check.get("name") or check["type"] == "text" and ("is" in check) == ("has" in check):
@@ -5796,8 +5809,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False})
+    if sheet.get("fmt") or sheet.get("filter"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False})
     return pc_sheet_table(sheet, "Solution")
 
 
