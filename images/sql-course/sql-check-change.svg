@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Check your change with SELECT. Step 1: look at the row with a SELECT and the same WHERE, stock 3. Step 2: run the UPDATE with the same WHERE and see Done. 1 row was changed. Step 3: run the SELECT again and see stock 13. The same WHERE in the SELECT and in the UPDATE means you look at the rows you changed.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Look, change, look again</text>
+  <circle cx="34" cy="102" r="20" fill="#1d4ed8"/>
+  <text x="34" y="110" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="66" y="52" width="290" height="100" rx="10" fill="#0b1220"/>
+  <text x="80" y="80" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="155.6" y="80" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title, stock</text>
+  <text x="80" y="105" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="134.0" y="105" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="80" y="130" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="144.8" y="130" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id = </text>
+  <text x="252.8" y="130" font-size="18" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="274.40000000000003" y="130" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="376" y="62" width="240" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="377" y="63" width="238" height="33" fill="#f1f5f9"/>
+  <text x="384" y="85.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="534" y="85.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stock</text>
+  <text x="384" y="119.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Bubble Tactics</text>
+  <rect x="528" y="98" width="86" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="534" y="119.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <path d="M526 62V130" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 96H616" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="34" cy="222" r="20" fill="#b45309"/>
+  <text x="34" y="230" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="66" y="172" width="290" height="100" rx="10" fill="#0b1220"/>
+  <text x="80" y="200" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">UPDATE </text>
+  <text x="155.6" y="200" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="80" y="225" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SET </text>
+  <text x="123.19999999999999" y="225" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stock = stock + </text>
+  <text x="296.0" y="225" font-size="18" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="80" y="250" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="144.8" y="250" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id = </text>
+  <text x="252.8" y="250" font-size="18" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="274.40000000000003" y="250" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="376" y="188" width="244" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="498" y="216" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Done. 1 row</text>
+  <text x="498" y="240" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">was changed.</text>
+  <circle cx="34" cy="342" r="20" fill="#15803d"/>
+  <text x="34" y="350" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="66" y="292" width="290" height="100" rx="10" fill="#0b1220"/>
+  <text x="80" y="320" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="155.6" y="320" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title, stock</text>
+  <text x="80" y="345" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="134.0" y="345" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="80" y="370" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="144.8" y="370" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id = </text>
+  <text x="252.8" y="370" font-size="18" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">11</text>
+  <text x="274.40000000000003" y="370" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="376" y="302" width="240" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="377" y="303" width="238" height="33" fill="#f1f5f9"/>
+  <text x="384" y="325.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="534" y="325.12" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stock</text>
+  <text x="384" y="359.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Bubble Tactics</text>
+  <rect x="528" y="338" width="86" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="534" y="359.12" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">13</text>
+  <path d="M526 302V370" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M376 336H616" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M34 154V170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M34 274V290" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="430" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use the same WHERE in the SELECT</text>
+  <text x="320" y="458" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">and in the change.</text>
+</svg>

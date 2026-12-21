@@ -596,9 +596,101 @@ def section_5():
     write("sql-strftime.svg", svg(ALT5_DATE, parts))
 
 
+def section_6():
+    """Section 6 Adding, Changing and Deleting. Rows are real rows of files/sql-course/shop-small.db."""
+    import sqlite3
+    from make_sql_section6 import ALT6
+    db = sqlite3.connect(str(OUT.parent.parent / "files" / "sql-course" / "shop-small.db"))
+    g = lambda lo, hi, c="game_id, title, genre, price": db.execute(f"SELECT {c} FROM games WHERE game_id BETWEEN {lo} AND {hi} ORDER BY 1").fetchall()  # noqa: E731
+
+    # 1. INSERT one row
+    last = g(39, 40)
+    parts = [text(320, 36, "INSERT adds a new row", size=26, bold=True),
+             panel(100, 52, 440, 126), *code_lines(116, 80, [[("INSERT INTO ", KW), ("games", NAME)], [("VALUES ", KW), ("(41, ", NUM), ("'Star Tiles'", STR), (",", PUN)],
+                                                          [("  'Puzzle'", STR), (", ", PUN), ("'Phone'", STR), (", 6.99,", NUM)], [("  20, ", NUM), ("'2026-12-01'", STR), (");", PUN)]], size=19, lh=27),
+             arrow("M320 186V214"),
+             *grid(50, 222, ["game_id", "title", "genre", "price"], [list(r) for r in last] + [[41, "Star Tiles", "Puzzle", 6.99]], [100, 200, 130, 110], size=18, rh=34,
+                   hl={(2, c): GRN2 for c in range(4)}),
+             text(320, 392, "...and 3 more columns", size=17, fill=LINE),
+             box(40, 410, 560, 54, AMBER, rx=10), text(320, 444, "A new row at the bottom: 40 rows become 41.", size=21, bold=True)]
+    write("sql-insert-row.svg", svg(ALT6["insert"], parts))
+
+    # 2. INSERT with named columns
+    parts = [text(320, 36, "Name the columns first", size=26, bold=True),
+             panel(60, 52, 520, 126), *code_lines(76, 80, [[("INSERT INTO ", KW), ("games", NAME)], [("  (title, genre, platform,", NAME)], [("  price, stock, release_date)", NAME)],
+                                                         [("VALUES ", KW), ("('Star Tiles', ...);", STR)]], size=19, lh=27),
+             arrow("M320 186V212"),
+             *grid(70, 220, ["game_id", "title", "genre", "price"], [[41, "Star Tiles", "Puzzle", 6.99]], [100, 190, 130, 110], size=18, rh=36,
+                   hl={(-1, 0): AMBER, (0, 0): AMBER, (0, 1): GRN2, (0, 2): GRN2, (0, 3): GRN2}),
+             arrow("M120 300V334", color=AMBER[1]), text(120, 362, "not in my list:", size=18, bold=True, fill=AMBER[1]), text(120, 384, "SQL made it", size=18, bold=True, fill=AMBER[1]),
+             box(250, 322, 350, 74, GRN2, rx=10), text(425, 352, "These come from the", size=19), text(425, 378, "values in my list", size=19),
+             box(40, 414, 560, 52, BLUE, rx=10), text(320, 447, "A column left out is filled in or left empty.", size=20, bold=True)]
+    write("sql-insert-named.svg", svg(ALT6["named"], parts))
+
+    # 3. UPDATE and SET
+    rows3 = g(1, 3, "game_id, title, price")
+    after3 = [list(r) for r in rows3]
+    after3[0][2] = 14.99
+    parts = [text(320, 36, "UPDATE changes a value", size=26, bold=True),
+             panel(160, 52, 320, 100), *code_lines(176, 80, [[("UPDATE ", KW), ("games", NAME)], [("SET ", KW), ("price = ", NAME), ("14.99", NUM)], [("WHERE ", KW), ("game_id = ", NAME), ("1", NUM), (";", PUN)]], size=19, lh=27),
+             text(150, 196, "Before", size=22, bold=True), text(490, 196, "After", size=22, bold=True),
+             *grid(15, 208, ["id", "title", "price"], [list(r) for r in rows3], [50, 150, 90], size=18, rh=36, hl={(0, 0): AMBER, (0, 1): AMBER, (0, 2): AMBER}),
+             arrow("M312 262H342"),
+             *grid(345, 208, ["id", "title", "price"], after3, [50, 150, 90], size=18, rh=36, hl={(0, 2): GRN2}),
+             text(160, 372, "WHERE picks this row", size=19, fill=AMBER[1], bold=True),
+             text(490, 372, "only its price changes", size=19, fill=GRN2[1], bold=True),
+             box(40, 396, 560, 70, BLUE, rx=10), text(320, 426, "SET gives the new value.", size=21, bold=True), text(320, 452, "The other rows stay the same.", size=20)]
+    write("sql-update-set.svg", svg(ALT6["update"], parts))
+
+    # 4. UPDATE with and without WHERE
+    rows4 = g(10, 12, "game_id, title, stock")
+    one = [list(r) for r in rows4]
+    one[1][2] = 0
+    allr = [[r[0], r[1], 0] for r in rows4]
+    parts = [text(320, 34, "No WHERE changes every row", size=26, bold=True),
+             text(160, 74, "With WHERE", size=23, bold=True, fill=GRN2[1]), text(480, 74, "No WHERE", size=23, bold=True, fill=RED[1]),
+             panel(15, 88, 290, 78), *code_lines(26, 114, [[("SET ", KW), ("stock = ", NAME), ("0", NUM)], [("WHERE ", KW), ("game_id = ", NAME), ("11", NUM), (";", PUN)]], size=18, lh=26),
+             panel(335, 88, 290, 78), *code_lines(346, 114, [[("UPDATE ", KW), ("games", NAME)], [("SET ", KW), ("stock = ", NAME), ("0", NUM), (";", PUN)]], size=18, lh=26),
+             *grid(15, 184, ["id", "title", "stock"], one, [50, 170, 70], size=18, rh=36, hl={(1, 2): AMBER}),
+             *grid(335, 184, ["id", "title", "stock"], allr, [50, 170, 70], size=18, rh=36, hl={(r, 2): RED for r in range(3)}),
+             text(160, 352, "1 row changed", size=22, bold=True, fill=GRN2[1]), text(480, 352, "40 rows changed", size=22, bold=True, fill=RED[1]),
+             box(40, 386, 560, 80, RED, rx=10), text(320, 420, "There is no undo!", size=24, bold=True), text(320, 450, "Reset database puts the shop back.", size=20)]
+    write("sql-update-all.svg", svg(ALT6["updateall"], parts))
+
+    # 5. DELETE
+    rows5 = g(28, 30, "game_id, title, price")
+    after5 = [list(r) for r in rows5 if r[0] != 29]
+    parts = [text(320, 36, "DELETE removes a row", size=26, bold=True),
+             panel(160, 52, 320, 76), *code_lines(176, 80, [[("DELETE FROM ", KW), ("games", NAME)], [("WHERE ", KW), ("game_id = ", NAME), ("29", NUM), (";", PUN)]], size=19, lh=27),
+             text(150, 172, "Before: 40 rows", size=21, bold=True), text(490, 172, "After: 39 rows", size=21, bold=True),
+             *grid(15, 186, ["id", "title", "price"], [list(r) for r in rows5], [50, 150, 90], size=18, rh=36, hl={(1, c): RED for c in range(3)}),
+             arrow("M312 258H342"),
+             *grid(345, 186, ["id", "title", "price"], after5, [50, 150, 90], size=18, rh=36),
+             text(160, 354, "this row is removed", size=19, bold=True, fill=RED[1]),
+             text(490, 354, "the others stay", size=19, bold=True, fill=LINE),
+             box(40, 376, 560, 90, AMBER, rx=10), text(320, 410, "DELETE removes the whole row.", size=21, bold=True), text(320, 440, "With no WHERE, it removes every row.", size=20)]
+    write("sql-delete-row.svg", svg(ALT6["delete"], parts))
+
+    # 6. Check your change
+    def step(y, n, code, result, col):
+        out = [f'<circle cx="34" cy="{y + 50}" r="20" fill="{col[1]}"/>', text(34, y + 58, str(n), size=22, bold=True, fill="#ffffff"),
+               panel(66, y, 290, 100), *code_lines(80, y + 28, code, size=18, lh=25), *result]
+        return out
+    pick = [[("SELECT ", KW), ("title, stock", NAME)], [("FROM ", KW), ("games", NAME)], [("WHERE ", KW), ("game_id = ", NAME), ("11", NUM), (";", PUN)]]
+    upd = [[("UPDATE ", KW), ("games", NAME)], [("SET ", KW), ("stock = stock + ", NAME), ("10", NUM)], [("WHERE ", KW), ("game_id = ", NAME), ("11", NUM), (";", PUN)]]
+    parts = [text(320, 34, "Look, change, look again", size=26, bold=True),
+             *step(52, 1, pick, grid(376, 62, ["title", "stock"], [["Bubble Tactics", 3]], [150, 90], size=17, rh=34, hl={(0, 1): AMBER}), BLUE),
+             *step(172, 2, upd, [box(376, 188, 244, 66, GRN2, rx=10), text(498, 216, "Done. 1 row", size=19, bold=True), text(498, 240, "was changed.", size=19, bold=True)], AMBER),
+             *step(292, 3, pick, grid(376, 302, ["title", "stock"], [["Bubble Tactics", 13]], [150, 90], size=17, rh=34, hl={(0, 1): GRN2}), GRN2),
+             arrow("M34 154V170", head=True), arrow("M34 274V290", head=True),
+             text(320, 430, "Use the same WHERE in the SELECT", size=21, bold=True), text(320, 458, "and in the change.", size=21, bold=True)]
+    write("sql-check-change.svg", svg(ALT6["check"], parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()

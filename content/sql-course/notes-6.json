@@ -1,0 +1,671 @@
+{
+ "title": "Section 6 notes: Adding, Changing and Deleting",
+ "summary": "Step-by-step notes for Section 6: adding rows with INSERT, naming columns, changing rows with UPDATE and SET, why WHERE matters, removing rows with DELETE, and checking your change, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "insert-a-row",
+   "lesson": "insert-a-row",
+   "title": "Adding a row with INSERT",
+   "intro": "<p>A <strong>statement</strong> is one complete SQL instruction, ending in a semicolon. <strong>INSERT INTO</strong> adds a new row to a table, and <strong>VALUES</strong> gives the facts for the row. Give one value for every column, in the same order as the table. Text and dates go in single quotes, numbers do not. The primary key must be a number that no other row uses.</p>",
+   "terms": [
+    {
+     "term": "Statement",
+     "say": "One complete SQL instruction, ending in a semicolon."
+    },
+    {
+     "term": "INSERT INTO",
+     "say": "Adds a new row to a table."
+    },
+    {
+     "term": "VALUES",
+     "say": "The facts to put in the new row."
+    }
+   ],
+   "steps": [
+    "Type <code>INSERT INTO</code> and the table name.",
+    "On the next line, type <code>VALUES</code> and an opening bracket.",
+    "Give one value for each column, in the table's order, with commas between them.",
+    "Close the bracket and end with a semicolon, then press Run."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-insert-row.svg",
+     "alt": "Adding a row with INSERT. The games table has 40 rows. The statement INSERT INTO games VALUES (41, 'Star Tiles', 'Puzzle', 'Phone', 6.99, 20, '2026-12-01'); gives one value for each of the seven columns, in the same order as the columns. A new row appears at the bottom of the table, and the table now has 41 rows."
+    }
+   ],
+   "example": {
+    "title": "adding a game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The check at the end shows the new row. Press Reset database before you try it again.</p>",
+    "code": [
+     "INSERT INTO games",
+     "VALUES (41, 'Star Tiles',",
+     "  'Puzzle', 'Phone', 6.99,",
+     "  20, '2026-12-01');",
+     "SELECT * FROM games",
+     "WHERE game_id = 41;"
+    ],
+    "explain": [
+     "Seven values for the seven columns, in the order of the table.",
+     "The text and the date are in single quotes. The numbers are not."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "VALUES (41, 'Star Tiles',\n  'Puzzle', 'Phone',\n  20, '2026-12-01');",
+     "why": "Only six values for seven columns, so SQL stops with an error. Count the columns.",
+     "right": "VALUES (41, 'Star Tiles',\n  'Puzzle', 'Phone', 6.99,\n  20, '2026-12-01');"
+    },
+    {
+     "wrong": "INSERT INTO games\nVALUES (41, Star Tiles, ...);",
+     "why": "Text must be in single quotes. Without them SQL reads Star and Tiles as names.",
+     "right": "VALUES (41, 'Star Tiles', ...);"
+    }
+   ],
+   "remember": [
+    "INSERT INTO adds one new row to a table.",
+    "VALUES gives one value for every column, in the same order as the table.",
+    "Text and dates go in single quotes. Numbers do not.",
+    "The primary key must be new, or SQL says \"UNIQUE constraint failed\"."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new game",
+     "task": "<p>Add game 41: Moon Match, Puzzle, Handheld, price 5.99, stock 15, released 2026-12-05.</p>",
+     "starter": [
+      "-- Add Moon Match"
+     ],
+     "solution": [
+      "INSERT INTO games",
+      "VALUES (41, 'Moon Match',",
+      "  'Puzzle', 'Handheld',",
+      "  5.99, 15, '2026-12-05');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Seven values, in the order of the columns.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A new customer",
+     "task": "<p>Add customer 26: Tara Singh, tara.singh@example.com, city Seaview, joined 2026-12-21.</p>",
+     "starter": [
+      "-- Add Tara Singh"
+     ],
+     "solution": [
+      "INSERT INTO customers",
+      "VALUES (26, 'Tara', 'Singh',",
+      "  'tara.singh@example.com',",
+      "  'Seaview', '2026-12-21');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Table: customers, with six columns.</li><li>customer_id is a number, so it has no quotes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the values",
+     "task": "<p>Fix the statement so that it adds the customer. The city is Seaview.</p>",
+     "starter": [
+      "INSERT INTO customers",
+      "VALUES (26, 'Tara', 'Singh',",
+      "  'tara.singh@example.com',",
+      "  '2026-12-21');"
+     ],
+     "solution": [
+      "INSERT INTO customers",
+      "VALUES (26, 'Tara', 'Singh',",
+      "  'tara.singh@example.com',",
+      "  'Seaview', '2026-12-21');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The table has six columns, but there were only five values.</li><li>The city goes before the date, in the order of the columns.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "insert-named-columns",
+   "lesson": "insert-named-columns",
+   "title": "Insert with named columns",
+   "intro": "<p>Name the columns in brackets after the table, then give the values in that order. You can leave out a column that has an <strong>automatic number</strong>, such as the primary key, or one that can be empty. A column that is NOT NULL is a <strong>constraint</strong>: SQL refuses a row that leaves it out. One INSERT can add <strong>several rows</strong>, with commas between the brackets.</p>",
+   "terms": [
+    {
+     "term": "Automatic number",
+     "say": "A primary key that SQL fills in for you when you leave it out."
+    },
+    {
+     "term": "Constraint",
+     "say": "A rule a column must follow. SQL refuses a row that breaks it."
+    },
+    {
+     "term": "Several rows",
+     "say": "One INSERT can add many rows, with commas between the brackets."
+    }
+   ],
+   "steps": [
+    "Type <code>INSERT INTO</code>, the table name and the column names in brackets.",
+    "Leave out the primary key, and any column that can be empty.",
+    "On the next line, type <code>VALUES</code> and the values in the same order as your list.",
+    "For more rows, put a comma after each bracket except the last."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-insert-named.svg",
+     "alt": "Insert with named columns. INSERT INTO games (title, genre, platform, price, stock, release_date) lists six columns. The values follow in the same order. The game_id column is not in the list, so SQL fills it in with the next number, 41. A column that is left out and has no automatic number is empty, as the city of a new customer."
+    }
+   ],
+   "example": {
+    "title": "a customer with no city",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The new customer gets an automatic customer_id, and no city.</p>",
+    "code": [
+     "INSERT INTO customers",
+     "  (first_name, last_name,",
+     "  email, joined)",
+     "VALUES ('Tara', 'Singh',",
+     "  'tara.singh@example.com',",
+     "  '2026-12-21');",
+     "SELECT * FROM customers",
+     "WHERE customer_id = 26;"
+    ],
+    "explain": [
+     "customer_id 26 was made for you.",
+     "The city is NULL: it was left out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "INSERT INTO customers\n  (first_name, last_name,\n  joined)\nVALUES (...);",
+     "why": "The email column is NOT NULL, so a customer must have one. SQL stops with an error.",
+     "right": "(first_name, last_name,\n  email, joined)"
+    },
+    {
+     "wrong": "INSERT INTO games\n  (title, price)\nVALUES (4.99, 'Zap');",
+     "why": "The values must follow your own list. Here the price would go in the title column.",
+     "right": "VALUES ('Zap', 4.99);"
+    }
+   ],
+   "remember": [
+    "Name the columns in brackets after the table, then give the values in that order.",
+    "You can leave out a column that has an automatic number or can be empty.",
+    "You cannot leave out a NOT NULL column.",
+    "Put commas between brackets to add several rows in one INSERT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A game with named columns",
+     "task": "<p>Add Moon Match (Puzzle, Handheld, price 5.99, stock 15, released 2026-12-05). Name the columns and leave out game_id.</p>",
+     "starter": [
+      "-- Add Moon Match"
+     ],
+     "solution": [
+      "INSERT INTO games",
+      "  (title, genre, platform,",
+      "  price, stock, release_date)",
+      "VALUES ('Moon Match',",
+      "  'Puzzle', 'Handheld',",
+      "  5.99, 15, '2026-12-05');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Six names, six values, in the same order.</li><li>game_id is made for you.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two customers at once",
+     "task": "<p>Add Tara Singh and Leo Park (leo.park@example.com), both joined 2026-12-21. Leave out the city.</p>",
+     "starter": [
+      "-- Add two customers"
+     ],
+     "solution": [
+      "INSERT INTO customers",
+      "  (first_name, last_name,",
+      "  email, joined)",
+      "VALUES ('Tara', 'Singh',",
+      "  'tara.singh@example.com',",
+      "  '2026-12-21'),",
+      "  ('Leo', 'Park',",
+      "  'leo.park@example.com',",
+      "  '2026-12-21');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One INSERT, two brackets, a comma between them.</li><li>Both customers get an automatic number.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The missing email",
+     "task": "<p>Fix the statement so that it adds Tara Singh. Her email is tara.singh@example.com.</p>",
+     "starter": [
+      "INSERT INTO customers",
+      "  (first_name, last_name,",
+      "  joined)",
+      "VALUES ('Tara', 'Singh',",
+      "  '2026-12-21');"
+     ],
+     "solution": [
+      "INSERT INTO customers",
+      "  (first_name, last_name,",
+      "  email, joined)",
+      "VALUES ('Tara', 'Singh',",
+      "  'tara.singh@example.com',",
+      "  '2026-12-21');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The email column is NOT NULL, so it cannot be left out.</li><li>Add it to the list and to VALUES, in the same place.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "update-and-set",
+   "lesson": "update-and-set",
+   "title": "UPDATE and SET",
+   "intro": "<p><strong>UPDATE</strong> changes values in rows that are already in a table. <strong>SET</strong> says which column gets which new value, and <strong>WHERE</strong> picks the rows. To change several columns, put a comma between the changes. The new value can use the old one: <code>stock = stock + 10</code> adds 10 to the stock that is there now.</p>",
+   "terms": [
+    {
+     "term": "UPDATE",
+     "say": "Changes values in rows that are already there."
+    },
+    {
+     "term": "SET",
+     "say": "Says which column gets which new value."
+    }
+   ],
+   "steps": [
+    "Type <code>UPDATE</code> and the table name.",
+    "On the next line, type <code>SET</code>, the column, an equals sign and the new value.",
+    "Add <code>WHERE</code> and a test that picks the row.",
+    "Run it, then run a SELECT to check."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-update-set.svg",
+     "alt": "UPDATE and SET. The statement UPDATE games SET price = 14.99 WHERE game_id = 1; finds the row where game_id is 1, which is Space Racer. SET changes its price from 19.99 to 14.99. The other rows do not change."
+    }
+   ],
+   "example": {
+    "title": "a price cut",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The check at the end shows the new price.</p>",
+    "code": [
+     "UPDATE games",
+     "SET price = 14.99",
+     "WHERE game_id = 1;",
+     "SELECT title, price",
+     "FROM games",
+     "WHERE game_id = 1;"
+    ],
+    "explain": [
+     "Only game 1 matches the WHERE, so only its price changes.",
+     "The check shows Space Racer at 14.99."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SET price = 14.99\n  stock = 20",
+     "why": "There is no comma between the two changes. SQL stops with an error.",
+     "right": "SET price = 14.99,\n  stock = 20"
+    },
+    {
+     "wrong": "SET stock = stock + 10,\nWHERE game_id = 8;",
+     "why": "A comma after the last change makes SQL get stuck at WHERE.",
+     "right": "SET stock = stock + 10\nWHERE game_id = 8;"
+    }
+   ],
+   "remember": [
+    "UPDATE changes rows that are already in the table.",
+    "SET gives the new value. Use commas to change several columns.",
+    "WHERE picks which rows change.",
+    "SET can use the old value: <code>price = price - 2</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new price",
+     "task": "<p>Drum Planet, game 2, now costs 24.99. Change its price.</p>",
+     "starter": [
+      "-- Game 2: price 24.99"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET price = 24.99",
+      "WHERE game_id = 2;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>SET gives the new price, WHERE picks game 2.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two changes at once",
+     "task": "<p>Tiny Quest, game 5, now costs 6.99 and has 40 in stock. Change both in one statement.</p>",
+     "starter": [
+      "-- Game 5: price and stock"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET price = 6.99,",
+      "  stock = 40",
+      "WHERE game_id = 5;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A comma between the two changes, none after the last.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The extra comma",
+     "task": "<p>Fix the statement so that it adds 10 to the stock of game 8.</p>",
+     "starter": [
+      "UPDATE games",
+      "SET stock = stock + 10,",
+      "WHERE game_id = 8;"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET stock = stock + 10",
+      "WHERE game_id = 8;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The comma after the last change made SQL get stuck at WHERE.</li><li>Take it away and the statement runs.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "why-update-needs-where",
+   "lesson": "why-update-needs-where",
+   "title": "Why UPDATE needs WHERE",
+   "intro": "<p>With no WHERE, UPDATE changes <strong>every row</strong> in the table. SQL does not ask \"are you sure?\", and there is <strong>no undo</strong>. In this course, Reset database puts the shop back. A safe habit: write a SELECT with the same WHERE first, look at the rows, then change SELECT into UPDATE. Always read the rows-changed number in the yellow box.</p>",
+   "terms": [
+    {
+     "term": "Every row",
+     "say": "With no WHERE, a change hits every row in the table."
+    },
+    {
+     "term": "No undo",
+     "say": "SQL cannot take a change back. Only Reset database does."
+    }
+   ],
+   "steps": [
+    "Write the statement with its WHERE line first.",
+    "Check which rows match: <code>SELECT * FROM games WHERE ...</code>",
+    "Change SELECT into UPDATE and add SET.",
+    "Run it and read the rows-changed number. Is it what you expected?"
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-update-all.svg",
+     "alt": "UPDATE with no WHERE changes every row. On the left, UPDATE games SET stock = 0 WHERE game_id = 11; changes one row: 1 row changed. On the right, UPDATE games SET stock = 0; changes all 40 rows: 40 rows changed. There is no undo, so forgetting WHERE can empty the whole shop."
+    }
+   ],
+   "example": {
+    "title": "a change with a WHERE",
+    "intro": "<p>Click <strong>Try it</strong> and press Run, then take the WHERE line away and run it again. Press Reset database to put the shop back.</p>",
+    "code": [
+     "UPDATE games",
+     "SET stock = 0",
+     "WHERE platform = 'Console';"
+    ],
+    "explain": [
+     "With the WHERE, 10 rows are changed.",
+     "Without it, all 40 rows change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "UPDATE games\nSET price = 39.99;",
+     "why": "No WHERE, so all 40 games now cost 39.99. There is no undo.",
+     "right": "UPDATE games\nSET price = 39.99\nWHERE game_id = 4;"
+    },
+    {
+     "wrong": "WHERE game_id = 4 is optional",
+     "why": "WHERE is the only thing that limits the rows. Leave it out and every row changes.",
+     "right": "Always write WHERE, and check with a SELECT first."
+    }
+   ],
+   "remember": [
+    "Without WHERE, UPDATE changes every row.",
+    "There is no undo. Only Reset database brings the shop back.",
+    "Check the rows with SELECT and the same WHERE before you UPDATE.",
+    "Look at the \"rows changed\" number. Is it what you expected?"
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One game sold out",
+     "task": "<p>Set the stock of game 11 to 0, and change nothing else.</p>",
+     "starter": [
+      "-- Game 11: stock 0"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET stock = 0",
+      "WHERE game_id = 11;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The yellow box says 1 row was changed.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A whole platform",
+     "task": "<p>Set the stock to 0 for every Phone game.</p>",
+     "starter": [
+      "-- Phone games: stock 0"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET stock = 0",
+      "WHERE platform = 'Phone';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are 12 Phone games, so 12 rows are changed.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The forgotten WHERE",
+     "task": "<p>Only customer 9 moved to Seaview. The statement would move every customer. Fix it, and press Reset database first if you ran it.</p>",
+     "starter": [
+      "UPDATE customers",
+      "SET city = 'Seaview';"
+     ],
+     "solution": [
+      "UPDATE customers",
+      "SET city = 'Seaview'",
+      "WHERE customer_id = 9;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Without WHERE, all 25 customers move.</li><li>WHERE customer_id = 9 picks one row.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "delete-rows",
+   "lesson": "delete-rows",
+   "title": "DELETE and WHERE",
+   "intro": "<p><strong>DELETE FROM</strong> removes whole rows from a table. Add WHERE to say which rows. With no WHERE, every row is removed and the table is left empty. Use the primary key in WHERE to remove exactly one row. DELETE removes whole rows: to change one value, use UPDATE.</p>",
+   "terms": [
+    {
+     "term": "DELETE FROM",
+     "say": "Removes rows from a table."
+    }
+   ],
+   "steps": [
+    "Type <code>DELETE FROM</code> and the table name.",
+    "On the next line, type <code>WHERE</code> and a test that picks the rows.",
+    "End with a semicolon and press Run.",
+    "Read the rows-changed number, then check with a SELECT."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-delete-row.svg",
+     "alt": "Removing a row with DELETE. The statement DELETE FROM games WHERE game_id = 29; finds the row for Lava Builder and removes the whole row. The games table goes from 40 rows to 39 rows. The other rows stay. Without WHERE, every row would be removed."
+    }
+   ],
+   "example": {
+    "title": "removing a game",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Game 29 has never been sold, so no order uses it.</p>",
+    "code": [
+     "DELETE FROM games",
+     "WHERE game_id = 29;",
+     "SELECT COUNT(*) AS games",
+     "FROM games;"
+    ],
+    "explain": [
+     "One row is removed.",
+     "The count now says 39."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "DELETE games\nWHERE game_id = 29;",
+     "why": "The word FROM is missing, so SQL stops with an error.",
+     "right": "DELETE FROM games\nWHERE game_id = 29;"
+    },
+    {
+     "wrong": "DELETE FROM games;",
+     "why": "No WHERE, so every game is removed.",
+     "right": "DELETE FROM games\nWHERE game_id = 29;"
+    }
+   ],
+   "remember": [
+    "DELETE FROM removes whole rows.",
+    "Without WHERE, DELETE removes every row in the table.",
+    "Use the primary key in WHERE to remove exactly one row.",
+    "DELETE removes whole rows. To change one value, use UPDATE."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Remove a customer",
+     "task": "<p>Remove customer 13, Jack Rossi. He has never ordered.</p>",
+     "starter": [
+      "-- Remove customer 13"
+     ],
+     "solution": [
+      "DELETE FROM customers",
+      "WHERE customer_id = 13;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One row is removed.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Remove by title",
+     "task": "<p>Remove the game titled Lava Builder. Do not use the game_id.</p>",
+     "starter": [
+      "-- Remove Lava Builder"
+     ],
+     "solution": [
+      "DELETE FROM games",
+      "WHERE title = 'Lava Builder';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text goes in single quotes.</li><li>Only one game has that title.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The missing word",
+     "task": "<p>Fix the statement so that it removes game 29.</p>",
+     "starter": [
+      "DELETE games",
+      "WHERE game_id = 29;"
+     ],
+     "solution": [
+      "DELETE FROM games",
+      "WHERE game_id = 29;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>DELETE must be followed by FROM.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "check-your-change",
+   "lesson": "check-your-change",
+   "title": "Check your change with SELECT",
+   "intro": "<p>A <strong>check query</strong> is a SELECT you run after a change, to see what happened. Use the same WHERE in the SELECT as in the change. When a statement shows no table, the yellow box gives the <strong>rows changed</strong> number. Count the rows before and after. Run a changing statement once: running INSERT twice adds the row twice, or gives an error.</p>",
+   "terms": [
+    {
+     "term": "Check query",
+     "say": "A SELECT you run after a change to see what happened."
+    },
+    {
+     "term": "Rows changed",
+     "say": "How many rows INSERT, UPDATE or DELETE touched. Check it is the number you expected."
+    }
+   ],
+   "steps": [
+    "Write a SELECT with the same WHERE, and look at the rows.",
+    "Run the UPDATE, INSERT or DELETE once.",
+    "Read the rows-changed number in the yellow box.",
+    "Run the SELECT again and compare."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-check-change.svg",
+     "alt": "Check your change with SELECT. Step 1: look at the row with a SELECT and the same WHERE, stock 3. Step 2: run the UPDATE with the same WHERE and see Done. 1 row was changed. Step 3: run the SELECT again and see stock 13. The same WHERE in the SELECT and in the UPDATE means you look at the rows you changed."
+    }
+   ],
+   "example": {
+    "title": "change and check",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The check shows the new stock.</p>",
+    "code": [
+     "UPDATE games",
+     "SET stock = stock + 10",
+     "WHERE game_id = 11;",
+     "SELECT title, stock",
+     "FROM games",
+     "WHERE game_id = 11;"
+    ],
+    "explain": [
+     "Bubble Tactics had 3 in stock. It now has 13.",
+     "The WHERE is the same in both statements."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "UPDATE ... WHERE game_id = 1;\nSELECT ... WHERE game_id = 2;",
+     "why": "The check looks at a different row from the change, so it proves nothing.",
+     "right": "Use the same WHERE in both."
+    },
+    {
+     "wrong": "Run the INSERT again to be sure",
+     "why": "A second run adds the row again, or stops with an error because the key is used.",
+     "right": "Run it once, then check with SELECT."
+    }
+   ],
+   "remember": [
+    "After a change, run a SELECT to see the result.",
+    "Use the same WHERE in your SELECT as in your change.",
+    "Count the rows before and after.",
+    "Run a changing statement once. Running INSERT twice adds the row twice or gives an error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Look first",
+     "task": "<p>Write the check query that shows the title and stock of game 11.</p>",
+     "starter": [
+      "-- Title and stock of game 11"
+     ],
+     "solution": [
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE game_id = 11;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The same WHERE you would use in an UPDATE.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Change and check",
+     "task": "<p>Set the price of game 3 to 9.99, then show its title and price.</p>",
+     "starter": [
+      "-- Change game 3, check it"
+     ],
+     "solution": [
+      "UPDATE games",
+      "SET price = 9.99",
+      "WHERE game_id = 3;",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE game_id = 3;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The check shows Frost Dash at 9.99.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Delete and count",
+     "task": "<p>Remove customer 13, then count the customers with a column called customers.</p>",
+     "starter": [
+      "-- Remove 13, then count"
+     ],
+     "solution": [
+      "DELETE FROM customers",
+      "WHERE customer_id = 13;",
+      "SELECT COUNT(*) AS customers",
+      "FROM customers;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There were 25 customers, so 24 are left.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

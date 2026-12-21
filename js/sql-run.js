@@ -223,6 +223,9 @@
     if ((m = /(\d+) values for (\d+) columns/i.exec(msg))) {
       return { line: stmtLine, html: "You gave " + m[1] + " values for " + m[2] + " columns. Give one value for each column." };
     }
+    if ((m = /table (\w+) has (\d+) columns but (\d+) values were supplied/i.exec(msg))) {
+      return { line: stmtLine, html: "You gave " + m[3] + " values, but the " + code(m[1]) + " table has " + m[2] + " columns. Give one value for each column." };
+    }
     if (/ambiguous column name: (\w+)/i.test(msg)) {
       var amb = /ambiguous column name: (\w+)/i.exec(msg)[1];
       return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code("games." + amb) + "." };
