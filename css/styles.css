@@ -8537,6 +8537,8 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cell.is-inrange { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xl-green) 45%, transparent); }
 .xl-cell.is-copied { outline: 2px dashed var(--xl-green); outline-offset: -3px; }
 .xl-cell.is-fillprev { outline: 2px dashed var(--text-muted); outline-offset: -3px; }
+.xl-cell.is-refsel { outline: 2px dashed var(--xl-green); outline-offset: -3px; background-color: var(--xl-sel-bg); }   /* cells just put in a formula */
+.xl.is-pointing .xl-cell { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }   /* a finger drags a range; the row and column headings still scroll the sheet */
 .xl-fill { position: absolute; z-index: 4; width: 8px; height: 8px; background: var(--xl-green); border: 1px solid var(--surface); cursor: crosshair; touch-action: none; }
 .xl-fill[hidden] { display: none; }
 .xl-fillbar { margin-top: 10px; }
