@@ -1866,6 +1866,7 @@
         if (!last.total) { sqlNote("is-info", "No rows matched. The query worked, but nothing in the table fits it."); }
       } else if (!r.error) {
         sqlNote("is-info", r.changes ? "Done. " + nice(r.changes) + (r.changes === 1 ? " row was changed." : " rows were changed.") + " Use SELECT to see the table."
+          : /\b(CREATE|ALTER|DROP)\s+TABLE\b/i.test(SR.blank(area.value)) ? "Done. Your table change was made. Look at the Tables panel, and use SELECT to see the rows."
           : /\S/.test(SR.blank(area.value).replace(/;/g, "")) ? "Done. Your code ran, but it did not ask for any rows. Use SELECT to see data." : "Type a query first, such as SELECT * FROM games;");
       }
       if (r.error) { sqlNote("is-err", SR.errorText(r.error)); }

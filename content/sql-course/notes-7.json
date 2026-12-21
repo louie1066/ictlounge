@@ -1,0 +1,788 @@
+{
+ "title": "Section 7 notes: Making Your Own Tables",
+ "summary": "Step-by-step notes for Section 7: making a table with CREATE TABLE, choosing data types, primary keys and AUTOINCREMENT, NOT NULL and DEFAULT, adding rows to your own table, and changing or dropping tables, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "create-table",
+   "lesson": "create-table",
+   "title": "Making a table with CREATE TABLE",
+   "intro": "<p><strong>CREATE TABLE</strong> makes a new table. Write its name, then put the columns in brackets. Each column needs a <strong>column definition</strong>: its name, then its data type, with a comma between the columns. A new table is an <strong>empty table</strong>: it has its columns, but no rows yet. Names use letters, numbers and _, with no spaces.</p>",
+   "terms": [
+    {
+     "term": "CREATE TABLE",
+     "say": "Makes a new, empty table."
+    },
+    {
+     "term": "Column definition",
+     "say": "A column's name and its data type, written in the brackets."
+    },
+    {
+     "term": "Empty table",
+     "say": "A table with its columns but no rows yet."
+    }
+   ],
+   "steps": [
+    "Type <code>CREATE TABLE</code> and the name of your table, then an opening bracket.",
+    "Write each column on its own line: the name, then the type.",
+    "Put a comma at the end of every column line except the last.",
+    "Close the bracket, end with a semicolon and press Run."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-create-table.svg",
+     "alt": "CREATE TABLE anatomy. The statement CREATE TABLE pets (pet_id INTEGER, name TEXT, age INTEGER); makes a new table called pets. Inside the brackets each column has a name and a type: pet_id INTEGER, name TEXT and age INTEGER. The new table has the three column headings and 0 rows."
+    }
+   ],
+   "example": {
+    "title": "making a pets table",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The count shows that the new table is empty. Look at the Tables panel to see the new table.</p>",
+    "code": [
+     "CREATE TABLE pets (",
+     "  pet_id INTEGER,",
+     "  name TEXT,",
+     "  age INTEGER",
+     ");",
+     "SELECT COUNT(*) AS pets",
+     "FROM pets;"
+    ],
+    "explain": [
+     "Three columns, each with a name and a type.",
+     "The count is 0, because no rows were added."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "  author TEXT\n  pages INTEGER",
+     "why": "A comma is missing. SQL does not stop. It reads the two lines as one column, so the table has a column too few.",
+     "right": "  author TEXT,\n  pages INTEGER"
+    },
+    {
+     "wrong": "CREATE TABLE my pets (",
+     "why": "A table name cannot have a space, so SQL stops with an error.",
+     "right": "CREATE TABLE my_pets ("
+    }
+   ],
+   "remember": [
+    "CREATE TABLE makes a new, empty table.",
+    "Put each column's name and type in brackets, with commas between them.",
+    "Use letters, numbers and _ in names. No spaces, and do not start with a number.",
+    "A table name that is already used gives an error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A table of pets",
+     "task": "<p>Make a table called pets. It has two columns: name (text) and age (a whole number).</p>",
+     "starter": [
+      "-- Make the pets table"
+     ],
+     "solution": [
+      "CREATE TABLE pets (",
+      "  name TEXT,",
+      "  age INTEGER",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each column has a name and a type.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A table of teachers",
+     "task": "<p>Make a table called teachers with three columns: name (text), subject (text) and room (a whole number).</p>",
+     "starter": [
+      "-- Make the teachers table"
+     ],
+     "solution": [
+      "CREATE TABLE teachers (",
+      "  name TEXT,",
+      "  subject TEXT,",
+      "  room INTEGER",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Three columns, with commas between them and not after the last.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the table name",
+     "task": "<p>The statement stops with an error. Fix it.</p>",
+     "starter": [
+      "CREATE TABLE my cars (",
+      "  brand TEXT",
+      ");"
+     ],
+     "solution": [
+      "CREATE TABLE my_cars (",
+      "  brand TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A name cannot have a space.</li><li>Use an underscore, my_cars.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "choosing-data-types",
+   "lesson": "choosing-data-types",
+   "title": "Choosing data types",
+   "intro": "<p>Every column holds one kind of fact. The <strong>data type</strong> says which kind. <strong>INTEGER</strong> is for whole numbers, <strong>TEXT</strong> is for words and letters, and <strong>REAL</strong> is for numbers with a decimal point. A <strong>DATE</strong> is kept as text with the year first. Phone numbers and codes are TEXT, because an INTEGER drops a 0 at the start. SQLite lets a wrong type in, but other databases refuse it, so pick the right type anyway.</p>",
+   "terms": [
+    {
+     "term": "Data type",
+     "say": "The kind of facts a column holds."
+    },
+    {
+     "term": "INTEGER",
+     "say": "Whole numbers, such as a year or a score."
+    },
+    {
+     "term": "TEXT",
+     "say": "Words and letters. Phone numbers go here too, so a 0 at the start is kept."
+    },
+    {
+     "term": "REAL",
+     "say": "Numbers with a decimal point, such as a price."
+    },
+    {
+     "term": "DATE",
+     "say": "For dates. SQLite keeps them as text, with the year first."
+    }
+   ],
+   "steps": [
+    "Look at the facts the column will hold: words, whole numbers, decimals or dates.",
+    "Choose TEXT, INTEGER, REAL or DATE to match.",
+    "Ask: could it start with a 0? If so, choose TEXT.",
+    "Write the type after the column's name."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-column-types.svg",
+     "alt": "Four data types. INTEGER holds whole numbers, such as 2024 or 12. TEXT holds words and letters, such as 'Rex' or '0712345'. REAL holds numbers with a decimal point, such as 6.99. DATE holds a date, which SQLite keeps as text with the year first, such as '2026-12-21'."
+    }
+   ],
+   "example": {
+    "title": "four types in one table",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Each column holds its own kind of fact.</p>",
+    "code": [
+     "CREATE TABLE puppies (",
+     "  name TEXT,",
+     "  age INTEGER,",
+     "  weight REAL,",
+     "  born DATE",
+     ");",
+     "INSERT INTO puppies",
+     "VALUES ('Rex', 2, 12.5,",
+     "  '2024-05-01');",
+     "SELECT * FROM puppies;"
+    ],
+    "explain": [
+     "Words are TEXT, the age is an INTEGER and the weight is REAL.",
+     "The date is written year first, in quotes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "phone INTEGER",
+     "why": "A phone number is not a number to add up. An INTEGER drops a 0 at the start, so 0712345 becomes 712345.",
+     "right": "phone TEXT"
+    },
+    {
+     "wrong": "'21/12/2026'",
+     "why": "Written day first, dates do not sort in the right order. Put the year first.",
+     "right": "'2026-12-21'"
+    }
+   ],
+   "remember": [
+    "Pick the type that fits the facts: INTEGER, TEXT, REAL or DATE.",
+    "Phone numbers and codes are TEXT, because an INTEGER drops a 0 at the start.",
+    "Dates are written as year-month-day, like '2026-12-21'.",
+    "SQLite lets a wrong type in, but other databases refuse it. Pick the right type anyway."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A table of cars",
+     "task": "<p>Make a table called cars with brand (text), year (a whole number) and price (a decimal).</p>",
+     "starter": [
+      "-- Make the cars table"
+     ],
+     "solution": [
+      "CREATE TABLE cars (",
+      "  brand TEXT,",
+      "  year INTEGER,",
+      "  price REAL",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A price has a decimal point, so REAL.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A table of friends",
+     "task": "<p>Make a table called friends with name (text), phone (a number that can start with 0) and birthday (a date).</p>",
+     "starter": [
+      "-- Make the friends table"
+     ],
+     "solution": [
+      "CREATE TABLE friends (",
+      "  name TEXT,",
+      "  phone TEXT,",
+      "  birthday DATE",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The phone number is TEXT, so a 0 at the start stays.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wrong type",
+     "task": "<p>This table runs, but the phone column has the wrong type. Fix it, and press Reset database first.</p>",
+     "starter": [
+      "CREATE TABLE contacts (",
+      "  name TEXT,",
+      "  phone INTEGER",
+      ");"
+     ],
+     "solution": [
+      "CREATE TABLE contacts (",
+      "  name TEXT,",
+      "  phone TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An INTEGER would drop the 0 at the start of a phone number.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "primary-key-and-autoincrement",
+   "lesson": "primary-key-and-autoincrement",
+   "title": "PRIMARY KEY and AUTOINCREMENT",
+   "intro": "<p>A <strong>PRIMARY KEY</strong> is the column that is different in every row. <strong>AUTOINCREMENT</strong> makes SQL count for you: each new row gets the next number, and a number is never used twice. It only works on a column that is exactly <code>INTEGER PRIMARY KEY</code>. Then you can leave the key out of your INSERT.</p>",
+   "terms": [
+    {
+     "term": "PRIMARY KEY",
+     "say": "The column that is different in every row."
+    },
+    {
+     "term": "AUTOINCREMENT",
+     "say": "SQL gives each new row the next number and never uses a number twice."
+    }
+   ],
+   "steps": [
+    "Write the key column first, with the type <code>INTEGER</code>.",
+    "After the type, write <code>PRIMARY KEY</code>, then <code>AUTOINCREMENT</code>.",
+    "Add the other columns, with commas between.",
+    "When you INSERT, name the other columns and leave the key out."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-primary-auto.svg",
+     "alt": "AUTOINCREMENT counts for you. Three rows are added with only a name: Rex, Mia and Sam. SQL gives them pet_id 1, 2 and 3. If row 3 is deleted and Zed is added, Zed gets pet_id 4, not 3, because AUTOINCREMENT never uses a number twice."
+    }
+   ],
+   "example": {
+    "title": "numbers made for you",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. You give only names, and SQL gives the numbers.</p>",
+    "code": [
+     "CREATE TABLE pets (",
+     "  pet_id INTEGER PRIMARY KEY",
+     "    AUTOINCREMENT,",
+     "  name TEXT",
+     ");",
+     "INSERT INTO pets (name)",
+     "VALUES ('Rex'), ('Mia'),",
+     "  ('Sam');",
+     "SELECT * FROM pets;"
+    ],
+    "explain": [
+     "The rows get pet_id 1, 2 and 3.",
+     "If you delete row 3, the next row gets 4, not 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "pet_id INT PRIMARY KEY\n  AUTOINCREMENT,",
+     "why": "AUTOINCREMENT only works on INTEGER. INT is a different word, so SQL stops with an error.",
+     "right": "pet_id INTEGER PRIMARY KEY\n  AUTOINCREMENT,"
+    },
+    {
+     "wrong": "VALUES (1, 'Rex');\nVALUES (1, 'Mia');",
+     "why": "Both rows use the key 1. A key must be different in every row, so SQL stops with an error.",
+     "right": "Leave the key out and let AUTOINCREMENT count."
+    }
+   ],
+   "remember": [
+    "A PRIMARY KEY is different in every row.",
+    "INTEGER PRIMARY KEY AUTOINCREMENT makes SQL count for you: 1, 2, 3.",
+    "Leave the key out of your INSERT and SQL fills it in.",
+    "AUTOINCREMENT never reuses a number, even after you delete a row."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A table with a key",
+     "task": "<p>Make a table called staff. The key, staff_id, counts for you. Add a name column (text).</p>",
+     "starter": [
+      "-- Make the staff table"
+     ],
+     "solution": [
+      "CREATE TABLE staff (",
+      "  staff_id INTEGER PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>INTEGER PRIMARY KEY AUTOINCREMENT, on two lines to keep them short.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Let SQL number the rows",
+     "task": "<p>The table is made for you. Add two people to it, Ada Kay and Max Rowe, without giving a staff_id.</p>",
+     "starter": [
+      "CREATE TABLE staff (",
+      "  staff_id INTEGER PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT",
+      ");",
+      "-- Add the two people"
+     ],
+     "solution": [
+      "CREATE TABLE staff (",
+      "  staff_id INTEGER PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT",
+      ");",
+      "INSERT INTO staff (name)",
+      "VALUES ('Ada Kay'),",
+      "  ('Max Rowe');",
+      "SELECT * FROM staff;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>They get the numbers 1 and 2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "INT or INTEGER?",
+     "task": "<p>The statement stops with an error. Fix it.</p>",
+     "starter": [
+      "CREATE TABLE rooms (",
+      "  room_id INT PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT",
+      ");"
+     ],
+     "solution": [
+      "CREATE TABLE rooms (",
+      "  room_id INTEGER PRIMARY KEY",
+      "    AUTOINCREMENT,",
+      "  name TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>AUTOINCREMENT needs the type INTEGER, not INT.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "not-null-and-default",
+   "lesson": "not-null-and-default",
+   "title": "NOT NULL and DEFAULT",
+   "intro": "<p><strong>NOT NULL</strong> is a rule: the column can never be empty, so an INSERT must give it a value. <strong>DEFAULT</strong> gives a column a value to use when you leave it out. If you do give a value, SQL uses yours. A column can have both rules, one after the other. A NOT NULL column with no DEFAULT must be in every INSERT.</p>",
+   "terms": [
+    {
+     "term": "NOT NULL",
+     "say": "A rule: this column can never be empty."
+    },
+    {
+     "term": "DEFAULT",
+     "say": "The value SQL uses when you leave the column out."
+    }
+   ],
+   "steps": [
+    "After the column's type, write <code>NOT NULL</code> if it must always have a value.",
+    "Write <code>DEFAULT</code> and a value if it should start with one.",
+    "Text values go in single quotes. Numbers do not.",
+    "In your INSERT, leave out a column that has a DEFAULT, to use it."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-not-null-default.svg",
+     "alt": "NOT NULL and DEFAULT. A table has a name column that is NOT NULL and a city column with DEFAULT 'Unknown'. An INSERT with only a city is refused, because name must have a value. An INSERT with only a name works, and city is filled in with Unknown."
+    }
+   ],
+   "example": {
+    "title": "a name that is needed",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The city is left out, so it gets the default.</p>",
+    "code": [
+     "CREATE TABLE members (",
+     "  name TEXT NOT NULL,",
+     "  city TEXT DEFAULT 'Unknown'",
+     ");",
+     "INSERT INTO members (name)",
+     "VALUES ('Mia');",
+     "SELECT * FROM members;"
+    ],
+    "explain": [
+     "The name was given. The city was not.",
+     "SQL used the DEFAULT: Unknown."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "INSERT INTO members (city)\nVALUES ('Seaview');",
+     "why": "The name is NOT NULL and has no DEFAULT, so it must be in the INSERT.",
+     "right": "INSERT INTO members\n  (name, city)\nVALUES ('Mia', 'Seaview');"
+    },
+    {
+     "wrong": "city TEXT DEFAULT Unknown",
+     "why": "A text value needs single quotes, in a DEFAULT as everywhere else.",
+     "right": "city TEXT DEFAULT 'Unknown'"
+    }
+   ],
+   "remember": [
+    "NOT NULL means the column must always have a value.",
+    "DEFAULT is the value SQL uses when you leave the column out.",
+    "You can still give a column with a DEFAULT its own value.",
+    "A NOT NULL column with no DEFAULT must be in every INSERT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A column that is needed",
+     "task": "<p>Make a table called clubs with name (text, NOT NULL) and room (text).</p>",
+     "starter": [
+      "-- Make the clubs table"
+     ],
+     "solution": [
+      "CREATE TABLE clubs (",
+      "  name TEXT NOT NULL,",
+      "  room TEXT",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>NOT NULL goes after the type.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A starting value",
+     "task": "<p>Make a table called tickets with seat (text, NOT NULL) and price (a decimal, DEFAULT 5.5). Then add a ticket for seat A1 with no price.</p>",
+     "starter": [
+      "-- Make the tickets table",
+      "-- Add seat A1"
+     ],
+     "solution": [
+      "CREATE TABLE tickets (",
+      "  seat TEXT NOT NULL,",
+      "  price REAL DEFAULT 5.5",
+      ");",
+      "INSERT INTO tickets (seat)",
+      "VALUES ('A1');",
+      "SELECT * FROM tickets;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Seat A1 gets the price 5.5.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The missing name",
+     "task": "<p>The INSERT stops with an error. Fix it, so that the row Mia, Seaview is added.</p>",
+     "starter": [
+      "CREATE TABLE members (",
+      "  name TEXT NOT NULL,",
+      "  city TEXT",
+      ");",
+      "INSERT INTO members (city)",
+      "VALUES ('Seaview');"
+     ],
+     "solution": [
+      "CREATE TABLE members (",
+      "  name TEXT NOT NULL,",
+      "  city TEXT",
+      ");",
+      "INSERT INTO members",
+      "  (name, city)",
+      "VALUES ('Mia', 'Seaview');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>name is NOT NULL, so it needs a value.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "adding-rows-to-your-table",
+   "lesson": "adding-rows-to-your-table",
+   "title": "Adding rows to your new table",
+   "intro": "<p>A new table has 0 rows. You fill it with INSERT, as you did in Section 6. Name the columns, leave out the key, and run a SELECT to check. UPDATE and DELETE work on your own table too. Your table lives in this editor only, and Reset database removes it.</p>",
+   "terms": [],
+   "steps": [
+    "Make the table with CREATE TABLE.",
+    "Add rows with <code>INSERT INTO</code>, naming the columns and leaving out the key.",
+    "Check with <code>SELECT * FROM</code> and the table's name.",
+    "Fix a row with UPDATE and WHERE, or remove it with DELETE and WHERE."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-new-rows.svg",
+     "alt": "A new table starts empty. Step 1: CREATE TABLE books makes a table with the columns book_id, title, author and pages, and 0 rows. Step 2: an INSERT adds the first row, so the table has 1 row. Step 3: a second INSERT adds another row, so it has 2 rows. SQL gave book_id 1 and 2."
+    }
+   ],
+   "example": {
+    "title": "a table of books",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "CREATE TABLE books (",
+     "  book_id INTEGER PRIMARY KEY",
+     "    AUTOINCREMENT,",
+     "  title TEXT NOT NULL,",
+     "  pages INTEGER",
+     ");",
+     "INSERT INTO books",
+     "  (title, pages)",
+     "VALUES ('Moon Pirates', 240),",
+     "  ('Cake Wars', 180);",
+     "SELECT * FROM books;"
+    ],
+    "explain": [
+     "One INSERT adds two rows.",
+     "The rows get book_id 1 and 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(title, pages)\nVALUES (240, 'Moon Pirates');",
+     "why": "The values are in the wrong order. SQLite does not stop: it puts the number in the title and the words in pages.",
+     "right": "(title, pages)\nVALUES ('Moon Pirates', 240);"
+    },
+    {
+     "wrong": "Run the INSERT twice",
+     "why": "With an automatic key, each run adds the row again, so you have two of the same book.",
+     "right": "Run it once, then check with SELECT."
+    }
+   ],
+   "remember": [
+    "Name the columns in your INSERT, so the order cannot go wrong.",
+    "Run SELECT * after an INSERT to check the table.",
+    "A new table has 0 rows until you add some.",
+    "Your table lives in this editor only. Reset database removes it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more book",
+     "task": "<p>The books table is made for you. Add one book: Blue Cat, 96 pages.</p>",
+     "starter": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "-- Add Blue Cat"
+     ],
+     "solution": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "INSERT INTO books",
+      "  (title, pages)",
+      "VALUES ('Blue Cat', 96);",
+      "SELECT * FROM books;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Name the columns, then give the values in that order.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add, change, remove",
+     "task": "<p>Add two books, then change Cake Wars to 200 pages, and remove Blue Cat.</p>",
+     "starter": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "-- Add Cake Wars (180) and",
+      "-- Blue Cat (96), then change",
+      "-- and remove"
+     ],
+     "solution": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "INSERT INTO books",
+      "VALUES ('Cake Wars', 180),",
+      "  ('Blue Cat', 96);",
+      "UPDATE books",
+      "SET pages = 200",
+      "WHERE title = 'Cake Wars';",
+      "DELETE FROM books",
+      "WHERE title = 'Blue Cat';",
+      "SELECT * FROM books;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Section 6 works on your own table too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wrong order",
+     "task": "<p>This INSERT runs, but the facts are in the wrong places. Fix it, and press Reset database first.</p>",
+     "starter": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "INSERT INTO books",
+      "  (title, pages)",
+      "VALUES (240, 'Moon Pirates');"
+     ],
+     "solution": [
+      "CREATE TABLE books (",
+      "  title TEXT,",
+      "  pages INTEGER",
+      ");",
+      "INSERT INTO books",
+      "  (title, pages)",
+      "VALUES ('Moon Pirates', 240);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The values follow the order of the column list.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "alter-and-drop-table",
+   "lesson": "alter-and-drop-table",
+   "title": "ALTER TABLE and DROP TABLE",
+   "intro": "<p><strong>ALTER TABLE</strong> changes a table that already exists. <strong>ADD COLUMN</strong> adds a new column. The rows that are already there get NULL in it, or the DEFAULT. A NOT NULL column needs a DEFAULT when you add it. <strong>DROP TABLE</strong> deletes a whole table and all its rows, with no undo, so only drop tables you made yourself. <strong>IF EXISTS</strong> stops an error when the table is already gone.</p>",
+   "terms": [
+    {
+     "term": "ALTER TABLE",
+     "say": "Changes a table that already exists."
+    },
+    {
+     "term": "ADD COLUMN",
+     "say": "Adds a column. Old rows get NULL there, or the DEFAULT."
+    },
+    {
+     "term": "DROP TABLE",
+     "say": "Deletes a whole table and all its rows. There is no undo."
+    },
+    {
+     "term": "IF EXISTS",
+     "say": "Stops an error when the table is already gone."
+    }
+   ],
+   "steps": [
+    "To add a column, write <code>ALTER TABLE</code> and the table's name.",
+    "On the next line, write <code>ADD COLUMN</code>, then the column's name and type.",
+    "Add <code>DEFAULT</code> and a value if the old rows should start with one.",
+    "To delete a table, write <code>DROP TABLE</code> and its name. Check the name twice."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-alter-add.svg",
+     "alt": "ADD COLUMN on a table that already has rows. The pets table has two rows, Rex and Mia, with the columns pet_id and name. ALTER TABLE pets ADD COLUMN colour TEXT; adds a third column. The two old rows get NULL, which means empty, in the new colour column."
+    },
+    {
+     "src": "sql-course/sql-drop-table.svg",
+     "alt": "DROP TABLE removes a whole table. The scrap table has a note column and two rows. DROP TABLE scrap; deletes the table and its rows, and it disappears from the list of tables. There is no undo. The other tables, such as games and customers, are not touched."
+    }
+   ],
+   "example": {
+    "title": "adding a column",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The old rows get the default colour.</p>",
+    "code": [
+     "CREATE TABLE pets (",
+     "  name TEXT",
+     ");",
+     "INSERT INTO pets",
+     "VALUES ('Rex'), ('Mia');",
+     "ALTER TABLE pets",
+     "ADD COLUMN colour TEXT",
+     "  DEFAULT 'brown';",
+     "SELECT * FROM pets;"
+    ],
+    "explain": [
+     "The new column is on the right.",
+     "Rex and Mia were there first, so they get the DEFAULT."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "ADD COLUMN age INTEGER\n  NOT NULL;",
+     "why": "The old rows would have nothing in a NOT NULL column, so SQL stops with an error.",
+     "right": "ADD COLUMN age INTEGER\n  NOT NULL DEFAULT 0;"
+    },
+    {
+     "wrong": "DROP TABLE games;",
+     "why": "This deletes the shop's games table, and every game in it. There is no undo. Press Reset database if you do it by mistake.",
+     "right": "Drop only tables you made yourself."
+    }
+   ],
+   "remember": [
+    "ALTER TABLE ... ADD COLUMN adds a column to a table that already has rows.",
+    "Old rows get NULL in the new column, or its DEFAULT.",
+    "DROP TABLE deletes a table and all its rows. There is no undo.",
+    "Only drop tables you made yourself."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a column",
+     "task": "<p>The pets table is made for you. Add a column called age (a whole number).</p>",
+     "starter": [
+      "CREATE TABLE pets (",
+      "  name TEXT",
+      ");",
+      "-- Add the age column"
+     ],
+     "solution": [
+      "CREATE TABLE pets (",
+      "  name TEXT",
+      ");",
+      "ALTER TABLE pets",
+      "ADD COLUMN age INTEGER;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>ALTER TABLE, then ADD COLUMN, a name and a type.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A starting value",
+     "task": "<p>The pets table has two rows. Add a column called legs (a whole number) that starts at 4 for the old rows.</p>",
+     "starter": [
+      "CREATE TABLE pets (",
+      "  name TEXT",
+      ");",
+      "INSERT INTO pets",
+      "VALUES ('Rex'), ('Mia');",
+      "-- Add the legs column"
+     ],
+     "solution": [
+      "CREATE TABLE pets (",
+      "  name TEXT",
+      ");",
+      "INSERT INTO pets",
+      "VALUES ('Rex'), ('Mia');",
+      "ALTER TABLE pets",
+      "ADD COLUMN legs INTEGER",
+      "  DEFAULT 4;",
+      "SELECT * FROM pets;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both old rows get 4.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "NOT NULL needs a DEFAULT",
+     "task": "<p>The ALTER stops with an error. Fix it so that Rex gets the age 0.</p>",
+     "starter": [
+      "CREATE TABLE pets (",
+      "  name TEXT NOT NULL",
+      ");",
+      "INSERT INTO pets",
+      "VALUES ('Rex');",
+      "ALTER TABLE pets",
+      "ADD COLUMN age INTEGER",
+      "  NOT NULL;"
+     ],
+     "solution": [
+      "CREATE TABLE pets (",
+      "  name TEXT NOT NULL",
+      ");",
+      "INSERT INTO pets",
+      "VALUES ('Rex');",
+      "ALTER TABLE pets",
+      "ADD COLUMN age INTEGER",
+      "  NOT NULL DEFAULT 0;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A NOT NULL column needs a DEFAULT, so that old rows have a value.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

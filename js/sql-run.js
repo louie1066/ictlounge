@@ -179,6 +179,8 @@
       if (/^[A-Za-z_]\w*$/.test(word) && /\bAS\s+\w+\s*$/i.test(pre)) { return { line: line, html: "An alias is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("game_name") + "." }; }
       if (/^FROM$/i.test(word) && /\bLIMIT\b/i.test(pre)) { return { line: lineOfWord(sql, "LIMIT") || line, html: code("LIMIT") + " must come after " + code("FROM") + ". It is the last line of the query." }; }
       if (/^DISTINCT$/i.test(word) && !/\bSELECT\s*$/i.test(pre)) { return { line: line, html: code("DISTINCT") + " goes straight after " + code("SELECT") + ", before the column names." }; }
+      if (/^[A-Za-z_]\w*$/.test(word) && /\bCREATE\s+TABLE\s+(IF\s+NOT\s+EXISTS\s+)?\w+\s*$/i.test(pre)) { return { line: line, html: "A table name is one word, but SQL got stuck at " + code(word) + ". Join the words with an underscore, like " + code("my_pets") + "." }; }
+      if (word === ")" && /,\s*$/.test(pre)) { return { line: line, html: "There is a comma just before the closing bracket. Take out the comma after the last column." }; }
       if (kw) { return { line: line, html: "SQL got stuck at " + code(word) + ". Did you mean " + code(kw) + "?" }; }
       if (/^\s*$/.test(blank(sql).slice(at, Math.max(at, lineOfIndex(sql, word, at)))) && /^[A-Za-z]+$/.test(word)) {
         return { line: line, html: "SQL got stuck at the first word, " + code(word) + ". A query that reads data starts with " + code("SELECT") + ", then " + code("FROM") + "." +
@@ -216,6 +218,15 @@
     }
     if ((m = /table (\w+) already exists/i.exec(msg))) {
       return { line: stmtLine, html: "A table called " + code(m[1]) + " already exists. Use another name, or press Reset database to start again." };
+    }
+    if ((m = /duplicate column name: (\w+)/i.exec(msg))) {
+      return { line: stmtLine, html: "Two columns are both called " + code(m[1]) + ". Give each column its own name." };
+    }
+    if (/AUTOINCREMENT is only allowed on an INTEGER PRIMARY KEY/i.test(msg)) {
+      return { line: stmtLine, html: code("AUTOINCREMENT") + " only works on a column whose type is exactly " + code("INTEGER") + ", followed by " + code("PRIMARY KEY") + ". Write INTEGER, not INT." };
+    }
+    if (/Cannot add a NOT NULL column with default value NULL/i.test(msg)) {
+      return { line: stmtLine, html: "The rows that are already there would have nothing in a NOT NULL column. Add a " + code("DEFAULT") + " value, such as " + code("DEFAULT 0") + "." };
     }
     if (/datatype mismatch/i.test(msg)) {
       return { line: stmtLine, html: "A value is the wrong type for its column, such as text in a whole-number primary key." };

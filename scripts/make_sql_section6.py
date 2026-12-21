@@ -520,7 +520,10 @@ def test():
             err = str(e)
         if err is None:
             for q in queries:
-                after[q] = db.execute(q).fetchall()
+                try:
+                    after[q] = db.execute(q).fetchall()
+                except sqlite3.Error:   # e.g. the table was never made: the page marks this as a fail too
+                    after[q] = None
         return last, err, after
 
     def uses_count(sql, word):
