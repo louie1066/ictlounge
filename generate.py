@@ -6142,6 +6142,9 @@ def pc_step_html(lesson, number, step):
         order = sorted(range(len(step["options"])), key=lambda k: hashlib.md5((sid + step["options"][k]).encode()).hexdigest())
         if sorted(step["options"]) == ["False", "True"]:
             order = sorted(range(2), key=lambda k: step["options"][k] != "True")  # True / False questions: True first
+        if step.get("pos") is not None and len(step["options"]) == 4:   # Excel for IGCSE ICT: "pos" (0 = A) puts the right answer at that letter, so the letters stay balanced
+            rest = [k for k in order if k != step["answer"]]
+            order = rest[:step["pos"]] + [step["answer"]] + rest[step["pos"]:]
         shown = [step["options"][k] for k in order]
         right = order.index(step["answer"])
         opts = "".join(
