@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two columns of formulas copied down. Without dollar signs the range slides down from A2:A9 to A3:A10 and A4:A11 and misses cells. With dollar signs the range stays A2:A9 in every row while the criteria cell moves down from D2 to D4</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy COUNTIF down</text>
+  <rect x="24" y="56" width="292" height="300" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="170" y="90" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No $ signs</text>
+  <text x="40" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E2</text>
+  <text x="80" y="140" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF(A2:A9,D2)</text>
+  <text x="40" y="198" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E3</text>
+  <text x="80" y="198" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF(A3:A10,D3)</text>
+  <text x="40" y="256" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E4</text>
+  <text x="80" y="256" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF(A4:A11,D4)</text>
+  <text x="170" y="312" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The range slides down</text>
+  <text x="170" y="338" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">and misses cells.</text>
+  <rect x="324" y="56" width="292" height="300" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="90" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With $ signs</text>
+  <text x="340" y="140" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E2</text>
+  <text x="380" y="140" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF($A$2:$A$9,D2)</text>
+  <text x="340" y="198" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E3</text>
+  <text x="380" y="198" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF($A$2:$A$9,D3)</text>
+  <text x="340" y="256" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">E4</text>
+  <text x="380" y="256" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF($A$2:$A$9,D4)</text>
+  <text x="470" y="312" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The range stays put.</text>
+  <text x="470" y="338" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">D2 moves down: no $.</text>
+  <rect x="24" y="376" width="592" height="88" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="320" y="410" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A name does the same job as $ signs.</text>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF(Drinks,D2) can be copied down.</text>
+</svg>

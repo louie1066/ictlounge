@@ -231,6 +231,131 @@ def section_2():
     write("name-errors.svg", svg("Two errors. =B5*Rte shows #NAME? because the name is spelt Rate. =B4*Rate shows #REF! after the cells that Rate stood for were deleted", parts))
 
 
+def section_3():
+    # Course page picture (480 x 340): ROUND and COUNTIF
+    g, cb = grid(30, 70, 2, 3, cw=110, rh=44, hw=44, hh=32, size=21,
+                 cells={"A1": t("Cost"), "B1": t("2.988", "right"), "A2": t("Rounded", bold=True), "B2": t("2.99", "right", True), "A3": t("Fiction", bold=True), "B3": t("5", "right", True)}, sel="B2")
+    parts = [text(240, 38, "Round it. Count it.", size=24, bold=True), *g,
+             box(352, 90, 112, 60, BLUE, rx=10, sw=2), text(408, 116, "ROUND", size=20, bold=True), text(408, 140, "2 places", size=18),
+             arrow("M350 130L304 164", color=XL, width=4),
+             box(352, 176, 112, 60, GREEN, rx=10, sw=2), text(408, 202, "COUNTIF", size=20, bold=True), text(408, 226, "Fiction", size=18),
+             arrow("M350 210L304 212", color=XL, width=4),
+             box(30, 262, 434, 58, AMBER, rx=10, sw=2), text(247, 288, "=ROUND(B1,2)", size=24, bold=True, mono=True), text(247, 312, "2.988 becomes 2.99", size=18)]
+    write("section-3-rounding-and-counting.svg", svg("A small sheet with a cost of 2.988 that ROUND turns into 2.99, and a COUNTIF that counts 5 fiction books", parts, h=340, w=480))
+
+    # 1. INT always goes down (to the left on a number line)
+    def line(y, ticks, dot, label_dot, label_res, res_x):
+        out = [f'<path d="M60 {y}H590" stroke="{LINE}" stroke-width="4"/>']
+        for x, lab in ticks:
+            out += [f'<path d="M{x} {y - 12}V{y + 12}" stroke="{LINE}" stroke-width="4"/>', text(x, y + 42, lab, size=24, bold=True)]
+        out += [f'<circle cx="{dot}" cy="{y}" r="11" fill="{AMBER[1]}"/>', text(dot, y - 26, label_dot, size=22, bold=True, fill=AMBER[1]),
+                arrow(f"M{dot - 16} {y - 4}H{res_x + 10}", color=XL, width=5),
+                box(res_x - 6, y - 78, 0, 0, GREEN) if False else "",
+                text(res_x + 6, y - 58, label_res, size=21, bold=True, anchor="start", fill=XL)]
+        return out
+    parts = [text(320, 38, "INT goes down to the whole number", size=26, bold=True),
+             *line(130, [(100, "7"), (320, "8"), (540, "9")], 518, "8.9", "INT(8.9) = 8", 320),
+             *line(290, [(100, "-10"), (320, "-9"), (540, "-8")], 496, "-8.2", "INT(-8.2) = -9", 320),
+             box(24, 372, 592, 88, AMBER, rx=12, sw=2), text(320, 406, "Down means towards the smaller number: to the left.", size=21, bold=True),
+             text(320, 440, "For a negative number, that is away from zero.", size=20)]
+    write("int-number-line.svg", svg("Two number lines. 8.9 sits between 8 and 9 and INT moves it left to 8. -8.2 sits between -9 and -8 and INT moves it left to -9, because INT always goes down", parts))
+
+    # 2. ROUND and digits
+    rows = [("0", "2", "a whole number"), ("1", "2.1", "one decimal place"), ("2", "2.15", "two decimal places")]
+    parts = [text(320, 38, "ROUND(2.149, digits)", size=28, bold=True, mono=True)]
+    for k, (d, res, say) in enumerate(rows):
+        y = 64 + k * 82
+        parts += [box(24, y, 592, 70, BLUE, rx=10, sw=2), text(44, y + 44, "digits " + d, size=24, bold=True, anchor="start", mono=True),
+                  text(250, y + 44, "gives", size=21, anchor="start"), text(330, y + 46, res, size=30, bold=True, anchor="start", mono=True), text(450, y + 44, say, size=18, anchor="start")]
+    parts += [box(24, 322, 592, 134, AMBER, rx=12, sw=2), text(320, 358, "Look at the digit after the last one you keep.", size=21, bold=True),
+              text(320, 392, "5 or more: round up.  4 or less: stay.", size=22, bold=True, fill=RED[1]),
+              text(320, 428, "ROUND(2.15, 1) is 2.2.  ROUND(2.149, 1) is 2.1.", size=18, mono=True)]
+    write("round-digits.svg", svg("ROUND of 2.149 with digits 0 gives 2, with digits 1 gives 2.1 and with digits 2 gives 2.15. The digit after the last one you keep decides: 5 or more rounds up, 4 or less stays", parts))
+
+    # 3. A number format only changes how it looks; ROUND changes the value
+    def panel(x, title, shown, bar, col):
+        return [box(x, 66, 292, 250, col, rx=12, sw=3), text(x + 146, 100, title, size=22, bold=True),
+                box(x + 16, 120, 260, 40, ("#ffffff", "#475569"), rx=6, sw=2), text(x + 28, 148, "fx", size=20, italic=True, anchor="start"), text(x + 66, 148, bar, size=20, mono=True, anchor="start"),
+                box(x + 76, 184, 140, 52, ("#ffffff", XL), rx=4, sw=4), text(x + 206, 220, shown, size=26, bold=True, anchor="end"),
+                text(x + 146, 276, "=B1*10 shows", size=19), text(x + 146, 304, "21.49" if shown == "2.1" and "ROUND" not in bar else "21", size=24, bold=True, mono=True)]
+    parts = [text(320, 38, "Look or value?", size=26, bold=True),
+             *panel(24, "Decrease Decimal", "2.1", "2.149", AMBER), *panel(324, "ROUND", "2.1", "=ROUND(2.149,1)", GREEN)]
+    parts[-1] = parts[-1]
+    parts += [box(24, 336, 592, 120, BLUE, rx=12, sw=2), text(320, 372, "Decrease Decimal changes how the number looks.", size=21, bold=True),
+              text(320, 404, "The real value is still 2.149.", size=20), text(320, 436, "ROUND changes the real value to 2.1.", size=20, bold=True)]
+    write("display-vs-real.svg", svg("Two cells that both show 2.1. After Decrease Decimal the formula bar still holds 2.149, so a formula that multiplies the cell by 10 gives 21.49. After ROUND the cell holds 2.1, so the same formula gives 21", parts))
+
+    # 4. Negative digits
+    parts = [text(320, 38, "ROUND(4567, digits)", size=28, bold=True, mono=True)]
+    cols = [("4", "thousands", "-3"), ("5", "hundreds", "-2"), ("6", "tens", "-1"), ("7", "ones", "0")]
+    for k, (dg, nm, d) in enumerate(cols):
+        x = 40 + k * 140
+        parts += [box(x, 62, 124, 96, BLUE, rx=10, sw=2), text(x + 62, 118, dg, size=48, bold=True, mono=True), text(x + 62, 148, nm, size=19),
+                  text(x + 62, 190, "digits " + d, size=20, bold=True, mono=True)]
+    res = [("-1", "4570", "nearest 10"), ("-2", "4600", "nearest 100"), ("-3", "5000", "nearest 1000")]
+    for k, (d, r, say) in enumerate(res):
+        y = 222 + k * 66
+        parts += [box(24, y, 592, 56, GREEN, rx=10, sw=2), text(44, y + 37, "ROUND(4567," + d + ")", size=22, bold=True, mono=True, anchor="start"),
+                  text(300, y + 37, "=", size=22, anchor="start"), text(334, y + 38, r, size=26, bold=True, mono=True, anchor="start"), text(460, y + 37, say, size=19, anchor="start")]
+    parts += [box(24, 424, 592, 40, AMBER, rx=10, sw=2), text(320, 452, "Minus digits round to the left of the decimal point.", size=19, bold=True)]
+    write("round-negative-digits.svg", svg("The number 4567 with its digits labelled thousands, hundreds, tens and ones, matching ROUND digits of -3, -2, -1 and 0. ROUND(4567,-1) gives 4570, ROUND(4567,-2) gives 4600 and ROUND(4567,-3) gives 5000", parts))
+
+    # 5. COUNT and COUNTA
+    cells = {"A1": t("Name", bold=True), "B1": t("Score", "right", True)}
+    data = [("Ali", "8"), ("Bea", "Absent"), ("Cy", "6"), ("Dee", ""), ("Eli", "9"), ("Fay", "Absent"), ("Gus", "7")]
+    for k, (n, v) in enumerate(data, 2):
+        cells[f"A{k}"] = t(n)
+        if v:
+            cells[f"B{k}"] = t(v, "right")
+    g, cb = grid(24, 60, 2, 8, cw=100, rh=36, hw=36, hh=28, size=19, cells=cells, sel=None)
+    parts = [text(320, 36, "What each function counts", size=26, bold=True), *g]
+    for k, (n, v) in enumerate(data, 2):
+        bx, by, bw, bh = cb(f"B{k}")
+        if v and v != "Absent":
+            parts.append(f'<rect x="{bx + 2}" y="{by + 2}" width="{bw - 4}" height="{bh - 4}" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>')
+        elif v:
+            parts.append(f'<rect x="{bx + 2}" y="{by + 2}" width="{bw - 4}" height="{bh - 4}" fill="none" stroke="{AMBER[1]}" stroke-width="4" stroke-dasharray="8 5"/>')
+    parts += [box(300, 66, 316, 110, GREEN, rx=12, sw=3), text(458, 100, "COUNT = 4", size=26, bold=True, mono=True), text(458, 130, "Numbers only (green)", size=19), text(458, 156, "8, 6, 9 and 7", size=19),
+              box(300, 192, 316, 110, AMBER, rx=12, sw=3), text(458, 226, "COUNTA = 6", size=26, bold=True, mono=True), text(458, 256, "Numbers and text (green", size=19), text(458, 282, "and dashed amber)", size=19),
+              box(300, 318, 316, 92, BLUE, rx=12, sw=3), text(458, 352, "COUNTA - COUNT = 2", size=22, bold=True, mono=True), text(458, 384, "the text cells", size=19),
+              box(24, 416, 592, 50, GREY_BOX, rx=10, sw=2), text(320, 448, "The empty cell in B5 is not counted by either.", size=20, bold=True)]
+    write("count-vs-counta.svg", svg("A column of seven scores. Four are numbers, two say Absent and one is empty. COUNT counts the four numbers, COUNTA counts the four numbers and the two Absent cells, which is six, and neither counts the empty cell", parts))
+
+    # 6. COUNTIF: two parts
+    parts = [text(320, 38, "COUNTIF has two parts", size=26, bold=True),
+             text(60, 120, '=COUNTIF(B2:B9,"Fiction")', size=36, mono=True, bold=True, anchor="start"),
+             f'<path d="M254 140H362" stroke="{XL}" stroke-width="6"/>', f'<path d="M384 140H578" stroke="{AMBER[1]}" stroke-width="6"/>',
+             box(70, 170, 260, 130, GREEN, rx=12, sw=3), text(200, 208, "1. The range", size=23, bold=True), text(200, 244, "B2:B9", size=26, bold=True, mono=True), text(200, 280, "Where to look", size=20),
+             box(350, 170, 260, 130, AMBER, rx=12, sw=3), text(480, 208, "2. The criteria", size=23, bold=True), text(480, 244, '"Fiction"', size=26, bold=True, mono=True), text(480, 280, "What to count", size=20),
+             box(24, 330, 592, 126, BLUE, rx=12, sw=2), text(320, 366, "COUNTIF counts the cells in the range", size=21, bold=True),
+             text(320, 398, "that match the criteria.", size=21, bold=True), text(320, 438, "It does not add up the numbers.", size=19)]
+    write("countif-two-parts.svg", svg("The formula =COUNTIF(B2:B9,\"Fiction\") split into two parts: the range B2:B9, which is where to look, and the criteria \"Fiction\", which is what to count", parts))
+
+    # 7. Comparison operators
+    ops = [(">", "more than", '">5"'), ("<", "less than", '"<5"'), (">=", "more than or equal to", '">=10"'), ("<=", "less than or equal to", '"<=10"'), ("<>", "not equal to", '"<>Red"'), ("=", "equal to", '"=Red" or "Red"')]
+    parts = [text(320, 36, "Comparison operators", size=26, bold=True)]
+    for k, (o, say, eg) in enumerate(ops):
+        y = 56 + k * 56
+        parts += [box(24, y, 592, 48, BLUE if k % 2 == 0 else GREY_BOX, rx=8, sw=2), text(60, y + 34, o, size=28, bold=True, mono=True), text(120, y + 33, say, size=20, anchor="start", bold=True),
+                  text(600, y + 33, eg, size=21, mono=True, anchor="end")]
+    parts += [box(24, 400, 592, 66, AMBER, rx=12, sw=2), text(320, 430, "A comparison goes inside quote marks.", size=21, bold=True), text(320, 456, '=COUNTIF(B2:B9,">=10")', size=20, mono=True)]
+    write("comparison-operators.svg", svg("Six comparison operators for COUNTIF criteria: greater than, less than, greater than or equal to, less than or equal to, not equal to and equal to, each with an example in quote marks", parts))
+
+    # 8. Lock the range with $ when you copy down
+    parts = [text(320, 36, "Copy COUNTIF down", size=26, bold=True),
+             box(24, 56, 292, 300, RED, rx=12, sw=3), text(170, 90, "No $ signs", size=22, bold=True, fill=RED[1])]
+    for k, (a, b) in enumerate([("A2:A9", "D2"), ("A3:A10", "D3"), ("A4:A11", "D4")]):
+        parts += [text(40, 140 + k * 58, "E" + str(k + 2), size=19, anchor="start", bold=True), text(80, 140 + k * 58, "=COUNTIF(" + a + "," + b + ")", size=17, anchor="start", mono=True)]
+    parts += [text(170, 312, "The range slides down", size=19, bold=True), text(170, 338, "and misses cells.", size=19),
+              box(324, 56, 292, 300, GREEN, rx=12, sw=3), text(470, 90, "With $ signs", size=22, bold=True, fill=GREEN[1])]
+    for k, b in enumerate(["D2", "D3", "D4"]):
+        parts += [text(340, 140 + k * 58, "E" + str(k + 2), size=19, anchor="start", bold=True), text(380, 140 + k * 58, "=COUNTIF($A$2:$A$9," + b + ")", size=17, anchor="start", mono=True)]
+    parts += [text(470, 312, "The range stays put.", size=19, bold=True), text(470, 338, "D2 moves down: no $.", size=19),
+              box(24, 376, 592, 88, BLUE, rx=12, sw=2), text(320, 410, "A name does the same job as $ signs.", size=21, bold=True), text(320, 442, "=COUNTIF(Drinks,D2) can be copied down.", size=20, mono=True)]
+    write("countif-lock-range.svg", svg("Two columns of formulas copied down. Without dollar signs the range slides down from A2:A9 to A3:A10 and A4:A11 and misses cells. With dollar signs the range stays A2:A9 in every row while the criteria cell moves down from D2 to D4", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()
