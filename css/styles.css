@@ -8777,7 +8777,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .vga-card-img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 10px; background: var(--home-tint); }
 .vga-card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .vga-card .home-tile-title { margin-top: 0; font-size: 1.1rem; }
-.vga-card .home-tile-text { margin: 6px 0 10px; font-size: 0.9rem; }
+.vga-card .home-tile-text { margin: 6px 0 10px; font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* never more than 3 lines (Mark, 21 Dec 2026) */
 @media (min-width: 768px) {
   .vga-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vga-card-img { width: 128px; height: 96px; }
