@@ -110,7 +110,7 @@
   /* ---------- 3. Formula engine ---------- */
 
   function SyntaxErr(msg) { this.msg = msg; }
-  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "IF", "COUNTIF", "SUMIF"];
+  var FUNCS = ["SUM", "AVERAGE", "MIN", "MAX", "COUNT", "COUNTA", "ROUND", "INT", "IF", "COUNTIF", "SUMIF"];
 
   function tokenize(src) {
     var tokens = [], i = 0, m;
@@ -365,6 +365,9 @@
         total = 0;
         args.forEach(function (arg) { argValues(arg, get).values.forEach(function (v) { if (v !== null) { total++; } }); });
         return total;
+      case "INT":   // rounds down, so INT(-8.9) is -9
+        needArgs(node, 1, 1);
+        return Math.floor(toNum(evalNode(args[0], get)));
       case "ROUND":
         needArgs(node, 2, 2);
         return roundHalfAway(toNum(evalNode(args[0], get)), Math.trunc(toNum(evalNode(args[1], get))));
