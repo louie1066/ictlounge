@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Adding a row with INSERT. The games table has 40 rows. The statement INSERT INTO games VALUES (41, 'Star Tiles', 'Puzzle', 'Phone', 6.99, 20, '2026-12-01'); gives one value for each of the seven columns, in the same order as the columns. A new row appears at the bottom of the table, and the table now has 41 rows.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">INSERT adds a new row</text>
+  <rect x="100" y="52" width="440" height="126" rx="10" fill="#0b1220"/>
+  <text x="116" y="80" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INSERT INTO </text>
+  <text x="252.8" y="80" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="116" y="107" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">VALUES </text>
+  <text x="195.8" y="107" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(41, </text>
+  <text x="252.8" y="107" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Star Tiles'</text>
+  <text x="389.6" y="107" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">,</text>
+  <text x="116" y="134" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  'Puzzle'</text>
+  <text x="230.0" y="134" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">, </text>
+  <text x="252.8" y="134" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Phone'</text>
+  <text x="332.6" y="134" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">, 6.99,</text>
+  <text x="116" y="161" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  20, </text>
+  <text x="184.4" y="161" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'2026-12-01'</text>
+  <text x="321.20000000000005" y="161" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">);</text>
+  <path d="M320 186V214" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="50" y="222" width="540" height="136" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="51" y="223" width="538" height="33" fill="#f1f5f9"/>
+  <text x="58" y="245.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="158" y="245.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="358" y="245.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <text x="488" y="245.12" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="58" y="279.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">39</text>
+  <text x="158" y="279.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ocean Dash</text>
+  <text x="358" y="279.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="488" y="279.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <text x="58" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="158" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Bubble Dash</text>
+  <text x="358" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <text x="488" y="313.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">14.99</text>
+  <rect x="52" y="326" width="96" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="58" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">41</text>
+  <rect x="152" y="326" width="196" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="158" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Tiles</text>
+  <rect x="352" y="326" width="126" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="358" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Puzzle</text>
+  <rect x="482" y="326" width="106" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="347.12" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">6.99</text>
+  <path d="M150 222V358" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M350 222V358" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M480 222V358" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 256H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 290H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M50 324H590" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="392" font-size="17" text-anchor="middle" fill="#475569" xml:space="preserve">...and 3 more columns</text>
+  <rect x="40" y="410" width="560" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A new row at the bottom: 40 rows become 41.</text>
+</svg>
