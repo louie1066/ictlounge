@@ -1859,6 +1859,12 @@ UNIT_SHORT = {"graphs-and-charts": "Graphs", "document-production": "Documents",
 UNIT_EMPTY = '<p class="unit-empty">Lessons for this unit are coming soon.</p>\n'
 
 
+def unit_booklet(unit):
+    """The booklet settings for a unit (content/units/<unit>-booklet.json), or None when the unit has no booklet."""
+    f = UNIT_DIR / f"{unit}-booklet.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
 def booklet_card(unit):
     """The "booklet and files" card of a unit page (content/units/<unit>-booklet.json), shown under the heading card.
     Left: a page viewer of the free preview pages, then locked white pages. Only the preview pages exist on the site, so the
@@ -1907,7 +1913,7 @@ def booklet_card(unit):
         f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b.get("etsy_url") else ""}</p>\n'
         '</div>\n'
         '</div>\n'
-        '<div class="bk-files">\n'
+        '<div class="bk-files" id="bk-files">\n'
         '<h3>Free practice files</h3>\n'
         '<p>The zip has the folder and every file you need for the tasks and activities. Unzip it, then open the files in Excel.</p>\n'
         f'<p class="bk-buttons"><a class="quiz-button" href="../{esc(b["zip"])}" download="{esc(b["zip_name"])}">Download {esc(b["zip_name"])} <small>({esc(b["zip_size"])})</small></a></p>\n'
@@ -1928,7 +1934,7 @@ def unit_page(key, topic, lessons, preview):
     if not unit_has_overview(unit):
         return None
     body = (UNIT_DIR / f"{unit}.html").read_text(encoding="utf-8").replace("{{root}}", "../")
-    lead = re.search(r'<p class="lead">(.*?)</p>', body, re.S)
+    lead = re.search(r'<p class="lead[^"]*">(.*?)</p>', body, re.S)   # class may add no-clamp (full text on phones)
     description = html.unescape(re.sub(r"<[^>]+>", "", lead.group(1))).strip() if lead else topic
     if len(description) < 90:
         description += f" Lessons, notes and syllabus requirements for {name}."
@@ -1953,7 +1959,9 @@ def unit_page(key, topic, lessons, preview):
     hero = ""
     drawn = UNIT_IMAGES.get(unit)
     if drawn and (ROOT / "images" / "units" / drawn["file"]).exists():
-        hero = (f'<div class="unit-hero"><img src="../images/units/{esc(drawn["file"])}" alt="{esc(drawn["alt"])}" '
+        # "mobile": false in images.json hides the picture on phones and tablets (css .unit-hero--desktop)
+        hero_class = "unit-hero" if drawn.get("mobile", True) else "unit-hero unit-hero--desktop"
+        hero = (f'<div class="{hero_class}"><img src="../images/units/{esc(drawn["file"])}" alt="{esc(drawn["alt"])}" '
                 f'width="480" height="360"></div>')
     elif (ROOT / "images" / "units" / f"{unit}.svg").exists():
         hero = (f'<div class="unit-hero unit-hero--icon"><img src="../images/units/{unit}.svg" alt="" '
@@ -1979,14 +1987,22 @@ def unit_page(key, topic, lessons, preview):
     # Same layout as a lesson page: white cards on the left (desktop) and the course menu and unit box on
     # the right. The picture follows the lead paragraph so it floats beside the text on desktop.
     intro = hero + body  # the picture starts the card, so on desktop it floats at the top right beside the heading and lead
+    if link_items:
+        box = ('<div class="unit-box">\n'
+               '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
+               f'{unit_list_html(link_items)}'
+               f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
+               '</div>\n')
+        side_class = "lesson-side"
+    else:
+        # No lessons yet: the "Explore the Site" card replaces the empty "In this unit" box (Mark, 22 Dec 2026).
+        # On phones it is ordered after the syllabus (css .unit-side-explore).
+        box = explore_card(f"{key}/index.html", sticky=False)
+        side_class = "lesson-side unit-side-explore"
     side = (
-        '<aside class="lesson-side" aria-labelledby="unit-box-title">\n'
+        f'<aside class="{side_class}" aria-label="Explore the site">\n'
         f'{quick_links({"course_key": key, "unit": unit}, lessons, preview)}'
-        '<div class="unit-box">\n'
-        '<h2 class="unit-box-title" id="unit-box-title">In this unit</h2>\n'
-        f'{unit_list_html(link_items) if link_items else UNIT_EMPTY}'
-        f'<p class="unit-back"><a href="index.html"><span class="unit-back-arrow" aria-hidden="true">&larr;</span> All {esc(name)} units</a></p>\n'
-        '</div>\n'
+        f'{box}'
         '</aside>\n'
     )
     foot = (f'<section class="lesson-card lesson-foot">\n{pager}\n'
@@ -2035,7 +2051,14 @@ def unit_card(key, topic, lessons, preview):
         return f'<div class="card card-static" id="{unit}"{tip}>{head}</div>'
     links = "".join(f'{li_open(i)}<a href="../lessons/{esc(i["id"])}.html">{esc(i["title"])}</a></li>' for i in built)
     if unit_has_overview(unit):
-        links = f'<li><a href="{unit}.html">Unit overview</a></li>' + links
+        # A unit with a booklet: the overview link goes to the top of its page, then links to the booklet and its files.
+        booklet = unit_booklet(unit)
+        extra = ""
+        if booklet:
+            extra = (f'<li><a href="{unit}.html#booklet">Step by Step Book</a></li>'
+                     f'<li><a href="{unit}.html#bk-files">Download {esc(booklet["zip_name"].rsplit(".", 1)[0])}</a></li>')
+        overview = f'{unit}.html#top' if booklet else f'{unit}.html'
+        links = f'<li><a href="{overview}">Unit overview</a></li>' + extra + links
     return (
         f'<div class="card card-unit" id="{unit}"{tip}>'
         f'<h3 class="unit-heading"><button type="button" class="card-toggle" aria-expanded="false" '
@@ -2079,17 +2102,23 @@ def course_intro(key):
     return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
 
 
+def explore_card(here, sticky=True):
+    """The "Explore the Site" card: the site links in FOOTER_EXPLORE. The page at address `here` (e.g. "igcse-ict/index.html")
+    is shown but not linked. sticky: the card stays on screen on desktop (course pages)."""
+    explore = "".join(
+        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
+        else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
+    sticky_class = " news-box--sticky" if sticky else ""
+    return (f'<div class="unit-box news-box{sticky_class} explore-box">\n'
+            '<h2 class="unit-box-title" id="course-explore-title">Explore the Site</h2>\n'
+            f'<ul class="unit-list" data-max-rows="16">{explore}</ul>\n</div>\n')
+
+
 def course_side(key):
     """Right-hand column beside a course landing page (KS3, IGCSE ICT, IGCSE CS): one sticky card, "Explore the Site"
     (the site links). Mark removed the Theory / Practical / Year cards on 19 Dec 2026. The course being viewed is shown but
     not linked. data-max-rows makes js/main.js stop the list at 16 links and scroll the rest."""
-    here = f"{key}/index.html"
-    explore = "".join(
-        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
-        else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in FOOTER_EXPLORE)
-    card = ('<div class="unit-box news-box news-box--sticky explore-box">\n'
-            '<h2 class="unit-box-title" id="course-explore-title">Explore the Site</h2>\n'
-            f'<ul class="unit-list" data-max-rows="16">{explore}</ul>\n</div>\n')
+    card = explore_card(f"{key}/index.html", sticky=True)
     return f'<aside class="lesson-side page-side course-side" aria-label="Explore the site">\n{card}</aside>\n'
 
 
@@ -6863,6 +6892,7 @@ def main():
             write(OUT_DIR / key / f"{unit}.html", render_page(
                 template, root="../", title=f"{unit_title} | Compute Lounge",
                 description=description, nav_active=key, content=content, path=f"{key}/{unit}.html",
+                share=unit_booklet(unit) is not None,   # a unit with a booklet gets the Share button beside its title
             ))
             paths.append(f"{key}/{unit}.html")
             page_count += 1

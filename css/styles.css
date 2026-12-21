@@ -3008,6 +3008,12 @@ select,
 /* A unit without a drawn picture still shows its small pixel icon. */
 .unit-hero--icon { width: 120px; height: 120px; }
 .unit-hero--icon img { height: 100%; aspect-ratio: auto; image-rendering: pixelated; }
+/* Units whose picture is marked "mobile": false in content/units/images.json: hidden on phones (under 768px).
+   Tablets (768px to 1023px) show it floated to the right of the lead text (rule below). */
+@media (max-width: 767.98px) { .unit-hero--desktop { display: none; } }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .lesson-card .unit-hero--desktop { float: right; width: 40%; margin: 4px 0 16px 24px; }
+}
 /* The syllabus block reuses the lesson heading styles: the h2 has the dividing line above it. */
 .unit-syllabus { margin-top: 8px; }
 .unit-syllabus > h2:first-child { margin-top: 16px; }
@@ -3800,6 +3806,17 @@ main ul:not([class]) > li + li {
   .lesson-layout:has(.unit-syllabus) > .lesson-side { order: 3; }
   .lesson-layout:has(.unit-syllabus) .unit-syllabus { order: 4; margin-top: 8px; }
   .lesson-layout:has(.unit-syllabus) .lesson-foot { order: 5; }
+  /* Units with no lessons yet: the Explore the Site card goes last, after the syllabus and the pager (Mark, 22 Dec 2026). */
+  .lesson-layout:has(.unit-syllabus) > .unit-side-explore { order: 6; }
+  /* Booklet card: the free practice files come before the price and buy buttons. The booklet's two columns are
+     laid out as one column of items, so the files can sit between the description and the price. */
+  .unit-booklet { display: flex; flex-direction: column; gap: 12px; }
+  .unit-booklet .bk-layout, .unit-booklet .bk-info { display: contents; }
+  .unit-booklet .bk-viewer { order: 1; }
+  .unit-booklet .bk-info > :is(p, ul):not(.bk-price):not(.bk-buttons) { order: 2; }
+  .unit-booklet .bk-files { order: 3; }
+  .unit-booklet .bk-info > .bk-price { order: 4; }
+  .unit-booklet .bk-info > .bk-buttons { order: 5; }
   /* Inside the heading card: breadcrumb, title and lead text first, then the unit picture. */
   .lesson-layout:has(.unit-syllabus) .lesson-head { display: flex; flex-direction: column; }
   .lesson-layout:has(.unit-syllabus) .lesson-head > .unit-hero { order: 1; margin: 16px 0 24px; }
