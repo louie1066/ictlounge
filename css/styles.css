@@ -8721,3 +8721,42 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .vc-details summary { cursor: pointer; font-weight: 700; }
 .vc-log { max-height: 16rem; overflow: auto; margin: 8px 0 0; padding: 8px 10px; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
 @media (max-width: 600px) { .vc-table td:last-child { white-space: normal; } }
+
+/* SQL Basic (js/html-course.js in SQL mode, .hc-sql; js/sql-run.js, js/sql-worker.js): the Result panel shows a table where the console
+   would be (its heading row stays put while the rows scroll), the Tables panel (the schema) sits under the code box, and the
+   Reset database button sits with Run. Numbers line up on the right; NULL is grey and in italics. */
+.hc-sqlbox { box-sizing: border-box; min-height: 9em; max-height: 22rem; overflow: auto; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--ce-bg); color: var(--ce-text); font-size: 0.92rem; }
+@media (min-width: 1024px) {
+  .hc-sql .hc-sqlbox { height: auto; min-height: var(--ce-h); max-height: 26rem; }
+  .pc-editor--html.hc-sql > .hc-schema { grid-column: 1; grid-row: 9; }
+}
+.hc-full .hc-sqlbox, .hc-full.hc-sql .hc-sqlbox { height: var(--ce-h); max-height: none; }
+.hc-sqltable-wrap { overflow: visible; }
+.hc-sqltable-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.hc-sqltable { border-collapse: separate; border-spacing: 0; min-width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
+.hc-sqltable th, .hc-sqltable td { padding: 5px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(148, 163, 184, 0.35); }
+.hc-sqltable th { position: sticky; top: 0; z-index: 1; background: var(--ce-gutter-bg); color: var(--ce-text); font-family: Consolas, "DejaVu Sans Mono", monospace; font-weight: 700; }
+.hc-sqltable td + td, .hc-sqltable th + th { border-left: 1px solid rgba(148, 163, 184, 0.25); }
+.hc-sqltable td.is-num { text-align: right; }
+.hc-sqltable td.is-null { color: var(--ce-gutter-text); font-style: italic; }
+.hc-sqltable tbody tr:nth-child(even) td { background: rgba(148, 163, 184, 0.08); }
+.hc-sqlnote { margin: 8px 10px; }
+.hc-sqlnote.is-err { color: var(--ce-err); font-weight: 700; }
+.hc-sqlnote.is-info { color: var(--ce-gutter-text); font-style: italic; }
+.hc-sqlnote.hc-sqlfoot { color: var(--ce-gutter-text); font-size: 0.88rem; }
+.hc-sql .hc-concover { background: var(--ce-bg); color: var(--ce-text); }
+.hc-schema { margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.hc-schema-title { cursor: pointer; font-weight: 700; }
+.hc-schema-list { display: grid; gap: 8px; margin: 8px 0 4px; }
+.hc-schema-table { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.hc-schema-name, .hc-schema-col { font: inherit; font-family: Consolas, "DejaVu Sans Mono", monospace; cursor: pointer; border-radius: 6px; color: inherit; }
+.hc-schema-name { padding: 2px 6px; font-weight: 700; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.hc-schema-count { font-size: 0.85rem; color: var(--text-muted); }
+.hc-schema-cols { display: flex; flex-wrap: wrap; gap: 4px; flex-basis: 100%; }
+.hc-schema-col { padding: 1px 7px; font-size: 0.85rem; background: transparent; border: 1px solid var(--border); }
+.hc-schema-col.is-key { font-weight: 700; }
+.hc-schema-name:hover, .hc-schema-col:hover, .hc-schema-name:focus-visible, .hc-schema-col:focus-visible { background: rgba(148, 163, 184, 0.18); }
+.hc-schema-note { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.hc-dbreset[hidden] { display: none; }
+@media (max-width: 767.98px) { .py.pc-editor.hc-sql > .hc-schema { order: 5; } }   /* phones and tablets: the Tables panel under the buttons, before the Result */

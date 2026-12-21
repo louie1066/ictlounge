@@ -1,0 +1,390 @@
+/* SQL Basic course (/sql-course/): reading SQL, explaining SQLite errors, marking tasks, and talking to the SQL worker.
+   window.SqlRun (in the page) and self.SqlRun (in js/sql-worker.js, which loads this file too).
+
+   Parts of this file:
+   1. Reading SQL: blank out comments and quoted text, find the keywords, colour the code
+   2. Help: turn an SQLite error into one plain sentence (with "did you mean"), and spot common mistakes by reading the code
+   3. Marking (runs in the worker, where the data is): the check types result_equals, columns_are, row_count, uses, runs,
+      table_state and schema_has
+   4. The page side: one worker for the page, Run / Reset / Schema / Mark requests, a time limit and Stop
+      (the page ends the worker with terminate(): a slow query cannot block that). */
+(function (G) {
+  "use strict";
+
+  /* ---------- 1. Reading SQL ---------- */
+
+  // Replaces comments and the inside of quoted text with spaces (same length, so positions and line numbers still match).
+  // Quoted names in "double quotes" are blanked too. An unclosed quote blanks to the end.
+  function blank(sql) {
+    var out = "", i = 0, n = sql.length;
+    while (i < n) {
+      var ch = sql[i], nx = sql[i + 1];
+      if (ch === "-" && nx === "-") {
+        var e = sql.indexOf("\n", i);
+        if (e === -1) { e = n; }
+        out += sql.slice(i, e).replace(/[^\n]/g, " ");
+        i = e;
+      } else if (ch === "/" && nx === "*") {
+        var c = sql.indexOf("*/", i + 2);
+        c = c === -1 ? n : c + 2;
+        out += sql.slice(i, c).replace(/[^\n]/g, " ");
+        i = c;
+      } else if (ch === "'" || ch === "\"" || ch === "`") {
+        var j = i + 1;
+        while (j < n) {
+          if (sql[j] === ch) { if (sql[j + 1] === ch) { j += 2; continue; } break; }
+          j++;
+        }
+        out += ch + sql.slice(i + 1, j).replace(/[^\n]/g, " ") + (j < n ? ch : "");
+        i = j < n ? j + 1 : n;
+      } else {
+        out += ch;
+        i++;
+      }
+    }
+    return out;
+  }
+
+  function lineAt(text, index) { return text.slice(0, index).split("\n").length; }
+
+  // Words that SQLite (and this course) treats as keywords: coloured blue, and used for "did you mean"
+  var KEYWORDS = ["SELECT", "FROM", "WHERE", "AND", "OR", "NOT", "ORDER", "BY", "ASC", "DESC", "LIMIT", "OFFSET", "DISTINCT", "AS",
+    "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE", "TABLE", "DROP", "ALTER", "ADD", "COLUMN", "PRIMARY", "KEY",
+    "FOREIGN", "REFERENCES", "AUTOINCREMENT", "NULL", "IS", "IN", "BETWEEN", "LIKE", "GROUP", "HAVING", "JOIN", "INNER", "LEFT",
+    "ON", "DEFAULT", "UNIQUE", "CHECK", "INTEGER", "TEXT", "REAL", "DATE", "CASE", "WHEN", "THEN", "ELSE", "END", "IF", "EXISTS",
+    "COUNT", "SUM", "AVG", "MIN", "MAX", "ROUND", "LENGTH", "UPPER", "LOWER", "STRFTIME", "TRUE", "FALSE"];
+  var KW_SET = {};
+  KEYWORDS.forEach(function (k) { KW_SET[k] = true; });
+  var FUNCS = { COUNT: 1, SUM: 1, AVG: 1, MIN: 1, MAX: 1, ROUND: 1, LENGTH: 1, UPPER: 1, LOWER: 1, STRFTIME: 1 };
+
+  function esc(text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  // Coloured, escaped HTML for a piece of SQL (the same ce-* classes as the other course editors)
+  var SQL_RE = /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:''|[^'])*'?)|("(?:""|[^"])*"?)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  function colour(text) {
+    var out = "", last = 0, m;
+    SQL_RE.lastIndex = 0;
+    while ((m = SQL_RE.exec(text)) !== null) {
+      if (m[0] === "") { SQL_RE.lastIndex++; continue; }
+      out += esc(text.slice(last, m.index));
+      var cls = m[1] ? "com" : m[2] ? "str" : m[3] ? "str" : m[4] ? "num" : "";
+      if (m[5]) {
+        var up = m[5].toUpperCase();
+        cls = FUNCS[up] && /^\s*\(/.test(text.slice(m.index + m[0].length)) ? "fn" : KW_SET[up] ? "kw" : "";
+      }
+      out += cls ? "<span class=\"ce-" + cls + "\">" + esc(m[0]) + "</span>" : esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    return out + esc(text.slice(last));
+  }
+
+  // Commands the course never needs and the worker refuses (they reach outside the learner's own database or change SQLite itself)
+  var BLOCKED = /\b(ATTACH|DETACH|PRAGMA|VACUUM|REINDEX|ANALYZE|load_extension|readfile|writefile|edit|fts3_tokenizer)\b/i;
+  function blocked(sql) {
+    var m = BLOCKED.exec(blank(sql));
+    return m ? m[1].toUpperCase() : "";
+  }
+
+  // Does the code use a keyword or symbol? "word" can be several words ("ORDER BY") or a symbol ("*", "||", "<>").
+  // Comments and quoted text are left out; capital letters do not matter. Returns how many times.
+  function countUses(sql, word) {
+    var text = blank(sql), w = String(word).trim();
+    var pattern = w.split(/\s+/).map(function (part) { return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("\\s+");
+    var wordy = /^[A-Za-z_]/.test(w);
+    var re = new RegExp((wordy ? "\\b" : "") + pattern + (wordy && /[A-Za-z0-9_]$/.test(w) ? "\\b" : ""), "gi");
+    return (text.match(re) || []).length;
+  }
+
+  /* ---------- 2. Help ---------- */
+
+  function distance(a, b) {
+    a = a.toLowerCase(); b = b.toLowerCase();
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) { d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+      }
+    }
+    return d[a.length][b.length];
+  }
+  // The closest name in a list (at most 2 letters different, or 3 for long names), or ""
+  function closest(word, list) {
+    var best = "", score = 99;
+    list.forEach(function (k) {
+      var s = distance(word, k);
+      if (s < score && s <= (word.length > 6 ? 3 : 2) && word.toLowerCase() !== k.toLowerCase()) { score = s; best = k; }
+    });
+    return best;
+  }
+
+  function code(t) { return "<code>" + esc(t) + "</code>"; }
+
+  // The line of the first place a word (not in a comment or quotes) appears, from position "from"
+  // Where a word (not in a comment or quotes) first appears, from position "from"; -1 if it does not
+  function lineOfIndex(sql, word, from) {
+    var re = new RegExp((/^\w/.test(word) ? "\\b" : "") + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (/\w$/.test(word) ? "\\b" : ""), "gi");
+    re.lastIndex = from || 0;
+    var m = re.exec(blank(sql));
+    return m ? m.index : -1;
+  }
+  function lineOfWord(sql, word, from) {
+    var text = blank(sql), w = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp((/^\w/.test(word) ? "\\b" : "") + w + (/\w$/.test(word) ? "\\b" : ""), "gi");
+    re.lastIndex = from || 0;
+    var m = re.exec(text);
+    if (!m && from) { re.lastIndex = 0; m = re.exec(text); }
+    return m ? lineAt(sql, m.index) : 0;
+  }
+
+  /* One plain sentence for an SQLite error. err: { message, at } (at: where the statement that failed starts in the code).
+     schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
+  function explain(err, sql, schema) {
+    var msg = String(err && err.message || err || ""), at = err && err.at || 0, m;
+    var tables = (schema && schema.tables || []).map(function (t) { return t.name; });
+    var columns = [];
+    (schema && schema.tables || []).forEach(function (t) { t.columns.forEach(function (c) { if (columns.indexOf(c.name) === -1) { columns.push(c.name); } }); });
+    var stmtLine = lineAt(sql, at);
+    if (err && err.kind === "time") {
+      return { line: 0, html: "Your query took too long, so it was stopped. Check for a mistake that makes it far too big, then run it again. The database was reset." };
+    }
+    if (err && err.kind === "blocked") {
+      return { line: lineOfWord(sql, err.word), html: code(err.word) + " is not used in this course, so it is switched off here. Take it out and run again." };
+    }
+    if ((m = /no such table: (?:main\.)?([\w.]+)/i.exec(msg))) {
+      var t = closest(m[1], tables);
+      return { line: lineOfWord(sql, m[1], at) || stmtLine, html: "There is no table called " + code(m[1]) + "." +
+        (t ? " Did you mean " + code(t) + "?" : " Check the spelling in the Tables panel.") };
+    }
+    if ((m = /no such column: ([\w.]+)/i.exec(msg))) {
+      var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
+      var isWord = /^[A-Za-z]+$/.test(name) && !c;
+      return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + "." +
+        (c ? " Did you mean " + code(c) + "?" : isWord ? " If it is text, put it in single quotes, like " + code("'" + name + "'") + ". If it is a column, check the Tables panel." : " Check the spelling in the Tables panel.") };
+    }
+    if ((m = /table (\w+) has no column named (\w+)/i.exec(msg))) {
+      var c2 = closest(m[2], columns);
+      return { line: lineOfWord(sql, m[2], at) || stmtLine, html: "The table " + code(m[1]) + " has no column called " + code(m[2]) + "." + (c2 ? " Did you mean " + code(c2) + "?" : "") };
+    }
+    if ((m = /near "([^"]*)": syntax error/i.exec(msg))) {
+      var word = m[1], kw = /^[A-Za-z]+$/.test(word) && !KW_SET[word.toUpperCase()] ? closest(word.toUpperCase(), KEYWORDS) : "";
+      var line = lineOfWord(sql, word, at) || stmtLine;
+      if (kw) { return { line: line, html: "SQL got stuck at " + code(word) + ". Did you mean " + code(kw) + "?" }; }
+      if (/^\s*$/.test(blank(sql).slice(at, Math.max(at, lineOfIndex(sql, word, at)))) && /^[A-Za-z]+$/.test(word)) {
+        return { line: line, html: "SQL got stuck at the first word, " + code(word) + ". A query that reads data starts with " + code("SELECT") + ", then " + code("FROM") + "." };
+      }
+      var prevWord = /(\w+)\s*$/.exec(blank(sql).slice(0, lineOfIndex(sql, word, at)));
+      if (KW_SET[word.toUpperCase()] && prevWord && /^(FROM|INTO|UPDATE|TABLE|JOIN)$/i.test(prevWord[1])) {
+        var tb = closest(word, tables);
+        return { line: line, html: code(word) + " is an SQL keyword, so it cannot be a table name here." + (tb ? " Did you mean " + code(tb) + "?" : " Check the Tables panel.") };
+      }
+      var stuckAt = blank(sql).slice(at).search(new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"));
+      var before = stuckAt === -1 ? "" : blank(sql).slice(at, at + stuckAt);
+      if (/^[A-Za-z_]\w*$/.test(word) && !KW_SET[word.toUpperCase()] && /\bSELECT\b/i.test(before) && !/\bFROM\b/i.test(before)) {
+        return { line: line, html: "SQL got stuck at " + code(word) + ". Is " + code("FROM") + " missing before it?" };
+      }
+      if (word === ",") { return { line: line, html: "SQL got stuck at a comma. Check for a comma that should not be there, such as one just before FROM." }; }
+      if (word === "FROM" || word === "from") { return { line: line, html: "SQL got stuck at " + code("FROM") + ". Check the line before it: a comma at the end of the column list, or a missing column name, causes this." }; }
+      return { line: line, html: "SQL got stuck at " + code(word) + ". Check that word and the one just before it: a missing comma, a missing quote mark or a misspelt keyword causes this." };
+    }
+    if (/incomplete input/i.test(msg)) {
+      var lines = sql.replace(/\s+$/, "").split("\n").length;
+      return { line: lines, html: "Your query ends too soon. Check for a missing closing quote mark " + code("'") + " or bracket " + code(")") + ", or an unfinished line." };
+    }
+    if (/unrecognized token: "?(.)/i.test(msg)) {
+      var tok = /unrecognized token: "?([^"]*)"?/i.exec(msg)[1];
+      var smart = /[\u2018\u2019\u201C\u201D]/.test(tok);
+      return { line: lineOfWord(sql, tok.slice(0, 1), at) || stmtLine, html: smart ? "Curly quote marks do not work in SQL. Use the straight quote " + code("'") + " (the key next to Enter)."
+        : "SQL does not understand " + code(tok) + ". Check for a quote mark that is not closed, or a symbol that should not be there." };
+    }
+    if ((m = /UNIQUE constraint failed: ([\w.]+)/i.exec(msg))) {
+      return { line: stmtLine, html: "The value in " + code(m[1]) + " is already used in another row, and that column must be different in every row." };
+    }
+    if ((m = /NOT NULL constraint failed: ([\w.]+)/i.exec(msg))) {
+      return { line: stmtLine, html: "The column " + code(m[1]) + " must have a value. Give it one." };
+    }
+    if ((m = /table (\w+) already exists/i.exec(msg))) {
+      return { line: stmtLine, html: "A table called " + code(m[1]) + " already exists. Use another name, or press Reset database to start again." };
+    }
+    if (/datatype mismatch/i.test(msg)) {
+      return { line: stmtLine, html: "A value is the wrong type for its column, such as text in a whole-number primary key." };
+    }
+    if ((m = /(\d+) values for (\d+) columns/i.exec(msg))) {
+      return { line: stmtLine, html: "You gave " + m[1] + " values for " + m[2] + " columns. Give one value for each column." };
+    }
+    if (/ambiguous column name: (\w+)/i.test(msg)) {
+      var amb = /ambiguous column name: (\w+)/i.exec(msg)[1];
+      return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code("games." + amb) + "." };
+    }
+    if (/misuse of aggregate/i.test(msg)) {
+      return { line: stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. Use it after SELECT instead." };
+    }
+    return { line: stmtLine, html: "SQLite says: " + esc(msg) + "." };
+  }
+
+  // A short text for the result area when a query stops with an error
+  function errorText(err) {
+    if (err && err.kind === "time") { return "Stopped: the query took too long."; }
+    if (err && err.kind === "stopped") { return "Stopped."; }
+    if (err && err.kind === "blocked") { return err.word + " is switched off in this course."; }
+    return "Error: " + String(err && err.message || err);
+  }
+
+  // Mistakes found by reading the code (before or after a run). Each: { line, html, tip } (a tip is shown but not counted).
+  function problems(sql) {
+    var out = [], text = blank(sql), m;
+    if ((m = /[\u2018\u2019\u201C\u201D]/.exec(sql))) {
+      out.push({ line: lineAt(sql, m.index), html: "Curly quote marks do not work in SQL. Use the straight quote " + code("'") + "." });
+    }
+    var dq = /"/.exec(text);
+    if (dq) {
+      out.push({ line: lineAt(sql, dq.index), tip: true, html: "Put text in single quotes, like " + code("'Racing'") + ". Double quotes are for names in SQL." });
+    }
+    if (/\S/.test(text) && !/;$/.test(text.replace(/\s+$/, ""))) {
+      out.push({ line: sql.replace(/\s+$/, "").split("\n").length, tip: true, html: "End your query with a semicolon " + code(";") + "." });
+    }
+    return out;
+  }
+
+  /* ---------- 3. Marking (in the worker) ---------- */
+
+  // A value as text for comparing: numbers rounded to 6 places (so 0.1 + 0.2 equals 0.3), null as a marker
+  function norm(v) {
+    if (v === null || v === undefined) { return "\u0000null"; }
+    if (typeof v === "number") { return String(Math.round(v * 1e6) / 1e6); }
+    if (v instanceof Uint8Array) { return "\u0000blob" + v.length; }
+    return String(v);
+  }
+  function rowKey(row) { return JSON.stringify(row.map(norm)); }
+  function sameRows(a, b, ordered) {   // a, b: arrays of rows (arrays of values)
+    if (a.length !== b.length) { return false; }
+    var ka = a.map(rowKey), kb = b.map(rowKey);
+    if (!ordered) { ka.sort(); kb.sort(); }
+    for (var i = 0; i < ka.length; i++) { if (ka[i] !== kb[i]) { return false; } }
+    return true;
+  }
+  // The same columns in any order: puts each table's columns in a fixed order (by their sorted values) before comparing
+  function reorderColumns(set) {
+    var cols = set.columns.map(function (c, k) { return { k: k, key: JSON.stringify(set.rows.map(function (r) { return norm(r[k]); }).sort()) }; });
+    cols.sort(function (x, y) { return x.key < y.key ? -1 : x.key > y.key ? 1 : 0; });
+    return set.rows.map(function (r) { return cols.map(function (c) { return r[c.k]; }); });
+  }
+  function rowsWord(n) { return n === 1 ? "1 row" : n.toLocaleString("en-GB") + " rows"; }
+  function colsWord(n) { return n === 1 ? "1 column" : n + " columns"; }
+
+  /* Marks a task. mine and goal are runs of the learner's code and of the solution, each on a fresh copy of the database:
+     { error, last: { columns, rows } (every row of the last result table, or null), after: { query: rows } (table_state queries),
+       tables: { name: [columns] } (for schema_has) }. Returns [{ ok, message }] in the order of checks. */
+  function mark(checks, sql, mine, goal) {
+    var failed = mine.error ? "Your code stopped with an error, so this could not be checked. Read the yellow box under your code." : "";
+    return checks.map(function (c) {
+      var ok = false, message = c.fail, got = mine.last, want = goal.last;
+      switch (c.type) {
+        case "uses":
+          var words = c.any || [c.word];
+          ok = words.some(function (w) { return countUses(sql, w) >= (c.min || 1); });
+          return { ok: ok, message: message };
+        case "runs":
+          return { ok: !mine.error, message: message };
+      }
+      if (failed) { return { ok: false, message: failed }; }
+      switch (c.type) {
+        case "result_equals":
+          if (!got) { return { ok: false, message: c.fail + " Your code did not make a result table." }; }
+          if (!want) { return { ok: false, message: "This task's answer could not be worked out. Press Reset database and try again." }; }
+          if (got.columns.length !== want.columns.length) {
+            return { ok: false, message: c.fail + " Your result has " + colsWord(got.columns.length) + "; the answer has " + colsWord(want.columns.length) + "." };
+          }
+          ok = c.col_order === false ? sameRows(reorderColumns(got), reorderColumns(want), !!c.order) : sameRows(got.rows, want.rows, !!c.order);
+          if (!ok && got.rows.length !== want.rows.length) {
+            message = c.fail + " Your result has " + rowsWord(got.rows.length) + "; the answer has " + rowsWord(want.rows.length) + ".";
+          } else if (!ok && c.order && sameRows(got.rows, want.rows, false)) {
+            message = c.fail + " You have the right rows, but in the wrong order.";
+          }
+          break;
+        case "columns_are":
+          if (!got) { return { ok: false, message: c.fail + " Your code did not make a result table." }; }
+          var have = got.columns.map(function (x) { return String(x).toLowerCase(); }), need = c.columns.map(function (x) { return String(x).toLowerCase(); });
+          ok = have.length === need.length && (c.order === false ? have.slice().sort().join("|") === need.slice().sort().join("|") : have.join("|") === need.join("|"));
+          if (!ok) { message = c.fail + " Your columns: " + (got.columns.join(", ") || "none") + "."; }
+          break;
+        case "row_count":
+          if (!got) { return { ok: false, message: c.fail + " Your code did not make a result table." }; }
+          var n = got.rows.length;
+          ok = ("is" in c ? n === c.is : true) && ("min" in c ? n >= c.min : true) && ("max" in c ? n <= c.max : true);
+          if (!ok) { message = c.fail + " Your result has " + rowsWord(n) + "."; }
+          break;
+        case "table_state":
+          var a = mine.after && mine.after[c.query], b = goal.after && goal.after[c.query];
+          ok = !!a && !!b && a.error === undefined && sameRows(a.rows, b.rows, !!c.order);
+          break;
+        case "schema_has":
+          var cols = mine.tables && mine.tables[String(c.table).toLowerCase()];
+          ok = !!cols && (c.columns || []).every(function (x) { return cols.indexOf(String(x).toLowerCase()) !== -1; });
+          if (!cols) { message = c.fail + " There is no table called " + c.table + " yet."; }
+          break;
+      }
+      return { ok: ok, message: message };
+    });
+  }
+
+  var api = { blank: blank, colour: colour, blocked: blocked, countUses: countUses, explain: explain, errorText: errorText,
+    problems: problems, mark: mark, sameRows: sameRows, closest: closest, KEYWORDS: KEYWORDS, CAP: 100 };
+
+  /* ---------- 4. The page side ---------- */
+
+  if (typeof document !== "undefined") {
+    var script = document.currentScript;
+    var base = script && script.src ? script.src.replace(/[^\/]*$/, "") : "../js/";
+    var query = script && script.src && script.src.indexOf("?") !== -1 ? script.src.slice(script.src.indexOf("?")) : "";
+    var worker = null, nextId = 1, waiting = {}, timer = null;
+    var LIMIT = 5000;   // ms before a query is stopped (a later PR gives the large data set longer)
+
+    function start() {
+      worker = new Worker(base + "sql-worker.js" + query);
+      worker.onmessage = function (e) {
+        var d = e.data || {}, cb = waiting[d.id];
+        if (!cb) { return; }
+        delete waiting[d.id];
+        if (!Object.keys(waiting).length) { clearTimeout(timer); timer = null; }
+        cb(d);
+      };
+      worker.onerror = function (e) {
+        e.preventDefault();
+        endAll({ kind: "load", message: "The SQL engine could not start. Check your internet connection and reload the page." });
+      };
+    }
+    // Ends the worker (Stop, or the time limit): every database in it is lost, so each editor starts again from the shop data
+    function endAll(err) {
+      if (worker) { worker.terminate(); worker = null; }
+      clearTimeout(timer);
+      timer = null;
+      var list = waiting;
+      waiting = {};
+      Object.keys(list).forEach(function (id) { list[id]({ id: +id, error: err, reset: true }); });
+      api.onReset && api.onReset();
+    }
+    function ask(msg, cb, limit) {
+      if (!worker) { start(); }
+      msg.id = nextId++;
+      waiting[msg.id] = cb;
+      worker.postMessage(msg);
+      clearTimeout(timer);
+      timer = setTimeout(function () { endAll({ kind: "time" }); }, limit || LIMIT);
+    }
+    // key: one editor's own database (kept between runs until Reset database); db: which file it starts from (shop-small)
+    api.run = function (key, db, sql, cb) { ask({ op: "run", key: key, db: db, sql: sql, cap: api.CAP }, cb); };
+    api.reset = function (key, db, cb) { ask({ op: "reset", key: key, db: db }, cb || function () {}, 20000); };
+    api.schema = function (key, db, cb) { ask({ op: "schema", key: key, db: db }, cb, 20000); };
+    api.mark = function (db, sql, solution, checks, cb) {
+      ask({ op: "mark", db: db, sql: sql, solution: solution, checks: checks }, cb, LIMIT * 2);
+    };
+    api.stop = function () { if (Object.keys(waiting).length) { endAll({ kind: "stopped" }); } };
+    api.busy = function () { return Object.keys(waiting).length > 0; };
+  }
+
+  G.SqlRun = api;
+  if (typeof module !== "undefined" && module.exports) { module.exports = api; }
+}(typeof self !== "undefined" ? self : this));

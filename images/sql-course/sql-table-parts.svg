@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The games table with its parts labelled. A column, such as price, is one kind of fact. A row, or record, is everything about one game. A field is one box, such as the price 19.99 of Space Racer</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a table</text>
+  <text x="40" y="92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Table:</text>
+  <text x="118" y="92" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="40" y="112" width="560" height="176" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="41" y="113" width="558" height="43" fill="#f1f5f9"/>
+  <text x="48" y="141.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_id</text>
+  <text x="158" y="141.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="358" y="141.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
+  <rect x="492" y="114" width="106" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="498" y="141.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="48" y="185.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="158" y="185.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Space Racer</text>
+  <text x="358" y="185.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="492" y="158" width="106" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="498" y="185.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">19.99</text>
+  <rect x="42" y="202" width="106" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="48" y="229.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="152" y="202" width="196" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="158" y="229.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <rect x="352" y="202" width="136" height="40" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="358" y="229.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Music</text>
+  <rect x="492" y="202" width="106" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="498" y="229.92000000000002" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <text x="48" y="273.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="158" y="273.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Frost Dash</text>
+  <text x="358" y="273.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Racing</text>
+  <rect x="492" y="246" width="106" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="498" y="273.92" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12.99</text>
+  <path d="M150 112V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M350 112V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M490 112V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 156H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 200H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 244H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="310" width="40" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="96" y="336" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Column</text>
+  <text x="260" y="336" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">one kind of fact, such as price</text>
+  <rect x="40" y="364" width="40" height="36" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="96" y="390" font-size="21" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Row (record)</text>
+  <text x="260" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">everything about one game</text>
+  <rect x="40" y="418" width="40" height="36" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="96" y="444" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Field</text>
+  <text x="260" y="444" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">one box: one fact, such as 19.99</text>
+</svg>

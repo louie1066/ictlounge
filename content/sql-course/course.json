@@ -1,0 +1,65 @@
+{
+ "title": "SQL Basic: Ask Questions of Data",
+ "page_title": "Learn SQL: Free Beginner Database Course",
+ "intro": "Learn to ask a database questions with SQL, the language almost every app and website uses to store its data. You type real queries in the browser and see the result table straight away. All the data comes from an invented games shop: start with 40 games, then search 20,000 customers and 100,000 orders far faster than anyone could by eye.",
+ "description": "A free beginner SQL course for ages 12 and up. Type real SQL in your browser: SELECT, WHERE, ORDER BY, COUNT, SUM, INSERT, UPDATE and CREATE TABLE, on a games shop database with up to 100,000 orders.",
+ "level": "Beginner",
+ "teaches": "SQL with SQLite: tables, rows and columns, data types, primary keys, SELECT, FROM, WHERE, ORDER BY, LIMIT, DISTINCT, AS, COUNT, SUM, AVG, MIN, MAX, INSERT, UPDATE, DELETE, CREATE TABLE and foreign keys",
+ "before": "You do not need to know any other coding first. If you have used a spreadsheet, you already know rows and columns.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a query will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Query:</strong> type SQL in the editor and press <strong>Run</strong>. The <strong>Result</strong> table shows the rows your query finds, and the <strong>Tables</strong> panel lists every table and column you can use.",
+  "<strong>Run safely:</strong> the database lives only in your browser, and nothing you type is sent anywhere. <strong>Stop</strong> ends a slow query, and <strong>Reset database</strong> puts the shop data back as it was. <strong>Submit</strong> checks your query, and the yellow box explains any error in plain words.",
+  "<strong>Save:</strong> your progress and your queries are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your query as a .sql file, and <strong>Reset code</strong> brings back the starter query."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet Databases",
+   "summary": "Find out what a database is: tables, rows, columns and data types. Meet primary keys, write your first SQL query and learn to read an error message.",
+   "file": "section-1.json",
+   "notes": "notes-1.json"
+  },
+  {
+   "number": 2,
+   "title": "Choosing What to See",
+   "summary": "Pick the columns you want, rename them with AS, remove repeats with DISTINCT, show only the first few rows, and do sums inside a query."
+  },
+  {
+   "number": 3,
+   "title": "Searching with WHERE",
+   "summary": "Search 20,000 customers in a moment: compare values, combine tests with AND, OR and NOT, and use BETWEEN, IN, LIKE and IS NULL."
+  },
+  {
+   "number": 4,
+   "title": "Sorting and Counting",
+   "summary": "Put rows in order with ORDER BY, make top 10 lists, and count rows with COUNT, on 100,000 real-looking orders."
+  },
+  {
+   "number": 5,
+   "title": "Totals and Averages",
+   "summary": "Add up, average and find the smallest and largest values with SUM, AVG, MIN and MAX, and work with dates."
+  },
+  {
+   "number": 6,
+   "title": "Adding, Changing and Deleting",
+   "summary": "Add rows with INSERT, change them with UPDATE and remove them with DELETE, and see why WHERE matters so much."
+  },
+  {
+   "number": 7,
+   "title": "Making Your Own Tables",
+   "summary": "Design and create your own tables with CREATE TABLE, choose data types, and add primary keys, NOT NULL and DEFAULT."
+  },
+  {
+   "number": 8,
+   "title": "Tables That Work Together",
+   "summary": "See why data is split into several tables, and how primary keys and foreign keys link them."
+  },
+  {
+   "number": 9,
+   "title": "Final Project: Shop Detective",
+   "summary": "Answer eight questions about the shop with everything you have learned, fix some shop data, build a small database of your own and print your certificate."
+  }
+ ]
+}

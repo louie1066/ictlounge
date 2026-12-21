@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Reading an error message. The query SELECT star FROM game gives the help: Line 2, there is no table called game. Did you mean games? The steps: 1 read the line number, 2 read what is wrong, 3 fix that line, 4 run again. Most errors are spelling mistakes in a name</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Reading an error message</text>
+  <rect x="20" y="64" width="270" height="110" rx="8" fill="#0b1220"/>
+  <text x="30" y="104" font-size="20" text-anchor="start" fill="#64748b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="58" y="104" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT *</text>
+  <text x="30" y="146" font-size="20" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="58" y="146" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM game;</text>
+  <path d="M296 120H322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="330" y="64" width="290" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="346" y="96" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Line 2: There is no</text>
+  <text x="346" y="124" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">table called game.</text>
+  <text x="346" y="152" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Did you mean games?</text>
+  <circle cx="64" cy="228" r="22" fill="#1d4ed8"/>
+  <text x="64" y="236" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="100" y="204" width="500" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="236" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Read the line number</text>
+  <circle cx="64" cy="290" r="22" fill="#1d4ed8"/>
+  <text x="64" y="298" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="100" y="266" width="500" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="298" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Read what is wrong</text>
+  <circle cx="64" cy="352" r="22" fill="#1d4ed8"/>
+  <text x="64" y="360" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="100" y="328" width="500" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="360" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Fix that line</text>
+  <circle cx="64" cy="414" r="22" fill="#1d4ed8"/>
+  <text x="64" y="422" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <rect x="100" y="390" width="500" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="120" y="422" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Run again</text>
+  <text x="320" y="466" font-size="19" text-anchor="middle" fill="#475569" xml:space="preserve">Most errors are spelling mistakes in a name.</text>
+</svg>
