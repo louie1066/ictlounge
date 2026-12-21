@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The six comparison operators: = is equal to, &lt;&gt; is not equal to, &lt; is less than, &gt; is greater than, &lt;= is less than or equal to, &gt;= is greater than or equal to, each with an example</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Comparison operators</text>
+  <rect x="20" y="60" width="600" height="322" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="21" y="61" width="598" height="45" fill="#f1f5f9"/>
+  <text x="28" y="91.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sign</text>
+  <text x="108" y="91.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">meaning</text>
+  <text x="388" y="91.28" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">example</text>
+  <rect x="22" y="108" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="137.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">=</text>
+  <text x="108" y="137.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">is equal to</text>
+  <text x="388" y="137.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">stock = 0</text>
+  <rect x="22" y="154" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="183.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;&gt;</text>
+  <text x="108" y="183.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">is not equal to</text>
+  <text x="388" y="183.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">platform &lt;&gt; 'PC'</text>
+  <rect x="22" y="200" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="229.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;</text>
+  <text x="108" y="229.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">less than</text>
+  <text x="388" y="229.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">price &lt; 5</text>
+  <rect x="22" y="246" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="275.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;</text>
+  <text x="108" y="275.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">greater than</text>
+  <text x="388" y="275.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">price &gt; 50</text>
+  <rect x="22" y="292" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="321.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;=</text>
+  <text x="108" y="321.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">less than or equal to</text>
+  <text x="388" y="321.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">stock &lt;= 3</text>
+  <rect x="22" y="338" width="76" height="42" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="28" y="367.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;=</text>
+  <text x="108" y="367.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">greater than or equal to</text>
+  <text x="388" y="367.28" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">stock &gt;= 50</text>
+  <path d="M100 60V382" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M380 60V382" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 106H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 152H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 198H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 244H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 290H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 336H620" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="20" y="400" width="600" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="432" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In &gt;= and &lt;= the equals sign goes second.</text>
+  <text x="320" y="456" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">There are no spaces inside the signs.</text>
+</svg>

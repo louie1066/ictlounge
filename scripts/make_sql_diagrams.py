@@ -303,6 +303,129 @@ def section_2():
     write("sql-layout.svg", svg("Comments and layout. On the left, a squashed query is hard to read. On the right, the same query has a comment on top that starts with two dashes, which SQL ignores, and each clause and each column on its own line", parts))
 
 
+def section_3():
+    """Section 3 Searching with WHERE. Numbers are real counts from files/sql-course/shop-large.db.gz."""
+    # 1. WHERE as a sieve
+    parts = [text(320, 36, "WHERE keeps the rows that match", size=25, bold=True),
+             box(150, 56, 340, 70, BLUE, rx=10), text(320, 88, "customers", size=21, mono=True, bold=True), text(320, 114, "20,000 rows", size=20)]
+    for k in range(9):   # rows falling into the sieve
+        parts.append(f'<rect x="{186 + k * 30}" y="140" width="22" height="10" rx="2" fill="#93c5fd"/>')
+    parts += ['<path d="M120 166H520L420 266H220Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>',
+              panel(150, 178, 340, 40), *code_lines(166, 204, [[("WHERE ", KW), ("city ", NAME), ("= ", PUN), ("'Seaview'", STR)]], size=20),
+              text(320, 250, "true or false?", size=18, fill=AMBER[1], bold=True),
+              arrow("M320 270V316"),
+              box(200, 324, 240, 66, GRN2, rx=10), text(320, 354, "2,461 rows", size=24, bold=True), text(320, 380, "the condition is true", size=18),
+              arrow("M520 190C580 200 590 260 590 300", color=RED[1]), text(590, 328, "left out", size=19, fill=RED[1], bold=True, anchor="middle"),
+              box(60, 408, 520, 58, AMBER, rx=10), text(320, 444, "The table keeps all 20,000 rows.", size=21)]
+    write("sql-where-sieve.svg", svg("WHERE works like a sieve. 20,000 customer rows go in, the condition city = 'Seaview' is tested on each row, and 2,461 rows come out. The rest are left out of the result, but stay in the table", parts))
+
+    # 2. Comparison operators
+    ops = [["=", "is equal to", "stock = 0"], ["<>", "is not equal to", "platform <> 'PC'"], ["<", "less than", "price < 5"],
+           [">", "greater than", "price > 50"], ["<=", "less than or equal to", "stock <= 3"], [">=", "greater than or equal to", "stock >= 50"]]
+    hl = {(r, 0): BLUE for r in range(6)}
+    parts = [text(320, 38, "Comparison operators", size=26, bold=True),
+             *grid(20, 60, ["sign", "meaning", "example"], ops, [80, 280, 240], size=19, rh=46, hl=hl),
+             box(20, 400, 600, 64, AMBER, rx=10), text(320, 432, "In >= and <= the equals sign goes second.", size=20, bold=True),
+             text(320, 456, "There are no spaces inside the signs.", size=18)]
+    write("sql-compare.svg", svg("The six comparison operators: = is equal to, <> is not equal to, < is less than, > is greater than, <= is less than or equal to, >= is greater than or equal to, each with an example", parts))
+
+    # 3. Text, numbers and dates
+    parts = [text(320, 38, "Text, numbers and dates", size=26, bold=True),
+             box(20, 60, 290, 204, BLUE, rx=12), text(165, 92, "Text: in quotes", size=21, bold=True, fill=BLUE[1]),
+             panel(36, 108, 258, 40), *code_lines(48, 134, [[("genre ", NAME), ("= ", PUN), ("'Racing'", STR)]], size=19),
+             text(165, 176, "finds 209 games", size=19, fill=GRN2[1], bold=True),
+             panel(36, 190, 258, 40), *code_lines(48, 216, [[("genre ", NAME), ("= ", PUN), ("'racing'", STR)]], size=19),
+             text(165, 252, "finds 0: capitals differ", size=18, fill=RED[1], bold=True),
+             box(330, 60, 290, 204, PURPLE, rx=12), text(475, 92, "Numbers: no quotes", size=21, bold=True, fill=PURPLE[1]),
+             panel(346, 108, 258, 40), *code_lines(358, 134, [[("price ", NAME), ("= ", PUN), ("19.99", NUM)]], size=19),
+             text(475, 186, "Without quotes, a word", size=18), text(475, 210, "is read as a column name.", size=18),
+             box(20, 280, 600, 188, GREEN, rx=12), text(320, 310, "Dates: text in quotes, year-month-day", size=21, bold=True, fill=GREEN[1]),
+             panel(130, 324, 380, 40), *code_lines(146, 350, [[("order_date ", NAME), ("= ", PUN), ("'2024-02-29'", STR)]], size=19),
+             text(196, 396, "2024", size=24, bold=True, mono=True), text(280, 396, "02", size=24, bold=True, mono=True), text(350, 396, "29", size=24, bold=True, mono=True),
+             text(196, 424, "year", size=18), text(280, 424, "month", size=18), text(350, 424, "day", size=18),
+             text(480, 412, "< and > work", size=18), text(480, 436, "on dates too", size=18)]
+    write("sql-text-number.svg", svg("Text such as 'Racing' goes in single quotes and must match capitals, so 'racing' finds nothing. Numbers such as 19.99 have no quotes. Dates are text in quotes, written year, month, day, like '2024-02-29'", parts))
+
+    # 4. Truth table
+    T, F = "true", "false"
+    rows4 = [[T, T, T, T], [T, F, F, T], [F, T, F, T], [F, F, F, F]]
+    hl = {}
+    for r, row in enumerate(rows4):
+        for c in (2, 3):
+            hl[(r, c)] = GRN2 if row[c] == T else RED
+    parts = [text(320, 38, "AND, OR and NOT", size=26, bold=True),
+             *grid(40, 58, ["A", "B", "A AND B", "A OR B"], rows4, [120, 120, 160, 160], size=20, rh=46, hl=hl),
+             text(180, 312, "AND: both must be true", size=19, bold=True, fill=GRN2[1]),
+             text(470, 312, "OR: one is enough", size=19, bold=True, fill=GRN2[1]),
+             *grid(160, 336, ["A", "NOT A"], [[T, F], [F, T]], [160, 160], size=20, rh=40, hl={(0, 1): RED, (1, 1): GRN2}),
+             text(320, 472, "NOT turns true and false round.", size=19)]
+    write("sql-truth-table.svg", svg("A truth table. A AND B is true only when A and B are both true. A OR B is true when one or both are true, and false only when both are false. NOT turns true into false and false into true", parts))
+
+    # 5. BETWEEN and IN
+    parts = [text(320, 38, "BETWEEN and IN", size=26, bold=True),
+             panel(110, 56, 420, 40), *code_lines(126, 82, [[("price ", NAME), ("BETWEEN ", KW), ("10 ", NUM), ("AND ", KW), ("20", NUM)]], size=20),
+             '<path d="M50 160H590" stroke="#475569" stroke-width="3"/>',
+             '<path d="M230 160H410" stroke="#15803d" stroke-width="12" stroke-linecap="round"/>']
+    for v, x in ((0, 50), (5, 140), (10, 230), (15, 320), (20, 410), (25, 500), (30, 590)):
+        parts += [f'<path d="M{x} 150V170" stroke="#475569" stroke-width="3"/>', text(x, 196, str(v), size=19)]
+    parts += ['<circle cx="230" cy="160" r="10" fill="#15803d"/>', '<circle cx="410" cy="160" r="10" fill="#15803d"/>',
+              text(320, 226, "10 and 20 both count", size=20, bold=True, fill=GRN2[1]),
+              '<path d="M20 248H620" stroke="#cbd5e1" stroke-width="2"/>',
+              panel(80, 266, 480, 40), *code_lines(96, 292, [[("platform ", NAME), ("IN ", KW), ("(", PUN), ("'PC'", STR), (", ", PUN), ("'Phone'", STR), (")", PUN)]], size=20)]
+    for k, (name, on) in enumerate((("PC", True), ("Console", False), ("Handheld", False), ("Phone", True))):
+        x = 26 + k * 150
+        parts += [box(x, 330, 136, 56, GRN2 if on else FADE, rx=10), text(x + 68, 366, name, size=20, bold=on, fill=INK if on else LINE)]
+    parts += [text(320, 420, "Kept if the value is anywhere in the list.", size=20),
+              text(320, 452, "The list goes in brackets, with commas.", size=19, fill=LINE)]
+    write("sql-between-in.svg", svg("BETWEEN and IN. On a number line from 0 to 30, price BETWEEN 10 AND 20 keeps the values from 10 to 20, and both ends count. platform IN ('PC', 'Phone') keeps PC and Phone and leaves out Console and Handheld", parts))
+
+    # 6. LIKE and wildcards
+    parts = [text(320, 38, "LIKE and wildcards", size=26, bold=True),
+             panel(20, 58, 290, 40), *code_lines(34, 84, [[("LIKE ", KW), ("'Moon%'", STR)]], size=20),
+             text(165, 128, "% = any letters, even none", size=18, bold=True, fill=PURPLE[1])]
+    for k, (name, ok) in enumerate((("Moon Racer", True), ("Moon Maze", True), ("Moon", True), ("Neon Racer", False))):
+        y = 146 + k * 56
+        parts += [box(30, y, 270, 46, GRN2 if ok else RED, rx=8), text(46, y + 31, name, size=20, anchor="start", bold=True),
+                  text(282, y + 31, "yes" if ok else "no", size=19, anchor="end", bold=True, fill=GRN2[1] if ok else RED[1])]
+    parts += [panel(330, 58, 290, 40), *code_lines(344, 84, [[("LIKE ", KW), ("'___'", STR)]], size=20),
+              text(475, 128, "_ = exactly one letter", size=18, bold=True, fill=PURPLE[1])]
+    for k, (name, ok) in enumerate((("Sam", True), ("Leo", True), ("Maya", False), ("Al", False))):
+        y = 146 + k * 56
+        parts += [box(340, y, 270, 46, GRN2 if ok else RED, rx=8), text(356, y + 31, name, size=20, anchor="start", bold=True),
+                  text(592, y + 31, "yes" if ok else "no", size=19, anchor="end", bold=True, fill=GRN2[1] if ok else RED[1])]
+    parts += [box(20, 390, 600, 76, AMBER, rx=10), text(320, 422, "Wildcards only work with LIKE.", size=21, bold=True),
+              text(320, 450, "LIKE ignores capitals for A to Z.", size=19)]
+    write("sql-like.svg", svg("LIKE and wildcards. 'Moon%' matches Moon Racer, Moon Maze and Moon, but not Neon Racer: the percent sign stands for any letters, even none. '___' with three underscores matches Sam and Leo, but not Maya or Al: each underscore is exactly one letter", parts))
+
+    # 7. NULL
+    cust = [["Leo", "Seaview"], ["Ava", ""], ["Sam", "Oakport"]]
+    parts = [text(320, 38, "NULL: an empty value", size=26, bold=True),
+             *grid(100, 56, ["first_name", "city"], [[c[0], c[1] or "NULL"] for c in cust], [160, 160], size=19, rh=40, hl={(1, 1): AMBER}),
+             text(450, 158, "nothing stored", size=19, fill=AMBER[1], bold=True, anchor="start"),
+             arrow("M446 152H428", color=AMBER[1]),
+             panel(20, 236, 290, 40), *code_lines(34, 262, [[("WHERE ", KW), ("city ", NAME), ("IS NULL", KW)]], size=19),
+             box(20, 290, 290, 60, GRN2, rx=10), text(165, 328, "finds Ava", size=21, bold=True),
+             panel(330, 236, 290, 40), *code_lines(344, 262, [[("WHERE ", KW), ("city ", NAME), ("= ", PUN), ("NULL", KW)]], size=19),
+             box(330, 290, 290, 60, RED, rx=10), text(475, 328, "finds no rows", size=21, bold=True),
+             box(20, 376, 600, 88, BLUE, rx=10), text(320, 410, "NULL is not 0, and not empty text.", size=21, bold=True),
+             text(320, 442, "Use IS NULL or IS NOT NULL.", size=20)]
+    write("sql-null.svg", svg("NULL is an empty value. Of three customers, Ava has no city, so her city is NULL. WHERE city IS NULL finds Ava. WHERE city = NULL finds no rows at all", parts))
+
+    # 8. Brackets
+    parts = [text(320, 38, "AND works before OR", size=26, bold=True),
+             text(165, 76, "No brackets", size=21, bold=True, fill=RED[1]), text(475, 76, "With brackets", size=21, bold=True, fill=GRN2[1]),
+             panel(16, 90, 298, 112), *code_lines(26, 120, [[("genre", NAME), (" = ", PUN), ("'Racing'", STR)], [("OR ", KW), ("genre", NAME), (" = ", PUN), ("'Sport'", STR)], [("AND ", KW), ("price", NAME), (" < ", PUN), ("10", NUM)]], size=17, lh=32),
+             panel(326, 90, 298, 112), *code_lines(336, 120, [[("(", PUN), ("genre", NAME), (" = ", PUN), ("'Racing'", STR)], [("OR ", KW), ("genre", NAME), (" = ", PUN), ("'Sport'", STR), (")", PUN)], [("AND ", KW), ("price", NAME), (" < ", PUN), ("10", NUM)]], size=17, lh=32),
+             box(16, 218, 298, 124, RED, rx=10), text(165, 250, "Every Racing game,", size=19), text(165, 276, "and only the cheap", size=19), text(165, 302, "Sport games", size=19),
+             text(165, 332, "234 rows", size=21, bold=True),
+             box(326, 218, 298, 124, GRN2, rx=10), text(475, 250, "Racing or Sport,", size=19), text(475, 276, "and every one", size=19), text(475, 302, "costs under 10", size=19),
+             text(475, 332, "78 rows", size=21, bold=True),
+             box(16, 364, 608, 100, AMBER, rx=10), text(320, 400, "a OR b AND c  means  a OR (b AND c)", size=20, mono=True, bold=True),
+             text(320, 440, "Brackets make a part work first.", size=20)]
+    write("sql-brackets.svg", svg("Brackets in conditions. Without brackets, AND works first, so genre = 'Racing' OR genre = 'Sport' AND price < 10 finds every Racing game and only cheap Sport games, 234 rows. With brackets round the OR part, it finds only cheap Racing and Sport games, 78 rows", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

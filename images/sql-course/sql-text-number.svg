@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Text such as 'Racing' goes in single quotes and must match capitals, so 'racing' finds nothing. Numbers such as 19.99 have no quotes. Dates are text in quotes, written year, month, day, like '2024-02-29'</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text, numbers and dates</text>
+  <rect x="20" y="60" width="290" height="204" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="92" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Text: in quotes</text>
+  <rect x="36" y="108" width="258" height="40" rx="10" fill="#0b1220"/>
+  <text x="48" y="134.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre </text>
+  <text x="116.4" y="134.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
+  <text x="139.20000000000002" y="134.0" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Racing'</text>
+  <text x="165" y="176" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">finds 209 games</text>
+  <rect x="36" y="190" width="258" height="40" rx="10" fill="#0b1220"/>
+  <text x="48" y="216.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre </text>
+  <text x="116.4" y="216.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
+  <text x="139.20000000000002" y="216.0" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'racing'</text>
+  <text x="165" y="252" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">finds 0: capitals differ</text>
+  <rect x="330" y="60" width="290" height="204" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="475" y="92" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Numbers: no quotes</text>
+  <rect x="346" y="108" width="258" height="40" rx="10" fill="#0b1220"/>
+  <text x="358" y="134.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price </text>
+  <text x="426.4" y="134.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
+  <text x="449.2" y="134.0" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">19.99</text>
+  <text x="475" y="186" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Without quotes, a word</text>
+  <text x="475" y="210" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">is read as a column name.</text>
+  <rect x="20" y="280" width="600" height="188" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="310" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Dates: text in quotes, year-month-day</text>
+  <rect x="130" y="324" width="380" height="40" rx="10" fill="#0b1220"/>
+  <text x="146" y="350.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_date </text>
+  <text x="271.4" y="350.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
+  <text x="294.2" y="350.0" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'2024-02-29'</text>
+  <text x="196" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2024</text>
+  <text x="280" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">02</text>
+  <text x="350" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">29</text>
+  <text x="196" y="424" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">year</text>
+  <text x="280" y="424" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">month</text>
+  <text x="350" y="424" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">day</text>
+  <text x="480" y="412" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">&lt; and &gt; work</text>
+  <text x="480" y="436" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">on dates too</text>
+</svg>

@@ -1030,7 +1030,9 @@
       bar.appendChild(stopBtn);
     }
     var dbName = SQLC ? String(opts.task && opts.task.db || opts.db || "shop-small") : "", dbKey = "ed" + n, dbBtn = null;
-    if (SQLC) {   // Reset database: puts the shop data back as it was (Section 6 on changes the data)
+    // BIG: the big data set (Sections 3, 4, 5, 9), downloaded once for the whole page and read only, so it has no Reset database
+    var BIG = SQLC && SR.needsData && SR.needsData(dbName);
+    if (SQLC && !BIG) {   // Reset database: puts the shop data back as it was (Section 6 on changes the data)
       dbBtn = el("button", "quiz-button pdf-secondary hc-dbreset", "↺ Reset database");
       dbBtn.type = "button";
       dbBtn.title = "Put the database back as it was at the start";
@@ -1378,7 +1380,41 @@
       result.tabIndex = -1;
       root.appendChild(result);
     }
+    // The big data set box, above the editor: a Download button, then a progress bar, then it hides (or an error and Try again)
+    var dataBox = null;
+    if (BIG) {
+      dataBox = el("div", "hc-sqldata");
+      dataBox.setAttribute("aria-live", "polite");
+      mount.appendChild(dataBox);
+    }
     mount.appendChild(root);
+    function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
+    function drawData(st) {
+      if (!dataBox) { return; }
+      dataBox.textContent = "";
+      dataBox.classList.toggle("is-err", st.state === "error");
+      if (st.state === "ready" || st.state === "checking") { dataBox.hidden = true; return; }
+      dataBox.hidden = false;
+      if (st.state === "loading") {
+        var pct = st.total ? Math.min(100, Math.round(st.loaded / st.total * 100)) : 0;
+        dataBox.appendChild(el("p", "hc-sqldata-text", pct >= 100 ? "Opening the data set…" : "Downloading the data set: " + mb(st.loaded) + " of " + mb(st.total) + " (" + pct + "%)"));
+        var bar2 = el("progress", "hc-sqldata-bar");
+        bar2.max = 100;
+        bar2.value = pct;
+        bar2.setAttribute("aria-label", "Download progress");
+        dataBox.appendChild(bar2);
+        return;
+      }
+      var p = el("p", "hc-sqldata-text" + (st.state === "error" ? " is-err" : ""));
+      if (st.state === "error") { p.textContent = st.message; }
+      else { p.innerHTML = "<strong>Big data set:</strong> this lesson searches the shop's big data: 1,000 games, 20,000 customers and 100,000 orders."; }
+      dataBox.appendChild(p);
+      var go = el("button", "quiz-button hc-sqldata-go", st.state === "error" ? "Try again" : "Download the data set (" + SR.dataLabel(dbName) + ")");
+      go.type = "button";
+      go.addEventListener("click", function () { SR.download(dbName); });
+      dataBox.appendChild(go);
+      if (st.state !== "error") { dataBox.appendChild(el("p", "hc-sqldata-note", "On a phone, use Wi-Fi if you can. The data is saved in your browser, so you only download it once. Pressing Run downloads it too.")); }
+    }
 
     var errorLines = [];
     function paint() {
@@ -1764,6 +1800,7 @@
       if (!schemaList || !schema) { return; }
       schemaList.textContent = "";
       if (!schema.tables.length) { schemaList.appendChild(el("p", "hc-schema-note", "This database has no tables yet.")); return; }
+      if (schema.readOnly) { schemaList.appendChild(el("p", "hc-schema-note", "Read only: you can search this data, but not change it.")); }
       schema.tables.forEach(function (t) {
         var row = el("div", "hc-schema-table");
         var name = el("button", "hc-schema-name", t.name);
@@ -1842,7 +1879,16 @@
       conBox.textContent = "";
       sqlBusy = true;
       stopBtn.hidden = false;
+      var waitNote = null, unwatch = null;
+      if (BIG && SR.dataState(dbName).state !== "ready") {   // Run before the download: say so in the Result box while it comes
+        waitNote = el("p", "hc-sqlnote is-info", "Getting the big data set first…");
+        conBox.appendChild(waitNote);
+        unwatch = SR.watch(dbName, function (st) {
+          if (st.state === "loading" && st.total) { waitNote.textContent = "Getting the big data set first: " + Math.min(100, Math.round(st.loaded / st.total * 100)) + "%"; }
+        });
+      }
       SR.run(dbKey, dbName, area.value, function (r) {
+        if (unwatch) { unwatch(); }
         sqlBusy = false;
         stopBtn.hidden = true;
         sqlLast = r;
@@ -1854,14 +1900,14 @@
     function loadSchema() { SR.schema(dbKey, dbName, function (r) { if (r.schema) { renderSchema(r.schema); } else if (schemaList) { schemaList.textContent = ""; schemaList.appendChild(el("p", "hc-schema-note", SR.errorText(r.error))); } }); }
     function sqlSaid() {
       var r = sqlLast || {}, sets = r.sets || [], last = sets[sets.length - 1];
-      if (r.error && (r.error.kind === "stopped" || r.error.kind === "time" || r.error.kind === "load")) { return SR.errorText(r.error); }
+      if (r.error && (r.error.kind === "stopped" || r.error.kind === "time" || r.error.kind === "load" || r.error.kind === "data")) { return SR.errorText(r.error); }
       if (last) { return "Your query ran. " + (last.total === 1 ? "1 row is" : nice(last.total) + " rows are") + " in the result table."; }
       return "Your code ran.";
     }
     // The yellow box for SQL: the error from the run first, then mistakes found by reading the code
     function showSqlHelp() {
       var code = area.value, list = [], err = sqlLast && sqlLast.error;
-      if (err && err.kind !== "stopped") {
+      if (err && err.kind !== "stopped" && err.kind !== "data") {   // data: the big data set did not download (said in the Result box)
         var x = SR.explain(err, code, sqlLast.schema);
         list.push({ line: x.line, html: x.html });
       }
@@ -1894,7 +1940,7 @@
       });
     }
     if (SQLC) {
-      dbBtn.addEventListener("click", function () {
+      if (dbBtn) dbBtn.addEventListener("click", function () {
         SR.reset(dbKey, dbName, function (r) {
           if (r.schema) { renderSchema(r.schema); }
           conBox.textContent = "";
@@ -1902,7 +1948,15 @@
           say(r.error ? SR.errorText(r.error) : "The database is back as it was at the start.", !!r.error);
         });
       });
-      setTimeout(loadSchema, 200);
+      if (BIG) {
+        schemaList.textContent = "";
+        schemaList.appendChild(el("p", "hc-schema-note", "The tables show here once the data set is ready."));
+        SR.watch(dbName, function (st) { drawData(st); if (st.state === "ready") { loadSchema(); } });
+        drawData(SR.dataState(dbName));
+        SR.peek(dbName, function () { drawData(SR.dataState(dbName)); });
+      } else {
+        setTimeout(loadSchema, 200);
+      }
     }
     if (stopBtn) {
       stopBtn.addEventListener("click", function () {
