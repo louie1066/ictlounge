@@ -1,0 +1,1555 @@
+{
+ "title": "Section 8 Notes: Simple Decisions",
+ "summary": "Detailed notes for Excel Basic Section 8: comparisons and TRUE or FALSE, the IF function, COUNTIF, SUMIF and conditional formatting with Highlight Cells Rules, with diagrams, examples to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "comparisons-and-if",
+   "lesson": "the-if-function",
+   "title": "Comparisons and IF",
+   "intro": "<p>A <strong>comparison</strong> such as =B2&gt;=50 asks a question and gives <strong>TRUE</strong> or <strong>FALSE</strong>. The <strong>IF function</strong> turns that answer into words or numbers: its <strong>logical test</strong> decides whether it shows the <strong>value if true</strong> or the <strong>value if false</strong>.</p>",
+   "terms": [
+    {
+     "term": "Comparison",
+     "say": "A test that checks two values and gives TRUE or FALSE."
+    },
+    {
+     "term": "TRUE and FALSE",
+     "say": "The only two answers a comparison can give."
+    },
+    {
+     "term": "Not equal to (<>)",
+     "say": "Checks that two values are different."
+    },
+    {
+     "term": "IF function",
+     "say": "Shows one of two answers, depending on a test."
+    },
+    {
+     "term": "Logical test",
+     "say": "The comparison inside IF."
+    },
+    {
+     "term": "Value if true / Value if false",
+     "say": "What IF shows when the test is TRUE, or when it is FALSE."
+    }
+   ],
+   "steps": [
+    "Decide the question, such as “is the stock less than 5?”, and write it as a comparison: B2<5.",
+    "Type =IF( then the comparison, a comma, the answer for TRUE, a comma, and the answer for FALSE. Close the bracket.",
+    "Put text answers in quotes, such as \"Reorder\". Leave numbers without quotes.",
+    "Press Enter, then fill the formula down to test every row."
+   ],
+   "images": [
+    {
+     "src": "excel-course/comparison-signs.svg",
+     "alt": "The six comparison signs with what they mean: = equal to, <> not equal to, > greater than, < less than, >= greater than or equal to, and <= less than or equal to. Beside them, the formula =B2>=50 with B2 holding 72 gives TRUE, and with B2 holding 45 gives FALSE",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/if-parts.svg",
+     "alt": "The formula =IF(B2<5,\"Reorder\",\"OK\") with its three parts labelled: B2<5 is the logical test, \"Reorder\" is the value if true and \"OK\" is the value if false. The two commas between the parts are marked",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Formulas > Function Library > Logical > IF",
+     "note": "Most people just type <strong>=IF(</strong> in the cell. As you type, Excel shows the three parts under the cell: <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong>. It is the same on a Mac."
+    },
+    "title": "Stock status",
+    "intro": "<p>Change a stock number in column B and watch column C.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Stock",
+      "A2": "Pens",
+      "B2": "24",
+      "A3": "Rulers",
+      "B3": "3",
+      "A4": "Glue",
+      "B4": "0",
+      "A5": "Tape",
+      "B5": "8",
+      "A6": "Paper",
+      "B6": "4",
+      "C1": "Status",
+      "C2": "=IF(B2<5,\"Reorder\",\"OK\")",
+      "C3": "=IF(B3<5,\"Reorder\",\"OK\")",
+      "C4": "=IF(B4<5,\"Reorder\",\"OK\")",
+      "C5": "=IF(B5<5,\"Reorder\",\"OK\")",
+      "C6": "=IF(B6<5,\"Reorder\",\"OK\")"
+     },
+     "cols": 3,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6"
+     ],
+     "widths": {
+      "A": 70,
+      "B": 70,
+      "C": 90
+     }
+    },
+    "explain": [
+     "Each row's IF tests its own stock: B2, B3, B4 and so on.",
+     "Fewer than 5 shows Reorder; 5 or more shows OK.",
+     "The answers change as soon as a number changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(B2<5,Reorder,OK)",
+     "why": "Words without quotes look like names, so Excel shows #NAME?.",
+     "right": "=IF(B2<5,\"Reorder\",\"OK\")"
+    },
+    {
+     "wrong": "=B2>50 for “50 or more”",
+     "why": "50 itself gives FALSE, because 50 is not greater than 50.",
+     "right": "=B2>=50"
+    },
+    {
+     "wrong": "=IF(B2>=30,\"0\",\"5\")",
+     "why": "The quotes make 0 and 5 text, so they cannot be added up later.",
+     "right": "=IF(B2>=30,0,5)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "18 or over?",
+     "task": "<p>In <strong>C2:C5</strong>, show TRUE when the age is <strong>18 or more</strong>. Type it in C2 and fill it down.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Age",
+       "A2": "Sam",
+       "B2": "17",
+       "A3": "Tia",
+       "B3": "18",
+       "A4": "Uma",
+       "B4": "21",
+       "A5": "Vic",
+       "B5": "15",
+       "C1": "18 or over?"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Age",
+       "A2": "Sam",
+       "B2": "17",
+       "A3": "Tia",
+       "B3": "18",
+       "A4": "Uma",
+       "B4": "21",
+       "A5": "Vic",
+       "B5": "15",
+       "C1": "18 or over?",
+       "C2": "=B2>=18",
+       "C3": "=B3>=18",
+       "C4": "=B4>=18",
+       "C5": "=B5>=18"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "explain": "<p>=B2&gt;=18 gives FALSE, TRUE, TRUE, FALSE. Tia is exactly 18, and &gt;= counts her.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hot days",
+     "task": "<p>In <strong>C2:C5</strong>, use IF to show <strong>Hot</strong> when the temperature is more than 30, and <strong>OK</strong> when it is not.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Max (°C)",
+       "A2": "Mon",
+       "B2": "24",
+       "A3": "Tue",
+       "B3": "31",
+       "A4": "Wed",
+       "B4": "28",
+       "A5": "Thu",
+       "B5": "33",
+       "C1": "Hot?"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Max (°C)",
+       "A2": "Mon",
+       "B2": "24",
+       "A3": "Tue",
+       "B3": "31",
+       "A4": "Wed",
+       "B4": "28",
+       "A5": "Thu",
+       "B5": "33",
+       "C1": "Hot?",
+       "C2": "=IF(B2>30,\"Hot\",\"OK\")",
+       "C3": "=IF(B3>30,\"Hot\",\"OK\")",
+       "C4": "=IF(B4>30,\"Hot\",\"OK\")",
+       "C5": "=IF(B5>30,\"Hot\",\"OK\")"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "explain": "<p>=IF(B2&gt;30,\"Hot\",\"OK\") shows OK, Hot, OK, Hot. The words are in quotes.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bonus points",
+     "task": "<p>Players with <strong>100 points or more</strong> get a bonus of <strong>10</strong>; the others get <strong>0</strong>. Show the bonus as a number in <strong>C2:C5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "A2": "Ana",
+       "B2": "120",
+       "A3": "Ben",
+       "B3": "95",
+       "A4": "Cai",
+       "B4": "100",
+       "A5": "Dee",
+       "B5": "60",
+       "C1": "Bonus"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "A2": "Ana",
+       "B2": "120",
+       "A3": "Ben",
+       "B3": "95",
+       "A4": "Cai",
+       "B4": "100",
+       "A5": "Dee",
+       "B5": "60",
+       "C1": "Bonus",
+       "C2": "=IF(B2>=100,10,0)",
+       "C3": "=IF(B3>=100,10,0)",
+       "C4": "=IF(B4>=100,10,0)",
+       "C5": "=IF(B5>=100,10,0)"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90,
+       "C": 96
+      }
+     },
+     "explain": "<p>=IF(B2&gt;=100,10,0) shows 10, 0, 10, 0. The answers are numbers, so they have no quotes and can be added up later.</p>"
+    }
+   ],
+   "remember": [
+    "A comparison always gives TRUE or FALSE.",
+    "IF has three parts: =IF(test, value if true, value if false).",
+    "Commas separate the three parts.",
+    "Text answers go in quotes. Numbers do not."
+   ]
+  },
+  {
+   "id": "countif",
+   "lesson": "countif",
+   "title": "COUNTIF",
+   "intro": "<p><strong>COUNTIF</strong> counts the cells in a range that meet a condition, the <strong>criteria</strong>. The criteria can be text, such as \"Pass\", or a comparison in quotes, such as \"&gt;=50\".</p>",
+   "terms": [
+    {
+     "term": "COUNTIF",
+     "say": "Counts the cells in a range that meet a condition."
+    },
+    {
+     "term": "Criteria",
+     "say": "The condition that COUNTIF or SUMIF looks for."
+    }
+   ],
+   "steps": [
+    "Pick the range to look in, such as C2:C6.",
+    "Decide what to look for: a word, a number or a comparison.",
+    "Type =COUNTIF(range, criteria), with text and comparisons in quotes.",
+    "Check the answer by counting the matching cells yourself."
+   ],
+   "images": [
+    {
+     "src": "excel-course/countif-count.svg",
+     "alt": "A results table with Pass or Try again in column C. The three Pass cells are ticked, and an arrow leads from them to =COUNTIF(C2:C6,\"Pass\"), which shows 3",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/countif-criteria.svg",
+     "alt": "Four COUNTIF criteria and what each one counts. \"Pass\" counts cells that say Pass. \">=50\" counts numbers of 50 or more. \"<>Art\" counts cells that do not say Art. The number 10 counts cells equal to 10. The signs and words are inside quotes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Formulas > Function Library > More Functions > Statistical > COUNTIF",
+     "note": "Or type <strong>=COUNTIF(</strong> in the cell. Excel shows the two parts under the cell: <strong>range</strong> and <strong>criteria</strong>."
+    },
+    "title": "How many passed",
+    "intro": "<p>Change a result in column C to Pass or Try again and watch B8.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Score",
+      "C1": "Result",
+      "A2": "Ana",
+      "B2": "72",
+      "C2": "Pass",
+      "A3": "Ben",
+      "B3": "45",
+      "C3": "Try again",
+      "A4": "Cai",
+      "B4": "50",
+      "C4": "Pass",
+      "A5": "Dee",
+      "B5": "38",
+      "C5": "Try again",
+      "A6": "Eli",
+      "B6": "91",
+      "C6": "Pass",
+      "A8": "Passed",
+      "B8": "=COUNTIF(C2:C6,\"Pass\")"
+     },
+     "cols": 3,
+     "rows": 8,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "A8": {
+       "b": true
+      }
+     },
+     "open": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 70,
+      "C": 100
+     }
+    },
+    "explain": [
+     "COUNTIF looks at C2:C6 only.",
+     "It counts the cells that say Pass, with any capitals.",
+     "It counts again whenever a result changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=COUNTIF(B2:B6,>=50)",
+     "why": "Excel will not accept a comparison without quotes.",
+     "right": "=COUNTIF(B2:B6,\">=50\")"
+    },
+    {
+     "wrong": "=COUNTA(C2:C6) to count the passes",
+     "why": "COUNTA counts every cell that is not empty.",
+     "right": "=COUNTIF(C2:C6,\"Pass\")"
+    },
+    {
+     "wrong": "=COUNT(C2:C6) to count words",
+     "why": "COUNT counts only numbers, so it shows 0.",
+     "right": "Use COUNTIF with the word as the criteria"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Party replies",
+     "task": "<p>In <strong>B8</strong>, count how many replied <strong>Yes</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Coming?",
+       "A2": "Ana",
+       "B2": "Yes",
+       "A3": "Ben",
+       "B3": "No",
+       "A4": "Cai",
+       "B4": "Yes",
+       "A5": "Dee",
+       "B5": "Yes",
+       "A6": "Eli",
+       "B6": "No",
+       "A8": "Coming"
+      },
+      "cols": 2,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "target": [
+       "B8"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Coming?",
+       "A2": "Ana",
+       "B2": "Yes",
+       "A3": "Ben",
+       "B3": "No",
+       "A4": "Cai",
+       "B4": "Yes",
+       "A5": "Dee",
+       "B5": "Yes",
+       "A6": "Eli",
+       "B6": "No",
+       "A8": "Coming",
+       "B8": "=COUNTIF(B2:B6,\"Yes\")"
+      },
+      "cols": 2,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "explain": "<p>=COUNTIF(B2:B6,\"Yes\") shows 3.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Marks over 80",
+     "task": "<p>In <strong>B9</strong>, count the marks that are <strong>more than 80</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Mark",
+       "A2": "Ana",
+       "B2": "85",
+       "A3": "Ben",
+       "B3": "62",
+       "A4": "Cai",
+       "B4": "91",
+       "A5": "Dee",
+       "B5": "80",
+       "A6": "Eli",
+       "B6": "74",
+       "A7": "Fay",
+       "B7": "88",
+       "A9": "Over 80"
+      },
+      "cols": 2,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A9": {
+        "b": true
+       }
+      },
+      "target": [
+       "B9"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Mark",
+       "A2": "Ana",
+       "B2": "85",
+       "A3": "Ben",
+       "B3": "62",
+       "A4": "Cai",
+       "B4": "91",
+       "A5": "Dee",
+       "B5": "80",
+       "A6": "Eli",
+       "B6": "74",
+       "A7": "Fay",
+       "B7": "88",
+       "A9": "Over 80",
+       "B9": "=COUNTIF(B2:B7,\">80\")"
+      },
+      "cols": 2,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A9": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "explain": "<p>=COUNTIF(B2:B7,\"&gt;80\") shows 3: 85, 91 and 88. Dee's 80 is not more than 80.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Not in the Red team",
+     "task": "<p>In <strong>B9</strong>, count the pupils who are <strong>not</strong> in the Red team.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "A2": "Ana",
+       "B2": "Red",
+       "A3": "Ben",
+       "B3": "Blue",
+       "A4": "Cai",
+       "B4": "Red",
+       "A5": "Dee",
+       "B5": "Green",
+       "A6": "Eli",
+       "B6": "Blue",
+       "A7": "Fay",
+       "B7": "Red",
+       "A9": "Not Red"
+      },
+      "cols": 2,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A9": {
+        "b": true
+       }
+      },
+      "target": [
+       "B9"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "A2": "Ana",
+       "B2": "Red",
+       "A3": "Ben",
+       "B3": "Blue",
+       "A4": "Cai",
+       "B4": "Red",
+       "A5": "Dee",
+       "B5": "Green",
+       "A6": "Eli",
+       "B6": "Blue",
+       "A7": "Fay",
+       "B7": "Red",
+       "A9": "Not Red",
+       "B9": "=COUNTIF(B2:B7,\"<>Red\")"
+      },
+      "cols": 2,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A9": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "explain": "<p>=COUNTIF(B2:B7,\"&lt;&gt;Red\") shows 3. &lt;&gt; means not equal to, and it goes inside the quotes.</p>"
+    }
+   ],
+   "remember": [
+    "=COUNTIF(range, criteria) counts cells. It does not add them up.",
+    "Put a comparison in quotes: \"&gt;=50\".",
+    "Text criteria ignore capitals, so \"pass\" finds \"Pass\"."
+   ]
+  },
+  {
+   "id": "sumif",
+   "lesson": "sumif",
+   "title": "SUMIF",
+   "intro": "<p><strong>SUMIF</strong> adds up only the numbers that meet a condition. It tests one range and adds the matching numbers in the <strong>sum range</strong>. Leave the sum range out when the tested cells are the numbers to add.</p>",
+   "terms": [
+    {
+     "term": "SUMIF",
+     "say": "Adds up only the numbers that meet a condition."
+    },
+    {
+     "term": "Sum range",
+     "say": "The cells SUMIF adds when they are not the cells it tests."
+    }
+   ],
+   "steps": [
+    "Find the range to test, such as the types in B2:B6.",
+    "Write the criteria, such as \"Snacks\" or \"&gt;10\".",
+    "Find the sum range, the numbers to add, such as C2:C6. It must line up with the tested range.",
+    "Type =SUMIF(range, criteria, sum range)."
+   ],
+   "images": [
+    {
+     "src": "excel-course/sumif-total.svg",
+     "alt": "A sales table with the types Snacks and Drinks in column B and the number sold in column C. The Snacks rows are shaded. Arrows from their numbers, 12, 15 and 9, lead to =SUMIF(B2:B6,\"Snacks\",C2:C6), which shows 36",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/countif-vs-sumif.svg",
+     "alt": "The same sales table used twice. =COUNTIF(B2:B6,\"Snacks\") answers how many: 3 rows. =SUMIF(B2:B6,\"Snacks\",C2:C6) answers how much: 36 sold",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Formulas > Function Library > Math & Trig > SUMIF",
+     "note": "Or type <strong>=SUMIF(</strong> in the cell. Excel shows <strong>range</strong>, <strong>criteria</strong> and <strong>[sum_range]</strong>. The square brackets mean you can leave that part out."
+    },
+    "title": "Snacks sold",
+    "intro": "<p>Change a type in column B and watch C8.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Type",
+      "C1": "Sold",
+      "A2": "Crisps",
+      "B2": "Snacks",
+      "C2": "12",
+      "A3": "Juice",
+      "B3": "Drinks",
+      "C3": "8",
+      "A4": "Apples",
+      "B4": "Snacks",
+      "C4": "15",
+      "A5": "Water",
+      "B5": "Drinks",
+      "C5": "10",
+      "A6": "Cookies",
+      "B6": "Snacks",
+      "C6": "9",
+      "A8": "Snacks",
+      "C8": "=SUMIF(B2:B6,\"Snacks\",C2:C6)"
+     },
+     "cols": 3,
+     "rows": 8,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "A8": {
+       "b": true
+      }
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6"
+     ],
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 76
+     }
+    },
+    "explain": [
+     "SUMIF tests B2:B6 for the word Snacks.",
+     "It adds the numbers on the same rows in C2:C6: 12, 15 and 9.",
+     "The total changes when a type changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUMIF(C2:C6,\"Snacks\",B2:B6)",
+     "why": "The ranges are swapped, so it looks for Snacks among the numbers: 0.",
+     "right": "=SUMIF(B2:B6,\"Snacks\",C2:C6)"
+    },
+    {
+     "wrong": "=COUNTIF(B2:B6,\"Snacks\") for the snacks sold",
+     "why": "COUNTIF counts the rows (3), not the number sold.",
+     "right": "Use SUMIF to add the numbers"
+    },
+    {
+     "wrong": "A sum range that starts on another row",
+     "why": "Each type lines up with the wrong number.",
+     "right": "Start both ranges on the same row"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ana's cakes",
+     "task": "<p>In <strong>C8</strong>, add up the cakes that <strong>Ana</strong> sold.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Seller",
+       "B1": "Cake",
+       "C1": "Sold",
+       "A2": "Ana",
+       "B2": "Lemon",
+       "C2": "6",
+       "A3": "Ben",
+       "B3": "Chocolate",
+       "C3": "9",
+       "A4": "Ana",
+       "B4": "Chocolate",
+       "C4": "4",
+       "A5": "Cai",
+       "B5": "Lemon",
+       "C5": "7",
+       "A6": "Ben",
+       "B6": "Lemon",
+       "C6": "5",
+       "A8": "Ana sold"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "target": [
+       "C8"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 100,
+       "C": 60
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Seller",
+       "B1": "Cake",
+       "C1": "Sold",
+       "A2": "Ana",
+       "B2": "Lemon",
+       "C2": "6",
+       "A3": "Ben",
+       "B3": "Chocolate",
+       "C3": "9",
+       "A4": "Ana",
+       "B4": "Chocolate",
+       "C4": "4",
+       "A5": "Cai",
+       "B5": "Lemon",
+       "C5": "7",
+       "A6": "Ben",
+       "B6": "Lemon",
+       "C6": "5",
+       "A8": "Ana sold",
+       "C8": "=SUMIF(A2:A6,\"Ana\",C2:C6)"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 100,
+       "C": 60
+      }
+     },
+     "explain": "<p>=SUMIF(A2:A6,\"Ana\",C2:C6) adds 6 and 4: 10.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Big bills",
+     "task": "<p>In <strong>B8</strong>, add up the bills that cost <strong>more than $20</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Bill",
+       "B1": "Cost ($)",
+       "A2": "Phone",
+       "B2": "18",
+       "A3": "Internet",
+       "B3": "35",
+       "A4": "Music",
+       "B4": "11",
+       "A5": "Gym",
+       "B5": "42",
+       "A6": "Bus pass",
+       "B6": "25",
+       "A8": "Over $20"
+      },
+      "cols": 2,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "target": [
+       "B8"
+      ],
+      "widths": {
+       "A": 90,
+       "B": 80
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Bill",
+       "B1": "Cost ($)",
+       "A2": "Phone",
+       "B2": "18",
+       "A3": "Internet",
+       "B3": "35",
+       "A4": "Music",
+       "B4": "11",
+       "A5": "Gym",
+       "B5": "42",
+       "A6": "Bus pass",
+       "B6": "25",
+       "A8": "Over $20",
+       "B8": "=SUMIF(B2:B6,\">20\")"
+      },
+      "cols": 2,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 90,
+       "B": 80
+      }
+     },
+     "explain": "<p>=SUMIF(B2:B6,\"&gt;20\") adds 35, 42 and 25: 102. The tested cells are the numbers to add, so there is no sum range.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Lemon cakes",
+     "task": "<p>In <strong>C8</strong>, add up the <strong>Lemon</strong> cakes sold, by any seller.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Seller",
+       "B1": "Cake",
+       "C1": "Sold",
+       "A2": "Ana",
+       "B2": "Lemon",
+       "C2": "6",
+       "A3": "Ben",
+       "B3": "Chocolate",
+       "C3": "9",
+       "A4": "Ana",
+       "B4": "Chocolate",
+       "C4": "4",
+       "A5": "Cai",
+       "B5": "Lemon",
+       "C5": "7",
+       "A6": "Ben",
+       "B6": "Lemon",
+       "C6": "5",
+       "A8": "Lemon"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "target": [
+       "C8"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 100,
+       "C": 60
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Seller",
+       "B1": "Cake",
+       "C1": "Sold",
+       "A2": "Ana",
+       "B2": "Lemon",
+       "C2": "6",
+       "A3": "Ben",
+       "B3": "Chocolate",
+       "C3": "9",
+       "A4": "Ana",
+       "B4": "Chocolate",
+       "C4": "4",
+       "A5": "Cai",
+       "B5": "Lemon",
+       "C5": "7",
+       "A6": "Ben",
+       "B6": "Lemon",
+       "C6": "5",
+       "A8": "Lemon",
+       "C8": "=SUMIF(B2:B6,\"Lemon\",C2:C6)"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A8": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 100,
+       "C": 60
+      }
+     },
+     "explain": "<p>=SUMIF(B2:B6,\"Lemon\",C2:C6) adds 6, 7 and 5: 18. This time the range to test is column B, the cake.</p>"
+    }
+   ],
+   "remember": [
+    "=SUMIF(range, criteria, sum range) tests one column and adds up another.",
+    "The two ranges must be the same size and start on the same row.",
+    "COUNTIF answers “how many?” SUMIF answers “how much?”"
+   ]
+  },
+  {
+   "id": "conditional-formatting",
+   "lesson": "conditional-formatting",
+   "title": "Conditional formatting",
+   "intro": "<p><strong>Conditional formatting</strong> colours a cell only when it meets a <strong>rule</strong>, such as Less Than 5. The colours change by themselves when the numbers change. Highlight Cells Rules has Greater Than, Less Than and Equal To.</p>",
+   "terms": [
+    {
+     "term": "Conditional formatting",
+     "say": "Formatting that appears only when a cell meets a rule."
+    },
+    {
+     "term": "Rule",
+     "say": "The test Excel uses to decide which cells to colour."
+    }
+   ],
+   "steps": [
+    "Select the cells to colour, without the heading.",
+    "Click Home > Conditional Formatting > Highlight Cells Rules and choose Greater Than, Less Than or Equal To.",
+    "Type the value, pick the colours and click OK.",
+    "To remove a rule, select the cells and click Home > Conditional Formatting > Clear Rules > Clear Rules from Selected Cells."
+   ],
+   "images": [
+    {
+     "src": "excel-course/highlight-cells-rules.svg",
+     "alt": "The Home tab with the Conditional Formatting menu open at Highlight Cells Rules, which lists Greater Than, Less Than and Equal To. Beside it, the Less Than box says Format cells that are LESS THAN 5 with Light Red Fill with Dark Red Text. Under it, a stock column where 3, 0 and 4 are coloured light red",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/equal-to-and-clear.svg",
+     "alt": "A results column with an Equal To rule: Pass cells green and Try again cells yellow. Beside it, the Clear Rules menu with Clear Rules from Selected Cells and Clear Rules from Entire Sheet. A warning note shows a heading turned red by a Greater Than rule, because text counts as greater than any number",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Conditional Formatting > Highlight Cells Rules > Less Than",
+     "note": "Select the cells first. In the box, type the value on the left, pick the colours in the list on the right, and click <strong>OK</strong>. On a Mac, the path is the same on the <strong>Home</strong> tab."
+    },
+    "title": "Low stock",
+    "intro": "<p>B2:B7 has a Less Than 5 rule. Change a number in column B and watch the colours.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Stock",
+      "A2": "Pens",
+      "B2": "24",
+      "A3": "Rulers",
+      "B3": "3",
+      "A4": "Glue sticks",
+      "B4": "0",
+      "A5": "Tape",
+      "B5": "8",
+      "A6": "Paper",
+      "B6": "4",
+      "A7": "Folders",
+      "B7": "12"
+     },
+     "cols": 2,
+     "rows": 7,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "cond": true,
+     "cf": [
+      {
+       "range": "B2:B7",
+       "op": "lt",
+       "v": 5,
+       "style": "red"
+      }
+     ],
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7"
+     ],
+     "widths": {
+      "A": 110,
+      "B": 76
+     }
+    },
+    "explain": [
+     "3, 0 and 4 are less than 5, so they are light red.",
+     "A new number below 5 turns red at once.",
+     "A number of 5 or more loses the colour."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting the heading with the numbers",
+     "why": "Text counts as greater than any number, so a Greater Than rule colours the heading.",
+     "right": "Select only the data, such as B2:B7"
+    },
+    {
+     "wrong": "Greater Than when you mean “low”",
+     "why": "The full cells are coloured instead of the ones that need attention.",
+     "right": "Clear the rule and use Less Than"
+    },
+    {
+     "wrong": "Lots of rules and colours",
+     "why": "Nothing stands out any more.",
+     "right": "Use one or two colours"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Low quiz scores",
+     "task": "<p>Colour the scores in <strong>B2:B6</strong> that are <strong>less than 50</strong>, with the light red colours.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Ana",
+       "B2": "64",
+       "A3": "Ben",
+       "B3": "38",
+       "A4": "Cai",
+       "B4": "47",
+       "A5": "Dee",
+       "B5": "81",
+       "A6": "Eli",
+       "B6": "55"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "cond": true,
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Ana",
+       "B2": "64",
+       "A3": "Ben",
+       "B3": "38",
+       "A4": "Cai",
+       "B4": "47",
+       "A5": "Dee",
+       "B5": "81",
+       "A6": "Eli",
+       "B6": "55"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "cf": [
+       {
+        "range": "B2:B6",
+        "op": "lt",
+        "v": 50,
+        "style": "red"
+       }
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "explain": "<p>Select B2:B6, click Less Than, type 50 and click OK. 38 and 47 turn light red.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Late arrivals",
+     "task": "<p>Colour the cells in <strong>C2:C6</strong> that say <strong>Late</strong>, with the yellow colours.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Day",
+       "C1": "Arrived",
+       "A2": "Ana",
+       "B2": "Mon",
+       "C2": "On time",
+       "A3": "Ben",
+       "B3": "Mon",
+       "C3": "Late",
+       "A4": "Cai",
+       "B4": "Tue",
+       "C4": "On time",
+       "A5": "Dee",
+       "B5": "Tue",
+       "C5": "Late",
+       "A6": "Eli",
+       "B6": "Wed",
+       "C6": "On time"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "cond": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "widths": {
+       "A": 70,
+       "B": 60,
+       "C": 100
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Day",
+       "C1": "Arrived",
+       "A2": "Ana",
+       "B2": "Mon",
+       "C2": "On time",
+       "A3": "Ben",
+       "B3": "Mon",
+       "C3": "Late",
+       "A4": "Cai",
+       "B4": "Tue",
+       "C4": "On time",
+       "A5": "Dee",
+       "B5": "Tue",
+       "C5": "Late",
+       "A6": "Eli",
+       "B6": "Wed",
+       "C6": "On time"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "cf": [
+       {
+        "range": "C2:C6",
+        "op": "eq",
+        "v": "Late",
+        "style": "yellow"
+       }
+      ],
+      "widths": {
+       "A": 70,
+       "B": 60,
+       "C": 100
+      }
+     },
+     "explain": "<p>Select C2:C6, click Equal To, type Late, pick Yellow Fill with Dark Yellow Text and click OK.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Wrong goal",
+     "task": "<p>The rule on <strong>B2:B6</strong> is Greater Than 8000, but the goal is <strong>more than 10000</strong> steps. Clear the rule and add a <strong>Greater Than 10000</strong> rule in green.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Steps",
+       "A2": "Mon",
+       "B2": "6200",
+       "A3": "Tue",
+       "B3": "11500",
+       "A4": "Wed",
+       "B4": "8400",
+       "A5": "Thu",
+       "B5": "12300",
+       "A6": "Fri",
+       "B6": "9900"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "cond": true,
+      "cf": [
+       {
+        "range": "B2:B6",
+        "op": "gt",
+        "v": 8000,
+        "style": "red"
+       }
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Steps",
+       "A2": "Mon",
+       "B2": "6200",
+       "A3": "Tue",
+       "B3": "11500",
+       "A4": "Wed",
+       "B4": "8400",
+       "A5": "Thu",
+       "B5": "12300",
+       "A6": "Fri",
+       "B6": "9900"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "cf": [
+       {
+        "range": "B2:B6",
+        "op": "gt",
+        "v": 10000,
+        "style": "green"
+       }
+      ],
+      "widths": {
+       "A": 84,
+       "B": 90
+      }
+     },
+     "explain": "<p>Clear Rules from Selected Cells removes the old rule. The new green rule colours Tuesday's 11500 and Thursday's 12300.</p>"
+    }
+   ],
+   "remember": [
+    "Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Greater Than, Less Than or Equal To.",
+    "The colour changes by itself when a number changes.",
+    "To remove it: Home &gt; Conditional Formatting &gt; Clear Rules &gt; Clear Rules from Selected Cells.",
+    "Use one or two colours so the important cells stand out."
+   ]
+  }
+ ]
+}

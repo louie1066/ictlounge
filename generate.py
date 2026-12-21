@@ -5299,7 +5299,10 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # Section 7: chart (the sheet has a chart: "kind" (column, bar, line or pie, or a list), "range" such as A1:B8, "title", "x" and "y" (true for
 # any title but Excel's placeholder, or text the title must contain) and "legend" / "labels" (true or false)). A "sheet" with "charts": true
 # shows the Charts and Chart Design groups, "chart" starts with a chart, and lines like "Chart A1:B8: Line" or "Chart title: Rain" make it.
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart"}
+# Section 8: cond_format (the range "cell", such as C2:C7, has a Highlight Cells Rule: "rule" gt, lt or eq, "value" a number or text,
+# "style" red, yellow or green if it matters, "only": true when the range must have no other rule). A "sheet" with "cond": true shows the
+# Conditional Formatting group, "cf" starts with rules, and lines like "Highlight C2:C7: less than 5 (red)" or "Clear rules" make them.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart", "cond_format"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
@@ -5370,7 +5373,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: an input_then check needs inputs: [{{\"selector\": ..., \"value\": ...}}]")
                         if check["type"] in ("click_then", "input_then") and not (check.get("checks") and all(c.get("type") in JS_INNER_CHECKS for c in check["checks"])):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
-                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] == "format" else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
+                    cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] in ("format", "cond_format") else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
                     if check["type"] == "chart":
                         kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
@@ -5382,6 +5385,9 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
                     elif course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
+                    if check["type"] == "cond_format" and not (check.get("rule") in ("gt", "lt", "eq") and isinstance(check.get("value"), (int, float, str)) and str(check.get("value")) != ""
+                                                                and check.get("style", "red") in ("red", "yellow", "green") and (step.get("sheet") or {}).get("cond")):
+                        sys.exit(f"{where}: a cond_format check needs \"rule\" (gt, lt or eq), a \"value\", \"style\" red, yellow or green if given, and a sheet with \"cond\": true")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
                     if check["type"] == "sorted" and not (re.fullmatch(r"[A-Z]", str(check.get("by", ""))) and check.get("order") in ("asc", "desc")):
@@ -5821,8 +5827,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False})
+    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart") or sheet.get("cf"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False, "cond": False})
     return pc_sheet_table(sheet, "Solution")
 
 

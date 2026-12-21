@@ -8681,6 +8681,17 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-ce-text:disabled { opacity: 0.5; }
 .xl-ce-note { font-size: 0.88rem; color: var(--text-muted); }
 @media (max-width: 767.98px) { .xl-ce-row .xl-panel-choice { min-width: 0; flex: 1 1 100%; } .xl-ce-text { max-width: none; } }
+/* Excel Basic Section 8: conditional formatting (Highlight Cells Rules) */
+.xl-rb-cf { gap: 5px; font-size: 0.85rem; }
+.xl-cf-sym { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-weight: 700; font-size: 0.8rem; line-height: 1;
+  color: #9C0006; background: #FFC7CE; border: 1px solid #e89aa5; border-radius: 3px; }
+.xl-rs-cfclear .xl-rsel { width: 8.5rem; }
+.xl-cf-lead { display: block; margin: 0 0 6px; font-weight: 600; }
+.xl-cf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; }
+.xl-cf-value { flex: 0 1 9rem; min-width: 6rem; min-height: 36px; padding: 2px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-cf-with { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 14rem; }
+.xl-cf-with .xl-rsel { flex: 1 1 auto; max-width: 19rem; min-height: 36px; }
+@media (max-width: 767.98px) { .xl-cf-value { flex: 1 1 100%; } .xl-cf-with { flex: 1 1 100%; } }
 
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
