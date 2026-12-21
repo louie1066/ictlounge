@@ -7,7 +7,10 @@
    3. Marking (runs in the worker, where the data is): the check types result_equals, columns_are, row_count, uses, runs,
       table_state and schema_has
    4. The page side: one worker for the page, Run / Reset / Schema / Mark requests, a time limit and Stop
-      (the page ends the worker with terminate(): a slow query cannot block that). */
+      (the page ends the worker with terminate(): a slow query cannot block that)
+   5. The page side: the big data set (shop-large, Sections 3, 4, 5 and 9). Downloaded once in pieces (a progress bar), kept in the
+      browser's Cache Storage, unzipped and opened read only in the worker. A new worker (after Stop) gets the bytes again
+      from this page's memory, so nothing is downloaded twice. */
 (function (G) {
   "use strict";
 
@@ -227,6 +230,9 @@
     if (/misuse of aggregate/i.test(msg)) {
       return { line: stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. Use it after SELECT instead." };
     }
+    if (/readonly|read-only/i.test(msg)) {
+      return { line: stmtLine, html: "The big data set is read only: you can search it with SELECT, but not change it." };
+    }
     return { line: stmtLine, html: "SQLite says: " + esc(msg) + "." };
   }
 
@@ -235,6 +241,8 @@
     if (err && err.kind === "time") { return "Stopped: the query took too long."; }
     if (err && err.kind === "stopped") { return "Stopped."; }
     if (err && err.kind === "blocked") { return err.word + " is switched off in this course."; }
+  if (err && err.kind === "data") { return String(err.message); }
+  if (err && /readonly|read-only|query_only/i.test(String(err.message))) { return "The big data set is read only: you can search it, but not change it."; }
     return "Error: " + String(err && err.message || err);
   }
 
@@ -345,10 +353,11 @@
     var script = document.currentScript;
     var base = script && script.src ? script.src.replace(/[^\/]*$/, "") : "../js/";
     var query = script && script.src && script.src.indexOf("?") !== -1 ? script.src.slice(script.src.indexOf("?")) : "";
-    var worker = null, nextId = 1, waiting = {}, timer = null;
-    var LIMIT = 5000;   // ms before a query is stopped (a later PR gives the large data set longer)
+    var worker = null, nextId = 1, waiting = {}, timer = null, queued = [], sent = {};
+    var LIMIT = 5000, BIG_LIMIT = 15000;   // ms before a query is stopped: the small shop, and the big data set
 
     function start() {
+      sent = {};   // a new worker has no big data set yet
       worker = new Worker(base + "sql-worker.js" + query);
       worker.onmessage = function (e) {
         var d = e.data || {}, cb = waiting[d.id];
@@ -370,15 +379,31 @@
       var list = waiting;
       waiting = {};
       Object.keys(list).forEach(function (id) { list[id]({ id: +id, error: err, reset: true }); });
+      dropQueued(err);
       api.onReset && api.onReset();
     }
-    function ask(msg, cb, limit) {
+    function dropQueued(err) {
+      var q = queued;
+      queued = [];
+      q.forEach(function (a) { a.cb({ error: err }); });
+    }
+    function post(msg, cb, limit) {
       if (!worker) { start(); }
+      if (DATA[msg.db] && !sent[msg.db]) {   // the big data set: the worker unzips and opens these bytes before it does anything else
+        worker.postMessage({ op: "data", name: msg.db, bytes: big[msg.db].bytes.slice(0) });
+        sent[msg.db] = true;
+      }
       msg.id = nextId++;
       waiting[msg.id] = cb;
       worker.postMessage(msg);
       clearTimeout(timer);
-      timer = setTimeout(function () { endAll({ kind: "time" }); }, limit || LIMIT);
+      timer = setTimeout(function () { endAll({ kind: "time" }); }, (limit || LIMIT) * (DATA[msg.db] ? BIG_LIMIT / LIMIT : 1));
+    }
+    // A request for the big data set waits (with no time limit) until the file is here; the download starts if needed
+    function ask(msg, cb, limit) {
+      if (!DATA[msg.db] || big[msg.db].state === "ready") { post(msg, cb, limit); return; }
+      queued.push({ msg: msg, cb: cb, limit: limit });
+      api.download(msg.db);
     }
     // key: one editor's own database (kept between runs until Reset database); db: which file it starts from (shop-small)
     api.run = function (key, db, sql, cb) { ask({ op: "run", key: key, db: db, sql: sql, cap: api.CAP }, cb); };
@@ -387,8 +412,122 @@
     api.mark = function (db, sql, solution, checks, cb) {
       ask({ op: "mark", db: db, sql: sql, solution: solution, checks: checks }, cb, LIMIT * 2);
     };
-    api.stop = function () { if (Object.keys(waiting).length) { endAll({ kind: "stopped" }); } };
-    api.busy = function () { return Object.keys(waiting).length > 0; };
+    api.stop = function () {
+      if (Object.keys(waiting).length) { endAll({ kind: "stopped" }); } else { dropQueued({ kind: "stopped" }); }
+    };
+    api.busy = function () { return Object.keys(waiting).length > 0 || queued.length > 0; };
+
+    /* ---------- 5. The big data set ---------- */
+
+    // v: change it whenever scripts/make_shop_db.py --large makes a new file, so browsers fetch the new one (and drop the old copy)
+    var DATA = { "shop-large": { file: "shop-large.db.gz", v: "1", size: 2825938, label: "about 3 MB" } };
+    var CACHE = "computelounge-sql-data", big = {};
+    Object.keys(DATA).forEach(function (k) { big[k] = { state: "none", loaded: 0, total: DATA[k].size, bytes: null, message: "", fns: [] }; });
+    function dataUrl(name) { return new URL("../files/sql-course/" + DATA[name].file + "?v=" + DATA[name].v, base).href; }
+    function tell(name) { big[name].fns.slice().forEach(function (fn) { fn(api.dataState(name)); }); }
+    function setState(name, state, message) { big[name].state = state; big[name].message = message || ""; tell(name); }
+    function ready(name, bytes) {
+      var b = big[name];
+      b.bytes = bytes;
+      b.loaded = b.total = bytes.length;
+      setState(name, "ready");
+      var q = queued;
+      queued = [];
+      q.forEach(function (a) { if (DATA[a.msg.db] && big[a.msg.db].state !== "ready") { queued.push(a); } else { post(a.msg, a.cb, a.limit); } });
+    }
+    function failed(name, message) {
+      setState(name, "error", message);
+      var q = queued;
+      queued = [];
+      q.forEach(function (a) { if (a.msg.db === name) { a.cb({ error: { kind: "data", message: message } }); } else { queued.push(a); } });
+    }
+    // Cache Storage can be missing (an http page) or refuse (some private windows): then the file stays in memory only
+    function cacheOpen() {
+      try { return typeof caches === "undefined" ? Promise.resolve(null) : caches.open(CACHE).catch(function () { return null; }); }
+      catch (e) { return Promise.resolve(null); }
+    }
+    function fromCache(name) {
+      return cacheOpen().then(function (c) { return c ? c.match(dataUrl(name)) : null; })
+        .then(function (r) { return r ? r.arrayBuffer().then(function (b) { return new Uint8Array(b); }) : null; })
+        .catch(function () { return null; });
+    }
+    function toCache(name, bytes) {
+      cacheOpen().then(function (c) {
+        if (!c) { return; }
+        var path = new URL(dataUrl(name)).pathname;
+        c.keys().then(function (keys) {   // remove copies of older versions of the same file
+          keys.forEach(function (k) { if (new URL(k.url).pathname === path && k.url !== dataUrl(name)) { c.delete(k); } });
+        });
+        return c.put(dataUrl(name), new Response(bytes, { headers: { "Content-Type": "application/gzip" } }));
+      }).catch(function () { /* not saved: it will download again next visit */ });
+    }
+    // Downloads in pieces, so the progress bar can move. Some servers unzip .gz files on the way: the worker checks for that.
+    function fetchFile(name) {
+      var b = big[name];
+      return fetch(dataUrl(name)).then(function (r) {
+        if (!r.ok) { throw new Error("status " + r.status); }
+        var size = +r.headers.get("Content-Length");
+        if (size > 0 && !r.headers.get("Content-Encoding")) { b.total = size; }
+        if (!r.body || !r.body.getReader) { return r.arrayBuffer().then(function (x) { return new Uint8Array(x); }); }
+        var reader = r.body.getReader(), parts = [], got = 0, shown = 0;
+        function pump() {
+          return reader.read().then(function (step) {
+            if (step.done) {
+              var all = new Uint8Array(got), at = 0;
+              parts.forEach(function (p) { all.set(p, at); at += p.length; });
+              return all;
+            }
+            parts.push(step.value);
+            got += step.value.length;
+            b.loaded = Math.min(got, b.total);
+            if (got - shown > 65536) { shown = got; tell(name); }
+            return pump();
+          });
+        }
+        return pump();
+      });
+    }
+    api.needsData = function (db) { return !!DATA[db]; };
+    api.dataLabel = function (db) { return DATA[db] ? DATA[db].label : ""; };
+    // { state: "none" | "loading" | "ready" | "error", loaded, total (bytes), message }
+    api.dataState = function (db) {
+      var b = big[db];
+      return b ? { state: b.state, loaded: b.loaded, total: b.total, message: b.message } : { state: "ready", loaded: 0, total: 0, message: "" };
+    };
+    api.watch = function (db, fn) {
+      if (!big[db]) { return function () {}; }
+      big[db].fns.push(fn);
+      return function () { var i = big[db].fns.indexOf(fn); if (i !== -1) { big[db].fns.splice(i, 1); } };
+    };
+    // Opens a copy saved on an earlier visit, with no download. Calls back true if the data set is ready.
+    api.peek = function (db, cb) {
+      var b = big[db];
+      if (!b || b.state === "ready") { if (cb) { cb(true); } return; }
+      if (b.state !== "none") { if (cb) { cb(false); } return; }
+      b.state = "checking";
+      fromCache(db).then(function (bytes) {
+        if (bytes && b.state === "checking") { ready(db, bytes); }
+        else if (b.state === "checking") { b.state = "none"; tell(db); }
+        if (cb) { cb(b.state === "ready"); }
+      });
+    };
+    api.download = function (db) {
+      var b = big[db];
+      if (!b || b.state === "ready" || b.state === "loading") { return; }
+      b.loaded = 0;
+      b.total = DATA[db].size;
+      setState(db, "loading");
+      fromCache(db).then(function (saved) {
+        if (saved) { return saved; }
+        return fetchFile(db).then(function (bytes) { toCache(db, bytes); return bytes; });
+      }).then(function (bytes) { ready(db, bytes); }, function (e) {
+        var offline = typeof navigator !== "undefined" && navigator.onLine === false;
+        var status = /status (\d+)/.exec(String(e && e.message));
+        failed(db, offline ? "You are offline, so the data set could not be downloaded. Connect to the internet, then press Try again."
+          : status ? "The data set could not be downloaded (error " + status[1] + "). Press Try again, or come back later."
+          : "The data set could not be downloaded. Check your internet connection, then press Try again.");
+      });
+    };
   }
 
   G.SqlRun = api;

@@ -5325,7 +5325,8 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 # as WHERE, ORDER BY, LIKE or *, or one of "any"; "min"; comments and quoted text left out), runs (no error), table_state (after
 # the code, the hidden "query" gives the same rows as after the solution) and schema_has ("table" exists, with "columns" if given).
 SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "schema_has"}
-SQL_DBS = {"shop-small"}   # files/sql-course/<name>.db (PR 3 adds the large set)
+SQL_DBS = {"shop-small", "shop-large"}   # files/sql-course/shop-small.db, and shop-large.db.gz (the big data set, read only)
+PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is written: every editor in it starts from that file
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query"}
 PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -5511,7 +5512,7 @@ def load_pycourse(slug):
                 if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: an SQL task needs \"checks\" and \"solution\" (the right query: Submit compares the two results)")
-                    if step.get("db", "shop-small") not in SQL_DBS:
+                    if step.get("db", section.get("db", "shop-small")) not in SQL_DBS:
                         sys.exit(f"{where}: \"db\" must be one of {', '.join(sorted(SQL_DBS))}")
                 if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
                     for key in ("sheet",):
@@ -5588,6 +5589,8 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=Fal
                          for name, text in data.items())
         return (f'<div class="ce pc-example pc-example--vfiles"{attrs} data-vfiles="{esc(json.dumps(data))}">'
                 f'<pre class="{pre_cls}">{gutter}<code>{esc(code)}</code></pre>{blocks}</div>\n')
+    if PC_SQL_DB[0]:   # SQL Basic: the database Try it opens (the big data set in Sections 3, 4, 5 and 9)
+        attrs += f' data-db="{esc(PC_SQL_DB[0])}"'
     if not files:
         return (f'<div class="ce pc-example"{attrs}><pre class="{pre_cls}">{gutter}<code>{esc(code)}</code></pre></div>\n')
     data = {name: "\n".join(body) for name, body in files.items()}
@@ -6019,8 +6022,8 @@ def pc_step_html(lesson, number, step):
             task["vfiles"] = pc_vfiles_text(step["vfiles"])
         if step.get("sheet"):   # Excel Basic: the starting cells; the learner's changes are saved as JSON (js/excel-course.js)
             task["sheet"], task["starter"] = step["sheet"], ""
-        if step.get("db"):   # SQL Basic: the database the task starts from (default shop-small)
-            task["db"] = step["db"]
+        if step.get("db") or PC_SQL_DB[0]:   # SQL Basic: the database the task starts from (the step's, the section's, or shop-small)
+            task["db"] = step.get("db") or PC_SQL_DB[0]
         if step.get("solution"):   # the help ladder (js/py-course.js, "Show the next line" / "Show the full solution")
             task["solution"] = "\n".join(step["solution"]) if isinstance(step["solution"], list) else str(step["solution"])
         if any(c["type"] in ("output", "reports") or (c["type"] == "with_input" and any(x["type"] == "output" for x in c["checks"])) for c in step_checks):
@@ -6766,6 +6769,7 @@ def main():
         slug, scripts = course["slug"], pc_scripts(course)
         PC_CSS_FIRST[0] = bool(course.get("css_first"))
         PC_JS_FIRST[0] = course["lang"] == "js"
+        PC_SQL_DB[0] = ""
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",
@@ -6773,6 +6777,7 @@ def main():
         paths.append(f"{slug}/")
         page_count += 1
         for section, lesson in pc_lessons(course):
+            PC_SQL_DB[0] = section.get("db", "") if course["lang"] == "sql" else ""
             page = f"{slug}/{lesson['id']}.html"
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{lesson['title']}: {course['crumb']} Section {section['number']} | Compute Lounge",
@@ -6783,6 +6788,7 @@ def main():
         for section in course["sections"]:   # section notes pages (content/<course>/notes-N.json)
             if not section.get("notes_data"):
                 continue
+            PC_SQL_DB[0] = section.get("db", "") if course["lang"] == "sql" else ""
             page = f"{slug}/{pc_notes_href(section)}"
             write(OUT_DIR / page, render_page(
                 template, root="../", title=f"{section['notes_data']['title']} | {course['crumb']} | Compute Lounge",

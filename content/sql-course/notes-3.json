@@ -1,0 +1,886 @@
+{
+ "title": "Section 3 notes: Searching with WHERE",
+ "summary": "Step-by-step notes for Section 3: WHERE, comparisons, text, numbers and dates, AND, OR and NOT, BETWEEN and IN, LIKE and wildcards, IS NULL and brackets, with diagrams, examples, common mistakes and practice tasks on the big data set.",
+ "concepts": [
+  {
+   "id": "why-where",
+   "lesson": "why-where",
+   "title": "Why we need WHERE",
+   "intro": "<p>The shop's big <strong>data set</strong> has 20,000 customers, 1,000 games and 100,000 orders: far too many rows to read by eye. <strong>WHERE</strong> keeps only the rows that match a <strong>condition</strong>, a test that is true or false for each row. Keeping some rows and leaving the rest out is called a <strong>filter</strong>. WHERE goes on its own line, after FROM.</p>",
+   "terms": [
+    {
+     "term": "Data set",
+     "say": "A large collection of data that you search."
+    },
+    {
+     "term": "WHERE",
+     "say": "Keeps only the rows that match a condition."
+    },
+    {
+     "term": "Condition",
+     "say": "A test that is true or false for each row."
+    },
+    {
+     "term": "Filter",
+     "say": "To keep some rows and leave the rest out."
+    }
+   ],
+   "steps": [
+    "Write <code>SELECT</code> and the columns you want.",
+    "On the next line, write <code>FROM</code> and the table.",
+    "On the next line, write <code>WHERE</code> and a condition, such as <code>city = 'Seaview'</code>.",
+    "Press Run. Only the rows where the condition is true are shown."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-where-sieve.svg",
+     "alt": "WHERE works like a sieve. 20,000 customer rows go in at the top. The condition city = 'Seaview' lets through only the rows where it is true, so 2,461 rows come out at the bottom. The other rows stay in the table."
+    }
+   ],
+   "example": {
+    "title": "the customers from Seaview",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. The first time, download the data set when the page asks.</p>",
+    "code": [
+     "SELECT first_name, city",
+     "FROM customers",
+     "WHERE city = 'Seaview';"
+    ],
+    "explain": [
+     "2,461 rows out of 20,000.",
+     "The page shows the first 100 rows, and says how many there are in total."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT *\nWHERE genre = 'Sport'\nFROM games;",
+     "why": "WHERE must come after FROM, so SQL stops with an error.",
+     "right": "SELECT *\nFROM games\nWHERE genre = 'Sport';"
+    },
+    {
+     "wrong": "WHERE changes the table",
+     "why": "WHERE only chooses which rows the result shows. The table keeps every row.",
+     "right": "WHERE only filters the result."
+    }
+   ],
+   "remember": [
+    "WHERE keeps only the rows where the condition is true.",
+    "WHERE goes after FROM.",
+    "Searching by eye fails on big tables, but WHERE finds a row in a moment."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lakeside customers",
+     "task": "<p>Show every column of the customers who live in Lakeside.</p>",
+     "starter": [
+      "-- Lakeside customers"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers",
+      "WHERE city = 'Lakeside';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>2,488 rows.</li><li>Lakeside is text, so it goes in single quotes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Console games",
+     "task": "<p>Show the title and genre of every game for Console.</p>",
+     "starter": [
+      "-- Console games"
+     ],
+     "solution": [
+      "SELECT title, genre",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>277 rows.</li><li>The condition is on platform, even though you do not show that column.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the order",
+     "task": "<p>This query stops with an error. Fix it so it shows every Adventure game.</p>",
+     "starter": [
+      "SELECT title",
+      "WHERE genre = 'Adventure'",
+      "FROM games;"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE genre = 'Adventure';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>WHERE goes after FROM.</li><li>201 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "comparing-values",
+   "lesson": "comparing-values",
+   "title": "Comparing values",
+   "intro": "<p>A <strong>comparison operator</strong> compares two values. <strong>=</strong> is equal to and <strong>&lt;&gt;</strong> is not equal to. <strong>&lt;</strong> is less than and <strong>&gt;</strong> is greater than: the open side faces the bigger value. <strong>&lt;=</strong> and <strong>&gt;=</strong> also let the value be equal; the equals sign goes second.</p>",
+   "terms": [
+    {
+     "term": "Comparison operator",
+     "say": "A symbol that compares two values."
+    },
+    {
+     "term": "=",
+     "say": "Is equal to."
+    },
+    {
+     "term": "<>",
+     "say": "Is not equal to."
+    },
+    {
+     "term": "< and >",
+     "say": "Less than, and greater than."
+    },
+    {
+     "term": "<= and >=",
+     "say": "Less than or equal to, and greater than or equal to."
+    }
+   ],
+   "steps": [
+    "Choose the column to test, such as <code>price</code>.",
+    "Choose the operator: <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>.",
+    "Type the value to compare with.",
+    "Run it, and read the number of rows under the Result box."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-compare.svg",
+     "alt": "The six comparison operators. = is equal to, <> is not equal to, < is less than, > is greater than, <= is less than or equal to, and >= is greater than or equal to. Each one is shown with an example such as price < 5 or stock = 0."
+    }
+   ],
+   "example": {
+    "title": "games under 5",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then try <code>&lt;=</code> and <code>&gt;</code>.</p>",
+    "code": [
+     "SELECT title, price",
+     "FROM games",
+     "WHERE price < 5;"
+    ],
+    "explain": [
+     "81 games cost less than 5.",
+     "All of them cost 4.99."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE stock => 50",
+     "why": "The equals sign goes second, so => is an error.",
+     "right": "WHERE stock >= 50"
+    },
+    {
+     "wrong": "WHERE stock == 0",
+     "why": "SQLite accepts ==, but most databases do not. Use one = sign.",
+     "right": "WHERE stock = 0"
+    }
+   ],
+   "remember": [
+    "<code>=</code> means \"is equal to\". Use one = sign: most databases do not accept <code>==</code>.",
+    "<code>&lt;&gt;</code> means \"is not equal to\" (<code>!=</code> works too).",
+    "In <code>&gt;=</code> and <code>&lt;=</code>, the equals sign goes second."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sold out",
+     "task": "<p>Show the title of every game with 0 in stock.</p>",
+     "starter": [
+      "-- Sold out"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE stock = 0;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>32 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Plenty in stock",
+     "task": "<p>Show the title and stock of every game with 50 or more in stock.</p>",
+     "starter": [
+      "-- 50 or more in stock"
+     ],
+     "solution": [
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE stock >= 50;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>168 rows.</li><li>&gt;= keeps 50 as well.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the sign",
+     "task": "<p>This query stops with an error. Fix it so it shows the games that cost 49.99 or less.</p>",
+     "starter": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price =< 49.99;"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price <= 49.99;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The equals sign goes second: &lt;=.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "text-and-numbers",
+   "lesson": "text-and-numbers",
+   "title": "Text, numbers and dates",
+   "intro": "<p>A <strong>text value</strong> goes in single quotes, like <code>'Racing'</code>. A <strong>number value</strong> has no quotes, like <code>19.99</code>. With =, text is <strong>case sensitive</strong>: <code>'racing'</code> does not find Racing. Dates are text written year, month, day, like <code>'2025-12-25'</code>, so &lt; and &gt; work on them too.</p>",
+   "terms": [
+    {
+     "term": "Text value",
+     "say": "Text you type in a query, inside single quotes."
+    },
+    {
+     "term": "Number value",
+     "say": "A number typed with no quotes."
+    },
+    {
+     "term": "Case sensitive",
+     "say": "Capital and small letters count as different."
+    }
+   ],
+   "steps": [
+    "Look at a few rows first, to see how the text is spelled.",
+    "Put text and dates in single quotes.",
+    "Type numbers with no quotes.",
+    "Match the capital letters exactly when you use =."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-text-number.svg",
+     "alt": "Text and numbers in a condition. Text such as 'Racing' goes in single quotes, and must match capital letters exactly, so 'racing' finds nothing. Numbers such as 19.99 have no quotes. Dates are text written year, month, day, like '2024-02-29'."
+    }
+   ],
+   "example": {
+    "title": "Christmas Day orders",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the year to 2024.</p>",
+    "code": [
+     "SELECT *",
+     "FROM orders",
+     "WHERE order_date =",
+     "  '2025-12-25';"
+    ],
+    "explain": [
+     "75 orders.",
+     "The date is text, in quotes, written year-month-day."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE genre = Racing",
+     "why": "Without quotes, SQL thinks Racing is a column name, and stops with an error.",
+     "right": "WHERE genre = 'Racing'"
+    },
+    {
+     "wrong": "WHERE genre = 'racing'",
+     "why": "No error, but no rows: the capitals do not match.",
+     "right": "WHERE genre = 'Racing'"
+    }
+   ],
+   "remember": [
+    "Text goes in single quotes. Numbers do not.",
+    "Text with = must match capital letters exactly.",
+    "Dates are text like <code>'2024-02-29'</code>: year, then month, then day."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Puzzle games",
+     "task": "<p>Show the title of every Puzzle game.</p>",
+     "starter": [
+      "-- Puzzle games"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE genre = 'Puzzle';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>133 rows.</li><li>Puzzle has a capital P.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "New games",
+     "task": "<p>Show the title and release_date of the games released on or after 1 January 2026.</p>",
+     "starter": [
+      "-- Released in 2026"
+     ],
+     "solution": [
+      "SELECT title, release_date",
+      "FROM games",
+      "WHERE release_date >=",
+      "  '2026-01-01';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>82 rows.</li><li>Dates compare in order, because the year comes first.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the quotes",
+     "task": "<p>This query stops with an error. Fix it so it shows the customers from Brookfield.</p>",
+     "starter": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city = Brookfield;"
+     ],
+     "solution": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city = 'Brookfield';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text goes in single quotes.</li><li>2,497 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "and-or-not",
+   "lesson": "and-or-not",
+   "title": "AND, OR and NOT",
+   "intro": "<p><strong>AND</strong> keeps a row only if both conditions are true, so the result gets smaller. <strong>OR</strong> keeps a row if at least one is true, so the result gets bigger. <strong>NOT</strong> turns a condition round. A <strong>truth table</strong> shows every result. Write the column name again after AND or OR.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "Both conditions must be true."
+    },
+    {
+     "term": "OR",
+     "say": "At least one condition must be true."
+    },
+    {
+     "term": "NOT",
+     "say": "Turns true into false, and false into true."
+    },
+    {
+     "term": "Truth table",
+     "say": "A table that shows every true and false result."
+    }
+   ],
+   "steps": [
+    "Write the first condition after WHERE.",
+    "On the next line, pushed in two spaces, write AND or OR.",
+    "Write the second condition in full, with its column name.",
+    "Run it. AND makes fewer rows, OR makes more."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-truth-table.svg",
+     "alt": "A truth table for AND and OR. AND gives true only when both conditions are true. OR gives true when one or both are true. NOT turns true into false and false into true."
+    }
+   ],
+   "example": {
+    "title": "Racing games for PC",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change AND to OR.</p>",
+    "code": [
+     "SELECT title, platform",
+     "FROM games",
+     "WHERE genre = 'Racing'",
+     "  AND platform = 'PC';"
+    ],
+    "explain": [
+     "With AND: 58 rows.",
+     "With OR: every Racing game plus every PC game."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE genre = 'Racing'\n  OR 'Sport'",
+     "why": "No error, but SQL reads 'Sport' on its own as false, so you only get the Racing games.",
+     "right": "WHERE genre = 'Racing'\n  OR genre = 'Sport'"
+    },
+    {
+     "wrong": "WHERE price < 10 AND > 0",
+     "why": "Each test needs its own column name, so this is an error.",
+     "right": "WHERE price < 10\n  AND price > 0"
+    }
+   ],
+   "remember": [
+    "AND: both conditions must be true.",
+    "OR: one or both conditions must be true.",
+    "NOT turns a condition round.",
+    "Write the column name again after AND or OR."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cheap phone games",
+     "task": "<p>Show the title and price of every Phone game that costs less than 10.</p>",
+     "starter": [
+      "-- Cheap phone games"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE platform = 'Phone'",
+      "  AND price < 10;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both tests must be true.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two genres",
+     "task": "<p>Show the title and genre of every Platform or Puzzle game.</p>",
+     "starter": [
+      "-- Platform or Puzzle"
+     ],
+     "solution": [
+      "SELECT title, genre",
+      "FROM games",
+      "WHERE genre = 'Platform'",
+      "  OR genre = 'Puzzle';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>280 rows: 147 Platform and 133 Puzzle.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Everything but Racing",
+     "task": "<p>Use NOT to show the title and genre of every game that is not a Racing game.</p>",
+     "starter": [
+      "-- Not Racing"
+     ],
+     "solution": [
+      "SELECT title, genre",
+      "FROM games",
+      "WHERE NOT genre = 'Racing';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>791 rows.</li><li>The same as genre &lt;&gt; 'Racing'.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "between-and-in",
+   "lesson": "between-and-in",
+   "title": "BETWEEN and IN",
+   "intro": "<p><strong>BETWEEN</strong> matches values from one value to another, and both ends count. Put the smaller value first, or you get no rows. It works for numbers and dates. <strong>IN</strong> matches any value in a list: put the list in brackets, with commas between the values. It is a short way to write many ORs.</p>",
+   "terms": [
+    {
+     "term": "BETWEEN",
+     "say": "Matches values from one value to another, including both ends."
+    },
+    {
+     "term": "IN",
+     "say": "Matches any value in a list."
+    }
+   ],
+   "steps": [
+    "For a range, write <code>column BETWEEN low AND high</code>.",
+    "For a list, write <code>column IN (</code>, the values with commas, then <code>)</code>.",
+    "Put text and dates in single quotes.",
+    "Run it and check the number of rows."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-between-in.svg",
+     "alt": "BETWEEN and IN. price BETWEEN 10 AND 20 keeps prices from 10 to 20, and both ends count. platform IN ('PC', 'Phone') keeps a row if its platform is any value in the list."
+    }
+   ],
+   "example": {
+    "title": "the orders in January 2024",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then swap the two dates.</p>",
+    "code": [
+     "SELECT *",
+     "FROM orders",
+     "WHERE order_date BETWEEN",
+     "  '2024-01-01'",
+     "  AND '2024-01-31';"
+    ],
+    "explain": [
+     "2,214 orders.",
+     "With the dates swapped there are no rows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "BETWEEN 20 AND 10",
+     "why": "No error, but no rows: the smaller value must come first.",
+     "right": "BETWEEN 10 AND 20"
+    },
+    {
+     "wrong": "IN 'PC', 'Phone'",
+     "why": "The list needs round brackets, so this is an error.",
+     "right": "IN ('PC', 'Phone')"
+    }
+   ],
+   "remember": [
+    "BETWEEN includes both end values.",
+    "Put the smaller value first.",
+    "IN checks a list in brackets, with commas between the values."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mid-price games",
+     "task": "<p>Show the title and price of every game from 20 to 30.</p>",
+     "starter": [
+      "-- From 20 to 30"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price",
+      "  BETWEEN 20 AND 30;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both 20 and 30 would count.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three towns",
+     "task": "<p>Show the first_name and city of every customer from Seaview, Oakport or Lakeside. Use IN.</p>",
+     "starter": [
+      "-- Three towns"
+     ],
+     "solution": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city IN ('Seaview',",
+      "  'Oakport', 'Lakeside');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>7,393 rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the list",
+     "task": "<p>This query stops with an error. Fix it so it shows the games for PC or Console.</p>",
+     "starter": [
+      "SELECT title, platform",
+      "FROM games",
+      "WHERE platform",
+      "  IN 'PC', 'Console';"
+     ],
+     "solution": [
+      "SELECT title, platform",
+      "FROM games",
+      "WHERE platform",
+      "  IN ('PC', 'Console');"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The list goes in round brackets.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "like-and-wildcards",
+   "lesson": "like-and-wildcards",
+   "title": "LIKE and wildcards",
+   "intro": "<p><strong>LIKE</strong> matches text that fits a pattern. A <strong>wildcard</strong> stands for other letters: <code>%</code> is any number of letters, even none, and <code>_</code> is exactly one letter. LIKE ignores capitals for A to Z. Wildcards only work with LIKE, not with =.</p>",
+   "terms": [
+    {
+     "term": "LIKE",
+     "say": "Matches text that fits a pattern."
+    },
+    {
+     "term": "Wildcard",
+     "say": "A symbol that stands for other letters."
+    }
+   ],
+   "steps": [
+    "Write <code>column LIKE</code> and a pattern in single quotes.",
+    "Use <code>%</code> where any letters can go: <code>'Moon%'</code>, <code>'%Kart'</code> or <code>'%Kart%'</code>.",
+    "Use <code>_</code> for exactly one letter.",
+    "Run it and check a few rows."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-like.svg",
+     "alt": "LIKE and wildcards. 'Moon%' matches any title that starts with Moon, such as Moon Racer and Moon Maze. The percent sign stands for any number of letters. '___' with three underscores matches any name of exactly three letters, such as Sam and Leo."
+    }
+   ],
+   "example": {
+    "title": "titles with Kart in them",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take away the first %.</p>",
+    "code": [
+     "SELECT title",
+     "FROM games",
+     "WHERE title LIKE '%Kart%';"
+    ],
+    "explain": [
+     "47 titles.",
+     "Without the first %, only titles that start with Kart are found."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE title = 'Moon%'",
+     "why": "No error, but no rows: = does not use wildcards.",
+     "right": "WHERE title LIKE 'Moon%'"
+    },
+    {
+     "wrong": "WHERE title LIKE 'Moon*'",
+     "why": "* is not a wildcard in SQL, so nothing matches.",
+     "right": "WHERE title LIKE 'Moon%'"
+    }
+   ],
+   "remember": [
+    "<code>%</code> stands for any number of letters, even none.",
+    "<code>_</code> stands for exactly one letter.",
+    "LIKE ignores capitals for the letters A to Z."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Starts with Pixel",
+     "task": "<p>Show every title that starts with Pixel.</p>",
+     "starter": [
+      "-- Starts with Pixel"
+     ],
+     "solution": [
+      "SELECT title",
+      "FROM games",
+      "WHERE title LIKE 'Pixel%';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The % goes at the end.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Ends with Club",
+     "task": "<p>Show the title and genre of every game whose title ends with Club.</p>",
+     "starter": [
+      "-- Ends with Club"
+     ],
+     "solution": [
+      "SELECT title, genre",
+      "FROM games",
+      "WHERE title LIKE '%Club';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The % goes at the start.</li><li>These are all Sport games.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Four-letter names",
+     "task": "<p>Show the first_name of every customer whose first name has exactly four letters.</p>",
+     "starter": [
+      "-- Four-letter names"
+     ],
+     "solution": [
+      "SELECT first_name",
+      "FROM customers",
+      "WHERE first_name",
+      "  LIKE '____';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Four underscores: one for each letter.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "empty-values",
+   "lesson": "empty-values",
+   "title": "Empty values: IS NULL",
+   "intro": "<p><strong>NULL</strong> is an empty value: nothing was stored. It is not 0 and not empty text. Find empty values with <strong>IS NULL</strong>, and the rest with <strong>IS NOT NULL</strong>. <code>= NULL</code> is never true, so it finds no rows, with no error to warn you. NULLs are also left out by tests like <code>city &lt;&gt; 'Seaview'</code>.</p>",
+   "terms": [
+    {
+     "term": "NULL",
+     "say": "An empty value: nothing was stored."
+    },
+    {
+     "term": "IS NULL / IS NOT NULL",
+     "say": "Finds empty values, or values that are not empty."
+    }
+   ],
+   "steps": [
+    "Write <code>WHERE</code> and the column.",
+    "Type <code>IS NULL</code> to find the empty values.",
+    "Or type <code>IS NOT NULL</code> to find the values that are not empty.",
+    "Never use <code>= NULL</code>."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-null.svg",
+     "alt": "NULL is an empty value. Three customers are shown, and one has no city: the box is empty and the result shows NULL. WHERE city IS NULL finds that row. WHERE city = NULL finds no rows at all."
+    }
+   ],
+   "example": {
+    "title": "customers with no city",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add NOT before NULL.</p>",
+    "code": [
+     "SELECT *",
+     "FROM customers",
+     "WHERE city IS NULL;"
+    ],
+    "explain": [
+     "279 customers have no city.",
+     "With IS NOT NULL: 19,721."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE city = NULL",
+     "why": "= NULL is never true, so there are no rows.",
+     "right": "WHERE city IS NULL"
+    },
+    {
+     "wrong": "WHERE city = ''",
+     "why": "Empty text is not the same as NULL. No city here is stored as empty text.",
+     "right": "WHERE city IS NULL"
+    }
+   ],
+   "remember": [
+    "NULL means empty: not 0, and not <code>''</code>.",
+    "Use IS NULL, never <code>= NULL</code>.",
+    "<code>= NULL</code> gives no rows at all."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Customers with a city",
+     "task": "<p>Show the first_name and city of every customer who has a city.</p>",
+     "starter": [
+      "-- Has a city"
+     ],
+     "solution": [
+      "SELECT first_name, city",
+      "FROM customers",
+      "WHERE city IS NOT NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>19,721 rows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "No city, joined in 2026",
+     "task": "<p>Show every column of the customers with no city who joined on or after 1 January 2026.</p>",
+     "starter": [
+      "-- No city, joined 2026"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM customers",
+      "WHERE city IS NULL",
+      "  AND joined >= '2026-01-01';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two tests joined with AND.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the test",
+     "task": "<p>This query finds no rows. Fix it so it shows the customers with no city.</p>",
+     "starter": [
+      "SELECT first_name, last_name",
+      "FROM customers",
+      "WHERE city = NULL;"
+     ],
+     "solution": [
+      "SELECT first_name, last_name",
+      "FROM customers",
+      "WHERE city IS NULL;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>= NULL is never true.</li><li>IS NULL finds the 279 empty cities.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "brackets-in-conditions",
+   "lesson": "brackets-in-conditions",
+   "title": "Brackets in conditions",
+   "intro": "<p>In SQL, <strong>AND works before OR</strong>, just as times works before plus in maths. So <code>a OR b AND c</code> means <code>a OR (b AND c)</code>. <strong>Brackets</strong> make a part work first: <code>(a OR b) AND c</code>. If a condition mixes AND and OR, use brackets.</p>",
+   "terms": [
+    {
+     "term": "Brackets",
+     "say": "Make part of a condition work first."
+    }
+   ],
+   "steps": [
+    "Write the condition in words first: what must be true?",
+    "Find the part that is an OR, such as Racing or Sport.",
+    "Put brackets round that part.",
+    "Add the AND part after the brackets, and run it."
+   ],
+   "images": [
+    {
+     "src": "sql-course/sql-brackets.svg",
+     "alt": "Brackets in conditions. Without brackets, AND works first, so genre = 'Racing' OR genre = 'Sport' AND price < 10 finds every Racing game and only the cheap Sport games: 234 rows. With brackets round the OR part, it finds cheap Racing and cheap Sport games: 78 rows."
+    }
+   ],
+   "example": {
+    "title": "cheap Racing or Sport games",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take the brackets away and run it again.</p>",
+    "code": [
+     "SELECT title, genre, price",
+     "FROM games",
+     "WHERE (genre = 'Racing'",
+     "  OR genre = 'Sport')",
+     "  AND price < 10;"
+    ],
+    "explain": [
+     "With brackets: 78 rows, all under 10.",
+     "Without them: 234 rows, with every Racing game."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE genre = 'Racing'\n  OR genre = 'Sport'\n  AND price < 10",
+     "why": "AND works first, so every Racing game is kept, cheap or not.",
+     "right": "WHERE (genre = 'Racing'\n  OR genre = 'Sport')\n  AND price < 10"
+    },
+    {
+     "wrong": "WHERE (genre = 'Racing'\n  OR genre = 'Sport'\n  AND price < 10",
+     "why": "Every ( needs a ), so this is an error.",
+     "right": "WHERE (genre = 'Racing'\n  OR genre = 'Sport')\n  AND price < 10"
+    }
+   ],
+   "remember": [
+    "AND works before OR.",
+    "Brackets make a part work first.",
+    "If a condition mixes AND and OR, use brackets."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cheap PC or Phone games",
+     "task": "<p>Show the title, platform and price of every PC or Phone game under 10.</p>",
+     "starter": [
+      "-- Cheap PC or Phone"
+     ],
+     "solution": [
+      "SELECT title, platform, price",
+      "FROM games",
+      "WHERE (platform = 'PC'",
+      "  OR platform = 'Phone')",
+      "  AND price < 10;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Brackets round the OR part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sold out Puzzle or Sport",
+     "task": "<p>Show the title and genre of every Puzzle or Sport game with 0 in stock.</p>",
+     "starter": [
+      "-- Sold out Puzzle or Sport"
+     ],
+     "solution": [
+      "SELECT title, genre",
+      "FROM games",
+      "WHERE (genre = 'Puzzle'",
+      "  OR genre = 'Sport')",
+      "  AND stock = 0;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>IN works too: genre IN ('Puzzle', 'Sport').</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Close the bracket",
+     "task": "<p>This query stops with an error. Fix it so it shows the Racing or Platform games over 40.</p>",
+     "starter": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE (genre = 'Racing'",
+      "  OR genre = 'Platform'",
+      "  AND price > 40;"
+     ],
+     "solution": [
+      "SELECT title, price",
+      "FROM games",
+      "WHERE (genre = 'Racing'",
+      "  OR genre = 'Platform')",
+      "  AND price > 40;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every ( needs a ).</li></ul>"
+    }
+   ]
+  }
+ ]
+}

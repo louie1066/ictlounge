@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A truth table. A AND B is true only when A and B are both true. A OR B is true when one or both are true, and false only when both are false. NOT turns true into false and false into true</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND, OR and NOT</text>
+  <rect x="40" y="58" width="560" height="230" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="41" y="59" width="558" height="45" fill="#f1f5f9"/>
+  <text x="48" y="89.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A</text>
+  <text x="168" y="89.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B</text>
+  <text x="288" y="89.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND B</text>
+  <text x="448" y="89.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A OR B</text>
+  <text x="48" y="135.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <text x="168" y="135.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <rect x="282" y="106" width="156" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="288" y="135.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <rect x="442" y="106" width="156" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="135.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <text x="48" y="181.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <text x="168" y="181.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="282" y="152" width="156" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="288" y="181.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="442" y="152" width="156" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="181.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <text x="48" y="227.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="168" y="227.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <rect x="282" y="198" width="156" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="288" y="227.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="442" y="198" width="156" height="42" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="448" y="227.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <text x="48" y="273.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="168" y="273.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="282" y="244" width="156" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="288" y="273.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="442" y="244" width="156" height="42" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="448" y="273.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <path d="M160 58V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M280 58V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M440 58V288" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 104H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 150H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 196H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M40 242H600" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="180" y="312" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">AND: both must be true</text>
+  <text x="470" y="312" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">OR: one is enough</text>
+  <rect x="160" y="336" width="320" height="120" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="161" y="337" width="318" height="39" fill="#f1f5f9"/>
+  <text x="168" y="363.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A</text>
+  <text x="328" y="363.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT A</text>
+  <text x="168" y="403.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <rect x="322" y="378" width="156" height="36" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="328" y="403.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="168" y="443.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">false</text>
+  <rect x="322" y="418" width="156" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="328" y="443.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">true</text>
+  <path d="M320 336V456" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M160 376H480" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M160 416H480" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="472" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">NOT turns true and false round.</text>
+</svg>
