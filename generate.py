@@ -2502,7 +2502,10 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
         for key, category in BLOG_CATEGORIES.items():
             titles = "".join(f'<li><a href="blog/{key}/{p["id"]}.html">{esc(p["title"])}</a></li>'
                              for p in BLOG["posts"] if p["category"] == key)
-            categories += f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
+            item = f'<li><a href="blog/{key}/index.html">{esc(category["label"])}</a>{f"<ul>{titles}</ul>" if titles else ""}</li>'
+            if key == VGA_LANDING["category"]:
+                item = f'<li><a href="{vga_landing_url()}">{VGA_LANDING["label"]}</a><ul>{item}</ul></li>'
+            categories += item
         for tl in live_timelines():
             steps = "".join(f'<li><a href="{timeline_url(tl, e)}">{esc(e["title"])} ({esc(e["date_label"])})</a></li>' for e in tl["entries"])
             categories += f'<li><a href="{timeline_url(tl)}">{tl["title"]}</a><ul>{steps}</ul></li>'
@@ -2631,9 +2634,11 @@ def search_records(guides, lessons=(), preview=False, news=()):
     # Blog: the index, each category page and each article.
     if BLOG["posts"]:
         records.append(record("Blog", "blog", "Blog", "blog/index.html", BLOG_INTRO_SHORT))
+        records.append(record("Blog", "blog", VGA_LANDING["label"], vga_landing_url(), VGA_LANDING["description"],
+                              unit=VGA_LANDING["label"]))
         for key, category in BLOG_CATEGORIES.items():
             records.append(record("Blog", "blog", category["label"], f"blog/{key}/index.html", category["description"],
-                                  unit=category["label"]))
+                                  unit=VGA_LANDING["label"] if key == VGA_LANDING["category"] else category["label"]))
         for post in BLOG["posts"]:
             records.append(record("Blog", "blog", post["title"], f"blog/{post['category']}/{post['id']}.html", post["summary"],
                                   unit=BLOG_CATEGORIES[post["category"]]["label"], keywords=post.get("keywords", ""),
@@ -3432,12 +3437,12 @@ BLOG_CATEGORIES = {
         "image_alt": "Several upright arcade cabinets in a row against a yellow wall, including a Pong cabinet on the left, with a Rush'n Attack cabinet beside it",
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },    "video-game-articles": {
-        "label": "Video Game Articles",
-        "description": "Articles about the games themselves, starting with the ten best-selling games on classic Nintendo and Sega consoles.",
-        "menu_blurb": "Top-10 lists and the classic games behind them",   # header menu card (2 lines at most)
-        "intro": "Articles about the games themselves: what they were, who made them, how well they sold and what players and magazines thought of them. Every article lists its sources and the credit for every picture.",
+        "label": "Top 10 Bestselling Games",
+        "description": "The ten best-selling games on each classic Nintendo, Sega and Sony console, one article for each console.",
+        "menu_blurb": "The ten best-selling games on each classic console",   # header menu card (2 lines at most)
+        "intro": "The ten best-selling games on each classic console: what they were, who made them, how well they sold and what players and magazines thought of them. Every article lists its sources and the credit for every picture.",
         "body": [
-            "The first articles in this category are top-10 lists for four classic consoles: the Nintendo Entertainment System, the Super Nintendo, the Sega Mega Drive and the Sega Master System. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
+            "Each article is a top-10 list for one classic console, from the Sega Master System to the PlayStation. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
             "Sales figures for games from the 1980s and 1990s are not always exact. Some count copies sold to shops rather than to players, and some include copies packed in the box with the console. Each article explains how its figures were counted and says where sources disagree.",
         ],
         "image": "images/blog/vga-landing-ps2-games.webp",
@@ -3447,6 +3452,80 @@ BLOG_CATEGORIES = {
         "image_caption": 'Photo: <a href="https://unsplash.com/@dmjdenise" target="_blank" rel="noopener noreferrer">Denise Jans<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://unsplash.com/photos/a-pile-of-video-games-sitting-on-top-of-a-table-zvRgcCx8Nvs" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },
 }
+# The Video Game Articles landing page (Mark, 21 Dec 2026): a level above the "video-game-articles" category, which is now
+# called Top 10 Bestselling Games. The articles keep their addresses (blog/video-game-articles/...); this page is blog/video-games/.
+VGA_LANDING = {
+    "slug": "video-games",
+    "category": "video-game-articles",
+    "label": "Video Game Articles",
+    "description": "Articles about the games themselves: top-10 lists of the best-selling games on classic consoles, with more articles to come.",
+    "menu_blurb": "Top-10 lists and the classic games behind them",
+    "intro": "Articles about the games themselves: what they were, who made them, how well they sold and what players and magazines thought of them. Every article lists its sources and the credit for every picture.",
+    "body": [
+        "The first series is Top 10 Bestselling Games: one article for each classic console, listing its ten best-selling games with their release dates, makers, sales and reviews.",
+        "More articles about the games themselves will be added here over time.",
+    ],
+    "image": "images/blog/vga-landing-nintendo-power.webp",
+    "image_size": (720, 720),
+    "image_third": True,
+    "image_alt": "Rows of Nintendo Power magazines in plastic wrap lying on a table, with a yellow cover showing Mario in front",
+    "image_caption": 'Photo: <a href="https://unsplash.com/@diggdomino" target="_blank" rel="noopener noreferrer">Aaron Douglas<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License<span class="visually-hidden"> (opens in a new tab)</span></a>, cropped, via <a href="https://unsplash.com/photos/many-vintage-nintendo-power-magazines-displayed-on-a-table-q-IBGOMoNpQ" target="_blank" rel="noopener noreferrer">Unsplash<span class="visually-hidden"> (opens in a new tab)</span></a>',
+}
+# The console cards on the Top 10 Bestselling Games page, in this order (Mark, 21 Dec 2026). A new top-10 article not listed here is added at the end.
+VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-selling-mega-drive-games", "Sega Mega Drive"),
+                ("best-selling-nes-games", "Nintendo Entertainment System (NES)"), ("best-selling-snes-games", "Super Nintendo (SNES)"),
+                ("best-selling-game-boy-games", "Game Boy"), ("best-selling-nintendo-64-games", "Nintendo 64 (N64)"),
+                ("best-selling-playstation-1-games", "PlayStation 1 (PS1)")]
+
+
+def vga_landing_url(root=""):
+    return f'{root}blog/{VGA_LANDING["slug"]}/index.html'
+
+
+def vga_crumb_mid(key):
+    """The extra breadcrumb level for the Top 10 Bestselling Games category and its articles (pages at blog/<key>/)."""
+    return f'<a href="../{VGA_LANDING["slug"]}/index.html">{VGA_LANDING["label"]}</a> / ' if key == VGA_LANDING["category"] else ""
+
+
+def vga_console_cards(posts):
+    """One card per console on the Top 10 Bestselling Games page, with the article's own picture (cards as on the home page)."""
+    by_id = {p["id"]: p for p in posts}
+    order = [(i, n) for i, n in VGA_CONSOLES if i in by_id] + [(p["id"], p["title"]) for p in posts if p["id"] not in dict(VGA_CONSOLES)]
+    cards = []
+    for pid, name in order:
+        p = by_id[pid]
+        cards.append(
+            f'<a class="card card-link vga-card" href="{pid}.html">'
+            f'<img class="vga-card-img" src="../../{p["image"]}" alt="" width="1200" height="900" loading="lazy" decoding="async">'
+            f'<div class="card-head"><div><p class="card-label">Top 10</p><h3 class="card-title">{esc(name)}</h3></div></div>'
+            f'<p class="card-text">{esc(p["summary"])}</p></a>')
+    return f'<div class="grid vga-cards">{"".join(cards)}</div>'
+
+
+def vga_landing_content():
+    posts = [p for p in BLOG["posts"] if p["category"] == VGA_LANDING["category"]]
+    category = BLOG_CATEGORIES[VGA_LANDING["category"]]
+    crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{VGA_LANDING["label"]}</span>'
+    picture = (f'<figure class="lesson-figure lesson-figure--third"><img src="../../{VGA_LANDING["image"]}" alt="{esc(VGA_LANDING["image_alt"])}" '
+               f'width="{VGA_LANDING["image_size"][0]}" height="{VGA_LANDING["image_size"][1]}"><figcaption>{VGA_LANDING["image_caption"]}</figcaption></figure>\n')
+    card = (f'<div class="grid vga-cards"><a class="card card-link" href="../{VGA_LANDING["category"]}/index.html">'
+            f'<div class="card-head"><div><p class="card-label">{len(posts)} article{"" if len(posts) == 1 else "s"}</p>'
+            f'<h3 class="card-title">{esc(category["label"])}</h3></div></div><p class="card-text">{esc(category["description"])}</p></a></div>')
+    return (
+        '<div class="lesson-layout">\n<article class="lesson">\n'
+        '<section class="lesson-card lesson-head">\n'
+        f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n<h1>{esc(VGA_LANDING["label"])}</h1>\n'
+        f'<p class="lead no-clamp blog-lead">{esc(VGA_LANDING["intro"])}</p>\n{picture}'
+        + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in VGA_LANDING["body"])
+        + '</section>\n'
+        f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{card}</section>\n'
+        '</article>\n'
+        f'{blog_categories_card(VGA_LANDING["slug"], "../")}'
+        '</div>\n'
+        f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
+    )
+
+
 GENRE_ART_CATEGORIES = set()   # no category may use drawn SVG genre scenes any more (Mark, 20 Dec 2026: photos only)
 BLOG = {"posts": []}   # filled by main(): every article, newest first. The menus, home page, site map and search read it.
 
@@ -3552,6 +3631,9 @@ def blog_menu_rows(root):
             if key == "timelines":
                 links += [(f"{root}{timeline_url(tl)}", tl["slug"], tl["title"], tl["menu_blurb"]) for tl in live_timelines()]
             elif key in BLOG_CATEGORIES and key in with_posts:
+                if key == VGA_LANDING["category"]:   # the menu goes to the Video Game Articles page (Mark, 21 Dec 2026)
+                    links.append((vga_landing_url(root), key, VGA_LANDING["label"], VGA_LANDING["menu_blurb"]))
+                    continue
                 links.append((f"{root}blog/{key}/index.html", key, BLOG_CATEGORIES[key]["label"],
                               BLOG_CATEGORIES[key].get("menu_blurb", BLOG_CATEGORIES[key]["description"])))
         if links:
@@ -4283,10 +4365,11 @@ def home_blog():
         posts = [p for p in BLOG["posts"] if p["category"] == key]
         label = f'Latest: {long_date(posts[0]["published"])}' if posts else "Coming soon"
         text = posts[0]["title"] if posts else category["description"]
+        landing = key == VGA_LANDING["category"]   # this category shows as the Video Game Articles page (Mark, 21 Dec 2026)
         cards.append(
-            f'<a class="card card-link" href="blog/{key}/index.html">'
+            f'<a class="card card-link" href="{vga_landing_url("") if landing else f"blog/{key}/index.html"}">'
             f'<div class="card-head"><div><p class="card-label">{esc(label)}</p>'
-            f'<h3 class="card-title">{esc(category["label"])}</h3></div></div>'
+            f'<h3 class="card-title">{esc(VGA_LANDING["label"] if landing else category["label"])}</h3></div></div>'
             f'<p class="card-text">{esc(text)}</p></a>')
     return f'<h3 class="home-sub">Blog</h3><div class="grid">{"".join(cards)}</div>' if BLOG["posts"] else ""
 
@@ -4303,11 +4386,13 @@ def blog_categories_card(current=None, prefix="", box_only=False):
     rows = []
     for key, category in BLOG_CATEGORIES.items():
         count = sum(1 for p in BLOG["posts"] if p["category"] == key)
-        label = f'{esc(category["label"])} ({count})' if count else f'{esc(category["label"])} (soon)'
-        if key == current:
+        landing = key == VGA_LANDING["category"]   # shown as Video Game Articles, linking to its landing page
+        name = VGA_LANDING["label"] if landing else category["label"]
+        label = f'{esc(name)} ({count})' if count else f'{esc(name)} (soon)'
+        if key == current or (landing and current == VGA_LANDING["slug"]):
             rows.append(f'<li><span class="unit-current" aria-current="page">{label}</span></li>')
         else:
-            rows.append(f'<li><a href="{prefix}{key}/index.html">{label}</a></li>')
+            rows.append(f'<li><a href="{prefix}{VGA_LANDING["slug"] if landing else key}/index.html">{label}</a></li>')
     back = "" if prefix == "" else f'<p class="unit-back"><a href="{prefix}index.html">All Blog</a></p>\n'
     if box_only:   # the timeline pages put this card above their own sticky card: it scrolls away, so it is not sticky
         return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="blog-box-title">Blog categories</h2>\n'
@@ -4321,10 +4406,10 @@ def blog_categories_card(current=None, prefix="", box_only=False):
 def blog_index_content():
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Blog</span>'
     categories = "".join(
-        f'<article class="news-item"><h2><a href="{key}/index.html">{esc(c["label"])}</a></h2>'
+        f'<article class="news-item"><h2><a href="{VGA_LANDING["slug"] + "/index.html" if key == VGA_LANDING["category"] else key + "/index.html"}">{esc(VGA_LANDING["label"] if key == VGA_LANDING["category"] else c["label"])}</a></h2>'
         f'<p class="news-date">{sum(1 for p in BLOG["posts"] if p["category"] == key) or "No"} article'
         f'{"" if sum(1 for p in BLOG["posts"] if p["category"] == key) == 1 else "s"} so far</p>'
-        f'<p>{esc(c["description"])}</p></article>' for key, c in BLOG_CATEGORIES.items())
+        f'<p>{esc(VGA_LANDING["description"] if key == VGA_LANDING["category"] else c["description"])}</p></article>' for key, c in BLOG_CATEGORIES.items())
     for tl in live_timelines():
         n = len(tl["entries"])
         categories += (f'<article class="news-item"><h2><a href="{tl["slug"]}/index.html">{tl["title"]}</a></h2>'
@@ -4345,9 +4430,9 @@ def blog_index_content():
 
 def blog_category_content(key):
     category = BLOG_CATEGORIES[key]
-    crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / <span aria-current="page">{esc(category["label"])}</span>'
+    crumb = f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / {vga_crumb_mid(key)}<span aria-current="page">{esc(category["label"])}</span>'
     posts = [p for p in BLOG["posts"] if p["category"] == key]
-    listing = ("".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
+    listing = (vga_console_cards(posts) if key == VGA_LANDING["category"] else "".join(blog_entry(p, f'{p["id"]}.html') for p in posts)
                or '<p class="lead">The first article in this category is coming soon.</p>')
     picture = ""
     timeline = next((tl for tl in live_timelines() if tl["slug"] == category.get("timeline")), None)
@@ -4365,7 +4450,7 @@ def blog_category_content(key):
         + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
         '</article>\n'
-        f'{blog_categories_card(key, "../")}'
+        f'{blog_categories_card(None if key == VGA_LANDING["category"] else key, "../")}'
         '</div>\n'
         f'<p class="breadcrumb lesson-crumb breadcrumb--bottom lesson-crumb--page">{crumb}</p>'
     )
@@ -4552,7 +4637,7 @@ def blog_post_content(post):
     Pictures are written once in the source, next to the text they belong to. They float right on tablets and
     larger and sit full width on phones (css/styles.css, "Blog")."""
     category = BLOG_CATEGORIES[post["category"]]
-    crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / '
+    crumb = (f'<a href="../../index.html">Home</a> / <a href="../index.html">Blog</a> / {vga_crumb_mid(post["category"])}'
              f'<a href="index.html">{esc(category["label"])}</a> / <span aria-current="page">{esc(post["title"])}</span>')
     same = [p for p in BLOG["posts"] if p["category"] == post["category"]]
     pos = same.index(post)
@@ -6674,6 +6759,11 @@ def main():
             template, root="../", title="Blog: Computing and Gaming History | Compute Lounge",
             description=BLOG_INTRO_SHORT, nav_active="blog", content=blog_index_content(), path="blog/"))
         paths.append("blog/")
+        page_count += 1
+        write(OUT_DIR / "blog" / VGA_LANDING["slug"] / "index.html", render_page(
+            template, root="../../", title=f"{VGA_LANDING['label']} | Compute Lounge", description=VGA_LANDING["description"],
+            nav_active="blog", content=vga_landing_content(), path=f"blog/{VGA_LANDING['slug']}/"))
+        paths.append(f"blog/{VGA_LANDING['slug']}/")
         page_count += 1
         for key, category in BLOG_CATEGORIES.items():
             write(OUT_DIR / "blog" / key / "index.html", render_page(
