@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A column of scores where 12 lines up on the left because it is stored as text. After Sort Smallest to Largest the real numbers 9, 11, 14, 17, 20 come first, and the text 12 is left at the bottom</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A number stored as text</text>
+  <text x="160" y="74" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="480" y="74" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After Smallest to Largest</text>
+  <rect x="80" y="88" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="88" y="115.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Score</text>
+  <rect x="80" y="128" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="232" y="155.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">14</text>
+  <rect x="80" y="168" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="232" y="195.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <rect x="80" y="208" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="232" y="235.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="80" y="248" width="160" height="40" fill="#FFF2CC" stroke="#94a3b8" stroke-width="1.5"/><text x="88" y="275.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <path d="M82 250h12l-12 12z" fill="#15803d"/>
+  <rect x="80" y="288" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="232" y="315.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">17</text>
+  <rect x="80" y="328" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="232" y="355.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">11</text>
+  <rect x="400" y="88" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="408" y="115.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Score</text>
+  <rect x="400" y="128" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="552" y="155.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <rect x="400" y="168" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="552" y="195.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">11</text>
+  <rect x="400" y="208" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="552" y="235.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">14</text>
+  <rect x="400" y="248" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="552" y="275.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">17</text>
+  <rect x="400" y="288" width="160" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="552" y="315.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="400" y="328" width="160" height="40" fill="#FFF2CC" stroke="#94a3b8" stroke-width="1.5"/><text x="408" y="355.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <path d="M402 330h12l-12 12z" fill="#15803d"/>
+  <path d="M250 250H390" fill="none" stroke="#107c41" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="30" y="384" width="580" height="82" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="416" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text lines up left and sorts after the numbers</text>
+  <text x="320" y="448" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Type 12 again without the ' to fix it</text>
+</svg>

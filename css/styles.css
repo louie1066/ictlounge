@@ -8611,6 +8611,44 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .xl-rgroup:last-child { border-bottom: 0; }
   .xl-rb, .xl-rsel { min-height: 40px; }
 }
+/* Excel Basic Section 6: Sort & Filter. Filter arrows sit at the right of each header cell (a funnel shows when that column is
+   filtered); row numbers turn blue while a filter hides rows; the Sort box, Sort Warning and filter menus open in a panel above the grid. */
+.xl-rb svg.xl-funnel, .xl-farrow svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.xl-rb-filter { gap: 4px; }
+.xl-rb:disabled { opacity: 0.5; cursor: default; }
+.xl-cell.has-farrow { padding-right: 26px; }
+.xl-farrow { position: absolute; top: 3px; right: 3px; bottom: 3px; display: inline-flex; align-items: center; justify-content: center; gap: 1px; min-width: 20px;
+  padding: 0 2px; font-size: 0.8rem; line-height: 1; color: #1f1f1f; background: #f3f3f3; border: 1px solid #b4b4b4; border-radius: 3px; cursor: pointer; font-weight: 400; }
+.xl-farrow svg { width: 11px; height: 11px; }
+.xl-farrow.is-used { color: #0b5394; border-color: #0b5394; background: #e3eefb; }
+.xl-farrow:hover { border-color: var(--xl-green); }
+.xl-grid .xl-rowhead.is-filtered { color: #0b5394; }
+:root:not([data-theme="light"]) .xl:not(.xl--paper) .xl-rowhead.is-filtered { color: #7cb6f5; }
+.xl-panel { margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--xl-green); border-radius: 6px; background: var(--surface); }
+.xl-panel[hidden] { display: none; }
+.xl-panel--warn { border-color: #b45309; }
+.xl-panel-title { margin: 0 0 6px; font-weight: 700; color: var(--title); }
+.xl-panel p { margin: 0 0 8px; }
+.xl-panel-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; margin: 0 0 8px; }
+.xl-panel-field { display: flex; flex-direction: column; gap: 3px; font-size: 0.9rem; }
+.xl-panel-field .xl-rsel { max-width: 15rem; }
+.xl-panel-choice { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 0.95rem; }
+.xl-panel-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--xl-green); }
+.xl-panel-set { margin: 8px 0; padding: 6px 10px; border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-panel-set legend { padding: 0 4px; font-size: 0.9rem; font-weight: 700; }
+.xl-fm-vals { max-height: 13rem; overflow-y: auto; }
+.xl-fm-num { width: 6rem; min-height: 36px; padding: 2px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-fm-clear { display: block; margin: 0 0 6px; }
+.xl-fm-clear:disabled { opacity: 0.5; text-decoration: none; cursor: default; }
+.xl-panel-msg { color: #b91c1c; font-weight: 700; }
+:root:not([data-theme="light"]) .xl-panel-msg { color: #fca5a5; }
+.xl-panel-msg:empty { display: none; }
+.xl-panel-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+@media (max-width: 767.98px) {
+  .xl-panel-buttons .quiz-button { flex: 1 1 8rem; }
+  .xl-farrow { min-width: 26px; }
+  .xl-cell.has-farrow { padding-right: 32px; }
+}
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }

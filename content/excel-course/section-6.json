@@ -1,0 +1,1689 @@
+{
+ "lessons": [
+  {
+   "id": "sort-text-a-to-z",
+   "title": "Sort Text A to Z and Z to A",
+   "summary": "Put a list in alphabetical order with Sort A to Z, or the other way round with Sort Z to A, and see the header row stay at the top.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Putting things in order",
+     "html": "<p>A long list is easier to read in order. When you <strong>sort</strong> a table, Excel puts its rows in order by one column.</p><ul><li><strong>Ascending</strong> order goes from first to last: A to Z.</li><li><strong>Descending</strong> order goes from last to first: Z to A.</li></ul><!--term--><!--term--><!--term--><p>You do not need to select the whole table. Click <strong>one cell</strong> in the column you want to sort by, then click a sort button. Excel finds the rest of the table by itself.</p><p>On this page, use the <strong>Sort &amp; Filter</strong> buttons above the sheet: <strong>A→Z</strong> is Sort A to Z and <strong>Z→A</strong> is Sort Z to A. <strong>Undo</strong> under the sheet puts things back.</p><p>Try it: click <strong>A2</strong>, then click <strong>A→Z</strong>.</p>",
+     "terms": [
+      {
+       "word": "Sort",
+       "say": "Puts the rows of a table in order.",
+       "eg": "names A to Z"
+      },
+      {
+       "word": "Ascending",
+       "say": "From first to last: A to Z, or smallest to largest.",
+       "eg": "Ant, Bee, Cat"
+      },
+      {
+       "word": "Descending",
+       "say": "From last to first: Z to A, or largest to smallest.",
+       "eg": "Cat, Bee, Ant"
+      }
+     ],
+     "image": {
+      "src": "excel-course/sort-a-to-z.svg",
+      "alt": "A list of six names before and after sorting. Before: Zara, Leo, Amir, Ella, Kofi, Mia. After Sort A to Z: Amir, Ella, Kofi, Leo, Mia, Zara. An arrow shows that A to Z is ascending and Z to A is descending",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Club",
+       "A2": "Zara",
+       "B2": "Art",
+       "A3": "Leo",
+       "B3": "Chess",
+       "A4": "Amir",
+       "B4": "Music",
+       "A5": "Ella",
+       "B5": "Drama",
+       "A6": "Kofi",
+       "B6": "Chess",
+       "A7": "Mia",
+       "B7": "Art"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ]
+     },
+     "after": "<p>The names are now in alphabetical order, from Amir to Zara. Each person's club moved with them.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Sort A to Z",
+      "win": "Alt, then A, then S, then A (one key after another)",
+      "note": "Click one cell in the column you want to sort by first. <strong>Sort Z to A</strong> is the button next to it (<kbd>Alt</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>). The same choices are on the Home tab too: <strong>Home &gt; Editing &gt; Sort &amp; Filter</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Sort A to Z",
+       "say": "Ascending: A to Z (Data > Sort & Filter)"
+      },
+      {
+       "code": "Sort Z to A",
+       "say": "Descending: Z to A"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort the names Zara, Leo, Amir and Ella from A to Z. Which name is at the top?",
+     "options": [
+      "Amir",
+      "Zara",
+      "Ella",
+      "Leo"
+     ],
+     "answer": 0,
+     "explain": "A to Z is alphabetical order, so the name starting with A comes first: Amir."
+    },
+    {
+     "type": "learn",
+     "title": "The header row stays at the top",
+     "html": "<p>Row 1 holds the column names, <strong>Name</strong> and <strong>Club</strong>. This is the <strong>header row</strong>.</p><!--term--><p>When the header row looks different from the data, for example in bold, Excel knows it is not a name and leaves it at the top. Only the rows under it are sorted.</p><p>Try it: click <strong>B2</strong> in the Club column, then click <strong>Z→A</strong>.</p>",
+     "terms": [
+      {
+       "word": "Header row",
+       "say": "The top row with the column names. It stays at the top when you sort.",
+       "eg": "Title, Year, Rating"
+      }
+     ],
+     "image": {
+      "src": "excel-course/data-tab-sort-filter.svg",
+      "alt": "The Sort and Filter group on Excel's Data tab, with the buttons Sort A to Z, Sort Z to A, Sort, Filter and Clear labelled. Below, a table whose bold header row Name and Club stays at the top while the rows under it are sorted",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Club",
+       "A2": "Zara",
+       "B2": "Art",
+       "A3": "Leo",
+       "B3": "Chess",
+       "A4": "Amir",
+       "B4": "Music",
+       "A5": "Ella",
+       "B5": "Drama",
+       "A6": "Kofi",
+       "B6": "Chess",
+       "A7": "Mia",
+       "B7": "Art"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "B2"
+      ]
+     },
+     "after": "<p>The clubs now go from Music down to Art, and <strong>Name</strong> and <strong>Club</strong> are still in row 1. Capital letters do not matter when Excel sorts.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Sort A to Z",
+      "win": "Alt, then A, then S, then A (one key after another)",
+      "note": "Click one cell in the column you want to sort by first. <strong>Sort Z to A</strong> is the button next to it (<kbd>Alt</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>). The same choices are on the Home tab too: <strong>Home &gt; Editing &gt; Sort &amp; Filter</strong>."
+     },
+     "remember": [
+      "Click one cell in the column you want to sort by, then choose Sort A to Z or Sort Z to A.",
+      "A to Z is ascending, and Z to A is descending.",
+      "Excel keeps the header row at the top when it can tell the first row holds headings."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A1 holds the bold heading Name, and A2 to A5 hold names. You click A3 and click Sort Z to A. What is in A1 now?",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "A2": "Ben",
+       "A3": "Ana",
+       "A4": "Dev",
+       "A5": "Cy"
+      },
+      "cols": 1,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "Name",
+      "Dev",
+      "Ana",
+      "Cy"
+     ],
+     "answer": 0,
+     "explain": "The bold header row stays at the top. Only A2 to A5 are sorted, so A1 still says Name and A2 now says Dev."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about sorting.",
+     "code": [
+      "Sort A to Z puts text in [[ascending]] order.",
+      "Sort Z to A puts text in [[descending]] order."
+     ],
+     "extra": [
+      "random",
+      "header"
+     ],
+     "explain": "A to Z is ascending, from first to last. Z to A is descending, from last to first."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong way round",
+     "html": "<p>A teacher wanted this list in alphabetical order, but someone sorted it <strong>Z to A</strong>. Now Zara is at the top.</p><p>Sort the table by <strong>Name</strong>, <strong>A to Z</strong>. Keep the header row at the top.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Club",
+       "A2": "Zara",
+       "B2": "Art",
+       "A3": "Mia",
+       "B3": "Art",
+       "A4": "Leo",
+       "B4": "Chess",
+       "A5": "Kofi",
+       "B5": "Chess",
+       "A6": "Ella",
+       "B6": "Drama",
+       "A7": "Amir",
+       "B7": "Music"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ]
+     },
+     "hint": "Click any name, such as A2, then click A→Z.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:B7",
+       "by": "A",
+       "order": "asc",
+       "label": "The names in A2 to A7 go from A to Z, with each club still next to its name",
+       "fail": "Sort the names A to Z. Now {got}."
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Name",
+       "fail": "A1 should still say Name, so the header row stays at the top. It has {got}.",
+       "is": "Name"
+      }
+     ],
+     "solution": [
+      "Sort A2:B7 by A: A to Z"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a word list",
+     "html": "<p>Put these spelling words in alphabetical order.</p><ul><li>Sort the table by <strong>Word</strong>, <strong>A to Z</strong>.</li><li>Each word must keep its number of letters next to it.</li></ul><p>You should see <strong>apple</strong> at the top and <strong>zebra</strong> at the bottom.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Word",
+       "B1": "Letters",
+       "A2": "river",
+       "B2": "5",
+       "A3": "apple",
+       "B3": "5",
+       "A4": "moon",
+       "B4": "4",
+       "A5": "zebra",
+       "B5": "5",
+       "A6": "kite",
+       "B6": "4",
+       "A7": "banana",
+       "B7": "6"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "hint": "Click a word in column A, then click A→Z.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:B7",
+       "by": "A",
+       "order": "asc",
+       "label": "The words in A2 to A7 go from A to Z, each with its number of letters",
+       "fail": "Sort the words A to Z. Now {got}."
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Word",
+       "fail": "A1 should still say Word, so the header row stays at the top. It has {got}.",
+       "is": "Word"
+      }
+     ],
+     "solution": [
+      "Sort A2:B7 by A: A to Z"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-numbers",
+   "title": "Sort Numbers Smallest to Largest",
+   "summary": "Sort numbers smallest to largest or largest to smallest, find the top score, and spot numbers stored as text that sort in the wrong place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Numbers in order",
+     "html": "<p>The same two buttons sort numbers. For numbers, Excel calls them:</p><ul><li><strong>Smallest to Largest</strong>: ascending, such as 3, 12, 40.</li><li><strong>Largest to Smallest</strong>: descending, such as 40, 12, 3.</li></ul><!--term--><!--term--><p>Sorting largest to smallest is a quick way to find the top score: it ends up in the first row.</p><p>Try it: click <strong>B2</strong>, then click <strong>Z→A</strong> to sort the scores largest to smallest.</p>",
+     "terms": [
+      {
+       "word": "Smallest to Largest",
+       "say": "Ascending order for numbers.",
+       "eg": "3, 12, 40"
+      },
+      {
+       "word": "Largest to Smallest",
+       "say": "Descending order for numbers.",
+       "eg": "40, 12, 3"
+      }
+     ],
+     "image": {
+      "src": "excel-course/sort-numbers.svg",
+      "alt": "A column of scores, 14, 9, 20, 12, 17 and 11, sorted two ways. Smallest to Largest gives 9, 11, 12, 14, 17, 20. Largest to Smallest gives 20, 17, 14, 12, 11, 9, so the top score is first",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Ana",
+       "B2": "14",
+       "A3": "Ben",
+       "B3": "9",
+       "A4": "Cai",
+       "B4": "20",
+       "A5": "Dee",
+       "B5": "12",
+       "A6": "Eli",
+       "B6": "17",
+       "A7": "Fay",
+       "B7": "11"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "B2"
+      ]
+     },
+     "after": "<p>Cai's 20 is at the top: the highest score. Each name moved with its score.</p>",
+     "excel": {
+      "path": "Home > Editing > Sort & Filter > Sort Smallest to Largest",
+      "note": "When the column holds numbers, Excel names the same two choices <strong>Sort Smallest to Largest</strong> and <strong>Sort Largest to Smallest</strong>. For dates they are <strong>Sort Oldest to Newest</strong> and <strong>Sort Newest to Oldest</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Smallest to Largest",
+       "say": "Ascending order for numbers (the A→Z button)"
+      },
+      {
+       "code": "Largest to Smallest",
+       "say": "Descending order for numbers (the Z→A button)"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the highest score in the first row of the table. Which sort do you choose?",
+     "options": [
+      "Largest to Smallest",
+      "Smallest to Largest",
+      "A to Z",
+      "Oldest to Newest"
+     ],
+     "answer": 0,
+     "explain": "Largest to Smallest is descending order for numbers, so the biggest number comes first."
+    },
+    {
+     "type": "learn",
+     "title": "Dates, and numbers stored as text",
+     "html": "<p>Excel keeps a date as a number, so dates sort in time order too. For dates, the buttons are <strong>Oldest to Newest</strong> and <strong>Newest to Oldest</strong>.</p><!--term--><p>Sometimes a number is kept as text, for example when it was typed with an apostrophe, like <strong>'12</strong>. A <strong>number stored as text</strong> lines up on the left of its cell, and Excel sorts it after all the real numbers.</p><!--term--><p>Try it: Dee's score in <strong>B5</strong> is text. Click <strong>B2</strong> and click <strong>A→Z</strong>. Where does 12 end up?</p>",
+     "terms": [
+      {
+       "word": "Oldest to Newest",
+       "say": "Ascending order for dates.",
+       "eg": "2019, then 2023"
+      },
+      {
+       "word": "Number stored as text",
+       "say": "A number Excel treats as text. It sorts in the wrong place.",
+       "eg": "'12 lines up left",
+       "mark": "'12"
+      }
+     ],
+     "image": {
+      "src": "excel-course/numbers-stored-as-text.svg",
+      "alt": "A column of scores where 12 lines up on the left because it is stored as text. After Sort Smallest to Largest the real numbers 9, 11, 14, 17, 20 come first, and the text 12 is left at the bottom",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Ana",
+       "B2": "14",
+       "A3": "Ben",
+       "B3": "9",
+       "A4": "Cai",
+       "B4": "20",
+       "A5": "Dee",
+       "B5": "'12",
+       "A6": "Eli",
+       "B6": "17",
+       "A7": "Fay",
+       "B7": "11"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "B5"
+      ]
+     },
+     "after": "<p>12 went to the bottom, after 20, because it is text. Excel sorts numbers first, then text. Typing 12 again without the apostrophe makes it a real number.</p>",
+     "excel": {
+      "mouse": "Click a cell with a small green triangle in its corner, click the warning sign next to it, then choose <strong>Convert to Number</strong>.",
+      "note": "Excel marks a number stored as text with a green triangle. You can also type the number again without the apostrophe."
+     },
+     "remember": [
+      "For numbers, the same buttons say Smallest to Largest and Largest to Smallest.",
+      "Sort largest to smallest to put the top score first.",
+      "If numbers line up on the left, they may be text and will not sort properly."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 to B5 hold the numbers 30, 4, 100 and 25. You sort them Smallest to Largest. Which number is at the top?",
+     "sheet": {
+      "cells": {
+       "A1": "Points",
+       "A2": "30",
+       "A3": "4",
+       "A4": "100",
+       "A5": "25"
+      },
+      "cols": 1,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "4",
+      "100",
+      "30",
+      "25"
+     ],
+     "answer": 0,
+     "explain": "Smallest to Largest puts the smallest number first. 4 is the smallest, then 25, 30 and 100."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about sorting numbers.",
+     "code": [
+      "Smallest to Largest is [[ascending]] order.",
+      "Dates sort from Oldest to [[Newest]]."
+     ],
+     "extra": [
+      "descending",
+      "Latest"
+     ],
+     "explain": "Smallest to Largest is ascending, like A to Z. Excel names the date order Oldest to Newest."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: 17 will not sort",
+     "html": "<p>Eli's score in <strong>B6</strong> was typed as text, so it lines up on the left and sorts in the wrong place.</p><ul><li>Type <strong>17</strong> in <strong>B6</strong> again, as a number.</li><li>Then sort the table by <strong>Score</strong>, <strong>Largest to Smallest</strong>.</li></ul><p>You should see Cai's 20 at the top and Ben's 9 at the bottom.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Score",
+       "A2": "Ana",
+       "B2": "14",
+       "A3": "Ben",
+       "B3": "9",
+       "A4": "Cai",
+       "B4": "20",
+       "A5": "Dee",
+       "B5": "12",
+       "A6": "Eli",
+       "B6": "'17",
+       "A7": "Fay",
+       "B7": "11"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ],
+      "target": [
+       "B6"
+      ]
+     },
+     "hint": "Click B6, type 17 and press Enter. Then click a score and click Z→A.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:B7",
+       "by": "B",
+       "order": "desc",
+       "label": "Every score is a number, and the scores go from largest to smallest",
+       "fail": "Fix the text number, then sort largest to smallest. Now {got}.",
+       "numbers": true
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Name",
+       "fail": "A1 should still say Name, so the header row stays at the top. It has {got}.",
+       "is": "Name"
+      }
+     ],
+     "solution": [
+      "B6: 17",
+      "Sort A2:B7 by B: Largest to Smallest"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the fastest runner first",
+     "html": "<p>These are the times, in seconds, for a 100 m race. The fastest runner has the <strong>smallest</strong> time.</p><p>Sort the table by <strong>Time</strong>, <strong>Smallest to Largest</strong>, so the fastest runner is first. You should see <strong>Tim</strong> (13.5) at the top.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Time",
+       "A2": "Ola",
+       "B2": "14.2",
+       "A3": "Raj",
+       "B3": "13.8",
+       "A4": "Sue",
+       "B4": "15.1",
+       "A5": "Tim",
+       "B5": "13.5",
+       "A6": "Uma",
+       "B6": "14.9",
+       "A7": "Viv",
+       "B7": "13.9"
+      },
+      "cols": 2,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "hint": "Click a time in column B, then click A→Z.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:B7",
+       "by": "B",
+       "order": "asc",
+       "label": "The times go from smallest to largest, each next to its runner",
+       "fail": "Sort the times smallest to largest. Now {got}."
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Runner",
+       "fail": "A1 should still say Runner, so the header row stays at the top. It has {got}.",
+       "is": "Runner"
+      }
+     ],
+     "solution": [
+      "Sort A2:B7 by B: Smallest to Largest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keep-rows-together",
+   "title": "Keep Rows Together",
+   "summary": "Sort a whole table so each row moves as one record, answer Excel's Sort Warning, use the Sort box, and see formats move with their rows.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A row is a record",
+     "html": "<p>In a table, one row holds everything about one thing: a name, a team and the points. This is a <strong>record</strong>.</p><!--term--><p>When you sort, every record must move as a whole. If only one column moves, the points end up next to the wrong names, and the table is wrong.</p><p>If you select just one column and click a sort button, Excel shows a <strong>Sort Warning</strong>. It asks if it should include the columns next to your selection.</p><!--term--><p>Try it: type <strong>C2:C7</strong> in the Name Box and press <kbd>Enter</kbd>. Click <strong>Z→A</strong>, choose <strong>Expand the selection</strong> and click <strong>Sort</strong>.</p>",
+     "terms": [
+      {
+       "word": "Record",
+       "say": "One row that holds everything about one thing.",
+       "eg": "one film: title, year, rating"
+      },
+      {
+       "word": "Sort Warning",
+       "say": "Excel asks if it should include the columns next to your selection.",
+       "eg": "Expand the selection"
+      }
+     ],
+     "image": {
+      "src": "excel-course/sort-mixing-rows.svg",
+      "alt": "Two results of sorting a table of names and points by points. Wrong: only the Points column was sorted, so Ana now has 18 points, which belong to Ben. Right: the whole table was sorted, so each name kept its own points",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Red",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Blue",
+       "C3": "18",
+       "A4": "Cai",
+       "B4": "Gold",
+       "C4": "7",
+       "A5": "Dee",
+       "B5": "Red",
+       "C5": "15",
+       "A6": "Eli",
+       "B6": "Blue",
+       "C6": "9",
+       "A7": "Fay",
+       "B7": "Gold",
+       "C7": "11"
+      },
+      "cols": 3,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 70,
+       "C": 70
+      }
+     },
+     "after": "<p>Each name, team and score moved together, so Ben's 18 is still Ben's. Try it again with <strong>Continue with the current selection</strong> to see the rows get mixed up, then click <strong>Undo</strong>.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Sort A to Z",
+      "note": "If you select only one column of a table and sort, Excel shows the <strong>Sort Warning</strong> box. Choose <strong>Expand the selection</strong>, then click <strong>Sort</strong>. Each row then moves as a whole."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Only the Points column is sorted. The Name column stays as it was. What happens?",
+     "options": [
+      "The points end up next to the wrong names",
+      "The names are sorted too",
+      "Excel deletes the names",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "The points move but the names do not, so each name gets someone else's points. Always sort the whole table."
+    },
+    {
+     "type": "learn",
+     "title": "The Sort box, and formats that move",
+     "html": "<p>The <strong>Sort</strong> button opens the Sort box. It lets you choose the column to sort by, the order, and tick <strong>My data has headers</strong> so the header row stays at the top.</p><!--term--><p>A sort moves everything in a row: what is typed, formulas and formats. Ben's row has a yellow fill. After a sort, it is still Ben's row that is yellow.</p><p>If a sort goes wrong, press <kbd>Ctrl</kbd> + <kbd>Z</kbd> straight away to undo it.</p><p>Try it: click a cell in the table, click <strong>Sort</strong>, choose <strong>Points</strong> and <strong>Largest to Smallest</strong>, then click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Custom Sort",
+       "say": "The Sort box, where you choose the column, the order and “My data has headers”.",
+       "eg": "Data > Sort"
+      }
+     ],
+     "image": {
+      "src": "excel-course/sort-box.svg",
+      "alt": "The Sort box: Sort by Points, Order Largest to Smallest, and a ticked box My data has headers, with OK and Cancel buttons. Beside it, the yellow row for Ben moves to the top with its fill",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Red",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Blue",
+       "C3": "18",
+       "A4": "Cai",
+       "B4": "Gold",
+       "C4": "7",
+       "A5": "Dee",
+       "B5": "Red",
+       "C5": "15",
+       "A6": "Eli",
+       "B6": "Blue",
+       "C6": "9",
+       "A7": "Fay",
+       "B7": "Gold",
+       "C7": "11"
+      },
+      "cols": 3,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A3": {
+        "bg": "#FFF2CC"
+       },
+       "B3": {
+        "bg": "#FFF2CC"
+       },
+       "C3": {
+        "bg": "#FFF2CC"
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 70,
+       "C": 70
+      }
+     },
+     "after": "<p>Ben has the most points, so his row is now row 2, and the yellow fill went with it.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Sort",
+      "win": "Alt, then A, then S, then S",
+      "note": "The Sort box has <strong>Sort by</strong> (the column), <strong>Order</strong> and a <strong>My data has headers</strong> tick box. <strong>Add Level</strong> sorts by a second column when two values in the first column are the same."
+     },
+     "cheat": [
+      {
+       "code": "Data > Sort",
+       "say": "The Sort box: column, order and My data has headers"
+      },
+      {
+       "code": "Ctrl + Z",
+       "say": "Undo a sort that went wrong"
+      }
+     ],
+     "remember": [
+      "Never sort one column on its own, or each row gets mixed up with other rows' data.",
+      "If you see a Sort Warning, choose Expand the selection.",
+      "Formats move with their rows, so a highlighted row stays highlighted.",
+      "Ctrl + Z undoes a sort that went wrong."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Row 3, Ben's row, has a yellow fill. Ben has the most points. You sort the whole table by Points, Largest to Smallest. Where is the yellow fill now?",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Red",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Blue",
+       "C3": "18",
+       "A4": "Cai",
+       "B4": "Gold",
+       "C4": "7",
+       "A5": "Dee",
+       "B5": "Red",
+       "C5": "15",
+       "A6": "Eli",
+       "B6": "Blue",
+       "C6": "9",
+       "A7": "Fay",
+       "B7": "Gold",
+       "C7": "11"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A3": {
+        "bg": "#FFF2CC"
+       },
+       "B3": {
+        "bg": "#FFF2CC"
+       },
+       "C3": {
+        "bg": "#FFF2CC"
+       }
+      }
+     },
+     "options": [
+      "On row 2, with Ben",
+      "On row 3, with Ana",
+      "On every row",
+      "Nowhere: sorting removes fills"
+     ],
+     "answer": 0,
+     "explain": "Formats move with their row. Ben's row goes to the top, row 2, and takes its yellow fill with it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about keeping rows together.",
+     "code": [
+      "Choose [[Expand]] the selection to keep each row together.",
+      "Press Ctrl + [[Z]] to undo a sort."
+     ],
+     "extra": [
+      "Continue",
+      "Y"
+     ],
+     "explain": "Expand the selection sorts the whole table. Ctrl + Z undoes the last thing you did."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an empty row splits the table",
+     "html": "<p>Row 5 is empty. Excel stops the table at an empty row, so when someone clicked <strong>B2</strong> and sorted, only rows 2 to 4 were sorted. Dee's 15 should be second.</p><ul><li>Select the whole table, <strong>A1:B8</strong> (type it in the Name Box).</li><li>Click <strong>Sort</strong>, choose <strong>Points</strong> and <strong>Largest to Smallest</strong>, and click <strong>OK</strong>.</li></ul><p>The empty row goes to the bottom, because empty cells always sort last.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Points",
+       "A2": "Ben",
+       "B2": "18",
+       "A3": "Ana",
+       "B3": "12",
+       "A4": "Cai",
+       "B4": "7",
+       "A6": "Dee",
+       "B6": "15",
+       "A7": "Eli",
+       "B7": "9",
+       "A8": "Fay",
+       "B8": "11"
+      },
+      "cols": 2,
+      "rows": 8,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "hint": "Type A1:B8 in the Name Box and press Enter. Click Sort, pick Points and Largest to Smallest, then OK.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:B8",
+       "by": "B",
+       "order": "desc",
+       "label": "All the points, from row 2 to row 8, go from largest to smallest",
+       "fail": "Sort the whole table largest to smallest. Now {got}."
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Name",
+       "fail": "A1 should still say Name, so the header row stays at the top. It has {got}.",
+       "is": "Name"
+      }
+     ],
+     "solution": [
+      "Sort A2:B8 by B: Largest to Smallest"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the top scorer first",
+     "html": "<p>Sort the whole table by <strong>Points</strong>, <strong>Largest to Smallest</strong>.</p><ul><li>Every name must keep its team and points.</li><li>Ben's yellow fill must stay on Ben's row.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Red",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Blue",
+       "C3": "18",
+       "A4": "Cai",
+       "B4": "Gold",
+       "C4": "7",
+       "A5": "Dee",
+       "B5": "Red",
+       "C5": "15",
+       "A6": "Eli",
+       "B6": "Blue",
+       "C6": "9",
+       "A7": "Fay",
+       "B7": "Gold",
+       "C7": "11"
+      },
+      "cols": 3,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A3": {
+        "bg": "#FFF2CC"
+       },
+       "B3": {
+        "bg": "#FFF2CC"
+       },
+       "C3": {
+        "bg": "#FFF2CC"
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 70,
+       "C": 70
+      }
+     },
+     "hint": "Click a cell in the Points column, such as C2, then click Z→A.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:C7",
+       "by": "C",
+       "order": "desc",
+       "label": "The points go from largest to smallest, and every row, with its fill, moved as a whole",
+       "fail": "Sort the whole table by Points, largest to smallest. Now {got}.",
+       "formats": true
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Name",
+       "fail": "A1 should still say Name, so the header row stays at the top. It has {got}.",
+       "is": "Name"
+      }
+     ],
+     "solution": [
+      "Sort A2:C7 by C: Largest to Smallest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filter-rows",
+   "title": "Filter to Show Only Some Rows",
+   "summary": "Add filter arrows to a header row, show only the rows you need, use Number Filters, and clear a filter to see every row again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show only the rows you need",
+     "html": "<p>A <strong>filter</strong> hides the rows you do not want to see, so you can look at just some of them. Nothing is deleted.</p><!--term--><p>Turn the filter on and a <strong>filter arrow</strong> appears in each cell of the header row. Click an arrow, tick the values you want to see and click <strong>OK</strong>.</p><!--term--><p>On this page, click <strong>Filter</strong> above the sheet (or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>). A small arrow <strong>▾</strong> appears in each header cell. Click it to open its menu.</p><p>Try it: click <strong>A2</strong> and click <strong>Filter</strong>. Click the arrow in <strong>B1</strong> (Event), untick <strong>(Select All)</strong>, tick <strong>Relay</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Filter",
+       "say": "Hides the rows you do not want to see. Nothing is deleted.",
+       "eg": "show only comedy films"
+      },
+      {
+       "word": "Filter arrow",
+       "say": "The small button in each heading cell. Click it to choose what to show.",
+       "eg": "▾ in B1",
+       "mark": "▾"
+      }
+     ],
+     "image": {
+      "src": "excel-course/filter-arrows.svg",
+      "alt": "A sports day table with filter arrows in the header row. The Event column is filtered to Relay, so its arrow shows a funnel. Only rows 3, 5 and 8 show, their row numbers are blue, and the hidden rows are skipped",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      }
+     },
+     "after": "<p>Only the three Relay rows show: 3 of 8 records. Look at the row numbers: they jump from 1 to 3 to 5 to 8, and they are blue. The other rows are hidden, not deleted.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Filter",
+      "win": "Ctrl + Shift + L",
+      "mac": "Command + Shift + F",
+      "note": "Click a cell in the table first. Arrows appear in the header row. Click an arrow, untick <strong>(Select All)</strong>, tick the values you want and click <strong>OK</strong>. The bar at the bottom of Excel says how many records were found."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Shift + L",
+       "say": "Filter arrows on or off (Data > Filter)"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You filter a table to show only the Relay rows. What happens to the other rows?",
+     "options": [
+      "They are hidden, not deleted",
+      "They are deleted",
+      "They move to the bottom",
+      "They turn yellow"
+     ],
+     "answer": 0,
+     "explain": "A filter only hides rows. Clear the filter and every row comes back."
+    },
+    {
+     "type": "learn",
+     "title": "Number Filters and Clear Filter",
+     "html": "<p>For a column of numbers, the arrow menu has <strong>Number Filters</strong>. They show rows with a value greater than, less than or equal to a number.</p><!--term--><p>A funnel on an arrow and blue row numbers tell you a filter is on. To see every row again, use <strong>Clear Filter From</strong> in that arrow's menu, or the <strong>Clear</strong> button.</p><!--term--><p>Be careful: <strong>SUM</strong> still adds the rows a filter hides. C11 adds C2 to C9, and it shows the same total whatever you filter.</p><p>Try it: click the arrow in <strong>C1</strong> (Points). Under Number Filters, choose <strong>Greater Than Or Equal To</strong>, type <strong>8</strong> and click <strong>OK</strong>. Then click <strong>Clear</strong>.</p>",
+     "terms": [
+      {
+       "word": "Number Filters",
+       "say": "Shows rows greater than, less than or equal to a number.",
+       "eg": "Rating greater than 7"
+      },
+      {
+       "word": "Clear Filter",
+       "say": "Shows every row again.",
+       "eg": "Clear Filter From “Genre”"
+      }
+     ],
+     "image": {
+      "src": "excel-course/number-filters.svg",
+      "alt": "The filter arrow menu of the Points column: Sort Smallest to Largest, Sort Largest to Smallest, Clear Filter From Points, and Number Filters with Greater Than Or Equal To 8. Below, five rows with 8 or more points are showing, and the SUM total underneath still shows 62",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9",
+       "A11": "Total",
+       "C11": "=SUM(C2:C9)"
+      },
+      "cols": 3,
+      "rows": 11,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      },
+      "filter": {
+       "box": "A1:C9"
+      }
+     },
+     "after": "<p>Five players have 8 points or more: 5 of 8 records. The total in C11 still shows <strong>62</strong>, the total of all eight rows. After <strong>Clear</strong>, every row is back.</p>",
+     "excel": {
+      "path": "Filter arrow > Number Filters > Greater Than Or Equal To",
+      "win": "Alt + Down Arrow opens the menu of the selected filter arrow",
+      "note": "<strong>Number Filters</strong> shows only for a column of numbers. For a column of text, the menu says <strong>Text Filters</strong>. To show every row again, click <strong>Data &gt; Sort &amp; Filter &gt; Clear</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Alt + ↓",
+       "say": "Open the menu of the selected filter arrow"
+      },
+      {
+       "code": "Data > Clear",
+       "say": "Show every row again (the arrows stay)"
+      }
+     ],
+     "remember": [
+      "Turn on the filter arrows with Data > Filter or Ctrl + Shift + L.",
+      "A filter hides rows. It does not delete them.",
+      "A funnel on the arrow and blue row numbers tell you a filter is on.",
+      "SUM still adds rows that a filter has hidden."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "C2 to C9 add up to 62, and C11 holds =SUM(C2:C9). A filter shows only the three Relay rows, worth 6, 10 and 8 points. What does C11 show?",
+     "options": [
+      "62",
+      "24",
+      "38",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "SUM still adds rows that a filter hides, so C11 still shows 62, the total of all eight rows."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about filters.",
+     "code": [
+      "A filter [[hides]] rows. It does not delete them.",
+      "Ctrl + Shift + [[L]] turns the filter arrows on or off."
+     ],
+     "extra": [
+      "deletes",
+      "F"
+     ],
+     "explain": "A filter only hides rows. Ctrl + Shift + L is the Windows shortcut for Data > Filter."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: where did everyone go?",
+     "html": "<p>A teacher opened this sheet and thought five players were missing. A filter was left on: it only shows the <strong>Sprint</strong> rows. Look for the funnel in <strong>B1</strong> and the blue row numbers.</p><p>Show every row again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      },
+      "filter": {
+       "box": "A1:C9",
+       "crit": {
+        "B": {
+         "vals": [
+          "sprint"
+         ]
+        }
+       }
+      }
+     },
+     "hint": "Click Clear above the sheet, or click the arrow in B1 and choose Clear Filter From “Event”.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:C9",
+       "label": "Every row from 2 to 9 shows",
+       "fail": "Show every row again. Now {got}.",
+       "where": "all"
+      }
+     ],
+     "solution": [
+      "Clear filter"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: 8 points or more",
+     "html": "<p>Filter the table to show only the players with <strong>8 points or more</strong>.</p><ul><li>Turn on the filter arrows.</li><li>Use the arrow in <strong>C1</strong>: Number Filters, Greater Than Or Equal To, 8.</li></ul><p>You should see 5 of 8 records.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      }
+     },
+     "hint": "Click a cell in the table and click Filter. Click the arrow in C1, choose Greater Than Or Equal To, type 8 and click OK.",
+     "checks": [
+      {
+       "type": "filtered",
+       "cell": "A1:C9",
+       "label": "The header row A1 to C1 has filter arrows",
+       "fail": "Turn on the filter arrows for the table. Now {got}."
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:C9",
+       "label": "Only the rows with 8 points or more show",
+       "fail": "Show only the rows with 8 points or more. Now {got}.",
+       "where": {
+        "col": "C",
+        "op": ">=",
+        "value": 8
+       }
+      }
+     ],
+     "solution": [
+      "Filter A1:C9 by C: greater than or equal to 8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Quiz and Project: Film Collection",
+   "summary": "Check what you learned in Section 6, then sort and filter a film collection, keeping every row and its highlight together, first here and then in Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 in a nutshell",
+     "html": "<ul><li><strong>Sort</strong> puts rows in order: A to Z or Z to A for text, Smallest to Largest for numbers, Oldest to Newest for dates.</li><li>Click one cell in the column to sort by. Excel sorts the whole table and keeps a bold header row at the top.</li><li>Every row is a record and moves as a whole, with its formats. If you see a Sort Warning, choose Expand the selection.</li><li>Empty cells always go to the bottom, and numbers stored as text sort after real numbers.</li><li>A <strong>filter</strong> hides rows, it does not delete them. Use the filter arrows, Number Filters and Clear. SUM still adds hidden rows.</li></ul><p>The project is a <strong>film collection</strong>: a list of films with the year, how you own each one and your own rating out of 10.</p>",
+     "image": {
+      "src": "excel-course/film-collection.svg",
+      "alt": "A film collection table with the columns Title, Year, Format and My rating, sorted by year from Home Alone (1990) to Coco (2017), with filter arrows in the header row. The Format column is filtered to DVD, and Coco's row has a yellow fill",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which order puts text from A to Z?",
+     "options": [
+      "Ascending",
+      "Descending",
+      "Filtered",
+      "Merged"
+     ],
+     "answer": 0,
+     "explain": "Ascending goes from first to last: A to Z for text, smallest to largest for numbers."
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort a column of numbers with Sort Largest to Smallest. What is in the first row under the header?",
+     "options": [
+      "The largest number",
+      "The smallest number",
+      "The first number you typed",
+      "An empty cell"
+     ],
+     "answer": 0,
+     "explain": "Largest to Smallest is descending order, so the biggest number comes first."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do empty cells go when you sort a column?",
+     "options": [
+      "To the bottom, whichever order you choose",
+      "To the top",
+      "To the top for Z to A",
+      "They are deleted"
+     ],
+     "answer": 0,
+     "explain": "Empty cells always go last, for A to Z and for Z to A."
+    },
+    {
+     "type": "quiz",
+     "ask": "Excel shows a Sort Warning. Which choice keeps each row together?",
+     "options": [
+      "Expand the selection",
+      "Continue with the current selection",
+      "Cancel and sort again",
+      "Clear Filter"
+     ],
+     "answer": 0,
+     "explain": "Expand the selection sorts the whole table, so every record moves as a whole."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shortcut turns the filter arrows on or off in Excel for Windows?",
+     "options": [
+      "Ctrl + Shift + L",
+      "Ctrl + F",
+      "Ctrl + L",
+      "Alt + F"
+     ],
+     "answer": 0,
+     "explain": "Ctrl + Shift + L turns the filter arrows on and off, the same as Data > Filter. On a Mac it is Command + Shift + F."
+    },
+    {
+     "type": "quiz",
+     "ask": "A filter deletes the rows it does not show.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A filter only hides rows. Clear the filter and they come back."
+    },
+    {
+     "type": "quiz",
+     "ask": "The row numbers are blue and go 1, 2, 5, 8. What does this tell you?",
+     "options": [
+      "A filter is hiding some rows",
+      "Rows 3, 4, 6 and 7 were deleted",
+      "The rows are sorted Z to A",
+      "The sheet is protected"
+     ],
+     "answer": 0,
+     "explain": "Blue row numbers that skip are the sign of a filter. The missing rows are hidden, not deleted."
+    },
+    {
+     "type": "quiz",
+     "ask": "One row in a table has a yellow fill. You sort the whole table. What happens to the yellow fill?",
+     "options": [
+      "It moves with its row",
+      "It stays where it was",
+      "It is removed",
+      "It spreads to every row"
+     ],
+     "answer": 0,
+     "explain": "A sort moves everything in a row, formats included, so the yellow fill stays with its record."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about sorting.",
+     "code": [
+      "Click [[one]] cell in the column, then click Sort A to Z.",
+      "Empty cells always sort to the [[bottom]]."
+     ],
+     "extra": [
+      "every",
+      "top"
+     ],
+     "explain": "One cell is enough: Excel finds the whole table. Empty cells go last whatever the order."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about filters.",
+     "code": [
+      "A [[funnel]] on a filter arrow shows that column is filtered.",
+      "Number [[Filters]] show rows greater than a number."
+     ],
+     "extra": [
+      "star",
+      "Sorts"
+     ],
+     "explain": "The funnel and blue row numbers show a filter is on. Number Filters compare numbers, such as Greater Than."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Film collection",
+     "html": "<p>This is a family's <strong>film collection</strong>. Their favourite, <strong>Coco</strong>, has a yellow fill.</p><ul><li>Sort the table by <strong>Year</strong>, <strong>oldest first</strong> (Smallest to Largest).</li><li>Every film must keep its year, format and rating, and Coco must keep its yellow fill.</li><li>Then filter the table to show only the films on <strong>DVD</strong>.</li></ul><p>You should see <strong>4 of 8 records</strong>: Home Alone, The Lion King, Toy Story and Finding Nemo, in that order.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Title",
+       "B1": "Year",
+       "C1": "Format",
+       "D1": "My rating",
+       "A2": "Toy Story",
+       "B2": "1995",
+       "C2": "DVD",
+       "D2": "8",
+       "A3": "Paddington",
+       "B3": "2014",
+       "C3": "Blu-ray",
+       "D3": "9",
+       "A4": "Home Alone",
+       "B4": "1990",
+       "C4": "DVD",
+       "D4": "7",
+       "A5": "Frozen",
+       "B5": "2013",
+       "C5": "Streaming",
+       "D5": "8",
+       "A6": "Finding Nemo",
+       "B6": "2003",
+       "C6": "DVD",
+       "D6": "9",
+       "A7": "Matilda",
+       "B7": "1996",
+       "C7": "Streaming",
+       "D7": "6",
+       "A8": "Coco",
+       "B8": "2017",
+       "C8": "Blu-ray",
+       "D8": "10",
+       "A9": "The Lion King",
+       "B9": "1994",
+       "C9": "DVD",
+       "D9": "9"
+      },
+      "cols": 4,
+      "rows": 9,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "A8": {
+        "bg": "#FFF2CC"
+       },
+       "B8": {
+        "bg": "#FFF2CC"
+       },
+       "C8": {
+        "bg": "#FFF2CC"
+       },
+       "D8": {
+        "bg": "#FFF2CC"
+       }
+      },
+      "widths": {
+       "A": 120,
+       "B": 84,
+       "C": 100,
+       "D": 116
+      }
+     },
+     "hint": "Click a year, such as B2, and click A→Z. Then click Filter, click the arrow in C1, tick only DVD and click OK.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:D9",
+       "by": "B",
+       "order": "asc",
+       "label": "The films go from the oldest year to the newest, each row whole, with Coco still yellow",
+       "fail": "Sort the films by Year, oldest first. Now {got}.",
+       "formats": true
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:D9",
+       "label": "The header row A1 to D1 has filter arrows",
+       "fail": "Turn on the filter arrows for the table. Now {got}."
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:D9",
+       "label": "Only the DVD films show",
+       "fail": "Show only the films on DVD. Now {got}.",
+       "where": {
+        "col": "C",
+        "in": [
+         "DVD"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "cell": "A1",
+       "label": "A1 says Title",
+       "fail": "A1 should still say Title, so the header row stays at the top. It has {got}.",
+       "is": "Title"
+      }
+     ],
+     "solution": [
+      "Sort A2:D9 by B: Smallest to Largest",
+      "Filter A1:D9 by C: DVD"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "practice": true,
+     "html": "<p>Open Excel and sort and filter the same film collection in the real program.</p><ol><li>Download the practice file and open it in Excel. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Click a year, such as <strong>B2</strong>. Click <strong>Data &gt; Sort &amp; Filter &gt; Sort A to Z</strong>. The films now go from 1990 to 2017, and Coco is still yellow.</li><li>Press <kbd>Ctrl</kbd> + <kbd>Z</kbd>, then sort again with <strong>Data &gt; Sort</strong>: choose <strong>Year</strong> and <strong>Smallest to Largest</strong>, and check that <strong>My data has headers</strong> is ticked.</li><li>Click <strong>Data &gt; Filter</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>). Click the arrow in <strong>C1</strong>, untick <strong>(Select All)</strong>, tick <strong>DVD</strong> and click <strong>OK</strong>.</li><li>Look at the bottom of the Excel window: it says <strong>4 of 8 records found</strong>. The row numbers are blue.</li><li>Try a Number Filter on <strong>My rating</strong>: Greater Than Or Equal To 9. Then click <strong>Data &gt; Clear</strong>.</li><li>Save your work with <kbd>Ctrl</kbd> + <kbd>S</kbd> (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>).</li></ol><p>Then open the model answer to compare.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter",
+      "win": "Ctrl + Shift + L turns the filter arrows on or off",
+      "mac": "Command + Shift + F turns the filter arrows on or off"
+     },
+     "remember": [
+      "“Film collection” sorts whole rows, keeps a highlighted row with its film, and filters to show one format."
+     ]
+    }
+   ]
+  }
+ ]
+}

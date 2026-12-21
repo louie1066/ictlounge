@@ -1,0 +1,1394 @@
+{
+ "title": "Section 6 Notes: Sorting and Filtering",
+ "summary": "Detailed notes for Excel Basic Section 6: sorting text A to Z, sorting numbers and dates, keeping rows together with their formats, the Sort Warning and the Sort box, and filters with filter arrows, Number Filters and Clear, with diagrams, examples to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "sort-text",
+   "lesson": "sort-text-a-to-z",
+   "title": "Sort text A to Z and Z to A",
+   "intro": "<p>To <strong>sort</strong> a table is to put its rows in order by one column. <strong>Ascending</strong> order goes A to Z, and <strong>descending</strong> order goes Z to A. A bold <strong>header row</strong> stays at the top.</p>",
+   "terms": [
+    {
+     "term": "Sort",
+     "say": "Puts the rows of a table in order."
+    },
+    {
+     "term": "Ascending",
+     "say": "From first to last: A to Z, or smallest to largest."
+    },
+    {
+     "term": "Descending",
+     "say": "From last to first: Z to A, or largest to smallest."
+    },
+    {
+     "term": "Header row",
+     "say": "The top row with the column names. It stays at the top when you sort."
+    }
+   ],
+   "steps": [
+    "Click one cell in the column you want to sort by. You do not need to select the whole table.",
+    "Click Data > Sort & Filter > Sort A to Z, or Sort Z to A.",
+    "Check that the header row is still at the top and every row moved as a whole.",
+    "If something went wrong, press Ctrl + Z straight away."
+   ],
+   "images": [
+    {
+     "src": "excel-course/sort-a-to-z.svg",
+     "alt": "A list of six names before and after sorting. Before: Zara, Leo, Amir, Ella, Kofi, Mia. After Sort A to Z: Amir, Ella, Kofi, Leo, Mia, Zara. An arrow shows that A to Z is ascending and Z to A is descending",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/data-tab-sort-filter.svg",
+     "alt": "The Sort and Filter group on Excel's Data tab, with the buttons Sort A to Z, Sort Z to A, Sort, Filter and Clear labelled. Below, a table whose bold header row Name and Club stays at the top while the rows under it are sorted",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Data > Sort & Filter > Sort A to Z",
+     "win": "Alt, then A, then S, then A (one key after another)",
+     "note": "Click one cell in the column you want to sort by first. <strong>Sort Z to A</strong> is the button next to it (<kbd>Alt</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>). The same choices are on the Home tab too: <strong>Home &gt; Editing &gt; Sort &amp; Filter</strong>."
+    },
+    "title": "Pets in order",
+    "intro": "<p>Click A2 and click A→Z, then click B2 and click Z→A. Watch each owner stay next to their pet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pet",
+      "B1": "Owner",
+      "A2": "Rabbit",
+      "B2": "Sam",
+      "A3": "Dog",
+      "B3": "Lea",
+      "A4": "Cat",
+      "B4": "Tom",
+      "A5": "Hamster",
+      "B5": "Ana"
+     },
+     "cols": 2,
+     "rows": 5,
+     "sort": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "Sort A to Z puts Cat first and Rabbit last.",
+     "Sort Z to A on Owner puts Tom first.",
+     "Row 1 stays at the top because it is bold."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting just the column of names and sorting",
+     "why": "The other columns may not move, so rows get mixed up.",
+     "right": "Click one cell in the column, and let Excel find the table"
+    },
+    {
+     "wrong": "A header row that looks like the data",
+     "why": "Excel may sort the headings in among the data.",
+     "right": "Make the header row bold, or tick My data has headers in the Sort box"
+    },
+    {
+     "wrong": "Expecting capitals to come first",
+     "why": "Excel sorts without caring about capitals: apple and Apple are the same.",
+     "right": "Use the same style of capitals in a column, so it looks neat"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pets A to Z",
+     "task": "<p>Sort the table by <strong>Pet</strong>, <strong>A to Z</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner",
+       "A2": "Rabbit",
+       "B2": "Sam",
+       "A3": "Dog",
+       "B3": "Lea",
+       "A4": "Cat",
+       "B4": "Tom",
+       "A5": "Hamster",
+       "B5": "Ana"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner",
+       "A2": "Cat",
+       "B2": "Tom",
+       "A3": "Dog",
+       "B3": "Lea",
+       "A4": "Hamster",
+       "B4": "Ana",
+       "A5": "Rabbit",
+       "B5": "Sam"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Click a pet, such as A2, then click A→Z. Cat comes first and Rabbit last.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Owners Z to A",
+     "task": "<p>Sort the table by <strong>Owner</strong>, <strong>Z to A</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner",
+       "A2": "Rabbit",
+       "B2": "Sam",
+       "A3": "Dog",
+       "B3": "Lea",
+       "A4": "Cat",
+       "B4": "Tom",
+       "A5": "Hamster",
+       "B5": "Ana"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Owner",
+       "A2": "Cat",
+       "B2": "Tom",
+       "A3": "Rabbit",
+       "B3": "Sam",
+       "A4": "Dog",
+       "B4": "Lea",
+       "A5": "Hamster",
+       "B5": "Ana"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Click an owner, such as B2, then click Z→A. Tom is first, and each pet moved with its owner.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Capitals do not matter",
+     "task": "<p>Sort the fruit <strong>A to Z</strong>. Some names start with a capital letter. Where does <strong>Apple</strong> go?</p>",
+     "starter": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Stock",
+       "A2": "banana",
+       "B2": "12",
+       "A3": "Apple",
+       "B3": "5",
+       "A4": "cherry",
+       "B4": "8",
+       "A5": "apricot",
+       "B5": "3"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Stock",
+       "A2": "Apple",
+       "B2": "5",
+       "A3": "apricot",
+       "B3": "3",
+       "A4": "banana",
+       "B4": "12",
+       "A5": "cherry",
+       "B5": "8"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Apple, apricot, banana, cherry: Excel ignores capitals, so Apple and apricot are both A words and sort by their next letters.</p>"
+    }
+   ],
+   "remember": [
+    "Click one cell in the column you want to sort by, then choose Sort A to Z or Sort Z to A.",
+    "A to Z is ascending, and Z to A is descending.",
+    "Excel keeps the header row at the top when it can tell the first row holds headings."
+   ]
+  },
+  {
+   "id": "sort-numbers",
+   "lesson": "sort-numbers",
+   "title": "Sort numbers and dates",
+   "intro": "<p>The same buttons sort numbers: <strong>Smallest to Largest</strong> is ascending and <strong>Largest to Smallest</strong> is descending. Dates sort <strong>Oldest to Newest</strong>. A <strong>number stored as text</strong> sorts after all the real numbers.</p>",
+   "terms": [
+    {
+     "term": "Smallest to Largest",
+     "say": "Ascending order for numbers."
+    },
+    {
+     "term": "Largest to Smallest",
+     "say": "Descending order for numbers."
+    },
+    {
+     "term": "Oldest to Newest",
+     "say": "Ascending order for dates."
+    },
+    {
+     "term": "Number stored as text",
+     "say": "A number Excel treats as text. It sorts in the wrong place."
+    }
+   ],
+   "steps": [
+    "Click one cell in the column of numbers or dates.",
+    "Click Sort A to Z for Smallest to Largest, or Sort Z to A for Largest to Smallest.",
+    "To find the top score, sort Largest to Smallest: it is in the first row.",
+    "If a number lines up on the left, it is text. Type it again without the apostrophe, then sort."
+   ],
+   "images": [
+    {
+     "src": "excel-course/sort-numbers.svg",
+     "alt": "A column of scores, 14, 9, 20, 12, 17 and 11, sorted two ways. Smallest to Largest gives 9, 11, 12, 14, 17, 20. Largest to Smallest gives 20, 17, 14, 12, 11, 9, so the top score is first",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/numbers-stored-as-text.svg",
+     "alt": "A column of scores where 12 lines up on the left because it is stored as text. After Sort Smallest to Largest the real numbers 9, 11, 14, 17, 20 come first, and the text 12 is left at the bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Home > Editing > Sort & Filter > Sort Smallest to Largest",
+     "note": "When the column holds numbers, Excel names the same two choices <strong>Sort Smallest to Largest</strong> and <strong>Sort Largest to Smallest</strong>. For dates they are <strong>Sort Oldest to Newest</strong> and <strong>Sort Newest to Oldest</strong>."
+    },
+    "title": "Top runner",
+    "intro": "<p>Click B2 and sort Largest to Smallest. Then sort Smallest to Largest.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Runner",
+      "B1": "Laps",
+      "A2": "Ana",
+      "B2": "8",
+      "A3": "Ben",
+      "B3": "6",
+      "A4": "Cai",
+      "B4": "9",
+      "A5": "Dee",
+      "B5": "7"
+     },
+     "cols": 2,
+     "rows": 5,
+     "sort": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     }
+    },
+    "explain": [
+     "Largest to Smallest puts Cai's 9 laps first.",
+     "Smallest to Largest puts Ben's 6 laps first.",
+     "Every name moved with its number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Numbers typed with an apostrophe or a space",
+     "why": "They are text, so they sort after the real numbers.",
+     "right": "Type numbers on their own, so they line up on the right"
+    },
+    {
+     "wrong": "Sorting smallest to largest to find the top score",
+     "why": "The top score ends up at the bottom.",
+     "right": "Sort Largest to Smallest to put it first"
+    },
+    {
+     "wrong": "Dates typed as words, like next Friday",
+     "why": "Excel cannot tell they are dates, so they sort as text.",
+     "right": "Type dates as 19/06/2027"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fewest laps first",
+     "task": "<p>Sort the table by <strong>Laps</strong>, <strong>Smallest to Largest</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Laps",
+       "A2": "Ana",
+       "B2": "8",
+       "A3": "Ben",
+       "B3": "6",
+       "A4": "Cai",
+       "B4": "9",
+       "A5": "Dee",
+       "B5": "7"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Runner",
+       "B1": "Laps",
+       "A2": "Ben",
+       "B2": "6",
+       "A3": "Dee",
+       "B3": "7",
+       "A4": "Ana",
+       "B4": "8",
+       "A5": "Cai",
+       "B5": "9"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Click a number in column B and click A→Z. Ben's 6 is at the top.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Dearest first",
+     "task": "<p>Sort the table by <strong>Price</strong>, <strong>Largest to Smallest</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "A2": "Pen",
+       "B2": "1.5",
+       "A3": "Bag",
+       "B3": "24",
+       "A4": "Book",
+       "B4": "7.99",
+       "A5": "Ruler",
+       "B5": "0.8"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "A2": "Bag",
+       "B2": "24",
+       "A3": "Book",
+       "B3": "7.99",
+       "A4": "Pen",
+       "B4": "1.5",
+       "A5": "Ruler",
+       "B5": "0.8"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Click a price and click Z→A. The bag, at 24, is first, and the ruler, at 0.8, is last.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Events in date order",
+     "task": "<p>Sort the events by <strong>Date</strong>, <strong>Oldest to Newest</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Event",
+       "B1": "Date",
+       "A2": "Fair",
+       "B2": "19/06/2027",
+       "A3": "Picnic",
+       "B3": "05/06/2027",
+       "A4": "Quiz",
+       "B4": "12/05/2027",
+       "A5": "Disco",
+       "B5": "03/07/2027"
+      },
+      "cols": 2,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "B": 110
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Event",
+       "B1": "Date",
+       "A2": "Quiz",
+       "B2": "12/05/2027",
+       "A3": "Picnic",
+       "B3": "05/06/2027",
+       "A4": "Fair",
+       "B4": "19/06/2027",
+       "A5": "Disco",
+       "B5": "03/07/2027"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "B": 110
+      }
+     },
+     "explain": "<p>Dates are numbers to Excel, so Sort A to Z puts the earliest first: Quiz (12 May), Picnic, Fair, then Disco (3 July).</p>"
+    }
+   ],
+   "remember": [
+    "For numbers, the same buttons say Smallest to Largest and Largest to Smallest.",
+    "Sort largest to smallest to put the top score first.",
+    "If numbers line up on the left, they may be text and will not sort properly."
+   ]
+  },
+  {
+   "id": "keep-rows-together",
+   "lesson": "keep-rows-together",
+   "title": "Keep rows together",
+   "intro": "<p>Each row of a table is a <strong>record</strong>. A sort must move every record as a whole, or names end up next to the wrong numbers. If you select only one column, Excel shows a <strong>Sort Warning</strong>. The <strong>Sort box</strong> lets you pick the column and the order.</p>",
+   "terms": [
+    {
+     "term": "Record",
+     "say": "One row that holds everything about one thing."
+    },
+    {
+     "term": "Sort Warning",
+     "say": "Excel asks if it should include the columns next to your selection."
+    },
+    {
+     "term": "Custom Sort",
+     "say": "The Sort box, where you choose the column, the order and “My data has headers”."
+    }
+   ],
+   "steps": [
+    "Click one cell in the table, not a whole column.",
+    "If you see the Sort Warning, choose Expand the selection and click Sort.",
+    "For more control, click Data > Sort. Choose Sort by, Order, and tick My data has headers.",
+    "Formats, such as a yellow fill, move with their row.",
+    "Check the result. Press Ctrl + Z if any row is mixed up."
+   ],
+   "images": [
+    {
+     "src": "excel-course/sort-mixing-rows.svg",
+     "alt": "Two results of sorting a table of names and points by points. Wrong: only the Points column was sorted, so Ana now has 18 points, which belong to Ben. Right: the whole table was sorted, so each name kept its own points",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/sort-box.svg",
+     "alt": "The Sort box: Sort by Points, Order Largest to Smallest, and a ticked box My data has headers, with OK and Cancel buttons. Beside it, the yellow row for Ben moves to the top with its fill",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Data > Sort & Filter > Sort",
+     "win": "Alt, then A, then S, then S",
+     "note": "The Sort box has <strong>Sort by</strong> (the column), <strong>Order</strong> and a <strong>My data has headers</strong> tick box. <strong>Add Level</strong> sorts by a second column when two values in the first column are the same."
+    },
+    "title": "Sort Warning, then Sort box",
+    "intro": "<p>Type C2:C5 in the Name Box and click Z→A to see the Sort Warning. Then click Sort and sort by Team, A to Z.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Team",
+      "C1": "Points",
+      "A2": "Ana",
+      "B2": "Red",
+      "C2": "12",
+      "A3": "Ben",
+      "B3": "Blue",
+      "C3": "18",
+      "A4": "Cai",
+      "B4": "Gold",
+      "C4": "7",
+      "A5": "Dee",
+      "B5": "Red",
+      "C5": "15"
+     },
+     "cols": 3,
+     "rows": 5,
+     "sort": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "A3": {
+       "bg": "#FFF2CC"
+      },
+      "B3": {
+       "bg": "#FFF2CC"
+      },
+      "C3": {
+       "bg": "#FFF2CC"
+      }
+     },
+     "widths": {
+      "A": 70,
+      "B": 90,
+      "C": 70
+     }
+    },
+    "explain": [
+     "Expand the selection keeps each name with its team and points.",
+     "Continue with the current selection would mix up the rows.",
+     "Ben's yellow fill moves with Ben."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing Continue with the current selection",
+     "why": "Only one column moves, so the rows get mixed up.",
+     "right": "Choose Expand the selection"
+    },
+    {
+     "wrong": "An empty row in the middle of the table",
+     "why": "Excel stops the table at the empty row and sorts only part of it.",
+     "right": "Remove empty rows, or select the whole table before you sort"
+    },
+    {
+     "wrong": "Saving after a sort that went wrong",
+     "why": "The mixed-up rows are hard to put back later.",
+     "right": "Press Ctrl + Z straight away, before you do anything else"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Top points first",
+     "task": "<p>Sort the whole table by <strong>Points</strong>, <strong>Largest to Smallest</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Red",
+       "C2": "12",
+       "A3": "Ben",
+       "B3": "Blue",
+       "C3": "18",
+       "A4": "Cai",
+       "B4": "Gold",
+       "C4": "7",
+       "A5": "Dee",
+       "B5": "Red",
+       "C5": "15"
+      },
+      "cols": 3,
+      "rows": 5,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Team",
+       "C1": "Points",
+       "A2": "Ben",
+       "B2": "Blue",
+       "C2": "18",
+       "A3": "Dee",
+       "B3": "Red",
+       "C3": "15",
+       "A4": "Ana",
+       "B4": "Red",
+       "C4": "12",
+       "A5": "Cai",
+       "B5": "Gold",
+       "C5": "7"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "explain": "<p>Click C2 and click Z→A. Ben (18) is first, then Dee (15).</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The yellow row moves",
+     "task": "<p>Sort by <strong>Name</strong>, <strong>Z to A</strong>. Nia's row is yellow: it must stay yellow.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "House",
+       "C1": "Points",
+       "A2": "Kim",
+       "B2": "Oak",
+       "C2": "14",
+       "A3": "Lou",
+       "B3": "Ash",
+       "C3": "9",
+       "A4": "Max",
+       "B4": "Elm",
+       "C4": "11",
+       "A5": "Nia",
+       "B5": "Ash",
+       "C5": "16",
+       "A6": "Oli",
+       "B6": "Oak",
+       "C6": "10"
+      },
+      "cols": 3,
+      "rows": 6,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A5": {
+        "bg": "#FFF2CC"
+       },
+       "B5": {
+        "bg": "#FFF2CC"
+       },
+       "C5": {
+        "bg": "#FFF2CC"
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "House",
+       "C1": "Points",
+       "A2": "Oli",
+       "B2": "Oak",
+       "C2": "10",
+       "A3": "Nia",
+       "B3": "Ash",
+       "C3": "16",
+       "A4": "Max",
+       "B4": "Elm",
+       "C4": "11",
+       "A5": "Lou",
+       "B5": "Ash",
+       "C5": "9",
+       "A6": "Kim",
+       "B6": "Oak",
+       "C6": "14"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "A3": {
+        "bg": "#FFF2CC"
+       },
+       "B3": {
+        "bg": "#FFF2CC"
+       },
+       "C3": {
+        "bg": "#FFF2CC"
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "explain": "<p>Click A2 and click Z→A. Oli is first and Nia second, still yellow.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Sort by house",
+     "task": "<p>Use the <strong>Sort</strong> box to sort by <strong>House</strong>, <strong>A to Z</strong>. Who comes first: Lou or Nia?</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "House",
+       "C1": "Points",
+       "A2": "Kim",
+       "B2": "Oak",
+       "C2": "14",
+       "A3": "Lou",
+       "B3": "Ash",
+       "C3": "9",
+       "A4": "Max",
+       "B4": "Elm",
+       "C4": "11",
+       "A5": "Nia",
+       "B5": "Ash",
+       "C5": "16",
+       "A6": "Oli",
+       "B6": "Oak",
+       "C6": "10"
+      },
+      "cols": 3,
+      "rows": 6,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "House",
+       "C1": "Points",
+       "A2": "Lou",
+       "B2": "Ash",
+       "C2": "9",
+       "A3": "Nia",
+       "B3": "Ash",
+       "C3": "16",
+       "A4": "Max",
+       "B4": "Elm",
+       "C4": "11",
+       "A5": "Kim",
+       "B5": "Oak",
+       "C5": "14",
+       "A6": "Oli",
+       "B6": "Oak",
+       "C6": "10"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 70,
+       "B": 90,
+       "C": 70
+      }
+     },
+     "explain": "<p>Lou and Nia are both in Ash. When two values are the same, they keep the order they had, so Lou stays above Nia. In Excel, Add Level could sort them by a second column too.</p>"
+    }
+   ],
+   "remember": [
+    "Never sort one column on its own, or each row gets mixed up with other rows' data.",
+    "If you see a Sort Warning, choose Expand the selection.",
+    "Formats move with their rows, so a highlighted row stays highlighted.",
+    "Ctrl + Z undoes a sort that went wrong."
+   ]
+  },
+  {
+   "id": "filter-rows",
+   "lesson": "filter-rows",
+   "title": "Filter to show only some rows",
+   "intro": "<p>A <strong>filter</strong> hides the rows you do not want to see, without deleting them. A <strong>filter arrow</strong> in each header cell opens a menu. <strong>Number Filters</strong> compare numbers, and <strong>Clear Filter</strong> shows every row again.</p>",
+   "terms": [
+    {
+     "term": "Filter",
+     "say": "Hides the rows you do not want to see. Nothing is deleted."
+    },
+    {
+     "term": "Filter arrow",
+     "say": "The small button in each heading cell. Click it to choose what to show."
+    },
+    {
+     "term": "Number Filters",
+     "say": "Shows rows greater than, less than or equal to a number."
+    },
+    {
+     "term": "Clear Filter",
+     "say": "Shows every row again."
+    }
+   ],
+   "steps": [
+    "Click a cell in the table and click Data > Filter (Ctrl + Shift + L).",
+    "Click the arrow in a header cell.",
+    "Untick (Select All) and tick the values you want, or choose a Number Filter such as Greater Than.",
+    "Click OK. The row numbers turn blue, and a funnel shows on the arrow.",
+    "Click Data > Clear to show every row again."
+   ],
+   "images": [
+    {
+     "src": "excel-course/filter-arrows.svg",
+     "alt": "A sports day table with filter arrows in the header row. The Event column is filtered to Relay, so its arrow shows a funnel. Only rows 3, 5 and 8 show, their row numbers are blue, and the hidden rows are skipped",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-course/number-filters.svg",
+     "alt": "The filter arrow menu of the Points column: Sort Smallest to Largest, Sort Largest to Smallest, Clear Filter From Points, and Number Filters with Greater Than Or Equal To 8. Below, five rows with 8 or more points are showing, and the SUM total underneath still shows 62",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "excel": {
+     "path": "Data > Sort & Filter > Filter",
+     "win": "Ctrl + Shift + L",
+     "mac": "Command + Shift + F",
+     "note": "Click a cell in the table first. Arrows appear in the header row. Click an arrow, untick <strong>(Select All)</strong>, tick the values you want and click <strong>OK</strong>. The bar at the bottom of Excel says how many records were found."
+    },
+    "title": "Relay runners only",
+    "intro": "<p>Click Filter, then use the arrow in B1 to show only Relay. Then try a Number Filter on Points, and click Clear.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Event",
+      "C1": "Points",
+      "A2": "Ana",
+      "B2": "Sprint",
+      "C2": "8",
+      "A3": "Ben",
+      "B3": "Relay",
+      "C3": "6",
+      "A4": "Cai",
+      "B4": "Long jump",
+      "C4": "9",
+      "A5": "Dee",
+      "B5": "Relay",
+      "C5": "10",
+      "A6": "Eli",
+      "B6": "Sprint",
+      "C6": "5",
+      "A7": "Fay",
+      "B7": "Long jump",
+      "C7": "7",
+      "A8": "Gus",
+      "B8": "Relay",
+      "C8": "8",
+      "A9": "Hana",
+      "B9": "Sprint",
+      "C9": "9"
+     },
+     "cols": 3,
+     "rows": 9,
+     "sort": true,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 110,
+      "C": 90
+     }
+    },
+    "explain": [
+     "Only 3 of 8 records show for Relay.",
+     "The hidden row numbers are skipped, and the others are blue.",
+     "Clear brings every row back."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Thinking hidden rows were deleted",
+     "why": "A filter only hides rows, so they still count in SUM.",
+     "right": "Look for the funnel and blue row numbers, then clear the filter"
+    },
+    {
+     "wrong": "Leaving a filter on and sending the file",
+     "why": "The next person may think data is missing.",
+     "right": "Clear the filter, or say that it is on"
+    },
+    {
+     "wrong": "Ticking values when you want a range of numbers",
+     "why": "It is slow, and new numbers are not ticked.",
+     "right": "Use Number Filters, such as Greater Than Or Equal To"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only the dogs",
+     "task": "<p>Turn on the filter arrows and show only the <strong>Dog</strong> rows.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Name",
+       "C1": "Age",
+       "A2": "Dog",
+       "B2": "Rex",
+       "C2": "4",
+       "A3": "Cat",
+       "B3": "Tia",
+       "C3": "2",
+       "A4": "Dog",
+       "B4": "Bo",
+       "C4": "11",
+       "A5": "Rabbit",
+       "B5": "Pip",
+       "C5": "1",
+       "A6": "Cat",
+       "B6": "Moss",
+       "C6": "9",
+       "A7": "Dog",
+       "B7": "Fudge",
+       "C7": "6"
+      },
+      "cols": 3,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Name",
+       "C1": "Age",
+       "A2": "Dog",
+       "B2": "Rex",
+       "C2": "4",
+       "A3": "Cat",
+       "B3": "Tia",
+       "C3": "2",
+       "A4": "Dog",
+       "B4": "Bo",
+       "C4": "11",
+       "A5": "Rabbit",
+       "B5": "Pip",
+       "C5": "1",
+       "A6": "Cat",
+       "B6": "Moss",
+       "C6": "9",
+       "A7": "Dog",
+       "B7": "Fudge",
+       "C7": "6"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "filter": {
+       "box": "A1:C7",
+       "crit": {
+        "A": {
+         "vals": [
+          "dog"
+         ]
+        }
+       }
+      }
+     },
+     "explain": "<p>Click the arrow in A1, untick (Select All), tick Dog and click OK: 3 of 6 records.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Young pets",
+     "task": "<p>Show only the pets younger than <strong>5</strong>: a Number Filter, <strong>Less Than</strong> 5.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Name",
+       "C1": "Age",
+       "A2": "Dog",
+       "B2": "Rex",
+       "C2": "4",
+       "A3": "Cat",
+       "B3": "Tia",
+       "C3": "2",
+       "A4": "Dog",
+       "B4": "Bo",
+       "C4": "11",
+       "A5": "Rabbit",
+       "B5": "Pip",
+       "C5": "1",
+       "A6": "Cat",
+       "B6": "Moss",
+       "C6": "9",
+       "A7": "Dog",
+       "B7": "Fudge",
+       "C7": "6"
+      },
+      "cols": 3,
+      "rows": 7,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Name",
+       "C1": "Age",
+       "A2": "Dog",
+       "B2": "Rex",
+       "C2": "4",
+       "A3": "Cat",
+       "B3": "Tia",
+       "C3": "2",
+       "A4": "Dog",
+       "B4": "Bo",
+       "C4": "11",
+       "A5": "Rabbit",
+       "B5": "Pip",
+       "C5": "1",
+       "A6": "Cat",
+       "B6": "Moss",
+       "C6": "9",
+       "A7": "Dog",
+       "B7": "Fudge",
+       "C7": "6"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "filter": {
+       "box": "A1:C7",
+       "crit": {
+        "C": {
+         "op": "<",
+         "v": 5
+        }
+       }
+      }
+     },
+     "explain": "<p>Rex (4), Tia (2) and Pip (1) show. Fudge is 6, so it is hidden.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two filters",
+     "task": "<p>Show only the <strong>Sprint</strong> rows with <strong>8 points or more</strong>. You need a filter on two columns.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "sort": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Event",
+       "C1": "Points",
+       "A2": "Ana",
+       "B2": "Sprint",
+       "C2": "8",
+       "A3": "Ben",
+       "B3": "Relay",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "Long jump",
+       "C4": "9",
+       "A5": "Dee",
+       "B5": "Relay",
+       "C5": "10",
+       "A6": "Eli",
+       "B6": "Sprint",
+       "C6": "5",
+       "A7": "Fay",
+       "B7": "Long jump",
+       "C7": "7",
+       "A8": "Gus",
+       "B8": "Relay",
+       "C8": "8",
+       "A9": "Hana",
+       "B9": "Sprint",
+       "C9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "filter": {
+       "box": "A1:C9",
+       "crit": {
+        "B": {
+         "vals": [
+          "sprint"
+         ]
+        },
+        "C": {
+         "op": ">=",
+         "v": 8
+        }
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 110,
+       "C": 90
+      }
+     },
+     "explain": "<p>Filter Event to Sprint first, then Points to Greater Than Or Equal To 8. Ana (8) and Hana (9) show; Eli (5) is hidden. Each filter hides more rows.</p>"
+    }
+   ],
+   "remember": [
+    "Turn on the filter arrows with Data > Filter or Ctrl + Shift + L.",
+    "A filter hides rows. It does not delete them.",
+    "A funnel on the arrow and blue row numbers tell you a filter is on.",
+    "SUM still adds rows that a filter has hidden."
+   ]
+  }
+ ]
+}

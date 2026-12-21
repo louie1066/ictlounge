@@ -787,9 +787,169 @@ def section_5():
     write("invoice-layout.svg", svg("A finished invoice: the title Invoice merged and centred over four columns, a bold header row with a light fill, prices and totals in the Currency format, a long item name wrapped on two lines, a tax rate of 10%, and the total to pay, $25.30", parts))
 
 
+def section_6():
+    """Section 6 Sorting and Filtering (21 Dec 2026). Run on its own: python3 -c "import make_excel_diagrams as m; m.section_6()" in scripts/."""
+    YEL = "#FFF2CC"
+    FBLUE = "#0b5394"
+
+    def cell(x, y, w, h, s, fill="#ffffff", size=20, bold=False, align="left", color=INK, stroke=GRIDL, sw=1.5):
+        tx = x + 8 if align == "left" else x + w - 8 if align == "right" else x + w / 2
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+                + text(tx, y + h / 2 + size * 0.35, s, size=size, bold=bold, fill=color, anchor={"left": "start", "right": "end"}.get(align, "middle")))
+
+    def tbl(x, y, widths, rows, rh=38, size=19, fills=None, nums=(), heads=None, head_color=INK, arrows=False, funnel=()):
+        """A small table: row 0 is the bold header. fills: {row index: colour}. nums: column indexes lined up right.
+        heads: row numbers drawn at the left (a list, one per row); arrows: filter arrows in the header; funnel: columns with a funnel."""
+        out = []
+        fills = fills or {}
+        x0 = x
+        if heads:
+            for k, hnum in enumerate(heads):
+                out.append(cell(x, y + k * rh, 40, rh, str(hnum), fill=HEAD, size=size - 2, bold=True, align="center",
+                                color=FBLUE if k and isinstance(hnum, int) and head_color == FBLUE else INK))
+            x0 = x + 40
+        for r, line in enumerate(rows):
+            cx = x0
+            for c, s in enumerate(line):
+                w = widths[c]
+                out.append(cell(cx, y + r * rh, w, rh, str(s), fill=fills.get(r, "#ffffff"), size=size, bold=r == 0,
+                                align="right" if (c in nums and r) else "left"))
+                if r == 0 and arrows:
+                    used = c in funnel
+                    out.append(f'<rect x="{cx + w - 26}" y="{y + 7}" width="20" height="{rh - 14}" rx="3" fill="{"#e3eefb" if used else "#f3f3f3"}" stroke="{FBLUE if used else "#8a8a8a"}" stroke-width="1.5"/>')
+                    if used:
+                        out.append(f'<path d="M{cx + w - 22} {y + 13}h12l-4.5 5.5v5l-3 1.5v-6.5z" fill="none" stroke="{FBLUE}" stroke-width="1.6" stroke-linejoin="round"/>')
+                    else:
+                        out.append(f'<path d="M{cx + w - 21} {y + rh / 2 - 2}l5 6 5-6z" fill="{INK}"/>')
+                cx += w
+        return out
+
+    # Course page picture: a sorted table with filter arrows
+    parts = [text(240, 40, "Sorting and filtering", size=26, bold=True)]
+    parts += tbl(60, 66, [190, 130], [["Name", "Score"], ["Cai", "20"], ["Eli", "17"], ["Ana", "14"], ["Dee", "12"], ["Ben", "9"]], rh=40, size=22, nums=(1,), arrows=True)
+    parts += [arrow("M410 110V270", color=XL, width=5), text(416, 300, "Largest", size=17, anchor="middle", fill=LINE), text(416, 320, "first", size=17, anchor="middle", fill=LINE)]
+    write("section-6-sorting-and-filtering.svg", svg("A small table of names and scores sorted from the highest score to the lowest, with filter arrows in the header row", parts, h=340, w=480))
+
+    # 1. Sort A to Z
+    before = ["Zara", "Leo", "Amir", "Ella", "Kofi", "Mia"]
+    parts = [text(320, 36, "Sort A to Z", size=26, bold=True), text(140, 74, "Before", size=22, bold=True), text(500, 74, "After Sort A to Z", size=22, bold=True)]
+    parts += tbl(60, 88, [160], [["Name"]] + [[n] for n in before], rh=40, size=21)
+    parts += tbl(420, 88, [160], [["Name"]] + [[n] for n in sorted(before)], rh=40, size=21)
+    parts += [arrow("M240 230H400", color=XL, width=5)]
+    parts += [box(30, 378, 580, 88, AMBER, rx=12), text(320, 412, "A to Z = ascending (first to last)", size=21, bold=True),
+              text(320, 446, "Z to A = descending (last to first)", size=21, bold=True)]
+    write("sort-a-to-z.svg", svg("A list of six names before and after sorting. Before: Zara, Leo, Amir, Ella, Kofi, Mia. After Sort A to Z: Amir, Ella, Kofi, Leo, Mia, Zara. An arrow shows that A to Z is ascending and Z to A is descending", parts))
+
+    # 2. Data tab > Sort & Filter group, and the header row staying put
+    def rb(x, y, w, label, size=19, pressed=False):
+        return (box(x, y, w, 40, ("#d3ecdc" if pressed else "#ffffff", XL if pressed else LINE), rx=5, sw=2) + text(x + w / 2, y + 27, label, size=size, bold=True))
+    parts = [text(320, 36, "Data tab: Sort & Filter", size=26, bold=True), box(30, 54, 580, 116, ("#f3f4f6", LINE), rx=8, sw=2),
+             rb(50, 70, 80, "A\u2192Z"), rb(140, 70, 80, "Z\u2192A"), rb(230, 70, 90, "Sort"), rb(330, 70, 120, "Filter"), rb(460, 70, 110, "Clear"),
+             f'<path d="M346 82h16l-6 7v6l-4 2v-8z" fill="none" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>',
+             text(320, 150, "Sort & Filter", size=19, fill=LINE)]
+    parts += tbl(170, 196, [150, 150], [["Name", "Club"], ["Amir", "Music"], ["Ella", "Drama"], ["Kofi", "Chess"]], rh=40, size=21)
+    parts += [box(30, 196, 128, 40, GREEN, rx=8, sw=2), text(94, 222, "Stays put", size=18, bold=True),
+              arrow("M158 216H168", color=GREEN[1], width=3),
+              box(30, 248, 128, 112, BLUE, rx=8, sw=2), text(94, 290, "Sorted", size=18, bold=True), text(94, 316, "rows", size=18, bold=True),
+              box(30, 386, 580, 76, AMBER, rx=12), text(320, 418, "A bold header row stays at the top.", size=21, bold=True),
+              text(320, 448, "Only the rows under it are sorted", size=20)]
+    write("data-tab-sort-filter.svg", svg("The Sort and Filter group on Excel's Data tab, with the buttons Sort A to Z, Sort Z to A, Sort, Filter and Clear labelled. Below, a table whose bold header row Name and Club stays at the top while the rows under it are sorted", parts))
+
+    # 3. Sort numbers
+    sc = [14, 9, 20, 12, 17, 11]
+    parts = [text(320, 36, "Sorting numbers", size=26, bold=True),
+             text(110, 74, "Before", size=20, bold=True), text(320, 74, "Smallest to Largest", size=20, bold=True), text(530, 74, "Largest to Smallest", size=20, bold=True)]
+    for x, vals in [(50, sc), (260, sorted(sc)), (470, sorted(sc, reverse=True))]:
+        parts += tbl(x, 88, [120], [["Score"]] + [[v] for v in vals], rh=40, size=21, nums=(0,), fills={1: YEL} if x == 470 else None)
+    parts += [box(30, 382, 580, 84, AMBER, rx=12), text(320, 414, "Largest to Smallest puts the top score first", size=21, bold=True),
+              text(320, 446, "Both are the same buttons as A to Z and Z to A", size=19)]
+    write("sort-numbers.svg", svg("A column of scores, 14, 9, 20, 12, 17 and 11, sorted two ways. Smallest to Largest gives 9, 11, 12, 14, 17, 20. Largest to Smallest gives 20, 17, 14, 12, 11, 9, so the top score is first", parts))
+
+    # 4. Numbers stored as text
+    parts = [text(320, 36, "A number stored as text", size=26, bold=True), text(160, 74, "Before", size=21, bold=True), text(480, 74, "After Smallest to Largest", size=21, bold=True)]
+    col1 = [("14", "r"), ("9", "r"), ("20", "r"), ("12", "l"), ("17", "r"), ("11", "r")]
+    col2 = [("9", "r"), ("11", "r"), ("14", "r"), ("17", "r"), ("20", "r"), ("12", "l")]
+    for x, col in [(80, col1), (400, col2)]:
+        parts.append(cell(x, 88, 160, 40, "Score", size=21, bold=True))
+        for k, (v, al) in enumerate(col):
+            parts.append(cell(x, 128 + k * 40, 160, 40, v, size=21, align="right" if al == "r" else "left", fill=YEL if al == "l" else "#ffffff"))
+            if al == "l":
+                parts.append(f'<path d="M{x + 2} {130 + k * 40}h12l-12 12z" fill="#15803d"/>')
+    parts += [arrow("M250 250H390", color=XL, width=5),
+              box(30, 384, 580, 82, AMBER, rx=12), text(320, 416, "Text lines up left and sorts after the numbers", size=20, bold=True),
+              text(320, 448, "Type 12 again without the ' to fix it", size=19)]
+    write("numbers-stored-as-text.svg", svg("A column of scores where 12 lines up on the left because it is stored as text. After Sort Smallest to Largest the real numbers 9, 11, 14, 17, 20 come first, and the text 12 is left at the bottom", parts))
+
+    # 5. Sorting one column mixes up the rows
+    start = [["Ana", 12], ["Ben", 18], ["Cai", 7]]
+    parts = [text(320, 36, "Sort the whole table", size=26, bold=True)]
+    parts += [box(20, 56, 290, 300, RED, rx=12), text(165, 90, "Wrong: one column", size=21, bold=True)]
+    parts += tbl(55, 110, [110, 110], [["Name", "Points"], ["Ana", "18"], ["Ben", "12"], ["Cai", "7"]], rh=44, size=21, nums=(1,))
+    parts += [text(165, 316, "Ana has Ben's 18!", size=20, bold=True, fill=RED[1]), text(165, 342, "The rows are mixed up", size=18, fill=RED[1])]
+    parts += [box(330, 56, 290, 300, GREEN, rx=12), text(475, 90, "Right: whole rows", size=21, bold=True)]
+    parts += tbl(365, 110, [110, 110], [["Name", "Points"], ["Ben", "18"], ["Ana", "12"], ["Cai", "7"]], rh=44, size=21, nums=(1,))
+    parts += [text(475, 316, "Ben keeps his 18", size=20, bold=True, fill=GREEN[1]), text(475, 342, "Each record moved as one", size=18, fill=GREEN[1]),
+              box(20, 376, 600, 90, AMBER, rx=12), text(320, 410, "Sort Warning? Choose", size=21, bold=True),
+              text(320, 442, "\u201cExpand the selection\u201d", size=21, bold=True)]
+    write("sort-mixing-rows.svg", svg("Two results of sorting a table of names and points by points. Wrong: only the Points column was sorted, so Ana now has 18 points, which belong to Ben. Right: the whole table was sorted, so each name kept its own points", parts))
+    del start
+
+    # 6. The Sort box, and a row's fill moving with it
+    parts = [text(320, 36, "The Sort box", size=26, bold=True), box(20, 54, 330, 300, ("#ffffff", LINE), rx=8, sw=2),
+             f'<rect x="20" y="54" width="330" height="40" rx="8" fill="#e5e7eb"/>', text(36, 81, "Sort", size=20, bold=True, anchor="start"),
+             f'<rect x="38" y="110" width="22" height="22" rx="3" fill="{XL}"/>', '<path d="M42 121l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/>',
+             text(70, 128, "My data has headers", size=19, anchor="start"),
+             text(40, 174, "Sort by", size=19, anchor="start", bold=True), box(40, 184, 290, 40, ("#ffffff", LINE), rx=5, sw=2), text(52, 211, "Points", size=19, anchor="start"),
+             text(40, 254, "Order", size=19, anchor="start", bold=True), box(40, 264, 290, 40, ("#ffffff", LINE), rx=5, sw=2), text(52, 291, "Largest to Smallest", size=19, anchor="start"),
+             box(150, 314, 84, 32, ("#d3ecdc", XL), rx=5, sw=2), text(192, 336, "OK", size=18, bold=True),
+             box(244, 314, 90, 32, ("#ffffff", LINE), rx=5, sw=2), text(289, 336, "Cancel", size=18)]
+    parts += tbl(380, 80, [120, 110], [["Name", "Points"], ["Ben", "18"], ["Dee", "15"], ["Ana", "12"], ["Fay", "11"]], rh=42, size=20, nums=(1,), fills={1: YEL})
+    parts += [text(495, 316, "Ben's yellow row", size=19, bold=True), text(495, 340, "moved to the top", size=19, bold=True),
+              box(20, 376, 600, 90, AMBER, rx=12), text(320, 410, "Formats move with their rows", size=21, bold=True), text(320, 442, "Ctrl + Z undoes a sort", size=20)]
+    write("sort-box.svg", svg("The Sort box: Sort by Points, Order Largest to Smallest, and a ticked box My data has headers, with OK and Cancel buttons. Beside it, the yellow row for Ben moves to the top with its fill", parts))
+
+    # 7. Filter arrows, the funnel and blue row numbers
+    rows = [["Name", "Event", "Points"], ["Ben", "Relay", "6"], ["Dee", "Relay", "10"], ["Gus", "Relay", "8"]]
+    parts = [text(320, 36, "Filter: only the Relay rows", size=26, bold=True)]
+    parts += tbl(90, 62, [130, 160, 110], rows, rh=46, size=21, nums=(2,), heads=[1, 3, 5, 8], head_color=FBLUE, arrows=True, funnel=(1,))
+    parts += [box(30, 262, 280, 108, BLUE, rx=10, sw=2), text(170, 296, "Blue row numbers", size=20, bold=True),
+              text(170, 324, "skip 2, 4, 6, 7, 9:", size=19), text(170, 350, "those rows are hidden", size=19),
+              box(330, 262, 280, 108, GREEN, rx=10, sw=2), text(470, 296, "A funnel on the arrow", size=20, bold=True),
+              text(470, 324, "shows this column", size=19), text(470, 350, "is filtered", size=19),
+              box(30, 388, 580, 78, AMBER, rx=12), text(320, 420, "3 of 8 records found", size=21, bold=True), text(320, 450, "Hidden, not deleted", size=20)]
+    write("filter-arrows.svg", svg("A sports day table with filter arrows in the header row. The Event column is filtered to Relay, so its arrow shows a funnel. Only rows 3, 5 and 8 show, their row numbers are blue, and the hidden rows are skipped", parts))
+
+    # 8. Number Filters, and SUM still adds hidden rows
+    parts = [text(320, 36, "Number Filters", size=26, bold=True), box(20, 54, 300, 300, ("#ffffff", LINE), rx=8, sw=2)]
+    items = [("Sort Smallest to Largest", False), ("Sort Largest to Smallest", False), ("Clear Filter From \u201cPoints\u201d", False), ("Number Filters \u25b8", True)]
+    for k, (lab, hi) in enumerate(items):
+        yy = 66 + k * 44
+        if hi:
+            parts.append(f'<rect x="26" y="{yy}" width="288" height="40" rx="4" fill="#d3ecdc"/>')
+        parts.append(text(40, yy + 27, lab, size=18, anchor="start", bold=hi))
+    parts += [text(40, 274, "Greater Than Or Equal To", size=18, anchor="start", bold=True),
+              box(40, 288, 120, 40, ("#ffffff", LINE), rx=5, sw=2), text(56, 315, "8", size=20, anchor="start")]
+    parts += tbl(344, 60, [100, 100], [["Name", "Points"], ["Ana", "8"], ["Cai", "9"], ["Dee", "10"], ["Gus", "8"], ["Hana", "9"]], rh=40, size=19, nums=(1,), arrows=True, funnel=(1,))
+    parts += [cell(344, 312, 100, 40, "Total", size=19, bold=True), cell(444, 312, 100, 40, "62", size=19, align="right", bold=True, fill=YEL),
+              box(20, 376, 600, 90, AMBER, rx=12), text(320, 410, "5 rows show, but SUM still shows 62:", size=20, bold=True),
+              text(320, 442, "SUM adds the hidden rows too", size=20)]
+    write("number-filters.svg", svg("The filter arrow menu of the Points column: Sort Smallest to Largest, Sort Largest to Smallest, Clear Filter From Points, and Number Filters with Greater Than Or Equal To 8. Below, five rows with 8 or more points are showing, and the SUM total underneath still shows 62", parts))
+
+    # 9. Project: the film collection, sorted by year and filtered to DVD
+    rows = [["Title", "Year", "Format", "My rating"], ["Home Alone", "1990", "DVD", "7"], ["The Lion King", "1994", "DVD", "9"],
+            ["Toy Story", "1995", "DVD", "8"], ["Finding Nemo", "2003", "DVD", "9"]]
+    parts = [text(320, 36, "Film collection", size=26, bold=True)]
+    parts += tbl(14, 60, [180, 90, 130, 140], rows, rh=46, size=20, nums=(1, 3), heads=[1, 2, 3, 4, 6], head_color=FBLUE, arrows=True, funnel=(2,))
+    parts += [box(20, 300, 600, 62, ("#ffffff", LINE), rx=8, sw=2), cell(30, 310, 190, 42, "Coco, 2017", fill=YEL, size=18),
+              text(232, 338, "Blu-ray: hidden, and still yellow", size=18, anchor="start"),
+              box(20, 378, 600, 88, AMBER, rx=12), text(320, 410, "Sorted by Year, oldest first", size=21, bold=True), text(320, 442, "Filtered to DVD: 4 of 8 records found", size=20)]
+    write("film-collection.svg", svg("A film collection table with the columns Title, Year, Format and My rating, sorted by year from Home Alone (1990) to Coco (2017), with filter arrows in the header row. The Format column is filtered to DVD, and Coco's row has a yellow fill", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()
