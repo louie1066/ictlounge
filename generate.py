@@ -3488,7 +3488,7 @@ VGA_BLURBS = {
     "best-selling-nes-games": "From Super Mario Bros. to Golf, the games that sold the most on the NES.",
     "best-selling-snes-games": "From Super Mario World to Star Fox, the best sellers on the Super Nintendo.",
     "best-selling-game-boy-games": "From Tetris and Pokémon to Wario Land, the biggest Game Boy and Game Boy Color hits.",
-    "best-selling-nintendo-64-games": "From Super Mario 64 to GoldenEye 007 and Banjo-Kazooie, the top Nintendo 64 games.",
+    "best-selling-nintendo-64-games": "From Super Mario 64 to GoldenEye 007, the best-selling Nintendo 64 games.",
     "best-selling-playstation-1-games": "From Gran Turismo and Final Fantasy VII to Crash Bandicoot and Metal Gear Solid.",
 }
 
@@ -3526,6 +3526,21 @@ def vga_console_cards(posts):
     return f'<div class="course-card--tiles"><div class="vga-cards">{"".join(cards)}</div></div>'
 
 
+def blog_foot(crumb, links=()):
+    """The bottom card of a blog category or landing page: optional previous / next buttons, then the breadcrumb.
+    The breadcrumb under the layout is hidden from 1024px up (css/styles.css), so this card is the only one visible on desktop
+    (Mark, 21 Dec 2026). `links` holds (rel, label, title, href) tuples."""
+    buttons = []
+    for rel, label, title, href in links:
+        text = f'<span class="guide-nav-text"><span class="guide-nav-label">{label}</span><span class="guide-nav-title">{esc(title)}</span></span>'
+        if rel == "prev":
+            buttons.append(f'<a class="guide-nav-link guide-nav-prev" href="{href}" rel="prev">{ARROW_LEFT}{text}</a>')
+        else:
+            buttons.append(f'<a class="guide-nav-link guide-nav-next" href="{href}" rel="next">{text}{ARROW_RIGHT}</a>')
+    pager = f'<nav class="guide-nav" aria-label="Previous and next pages">{"".join(buttons)}</nav>\n' if buttons else ""
+    return f'<section class="lesson-card lesson-foot">\n{pager}<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n</section>\n'
+
+
 def vga_landing_content():
     posts = [p for p in BLOG["posts"] if p["category"] == VGA_LANDING["category"]]
     category = BLOG_CATEGORIES[VGA_LANDING["category"]]
@@ -3544,6 +3559,7 @@ def vga_landing_content():
         + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in VGA_LANDING["body"])
         + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{card}</section>\n'
+        + blog_foot(crumb) +
         '</article>\n'
         f'{blog_categories_card(VGA_LANDING["slug"], "../")}'
         '</div>\n'
@@ -4467,6 +4483,12 @@ def blog_category_content(key):
     if category.get("image"):   # optional picture for the category page (set in BLOG_CATEGORIES)
         picture = (f'<figure class="lesson-figure{" lesson-figure--third" if category.get("image_third") else ""}"><img src="../../{category["image"]}" alt="{esc(category["image_alt"])}" '
                    f'width="{category.get("image_size", (1200, 900))[0]}" height="{category.get("image_size", (1200, 900))[1]}"><figcaption>{category["image_caption"]}</figcaption></figure>\n')   # caption is our own HTML
+    foot_links = []
+    if key == VGA_LANDING["category"]:   # Top 10 Bestselling Games: previous = the Video Game Articles page above it, next = the first console article
+        foot_links.append(("prev", "Previous", VGA_LANDING["label"], vga_landing_url("../../")))
+        first = next((p for i, _ in VGA_CONSOLES for p in posts if p["id"] == i), None)
+        if first:
+            foot_links.append(("next", "Next", first["title"], f'{first["id"]}.html'))
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<section class="lesson-card lesson-head">\n'
@@ -4475,6 +4497,7 @@ def blog_category_content(key):
         + "".join(f'<p class="blog-category-text">{esc(text)}</p>\n' for text in category.get("body", []))
         + '</section>\n'
         f'<section class="lesson-card news-list"><h2 class="news-list-title">Articles</h2>{listing}</section>\n'
+        + blog_foot(crumb, foot_links) +
         '</article>\n'
         f'{blog_categories_card(None if key == VGA_LANDING["category"] else key, "../")}'
         '</div>\n'
