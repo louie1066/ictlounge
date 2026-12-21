@@ -1,0 +1,2182 @@
+{
+ "lessons": [
+  {
+   "id": "if-recap-two-answers",
+   "title": "IF Recap: Two Answers",
+   "summary": "Recap the IF function: a test, a value if true and a value if false.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A formula that decides",
+     "html": "<p>A school has a Reading Challenge. A pupil who has read <strong>10 books or more</strong> gets an award.</p><p>The <strong>IF function</strong> shows one of two answers.</p><!--term--><p>First it asks a question, called the <strong>logical test</strong>.</p><!--term--><p>If the answer is true, it shows the <strong>value if true</strong>.</p><!--term--><p>If not, it shows the <strong>value if false</strong>.</p><!--term--><p>Try it: change <strong>B4</strong> from 7 to 15. Watch <strong>D4</strong>.</p>",
+     "terms": [
+      {
+       "word": "IF function",
+       "say": "Shows one of two answers, depending on a test.",
+       "eg": "=IF(B2>=10,\"Award\",\"Keep going\")",
+       "mark": "IF"
+      },
+      {
+       "word": "Logical test",
+       "say": "The question IF asks.",
+       "eg": "B2>=10"
+      },
+      {
+       "word": "Value if true",
+       "say": "What shows when the test is true.",
+       "eg": "\"Award\""
+      },
+      {
+       "word": "Value if false",
+       "say": "What shows when the test is false.",
+       "eg": "\"Keep going\""
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/if-three-parts.svg",
+      "alt": "The formula IF B2 is 10 or more, Award, Keep going, split into three parts: the logical test, the value if true and the value if false",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Logical > IF",
+      "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(B2>=10,\"Award\",\"Keep going\")",
+       "D3": "=IF(B3>=10,\"Award\",\"Keep going\")",
+       "D4": "=IF(B4>=10,\"Award\",\"Keep going\")",
+       "D5": "=IF(B5>=10,\"Award\",\"Keep going\")",
+       "D6": "=IF(B6>=10,\"Award\",\"Keep going\")",
+       "D7": "=IF(B7>=10,\"Award\",\"Keep going\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B4"
+      ],
+      "target": [
+       "B4"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "after": "<p>Ana has 24 books, so D2 shows <strong>Award</strong>. Cal has 7, so D4 shows <strong>Keep going</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IF(B2>=10,\"Award\",\"Keep going\")",
+       "say": "Show Award for 10 or more books, else Keep going"
+      }
+     ],
+     "remember": [
+      "IF has three parts: test, value if true, value if false.",
+      "Text answers go in quotes. Numbers do not."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds 10. What does =IF(B2>=10,\"Award\",\"Keep going\") show?",
+     "options": [
+      "Award",
+      "Keep going",
+      "TRUE",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "The test 10>=10 is true, because >= includes the number itself.",
+     "title": "Predict the result",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about IF.",
+     "code": [
+      "The question IF asks is the [[logical test]].",
+      "Text answers go inside [[quotes]].",
+      "IF has [[three]] parts."
+     ],
+     "extra": [
+      "two",
+      "brackets"
+     ],
+     "explain": "IF has a test, a value if true and a value if false. Text needs quote marks."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: book badges",
+     "html": "<p>A pupil who has read <strong>20 books or more</strong> is a <strong>Star</strong>. Everyone else shows <strong>Reader</strong>.</p><p>Type the formula in <strong>D2</strong>. Then fill it down to row 7: select D2 to D7 and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "fill": true
+     },
+     "hint": "D2 is =IF(B2>=20,\"Star\",\"Reader\"). Then fill down to D7.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Star",
+       "fail": "D2 should show Star. It shows {got}.",
+       "formula": true,
+       "is": "Star"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Reader",
+       "fail": "D3 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows Reader",
+       "fail": "D4 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Star",
+       "fail": "D5 should show Star. It shows {got}.",
+       "formula": true,
+       "is": "Star"
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows Reader",
+       "fail": "D6 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "D7 shows Reader",
+       "fail": "D7 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_refs",
+       "cell": "D2",
+       "label": "D2 uses cell references, not typed numbers",
+       "fail": "D2 should use cell references such as B2, not typed numbers. It has {got}.",
+       "min": 1,
+       "allow": [
+        20
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =IF(B2>=20,\"Star\",\"Reader\")",
+      "D3: =IF(B3>=20,\"Star\",\"Reader\")",
+      "D4: =IF(B4>=20,\"Star\",\"Reader\")",
+      "D5: =IF(B5>=20,\"Star\",\"Reader\")",
+      "D6: =IF(B6>=20,\"Star\",\"Reader\")",
+      "D7: =IF(B7>=20,\"Star\",\"Reader\")"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: copy the answers exactly",
+      "note": "Spell each answer as the question spells it, and put text in quote marks. <strong>\"Awards\"</strong> is not <strong>\"Award\"</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: missing quotes",
+     "html": "<p><strong>D2</strong> should show <strong>Award</strong>. It shows <strong>#NAME?</strong>.</p><p>Retype the formula in D2.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(B2>=10,Award,Keep)"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "hint": "Text needs quote marks: =IF(B2>=10,\"Award\",\"Keep going\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Award",
+       "fail": "D2 should show Award. It shows {got}.",
+       "formula": true,
+       "is": "Award"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "D2: =IF(B2>=10,\"Award\",\"Keep going\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nested-if-three-answers",
+   "title": "Nested IF: Three Answers",
+   "summary": "Put one IF inside another to give three or more answers, and get the order of the tests right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An IF inside an IF",
+     "html": "<p>The challenge now has three levels: <strong>Gold</strong> for 20 books or more, <strong>Silver</strong> for 10 or more, and <strong>Keep going</strong> for the rest.</p><p>One IF gives only two answers. A <strong>nested IF</strong> puts a second IF where the value if false goes.</p><!--term--><p>The <strong>order of tests</strong> matters. Excel stops at the first true test.</p><!--term--><p>Try it: change <strong>B3</strong> from 12 to 25. Watch <strong>D3</strong>.</p>",
+     "terms": [
+      {
+       "word": "Nested IF",
+       "say": "An IF inside another IF, for three or more answers.",
+       "eg": "=IF(B2>=20,\"Gold\",IF(B2>=10,\"Silver\",\"Keep going\"))"
+      },
+      {
+       "word": "Order of tests",
+       "say": "Excel stops at the first test that is true.",
+       "eg": ">=20 before >=10"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/nested-if-flow.svg",
+      "alt": "A flow diagram. Is B2 20 or more? Yes gives Gold. No leads to a second question: is B2 10 or more? Yes gives Silver, no gives Keep going",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Logical > IF",
+      "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(B2>=20,\"Gold\",IF(B2>=10,\"Silver\",\"Keep going\"))",
+       "D3": "=IF(B3>=20,\"Gold\",IF(B3>=10,\"Silver\",\"Keep going\"))",
+       "D4": "=IF(B4>=20,\"Gold\",IF(B4>=10,\"Silver\",\"Keep going\"))",
+       "D5": "=IF(B5>=20,\"Gold\",IF(B5>=10,\"Silver\",\"Keep going\"))",
+       "D6": "=IF(B6>=20,\"Gold\",IF(B6>=10,\"Silver\",\"Keep going\"))",
+       "D7": "=IF(B7>=20,\"Gold\",IF(B7>=10,\"Silver\",\"Keep going\"))"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "after": "<p>Ana (24) is Gold, Ben (12) is Silver and Cal (7) is Keep going. The two <strong>)</strong> at the end close the two IFs.</p>",
+     "cheat": [
+      {
+       "code": "=IF(B2>=20,\"Gold\",IF(B2>=10,\"Silver\",\"Keep going\"))",
+       "say": "Gold for 20+, Silver for 10+, else Keep going"
+      }
+     ],
+     "remember": [
+      "With &gt;=, test the biggest number first.",
+      "Three answers need two IFs.",
+      "Every IF needs its own closing bracket."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds 20. What does =IF(B2>=10,\"Silver\",IF(B2>=20,\"Gold\",\"Keep going\")) show?",
+     "options": [
+      "Silver",
+      "Gold",
+      "Keep going",
+      "SilverGold"
+     ],
+     "answer": 0,
+     "explain": "The first test, 20>=10, is true, so Excel stops there. Gold can never show. Test the biggest number first.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about nested IF.",
+     "code": [
+      "With >=, test the [[biggest]] number first.",
+      "Three answers need [[two]] IFs.",
+      "Every IF needs its own closing [[bracket]]."
+     ],
+     "extra": [
+      "smallest",
+      "three"
+     ],
+     "explain": "Excel stops at the first true test, and each IF is closed with its own bracket."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: reading medals",
+     "html": "<p>Show <strong>Top</strong> for <strong>15 books or more</strong>, <strong>Good</strong> for <strong>8 or more</strong>, and <strong>Start</strong> for the rest.</p><p>Type the formula in <strong>D2</strong>. Then fill it down to row 7: select D2 to D7 and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "fill": true
+     },
+     "hint": "Test 15 first: =IF(B2>=15,\"Top\",IF(B2>=8,\"Good\",\"Start\")).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Top",
+       "fail": "D2 should show Top. It shows {got}.",
+       "formula": true,
+       "is": "Top"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Good",
+       "fail": "D3 should show Good. It shows {got}.",
+       "formula": true,
+       "is": "Good"
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows Start",
+       "fail": "D4 should show Start. It shows {got}.",
+       "formula": true,
+       "is": "Start"
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Top",
+       "fail": "D5 should show Top. It shows {got}.",
+       "formula": true,
+       "is": "Top"
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows Good",
+       "fail": "D6 should show Good. It shows {got}.",
+       "formula": true,
+       "is": "Good"
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "D7 shows Start",
+       "fail": "D7 should show Start. It shows {got}.",
+       "formula": true,
+       "is": "Start"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "D2: =IF(B2>=15,\"Top\",IF(B2>=8,\"Good\",\"Start\"))",
+      "D3: =IF(B3>=15,\"Top\",IF(B3>=8,\"Good\",\"Start\"))",
+      "D4: =IF(B4>=15,\"Top\",IF(B4>=8,\"Good\",\"Start\"))",
+      "D5: =IF(B5>=15,\"Top\",IF(B5>=8,\"Good\",\"Start\"))",
+      "D6: =IF(B6>=15,\"Top\",IF(B6>=8,\"Good\",\"Start\"))",
+      "D7: =IF(B7>=15,\"Top\",IF(B7>=8,\"Good\",\"Start\"))"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: test the edge numbers",
+      "note": "If the rule says <strong>10 or more</strong>, use <strong>&gt;=10</strong>, not <strong>&gt;10</strong>. Check a row that holds exactly 10."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong order",
+     "html": "<p>Ana has read 24 books, so <strong>D2</strong> should show <strong>Gold</strong>. It shows Silver.</p><p>Retype the formula in D2.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(B2>=10,\"Silver\",IF(B2>=20,\"Gold\",\"Keep going\"))"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "hint": "Put the test for 20 first.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Gold",
+       "fail": "D2 should show Gold. It shows {got}.",
+       "formula": true,
+       "is": "Gold"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "D2: =IF(B2>=20,\"Gold\",IF(B2>=10,\"Silver\",\"Keep going\"))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-inside-if",
+   "title": "AND Inside IF",
+   "summary": "Use AND when every test must be true, including a test for a number between two limits.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both must be true",
+     "html": "<p>A prize goes to pupils who have read 10 books or more <strong>and</strong> returned their form.</p><p><strong>AND</strong> is true only when every test is true. It goes inside IF as the logical test.</p><!--term--><p>Try it: change <strong>C3</strong> from No to Yes. Watch <strong>D3</strong>.</p>",
+     "terms": [
+      {
+       "word": "AND",
+       "say": "True only when every test is true.",
+       "eg": "=AND(B2>=10,C2=\"Yes\")",
+       "mark": "AND"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/and-both-true.svg",
+      "alt": "Two tests, 10 books or more and form returned. Only when both are true does AND give true and the pupil gets a prize. One false test is enough to give no prize",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Logical",
+      "note": "<strong>AND</strong>, <strong>OR</strong> and <strong>NOT</strong> are in this list. You can also type them inside IF."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(AND(B2>=10,C2=\"Yes\"),\"Prize\",\"No prize\")",
+       "D3": "=IF(AND(B3>=10,C3=\"Yes\"),\"Prize\",\"No prize\")",
+       "D4": "=IF(AND(B4>=10,C4=\"Yes\"),\"Prize\",\"No prize\")",
+       "D5": "=IF(AND(B5>=10,C5=\"Yes\"),\"Prize\",\"No prize\")",
+       "D6": "=IF(AND(B6>=10,C6=\"Yes\"),\"Prize\",\"No prize\")",
+       "D7": "=IF(AND(B7>=10,C7=\"Yes\"),\"Prize\",\"No prize\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "C3"
+      ],
+      "target": [
+       "C3"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "after": "<p>Ben has 12 books but no form, so D3 shows <strong>No prize</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IF(AND(B2>=10,C2=\"Yes\"),\"Prize\",\"No prize\")",
+       "say": "Prize only if both tests are true"
+      }
+     ],
+     "remember": [
+      "AND goes inside IF as the logical test.",
+      "Separate the tests with commas."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B4 holds 7 and C4 holds Yes. What does =AND(B4>=10,C4=\"Yes\") show?",
+     "options": [
+      "FALSE",
+      "TRUE",
+      "Yes",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "7>=10 is false. AND needs every test to be true.",
+     "title": "Predict the result",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Between two numbers",
+     "html": "<p>The library wants pupils who have read <strong>between 10 and 19</strong> books. That is two tests on the same cell, joined with AND.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Between two numbers",
+       "say": "Two tests joined with AND.",
+       "eg": "AND(B2>=10,B2<=19)",
+       "mark": "AND"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(AND(B2>=10,B2<=19),\"Yes\",\"No\")",
+       "D3": "=IF(AND(B3>=10,B3<=19),\"Yes\",\"No\")",
+       "D4": "=IF(AND(B4>=10,B4<=19),\"Yes\",\"No\")",
+       "D5": "=IF(AND(B5>=10,B5<=19),\"Yes\",\"No\")",
+       "D6": "=IF(AND(B6>=10,B6<=19),\"Yes\",\"No\")",
+       "D7": "=IF(AND(B7>=10,B7<=19),\"Yes\",\"No\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [],
+      "target": [],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "lock_all": true
+     },
+     "after": "<p>Ben (12) and Eve (10) show Yes. Ana (24) and Dot (20) are too high.</p>",
+     "cheat": [
+      {
+       "code": "=AND(B2>=10,B2<=19)",
+       "say": "True for a number from 10 to 19"
+      }
+     ],
+     "remember": [
+      "To test \"between\", use AND. 10&lt;=B2&lt;=19 does not work."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about AND.",
+     "code": [
+      "AND is true only when [[every]] test is true.",
+      "AND goes inside IF as the [[logical test]].",
+      "Separate the tests with [[commas]]."
+     ],
+     "extra": [
+      "one",
+      "value if true"
+     ],
+     "explain": "AND joins tests with commas, and IF uses the result as its test."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: reading club",
+     "html": "<p>A pupil can <strong>Join</strong> the club with <strong>5 books or more</strong> and a returned form. Everyone else shows <strong>Wait</strong>.</p><p>Type the formula in <strong>D2</strong>. Then fill it down to row 7: select D2 to D7 and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "fill": true
+     },
+     "hint": "D2 is =IF(AND(B2>=5,C2=\"Yes\"),\"Join\",\"Wait\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows Join",
+       "fail": "D2 should show Join. It shows {got}.",
+       "formula": true,
+       "is": "Join"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Wait",
+       "fail": "D3 should show Wait. It shows {got}.",
+       "formula": true,
+       "is": "Wait"
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows Join",
+       "fail": "D4 should show Join. It shows {got}.",
+       "formula": true,
+       "is": "Join"
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Wait",
+       "fail": "D5 should show Wait. It shows {got}.",
+       "formula": true,
+       "is": "Wait"
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows Join",
+       "fail": "D6 should show Join. It shows {got}.",
+       "formula": true,
+       "is": "Join"
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "D7 shows Wait",
+       "fail": "D7 should show Wait. It shows {got}.",
+       "formula": true,
+       "is": "Wait"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses AND",
+       "fail": "D2 should use the AND function, such as =AND(B2:B5). It has {got}.",
+       "name": "AND"
+      }
+     ],
+     "solution": [
+      "D2: =IF(AND(B2>=5,C2=\"Yes\"),\"Join\",\"Wait\")",
+      "D3: =IF(AND(B3>=5,C3=\"Yes\"),\"Join\",\"Wait\")",
+      "D4: =IF(AND(B4>=5,C4=\"Yes\"),\"Join\",\"Wait\")",
+      "D5: =IF(AND(B5>=5,C5=\"Yes\"),\"Join\",\"Wait\")",
+      "D6: =IF(AND(B6>=5,C6=\"Yes\"),\"Join\",\"Wait\")",
+      "D7: =IF(AND(B7>=5,C7=\"Yes\"),\"Join\",\"Wait\")"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: look for and / or",
+      "note": "\"Both\" or \"and\" in the question means <strong>AND</strong>. \"Either\" or \"or\" means <strong>OR</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: between",
+     "html": "<p>Ben has read 12 books, so <strong>D3</strong> should show <strong>Yes</strong> (between 10 and 19). It shows No.</p><p>Retype the formula in D3 with AND.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D3": "=IF(10<=B3<=19,\"Yes\",\"No\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D3"
+      ],
+      "target": [
+       "D3"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "hint": "Use =IF(AND(B3>=10,B3<=19),\"Yes\",\"No\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Yes",
+       "fail": "D3 should show Yes. It shows {got}.",
+       "formula": true,
+       "is": "Yes"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D3",
+       "label": "D3 uses AND",
+       "fail": "D3 should use the AND function, such as =AND(B2:B5). It has {got}.",
+       "name": "AND"
+      }
+     ],
+     "solution": [
+      "D3: =IF(AND(B3>=10,B3<=19),\"Yes\",\"No\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "or-and-not-inside-if",
+   "title": "OR and NOT Inside IF",
+   "summary": "Use OR when one true test is enough, and NOT to turn a test round.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One is enough",
+     "html": "<p>A party invite goes to pupils who have read 20 books or more <strong>or</strong> returned their form.</p><p><strong>OR</strong> is true when at least one test is true.</p><!--term--><p>Try it: change <strong>C3</strong> from No to Yes. Watch <strong>D3</strong>.</p>",
+     "terms": [
+      {
+       "word": "OR",
+       "say": "True when at least one test is true.",
+       "eg": "=OR(B2>=20,C2=\"Yes\")",
+       "mark": "OR"
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/or-and-not.svg",
+      "alt": "A table of two tests. AND is true only when both are true. OR is true when at least one is true. NOT turns true into false and false into true",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Logical",
+      "note": "<strong>AND</strong>, <strong>OR</strong> and <strong>NOT</strong> are in this list. You can also type them inside IF."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(OR(B2>=20,C2=\"Yes\"),\"Invite\",\"No\")",
+       "D3": "=IF(OR(B3>=20,C3=\"Yes\"),\"Invite\",\"No\")",
+       "D4": "=IF(OR(B4>=20,C4=\"Yes\"),\"Invite\",\"No\")",
+       "D5": "=IF(OR(B5>=20,C5=\"Yes\"),\"Invite\",\"No\")",
+       "D6": "=IF(OR(B6>=20,C6=\"Yes\"),\"Invite\",\"No\")",
+       "D7": "=IF(OR(B7>=20,C7=\"Yes\"),\"Invite\",\"No\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "C3"
+      ],
+      "target": [
+       "C3"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "after": "<p>Dot has no form but has 20 books, so D5 shows <strong>Invite</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IF(OR(B2>=20,C2=\"Yes\"),\"Invite\",\"No\")",
+       "say": "Invite if either test is true"
+      }
+     ],
+     "remember": [
+      "AND needs all the tests. OR needs only one."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "NOT: turn it round",
+     "html": "<p>Who still needs a reminder? Anyone whose form is <strong>not</strong> Yes.</p><p><strong>NOT</strong> turns true into false, and false into true.</p><!--term-->",
+     "terms": [
+      {
+       "word": "NOT",
+       "say": "Turns true into false, and false into true.",
+       "eg": "=NOT(C2=\"Yes\")",
+       "mark": "NOT"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D2": "=IF(NOT(C2=\"Yes\"),\"Remind\",\"\")",
+       "D3": "=IF(NOT(C3=\"Yes\"),\"Remind\",\"\")",
+       "D4": "=IF(NOT(C4=\"Yes\"),\"Remind\",\"\")",
+       "D5": "=IF(NOT(C5=\"Yes\"),\"Remind\",\"\")",
+       "D6": "=IF(NOT(C6=\"Yes\"),\"Remind\",\"\")",
+       "D7": "=IF(NOT(C7=\"Yes\"),\"Remind\",\"\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [],
+      "target": [],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "lock_all": true
+     },
+     "after": "<p>Ben, Dot and Fay show <strong>Remind</strong>. The <strong>\"\"</strong> shows nothing for the others.</p>",
+     "cheat": [
+      {
+       "code": "=NOT(C2=\"Yes\")",
+       "say": "True when the cell is not Yes"
+      }
+     ],
+     "remember": [
+      "NOT(C2=\"Yes\") gives the same result as C2&lt;&gt;\"Yes\"."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B3 holds 12 and C3 holds No. What does =OR(B3>=20,C3=\"Yes\") show?",
+     "options": [
+      "FALSE",
+      "TRUE",
+      "No",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "Both tests are false, so OR is false.",
+     "title": "Predict the result",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[AND]] needs all the tests to be true.",
+      "[[OR]] needs only one.",
+      "[[NOT]] turns true into false."
+     ],
+     "extra": [
+      "IF",
+      "SUM"
+     ],
+     "explain": "AND means all, OR means at least one, NOT means the opposite."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: help list",
+     "html": "<p>Show <strong>Help</strong> for pupils with <strong>fewer than 5 books</strong> or <strong>no form</strong> (form is No). Everyone else shows <strong>OK</strong>.</p><p>Type the formula in <strong>D2</strong>. Then fill it down to row 7: select D2 to D7 and use <strong>Fill down</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      },
+      "fill": true
+     },
+     "hint": "D2 is =IF(OR(B2<5,C2=\"No\"),\"Help\",\"OK\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows OK",
+       "fail": "D2 should show OK. It shows {got}.",
+       "formula": true,
+       "is": "OK"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows Help",
+       "fail": "D3 should show Help. It shows {got}.",
+       "formula": true,
+       "is": "Help"
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows OK",
+       "fail": "D4 should show OK. It shows {got}.",
+       "formula": true,
+       "is": "OK"
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Help",
+       "fail": "D5 should show Help. It shows {got}.",
+       "formula": true,
+       "is": "Help"
+      },
+      {
+       "type": "value",
+       "cell": "D6",
+       "label": "D6 shows OK",
+       "fail": "D6 should show OK. It shows {got}.",
+       "formula": true,
+       "is": "OK"
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "D7 shows Help",
+       "fail": "D7 should show Help. It shows {got}.",
+       "formula": true,
+       "is": "Help"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses IF",
+       "fail": "D2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses OR",
+       "fail": "D2 should use the OR function, such as =OR(B2:B5). It has {got}.",
+       "name": "OR"
+      }
+     ],
+     "solution": [
+      "D2: =IF(OR(B2<5,C2=\"No\"),\"Help\",\"OK\")",
+      "D3: =IF(OR(B3<5,C3=\"No\"),\"Help\",\"OK\")",
+      "D4: =IF(OR(B4<5,C4=\"No\"),\"Help\",\"OK\")",
+      "D5: =IF(OR(B5<5,C5=\"No\"),\"Help\",\"OK\")",
+      "D6: =IF(OR(B6<5,C6=\"No\"),\"Help\",\"OK\")",
+      "D7: =IF(OR(B7<5,C7=\"No\"),\"Help\",\"OK\")"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: look for and / or",
+      "note": "\"Both\" or \"and\" in the question means <strong>AND</strong>. \"Either\" or \"or\" means <strong>OR</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too strict",
+     "html": "<p>Dot has 20 books, so she should get an <strong>Invite</strong> (20 books <strong>or</strong> a form). <strong>D5</strong> shows No.</p><p>Retype the formula in D5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "C1": "Form returned",
+       "A2": "Ana",
+       "B2": "24",
+       "C2": "Yes",
+       "A3": "Ben",
+       "B3": "12",
+       "C3": "No",
+       "A4": "Cal",
+       "B4": "7",
+       "C4": "Yes",
+       "A5": "Dot",
+       "B5": "20",
+       "C5": "No",
+       "A6": "Eve",
+       "B6": "10",
+       "C6": "Yes",
+       "A7": "Fay",
+       "B7": "3",
+       "C7": "No",
+       "D1": "Result",
+       "D5": "=IF(AND(B5>=20,C5=\"Yes\"),\"Invite\",\"No\")"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D5"
+      ],
+      "target": [
+       "D5"
+      ],
+      "widths": {
+       "C": 130,
+       "D": 120
+      }
+     },
+     "hint": "Change AND to OR.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 shows Invite",
+       "fail": "D5 should show Invite. It shows {got}.",
+       "formula": true,
+       "is": "Invite"
+      },
+      {
+       "type": "uses_function",
+       "cell": "D5",
+       "label": "D5 uses OR",
+       "fail": "D5 should use the OR function, such as =OR(B2:B5). It has {got}.",
+       "name": "OR"
+      }
+     ],
+     "solution": [
+      "D5: =IF(OR(B5>=20,C5=\"Yes\"),\"Invite\",\"No\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empty-cells-in-if",
+   "title": "Empty Cells in IF",
+   "summary": "Test for a blank cell first, so IF does not give an answer for missing data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A blank looks like 0",
+     "html": "<p>Ben and Eve have not handed in their reading lists, so their cells are <strong>empty</strong>. A simple IF still says Keep going, as if they had read 0 books.</p><p>A <strong>blank test</strong> checks for an empty cell.</p><!--term--><p>A <strong>blank answer</strong> makes IF show nothing.</p><!--term--><p>Try it: type <strong>15</strong> in <strong>B3</strong>. Watch <strong>C3</strong>.</p>",
+     "terms": [
+      {
+       "word": "Blank test",
+       "say": "Checks if a cell is empty.",
+       "eg": "B2=\"\""
+      },
+      {
+       "word": "Blank answer",
+       "say": "\"\" makes IF show nothing.",
+       "eg": "=IF(B2=\"\",\"\",IF(B2>=10,\"Award\",\"Keep going\"))",
+       "mark": "\"\""
+      }
+     ],
+     "image": {
+      "src": "excel-igcse/blank-test-first.svg",
+      "alt": "A flow diagram. Is B2 empty? Yes shows nothing. No leads to the question: is B2 10 or more? Yes gives Award, no gives Keep going",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Formulas > Logical > IF",
+      "note": "Or type <strong>=IF(</strong> in the cell. Excel shows <strong>logical_test</strong>, <strong>value_if_true</strong> and <strong>value_if_false</strong> under the cell."
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "24",
+       "A3": "Ben",
+       "A4": "Cal",
+       "B4": "7",
+       "A5": "Dot",
+       "B5": "20",
+       "A6": "Eve",
+       "A7": "Fay",
+       "B7": "10",
+       "C1": "Result",
+       "C2": "=IF(B2=\"\",\"\",IF(B2>=10,\"Award\",\"Keep going\"))",
+       "C3": "=IF(B3=\"\",\"\",IF(B3>=10,\"Award\",\"Keep going\"))",
+       "C4": "=IF(B4=\"\",\"\",IF(B4>=10,\"Award\",\"Keep going\"))",
+       "C5": "=IF(B5=\"\",\"\",IF(B5>=10,\"Award\",\"Keep going\"))",
+       "C6": "=IF(B6=\"\",\"\",IF(B6>=10,\"Award\",\"Keep going\"))",
+       "C7": "=IF(B7=\"\",\"\",IF(B7>=10,\"Award\",\"Keep going\"))"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ],
+      "widths": {
+       "C": 130
+      }
+     },
+     "after": "<p>C3 and C6 show nothing until a number is typed.</p>",
+     "cheat": [
+      {
+       "code": "=IF(B2=\"\",\"\",IF(B2>=10,\"Award\",\"Keep going\"))",
+       "say": "Show nothing for a blank, else judge the number"
+      }
+     ],
+     "remember": [
+      "An empty cell counts as 0 in a number test, so it can get the wrong answer.",
+      "Test for blank first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B3 is empty. What does =IF(B3>=10,\"Award\",\"Keep going\") show?",
+     "options": [
+      "Keep going",
+      "Award",
+      "Nothing",
+      "#VALUE!"
+     ],
+     "answer": 0,
+     "explain": "An empty cell counts as 0 in a number test, and 0>=10 is false.",
+     "title": "Predict the result",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "\"\" is text",
+     "html": "<p>A formula that shows <strong>\"\"</strong> holds <strong>text</strong>, even though the cell looks empty. Excel treats text as bigger than any number.</p><p>So a test such as <strong>C3&gt;=10</strong> on that cell is <strong>true</strong>. Look at <strong>B3</strong> and <strong>C3</strong> below.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Looks empty",
+       "C1": "10 or more?",
+       "A3": "Ben",
+       "B3": "=\"\"",
+       "C3": "=B3>=10"
+      },
+      "cols": 3,
+      "rows": 4,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "open": [],
+      "target": [],
+      "lock_all": true,
+      "widths": {
+       "B": 130
+      }
+     },
+     "after": "<p>If another formula reads a cell like this, test for <strong>\"\"</strong> first.</p>",
+     "remember": [
+      "A formula that shows \"\" holds text, and Excel treats text as bigger than any number."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about blanks.",
+     "code": [
+      "An empty cell counts as [[0]] in a number test.",
+      "Test for [[blank]] first.",
+      "\"\" is treated as [[text]]."
+     ],
+     "extra": [
+      "1",
+      "a number"
+     ],
+     "explain": "Check for a blank before testing the number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: stars with gaps",
+     "html": "<p>Show nothing for a blank. Show <strong>Star</strong> for <strong>20 books or more</strong>, else <strong>Reader</strong>.</p><p>Type the formula in <strong>C2</strong>, then fill it down to row 7.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "24",
+       "A3": "Ben",
+       "A4": "Cal",
+       "B4": "7",
+       "A5": "Dot",
+       "B5": "20",
+       "A6": "Eve",
+       "A7": "Fay",
+       "B7": "10",
+       "C1": "Result"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ],
+      "widths": {
+       "C": 130
+      },
+      "fill": true
+     },
+     "hint": "C2 is =IF(B2=\"\",\"\",IF(B2>=20,\"Star\",\"Reader\")).",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 shows Star",
+       "fail": "C2 should show Star. It shows {got}.",
+       "formula": true,
+       "is": "Star"
+      },
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "C3 shows nothing",
+       "fail": "C3 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "C4 shows Reader",
+       "fail": "C4 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "value",
+       "cell": "C5",
+       "label": "C5 shows Star",
+       "fail": "C5 should show Star. It shows {got}.",
+       "formula": true,
+       "is": "Star"
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "C6 shows nothing",
+       "fail": "C6 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "C7",
+       "label": "C7 shows Reader",
+       "fail": "C7 should show Reader. It shows {got}.",
+       "formula": true,
+       "is": "Reader"
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IF",
+       "fail": "C2 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "C2: =IF(B2=\"\",\"\",IF(B2>=20,\"Star\",\"Reader\"))",
+      "C3: =IF(B3=\"\",\"\",IF(B3>=20,\"Star\",\"Reader\"))",
+      "C4: =IF(B4=\"\",\"\",IF(B4>=20,\"Star\",\"Reader\"))",
+      "C5: =IF(B5=\"\",\"\",IF(B5>=20,\"Star\",\"Reader\"))",
+      "C6: =IF(B6=\"\",\"\",IF(B6>=20,\"Star\",\"Reader\"))",
+      "C7: =IF(B7=\"\",\"\",IF(B7>=20,\"Star\",\"Reader\"))"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: test the edge numbers",
+      "note": "If the rule says <strong>10 or more</strong>, use <strong>&gt;=10</strong>, not <strong>&gt;10</strong>. Check a row that holds exactly 10."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no blank test",
+     "html": "<p>Ben has no number, so <strong>C3</strong> should show nothing. It shows Keep going.</p><p>Retype the formula in C3.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "24",
+       "A3": "Ben",
+       "A4": "Cal",
+       "B4": "7",
+       "A5": "Dot",
+       "B5": "20",
+       "A6": "Eve",
+       "A7": "Fay",
+       "B7": "10",
+       "C1": "Result",
+       "C3": "=IF(B3>=10,\"Award\",\"Keep going\")"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "open": [
+       "C3"
+      ],
+      "target": [
+       "C3"
+      ],
+      "widths": {
+       "C": 130
+      }
+     },
+     "hint": "Test for blank first.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "C3 shows nothing",
+       "fail": "C3 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "uses_function",
+       "cell": "C3",
+       "label": "C3 uses IF",
+       "fail": "C3 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "C3: =IF(B3=\"\",\"\",IF(B3>=10,\"Award\",\"Keep going\"))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Bike Hire",
+   "summary": "Check what you know about IF, nested IF, AND, OR, NOT and blank cells, then try an exam-style task about a bike hire shop.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which part of =IF(B2>=10,\"Award\",\"Keep going\") is the logical test?",
+     "options": [
+      "B2>=10",
+      "\"Award\"",
+      "\"Keep going\"",
+      "IF"
+     ],
+     "answer": 0,
+     "explain": "The logical test is the question IF asks.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula is true only when B2 is 10 or more and C2 is Yes?",
+     "options": [
+      "=AND(B2>=10,C2=\"Yes\")",
+      "=OR(B2>=10,C2=\"Yes\")",
+      "=NOT(B2>=10,C2=\"Yes\")",
+      "=AND(B2>10,C2=\"Yes\")"
+     ],
+     "answer": 0,
+     "explain": "AND needs both tests, and >= includes 10.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "C2 holds No. What does =NOT(C2=\"Yes\") show?",
+     "options": [
+      "TRUE",
+      "FALSE",
+      "Yes",
+      "#NAME?"
+     ],
+     "answer": 0,
+     "explain": "C2=\"Yes\" is false, and NOT turns false into true.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which test is true when B2 is empty?",
+     "options": [
+      "B2=\"\"",
+      "B2>0",
+      "B2=\" \"",
+      "B2<>\"\""
+     ],
+     "answer": 0,
+     "explain": "Two quote marks with nothing between them mean empty.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "B2 holds 5. What does =IF(B2>=8,\"Day\",IF(B2>=4,\"Half\",\"Short\")) show?",
+     "options": [
+      "Half",
+      "Day",
+      "Short",
+      "FALSE"
+     ],
+     "answer": 0,
+     "explain": "5>=8 is false, then 5>=4 is true.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Read the task first",
+     "html": "<p>A bike hire shop keeps each rider's <strong>hours</strong> (B4:B9), <strong>age</strong> (C4:C9) and whether they are a <strong>member</strong> (D4:D9). One number of hours is missing.</p><p>Write each formula in row 4, then fill it down to row 9:</p><ol><li><strong>E (Hire):</strong> nothing if Hours is blank. Otherwise <strong>Day</strong> for 5 hours or more, <strong>Half day</strong> for 2 or more, else <strong>Short</strong>.</li><li><strong>F (Deposit):</strong> <strong>No deposit</strong> if the rider is 18 or older <strong>or</strong> is a member, else <strong>Deposit</strong>.</li><li><strong>G (Lock):</strong> <strong>Free lock</strong> if Hours is 5 or more <strong>and</strong> the rider is a member, else nothing.</li><li><strong>H (Helmet):</strong> use <strong>NOT</strong>. Show <strong>Helmet</strong> if the rider is <strong>not</strong> 16 or older, else nothing.</li></ol>",
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: look for and / or",
+      "note": "\"Both\" or \"and\" in the question means <strong>AND</strong>. \"Either\" or \"or\" means <strong>OR</strong>."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Bike Hire",
+     "html": "<p>Do the steps above. Submit checks some rows in each column.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Bike Hire",
+       "A3": "Name",
+       "B3": "Hours",
+       "C3": "Age",
+       "D3": "Member",
+       "E3": "Hire",
+       "F3": "Deposit",
+       "G3": "Lock",
+       "H3": "Helmet",
+       "A4": "Kim",
+       "B4": "6",
+       "C4": "17",
+       "D4": "Yes",
+       "A5": "Leo",
+       "B5": "3",
+       "C5": "20",
+       "D5": "No",
+       "A6": "Mia",
+       "B6": "1",
+       "C6": "12",
+       "D6": "No",
+       "A7": "Noa",
+       "C7": "15",
+       "D7": "Yes",
+       "A8": "Omar",
+       "B8": "5",
+       "C8": "25",
+       "D8": "Yes",
+       "A9": "Pia",
+       "B9": "2",
+       "C9": "14",
+       "D9": "No"
+      },
+      "cols": 8,
+      "rows": 10,
+      "fill": true,
+      "bold": [
+       "A1",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "F3",
+       "G3",
+       "H3"
+      ],
+      "open": [
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "G4",
+       "G5",
+       "G6",
+       "G7",
+       "G8",
+       "G9",
+       "H4",
+       "H5",
+       "H6",
+       "H7",
+       "H8",
+       "H9"
+      ],
+      "target": [
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "G4",
+       "G5",
+       "G6",
+       "G7",
+       "G8",
+       "G9",
+       "H4",
+       "H5",
+       "H6",
+       "H7",
+       "H8",
+       "H9"
+      ],
+      "widths": {
+       "E": 90,
+       "F": 100,
+       "G": 90,
+       "H": 80
+      }
+     },
+     "hint": "E4 is =IF(B4=\"\",\"\",IF(B4>=5,\"Day\",IF(B4>=2,\"Half day\",\"Short\"))). F4 uses OR, G4 uses AND and H4 uses NOT.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E4",
+       "label": "E4 shows Day",
+       "fail": "E4 should show Day. It shows {got}.",
+       "formula": true,
+       "is": "Day"
+      },
+      {
+       "type": "value",
+       "cell": "E5",
+       "label": "E5 shows Half day",
+       "fail": "E5 should show Half day. It shows {got}.",
+       "formula": true,
+       "is": "Half day"
+      },
+      {
+       "type": "value",
+       "cell": "E6",
+       "label": "E6 shows Short",
+       "fail": "E6 should show Short. It shows {got}.",
+       "formula": true,
+       "is": "Short"
+      },
+      {
+       "type": "value",
+       "cell": "E7",
+       "label": "E7 shows nothing",
+       "fail": "E7 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "E9",
+       "label": "E9 shows Half day",
+       "fail": "E9 should show Half day. It shows {got}.",
+       "formula": true,
+       "is": "Half day"
+      },
+      {
+       "type": "value",
+       "cell": "F4",
+       "label": "F4 shows No deposit",
+       "fail": "F4 should show No deposit. It shows {got}.",
+       "formula": true,
+       "is": "No deposit"
+      },
+      {
+       "type": "value",
+       "cell": "F5",
+       "label": "F5 shows No deposit",
+       "fail": "F5 should show No deposit. It shows {got}.",
+       "formula": true,
+       "is": "No deposit"
+      },
+      {
+       "type": "value",
+       "cell": "F6",
+       "label": "F6 shows Deposit",
+       "fail": "F6 should show Deposit. It shows {got}.",
+       "formula": true,
+       "is": "Deposit"
+      },
+      {
+       "type": "value",
+       "cell": "F9",
+       "label": "F9 shows Deposit",
+       "fail": "F9 should show Deposit. It shows {got}.",
+       "formula": true,
+       "is": "Deposit"
+      },
+      {
+       "type": "value",
+       "cell": "G4",
+       "label": "G4 shows Free lock",
+       "fail": "G4 should show Free lock. It shows {got}.",
+       "formula": true,
+       "is": "Free lock"
+      },
+      {
+       "type": "value",
+       "cell": "G5",
+       "label": "G5 shows nothing",
+       "fail": "G5 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "G8",
+       "label": "G8 shows Free lock",
+       "fail": "G8 should show Free lock. It shows {got}.",
+       "formula": true,
+       "is": "Free lock"
+      },
+      {
+       "type": "value",
+       "cell": "H4",
+       "label": "H4 shows nothing",
+       "fail": "H4 should show nothing. It shows {got}.",
+       "formula": true,
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "H6",
+       "label": "H6 shows Helmet",
+       "fail": "H6 should show Helmet. It shows {got}.",
+       "formula": true,
+       "is": "Helmet"
+      },
+      {
+       "type": "value",
+       "cell": "H9",
+       "label": "H9 shows Helmet",
+       "fail": "H9 should show Helmet. It shows {got}.",
+       "formula": true,
+       "is": "Helmet"
+      },
+      {
+       "type": "uses_function",
+       "cell": "E4",
+       "label": "E4 uses IF",
+       "fail": "E4 should use the IF function, such as =IF(B2:B5). It has {got}.",
+       "name": "IF"
+      },
+      {
+       "type": "uses_function",
+       "cell": "F4",
+       "label": "F4 uses OR",
+       "fail": "F4 should use the OR function, such as =OR(B2:B5). It has {got}.",
+       "name": "OR"
+      },
+      {
+       "type": "uses_function",
+       "cell": "G4",
+       "label": "G4 uses AND",
+       "fail": "G4 should use the AND function, such as =AND(B2:B5). It has {got}.",
+       "name": "AND"
+      },
+      {
+       "type": "uses_function",
+       "cell": "H4",
+       "label": "H4 uses NOT",
+       "fail": "H4 should use the NOT function, such as =NOT(B2:B5). It has {got}.",
+       "name": "NOT"
+      }
+     ],
+     "solution": [
+      "E4: =IF(B4=\"\",\"\",IF(B4>=5,\"Day\",IF(B4>=2,\"Half day\",\"Short\")))",
+      "E5: =IF(B5=\"\",\"\",IF(B5>=5,\"Day\",IF(B5>=2,\"Half day\",\"Short\")))",
+      "E6: =IF(B6=\"\",\"\",IF(B6>=5,\"Day\",IF(B6>=2,\"Half day\",\"Short\")))",
+      "E7: =IF(B7=\"\",\"\",IF(B7>=5,\"Day\",IF(B7>=2,\"Half day\",\"Short\")))",
+      "E8: =IF(B8=\"\",\"\",IF(B8>=5,\"Day\",IF(B8>=2,\"Half day\",\"Short\")))",
+      "E9: =IF(B9=\"\",\"\",IF(B9>=5,\"Day\",IF(B9>=2,\"Half day\",\"Short\")))",
+      "F4: =IF(OR(C4>=18,D4=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "F5: =IF(OR(C5>=18,D5=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "F6: =IF(OR(C6>=18,D6=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "F7: =IF(OR(C7>=18,D7=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "F8: =IF(OR(C8>=18,D8=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "F9: =IF(OR(C9>=18,D9=\"Yes\"),\"No deposit\",\"Deposit\")",
+      "G4: =IF(AND(B4>=5,D4=\"Yes\"),\"Free lock\",\"\")",
+      "G5: =IF(AND(B5>=5,D5=\"Yes\"),\"Free lock\",\"\")",
+      "G6: =IF(AND(B6>=5,D6=\"Yes\"),\"Free lock\",\"\")",
+      "G7: =IF(AND(B7>=5,D7=\"Yes\"),\"Free lock\",\"\")",
+      "G8: =IF(AND(B8>=5,D8=\"Yes\"),\"Free lock\",\"\")",
+      "G9: =IF(AND(B9>=5,D9=\"Yes\"),\"Free lock\",\"\")",
+      "H4: =IF(NOT(C4>=16),\"Helmet\",\"\")",
+      "H5: =IF(NOT(C5>=16),\"Helmet\",\"\")",
+      "H6: =IF(NOT(C6>=16),\"Helmet\",\"\")",
+      "H7: =IF(NOT(C7>=16),\"Helmet\",\"\")",
+      "H8: =IF(NOT(C8>=16),\"Helmet\",\"\")",
+      "H9: =IF(NOT(C9>=16),\"Helmet\",\"\")"
+     ],
+     "excel": {
+      "exam": true,
+      "title": "Exam tip: fill, then check",
+      "note": "Write the formula in the first row, fill it down, then check at least two rows by hand. Look hard at rows with empty cells."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "practice": true,
+     "html": "<p>Open Excel and try the exam task in the real program.</p><ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Type the row 4 formulas, then drag the fill handle down to row 9.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save when you finish (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>).</li></ol><p>The practice file has the data and the steps. Then open the model answer to compare.</p>",
+     "remember": [
+      "Section 5 uses IF, nested IF, AND, OR, NOT and \"\"."
+     ]
+    }
+   ]
+  }
+ ]
+}

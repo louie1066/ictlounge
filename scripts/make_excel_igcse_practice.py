@@ -1,12 +1,14 @@
 """Writes the Excel for IGCSE ICT practice files and model answers into files/excel-igcse/ (one pair per section) and the CSV starter files.
 Run: python3 scripts/make_excel_igcse_practice.py   (needs openpyxl: pip install openpyxl)
 Each practice file has the same task as the section's exam task, so learners can try it in Excel itself. All data is original."""
+import sys
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "excel-igcse"
 OUT.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 BOLD = Font(bold=True)
 NOTE = Font(italic=True, color="1F4E79")
 
@@ -209,8 +211,47 @@ def section_4():
         print("wrote", OUT / name)
 
 
+def section_5():
+    from make_excel_igcse_section5 import BIKES, FORMULAS
+    steps = ["Exam task: Bike Hire. Type each formula in row 4, then fill it down to row 9.",
+             "E: nothing if Hours is blank, else Day (5 or more), Half day (2 or more) or Short.",
+             "F: No deposit if Age is 18 or more OR Member is Yes, else Deposit.",
+             "G: Free lock if Hours is 5 or more AND Member is Yes, else nothing.",
+             "H: use NOT. Helmet if the rider is not 16 or older, else nothing.",
+             "Check two rows by hand, then save: Ctrl + S (Mac: Command + S)."]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        ws["A1"] = "Bike Hire"
+        ws["A1"].font = BOLD
+        for c, h in enumerate(("Name", "Hours", "Age", "Member", "Hire", "Deposit", "Lock", "Helmet"), 1):
+            ws.cell(row=3, column=c, value=h).font = BOLD
+        for r, row in enumerate(BIKES, 4):
+            for c, v in enumerate(row, 1):
+                if v:
+                    ws.cell(row=r, column=c, value=int(v) if v.isdigit() else v)
+        if answer:
+            for letter, f in FORMULAS.items():
+                for r in range(4, 10):
+                    ws[f"{letter}{r}"] = f.replace("B4", f"B{r}").replace("C4", f"C{r}").replace("D4", f"D{r}")
+            ws["J1"] = "Model answer: compare it with your own work."
+            ws["J1"].font = NOTE
+        else:
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=10, value=line).font = BOLD if r == 1 else NOTE
+        for col in "ABCDEFGH":
+            ws.column_dimensions[col].width = 13
+        ws.column_dimensions["J"].width = 90
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-5-model-answer.xlsx" if answer else "section-5-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()
