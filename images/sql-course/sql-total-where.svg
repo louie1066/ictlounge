@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Totals with WHERE. The games table has 1,000 rows. WHERE platform = 'PC' keeps the 246 PC games and leaves out the other 754. SUM(stock) then adds up the stock of the PC games only, and the result is 6794. Without WHERE, the total of all 1,000 games is 29530.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Filter first, then add up</text>
+  <rect x="120" y="56" width="400" height="64" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">games: 1,000 rows</text>
+  <text x="320" y="110" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">stock in every row</text>
+  <path d="M320 124V160" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="164" width="520" height="40" rx="10" fill="#0b1220"/>
+  <text x="76" y="190.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="144.4" y="190.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">platform </text>
+  <text x="247.0" y="190.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
+  <text x="269.8" y="190.0" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'PC'</text>
+  <path d="M320 208V244" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="120" y="248" width="400" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="278" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">246 PC games kept</text>
+  <text x="320" y="302" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">the other 754 are left out</text>
+  <path d="M320 316V352" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="60" y="356" width="520" height="40" rx="10" fill="#0b1220"/>
+  <text x="76" y="382.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="155.8" y="382.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SUM</text>
+  <text x="190.0" y="382.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(stock) </text>
+  <text x="281.2" y="382.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="338.2" y="382.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="20" y="412" width="600" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result: 6794 copies</text>
+  <text x="320" y="460" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">all 1,000 games would give 29530</text>
+</svg>

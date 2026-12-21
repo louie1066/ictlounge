@@ -502,8 +502,103 @@ def section_4():
     write("sql-count-distinct.svg", svg("Three ways to count a column of five cities: Seaview, Seaview, empty, Oakport, Seaview. COUNT(*) counts every row and gives 5. COUNT(city) skips the empty city and gives 4. COUNT(DISTINCT city) counts each different city once and gives 2", parts))
 
 
+ALT5_SUM = 'SUM adds up a column. Four order lines have the quantities 2, 1, 3 and 1. SUM(quantity) adds them: 2 + 1 + 3 + 1 = 7, and the result is one row with one number. COUNT(*) would only count the four rows. In the shop, the 199,985 order lines add up to 314,326 items sold.'
+ALT5_AVG = 'AVG works out the average. Four prices are 10, 20, 30 and 40. SUM adds them to 100, and 100 divided by 4 is an average of 25. ROUND tidies a long number: ROUND(AVG(price), 2) turns 25.855 into 25.86 by keeping 2 decimal places.'
+ALT5_MINMAX = 'MIN and MAX. The prices 29.99, 99.99, 19.99 and 39.99 are in a column. MIN(price) is the smallest, 19.99. MAX(price) is the biggest, 99.99. They give the value, not the whole row. In the shop, the games cost from 4.99 to 99.99.'
+ALT5_REPORT = 'A report with several totals in one query. SELECT COUNT(*), SUM(stock), ROUND(AVG(price), 2), MIN(price), MAX(price) FROM games gives one row: 1000 games, 29530 copies in stock, an average price of 25.86, a cheapest price of 4.99 and a dearest price of 99.99.'
+ALT5_WHERE = "Totals with WHERE. The games table has 1,000 rows. WHERE platform = 'PC' keeps the 246 PC games and leaves out the other 754. SUM(stock) then adds up the stock of the PC games only, and the result is 6794. Without WHERE, the total of all 1,000 games is 29530."
+ALT5_DATE = "Picking part of a date. The date 2025-12-25 is text written year, month, day. strftime('%Y', date) takes the year, 2025. strftime('%m', date) takes the month, 12. strftime('%Y-%m', date) takes the year and month together, 2025-12. In the shop, 2,210 orders were placed in December 2025."
+
+def section_5():
+    """Section 5 Totals and Averages. Numbers are real values from files/sql-course/shop-large.db.gz."""
+    # 1. SUM
+    qty = [["2"], ["1"], ["3"], ["1"]]
+    parts = [text(320, 38, "SUM adds up a column", size=26, bold=True),
+             *grid(30, 62, ["quantity"], qty, [180], size=24, rh=50, hl={(r, 0): BLUE for r in range(4)}),
+             arrow("M222 190H292"),
+             panel(300, 100, 320, 40), *code_lines(314, 126, [[("SUM", KW), ("(quantity)", NAME)]], size=20),
+             text(460, 174, "2 + 1 + 3 + 1", size=22, bold=True),
+             arrow("M460 190V214"),
+             *grid(340, 220, ["SUM(quantity)"], [["7"]], [240], size=26, rh=54, hl={(0, 0): GRN2}),
+             text(460, 350, "one row, one number", size=19),
+             box(20, 372, 600, 94, AMBER, rx=10), text(320, 406, "SUM adds the values. COUNT(*) counts rows.", size=20, bold=True),
+             text(320, 436, "In the shop: 199,985 lines add up to 314,326 items.", size=18)]
+    write("sql-sum.svg", svg(ALT5_SUM, parts))
+
+    # 2. AVG and ROUND
+    parts = [text(320, 38, "AVG and ROUND", size=26, bold=True),
+             *grid(30, 62, ["price"], [["10"], ["20"], ["30"], ["40"]], [150], size=24, rh=38, hl={(r, 0): BLUE for r in range(4)}),
+             arrow("M190 160H250"),
+             box(256, 80, 164, 56, PURPLE, rx=10), text(338, 106, "total", size=19), text(338, 128, "100", size=22, bold=True),
+             text(338, 164, "divided by", size=17),
+             box(256, 176, 164, 56, PURPLE, rx=10), text(338, 202, "how many", size=19), text(338, 224, "4", size=22, bold=True),
+             arrow("M424 156H474"),
+             box(480, 126, 140, 70, GRN2, rx=10), text(550, 156, "average", size=19), text(550, 184, "25", size=26, bold=True),
+             panel(40, 272, 560, 40), *code_lines(56, 298, [[("ROUND", KW), ("(", PUN), ("AVG", KW), ("(price), ", NAME), ("2", NUM), (")", PUN)]], size=20),
+             text(320, 346, "25.855  becomes  25.86", size=24, bold=True),
+             box(20, 372, 600, 94, AMBER, rx=10), text(320, 406, "The 2 is how many decimal places to keep.", size=20, bold=True),
+             text(320, 436, "Use ROUND on every average and every money total.", size=18)]
+    write("sql-avg-round.svg", svg(ALT5_AVG, parts))
+
+    # 3. MIN and MAX
+    vals = ["29.99", "99.99", "19.99", "39.99"]
+    parts = [text(320, 38, "MIN and MAX", size=26, bold=True),
+             *grid(30, 62, ["price"], [[v] for v in vals], [180], size=24, rh=50,
+                   hl={(0, 0): BLUE, (1, 0): PURPLE, (2, 0): GRN2, (3, 0): BLUE}),
+             arrow("M222 138H292"),
+             panel(300, 110, 320, 40), *code_lines(314, 136, [[("MIN", KW), ("(price)", NAME)]], size=20),
+             text(460, 186, "smallest: 19.99", size=22, bold=True, fill=GRN2[1]),
+             panel(300, 214, 320, 40), *code_lines(314, 240, [[("MAX", KW), ("(price)", NAME)]], size=20),
+             text(460, 290, "biggest: 99.99", size=22, bold=True, fill=PURPLE[1]),
+             text(120, 330, "4 prices", size=18),
+             box(20, 372, 600, 94, AMBER, rx=10), text(320, 406, "They give the value, not the whole row.", size=20, bold=True),
+             text(320, 436, "In the shop the games cost 4.99 to 99.99.", size=18)]
+    write("sql-min-max.svg", svg(ALT5_MINMAX, parts))
+
+    # 4. report
+    parts = [text(320, 38, "A report in one row", size=26, bold=True),
+             panel(20, 56, 330, 184),
+             *code_lines(34, 86, [[("SELECT ", KW), ("COUNT", KW), ("(*),", PUN)], [("  SUM", KW), ("(stock),", NAME)], [("  ROUND", KW), ("(", PUN), ("AVG", KW), ("(price),", NAME), (" 2", NUM), (")", PUN), (",", PUN)],
+                                [("  MIN", KW), ("(price),", NAME)], [("  MAX", KW), ("(price)", NAME)], [("FROM ", KW), ("games;", NAME)]], size=19, lh=28),
+             arrow("M180 244V268"),
+             *grid(20, 274, ["games", "copies", "avg", "min", "max"], [["1000", "29530", "25.86", "4.99", "99.99"]], [96, 110, 100, 96, 110], size=18, rh=40,
+                   hl={(0, c): GRN2 for c in range(5)}),
+             text(500, 120, "five functions", size=21, bold=True), text(500, 150, "five numbers", size=21, bold=True),
+             text(500, 180, "one row", size=21, bold=True),
+             box(20, 368, 600, 98, AMBER, rx=10), text(320, 402, "Use a comma between functions. Use AS to name them.", size=19, bold=True),
+             text(320, 432, "Do not add a plain column such as title.", size=18)]
+    write("sql-report.svg", svg(ALT5_REPORT, parts))
+
+    # 5. totals with WHERE
+    parts = [text(320, 38, "Filter first, then add up", size=26, bold=True),
+             box(120, 56, 400, 64, BLUE, rx=10), text(320, 86, "games: 1,000 rows", size=22, bold=True), text(320, 110, "stock in every row", size=17),
+             arrow("M320 124V160"),
+             panel(60, 164, 520, 40), *code_lines(76, 190, [[("WHERE ", KW), ("platform ", NAME), ("= ", PUN), ("'PC'", STR)]], size=19),
+             arrow("M320 208V244"),
+             box(120, 248, 400, 64, GRN2, rx=10), text(320, 278, "246 PC games kept", size=22, bold=True), text(320, 302, "the other 754 are left out", size=17),
+             arrow("M320 316V352"),
+             panel(60, 356, 520, 40), *code_lines(76, 382, [[("SELECT ", KW), ("SUM", KW), ("(stock) ", NAME), ("FROM ", KW), ("games", NAME)]], size=19),
+             box(20, 412, 600, 56, PURPLE, rx=10), text(320, 438, "Result: 6794 copies", size=22, bold=True),
+             text(320, 460, "all 1,000 games would give 29530", size=17)]
+    write("sql-total-where.svg", svg(ALT5_WHERE, parts))
+
+    # 6. strftime
+    rows5 = [("%Y", "2025"), ("%m", "12"), ("%Y-%m", "2025-12")]
+    parts = [text(320, 38, "Picking part of a date", size=26, bold=True),
+             box(170, 56, 300, 60, BLUE, rx=10), text(320, 98, "2025-12-25", size=32, bold=True, mono=True)]
+    for i, (code, ans) in enumerate(rows5):
+        y = 150 + i * 70
+        parts += [panel(30, y, 340, 48), *code_lines(44, y + 31, [[("strftime", KW), ("('", PUN), (code, STR), ("', date)", NAME)]], size=19),
+                  arrow(f"M376 {y + 24}H420"),
+                  box(426, y, 190, 48, GRN2, rx=10), text(521, y + 32, ans, size=24, bold=True, mono=True)]
+    parts += [box(20, 372, 600, 94, AMBER, rx=10), text(320, 404, "The answer is text, so write it in quotes.", size=20, bold=True),
+              text(320, 434, "strftime('%Y', order_date) = '2025'", size=19, mono=True)]
+    write("sql-strftime.svg", svg(ALT5_DATE, parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

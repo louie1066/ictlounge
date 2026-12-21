@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A report with several totals in one query. SELECT COUNT(*), SUM(stock), ROUND(AVG(price), 2), MIN(price), MAX(price) FROM games gives one row: 1000 games, 29530 copies in stock, an average price of 25.86, a cheapest price of 4.99 and a dearest price of 99.99.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A report in one row</text>
+  <rect x="20" y="56" width="330" height="184" rx="10" fill="#0b1220"/>
+  <text x="34" y="86" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="113.8" y="86" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT</text>
+  <text x="170.8" y="86" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(*),</text>
+  <text x="34" y="114" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  SUM</text>
+  <text x="91.0" y="114" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(stock),</text>
+  <text x="34" y="142" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  ROUND</text>
+  <text x="113.8" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <text x="125.2" y="142" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AVG</text>
+  <text x="159.4" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price),</text>
+  <text x="250.60000000000002" y="142" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> 2</text>
+  <text x="273.40000000000003" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="284.8" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">,</text>
+  <text x="34" y="170" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  MIN</text>
+  <text x="91.0" y="170" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price),</text>
+  <text x="34" y="198" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  MAX</text>
+  <text x="91.0" y="198" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price)</text>
+  <text x="34" y="226" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="91.0" y="226" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games;</text>
+  <path d="M180 244V268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="274" width="512" height="80" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="21" y="275" width="510" height="39" fill="#f1f5f9"/>
+  <text x="28" y="301.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="124" y="301.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">copies</text>
+  <text x="234" y="301.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">avg</text>
+  <text x="334" y="301.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">min</text>
+  <text x="430" y="301.2" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">max</text>
+  <rect x="22" y="316" width="92" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="28" y="341.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1000</text>
+  <rect x="118" y="316" width="106" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="124" y="341.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">29530</text>
+  <rect x="228" y="316" width="96" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="234" y="341.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">25.86</text>
+  <rect x="328" y="316" width="92" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="334" y="341.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">4.99</text>
+  <rect x="424" y="316" width="106" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="430" y="341.2" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">99.99</text>
+  <path d="M116 274V354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M226 274V354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M326 274V354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M422 274V354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M20 314H532" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="500" y="120" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">five functions</text>
+  <text x="500" y="150" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">five numbers</text>
+  <text x="500" y="180" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">one row</text>
+  <rect x="20" y="368" width="600" height="98" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="402" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use a comma between functions. Use AS to name them.</text>
+  <text x="320" y="432" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Do not add a plain column such as title.</text>
+</svg>

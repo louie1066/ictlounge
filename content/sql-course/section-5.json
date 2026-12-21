@@ -1,0 +1,2094 @@
+{
+ "lessons": [
+  {
+   "id": "sum",
+   "title": "SUM: Adding Up",
+   "summary": "Add up a whole column with SUM, such as all the items the shop has sold.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Adding up a column",
+     "html": "<p>Counting tells you <em>how many rows</em>. Sometimes you want to <em>add up the numbers</em> in a column instead.</p><p>The order_items table has a <code>quantity</code> column: how many copies of a game were in one order line. <strong>SUM</strong> adds up every value in a column.</p><!--term--><p>The answer is a <strong>total</strong>: one number, the sum of all the values.</p><!--term--><p class=\"pc-dbnote\">This section uses the shop's <strong>big data set</strong> again. If you have not downloaded it yet, press <strong>Download the data set</strong> above the editor (about 3 MB). Your browser keeps it, so you only download it once.</p>",
+     "terms": [
+      {
+       "word": "SUM",
+       "say": "Adds up all the values in a column.",
+       "eg": "SUM(quantity)",
+       "mark": "SUM"
+      },
+      {
+       "word": "Total",
+       "say": "The answer you get when you add numbers up.",
+       "eg": "314,326 items",
+       "mark": "314,326"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-sum.svg",
+      "alt": "SUM adds up a column. Four order lines have the quantities 2, 1, 3 and 1. SUM(quantity) adds them: 2 + 1 + 3 + 1 = 7, and the result is one row with one number. COUNT(*) would only count the four rows. In the shop, the 199,985 order lines add up to 314,326 items sold.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT SUM(quantity)",
+      "FROM order_items;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>One row with one number: 314326 items sold.</li><li>There are 199985 order lines, but each line can hold 1, 2 or 3 copies, so the total is bigger.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT SUM(quantity) FROM order_items;",
+       "say": "Adds up every value in the column."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SELECT SUM(quantity) FROM order_items show?",
+     "options": [
+      "One row with the total of all the quantities",
+      "199985 rows, one for each order line",
+      "The number of order lines",
+      "The biggest quantity"
+     ],
+     "answer": 0,
+     "explain": "SUM gives one number: all the quantities added together. COUNT(*) is the one that counts the rows."
+    },
+    {
+     "type": "learn",
+     "title": "SUM and COUNT are different",
+     "html": "<p>The games table has a <code>stock</code> column: how many copies the shop has on the shelf. SUM adds them all up. Use <strong>AS</strong> to give the total a clear name.</p><p>SUM works on <strong>numbers</strong>. It leaves out empty values (NULL), and it cannot add up words.</p>",
+     "code": [
+      "SELECT SUM(stock) AS copies",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>29530 copies are on the shelves.</li><li>The shop has 1,000 games, so COUNT(*) would give 1000. SUM gives the copies.</li></ul>",
+     "cheat": [
+      {
+       "code": "SUM(stock) AS copies",
+       "say": "SUM adds. COUNT(*) counts rows."
+      }
+     ],
+     "remember": [
+      "SUM adds up the values in a column and gives one number.",
+      "It works on numbers, not text.",
+      "<code>SUM(quantity)</code> is the items sold. <code>COUNT(*)</code> is the rows.",
+      "Empty values (NULL) are left out."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: what number will this show? Choose, then run the query to check.",
+     "code": [
+      "SELECT SUM(quantity)",
+      "FROM order_items",
+      "WHERE quantity = 3;"
+     ],
+     "options": [
+      "85878",
+      "28626",
+      "3",
+      "314326"
+     ],
+     "answer": 0,
+     "explain": "28,626 order lines have a quantity of 3. Each one adds 3, so SUM gives 85878. The number 28626 is how many rows match, and that is what COUNT(*) would show."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query so it adds up the stock of all the games.",
+     "code": [
+      "SELECT [[SUM]](stock)",
+      "FROM [[games]];"
+     ],
+     "extra": [
+      "COUNT",
+      "order_items",
+      "ADD"
+     ],
+     "explain": "SUM adds up the values in the stock column. The stock column is in the games table."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: adding up words",
+     "html": "<p>This query should add up the <strong>stock</strong> of all the games. It runs, but it shows 0. Press <strong>Run</strong>, then fix the bug.</p>",
+     "starter": [
+      "SELECT SUM(title)",
+      "FROM games;"
+     ],
+     "hint": "SUM adds numbers. Change title to the column that holds the number of copies.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the copies in stock: 29530",
+       "fail": "Add up the stock column of the games table."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUM",
+       "fail": "Add up the values with <code>SUM</code>.",
+       "min": 1,
+       "word": "SUM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT SUM(stock)",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: all the items sold",
+     "html": "<p>Add up the <strong>quantity</strong> column of the order_items table. Call the result column <strong>items_sold</strong>.</p>",
+     "starter": [
+      "-- Items sold"
+     ],
+     "hint": "SELECT SUM(quantity) AS items_sold, then FROM order_items;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "items_sold"
+       ],
+       "label": "Shows the columns items_sold in that order",
+       "fail": "Show exactly these columns, in this order: <code>items_sold</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the items sold: 314326",
+       "fail": "Add up the quantity column."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUM",
+       "fail": "Add up the values with <code>SUM</code>.",
+       "min": 1,
+       "word": "SUM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Items sold",
+      "SELECT SUM(quantity)",
+      "  AS items_sold",
+      "FROM order_items;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: copies of one game",
+     "html": "<p>Game number 1 is <em>Space Racer</em>. How many copies of it have been sold?</p><ul><li>Add up the <strong>quantity</strong> of the order lines where <strong>game_id</strong> is 1.</li></ul>",
+     "starter": [
+      "-- Copies of game 1"
+     ],
+     "hint": "SELECT SUM(quantity) FROM order_items WHERE game_id = 1;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the copies sold: 330",
+       "fail": "Add up the quantity of the order lines with game_id 1."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the order lines with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUM",
+       "fail": "Add up the values with <code>SUM</code>.",
+       "min": 1,
+       "word": "SUM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Copies of game 1",
+      "SELECT SUM(quantity)",
+      "FROM order_items",
+      "WHERE game_id = 1;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "avg-round",
+   "title": "AVG and ROUND",
+   "summary": "Work out an average with AVG, and tidy a long number with ROUND.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The average",
+     "html": "<p>The <strong>average</strong> is the total divided by how many values there are. In SQL, <strong>AVG</strong> works it out for you.</p><!--term--><p>AVG adds up all 1,000 prices, then divides by 1,000.</p>",
+     "terms": [
+      {
+       "word": "AVG",
+       "say": "Works out the average: the total divided by how many values.",
+       "eg": "AVG(price)",
+       "mark": "AVG"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-avg-round.svg",
+      "alt": "AVG works out the average. Four prices are 10, 20, 30 and 40. SUM adds them to 100, and 100 divided by 4 is an average of 25. ROUND tidies a long number: ROUND(AVG(price), 2) turns 25.855 into 25.86 by keeping 2 decimal places.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT AVG(price)",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>The average price is 25.855.</li><li>Like SUM, AVG works on numbers and leaves out empty values.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT AVG(price) FROM games;",
+       "say": "The total divided by how many values."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does AVG(price) work out?",
+     "options": [
+      "The total of the prices divided by how many prices",
+      "The biggest price",
+      "The price that appears most often",
+      "How many prices there are"
+     ],
+     "answer": 0,
+     "explain": "AVG is the average: add the values up, then divide by how many there are."
+    },
+    {
+     "type": "learn",
+     "title": "Tidying with ROUND",
+     "html": "<p>An average can have a very long tail of digits. Try AVG(quantity) and you get 1.5717478810910819.</p><p><strong>ROUND</strong> rounds a number to the digits you choose. The number after the comma is how many <strong>decimal places</strong> to keep: the digits after the point.</p><!--term--><p>25.86 has 2 decimal places.</p><!--term-->",
+     "terms": [
+      {
+       "word": "ROUND",
+       "say": "Rounds a number to the digits you choose.",
+       "eg": "ROUND(AVG(price), 2)",
+       "mark": "ROUND"
+      },
+      {
+       "word": "Decimal places",
+       "say": "The digits after the point.",
+       "eg": "25.86 has 2",
+       "mark": "25.86"
+      }
+     ],
+     "code": [
+      "SELECT ROUND(AVG(quantity), 2)",
+      "FROM order_items;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>The average is 1.57 copies for each order line.</li><li>Change the 2 to 1 and run it again: 1.6.</li></ul>",
+     "cheat": [
+      {
+       "code": "ROUND(AVG(price), 2)",
+       "say": "Keeps 2 decimal places."
+      }
+     ],
+     "remember": [
+      "AVG is the total divided by how many values.",
+      "<code>ROUND(AVG(price), 2)</code> keeps 2 decimal places.",
+      "Empty values are left out of the average."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: the average stock is 29.53. What will this show? Choose, then run the query to check.",
+     "code": [
+      "SELECT ROUND(AVG(stock), 1)",
+      "FROM games;"
+     ],
+     "options": [
+      "29.5",
+      "29.53",
+      "30",
+      "295"
+     ],
+     "answer": 0,
+     "explain": "The 1 means one decimal place, so 29.53 becomes 29.5."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the average price with 2 decimal places.",
+     "code": [
+      "SELECT [[ROUND]](AVG(price), [[2]])",
+      "FROM games;"
+     ],
+     "extra": [
+      "SUM",
+      "1",
+      "MAX"
+     ],
+     "explain": "AVG works out the average, and ROUND(..., 2) keeps 2 decimal places: 25.86."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many digits",
+     "html": "<p>This query should show the average price with <strong>2 decimal places</strong>: 25.86. It runs, but shows 25.855. Press <strong>Run</strong>, then fix the bug.</p>",
+     "starter": [
+      "SELECT AVG(price)",
+      "FROM games;"
+     ],
+     "hint": "Wrap AVG(price) in ROUND, and add , 2 for two decimal places.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the average price: 25.86",
+       "fail": "Show the average price rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT ROUND(AVG(price), 2)",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: average quantity",
+     "html": "<p>Work out the average <strong>quantity</strong> of the order_items table, with <strong>2 decimal places</strong>. Call the result column <strong>avg_quantity</strong>.</p>",
+     "starter": [
+      "-- Average quantity"
+     ],
+     "hint": "SELECT ROUND(AVG(quantity), 2) AS avg_quantity, then FROM order_items;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "avg_quantity"
+       ],
+       "label": "Shows the columns avg_quantity in that order",
+       "fail": "Show exactly these columns, in this order: <code>avg_quantity</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the average quantity: 1.57",
+       "fail": "Show the average quantity rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Average quantity",
+      "SELECT ROUND(AVG(quantity), 2)",
+      "  AS avg_quantity",
+      "FROM order_items;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: average price, 1 decimal place",
+     "html": "<p>Work out the average <strong>price</strong> of the games with <strong>1 decimal place</strong>. Call the result column <strong>avg_price</strong>.</p>",
+     "starter": [
+      "-- Average price"
+     ],
+     "hint": "SELECT ROUND(AVG(price), 1) AS avg_price, then FROM games;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "avg_price"
+       ],
+       "label": "Shows the columns avg_price in that order",
+       "fail": "Show exactly these columns, in this order: <code>avg_price</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the average price: 25.9",
+       "fail": "Show the average price rounded to 1 decimal place."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Average price",
+      "SELECT ROUND(AVG(price), 1)",
+      "  AS avg_price",
+      "FROM games;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min-max",
+   "title": "MIN and MAX",
+   "summary": "Find the smallest and the biggest value in a column, for numbers, dates and text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Smallest and biggest",
+     "html": "<p><strong>MIN</strong> finds the smallest value in a column.</p><!--term--><p><strong>MAX</strong> finds the biggest value.</p><!--term--><p>You can use both in one query. The answer is one row with two numbers.</p>",
+     "terms": [
+      {
+       "word": "MIN",
+       "say": "The smallest value in a column.",
+       "eg": "MIN(price)",
+       "mark": "MIN"
+      },
+      {
+       "word": "MAX",
+       "say": "The biggest value in a column.",
+       "eg": "MAX(price)",
+       "mark": "MAX"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-min-max.svg",
+      "alt": "MIN and MAX. The prices 29.99, 99.99, 19.99 and 39.99 are in a column. MIN(price) is the smallest, 19.99. MAX(price) is the biggest, 99.99. They give the value, not the whole row. In the shop, the games cost from 4.99 to 99.99.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT MIN(price),",
+      "  MAX(price)",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>The cheapest game costs 4.99 and the dearest costs 99.99.</li><li>You do not need ORDER BY, and the 1,000 rows are not shown.</li></ul>",
+     "cheat": [
+      {
+       "code": "MIN(price), MAX(price)",
+       "say": "The smallest and the biggest value."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which query shows the smallest stock?",
+     "options": [
+      "SELECT MIN(stock) FROM games;",
+      "SELECT SMALLEST(stock) FROM games;",
+      "SELECT LOW(stock) FROM games;",
+      "SELECT MIN FROM games;"
+     ],
+     "answer": 0,
+     "explain": "MIN(stock) gives the smallest value in the stock column. Put the column name inside the brackets."
+    },
+    {
+     "type": "learn",
+     "title": "Dates and text too",
+     "html": "<p>MIN and MAX also work on dates and on text.</p><ul><li>For dates, MIN is the oldest date and MAX is the newest.</li><li>For text, MIN is first in A to Z order and MAX is last.</li></ul><p>This gives the first and last day that the shop got an order.</p>",
+     "code": [
+      "SELECT MIN(order_date),",
+      "  MAX(order_date)",
+      "FROM orders;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>The first order was on 2023-01-01 and the last was on 2026-11-30.</li><li>Try <code>MIN(title)</code> on the games: Atomic Builder is first from A to Z.</li></ul>",
+     "cheat": [
+      {
+       "code": "MIN(order_date)",
+       "say": "The oldest date. MAX is the newest."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which row is it?",
+     "html": "<p>MIN and MAX give you the <strong>value</strong>, not the row. They tell you the biggest price is 99.99, but not which game costs it.</p><p>To see the whole row, use ORDER BY with LIMIT 1 from Section 4.</p>",
+     "code": [
+      "SELECT title, price",
+      "FROM games",
+      "ORDER BY price DESC, title",
+      "LIMIT 1;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Golden Comet Quest is the dearest game, at 99.99.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY price DESC LIMIT 1",
+       "say": "Shows the row that has the biggest value."
+      }
+     ],
+     "remember": [
+      "MIN is the smallest value and MAX is the biggest.",
+      "They work on numbers, dates and text. For dates, MIN is the oldest.",
+      "They give the value, not the row. To see which game, use ORDER BY with <code>LIMIT 1</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: what number will this show? Choose, then run the query to check.",
+     "code": [
+      "SELECT MAX(stock)",
+      "FROM games;"
+     ],
+     "options": [
+      "59",
+      "29530",
+      "0",
+      "1000"
+     ],
+     "answer": 0,
+     "explain": "MAX gives the biggest single stock value: 59. The number 29530 is the total of all the stock, and that is what SUM gives."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the smallest and the biggest stock.",
+     "code": [
+      "SELECT [[MIN]](stock),",
+      "  [[MAX]](stock)",
+      "FROM games;"
+     ],
+     "extra": [
+      "SUM",
+      "AVG",
+      "LOW"
+     ],
+     "explain": "MIN gives the smallest value and MAX gives the biggest."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong end",
+     "html": "<p>This query should show the <strong>newest</strong> order date. It runs, but it shows the oldest. Press <strong>Run</strong>, then fix the bug.</p>",
+     "starter": [
+      "SELECT MIN(order_date)",
+      "  AS last_order",
+      "FROM orders;"
+     ],
+     "hint": "The newest date is the biggest. Change MIN to MAX.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the newest order date: 2026-11-30",
+       "fail": "Show the newest order_date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses MAX",
+       "fail": "Find the biggest value with <code>MAX</code>.",
+       "min": 1,
+       "word": "MAX"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT MAX(order_date)",
+      "  AS last_order",
+      "FROM orders;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: first and last customer",
+     "html": "<p>Show the oldest and the newest <strong>joined</strong> date of the customers.</p><ul><li>Call the columns <strong>first_joined</strong> and <strong>last_joined</strong>.</li></ul>",
+     "starter": [
+      "-- First and last joined"
+     ],
+     "hint": "SELECT MIN(joined) AS first_joined, MAX(joined) AS last_joined, then FROM customers;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "first_joined",
+        "last_joined"
+       ],
+       "label": "Shows the columns first_joined, last_joined in that order",
+       "fail": "Show exactly these columns, in this order: <code>first_joined, last_joined</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 2019-01-01 and 2026-11-30",
+       "fail": "Show the oldest and the newest joined date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses MIN",
+       "fail": "Find the smallest value with <code>MIN</code>.",
+       "min": 1,
+       "word": "MIN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses MAX",
+       "fail": "Find the biggest value with <code>MAX</code>.",
+       "min": 1,
+       "word": "MAX"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- First and last joined",
+      "SELECT MIN(joined)",
+      "  AS first_joined,",
+      "  MAX(joined)",
+      "  AS last_joined",
+      "FROM customers;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the dearest game",
+     "html": "<p>Show the <strong>title</strong> and <strong>price</strong> of the dearest game, not just the price.</p><ul><li>Use ORDER BY and LIMIT 1, with the title as a tie-breaker.</li></ul>",
+     "starter": [
+      "-- The dearest game"
+     ],
+     "hint": "ORDER BY price DESC, title, then LIMIT 1;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "title",
+        "price"
+       ],
+       "label": "Shows the columns title, price in that order",
+       "fail": "Show exactly these columns, in this order: <code>title, price</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows Golden Comet Quest, 99.99",
+       "fail": "Show the dearest game: its title and price.",
+       "order": true
+      },
+      {
+       "type": "row_count",
+       "is": 1,
+       "label": "Shows one row",
+       "fail": "Keep one row with <code>LIMIT 1</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LIMIT",
+       "fail": "Keep one row with <code>LIMIT 1</code>.",
+       "min": 1,
+       "word": "LIMIT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The dearest game",
+      "SELECT title, price",
+      "FROM games",
+      "ORDER BY price DESC, title",
+      "LIMIT 1;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "title": "Several Totals in One Query",
+   "summary": "Put COUNT, SUM, AVG, MIN and MAX in one SELECT to make a short report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A report in one row",
+     "html": "<p>You can use many functions in one SELECT. Put a comma between them, and use AS to name each one.</p><p>A query that shows several totals together is a <strong>report</strong>. This one is a report on the whole games table.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Report",
+       "say": "A query that shows several totals together.",
+       "eg": "COUNT, SUM and AVG in one query",
+       "mark": "SUM"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-report.svg",
+      "alt": "A report with several totals in one query. SELECT COUNT(*), SUM(stock), ROUND(AVG(price), 2), MIN(price), MAX(price) FROM games gives one row: 1000 games, 29530 copies in stock, an average price of 25.86, a cheapest price of 4.99 and a dearest price of 99.99.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT COUNT(*) AS games,",
+      "  SUM(stock) AS copies,",
+      "  ROUND(AVG(price), 2)",
+      "    AS avg_price,",
+      "  MIN(price) AS cheapest,",
+      "  MAX(price) AS dearest",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>One row with five numbers: 1000 games, 29530 copies, an average price of 25.86, a cheapest price of 4.99 and a dearest price of 99.99.</li><li>The query is long, so each function has its own line.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT COUNT(*), SUM(x), MAX(x)",
+       "say": "Several functions, with commas between them."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many rows does SELECT COUNT(*), SUM(stock) FROM games give?",
+     "options": [
+      "One row with two numbers",
+      "Two rows with one number each",
+      "1,000 rows",
+      "No rows"
+     ],
+     "answer": 0,
+     "explain": "A query with only functions works on the whole table and gives one row. There is one column for each function."
+    },
+    {
+     "type": "learn",
+     "title": "Do not mix in a plain column",
+     "html": "<p>What if you add a plain column, such as <code>title</code>, next to a function?</p><p>SUM gives one number for the whole table, but there are 1,000 titles. SQL has to pick one title, and it is not a title that means anything. The answer is wrong, even though it runs.</p><p>So keep a report to functions only.</p>",
+     "code": [
+      "SELECT title, SUM(stock)",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>One row, with one title that is just a pick. It is not the game with the most stock.</li><li>SQL Intermediate shows how to get a total for each group.</li></ul>",
+     "cheat": [
+      {
+       "code": "COUNT(*) AS n, SUM(x) AS total",
+       "say": "Name every function with AS."
+      }
+     ],
+     "remember": [
+      "Put several functions in one SELECT, with commas between them.",
+      "Use AS to name each one.",
+      "A query with only functions gives one row. Do not mix in a plain column such as title."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: which two numbers will this show? Choose, then run the query to check.",
+     "code": [
+      "SELECT COUNT(*) AS lines,",
+      "  SUM(quantity) AS items",
+      "FROM order_items;"
+     ],
+     "options": [
+      "199985 and 314326",
+      "314326 and 199985",
+      "199985 and 199985",
+      "1 and 1"
+     ],
+     "answer": 0,
+     "explain": "There are 199985 order lines, and they hold 314326 items in all. Some lines have 2 or 3 copies, so the items are more than the lines."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the cheapest and the dearest price.",
+     "code": [
+      "SELECT MIN(price) AS cheapest[[,]]",
+      "  MAX(price) AS dearest",
+      "FROM games;"
+     ],
+     "extra": [
+      ";",
+      "AND",
+      "+"
+     ],
+     "explain": "A comma goes between the functions. AND and + do not work here."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a missing comma",
+     "html": "<p>This query should show the cheapest and the dearest price. It stops with an error. Press <strong>Run</strong>, read the yellow box, then fix the bug.</p>",
+     "starter": [
+      "SELECT MIN(price) AS cheapest",
+      "  MAX(price) AS dearest",
+      "FROM games;"
+     ],
+     "hint": "Put a comma after cheapest.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 4.99 and 99.99",
+       "fail": "Show the smallest and the biggest price."
+      },
+      {
+       "type": "uses",
+       "label": "Uses MAX",
+       "fail": "Find the biggest value with <code>MAX</code>.",
+       "min": 1,
+       "word": "MAX"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT MIN(price) AS cheapest,",
+      "  MAX(price) AS dearest",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an orders report",
+     "html": "<p>Make a report on the <strong>orders</strong> table with three columns.</p><ul><li><strong>orders</strong>: how many orders.</li><li><strong>first_order</strong>: the oldest order_date.</li><li><strong>last_order</strong>: the newest order_date.</li></ul>",
+     "starter": [
+      "-- Orders report"
+     ],
+     "hint": "COUNT(*) AS orders, MIN(order_date) AS first_order, MAX(order_date) AS last_order",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "orders",
+        "first_order",
+        "last_order"
+       ],
+       "label": "Shows the columns orders, first_order, last_order in that order",
+       "fail": "Show exactly these columns, in this order: <code>orders, first_order, last_order</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 100000, 2023-01-01 and 2026-11-30",
+       "fail": "Count the orders and show the oldest and newest order_date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses COUNT",
+       "fail": "Count the rows with <code>COUNT(*)</code>.",
+       "min": 1,
+       "word": "COUNT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Orders report",
+      "SELECT COUNT(*) AS orders,",
+      "  MIN(order_date)",
+      "    AS first_order,",
+      "  MAX(order_date)",
+      "    AS last_order",
+      "FROM orders;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a stock report",
+     "html": "<p>Make a report on the <strong>stock</strong> of the games with three columns.</p><ul><li><strong>copies</strong>: the total stock.</li><li><strong>avg_stock</strong>: the average stock, with 1 decimal place.</li><li><strong>most_stock</strong>: the biggest stock.</li></ul>",
+     "starter": [
+      "-- Stock report"
+     ],
+     "hint": "SUM(stock) AS copies, ROUND(AVG(stock), 1) AS avg_stock, MAX(stock) AS most_stock",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "copies",
+        "avg_stock",
+        "most_stock"
+       ],
+       "label": "Shows the columns copies, avg_stock, most_stock in that order",
+       "fail": "Show exactly these columns, in this order: <code>copies, avg_stock, most_stock</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 29530, 29.5 and 59",
+       "fail": "Add up the stock, average it with 1 decimal place, and find the biggest."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the average with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Stock report",
+      "SELECT SUM(stock) AS copies,",
+      "  ROUND(AVG(stock), 1)",
+      "    AS avg_stock,",
+      "  MAX(stock)",
+      "    AS most_stock",
+      "FROM games;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "totals-where",
+   "title": "Totals with WHERE",
+   "summary": "Use WHERE to total only some rows, such as the stock of one platform, and work out the value of the stock.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Filter first, then add up",
+     "html": "<p>Add WHERE to a SUM, AVG, MIN or MAX query. SQL first keeps only the rows where the condition is true. This is a <strong>filter</strong>.</p><!--term--><p>Then the function works on those rows only. The other rows are not used.</p>",
+     "terms": [
+      {
+       "word": "Filter",
+       "say": "To keep only the rows you want before the total is worked out.",
+       "eg": "WHERE platform = 'PC'",
+       "mark": "WHERE"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-total-where.svg",
+      "alt": "Totals with WHERE. The games table has 1,000 rows. WHERE platform = 'PC' keeps the 246 PC games and leaves out the other 754. SUM(stock) then adds up the stock of the PC games only, and the result is 6794. Without WHERE, the total of all 1,000 games is 29530.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT SUM(stock) AS pc_copies",
+      "FROM games",
+      "WHERE platform = 'PC';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>The 246 PC games have 6794 copies on the shelves.</li><li>Take the WHERE line away and run it again: 29530 copies for all the games.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT SUM(x) FROM t WHERE ...",
+       "say": "Adds up only the rows where the test is true."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does WHERE do in SELECT SUM(stock) FROM games WHERE platform = 'PC'?",
+     "options": [
+      "Keeps only the PC games, then SUM adds up their stock",
+      "Adds up all the stock, then hides the other platforms",
+      "Sorts the games by platform",
+      "Counts the PC games"
+     ],
+     "answer": 0,
+     "explain": "WHERE comes first and keeps the matching rows. SUM then works on those rows only."
+    },
+    {
+     "type": "learn",
+     "title": "The value of the stock",
+     "html": "<p>You can do a calculation inside a function. <code>price * stock</code> works out the value of the copies of one game. SUM then adds up all of those values.</p><p>This is the <strong>stock value</strong>: what the copies on the shelves would cost at full price. It is not money taken in.</p><p>The answer is a decimal, so use ROUND to keep 2 decimal places.</p>",
+     "code": [
+      "SELECT ROUND(",
+      "  SUM(price * stock), 2)",
+      "  AS stock_value",
+      "FROM games;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>The stock value of the whole shop is 758156.7.</li><li>Add <code>WHERE genre = 'Puzzle'</code> as a last line: 110862.68.</li></ul>",
+     "cheat": [
+      {
+       "code": "ROUND(SUM(price * stock), 2)",
+       "say": "Adds up the value of the stock."
+      }
+     ],
+     "remember": [
+      "WHERE keeps the rows you want first. The function then works on those rows only.",
+      "A total with no WHERE covers every row in the table.",
+      "ROUND any money or average."
+     ]
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: 32 games have a stock of 0. What number will this show? Choose, then run the query to check.",
+     "code": [
+      "SELECT SUM(stock)",
+      "FROM games",
+      "WHERE stock = 0;"
+     ],
+     "options": [
+      "0",
+      "32",
+      "29530",
+      "1000"
+     ],
+     "answer": 0,
+     "explain": "The 32 matching games all have a stock of 0, so the total is 0. The number 32 is how many rows match, and that is what COUNT(*) would show."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the stock of the Sport games.",
+     "code": [
+      "SELECT SUM(stock)",
+      "FROM games",
+      "[[WHERE]] genre = [['Sport']];"
+     ],
+     "extra": [
+      "ORDER BY",
+      "Sport",
+      "'sport'"
+     ],
+     "explain": "WHERE keeps the Sport games. Text goes in single quotes."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: an empty answer",
+     "html": "<p>This query should add up the stock of the <strong>Console</strong> games. It runs, but the answer is empty. Press <strong>Run</strong>, then fix the bug.</p>",
+     "starter": [
+      "SELECT SUM(stock)",
+      "FROM games",
+      "WHERE platform = 'console';"
+     ],
+     "hint": "With = the capital letters must match. Write 'Console'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the stock of the Console games",
+       "fail": "Add up the stock of the games where the platform is Console."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the Console games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT SUM(stock)",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Racing prices",
+     "html": "<p>Work out the average <strong>price</strong> of the <strong>Racing</strong> games, with 2 decimal places.</p>",
+     "starter": [
+      "-- Average Racing price"
+     ],
+     "hint": "SELECT ROUND(AVG(price), 2) FROM games WHERE genre = 'Racing';",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the average Racing price: 24.87",
+       "fail": "Show the average price of the Racing games, rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the Racing games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Average Racing price",
+      "SELECT ROUND(AVG(price), 2)",
+      "FROM games",
+      "WHERE genre = 'Racing';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Puzzle stock value",
+     "html": "<p>Work out the <strong>stock value</strong> of the <strong>Puzzle</strong> games: the price times the stock, added up, with 2 decimal places.</p>",
+     "starter": [
+      "-- Puzzle stock value"
+     ],
+     "hint": "ROUND(SUM(price * stock), 2) with WHERE genre = 'Puzzle'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the Puzzle stock value: 110862.68",
+       "fail": "Add up price * stock for the Puzzle games, rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the Puzzle games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Puzzle stock value",
+      "SELECT ROUND(",
+      "  SUM(price * stock), 2)",
+      "FROM games",
+      "WHERE genre = 'Puzzle';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the newest Console game",
+     "html": "<p>Find the newest <strong>release_date</strong> of the <strong>Console</strong> games. Call the result column <strong>newest_console</strong>.</p>",
+     "starter": [
+      "-- Newest Console game"
+     ],
+     "hint": "SELECT MAX(release_date) AS newest_console FROM games WHERE platform = 'Console';",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "newest_console"
+       ],
+       "label": "Shows the columns newest_console in that order",
+       "fail": "Show exactly these columns, in this order: <code>newest_console</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the newest Console date: 2026-11-18",
+       "fail": "Find the biggest release_date of the Console games."
+      },
+      {
+       "type": "uses",
+       "label": "Uses MAX",
+       "fail": "Find the newest date with <code>MAX</code>.",
+       "min": 1,
+       "word": "MAX"
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the Console games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Newest Console game",
+      "SELECT MAX(release_date)",
+      "  AS newest_console",
+      "FROM games",
+      "WHERE platform = 'Console';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "title": "Dates: Years and Months",
+   "summary": "Compare dates, and pick out the year or the month with strftime.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Dates are text",
+     "html": "<p>The shop writes every date as text in one <strong>date format</strong>: year, month, day, such as 2025-12-25.</p><!--term--><p>Because the year comes first, dates sort in the right order, and you can compare them with <code>&lt;</code>, <code>&gt;</code> and BETWEEN. This counts the orders from 2026.</p>",
+     "terms": [
+      {
+       "word": "Date format",
+       "say": "Dates are text, written year-month-day.",
+       "eg": "2025-12-25",
+       "mark": "2025-12-25"
+      }
+     ],
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE order_date >=",
+      "  '2026-01-01';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>23316 orders were placed in 2026 so far.</li><li>Dates need single quotes, like text.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE order_date >= '2026-01-01'",
+       "say": "Compare dates written year-month-day."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How does the shop write 5 March 2025?",
+     "options": [
+      "2025-03-05",
+      "05-03-2025",
+      "5 March 2025",
+      "03/05/2025"
+     ],
+     "answer": 0,
+     "explain": "Year, month, day, with dashes. The year first is what makes the dates sort correctly."
+    },
+    {
+     "type": "learn",
+     "title": "Taking a date apart",
+     "html": "<p><strong>strftime</strong> picks out one part of a date, such as the year or the month.</p><!--term--><p>You give it a <strong>format code</strong> and the date column. <code>%Y</code> is the year and <code>%m</code> is the month.</p><!--term--><p>The answer is text, such as '2025'.</p>",
+     "terms": [
+      {
+       "word": "strftime",
+       "say": "Picks out one part of a date, such as the year or month.",
+       "eg": "strftime('%Y', order_date)",
+       "mark": "strftime"
+      },
+      {
+       "word": "Format code",
+       "say": "A short code that says which part of the date to take.",
+       "eg": "%Y is the year, %m is the month",
+       "mark": "%Y"
+      }
+     ],
+     "image": {
+      "src": "sql-course/sql-strftime.svg",
+      "alt": "Picking part of a date. The date 2025-12-25 is text written year, month, day. strftime('%Y', date) takes the year, 2025. strftime('%m', date) takes the month, 12. strftime('%Y-%m', date) takes the year and month together, 2025-12. In the shop, 2,210 orders were placed in December 2025.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT order_date,",
+      "  strftime('%Y', order_date)",
+      "  AS year",
+      "FROM orders",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>The second column is just the year from the first column.</li><li>Change <code>%Y</code> to <code>%m</code> and run it again. Now you see the month.</li></ul>",
+     "cheat": [
+      {
+       "code": "strftime('%Y', order_date)",
+       "say": "The year. Use %m for the month."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Using it in WHERE",
+     "html": "<p>Use strftime in a WHERE test to choose a month or a year. <code>%Y-%m</code> gives the year and month together.</p><p>The answer is text, so write it in quotes: <code>'2025-12'</code>. Without quotes, SQL compares text with a number, and nothing matches.</p>",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE strftime('%Y-%m',",
+      "  order_date) = '2025-12';"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>2210 orders were placed in December 2025.</li><li>BETWEEN '2025-12-01' AND '2025-12-31' gives the same answer.</li></ul>",
+     "cheat": [
+      {
+       "code": "strftime('%Y-%m', d) = '2025-12'",
+       "say": "Picks one month. Write it in quotes."
+      }
+     ],
+     "remember": [
+      "Dates are text written <code>YYYY-MM-DD</code>.",
+      "<code>strftime('%Y', date)</code> gives the year and <code>'%m'</code> gives the month. The answer is text, so write <code>'2025'</code> in quotes.",
+      "<code>BETWEEN '2025-01-01' AND '2025-12-31'</code> also picks a whole year."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does strftime('%m', '2025-12-25') give?",
+     "options": [
+      "12",
+      "2025",
+      "25",
+      "Dec"
+     ],
+     "answer": 0,
+     "explain": "The code %m is the month. The answer is the text 12."
+    },
+    {
+     "type": "quiz",
+     "predict": true,
+     "ask": "Predict: how many customers joined in 2025? Choose, then run the query to check.",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('%Y', joined)",
+      "  = '2025';"
+     ],
+     "options": [
+      "2545",
+      "25760",
+      "2292",
+      "20000"
+     ],
+     "answer": 0,
+     "explain": "2545 customers joined in 2025. The number 25760 is the orders from 2025, and 20000 is all the customers."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the customers who joined in 2025.",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('[[%Y]]',",
+      "  [[joined]]) = '2025';"
+     ],
+     "extra": [
+      "%m",
+      "order_date",
+      "%d"
+     ],
+     "explain": "%Y takes the year, and the joined column holds the date."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no quotes",
+     "html": "<p>This query should count the customers who joined in <strong>2025</strong>: 2545. It runs, but it shows 0. Press <strong>Run</strong>, then fix the bug.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('%Y', joined)",
+      "  = 2025;"
+     ],
+     "hint": "strftime gives text, so write '2025' in single quotes.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the customers who joined in 2025: 2545",
+       "fail": "Count the customers whose joined year is 2025."
+      },
+      {
+       "type": "uses",
+       "label": "Uses strftime",
+       "fail": "Take the year with <code>strftime</code>.",
+       "min": 1,
+       "word": "strftime"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('%Y', joined)",
+      "  = '2025';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: orders in 2026",
+     "html": "<p>How many orders were placed in <strong>2026</strong>? Use strftime to take the year of <strong>order_date</strong>.</p>",
+     "starter": [
+      "-- Orders in 2026"
+     ],
+     "hint": "WHERE strftime('%Y', order_date) = '2026'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the orders in 2026: 23316",
+       "fail": "Count the orders with the year 2026."
+      },
+      {
+       "type": "uses",
+       "label": "Uses strftime",
+       "fail": "Take the year with <code>strftime</code>.",
+       "min": 1,
+       "word": "strftime"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Orders in 2026",
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE strftime('%Y',",
+      "  order_date) = '2026';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: joined in March",
+     "html": "<p>How many customers joined in <strong>March</strong>, in any year?</p><ul><li>March is month 03. Use the format code for the month.</li></ul>",
+     "starter": [
+      "-- Joined in March"
+     ],
+     "hint": "WHERE strftime('%m', joined) = '03'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the customers who joined in March: 1676",
+       "fail": "Count the customers whose joined month is 03."
+      },
+      {
+       "type": "uses",
+       "label": "Uses strftime",
+       "fail": "Take the month with <code>strftime</code>.",
+       "min": 1,
+       "word": "strftime"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Joined in March",
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('%m', joined)",
+      "  = '03';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: July 2024",
+     "html": "<p>How many orders were placed in <strong>July 2024</strong>?</p><ul><li>This time, use BETWEEN with the first and last day of the month.</li></ul>",
+     "starter": [
+      "-- Orders in July 2024"
+     ],
+     "hint": "WHERE order_date BETWEEN '2024-07-01' AND '2024-07-31'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the orders in July 2024: 2220",
+       "fail": "Count the orders from 2024-07-01 to 2024-07-31."
+      },
+      {
+       "type": "uses",
+       "label": "Uses BETWEEN",
+       "fail": "Choose the dates with <code>BETWEEN</code>.",
+       "min": 1,
+       "word": "BETWEEN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Orders in July 2024",
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE order_date BETWEEN",
+      "  '2024-07-01'",
+      "  AND '2024-07-31';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know about SUM, AVG, MIN, MAX and dates, then write the shop's monthly report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 review",
+     "html": "<p>Time to check what you have learned in Section 5.</p><ol><li>Answer eight quiz questions.</li><li>Complete two queries by filling in the gaps.</li><li>Do the section project: ten questions for the shop's monthly report.</li></ol><p>Look at the picture to remember how one query can give several totals.</p>",
+     "image": {
+      "src": "sql-course/sql-report.svg",
+      "alt": "A report with several totals in one query. SELECT COUNT(*), SUM(stock), ROUND(AVG(price), 2), MIN(price), MAX(price) FROM games gives one row: 1000 games, 29530 copies in stock, an average price of 25.86, a cheapest price of 4.99 and a dearest price of 99.99.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "SUM adds, AVG averages, MIN and MAX find the smallest and biggest.",
+      "WHERE comes first, then the function.",
+      "ROUND money and averages. Use <code>strftime</code> for years and months."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which function adds up the values in a column?",
+     "options": [
+      "SUM",
+      "COUNT",
+      "TOTAL",
+      "ADD"
+     ],
+     "answer": 0,
+     "explain": "SUM adds up the values. COUNT counts the rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? AVG(price) shows the biggest price.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "AVG is the average: the total divided by how many values. MAX is the biggest."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does ROUND(AVG(price), 2) do?",
+     "options": [
+      "Works out the average price and keeps 2 decimal places",
+      "Works out the average of 2 prices",
+      "Rounds the price to 2 whole numbers",
+      "Counts 2 prices"
+     ],
+     "answer": 0,
+     "explain": "The 2 is the number of decimal places to keep: 25.855 becomes 25.86."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which query shows the biggest stock?",
+     "options": [
+      "SELECT MAX(stock) FROM games;",
+      "SELECT BIGGEST(stock) FROM games;",
+      "SELECT TOP(stock) FROM games;",
+      "SELECT MAX FROM games;"
+     ],
+     "answer": 0,
+     "explain": "MAX(stock) gives the biggest value in the stock column."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SELECT COUNT(*), SUM(stock) FROM games give?",
+     "options": [
+      "One row with two numbers",
+      "Two rows with one number each",
+      "1,000 rows",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "A query with only functions gives one row, with a column for each function."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why use WHERE in a SUM query?",
+     "options": [
+      "To add up only the rows that match",
+      "To sort the total",
+      "To round the total",
+      "To count the rows"
+     ],
+     "answer": 0,
+     "explain": "WHERE keeps the matching rows first, and SUM then adds up those rows only."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which test picks the orders from 2025?",
+     "options": [
+      "WHERE strftime('%Y', order_date) = '2025'",
+      "WHERE strftime('%Y', order_date) = 2025",
+      "WHERE strftime('%m', order_date) = '2025'",
+      "WHERE year(order_date) = '2025'"
+     ],
+     "answer": 0,
+     "explain": "%Y takes the year, and strftime gives text, so 2025 goes in quotes. The code %m is the month."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? MIN(title) shows the cheapest game.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "MIN(title) is the first title in A to Z order. MIN(price) is the cheapest price."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the biggest PC price.",
+     "code": [
+      "SELECT [[MAX]](price)",
+      "FROM games",
+      "WHERE platform = [['PC']];"
+     ],
+     "extra": [
+      "SUM",
+      "PC",
+      "MIN"
+     ],
+     "explain": "MAX gives the biggest value, and WHERE keeps the PC games. Text goes in single quotes."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query: the items sold.",
+     "code": [
+      "SELECT [[SUM]](quantity)",
+      "FROM [[order_items]];"
+     ],
+     "extra": [
+      "COUNT",
+      "orders",
+      "games"
+     ],
+     "explain": "SUM adds up the quantity column, which is in the order_items table."
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 1 of 10: items sold",
+     "project": true,
+     "html": "<p class=\"pc-dbnote\">Ten questions for the shop's monthly report. Each one needs something from this section.</p><p>How many <strong>items</strong> has the shop sold in all? Add up the quantity of every order line.</p>",
+     "starter": [
+      "-- Question 1: items sold"
+     ],
+     "hint": "SELECT SUM(quantity) FROM order_items;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the items sold: 314326",
+       "fail": "Add up the quantity column."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUM",
+       "fail": "Add up the values with <code>SUM</code>.",
+       "min": 1,
+       "word": "SUM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 1: items sold",
+      "SELECT SUM(quantity)",
+      "FROM order_items;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 2 of 10: stock value",
+     "project": true,
+     "html": "<p>What is the <strong>stock value</strong> of all the games: price times stock, added up, with 2 decimal places?</p>",
+     "starter": [
+      "-- Question 2: stock value"
+     ],
+     "hint": "ROUND(SUM(price * stock), 2)",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the stock value: 758156.7",
+       "fail": "Add up price * stock for every game, rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 2: stock value",
+      "SELECT ROUND(",
+      "  SUM(price * stock), 2)",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 3 of 10: average price",
+     "project": true,
+     "html": "<p>What is the <strong>average price</strong> of a game, with 2 decimal places?</p>",
+     "starter": [
+      "-- Question 3: average price"
+     ],
+     "hint": "ROUND(AVG(price), 2)",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the average price: 25.86",
+       "fail": "Show the average price rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Work out the average with <code>AVG</code>.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "uses",
+       "label": "Uses ROUND",
+       "fail": "Tidy the number with <code>ROUND</code>.",
+       "min": 1,
+       "word": "ROUND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 3: average price",
+      "SELECT ROUND(AVG(price), 2)",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 4 of 10: PC prices",
+     "project": true,
+     "html": "<p>Show the <strong>cheapest</strong> and the <strong>dearest</strong> price of the <strong>PC</strong> games.</p><ul><li>Call the columns <strong>cheapest</strong> and <strong>dearest</strong>.</li></ul>",
+     "starter": [
+      "-- Question 4: PC prices"
+     ],
+     "hint": "MIN(price) AS cheapest, MAX(price) AS dearest, with WHERE platform = 'PC'",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "cheapest",
+        "dearest"
+       ],
+       "label": "Shows the columns cheapest, dearest in that order",
+       "fail": "Show exactly these columns, in this order: <code>cheapest, dearest</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 4.99 and 59.99",
+       "fail": "Show the smallest and biggest price of the PC games."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the PC games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 4: PC prices",
+      "SELECT MIN(price) AS cheapest,",
+      "  MAX(price) AS dearest",
+      "FROM games",
+      "WHERE platform = 'PC';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 5 of 10: December 2025",
+     "project": true,
+     "html": "<p>How many orders were placed in <strong>December 2025</strong>?</p>",
+     "starter": [
+      "-- Question 5: December 2025"
+     ],
+     "hint": "WHERE strftime('%Y-%m', order_date) = '2025-12'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the orders in December 2025: 2210",
+       "fail": "Count the orders with the month 2025-12."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the rows with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 5: December 2025",
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE strftime('%Y-%m',",
+      "  order_date) = '2025-12';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 6 of 10: new customers in 2025",
+     "project": true,
+     "html": "<p>How many customers <strong>joined in 2025</strong>?</p>",
+     "starter": [
+      "-- Question 6: joined in 2025"
+     ],
+     "hint": "WHERE strftime('%Y', joined) = '2025'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the customers who joined in 2025: 2545",
+       "fail": "Count the customers whose joined year is 2025."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the rows with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 6: joined in 2025",
+      "SELECT COUNT(*)",
+      "FROM customers",
+      "WHERE strftime('%Y', joined)",
+      "  = '2025';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 7 of 10: first and last order",
+     "project": true,
+     "html": "<p>Show the date of the <strong>first</strong> order and the date of the <strong>last</strong> order.</p><ul><li>Call the columns <strong>first_order</strong> and <strong>last_order</strong>.</li></ul>",
+     "starter": [
+      "-- Question 7: first, last"
+     ],
+     "hint": "MIN(order_date) AS first_order, MAX(order_date) AS last_order",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "first_order",
+        "last_order"
+       ],
+       "label": "Shows the columns first_order, last_order in that order",
+       "fail": "Show exactly these columns, in this order: <code>first_order, last_order</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 2023-01-01 and 2026-11-30",
+       "fail": "Show the oldest and the newest order_date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses MIN",
+       "fail": "Find the smallest value with <code>MIN</code>.",
+       "min": 1,
+       "word": "MIN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses MAX",
+       "fail": "Find the biggest value with <code>MAX</code>.",
+       "min": 1,
+       "word": "MAX"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 7: first, last",
+      "SELECT MIN(order_date)",
+      "  AS first_order,",
+      "  MAX(order_date)",
+      "  AS last_order",
+      "FROM orders;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 8 of 10: Racing report",
+     "project": true,
+     "html": "<p>Make a report on the <strong>Racing</strong> games with three columns.</p><ul><li><strong>games</strong>: how many Racing games.</li><li><strong>avg_price</strong>: their average price, with 2 decimal places.</li><li><strong>copies</strong>: their total stock.</li></ul>",
+     "starter": [
+      "-- Question 8: Racing report"
+     ],
+     "hint": "COUNT(*) AS games, ROUND(AVG(price), 2) AS avg_price, SUM(stock) AS copies, with WHERE genre = 'Racing'",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "games",
+        "avg_price",
+        "copies"
+       ],
+       "label": "Shows the columns games, avg_price, copies in that order",
+       "fail": "Show exactly these columns, in this order: <code>games, avg_price, copies</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 209, 24.87 and 6154",
+       "fail": "Count the Racing games, average their price with 2 decimal places, and add up their stock."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the Racing games with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 8: Racing report",
+      "SELECT COUNT(*) AS games,",
+      "  ROUND(AVG(price), 2)",
+      "    AS avg_price,",
+      "  SUM(stock) AS copies",
+      "FROM games",
+      "WHERE genre = 'Racing';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 9 of 10: summer 2025",
+     "project": true,
+     "html": "<p>How many orders were placed in the summer of 2025, from <strong>1 June</strong> to <strong>31 August</strong>?</p>",
+     "starter": [
+      "-- Question 9: summer 2025"
+     ],
+     "hint": "WHERE order_date BETWEEN '2025-06-01' AND '2025-08-31'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the orders in summer 2025: 6568",
+       "fail": "Count the orders from 2025-06-01 to 2025-08-31."
+      },
+      {
+       "type": "uses",
+       "label": "Uses BETWEEN",
+       "fail": "Choose the dates with <code>BETWEEN</code>.",
+       "min": 1,
+       "word": "BETWEEN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 9: summer 2025",
+      "SELECT COUNT(*)",
+      "FROM orders",
+      "WHERE order_date BETWEEN",
+      "  '2025-06-01'",
+      "  AND '2025-08-31';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Monthly report 10 of 10: November 2026",
+     "project": true,
+     "html": "<p>Make the report for the latest month, <strong>November 2026</strong>, with three columns.</p><ul><li><strong>orders</strong>: how many orders.</li><li><strong>first_day</strong>: the oldest order_date.</li><li><strong>last_day</strong>: the newest order_date.</li></ul><p>Well done: that is the whole monthly report!</p>",
+     "starter": [
+      "-- Question 10: November 2026"
+     ],
+     "hint": "COUNT(*) AS orders, MIN(order_date) AS first_day, MAX(order_date) AS last_day, with WHERE strftime('%Y-%m', order_date) = '2026-11'",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "orders",
+        "first_day",
+        "last_day"
+       ],
+       "label": "Shows the columns orders, first_day, last_day in that order",
+       "fail": "Show exactly these columns, in this order: <code>orders, first_day, last_day</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 2174, 2026-11-01 and 2026-11-30",
+       "fail": "Count the November 2026 orders and show their oldest and newest date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses strftime",
+       "fail": "Choose the month with <code>strftime</code>.",
+       "min": 1,
+       "word": "strftime"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Question 10: November 2026",
+      "SELECT COUNT(*) AS orders,",
+      "  MIN(order_date)",
+      "    AS first_day,",
+      "  MAX(order_date)",
+      "    AS last_day",
+      "FROM orders",
+      "WHERE strftime('%Y-%m',",
+      "  order_date) = '2026-11';"
+     ]
+    }
+   ]
+  }
+ ]
+}
