@@ -182,6 +182,12 @@ IF_FORM = fill_col("C", 2, 6, '=IF(B{r}>=50,"Pass","Try again")')
 STOCK_IF = fill_col("C", 2, 6, '=IF(B{r}<5,"Reorder","OK")')
 
 
+def means(sign, pos, answer, others, explain):
+    """A quiz step: what does this comparison sign mean?"""
+    return {"type": "quiz", "title": f"What does {sign} mean?", "ask": f"In the formula =A2{sign}B2, what does {sign} mean?",
+            "options": [answer, *others], "answer": 0, "explain": explain, "pos": pos}
+
+
 def lessons():
     out = []
 
@@ -193,9 +199,13 @@ def lessons():
             {"type": "learn", "title": "TRUE or FALSE",
              "html": "<p>A <strong>comparison</strong> asks a question about two values, such as \u201cis B2 50 or more?\u201d. "
                      "Like every formula, it starts with <strong>=</strong>.</p><!--term-->"
-                     "<p>Excel answers with <strong>TRUE</strong> (yes) or <strong>FALSE</strong> (no). These are the signs:</p>"
-                     "<ul><li><strong>=</strong> equal to</li><li><strong>&gt;</strong> greater than, <strong>&lt;</strong> less than</li>"
-                     "<li><strong>&gt;=</strong> greater than or equal to, <strong>&lt;=</strong> less than or equal to</li></ul><!--term-->"
+                     "<p>Excel answers with <strong>TRUE</strong> (yes) or <strong>FALSE</strong> (no). Each sign asks a different question:</p>"
+                     "<ul><li><strong>=</strong> equal to: are both values the same? =B2=50 is TRUE only when B2 is exactly 50.</li>"
+                     "<li><strong>&gt;</strong> greater than: is the left value bigger? =B2&gt;50 is TRUE for 51, but not for 50.</li>"
+                     "<li><strong>&lt;</strong> less than: is the left value smaller? =B2&lt;50 is TRUE for 49, but not for 50.</li>"
+                     "<li><strong>&gt;=</strong> greater than or equal to: is it bigger or the same? =B2&gt;=50 is TRUE for 50 and 51.</li>"
+                     "<li><strong>&lt;=</strong> less than or equal to: is it smaller or the same? =B2&lt;=50 is TRUE for 50 and 49.</li></ul><!--term-->"
+                     "<p>The first <strong>=</strong> starts the formula. A sign after it asks the question. In <strong>&gt;=</strong> and <strong>&lt;=</strong>, type the <strong>=</strong> second.</p>"
                      "<p>A pass is 50 or more, so C2 holds <strong>=B2&gt;=50</strong>, and the cells under it test each row.</p>"
                      "<p>Try it: change Ben's score in <strong>B3</strong> from 45 to <strong>55</strong>. Watch C3.</p>",
              "terms": [term("Comparison"), term("TRUE and FALSE")],
@@ -204,6 +214,16 @@ def lessons():
              "after": "<p>C3 changed from FALSE to TRUE as soon as the score changed. The answer always follows the numbers.</p>",
              "cheat": [{"code": "=B2>=50", "say": "TRUE when B2 is 50 or more, FALSE when it is not"},
                        {"code": "= > < >= <=", "say": "Equal, greater, less, greater or equal, less or equal"}]},
+            means("=", 3, "Is equal to", ["Is not equal to", "Is greater than", "Is less than"],
+                  "= asks whether the two values are the same."),
+            means(">", 0, "Is greater than", ["Is less than", "Is greater than or equal to", "Is equal to"],
+                  "> asks whether the left value is bigger than the right one. If they are the same, the answer is FALSE."),
+            means("<", 2, "Is less than", ["Is greater than", "Is less than or equal to", "Is not equal to"],
+                  "< asks whether the left value is smaller than the right one. If they are the same, the answer is FALSE."),
+            means(">=", 1, "Is greater than or equal to", ["Is greater than", "Is less than or equal to", "Is not equal to"],
+                  ">= is TRUE when the left value is bigger than the right one, or the same."),
+            means("<=", 3, "Is less than or equal to", ["Is less than", "Is greater than or equal to", "Is equal to"],
+                  "<= is TRUE when the left value is smaller than the right one, or the same."),
             {"type": "quiz", "ask": "What does =12>8 show?",
              "options": ["TRUE", "FALSE", "12", "4"],
              "answer": 0, "explain": "12 is greater than 8, so the answer to the question is yes: TRUE."},
@@ -217,6 +237,8 @@ def lessons():
              "after": "<p>C3 is now FALSE: art is equal to Art, because capital letters do not matter.</p>",
              "cheat": [{"code": "<>", "say": "Not equal to"}, {"code": "=A2=\"Pens\"", "say": "Compare text: put it in quotes"}],
              "remember": REM[1]},
+            means("<>", 1, "Is not equal to", ["Is equal to", "Is the same as or bigger than", "Is greater than"],
+                  "<> is TRUE when the two values are different, and FALSE when they are the same."),
             {"type": "quiz", "title": "Predict the result",
              "ask": "B2 holds 40. What does =B2<=40 show?",
              "sheet": predict({"A1": "Value", "A2": "40", "B1": "Formula", "B2": "=A2<=40"}, 2, 2),
