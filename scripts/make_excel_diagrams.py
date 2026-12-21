@@ -946,6 +946,291 @@ def section_6():
     write("film-collection.svg", svg("A film collection table with the columns Title, Year, Format and My rating, sorted by year from Home Alone (1990) to Coco (2017), with filter arrows in the header row. The Format column is filtered to DVD, and Coco's row has a yellow fill", parts))
 
 
+CH = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47", "#264478", "#9E480E", "#636363", "#997300", "#255E91", "#43682B"]   # Excel's chart colours
+
+
+def nice(hi):
+    """A round top for an axis from 0, and its step (about 4 or 5 steps)."""
+    import math
+    raw = hi / 5
+    p = 10 ** math.floor(math.log10(raw))
+    f = raw / p
+    step = (1 if f <= 1 else 2 if f <= 2 else 2.5 if f <= 2.5 else 5 if f <= 5 else 10) * p
+    return math.ceil(hi / step - 1e-9) * step, step
+
+
+def fmtn(v):
+    return str(int(v)) if float(v).is_integer() else f"{v:g}"
+
+
+def mchart(x, y, w, h, kind, cats, series, size=17, labels=False, legend=False, title=None, xt=None, yt=None, dots=True):
+    """A chart drawn the way Excel draws it (white, light grid lines, Excel's colours), with text of at least 17px.
+    kind: column, bar, line or pie. series: [(name, [values])]. A pie uses the first series. xt and yt: axis titles."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="1.5"/>']
+    top, bottom, left, right = y + 10, y + h - 8, x + 8, x + w - 12
+    cw = size * 0.56   # about how wide one letter is
+    if title:
+        out.append(text(x + w / 2, y + size + 14, title, size=size + 2, fill="#404040"))
+        top = y + size + 30
+    if legend:   # under the chart, on two lines if one is too wide
+        names = cats if kind == "pie" else [n for n, _ in series]
+        widths = [22 + len(n) * size * 0.52 + 16 for n in names]
+        lines = [list(range(len(names)))]
+        if sum(widths) > w - 16:
+            half = (len(names) + 1) // 2
+            lines = [list(range(half)), list(range(half, len(names)))]
+        for li, line in enumerate(lines):
+            ly = bottom - (len(lines) - 1 - li) * (size + 10)
+            lx = x + (w - sum(widths[i] for i in line)) / 2
+            for i in line:
+                out.append(f'<rect x="{lx:.1f}" y="{ly - size - 1:.1f}" width="14" height="14" fill="{CH[i % len(CH)]}"/>')
+                out.append(text(lx + 20, ly - 4, names[i], size=size, anchor="start", fill="#404040"))
+                lx += widths[i]
+        bottom -= len(lines) * (size + 10) + 4
+    if kind == "pie":
+        import math
+        vals = series[0][1]
+        total = sum(vals)
+        cx, cy = x + w / 2, (top + bottom) / 2
+        r = min(right - left, bottom - top) / 2 - 4
+        a = -math.pi / 2
+        for i, v in enumerate(vals):
+            a2 = a + v / total * 2 * math.pi
+            big = 1 if a2 - a > math.pi else 0
+            p1 = f"{cx + r * math.cos(a):.1f} {cy + r * math.sin(a):.1f}"
+            p2 = f"{cx + r * math.cos(a2):.1f} {cy + r * math.sin(a2):.1f}"
+            out.append(f'<path d="M{cx:.1f} {cy:.1f}L{p1}A{r:.1f} {r:.1f} 0 {big} 1 {p2}Z" fill="{CH[i % len(CH)]}" stroke="#ffffff" stroke-width="2"/>')
+            if labels and v / total >= 0.06:
+                m = (a + a2) / 2
+                dark = CH[i % len(CH)] in ("#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47")
+                out.append(text(cx + r * 0.62 * math.cos(m), cy + r * 0.62 * math.sin(m) + size * 0.35, fmtn(v), size=size, bold=True, fill="#1f1f1f" if dark else "#ffffff"))
+            a = a2
+        return out
+    hi = max(max(v for v in vals) for _, vals in series)
+    top_v, step = nice(hi)
+    ticks = [step * k for k in range(int(round(top_v / step)) + 1)]
+    if xt:
+        out.append(text(x + w / 2, bottom - 4, xt, size=size, bold=True, fill="#404040"))
+        bottom -= size + 12
+    if yt:
+        ym = (top + bottom) / 2
+        out.append(f'<text x="{left + size:.1f}" y="{ym:.1f}" font-size="{size}" font-weight="700" fill="#404040" text-anchor="middle" transform="rotate(-90 {left + size:.1f} {ym:.1f})">{yt}</text>')
+        left += size + 12
+    n = len(cats)
+    if kind == "bar":
+        catw = max(len(c) for c in cats) * cw + 10
+        pl, pb, pt = left + catw, bottom - size - 8, top
+        band = (pb - pt) / n
+        gap = (right - pl) / max(1, len(ticks) - 1)
+        every = 1 if gap > max(len(fmtn(t)) for t in ticks) * cw + 12 else 2   # leave out every other label when they would touch
+        for k, t in enumerate(ticks):
+            tx = pl + t / top_v * (right - pl)
+            out.append(f'<path d="M{tx:.1f} {pt}V{pb:.1f}" stroke="#d9d9d9" stroke-width="1.5"/>')
+            if k % every == 0:
+                out.append(text(tx, pb + size + 4, fmtn(t), size=size, fill="#404040"))
+        gh = band * 0.64 / len(series)
+        for i, c in enumerate(cats):
+            cy = pb - band * (i + 0.5)
+            out.append(text(pl - 8, cy + size * 0.35, c, size=size, anchor="end", fill="#404040"))
+            for si, (_, vals) in enumerate(series):
+                by = pb - band * (i + 1) + band * 0.18 + gh * (len(series) - 1 - si)
+                out.append(f'<rect x="{pl:.1f}" y="{by:.1f}" width="{vals[i] / top_v * (right - pl):.1f}" height="{gh - 1:.1f}" fill="{CH[si]}"/>')
+                if labels:
+                    out.append(text(pl + vals[i] / top_v * (right - pl) + 6, by + gh / 2 + size * 0.35, fmtn(vals[i]), size=size, anchor="start", bold=True, fill="#404040"))
+        out.append(f'<path d="M{pl:.1f} {pt}V{pb:.1f}" stroke="#8c8c8c" stroke-width="2"/>')
+        return out
+    tw = max(len(fmtn(t)) for t in ticks) * cw + 10
+    pl, pb, pt = left + tw, bottom - size - 10, top
+    band = (right - pl) / n
+    yof = lambda v: pb - v / top_v * (pb - pt)
+    for t in ticks:
+        out.append(f'<path d="M{pl:.1f} {yof(t):.1f}H{right}" stroke="#d9d9d9" stroke-width="1.5"/>')
+        out.append(text(pl - 6, yof(t) + size * 0.35, fmtn(t), size=size, anchor="end", fill="#404040"))
+    fit = max(1, int((band - 4) / (size * 0.52)))
+    for i, c in enumerate(cats):
+        shown = c if len(c) <= fit else c[:max(1, fit - 1)] + "\u2026"
+        out.append(text(pl + band * (i + 0.5), pb + size + 6, shown, size=size, fill="#404040"))
+    if kind == "column":
+        gw = band * 0.64 / len(series)
+        for si, (_, vals) in enumerate(series):
+            for i, v in enumerate(vals):
+                bx = pl + band * i + band * 0.18 + gw * si
+                out.append(f'<rect x="{bx:.1f}" y="{yof(v):.1f}" width="{gw - 1:.1f}" height="{pb - yof(v):.1f}" fill="{CH[si]}"/>')
+                if labels:
+                    out.append(text(bx + gw / 2, yof(v) - 6, fmtn(v), size=size, bold=True, fill="#404040"))
+    else:
+        for si, (_, vals) in enumerate(series):
+            pts = " L".join(f"{pl + band * (i + 0.5):.1f} {yof(v):.1f}" for i, v in enumerate(vals))
+            out.append(f'<path d="M{pts}" fill="none" stroke="{CH[si]}" stroke-width="4" stroke-linejoin="round"/>')
+            for i, v in enumerate(vals):
+                if dots:
+                    out.append(f'<circle cx="{pl + band * (i + 0.5):.1f}" cy="{yof(v):.1f}" r="5.5" fill="{CH[si]}" stroke="#fff" stroke-width="1.5"/>')
+                if labels:
+                    out.append(text(pl + band * (i + 0.5), yof(v) - 12, fmtn(v), size=size, bold=True, fill="#404040"))
+    out.append(f'<path d="M{pl:.1f} {pb:.1f}H{right}" stroke="#8c8c8c" stroke-width="2"/>')
+    return out
+
+
+def section_7():
+    """Section 7 Charts (21 Dec 2026). Run on its own: python3 -c "import make_excel_diagrams as m; m.section_7()" in scripts/.
+    The numbers are made up, as in the lessons (scripts/make_excel_section7.py)."""
+    def tbl(x, y, widths, rows, rh=40, size=19, nums=(), shade=None):
+        """A small table: row 0 is bold. shade: {column index: colour} for the data rows."""
+        out = []
+        for r, line in enumerate(rows):
+            cx = x
+            for c, s in enumerate(line):
+                w = widths[c]
+                fill = (shade or {}).get(c, "#ffffff") if r else "#f3f4f6"
+                out.append(f'<rect x="{cx}" y="{y + r * rh}" width="{w}" height="{rh}" fill="{fill}" stroke="{GRIDL}" stroke-width="1.5"/>')
+                right = c in nums and r
+                out.append(text(cx + w - 8 if right else cx + 8, y + r * rh + rh / 2 + size * 0.35, str(s), size=size, bold=r == 0, anchor="end" if right else "start"))
+                cx += w
+        return out
+
+    books = [("Ana", 4), ("Ben", 7), ("Cai", 2), ("Dee", 5), ("Eli", 6)]
+    # Course page picture
+    parts = [text(240, 36, "Charts", size=26, bold=True)]
+    parts += mchart(16, 54, 216, 270, "column", ["A", "B", "C", "D"], [("x", [4, 7, 2, 5])], size=17)
+    parts += mchart(248, 54, 216, 270, "line", ["1", "2", "3", "4"], [("x", [2, 5, 4, 8])], size=17)
+    write("section-7-charts.svg", svg("A column chart and a line chart drawn from a small table of numbers", parts, h=340, w=480))
+
+    # 1. Why charts help: a table and the same numbers as a chart
+    parts = [text(320, 36, "A table or a chart?", size=26, bold=True)]
+    parts += tbl(20, 64, [110, 100], [["Name", "Books"]] + [list(b) for b in books], rh=44, size=20, nums=(1,))
+    parts += [arrow("M240 196H268", color=XL, width=5)]
+    parts += mchart(280, 60, 340, 280, "column", [b[0] for b in books], [("Books", [b[1] for b in books])], size=17, title="Books")
+    parts += [box(20, 368, 600, 98, AMBER, rx=12), text(320, 404, "Which pupil read the most? The fewest?", size=21, bold=True),
+              text(320, 438, "The chart shows it at a glance: Ben and Cai", size=20)]
+    write("why-charts-help.svg", svg("The same five numbers shown two ways. On the left, a table of how many books five pupils read: Ana 4, Ben 7, Cai 2, Dee 5 and Eli 6. On the right, a column chart of the same numbers, where Ben's tall column and Cai's short column stand out at once", parts))
+
+    # 2. Series and categories
+    parts = [text(320, 36, "Series and categories", size=26, bold=True)]
+    parts += tbl(30, 64, [110, 100], [["Name", "Books"]] + [list(b) for b in books], rh=42, size=20, nums=(1,), shade={0: "#dbeafe", 1: "#fef3c7"})
+    parts += [f'<rect x="30" y="64" width="210" height="252" fill="none" stroke="{XL}" stroke-width="4"/>', text(135, 340, "Data range A1:B6", size=19, bold=True, fill=XL)]
+    parts += mchart(300, 60, 320, 250, "column", [b[0] for b in books], [("Books", [b[1] for b in books])], size=17, title="Books")
+    parts += [box(30, 364, 280, 102, BLUE, rx=10, sw=2), text(170, 398, "Column A: categories", size=19, bold=True),
+              text(170, 428, "the labels under", size=18), text(170, 452, "the columns", size=18),
+              box(330, 364, 290, 102, AMBER, rx=10, sw=2), text(475, 398, "Column B: one series", size=19, bold=True),
+              text(475, 428, "the heights; its heading", size=18), text(475, 452, "Books is the title", size=18)]
+    write("series-and-categories.svg", svg("A data range A1:B6 with its parts labelled. Column A holds the categories, the names Ana to Eli, which become the labels under the columns. Column B holds the series Books, which becomes the height of each column. The heading Books becomes the chart title", parts))
+
+    # 3. The two axes
+    goals = [("Ana", 6), ("Ben", 3), ("Cai", 8), ("Dee", 5)]
+    parts = [text(320, 36, "The axes of a column chart", size=26, bold=True)]
+    parts += mchart(150, 58, 340, 300, "column", [g[0] for g in goals], [("Goals", [g[1] for g in goals])], size=18, title="Goals")
+    parts += [box(10, 120, 130, 110, BLUE, rx=10, sw=2), text(75, 154, "Vertical", size=19, bold=True), text(75, 180, "axis:", size=19, bold=True), text(75, 208, "the scale", size=18),
+              arrow("M140 175H150", color=BLUE[1], width=4),
+              box(500, 270, 130, 110, GREEN, rx=10, sw=2), text(565, 302, "Horizontal", size=19, bold=True), text(565, 328, "axis: the", size=18), text(565, 354, "categories", size=18),
+              arrow("M500 328H494", color=GREEN[1], width=4),
+              box(20, 386, 600, 80, AMBER, rx=12), text(320, 418, "The scale starts at 0,", size=21, bold=True), text(320, 448, "so the heights are fair to compare", size=20)]
+    write("chart-axes.svg", svg("A column chart of goals for four players, Ana 6, Ben 3, Cai 8 and Dee 5. The horizontal axis along the bottom is labelled with the player names, and the vertical axis up the side has a scale from 0 to 8 goals", parts))
+
+    # 4. Column or bar for long labels
+    clubs = [("Chess club", 12), ("Football club", 25), ("Art and craft club", 18), ("Coding club", 15), ("School choir", 21)]
+    parts = [text(320, 36, "Long labels: use a bar chart", size=26, bold=True),
+             text(160, 74, "Column: names cut short", size=19, bold=True, fill=RED[1]), text(480, 74, "Bar: names in full", size=19, bold=True, fill=GREEN[1])]
+    parts += mchart(10, 88, 300, 280, "column", [c[0] for c in clubs], [("Pupils", [c[1] for c in clubs])], size=17)
+    parts += mchart(320, 88, 310, 280, "bar", [c[0] for c in clubs], [("Pupils", [c[1] for c in clubs])], size=17)
+    parts += [box(20, 384, 600, 82, AMBER, rx=12), text(320, 416, "A bar chart puts the labels at the left.", size=20, bold=True),
+              text(320, 446, "The first row of the table is at the bottom", size=19)]
+    write("column-vs-bar.svg", svg("The same club numbers drawn twice. In the column chart the long club names under the columns are squashed and hard to read. In the bar chart the names Chess club, Football club, Art and craft club, Coding club and School choir sit at the left in full, with a sideways bar for each", parts))
+
+    # 5. A line chart and its trend
+    plant = [2, 4, 7, 9, 12, 14]
+    parts = [text(320, 36, "A line shows change over time", size=26, bold=True)]
+    parts += mchart(30, 56, 580, 316, "line", [f"Wk {k}" for k in range(1, 7)], [("Height (cm)", plant)], size=18, title="Height (cm)")
+    parts += [arrow("M200 330L440 229", color=GREEN[1], width=5), text(480, 300, "Trend: going up", size=21, bold=True, fill=GREEN[1]),
+              box(20, 386, 600, 80, AMBER, rx=12), text(320, 418, "Each dot is one data point.", size=21, bold=True), text(320, 448, "The line joins them in row order", size=20)]
+    write("line-chart-trend.svg", svg("A line chart of a bean plant's height over six weeks: 2, 4, 7, 9, 12 and 14 centimetres. Each value is a dot, the dots are joined by a line, and an arrow along the line is labelled trend: going up", parts))
+
+    # 6. Times out of order make the line jump
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+    vis = [120, 150, 140, 190, 230, 260]
+    mixed = ["Mar", "Jan", "Jun", "Feb", "May", "Apr"]
+    mvals = [vis[months.index(m)] for m in mixed]
+    parts = [text(320, 36, "Keep the times in order", size=26, bold=True),
+             text(160, 74, "In order: a clear trend", size=19, bold=True, fill=GREEN[1]), text(480, 74, "Mixed up: it jumps about", size=19, bold=True, fill=RED[1])]
+    parts += mchart(10, 88, 305, 280, "line", months, [("Visitors", vis)], size=17)
+    parts += mchart(325, 88, 305, 280, "line", mixed, [("Visitors", mvals)], size=17)
+    parts += [box(20, 384, 600, 82, AMBER, rx=12), text(320, 416, "Excel draws the points in the order of the rows,", size=20, bold=True),
+              text(320, 446, "so sort the times into order first", size=19)]
+    write("line-order-mistake.svg", svg("Two line charts of the same six months of visitors. In the first the months are in order, Jan to Jun, and the line climbs steadily. In the second the table has the months mixed up, Mar, Jan, Jun, Feb, May, Apr, so the line jumps up and down and shows no clear trend", parts))
+
+    # 7. A pie chart of a day
+    day = [("Sleep", 9), ("School", 7), ("Homework", 2), ("Play", 3), ("Meals", 2), ("Other", 1)]
+    parts = [text(320, 36, "A pie: parts of a whole", size=26, bold=True)]
+    parts += mchart(30, 54, 580, 322, "pie", [d[0] for d in day], [("Hours", [d[1] for d in day])], size=17, labels=True, legend=True, title="Hours in a school day")
+    parts += [box(20, 388, 600, 78, AMBER, rx=12), text(320, 420, "The slices together make the whole: 24 hours.", size=20, bold=True),
+              text(320, 448, "A bigger value gets a bigger slice", size=19)]
+    write("pie-chart-day.svg", svg("A pie chart of the 24 hours in a school day: Sleep 9 hours is the biggest slice, then School 7, Play 3, Homework 2, Meals 2 and Other 1. A legend under the pie says which colour is which activity", parts))
+
+    # 8. A few slices, or far too many
+    parts = [text(320, 36, "Keep to about 6 slices", size=26, bold=True),
+             text(160, 74, "4 slices: easy to read", size=19, bold=True, fill=GREEN[1]), text(480, 74, "12 slices: too many", size=19, bold=True, fill=RED[1])]
+    parts += mchart(10, 88, 300, 280, "pie", ["a", "b", "c", "d"], [("x", [12, 9, 5, 4])], size=18, labels=True)
+    parts += mchart(330, 88, 300, 280, "pie", [str(k) for k in range(12)], [("x", [9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3])], size=17)
+    parts += [box(20, 384, 600, 82, AMBER, rx=12), text(320, 416, "Data labels write each value on its slice.", size=20, bold=True),
+              text(320, 446, "Thin slices are hard to tell apart", size=19)]
+    write("pie-too-many-slices.svg", svg("Two pie charts. The first has four slices with data labels, 12, 9, 5 and 4, and is easy to read. The second has twelve thin slices in similar colours, which are hard to tell apart", parts))
+
+    # 9. Choosing a chart
+    parts = [text(320, 36, "Which chart?", size=26, bold=True), box(20, 56, 600, 46, GREY_BOX, rx=10, sw=2), text(320, 86, "What do the numbers show?", size=21, bold=True)]
+    rows = [(("Comparing", "separate things"), "Column or bar", "column"), (("Change", "over time"), "Line", "line"), (("Parts of", "a whole"), "Pie", "pie")]
+    for k, (q, a, kind) in enumerate(rows):
+        yy = 120 + k * 116
+        parts += [box(20, yy, 250, 96, BLUE, rx=10, sw=2), text(145, yy + 42, q[0], size=19, bold=True), text(145, yy + 68, q[1], size=19, bold=True),
+                  arrow(f"M272 {yy + 48}H320", color=XL, width=5), box(330, yy, 150, 96, GREEN, rx=10, sw=2), text(405, yy + 56, a, size=20, bold=True)]
+        parts += mchart(492, yy, 128, 96, kind, ["", "", ""] if kind != "pie" else ["a", "b", "c"], [("x", [3, 5, 4] if kind != "line" else [2, 3, 5])], size=1)
+    write("choose-a-chart.svg", svg("A decision diagram for choosing a chart. Comparing separate things leads to a column or bar chart. Change over time leads to a line chart. Parts of a whole leads to a pie chart. A small picture of each chart is beside its answer", parts))
+
+    # 10. Change Chart Type
+    money = [("Snacks", 4), ("Games", 6), ("Saving", 8), ("Gifts", 2)]
+    parts = [text(320, 36, "Change Chart Type", size=26, bold=True), box(20, 54, 600, 72, ("#f3f4f6", LINE), rx=8, sw=2),
+             text(40, 82, "Chart Design", size=18, bold=True, anchor="start", fill=XL), f'<path d="M40 88H150" stroke="{XL}" stroke-width="3"/>',
+             box(166, 64, 124, 50, WHITE_BOX, rx=5, sw=2), text(228, 95, "Add Element", size=17),
+             box(302, 64, 196, 50, ("#d3ecdc", XL), rx=5, sw=3), text(400, 95, "Change Chart Type", size=17, bold=True),
+             box(510, 64, 96, 50, WHITE_BOX, rx=5, sw=2), text(558, 95, "Styles", size=17)]
+    parts += mchart(20, 146, 280, 230, "line", [m[0] for m in money], [("Pocket money", [m[1] for m in money])], size=17)
+    parts += [arrow("M306 260H334", color=XL, width=5)]
+    parts += mchart(340, 146, 280, 230, "pie", [m[0] for m in money], [("Pocket money", [m[1] for m in money])], size=17, labels=True, legend=True)
+    parts += [box(20, 390, 600, 76, AMBER, rx=12), text(320, 420, "The data stays the same.", size=21, bold=True), text(320, 450, "A pie has no axes, so axis titles go", size=19)]
+    write("change-chart-type.svg", svg("The Chart Design tab with the Change Chart Type button. An arrow shows a line chart of pocket money turning into a pie chart of the same numbers, Snacks 4, Games 6, Saving 8 and Gifts 2", parts))
+
+    # 11. Chart elements and the + button
+    rain = [("Jan", 78), ("Feb", 55), ("Mar", 61), ("Apr", 42), ("May", 48)]
+    parts = [text(320, 36, "Chart elements", size=26, bold=True)]
+    parts += mchart(20, 54, 390, 320, "column", [r[0] for r in rain], [("Rain (mm)", [r[1] for r in rain])], size=17, title="Rain each month", xt="Month", yt="Rain (mm)")
+    parts += [box(380, 60, 30, 30, ("#ffffff", "#8c8c8c"), rx=4, sw=2), text(395, 83, "+", size=24, bold=True, fill=XL),
+              box(426, 54, 194, 214, ("#ffffff", LINE), rx=8, sw=2), text(440, 84, "Chart Elements", size=18, bold=True, anchor="start")]
+    for k, (lab, on) in enumerate([("Chart Title", True), ("Axis Titles", True), ("Legend", False), ("Data Labels", False)]):
+        yy = 104 + k * 40
+        parts += [f'<rect x="440" y="{yy}" width="20" height="20" rx="3" fill="{XL if on else "#ffffff"}" stroke="{XL if on else LINE}" stroke-width="2"/>',
+                  '<path d="M444 {0}l5 5 8-10" fill="none" stroke="#fff" stroke-width="3"/>'.format(yy + 10) if on else "",
+                  text(470, yy + 17, lab, size=18, anchor="start")]
+    parts += [box(426, 284, 194, 90, BLUE, rx=10, sw=2), text(523, 314, "Put the units", size=18, bold=True), text(523, 340, "in the axis title:", size=18), text(523, 364, "Rain (mm)", size=18, bold=True),
+              box(20, 390, 600, 76, AMBER, rx=12), text(320, 420, "Click the + beside a chart to add", size=20, bold=True), text(320, 450, "the title, axis titles, legend and data labels", size=19)]
+    write("chart-elements.svg", svg("A column chart of monthly rain with its parts labelled: the chart title Rain each month at the top, the vertical axis title Rain (mm) up the side, the horizontal axis title Month under the chart, and the plus button, Chart Elements, at the top right with a menu of tick boxes for Chart Title, Axis Titles, Legend and Data Labels", parts))
+
+    # 12. When a legend matters
+    g2 = [("Ana", 6, 4), ("Ben", 3, 6), ("Cai", 8, 2), ("Dee", 5, 5)]
+    parts = [text(320, 36, "When does a chart need a legend?", size=26, bold=True),
+             text(160, 74, "Two series: yes", size=19, bold=True, fill=GREEN[1]), text(480, 74, "One series: no", size=19, bold=True, fill=LINE)]
+    parts += mchart(10, 88, 305, 290, "column", [g[0] for g in g2], [("Goals", [g[1] for g in g2]), ("Assists", [g[2] for g in g2])], size=17, legend=True, title="Goals and assists")
+    parts += mchart(325, 88, 305, 290, "column", [g[0] for g in g2], [("Goals", [g[1] for g in g2])], size=17, title="Goals")
+    parts += [box(20, 392, 600, 74, AMBER, rx=12), text(320, 422, "The legend says which colour is which series.", size=20, bold=True),
+              text(320, 450, "With one series, the title says it", size=19)]
+    write("chart-legend.svg", svg("Two column charts. The first has two series, Goals in blue and Assists in orange, and a legend under it that names the colours. The second has one series and no legend, because its title already says what the columns are", parts))
+
+    # 13. Project: the weather chart
+    week = [("Mon", 14, 2), ("Tue", 16, 0), ("Wed", 15, 5), ("Thu", 11, 12), ("Fri", 12, 8), ("Sat", 17, 1), ("Sun", 19, 0)]
+    parts = [text(320, 36, "Weather chart", size=26, bold=True)]
+    parts += tbl(10, 56, [56, 96, 80], [["Day", "Temp \u00b0C", "Rain"]] + [list(w) for w in week], rh=40, size=18, nums=(1, 2), shade={0: "#dbeafe", 1: "#fef3c7"})
+    parts += mchart(254, 56, 376, 320, "line", [w[0] for w in week], [("Max temp", [w[1] for w in week])], size=17, title="Temperature this week", xt="Day", yt="Temperature (\u00b0C)")
+    parts += [box(10, 392, 620, 74, AMBER, rx=12), text(320, 422, "A line chart of A1:B8, with a title", size=20, bold=True), text(320, 450, "and axis titles: the line dips on Thursday", size=19)]
+    write("weather-chart.svg", svg("A weather table for one week, with the day, the highest temperature in \u00b0C and the rain each day, and the line chart made from it. The chart has the title Temperature this week, the horizontal axis title Day and the vertical axis title Temperature (\u00b0C), and the line rises to 19 degrees on Sunday", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -953,3 +1238,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()

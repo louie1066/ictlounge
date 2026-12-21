@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A decision diagram for choosing a chart. Comparing separate things leads to a column or bar chart. Change over time leads to a line chart. Parts of a whole leads to a pie chart. A small picture of each chart is beside its answer</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which chart?</text>
+  <rect x="20" y="56" width="600" height="46" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="86" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What do the numbers show?</text>
+  <rect x="20" y="120" width="250" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="145" y="162" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Comparing</text>
+  <text x="145" y="188" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">separate things</text>
+  <path d="M272 168H320" fill="none" stroke="#107c41" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="120" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="405" y="176" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column or bar</text>
+  <rect x="492" y="120" width="128" height="96" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="1.5"/>
+  <path d="M510.6 197.0H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="197.35" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">0</text>
+  <path d="M510.6 183.6H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="183.95" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">1</text>
+  <path d="M510.6 170.2H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="170.54999999999998" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">2</text>
+  <path d="M510.6 156.8H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="157.15" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">3</text>
+  <path d="M510.6 143.4H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="143.75" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">4</text>
+  <path d="M510.6 130.0H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="130.35" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">5</text>
+  <text x="526.8" y="204" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <text x="559.28" y="204" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <text x="591.76" y="204" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <rect x="516.4" y="156.8" width="19.8" height="40.2" fill="#4472C4"/>
+  <rect x="548.9" y="130.0" width="19.8" height="67.0" fill="#4472C4"/>
+  <rect x="581.4" y="143.4" width="19.8" height="53.6" fill="#4472C4"/>
+  <path d="M510.6 197.0H608" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="20" y="236" width="250" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="145" y="278" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change</text>
+  <text x="145" y="304" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">over time</text>
+  <path d="M272 284H320" fill="none" stroke="#107c41" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="236" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="405" y="292" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line</text>
+  <rect x="492" y="236" width="128" height="96" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="1.5"/>
+  <path d="M510.6 313.0H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="313.35" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">0</text>
+  <path d="M510.6 299.6H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="299.95000000000005" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">1</text>
+  <path d="M510.6 286.2H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="286.55" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">2</text>
+  <path d="M510.6 272.8H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="273.15000000000003" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">3</text>
+  <path d="M510.6 259.4H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="259.75" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">4</text>
+  <path d="M510.6 246.0H608" stroke="#d9d9d9" stroke-width="1.5"/>
+  <text x="504.56" y="246.35" font-size="1" text-anchor="end" fill="#404040" xml:space="preserve">5</text>
+  <text x="526.8" y="320" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <text x="559.28" y="320" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <text x="591.76" y="320" font-size="1" text-anchor="middle" fill="#404040" xml:space="preserve"></text>
+  <path d="M526.8 286.2 L559.3 272.8 L591.8 246.0" fill="none" stroke="#4472C4" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="526.8" cy="286.2" r="5.5" fill="#4472C4" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="559.3" cy="272.8" r="5.5" fill="#4472C4" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="591.8" cy="246.0" r="5.5" fill="#4472C4" stroke="#fff" stroke-width="1.5"/>
+  <path d="M510.6 313.0H608" stroke="#8c8c8c" stroke-width="2"/>
+  <rect x="20" y="352" width="250" height="96" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="145" y="394" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Parts of</text>
+  <text x="145" y="420" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a whole</text>
+  <path d="M272 400H320" fill="none" stroke="#107c41" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="330" y="352" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="405" y="408" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pie</text>
+  <rect x="492" y="352" width="128" height="96" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="1.5"/>
+  <path d="M556.0 401.0L556.0 366.0A35.0 35.0 0 0 1 591.0 401.0Z" fill="#4472C4" stroke="#ffffff" stroke-width="2"/>
+  <path d="M556.0 401.0L591.0 401.0A35.0 35.0 0 0 1 525.7 418.5Z" fill="#ED7D31" stroke="#ffffff" stroke-width="2"/>
+  <path d="M556.0 401.0L525.7 418.5A35.0 35.0 0 0 1 556.0 366.0Z" fill="#A5A5A5" stroke="#ffffff" stroke-width="2"/>
+</svg>

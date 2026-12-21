@@ -8649,6 +8649,39 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .xl-farrow { min-width: 26px; }
   .xl-cell.has-farrow { padding-right: 32px; }
 }
+/* Excel Basic charts (js/excel-course.js, part 4d): the chart under the grid, white like a chart in Excel, in both themes */
+.xl-chartbox { position: relative; max-width: 520px; margin: 8px 0; }
+.xl-chart { display: block; cursor: pointer; }
+.xl-chartbox.is-empty .xl-chart { cursor: default; }
+.xl-ch-svg { display: block; width: 100%; height: auto; font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+.xl-ch-bg { fill: #ffffff; stroke: #bfbfbf; }
+.xl-ch-title { font-size: 17px; fill: #404040; }
+.xl-ch-text { font-size: 13.5px; fill: #404040; }
+.xl-ch-axt { font-size: 13.5px; font-weight: 600; fill: #404040; }
+.xl-ch-in { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+.xl-ch-in--dark { fill: #1f1f1f; }
+.xl-ch-lab { font-weight: 600; }
+.xl-ch-grid { stroke: #d9d9d9; stroke-width: 1; }
+.xl-ch-axis { stroke: #8c8c8c; stroke-width: 1.2; }
+.xl-ch-slice { stroke: #ffffff; stroke-width: 1.5; }
+.xl-ch-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.xl-ch-dot { stroke: #ffffff; stroke-width: 1; }
+.xl-chart-empty { margin: 0; padding: 14px 12px; font-size: 0.92rem; color: var(--text-muted); border: 1px dashed var(--xl-grid); border-radius: 6px; }
+.xl-chart-plus { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; padding: 0; font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1;
+  color: #107c41; background: #ffffff; border: 1px solid #8c8c8c; border-radius: 4px; cursor: pointer; }
+.xl-chart-plus:hover { border-color: #107c41; }
+.xl-chart-plus:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.xl-chart-plus[hidden] { display: none; }
+.xl-rb-ch { gap: 4px; font-size: 0.85rem; }
+.xl-rb-ch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.xl-rs-ctype .xl-rsel { width: 7.5rem; }
+.xl-ce-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; }
+.xl-ce-row .xl-panel-choice { min-width: 12.5rem; }
+.xl-ce-text { flex: 1 1 10rem; max-width: 18rem; min-height: 36px; padding: 2px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--xl-grid); border-radius: 4px; }
+.xl-ce-text:disabled { opacity: 0.5; }
+.xl-ce-note { font-size: 0.88rem; color: var(--text-muted); }
+@media (max-width: 767.98px) { .xl-ce-row .xl-panel-choice { min-width: 0; flex: 1 1 100%; } .xl-ce-text { max-width: none; } }
+
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }

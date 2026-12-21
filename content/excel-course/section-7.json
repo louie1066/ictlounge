@@ -1,0 +1,2219 @@
+{
+ "lessons": [
+  {
+   "id": "why-charts-help",
+   "title": "Why Charts Help",
+   "summary": "See why a chart is easier to read than a table of numbers, make your first chart from a data range, and watch it change when a number changes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture of the numbers",
+     "html": "<p>A table of numbers is hard to read quickly. A <strong>chart</strong> turns the numbers into a picture, so you can see the biggest and the smallest at a glance.</p><!--term--><p>A chart is drawn from a block of cells called the <strong>data range</strong>. Include the headings in the range: Excel uses them as labels.</p><!--term--><p>On this page, the <strong>Charts</strong> buttons above the sheet make a chart: <strong>Column</strong>, <strong>Bar</strong>, <strong>Line</strong> and <strong>Pie</strong>. Select the data first: drag across it, or type a range such as <strong>A1:B6</strong> in the Name Box and press <kbd>Enter</kbd>. The chart appears under the sheet.</p><p>Try it: type <strong>A1:B6</strong> in the Name Box and press <kbd>Enter</kbd>. Then click <strong>Column</strong>.</p>",
+     "terms": [
+      {
+       "word": "Chart",
+       "say": "A picture of the numbers in a table.",
+       "eg": "rainfall shown as bars"
+      },
+      {
+       "word": "Data range",
+       "say": "The cells a chart is drawn from, headings included.",
+       "eg": "A1:B7"
+      }
+     ],
+     "image": {
+      "src": "excel-course/why-charts-help.svg",
+      "alt": "The same five numbers shown two ways. On the left, a table of how many books five pupils read: Ana 4, Ben 7, Cai 2, Dee 5 and Eli 6. On the right, a column chart of the same numbers, where Ben's tall column and Cai's short column stand out at once",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A1",
+       "B6"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "after": "<p>Ben's column is the tallest and Cai's is the shortest. You can see that without reading a single number.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Column or Bar Chart",
+      "win": "Alt + F1 makes a quick chart of the selected data",
+      "note": "Select the data first, headings included. <strong>Alt + F1</strong> makes Excel's default chart, usually a column chart. On a Mac, use the same buttons on the <strong>Insert</strong> tab."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Charts",
+       "say": "Make a column, bar, line or pie chart of the selected data"
+      },
+      {
+       "code": "Alt + F1",
+       "say": "A quick column chart"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What should the data range of a chart include?",
+     "options": [
+      "The numbers and their headings",
+      "Only the numbers",
+      "Only the headings",
+      "The whole sheet"
+     ],
+     "answer": 0,
+     "explain": "Include the headings: Excel uses them as the labels and the chart title. Leave out empty rows and totals you do not want to draw."
+    },
+    {
+     "type": "learn",
+     "title": "Series and categories",
+     "html": "<p>Excel reads a data range in two parts:</p><ul><li>Each column of numbers is a <strong>series</strong>: one set of numbers drawn in the chart. Here the series is <strong>Books</strong>.</li><li>The first column gives the <strong>categories</strong>: the label under each column, here the names.</li></ul><!--term--><!--term--><p>A chart is linked to its cells. Change a number and the chart changes at once.</p><p>Try it: click <strong>B4</strong>, type <strong>9</strong> and press <kbd>Enter</kbd>. Watch Cai's column.</p>",
+     "terms": [
+      {
+       "word": "Series",
+       "say": "One set of numbers drawn in a chart, usually one column.",
+       "eg": "Rainfall"
+      },
+      {
+       "word": "Category",
+       "say": "The label for each bar or point, usually from the first column.",
+       "eg": "Mon, Tue, Wed"
+      }
+     ],
+     "image": {
+      "src": "excel-course/series-and-categories.svg",
+      "alt": "A data range A1:B6 with its parts labelled. Column A holds the categories, the names Ana to Eli, which become the labels under the columns. Column B holds the series Books, which becomes the height of each column. The heading Books becomes the chart title",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "target": [
+       "B4"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Books",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>Cai's column grew from 2 to 9, and the scale at the side changed to fit. You never have to draw the chart again.</p>",
+     "cheat": [
+      {
+       "code": "Series",
+       "say": "One column of numbers in a chart"
+      },
+      {
+       "code": "Category",
+       "say": "The labels, usually the first column"
+      }
+     ],
+     "remember": [
+      "A chart shows the pattern, the highest and the lowest at a glance.",
+      "Select the data and its headings before you make a chart.",
+      "Change a number in the table and the chart changes too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a column chart of A1:B6. How many columns does the chart have?",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "5",
+      "6",
+      "2",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "Row 1 holds the headings, so there are five rows of data: one column for each name, Ana to Eli."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about charts.",
+     "code": [
+      "The cells a chart is drawn from are its data [[range]].",
+      "Each column of numbers is one [[series]]."
+     ],
+     "extra": [
+      "total",
+      "formula"
+     ],
+     "explain": "The data range is the block of cells, headings included. Each column of numbers in it is a series."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Eli is missing",
+     "html": "<p>Someone made this chart from <strong>A1:B5</strong>, so it stops at Dee. Eli's 6 books are not in the chart.</p><p>Make a new <strong>column</strong> chart from the whole table, <strong>A1:B6</strong>. The new chart takes the place of the old one.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Books",
+       "A2": "Ana",
+       "B2": "4",
+       "A3": "Ben",
+       "B3": "7",
+       "A4": "Cai",
+       "B4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "A6": "Eli",
+       "B6": "6"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Books",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Type A1:B6 in the Name Box and press Enter, then click Column.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The chart is a column chart drawn from A1:B6",
+       "fail": "Make a column chart of A1:B6. Now {got}.",
+       "kind": "column",
+       "range": "A1:B6"
+      }
+     ],
+     "solution": [
+      "Chart A1:B6: Column"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the class pet vote",
+     "html": "<p>A class voted for a class pet.</p><ul><li>Make a <strong>column</strong> chart of the whole table, <strong>A1:B5</strong>, headings included.</li></ul><p>You should see that Dog won.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Pet",
+       "B1": "Votes",
+       "A2": "Dog",
+       "B2": "9",
+       "A3": "Cat",
+       "B3": "7",
+       "A4": "Fish",
+       "B4": "3",
+       "A5": "Rabbit",
+       "B5": "4"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "hint": "Click any cell in the table, such as A2, then click Column. Excel finds the whole table.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a column chart drawn from A1:B5",
+       "fail": "Make a column chart of A1:B5. Now {got}.",
+       "kind": "column",
+       "range": "A1:B5"
+      }
+     ],
+     "solution": [
+      "Chart A1:B5: Column"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "column-and-bar-charts",
+   "title": "Column and Bar Charts",
+   "summary": "Compare amounts with upright columns or sideways bars, read the axes, and use a bar chart when the labels are long.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Columns compare amounts",
+     "html": "<p>A <strong>column chart</strong> has upright bars. Each bar's height shows an amount, so it is easy to compare things such as goals, votes or sales.</p><!--term--><p>A chart has two <strong>axes</strong> (one axis, two axes):</p><ul><li>The <strong>horizontal axis</strong> along the bottom shows the categories, here the players.</li><li>The <strong>vertical axis</strong> up the side shows the scale, here 0 to 8 goals.</li></ul><!--term--><p>Try it: click <strong>A2</strong> and click <strong>Column</strong>. Clicking one cell is enough: Excel finds the whole table, as it does for sorting.</p>",
+     "terms": [
+      {
+       "word": "Column chart",
+       "say": "Upright bars that compare amounts.",
+       "eg": "goals for each player"
+      },
+      {
+       "word": "Axis",
+       "say": "The line along the side or the bottom, with a scale or labels.",
+       "eg": "0, 5, 10, 15"
+      }
+     ],
+     "image": {
+      "src": "excel-course/chart-axes.svg",
+      "alt": "A column chart of goals for four players, Ana 6, Ben 3, Cai 8 and Dee 5. The horizontal axis along the bottom is labelled with the player names, and the vertical axis up the side has a scale from 0 to 8 goals",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Goals",
+       "A2": "Ana",
+       "B2": "6",
+       "A3": "Ben",
+       "B3": "3",
+       "A4": "Cai",
+       "B4": "8",
+       "A5": "Dee",
+       "B5": "5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "after": "<p>The scale on the vertical axis starts at 0, so the heights are fair to compare: Cai's 8 goals is a little less than three times Ben's 3.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Column or Bar Chart",
+      "win": "Alt + F1 makes a quick chart of the selected data",
+      "note": "Select the data first, headings included. <strong>Alt + F1</strong> makes Excel's default chart, usually a column chart. On a Mac, use the same buttons on the <strong>Insert</strong> tab."
+     },
+     "cheat": [
+      {
+       "code": "Column",
+       "say": "Upright bars that compare amounts"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of a column chart shows the scale of numbers?",
+     "options": [
+      "The vertical axis",
+      "The horizontal axis",
+      "The chart title",
+      "The data range"
+     ],
+     "answer": 0,
+     "explain": "The vertical axis runs up the side with the numbers. The horizontal axis along the bottom holds the labels."
+    },
+    {
+     "type": "learn",
+     "title": "Bars for long labels",
+     "html": "<p>A <strong>bar chart</strong> is a column chart turned on its side. The labels sit at the left, where there is room for long words, so a bar chart suits long labels like club names.</p><!--term--><p>Notice one Excel habit: a bar chart puts the <strong>first</strong> row of the table at the <strong>bottom</strong>.</p><p>Try it: click <strong>A2</strong> and click <strong>Bar</strong>. Then click <strong>Column</strong> to compare.</p>",
+     "terms": [
+      {
+       "word": "Bar chart",
+       "say": "Sideways bars, good for long labels.",
+       "eg": "names of fruits"
+      }
+     ],
+     "image": {
+      "src": "excel-course/column-vs-bar.svg",
+      "alt": "The same club numbers drawn twice. In the column chart the long club names under the columns are squashed and hard to read. In the bar chart the names Chess club, Football club, Art and craft club, Coding club and School choir sit at the left in full, with a sideways bar for each",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Pupils",
+       "A2": "Chess club",
+       "B2": "12",
+       "A3": "Football club",
+       "B3": "25",
+       "A4": "Art and craft club",
+       "B4": "18",
+       "A5": "Coding club",
+       "B5": "15",
+       "A6": "School choir",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ],
+      "widths": {
+       "A": 150,
+       "B": 84
+      }
+     },
+     "after": "<p>In the bar chart every club name fits. Chess club, the first row, is at the bottom.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Column or Bar Chart > Clustered Bar",
+      "note": "The same button holds column and bar charts: the top row of pictures is columns, and the row under it is bars."
+     },
+     "cheat": [
+      {
+       "code": "Bar",
+       "say": "Sideways bars, good for long labels"
+      }
+     ],
+     "remember": [
+      "Column and bar charts compare separate things.",
+      "To make one, go to Insert > Charts > Insert Column or Bar Chart. Alt + F1 makes a quick column chart.",
+      "Choose a bar chart when the labels are long."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a bar chart of this table. Which day's bar is at the top of the chart?",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Steps",
+       "A2": "Mon",
+       "B2": "5200",
+       "A3": "Tue",
+       "B3": "7100",
+       "A4": "Wed",
+       "B4": "6400"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "Wed",
+      "Mon",
+      "Tue",
+      "The day with the most steps"
+     ],
+     "answer": 0,
+     "explain": "A bar chart puts the first row of the table at the bottom, so Mon is at the bottom and Wed, the last row, is at the top."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about column and bar charts.",
+     "code": [
+      "A [[bar]] chart has sideways bars.",
+      "Alt + [[F1]] makes a quick column chart."
+     ],
+     "extra": [
+      "line",
+      "F4"
+     ],
+     "explain": "Bar charts are sideways and columns are upright. Alt + F1 makes Excel's default chart, usually a column chart."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: squashed labels",
+     "html": "<p>This column chart has long club names, and they are cut short under the columns.</p><p>Change the chart to a <strong>bar</strong> chart, so the names have room. Use <strong>Change Chart Type</strong> above the sheet.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Club",
+       "B1": "Pupils",
+       "A2": "Chess club",
+       "B2": "12",
+       "A3": "Football club",
+       "B3": "25",
+       "A4": "Art and craft club",
+       "B4": "18",
+       "A5": "Coding club",
+       "B5": "15",
+       "A6": "School choir",
+       "B6": "21"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 150,
+       "B": 84
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Open the Change Chart Type list above the sheet and choose Bar.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The chart of A1:B6 is a bar chart",
+       "fail": "Change the chart to a bar chart. Now {got}.",
+       "kind": "bar",
+       "range": "A1:B6"
+      }
+     ],
+     "solution": [
+      "Change chart type: Bar"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: goals and assists",
+     "html": "<p>This table has two columns of numbers: <strong>Goals</strong> and <strong>Assists</strong>.</p><ul><li>Make a <strong>column</strong> chart of the whole table, <strong>A1:C5</strong>.</li></ul><p>Each player gets two columns side by side, and Excel adds a <strong>legend</strong> to say which colour is which.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Goals",
+       "C1": "Assists",
+       "A2": "Ana",
+       "B2": "6",
+       "C2": "4",
+       "A3": "Ben",
+       "B3": "3",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "8",
+       "C4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "C5": "5"
+      },
+      "cols": 3,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 84
+      }
+     },
+     "hint": "Click A2, then click Column. Excel uses the whole table, A1:C5.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a column chart drawn from A1:C5",
+       "fail": "Make a column chart of A1:C5. Now {got}.",
+       "kind": "column",
+       "range": "A1:C5"
+      },
+      {
+       "type": "chart",
+       "label": "The chart has a legend",
+       "fail": "The chart should have a legend. Now {got}.",
+       "legend": true
+      }
+     ],
+     "solution": [
+      "Chart A1:C5: Column"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-charts",
+   "title": "Line Charts for Change Over Time",
+   "summary": "Show how something changes over days, weeks or months with a line chart, spot the trend, and keep the times in order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A line shows change",
+     "html": "<p>A <strong>line chart</strong> marks each value with a dot and joins the dots with a line. It is the best chart for something that changes over time.</p><!--term--><p>Each dot is one <strong>data point</strong>: one value from the table.</p><!--term--><p>Try it: select <strong>A1:B7</strong> and click <strong>Line</strong>. The table shows how tall a bean plant grew each week.</p>",
+     "terms": [
+      {
+       "word": "Line chart",
+       "say": "Points joined by a line to show change over time.",
+       "eg": "temperature each month"
+      },
+      {
+       "word": "Data point",
+       "say": "One value on a chart, shown as a dot, bar or slice."
+      }
+     ],
+     "image": {
+      "src": "excel-course/line-chart-trend.svg",
+      "alt": "A line chart of a bean plant's height over six weeks: 2, 4, 7, 9, 12 and 14 centimetres. Each value is a dot, the dots are joined by a line, and an arrow along the line is labelled trend: going up",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Height (cm)",
+       "A2": "Week 1",
+       "B2": "2",
+       "A3": "Week 2",
+       "B3": "4",
+       "A4": "Week 3",
+       "B4": "7",
+       "A5": "Week 4",
+       "B5": "9",
+       "A6": "Week 5",
+       "B6": "12",
+       "A7": "Week 6",
+       "B7": "14"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A1",
+       "B7"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 116
+      }
+     },
+     "after": "<p>Six data points, joined by a line that climbs from left to right: the plant grew every week.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Line or Area Chart > Line",
+      "note": "<strong>Line with Markers</strong> puts a dot on every data point, as the charts on this page do."
+     },
+     "cheat": [
+      {
+       "code": "Line",
+       "say": "Points joined by a line: change over time"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which chart best shows how a town's temperature changed each month?",
+     "options": [
+      "A line chart",
+      "A pie chart",
+      "A bar chart with no title",
+      "No chart: a table is clearer"
+     ],
+     "answer": 0,
+     "explain": "Months are times in order, and a line shows the change from one month to the next."
+    },
+    {
+     "type": "learn",
+     "title": "The trend",
+     "html": "<p>The <strong>trend</strong> is the way the numbers move over time: up, down or level. A line makes the trend easy to see, even when it goes down for a while.</p><!--term--><p>The times must be <strong>in order</strong> in the table: Jan, Feb, Mar, not Mar, Jan, Feb. Excel draws the points in the order of the rows, so mixed-up times make the line jump about.</p><p>Try it: the visitors to a school website dipped in March. Change <strong>B4</strong> to <strong>100</strong> and watch the dip get deeper.</p>",
+     "terms": [
+      {
+       "word": "Trend",
+       "say": "The way numbers move over time: up, down or level.",
+       "eg": "warmer until July"
+      }
+     ],
+     "image": {
+      "src": "excel-course/line-order-mistake.svg",
+      "alt": "Two line charts of the same six months of visitors. In the first the months are in order, Jan to Jun, and the line climbs steadily. In the second the table has the months mixed up, Mar, Jan, Jun, Feb, May, Apr, so the line jumps up and down and shows no clear trend",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Visitors",
+       "A2": "Jan",
+       "B2": "120",
+       "A3": "Feb",
+       "B3": "150",
+       "A4": "Mar",
+       "B4": "140",
+       "A5": "Apr",
+       "B5": "190",
+       "A6": "May",
+       "B6": "230",
+       "A7": "Jun",
+       "B7": "260"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ],
+      "target": [
+       "B4"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B7",
+       "title": "Visitors",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>The line dips in March, then the trend is up again until June.</p>",
+     "remember": [
+      "Use a line chart when the labels are times in order, such as days, months or years.",
+      "Keep the times in order in the table, or the line will jump about.",
+      "A line shows a trend more clearly than separate bars."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a line chart of this table, where the months are in a mixed-up order. What does the line do?",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Sales",
+       "A2": "Mar",
+       "B2": "30",
+       "A3": "Jan",
+       "B3": "10",
+       "A4": "Feb",
+       "B4": "20"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "It goes down, then up, in the order Mar, Jan, Feb",
+      "It goes up steadily from Jan to Mar",
+      "Excel puts the months in order first",
+      "It shows a straight flat line"
+     ],
+     "answer": 0,
+     "explain": "Excel draws the points in the order of the rows: 30, then 10, then 20. Sort the months into order first, and the line goes up steadily."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about line charts.",
+     "code": [
+      "The way numbers move over time is the [[trend]].",
+      "Keep the times in [[order]] in the table."
+     ],
+     "extra": [
+      "legend",
+      "bold"
+     ],
+     "explain": "The trend is up, down or level. Excel draws points in row order, so the times must be in order."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: weeks are missing",
+     "html": "<p>Someone made this line chart from <strong>B1:B7</strong> only. With no labels, the horizontal axis just says 1 to 6, not the weeks.</p><p>Make a new <strong>line</strong> chart from <strong>A1:B7</strong>, so the weeks are the labels.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Height (cm)",
+       "A2": "Week 1",
+       "B2": "2",
+       "A3": "Week 2",
+       "B3": "4",
+       "A4": "Week 3",
+       "B4": "7",
+       "A5": "Week 4",
+       "B5": "9",
+       "A6": "Week 5",
+       "B6": "12",
+       "A7": "Week 6",
+       "B7": "14"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 116
+      },
+      "chart": {
+       "type": "line",
+       "range": "B1:B7",
+       "title": "Height (cm)",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Type A1:B7 in the Name Box and press Enter, then click Line.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The chart is a line chart drawn from A1:B7",
+       "fail": "Make a line chart of A1:B7. Now {got}.",
+       "kind": "line",
+       "range": "A1:B7"
+      }
+     ],
+     "solution": [
+      "Chart A1:B7: Line"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: website visitors",
+     "html": "<p>Show how the number of visitors changed from January to June.</p><ul><li>Make a <strong>line</strong> chart of <strong>A1:B7</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Visitors",
+       "A2": "Jan",
+       "B2": "120",
+       "A3": "Feb",
+       "B3": "150",
+       "A4": "Mar",
+       "B4": "140",
+       "A5": "Apr",
+       "B5": "190",
+       "A6": "May",
+       "B6": "230",
+       "A7": "Jun",
+       "B7": "260"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "hint": "Click A2, then click Line.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a line chart drawn from A1:B7",
+       "fail": "Make a line chart of A1:B7. Now {got}.",
+       "kind": "line",
+       "range": "A1:B7"
+      }
+     ],
+     "solution": [
+      "Chart A1:B7: Line"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pie-charts",
+   "title": "Pie Charts for Parts of a Whole",
+   "summary": "Show how a whole is shared out with a pie chart, add data labels, and learn when a pie is the wrong choice.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Slices of a whole",
+     "html": "<p>A <strong>pie chart</strong> is a circle cut into slices. Together the slices make the whole, so a pie shows how something is shared out, like the 24 hours of a day.</p><!--term--><p>Each row of the table is one <strong>slice</strong>. A bigger value gets a bigger slice. A pie has a legend that says which colour is which slice.</p><!--term--><p>Try it: click <strong>A2</strong> and click <strong>Pie</strong>.</p>",
+     "terms": [
+      {
+       "word": "Pie chart",
+       "say": "A circle cut into slices that show parts of a whole.",
+       "eg": "how you spend a day"
+      },
+      {
+       "word": "Slice",
+       "say": "One part of a pie. A bigger value gets a bigger slice."
+      }
+     ],
+     "image": {
+      "src": "excel-course/pie-chart-day.svg",
+      "alt": "A pie chart of the 24 hours in a school day: Sleep 9 hours is the biggest slice, then School 7, Play 3, Homework 2, Meals 2 and Other 1. A legend under the pie says which colour is which activity",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Hours",
+       "A2": "Sleep",
+       "B2": "9",
+       "A3": "School",
+       "B3": "7",
+       "A4": "Homework",
+       "B4": "2",
+       "A5": "Play",
+       "B5": "3",
+       "A6": "Meals",
+       "B6": "2",
+       "A7": "Other",
+       "B7": "1"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "after": "<p>Sleep and School together fill well over half of the pie. The legend under it names each slice.</p>",
+     "excel": {
+      "path": "Insert > Charts > Insert Pie or Doughnut Chart > Pie",
+      "note": "Select one column of labels and one column of numbers. If you select more number columns, a pie shows only the first one."
+     },
+     "cheat": [
+      {
+       "code": "Pie",
+       "say": "Slices that show parts of a whole"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A pie chart's slices together show what?",
+     "options": [
+      "The whole",
+      "The trend over time",
+      "The biggest value only",
+      "The vertical axis"
+     ],
+     "answer": 0,
+     "explain": "A pie is the whole, and each slice is one part of it."
+    },
+    {
+     "type": "learn",
+     "title": "Data labels, and one series",
+     "html": "<p>It is hard to judge a slice by eye. <strong>Data labels</strong> write each number on the chart.</p><!--term--><p>A pie shows <strong>one series</strong> only. If the data range has two columns of numbers, Excel draws a pie of the first one.</p><p>Keep to about 6 slices or fewer. With more, the slices get thin and hard to tell apart.</p><p>On this page, click the <strong>+</strong> on the chart (or <strong>+ Elements</strong> above the sheet) to open Chart Elements. Tick an element, type its words, then click <strong>OK</strong>.</p><p>Try it: click the <strong>+</strong> on the chart, tick <strong>Data Labels</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Data labels",
+       "say": "Numbers or percentages written on the chart.",
+       "eg": "25%"
+      }
+     ],
+     "image": {
+      "src": "excel-course/pie-too-many-slices.svg",
+      "alt": "Two pie charts. The first has four slices with data labels, 12, 9, 5 and 4, and is easy to read. The second has twelve thin slices in similar colours, which are hard to tell apart",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Votes",
+       "A2": "Zoo",
+       "B2": "12",
+       "A3": "Museum",
+       "B3": "5",
+       "A4": "Beach",
+       "B4": "9",
+       "A5": "Park",
+       "B5": "4"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "pie",
+       "range": "A1:B5",
+       "title": "Votes",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "after": "<p>Each slice now shows its number of votes: Zoo 12 is the biggest part of the 30 votes.</p>",
+     "excel": {
+      "path": "Chart Design > Add Chart Element > Data Labels",
+      "mouse": "Click the chart, click the <strong>+</strong> button at its top right, and tick <strong>Data Labels</strong>."
+     },
+     "cheat": [
+      {
+       "code": "+ > Data Labels",
+       "say": "Write each value on the chart"
+      }
+     ],
+     "remember": [
+      "A pie chart shows one series only.",
+      "Use a pie when the parts add up to a whole that means something.",
+      "Keep to about 6 slices or fewer, because more are hard to read.",
+      "Pie charts have no axes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a pie chart of A1:C4. How many pies does Excel draw?",
+     "sheet": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Class A",
+       "C1": "Class B",
+       "A2": "Apple",
+       "B2": "8",
+       "C2": "5",
+       "A3": "Pear",
+       "B3": "3",
+       "C3": "6",
+       "A4": "Plum",
+       "B4": "4",
+       "C4": "4"
+      },
+      "cols": 3,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "One pie, of Class A",
+      "Two pies, one for each class",
+      "One pie, of Class B",
+      "None: Excel shows an error"
+     ],
+     "answer": 0,
+     "explain": "A pie chart shows one series only, the first column of numbers: Class A."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about pie charts.",
+     "code": [
+      "A pie chart shows [[one]] series only.",
+      "Data [[labels]] write each value on the chart."
+     ],
+     "extra": [
+      "every",
+      "titles"
+     ],
+     "explain": "A pie draws the first column of numbers. Data labels write each value on its slice."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: which slice is which?",
+     "html": "<p>This pie has no legend and no labels, so nobody can tell which colour is which activity.</p><p>Turn the <strong>legend</strong> on.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Activity",
+       "B1": "Hours",
+       "A2": "Sleep",
+       "B2": "9",
+       "A3": "School",
+       "B3": "7",
+       "A4": "Homework",
+       "B4": "2",
+       "A5": "Play",
+       "B5": "3",
+       "A6": "Meals",
+       "B6": "2",
+       "A7": "Other",
+       "B7": "1"
+      },
+      "cols": 2,
+      "rows": 7,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "pie",
+       "range": "A1:B7",
+       "title": "Hours",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Click the + on the chart, tick Legend and click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The pie chart has a legend",
+       "fail": "Turn the legend on. Now {got}.",
+       "kind": "pie",
+       "legend": true
+      }
+     ],
+     "solution": [
+      "Legend: on"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the class trip vote",
+     "html": "<p>Make a pie chart of the class trip vote.</p><ul><li>Make a <strong>pie</strong> chart of <strong>A1:B5</strong>.</li><li>Turn on the <strong>data labels</strong>, so each slice shows its votes.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Votes",
+       "A2": "Zoo",
+       "B2": "12",
+       "A3": "Museum",
+       "B3": "5",
+       "A4": "Beach",
+       "B4": "9",
+       "A5": "Park",
+       "B5": "4"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "hint": "Click A2 and click Pie. Then click the + on the chart, tick Data Labels and click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a pie chart drawn from A1:B5",
+       "fail": "Make a pie chart of A1:B5. Now {got}.",
+       "kind": "pie",
+       "range": "A1:B5"
+      },
+      {
+       "type": "chart",
+       "label": "The data labels are on",
+       "fail": "Turn the data labels on. Now {got}.",
+       "labels": true
+      }
+     ],
+     "solution": [
+      "Chart A1:B5: Pie",
+      "Data labels: on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choosing-the-right-chart",
+   "title": "Choosing the Right Chart",
+   "summary": "Pick a column, bar, line or pie chart by asking what the data shows, try Recommended Charts, and change the chart type without starting again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask what the data shows",
+     "html": "<p>The <strong>chart type</strong> is the kind of chart. Choose it by asking what the numbers show:</p><!--term--><ul><li><strong>Comparing</strong> separate things, like goals for each player: a column or bar chart.</li><li><strong>Change over time</strong>, like height each week: a line chart.</li><li><strong>Parts of a whole</strong>, like the hours of a day: a pie chart.</li></ul><p>Excel can help. <strong>Recommended Charts</strong> looks at your data and suggests charts that suit it. It is a good start, but you choose in the end.</p><!--term--><p>Try it: these are the pupils' favourite colours. Which type fits? Try <strong>Column</strong>, then <strong>Line</strong>.</p>",
+     "terms": [
+      {
+       "word": "Chart type",
+       "say": "The kind of chart: column, bar, line or pie."
+      },
+      {
+       "word": "Recommended Charts",
+       "say": "Charts Excel suggests for your data.",
+       "eg": "Insert > Recommended Charts"
+      }
+     ],
+     "image": {
+      "src": "excel-course/choose-a-chart.svg",
+      "alt": "A decision diagram for choosing a chart. Comparing separate things leads to a column or bar chart. Change over time leads to a line chart. Parts of a whole leads to a pie chart. A small picture of each chart is beside its answer",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Colour",
+       "B1": "Pupils",
+       "A2": "Blue",
+       "B2": "9",
+       "A3": "Red",
+       "B3": "6",
+       "A4": "Green",
+       "B4": "4",
+       "A5": "Purple",
+       "B5": "7"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "target": [
+       "A2"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "after": "<p>The colours are separate things, so columns fit. A line joining Blue to Red to Green makes no sense, because there is no time order.</p>",
+     "excel": {
+      "path": "Insert > Recommended Charts",
+      "note": "Excel looks at your data and shows a few charts that suit it. Click one to see a preview. <strong>All Charts</strong> shows every kind. Click <strong>OK</strong> to insert it."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Recommended Charts",
+       "say": "Charts that suit the selected data"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which chart type fits the number of pupils in each club?",
+     "options": [
+      "A column or bar chart",
+      "A line chart",
+      "A pie chart of one club",
+      "No chart at all"
+     ],
+     "answer": 0,
+     "explain": "The clubs are separate things to compare, so a column or bar chart fits."
+    },
+    {
+     "type": "learn",
+     "title": "Change Chart Type",
+     "html": "<p>If you picked the wrong type, you do not need to start again. <strong>Change Chart Type</strong> switches the chart to another kind. The data, the title and the legend stay.</p><!--term--><p>One thing changes when you switch to a pie: a pie has no axes, so its axis titles go.</p><p>Try it: this chart of pocket money is a line chart, but the money is shared out. Use <strong>Change Chart Type</strong> above the sheet to make it a <strong>Pie</strong>.</p>",
+     "terms": [
+      {
+       "word": "Change Chart Type",
+       "say": "Switches a chart to another kind without starting again.",
+       "eg": "Chart Design > Change Chart Type"
+      }
+     ],
+     "image": {
+      "src": "excel-course/change-chart-type.svg",
+      "alt": "The Chart Design tab with the Change Chart Type button. An arrow shows a line chart of pocket money turning into a pie chart of the same numbers, Snacks 4, Games 6, Saving 8 and Gifts 2",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Spent on",
+       "B1": "Pocket money",
+       "A2": "Snacks",
+       "B2": "4",
+       "A3": "Games",
+       "B3": "6",
+       "A4": "Saving",
+       "B4": "8",
+       "A5": "Gifts",
+       "B5": "2"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 96,
+       "B": 124
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B5",
+       "title": "Pocket money",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>Now each slice is a share of the pocket money: Saving is the biggest part.</p>",
+     "excel": {
+      "path": "Chart Design > Change Chart Type",
+      "note": "Click the chart first: the <strong>Chart Design</strong> tab only shows while a chart is selected. Pick a new kind and click <strong>OK</strong>. The data stays the same."
+     },
+     "cheat": [
+      {
+       "code": "Chart Design > Change Chart Type",
+       "say": "Switch to another kind of chart, keeping the data"
+      }
+     ],
+     "remember": [
+      "To compare things, use a column or bar chart. For change over time, use a line chart. For parts of a whole, use a pie chart.",
+      "Recommended Charts is a good place to start, but you choose in the end.",
+      "You can change the chart type later."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A line chart has the vertical axis title Pounds. You use Change Chart Type to make it a pie. What happens to the axis title?",
+     "options": [
+      "It goes, because a pie has no axes",
+      "It moves to the top of the pie",
+      "It becomes the legend",
+      "Excel will not let you change to a pie"
+     ],
+     "answer": 0,
+     "explain": "A pie has no axes, so it cannot have axis titles. The chart title and the data stay."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about choosing a chart.",
+     "code": [
+      "For change over time, use a [[line]] chart.",
+      "For parts of a whole, use a [[pie]] chart."
+     ],
+     "extra": [
+      "column",
+      "bar"
+     ],
+     "explain": "A line shows change over time, and a pie shows how a whole is shared out."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a line with no time",
+     "html": "<p>This line chart joins the favourite colours with a line, as if they changed over time. They are separate things.</p><p>Change the chart to a <strong>column</strong> chart.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Colour",
+       "B1": "Pupils",
+       "A2": "Blue",
+       "B2": "9",
+       "A3": "Red",
+       "B3": "6",
+       "A4": "Green",
+       "B4": "4",
+       "A5": "Purple",
+       "B5": "7"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B5",
+       "title": "Pupils",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "hint": "Open the Change Chart Type list above the sheet and choose Column.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The chart of A1:B5 is a column chart",
+       "fail": "Change the chart to a column chart. Now {got}.",
+       "kind": "column",
+       "range": "A1:B5"
+      }
+     ],
+     "solution": [
+      "Change chart type: Column"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pick the chart",
+     "html": "<p>This table shows how Kai shares out his pocket money each week. The parts add up to the whole.</p><ul><li>Choose the right <strong>chart type</strong> and make a chart of <strong>A1:B5</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Spent on",
+       "B1": "Pocket money",
+       "A2": "Snacks",
+       "B2": "4",
+       "A3": "Games",
+       "B3": "6",
+       "A4": "Saving",
+       "B4": "8",
+       "A5": "Gifts",
+       "B5": "2"
+      },
+      "cols": 2,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 96,
+       "B": 124
+      }
+     },
+     "hint": "The parts add up to a whole, so use a pie. Click A2 and click Pie.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a pie chart drawn from A1:B5: the parts of a whole",
+       "fail": "Choose the chart for parts of a whole. Now {got}.",
+       "kind": "pie",
+       "range": "A1:B5"
+      }
+     ],
+     "solution": [
+      "Chart A1:B5: Pie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "titles-axis-labels-and-legends",
+   "title": "Titles, Axis Labels and Legends",
+   "summary": "Give a chart a clear title, label its axes with units, and decide when it needs a legend, using Chart Elements.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Say what the chart shows",
+     "html": "<p>A chart with no words is a puzzle. Three elements explain it:</p><ul><li>The <strong>chart title</strong> at the top says what the chart shows.</li><li>An <strong>axis title</strong> says what an axis means. Put the units in it, like <strong>mm</strong> or <strong>°C</strong>.</li></ul><!--term--><!--term--><p>You add them with <strong>Chart Elements</strong>, the <strong>+</strong> button beside a chart.</p><!--term--><p>On this page, click the <strong>+</strong> on the chart (or <strong>+ Elements</strong> above the sheet) to open Chart Elements. Tick an element, type its words, then click <strong>OK</strong>.</p><p>Try it: open Chart Elements. Type the chart title <strong>Rain each month</strong>, tick the vertical axis title and type <strong>Rain (mm)</strong>.</p>",
+     "terms": [
+      {
+       "word": "Chart title",
+       "say": "The heading that says what the chart shows.",
+       "eg": "Rainfall in March (mm)"
+      },
+      {
+       "word": "Axis title",
+       "say": "A label that says what an axis means.",
+       "eg": "Temperature (°C)"
+      },
+      {
+       "word": "Chart Elements",
+       "say": "The + button beside a chart, used to add titles and the legend.",
+       "eg": "+",
+       "mark": "+"
+      }
+     ],
+     "image": {
+      "src": "excel-course/chart-elements.svg",
+      "alt": "A column chart of monthly rain with its parts labelled: the chart title Rain each month at the top, the vertical axis title Rain (mm) up the side, the horizontal axis title Month under the chart, and the plus button, Chart Elements, at the top right with a menu of tick boxes for Chart Title, Axis Titles, Legend and Data Labels",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rain (mm)",
+       "A2": "Jan",
+       "B2": "78",
+       "A3": "Feb",
+       "B3": "55",
+       "A4": "Mar",
+       "B4": "61",
+       "A5": "Apr",
+       "B5": "42",
+       "A6": "May",
+       "B6": "48"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Rain (mm)",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>Now anyone can tell what the columns mean and what the numbers measure.</p>",
+     "excel": {
+      "path": "Chart Design > Add Chart Element > Chart Title",
+      "mouse": "Click the chart, then click the <strong>+</strong> button (Chart Elements) at its top right. Tick <strong>Chart Title</strong>, <strong>Axis Titles</strong> or <strong>Legend</strong>.",
+      "note": "Then click a title on the chart and type your own words in place of “Chart Title” or “Axis Title”."
+     },
+     "cheat": [
+      {
+       "code": "+ (Chart Elements)",
+       "say": "Add or remove the chart title, axis titles, legend and data labels"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do the units, such as mm or °C, go on a chart?",
+     "options": [
+      "In the axis title",
+      "In every cell of the table",
+      "In the legend only",
+      "Nowhere: charts have no units"
+     ],
+     "answer": 0,
+     "explain": "The axis title says what the numbers on that axis measure, so the units go there, such as Rain (mm)."
+    },
+    {
+     "type": "learn",
+     "title": "The legend",
+     "html": "<p>The <strong>legend</strong> is the key to the colours. It matters when there is more than one series, or on a pie, where each slice has its own colour.</p><!--term--><p>With one series the colours tell nothing, so Excel leaves the legend off and uses the series name as the title.</p><p>Try it: this chart has two series, Goals and Assists. Open Chart Elements and untick <strong>Legend</strong>. Can you still tell which column is which? Then press Undo.</p>",
+     "terms": [
+      {
+       "word": "Legend",
+       "say": "The key that says which colour is which series.",
+       "eg": "■ Rain ■ Sun"
+      }
+     ],
+     "image": {
+      "src": "excel-course/chart-legend.svg",
+      "alt": "Two column charts. The first has two series, Goals in blue and Assists in orange, and a legend under it that names the colours. The second has one series and no legend, because its title already says what the columns are",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Goals",
+       "C1": "Assists",
+       "A2": "Ana",
+       "B2": "6",
+       "C2": "4",
+       "A3": "Ben",
+       "B3": "3",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "8",
+       "C4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "C5": "5"
+      },
+      "cols": 3,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 84
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:C5",
+       "title": "Goals and assists",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "after": "<p>Without the legend, nobody knows that blue is goals and orange is assists.</p>",
+     "excel": {
+      "path": "Chart Design > Add Chart Element > Axis Titles > Primary Vertical",
+      "note": "<strong>Primary Horizontal</strong> is the title under the chart, and <strong>Primary Vertical</strong> is the title up the side. Pie charts have no axes, so they have no axis titles."
+     },
+     "cheat": [
+      {
+       "code": "+ > Legend",
+       "say": "The key to the colours"
+      }
+     ],
+     "remember": [
+      "Every chart needs a title that says what it shows.",
+      "Put units in the axis titles, like °C or mm.",
+      "A legend matters when there is more than one series, or on a pie chart.",
+      "Pie charts have no axes, so they have no axis titles."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a column chart of A1:B6, which has one series called Rain (mm). What does Excel use as the chart title?",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rain (mm)",
+       "A2": "Jan",
+       "B2": "78",
+       "A3": "Feb",
+       "B3": "55",
+       "A4": "Mar",
+       "B4": "61",
+       "A5": "Apr",
+       "B5": "42",
+       "A6": "May",
+       "B6": "48"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "options": [
+      "Rain (mm)",
+      "Chart Title",
+      "Month",
+      "Nothing: there is no title"
+     ],
+     "answer": 0,
+     "explain": "With one series, Excel uses the series name, the heading in B1, as the title. Change it to something clearer, like Rain each month."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about chart elements.",
+     "code": [
+      "The [[legend]] says which colour is which series.",
+      "The + button beside a chart opens Chart [[Elements]]."
+     ],
+     "extra": [
+      "axis",
+      "Styles"
+     ],
+     "explain": "The legend is the key to the colours. The + button is Chart Elements, where you add titles and the legend."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: “Chart Title”",
+     "html": "<p>This chart of goals and assists still says <strong>Chart Title</strong> at the top, and its axes have no titles.</p><ul><li>Change the chart title to <strong>Goals and assists</strong>.</li><li>Add the horizontal axis title <strong>Player</strong> and the vertical axis title <strong>Number</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Goals",
+       "C1": "Assists",
+       "A2": "Ana",
+       "B2": "6",
+       "C2": "4",
+       "A3": "Ben",
+       "B3": "3",
+       "C3": "6",
+       "A4": "Cai",
+       "B4": "8",
+       "C4": "2",
+       "A5": "Dee",
+       "B5": "5",
+       "C5": "5"
+      },
+      "cols": 3,
+      "rows": 5,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 84
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:C5",
+       "title": "Chart Title",
+       "x": null,
+       "y": null,
+       "legend": true,
+       "labels": false
+      }
+     },
+     "hint": "Click the + on the chart. Type the chart title, tick both axis titles and type Player and Number. Then click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The chart title says Goals and assists",
+       "fail": "Change the chart title. Now {got}.",
+       "title": "goals and assists"
+      },
+      {
+       "type": "chart",
+       "label": "The horizontal axis title says Player",
+       "fail": "Add the horizontal axis title Player. Now {got}.",
+       "x": "player"
+      },
+      {
+       "type": "chart",
+       "label": "The vertical axis title says Number",
+       "fail": "Add the vertical axis title Number. Now {got}.",
+       "y": "number"
+      }
+     ],
+     "solution": [
+      "Chart title: Goals and assists",
+      "Horizontal axis title: Player",
+      "Vertical axis title: Number"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a clear rain chart",
+     "html": "<p>Make a chart that anyone can read.</p><ul><li>Make a <strong>column</strong> chart of <strong>A1:B6</strong>.</li><li>Give it the title <strong>Rain each month</strong>.</li><li>Add the vertical axis title <strong>Rain (mm)</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rain (mm)",
+       "A2": "Jan",
+       "B2": "78",
+       "A3": "Feb",
+       "B3": "55",
+       "A4": "Mar",
+       "B4": "61",
+       "A5": "Apr",
+       "B5": "42",
+       "A6": "May",
+       "B6": "48"
+      },
+      "cols": 2,
+      "rows": 6,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 96
+      }
+     },
+     "hint": "Click A2 and click Column. Then click the + on the chart, type the title, tick Vertical axis title, type Rain (mm) and click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a column chart drawn from A1:B6",
+       "fail": "Make a column chart of A1:B6. Now {got}.",
+       "kind": "column",
+       "range": "A1:B6"
+      },
+      {
+       "type": "chart",
+       "label": "The chart title says Rain each month",
+       "fail": "Give the chart the title Rain each month. Now {got}.",
+       "title": "rain each month"
+      },
+      {
+       "type": "chart",
+       "label": "The vertical axis title has the units, mm",
+       "fail": "Add the vertical axis title Rain (mm). Now {got}.",
+       "y": "mm"
+      }
+     ],
+     "solution": [
+      "Chart A1:B6: Column",
+      "Chart title: Rain each month",
+      "Vertical axis title: Rain (mm)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Quiz and Project: Weather Chart",
+   "summary": "Check what you learned in Section 7, then turn a week of weather into a clear line chart with a title and axis titles, first here and then in Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li>A <strong>chart</strong> is a picture of the numbers. Select the <strong>data range</strong>, headings included, then choose a chart.</li><li>Each column of numbers is a <strong>series</strong>, and the first column gives the <strong>categories</strong>.</li><li><strong>Column</strong> and <strong>bar</strong> charts compare things. A <strong>line</strong> chart shows change over time. A <strong>pie</strong> chart shows parts of a whole.</li><li><strong>Change Chart Type</strong> switches the kind of chart, keeping the data.</li><li>Use <strong>Chart Elements</strong> (+) to add a chart title, axis titles with units, a legend and data labels.</li></ul><p>The project is a <strong>weather chart</strong>: a week of made-up weather, with the highest temperature and the rain each day.</p>",
+     "image": {
+      "src": "excel-course/weather-chart.svg",
+      "alt": "A weather table for one week, with the day, the highest temperature in °C and the rain each day, and the line chart made from it. The chart has the title Temperature this week, the horizontal axis title Day and the vertical axis title Temperature (°C), and the line rises to 19 degrees on Sunday",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you select before you make a chart?",
+     "options": [
+      "The data and its headings",
+      "Only the chart title",
+      "An empty cell",
+      "The whole sheet"
+     ],
+     "answer": 0,
+     "explain": "Select the data range, headings included. Excel uses the headings as labels and titles."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which chart is best for the height of a plant each week?",
+     "options": [
+      "A line chart",
+      "A pie chart",
+      "A bar chart",
+      "A chart without axes"
+     ],
+     "answer": 0,
+     "explain": "Weeks are times in order, so a line chart shows how the height changed."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which chart is best for how a class shared out 30 votes between four trips?",
+     "options": [
+      "A pie chart",
+      "A line chart",
+      "A chart with two series",
+      "A filter"
+     ],
+     "answer": 0,
+     "explain": "The votes are parts of a whole, 30 votes, so a pie chart fits. A column chart would work too, but a line would not."
+    },
+    {
+     "type": "quiz",
+     "ask": "When is a bar chart better than a column chart?",
+     "options": [
+      "When the labels are long",
+      "When the numbers change over time",
+      "When there is only one number",
+      "When the data has no headings"
+     ],
+     "answer": 0,
+     "explain": "Bars are sideways, so the labels sit at the left with room for long words."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shortcut makes a quick chart of the selected data in Excel for Windows?",
+     "options": [
+      "Alt + F1",
+      "Ctrl + C",
+      "Ctrl + Shift + L",
+      "Alt + ="
+     ],
+     "answer": 0,
+     "explain": "Alt + F1 makes Excel's default chart, usually a column chart. Alt + = is AutoSum, and Ctrl + Shift + L is the filter."
+    },
+    {
+     "type": "quiz",
+     "ask": "A pie chart can have axis titles.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A pie has no axes, so it has no axis titles. Use the chart title and the legend or data labels instead."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your chart still says “Chart Title” at the top. What should you do?",
+     "options": [
+      "Type a title that says what the chart shows",
+      "Delete the chart and start again",
+      "Change the chart type",
+      "Turn on the filter"
+     ],
+     "answer": 0,
+     "explain": "Click the title, or use Chart Elements, and type words that say what the chart shows."
+    },
+    {
+     "type": "quiz",
+     "ask": "You change a number in the table that a chart is drawn from. What happens to the chart?",
+     "options": [
+      "It changes at once",
+      "Nothing, until you make it again",
+      "It is deleted",
+      "It moves"
+     ],
+     "answer": 0,
+     "explain": "A chart is linked to its cells, so it changes as soon as a number changes."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about choosing a chart.",
+     "code": [
+      "A [[column]] chart has upright bars.",
+      "A pie chart shows parts of a [[whole]]."
+     ],
+     "extra": [
+      "line",
+      "trend"
+     ],
+     "explain": "Column charts have upright bars that compare amounts. A pie's slices are the parts of a whole."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about chart elements.",
+     "code": [
+      "Put the units in the [[axis]] title.",
+      "The [[legend]] says which colour is which series."
+     ],
+     "extra": [
+      "chart",
+      "range"
+     ],
+     "explain": "An axis title such as Temperature (°C) gives the units. The legend is the key to the colours."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Weather chart",
+     "html": "<p>This is a week of weather. Show how the <strong>highest temperature</strong> changed during the week.</p><ul><li>Make a <strong>line</strong> chart of the days and the temperatures, <strong>A1:B8</strong>. Leave the rain out.</li><li>Change the chart title to <strong>Temperature this week</strong>.</li><li>Add the horizontal axis title <strong>Day</strong> and the vertical axis title <strong>Temperature (°C)</strong>. If you cannot type °, type Temperature (C).</li></ul><p>You should see the line dip on Thursday and rise to 19 on Sunday.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Max temp (°C)",
+       "C1": "Rain (mm)",
+       "A2": "Mon",
+       "B2": "14",
+       "C2": "2",
+       "A3": "Tue",
+       "B3": "16",
+       "C3": "0",
+       "A4": "Wed",
+       "B4": "15",
+       "C4": "5",
+       "A5": "Thu",
+       "B5": "11",
+       "C5": "12",
+       "A6": "Fri",
+       "B6": "12",
+       "C6": "8",
+       "A7": "Sat",
+       "B7": "17",
+       "C7": "1",
+       "A8": "Sun",
+       "B8": "19",
+       "C8": "0"
+      },
+      "cols": 3,
+      "rows": 8,
+      "charts": true,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 64,
+       "B": 132,
+       "C": 100
+      }
+     },
+     "hint": "Type A1:B8 in the Name Box and press Enter, then click Line. Click the + on the chart, type the title, tick both axis titles, type Day and Temperature (°C), then click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a line chart of A1:B8: the days and the temperatures",
+       "fail": "Make a line chart of A1:B8. Now {got}.",
+       "kind": "line",
+       "range": "A1:B8"
+      },
+      {
+       "type": "chart",
+       "label": "The chart title says Temperature this week",
+       "fail": "Change the chart title to Temperature this week. Now {got}.",
+       "title": "temperature this week"
+      },
+      {
+       "type": "chart",
+       "label": "The horizontal axis title says Day",
+       "fail": "Add the horizontal axis title Day. Now {got}.",
+       "x": "day"
+      },
+      {
+       "type": "chart",
+       "label": "The vertical axis title says Temperature",
+       "fail": "Add the vertical axis title Temperature (°C). Now {got}.",
+       "y": "temperature"
+      }
+     ],
+     "solution": [
+      "Chart A1:B8: Line",
+      "Chart title: Temperature this week",
+      "Horizontal axis title: Day",
+      "Vertical axis title: Temperature (°C)"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "practice": true,
+     "html": "<p>Open Excel and make the weather charts in the real program. In Excel you can also chart the rain, next to the temperature chart.</p><ol><li>Download the practice file and open it in Excel. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Select <strong>A1:B8</strong>. Click <strong>Insert &gt; Charts &gt; Insert Line or Area Chart</strong> and pick <strong>Line with Markers</strong>.</li><li>Click the chart title and type <strong>Temperature this week</strong>.</li><li>Click the <strong>+</strong> beside the chart and tick <strong>Axis Titles</strong>. Click each “Axis Title” and type <strong>Day</strong> and <strong>Temperature (°C)</strong>.</li><li>Now chart the rain. Select <strong>A1:A8</strong>, hold <kbd>Ctrl</kbd> (on a Mac, <kbd>Command</kbd>) and select <strong>C1:C8</strong>. Click <strong>Insert &gt; Charts &gt; Insert Column or Bar Chart</strong> and pick <strong>Clustered Column</strong>.</li><li>Give the rain chart the title <strong>Rain this week</strong> and the axis titles <strong>Day</strong> and <strong>Rain (mm)</strong>.</li><li>Drag each chart by its edge so it does not cover the table. Save your work with <kbd>Ctrl</kbd> + <kbd>S</kbd> (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>).</li></ol><p>Then open the model answer to compare.</p>",
+     "excel": {
+      "path": "Insert > Charts",
+      "win": "Alt + F1 makes a quick chart of the selected data",
+      "note": "On this page a sheet holds one chart, but in Excel a sheet can hold as many charts as you like."
+     },
+     "remember": [
+      "“Weather chart” turns a weather table into a line chart and a column chart, each with a title and axis titles."
+     ]
+    }
+   ]
+  }
+ ]
+}

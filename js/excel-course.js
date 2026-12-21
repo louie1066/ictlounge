@@ -493,6 +493,12 @@
     center: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M5.5 8h9M3 12h14M5.5 16h9"/></svg>',
     right: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M8 8h9M3 12h14M8 16h9"/></svg>'
   };
+  var CHART_ICONS = {   // small drawings on the chart buttons
+    column: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 16V9M10 16V4M15 16v-5"/></svg>',
+    bar: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14M4 6h7M4 10h12M4 14h5"/></svg>',
+    line: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M3 14l4-5 4 3 6-7"/></svg>',
+    pie: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3v7h7"/></svg>'
+  };
   var FUNNEL = '<svg class="xl-funnel" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3 1.5v-7z"/></svg>';
   var NUMFMTS = [["general", "General"], ["number", "Number"], ["currency", "Currency"], ["percent", "Percentage"], ["shortdate", "Short date"], ["longdate", "Long date"]];
   var DEFAULT_DP = { number: 2, currency: 2, percent: 0 };
@@ -805,6 +811,28 @@
       var m, R = "([A-Za-z]{1,3}\\d+:[A-Za-z]{1,3}\\d+)";
       if (/^\s*No filter\s*$/i.test(line)) { out.push({ nofilter: true }); return; }
       if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
+      // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
+      // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
+      if (/^\s*No chart\s*$/i.test(line)) { out.push({ nochart: true }); return; }
+      if ((m = new RegExp("^\\s*Chart\\s+" + R + "\\s*:\\s*(\\w+)\\s*$", "i").exec(line))) {
+        var ct = m[2].toLowerCase();
+        out.push(CHART_TYPES.indexOf(ct) !== -1 ? { chart: { range: m[1].toUpperCase(), type: ct } } : null);
+        return;
+      }
+      if ((m = /^\s*Change chart type\s*:\s*(\w+)\s*$/i.exec(line))) { var ct2 = m[1].toLowerCase(); out.push(CHART_TYPES.indexOf(ct2) !== -1 ? { ctype: ct2 } : null); return; }
+      if ((m = /^\s*(Chart title|Horizontal axis title|Vertical axis title)\s*:\s*(.*?)\s*$/i.exec(line))) {
+        var prop = { "chart title": "title", "horizontal axis title": "x", "vertical axis title": "y" }[m[1].toLowerCase()], cs = {};
+        cs[prop] = /^none$/i.test(m[2]) || m[2] === "" ? null : m[2];
+        out.push({ cset: cs });
+        return;
+      }
+      if ((m = /^\s*(Legend|Data labels)\s*:\s*(\w+)\s*$/i.exec(line))) {
+        var on = m[2].toLowerCase(), cs2 = {};
+        if (on !== "on" && on !== "off") { out.push(null); return; }
+        cs2[m[1].toLowerCase() === "legend" ? "legend" : "labels"] = on === "on";
+        out.push({ cset: cs2 });
+        return;
+      }
       if ((m = new RegExp("^\\s*Sort\\s+" + R + "\\s+by\\s+([A-Za-z]{1,3})\\s*:\\s*(.+?)\\s*$", "i").exec(line))) {
         var o = m[3].toLowerCase().replace(/\s+/g, " ");
         out.push(o in ORDER_WORDS ? { sort: { box: m[1].toUpperCase(), col: colToNum(m[2].toUpperCase()), desc: ORDER_WORDS[o] } } : null);
@@ -826,12 +854,22 @@
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|(No|Clear) filter\s*$)/i.test(line); }
-  /* Applies data ops to st = {cells, fmts, flt} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
+  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  /* Applies data ops to st = {cells, fmts, flt, chart} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
       if (!op) { return; }
       if (op.nofilter) { st.flt = null; return; }
+      if (op.nochart) { st.chart = null; return; }
+      if (op.chart) { st.chart = chartFrom(st.cells, st.fmts, op.chart.range, op.chart.type); return; }
+      if (op.ctype) { if (st.chart) { st.chart = chartRetype(st.chart, op.ctype, st.cells, st.fmts); } return; }
+      if (op.cset) {
+        if (!st.chart) { return; }
+        var nc = Object.assign({}, st.chart, op.cset);
+        if (nc.type === "pie") { nc.x = null; nc.y = null; }
+        st.chart = nc;
+        return;
+      }
       if (op.clear) { if (st.flt) { st.flt.crit = {}; } return; }
       if (op.filter) {
         var fb = boxOf(op.filter.box);
@@ -847,6 +885,7 @@
     });
     return st;
   }
+  function startChart(sheet) { return normChart(sheet && sheet.chart); }   // the starting chart of a sheet: "chart": {type, range, ...}
   // The starting filter of a sheet: "filter": {"box": "A1:D9", "crit": {...}}
   function startFilter(sheet) {
     var f = sheet && sheet.filter, b = f && boxOf(f.box);
@@ -925,6 +964,219 @@
     return bad ? { ok: false, got: bad } : { ok: true, got: "" };
   }
 
+  /* ---------- 4d. Charts (Section 7): column, bar, line and pie charts drawn in SVG from a range ----------
+     A chart is { type: "column" | "bar" | "line" | "pie", range: "A1:B8", title, x, y (text, or null when off; x is the horizontal
+     axis title and y the vertical one), legend, labels (data labels) }. It is drawn again from the cells every time they change. */
+  var CHART_TYPES = ["column", "bar", "line", "pie"];
+  var CHART_COLOURS = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47", "#264478", "#9E480E"];
+  var CHART_W = 400, CHART_H = 280;
+  /* What a range holds, read the way Excel reads it: the top row is a header row when it holds no numbers, and the first column holds
+     the category labels when it holds no numbers (and is not the only column). Every other column is one series. */
+  function chartData(cells, fmts, range) {
+    var b = boxOf(range);
+    if (!b) { return null; }
+    var sh = makeSheet(cells), c, r;
+    var val = function (cc, rr) { var k = refKey(cc, rr); return (cells[k] || "") === "" ? null : sh.value(k); };
+    var shown = function (cc, rr) { var k = refKey(cc, rr), raw = cells[k] || ""; return raw === "" ? "" : fmtValue(val(cc, rr), (fmts || {})[k], raw); };
+    var head = b.r2 > b.r1;
+    for (c = b.c1; c <= b.c2; c++) { if (typeof val(c, b.r1) === "number") { head = false; } }
+    var r0 = b.r1 + (head ? 1 : 0), cats = b.c2 > b.c1;
+    for (r = r0; r <= b.r2; r++) { if (typeof val(b.c1, r) === "number") { cats = false; } }
+    var c0 = b.c1 + (cats ? 1 : 0), labels = [], series = [];
+    for (r = r0; r <= b.r2; r++) { labels.push(cats ? shown(b.c1, r) : String(r - r0 + 1)); }
+    for (c = c0; c <= b.c2; c++) {
+      var vals = [];
+      for (r = r0; r <= b.r2; r++) { var v = val(c, r); vals.push(typeof v === "number" ? v : null); }
+      series.push({ name: head && shown(c, b.r1) ? shown(c, b.r1) : "Series" + (series.length + 1), vals: vals });
+    }
+    var nums = series.some(function (s) { return s.vals.some(function (v) { return v !== null; }); });
+    return { box: b, head: head, catCol: cats, cats: labels, series: series, nums: nums };
+  }
+  /* A new chart of a range, with Excel's starting elements: the title is the series name when there is one named series
+     ("Chart Title" otherwise), no axis titles, and a legend only for a pie or for more than one series. */
+  function chartFrom(cells, fmts, range, type) {
+    var d = chartData(cells, fmts, range);
+    if (!d || CHART_TYPES.indexOf(type) === -1) { return null; }
+    var one = d.series.length === 1 || type === "pie";
+    return { type: type, range: boxText(d.box), title: one && d.head ? d.series[0].name : "Chart Title", x: null, y: null,
+             legend: type === "pie" || d.series.length > 1, labels: false };
+  }
+  // Change Chart Type keeps the data and titles. A pie has no axes, so its axis titles go, and it always has a legend.
+  function chartRetype(ch, type, cells, fmts) {
+    var d = chartData(cells, fmts, ch.range), nc = Object.assign({}, ch, { type: type });
+    if (type === "pie") { nc.x = null; nc.y = null; nc.legend = true; } else if (ch.type === "pie") { nc.legend = !!d && d.series.length > 1; }
+    return nc;
+  }
+  function normChart(ch) {
+    if (!ch || CHART_TYPES.indexOf(ch.type) === -1 || !boxOf(ch.range)) { return null; }
+    var t = function (v) { return v == null || v === false ? null : String(v); };
+    return { type: ch.type, range: boxText(boxOf(ch.range)), title: t(ch.title), x: ch.type === "pie" ? null : t(ch.x), y: ch.type === "pie" ? null : t(ch.y),
+             legend: !!ch.legend, labels: !!ch.labels };
+  }
+  function lightColour(hex) {   // a slice light enough to need dark text on it (WCAG relative luminance above 0.2)
+    var lum = [1, 3, 5].map(function (i) { var c = parseInt(hex.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+    return 0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2] > 0.2;
+  }
+  function niceScale(lo, hi) {   // axis from 0 (or below) to a round number, in about 5 steps
+    lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+    if (hi === lo) { hi = lo + 1; }
+    var raw = (hi - lo) / 5, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
+    var step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+    var a = Math.floor(lo / step + 1e-9) * step, z = Math.ceil(hi / step - 1e-9) * step;
+    return { lo: a, hi: z, step: step };
+  }
+  function tickText(v) { return fmtNumber(Math.round(v * 1e9) / 1e9); }
+  function fitText(s, px) { s = String(s); var n = Math.max(1, Math.floor(px / 7)); return s.length > n ? s.slice(0, Math.max(1, n - 1)) + "\u2026" : s; }
+  function svgText(x, y, s, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (extra || "") + ">" + escHtml(s) + "</text>"; }
+  /* The chart as SVG text (a viewBox of 400 by 280; the page scales it). White, like a chart in Excel, in both themes. */
+  function chartSvg(ch, d) {
+    var W = CHART_W, H = CHART_H, out = [], top = 12, bottom = H - 8, left = 14, right = W - 14;
+    out.push('<rect class="xl-ch-bg" x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="3"/>');
+    if (ch.title) { out.push(svgText(W / 2, 30, fitText(ch.title, W - 30), ' class="xl-ch-title" text-anchor="middle"')); top = 44; }
+    if (!d || !d.nums) { out.push(svgText(W / 2, (top + bottom) / 2, "No numbers to draw in " + ch.range, ' class="xl-ch-text" text-anchor="middle"')); return wrapSvg(out); }
+    var pie = ch.type === "pie", ser = pie ? d.series.slice(0, 1) : d.series;
+    var names = pie ? d.cats : ser.map(function (s) { return s.name; });
+    if (ch.legend) {   // the legend sits under the chart (Excel's place for it), on one or more lines
+      var items = names.map(function (s, i) { var t = fitText(s, 120); return { t: t, w: 20 + t.length * 7 + 12, c: CHART_COLOURS[i % CHART_COLOURS.length] }; });
+      var lines = [[]], lw = [0];
+      items.forEach(function (it) { var k = lines.length - 1; if (lw[k] + it.w > W - 20 && lines[k].length) { lines.push([]); lw.push(0); k++; } lines[k].push(it); lw[k] += it.w; });
+      bottom -= lines.length * 18 + 4;
+      lines.forEach(function (line, li) {
+        var x = (W - lw[li]) / 2, y = bottom + 18 + li * 18;
+        line.forEach(function (it) {
+          out.push('<rect x="' + x.toFixed(1) + '" y="' + (y - 10) + '" width="11" height="11" fill="' + it.c + '"/>');
+          out.push(svgText(x + 16, y, it.t, ' class="xl-ch-text"'));
+          x += it.w;
+        });
+      });
+    }
+    var n = d.cats.length;
+    if (pie) {
+      var vals = ser[0].vals.map(function (v) { return v !== null && v > 0 ? v : 0; }), sum = vals.reduce(function (a, b) { return a + b; }, 0);
+      var cx = W / 2, cy = (top + bottom) / 2, rad = Math.max(20, Math.min(right - left, bottom - top) / 2 - 4), ang = -Math.PI / 2;
+      if (!sum) { out.push(svgText(cx, cy, "Every value is 0 or less", ' class="xl-ch-text" text-anchor="middle"')); return wrapSvg(out); }
+      var pt = function (a, rr) { return (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1); };
+      vals.forEach(function (v, i) {
+        if (!v) { return; }
+        var a2 = ang + v / sum * 2 * Math.PI, col = CHART_COLOURS[i % CHART_COLOURS.length];
+        out.push(v === sum ? '<circle cx="' + cx + '" cy="' + cy.toFixed(1) + '" r="' + rad.toFixed(1) + '" fill="' + col + '" class="xl-ch-slice"/>'
+          : '<path class="xl-ch-slice" fill="' + col + '" d="M' + cx + " " + cy.toFixed(1) + " L" + pt(ang, rad) + " A" + rad.toFixed(1) + " " + rad.toFixed(1) + " 0 " + (a2 - ang > Math.PI ? 1 : 0) + " 1 " + pt(a2, rad) + 'Z"/>');
+        if (ch.labels) {
+          var mid = (ang + a2) / 2, big = v / sum >= 0.07, rr = big ? rad * 0.62 : rad + 14;
+          out.push(svgText(cx + rr * Math.cos(mid), cy + rr * Math.sin(mid) + 4, tickText(v), ' class="' + (!big ? "xl-ch-text" : lightColour(col) ? "xl-ch-in xl-ch-in--dark" : "xl-ch-in") + '" text-anchor="middle"'));
+        }
+        ang = a2;
+      });
+      return wrapSvg(out);
+    }
+    var lo = 0, hi = 0;
+    ser.forEach(function (s) { s.vals.forEach(function (v) { if (v !== null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); });
+    var sc = niceScale(lo, hi), ticks = [];
+    for (var t = sc.lo; t <= sc.hi + sc.step / 1e6; t += sc.step) { ticks.push(t); }
+    if (ch.x) { out.push(svgText(W / 2, bottom - 4, fitText(ch.x, W - 40), ' class="xl-ch-axt" text-anchor="middle"')); bottom -= 22; }
+    if (ch.y) { var ym = (top + bottom) / 2; out.push(svgText(18, ym, fitText(ch.y, bottom - top), ' class="xl-ch-axt" text-anchor="middle" transform="rotate(-90 18 ' + ym.toFixed(1) + ')"')); left += 22; }
+    var bar = ch.type === "bar", tickW = Math.max.apply(null, ticks.map(function (v) { return tickText(v).length; })) * 7 + 6;
+    var catW = bar ? Math.min(110, Math.max.apply(null, d.cats.map(function (s) { return String(s).length; })) * 7 + 8) : 0;
+    var pl = left + (bar ? catW : tickW), pr = right, pt2 = top, pb = bottom - 20;
+    var span = sc.hi - sc.lo;
+    if (!bar) {
+      var yOf = function (v) { return pb - (v - sc.lo) / span * (pb - pt2); }, band = (pr - pl) / n;
+      ticks.forEach(function (v) {
+        var y = yOf(v);
+        out.push('<line class="xl-ch-grid" x1="' + pl + '" x2="' + pr + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>');
+        out.push(svgText(pl - 5, y + 4, tickText(v), ' class="xl-ch-text" text-anchor="end"'));
+      });
+      out.push('<line class="xl-ch-axis" x1="' + pl + '" x2="' + pr + '" y1="' + yOf(0).toFixed(1) + '" y2="' + yOf(0).toFixed(1) + '"/>');
+      d.cats.forEach(function (s, i) { out.push(svgText(pl + band * (i + 0.5), pb + 16, fitText(s, band - 2), ' class="xl-ch-text" text-anchor="middle"')); });
+      if (ch.type === "column") {
+        var gw = band * 0.64, bw = gw / ser.length;
+        ser.forEach(function (s, si) {
+          s.vals.forEach(function (v, i) {
+            if (v === null) { return; }
+            var x = pl + band * i + (band - gw) / 2 + bw * si, y1 = yOf(Math.max(v, 0)), y2 = yOf(Math.min(v, 0));
+            out.push('<rect class="xl-ch-bar" x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + Math.max(0.5, y2 - y1).toFixed(1) + '" fill="' + CHART_COLOURS[si % CHART_COLOURS.length] + '"/>');
+            if (ch.labels) { out.push(svgText(x + bw / 2, (v >= 0 ? y1 - 4 : y2 + 13), tickText(v), ' class="xl-ch-text xl-ch-lab" text-anchor="middle"')); }
+          });
+        });
+      } else {   // line: the points sit in the middle of each category, joined by a line, with a dot on each point
+        ser.forEach(function (s, si) {
+          var col = CHART_COLOURS[si % CHART_COLOURS.length], path = "", pen = false;
+          s.vals.forEach(function (v, i) {
+            if (v === null) { pen = false; return; }
+            path += (pen ? " L" : " M") + (pl + band * (i + 0.5)).toFixed(1) + " " + yOf(v).toFixed(1);
+            pen = true;
+          });
+          out.push('<path class="xl-ch-line" stroke="' + col + '" d="' + path.trim() + '"/>');
+          s.vals.forEach(function (v, i) {
+            if (v === null) { return; }
+            var x = pl + band * (i + 0.5), y = yOf(v);
+            out.push('<circle class="xl-ch-dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="' + col + '"/>');
+            if (ch.labels) { out.push(svgText(x, y - 8, tickText(v), ' class="xl-ch-text xl-ch-lab" text-anchor="middle"')); }
+          });
+        });
+      }
+    } else {   // bar: sideways bars, and Excel puts the first category at the bottom
+      var xOf = function (v) { return pl + (v - sc.lo) / span * (pr - pl); }, bandH = (pb - pt2) / n;
+      ticks.forEach(function (v) {
+        var x = xOf(v);
+        out.push('<line class="xl-ch-grid" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + pt2 + '" y2="' + pb + '"/>');
+        out.push(svgText(x, pb + 16, tickText(v), ' class="xl-ch-text" text-anchor="middle"'));
+      });
+      out.push('<line class="xl-ch-axis" x1="' + xOf(0).toFixed(1) + '" x2="' + xOf(0).toFixed(1) + '" y1="' + pt2 + '" y2="' + pb + '"/>');
+      var gh = bandH * 0.64, bh = gh / ser.length;
+      d.cats.forEach(function (s, i) { out.push(svgText(pl - 6, pb - bandH * (i + 0.5) + 4, fitText(s, catW - 8), ' class="xl-ch-text" text-anchor="end"')); });
+      ser.forEach(function (s, si) {
+        s.vals.forEach(function (v, i) {
+          if (v === null) { return; }
+          var y = pb - bandH * (i + 1) + (bandH - gh) / 2 + bh * (ser.length - 1 - si), x1 = xOf(Math.min(v, 0)), x2 = xOf(Math.max(v, 0));
+          out.push('<rect class="xl-ch-bar" x="' + x1.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.5, x2 - x1).toFixed(1) + '" height="' + Math.max(1, bh - 1).toFixed(1) + '" fill="' + CHART_COLOURS[si % CHART_COLOURS.length] + '"/>');
+          if (ch.labels) { out.push(svgText(v >= 0 ? x2 + 4 : x1 - 4, y + bh / 2 + 4, tickText(v), ' class="xl-ch-text xl-ch-lab"' + (v >= 0 ? "" : ' text-anchor="end"'))); }
+        });
+      });
+    }
+    return wrapSvg(out);
+  }
+  function wrapSvg(parts) { return '<svg class="xl-ch-svg" viewBox="0 0 ' + CHART_W + " " + CHART_H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + parts.join("") + "</svg>"; }
+  // Words for screen readers: what the chart shows, point by point
+  function chartWords(ch, d) {
+    var kind = { column: "Column", bar: "Bar", line: "Line", pie: "Pie" }[ch.type] + " chart of " + ch.range;
+    var parts = [kind + (ch.title ? ", title \u201c" + ch.title + "\u201d" : ", no title")];
+    if (ch.x) { parts.push("horizontal axis title \u201c" + ch.x + "\u201d"); }
+    if (ch.y) { parts.push("vertical axis title \u201c" + ch.y + "\u201d"); }
+    parts.push(ch.legend ? "legend on" : "no legend");
+    if (d && d.nums) {
+      (ch.type === "pie" ? d.series.slice(0, 1) : d.series).forEach(function (s) {
+        parts.push(s.name + ": " + d.cats.map(function (c, i) { return c + " " + (s.vals[i] === null ? "no value" : tickText(s.vals[i])); }).join(", "));
+      });
+    }
+    return parts.join(". ") + ".";
+  }
+  var CHART_NAMES = { column: "column", bar: "bar", line: "line", pie: "pie" };
+  /* The chart check: the sheet has a chart; "kind" is its type (or a list of types it may be); "range" is the range it is drawn from;
+     "title", "x" and "y" are true (any title but Excel's "Chart Title" or "Axis Title") or text the title must contain; "legend" and
+     "labels" are true or false. */
+  function checkChart(c, ch) {
+    if (!ch) { return { ok: false, got: "there is no chart yet" }; }
+    var kinds = c.kind ? [].concat(c.kind) : null;
+    if (kinds && kinds.indexOf(ch.type) === -1) { return { ok: false, got: "it is a " + CHART_NAMES[ch.type] + " chart" }; }
+    if (c.range && boxText(boxOf(c.range)) !== ch.range) { return { ok: false, got: "it is drawn from " + ch.range };
+    }
+    var words = { title: ["chart title", "Chart Title"], x: ["horizontal axis title", "Axis Title"], y: ["vertical axis title", "Axis Title"] };
+    var bad = null;
+    ["title", "x", "y"].some(function (p) {
+      if (!(p in c) || c[p] === false) { return false; }
+      var have = ch[p];
+      if (!have) { bad = "it has no " + words[p][0]; return true; }
+      if (c[p] === true && loose(have) === loose(words[p][1])) { bad = "its " + words[p][0] + " still says \u201c" + words[p][1] + "\u201d"; return true; }
+      if (typeof c[p] === "string" && loose(have).indexOf(loose(c[p])) === -1) { bad = "its " + words[p][0] + " is \u201c" + have + "\u201d"; return true; }
+      return false;
+    });
+    if (bad) { return { ok: false, got: bad }; }
+    if ("legend" in c && !!c.legend !== !!ch.legend) { return { ok: false, got: "the legend is " + (ch.legend ? "on" : "off") }; }
+    if ("labels" in c && !!c.labels !== !!ch.labels) { return { ok: false, got: "the data labels are " + (ch.labels ? "on" : "off") }; }
+    return { ok: true, got: "" };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -942,12 +1194,17 @@
      absolute_ref: the cell's formula uses the reference "ref" with both $ signs, such as $E$1 (and never the same cell without them).
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
      format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
-     sorted and filtered (Section 6): see checkSorted and checkFiltered. ex: { start: {cells, fmts} (the starting sheet), filter }. */
+     sorted and filtered (Section 6): see checkSorted and checkFiltered. chart (Section 7): see checkChart.
+     ex: { start: {cells, fmts} (the starting sheet), filter, chart }. */
   function runChecks(checks, cells, fmts, ex) {
     var sheet = makeSheet(cells);
     fmts = fmts || {};
     ex = ex || {};
     return (checks || []).map(function (c) {
+      if (c.type === "chart") {
+        var cr = checkChart(c, ex.chart || null);
+        return { ok: cr.ok, message: cr.ok ? "" : String(c.fail || "Not yet.").replace("{got}", cr.got) };
+      }
       if (c.type === "format" || c.type === "sorted" || c.type === "filtered") {
         var fb = boxOf(c.cell), res = !fb ? { ok: false, got: "" } : c.type === "format" ? checkFormat(fmts, cells, fb, c.is || {})
           : c.type === "sorted" ? checkSorted(c, cells, fmts, ex) : checkFiltered(c, cells, fmts, ex);
@@ -1049,7 +1306,8 @@
     var up = function (list) { return (list || []).map(normKey).filter(Boolean); };
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
-             fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet) };
+             fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
+             charts: !!sheet.charts, chart: startChart(sheet) };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -1060,6 +1318,7 @@
     var fmts = {};       // every cell's formats, as now (see 4b); cfg.fmt holds the starting formats
     var flt = null;      // the filter, as now (see 4c), or null when there are no filter arrows; cfg.flt holds the starting filter
     var hidden = {};     // the rows the filter hides now: {row: true}
+    var chart = null;    // the chart, as now (see 4d), or null; cfg.chart holds the starting chart
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
     var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
@@ -1076,6 +1335,7 @@
       // On a sheet that can be sorted, a sort moves locked cells too, so their saved places come back (they still cannot be typed in)
       Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && (!locked(nk) || cfg.sort && !cfg.lockAll)) { if (edits[k] === "") { delete cells[nk]; } else { cells[nk] = String(edits[k]); } } });
       flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
+      chart = edits && Object.prototype.hasOwnProperty.call(edits, "_chart") ? normChart(edits._chart) : (cfg.chart ? Object.assign({}, cfg.chart) : null);
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
       Object.keys(ef).forEach(function (k) { var nk = normKey(k); if (!nk) { return; } if (ef[k] && Object.keys(ef[k]).length) { fmts[nk] = Object.assign({}, ef[k]); } else { delete fmts[nk]; } });
@@ -1090,12 +1350,13 @@
       Object.keys(fmts).concat(Object.keys(cfg.fmt)).forEach(function (k) { fk[k] = 1; });
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
+      if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
       if (JSON.stringify(flt) !== JSON.stringify(cfg.flt)) { out._flt = flt ? JSON.parse(JSON.stringify(flt)) : null; }   // saved filter arrows and choices
       return out;
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -1185,7 +1446,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort) {   // phones have no Ctrl + Z, and a wrong sort needs undoing
+    if (cfg.sort || cfg.charts) {   // phones have no Ctrl + Z, and a wrong sort or chart needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -1224,12 +1485,16 @@
       help.textContent += coarse ? " Sort & Filter: tap a cell in the table, then a button above the sheet. Tap a filter arrow (\u25be) in the header row to sort or filter by that column."
         : " Sort & Filter: click a cell in the table, then a button above the sheet. Ctrl + Shift + L adds or removes filter arrows, and Alt + \u2193 on a header opens its filter menu.";
     }
+    if (cfg.charts) {
+      help.textContent += coarse ? " Charts: select the data (type a range such as A1:B8 in the Name Box), then tap Column, Bar, Line or Pie above the sheet. Tap + on the chart to add titles and the legend."
+        : " Charts: select the data (drag, or type a range such as A1:B8 in the Name Box), then click Column, Bar, Line or Pie above the sheet. Alt + F1 makes a quick column chart. Click + on the chart to add titles and the legend.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts ? makeRibbon() : null;
     if (ribbon) { root.appendChild(ribbon.el); }
     var panel = elx("div", "xl-panel");   // the Sort box, the Sort Warning and a filter menu open here, between the formula bar and the grid
     panel.hidden = true;
@@ -1237,6 +1502,23 @@
     root.appendChild(top);
     root.appendChild(panel);
     root.appendChild(scroll);
+    // The chart sits under the grid (in Excel it floats over the sheet). Its + button is Excel's Chart Elements button.
+    var chartBox = null, chartEl = null, chartPlus = null;
+    if (cfg.charts || cfg.chart) {
+      chartBox = elx("div", "xl-chartbox");
+      chartEl = elx("div", "xl-chart");
+      chartEl.setAttribute("role", "img");
+      chartBox.appendChild(chartEl);
+      if (cfg.charts && !cfg.lockAll) {
+        chartPlus = elx("button", "xl-chart-plus", "+");
+        chartPlus.type = "button";
+        chartPlus.title = "Chart Elements: add or remove the chart title, axis titles, legend and data labels";
+        chartPlus.setAttribute("aria-label", chartPlus.title);
+        chartPlus.addEventListener("click", function () { openChartElements(); });
+        chartBox.appendChild(chartPlus);
+      }
+      root.appendChild(chartBox);
+    }
     if (fillbar) { root.appendChild(fillbar); }
     root.appendChild(tools);
     root.appendChild(status);
@@ -1282,7 +1564,7 @@
     function makeRibbon() {
       var el = elx("div", "xl-ribbon"), ctl = {};
       el.setAttribute("role", "toolbar");
-      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : "Data tab. These buttons sort and filter the table.");
+      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : "Data tab. These buttons sort and filter the table.");
       function group(name) {
         var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
         g.setAttribute("role", "group");
@@ -1309,7 +1591,7 @@
         if (swatch) { wrap.appendChild(swatch); }
         options.forEach(function (o2) { var op = elx("option", null, o2[1]); op.value = o2[0]; s.appendChild(op); });
         s.title = label;
-        s.addEventListener("change", function () { fn(s.value); refresh(); });
+        s.addEventListener("change", function () { fn(s.value); (cfg.ribbon ? refresh : refreshData)(); });
         wrap.appendChild(s);
         row.appendChild(wrap);
         return s;
@@ -1322,8 +1604,23 @@
         ctl.filter = btn(sf, "xl-rb-filter", FUNNEL + "Filter", "Filter: add or remove the filter arrows on the header row (Ctrl + Shift + L)", function () { toggleFilter(); }, true);
         ctl.clear = btn(sf, "xl-rb-clear", "Clear", "Clear: show every row again (the filter arrows stay)", function () { clearFilter(null); });
       }
+      if (cfg.charts) {   // Excel's Insert tab > Charts group, and the Chart Design tab
+        var chg = group("Charts");
+        CHART_TYPES.forEach(function (t) {
+          var word = t.charAt(0).toUpperCase() + t.slice(1);
+          ctl["ch-" + t] = btn(chg, "xl-rb-ch xl-rb-" + t, CHART_ICONS[t] + '<span>' + word + "</span>", "Insert a " + t + " chart of the selected data" + (t === "column" ? " (Alt + F1)" : ""), function () { insertChart(t); });
+        });
+        var cd = group("Chart Design");
+        ctl.cel = btn(cd, "xl-rb-cel", "+ Elements", "Add Chart Element: the chart title, axis titles, legend and data labels", function () { openChartElements(); });
+        ctl.ctype = pick(cd, "xl-rs-ctype", "Change Chart Type", [["", "Chart type…"]].concat(CHART_TYPES.map(function (t) { return [t, t.charAt(0).toUpperCase() + t.slice(1)]; })), function (v) { if (v) { retypeChart(v); } });
+        ctl.cdel = btn(cd, "xl-rb-cdel", "Delete", "Delete the chart", function () { deleteChart(); });
+      }
+      function refreshData() {
+        if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
+        if (ctl.ctype) { ctl.ctype.value = chart ? chart.type : ""; ctl.ctype.disabled = ctl.cel.disabled = ctl.cdel.disabled = !chart; }
+      }
       if (!cfg.ribbon) {
-        return { el: el, refresh: function () { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; } };
+        return { el: el, refresh: refreshData };
       }
       var font = group("Font");
       ctl.b = btn(font, "xl-rb-b", "<b>B</b>", "Bold (Ctrl + B)", function () { toggle("b", "bold"); }, true);
@@ -1371,7 +1668,7 @@
         ctl.nf.value = effFmt(f, cells[k] || "").nf;
         ctl.fcSw.style.borderBottomColor = f.fc || "#000";
         ctl.bgSw.style.backgroundColor = f.bg || "transparent";
-        if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
+        refreshData();
       }
       return { el: el, refresh: refresh };
     }
@@ -1392,6 +1689,105 @@
       if (by("_", "Minus")) { format({ border: "none" }, "no border"); return true; }
       return false;
     }
+
+    // --- Charts (Insert tab > Charts, Chart Design > Add Chart Element and Change Chart Type; see 4d) ---
+    function setChart(nc, msg) {
+      if (JSON.stringify(nc) === JSON.stringify(chart)) { say("Nothing changed."); return; }
+      undo.push([{ chart: true, before: chart ? Object.assign({}, chart) : null }]);
+      if (undo.length > 100) { undo.shift(); }
+      chart = nc;
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      say(msg);
+    }
+    function chartLocked() { if (cfg.lockAll) { say("This sheet is a solution to look at. Try the chart in the practice sheet."); return true; } return false; }
+    function insertChart(type) {
+      if (chartLocked() || editing && !commit()) { return; }
+      closePanel(false);
+      var b = box(), reg = b.c1 === b.c2 && b.r1 === b.r2 ? regionHere() : b;
+      if (reg.c1 === reg.c2 && reg.r1 === reg.r2) { say("Select the data for the chart first, such as A1:B8, or click one cell inside a table.", true); return; }
+      var d = chartData(cells, fmts, boxText(reg));
+      if (!d.nums) { say(boxText(reg) + " has no numbers to draw. A chart needs numbers.", true); return; }
+      var nc = chartFrom(cells, fmts, boxText(reg), type);
+      var words = "Inserted a " + type + " chart of " + nc.range + "."
+        + (type === "pie" && d.series.length > 1 ? " A pie chart shows one series only, so it shows “" + d.series[0].name + "”." : "")
+        + (b.c1 === b.c2 && b.r1 === b.r2 ? " Excel used the whole table round " + selKey() + "." : "")
+        + (chart ? " It took the place of the old chart (this sheet holds one chart)." : "");
+      setChart(nc, words);
+    }
+    function retypeChart(type) {
+      if (chartLocked() || !chart) { return; }
+      if (type === chart.type) { say("It is already a " + type + " chart."); return; }
+      var had = chart.x || chart.y;
+      setChart(chartRetype(chart, type, cells, fmts), "Changed to a " + type + " chart. The data stayed the same." + (type === "pie" && had ? " A pie chart has no axes, so the axis titles were removed." : ""));
+    }
+    function deleteChart() {
+      if (chartLocked() || !chart) { return; }
+      closePanel(false);
+      setChart(null, "Chart deleted. " + (coarse ? "Undo" : "Ctrl + Z") + " brings it back.");
+    }
+    // Chart Elements (the + button): a tick box for each element, and a box to type each title
+    function openChartElements() {
+      if (chartLocked()) { return; }
+      if (!chart) { say("Insert a chart first: select the data, then click Column, Bar, Line or Pie.", true); return; }
+      if (editing && !commit()) { return; }
+      panelOpen("Chart Elements");
+      var pie = chart.type === "pie", rows = {};
+      function item(key, label, text, on, off) {
+        var lab = elx("label", "xl-panel-choice"), cb = elx("input");
+        cb.type = "checkbox"; cb.checked = on; cb.disabled = !!off; cb.className = "xl-ce-" + key;
+        lab.appendChild(cb); lab.appendChild(DOC.createTextNode(" " + label));
+        var line = elx("div", "xl-ce-row");
+        line.appendChild(lab);
+        var inp = null;
+        if (text !== undefined) {
+          inp = elx("input", "xl-ce-text xl-ce-text-" + key);
+          inp.type = "text"; inp.value = text || ""; inp.disabled = !!off;
+          inp.setAttribute("aria-label", label + " text");
+          inp.addEventListener("input", function () { cb.checked = inp.value.trim() !== ""; });
+          inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+          line.appendChild(inp);
+        }
+        panel.appendChild(line);
+        rows[key] = { cb: cb, inp: inp };
+      }
+      item("title", "Chart Title", chart.title, !!chart.title);
+      item("x", "Horizontal axis title", chart.x, !!chart.x, pie);
+      item("y", "Vertical axis title", chart.y, !!chart.y, pie);
+      if (pie) { panel.appendChild(elx("p", "xl-ce-note", "A pie chart has no axes, so it has no axis titles.")); }
+      item("legend", "Legend", undefined, chart.legend);
+      item("labels", "Data Labels", undefined, chart.labels);
+      function ok() {
+        var nc = Object.assign({}, chart), place = { title: "Chart Title", x: "Axis Title", y: "Axis Title" };
+        ["title", "x", "y"].forEach(function (k) { nc[k] = rows[k].cb.checked && !rows[k].cb.disabled ? (rows[k].inp.value.trim() || place[k]) : null; });
+        nc.legend = rows.legend.cb.checked;
+        nc.labels = rows.labels.cb.checked;
+        closePanel();
+        var parts = [];
+        parts.push(nc.title ? "title “" + nc.title + "”" : "no title");
+        if (!pie) { parts.push(nc.x ? "horizontal axis title “" + nc.x + "”" : "no horizontal axis title"); parts.push(nc.y ? "vertical axis title “" + nc.y + "”" : "no vertical axis title"); }
+        parts.push(nc.legend ? "legend on" : "legend off");
+        if (nc.labels) { parts.push("data labels on"); }
+        setChart(nc, "Chart updated: " + parts.join(", ") + ".");
+      }
+      panelButtons("OK", ok);
+      (rows.title.inp).focus();
+      say("Chart Elements: tick an element to add it, untick it to remove it, and type the titles. Then click OK.");
+    }
+    function paintChart() {
+      if (!chartBox) { return; }
+      chartBox.classList.toggle("is-empty", !chart);
+      if (chartPlus) { chartPlus.hidden = !chart; }
+      if (!chart) {
+        chartEl.innerHTML = '<p class="xl-chart-empty">No chart yet. Select the data, then choose <strong>Column</strong>, <strong>Bar</strong>, <strong>Line</strong> or <strong>Pie</strong> above the sheet.</p>';
+        chartEl.setAttribute("aria-label", "No chart yet");
+        return;
+      }
+      var d = chartData(cells, fmts, chart.range);
+      chartEl.innerHTML = chartSvg(chart, d);
+      chartEl.setAttribute("aria-label", chartWords(chart, d));
+    }
+    if (chartEl && cfg.charts) { chartEl.addEventListener("click", function () { if (chart) { openChartElements(); } }); }
 
     // --- Sort & Filter (Data tab): sort buttons, the Sort box, the Sort Warning, filter arrows and their menus (see 4c) ---
     function closePanel(back) { panel.hidden = true; panel.textContent = ""; if (back !== false) { focusGrid(); } }
@@ -1666,6 +2062,7 @@
       });
       paintFilter();
       paintMergesAndBorders();
+      paintChart();
       for (var L in widths) {
         var w = showF ? Math.max(widths[L], 130) : widths[L];
         cols.forEach(function (col) { if (col.getAttribute("data-col") === L) { col.style.width = w + "px"; } });
@@ -2102,6 +2499,7 @@
       if (e.target !== scroll) { return; }
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
       if (ctrl && e.shiftKey && (k === "L" || k === "l") && cfg.sort) { e.preventDefault(); toggleFilter(); return; }
+      if (e.altKey && k === "F1" && cfg.charts) { e.preventDefault(); insertChart("column"); return; }
       if (e.altKey && k === "ArrowDown" && tds[selKey()].classList.contains("has-farrow")) { e.preventDefault(); openFilterMenu(sel.col); return; }
       if (ctrl && !e.altKey && cfg.ribbon && formatKey(e)) { e.preventDefault(); return; }
       if (ctrl && !e.shiftKey && k === ";") {   // Ctrl + ; types today's date
@@ -2265,11 +2663,13 @@
       if (!u) { say("Nothing to undo."); return; }
       u.slice().reverse().forEach(function (x) {
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
+        if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
         if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
         if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
       });
       paint();
       if (o.onChange) { o.onChange(edits()); }
+      if (u[0].chart) { markSel(); say("Undone: the chart is back as it was."); return; }
       if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
       u.forEach(function (x) {   // select the cells that changed back, as Excel does
@@ -2293,7 +2693,8 @@
       fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt }; applyDataOps(st, list); flt = st.flt; paint(); markSel(); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart }; applyDataOps(st, list); flt = st.flt; chart = st.chart; paint(); markSel(); },
+      chart: function () { return chart ? Object.assign({}, chart) : null; },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -2354,7 +2755,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter() });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart() });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -2455,7 +2856,7 @@
   var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
     parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
-    currentRegion: currentRegion, guessHeader: guessHeader, sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

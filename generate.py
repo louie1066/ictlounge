@@ -5296,7 +5296,11 @@ JS_INNER_CHECKS = {"output", "runs", "dom_text", "dom_style", "dom_count", "dom_
 # of "cell", such as A1:D9; with "where" the rows that show are exactly {"col", "in": [values]}, {"col", "op", "value"} or "all").
 # A "sheet" with "sort": true shows the Sort & Filter group and an Undo button, "filter" starts with filter arrows, and solution lines
 # like "Sort A2:D9 by C: Smallest to Largest" or "Filter A1:D9 by B: Comedy" sort and filter.
-SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered"}
+# Section 7: chart (the sheet has a chart: "kind" (column, bar, line or pie, or a list), "range" such as A1:B8, "title", "x" and "y" (true for
+# any title but Excel's placeholder, or text the title must contain) and "legend" / "labels" (true or false)). A "sheet" with "charts": true
+# shows the Charts and Chart Design groups, "chart" starts with a chart, and lines like "Chart A1:B8: Line" or "Chart title: Rain" make it.
+SHEET_CHECK_TYPES = {"value", "uses_function", "uses_refs", "absolute_ref", "text", "format", "sorted", "filtered", "chart"}
+SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border"}
 PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet"}
@@ -5368,7 +5372,15 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a {check['type']} check holds checks of these types: {', '.join(sorted(JS_INNER_CHECKS))}")
                     cell_re = (r"[A-Z]{1,2}[1-9]\d?(:[A-Z]{1,2}[1-9]\d?)?" if check["type"] == "format" else r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?"
                                if check["type"] in ("sorted", "filtered") else r"[A-Z]{1,2}[1-9]\d?")
-                    if course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
+                    if check["type"] == "chart":
+                        kinds = [check["kind"]] if isinstance(check.get("kind"), str) else check.get("kind", [])
+                        if not set(kinds) <= SHEET_CHART_TYPES or ("range" in check and not re.fullmatch(r"[A-Z]{1,2}[1-9]\d?:[A-Z]{1,2}[1-9]\d?", str(check["range"]))):
+                            sys.exit(f"{where}: a chart check's \"kind\" is one or more of {', '.join(sorted(SHEET_CHART_TYPES))}, and its \"range\" is like A1:B8")
+                        if any(k in check and not isinstance(check[k], (bool, str)) for k in ("title", "x", "y")) or any(k in check and not isinstance(check[k], bool) for k in ("legend", "labels")):
+                            sys.exit(f"{where}: a chart check's title, x and y are true or text; legend and labels are true or false")
+                        if not (step.get("sheet") or {}).get("charts"):
+                            sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
+                    elif course["lang"] == "sheet" and not re.fullmatch(cell_re, str(check.get("cell", ""))):
                         sys.exit(f"{where}: a sheet check needs \"cell\", such as B6 (capital letters; a format check can take a range such as A1:D1)")
                     if check["type"] == "format" and not (isinstance(check.get("is"), dict) and check["is"] and set(check["is"]) <= SHEET_FORMAT_KEYS):
                         sys.exit(f"{where}: a format check needs \"is\" with some of {', '.join(sorted(SHEET_FORMAT_KEYS))}")
@@ -5809,8 +5821,8 @@ def pc_sheet(sheet):
 def pc_sheet_solution(sheet):
     """A notes practice solution: a plain table of what is typed, or (Section 5, when formats matter) a locked sheet that shows the
     formats, such as $4.50 and 15%, as Excel would."""
-    if sheet.get("fmt") or sheet.get("filter"):
-        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False})
+    if sheet.get("fmt") or sheet.get("filter") or sheet.get("chart"):
+        return pc_sheet({**sheet, "lock_all": True, "ribbon": False, "sort": False, "charts": False})
     return pc_sheet_table(sheet, "Solution")
 
 
