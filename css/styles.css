@@ -8514,7 +8514,7 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 /* ---------- Excel Basic (20 Dec 2026): the practice spreadsheet (js/excel-course.js), "In Excel" boxes, practice files ---------- */
 :root { --xl-green: #4ade80; --xl-sel-bg: rgba(74, 222, 128, 0.14); --xl-head-sel: #1f4d33; --xl-target: #3a3410; --xl-given: #243247; --xl-grid: #3b4a60; }
 :root[data-theme="light"] { --xl-green: #107c41; --xl-sel-bg: rgba(16, 124, 65, 0.10); --xl-head-sel: #d3ecdc; --xl-target: #fff6cc; --xl-given: #f1f3f6; --xl-grid: #c9ced6; }
-.xl { margin: 12px 0 0; }
+.xl { margin: 28px 0 0; }
 .xl-bar { display: flex; align-items: stretch; gap: 6px; margin: 0 0 6px; }
 .xl-namebox, .xl-formulabar { font: inherit; font-size: 0.95rem; min-height: 40px; padding: 4px 8px; color: var(--text); background: var(--surface);
   border: 1px solid var(--xl-grid); border-radius: 4px; box-sizing: border-box; }
@@ -8559,13 +8559,13 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl.is-pointing .xl-cell { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }   /* a finger drags a range; the row and column headings still scroll the sheet */
 .xl-fill { position: absolute; z-index: 4; width: 8px; height: 8px; background: var(--xl-green); border: 1px solid var(--surface); cursor: crosshair; touch-action: none; }
 .xl-fill[hidden] { display: none; }
-.xl-fillbar { margin-top: 10px; }
-.xl-tools { margin-top: 10px; }
-.xl-status { margin: 6px 0 4px; }
-.xl-keynote { margin-top: 2px; }
+.xl-fillbar { margin-top: 18px; }
+.xl-tools { margin-top: 14px; }
+.xl-status { margin: 18px 0 10px; }
+.xl-keynote { margin-top: 10px; }
 @media (max-width: 767.98px) { .xl-keynote { display: block; } }   /* the touch version of the hint is useful on phones too */
 .xl-static .xl-scroll { max-height: none; }
-.xl-static { margin: 12px 0; }
+.xl-static { margin: 24px 0; }
 .xl-static .xl-cell { cursor: default; }
 .xl-static .xl-grid td { min-width: 84px; }
 .xl-example { margin: 14px 0; }
