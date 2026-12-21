@@ -1857,6 +1857,67 @@ UNIT_SHORT = {"graphs-and-charts": "Graphs", "document-production": "Documents",
 UNIT_EMPTY = '<p class="unit-empty">Lessons for this unit are coming soon.</p>\n'
 
 
+def booklet_card(unit):
+    """The "booklet and files" card of a unit page (content/units/<unit>-booklet.json), shown under the heading card.
+    Left: a page viewer of the free preview pages, then locked white pages. Only the preview pages exist on the site, so the
+    rest of the booklet cannot be read or downloaded. Right: what the booklet holds, the price and the two buy buttons.
+    Below a dividing line: the free zip of practice files. A buy button whose link is empty in the json file shows as
+    "Available soon". The viewer is a scrolling row of pages that works without JavaScript; js/booklet-preview.js adds the
+    arrows, the page counter, the thumbnails and full screen."""
+    f = UNIT_DIR / f"{unit}-booklet.json"
+    if not f.exists():
+        return ""
+    b = json.loads(f.read_text(encoding="utf-8"))
+    n, total, folder = b["preview_pages"], b["pages_total"], b["folder"]
+    pages = "".join(
+        f'<li class="bk-page" id="bk-page-{i}"><img src="../{folder}/page-{i:02d}.webp" width="900" height="1273" '
+        f'alt="{esc(b["page_alts"][i - 1])}"{"" if i == 1 else " loading=\"lazy\""}></li>' for i in range(1, n + 1))
+    locked = "".join(
+        f'<li class="bk-page bk-locked" id="bk-page-{n + k}"><div class="bk-lock"><span class="bk-lock-icon" aria-hidden="true">{LOCK_ICON}</span>'
+        f'<p class="bk-lock-title">Pages {n + 1} to {total}</p><p>The rest of the booklet is in the full version.</p></div></li>' for k in (1, 2))
+    thumbs = "".join(
+        f'<li><button type="button" class="bk-thumb" data-page="{i}" aria-label="Go to page {i}"><img src="../{folder}/thumb-{i:02d}.webp" '
+        f'width="120" height="170" alt="" loading="lazy"></button></li>' for i in range(1, n + 1))
+    def buy(label, url, extra=""):
+        if url:
+            return f'<a class="quiz-button bk-buy{extra}" href="{esc(url)}" rel="noopener" target="_blank">{label}</a>'
+        return f'<span class="quiz-button bk-buy bk-soon{extra}" aria-disabled="true">{label}<small>Available soon</small></span>'
+    return (
+        '<section class="lesson-card unit-booklet" id="booklet" aria-labelledby="bk-title">\n'
+        f'<h2 id="bk-title">{esc(b["title"])}</h2>\n'
+        '<div class="bk-layout">\n'
+        '<div class="bk-viewer" data-booklet-viewer>\n'
+        f'<ol class="bk-strip" tabindex="0" aria-label="Free preview pages of the booklet">{pages}{locked}</ol>\n'
+        f'<p class="bk-bar"><button type="button" class="bk-arrow bk-prev" aria-label="Previous page" hidden>{ARROW_LEFT}</button>'
+        f'<span class="bk-count" role="status" aria-live="polite">Free preview: pages 1 to {n} of {total}</span>'
+        f'<button type="button" class="bk-arrow bk-next" aria-label="Next page" hidden>{ARROW_RIGHT}</button>'
+        '<button type="button" class="bk-full" hidden>Full screen</button></p>\n'
+        f'<ul class="bk-thumbs" aria-label="Page thumbnails" hidden>{thumbs}</ul>\n'
+        '</div>\n'
+        '<div class="bk-info">\n'
+        f'<p>A {total}-page step by step guide to the whole of the IGCSE ICT graphs and charts unit. It has nine tasks, each with '
+        'screenshots that show every click, and three activities with solutions to check your own work.</p>\n'
+        f'<p class="bk-preview-note"><strong>Free preview:</strong> pages 1 to {n}. This takes you from opening a file to your first finished column chart (Task 1).</p>\n'
+        '<ul class="bk-points"><li>Every skill in section 16 of the 0417 syllabus, with a checklist</li>'
+        '<li>Column, pie and line charts, second series and second axis</li>'
+        '<li>Labels, axis scales, currency, decimal places, colours and patterns</li></ul>\n'
+        f'<p class="bk-price"><span class="bk-price-amount">{esc(b["price"])}</span> <span class="bk-price-note">one-off, PDF download</span></p>\n'
+        f'<p class="bk-buttons">{buy("Buy on our site", b["shop_url"])}{buy("Buy on Etsy", b["etsy_url"], " pdf-secondary") if b.get("etsy_url") else ""}</p>\n'
+        '</div>\n'
+        '</div>\n'
+        '<div class="bk-files">\n'
+        '<h3>Free practice files</h3>\n'
+        '<p>The zip has the folder and every file you need for the tasks and activities. Unzip it, then open the files in Excel.</p>\n'
+        f'<p class="bk-buttons"><a class="quiz-button" href="../{esc(b["zip"])}" download="{esc(b["zip_name"])}">Download {esc(b["zip_name"])} <small>({esc(b["zip_size"])})</small></a></p>\n'
+        '</div>\n'
+        f'<script src="../js/booklet-preview.js?v={asset_version()}" defer></script>\n'
+        '</section>\n'
+    )
+
+
+LOCK_ICON = ('<svg viewBox="0 0 24 24" width="40" height="40" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>')
+
+
 def unit_page(key, topic, lessons, preview):
     """Overview page for one unit: breadcrumb, title, lead text from content/units, and the list of its
     built lessons. Returns (page_title, description, content) or None when the unit has no built lessons."""
@@ -1936,6 +1997,7 @@ def unit_page(key, topic, lessons, preview):
         f'<h1>{esc(unit_title)}</h1>\n'
         f'{intro}\n'
         '</section>\n'
+        f'{booklet_card(unit)}'
         f'{syllabus}\n'
         f'{foot}'
         '</article>\n'
