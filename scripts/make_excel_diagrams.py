@@ -1231,6 +1231,228 @@ def section_7():
     write("weather-chart.svg", svg("A weather table for one week, with the day, the highest temperature in \u00b0C and the rain each day, and the line chart made from it. The chart has the title Temperature this week, the horizontal axis title Day and the vertical axis title Temperature (\u00b0C), and the line rises to 19 degrees on Sunday", parts))
 
 
+def section_8():
+    """Section 8 Simple Decisions (21 Dec 2026). Run on its own: python3 -c "import make_excel_diagrams as m; m.section_8()" in scripts/.
+    The numbers are made up, as in the lessons (scripts/make_excel_section8.py). Conditional formatting colours are Excel's presets."""
+    from make_html_diagrams import MONO
+    CF = {"red": ("#FFC7CE", "#9C0006"), "yellow": ("#FFEB9C", "#9C5700"), "green": ("#C6EFCE", "#006100")}
+
+    def tbl(x, y, widths, rows, rh=40, size=19, nums=(), paint=None, head=True):
+        """A small table: row 0 is bold (head). paint: {(row, col): "red" | "yellow" | "green" | "#hex"} colours a cell."""
+        out = []
+        for r, line in enumerate(rows):
+            cx = x
+            for c, v in enumerate(line):
+                w = widths[c]
+                p = (paint or {}).get((r, c))
+                fill, ink = (CF[p] if p in CF else (p, INK)) if p else (("#f3f4f6" if r == 0 and head else "#ffffff"), INK)
+                out.append(f'<rect x="{cx}" y="{y + r * rh}" width="{w}" height="{rh}" fill="{fill}" stroke="{GRIDL}" stroke-width="1.5"/>')
+                right = c in nums and r
+                out.append(text(cx + w - 8 if right else cx + 8, y + r * rh + rh / 2 + size * 0.35, str(v), size=size, bold=r == 0 and head,
+                                anchor="end" if right else "start", fill=ink))
+                cx += w
+        return out
+
+    def code(x, y, pieces, size=24, anchor="middle"):
+        """Monospaced code. pieces: [(text, colour)]. Each piece is pinned to its place with textLength, so boxes drawn under a piece
+        line up in every font. Returns (parts, places) where places[k] = (x of the piece's start, its width)."""
+        cw = size * 0.6
+        total = sum(len(t) for t, _ in pieces) * cw
+        x0 = x - total / 2 if anchor == "middle" else x
+        out, places, k = [], [], 0
+        for t_, colr in pieces:
+            w = len(t_) * cw
+            out.append(f'<text x="{x0 + k * cw:.1f}" y="{y}" font-size="{size}" font-family="{MONO}" fill="{colr}" textLength="{w:.1f}" '
+                       f'lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape_(t_)}</text>')
+            places.append((x0 + k * cw, w))
+            k += len(t_)
+        return out, places
+
+    def escape_(s):
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+    def mono(x, y, s, size=20, anchor="middle", fill=INK, bold=False):
+        return text(x, y, s, size=size, anchor=anchor, fill=fill, bold=bold, mono=True)
+
+    # Course page picture
+    parts = [text(240, 36, "Simple Decisions", size=26, bold=True)]
+    parts += tbl(40, 58, [110, 140, 150], [["Name", "Score", "Result"], ["Ana", 72, "Pass"], ["Ben", 45, "Try again"], ["Cai", 91, "Pass"], ["Dee", 38, "Try again"]],
+                 rh=44, size=20, nums=(1,), paint={(2, 1): "red", (4, 1): "red"})
+    parts += [box(20, 288, 440, 40, GREY_BOX, rx=8, sw=2), mono(240, 315, '=IF(B2>=50,"Pass","Try again")', size=18)]
+    write("section-8-simple-decisions.svg", svg("A column of test scores with an IF formula showing Pass or Try again beside each one, and the low scores coloured light red", parts, h=340, w=480))
+
+    # 1. Comparison signs
+    signs = [("Sign", "Means"), ("=", "equal to"), ("<>", "not equal to"), (">", "greater than"), ("<", "less than"), (">=", "greater than or equal to"), ("<=", "less than or equal to")]
+    parts = [text(320, 36, "Comparison signs", size=26, bold=True)]
+    for r, (sg, mean) in enumerate(signs):
+        y = 56 + r * 44
+        fill = "#f3f4f6" if r == 0 else "#ffffff"
+        parts += [f'<rect x="20" y="{y}" width="70" height="44" fill="{fill}" stroke="{GRIDL}" stroke-width="1.5"/>',
+                  f'<rect x="90" y="{y}" width="262" height="44" fill="{fill}" stroke="{GRIDL}" stroke-width="1.5"/>',
+                  (text(55, y + 29, sg, size=19, bold=True) if r == 0 else mono(55, y + 30, sg, size=23, bold=True, fill=BLUE[1])),
+                  text(100, y + 29, mean, size=19, anchor="start", bold=r == 0)]
+    parts += [box(376, 60, 244, 132, GREEN, rx=10, sw=2), text(498, 92, "B2 holds 72", size=19), mono(498, 128, "=B2>=50", size=22),
+              text(498, 170, "TRUE", size=26, bold=True, fill=GREEN[1]),
+              box(376, 220, 244, 132, RED, rx=10, sw=2), text(498, 252, "B2 holds 45", size=19), mono(498, 288, "=B2>=50", size=22),
+              text(498, 330, "FALSE", size=26, bold=True, fill=RED[1]),
+              box(20, 386, 600, 80, AMBER, rx=12), text(320, 418, "A comparison always gives", size=21, bold=True),
+              text(320, 448, "TRUE (yes) or FALSE (no)", size=20)]
+    write("comparison-signs.svg", svg("The six comparison signs with what they mean: = equal to, <> not equal to, > greater than, < less than, >= greater than or equal to, and <= less than or equal to. Beside them, the formula =B2>=50 with B2 holding 72 gives TRUE, and with B2 holding 45 gives FALSE", parts))
+
+    # 2. Not equal to, and text
+    parts = [text(320, 36, "Not equal to, and text", size=26, bold=True)]
+    parts += [mono(205, 76, 'C2: =B2<>"Art"', size=21, fill=BLUE[1], bold=True)]
+    parts += tbl(20, 92, [110, 120, 140], [["Name", "Club", "Not Art?"], ["Zara", "Art", "FALSE"], ["Leo", "Chess", "TRUE"], ["Amir", "Music", "TRUE"], ["Ella", "Art", "FALSE"]],
+                 rh=44, size=20, paint={(1, 2): "#fee2e2", (2, 2): "#dcfce7", (3, 2): "#dcfce7", (4, 2): "#fee2e2"})
+    parts += [box(412, 100, 208, 116, BLUE, rx=10, sw=2), mono(516, 146, "<>", size=30, bold=True, fill=BLUE[1]), text(516, 188, "not equal to", size=20),
+              box(412, 236, 208, 76, GREY_BOX, rx=10, sw=2), text(516, 266, "TRUE when the", size=18), text(516, 292, "values are different", size=18),
+              box(20, 346, 600, 120, AMBER, rx=12), text(320, 382, "Put text in quotes. Capitals do not matter:", size=20, bold=True),
+              mono(320, 422, '"art" = "Art" = "ART"', size=22), text(320, 452, "so =B2<>\"Art\" is FALSE for all three", size=18)]
+    write("not-equal-text.svg", svg("A small table of pupils and their clubs, with =B2<>\"Art\" in column C. Zara's Art gives FALSE, Leo's Chess gives TRUE. A note says that capital letters do not matter, so art in small letters equals Art", parts))
+
+    # 3. IF flow
+    parts = [text(320, 36, "How IF decides", size=26, bold=True), mono(320, 74, '=IF(B2>=50,"Pass","Try again")', size=21, bold=True, fill=BLUE[1])]
+    parts += [box(230, 92, 180, 50, GREY_BOX, rx=10, sw=2), text(320, 124, "Score in B2", size=20, bold=True),
+              arrow("M320 142V166", width=4),
+              f'<path d="M320 170L470 232L320 294L170 232Z" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>',
+              text(320, 226, "Is B2 50", size=21, bold=True), text(320, 252, "or more?", size=21, bold=True),
+              arrow("M170 232H100V318", color=GREEN[1], width=4), text(120, 220, "TRUE", size=19, bold=True, fill=GREEN[1]),
+              arrow("M470 232H540V318", color=RED[1], width=4), text(520, 220, "FALSE", size=19, bold=True, fill=RED[1]),
+              box(20, 324, 160, 64, GREEN, rx=10), text(100, 364, "Pass", size=23, bold=True),
+              box(440, 324, 180, 64, RED, rx=10), text(530, 364, "Try again", size=23, bold=True),
+              text(320, 432, "72 \u2192 Pass", size=21), text(320, 462, "45 \u2192 Try again", size=21)]
+    write("if-flow.svg", svg("A flow diagram of =IF(B2>=50,\"Pass\",\"Try again\"). The score in B2 goes into a diamond that asks: is B2 50 or more? The TRUE arrow leads to Pass and the FALSE arrow leads to Try again", parts))
+
+    # 4. The three parts of IF
+    parts = [text(320, 36, "The three parts of IF", size=26, bold=True)]
+    pieces = [("=IF(", INK), ("B2<5", BLUE[1]), (",", RED[1]), ('"Reorder"', GREEN[1]), (",", RED[1]), ('"OK"', AMBER[1]), (")", INK)]
+    cp, pl = code(320, 140, pieces, size=28)
+    for k, colr in ((1, BLUE), (3, GREEN), (5, AMBER)):
+        x0, w = pl[k]
+        parts.append(f'<rect x="{x0 - 1:.1f}" y="106" width="{w + 2:.1f}" height="46" rx="6" fill="{colr[0]}" stroke="{colr[1]}" stroke-width="2"/>')
+    for k in (2, 4):   # a red mark over each comma
+        x0, w = pl[k]
+        parts.append(arrow(f"M{x0 + w / 2:.1f} 72V100", color=RED[1], width=3))
+    parts.append(text(320, 66, "commas", size=18, bold=True, fill=RED[1]))
+    parts += cp
+    labels = [(1, BLUE, ["logical test", "(the comparison)"]), (3, GREEN, ["value if", "true"]), (5, AMBER, ["value if", "false"])]
+    lx = [110, 320, 530]
+    for (k, colr, words), cx in zip(labels, lx):
+        x0, w = pl[k]
+        parts.append(arrow(f"M{x0 + w / 2:.1f} 156L{cx} 206", color=colr[1], width=3, head=False))
+        parts += [box(cx - 100, 206, 200, 76, colr, rx=10, sw=2), text(cx, 238, words[0], size=19, bold=True), text(cx, 264, words[1], size=19, bold=True)]
+    parts += [box(20, 312, 600, 154, ("#f8fafc", "#475569"), rx=12, sw=2),
+              text(40, 348, "\u2022 Commas split the three parts.", size=20, anchor="start"),
+              text(40, 384, "\u2022 Text answers go in quotes: \"Reorder\".", size=20, anchor="start"),
+              text(40, 420, "\u2022 Numbers do not: =IF(B2>=30,0,5)", size=20, anchor="start"),
+              text(40, 452, "  shows the number 0 or 5.", size=20, anchor="start")]
+    write("if-parts.svg", svg("The formula =IF(B2<5,\"Reorder\",\"OK\") with its three parts labelled: B2<5 is the logical test, \"Reorder\" is the value if true and \"OK\" is the value if false. The two commas between the parts are circled", parts))
+
+    # 5. COUNTIF counts the matches
+    res = [["Name", "Result"], ["Ana", "Pass"], ["Ben", "Try again"], ["Cai", "Pass"], ["Dee", "Try again"], ["Eli", "Pass"]]
+    parts = [text(320, 36, "COUNTIF counts the matches", size=26, bold=True)]
+    parts += tbl(20, 62, [100, 150], res, rh=44, size=20, paint={(1, 1): "#dcfce7", (3, 1): "#dcfce7", (5, 1): "#dcfce7"})
+    for r in (1, 3, 5):
+        parts.append(text(276, 62 + r * 44 + 30, "\u2714", size=22, fill=GREEN[1], anchor="start"))
+    parts += [arrow("M300 196H332", color=XL, width=5),
+              box(340, 120, 280, 160, BLUE, rx=12, sw=2), mono(480, 168, "=COUNTIF(C2:C6,", size=19), mono(480, 196, '"Pass")', size=19),
+              text(480, 256, "3", size=44, bold=True, fill=BLUE[1]),
+              box(20, 352, 600, 114, AMBER, rx=12), text(320, 390, "3 cells say Pass, so COUNTIF shows 3", size=21, bold=True),
+              text(320, 426, "COUNTIF counts cells. It does not add them up.", size=19)]
+    write("countif-count.svg", svg("A results table with Pass or Try again in column C. The three Pass cells are ticked, and an arrow leads from them to =COUNTIF(C2:C6,\"Pass\"), which shows 3", parts))
+
+    # 6. Criteria
+    crits = [('"Pass"', "cells that say Pass"), ('">=50"', "numbers of 50 or more"), ('"<>Art"', "cells that do not say Art"), ("10", "cells equal to 10")]
+    parts = [text(320, 36, "Criteria: what to look for", size=26, bold=True)]
+    for k, (c_, mean) in enumerate(crits):
+        y = 62 + k * 88
+        parts += [box(20, y, 190, 68, GREY_BOX, rx=10, sw=2), mono(115, y + 43, c_, size=24, bold=True, fill=BLUE[1]),
+                  arrow(f"M214 {y + 34}H250", width=4),
+                  box(256, y, 364, 68, ("#ffffff", "#475569"), rx=10, sw=2), text(272, y + 42, "counts " + mean, size=19, anchor="start")]
+    parts += [box(20, 420, 600, 50, AMBER, rx=12), text(320, 452, "Signs and words go inside quotes. A plain number does not need them.", size=17, bold=True)]
+    write("countif-criteria.svg", svg("Four COUNTIF criteria and what each one counts. \"Pass\" counts cells that say Pass. \">=50\" counts numbers of 50 or more. \"<>Art\" counts cells that do not say Art. The number 10 counts cells equal to 10. The signs and words are inside quotes", parts))
+
+    # 7. SUMIF adds one group
+    sales = [["Item", "Type", "Sold"], ["Crisps", "Snacks", 12], ["Juice", "Drinks", 8], ["Apples", "Snacks", 15], ["Water", "Drinks", 10], ["Cookies", "Snacks", 9]]
+    snack = {(r, c): "#fef3c7" for r in (1, 3, 5) for c in (0, 1, 2)}
+    parts = [text(320, 36, "SUMIF adds one group", size=26, bold=True)]
+    parts += tbl(20, 58, [110, 100, 70], sales, rh=42, size=19, nums=(2,), paint=snack)
+    parts += [arrow("M306 180H334", color=XL, width=5),
+              box(340, 92, 280, 176, AMBER, rx=12, sw=2), mono(480, 134, "=SUMIF(B2:B6,", size=19), mono(480, 162, '"Snacks",C2:C6)', size=19),
+              text(480, 208, "12 + 15 + 9", size=21), text(480, 248, "= 36", size=30, bold=True, fill=AMBER[1])]
+    chips = [("B2:B6", "the range", "to test"), ('"Snacks"', "the criteria:", "what to look for"), ("C2:C6", "the sum range:", "the numbers to add")]
+    for k, (a, b, c_) in enumerate(chips):
+        x = 20 + k * 205
+        parts += [box(x, 330, 190, 136, (BLUE, GREEN, AMBER)[k], rx=10, sw=2), mono(x + 95, 368, a, size=21, bold=True),
+                  text(x + 95, 404, b, size=18), text(x + 95, 432, c_, size=18)]
+    write("sumif-total.svg", svg("A sales table with the types Snacks and Drinks in column B and the number sold in column C. The Snacks rows are shaded. Arrows from their numbers, 12, 15 and 9, lead to =SUMIF(B2:B6,\"Snacks\",C2:C6), which shows 36", parts))
+
+    # 8. How many? How much?
+    parts = [text(320, 36, "How many? How much?", size=26, bold=True)]
+    for k, (colr, name, l1, l2, big, words) in enumerate([(BLUE, "COUNTIF", "=COUNTIF(B2:B6,", '"Snacks")', "3", "snack rows"),
+                                                          (AMBER, "SUMIF", "=SUMIF(B2:B6,", '"Snacks",C2:C6)', "36", "snacks sold")]):
+        x = 20 + k * 310
+        parts += [box(x, 60, 290, 320, colr, rx=12, sw=2), text(x + 145, 100, name, size=25, bold=True),
+                  text(x + 145, 136, "how many?" if k == 0 else "how much?", size=20, italic=True),
+                  mono(x + 145, 190, l1, size=19), mono(x + 145, 218, l2, size=19),
+                  text(x + 145, 300, big, size=52, bold=True, fill=colr[1]), text(x + 145, 348, words, size=20)]
+    parts += [text(320, 426, "The same three rows: COUNTIF counts them,", size=20), text(320, 456, "SUMIF adds up their numbers", size=20)]
+    write("countif-vs-sumif.svg", svg("The same sales table used twice. =COUNTIF(B2:B6,\"Snacks\") answers how many: 3 rows. =SUMIF(B2:B6,\"Snacks\",C2:C6) answers how much: 36 sold", parts))
+
+    # 9. Highlight Cells Rules
+    parts = [text(320, 32, "Highlight Cells Rules", size=26, bold=True), text(320, 64, "Home > Conditional Formatting > Highlight Cells Rules", size=18)]
+    parts += [box(20, 82, 200, 150, ("#ffffff", "#475569"), rx=6, sw=2)]
+    for k, item in enumerate(["Greater Than\u2026", "Less Than\u2026", "Equal To\u2026"]):
+        y = 92 + k * 44
+        if k == 1:
+            parts.append(f'<rect x="26" y="{y}" width="188" height="40" rx="4" fill="#dbeafe" stroke="{BLUE[1]}" stroke-width="1.5"/>')
+        parts.append(text(40, y + 27, item, size=19, anchor="start", bold=k == 1))
+    parts += [arrow("M222 156H244", width=4),
+              box(250, 82, 370, 172, ("#f8fafc", "#475569"), rx=8, sw=2), text(266, 112, "Less Than", size=20, bold=True, anchor="start"),
+              text(266, 142, "Format cells that are LESS THAN:", size=17, anchor="start"),
+              f'<rect x="266" y="154" width="90" height="36" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>', text(278, 179, "5", size=19, anchor="start"),
+              text(370, 179, "with", size=17, anchor="start"),
+              f'<rect x="266" y="198" width="340" height="40" fill="{CF["red"][0]}" stroke="#475569" stroke-width="1.5"/>',
+              text(276, 225, "Light Red Fill with Dark Red Text", size=17, anchor="start", fill=CF["red"][1])]
+    stock = [("Pens", 24), ("Rulers", 3), ("Glue", 0), ("Tape", 8), ("Paper", 4), ("Folders", 12)]
+    for k, (item, n_) in enumerate(stock):
+        x = 20 + k * 100
+        low = n_ < 5
+        parts += [f'<rect x="{x}" y="296" width="100" height="40" fill="#f3f4f6" stroke="{GRIDL}" stroke-width="1.5"/>', text(x + 50, 323, item, size=18, bold=True),
+                  f'<rect x="{x}" y="336" width="100" height="48" fill="{CF["red"][0] if low else "#ffffff"}" stroke="{GRIDL}" stroke-width="1.5"/>',
+                  text(x + 50, 368, str(n_), size=22, bold=low, fill=CF["red"][1] if low else INK)]
+    parts += [text(320, 280, "Stock", size=19, bold=True),
+              box(20, 404, 600, 62, AMBER, rx=12), text(320, 442, "3, 0 and 4 are less than 5, so they turn light red", size=19, bold=True)]
+    write("highlight-cells-rules.svg", svg("The Home tab with the Conditional Formatting menu open at Highlight Cells Rules, which lists Greater Than, Less Than and Equal To. Beside it, the Less Than box says Format cells that are LESS THAN 5 with Light Red Fill with Dark Red Text. Under it, a stock column where 3, 0 and 4 are coloured light red", parts))
+
+    # 10. Equal To, and Clear Rules
+    parts = [text(320, 36, "Equal To, and Clear Rules", size=26, bold=True)]
+    parts += tbl(20, 58, [170], [["Result"], ["Pass"], ["Try again"], ["Pass"], ["Try again"], ["Pass"]], rh=42, size=20,
+                 paint={(1, 0): "green", (2, 0): "yellow", (3, 0): "green", (4, 0): "yellow", (5, 0): "green"})
+    parts += [text(226, 96, "Equal To \"Pass\": green", size=18, anchor="start", fill=CF["green"][1], bold=True),
+              text(226, 124, "Equal To \"Try again\": yellow", size=18, anchor="start", fill=CF["yellow"][1], bold=True),
+              box(226, 146, 394, 138, ("#ffffff", "#475569"), rx=6, sw=2), text(242, 176, "Clear Rules \u25b8", size=19, bold=True, anchor="start"),
+              f'<rect x="234" y="190" width="378" height="40" rx="4" fill="#dbeafe" stroke="{BLUE[1]}" stroke-width="1.5"/>',
+              text(244, 217, "Clear Rules from Selected Cells", size=18, anchor="start"), text(244, 262, "Clear Rules from Entire Sheet", size=18, anchor="start"),
+              box(20, 324, 600, 142, RED, rx=12, sw=2), text(320, 354, "Select only the data, not the heading", size=20, bold=True)]
+    for k, (v, hot) in enumerate([("Score", True), ("72", True), ("45", False), ("91", True)]):
+        x = 60 + k * 130
+        parts += [f'<rect x="{x}" y="370" width="130" height="44" fill="{CF["red"][0] if hot else "#ffffff"}" stroke="{GRIDL}" stroke-width="1.5"/>',
+                  text(x + 65, 400, v, size=20, bold=k == 0, fill=CF["red"][1] if hot else INK)]
+    parts += [text(320, 446, "Text counts as greater than any number", size=19)]
+    write("equal-to-and-clear.svg", svg("A results column with an Equal To rule: Pass cells green and Try again cells yellow. Beside it, the Clear Rules menu with Clear Rules from Selected Cells and Clear Rules from Entire Sheet. A warning note shows a heading turned red by a Greater Than rule, because text counts as greater than any number", parts))
+
+    # 11. The stock checker project
+    shop = [["Item", "Type", "Stock", "Status"], ["Pens", "Stationery", 24, "OK"], ["Rulers", "Stationery", 3, "Reorder"], ["Glue sticks", "Stationery", 0, "Reorder"],
+            ["Crisps", "Snacks", 4, "Reorder"], ["Apples", "Snacks", 15, "OK"], ["Juice", "Snacks", 8, "OK"]]
+    parts = [text(320, 32, "Stock checker", size=26, bold=True)]
+    parts += tbl(20, 48, [150, 140, 90, 130], shop, rh=40, size=19, nums=(2,), paint={(2, 2): "red", (3, 2): "red", (4, 2): "red"})
+    parts += tbl(20, 344, [290, 90], [["To reorder", 3], ["Snacks in stock", 27]], rh=40, size=19, nums=(1,), head=False)
+    for k, (lab, colr) in enumerate([("D: IF", BLUE), ("C9: COUNTIF", GREEN), ("C10: SUMIF", AMBER), ("C2:C7: Less Than 5", RED)]):
+        parts += [box(420, 344 + k * 30, 200, 26, colr, rx=6, sw=1.5), text(520, 363 + k * 30, lab, size=17, bold=True)]
+    write("stock-checker.svg", svg("The finished stock checker: a table of six items with their type, stock and status. Rulers, Glue sticks and Crisps show Reorder, and their stock numbers 3, 0 and 4 are coloured light red. Under the table, To reorder shows 3 and Snacks in stock shows 27", parts))
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -1239,3 +1461,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()

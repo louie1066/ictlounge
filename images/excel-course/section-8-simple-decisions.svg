@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A column of test scores with an IF formula showing Pass or Try again beside each one, and the low scores coloured light red</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <text x="240" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Simple Decisions</text>
+  <rect x="40" y="58" width="110" height="44" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="87.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="150" y="58" width="140" height="44" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="158" y="87.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Score</text>
+  <rect x="290" y="58" width="150" height="44" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="87.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <rect x="40" y="102" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="131.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="150" y="102" width="140" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="282" y="131.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">72</text>
+  <rect x="290" y="102" width="150" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="131.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Pass</text>
+  <rect x="40" y="146" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="175.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="150" y="146" width="140" height="44" fill="#FFC7CE" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="282" y="175.0" font-size="20" text-anchor="end" fill="#9C0006" xml:space="preserve">45</text>
+  <rect x="290" y="146" width="150" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="175.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Try again</text>
+  <rect x="40" y="190" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="219.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cai</text>
+  <rect x="150" y="190" width="140" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="282" y="219.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">91</text>
+  <rect x="290" y="190" width="150" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="219.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Pass</text>
+  <rect x="40" y="234" width="110" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="48" y="263.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dee</text>
+  <rect x="150" y="234" width="140" height="44" fill="#FFC7CE" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="282" y="263.0" font-size="20" text-anchor="end" fill="#9C0006" xml:space="preserve">38</text>
+  <rect x="290" y="234" width="150" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="263.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Try again</text>
+  <rect x="20" y="288" width="440" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="240" y="315" font-size="18" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=IF(B2&gt;=50,"Pass","Try again")</text>
+</svg>

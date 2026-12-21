@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same sales table used twice. =COUNTIF(B2:B6,"Snacks") answers how many: 3 rows. =SUMIF(B2:B6,"Snacks",C2:C6) answers how much: 36 sold</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How many? How much?</text>
+  <rect x="20" y="60" width="290" height="320" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="165" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">COUNTIF</text>
+  <text x="165" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">how many?</text>
+  <text x="165" y="190" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=COUNTIF(B2:B6,</text>
+  <text x="165" y="218" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Snacks")</text>
+  <text x="165" y="300" font-size="52" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">3</text>
+  <text x="165" y="348" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">snack rows</text>
+  <rect x="330" y="60" width="290" height="320" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="475" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SUMIF</text>
+  <text x="475" y="136" font-size="20" text-anchor="middle" fill="#1e293b" font-style="italic" xml:space="preserve">how much?</text>
+  <text x="475" y="190" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUMIF(B2:B6,</text>
+  <text x="475" y="218" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Snacks",C2:C6)</text>
+  <text x="475" y="300" font-size="52" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">36</text>
+  <text x="475" y="348" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">snacks sold</text>
+  <text x="320" y="426" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The same three rows: COUNTIF counts them,</text>
+  <text x="320" y="456" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">SUMIF adds up their numbers</text>
+</svg>

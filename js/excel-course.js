@@ -814,6 +814,16 @@
       // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
       // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
       if (/^\s*No chart\s*$/i.test(line)) { out.push({ nochart: true }); return; }
+      // Conditional formatting (Section 8): "Highlight C2:C7: less than 5 (red)" (greater than, less than, equal to; red, yellow or
+      // green, red if left out), "Clear rules C2:C7" (the rules on those cells), "Clear rules" (every rule on the sheet)
+      if ((m = /^\s*Clear rules(?:\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?))?\s*$/i.exec(line))) { out.push({ cfclear: m[1] ? boxText(boxOf(m[1].toUpperCase())) : null }); return; }
+      if ((m = /^\s*Highlight\s+([A-Za-z]{1,3}\d+(?::[A-Za-z]{1,3}\d+)?)\s*:\s*(greater than|less than|equal to)\s+(.+?)\s*(?:\((\w+)\))?\s*$/i.exec(line))) {
+        var cop = { "greater than": "gt", "less than": "lt", "equal to": "eq" }[m[2].toLowerCase().replace(/\s+/g, " ")];
+        var sty = (m[4] || "red").toLowerCase(), cb = boxOf(m[1].toUpperCase());
+        out.push(cb && CF_STYLES[sty] ? { cf: { range: boxText(cb), op: cop, v: cfCrit(m[3]), style: sty } } : null);
+        return;
+      }
+      if (/^\s*Highlight\s/i.test(line)) { out.push(null); return; }   // Highlight words that are not known
       if ((m = new RegExp("^\\s*Chart\\s+" + R + "\\s*:\\s*(\\w+)\\s*$", "i").exec(line))) {
         var ct = m[2].toLowerCase();
         out.push(CHART_TYPES.indexOf(ct) !== -1 ? { chart: { range: m[1].toUpperCase(), type: ct } } : null);
@@ -854,13 +864,15 @@
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
   /* Applies data ops to st = {cells, fmts, flt, chart} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
       if (!op) { return; }
       if (op.nofilter) { st.flt = null; return; }
       if (op.nochart) { st.chart = null; return; }
+      if (op.cf) { st.cf = [Object.assign({}, op.cf)].concat(st.cf || []); return; }
+      if ("cfclear" in op) { var clb = op.cfclear && boxOf(op.cfclear); st.cf = clb ? (st.cf || []).filter(function (r) { return !boxesMeet(boxOf(r.range), clb); }) : []; return; }
       if (op.chart) { st.chart = chartFrom(st.cells, st.fmts, op.chart.range, op.chart.type); return; }
       if (op.ctype) { if (st.chart) { st.chart = chartRetype(st.chart, op.ctype, st.cells, st.fmts); } return; }
       if (op.cset) {
@@ -1177,6 +1189,63 @@
     return { ok: true, got: "" };
   }
 
+  /* ---------- 4e. Conditional formatting (Section 8): Home > Conditional Formatting > Highlight Cells Rules ----------
+     A rule is { range: "C2:C7", op: "gt" | "lt" | "eq", v: 5 or "Reorder", style: "red" | "yellow" | "green" }. A sheet keeps its
+     rules newest first, as Excel lists them: when two rules colour the same cell, the newest one wins. An empty cell counts as 0
+     (or as empty text when the value is text), and text counts as greater than any number, as in Excel. */
+  var CF_OPS = { gt: ["Greater Than", "greater than"], lt: ["Less Than", "less than"], eq: ["Equal To", "equal to"] };
+  var CF_STYLES = { red: ["Light Red Fill with Dark Red Text", "#FFC7CE", "#9C0006", "light red fill"],
+                    yellow: ["Yellow Fill with Dark Yellow Text", "#FFEB9C", "#9C5700", "yellow fill"],
+                    green: ["Green Fill with Dark Green Text", "#C6EFCE", "#006100", "green fill"] };
+  function cfCrit(text) {   // what is typed in the rule's value box: 5, 50%, "Reorder" or Reorder
+    var t = String(text == null ? "" : text).trim();
+    if (/^".*"$/.test(t)) { return t.slice(1, -1); }
+    var v = typedValue(t);
+    return typeof v === "boolean" ? t : v;
+  }
+  function normCf(list) {
+    return (Array.isArray(list) ? list : []).filter(function (r) { return r && CF_OPS[r.op] && boxOf(r.range) && r.v != null && r.v !== ""; })
+      .map(function (r) { return { range: boxText(boxOf(r.range)), op: r.op, v: typeof r.v === "number" ? r.v : String(r.v), style: CF_STYLES[r.style] ? r.style : "red" }; });
+  }
+  function startCf(sheet) { return normCf(sheet && sheet.cf); }   // the starting rules of a sheet: "cf": [{range, op, v, style}]
+  function cfPass(rule, v) {
+    if (isErr(v)) { return false; }
+    var c = compare(v === "" ? null : v, rule.v);
+    return rule.op === "gt" ? c > 0 : rule.op === "lt" ? c < 0 : c === 0;
+  }
+  function boxesMeet(a, b) { return a.c1 <= b.c2 && b.c1 <= a.c2 && a.r1 <= b.r2 && b.r1 <= a.r2; }
+  function inBox(b, key) { var r = parseRef(key); return !!r && r.col >= b.c1 && r.col <= b.c2 && r.row >= b.r1 && r.row <= b.r2; }
+  // The style that colours a cell now ("red", "yellow", "green"), or "" (sh: makeSheet(cells))
+  function cfStyleAt(rules, sh, cells, key) {
+    var hit = "";
+    (rules || []).some(function (r) {
+      if (!inBox(boxOf(r.range), key)) { return false; }
+      var v = (cells[key] || "") === "" ? null : sh.value(key);
+      if (cfPass(r, v)) { hit = r.style; return true; }
+      return false;
+    });
+    return hit;
+  }
+  function cfShow(v) { return typeof v === "number" ? fmtNumber(v) : v; }
+  function cfWords(r) { return CF_OPS[r.op][0] + " " + cfShow(r.v) + " (" + CF_STYLES[r.style][3] + ")"; }
+  function sameCrit(a, b) { return typeof b === "number" ? typeof a === "number" && Math.abs(a - b) < 1e-9 : typeof a !== "number" && loose(a) === loose(b); }
+  /* The cond_format check: the range "cell" (such as C2:C7) has a rule "rule" (gt, lt or eq) with the value "value"; "style" (red, yellow
+     or green) if it matters; "only": true when that range must have no other rule (an old wrong rule left behind). */
+  function checkCond(c, rules) {
+    rules = rules || [];
+    var want = boxText(boxOf(c.cell)), on = rules.filter(function (r) { return r.range === want; });
+    if (!rules.length) { return { ok: false, got: "there is no conditional formatting rule yet" }; }
+    if (!on.length) { return { ok: false, got: (rules.length > 1 ? "the rules are on " : "the rule is on ") + rules.map(function (r) { return r.range; }).join(", ") }; }
+    var hit = on.filter(function (r) { return r.op === c.rule && sameCrit(r.v, cfCrit(c.value)); });
+    if (!hit.length) { return { ok: false, got: "the rule on " + want + " is " + cfWords(on[0]) }; }
+    if (c.style && !hit.some(function (r) { return r.style === c.style; })) { return { ok: false, got: "the rule uses " + CF_STYLES[hit[0].style][3] }; }
+    if (c.only && on.length > 1) {
+      var other = on.filter(function (r) { return hit.indexOf(r) === -1; })[0] || on[1];
+      return { ok: false, got: want + " still has another rule: " + cfWords(other) };
+    }
+    return { ok: true, got: "" };
+  }
+
   /* ---------- 5. Checks for Submit ---------- */
 
   function loose(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -1195,12 +1264,17 @@
      text: the cell holds this text as typed ("is"; "" means empty) or contains it ("has"); capitals and extra spaces do not matter.
      format: every cell in "cell" (B2 or A1:D1) has the formats in "is" (see checkFormat); fmts are the sheet's formats.
      sorted and filtered (Section 6): see checkSorted and checkFiltered. chart (Section 7): see checkChart.
-     ex: { start: {cells, fmts} (the starting sheet), filter, chart }. */
+     cond_format (Section 8): see checkCond.
+     ex: { start: {cells, fmts} (the starting sheet), filter, chart, cf (the conditional formatting rules) }. */
   function runChecks(checks, cells, fmts, ex) {
     var sheet = makeSheet(cells);
     fmts = fmts || {};
     ex = ex || {};
     return (checks || []).map(function (c) {
+      if (c.type === "cond_format") {
+        var cc = boxOf(c.cell) ? checkCond(c, ex.cf) : { ok: false, got: "" };
+        return { ok: cc.ok, message: cc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", cc.got) };
+      }
       if (c.type === "chart") {
         var cr = checkChart(c, ex.chart || null);
         return { ok: cr.ok, message: cr.ok ? "" : String(c.fail || "Not yet.").replace("{got}", cr.got) };
@@ -1307,7 +1381,7 @@
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
-             charts: !!sheet.charts, chart: startChart(sheet) };
+             charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet) };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -1319,6 +1393,7 @@
     var flt = null;      // the filter, as now (see 4c), or null when there are no filter arrows; cfg.flt holds the starting filter
     var hidden = {};     // the rows the filter hides now: {row: true}
     var chart = null;    // the chart, as now (see 4d), or null; cfg.chart holds the starting chart
+    var cf = [];         // the conditional formatting rules, newest first (see 4e); cfg.cf holds the starting rules
     var undo = [];       // [[{key, before}, ...]] for Ctrl+Z: one group per action (a fill changes many cells at once)
     var sel = { col: 1, row: 1 };   // the active cell
     var ext = { col: 1, row: 1 };   // the other corner of the selected range (the same cell when one cell is selected)
@@ -1336,6 +1411,7 @@
       Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && (!locked(nk) || cfg.sort && !cfg.lockAll)) { if (edits[k] === "") { delete cells[nk]; } else { cells[nk] = String(edits[k]); } } });
       flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
       chart = edits && Object.prototype.hasOwnProperty.call(edits, "_chart") ? normChart(edits._chart) : (cfg.chart ? Object.assign({}, cfg.chart) : null);
+      cf = edits && Object.prototype.hasOwnProperty.call(edits, "_cf") ? normCf(edits._cf) : JSON.parse(JSON.stringify(cfg.cf));
       fmts = JSON.parse(JSON.stringify(cfg.fmt));
       var ef = (edits && edits._fmt) || {};
       Object.keys(ef).forEach(function (k) { var nk = normKey(k); if (!nk) { return; } if (ef[k] && Object.keys(ef[k]).length) { fmts[nk] = Object.assign({}, ef[k]); } else { delete fmts[nk]; } });
@@ -1350,13 +1426,14 @@
       Object.keys(fmts).concat(Object.keys(cfg.fmt)).forEach(function (k) { fk[k] = 1; });
       Object.keys(fk).forEach(function (k) { if (JSON.stringify(fmts[k] || {}) !== JSON.stringify(cfg.fmt[k] || {})) { fd[k] = fmts[k] || {}; any = true; } });
       if (any) { out._fmt = fd; }
+      if (JSON.stringify(cf) !== JSON.stringify(cfg.cf)) { out._cf = JSON.parse(JSON.stringify(cf)); }   // saved conditional formatting rules
       if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
       if (JSON.stringify(flt) !== JSON.stringify(cfg.flt)) { out._flt = flt ? JSON.parse(JSON.stringify(flt)) : null; }   // saved filter arrows and choices
       return out;
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -1446,7 +1523,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort || cfg.charts) {   // phones have no Ctrl + Z, and a wrong sort or chart needs undoing
+    if (cfg.sort || cfg.charts || cfg.cond) {   // phones have no Ctrl + Z, and a wrong sort, chart or rule needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -1489,12 +1566,17 @@
       help.textContent += coarse ? " Charts: select the data (type a range such as A1:B8 in the Name Box), then tap Column, Bar, Line or Pie above the sheet. Tap + on the chart to add titles and the legend."
         : " Charts: select the data (drag, or type a range such as A1:B8 in the Name Box), then click Column, Bar, Line or Pie above the sheet. Alt + F1 makes a quick column chart. Click + on the chart to add titles and the legend.";
     }
+    if (cfg.cond) {
+      help.textContent += (coarse ? " Conditional Formatting: select the cells (type a range such as C2:C7 in the Name Box), then tap Greater Than, Less Than or Equal To above the sheet."
+        : " Conditional Formatting: select the cells (drag, or type a range such as C2:C7 in the Name Box), then click Greater Than, Less Than or Equal To above the sheet.")
+        + " Type the value, pick the colours and click OK.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort || cfg.charts ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond ? makeRibbon() : null;
     if (ribbon) { root.appendChild(ribbon.el); }
     var panel = elx("div", "xl-panel");   // the Sort box, the Sort Warning and a filter menu open here, between the formula bar and the grid
     panel.hidden = true;
@@ -1564,7 +1646,7 @@
     function makeRibbon() {
       var el = elx("div", "xl-ribbon"), ctl = {};
       el.setAttribute("role", "toolbar");
-      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : "Data tab. These buttons sort and filter the table.");
+      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.cond ? "Home tab, Conditional Formatting. These buttons colour the cells that meet a rule." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : "Data tab. These buttons sort and filter the table.");
       function group(name) {
         var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
         g.setAttribute("role", "group");
@@ -1615,7 +1697,16 @@
         ctl.ctype = pick(cd, "xl-rs-ctype", "Change Chart Type", [["", "Chart type…"]].concat(CHART_TYPES.map(function (t) { return [t, t.charAt(0).toUpperCase() + t.slice(1)]; })), function (v) { if (v) { retypeChart(v); } });
         ctl.cdel = btn(cd, "xl-rb-cdel", "Delete", "Delete the chart", function () { deleteChart(); });
       }
+      if (cfg.cond) {   // Excel's Home tab > Styles group > Conditional Formatting > Highlight Cells Rules, and Clear Rules
+        var cfg2 = group("Conditional Formatting");
+        ["gt", "lt", "eq"].forEach(function (op) {
+          ctl["cf-" + op] = btn(cfg2, "xl-rb-cf xl-rb-cf-" + op, '<span class="xl-cf-sym" aria-hidden="true">' + { gt: "&gt;", lt: "&lt;", eq: "=" }[op] + "</span><span>" + CF_OPS[op][0] + "\u2026</span>",
+            "Highlight Cells Rules > " + CF_OPS[op][0] + ": colour the selected cells that are " + CF_OPS[op][1] + " a value", function () { openCfBox(op); });
+        });
+        ctl.cfclear = pick(cfg2, "xl-rs-cfclear", "Clear Rules", [["", "Clear Rules\u2026"], ["sel", "From Selected Cells"], ["all", "From Entire Sheet"]], function (v) { if (v) { clearCf(v === "all"); } });
+      }
       function refreshData() {
+        if (ctl.cfclear) { ctl.cfclear.value = ""; ctl.cfclear.disabled = !cf.length; }
         if (ctl.filter) { ctl.filter.setAttribute("aria-pressed", flt ? "true" : "false"); ctl.clear.disabled = !flt || !Object.keys(flt.crit).length; }
         if (ctl.ctype) { ctl.ctype.value = chart ? chart.type : ""; ctl.ctype.disabled = ctl.cel.disabled = ctl.cdel.disabled = !chart; }
       }
@@ -1788,6 +1879,62 @@
       chartEl.setAttribute("aria-label", chartWords(chart, d));
     }
     if (chartEl && cfg.charts) { chartEl.addEventListener("click", function () { if (chart) { openChartElements(); } }); }
+
+    // --- Conditional formatting (Home > Conditional Formatting > Highlight Cells Rules, and Clear Rules; see 4e) ---
+    function setCf(list, msg) {
+      undo.push([{ cf: true, before: JSON.parse(JSON.stringify(cf)) }]);
+      if (undo.length > 100) { undo.shift(); }
+      cf = list;
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      say(msg);
+    }
+    function cfLocked() { if (cfg.lockAll) { say("This sheet is a solution to look at. Try the rule in the practice sheet."); return true; } return false; }
+    // The Greater Than, Less Than or Equal To box: "Format cells that are GREATER THAN: [value] with [colours]"
+    function openCfBox(op) {
+      if (cfLocked() || editing && !commit()) { return; }
+      var b = box(), where = boxText(b);
+      panelOpen(CF_OPS[op][0], "xl-cfbox");
+      var lead = elx("label", "xl-cf-lead", "Format cells that are " + CF_OPS[op][1].toUpperCase() + ":");
+      var inp = elx("input", "xl-cf-value");
+      inp.type = "text";
+      inp.id = "xl-cfv-" + n;
+      lead.setAttribute("for", inp.id);
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("enterkeyhint", "done");
+      panel.appendChild(lead);
+      var row = elx("div", "xl-cf-row");
+      row.appendChild(inp);
+      var wl = elx("label", "xl-cf-with"), s = elx("select", "xl-rsel xl-cf-style");
+      wl.appendChild(DOC.createTextNode("with "));
+      Object.keys(CF_STYLES).forEach(function (k) { var opt = elx("option", null, CF_STYLES[k][0]); opt.value = k; s.appendChild(opt); });
+      wl.appendChild(s);
+      row.appendChild(wl);
+      panel.appendChild(row);
+      panel.appendChild(elx("p", "xl-ce-note", "Applies to " + where + ". Type a number, such as 5, or a word, such as Reorder."));
+      function ok() {
+        var t = inp.value.trim();
+        if (t === "") { say("Type a value in the box first, such as 5.", true); inp.focus(); return; }
+        if (t.charAt(0) === "=") { say("Type a number or a word in the box. This page does not take a formula or a cell reference there.", true); inp.focus(); return; }
+        var rule = { range: where, op: op, v: cfCrit(t), style: s.value }, sh = makeSheet(cells), hits = 0;
+        boxKeys(b).forEach(function (k) { if (cfPass(rule, (cells[k] || "") === "" ? null : sh.value(k))) { hits++; } });
+        closePanel();
+        setCf([rule].concat(cf), "New rule on " + where + ": " + cfWords(rule) + ". " + (hits === 1 ? "1 cell meets" : hits + " cells meet") + " the rule now.");
+      }
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+      panelButtons("OK", ok);
+      inp.focus();
+      say(CF_OPS[op][0] + ": type the value, pick the colours, then click OK. The rule colours " + where + ".");
+    }
+    function clearCf(all) {
+      if (cfLocked()) { return; }
+      closePanel(false);
+      if (!cf.length) { say("There are no rules on this sheet."); return; }
+      var b = box(), left = all ? [] : cf.filter(function (r) { return !boxesMeet(boxOf(r.range), b); });
+      if (left.length === cf.length) { say("There are no rules on the selected cells, " + boxText(b) + ". Select the cells the rule is on, or clear the entire sheet.", true); return; }
+      var gone = cf.length - left.length;
+      setCf(left, "Cleared " + (gone === 1 ? "1 rule" : gone + " rules") + (all ? " from the entire sheet." : " from " + boxText(b) + ".") + " " + (coarse ? "Undo" : "Ctrl + Z") + " brings " + (gone === 1 ? "it" : "them") + " back.");
+    }
 
     // --- Sort & Filter (Data tab): sort buttons, the Sort box, the Sort Warning, filter arrows and their menus (see 4c) ---
     function closePanel(back) { panel.hidden = true; panel.textContent = ""; if (back !== false) { focusGrid(); } }
@@ -2050,15 +2197,17 @@
         td.classList.toggle("is-bold", !!f.b);
         td.classList.toggle("is-italic", !!f.i);
         td.classList.toggle("is-wrap", !!f.wr);
-        td.classList.toggle("has-bg", !!f.bg);
-        td.style.backgroundColor = f.bg || "";
-        td.style.color = f.fc || "";
+        var cs = cf.length ? cfStyleAt(cf, sh, cells, key) : "";   // conditional formatting comes on top of the cell's own formats
+        td.classList.toggle("has-bg", !!(f.bg || cs));
+        td.classList.toggle("is-cf", !!cs);
+        td.style.backgroundColor = cs ? CF_STYLES[cs][1] : f.bg || "";
+        td.style.color = cs ? CF_STYLES[cs][2] : f.fc || "";
         td.style.fontSize = f.sz && f.sz !== 11 ? (0.95 * f.sz / 11).toFixed(3) + "rem" : "";
         td.firstChild.style.textAlign = f.al && !showF ? f.al : "";
         td.style.display = ""; td.colSpan = 1; td.rowSpan = 1;
         td.style.borderBottomColor = ""; td.style.borderRightColor = "";
         td.title = raw && raw !== text ? raw : "";
-        td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (locked(key) ? ", locked" : ""));
+        td.setAttribute("aria-label", key + ": " + (raw === "" ? "empty" : (isFormula(raw) ? text + ", formula " + raw : text)) + (cs ? ", highlighted" : "") + (locked(key) ? ", locked" : ""));
       });
       paintFilter();
       paintMergesAndBorders();
@@ -2664,12 +2813,14 @@
       u.slice().reverse().forEach(function (x) {
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
+        if (x.cf) { cf = JSON.parse(JSON.stringify(x.before)); return; }
         if (x.fkey) { if (x.fbefore) { fmts[x.fkey] = Object.assign({}, x.fbefore); } else { delete fmts[x.fkey]; } return; }
         if (x.before === "") { delete cells[x.key]; } else { cells[x.key] = x.before; }
       });
       paint();
       if (o.onChange) { o.onChange(edits()); }
       if (u[0].chart) { markSel(); say("Undone: the chart is back as it was."); return; }
+      if (u[0].cf) { markSel(); say("Undone: the conditional formatting is back as it was."); return; }
       if (u[0].flt) { if (hidden[sel.row]) { select(sel.col, boxOf(flt.box).r1, true); } markSel(); say("Undone: the filter is back as it was."); return; }
       var first = u[0].key || u[0].fkey, n = {}, ub = null;
       u.forEach(function (x) {   // select the cells that changed back, as Excel does
@@ -2693,8 +2844,9 @@
       fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart }; applyDataOps(st, list); flt = st.flt; chart = st.chart; paint(); markSel(); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; paint(); markSel(); },
       chart: function () { return chart ? Object.assign({}, chart) : null; },
+      cf: function () { return JSON.parse(JSON.stringify(cf)); },
       edits: edits,
       setEdits: function (e) { if (editing) { cancel(); } clip = null; reset(e); paint(); markSel(); },
       finish: function () { return commit(); },
@@ -2755,7 +2907,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart() });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf() });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -2856,7 +3008,7 @@
   var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
     parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
-    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
+    currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };
   if (typeof window !== "undefined") { window.ExcelCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

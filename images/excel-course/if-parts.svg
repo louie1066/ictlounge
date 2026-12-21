@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula =IF(B2&lt;5,"Reorder","OK") with its three parts labelled: B2&lt;5 is the logical test, "Reorder" is the value if true and "OK" is the value if false. The two commas between the parts are circled</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The three parts of IF</text>
+  <rect x="184.6" y="106" width="69.2" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="268.6" y="106" width="153.2" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="436.6" y="106" width="69.2" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M261.2 72V100" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M429.2 72V100" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="66" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">commas</text>
+  <text x="118.4" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#1e293b" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">=IF(</text>
+  <text x="185.6" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#1d4ed8" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">B2&lt;5</text>
+  <text x="252.8" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#b91c1c" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">,</text>
+  <text x="269.6" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#15803d" textLength="151.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">&quot;Reorder&quot;</text>
+  <text x="420.8" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#b91c1c" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">,</text>
+  <text x="437.6" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#b45309" textLength="67.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">&quot;OK&quot;</text>
+  <text x="504.8" y="140" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#1e293b" textLength="16.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">)</text>
+  <path d="M219.2 156L110 206" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="10" y="206" width="200" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="110" y="238" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">logical test</text>
+  <text x="110" y="264" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">(the comparison)</text>
+  <path d="M345.2 156L320 206" fill="none" stroke="#15803d" stroke-width="3"/>
+  <rect x="220" y="206" width="200" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="238" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">value if</text>
+  <text x="320" y="264" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <path d="M471.2 156L530 206" fill="none" stroke="#b45309" stroke-width="3"/>
+  <rect x="430" y="206" width="200" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="530" y="238" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">value if</text>
+  <text x="530" y="264" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="20" y="312" width="600" height="154" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="40" y="348" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Commas split the three parts.</text>
+  <text x="40" y="384" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Text answers go in quotes: "Reorder".</text>
+  <text x="40" y="420" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Numbers do not: =IF(B2&gt;=30,0,5)</text>
+  <text x="40" y="452" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">  shows the number 0 or 5.</text>
+</svg>

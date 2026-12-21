@@ -359,6 +359,62 @@ def section_7():
         print("wrote", OUT / name)
 
 
+def section_8():
+    """Stock checker: IF in D2:D7, COUNTIF in C9, SUMIF in C10 and a Less Than 5 rule on C2:C7 (Excel's Light Red Fill with Dark Red
+    Text). The shop is made up. The steps go in column F, after an empty column E. The model answer holds the formulas and a real
+    conditional formatting rule (openpyxl CellIsRule).
+    Run only this one: python3 -c "import make_excel_practice as m; m.section_8()" in scripts/."""
+    from openpyxl.formatting.rule import CellIsRule
+    steps = ["Stock checker: what to do",
+             "1. Click D2 and type =IF(C2<5,\"Reorder\",\"OK\") then press Enter.",
+             "2. Click D2 again and double-click its fill handle to fill it down to D7.",
+             "3. In C9 type =COUNTIF(D2:D7,\"Reorder\")  (you should see 3).",
+             "4. In C10 type =SUMIF(B2:B7,\"Snacks\",C2:C7)  (you should see 27).",
+             "5. Select C2:C7. Click Home > Conditional Formatting >",
+             "   Highlight Cells Rules > Less Than. Type 5, keep",
+             "   Light Red Fill with Dark Red Text and click OK.",
+             "6. Change the Juice stock in C7 to 2: D7 says Reorder, C9 says 4",
+             "   and C7 turns red. Then change it back to 8.",
+             "7. Save your work: Ctrl + S (Mac: Command + S)."]
+    shop = [("Pens", "Stationery", 24), ("Rulers", "Stationery", 3), ("Glue sticks", "Stationery", 0),
+            ("Crisps", "Snacks", 4), ("Apples", "Snacks", 15), ("Juice", "Snacks", 8)]
+    for answer in (False, True):
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Sheet1"
+        for c, head in zip("ABCD", ("Item", "Type", "Stock", "Status")):
+            ws[f"{c}1"] = head
+            ws[f"{c}1"].font = BOLD
+        for r, row in enumerate(shop, 2):
+            for c, v in enumerate(row, 1):
+                ws.cell(row=r, column=c, value=v)
+        ws["A9"], ws["A10"] = "To reorder", "Snacks in stock"
+        ws["A9"].font = ws["A10"].font = BOLD
+        if answer:
+            for r in range(2, 8):
+                ws[f"D{r}"] = f'=IF(C{r}<5,"Reorder","OK")'
+            ws["C9"] = '=COUNTIF(D2:D7,"Reorder")'
+            ws["C10"] = '=SUMIF(B2:B7,"Snacks",C2:C7)'
+            ws.conditional_formatting.add("C2:C7", CellIsRule(operator="lessThan", formula=["5"],
+                                                              fill=PatternFill("solid", start_color="FFC7CE", end_color="FFC7CE"),
+                                                              font=Font(color="9C0006")))
+            ws["F1"] = "Model answer: IF in D2:D7, COUNTIF in C9, SUMIF in C10 and a Less Than 5 rule on C2:C7."
+            ws["F1"].font = NOTE
+        else:
+            for cell in ["D2", "D3", "D4", "D5", "D6", "D7", "C9", "C10"]:
+                ws[cell].fill = TINT
+            for r, line in enumerate(steps, 1):
+                ws.cell(row=r, column=6, value=line).font = BOLD if r == 1 else NOTE
+            ws.column_dimensions["F"].width = 66
+        ws.column_dimensions["A"].width = 16
+        ws.column_dimensions["B"].width = 12
+        ws.column_dimensions["D"].width = 10
+        wb.calculation.fullCalcOnLoad = True   # Excel works out the formulas when the file opens
+        name = "section-8-model-answer.xlsx" if answer else "section-8-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -367,3 +423,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()
