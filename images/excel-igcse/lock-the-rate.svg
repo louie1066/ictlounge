@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A small sheet with a rate of 0.8 in B1 and three prices. The sale formulas in column C are =B4*$B$1, =B5*$B$1 and =B6*$B$1, so the rate cell stays the same when the formula is copied down</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lock the rate with $</text>
+  <rect x="30" y="60" width="316" height="260" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="30" y="60" width="316" height="32" fill="#e5e7eb"/>
+  <rect x="30" y="60" width="40" height="260" fill="#e5e7eb"/>
+  <path d="M70 60V320" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M162 60V320" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M254 60V320" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M346 60V320" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 92H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 130H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 168H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 206H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 244H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 282H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M30 320H346" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="116.0" y="83" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="208.0" y="83" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="300.0" y="83" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="50.0" y="118.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="50.0" y="156.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="50.0" y="194.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="50.0" y="232.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="50.0" y="270.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="50.0" y="308.0" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="78" y="118.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Rate</text>
+  <text x="246" y="118.0" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">0.8</text>
+  <text x="78" y="194.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Item</text>
+  <text x="246" y="194.0" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <text x="338" y="194.0" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sale</text>
+  <text x="78" y="232.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Pens</text>
+  <text x="246" y="232.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="338" y="232.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">16</text>
+  <text x="78" y="270.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ruler</text>
+  <text x="246" y="270.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <text x="338" y="270.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">24</text>
+  <text x="78" y="308.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Bag</text>
+  <text x="246" y="308.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">50</text>
+  <text x="338" y="308.0" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="162" y="92" width="92" height="38" fill="none" stroke="#107c41" stroke-width="4"/>
+  <rect x="410" y="150" width="210" height="140" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="515" y="180" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Column C formulas</text>
+  <text x="515" y="213" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4*$B$1</text>
+  <text x="515" y="243" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B5*$B$1</text>
+  <text x="515" y="273" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B6*$B$1</text>
+  <text x="515" y="96" font-size="19" text-anchor="middle" fill="#107c41" font-weight="700" xml:space="preserve">$B$1 stays put</text>
+  <path d="M268 112H400" fill="none" stroke="#107c41" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="346" width="590" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="325" y="382" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$ locks the column and the row.</text>
+  <text x="325" y="414" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">B1 never moves, but B4 becomes B5, then B6.</text>
+  <text x="325" y="442" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Press F4 after typing B1 to add the $ signs.</text>
+</svg>

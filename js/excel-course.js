@@ -22,6 +22,9 @@
    "target" cells are tinted, to show where to type. "fill": true adds Copy, Paste, Fill down and Fill right buttons (for phones).
    "ribbon": true adds the mini ribbon (Font, Alignment and Number buttons), and "fmt": {"A1": {"b": true, "bg": "#FFF2CC"}} gives
    starting formats (see 4b). Solution lines like "Format A1:D1: Bold, Fill colour Light yellow" apply formats.
+   "insdel": true adds the Cells group (Insert Row, Insert Column, Delete Row, Delete Column) and an Undo button; every cell can then be
+   changed, and formulas follow their cells. Solution lines like "Insert row 3" or "Delete column B" are applied in order with the cell lines.
+   "csv": "SALES.CSV" shows the sheet as a CSV file just opened, with a Save As .xlsx button (check file_type "xlsx"; solution line "Save as xlsx").
    "sort": true adds the Sort & Filter group (A to Z, Z to A, Sort, Filter, Clear) and an Undo button, and "filter": {"box": "A1:D9",
    "crit": {}} starts with filter arrows (see 4c). Solution lines like "Sort A2:D9 by C: Smallest to Largest" sort and filter. A task's "solution" is a list like ["B6: =SUM(B2:B5)"]. */
 (function () {
@@ -456,6 +459,58 @@
     return out.replace(/#REF!:#REF!|#REF!:\$?[A-Z]{1,3}\$?\d+|\$?[A-Z]{1,3}\$?\d+:#REF!/g, "#REF!");
   }
 
+  /* Insert or delete a whole row or column (Home > Cells > Insert / Delete). axis is "row" or "col", at is that row number or column
+     number, kind is "ins" or "del". adjustRefs changes the references in one formula as Excel does: references to cells after the new
+     line move over, a range grows or shrinks, and a reference to a deleted line becomes #REF!. Quoted text is never changed.
+     Example: adjustRefs("=SUM(B2:B5)", "row", 3, "ins") is "=SUM(B2:B6)". */
+  function adjustRefs(raw, axis, at, kind) {
+    if (!isFormula(raw)) { return raw; }
+    var R = "(\\$?)([A-Za-z]{1,3})(\\$?)(\\d{1,7})";
+    var re = new RegExp("(^|[^A-Za-z0-9_$.])" + R + "(?::" + R + ")?(?![A-Za-z0-9_(])", "g");
+    var out = "", parts = raw.split(/("(?:[^"]|"")*")/);
+    parts.forEach(function (part, i) {
+      if (i % 2) { out += part; return; }
+      out += part.replace(re, function (all, pre, d1, l1, e1, n1, d2, l2, e2, n2) {
+        var c1 = colToNum(l1.toUpperCase()), r1 = parseInt(n1, 10), range = l2 !== undefined;
+        var c2 = range ? colToNum(l2.toUpperCase()) : c1, r2 = range ? parseInt(n2, 10) : r1;
+        if (c1 > MAX_COL || c2 > MAX_COL) { return all; }   // not a cell reference
+        var a = axis === "row" ? r1 : c1, b = axis === "row" ? r2 : c2, lo = Math.min(a, b), hi = Math.max(a, b);
+        if (kind === "ins") { lo = lo >= at ? lo + 1 : lo; hi = hi >= at ? hi + 1 : hi; }
+        else {
+          if (lo === at && hi === at) { return pre + "#REF!"; }
+          lo = lo > at ? lo - 1 : lo; hi = hi >= at ? hi - 1 : hi;
+        }
+        if (hi > (axis === "row" ? MAX_ROW : MAX_COL)) { return pre + "#REF!"; }
+        var na = a <= b ? lo : hi, nb = a <= b ? hi : lo;
+        var f1 = axis === "row" ? d1 + l1 + e1 + na : d1 + numToCol(na) + e1 + n1;
+        if (!range) { return pre + f1; }
+        return pre + f1 + ":" + (axis === "row" ? d2 + l2 + e2 + nb : d2 + numToCol(nb) + e2 + n2);
+      });
+    });
+    return out;
+  }
+  /* Moves the cells and their formats of st = {cells, fmts} (changed in place) for an inserted or deleted row or column. Cells pushed past the
+     last row or column (maxR, maxC) drop off the sheet. Formulas are adjusted with adjustRefs; formats just move with their cells. */
+  function insDelCells(st, axis, at, kind, maxC, maxR) {
+    var move = function (map, fix) {
+      var out = {};
+      Object.keys(map).forEach(function (k) {
+        var r = parseRef(k), line = axis === "row" ? r.row : r.col, nl = line;
+        if (kind === "ins") { if (line >= at) { nl = line + 1; } }
+        else { if (line === at) { return; } if (line > at) { nl = line - 1; } }
+        if (nl > (axis === "row" ? maxR : maxC)) { return; }
+        out[axis === "row" ? refKey(r.col, nl) : refKey(nl, r.row)] = fix ? adjustRefs(map[k], axis, at, kind) : map[k];
+      });
+      return out;
+    };
+    var nc = move(st.cells, true), nf = move(st.fmts, false);
+    Object.keys(st.cells).forEach(function (k) { delete st.cells[k]; });
+    Object.keys(st.fmts).forEach(function (k) { delete st.fmts[k]; });
+    Object.keys(nc).forEach(function (k) { st.cells[k] = nc[k]; });
+    Object.keys(nf).forEach(function (k) { st.fmts[k] = nf[k]; });
+    return st;
+  }
+
   // How Excel's General format shows a number: up to about 10 significant figures, no noise from binary maths (0.1 + 0.2)
   function fmtNumber(n) {
     if (!isFinite(n)) { return "#NUM!"; }
@@ -810,6 +865,13 @@
     String(lines || "").split("\n").forEach(function (line) {
       var m, R = "([A-Za-z]{1,3}\\d+:[A-Za-z]{1,3}\\d+)";
       if (/^\s*No filter\s*$/i.test(line)) { out.push({ nofilter: true }); return; }
+      // Section 1 (Excel for IGCSE ICT): "Insert row 3", "Delete column B" and "Save as xlsx"
+      if ((m = /^\s*(Insert|Delete)\s+(row|column)\s+(\d{1,3}|[A-Za-z]{1,2})\s*$/i.exec(line))) {
+        var ax = m[2].toLowerCase() === "row" ? "row" : "col", pos = ax === "row" ? parseInt(m[3], 10) : colToNum(m[3].toUpperCase());
+        out.push(pos >= 1 && !isNaN(pos) && (ax === "row" || /^[A-Za-z]+$/.test(m[3])) ? { insdel: { axis: ax, at: pos, kind: m[1].toLowerCase() === "insert" ? "ins" : "del" } } : null);
+        return;
+      }
+      if (/^\s*Save as\s+xlsx\s*$/i.test(line)) { out.push({ file: "xlsx" }); return; }
       if (/^\s*Clear filter\s*$/i.test(line)) { out.push({ clear: true }); return; }
       // Charts (Section 7): "Chart A1:B8: Line", "Change chart type: Column", "Chart title: Rain this week" ("none" removes it),
       // "Horizontal axis title: Day", "Vertical axis title: Rain (mm)", "Legend: off", "Data labels: on", "No chart"
@@ -864,12 +926,14 @@
     });
     return out;
   }
-  function isDataLine(line) { return /^\s*(Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
+  function isDataLine(line) { return /^\s*(Insert\s+(row|column)\s|Delete\s+(row|column)\s|Save as\s|Sort\s|Filter\s|Highlight\s+[A-Za-z]{1,3}\d+|Clear rules\b|(No|Clear) filter\s*$|No chart\s*$|Chart\s+[A-Za-z]{1,3}\d+:|Change chart type\s*:|Chart title\s*:|(Horizontal|Vertical) axis title\s*:|Legend\s*:|Data labels\s*:)/i.test(line); }
   /* Applies data ops to st = {cells, fmts, flt, chart} (changed in place). A sort takes part only in the rows the filter shows, as in Excel. */
   function applyDataOps(st, list) {
     (list || []).forEach(function (op) {
       if (!op) { return; }
       if (op.nofilter) { st.flt = null; return; }
+      if (op.insdel) { insDelCells(st, op.insdel.axis, op.insdel.at, op.insdel.kind, st.maxC || 26, st.maxR || 60); return; }
+      if (op.file) { st.file = op.file; return; }
       if (op.nochart) { st.chart = null; return; }
       if (op.cf) { st.cf = [Object.assign({}, op.cf)].concat(st.cf || []); return; }
       if ("cfclear" in op) { var clb = op.cfclear && boxOf(op.cfclear); st.cf = clb ? (st.cf || []).filter(function (r) { return !boxesMeet(boxOf(r.range), clb); }) : []; return; }
@@ -1271,6 +1335,10 @@
     fmts = fmts || {};
     ex = ex || {};
     return (checks || []).map(function (c) {
+      if (c.type === "file_type") {   // the sheet was saved as this kind of file ("xlsx"): the Save As .xlsx button on a "csv" sheet
+        var okf = (ex.file || "csv") === String(c.is || "xlsx");
+        return { ok: okf, message: okf ? "" : String(c.fail || "Not yet.").replace("{got}", ex.file === "xlsx" ? ".xlsx" : ".csv") };
+      }
       if (c.type === "cond_format") {
         var cc = boxOf(c.cell) ? checkCond(c, ex.cf) : { ok: false, got: "" };
         return { ok: cc.ok, message: cc.ok ? "" : String(c.fail || "Not yet.").replace("{got}", cc.got) };
@@ -1381,7 +1449,8 @@
     return { cells: cells, cols: Math.min(maxC, 26), rows: Math.min(maxR, 60), open: up(sheet.open), target: up(sheet.target),
              bold: up(sheet.bold), widths: sheet.widths || {}, lockAll: !!sheet.lock_all, fill: !!sheet.fill,
              fmt: startFmts(sheet), ribbon: !!sheet.ribbon, sort: !!sheet.sort, flt: startFilter(sheet),
-             charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet) };
+             charts: !!sheet.charts, chart: startChart(sheet), cond: !!sheet.cond, cf: startCf(sheet),
+             insdel: !!sheet.insdel, csv: sheet.csv ? String(sheet.csv) : "" };
   }
 
   /* Builds a spreadsheet in mount. o: { sheet, edits (cells the learner changed, {key: raw}), task (true: Submit and Reset come
@@ -1403,12 +1472,14 @@
     for (var c = 1; c <= cfg.cols; c++) { var L = numToCol(c); widths[L] = Number(cfg.widths[L]) || COL_W; }
     var coarse = !!kit.COARSE || (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
-    function locked(key) { return Object.prototype.hasOwnProperty.call(cfg.cells, key) && cfg.open.indexOf(key) === -1 || cfg.lockAll; }
+    var fileType = "csv";   // a "csv" sheet: "csv" until Save As .xlsx is clicked, then "xlsx"
+    function locked(key) { if (cfg.insdel && !cfg.lockAll) { return false; } return Object.prototype.hasOwnProperty.call(cfg.cells, key) && cfg.open.indexOf(key) === -1 || cfg.lockAll; }
     function reset(edits) {
       cells = {};
       Object.keys(cfg.cells).forEach(function (k) { cells[k] = cfg.cells[k]; });
       // On a sheet that can be sorted, a sort moves locked cells too, so their saved places come back (they still cannot be typed in)
       Object.keys(edits || {}).forEach(function (k) { var nk = normKey(k); if (nk && (!locked(nk) || cfg.sort && !cfg.lockAll)) { if (edits[k] === "") { delete cells[nk]; } else { cells[nk] = String(edits[k]); } } });
+      fileType = edits && edits._file === "xlsx" ? "xlsx" : "csv";
       flt = edits && Object.prototype.hasOwnProperty.call(edits, "_flt") ? (edits._flt ? JSON.parse(JSON.stringify(edits._flt)) : null) : (cfg.flt ? JSON.parse(JSON.stringify(cfg.flt)) : null);
       chart = edits && Object.prototype.hasOwnProperty.call(edits, "_chart") ? normChart(edits._chart) : (cfg.chart ? Object.assign({}, cfg.chart) : null);
       cf = edits && Object.prototype.hasOwnProperty.call(edits, "_cf") ? normCf(edits._cf) : JSON.parse(JSON.stringify(cfg.cf));
@@ -1428,12 +1499,13 @@
       if (any) { out._fmt = fd; }
       if (JSON.stringify(cf) !== JSON.stringify(cfg.cf)) { out._cf = JSON.parse(JSON.stringify(cf)); }   // saved conditional formatting rules
       if (JSON.stringify(chart) !== JSON.stringify(cfg.chart)) { out._chart = chart ? Object.assign({}, chart) : null; }   // saved chart
+      if (cfg.csv && fileType === "xlsx") { out._file = "xlsx"; }   // saved as an .xlsx workbook
       if (JSON.stringify(flt) !== JSON.stringify(cfg.flt)) { out._flt = flt ? JSON.parse(JSON.stringify(flt)) : null; }   // saved filter arrows and choices
       return out;
     }
 
     // --- The parts: Name Box and formula bar, the grid, buttons ---
-    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
+    var root = elx("div", "xl" + (o.task ? " xl--task" : "") + (cfg.ribbon || cfg.sort || cfg.flt || cfg.charts || cfg.chart || cfg.cond || cfg.cf.length || cfg.insdel || cfg.csv || Object.keys(cfg.fmt).length ? " xl--paper" : ""));
     var top = elx("div", "xl-bar");
     var nameBox = elx("input", "xl-namebox");
     nameBox.type = "text";
@@ -1523,7 +1595,7 @@
     showBtn.setAttribute("aria-pressed", "false");
     showBtn.title = "Switch between results and formulas (Ctrl + ` in Excel)";
     tools.appendChild(showBtn);
-    if (cfg.sort || cfg.charts || cfg.cond) {   // phones have no Ctrl + Z, and a wrong sort, chart or rule needs undoing
+    if (cfg.sort || cfg.charts || cfg.cond || cfg.insdel) {   // phones have no Ctrl + Z, and a wrong sort, chart, rule, insert or delete needs undoing
       var undoAll = elx("button", "quiz-button pdf-secondary xl-undo", "\u21b6 Undo");
       undoAll.type = "button";
       undoAll.title = "Undo the last change (Ctrl + Z)";
@@ -1571,12 +1643,50 @@
         : " Conditional Formatting: select the cells (drag, or type a range such as C2:C7 in the Name Box), then click Greater Than, Less Than or Equal To above the sheet.")
         + " Type the value, pick the colours and click OK.";
     }
+    if (cfg.insdel) {
+      help.textContent += coarse ? " Cells: tap a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. Undo brings the sheet back."
+        : " Cells: click a cell, then Insert Row, Insert Column, Delete Row or Delete Column above the sheet. A new row goes above the selected cell and a new column to its left. Ctrl + Z undoes.";
+    }
+    if (cfg.csv) {
+      help.textContent += " This sheet is a CSV file that has just been opened. Click Save As .xlsx above the sheet to save it as an Excel workbook.";
+    }
     if (cfg.fill) {
       help.textContent += coarse ? " Use Copy and Paste, or Fill down and Fill right, to copy a formula."
         : " Shift + arrows or a drag selects cells. Ctrl + C copies, Ctrl + V pastes, Ctrl + D fills down, Ctrl + R fills right, or drag the small square at the corner of the selection.";
     }
 
-    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond ? makeRibbon() : null;
+    var ribbon = cfg.ribbon || cfg.sort || cfg.charts || cfg.cond || cfg.insdel ? makeRibbon() : null;
+    // A "csv" sheet starts as a CSV file that has just been opened. Save As .xlsx makes it a workbook (File > Save As in Excel).
+    var fileBar = null, fileName = null, fileNote = null, fileBtn = null;
+    if (cfg.csv) {
+      fileBar = elx("div", "xl-filebar");
+      fileName = elx("span", "xl-filename");
+      fileBtn = elx("button", "quiz-button pdf-secondary xl-saveas", "Save As .xlsx");
+      fileBtn.type = "button";
+      fileBtn.title = "File > Save As: choose Excel Workbook (*.xlsx) as the file type";
+      fileNote = elx("span", "xl-filenote");
+      fileNote.setAttribute("role", "status");
+      fileBar.appendChild(fileName);
+      fileBar.appendChild(fileBtn);
+      fileBar.appendChild(fileNote);
+      fileBtn.addEventListener("click", function () {
+        if (fileType === "xlsx") { say("This file is already saved as " + xlsxName() + "."); return; }
+        fileType = "xlsx";
+        paintFile();
+        if (o.onChange) { o.onChange(edits()); }
+        say("Saved as " + xlsxName() + ". An .xlsx file keeps formulas and formatting.");
+      });
+      root.appendChild(fileBar);
+    }
+    function xlsxName() { return cfg.csv.replace(/\.csv$/i, "") + ".xlsx"; }
+    function paintFile() {
+      if (!fileBar) { return; }
+      var x = fileType === "xlsx";
+      fileName.textContent = x ? xlsxName() : cfg.csv;
+      fileNote.textContent = x ? "Excel Workbook (.xlsx): formulas and formatting are kept when you save." : "CSV file: it keeps only the values. Formulas and formatting are lost when you save it as a CSV.";
+      fileBar.classList.toggle("is-xlsx", x);
+      fileBtn.disabled = x;
+    }
     if (ribbon) { root.appendChild(ribbon.el); }
     var panel = elx("div", "xl-panel");   // the Sort box, the Sort Warning and a filter menu open here, between the formula bar and the grid
     panel.hidden = true;
@@ -1646,7 +1756,7 @@
     function makeRibbon() {
       var el = elx("div", "xl-ribbon"), ctl = {};
       el.setAttribute("role", "toolbar");
-      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.cond ? "Home tab, Conditional Formatting. These buttons colour the cells that meet a rule." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : "Data tab. These buttons sort and filter the table.");
+      el.setAttribute("aria-label", cfg.ribbon ? "Home tab. These buttons format the selected cells." : cfg.cond ? "Home tab, Conditional Formatting. These buttons colour the cells that meet a rule." : cfg.charts ? "Insert tab and Chart Design tab. These buttons make and change a chart." : cfg.insdel ? "Home tab, Cells group. These buttons insert and delete a row or column." : "Data tab. These buttons sort and filter the table.");
       function group(name) {
         var g = elx("div", "xl-rgroup"), row = elx("div", "xl-rrow");
         g.setAttribute("role", "group");
@@ -1677,6 +1787,13 @@
         wrap.appendChild(s);
         row.appendChild(wrap);
         return s;
+      }
+      if (cfg.insdel) {   // Excel's Home tab > Cells group: Insert and Delete (the whole row or column of the selected cell)
+        var cg = group("Cells");
+        ctl.insrow = btn(cg, "xl-rb-ins", "Insert Row", "Insert Row: add a blank row above the selected cell. The rows below move down.", function () { doInsDel("row", "ins"); });
+        ctl.inscol = btn(cg, "xl-rb-ins", "Insert Column", "Insert Column: add a blank column to the left of the selected cell. The columns on the right move over.", function () { doInsDel("col", "ins"); });
+        ctl.delrow = btn(cg, "xl-rb-del", "Delete Row", "Delete Row: remove the whole row of the selected cell. The rows below move up.", function () { doInsDel("row", "del"); });
+        ctl.delcol = btn(cg, "xl-rb-del", "Delete Column", "Delete Column: remove the whole column of the selected cell. The columns on the right move left.", function () { doInsDel("col", "del"); });
       }
       if (cfg.sort) {   // Excel's Data tab > Sort & Filter group
         var sf = group("Sort & Filter");
@@ -2183,6 +2300,7 @@
     // --- Drawing ---
     function selKey() { return refKey(sel.col, sel.row); }
     function paint() {
+      paintFile();
       var sh = makeSheet(cells);
       var anyCirc = false;
       Object.keys(tds).forEach(function (key) {
@@ -2807,9 +2925,33 @@
       say(showF ? "The cells now show what was typed, including formulas." : "The cells now show results.");
     }
     showBtn.addEventListener("click", toggleShow);
+    // Insert Row / Insert Column / Delete Row / Delete Column for the selected cell (cfg.insdel). One snapshot makes it one Ctrl + Z.
+    function doInsDel(axis, kind) {
+      if (editing) { cancel(); }
+      var at = axis === "row" ? sel.row : sel.col;
+      undo.push([{ snap: true, cells: JSON.parse(JSON.stringify(cells)), fmts: JSON.parse(JSON.stringify(fmts)) }]);
+      if (undo.length > 100) { undo.shift(); }
+      insDelCells({ cells: cells, fmts: fmts }, axis, at, kind, cfg.cols, cfg.rows);
+      paint();
+      if (o.onChange) { o.onChange(edits()); }
+      var nm = axis === "row" ? "row " + at : "column " + numToCol(at), dir = axis === "row" ? (kind === "ins" ? "down" : "up") : (kind === "ins" ? "right" : "left");
+      var broken = Object.keys(cells).some(function (k) { return /#REF!/.test(cells[k]); });
+      say((kind === "ins" ? "Inserted a new blank " + nm + ". The cells that were there moved " + dir + "." : "Deleted " + nm + ". The cells after it moved " + dir + ".")
+        + (broken ? " A formula needed a cell that is gone, so it now shows #REF!." : ""), broken);
+    }
     function doUndo() {
       var u = undo.pop();
       if (!u) { say("Nothing to undo."); return; }
+      if (u[0].snap) {
+        Object.keys(cells).forEach(function (k) { delete cells[k]; });
+        Object.keys(fmts).forEach(function (k) { delete fmts[k]; });
+        Object.keys(u[0].cells).forEach(function (k) { cells[k] = u[0].cells[k]; });
+        Object.keys(u[0].fmts).forEach(function (k) { fmts[k] = u[0].fmts[k]; });
+        paint();
+        if (o.onChange) { o.onChange(edits()); }
+        say("Undone: the rows and columns are back as they were.");
+        return;
+      }
       u.slice().reverse().forEach(function (x) {
         if (x.flt) { flt = x.before ? JSON.parse(JSON.stringify(x.before)) : null; return; }
         if (x.chart) { chart = x.before ? Object.assign({}, x.before) : null; return; }
@@ -2844,7 +2986,9 @@
       fmts: function () { return JSON.parse(JSON.stringify(fmts)); },
       applyOps: function (list) { applyFormatOps(fmts, list); paint(); markSel(); },
       filter: function () { return flt ? JSON.parse(JSON.stringify(flt)) : null; },
-      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; paint(); markSel(); },
+      applyData: function (list) { var st = { cells: cells, fmts: fmts, flt: flt, chart: chart, cf: cf, maxC: cfg.cols, maxR: cfg.rows, file: fileType }; applyDataOps(st, list); flt = st.flt; chart = st.chart; cf = st.cf; if (cfg.csv && st.file) { fileType = st.file; } paint(); markSel(); },
+      setCell: function (key, raw) { var nk = normKey(key); if (!nk) { return; } if (raw === "" || raw == null) { delete cells[nk]; } else { cells[nk] = String(raw); } paint(); },
+      file: function () { return cfg.csv ? fileType : ""; },
       chart: function () { return chart ? Object.assign({}, chart) : null; },
       cf: function () { return JSON.parse(JSON.stringify(cf)); },
       edits: edits,
@@ -2907,7 +3051,7 @@
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf() });
+      var marks = runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), file: sh.file() });
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");
@@ -2950,6 +3094,19 @@
       box.xlSheet = {
         get: function () { return sh.edits(); },
         set: function (v) {   // v: solution text (cell lines and "Format A1:D1: Bold" lines) or saved edits
+          if (typeof v === "string" && /^\s*(Insert|Delete)\s+(row|column)\s/im.test(v)) {   // insert and delete: the lines are applied in order
+            sh.setEdits({});
+            v.split("\n").forEach(function (line) {
+              var ops = parseDataOps(line), m, fo = parseFormatOps(line);
+              if (ops.length) { sh.applyData(ops); }
+              else if (fo.length) { sh.applyOps(fo); }
+              else if ((m = /^\s*([A-Za-z]{1,3}\d+)\s*:\s?(.*)$/.exec(line))) { sh.setCell(m[1], m[2]); }
+            });
+            var ie = sh.edits();
+            kit.progress.code[opts.taskId] = Object.keys(ie).length ? JSON.stringify(ie) : "";
+            kit.saveProgress();
+            return;
+          }
           var e = typeof v === "string" ? parseSolution(v) : v;
           var dops = typeof v === "string" ? parseDataOps(v) : [];
           // a sort or filter solution starts from the starting sheet (a mixed-up sort cannot be sorted back)
@@ -2983,6 +3140,44 @@
 
     if (opts.code) { sh.say("Your saved cells are back from last time."); }
     return { focus: sh.focus };
+  }
+
+  /* "Check what you know" on the Excel for IGCSE ICT start page ([data-xl-selfcheck], made by generate.py pc_before_you_start). One click
+     marks every question and links each wrong answer to the Excel Basic lesson that teaches the skill. Nothing is saved. */
+  function initSelfCheck() {
+    Array.prototype.forEach.call(DOC.querySelectorAll("[data-xl-selfcheck]"), function (box) {
+      var btn = box.querySelector("[data-xl-sc-check]"), out = box.querySelector(".xl-sc-result"), qs = box.querySelectorAll(".xl-sc-q");
+      btn.addEventListener("click", function () {
+        var right = 0, blank = 0, total = qs.length;
+        Array.prototype.forEach.call(qs, function (q) {
+          var picked = q.querySelector("input:checked"), fb = q.querySelector(".xl-sc-fb");
+          q.classList.remove("is-right", "is-wrong");
+          fb.hidden = true;
+          fb.textContent = "";
+          if (!picked) { blank++; return; }
+          fb.hidden = false;
+          if (picked.value === q.getAttribute("data-answer")) {
+            right++;
+            q.classList.add("is-right");
+            fb.textContent = "Correct.";
+          } else {
+            q.classList.add("is-wrong");
+            fb.appendChild(DOC.createTextNode("Not quite. Review: "));
+            var a = DOC.createElement("a");
+            a.href = q.getAttribute("data-href");
+            a.textContent = q.getAttribute("data-skill");
+            fb.appendChild(a);
+            fb.appendChild(DOC.createTextNode(" in Excel Basic."));
+          }
+        });
+        if (blank) { out.textContent = "Answer every question first. " + blank + (blank === 1 ? " question is" : " questions are") + " still empty."; return; }
+        out.textContent = "You got " + right + " out of " + total + ". " + (right >= total - 1 ? "You are ready for this course." : right >= total - 3
+          ? "Nearly there. Use the links above to review the ones you missed, then start the course." : "Do the Excel Basic lessons linked above first. This course builds on them.");
+      });
+    });
+  }
+  if (DOC) {
+    if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initSelfCheck); } else { initSelfCheck(); }
   }
 
   // Examples on lesson and notes pages: <div data-xl-sheet='{"cells": ...}'> with a plain table inside for when scripts are off.
@@ -3039,7 +3234,7 @@
     if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
   }
 
-  var api = { colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
+  var api = { adjustRefs: adjustRefs, insDelCells: insDelCells, colour: colour, editor: makeEditor, runChecks: runChecks, makeSheet: makeSheet, display: display, typedValue: typedValue,
     parseSolution: parseSolution, parseFormatOps: parseFormatOps,
     parseDataOps: parseDataOps, applyDataOps: applyDataOps, isDataLine: isDataLine, startFilter: startFilter, hiddenRows: hiddenRows, sortChanges: sortChanges,
     currentRegion: currentRegion, guessHeader: guessHeader, chartData: chartData, chartFrom: chartFrom, chartRetype: chartRetype, chartSvg: chartSvg, chartWords: chartWords, startChart: startChart, startCf: startCf, checkCond: checkCond, cfStyleAt: cfStyleAt, cfCrit: cfCrit, niceScale: niceScale, checkChart: checkChart,  sortCmp: sortCmp, normSheet: normSheet, applyFormatOps: applyFormatOps, applyOp: applyOp, boxOf: boxOf, fmtValue: fmtValue, startFmts: startFmts, mergeAt: mergeAt, syntaxProblem: syntaxProblem, shiftFormula: shiftFormula, parseRef: parseRef, numToCol: numToCol, kindOf: kindOf };

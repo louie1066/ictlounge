@@ -8694,6 +8694,28 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .xl-cf-with .xl-rsel { flex: 1 1 auto; max-width: 19rem; min-height: 36px; }
 @media (max-width: 767.98px) { .xl-cf-value { flex: 1 1 100%; } .xl-cf-with { flex: 1 1 100%; } }
 
+/* Excel for IGCSE ICT Section 1: Insert and Delete (Home > Cells) and a CSV file that is saved as .xlsx */
+.xl-rb-ins, .xl-rb-del { font-size: 0.85rem; }
+.xl-rb-del:hover { border-color: #c00000; }
+.xl-filebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; padding: 6px 10px; border: 1px solid var(--xl-grid, var(--border)); border-radius: 6px;
+  background: var(--table-head, var(--surface)); }
+.xl-filename { font-weight: 700; color: var(--title); font-family: Consolas, "Courier New", monospace; }
+.xl-saveas { min-height: 36px; padding: 2px 12px; }
+.xl-saveas:disabled { opacity: 0.6; cursor: default; }
+.xl-filenote { flex: 1 1 16rem; font-size: 0.9rem; color: var(--text-muted); }
+.xl-filebar.is-xlsx .xl-filenote { color: var(--text); }
+.xl-know { margin-bottom: 1rem; }
+.xl-inexcel.xl-exam { border-color: #b45309; background: color-mix(in srgb, #f59e0b 12%, var(--surface)); }
+.xl-exam-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #b45309; color: #fff; font-weight: 800; flex: 0 0 auto; }
+.xl-sc-list { margin: 0 0 1rem; padding-left: 1.4rem; }
+.xl-sc-q { margin: 0 0 1.1rem; padding: 0.2rem 0 0.2rem 0.4rem; border-left: 4px solid transparent; }
+.xl-sc-q.is-right { border-left-color: #107c41; }
+.xl-sc-q.is-wrong { border-left-color: #c00000; }
+.xl-sc-fb { margin: 0.4rem 0 0; font-weight: 600; }
+.xl-sc-q.is-wrong .xl-sc-fb { color: #c00000; }
+.xl-sc-q.is-right .xl-sc-fb { color: #0b6b37; }
+.xl-sc-result { font-weight: 700; }
+
 /* Computer Skills menu: a course that is not built yet */
 .nav-tool--soon { opacity: 0.7; cursor: default; }
 .nav-tool--soon:hover { background: none; }
