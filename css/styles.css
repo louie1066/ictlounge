@@ -1250,6 +1250,46 @@ html.js .print-btn {
   color: var(--text-muted);
 }
 
+/* Contact form: error lines, counter, hidden spam trap, status line and the "sent" pop-up */
+.form { --form-err: #b91c1c; }
+:root[data-theme="dark"] .form { --form-err: #fca5a5; }
+.form-field { display: grid; gap: 6px; }
+.form [aria-invalid="true"] { border-color: var(--form-err); }
+.form-err { color: var(--form-err); font-size: 0.9rem; }
+.form-err:empty, .form-status:empty { display: none; }
+.form-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.form-meta #cf-count { margin-left: auto; white-space: nowrap; }
+.form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 0; font-weight: 600; }
+.form button:disabled { opacity: 0.6; cursor: default; }
+.form-toast {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  width: min(92vw, 520px);
+  padding: 24px 56px 24px 24px;
+  border: 3px solid var(--accent-yellow);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  font-size: 1.2rem;
+}
+.form-toast button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* ---------- Ads (AdSense) ----------
    Ad panels use the surface colour in both themes, so they match the cards. */
 .ad-slot {

@@ -1,18 +1,36 @@
 <h1>Contact us</h1>
-<p class="lead">Send a question, a correction or a suggestion. You can also email us directly at <a href="mailto:{{email}}">{{email}}</a>.</p>
+<p class="lead">Send a question, a correction or a suggestion. Fill in the form below and we will reply as soon as we can.</p>
 
-<form id="contact-form" class="form" data-email="{{email}}">
-  <label>Name <input name="name" type="text" autocomplete="name"></label>
-  <label>Your email <input name="email" type="email" required autocomplete="email"></label>
-  <label>Topic
-    <select name="topic">
+<form id="contact-form" class="form" data-email="{{email}}" action="https://api.web3forms.com/submit" method="post">
+  <input type="hidden" name="access_key" value="96b7c327-46cb-4714-813d-b45d286eaba6">
+  <input type="hidden" name="from_name" value="Compute Lounge contact form">
+  <div class="form-field">
+    <label for="cf-name">Your name</label>
+    <input id="cf-name" name="name" type="text" required maxlength="60" autocomplete="name" aria-describedby="cf-name-err">
+    <span class="form-err" id="cf-name-err" role="alert"></span>
+  </div>
+  <div class="form-field">
+    <label for="cf-email">Your email</label>
+    <input id="cf-email" name="email" type="email" required maxlength="120" autocomplete="email" aria-describedby="cf-email-err">
+    <span class="form-err" id="cf-email-err" role="alert"></span>
+  </div>
+  <div class="form-field">
+    <label for="cf-topic">Topic</label>
+    <select id="cf-topic" name="topic">
       <option>General question</option>
       <option>Report a problem</option>
       <option>Suggest a lesson or topic</option>
       <option>Other</option>
     </select>
-  </label>
-  <label>Message <textarea name="message" required></textarea></label>
-  <button type="submit">Open in email app</button>
-  <p class="form-note">This opens your email app with your message ready to send. Nothing is sent from this website. If nothing opens, email <a href="mailto:{{email}}">{{email}}</a> directly.</p>
+  </div>
+  <div class="form-field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" required maxlength="1000" aria-describedby="cf-message-err"></textarea>
+    <div class="form-meta"><span class="form-err" id="cf-message-err" role="alert"></span><span id="cf-count">0 / 1000</span></div>
+  </div>
+  <div class="form-trap" aria-hidden="true"><label for="cf-trap">Leave this field empty</label><input id="cf-trap" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
+  <button type="submit">Send message</button>
+  <p class="form-status" id="cf-status" role="status"></p>
+  <p class="form-note">Your message is sent to us when you press Send. We reply to the email address you enter. Please do not include personal information about yourself or other people in the message.</p>
 </form>
+<p>Prefer to email directly? <a href="mailto:{{email}}">{{email}}</a></p>
