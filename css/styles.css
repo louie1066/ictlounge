@@ -7682,6 +7682,9 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
 .bc-setting { border: 0; padding: 0; margin: 0 0 12px; }
 .bc-setting legend { font-weight: 700; margin-bottom: 4px; padding: 0; }
 .bc-setting label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 16px 4px 0; min-height: 36px; }
+.bc-setting[hidden] { display: none; }
+.bc-setting select { min-height: 44px; max-width: min(100%, 320px); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+.bc-setting label:has(select) { flex-wrap: wrap; max-width: 100%; }
 .bc-activity-why { font-style: italic; }
 
 /* Print just the activity (Print this activity button) */
