@@ -361,7 +361,7 @@ lesson("section-8-final-quiz", "Final Quiz, Certificate and What Next",
  fill("Complete the query for the games that cost more than the average.",
    L("SELECT title FROM games", "WHERE price > (", "  [[SELECT]] AVG(price)", "  FROM [[games]]);"), ["HAVING", "orders", "COUNT"], "The subquery runs first and gives one value."),
  learn("What next?",
-   "<p>You have finished SQL Intermediate. Here is where to go next:</p><ul><li><a href=\"../python-course/\">Python Basic</a>: write programs that draw with a turtle.</li><li><a href=\"../js-course/\">JavaScript Basic</a>: make web pages that do things.</li>"
+   "<p>You have finished SQL Intermediate. Here is where to go next:</p><ul><li><a href=\"../sql-course-3/\">SQL Advanced</a>: build long reports in small steps, and show the months with no sales too.</li><li><a href=\"../python-course/\">Python Basic</a>: write programs that draw with a turtle.</li><li><a href=\"../js-course/\">JavaScript Basic</a>: make web pages that do things.</li>"
    "<li><a href=\"../html-course/\">HTML Basic</a>: build your first web pages.</li><li><a href=\"../excel-course/\">Excel Basic</a>: work with data in a spreadsheet.</li></ul>"
    "<p>Keep practising too. Add more tables to your own database, and ask it harder questions.</p>"),
  certificate=True, certificate_text="and solved the Shop Detective 2 case with SQL: grouping, joins, subqueries, safe changes, views and indexes, and a linked database of their own.")
