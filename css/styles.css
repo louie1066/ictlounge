@@ -340,33 +340,6 @@ main td a:hover,   /* table links (at-a-glance tables) match breadcrumbs */
   stroke-linejoin: round;
 }
 
-/* Mouse-over movement for the header icons (mouse devices only): the sun turns a little, the magnifying glass
-   grows and the envelope lifts, unless the visitor prefers reduced motion. The colours are in the
-   "Header buttons" block further down. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #mailLink svg,
-  #themeToggle .theme-icon,
-  #searchToggle svg {
-    transition: transform 0.25s ease;
-  }
-
-  #mailLink:hover svg {
-    transform: translateY(-2px);
-  }
-
-  #themeToggle:hover .theme-icon-sun {
-    transform: rotate(45deg);
-  }
-
-  #themeToggle:hover .theme-icon-moon {
-    transform: rotate(-20deg);
-  }
-
-  #searchToggle:hover svg {
-    transform: scale(1.12);
-  }
-}
-
 /* The search button keeps the accent border (no fill) while the search is open. */
 /* The search buttons keep the accent border while their search is open (and while pressed). The search
    field border is the same colour when open, so the button and the box match. */
@@ -2771,15 +2744,18 @@ ol li::marker { color: #EF5D15; }
   border: 1px solid rgba(224, 242, 254, 0.28);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.09);
+  background-clip: padding-box;   /* the fill stops at the border, so the round corners stay smooth */
   color: var(--tool);
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .header-tools .tint { fill: currentColor; fill-opacity: 0.2; }   /* soft fill inside each icon */
+/* Mouse over: only the fill gets a little lighter. The icon does not move and the border stays the same,
+   because turning, scaling or brightening thin lines made their edges look rough. */
 @media (hover: hover) {
-  .header-tools .icon-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(224, 242, 254, 0.6); color: #ffffff; }
+  .header-tools .icon-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
 }
-.header-tools .icon-btn:active { background: rgba(255, 255, 255, 0.28); }
+.header-tools .icon-btn:active { background-color: rgba(255, 255, 255, 0.28); }
 .header-tools .icon-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 /* In use: the menu button while the menu is open (main.js adds drawer-open to <html>) and the search button
    while the search is open (search.js sets aria-expanded) turn solid pale blue. */
