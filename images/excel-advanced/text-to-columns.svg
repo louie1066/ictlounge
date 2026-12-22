@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Ana Reyes is in A2. Text to Columns splits it at the space. With the Destination B2, Ana goes in B2, Reyes goes in C2, and A2 does not change. With the Destination A2, Ana replaces the full name</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text to Columns, split at the space</text>
+  <text x="150.0" y="84" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="345.0" y="84" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="515.0" y="84" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="24" y="124" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="24" y="176" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="40" y="92" width="220" height="52" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="50" y="126.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Member</text>
+  <rect x="260" y="92" width="170" height="52" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="270" y="126.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First name</text>
+  <rect x="430" y="92" width="170" height="52" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="440" y="126.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Surname</text>
+  <rect x="40" y="144" width="220" height="52" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="50" y="178.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana Reyes</text>
+  <rect x="260" y="144" width="170" height="52" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="270" y="178.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ana</text>
+  <rect x="430" y="144" width="170" height="52" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="440" y="178.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Reyes</text>
+  <rect x="260" y="144" width="170" height="52" fill="none" stroke="#b45309" stroke-width="6"/>
+  <path d="M345 262V206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="345" y="292" font-size="25" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Destination: B2</text>
+  <rect x="24" y="318" width="288" height="138" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="168" y="354" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Destination B2:</text>
+  <text x="168" y="390" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">column A stays</text>
+  <text x="168" y="422" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">as it was</text>
+  <rect x="328" y="318" width="288" height="138" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="472" y="354" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Destination A2:</text>
+  <text x="472" y="390" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ana replaces the</text>
+  <text x="472" y="422" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">full name</text>
+</svg>

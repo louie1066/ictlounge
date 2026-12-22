@@ -8,7 +8,6 @@ XC = Path(__file__).resolve().parent.parent / "content" / "excel-advanced"
 B, M = "../excel-course/", "../excel-igcse/"
 
 SOON = [
-    ("Cleaning and Combining Data", "Import text files, split and join fields, remove duplicates and bring two sources together."),
     ("Summarising Data", "Make subtotals, groups, pivot tables and pivot charts from a long table."),
     ("Exam Charts", "Draw comparative and combination charts, add a second axis and control the scale."),
     ("What-if Models and Final Paper", "Build a model, try scenarios, use Goal Seek, then finish with two exam-style papers."),
@@ -19,7 +18,7 @@ COURSE = {
     "intro": "Take your Excel skills to the next level. This course follows the spreadsheet topics in Cambridge International AS and A Level Information Technology (9626), and it is just as useful for adults who already know the basics. You practise in a spreadsheet right on the page, with instant checks. Each section ends with an exam-style task and a practice file to try in Microsoft Excel.",
     "description": "A free advanced Excel course for A-Level IT (9626) students and adults. Practise mixed references, several sheets, protection and text functions on the page, with instant checks and practice files.",
     "level": "A Level",
-    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, text functions, dates and times, IFS, MAXIFS, MINIFS and error handling, INDEX, MATCH, LOOKUP, two-way lookups and TRANSPOSE",
+    "teaches": "Microsoft Excel for Cambridge International AS and A Level IT: mixed references, formulas and names across sheets, freeze panes, comments and notes, cell, sheet and workbook protection, designing a spreadsheet for its users, text functions, dates and times, IFS, MAXIFS, MINIFS and error handling, INDEX, MATCH, LOOKUP, two-way lookups and TRANSPOSE, importing text files, Text to Columns, Remove Duplicates and combining data from two sources",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after Excel Intermediate. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Excel. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -76,7 +75,12 @@ COURSE = {
                      "alt": "A price table with the Cove row and the Car column coloured. They meet at 31. Under it is the formula INDEX with two MATCH functions"},
          "file": "section-5.json", "notes": "notes-5.json",
          "practice": {"file": "excel-advanced/section-5-practice.xlsx", "answer": "excel-advanced/section-5-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 6)],
+        {"number": 6, "title": "Cleaning and Combining Data", "summary": "Import text files, split and join fields, fix mistakes, remove duplicates and bring two sources together.",
+         "picture": {"src": "excel-advanced/section-6-cleaning-data.svg", "width": 480, "height": 340,
+                     "alt": "A messy list with Med, Medium and a repeated Ana goes through an arrow and becomes a clean list with three different people and one spelling of Medium"},
+         "file": "section-6.json", "notes": "notes-6.json",
+         "practice": {"file": "excel-advanced/section-6-practice.xlsx", "answer": "excel-advanced/section-6-model-answer.xlsx", "data": "excel-advanced/section-6-desk.txt"}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 7)],
 }
 
 

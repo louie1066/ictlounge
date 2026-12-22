@@ -217,7 +217,57 @@ def section_5():
         print("wrote", OUT / name)
 
 
+def section_6():
+    """The practice workbook has only the Online sheet: learners import section-6-desk.txt themselves."""
+    from datetime import datetime
+    from make_excel_advanced_section6 import DESK, NDESK, NCLEAN, CLEAN, E_W, FEE, WHOFX, desk, online
+    (OUT / "section-6-desk.txt").write_text("\r\n".join(DESK) + "\r\n", encoding="utf-8", newline="")
+    steps = ["Exam task: Climbing Centre Members",
+             "The front desk saved its member list as section-6-desk.txt. The fees that members paid on the website are on the Online sheet of this workbook.",
+             "Part 1: import and split",
+             "1. In Excel, open section-6-desk.txt (File > Open, file type Text Files). Choose Delimited and Semicolon. Set No to Text and Joined to Date: DMY.",
+             "2. Right-click the sheet tab, choose Move or Copy, and move the sheet into this workbook. Name the sheet Desk.",
+             "3. Type Surname in E1 and First name in F1.",
+             f"4. Split the names in B2:B{NDESK} (Data > Text to Columns). Tick Comma and Space, and Treat consecutive delimiters as one. The Destination is E2.",
+             "Part 2: clean and combine",
+             "5. In column D, change Beg to Beginner and Exp to Expert (Ctrl + H, with Match entire cell contents).",
+             f"6. Remove the records that are in the list twice (Data > Remove Duplicates, every column ticked). {len(CLEAN)} members should be left.",
+             f"7. Type Fee in G1. In G2:G{NCLEAN}, use a formula to show the fee from the Online sheet. If there is no fee, show: Not paid",
+             "8. On the Online sheet, in C2:C5, use a formula to show the name in column B of the Desk sheet. If the number is not there, show: Not in desk list",
+             "9. Save your work as an Excel Workbook: Ctrl + S (Mac: Command + S)."]
+    old = {FEE: '=IFERROR(INDEX(Online!$B$2:$B$5,MATCH(A{r},Online!$A$2:$A$5,0)),"Not paid")',   # works in every Excel, and LibreOffice can check it
+           WHOFX: f'=IFERROR(INDEX(Desk!$B$2:$B${NCLEAN},MATCH(A{{r}},Desk!$A$2:$A${NCLEAN},0)),"Not in desk list")'}
+
+    def excel_fx(key, raw):
+        return next((new.replace("{r}", key[1:]) for fx, new in old.items() if raw == fx.replace("{r}", key[1:])), raw)
+    for answer in (False, True):
+        wb = Workbook()
+        info = wb.active
+        info.title = "Task"
+        sheets = ([("Desk", desk(True, True), E_W)] if answer else []) + [("Online", online(answer), {"A": 60, "B": 60, "C": 132})]
+        for name, cells, widths in sheets:
+            ws = wb.create_sheet(name)
+            for key, raw in cells.items():
+                if raw.startswith("'"):
+                    ws[key] = raw[1:]
+                    ws[key].number_format = "@"
+                elif name == "Desk" and key[0] == "C" and key != "C1":
+                    ws[key] = datetime.strptime(raw, "%d/%m/%Y")
+                    ws[key].number_format = "dd/mm/yyyy"
+                else:
+                    put(ws, {key: excel_fx(key, raw)}, [f"{c}1" for c in "ABCDEFG"])
+            for c, w in widths.items():
+                ws.column_dimensions[c].width = w / 7
+        info.column_dimensions["A"].width = 150
+        for r, line in enumerate(["Model answer: compare it with your own work. Your formulas can be different if they give the same results. The lesson used XLOOKUP. INDEX with MATCH works in older Excel too."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line).font = NOTE if answer or r not in (1, 3, 8) else BOLD
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-6-model-answer.xlsx" if answer else "section-6-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3", "4", "5"]
+    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]
     for n in want:
         globals()[f"section_{n}"]()

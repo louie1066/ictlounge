@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to combine lists. Append puts Dana's row under Ana and Bo. Match uses the card number, the shared field, to bring each payment in as a new column</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways to combine two lists</text>
+  <rect x="24" y="58" width="592" height="196" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="92" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Append: more rows</text>
+  <rect x="44" y="106" width="90" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="54" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="134" y="106" width="50" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="144" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="44" y="148" width="90" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="54" y="176.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Bo</text>
+  <rect x="134" y="148" width="50" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="144" y="176.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="212" y="158" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="240" y="106" width="90" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="250" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dana</text>
+  <rect x="330" y="106" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="340" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <path d="M394 148H444" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="454" y="106" width="90" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="464" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <rect x="544" y="106" width="50" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="554" y="134.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="454" y="148" width="90" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="464" y="176.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Bo</text>
+  <rect x="544" y="148" width="50" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="554" y="176.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="454" y="190" width="90" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="464" y="218.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dana</text>
+  <rect x="544" y="190" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="554" y="218.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="24" y="270" width="592" height="188" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="44" y="304" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Match: more columns</text>
+  <rect x="44" y="320" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="54" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C14</text>
+  <rect x="108" y="320" width="76" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="118" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <rect x="44" y="362" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="54" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C08</text>
+  <rect x="108" y="362" width="76" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="118" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Cleo</text>
+  <text x="204" y="372" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="224" y="320" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="234" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C08</text>
+  <rect x="288" y="320" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="298" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <rect x="224" y="362" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="234" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C14</text>
+  <rect x="288" y="362" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="298" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">75</text>
+  <path d="M346 362H384" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="396" y="320" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="406" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C14</text>
+  <rect x="460" y="320" width="76" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ada</text>
+  <rect x="536" y="320" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="546" y="348.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">75</text>
+  <rect x="396" y="362" width="64" height="42" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="406" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">C08</text>
+  <rect x="460" y="362" width="76" height="42" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="470" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Cleo</text>
+  <rect x="536" y="362" width="50" height="42" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="546" y="390.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <text x="320" y="440" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The card number is the shared field.</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A text file with the line 0041;Ana;Expert. Each semicolon starts a new field, so 0041, Ana and Expert go in three columns</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each delimiter starts a new column</text>
+  <rect x="60" y="64" width="520" height="132" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="80" y="94" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">desk.txt</text>
+  <rect x="104" y="110" width="122" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="165.0" y="152" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0041</text>
+  <rect x="232" y="110" width="40" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="252.0" y="152" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="278" y="110" width="102" height="62" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="329.0" y="152" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana</text>
+  <rect x="386" y="110" width="40" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="406.0" y="152" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <rect x="432" y="110" width="122" height="62" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="493.0" y="152" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Expert</text>
+  <path d="M165 204V262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M329 204V262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M493 204V262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="74" y="270" width="164" height="50" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="84" y="303.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Number</text>
+  <rect x="238" y="270" width="164" height="50" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="248" y="303.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="402" y="270" width="164" height="50" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="412" y="303.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Level</text>
+  <rect x="74" y="320" width="164" height="50" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="84" y="353.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">0041</text>
+  <rect x="238" y="320" width="164" height="50" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="248" y="353.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ana</text>
+  <rect x="402" y="320" width="164" height="50" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="412" y="353.75" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Expert</text>
+  <rect x="24" y="392" width="592" height="64" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="432" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In this file, the delimiter is a semicolon: ;</text>
+</svg>
