@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Why numbers sort strangely. The array nums holds 10, 9 and 2. nums.sort() compares them as text, so 10 comes first because it starts with 1. The order is 10, 2, 9. nums.sort((a, b) =&gt; a - b) compares them as numbers. The order is 2, 9, 10.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Why numbers sort strangely</text>
+  <text x="196" y="96" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">nums</text>
+  <rect x="240" y="60" width="90" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="285.0" y="96.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <rect x="330" y="60" width="90" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="375.0" y="96.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <rect x="420" y="60" width="90" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="465.0" y="96.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="20" y="132" width="600" height="140" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="36" y="148" width="336" height="52" rx="10" fill="#0b1220"/>
+  <text y="180.65" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="141.3 152.7 164.1 175.5" fill="#f8fafc">nums</tspan><tspan x="186.9" fill="#e2e8f0">.</tspan><tspan x="198.3 209.7 221.1 232.5" fill="#93c5fd">sort</tspan><tspan x="243.9 255.3" fill="#e2e8f0">()</tspan></text>
+  <path d="M378 174H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="148" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="446.0" y="183.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <rect x="478" y="148" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="510.0" y="183.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="542" y="148" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="574.0" y="183.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <text x="320" y="244" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">As text: "1" comes before "2" and "9".</text>
+  <rect x="20" y="284" width="600" height="140" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="36" y="300" width="336" height="52" rx="10" fill="#0b1220"/>
+  <text y="332.65" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="55.8 67.2 78.6 90.0" fill="#f8fafc">nums</tspan><tspan x="101.4" fill="#e2e8f0">.</tspan><tspan x="112.8 124.2 135.6 147.0" fill="#93c5fd">sort</tspan><tspan x="158.4 169.8 181.2 192.6 204.0 215.4 226.8 238.2" fill="#e2e8f0">((a, b) </tspan><tspan x="249.6 261.0 272.4" fill="#fcd34d">=> </tspan><tspan x="283.8 295.2 306.6 318.0 329.4" fill="#f8fafc">a - b</tspan><tspan x="340.8" fill="#e2e8f0">)</tspan></text>
+  <path d="M378 326H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="300" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="446.0" y="335.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="478" y="300" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="510.0" y="335.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <rect x="542" y="300" width="64" height="52" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="574.0" y="335.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10</text>
+  <text x="320" y="396" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">As numbers: smallest first.</text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">For numbers, always give sort a compare function.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The array team holds "Jo", "Al" and "Di". team.length is 3, because there are three items. The last index is 2, which is 3 - 1. team[2] is "Di". There is no item at index 3, so team[3] is undefined.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Length and last index</text>
+  <rect x="80" y="70" width="120" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="140.0" y="117.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Jo"</text>
+  <text x="140.0" y="172" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="200" y="70" width="120" height="76" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="260.0" y="117.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Al"</text>
+  <text x="260.0" y="172" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="320" y="70" width="120" height="76" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="380.0" y="117.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Di"</text>
+  <text x="380.0" y="172" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <rect x="440" y="70" width="120" height="76" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="500" y="116" font-size="21" text-anchor="middle" fill="#b91c1c" xml:space="preserve">nothing</text>
+  <text x="500" y="172" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="20" y="204" width="190" height="58" rx="10" fill="#0b1220"/>
+  <text y="240.7" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="42.4 55.6 68.8 82.0 95.2 108.4 121.6 134.8 148.0 161.2 174.4" fill="#f8fafc">team.length</tspan></text>
+  <path d="M218 233H258" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="270" y="204" width="150" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="345" y="242" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="436" y="241" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">three items</text>
+  <rect x="20" y="278" width="190" height="58" rx="10" fill="#0b1220"/>
+  <text y="314.7" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="68.8 82.0 95.2 108.4" fill="#f8fafc">team</tspan><tspan x="121.6" fill="#e2e8f0">[</tspan><tspan x="134.8" fill="#fca5a5">2</tspan><tspan x="148.0" fill="#e2e8f0">]</tspan></text>
+  <path d="M218 307H258" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="270" y="278" width="150" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="345" y="316" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Di"</text>
+  <text x="436" y="315" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">last index: 3 - 1</text>
+  <rect x="20" y="352" width="190" height="58" rx="10" fill="#0b1220"/>
+  <text y="388.7" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="68.8 82.0 95.2 108.4" fill="#f8fafc">team</tspan><tspan x="121.6" fill="#e2e8f0">[</tspan><tspan x="134.8" fill="#fca5a5">3</tspan><tspan x="148.0" fill="#e2e8f0">]</tspan></text>
+  <path d="M218 381H258" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="270" y="352" width="150" height="58" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="345" y="390" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">undefined</text>
+  <text x="436" y="389" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">no item there</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The last index is one less than the length.</text>
+</svg>

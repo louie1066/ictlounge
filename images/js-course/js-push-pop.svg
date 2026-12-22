@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Adding and removing at the end. bag holds "map" and "key". bag.push("pen"); adds "pen" to the end, so bag has three items. bag.pop(); removes "pen" and gives it back, so bag has two items again.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">push adds, pop removes</text>
+  <text x="92" y="104" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bag</text>
+  <rect x="140" y="62" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="200.0" y="102.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"map"</text>
+  <rect x="260" y="62" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="102.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"key"</text>
+  <text x="92" y="240" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bag</text>
+  <rect x="140" y="198" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="200.0" y="238.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"map"</text>
+  <rect x="260" y="198" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="238.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"key"</text>
+  <rect x="380" y="198" width="120" height="62" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="440.0" y="238.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"pen"</text>
+  <text x="92" y="376" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bag</text>
+  <rect x="140" y="334" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="200.0" y="374.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"map"</text>
+  <rect x="260" y="334" width="120" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320.0" y="374.0" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"key"</text>
+  <rect x="352" y="144" width="268" height="44" rx="10" fill="#0b1220"/>
+  <text y="173.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="385.2 397.8 410.4" fill="#f8fafc">bag</tspan><tspan x="423.0" fill="#e2e8f0">.</tspan><tspan x="435.6 448.2 460.8 473.4" fill="#93c5fd">push</tspan><tspan x="486.0" fill="#e2e8f0">(</tspan><tspan x="498.6 511.2 523.8 536.4 549.0" fill="#86efac">"pen"</tspan><tspan x="561.6" fill="#e2e8f0">)</tspan><tspan x="574.2" fill="#e2e8f0">;</tspan></text>
+  <path d="M320 134V188" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="410" y="282" width="210" height="44" rx="10" fill="#0b1220"/>
+  <text y="311.35" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan x="452.0 464.6 477.2" fill="#f8fafc">bag</tspan><tspan x="489.8" fill="#e2e8f0">.</tspan><tspan x="502.4 515.0 527.6" fill="#93c5fd">pop</tspan><tspan x="540.2" fill="#e2e8f0">(</tspan><tspan x="552.8" fill="#e2e8f0">)</tspan><tspan x="565.4" fill="#e2e8f0">;</tspan></text>
+  <path d="M320 294V324" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="474" y="346" width="146" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="547" y="380" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"pen"</text>
+  <path d="M515 328V340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="547" y="424" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">given back</text>
+  <text x="320" y="460" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Both work at the end of the array.</text>
+</svg>
