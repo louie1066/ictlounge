@@ -7505,7 +7505,7 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-page { --bc-snow: #eaf5ff; --bc-snow-2: #dcecfb; --bc-line: #ffffff; --bc-ink: #0f2a44;
   --bc-arrow: #1f6fc5; --bc-arrow-edge: #154f8d; --bc-gift: #c62f3a; --bc-gift-edge: #8f1f28;
   --bc-repeat: #f59e0b; --bc-repeat-edge: #b45309; --bc-go: #2b8a45; --bc-go-edge: #1c5e2f; --bc-star: #f59e0b; }
-.bc-card, .bc-app, .bc-grownups { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.bc-card, .bc-app, .bc-grownups { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
 .bc-card { padding: 16px 20px; margin: 16px 0; }
 .bc-card h2 { margin-top: 0; }
 .bc-head h1 { margin-bottom: 4px; }
@@ -7612,7 +7612,7 @@ html.gv-lock, html.gv-lock body { overflow: hidden; }
 .bc-app :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 
 .bc-overlay { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px 16px;
-  background: rgba(234, 245, 255, .9); border-radius: 16px; }
+  background: rgba(234, 245, 255, .9); border-radius: 4px; }
 :root:not([data-theme="light"]) .bc-overlay { background: rgba(15, 23, 42, .9); }
 .bc-overlay[hidden] { display: none; }
 .bc-overlay-card { text-align: center; max-width: 420px; }
@@ -7664,7 +7664,7 @@ main .bc-small-button, main .bc-small-button:hover { color: var(--text); text-de
 .bc-sticker-slot.is-earned .bc-sticker-art { border-color: transparent; }
 .bc-sections { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 16px; }
 .bc-sections li { margin: 0; }
-.bc-section-card { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 2px solid var(--border); border-radius: 16px;
+.bc-section-card { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 2px solid var(--border); border-radius: 4px;
   background: var(--bg); color: var(--text); text-decoration: none; }
 main a.bc-section-card, main a.bc-section-card:hover { color: var(--text); text-decoration: none; }
 a.bc-section-card:hover { border-color: var(--bc-arrow); }
@@ -9405,7 +9405,7 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .bc-point { outline: 5px solid #facc15; outline-offset: 2px; border-radius: 10px; }
 /* The block guide: a button above the blocks, and the list it opens */
 .bc-guide-btn { display: block; min-height: 44px; margin: 10px 0 0; padding: 6px 4px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
-.bc-overlay-card--guide { max-width: 560px; padding: 12px 14px 18px; border: 2px solid var(--border); border-radius: 16px; background: var(--bg); }
+.bc-overlay-card--guide { max-width: 560px; padding: 12px 14px 18px; border: 2px solid var(--border); border-radius: 4px; background: var(--bg); }
 .bc-guide { list-style: none; margin: 0; padding: 0; text-align: left; }
 .bc-guide li { margin: 0; }
 .bc-guide-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
