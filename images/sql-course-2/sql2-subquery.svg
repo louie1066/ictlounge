@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How a subquery works. The outer query is SELECT title FROM games WHERE price is greater than the subquery. The subquery SELECT AVG(price) FROM games runs first and gives one value, 26.34. SQL puts that value in its place, so the outer query keeps games with a price over 26.34: 15 games.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A query inside a query</text>
+  <rect x="16" y="58" width="608" height="172" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="88" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Outer query</text>
+  <rect x="34" y="100" width="270" height="116" rx="10" fill="#0b1220"/>
+  <text x="50" y="134" font-size="21" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="138.2" y="134" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="50" y="167" font-size="21" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
+  <text x="113.0" y="167" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="50" y="200" font-size="21" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="125.6" y="200" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price </text>
+  <text x="201.2" y="200" font-size="21" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt;</text>
+  <rect x="322" y="74" width="286" height="142" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="338" y="102" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Subquery: runs first</text>
+  <rect x="338" y="114" width="254" height="88" rx="10" fill="#0b1220"/>
+  <text x="350" y="146" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
+  <text x="362.0" y="146" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
+  <text x="446.0" y="146" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AVG</text>
+  <text x="482.0" y="146" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price)</text>
+  <text x="350" y="180" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> FROM </text>
+  <text x="422.0" y="180" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <text x="482.0" y="180" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <path d="M465 222V262" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="385" y="268" width="160" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="465" y="301" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">26.34</text>
+  <text x="34" y="301" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">One value takes its place:</text>
+  <rect x="130" y="336" width="380" height="48" rx="10" fill="#0b1220"/>
+  <text x="150" y="367.0" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
+  <text x="229.2" y="367.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price </text>
+  <text x="308.4" y="367.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt; </text>
+  <text x="334.79999999999995" y="367.0" font-size="22" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">26.34</text>
+  <rect x="16" y="408" width="608" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result: 15 games cost more than the average.</text>
+</svg>

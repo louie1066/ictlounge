@@ -10,6 +10,7 @@ from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, a
 from make_sql2_section1 import ALT1  # noqa: E402
 from make_sql2_section2 import ALT2  # noqa: E402
 from make_sql2_section3 import ALT3  # noqa: E402
+from make_sql2_section4 import ALT4  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -319,7 +320,96 @@ def section_3():
         box(12, 416, 616, 52, AMBER, rx=10), text(320, 449, "Count the right table's key.", size=21, bold=True)])
 
 
+def section_4():
+    """Section 4 Subqueries and CASE. Numbers are real values from the small shop file (FACTS_SMALL in make_sql2_section4.py)."""
+    # 1. a subquery that gives one value
+    write("sql2-subquery.svg", ALT4["sub"], [
+        text(320, 38, "A query inside a query", size=26, bold=True),
+        box(16, 58, 608, 172, BLUE, rx=12), text(34, 88, "Outer query", size=20, bold=True, anchor="start", fill=BLUE[1]),
+        panel(34, 100, 270, 116), *code_lines(50, 134, [[("SELECT ", KW), ("title", NAME)], [("FROM ", KW), ("games", NAME)], [("WHERE ", KW), ("price ", NAME), (">", PUN)]], size=21, lh=33),
+        box(322, 74, 286, 142, AMBER, rx=10), text(338, 102, "Subquery: runs first", size=19, bold=True, anchor="start", fill=AMBER[1]),
+        panel(338, 114, 254, 88), *code_lines(350, 146, [[("(", PUN), ("SELECT ", KW), ("AVG", KW), ("(price)", NAME)], [(" FROM ", KW), ("games", NAME), (")", PUN)]], size=20, lh=34),
+        arrow("M465 222V262"),
+        box(385, 268, 160, 50, AMBER, rx=10), text(465, 301, "26.34", size=25, bold=True),
+        text(34, 301, "One value takes its place:", size=20, bold=True, anchor="start"),
+        panel(130, 336, 380, 48), *code_lines(150, 367, [[("WHERE ", KW), ("price ", NAME), ("> ", PUN), ("26.34", NUM)]], size=22),
+        box(16, 408, 608, 58, GRN2, rx=10), text(320, 444, "Result: 15 games cost more than the average.", size=21, bold=True)])
+
+    # 2. a list for IN
+    write("sql2-list-subquery.svg", ALT4["list"], [
+        text(320, 38, "Is the customer in the list?", size=26, bold=True),
+        text(120, 78, "The subquery's list", size=20, bold=True, fill=AMBER[1]),
+        *grid(50, 90, ["customer_id"], [["8"], ["16"], ["22"], ["22"]], [140], size=18, rh=38, hl={(r, 0): AMBER for r in range(4)}),
+        text(120, 308, "Orders in", size=19), text(120, 332, "November 2026", size=19),
+        text(440, 78, "The outer query tests each customer", size=20, bold=True, fill=BLUE[1]),
+        *grid(262, 90, ["customer_id", "first", "in list?"], [["8", "Sofia", "yes"], ["13", "Jack", "no"], ["16", "Vera", "yes"], ["22", "Ben", "yes"]], [138, 90, 122], size=18, rh=38,
+              hl={(0, 2): GRN2, (1, 2): RED, (2, 2): GRN2, (3, 2): GRN2}),
+        arrow("M194 176H256"),
+        arrow("M440 284V312"),
+        box(290, 318, 300, 50, GRN2, rx=10), text(440, 351, "Sofia, Vera, Ben", size=22, bold=True),
+        box(16, 400, 608, 66, AMBER, rx=10), text(320, 428, "22 is in the list twice, but Ben is shown once.", size=20, bold=True), text(320, 454, "IN only asks: yes or no?", size=20)])
+
+    # 3. the NULL trap
+    parts = [text(320, 38, "The NULL trap", size=26, bold=True), text(320, 72, "Is Hillcrest NOT IN the list?", size=21, bold=True)]
+    for x, head, last, col, end1, end2 in ((12, "With a NULL", ("NULL", "not known", AMBER), RED, "Not sure, so", "the row is hidden"), (326, "Without the NULL", None, GRN2, "Yes, so", "the row is shown")):
+        parts += [box(x, 88, 302, 310, col, rx=12), text(x + 151, 120, head, size=21, bold=True, fill=col[1])]
+        lines = [("Seaview", "no", None), ("Oakport", "no", None), ("Millbridge", "no", None)] + ([last] if last else [])
+        parts += grid(x + 18, 134, ["list", "same?"], [[a, b] for a, b, _ in lines], [126, 140], size=19, rh=36, hl={(r, k): c for r, (_, _, c) in enumerate(lines) if c for k in (0, 1)})
+        parts += [text(x + 151, 352, end1, size=21, bold=True), text(x + 151, 380, end2, size=21, bold=True)]
+    parts += [box(12, 414, 616, 52, AMBER, rx=10), text(320, 447, "Add IS NOT NULL inside the brackets.", size=21, bold=True)]
+    write("sql2-null-trap.svg", ALT4["trap"], parts)
+
+    # 4. a derived table
+    write("sql2-derived-table.svg", ALT4["derived"], [
+        text(320, 38, "A table made by a query", size=26, bold=True),
+        text(16, 78, "1. The subquery counts", size=21, bold=True, anchor="start", fill=AMBER[1]),
+        panel(16, 90, 352, 116), *code_lines(32, 124, [[("SELECT ", KW), ("COUNT", KW), ("(*) ", PUN), ("AS ", KW), ("total", NAME)], [("FROM ", KW), ("orders", NAME)], [("GROUP BY ", KW), ("customer_id", NAME)]], size=20, lh=33),
+        arrow("M374 148H430"),
+        text(520, 78, "t", size=22, bold=True, mono=True, fill=AMBER[1]),
+        *grid(440, 90, ["total"], [["4"], ["2"], ["..."]], [160], size=20, rh=36, hl={(0, 0): AMBER, (1, 0): AMBER}),
+        text(520, 262, "24 rows", size=19, bold=True),
+        arrow("M520 272V300"),
+        text(16, 290, "2. The outer query uses that table", size=21, bold=True, anchor="start", fill=BLUE[1]),
+        panel(16, 304, 400, 84), *code_lines(32, 338, [[("SELECT ", KW), ("AVG", KW), ("(total)", NAME)], [("FROM ", KW), ("( ... ) ", PUN), ("AS ", KW), ("t", NAME)]], size=21, lh=33),
+        box(440, 308, 160, 76, GRN2, rx=10), text(520, 342, "2.5", size=28, bold=True), text(520, 370, "orders each", size=19),
+        box(16, 410, 608, 56, AMBER, rx=10), text(320, 445, "First the totals, then the average of the totals.", size=21, bold=True)])
+
+    # 5. how CASE chooses
+    parts = [text(320, 38, "CASE stops at the first yes", size=26, bold=True)]
+    for k, (test, band, eg, col) in enumerate((("price < 10 ?", "Budget", "7.99", GRN2), ("price < 40 ?", "Standard", "19.99", BLUE), ("ELSE", "Premium", "59.99", PURPLE))):
+        y = 66 + k * 114
+        parts += [box(24, y, 220, 60, AMBER if k < 2 else ("#f1f5f9", LINE), rx=10), text(134, y + 38, test, size=22, bold=True, mono=True),
+                  arrow(f"M250 {y + 30}H338"), box(346, y, 160, 60, col, rx=10), text(426, y + 38, band, size=23, bold=True, fill=col[1]), text(568, y + 38, eg, size=22)]
+        if k < 2:
+            parts += [text(292, y + 20, "yes", size=19, bold=True), arrow(f"M134 {y + 64}V{y + 108}"), text(152, y + 94, "no", size=19, bold=True, anchor="start")]
+    parts += [box(16, 410, 608, 56, AMBER, rx=10), text(320, 445, "With <, put the smallest number first.", size=21, bold=True)]
+    write("sql2-case.svg", ALT4["case"], parts)
+
+    # 6. COALESCE
+    write("sql2-coalesce.svg", ALT4["coalesce"], [
+        text(320, 38, "Fill in a NULL", size=26, bold=True),
+        text(130, 78, "In the table", size=20, bold=True, fill=BLUE[1]),
+        *grid(20, 90, ["first", "city"], [["Quinn", "Stonehaven"], ["Dev", "NULL"]], [90, 134], size=20, rh=48, hl={(1, 1): AMBER}),
+        text(500, 78, "In the result", size=20, bold=True, fill=GRN2[1]),
+        *grid(386, 90, ["first", "city"], [["Quinn", "Stonehaven"], ["Dev", "Not given"]], [90, 144], size=20, rh=48, hl={(1, 1): GRN2}),
+        arrow("M256 162H374"), arrow("M256 210H374"),
+        panel(90, 262, 460, 50), *code_lines(110, 294, [[("COALESCE", KW), ("(city, ", NAME), ("'Not given'", STR), (")", PUN)]], size=23),
+        text(320, 350, "Is the city NULL?", size=21, bold=True),
+        text(320, 380, "No: use the city.    Yes: use the fallback value.", size=20),
+        box(16, 408, 608, 58, AMBER, rx=10), text(320, 444, "It changes what you see, not what is stored.", size=21, bold=True)])
+
+    # 7. which tool
+    parts = [text(320, 38, "Which tool do you need?", size=26, bold=True)]
+    for k, (need, tool, col) in enumerate((("Compare with one value", "> ( SELECT AVG... )", AMBER), ("Check a list", "IN ( SELECT ... )", BLUE), ("Use the answers as a table", "FROM ( SELECT ... ) AS t", GRN2),
+                                           ("Choose a value for each row", "CASE WHEN ... END", PURPLE), ("Fill in a NULL", "COALESCE(city, ...)", RED))):
+        y = 58 + k * 70
+        parts += [box(16, y, 608, 58, col, rx=10), text(32, y + 37, need, size=20, bold=True, anchor="start"), text(608, y + 37, tool, size=19, bold=True, mono=True, anchor="end", fill=col[1])]
+    parts += [box(16, 414, 608, 52, AMBER, rx=10), text(320, 447, "Say what you need first. Then choose the tool.", size=21, bold=True)]
+    write("sql2-which-tool.svg", ALT4["tools"], parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

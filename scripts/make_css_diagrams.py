@@ -773,6 +773,114 @@ def section_7():
     write("css-button-collection.svg", svg("Five buttons with five hover effects: colour, scale, rotate, translate and box-shadow", parts))
 
 
+def section_8():
+    """Section 8, Simple Layout (new files css-display-types.svg and so on)."""
+    GOLD, SKY = "#ffd700", "#7dd3fc"
+
+    def head(s):
+        return text(320, 40, s, size=26, bold=True)
+
+    def rect(x, y, w, h, fill, stroke=INK, sw=3, rx=0, extra=""):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>'
+
+    def tile(x, y, w, h, s, fill=GOLD, size=24):
+        return rect(x, y, w, h, fill) + text(x + w / 2, y + h / 2 + size * 0.35, s, size=size, bold=True)
+
+    def ghost(x, y, w, h):
+        return rect(x, y, w, h, "none", RED[1], 3, extra='stroke-dasharray="7 5"')
+
+    def frame(x, y, w, h):
+        return rect(x, y, w, h, "#f1f5f9", "#475569", 3)
+
+    def hill(x, y, w, h):
+        """A small picture: a sun over two hills."""
+        return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 150 100" preserveAspectRatio="none"><rect width="150" height="100" fill="#7dd3fc"/>'
+                '<circle cx="60" cy="38" r="18" fill="#fde047"/><path d="M0 72Q38 44 82 100H0z" fill="#16a34a"/><path d="M50 100Q104 46 150 74V100z" fill="#15803d"/></svg>' + rect(x, y, w, h, "none"))
+
+    def badge(x, y, w=62, h=30, size=20):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#be123c"/>' + text(x + w / 2, y + h / 2 + size * 0.35, "New", size=size, bold=True, fill="#ffffff")
+
+    # 1. Display values
+    parts = [head("Four display values")]
+    for i, (name, note) in enumerate([("block", "fills the whole line"), ("inline", "as wide as the word"), ("inline-block", "side by side, with a size"), ("none", "B is hidden, C moves up")]):
+        x, y = 20 + (i % 2) * 310, 62 + (i // 2) * 208
+        parts += [frame(x, y, 290, 124), text(x + 145, y + 154, name, size=24, bold=True, mono=True), text(x + 145, y + 180, note, size=20)]
+        if name == "block":
+            parts += [tile(x + 12, y + 14, 266, 42, "A"), tile(x + 12, y + 68, 266, 42, "B")]
+        elif name == "inline":
+            parts += [tile(x + 12, y + 44, 34, 34, "A", SKY), tile(x + 54, y + 44, 34, 34, "B", SKY), text(x + 98, y + 69, "and more text", size=22, anchor="start")]
+        elif name == "inline-block":
+            parts += [tile(x + 12, y + 22, 110, 80, "A", SKY), tile(x + 134, y + 22, 110, 80, "B", SKY)]
+        else:
+            parts += [tile(x + 12, y + 14, 266, 42, "A"), tile(x + 12, y + 68, 266, 42, "C")]
+    write("css-display-types.svg", svg("display block, inline, inline-block and none", parts))
+
+    # 2. Centring
+    parts = [head("Three things to centre")]
+    rows = [("Text", ["text-align: center;"]), ("A box", ["width: 100px;", "margin: 0 auto;"]), ("A picture", ["display: block;", "margin: 0 auto;"])]
+    for i, (name, code) in enumerate(rows):
+        y = 58 + i * 130
+        parts += [frame(20, y, 290, 118), text(334, y + 26, name, size=24, bold=True, anchor="start")]
+        parts += code_panel(330, y + 38, 290, 80, [css_line(prop=c.split(": ")[0], val=c.split(": ")[1][:-1]) for c in code], size=21, pad=10)
+        if i == 0:
+            parts += [text(165, y + 68, "Hello", size=30, bold=True)]
+        else:
+            parts += [tile(115, y + 24, 100, 70, "Box") if i == 1 else hill(115, y + 24, 100, 70),
+                      arrow(f"M106 {y + 59}H34", width=4), arrow(f"M224 {y + 59}H296", width=4)]
+    parts.append(text(320, 468, "auto makes the space on both sides the same.", size=22, bold=True))
+    write("css-centring-ways.svg", svg("Text is centred with text-align. A box and a picture are centred with margin 0 auto", parts))
+
+    # 3. Flex row
+    parts = [head("display: flex makes a row"), frame(20, 66, 180, 214)]
+    parts += [tile(32, 78 + i * 66, 156, 56, c) for i, c in enumerate("ABC")]
+    parts += [text(110, 310, "before", size=22, bold=True), arrow("M212 172H262", width=6), frame(276, 116, 344, 112)]
+    parts += [tile(290 + i * 113, 134, 90, 76, c) for i, c in enumerate("ABC")]
+    parts += [text(448, 100, "flex container (the parent)", size=22, bold=True), arrow("M391 262V222", width=4), text(391, 286, "gap", size=22, bold=True),
+              arrow("M561 262V214", width=4), text(561, 286, "flex item", size=22, bold=True),
+              *code_panel(120, 318, 400, 154, [css_line(".row"), css_line(prop="display", val="flex", indent="  "), css_line(prop="gap", val="20px", indent="  "), [("}", PUN)]], size=23)]
+    write("css-flex-row.svg", svg("Boxes A, B and C under each other, then side by side in a flex container with a gap", parts))
+
+    # 4. justify-content and align-items
+    parts = [text(320, 32, "justify-content: left to right", size=24, bold=True)]
+    for i, (name, xs) in enumerate([("flex-start", (0, 48, 96)), ("center", (92, 140, 188)), ("flex-end", (184, 232, 280)), ("space-between", (0, 140, 280))]):
+        y = 46 + i * 54
+        parts += [text(20, y + 30, name, size=21, anchor="start", bold=True, mono=True), frame(284, y, 336, 44)]
+        parts += [tile(288 + x, y + 5, 44, 34, c, size=20) for x, c in zip(xs, "ABC")]
+    parts.append(text(320, 296, "align-items: top to bottom", size=24, bold=True))
+    for i, (name, dy) in enumerate([("flex-start", 6), ("center", 44), ("flex-end", 82)]):
+        x = 20 + i * 206
+        parts += [frame(x, 310, 188, 122), text(x + 94, 460, name, size=21, bold=True, mono=True)]
+        parts += [tile(x + 14 + k * 56, 310 + dy, 48, 34, c, size=20) for k, c in enumerate("ABC")]
+    write("css-flex-align.svg", svg("justify-content places items from left to right and align-items lines them up from top to bottom", parts))
+
+    # 5. flex-wrap
+    parts = [head("When the row is full"), text(320, 84, "no wrap: squashed", size=24, bold=True), frame(130, 98, 380, 84)]
+    parts += [tile(138 + i * 61, 108, 57, 64, c) for i, c in enumerate("ABCDEF")]
+    parts += [text(320, 228, "flex-wrap: wrap", size=24, bold=True, mono=True), frame(130, 242, 380, 166)]
+    parts += [tile(140 + (i % 3) * 122, 252 + (i // 3) * 76, 114, 68, c, GOLD if i < 3 else SKY) for i, c in enumerate("ABCDEF")]
+    parts.append(text(320, 446, "D, E and F move to a new line.", size=22, bold=True))
+    write("css-flex-wrap.svg", svg("Six boxes squashed into one row, then wrapped onto two lines with flex-wrap", parts))
+
+    # 6. Position
+    parts = [head("Three position values")]
+    for i, (name, a, b) in enumerate([("relative", "moves from its", "normal place"), ("absolute", "an exact spot", "on the parent"), ("sticky", "stays at the top", "as you scroll")]):
+        x = 20 + i * 206
+        parts += [frame(x, 66, 188, 270), text(x + 94, 372, name, size=24, bold=True, mono=True), text(x + 94, 404, a, size=21), text(x + 94, 430, b, size=21)]
+    parts += [tile(34, 84, 90, 50, "A"), ghost(34, 150, 90, 50), tile(34, 216, 90, 50, "C"), tile(104, 164, 90, 50, "B", SKY),
+              hill(240, 126, 160, 120), badge(330, 134),
+              *[rect(446, y, w, 14, "#cbd5e1", "none", 0) for y, w in [(140, 150), (168, 120), (196, 150), (224, 100), (252, 150), (280, 130)]],
+              rect(434, 68, 184, 46, GOLD), text(526, 99, "Menu", size=24, bold=True), arrow("M604 312V150", width=5),
+              text(320, 466, "The dashed line shows the old space of B.", size=20, bold=True)]
+    write("css-position-types.svg", svg("relative moves a box, absolute puts a badge on a picture, sticky keeps a menu at the top", parts))
+
+    # 7. Photo gallery at two widths
+    parts = [head("One gallery, two screens"), frame(20, 104, 400, 190), text(220, 146, "My Photos", size=26, bold=True), frame(460, 72, 160, 310), text(540, 112, "My Photos", size=22, bold=True)]
+    parts += [hill(35 + i * 95, 176, 85, 85) for i in range(4)] + [badge(66, 180, 50, 25, 18)]
+    parts += [hill(474 + (i % 2) * 70, 136 + (i // 2) * 74, 62, 62) for i in range(4)] + [badge(492, 139, 41, 22, 16)]
+    parts += [text(220, 332, "wide screen: one row", size=22, bold=True), text(540, 414, "phone: two rows", size=20, bold=True), text(320, 458, "The CSS is the same. The photos wrap.", size=22, bold=True)]
+    write("css-photo-gallery.svg", svg("A photo gallery with four photos in one row on a wide screen and two rows on a phone", parts))
+
+
 def web_layers():
     """The three layers of a web page (new file css-web-layers.svg): JavaScript on top, CSS in the middle, HTML at the bottom."""
     rows = [(70, AMBER, "JavaScript", "behaviour: what the page does", "A button that adds to a score"),
@@ -822,5 +930,6 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()
     web_layers()
     colour_names()
