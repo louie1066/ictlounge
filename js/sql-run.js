@@ -117,6 +117,25 @@
     return d[a.length][b.length];
   }
   // The closest name in a list (at most 2 letters different, or 3 for long names), or ""
+  // Mistakes in CREATE VIEW, CREATE INDEX, DROP INDEX and EXPLAIN QUERY PLAN (same arguments as ruleHelp, w in capitals)
+  function viewHelp(stmt, w) {
+    var g, start = Math.max(0, stmt.search(/\S/));
+    if (/^\s*CREATE\s+OR\s+REPLACE\b/i.test(stmt)) { return { at: start, html: "SQLite has no " + code("OR REPLACE") + " here. Use " + code("DROP VIEW") + " first, then " + code("CREATE VIEW") + "." }; }
+    if (/^\s*EXPLAIN\b/i.test(stmt) && !/^\s*EXPLAIN\s+QUERY\s+PLAN\s+\w/i.test(stmt) && /^(SELECT|PLAN|;|QUERY)$/.test(w)) {
+      return { at: start, html: /^\s*EXPLAIN\s+QUERY\s+PLAN\s*;/i.test(stmt) ? "Take out the semicolon after " + code("PLAN") + ". The query comes straight after it." : "Write all three words: " + code("EXPLAIN QUERY PLAN") + ", then your query." };
+    }
+    if ((g = /^\s*CREATE\s+VIEW\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)\s*\(?\s*(\w+)/i.exec(stmt)) && g[2].toUpperCase() === w) {
+      if (w === "SELECT") { return { at: start, html: "Put " + code("AS") + " after the name of the view: " + code("CREATE VIEW " + g[1] + " AS") + "." }; }
+      if (w !== "AS" && /\bAS\b/i.test(stmt.slice(g[0].length))) { return { at: start, html: "The name of a view is one word. Join the words with an underscore, like " + code(g[1] + "_" + g[2]) + "." }; }
+    }
+    if (/^\s*CREATE\s+(UNIQUE\s+)?INDEX\b/i.test(stmt)) {
+      if (w === "ON" && /\bINDEX\s+ON\b/i.test(stmt)) { return { at: start, html: "Give the index a name before " + code("ON") + ", like " + code("CREATE INDEX visits_customer") + "." }; }
+      if ((g = /\bON\s+(\w+)\s*(;|\w+|$)/i.exec(stmt)) && (g[2].toUpperCase() === w || w === ";" || w === "")) { return { at: g.index, html: "Put the column in round brackets after the table: " + code("ON " + g[1] + " (" + (/\w/.test(g[2]) ? g[2] : "column") + ")") + "." }; }
+      if ((g = /\bINDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?\w+\s+(\w+)/i.exec(stmt)) && g[1].toUpperCase() === w && w !== "ON") { return { at: g.index + g[0].length - g[1].length, html: "The word " + code("ON") + " is missing. Write " + code("ON") + " before the table name." }; }
+    }
+    if (w === "ON" && /^\s*DROP\s+INDEX\b/i.test(stmt)) { return { at: start, html: code("DROP INDEX") + " needs only the name of the index. Take out " + code("ON") + " and the table." }; }
+    return null;
+  }
   // Mistakes in the rules of a CREATE TABLE (CHECK, UNIQUE, REFERENCES, ON DELETE) and in BEGIN, COMMIT and ROLLBACK. stmt: the
   // statement that failed, with comments and quoted text blanked out; word: where SQL got stuck. Returns { at, html } or null.
   function ruleHelp(stmt, word) {
@@ -125,6 +144,8 @@
     if (/^\s*ROLL\s+BACK\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: code("ROLLBACK") + " is one word." }; }
     if (/^\s*START\s+TRANSACTION\b/i.test(stmt)) { return { at: stmt.search(/\S/), html: "In SQLite, start a transaction with " + code("BEGIN;") }; }
     if (w === "SELECT" && (g = /^\s*INSERT\b[\s\S]*?\bVALUES\s+SELECT\b/i.exec(stmt))) { return { at: g.index + g[0].search(/VALUES/i), html: "Take out " + code("VALUES") + ". " + code("INSERT ... SELECT") + " does not use it." }; }
+    var vi = viewHelp(stmt, w);
+    if (vi) { return vi; }
     if (!/^\s*CREATE\s+TABLE\b/i.test(stmt)) { return null; }
     if ((g = /\bCHECK\s+([^\s(]\w*)/i.exec(stmt)) && g[1].toUpperCase() === w) { return { at: g.index, html: "The test after " + code("CHECK") + " goes in round brackets, like " + code("CHECK (stars <= 5)") + "." }; }
     if ((g = /\b(SETNULL|SET_NULL)\b/i.exec(stmt))) { return { at: g.index, html: code("SET NULL") + " is two words, with a space." }; }
@@ -383,6 +404,12 @@
     }
     if ((m = /(?:view|index) (\w+) already exists/i.exec(msg))) {
       return { line: stmtLine, html: "The name " + code(m[1]) + " is already used. Pick another name, or press Reset database to start again." };
+    }
+    if ((m = /use DROP (VIEW|TABLE) to delete (?:view|table) (\w+)/i.exec(msg))) {
+      return { line: stmtLine, html: code(m[2]) + " is a " + m[1].toLowerCase() + ", so use " + code("DROP " + m[1].toUpperCase()) + "." };
+    }
+    if (/views may not be indexed/i.test(msg)) {
+      return { line: stmtLine, html: "A view has no rows of its own, so it cannot have an index. Put the index on the base table." };
     }
     if ((m = /no such (view|index): (\w+)/i.exec(msg))) {
       return { line: lineOfWord(sql, m[2], at) || stmtLine, html: "There is no " + m[1] + " called " + code(m[2]) + ". Check the spelling in the Tables panel." };

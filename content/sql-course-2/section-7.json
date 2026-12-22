@@ -1,0 +1,2277 @@
+{
+ "lessons": [
+  {
+   "id": "create-view",
+   "title": "Saving a Query as a View",
+   "summary": "Give a query a name with CREATE VIEW, so that you never have to type it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A query with a name",
+     "html": "<p>Every morning, the shop asks for its cheap games. Typing the same query each day is slow, and one slip gives the wrong list.</p><p>Save the query as a <strong>view</strong>.</p><!--term--><p>Write <strong>CREATE VIEW</strong>, a name and <code>AS</code> in front of the query.</p><!--term-->",
+     "terms": [
+      {
+       "word": "View",
+       "say": "A saved query that you can use like a table.",
+       "eg": "cheap_games",
+       "mark": "cheap_games"
+      },
+      {
+       "word": "CREATE VIEW",
+       "say": "Saves a query under a name.",
+       "eg": "CREATE VIEW cheap_games AS SELECT ...",
+       "mark": "CREATE VIEW"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-view.svg",
+      "alt": "A view is a saved query. The games table holds the rows. The view cheap_games holds only the query: SELECT title, price FROM games WHERE price is less than 10. When you use the view, it runs the query and shows the rows, such as Tiny Quest 7.99.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "SELECT * FROM cheap_games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. You will see 12 cheap games.</li><li>Look at the Tables panel: the view is listed there too.</li><li>The DROP VIEW line clears away your last try, so you can run the code again.</li></ul>",
+     "cheat": [
+      {
+       "code": "CREATE VIEW cheap_games AS\nSELECT ...",
+       "say": "Saves a query as a view."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Hide a long join",
+     "html": "<p>A view can save any SELECT, even a join. The people who use it do not need to know how the join works.</p><p>This view takes its rows from two tables, orders and customers. Each one is a <strong>base table</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Base table",
+       "say": "A real table that a view gets its rows from.",
+       "eg": "games",
+       "mark": "games"
+      }
+     ],
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  order_names;",
+      "CREATE VIEW order_names AS",
+      "SELECT o.order_id,",
+      "  c.first_name, o.order_date",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id;",
+      "SELECT * FROM order_names",
+      "WHERE first_name = 'Vera';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The last query is short, but it uses a join of two tables.</li></ul>",
+     "remember": [
+      "A view saves the query, not the rows.",
+      "Use a view for a long query that you need often.",
+      "Give the view a name that no table is using."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a view save?",
+     "options": [
+      "The query",
+      "A copy of the rows",
+      "A picture of the table",
+      "The time of the last run"
+     ],
+     "answer": 0,
+     "explain": "The rows stay in the base tables. The view runs its query when you use it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what does this code do?",
+     "options": [
+      "It stops with an error, because games is a table already",
+      "It makes a view called games",
+      "It replaces the games table",
+      "It shows every title and price"
+     ],
+     "answer": 0,
+     "explain": "A view and a table cannot share a name.",
+     "predict": true,
+     "code": [
+      "CREATE VIEW games AS",
+      "SELECT title, price",
+      "FROM games;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: cheap_games finds 12 games. How many rows does the games table have after this?",
+     "options": [
+      "40",
+      "12",
+      "28",
+      "52"
+     ],
+     "answer": 0,
+     "explain": "Making a view does not change its base table. All 40 games are still there.",
+     "predict": true,
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "SELECT COUNT(*) FROM games;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to save a view of the PC games.",
+     "code": [
+      "[[CREATE VIEW]] pc_games",
+      "[[AS]] SELECT title, price",
+      "FROM games",
+      "WHERE platform = 'PC';"
+     ],
+     "extra": [
+      "CREATE TABLE",
+      "INSERT INTO",
+      "ON"
+     ],
+     "explain": "The pattern is CREATE VIEW, a name, AS, then the query."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one word short",
+     "html": "<p>This view should list the Racing games. Press <strong>Run</strong>, read the yellow box and fix the code.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS racing;",
+      "CREATE VIEW racing",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE genre = 'Racing';",
+      "SELECT * FROM racing;"
+     ],
+     "hint": "Write AS after the name of the view.",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "racing",
+       "columns": [
+        "title",
+        "price"
+       ],
+       "label": "racing is a view with the right columns",
+       "fail": "Make the view <code>racing</code> with <code>title</code>, <code>price</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the 9 Racing games",
+       "fail": "Keep the SELECT at the end."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS racing;",
+      "CREATE VIEW racing AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE genre = 'Racing';",
+      "SELECT * FROM racing;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: nearly sold out",
+     "html": "<p>Make a view called <strong>low_stock</strong>. It shows the <strong>title</strong> and <strong>stock</strong> of every game with fewer than <strong>5</strong> copies left. Then show all of the view.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS low_stock;",
+      "-- Make low_stock"
+     ],
+     "hint": "CREATE VIEW low_stock AS SELECT title, stock FROM games WHERE stock < 5; then SELECT * FROM low_stock;",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "low_stock",
+       "columns": [
+        "title",
+        "stock"
+       ],
+       "label": "low_stock is a view with the right columns",
+       "fail": "Make the view <code>low_stock</code> with <code>title</code>, <code>stock</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the 5 games that are nearly sold out",
+       "fail": "Use <code>stock &lt; 5</code>, then show the view."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS low_stock;",
+      "-- Make low_stock",
+      "CREATE VIEW low_stock AS",
+      "SELECT title, stock",
+      "FROM games",
+      "WHERE stock < 5;",
+      "SELECT * FROM low_stock;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a report view",
+     "html": "<p>Make a view called <strong>genre_report</strong> with one row for each genre. It has two columns: <strong>genre</strong>, and the number of games, called <strong>how_many</strong>. Then show all of the view.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  genre_report;",
+      "-- Make genre_report"
+     ],
+     "hint": "The query is SELECT genre, COUNT(*) AS how_many FROM games GROUP BY genre;",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "genre_report",
+       "columns": [
+        "genre",
+        "how_many"
+       ],
+       "label": "genre_report is a view with the right columns",
+       "fail": "Make the view <code>genre_report</code> with <code>genre</code>, <code>how_many</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 7 genres with the right counts",
+       "fail": "Group the games by genre, then show the view."
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  genre_report;",
+      "-- Make genre_report",
+      "CREATE VIEW genre_report AS",
+      "SELECT genre,",
+      "  COUNT(*) AS how_many",
+      "FROM games",
+      "GROUP BY genre;",
+      "SELECT * FROM genre_report;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "using-a-view",
+   "title": "Using a View",
+   "summary": "Search and sort a view like a table, see it change with its base table, and drop it when you are done.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Just like a table",
+     "html": "<p>Put a view after FROM and use WHERE, ORDER BY, COUNT or a join, as you do with a table.</p><p>A view is <strong>always up to date</strong>. Here Drum Planet, game 2, goes on sale, and the view shows it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Always up to date",
+       "say": "A view runs its query each time you use it, so it shows the latest data.",
+       "eg": "new price in games, new price in the view",
+       "mark": "new price in games, new price in the view"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-view-live.svg",
+      "alt": "A view is always up to date. The games table says Drum Planet costs 29.99, so the view cheap_games does not show it. After an UPDATE sets the price to 4.99 in games, the same view shows Drum Planet at 4.99.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "UPDATE games",
+      "SET price = 4.99",
+      "WHERE game_id = 2;",
+      "SELECT * FROM cheap_games",
+      "ORDER BY price;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Drum Planet is now near the top, and nobody changed the view.</li><li>Press <strong>Reset database</strong> afterwards.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Look, but do not change",
+     "html": "<p>In SQLite, a view is a <strong>read-only view</strong>. To change a price, change it in the base table.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Read-only view",
+       "say": "You can look at the rows, but you cannot change them through the view.",
+       "eg": "UPDATE cheap_games: error",
+       "mark": "error"
+      }
+     ],
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "UPDATE cheap_games",
+      "SET price = 1;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong> and read the yellow box.</li><li>Some other databases let you change rows through a simple view.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Drop it and make it again",
+     "html": "<p><strong>DROP VIEW</strong> deletes a view. The games stay safe in their table.</p><!--term--><p>SQLite has no command to edit a view. So drop it, then create it with the new query.</p>",
+     "terms": [
+      {
+       "word": "DROP VIEW",
+       "say": "Deletes the view. The base tables keep all their rows.",
+       "eg": "DROP VIEW cheap_games;",
+       "mark": "DROP VIEW"
+      }
+     ],
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "DROP VIEW cheap_games;",
+      "SELECT COUNT(*) FROM games;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The view is gone, and all 40 games are still there.</li></ul>",
+     "cheat": [
+      {
+       "code": "DROP VIEW cheap_games;",
+       "say": "Deletes the view, not the rows."
+      }
+     ],
+     "remember": [
+      "Use a view after FROM, just like a table.",
+      "When a base table changes, the view shows the change.",
+      "In SQLite, change the rows in the base table, not in the view.",
+      "To change a view, drop it and create it again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A game's price changes in the games table. What must you do to update a view of games?",
+     "options": [
+      "Nothing, the view shows the new price",
+      "Create the view again",
+      "Run UPDATE on the view",
+      "Reset the database"
+     ],
+     "answer": 0,
+     "explain": "The view runs its query each time you use it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: cheap_games finds 12 games. How many will this show?",
+     "options": [
+      "13",
+      "12",
+      "1",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "Drum Planet cost 29.99. At 4.99 it is cheap too, so the view finds one more game.",
+     "predict": true,
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "UPDATE games",
+      "SET price = 4.99",
+      "WHERE game_id = 2;",
+      "SELECT COUNT(*)",
+      "FROM cheap_games;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to delete the view, but no games.",
+     "code": [
+      "[[DROP VIEW]] cheap_games;"
+     ],
+     "extra": [
+      "DROP TABLE",
+      "DELETE FROM",
+      "UPDATE"
+     ],
+     "explain": "DROP VIEW removes the saved query only."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: change the real table",
+     "html": "<p>Rocket Maze should now cost <strong>5.99</strong>. This code tries to change it through the view. Fix it.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "UPDATE cheap_games",
+      "SET price = 5.99",
+      "WHERE title = 'Rocket Maze';",
+      "SELECT * FROM cheap_games;"
+     ],
+     "hint": "Change the table name after UPDATE to games.",
+     "checks": [
+      {
+       "type": "table_state",
+       "query": "SELECT title, price FROM games ORDER BY game_id",
+       "order": true,
+       "label": "Rocket Maze costs 5.99, and no other price changed",
+       "fail": "UPDATE the <code>games</code> table."
+      },
+      {
+       "type": "result_equals",
+       "label": "The view shows the new price",
+       "fail": "Keep the SELECT at the end."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "UPDATE games",
+      "SET price = 5.99",
+      "WHERE title = 'Rocket Maze';",
+      "SELECT * FROM cheap_games;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask the view",
+     "html": "<p>The view <strong>order_names</strong> is made for you. Use it to count the orders for each <strong>first_name</strong>. Show the name and the count, with the highest count first.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  order_names;",
+      "CREATE VIEW order_names AS",
+      "SELECT o.order_id,",
+      "  c.first_name, o.order_date",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id;",
+      "-- Count orders for each name"
+     ],
+     "hint": "SELECT first_name, COUNT(*) FROM order_names GROUP BY first_name ORDER BY COUNT(*) DESC;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Each name has the right number of orders",
+       "fail": "Group the view by first_name and count the rows."
+      },
+      {
+       "type": "uses",
+       "label": "Uses order_names 3 times",
+       "fail": "Use <code>order_names</code> in your code 3 times.",
+       "min": 3,
+       "word": "order_names"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "uses",
+       "label": "Uses ORDER BY",
+       "fail": "Use <code>ORDER BY</code> in your code.",
+       "min": 1,
+       "word": "ORDER BY"
+      },
+      {
+       "type": "uses",
+       "label": "Uses DESC",
+       "fail": "Use <code>DESC</code> in your code.",
+       "min": 1,
+       "word": "DESC"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  order_names;",
+      "CREATE VIEW order_names AS",
+      "SELECT o.order_id,",
+      "  c.first_name, o.order_date",
+      "FROM orders AS o",
+      "INNER JOIN customers AS c",
+      "ON o.customer_id",
+      "  = c.customer_id;",
+      "-- Count orders for each name",
+      "SELECT first_name, COUNT(*)",
+      "FROM order_names",
+      "GROUP BY first_name",
+      "ORDER BY COUNT(*) DESC;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new limit",
+     "html": "<p>The shop now calls a game cheap when it costs less than <strong>15</strong>. The first lines make the old view. Drop it, make <strong>cheap_games</strong> again with the new limit, and show it.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "-- Drop it and make it again"
+     ],
+     "hint": "DROP VIEW cheap_games; then CREATE VIEW cheap_games AS with price < 15.",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "cheap_games",
+       "columns": [
+        "title",
+        "price"
+       ],
+       "label": "cheap_games is a view with the right columns",
+       "fail": "Make the view <code>cheap_games</code> with <code>title</code>, <code>price</code>."
+      },
+      {
+       "type": "table_state",
+       "query": "SELECT title, price FROM cheap_games ORDER BY 1, 2",
+       "order": true,
+       "label": "The view finds the 15 games under 15",
+       "fail": "Use <code>price &lt; 15</code> in the new view."
+      },
+      {
+       "type": "uses",
+       "label": "Uses CREATE VIEW 2 times",
+       "fail": "Use <code>CREATE VIEW</code> in your code 2 times.",
+       "min": 2,
+       "word": "CREATE VIEW"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 10;",
+      "-- Drop it and make it again",
+      "DROP VIEW cheap_games;",
+      "CREATE VIEW cheap_games AS",
+      "SELECT title, price",
+      "FROM games",
+      "WHERE price < 15;",
+      "SELECT * FROM cheap_games;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-million-rows",
+   "title": "Searching a Million Rows",
+   "summary": "Make a table with 1,000,000 rows in your browser, and see how the database finds a few of them.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One million visits",
+     "html": "<p>The shop's website saves a row each time a customer looks at a game. The <strong>visits</strong> table has <strong>1,000,000</strong> rows, or 250,000 on a phone or a small device.</p><p>Your browser makes the rows the first time you press Run. They are made-up practice data.</p>",
+     "code": [
+      "SELECT * FROM visits",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The first run can take a few seconds.</li><li>Each row has a customer, a game and a date.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Check every row",
+     "html": "<p>Which visits belong to customer 777? They could be anywhere in the table. So the database checks each row, from first to last. This is a <strong>full table scan</strong>.</p><!--term--><p>The <strong>query time</strong> is shown under the result, in milliseconds (ms). There are 1,000 ms in one second.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Full table scan",
+       "say": "Reading every row in a table to find the ones you want.",
+       "eg": "1,000,000 rows read, 50 found",
+       "mark": "1,000,000 rows read, 50 found"
+      },
+      {
+       "word": "Query time",
+       "say": "How long the database takes to run a query.",
+       "eg": "52 ms",
+       "mark": "52 ms"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-full-scan.svg",
+      "alt": "A full table scan. To find the visits of customer 777, the database checks the rows from the top to the bottom: row 1 no, row 2 no, row 3 no, and so on, until it has checked every row in the table.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT * FROM visits",
+      "WHERE customer_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong> a few times. Write down the time.</li><li>You will find 50 visits, or 12 on a phone. The database read the whole table to find them.</li><li>That is still quick for one person. A busy website runs thousands of searches, so the time adds up.</li></ul>",
+     "remember": [
+      "Without an index, the database checks every row.",
+      "More rows means a slower scan.",
+      "Run a query a few times before you compare times, because they vary."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the database read every row to find customer 777?",
+     "options": [
+      "The rows for customer 777 could be anywhere",
+      "The table has no primary key",
+      "The query has a mistake in it",
+      "Customer 777 has a million visits"
+     ],
+     "answer": 0,
+     "explain": "The rows are stored in visit_id order, not in customer order."
+    },
+    {
+     "type": "quiz",
+     "ask": "A table grows from 100,000 rows to 1,000,000 rows. What happens to a full table scan?",
+     "options": [
+      "It takes about ten times as long",
+      "It takes the same time",
+      "It gets faster",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "Ten times as many rows means about ten times as much reading."
+    },
+    {
+     "type": "quiz",
+     "ask": "You run the same query three times and get 52 ms, 60 ms and 49 ms. Why?",
+     "options": [
+      "Your device is doing other jobs too",
+      "The rows changed each time",
+      "The answer was wrong twice",
+      "The table got smaller"
+     ],
+     "answer": 0,
+     "explain": "Times always vary a little. Compare a few runs, not just one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: visit_id is the primary key. How many rows will this show?",
+     "options": [
+      "1",
+      "50",
+      "0",
+      "777"
+     ],
+     "answer": 0,
+     "explain": "A primary key is different in every row, so one row matches at most.",
+     "predict": true,
+     "code": [
+      "SELECT * FROM visits",
+      "WHERE visit_id = 777;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query to find the visits to game 42.",
+     "code": [
+      "SELECT * [[FROM]] visits",
+      "[[WHERE]] game_id = 42;"
+     ],
+     "extra": [
+      "INTO",
+      "HAVING",
+      "SET"
+     ],
+     "explain": "The condition checks the game_id of each row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong number",
+     "html": "<p>This query should count the visits to <strong>game 250</strong>, but it always shows 1. Press <strong>Run</strong>, then fix it.</p>",
+     "starter": [
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_id = 250;"
+     ],
+     "hint": "visit_id is the number of the visit. Use the column that holds the game.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the visits to game 250",
+       "fail": "Search the <code>game_id</code> column."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) FROM visits",
+      "WHERE game_id = 250;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one busy day",
+     "html": "<p>How many visits were there on <strong>1 November 2026</strong>? Count them.</p><ul><li>Dates are stored as text, like <code>'2026-11-30'</code>.</li><li>Look at the query time too.</li></ul>",
+     "starter": [
+      "-- Count visits on 1 Nov 2026"
+     ],
+     "hint": "SELECT COUNT(*) FROM visits WHERE visit_date = '2026-11-01';",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the visits on that day",
+       "fail": "Compare <code>visit_date</code> with <code>'2026-11-01'</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses COUNT",
+       "fail": "Use <code>COUNT</code> in your code.",
+       "min": 1,
+       "word": "COUNT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Count visits on 1 Nov 2026",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "  = '2026-11-01';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: latest first",
+     "html": "<p>Show the <strong>customer_id</strong> and <strong>visit_date</strong> of every visit to game <strong>250</strong>, with the latest date first.</p>",
+     "starter": [
+      "-- Visits to game 250"
+     ],
+     "hint": "SELECT customer_id, visit_date FROM visits WHERE game_id = 250 ORDER BY visit_date DESC;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the visits to game 250, latest first",
+       "fail": "Show two columns, and sort by visit_date with DESC.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Visits to game 250",
+      "SELECT customer_id, visit_date",
+      "FROM visits",
+      "WHERE game_id = 250",
+      "ORDER BY visit_date DESC;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "create-index",
+   "title": "CREATE INDEX",
+   "summary": "Build an index on a column, then time the same search again.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Like the back of a book",
+     "html": "<p>To find one topic in a thick book, you do not read every page. You look in the index at the back, which is in A to Z order and gives the page numbers.</p><p>A database <strong>index</strong> works in the same way.</p><!--term--><p>Make one with <strong>CREATE INDEX</strong>, a name, and the table with the column in brackets.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "A sorted list of a column's values that shows where each row is, like the index of a book.",
+       "eg": "customer 777: rows 18904, 38904 ...",
+       "mark": "customer 777: rows 18904, 38904 ..."
+      },
+      {
+       "word": "CREATE INDEX",
+       "say": "Makes an index on a column.",
+       "eg": "CREATE INDEX visits_customer ON visits (customer_id);",
+       "mark": "CREATE INDEX"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-index.svg",
+      "alt": "An index on customer_id is a sorted list. It has customer 776, then 777 twice, then 778, each with the number of its row. An arrow goes from customer 777 to the matching rows 18904 and 38904 in the visits table. The other rows are not read.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Building the index takes a moment, because every row goes into it.</li><li>The name <code>visits_customer</code> tells you the table and the column. Any name will do.</li><li>The index now shows in the Tables panel.</li></ul>",
+     "cheat": [
+      {
+       "code": "CREATE INDEX visits_customer\nON visits (customer_id);",
+       "say": "Makes an index on one column."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Time it again",
+     "html": "<p>Here is the search from the last lesson. If you ran the code above, the index is ready.</p>",
+     "code": [
+      "SELECT * FROM visits",
+      "WHERE customer_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The rows are the same, but the time is much shorter.</li><li>On our test computer it went from about 50 ms to under 1 ms.</li><li>You did not change the query. The database saw the index and used it.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Take it away",
+     "html": "<p><strong>DROP INDEX</strong> deletes the index. No visits are lost, but the search is slow again.</p><!--term-->",
+     "terms": [
+      {
+       "word": "DROP INDEX",
+       "say": "Deletes an index. The table keeps all its rows.",
+       "eg": "DROP INDEX visits_customer;",
+       "mark": "DROP INDEX"
+      }
+     ],
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "SELECT * FROM visits",
+      "WHERE customer_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong> and look at the time.</li><li><code>IF EXISTS</code> means there is no error if the index is gone already.</li></ul>",
+     "cheat": [
+      {
+       "code": "DROP INDEX visits_customer;",
+       "say": "Deletes the index, not the rows."
+      }
+     ],
+     "remember": [
+      "An index makes searches faster. It does not change the answer.",
+      "Index a column that you often use in WHERE or JOIN.",
+      "You make an index once. The database keeps it up to date."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does an index change?",
+     "options": [
+      "How fast the rows are found",
+      "Which rows are found",
+      "The order of the columns",
+      "The number of rows in the table"
+     ],
+     "answer": 0,
+     "explain": "The answer is the same with or without the index."
+    },
+    {
+     "type": "quiz",
+     "ask": "The website often runs WHERE game_id = 42. Which column should have an index?",
+     "options": [
+      "game_id",
+      "visit_id",
+      "customer_id",
+      "visit_date"
+     ],
+     "answer": 0,
+     "explain": "Index the column that the search uses."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what happens when this code runs?",
+     "options": [
+      "Error: the index already exists",
+      "The table gets two indexes",
+      "The search is twice as fast",
+      "The first index is replaced"
+     ],
+     "answer": 0,
+     "explain": "Two indexes cannot share a name. You need to make an index only once.",
+     "predict": true,
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to index the date column.",
+     "code": [
+      "[[CREATE INDEX]] visits_date",
+      "[[ON]] visits (visit_date);"
+     ],
+     "extra": [
+      "CREATE VIEW",
+      "FROM",
+      "AS"
+     ],
+     "explain": "CREATE INDEX, a name, ON, then the table and column."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong column",
+     "html": "<p>The website searches by <strong>game</strong>, but this index does not help. Press <strong>Run</strong>, look at the code, and fix the index.</p><ul><li>The DROP INDEX line clears away your last try, so you can run the code again.</li></ul>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_game",
+      "ON visits (customer_id);",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ],
+     "hint": "The column in brackets should be the one in WHERE.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Finds the visits to game 42",
+       "fail": "Keep the search for game 42."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: search by date",
+     "html": "<p>Make an index called <strong>visits_date</strong> on the date column. Then count the visits on <strong>1 November 2026</strong>.</p><ul><li>The DROP INDEX line clears away your last try, so you can run the code again.</li><li>The time covers all of your code. To time only the search, delete the other lines and run it again.</li></ul>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index, then count"
+     ],
+     "hint": "CREATE INDEX visits_date ON visits (visit_date); then SELECT COUNT(*) FROM visits WHERE visit_date = '2026-11-01';",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "visit_date"
+       ],
+       "label": "There is an index on visit_date",
+       "fail": "Make an index on <code>visits (visit_date)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Counts the visits on that day",
+       "fail": "Compare <code>visit_date</code> with <code>'2026-11-01'</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index, then count",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "  = '2026-11-01';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: swap the index",
+     "html": "<p>The first lines make an index on customer_id. The shop now searches by game instead. Drop <strong>visits_customer</strong>, then make <strong>visits_game</strong> on the game column.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "-- Swap the index"
+     ],
+     "hint": "DROP INDEX visits_customer; then CREATE INDEX visits_game ON visits (game_id);",
+     "checks": [
+      {
+       "type": "table_state",
+       "query": "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND lower(name) = 'visits_customer'",
+       "order": true,
+       "label": "The index visits_customer is gone",
+       "fail": "Use <code>DROP INDEX visits_customer;</code>"
+      },
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "-- Swap the index",
+      "DROP INDEX visits_customer;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explain-query-plan",
+   "title": "EXPLAIN QUERY PLAN",
+   "summary": "Ask the database how it will find your rows, and check that it uses your index.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask for the plan",
+     "html": "<p>Times vary, so how can you be sure that an index is used? Ask the database for its <strong>query plan</strong>.</p><!--term--><p>Write <strong>EXPLAIN QUERY PLAN</strong> in front of the query.</p><!--term--><p>With no index to help, the plan says <strong>SCAN</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Query plan",
+       "say": "The steps the database chooses to find your rows.",
+       "eg": "scan or search",
+       "mark": "scan or search"
+      },
+      {
+       "word": "EXPLAIN QUERY PLAN",
+       "say": "Shows the plan without running the query.",
+       "eg": "EXPLAIN QUERY PLAN SELECT ...",
+       "mark": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "word": "SCAN",
+       "say": "The plan reads the whole table or index.",
+       "eg": "SCAN visits",
+       "mark": "SCAN"
+      }
+     ],
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE customer_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. You see the plan, not the visits.</li><li>Look at the last column, <strong>detail</strong>. The numbers before it are only for the database.</li></ul>",
+     "cheat": [
+      {
+       "code": "EXPLAIN QUERY PLAN\nSELECT ...",
+       "say": "Shows how the rows will be found."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "From SCAN to SEARCH",
+     "html": "<p>Now make the index and ask again. The plan changes to <strong>SEARCH</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "SEARCH",
+       "say": "The plan goes to the matching rows, using an index or the primary key.",
+       "eg": "SEARCH visits USING INDEX visits_customer",
+       "mark": "SEARCH"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-query-plan.svg",
+      "alt": "Two query plans for the same search. Without an index, the plan says SCAN visits, and every row is read. With an index, the plan says SEARCH visits USING INDEX visits_customer, and only the matching rows are read.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE customer_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan names the index it will use.</li><li><code>COVERING INDEX</code> in a plan is good news: the index holds every column the query needs, so the table is not read at all.</li><li>In MySQL, the command is just <code>EXPLAIN</code>, and the result looks different.</li></ul>",
+     "remember": [
+      "Put EXPLAIN QUERY PLAN in front of a query to see its plan.",
+      "SCAN reads everything. SEARCH goes to the matching rows.",
+      "Check the plan before and after you add an index."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The plan says SCAN visits. What does this mean?",
+     "options": [
+      "The whole table will be read",
+      "The index is being built",
+      "The query has an error",
+      "Only one row will be read"
+     ],
+     "answer": 0,
+     "explain": "SCAN reads everything. SEARCH goes to the matching rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does EXPLAIN QUERY PLAN SELECT * FROM visits; show you?",
+     "options": [
+      "The plan, but not the visits",
+      "The visits and the plan",
+      "All the visits, sorted",
+      "The query time in ms"
+     ],
+     "answer": 0,
+     "explain": "It explains the query without running it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: visit_id is the primary key, and you made no index for it. What will the plan say?",
+     "options": [
+      "SEARCH, using the primary key",
+      "SCAN visits",
+      "SEARCH, using visits_customer",
+      "No plan, because there is an error"
+     ],
+     "answer": 0,
+     "explain": "The table is stored in primary key order, so the database can go straight to the row.",
+     "predict": true,
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_id = 777;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to see the plan for this search.",
+     "code": [
+      "[[EXPLAIN]] QUERY PLAN",
+      "SELECT * FROM visits",
+      "[[WHERE]] game_id = 42;"
+     ],
+     "extra": [
+      "SHOW",
+      "INDEX",
+      "ORDER BY"
+     ],
+     "explain": "All three words, EXPLAIN QUERY PLAN, go before the query."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two words missing",
+     "html": "<p>This code should show the plan. EXPLAIN on its own gives a long list of tiny steps for experts. Press <strong>Run</strong> to see it, then fix the code.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "EXPLAIN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ],
+     "hint": "Write EXPLAIN QUERY PLAN.",
+     "checks": [
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows a plan with SCAN",
+       "fail": "Keep the search for game 42, and do not make an index."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prove it",
+     "html": "<p>Make an index called <strong>visits_game</strong> on the game column. Then show the plan for this query, to prove that the index is used:</p><p><code>SELECT * FROM visits WHERE game_id = 42;</code></p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Make the index",
+      "-- Show the plan"
+     ],
+     "hint": "CREATE INDEX visits_game ON visits (game_id); then EXPLAIN QUERY PLAN and the query.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan says SEARCH, using visits_game",
+       "fail": "Name the index <code>visits_game</code>, and show the plan for the query exactly as it is written."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Make the index",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which index is missing?",
+     "html": "<p>This code makes an index and shows a plan, but the plan says SCAN. Read the query, then change the <strong>index</strong> so that the plan says SEARCH. Call it <strong>visits_date</strong>.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "  = '2026-11-01';"
+     ],
+     "hint": "The query searches by visit_date, so that column needs the index.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "visit_date"
+       ],
+       "label": "There is an index on visit_date",
+       "fail": "Make an index on <code>visits (visit_date)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan says SEARCH, using visits_date",
+       "fail": "Name the index <code>visits_date</code> and leave the query as it is."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "  = '2026-11-01';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-not-to-index",
+   "title": "When Not to Index",
+   "summary": "Find out what an index costs, which columns do not need one, and why a function can hide a column.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Adding rows with no index",
+     "html": "<p>If indexes are so good, why not index everything? Let's add 50,000 visits and time it, first with no index.</p>",
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "BEGIN;",
+      "INSERT INTO visits (",
+      "  customer_id, game_id,",
+      "  visit_date)",
+      "SELECT customer_id, game_id,",
+      "  visit_date",
+      "FROM visits LIMIT 50000;",
+      "SELECT COUNT(*) FROM visits;",
+      "ROLLBACK;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Write down the time.</li><li>BEGIN and ROLLBACK take the new rows out again, so the table stays the same.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The same rows, three indexes",
+     "html": "<p>An index must stay in order. So each new row goes into the table <strong>and</strong> into every index. This is the <strong>write cost</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Write cost",
+       "say": "The extra work of updating every index when rows are added, changed or deleted.",
+       "eg": "3 indexes, slower INSERT",
+       "mark": "3 indexes, slower INSERT"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-write-cost.svg",
+      "alt": "The cost of three indexes. With no index, adding one visit is one change: the table. With indexes on customer_id, game_id and visit_date, adding one visit is four changes: the table and all three indexes.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "CREATE INDEX IF NOT EXISTS",
+      "  visits_customer",
+      "  ON visits (customer_id);",
+      "CREATE INDEX IF NOT EXISTS",
+      "  visits_game",
+      "  ON visits (game_id);",
+      "CREATE INDEX IF NOT EXISTS",
+      "  visits_date",
+      "  ON visits (visit_date);",
+      "BEGIN;",
+      "INSERT INTO visits (",
+      "  customer_id, game_id,",
+      "  visit_date)",
+      "SELECT customer_id, game_id,",
+      "  visit_date",
+      "FROM visits LIMIT 50000;",
+      "SELECT COUNT(*) FROM visits;",
+      "ROLLBACK;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong> <strong>twice</strong>. The first run also builds the indexes, so use the second time.</li><li>Compare it with the time you wrote down. Adding the same rows is now much slower.</li><li>Indexes take up space too.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Columns that are ready",
+     "html": "<p>Some columns are <strong>already fast</strong>. The database can find a primary key or a UNIQUE value without your help, so another index is a waste.</p><!--term--><p>A small table does not need an index either. Reading 40 games takes no time at all.</p>",
+     "terms": [
+      {
+       "word": "Already fast",
+       "say": "PRIMARY KEY and UNIQUE columns do not need another index.",
+       "eg": "visit_id",
+       "mark": "visit_id"
+      }
+     ],
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_id = 777;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says SEARCH, and you made no index on visit_id.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Do not hide the column",
+     "html": "<p>The index holds full dates, such as 2025-03-14. It does not hold years. When the date is inside <code>strftime</code>, it is a <strong>hidden column</strong>, and the database has to work out the year for every date.</p><!--term--><p>Use two dates with BETWEEN, and the index can go straight to that part of the list.</p>",
+     "terms": [
+      {
+       "word": "Hidden column",
+       "say": "A column inside a function or a sum. A normal index cannot jump to its values.",
+       "eg": "strftime('%Y', visit_date)",
+       "mark": "visit_date"
+      }
+     ],
+     "image": {
+      "src": "sql-course-2/sql2-hidden-column.svg",
+      "alt": "A hidden column. WHERE strftime('%Y', visit_date) = '2025' puts the column inside a function, so the plan is SCAN. WHERE visit_date BETWEEN '2025-01-01' AND '2025-12-31' leaves the column on its own, so the plan is SEARCH.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE strftime('%Y',",
+      "  visit_date) = '2025';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says SCAN, even though there is an index on the date. It reads the whole index.</li><li>The two queries give the same count. Only the plan is different.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE visit_date BETWEEN\n  '2025-01-01'\n  AND '2025-12-31'",
+       "say": "A year, with the column on its own."
+      }
+     ],
+     "remember": [
+      "Every index takes up space and slows down INSERT, UPDATE and DELETE.",
+      "Do not index a small table, or a column that you rarely search.",
+      "An index helps little when most of the rows match.",
+      "Leave the column on its own in WHERE. For a year, use BETWEEN two dates."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does an INSERT take longer when a table has many indexes?",
+     "options": [
+      "Every index has to be updated too",
+      "The new row is checked by every query",
+      "The table is sorted from the start",
+      "The indexes are deleted first"
+     ],
+     "answer": 0,
+     "explain": "One new row means one change in the table and one in each index."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which column needs an index of its own?",
+     "options": [
+      "A foreign key that you often search",
+      "The primary key",
+      "A UNIQUE email column",
+      "A column in a table of 40 rows"
+     ],
+     "answer": 0,
+     "explain": "The first is searched often and has no index yet. The others are fast already."
+    },
+    {
+     "type": "quiz",
+     "ask": "A search matches 95% of the rows. Will an index help much?",
+     "options": [
+      "No, nearly everything is read anyway",
+      "Yes, it will be 95% faster",
+      "Yes, but only on a phone",
+      "No, because the query will fail"
+     ],
+     "answer": 0,
+     "explain": "An index is best when you want a few rows out of many."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: customer_id has an index. What will the plan say?",
+     "options": [
+      "SCAN visits",
+      "SEARCH, using visits_customer",
+      "SEARCH, using the primary key",
+      "No plan, because there is an error"
+     ],
+     "answer": 0,
+     "explain": "The column is inside a sum, so it is hidden. Write customer_id = 777.",
+     "predict": true,
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE customer_id - 1 = 776;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to count the visits in 2024, so that an index on the date can help.",
+     "code": [
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date [[BETWEEN]]",
+      "  '2024-01-01'",
+      "  [[AND]] '2024-12-31';"
+     ],
+     "extra": [
+      "LIKE",
+      "OR",
+      "IN"
+     ],
+     "explain": "BETWEEN includes both dates."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a hidden date",
+     "html": "<p>There is an index on the date, but the plan still says SCAN. Rewrite the <strong>WHERE</strong> with <strong>BETWEEN</strong>, so that it counts the visits in 2025 with a SEARCH.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE strftime('%Y',",
+      "  visit_date) = '2025';"
+     ],
+     "hint": "WHERE visit_date BETWEEN '2025-01-01' AND '2025-12-31'",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan says SEARCH, using visits_date",
+       "fail": "Leave <code>visit_date</code> on its own in WHERE."
+      },
+      {
+       "type": "uses",
+       "label": "Uses BETWEEN",
+       "fail": "Use <code>BETWEEN</code> in your code.",
+       "min": 1,
+       "word": "BETWEEN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date BETWEEN",
+      "  '2025-01-01'",
+      "  AND '2025-12-31';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: free the column",
+     "html": "<p>This query finds the visits to one game, but the column is inside a sum. Work out the game number. Then rewrite the WHERE, so that the plan says SEARCH.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id * 2 = 500;"
+     ],
+     "hint": "Half of 500 is 250.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan says SEARCH, using visits_game",
+       "fail": "Write <code>game_id</code> on its own before the equals sign."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 250;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: too many indexes",
+     "html": "<p>Somebody made three indexes. The website searches visits by <strong>customer_id</strong> and by <strong>visit_id</strong>, and by nothing else. Drop the <strong>two</strong> indexes that are not needed.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_number;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "CREATE INDEX visits_number",
+      "ON visits (visit_id);",
+      "-- Drop two indexes"
+     ],
+     "hint": "visit_id is the primary key, so it is fast already. Nobody searches by date.",
+     "checks": [
+      {
+       "type": "table_state",
+       "query": "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND lower(name) = 'visits_number'",
+       "order": true,
+       "label": "The index visits_number is gone",
+       "fail": "Use <code>DROP INDEX visits_number;</code>"
+      },
+      {
+       "type": "table_state",
+       "query": "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND lower(name) = 'visits_date'",
+       "order": true,
+       "label": "The index visits_date is gone",
+       "fail": "Use <code>DROP INDEX visits_date;</code>"
+      },
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "customer_id"
+       ],
+       "label": "There is an index on customer_id",
+       "fail": "Make an index on <code>visits (customer_id)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_customer;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_number;",
+      "CREATE INDEX visits_customer",
+      "ON visits (customer_id);",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "CREATE INDEX visits_number",
+      "ON visits (visit_id);",
+      "-- Drop two indexes",
+      "DROP INDEX visits_number;",
+      "DROP INDEX visits_date;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know about views and indexes, then make the shop's reports easier and its searches faster.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 review",
+     "html": "<p>Time to check what you have learned in Section 7.</p><ol><li>Answer eight quiz questions.</li><li>Complete two pieces of code by filling in the gaps.</li><li>Do the section project: Speed Up the Shop.</li></ol>",
+     "image": {
+      "src": "sql-course-2/sql2-speed-project.svg",
+      "alt": "The project has two parts. Part 1, a view: orders, order_items and games join into the view order_lines. Part 2, an index: a slow SCAN of the visits table becomes a fast SEARCH.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "A view makes a query easier to use. An index makes a search faster.",
+      "Look at the plan first, then add an index only if it helps.",
+      "A foreign key column does not get an index by itself in SQLite."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a view?",
+     "options": [
+      "A saved query that you use like a table",
+      "A copy of a table that you can edit",
+      "A sorted list of one column",
+      "A picture of the links between tables"
+     ],
+     "answer": 0,
+     "explain": "It holds the query. The rows stay in the base tables."
+    },
+    {
+     "type": "quiz",
+     "ask": "A new cheap game is added to games. When does the view cheap_games show it?",
+     "options": [
+      "The next time you use the view",
+      "After you create the view again",
+      "After one day",
+      "Never"
+     ],
+     "answer": 0,
+     "explain": "A view is always up to date."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you change the query in a SQLite view?",
+     "options": [
+      "Drop the view and create it again",
+      "Use UPDATE on the view",
+      "Use ALTER TABLE on the view",
+      "Delete the base table"
+     ],
+     "answer": 0,
+     "explain": "SQLite cannot edit a view."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an index most like?",
+     "options": [
+      "The index at the back of a book",
+      "The cover of a book",
+      "A second copy of a book",
+      "A bookmark on the last page"
+     ],
+     "answer": 0,
+     "explain": "It is in order, and it tells you where to look."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SEARCH in a query plan tell you?",
+     "options": [
+      "The database goes to the matching rows",
+      "The database reads every row",
+      "The database found no rows",
+      "The database is making an index"
+     ],
+     "answer": 0,
+     "explain": "SCAN reads everything. SEARCH does not have to."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a cost of having many indexes?",
+     "options": [
+      "Adding rows is slower",
+      "Answers can be wrong",
+      "Views stop working",
+      "Tables lose their primary key"
+     ],
+     "answer": 0,
+     "explain": "Each index is updated with every new row."
+    },
+    {
+     "type": "quiz",
+     "ask": "orders.customer_id is a foreign key. Does SQLite index it for you?",
+     "options": [
+      "No, you must make the index",
+      "Yes, every foreign key has one",
+      "Yes, but only in small tables",
+      "No, foreign keys cannot be indexed"
+     ],
+     "answer": 0,
+     "explain": "Primary keys and UNIQUE columns are fast already. Foreign keys are not."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which WHERE can use an index on visit_date to jump to the rows?",
+     "options": [
+      "visit_date = '2025-05-01'",
+      "strftime('%Y', visit_date) = '2025'",
+      "strftime('%m', visit_date) = '05'",
+      "visit_date || '' = '2025-05-01'"
+     ],
+     "answer": 0,
+     "explain": "The column must stand on its own."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to save a query as a view.",
+     "code": [
+      "[[CREATE VIEW]] sport_games",
+      "[[AS]] SELECT title FROM games",
+      "WHERE genre = 'Sport';"
+     ],
+     "extra": [
+      "CREATE INDEX",
+      "ON",
+      "SAVE"
+     ],
+     "explain": "CREATE VIEW, a name, AS, then the query."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to make an index and check the plan.",
+     "code": [
+      "CREATE [[INDEX]] visits_game",
+      "ON visits (game_id);",
+      "[[EXPLAIN]] QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 5;"
+     ],
+     "extra": [
+      "VIEW",
+      "SHOW",
+      "TABLE"
+     ],
+     "explain": "Check the plan to be sure that the index is used."
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 1 of 6: one easy view",
+     "html": "<p>The shop's reports always join the same three tables. Save the join as a view called <strong>order_lines</strong>.</p><ul><li>Its columns are <strong>order_id</strong> and <strong>order_date</strong> from orders, <strong>title</strong> from games and <strong>quantity</strong> from order_items.</li><li>Then show the first 5 rows of the view.</li></ul>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "-- Make order_lines"
+     ],
+     "hint": "Join orders to order_items on order_id, and order_items to games on game_id. Use o.order_id, because two tables have that column.",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "order_lines",
+       "columns": [
+        "order_id",
+        "order_date",
+        "title",
+        "quantity"
+       ],
+       "label": "order_lines is a view with the right columns",
+       "fail": "Make the view <code>order_lines</code> with <code>order_id</code>, <code>order_date</code>, <code>title</code>, <code>quantity</code>."
+      },
+      {
+       "type": "table_state",
+       "query": "SELECT order_id, order_date, title, quantity FROM order_lines ORDER BY 1, 3, 4",
+       "order": true,
+       "label": "The view has all 150 order lines",
+       "fail": "Join all three tables with INNER JOIN, and leave no rows out."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "-- Make order_lines",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "SELECT * FROM order_lines",
+      "LIMIT 5;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 2 of 6: the best sellers",
+     "html": "<p>Use <strong>order_lines</strong> to find the <strong>3</strong> best-selling games.</p><ul><li>Show the <strong>title</strong> and the total <strong>quantity</strong> sold.</li><li>Put the highest total first. If two totals are the same, sort those by title.</li></ul><ul><li>The first lines build the work so far. Leave them as they are, and write your code at the end.</li></ul>",
+     "starter": [
+      "-- So far",
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "-- The 3 best sellers"
+     ],
+     "hint": "GROUP BY title, ORDER BY SUM(quantity) DESC, title, then LIMIT 3.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 3 best sellers in order",
+       "fail": "Add up the quantity for each title in the view.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses order_lines 3 times",
+       "fail": "Use <code>order_lines</code> in your code 3 times.",
+       "min": 3,
+       "word": "order_lines"
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUM",
+       "fail": "Use <code>SUM</code> in your code.",
+       "min": 1,
+       "word": "SUM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- So far",
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "-- The 3 best sellers",
+      "SELECT title,",
+      "  SUM(quantity) AS sold",
+      "FROM order_lines",
+      "GROUP BY title",
+      "ORDER BY sold DESC, title",
+      "LIMIT 3;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 3 of 6: a better view",
+     "html": "<p>The shop wants the money for each line too. Drop <strong>order_lines</strong> and make it again with one more column, <strong>line_total</strong>: the price times the quantity, rounded to 2 decimal places.</p><ul><li>Keep the other four columns.</li><li>Then show the lines of order <strong>58</strong>.</li></ul><ul><li>The first lines build the work so far. Leave them as they are, and write your code at the end.</li></ul>",
+     "starter": [
+      "-- So far",
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "-- Drop it and make it again"
+     ],
+     "hint": "DROP VIEW order_lines; then add ROUND(g.price * i.quantity, 2) AS line_total to the SELECT.",
+     "checks": [
+      {
+       "type": "view_has",
+       "view": "order_lines",
+       "columns": [
+        "order_id",
+        "order_date",
+        "title",
+        "quantity",
+        "line_total"
+       ],
+       "label": "order_lines is a view with the right columns",
+       "fail": "Make the view <code>order_lines</code> with <code>order_id</code>, <code>order_date</code>, <code>title</code>, <code>quantity</code>, <code>line_total</code>."
+      },
+      {
+       "type": "table_state",
+       "query": "SELECT order_id, title, quantity, ROUND(line_total, 2) FROM order_lines ORDER BY 1, 2, 3",
+       "order": true,
+       "label": "Every line total is right",
+       "fail": "Multiply <code>g.price</code> by <code>i.quantity</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the lines of order 58",
+       "fail": "End with SELECT * from the view, for order_id 58, with line_total as the last column."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- So far",
+      "DROP VIEW IF EXISTS",
+      "  order_lines;",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "-- Drop it and make it again",
+      "DROP VIEW order_lines;",
+      "CREATE VIEW order_lines AS",
+      "SELECT o.order_id,",
+      "  o.order_date, g.title,",
+      "  i.quantity,",
+      "  ROUND(g.price",
+      "    * i.quantity, 2)",
+      "    AS line_total",
+      "FROM orders AS o",
+      "INNER JOIN order_items AS i",
+      "ON o.order_id = i.order_id",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id;",
+      "SELECT * FROM order_lines",
+      "WHERE order_id = 58;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 4 of 6: find the slow search",
+     "html": "<p>Now the website. It is slow to show the visits to one game. Show the <strong>plan</strong> for this query:</p><p><code>SELECT * FROM visits WHERE game_id = 77;</code></p><ul><li>This job uses the big visits table.</li></ul>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Show the plan"
+     ],
+     "hint": "Write EXPLAIN QUERY PLAN on the line before the query.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan says SCAN visits",
+       "fail": "Show the plan for the query exactly as it is written."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 77;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 5 of 6: make it fast",
+     "html": "<p>Make an index called <strong>visits_game</strong> that helps this search. Then show the plan for the same query again.</p><p><code>SELECT * FROM visits WHERE game_id = 77;</code></p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Make the index",
+      "-- Show the plan"
+     ],
+     "hint": "CREATE INDEX visits_game ON visits (game_id); then EXPLAIN QUERY PLAN and the query.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan says SEARCH, using visits_game",
+       "fail": "Name the index <code>visits_game</code>, then show the plan for the query exactly as it is written."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "-- Make the index",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 77;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Speed Up the Shop 6 of 6: the year report",
+     "html": "<p>The yearly report counts the visits in <strong>2026</strong>. The date has an index, but this query hides the column.</p><ol><li>Rewrite the query with <strong>BETWEEN</strong>.</li><li>Show its plan. It should say SEARCH.</li><li>Then run the same query without EXPLAIN QUERY PLAN, so that the count is the last result.</li></ol><p>The visits stop on 30 November 2026.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "-- Rewrite this query",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE strftime('%Y',",
+      "  visit_date) = '2026';"
+     ],
+     "hint": "Write the query twice, with EXPLAIN QUERY PLAN in front of the first one. Use WHERE visit_date BETWEEN '2026-01-01' AND '2026-12-31'.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "visit_date"
+       ],
+       "label": "There is an index on visit_date",
+       "fail": "Make an index on <code>visits (visit_date)</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses BETWEEN",
+       "fail": "Use <code>BETWEEN</code> in your code.",
+       "min": 1,
+       "word": "BETWEEN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "result_equals",
+       "label": "The last result counts the visits in 2026",
+       "fail": "End with the count, using the first and last day of 2026."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date BETWEEN",
+      "  '2026-01-01'",
+      "  AND '2026-12-31';",
+      "-- Count the visits",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date BETWEEN",
+      "  '2026-01-01'",
+      "  AND '2026-12-31';"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    }
+   ]
+  }
+ ]
+}

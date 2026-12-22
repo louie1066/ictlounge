@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An index on customer_id is a sorted list. It has customer 776, then 777 twice, then 778, each with the number of its row. An arrow goes from customer 777 to the matching rows 18904 and 38904 in the visits table. The other rows are not read.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An index is a sorted list</text>
+  <text x="150" y="78" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Index on customer_id</text>
+  <text x="490" y="78" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The visits table</text>
+  <rect x="16" y="92" width="260" height="220" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="93" width="258" height="43" fill="#f1f5f9"/>
+  <text x="24" y="121.92" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer</text>
+  <text x="164" y="121.92" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">row</text>
+  <text x="24" y="165.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">776</text>
+  <text x="164" y="165.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">21225</text>
+  <rect x="18" y="182" width="136" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="209.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">777</text>
+  <rect x="158" y="182" width="116" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="164" y="209.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">18904</text>
+  <rect x="18" y="226" width="136" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="253.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">777</text>
+  <rect x="158" y="226" width="116" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="164" y="253.92000000000002" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">38904</text>
+  <text x="24" y="297.92" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">778</text>
+  <text x="164" y="297.92" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">16583</text>
+  <path d="M156 92V312" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 136H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 180H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 224H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 268H276" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="358" y="92" width="266" height="294" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="359" y="93" width="264" height="41" fill="#f1f5f9"/>
+  <text x="366" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">visit_id</text>
+  <text x="474" y="120.56" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id</text>
+  <text x="366" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="474" y="162.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">7920</text>
+  <text x="366" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="474" y="204.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="360" y="220" width="104" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="366" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">18904</text>
+  <rect x="468" y="220" width="154" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="474" y="246.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">777</text>
+  <text x="366" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="474" y="288.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="360" y="304" width="104" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="366" y="330.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">38904</text>
+  <rect x="468" y="304" width="154" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="474" y="330.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">777</text>
+  <text x="366" y="372.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <text x="474" y="372.56" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <path d="M466 92V386" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 134H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 176H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 218H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 260H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 302H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M358 344H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M282 202L350 238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M282 246L350 322" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="146" y="346" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">In order, so 777</text>
+  <text x="146" y="372" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">is quick to find.</text>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Find the value, then jump to its rows.</text>
+</svg>

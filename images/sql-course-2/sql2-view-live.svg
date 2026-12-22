@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A view is always up to date. The games table says Drum Planet costs 29.99, so the view cheap_games does not show it. After an UPDATE sets the price to 4.99 in games, the same view shows Drum Planet at 4.99.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A view is always up to date</text>
+  <text x="156" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="484" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the UPDATE</text>
+  <text x="156" y="106" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="16" y="116" width="280" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="117" width="278" height="37" fill="#f1f5f9"/>
+  <text x="24" y="141.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="204" y="141.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="24" y="179.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <rect x="198" y="156" width="96" height="34" rx="4" fill="#eef1f5" stroke="#475569" stroke-width="2"/>
+  <text x="204" y="179.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">29.99</text>
+  <path d="M196 116V192" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 154H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M156 198V222" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="156" y="246" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">cheap_games</text>
+  <rect x="16" y="256" width="280" height="108" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="257" width="278" height="35" fill="#f1f5f9"/>
+  <text x="24" y="280.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="204" y="280.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="24" y="316.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Rocket Maze</text>
+  <text x="204" y="316.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4.99</text>
+  <text x="24" y="352.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Tiny Quest</text>
+  <text x="204" y="352.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <path d="M196 256V364" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 292H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 328H296" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="484" y="106" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
+  <rect x="344" y="116" width="280" height="76" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="345" y="117" width="278" height="37" fill="#f1f5f9"/>
+  <text x="352" y="141.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="532" y="141.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <text x="352" y="179.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <rect x="526" y="156" width="96" height="34" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="532" y="179.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4.99</text>
+  <path d="M524 116V192" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 154H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M484 198V222" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="484" y="246" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">cheap_games</text>
+  <rect x="344" y="256" width="280" height="144" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="345" y="257" width="278" height="35" fill="#f1f5f9"/>
+  <text x="352" y="280.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title</text>
+  <text x="532" y="280.48" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="346" y="294" width="176" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="316.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <rect x="526" y="294" width="96" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="532" y="316.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4.99</text>
+  <text x="352" y="352.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Rocket Maze</text>
+  <text x="532" y="352.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4.99</text>
+  <text x="352" y="388.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Tiny Quest</text>
+  <text x="532" y="388.48" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">7.99</text>
+  <path d="M524 256V400" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 292H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 328H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M344 364H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M302 154H336" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change the table, and the view changes too.</text>
+</svg>

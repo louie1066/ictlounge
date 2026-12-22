@@ -102,4 +102,18 @@ for d in ("M164 212L178 200", "M164 212L178 224", "M316 212L302 200", "M316 212L
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Design: tidy, linked tables", 21, True)
 c.add(6, "section-6-design.svg", p)
 
+# 7 Views and Indexes
+p = Pic("A sorted index list with customers 776, 777 and 778. Arrows go from 777 to its two matching rows in a long table, and the other rows are not read")
+p.text(80, 26, "index", 20, True); p.text(360, 26, "visits", 20, True)
+for r, v in enumerate(("776", "777", "777", "778")):
+    p.rect(20, 48 + r * 44, 120, 44, GREEN if v == "777" else WHITE, 0, 2); p.text(80, 77 + r * 44, v, 20, bold=(v == "777"))
+for r in range(7):
+    hit = r in (1, 5)
+    p.rect(270, 38 + r * 31, 180, 31, GREEN if hit else WHITE, 0, 2)
+    if hit:
+        p.text(360, 61 + r * 31, "777", 19, True)
+p.line("M150 114L258 86"); p.line("M150 158L258 206")
+p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "Index: jump to the rows", 21, True)
+c.add(7, "section-7-views-indexes.svg", p)
+
 c.patch()
