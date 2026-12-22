@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three layers, text, overlay and picture. White text is easier to read with a dark overlay</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text on a picture</text>
+  <path d="M40 250L110 200H330L260 250z" fill="#7dd3fc" fill-opacity="1" stroke="#1e293b" stroke-width="3"/>
+  <text x="360" y="234" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. picture</text>
+  <circle cx="190" cy="224" r="14" fill="#fde047"/>
+  <path d="M40 186L110 136H330L260 186z" fill="#000000" fill-opacity="0.6" stroke="#1e293b" stroke-width="3"/>
+  <text x="360" y="170" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. overlay</text>
+  <path d="M40 122L110 72H330L260 122z" fill="#ffffff" fill-opacity="1" stroke="#1e293b" stroke-width="3"/>
+  <text x="360" y="106" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. text</text>
+  <text x="185" y="106" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Beach</text>
+  <text x="500" y="106" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">on top</text>
+  <text x="500" y="234" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">at the back</text>
+  <svg x="30" y="290" width="270" height="120"><svg x="0" y="-30" width="270" height="180" viewBox="0 0 150 100" preserveAspectRatio="none"><rect width="150" height="100" fill="#7dd3fc"/><circle cx="75" cy="38" r="20" fill="#fde047"/><path d="M0 72Q38 44 82 100H0z" fill="#16a34a"/><path d="M50 100Q104 46 150 74V100z" fill="#15803d"/></svg></svg><rect x="30" y="290" width="270" height="120" rx="0" fill="none" stroke="#1e293b" stroke-width="4"/>
+  <text x="165" y="362" font-size="40" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Beach</text>
+  <svg x="340" y="290" width="270" height="120"><svg x="0" y="-30" width="270" height="180" viewBox="0 0 150 100" preserveAspectRatio="none"><rect width="150" height="100" fill="#7dd3fc"/><circle cx="75" cy="38" r="20" fill="#fde047"/><path d="M0 72Q38 44 82 100H0z" fill="#16a34a"/><path d="M50 100Q104 46 150 74V100z" fill="#15803d"/></svg><rect width="270" height="120" fill="#000000" fill-opacity="0.6"/></svg><rect x="340" y="290" width="270" height="120" rx="0" fill="none" stroke="#1e293b" stroke-width="4"/>
+  <text x="475" y="362" font-size="40" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Beach</text>
+  <text x="165" y="444" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Hard to read</text>
+  <text x="475" y="444" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Easy to read</text>
+</svg>
