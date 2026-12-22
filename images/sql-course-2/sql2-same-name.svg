@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same-name trap. Grouping by first name and last name gives one row, Omar Lopez, with 187 orders. But 35 different customers have that name. Grouping by customer_id as well gives each customer a row of their own, and the most any customer has is 18 orders.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same-name trap</text>
+  <rect x="12" y="58" width="302" height="336" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="163" y="92" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Group by name only</text>
+  <rect x="34" y="110" width="258" height="92" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="35" y="111" width="256" height="45" fill="#f1f5f9"/>
+  <text x="42" y="141.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="202" y="141.28" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders</text>
+  <text x="42" y="187.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Omar Lopez</text>
+  <rect x="196" y="158" width="94" height="42" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="202" y="187.28" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">187</text>
+  <path d="M194 110V202" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M34 156H292" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="163" y="246" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">One row, but</text>
+  <text x="163" y="280" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">35 customers</text>
+  <text x="163" y="312" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">have this name.</text>
+  <text x="163" y="368" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Different people, mixed</text>
+  <rect x="326" y="58" width="302" height="336" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="477" y="92" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Group by the key</text>
+  <rect x="342" y="110" width="270" height="106" rx="10" fill="#0b1220"/>
+  <text x="356" y="142" font-size="17" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY </text>
+  <text x="447.8" y="142" font-size="17" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">c.customer_id,</text>
+  <text x="356" y="172" font-size="17" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  c.first_name,</text>
+  <text x="356" y="202" font-size="17" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  c.last_name</text>
+  <text x="477" y="250" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">One row for each</text>
+  <text x="477" y="280" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">customer.</text>
+  <text x="477" y="326" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The most orders is 18.</text>
+  <text x="477" y="368" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each person on their own</text>
+  <rect x="12" y="412" width="616" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Names can repeat. Primary keys cannot.</text>
+</svg>

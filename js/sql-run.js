@@ -145,6 +145,32 @@
     return m ? lineAt(sql, m.index) : 0;
   }
 
+  // The tables a query reads and the name each one goes by: [{ table, as }]. "FROM orders AS o" gives { table: "orders", as: "o" }
+  function namesInQuery(sql, tables) {
+    var out = [], re = /\b(?:FROM|JOIN)\s+([A-Za-z_]\w*)(?:\s+(AS\s+)?([A-Za-z_]\w*))?/gi, text = blank(sql), m;
+    while ((m = re.exec(text))) {
+      var known = tables.filter(function (t) { return t.toLowerCase() === m[1].toLowerCase(); })[0];
+      if (known) { out.push({ table: known, as: m[3] && (m[2] || !KW_SET[m[3].toUpperCase()]) ? m[3] : known }); }
+      if (m[3]) { re.lastIndex = m.index + m[0].length - m[3].length; }   // the word after the table can be the next JOIN
+    }
+    return out;
+  }
+
+  // Help for a dotted name that SQL cannot find (o.first_name): a table name used after it got a short name, a column that is in the
+  // other table, or a short name that was never given. "" when it is only a spelling mistake in the column name
+  function dottedHelp(dotted, sql, schema, tables) {
+    var part = dotted.split("."), used = namesInQuery(sql, tables), same = function (a, b) { return a.toLowerCase() === b.toLowerCase(); };
+    if (part.length !== 2 || !used.length) { return ""; }
+    var own = used.filter(function (u) { return same(u.as, part[0]); })[0];
+    var renamed = used.filter(function (u) { return same(u.table, part[0]) && !same(u.as, part[0]); })[0];
+    if (!own && renamed) { return "In this query the " + code(renamed.table) + " table is called " + code(renamed.as) + ", so write " + code(renamed.as + "." + part[1]) + "."; }
+    if (!own) { return "No table in this query is called " + code(part[0]) + ". Use one of these names before the dot: " + used.map(function (u) { return code(u.as); }).join(", ") + "."; }
+    var home = used.filter(function (u) {
+      return (schema && schema.tables || []).some(function (t) { return t.name === u.table && t.columns.some(function (c) { return same(c.name, part[1]); }); });
+    })[0];
+    return home ? "The " + code(own.table) + " table has no column called " + code(part[1]) + ". It is in " + code(home.table) + ", so write " + code(home.as + "." + part[1]) + "." : "";
+  }
+
   /* One plain sentence for an SQLite error. err: { message, at } (at: where the statement that failed starts in the code).
      schema: { tables: [{ name, columns: [{ name }] }] }. Returns { line, html }. */
   function explain(err, sql, schema) {
@@ -167,6 +193,8 @@
         (t ? " Did you mean " + code(t) + "?" : " Check the spelling in the Tables panel.") };
     }
     if ((m = /no such column: ([\w.]+)/i.exec(msg))) {
+      var dotted = dottedHelp(m[1], sql.slice(at), schema, tables);
+      if (dotted) { return { line: lineOfWord(sql, m[1], at) || stmtLine, html: dotted }; }
       var name = m[1].replace(/^\w+\./, ""), c = closest(name, columns);
       var isWord = /^[A-Za-z]+$/.test(name) && !c;
       return { line: lineOfWord(sql, name, at) || stmtLine, html: "There is no column called " + code(name) + "." +
@@ -308,7 +336,8 @@
         if (has && new RegExp("\\b" + t.name + "\\b", "i").test(sql)) { ambTable = t.name; return true; }
         return false;
       });
-      return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code(ambTable + "." + amb) + "." };
+      var ambName = (namesInQuery(sql.slice(at), tables).filter(function (u) { return u.table === ambTable; })[0] || { as: ambTable }).as;   // its short name, if it has one
+      return { line: lineOfWord(sql, amb, at) || stmtLine, html: "Two tables have a column called " + code(amb) + ". Put the table name in front, like " + code(ambName + "." + amb) + "." };
     }
     if (/misuse of aggregate/i.test(msg)) {
       return { line: lineOfWord(sql, "WHERE", at) || stmtLine, html: "A total such as COUNT or SUM cannot go in WHERE. " + (/\bGROUP\s+BY\b/i.test(blank(sql)) ? "To test each group, use " + code("HAVING") + " after GROUP BY." : "Use it after SELECT instead.") };

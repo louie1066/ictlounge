@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, arrow,  # noqa: E402
                                grid, panel, code_lines, KW, NAME, STR, NUM, PUN, GRN2)
 from make_sql2_section1 import ALT1  # noqa: E402
+from make_sql2_section2 import ALT2  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-2"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -118,5 +119,113 @@ def section_1():
     write("sql2-clause-order.svg", ALT1["order"], parts)
 
 
+def section_2():
+    """Section 2 Joining Two Tables. Numbers are real values (FACTS_SMALL and FACTS_LARGE in make_sql2_section2.py), except the
+    three order lines in sql2-join-group.svg, which are a small example."""
+    # 1. two rows become one
+    write("sql2-inner-join.svg", ALT2["inner"], [
+        text(320, 38, "INNER JOIN: two rows become one", size=26, bold=True),
+        text(16, 82, "orders", size=21, bold=True, mono=True, anchor="start", fill=BLUE[1]),
+        *grid(16, 94, ["order_id", "customer_id"], [["2", "11"], ["3", "1"], ["4", "2"]], [102, 146], size=18, rh=42, hl={(1, 0): BLUE, (1, 1): AMBER}),
+        text(326, 82, "customers", size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+        *grid(326, 94, ["customer_id", "first", "last"], [["1", "Quinn", "Taylor"], ["2", "Adam", "Varga"], ["3", "Ella", "Martin"]], [146, 74, 80], size=18, rh=42,
+              hl={(0, 0): AMBER, (0, 1): PURPLE, (0, 2): PURPLE}),
+        arrow("M268 199L320 164"),
+        text(320, 296, "customer_id 1 = customer_id 1", size=21, bold=True, fill=AMBER[1]),
+        arrow("M320 306V328"),
+        *grid(170, 336, ["order_id", "first", "last"], [["3", "Quinn", "Taylor"]], [106, 96, 98], size=19, rh=38, hl={(0, 0): BLUE, (0, 1): PURPLE, (0, 2): PURPLE}),
+        box(16, 424, 608, 44, GRN2, rx=10), text(320, 453, "One joined row, made from two matching rows.", size=20, bold=True)])
+
+    # 2. rows with no match
+    write("sql2-unmatched.svg", ALT2["unmatched"], [
+        text(320, 38, "Rows with no match are left out", size=26, bold=True),
+        text(16, 84, "customers", size=21, bold=True, mono=True, anchor="start", fill=PURPLE[1]),
+        *grid(16, 96, ["customer_id", "first"], [["13", "Jack"], ["16", "Vera"]], [152, 84], size=19, rh=46, hl={(0, 0): RED, (0, 1): RED, (1, 0): GRN2, (1, 1): GRN2}),
+        text(368, 84, "orders", size=21, bold=True, mono=True, anchor="start", fill=BLUE[1]),
+        *grid(368, 96, ["order_id", "customer_id"], [["1", "16"], ["2", "11"]], [108, 148], size=19, rh=46, hl={(0, 0): GRN2, (0, 1): GRN2}),
+        arrow("M256 211L362 166"),
+        text(128, 268, "Jack: no order has 13", size=20, bold=True, fill=RED[1]), text(500, 268, "Vera: a match on 16", size=20, bold=True, fill=GRN2[1]),
+        arrow("M320 282V310"),
+        text(320, 336, "The result", size=20, bold=True),
+        *grid(220, 346, ["first", "order_id"], [["Vera", "1"]], [90, 110], size=20, rh=34),
+        box(16, 424, 608, 44, AMBER, rx=10), text(320, 453, "Jack is missing, and SQL does not warn you.", size=20, bold=True)])
+
+    # 3. short names
+    write("sql2-table-alias.svg", ALT2["alias"], [
+        text(320, 38, "Short table names", size=26, bold=True),
+        panel(90, 60, 460, 196), *code_lines(112, 94, [[("SELECT ", KW), ("o", STR), (".order_id, ", NAME), ("c", STR), (".first_name", NAME)],
+                                                        [("FROM ", KW), ("orders ", NAME), ("AS ", KW), ("o", STR)], [("INNER JOIN ", KW), ("customers ", NAME), ("AS ", KW), ("c", STR)],
+                                                        [("ON ", KW), ("o", STR), (".customer_id", NAME)], [("  = ", PUN), ("c", STR), (".customer_id;", NAME)]], size=20, lh=34),
+        box(20, 276, 292, 60, BLUE, rx=10), text(166, 314, "o = orders", size=23, bold=True, mono=True),
+        box(328, 276, 292, 60, PURPLE, rx=10), text(474, 314, "c = customers", size=23, bold=True, mono=True),
+        box(20, 354, 292, 52, GRN2, rx=10), text(166, 387, "o.order_id works", size=20, bold=True),
+        box(328, 354, 292, 52, RED, rx=10), text(474, 387, "orders.order_id: error", size=20, bold=True),
+        box(20, 422, 600, 46, AMBER, rx=10), text(320, 452, "Named it o? Then write o everywhere in that query.", size=20, bold=True)])
+
+    # 4. ON links, WHERE chooses
+    write("sql2-on-where.svg", ALT2["onwhere"], [
+        text(320, 38, "ON links, WHERE chooses", size=26, bold=True),
+        box(70, 58, 230, 50, BLUE, rx=10), text(185, 91, "60 orders", size=22, bold=True),
+        box(340, 58, 230, 50, PURPLE, rx=10), text(455, 91, "25 customers", size=22, bold=True),
+        arrow("M185 112L262 138"), arrow("M455 112L378 138"),
+        panel(110, 144, 420, 44), *code_lines(126, 172, [[("ON ", KW), ("o.customer_id = c.customer_id", NAME)]], size=20),
+        text(320, 214, "links the tables", size=20, bold=True, fill=BLUE[1]),
+        arrow("M320 222V244"),
+        box(190, 250, 260, 48, GRN2, rx=10), text(320, 281, "60 joined rows", size=22, bold=True),
+        arrow("M320 302V320"),
+        panel(110, 326, 420, 44), *code_lines(160, 354, [[("WHERE ", KW), ("c.city = ", NAME), ("'Oakport'", STR)]], size=20),
+        text(320, 392, "chooses the rows", size=20, bold=True, fill=PURPLE[1]),
+        arrow("M320 400V418"),
+        box(130, 422, 380, 46, AMBER, rx=10), text(320, 452, "19 rows: orders from Oakport", size=21, bold=True)])
+
+    # 5. the forgotten ON
+    def fan(x, on):
+        out = []
+        for k in range(3):
+            out += [box(x, 104 + k * 50, 92, 38, BLUE, rx=6, sw=2), text(x + 46, 130 + k * 50, f"order {k + 1}", size=18)]
+        for k, n in enumerate(("Quinn", "Hugo", "Vera")):
+            out += [box(x + 176, 104 + k * 50, 84, 38, PURPLE, rx=6, sw=2), text(x + 218, 130 + k * 50, n, size=18)]
+        for a, b in ([(0, 2), (1, 1), (2, 0)] if on else [(a, b) for a in range(3) for b in range(3)]):
+            out.append(f'<path d="M{x + 94} {123 + a * 50}L{x + 174} {123 + b * 50}" stroke="{GRN2[1] if on else RED[1]}" stroke-width="{4 if on else 2.5}" fill="none"/>')
+        return out
+    write("sql2-cross-join.svg", ALT2["cross"], [
+        text(320, 38, "The forgotten ON", size=26, bold=True),
+        box(12, 56, 302, 330, RED, rx=12), text(163, 90, "No ON line", size=22, bold=True, fill=RED[1]), *fan(32, False),
+        text(163, 288, "every order with", size=20), text(163, 314, "every customer", size=20), text(163, 360, "60 x 25 = 1,500 rows", size=22, bold=True),
+        box(326, 56, 302, 330, GRN2, rx=12), text(477, 90, "With ON", size=22, bold=True, fill=GRN2[1]), *fan(346, True),
+        text(477, 288, "each order with", size=20), text(477, 314, "its own customer", size=20), text(477, 360, "60 rows", size=22, bold=True),
+        box(12, 404, 616, 62, AMBER, rx=10), text(320, 430, "SQLite gives no error for a missing ON.", size=20, bold=True), text(320, 456, "Check the number of rows.", size=20, bold=True)])
+
+    # 6. join, then group
+    three = [["1", "Racing", "2"], ["2", "Puzzle", "1"], ["3", "Racing", "2"]]
+    hl = {(r, 1): (BLUE if three[r][1] == "Racing" else PURPLE) for r in range(3)}
+    write("sql2-join-group.svg", ALT2["group"], [
+        text(320, 38, "Join, then group, then sort", size=26, bold=True),
+        *grid(16, 100, ["item", "genre", "copies"], three, [64, 96, 88], size=19, rh=44, hl=hl), text(140, 84, "1. Joined rows", size=20, bold=True),
+        arrow("M272 188H308"),
+        text(386, 84, "2. Groups", size=20, bold=True),
+        box(316, 100, 140, 92, BLUE, rx=10), text(386, 134, "Racing", size=21, bold=True), text(386, 168, "2 + 2 = 4", size=21),
+        box(316, 206, 140, 70, PURPLE, rx=10), text(386, 234, "Puzzle", size=21, bold=True), text(386, 262, "1", size=21),
+        arrow("M462 188H484"),
+        text(558, 84, "3. Sorted", size=20, bold=True),
+        *grid(490, 122, ["genre", "sold"], [["Racing", "4"], ["Puzzle", "1"]], [84, 58], size=18, rh=44, hl={(0, 0): BLUE, (1, 0): PURPLE}),
+        panel(90, 296, 460, 104), *code_lines(112, 328, [[("INNER JOIN ", KW), ("games ", NAME), ("AS ", KW), ("g ", NAME), ("ON ", KW), ("...", PUN)], [("GROUP BY ", KW), ("g.genre", NAME)], [("ORDER BY ", KW), ("sold ", NAME), ("DESC", KW), (";", PUN)]], size=20, lh=30),
+        box(16, 416, 608, 50, AMBER, rx=10), text(320, 448, "GROUP BY works on the joined rows.", size=21, bold=True)])
+
+    # 7. same names
+    write("sql2-same-name.svg", ALT2["samename"], [
+        text(320, 38, "The same-name trap", size=26, bold=True),
+        box(12, 58, 302, 336, RED, rx=12), text(163, 92, "Group by name only", size=21, bold=True, fill=RED[1]),
+        *grid(34, 110, ["name", "orders"], [["Omar Lopez", "187"]], [160, 98], size=20, rh=46, hl={(0, 1): AMBER}),
+        text(163, 246, "One row, but", size=21), text(163, 280, "35 customers", size=26, bold=True, fill=RED[1]), text(163, 312, "have this name.", size=21),
+        text(163, 368, "Different people, mixed", size=20, bold=True),
+        box(326, 58, 302, 336, GRN2, rx=12), text(477, 92, "Group by the key", size=21, bold=True, fill=GRN2[1]),
+        panel(342, 110, 270, 106), *code_lines(356, 142, [[("GROUP BY ", KW), ("c.customer_id,", STR)], [("  c.first_name,", NAME)], [("  c.last_name", NAME)]], size=17, lh=30),
+        text(477, 250, "One row for each", size=21), text(477, 280, "customer.", size=21), text(477, 326, "The most orders is 18.", size=21, bold=True),
+        text(477, 368, "Each person on their own", size=20, bold=True),
+        box(12, 412, 616, 54, AMBER, rx=10), text(320, 446, "Names can repeat. Primary keys cannot.", size=21, bold=True)])
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
