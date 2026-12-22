@@ -417,7 +417,99 @@ def section_7():
         print("wrote", OUT / name)
 
 
+def section_8():
+    from openpyxl.chart import BarChart, LineChart, PieChart, Reference
+    from openpyxl.chart.label import DataLabelList
+    from openpyxl.chart.series import DataPoint
+    from make_excel_advanced_section8 import MONTHS, PARK_HEAD, INCOME, INCOME_HEAD, under
+    steps = ["Exam task: Water Park Season",
+             "A water park is open from April to September. The numbers are on the Visitors sheet and the Income sheet.",
+             "Task 1: adults and children (Visitors sheet)",
+             "1. Make a comparative column chart of the Adults and Children for each month.",
+             "2. Add the title: Adults and children each month. Add the axis titles: Month and Visitors. Show a legend.",
+             "3. Set the scale: minimum 0, maximum 5000, major unit 1000.",
+             "Task 2: visitors and temperature (Visitors sheet)",
+             "4. Make a combination chart of the Month, the Total visitors and the Average temperature. Use separate ranges. Leave out the adults and the children.",
+             "5. Show the visitors as columns. Show the temperature as a line on the secondary axis.",
+             "6. Primary axis: 0 to 10000, major unit 2000. Secondary axis: 0 to 25, major unit 5.",
+             "7. Add the title: Visitors and temperature. Add the axis titles: Month, Visitors and Temperature (\u00b0C).",
+             "Task 3: where the money comes from (Income sheet)",
+             "8. Make a pie chart of the Income for each Area. Leave out the staff. Add the title: Income for each area.",
+             "9. Label each sector with its category name and percentage. Do not show a legend.",
+             "10. Extract the Slide photos sector.",
+             "Task 4: read the chart (Visitors sheet)",
+             "11. In B12, type the month with the most visitors. In B13, type the warmest month. In B14, type Yes or No: is it the same month?",
+             "12. Save your work: Ctrl + S (Mac: Command + S)."]
+
+    def axis(ax, title, scale=None):
+        ax.title, ax.delete = title, False
+        if scale:
+            ax.scaling.min, ax.scaling.max, ax.majorUnit = scale
+
+    for answer in (False, True):
+        wb = Workbook()
+        info, vis, inc = wb.active, wb.create_sheet("Visitors"), wb.create_sheet("Income")
+        info.title = "Task"
+        heads = ["A1", *(f"{c}3" for c in "ABCDE")]
+        put(vis, under("Water Park Season", PARK_HEAD, MONTHS) | {"A12": "Most visitors", "A13": "Warmest", "A14": "Same month?"} | ({"B12": "August", "B13": "July", "B14": "No"} if answer else {}), heads + ["A12", "A13", "A14"])
+        put(inc, under("Income for the season", INCOME_HEAD, INCOME), heads)
+        if answer:
+            months = Reference(vis, min_col=1, min_row=4, max_row=9)
+            one = BarChart()
+            one.type, one.grouping, one.title, one.height, one.width = "col", "clustered", "Adults and children each month", 8.5, 16
+            one.add_data(Reference(vis, min_col=2, max_col=3, min_row=3, max_row=9), titles_from_data=True)
+            one.set_categories(months)
+            axis(one.x_axis, "Month")
+            axis(one.y_axis, "Visitors", (0, 5000, 1000))
+            one.legend.position = "b"
+            vis.add_chart(one, "G3")
+            two, line = BarChart(), LineChart()
+            two.type, two.grouping, two.title, two.height, two.width = "col", "clustered", "Visitors and temperature", 8.5, 16
+            two.add_data(Reference(vis, min_col=4, min_row=3, max_row=9), titles_from_data=True)
+            line.add_data(Reference(vis, min_col=5, min_row=3, max_row=9), titles_from_data=True)
+            two.set_categories(months)
+            line.set_categories(months)
+            axis(two.x_axis, "Month")
+            axis(two.y_axis, "Visitors", (0, 10000, 2000))
+            axis(line.y_axis, "Temperature (\u00b0C)", (0, 25, 5))
+            line.y_axis.axId, line.y_axis.crosses, line.y_axis.majorGridlines = 200, "max", None   # the secondary axis, on the right
+            line.x_axis.axId, line.x_axis.crossAx, line.x_axis.delete, line.y_axis.crossAx = 500, 200, True, 500   # as Excel does it: the line has its own hidden month axis
+            line.series[0].graphicalProperties.line.solidFill, line.series[0].smooth = "ED7D31", False
+            two += line
+            two.legend.position = "b"
+            vis.add_chart(two, "G22")
+            pie = PieChart()
+            pie.title, pie.height, pie.width, pie.legend = "Income for each area", 9, 14, None
+            pie.add_data(Reference(inc, min_col=3, min_row=3, max_row=7), titles_from_data=True)
+            pie.set_categories(Reference(inc, min_col=1, min_row=4, max_row=7))
+            pie.dataLabels = DataLabelList(showCatName=True, showPercent=True, showVal=False, showSerName=False, showLegendKey=False, showLeaderLines=False, dLblPos="outEnd")
+            pie.series[0].data_points = [DataPoint(idx=2, explosion=20)]   # Slide photos
+            inc.add_chart(pie, "E3")
+        info.column_dimensions["A"].width = 130
+        for r, line_ in enumerate(["Model answer: compare it with your own work. The answers are on the other sheets: click a name below, or use the tabs at the bottom."] if answer else steps, 1):
+            info.cell(row=r, column=1, value=line_).font = NOTE if answer or r not in (1, 3, 7, 12, 16) else BOLD
+        if answer:   # a list of the sheets with links, so that the first sheet does not look empty
+            guide = [("Sheet", "What it shows", "Answer to look for"), ("Visitors", "Task 1: the comparative chart, beside the table", "Scale from 0 to 5000 in steps of 1000"),
+                     ("Visitors", "Task 2: the combination chart, under the first chart", "Temperature is a line that uses the axis on the right"),
+                     ("Income", "Task 3: the pie chart", "Slide photos is pulled out and says 15%"), ("Visitors", "Task 4: the answers in B12, B13 and B14", "August, July, No")]
+            for r, row in enumerate(guide, 3):
+                for c, v in enumerate(row, 1):
+                    info.cell(row=r, column=c, value=v).font = BOLD if r == 3 else Font()
+                if r > 3:
+                    info.cell(row=r, column=1).hyperlink = f"#'{row[0]}'!A1"
+                    info.cell(row=r, column=1).font = Font(color="0563C1", underline="single")
+            for c, w in zip("ABC", (16, 60, 54)):
+                info.column_dimensions[c].width = w
+        for ws, widths in ((vis, (15, 10, 10, 14, 25)), (inc, (14, 9, 12))):
+            for c, w in zip("ABCDE", widths):
+                ws.column_dimensions[c].width = w
+        wb.calculation.fullCalcOnLoad = True
+        name = "section-8-model-answer.xlsx" if answer else "section-8-practice.xlsx"
+        wb.save(OUT / name)
+        print("wrote", OUT / name)
+
+
 if __name__ == "__main__":
-    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]
+    want = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8"]
     for n in want:
         globals()[f"section_{n}"]()

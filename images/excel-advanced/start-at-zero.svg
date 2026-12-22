@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same two numbers, 485 and 498, in two charts. When the axis starts at 480, the second column looks more than three times as tall. When the axis starts at 0, the two columns look almost the same</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same two numbers</text>
+  <rect x="16" y="58" width="296" height="340" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="90.0" y="279.5" width="87.0" height="62.5" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="135.0" y="367" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">North</text>
+  <rect x="196.0" y="117.0" width="87.0" height="225.0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="241.0" y="367" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">East</text>
+  <path d="M82 342H294" stroke="#1e293b" stroke-width="3"/>
+  <text x="74" y="349.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">480</text>
+  <text x="74" y="224.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">490</text>
+  <text x="74" y="99.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">500</text>
+  <text x="135" y="271.5" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">485</text>
+  <text x="241" y="111.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">498</text>
+  <rect x="16" y="410" width="296" height="54" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="445" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Starts at 480: a trick</text>
+  <rect x="328" y="58" width="296" height="340" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="402.0" y="139.9" width="87.0" height="202.1" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="447.0" y="367" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">North</text>
+  <rect x="508.0" y="134.5" width="87.0" height="207.5" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="553.0" y="367" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">East</text>
+  <path d="M394 342H606" stroke="#1e293b" stroke-width="3"/>
+  <text x="386" y="349.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">0</text>
+  <text x="386" y="265.6666666666667" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">200</text>
+  <text x="386" y="182.33333333333334" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">400</text>
+  <text x="386" y="99.0" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">600</text>
+  <text x="447" y="131.91666666666666" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">485</text>
+  <text x="553" y="128.5" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">498</text>
+  <rect x="328" y="410" width="296" height="54" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="445" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Starts at 0: fair</text>
+</svg>

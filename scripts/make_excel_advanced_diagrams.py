@@ -725,6 +725,88 @@ def section_7b():
     write("pivot-chart-swap.svg", svg("The same goals in two pivot charts. With Team in Rows and Month in Columns, the teams are along the axis and the months are the colours. With the fields swapped, the months are along the axis and the teams are the colours", parts))
 
 
+def wedge(cx, cy, r, a, z, col, pull=0):
+    """A pie slice from a to z (parts of the pie, from the top), pulled out by pull pixels."""
+    from math import cos, pi, sin
+    a, z = a * 2 * pi - pi / 2, z * 2 * pi - pi / 2
+    m = (a + z) / 2
+    cx, cy = cx + pull * cos(m), cy + pull * sin(m)
+    return f'<path d="M{cx:.1f} {cy:.1f}L{cx + r * cos(a):.1f} {cy + r * sin(a):.1f}A{r} {r} 0 {int(z - a > pi)} 1 {cx + r * cos(z):.1f} {cy + r * sin(z):.1f}Z" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>'
+
+
+def section_8():
+    """Exam Charts. Run: python3 scripts/make_excel_advanced_diagrams.py 8"""
+    blue, orange, green, amber = ("#60a5fa", "#1e3a8a"), ("#fb923c", "#7c2d12"), ("#4ade80", "#14532d"), ("#fbbf24", "#78350f")
+
+    def two_axes(x, y, w, h, vals, line, left, right, names, size):
+        """Columns with a scale on the left and a line with a scale on the right."""
+        out = bars(x, y, w, h, [(n, [v]) for n, v in zip(names, vals)], [blue], left[-1])
+        gw, pts = w / len(names), []
+        for k, v in enumerate(line):
+            pts.append((x + gw * (k + 0.5), y + h - h * v / right[-1]))
+        out.append(f'<path d="M{" L".join(f"{a:.0f} {b:.0f}" for a, b in pts)}" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/>')
+        out += [f'<circle cx="{a:.0f}" cy="{b:.0f}" r="8" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/>' for a, b in pts]
+        out += [text(x - 8, y + h - h * v / left[-1] + 7, str(v), size=size, anchor="end", bold=True, fill="#1e40af") for v in left]
+        out += [text(x + w + 8, y + h - h * v / right[-1] + 7, str(v), size=size, anchor="start", bold=True, fill="#9a3412") for v in right]
+        return out
+
+    # Course page picture: a combination chart
+    parts = [text(240, 38, "Two scales, one chart", size=26, bold=True), box(14, 54, 452, 272, WHITE_BOX), *two_axes(72, 82, 332, 200, [180, 240, 310, 430, 390], [18, 21, 24, 28, 27], [0, 250, 500], [0, 15, 30], ["Mon", "Tue", "Wed", "Thu", "Fri"], 20)]
+    write("section-8-exam-charts.svg", svg("A combination chart with blue columns from Monday to Friday and an orange line. The columns use the scale on the left, from 0 to 500, and the line uses the scale on the right, from 0 to 30", parts, h=340, w=480))
+
+    # 1. Separate ranges
+    rows = [("Plant", "Stock", "Price", "Sold"), ("Fern", "40", "6", "31"), ("Ivy", "25", "4", "18"), ("Rose", "60", "9", "47")]
+    pale, wide = ("#f3f4f6", "#9ca3af"), (78, 74, 70, 66)
+    parts = [text(320, 40, "Select only the columns you need", size=28, bold=True)]
+    for r, row in enumerate(rows):
+        cx = 18
+        for c, v in enumerate(row):
+            on = c in (0, 3)
+            parts += [box(cx, 84 + r * 52, wide[c], 52, GREEN if on else pale, rx=0, sw=2), text(cx + wide[c] / 2, 118 + r * 52, v, size=22, bold=on, fill=INK if on else "#4b5563")]
+            cx += wide[c]
+    parts += [box(18, 320, 288, 52, WHITE_BOX, rx=8), text(162, 354, "A1:A4,D1:D4", size=27, bold=True, mono=True), text(162, 410, "Hold Ctrl for the", size=23), text(162, 438, "second range", size=23), arrow("M312 200H350", width=6),
+              box(358, 72, 268, 380, WHITE_BOX), text(492, 108, "Sold", size=26, bold=True), *bars(376, 126, 232, 270, [("Fern", [31]), ("Ivy", [18]), ("Rose", [47])], [green], 50)]
+    write("separate-ranges.svg", svg("A table with four columns. The Plant and Sold columns are green, because they are selected as A1:A4 and D1:D4. The two columns in between are grey. An arrow goes to a column chart of the plants sold", parts))
+
+    # 2. Switch Row/Column
+    parts = [text(320, 40, "Switch Row/Column", size=28, bold=True)]
+    for x, say, groups, cols, keys in ((16, "Groups: drinks", [("Tea", [24, 36]), ("Cocoa", [18, 42]), ("Juice", [30, 15])], (blue, orange), ("Small", "Large")),
+                                       (328, "Groups: sizes", [("Small", [24, 18, 30]), ("Large", [36, 42, 15])], (green, amber, ("#a78bfa", "#4c1d95")), ("Tea", "Cocoa", "Juice"))):
+        parts += [box(x, 60, 296, 400, WHITE_BOX), text(x + 148, 98, say, size=25, bold=True), *bars(x + 18, 122, 260, 244, groups, cols, 45)]
+        step = 272 / len(keys)
+        for k, n in enumerate(keys):
+            cx = x + 12 + k * step + (step - 24 - len(n) * 11) / 2
+            parts += [f'<rect x="{cx:.0f}" y="418" width="18" height="18" fill="{cols[k][0]}" stroke="{cols[k][1]}" stroke-width="2"/>', text(cx + 24, 434, n, size=20, anchor="start")]
+    write("switch-row-column.svg", svg("The same numbers in two charts. In the first chart, the groups are the drinks and the colours are the sizes. After Switch Row/Column, the groups are the sizes and the colours are the drinks", parts))
+
+    # 3. Two number scales
+    parts = [text(320, 40, "Each series has its own scale", size=28, bold=True), box(14, 58, 612, 330, WHITE_BOX), *two_axes(92, 96, 456, 240, [180, 240, 310, 430, 390], [18, 21, 24, 28, 27], [0, 100, 200, 300, 400, 500], [0, 6, 12, 18, 24, 30], ["Mon", "Tue", "Wed", "Thu", "Fri"], 21),
+             box(14, 400, 298, 66, BLUE), text(163, 427, "Primary axis (left)", size=22, bold=True), text(163, 455, "Ice creams sold", size=21), box(328, 400, 298, 66, AMBER), text(477, 427, "Secondary axis (right)", size=22, bold=True), text(477, 455, "Temperature (\u00b0C)", size=21)]
+    write("two-number-scales.svg", svg("A combination chart. Blue columns use the primary axis on the left, from 0 to 500 ice creams. An orange line uses the secondary axis on the right, from 0 to 30 degrees", parts))
+
+    # 4. Start at zero
+    parts = [text(320, 40, "The same two numbers", size=28, bold=True)]
+    for x, lo, hi, ticks, c, say in ((16, 480, 500, (480, 490, 500), RED, "Starts at 480: a trick"), (328, 0, 600, (0, 200, 400, 600), GREEN, "Starts at 0: fair")):
+        parts += [box(x, 58, 296, 340, WHITE_BOX), *bars(x + 66, 92, 212, 250, [("North", [485 - lo]), ("East", [498 - lo])], [blue], hi - lo)]
+        parts += [text(x + 58, 92 + 250 - 250 * (t - lo) / (hi - lo) + 7, str(t), size=21, anchor="end") for t in ticks]
+        parts += [text(x + 66 + 53, 92 + 250 - 250 * (485 - lo) / (hi - lo) - 8, "485", size=22, bold=True), text(x + 66 + 159, 92 + 250 - 250 * (498 - lo) / (hi - lo) - 6, "498", size=22, bold=True), box(x, 410, 296, 54, c), text(x + 148, 445, say, size=23, bold=True)]
+    write("start-at-zero.svg", svg("The same two numbers, 485 and 498, in two charts. When the axis starts at 480, the second column looks more than three times as tall. When the axis starts at 0, the two columns look almost the same", parts))
+
+    # 5. The parts of a label
+    parts = [text(320, 40, "What can a label say?", size=28, bold=True), wedge(170, 262, 144, 0, 0.45, blue), wedge(170, 262, 144, 0.45, 0.7, ("#e5e7eb", "#6b7280")), wedge(170, 262, 144, 0.7, 0.9, ("#e5e7eb", "#6b7280")), wedge(170, 262, 144, 0.9, 1, ("#e5e7eb", "#6b7280")), text(238, 262, "Bus", size=30, bold=True)]
+    for k, (a, b, c) in enumerate((("Category name", "Bus", BLUE), ("Value", "90", AMBER), ("Percentage", "45%", GREEN))):
+        parts += [box(356, 78 + k * 126, 264, 108, c), text(488, 116 + k * 126, a, size=24, bold=True), text(488, 164 + k * 126, b, size=36, bold=True)]
+    parts += [text(170, 446, "90 of 200 students", size=23)]
+    write("label-parts.svg", svg("A pie chart with one blue slice for Bus, 90 of 200 students. Three boxes show the labels that it can have: the category name Bus, the value 90 and the percentage 45%", parts))
+
+    # 6. One sector or the whole pie
+    cols, cuts = (blue, orange, amber, green), (0, 0.4, 0.6, 0.85, 1)
+    parts = [text(320, 40, "One sector, or the whole pie?", size=28, bold=True)]
+    for x, pulls, c, a, b in ((16, (0, 0, 0, 30), GREEN, "Click the pie, then", "click one slice again"), (328, (24, 24, 24, 24), RED, "Click the pie only once:", "every slice moves")):
+        parts += [box(x, 58, 296, 320, WHITE_BOX), *[wedge(x + 148, 222, 108, cuts[k], cuts[k + 1], cols[k], p) for k, p in enumerate(pulls)], box(x, 390, 296, 76, c), text(x + 148, 422, a, size=23, bold=True), text(x + 148, 452, b, size=23, bold=True)]
+    write("pull-out-one-sector.svg", svg("Two pie charts. In the first one, only one green sector is pulled out. In the second one, every sector is pulled out, because the whole pie was selected", parts))
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7", "7b"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "4b", "5", "6", "7", "7b", "8"]:
         globals()[f"section_{n}"]()
