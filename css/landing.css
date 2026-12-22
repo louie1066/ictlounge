@@ -165,7 +165,12 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx .story-title { font-size: 1.15rem; font-weight: 700; line-height: 1.28; color: var(--lx-ink); }
 .story-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is the link */
 .lx .story:hover .story-title a, .week-lead .story-title a:hover, .series h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.story:hover .story-pic img, .shelf:hover img, .photo-tile:hover img { filter: brightness(1.06); }
+.photo-tile:hover img { filter: brightness(1.06); }
+/* Mouse over, press or keyboard focus on a card: the photo zooms in under a slate tint and a thick slate edge (teal in dark mode). */
+.story-pic img { transition: transform 0.3s ease; }
+.story-pic::after { transition: background-color 0.2s ease, border-color 0.2s ease, border-width 0.1s ease; }
+:is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic img { transform: scale(1.07); }
+:is(.story, .shelf):is(:hover, :active, :focus-within, :focus-visible) .story-pic::after { border: 4px solid var(--lx-accent); background-color: rgba(54, 88, 127, 0.2); }
 .lx-nb { white-space: nowrap; }
 .story-meta { font-size: 0.92rem; color: var(--text-muted); }
 .lx .story-body .story-meta { margin-top: 6px; }
@@ -193,13 +198,14 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 .lx .stories--grid .story-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; }
 .lx .stories--grid .story-meta { margin-top: 4px; min-height: 3em; font-size: 0.8rem; line-height: 1.5; }
 .story-meta span { display: block; }
-.story-meta .cat { font-weight: 700; }
-.cat--computing { color: #0f766e; }
-.cat--gaming { color: #6d28d9; }
-.cat--top10 { color: #a34708; }
-:root:not([data-theme="light"]) .cat--computing { color: #5eead4; }
-:root:not([data-theme="light"]) .cat--gaming { color: #c4b5fd; }
-:root:not([data-theme="light"]) .cat--top10 { color: #fbbf24; }
+.story-meta .cat { width: fit-content; max-width: 100%; margin-bottom: 3px; padding: 1px 7px; border-radius: 3px; font-size: 0.75rem; font-weight: 700; color: #fff; }
+.cat--computing { background: #0f766e; }
+.cat--gaming { background: #6d28d9; }
+.cat--top10 { background: #a34708; }
+:root:not([data-theme="light"]) .story-meta .cat { color: #0b2728; }
+:root:not([data-theme="light"]) .cat--computing { background: #5eead4; }
+:root:not([data-theme="light"]) .cat--gaming { background: #c4b5fd; }
+:root:not([data-theme="light"]) .cat--top10 { background: #fbbf24; }
 .lx .stories--grid .story-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 6px; min-height: 4.5em; font-size: 0.86rem; line-height: 1.5; }
 /* A dividing line between rows of cards: drawn above every card except those in the first row. */
 .stories--grid > .story:nth-child(n+2)::before { content: ""; position: absolute; top: -15px; left: 0; right: 0; border-top: 1px solid var(--lx-line); }
@@ -309,7 +315,7 @@ main:has(> .lx) > .breadcrumb { max-width: var(--page-max); margin-inline: auto;
 #categories { scroll-margin-top: 130px; }   /* the header menu rows jump here */
 .shelves { display: grid; gap: 24px 16px; }
 .lx a.shelf { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-content: start; }
-.shelf img { grid-row: 1 / span 3; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: #fff; }
+.shelf .story-pic { display: block; grid-row: 1 / span 3; align-self: start; }
 .shelf-name { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: var(--lx-ink); }
 .shelf:hover .shelf-name, .timeline-link:hover .timeline-link-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .shelf-text { margin-top: 4px; font-size: 0.95rem; line-height: 1.5; color: var(--text); }
