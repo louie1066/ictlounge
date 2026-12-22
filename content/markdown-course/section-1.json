@@ -1,0 +1,1308 @@
+{
+ "lessons": [
+  {
+   "id": "what-markdown-is",
+   "title": "What Markdown Is",
+   "summary": "See how plain text with a few small marks becomes a finished page, and make your first page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Type a mark, get a page",
+     "html": "<p>In Word, you click a button to make a heading. In <strong>Markdown</strong>, you type a small mark instead.</p><!--term--><p>What you type is <strong>plain text</strong>, so you can open it on any computer or phone, in almost any app.</p><!--term--><p>The symbols that format the text are called <strong>marks</strong>. The first one you will use is <code>#</code>, which makes a heading.</p><!--term--><p>GitHub, Discord and many note-taking apps use Markdown, so you can use it in lots of places.</p>",
+     "terms": [
+      {
+       "word": "Markdown",
+       "say": "A simple way to format text by typing small marks.",
+       "eg": "# My Page",
+       "mark": "#"
+      },
+      {
+       "word": "Plain text",
+       "say": "Letters, numbers and symbols only, with no colours or sizes saved in the file.",
+       "eg": "# My Page",
+       "mark": "# My Page"
+      },
+      {
+       "word": "Mark",
+       "say": "A symbol that tells Markdown how to format the text.",
+       "eg": "# My Page",
+       "mark": "#"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-text-to-page.svg",
+      "alt": "How Markdown works, in three steps. 1, you type plain text with small marks: # My Page, an empty line, then I like cats. 2, Markdown reads the marks. 3, the finished page shows My Page as a big heading with I like cats. under it. The # is not on the page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# My Page",
+      "",
+      "I like cats."
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. My Page is a big heading, and the <code>#</code> is gone.</li><li>Change <code>cats</code> to an animal you like and press Run again.</li></ul>",
+     "cheat": [
+      {
+       "code": "# My Page",
+       "say": "The # mark makes a heading."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is Markdown?",
+     "options": [
+      "A way to format text by typing small marks",
+      "A program for editing photos",
+      "A kind of computer",
+      "A website for sharing videos"
+     ],
+     "answer": 0,
+     "explain": "You type plain text with small marks, and Markdown turns it into a formatted page.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Look at your page",
+     "html": "<p>Your text is on one side and the finished page is on the other. The finished page is called the <strong>preview</strong>.</p><!--term--><p>When you save Markdown, you get a <strong>.md file</strong>. The letters md are short for Markdown.</p><!--term--><p>You may notice a tab called <strong>See the HTML</strong>. HTML is the code that web pages are made of, and Markdown writes it for you. You can look at it, but you do not need to.</p>",
+     "terms": [
+      {
+       "word": "Preview",
+       "say": "Shows how your Markdown looks as a finished page.",
+       "eg": "Press Run to see it"
+      },
+      {
+       "word": ".md file",
+       "say": "A file of Markdown. The name ends in .md.",
+       "eg": "notes.md",
+       "mark": ".md"
+      }
+     ],
+     "code": [
+      "# Pet Club",
+      "",
+      "We meet on Mondays."
+     ],
+     "after": "<ul><li>Try it. Press Run to see the page.</li><li>Delete the <code>#</code> and press Run. Pet Club is now normal text, because the mark is gone.</li><li>Put the <code># </code> back and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "notes.md",
+       "say": "A Markdown file. Its name ends in .md."
+      }
+     ],
+     "remember": [
+      "Markdown is plain text with small marks.",
+      "The marks format the page. They do not show on it.",
+      "Press Run to see your page."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "Zoo as a big heading, with Open every day. under it",
+      "# Zoo as normal text, with the # still there",
+      "Zoo and Open every day. as two big headings",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The # makes Zoo a heading, and the # does not show on the page. The second line has no mark, so it is normal text.",
+     "predict": true,
+     "code": [
+      "# Zoo",
+      "",
+      "Open every day."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the Markdown so that My Dog is a heading.",
+     "code": [
+      "[[#]] My Dog",
+      "",
+      "Rex is brown."
+     ],
+     "extra": [
+      ".md",
+      "Run",
+      "="
+     ],
+     "explain": "The # mark at the start of the line, then a space, makes a heading."
+    },
+    {
+     "type": "quiz",
+     "ask": "The marks you type show on the finished page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The marks tell Markdown what to do. When they work, they do not show on the page. If you can see a mark, something went wrong."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no heading",
+     "html": "<p>Art Club should be a big heading, but it shows as normal text. Markdown does not tell you that something is wrong. You have to look at the page. Find what is missing and fix it.</p>",
+     "starter": [
+      "Art Club",
+      "",
+      "Paint and draw."
+     ],
+     "hint": "A heading starts with # and then a space. Type them before Art Club.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "Art Club",
+       "label": "Art Club is a big heading",
+       "fail": "Type <code># </code> at the start of the Art Club line. Remember the space."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "Paint and draw",
+       "label": "Paint and draw. is normal text",
+       "fail": "Leave the words <code>Paint and draw.</code> on their own line with no mark."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Art Club",
+      "",
+      "Paint and draw."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my first page",
+     "html": "<p>Make a page about anything you like:</p><ul><li>Change the first line to a heading of your own.</li><li>Change the last line to a sentence of your own.</li></ul><p>Keep the empty line between them.</p>",
+     "starter": [
+      "My heading",
+      "",
+      "My sentence."
+     ],
+     "hint": "Type # and a space, then your heading. Under the empty line, type a sentence. For example: # Robots",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "^\\s*#*\\s*my heading\\s*$",
+       "flags": "im",
+       "label": "The heading is in your own words",
+       "fail": "Change the words <code>My heading</code> to a heading of your own."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "my sentence\\.",
+       "flags": "im",
+       "label": "The sentence is in your own words",
+       "fail": "Change the words <code>My sentence.</code> to a sentence of your own."
+      },
+      {
+       "type": "count",
+       "selector": "p",
+       "min": 1,
+       "label": "Has a sentence under the heading",
+       "fail": "Write a sentence under the heading, with an empty line between them."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Robots",
+      "",
+      "Robots can build cars."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "headings",
+   "title": "Headings",
+   "summary": "Make headings in six sizes with # signs, and see why the space after the # matters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six sizes of heading",
+     "html": "<p>A <strong>heading</strong> tells the reader what comes next. Type <code>#</code>, a space, then the words.</p><!--term--><p>You can use one to six <code>#</code> signs. The number of signs is the <strong>heading level</strong>. One <code>#</code> makes the biggest heading.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Heading",
+       "say": "A line that names the part below it. It starts with # and a space.",
+       "eg": "# My Page",
+       "mark": "# "
+      },
+      {
+       "word": "Heading level",
+       "say": "How important a heading is. Level 1 has one #. Level 6 has six.",
+       "eg": "## My hobbies",
+       "mark": "##"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-heading-levels.svg",
+      "alt": "The six heading levels. One # makes level 1, the biggest heading. Two make level 2, three make level 3, four make level 4, five make level 5 and six make level 6, the smallest. More # signs make a smaller heading.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Level 1",
+      "## Level 2",
+      "### Level 3",
+      "#### Level 4",
+      "##### Level 5",
+      "###### Level 6"
+     ],
+     "after": "<ul><li>Try it. Each heading is smaller than the one above it.</li><li>Add one more <code>#</code> to the last line and press Run. Seven is too many, so it is not a heading any more.</li></ul>",
+     "cheat": [
+      {
+       "code": "# Big heading",
+       "say": "Level 1, the biggest."
+      },
+      {
+       "code": "## Smaller heading",
+       "say": "Level 2. Add more # signs, up to six."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many heading levels does Markdown have?",
+     "options": [
+      "6",
+      "3",
+      "2",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "You can use one to six # signs, so there are six levels.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "### makes a bigger heading than #.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "More # signs make a smaller heading. One # is the biggest."
+    },
+    {
+     "type": "learn",
+     "title": "The space matters",
+     "html": "<p>There must be a <strong>space</strong> after the last <code>#</code>. Without it, Markdown does not see a heading. It shows the <code>#</code> as normal text.</p><p>This is the most common mistake with headings. If you see a <code>#</code> on your page, look for a missing space.</p>",
+     "image": {
+      "src": "markdown-course/md-heading-space.svg",
+      "alt": "The space after the #. On the left, # then a space then My Page makes a big heading. On the right, #My Page with no space stays as plain text, and the # shows on the page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# My Page",
+      "",
+      "#My Page"
+     ],
+     "after": "<ul><li>Try it. The first line is a heading. The second line still has its <code>#</code>.</li><li>Read the yellow box. It tells you which line to fix.</li><li>Add the space and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "# Title   not   #Title",
+       "say": "Always put a space after the #."
+      }
+     ],
+     "remember": [
+      "Start a heading with <code>#</code>, then a space.",
+      "More <code>#</code> signs make a smaller heading. There are six levels."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "#Games as normal text, then Board games as a heading",
+      "Two headings, Games and Board games",
+      "Games as a heading, then ## Board games as normal text",
+      "Two lines of normal text"
+     ],
+     "answer": 0,
+     "explain": "The first line has no space after the #, so it stays as normal text. The second line has the space, so it is a heading.",
+     "predict": true,
+     "code": [
+      "#Games",
+      "",
+      "## Board games"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the Markdown so that Pets is a level 1 heading and Food is a level 2 heading.",
+     "code": [
+      "[[#]] Pets",
+      "",
+      "[[##]] Food"
+     ],
+     "extra": [
+      "###",
+      "1",
+      "2"
+     ],
+     "explain": "Level 1 has one # and level 2 has two. Each one needs a space before the words."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: signs on the page",
+     "html": "<p>This page should have two headings, but the <code>#</code> signs show on the page. Press Run to see it, then fix both lines.</p>",
+     "starter": [
+      "#Space Facts",
+      "",
+      "Mars is red.",
+      "",
+      "##Moons",
+      "",
+      "Mars has two moons."
+     ],
+     "hint": "Put a space after the last # on line 1 and on line 5.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "Space Facts",
+       "label": "Space Facts is a level 1 heading",
+       "fail": "Put a space after the <code>#</code> on line 1."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Moons",
+       "label": "Moons is a level 2 heading",
+       "fail": "Put a space after <code>##</code>, before the word Moons."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Space Facts",
+      "",
+      "Mars is red.",
+      "",
+      "## Moons",
+      "",
+      "Mars has two moons."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sports page",
+     "html": "<p>Make a page about sport:</p><ul><li>one level 1 heading</li><li>two level 2 headings under it, each with a sport</li></ul>",
+     "starter": [
+      "Sport"
+     ],
+     "hint": "Start with # Sport. Then write ## and a space before each of your two sports.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "h2",
+       "min": 2,
+       "label": "Has two level 2 headings",
+       "fail": "Add two headings that start with <code>##</code> and a space."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Sport",
+      "",
+      "## Tennis",
+      "",
+      "## Swimming"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "headings-in-order",
+   "title": "Headings in Order",
+   "summary": "Plan a page with one title, sections and sub-sections, so that it is easy to follow.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Title, section, sub-section",
+     "html": "<p>Headings show how a page is built. The first heading is the <strong>title</strong>. It names the whole page.</p><!--term--><p>Under the title are the <strong>sections</strong>. Each section starts with <code>##</code>.</p><p>A big section can be split into <strong>sub-sections</strong>, which start with <code>###</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Title",
+       "say": "The main heading of the page. Use one #, only once.",
+       "eg": "# My Page",
+       "mark": "# My Page"
+      },
+      {
+       "word": "Sub-section",
+       "say": "A smaller part inside a section. Use three #.",
+       "eg": "### Football",
+       "mark": "###"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-heading-outline.svg",
+      "alt": "Headings in order, like folders inside folders. The title is # My Page. Inside it are two sections, ## My hobbies and ## My pets. Inside My hobbies are two sub-sections, ### Football and ### Drawing.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# My Page",
+      "",
+      "## My hobbies",
+      "",
+      "### Football",
+      "",
+      "### Drawing",
+      "",
+      "## My pets"
+     ],
+     "after": "<ul><li>Try it. Football and Drawing belong to My hobbies.</li><li>Add a sub-section under My pets, such as <code>### Rex</code>, and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "# Title",
+       "say": "Names the whole page. Use it once."
+      },
+      {
+       "code": "## Section",
+       "say": "A main part of the page."
+      },
+      {
+       "code": "### Sub-section",
+       "say": "A smaller part inside a section."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many titles, made with one #, should a page have?",
+     "options": [
+      "1",
+      "2",
+      "One for each section",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "The title names the whole page, so you need only one. Use ## for the sections.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Do not jump a level",
+     "html": "<p>Go down <strong>one level at a time</strong>. After <code>#</code> comes <code>##</code>, and after <code>##</code> comes <code>###</code>.</p><p>You can go back up as many levels as you like. After a <code>###</code> you can start a new section with <code>##</code>.</p><p>Do not pick a level because you like its size. Some people cannot see the page and use a screen reader, a program that reads it aloud. They use the headings to find their way, so a missing level is confusing.</p>",
+     "image": {
+      "src": "markdown-course/md-heading-skip.svg",
+      "alt": "Two heading plans for a page about a town. The wrong one jumps from # My Town straight to #### Shops. The right one goes down one level at a time: # My Town, ## Shops, ### Bakery.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# My Town",
+      "",
+      "#### Shops",
+      "",
+      "## Parks"
+     ],
+     "after": "<ul><li>Try it. Shops is smaller than Parks, but both are sections of the page.</li><li>The yellow box gives you a tip. Change <code>####</code> to <code>##</code> and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "#  then  ##  then  ###",
+       "say": "Go down one level at a time."
+      }
+     ],
+     "remember": [
+      "Use one title for each page.",
+      "Go down one level at a time: <code>#</code>, then <code>##</code>, then <code>###</code>.",
+      "Choose a level for its place in the page, not for its size."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which heading comes next if you want a smaller part inside a ## section?",
+     "options": [
+      "###",
+      "#",
+      "####",
+      "##"
+     ],
+     "answer": 0,
+     "explain": "Go down one level at a time, so a sub-section inside ## uses ###.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which headings are the smallest on this page. Choose your answer, then run it to check.",
+     "options": [
+      "Lions and Tigers",
+      "Zoo",
+      "Cats",
+      "They are all the same size"
+     ],
+     "answer": 0,
+     "explain": "Lions and Tigers have three # signs, the most on this page, so they are the smallest. They are sub-sections of Cats.",
+     "predict": true,
+     "code": [
+      "# Zoo",
+      "",
+      "## Cats",
+      "",
+      "### Lions",
+      "",
+      "### Tigers"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan: School is the title, Clubs is a section and Chess is a sub-section.",
+     "code": [
+      "[[#]] School",
+      "",
+      "[[##]] Clubs",
+      "",
+      "[[###]] Chess"
+     ],
+     "extra": [
+      "####",
+      "*"
+     ],
+     "explain": "The title has one #, a section has two and a sub-section has three."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: mixed-up levels",
+     "html": "<p>This page has two titles and a jump. Songs should be a <strong>section</strong>, and Pop should be a <strong>sub-section</strong> inside it. Fix the levels.</p>",
+     "starter": [
+      "# Music Club",
+      "",
+      "# Songs",
+      "",
+      "#### Pop"
+     ],
+     "hint": "Songs needs two # signs. Pop needs three.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Songs",
+       "label": "Songs is a section",
+       "fail": "Give Songs two <code>#</code> signs."
+      },
+      {
+       "type": "has",
+       "selector": "h3",
+       "text": "Pop",
+       "label": "Pop is a sub-section",
+       "fail": "Give Pop three <code>#</code> signs."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Music Club",
+      "",
+      "## Songs",
+      "",
+      "### Pop"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plan a food page",
+     "html": "<p>Plan the headings for a page about food. You do not need any other text yet.</p><ul><li>Keep the title.</li><li>Add two sections.</li><li>Add at least one sub-section inside a section.</li></ul>",
+     "starter": [
+      "# Food"
+     ],
+     "hint": "For example: ## Fruit, then ### Apples, then ## Vegetables. Put each heading on its own line.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "h2",
+       "min": 2,
+       "label": "Has two sections",
+       "fail": "Add two headings that start with <code>##</code> and a space."
+      },
+      {
+       "type": "count",
+       "selector": "h2 ~ h3",
+       "min": 1,
+       "label": "Has a sub-section inside a section",
+       "fail": "Under one of your <code>##</code> headings, add a heading that starts with <code>###</code> and a space."
+      },
+      {
+       "type": "count",
+       "selector": "h4, h5, h6",
+       "min": 0,
+       "label": "Uses only #, ## and ###",
+       "fail": "Go down one level at a time. After <code>##</code> comes <code>###</code>, not <code>####</code>.",
+       "max": 0
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Food",
+      "",
+      "## Fruit",
+      "",
+      "### Apples",
+      "",
+      "## Vegetables"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paragraphs",
+   "title": "Paragraphs",
+   "summary": "Use a blank line to start a new paragraph, and see what happens when you forget it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Leave a blank line",
+     "html": "<p>Normal text needs no mark at all. Just type it. Sentences about the same idea make a <strong>paragraph</strong>.</p><!--term--><p>To start a new paragraph, press Enter <strong>twice</strong>. This leaves a <strong>blank line</strong> between them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Paragraph",
+       "say": "One or more sentences about the same idea.",
+       "eg": "I like cats.",
+       "mark": "I like cats."
+      },
+      {
+       "word": "Blank line",
+       "say": "An empty line. It ends one paragraph so the next can start.",
+       "eg": "I like cats.\n              \nI like dogs.",
+       "mark": "              "
+      }
+     ],
+     "code": [
+      "I like cats.",
+      "",
+      "I like dogs."
+     ],
+     "after": "<ul><li>Try it. There is a gap between the two paragraphs.</li><li>Add two more blank lines between them and press Run. The gap stays the same size.</li></ul>",
+     "cheat": [
+      {
+       "code": "One idea.\n\nNext idea.",
+       "say": "A blank line starts a new paragraph."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you start a new paragraph in Markdown?",
+     "options": [
+      "Leave a blank line",
+      "Type a # sign",
+      "Press Enter once",
+      "Type a full stop"
+     ],
+     "answer": 0,
+     "explain": "A blank line ends one paragraph, so the next one can start.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "One Enter is not enough",
+     "html": "<p>If you press Enter only <strong>once</strong>, Markdown joins the two lines into one paragraph. Your text looks right in the editor, but the page looks different.</p><p>There is no error message, so check the preview. If two lines have joined up, add a blank line.</p>",
+     "image": {
+      "src": "markdown-course/md-blank-line.svg",
+      "alt": "Two ways to type two sentences. On the left, I like cats. and I like dogs. have an empty line between them, so the page shows two paragraphs. On the right, Enter was pressed only once, so the page shows both sentences on one line, as one paragraph.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "I like cats.",
+      "I like dogs."
+     ],
+     "after": "<ul><li>Try it. Both sentences are on the same line.</li><li>Put a blank line between them and press Run. Now there are two paragraphs.</li></ul>",
+     "cheat": [
+      {
+       "code": "Line one\nLine two",
+       "say": "One Enter: the lines join up on the page."
+      }
+     ],
+     "remember": [
+      "Leave a blank line between paragraphs.",
+      "Pressing Enter once does not start a new paragraph."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "Red Blue on one line, then Green under it",
+      "Red, Blue and Green on three lines",
+      "Red Blue Green, all on one line",
+      "Red, then Blue Green on one line"
+     ],
+     "answer": 0,
+     "explain": "Red and Blue have no blank line between them, so they join up. The blank line before Green starts a new paragraph.",
+     "predict": true,
+     "code": [
+      "Red",
+      "Blue",
+      "",
+      "Green"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "What goes in the gap to make two paragraphs?",
+     "code": [
+      "I have a cat.",
+      "[[blank line]]",
+      "She is called Mia."
+     ],
+     "extra": [
+      "# sign",
+      "full stop"
+     ],
+     "explain": "A blank line between the two sentences makes two paragraphs."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: joined-up text",
+     "html": "<p>The page should have a heading and <strong>two</strong> paragraphs. Press Run to see what is wrong, then fix it.</p>",
+     "starter": [
+      "# My Cat",
+      "",
+      "Mia is two years old.",
+      "She likes fish."
+     ],
+     "hint": "Put the cursor at the end of line 3 and press Enter to add a blank line.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "My Cat",
+       "label": "Has the heading My Cat",
+       "fail": "Keep the heading <code># My Cat</code> at the top."
+      },
+      {
+       "type": "count",
+       "selector": "p",
+       "min": 2,
+       "label": "Has two paragraphs",
+       "fail": "Add a blank line between the two sentences.",
+       "max": 2
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Cat",
+      "",
+      "Mia is two years old.",
+      "",
+      "She likes fish."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: my weekend",
+     "html": "<p>Write about a weekend, real or made up. Saturday is done for you. Add a <strong>new paragraph</strong> about Sunday.</p>",
+     "starter": [
+      "# My Weekend",
+      "",
+      "On Saturday I read a book."
+     ],
+     "hint": "Go to the end of the last line, press Enter twice, then type your sentence about Sunday.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "h1 ~ p",
+       "min": 2,
+       "label": "Has two paragraphs under the title",
+       "fail": "Add a blank line after the Saturday sentence, then write a new sentence."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "Sunday",
+       "label": "Has a sentence about Sunday",
+       "fail": "Use the word Sunday in your new paragraph."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# My Weekend",
+      "",
+      "On Saturday I read a book.",
+      "",
+      "On Sunday I rode my bike."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-breaks",
+   "title": "Line Breaks",
+   "summary": "Start a new line in the same paragraph, as in an address, with a backslash or two spaces.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "End the line with \\",
+     "html": "<p>In an address, each part goes on a new line, but there is no gap between the lines. A blank line would make a gap, so you need a <strong>line break</strong>.</p><!--term--><p>To make one, type a <strong>backslash</strong> at the very end of the line, then press Enter.</p><!--term--><p>On many keyboards the <code>\\</code> key is above Enter. On a UK keyboard it is next to the left Shift key. On a phone, look on the symbols page. Do not mix it up with <code>/</code>, which leans the other way.</p>",
+     "terms": [
+      {
+       "word": "Line break",
+       "say": "Starts a new line in the same paragraph.",
+       "eg": "12 Sun Lane\\\nOakby",
+       "mark": "\\"
+      },
+      {
+       "word": "Backslash",
+       "say": "The \\ key. At the end of a line, it makes a line break.",
+       "eg": "12 Sun Lane\\",
+       "mark": "\\"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-line-break.svg",
+      "alt": "A backslash at the end of a line. 12 Sun Lane has a backslash at the end and Oakby is on the next line. The page shows 12 Sun Lane and Oakby on two lines, close together, in the same paragraph. The backslash is not on the page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "12 Sun Lane\\",
+      "Oakby"
+     ],
+     "after": "<ul><li>Try it. The address is on two lines, with no gap.</li><li>Delete the <code>\\</code> and press Run. The two lines join up.</li></ul>",
+     "cheat": [
+      {
+       "code": "12 Sun Lane\\\nOakby",
+       "say": "\\ at the end of a line makes a line break."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you need a line break and not a new paragraph?",
+     "options": [
+      "For the lines of an address",
+      "To start a new idea",
+      "To make a heading",
+      "To make the text bigger"
+     ],
+     "answer": 0,
+     "explain": "A line break starts a new line with no gap, which is right for an address. A new idea needs a blank line.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Two spaces also work",
+     "html": "<p>There is a second way to make a line break. Type <strong>two spaces</strong> at the end of the line, then press Enter. You will see this in other people's Markdown.</p><p>The problem is that you cannot see spaces. Press <strong>Show spaces</strong> above the editor to see each one as a dot.</p><p>On some phones, typing two spaces makes a full stop. Use <code>\\</code> on a phone.</p>",
+     "image": {
+      "src": "markdown-course/md-two-spaces.svg",
+      "alt": "Two ways to make the same line break. The first line ends with a backslash, which you can see. The second line ends with two spaces, shown here as orange dots, which you cannot normally see. Both make the same page: 12 Sun Lane, then Oakby on a new line.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "12 Sun Lane  ",
+      "Oakby"
+     ],
+     "after": "<ul><li>Try it. Press <strong>Show spaces</strong> and look at the end of line 1. There are two dots.</li><li>Delete one of the two spaces and press Run. One space is not enough, so the lines join up.</li></ul>",
+     "cheat": [
+      {
+       "code": "two spaces, then Enter",
+       "say": "Also makes a line break, but you cannot see it."
+      }
+     ],
+     "remember": [
+      "End a line with <code>\\</code> or two spaces to make a line break.",
+      "Use a blank line for a new paragraph and a line break for a new line, as in an address."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "Roses, then Tulips Daisies on the next line",
+      "Roses, Tulips and Daisies on three lines",
+      "Roses Tulips Daisies, all on one line",
+      "Roses\\ with the backslash still showing"
+     ],
+     "answer": 0,
+     "explain": "Roses has a backslash, so there is a line break after it. Tulips has nothing at the end, so it joins up with Daisies.",
+     "predict": true,
+     "code": [
+      "Roses\\",
+      "Tulips",
+      "Daisies"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "One space at the end of a line makes a line break.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "You need two spaces, or one backslash. One space does nothing."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the address so that it shows on three lines.",
+     "code": [
+      "10 Hill Road[[\\]]",
+      "Oakby[[\\]]",
+      "Green County"
+     ],
+     "extra": [
+      "/",
+      "#",
+      "|"
+     ],
+     "explain": "The first two lines each end with a backslash. The last line does not need one, because nothing comes after it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong slash",
+     "html": "<p>This address should be on three lines with no gaps. Press Run to see what went wrong, then fix it.</p>",
+     "starter": [
+      "Mr Lee/",
+      "5 Park Street/",
+      "Oakby"
+     ],
+     "hint": "Change each / at the end of a line to a backslash, \\.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "br ~ br",
+       "min": 1,
+       "label": "The address is on three lines in one paragraph",
+       "fail": "End the first two lines with a backslash <code>\\</code>, and leave no blank lines."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "/[ \\t]*$",
+       "flags": "im",
+       "label": "No line ends with /",
+       "fail": "Change each <code>/</code> at the end of a line to a backslash <code>\\</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "Mr Lee\\",
+      "5 Park Street\\",
+      "Oakby"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: opening times",
+     "html": "<p>Fix this page for a shop:</p><ul><li>Put the three opening times on three lines, with <strong>no gaps</strong> between them.</li><li>Put See you soon! in a <strong>new paragraph</strong>.</li></ul>",
+     "starter": [
+      "# Opening Times",
+      "",
+      "Monday: 9 to 5",
+      "Tuesday: 9 to 5",
+      "Sunday: closed",
+      "See you soon!"
+     ],
+     "hint": "End the Monday and Tuesday lines with a backslash. Add a blank line before See you soon!",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "br ~ br",
+       "min": 1,
+       "label": "The three times are on three lines in one paragraph",
+       "fail": "End the Monday line and the Tuesday line with a backslash <code>\\</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\n[ \\t]*\\n[ \\t]*See you soon",
+       "flags": "im",
+       "label": "See you soon! is a new paragraph",
+       "fail": "Add a blank line before <code>See you soon!</code>"
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Opening Times",
+      "",
+      "Monday: 9 to 5\\",
+      "Tuesday: 9 to 5\\",
+      "Sunday: closed",
+      "",
+      "See you soon!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Quiz and Project: All About Me",
+   "summary": "Check what you know about headings, paragraphs and line breaks, then build a page called All about me.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does a # at the start of a line, followed by a space, make?",
+     "options": [
+      "A heading",
+      "A comment",
+      "A new paragraph",
+      "A line break"
+     ],
+     "answer": 0,
+     "explain": "One # and a space make a level 1 heading.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your page shows ##Food with the signs still there. What is wrong?",
+     "options": [
+      "There is no space after ##",
+      "There are too many # signs",
+      "There is no blank line under it",
+      "The word Food needs a small f"
+     ],
+     "answer": 0,
+     "explain": "Markdown needs a space after the last #. Without it, the line stays as normal text.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A Markdown file is plain text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A .md file holds only letters, numbers and symbols, so almost any app can open it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which list of headings goes down one level at a time?",
+     "options": [
+      "#, ##, ###",
+      "#, ###, ##",
+      "##, ####, #",
+      "###, #, ####"
+     ],
+     "answer": 0,
+     "explain": "Start with the title, #. Then use ## for a section and ### for a sub-section.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You type two lines and press Enter once between them. What does the page show?",
+     "options": [
+      "Both lines joined into one",
+      "Two paragraphs with a gap",
+      "Two lines with no gap",
+      "Only the first line"
+     ],
+     "answer": 0,
+     "explain": "One Enter is not enough. You need a blank line for a new paragraph, or a line break for a new line.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line ends with the right mark for a line break?",
+     "options": [
+      "12 Sun Lane\\",
+      "12 Sun Lane/",
+      "12 Sun Lane#",
+      "12 Sun Lane."
+     ],
+     "answer": 0,
+     "explain": "A backslash, \\, at the end of a line makes a line break. Two spaces work too.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Plan your page",
+     "html": "<p>Your project is a page called <strong>All about me</strong>. Good writers plan the headings first. Look at the plan, then build the page in the next step.</p><p><strong>Stay safe:</strong> use a made-up name and a made-up address. Never put your real address on a page that other people can see.</p>",
+     "image": {
+      "src": "markdown-course/md-project-plan.svg",
+      "alt": "The plan for the All about me page. At the top, # for the title. Then ## About me with two paragraphs, ## My hobbies with a ### sub-section inside it, and ## My favourite places with an address on three lines.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Plan your headings first, then add the text.",
+      "If a mark shows on the page, check its spaces."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: All about me",
+     "project": true,
+     "html": "<p>Build the page. Do one job at a time, and press Run after each one.</p><ol><li>Make <strong>All about me</strong> the title.</li><li>Add three sections, in this order: <strong>About me</strong>, <strong>My hobbies</strong> and <strong>My favourite places</strong>.</li><li>Inside My hobbies, add a <strong>sub-section</strong> for one hobby.</li><li>Under About me, write <strong>two paragraphs</strong>. Use a made-up name.</li><li>Under My favourite places, write a <strong>made-up address</strong> on three lines, with no gaps.</li></ol>",
+     "starter": [
+      "All about me"
+     ],
+     "hint": "Use # for the title, ## for each section and ### for the hobby. Put a blank line between paragraphs. End the first two lines of the address with a backslash.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "All about me",
+       "label": "Job 1: All about me is the title",
+       "fail": "Type <code># </code> at the start of the first line."
+      },
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Job 1: There is only one title",
+       "fail": "Use one <code>#</code> only once. Sections start with <code>##</code>.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "About me",
+       "label": "Job 2: Has a section called About me",
+       "fail": "Add the line <code>## About me</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "My hobbies",
+       "label": "Job 2: Has a section called My hobbies",
+       "fail": "Add the line <code>## My hobbies</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "My favourite places",
+       "label": "Job 2: Has a section called My favourite places",
+       "fail": "Add the line <code>## My favourite places</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+My hobbies.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*? {0,3}###[ \\t]+\\S",
+       "flags": "im",
+       "label": "Job 3: Has a sub-section inside My hobbies",
+       "fail": "Under <code>## My hobbies</code>, add a line such as <code>### Chess</code>, before the next section."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+About me.*\\n(?:(?! {0,3}#).*\\n)*?(?! {0,3}#).*\\S.*\\n(?:[ \\t]*\\n)+(?! {0,3}#)[ \\t]*\\S",
+       "flags": "im",
+       "label": "Job 4: Has two paragraphs under About me",
+       "fail": "Under <code>## About me</code>, write two paragraphs with a blank line between them."
+      },
+      {
+       "type": "count",
+       "selector": "br ~ br",
+       "min": 1,
+       "label": "Job 5: Has an address on three lines",
+       "fail": "End the first two lines of the address with a backslash <code>\\</code>, and leave no blank lines inside it."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# All about me",
+      "",
+      "## About me",
+      "",
+      "My name is Sam Star.",
+      "",
+      "I am good at maths.",
+      "",
+      "## My hobbies",
+      "",
+      "### Chess",
+      "",
+      "I play every Friday.",
+      "",
+      "## My favourite places",
+      "",
+      "Moon Cafe\\",
+      "12 Sun Lane\\",
+      "Oakby"
+     ]
+    }
+   ]
+  }
+ ]
+}

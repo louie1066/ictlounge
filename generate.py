@@ -784,6 +784,8 @@ PYTHON_CARDS = [
      "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h4M14.5 15.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"),
     ("html-course-2", "HTML and CSS Advanced", "Style a whole website with CSS",
      "M4 4h16v16H4zM4 9h16M9 9v11M12.5 13h4M12.5 16.5h4"),
+    ("markdown-course", "Markdown Basic", "Format text the easy way",
+     "M4 5h16a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 4 5zM6 15.5v-7l3 3.5 3-3.5v7M17 8.5v7M14.8 13.3l2.2 2.2 2.2-2.2"),
     ("js-course", "JavaScript Basic", "Make web pages do things",
      "M4 4h16v16H4zM10 9v6.5a2 2 0 0 1-4 0M17.5 9.5a2 2 0 0 0-3.5 1c0 2.5 4 1.5 4 4a2 2 0 0 1-3.8 1"),
     ("sql-course", "SQL Basic", "Ask questions of data",
@@ -800,7 +802,7 @@ PYTHON_CARDS = [
 
 
 def python_courses():
-    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
+    built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
@@ -809,7 +811,7 @@ def python_courses():
 # Each heading has sub-headings (like the PDF Tools groups in the Tools menu), shown on the right of the desktop panel.
 COURSE_SUBGROUPS = [
     ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3")), ("Logo", ("logo-course", "logo-course-2"))]),
-    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3"))]),
+    ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("Markdown", ("markdown-course",)), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3"))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
 ]
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
@@ -2365,6 +2367,7 @@ HOME_COURSE_LINES = {
     "html-course": "Build your own web pages from the first tag, with a live preview.",
     "css-course": "The HTML is ready for you. Add the colours, fonts, boxes and layout.",
     "html-course-2": "Tables, forms, page layout and a whole website that works on a phone.",
+    "markdown-course": "Type plain text with a few small marks and see a neat page. No coding needed.",
     "js-course": "Learn to program in the console, then make web pages react to clicks.",
     "sql-course": "Ask a database real questions, from 40 games up to 100,000 orders.",
     "sql-course-2": "Group rows and join tables to answer bigger questions on 100,000 orders.",
@@ -2440,7 +2443,7 @@ def home_content(lessons=(), news=()):
     tests = sum(1 for i in lessons if i.get("migrated") and i.get("is_test"))
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
-               "html-course-2": HTMLCOURSE2, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
+               "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
                "logo-course-2": LOGOCOURSE2, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
@@ -2723,6 +2726,7 @@ FOOTER_EXPLORE = [
     ("HTML Basic", "html-course/index.html"),
     ("CSS Basic", "css-course/index.html"),
     ("HTML and CSS Advanced", "html-course-2/index.html"),
+    ("Markdown Basic", "markdown-course/index.html"),
     ("JavaScript Basic", "js-course/index.html"),
     ("SQL Basic", "sql-course/index.html"),
     ("SQL Intermediate", "sql-course-2/index.html"),
@@ -2955,7 +2959,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -5885,6 +5889,10 @@ HTMLCOURSE2 = {}
 # CSS Basic "Style Your Web Pages" (/css-course/): the HTML Course 2 editor with "css_first" (course.json): styles.css opens first
 # and index.html is locked, a Goal preview shows the finished page, colour values show a swatch, and hover_rule checks :hover rules.
 CSSCOURSE = {}
+# Markdown Basic "Format Text the Easy Way" (/markdown-course/, 22 Dec 2026): the HTML course editor (js/html-course.js) in Markdown mode, with "lang"
+# "md". The learner types page.md; js/md-run.js turns it into the page in the preview (markdown-it, js/vendor/markdown-it), finds marks that did not
+# work, and marks tasks with the MD_CHECK_TYPES below. Example code boxes wrap (PC_WRAP), as Markdown is normal writing.
+MDCOURSE = {}
 # JavaScript Basic "Make Web Pages Do Things" (/js-course/): the same editor (js/html-course.js) running JavaScript with js/js-run.js.
 # Its "lang" is "js". A code step with no "files" is console mode: the code is script.js, run in a Web Worker, its console.log
 # lines shown in a Console panel. A step with "files" (styles.css and script.js) is page mode: the code is index.html (given and
@@ -5930,7 +5938,7 @@ SQLCOURSE2 = {}
 # SQL Advanced "Reports, Trends and Smart Queries" (/sql-course-3/): the same editor, engine and shop files again. Marking stops at
 # 250,000 rows (MARK_CAP in js/sql-worker.js), because a recursive query with no stopping rule never ends.
 SQLCOURSE3 = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, WORDCOURSE, PPTCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, WORDCOURSE, PPTCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -5942,6 +5950,8 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-html-course-2", "script_course": "html-course-2", "lang": "html"},
     "css-course": {"nav": "css-course", "crumb": "CSS Basic", "store": "computelounge-csscourse-v1",
                    "app": "computelounge-css-course", "script_course": "css-course", "lang": "html"},
+    "markdown-course": {"nav": "markdown-course", "crumb": "Markdown Basic", "store": "computelounge-mdcourse-v1",
+                        "app": "computelounge-markdown-course", "script_course": "markdown-course", "lang": "md"},
     "js-course": {"nav": "js-course", "crumb": "JavaScript Basic", "store": "computelounge-jscourse-v1",
                   "app": "computelounge-js-course", "script_course": "js-course", "lang": "js"},
     "logo-course": {"nav": "logo-course", "crumb": "Logo Basic", "store": "computelounge-logocourse-v1",
@@ -6080,9 +6090,13 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # no_empty (no slide without words), current (slide "slide" is open), show (the slide show ran from slide "from" to the last one) and saved (as in Word Basic).
 SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved"}
 PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
-PC_CHECK_TYPES_BY_LANG = {"html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
-PC_TASK_NOUN = {"html": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides"}
-PC_LANG_LABEL = {"html": "HTML", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
+# Markdown Basic tasks (js/md-run.js mark): code_has and code_lacks look at the Markdown as typed; has, count and attr look at the page it makes
+# (CSS selectors, as in the HTML courses); valid: "Check your Markdown" finds no mistakes (tips do not count).
+MD_CHECK_TYPES = {"code_has", "code_lacks", "has", "count", "attr", "valid"}
+PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wrap in example code boxes
+PC_CHECK_TYPES_BY_LANG = {"md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
+PC_TASK_NOUN = {"html": "page", "md": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides"}
+PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
 PC_CODE_ONLY_CHECKS = {"code_has", "code_lacks"}                 # the only checks allowed beside "tests": they look at the code, not at a run
 
@@ -6150,7 +6164,7 @@ def load_pycourse(slug):
                 for check in step.get("checks", []):
                     if check.get("type") not in allowed:
                         sys.exit(f"{where}: unknown check type {check.get('type')!r}")
-                    if course["lang"] in ("html", "logo", "js", "sheet", "sql", "word", "slides") and not (check.get("label") and check.get("fail")):
+                    if course["lang"] in ("html", "md", "logo", "js", "sheet", "sql", "word", "slides") and not (check.get("label") and check.get("fail")):
                         sys.exit(f"{where}: each check needs a label and a fail message")
                     if course["lang"] == "word":
                         if check["type"] == "text" and sum(k in check for k in ("is", "has", "lacks")) != 1:
@@ -6429,7 +6443,7 @@ def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=Fal
     # numbered (a step with "lines": true): line numbers down the left, for questions that name a line. The numbers sit outside
     # <code>, so Try it and the colouring still read only the program.
     gutter = (f'<span class="pc-ln" aria-hidden="true">{chr(10).join(str(k) for k in range(1, len(lines) + 1))}</span>' if numbered else "")
-    pre_cls = "pc-code pc-code--lines" if numbered else "pc-code"
+    pre_cls = ("pc-code pc-code--lines" if numbered else "pc-code") + (" pc-code--wrap" if PC_WRAP[0] else "")
     attrs = (' data-pc-try' if tryit else (' data-pc-try-later' if later else "")) + (' data-unlock' if unlock else "")   # unlock: CSS Basic, index.html can be changed
     if vfiles:   # Python Course 2: the example's starting files, shown under the code (Try it puts them in the editor's Files panel)
         data = pc_vfiles_text(vfiles)
@@ -7029,7 +7043,7 @@ def pc_step_html(lesson, number, step):
         body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="ce pc-fill" data-pc-fill data-answers="{esc(json.dumps(answers))}">'
-                 f'<pre class="pc-code pc-fillcode"><code>{code}</code></pre>'
+                 f'<pre class="pc-code pc-fillcode{" pc-code--wrap" if PC_WRAP[0] else ""}"><code>{code}</code></pre>'
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
@@ -7187,7 +7201,7 @@ def pc_cheat_sheet(section, lesson):
         '<div class="calc-panel-head"><h2 class="unit-box-title" id="pc-cheat-title">Cheat sheet</h2>'
         '<button type="button" class="calc-close" aria-label="Close the cheat sheet">×</button></div>\n'
         '<div class="pc-cheat-body ce">\n'
-        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The code"} you have learned so far, up to this screen.</p>\n'
+        f'<p class="pc-cheat-note">{"The keys, cell names and formulas" if section["course"]["lang"] == "sheet" else "The Word keys and tools" if section["course"]["lang"] == "word" else "The PowerPoint keys and tools" if section["course"]["lang"] == "slides" else "The Markdown" if section["course"]["lang"] == "md" else "The code"} you have learned so far, up to this screen.</p>\n'
         + (f'<p class="pc-cheat-notes">{pc_notes_button(section)}<span>Explanations, diagrams and extra practice</span></p>\n'
            if section.get("notes_data") else "") +
         f'<p class="pc-cheat-empty" data-pc-cheat-empty hidden>Nothing yet. New {"keys and tools appear" if section["course"]["lang"] in ("word", "slides") else "code appears"} here as you learn {"them" if section["course"]["lang"] in ("word", "slides") else "it"}.</p>\n'
@@ -7420,7 +7434,7 @@ def pc_notes_concept(section, concept, number):
             f'{pc_deck_static(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own slides to work on. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
-    elif concept.get("practice") and section["course"]["lang"] in ("html", "logo", "js", "sql"):
+    elif concept.get("practice") and section["course"]["lang"] in ("html", "md", "logo", "js", "sql"):
         # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
         tasks = []
         for task in concept["practice"]:
@@ -7484,7 +7498,7 @@ def pycourse_notes_content(section):
             'Click <strong>Try it</strong> to open an example in an editor and run it. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql") else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
-            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "logo", "js", "sql") else
+            'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "md", "logo", "js", "sql") else
            'Each example is a small spreadsheet you can type in. Each practice task starts in a spreadsheet here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "sheet" else
            'Each example is a small page you can type on. Each practice task starts on a page here in your browser, '
@@ -7533,12 +7547,17 @@ def pycourse_json_ld(course):
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n  '
 
 
+MD_SCRIPTS = ("vendor/markdown-it/markdown-it-15.2.0.umd.min.js", "vendor/markdown-it/markdown-it-footnote-4.1.0.min.js",
+              "vendor/markdown-it/markdown-it-task-lists-2.1.1.min.js", "md-run.js")
+
+
 def pc_scripts(course):
     """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
-    helper = {"html": "html-course.js", "js": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
+    helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
               '<script src="../js/sql-run.js" defer></script>\n  ' if course["lang"] == "sql" else
+              "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
               '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") == "excel-advanced" else
               '<script src="../js/word-course.js" defer></script>\n  ' if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
@@ -7592,7 +7611,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -7642,6 +7661,7 @@ def main():
     HTMLCOURSE.update(load_pycourse("html-course"))
     HTMLCOURSE2.update(load_pycourse("html-course-2"))
     CSSCOURSE.update(load_pycourse("css-course"))
+    MDCOURSE.update(load_pycourse("markdown-course"))
     JSCOURSE.update(load_pycourse("js-course"))
     SQLCOURSE.update(load_pycourse("sql-course"))
     SQLCOURSE2.update(load_pycourse("sql-course-2"))
@@ -7903,6 +7923,7 @@ def main():
         slug, scripts = course["slug"], pc_scripts(course)
         PC_CSS_FIRST[0] = bool(course.get("css_first"))
         PC_JS_FIRST[0] = course["lang"] == "js"
+        PC_WRAP[0] = course["lang"] == "md"
         PC_SQL_DB[0] = ""
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],

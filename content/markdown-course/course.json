@@ -1,0 +1,28 @@
+{
+ "title": "Markdown Basic: Format Text the Easy Way",
+ "page_title": "Learn Markdown: Free Beginner Course to Format Text",
+ "intro": "Learn to write neat notes, guides and web pages in plain text. In Markdown you type a few small marks, such as # for a heading, and they turn into a finished page. Each lesson explains one idea, shows you an example, and lets you see your own page beside your text.",
+ "description": "A free Markdown course for beginners aged 12 and up. Learn headings, lists, links, pictures and tables in your browser, with a live editor, quizzes and projects.",
+ "level": "Beginner",
+ "teaches": "Markdown: headings, paragraphs, line breaks, bold and italic text, lists, links, pictures, code, tables and README files",
+ "before": "You do not need to know HTML or any coding. If you can type, you can start.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a page will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Write:</strong> type your Markdown and press <strong>Run</strong> to see the finished page. <strong>Submit</strong> checks your work. Markdown never shows an error, so a yellow box points out any mark that did not work, and the line it is on.",
+  "<strong>Look closer:</strong> <strong>Show spaces</strong> shows every space as a dot. <strong>See the HTML</strong> shows the web page code your Markdown made. You do not need to read it.",
+  "<strong>Save:</strong> your progress and your text are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your page as a .md file, and <strong>Upload</strong> opens it again. <strong>Reset code</strong> brings back the starter text."
+ ],
+ "sections": [
+  {"number": 1,
+     "picture": {"src": "markdown-course/section-1-meet-markdown.svg", "width": 480, "height": 340,
+                 "alt": "Plain text with the marks # and ## on the left, and the finished page on the right, with a big heading, a smaller heading and two short paragraphs"}, "title": "Meet Markdown", "summary": "Turn plain text into a page with headings, paragraphs and line breaks.",
+   "file": "section-1.json",
+   "notes": "notes-1.json"},
+  {"number": 2, "title": "Text and Lists", "summary": "Make bold and italic text, bullet lists, numbered lists, quotes and dividing lines."},
+  {"number": 3, "title": "Links and Pictures", "summary": "Link to other pages, jump to a heading, and add pictures with good descriptions."},
+  {"number": 4, "title": "Code and Tables", "summary": "Show code exactly as it is typed, and line up facts in a table."},
+  {"number": 5, "title": "Extras and Different Apps", "summary": "Add tick lists, footnotes and alert boxes, and see what works in GitHub, Google Docs, Discord and WhatsApp."},
+  {"number": 6, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it."}
+ ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Plain text with the marks # and ## on the left, and the finished page on the right, with a big heading, a smaller heading and two short paragraphs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="40" width="196" height="252" rx="8" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+  <text x="30" y="84" font-size="21" text-anchor="start" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">#</text>
+  <text x="55.2" y="84" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">My Page</text>
+  <text x="30" y="134" font-size="21" text-anchor="start" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700"></text>
+  <text x="30.0" y="134" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">I like cats.</text>
+  <text x="30" y="190" font-size="21" text-anchor="start" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">##</text>
+  <text x="67.8" y="190" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hobbies</text>
+  <text x="30" y="240" font-size="21" text-anchor="start" fill="#fcd34d" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700"></text>
+  <text x="30.0" y="240" font-size="21" text-anchor="start" fill="#f8fafc" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">I paint.</text>
+  <path d="M218 166H258" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="268" y="40" width="198" height="252" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M269.5 62V49a7.5 7.5 0 0 1 7.5 -7.5H457a7.5 7.5 0 0 1 7.5 7.5V62Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M268 62H466" stroke="#475569" stroke-width="2"/>
+  <circle cx="282" cy="51.0" r="4.5" fill="#ef4444"/>
+  <circle cx="298" cy="51.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="314" cy="51.0" r="4.5" fill="#22c55e"/>
+  <text x="286" y="110" font-size="32" text-anchor="start" fill="#1e293b" font-weight="700">My Page</text>
+  <text x="286" y="148" font-size="19" text-anchor="start" fill="#1e293b">I like cats.</text>
+  <text x="286" y="206" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700">Hobbies</text>
+  <text x="286" y="244" font-size="19" text-anchor="start" fill="#1e293b">I paint.</text>
+</svg>

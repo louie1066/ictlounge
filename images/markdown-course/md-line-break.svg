@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A backslash at the end of a line. 12 Sun Lane has a backslash at the end and Oakby is on the next line. The page shows 12 Sun Lane and Oakby on two lines, close together, in the same paragraph. The backslash is not on the page.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A new line, with no gap</text>
+  <text x="165" y="100" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">You type</text>
+  <rect x="20" y="116" width="290" height="116" rx="8" fill="#0b1220"/>
+  <text x="38" y="160.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">12 Sun Lane</tspan><tspan fill="#fcd34d">\</tspan></text>
+  <text x="38" y="197.7" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d"></tspan><tspan fill="#f8fafc">Oakby</tspan></text>
+  <path d="M322 174H366" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="500" y="100" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The page shows</text>
+  <rect x="380" y="116" width="240" height="116" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="404" y="166" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">12 Sun Lane</text>
+  <text x="404" y="202" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Oakby</text>
+  <rect x="20" y="290" width="290" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="165" y="332" font-size="36" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">\</text>
+  <text x="165" y="374" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The backslash goes at</text>
+  <text x="165" y="402" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the very end of the line.</text>
+  <path d="M225 286V186" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="330" y="290" width="290" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="336" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Same paragraph</text>
+  <text x="475" y="374" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The lines stay close</text>
+  <text x="475" y="402" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">together, with no gap.</text>
+</svg>

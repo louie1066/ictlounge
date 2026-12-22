@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two heading plans for a page about a town. The wrong one jumps from # My Town straight to #### Shops. The right one goes down one level at a time: # My Town, ## Shops, ### Bakery.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Go down one level at a time</text>
+  <rect x="20" y="64" width="290" height="340" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="54" cy="98" r="15" fill="#b91c1c"/><path d="M48 92l12 12M60 92l-12 12" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="106" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Jumps a level</text>
+  <rect x="38" y="132" width="254" height="54" rx="8" fill="#0b1220"/>
+  <text x="50" y="166.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">#</tspan><tspan fill="#f8fafc"> My Town</tspan></text>
+  <rect x="38" y="220" width="254" height="54" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="165" y="255" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">## is missing</text>
+  <rect x="38" y="308" width="254" height="54" rx="8" fill="#0b1220"/>
+  <text x="50" y="342.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">####</tspan><tspan fill="#f8fafc"> Shops</tspan></text>
+  <rect x="330" y="64" width="290" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="364" cy="98" r="15" fill="#15803d"/><path d="M357 98l5 6l9-11" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="390" y="106" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">One at a time</text>
+  <rect x="348" y="132" width="254" height="54" rx="8" fill="#0b1220"/>
+  <text x="360" y="166.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">#</tspan><tspan fill="#f8fafc"> My Town</tspan></text>
+  <rect x="370" y="220" width="232" height="54" rx="8" fill="#0b1220"/>
+  <text x="382" y="254.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">##</tspan><tspan fill="#f8fafc"> Shops</tspan></text>
+  <rect x="392" y="308" width="210" height="54" rx="8" fill="#0b1220"/>
+  <text x="404" y="342.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">###</tspan><tspan fill="#f8fafc"> Bakery</tspan></text>
+  <text x="320" y="446" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First #, then ##, then ###.</text>
+</svg>
